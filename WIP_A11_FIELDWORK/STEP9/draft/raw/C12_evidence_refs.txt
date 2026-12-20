@@ -1,27 +1,138 @@
+Register part searched: AFR lines 1901-2353
+Register part searched: OIR lines 6572-7923
+Register part searched: TCR lines 198-216
+Register part searched: DR lines 723-793 (D-52 to D-56)
 C12 EVIDENCE REFERENCES RESOLVE (raw output of work/c12_evidence_refs.py; files at 35a0516495c0ed0992ceed86247fefc7bac04f56)
-Texts searched: the AUDIT (13435 lines) and the A11 parts of the AFR, OIR and TCR and DR D-52 to D-56 (1898 lines)
-File line counts at 35a0516: AFR 2353; AUDIT 13434; EV-HO 2640; EV-INV 402; EV-P1 2123; EV-P2 1907; EV-P3 1794; EV-P4 2025; EV-P5 2112; EV-P6 1734; EV-P7 2106; INVENTORY 402; OIR 7923; STUDY 1020
+Texts searched: the AUDIT (13434 lines) and the A11 parts of the AFR, OIR and TCR and DR D-52 to D-56 (1895 lines)
+File line counts at 35a0516: AFR 2353; AUDIT 13434; DR 793; EV-HO 2640; EV-INV 402; EV-P1 2123; EV-P2 1907; EV-P3 1794; EV-P4 2025; EV-P5 2112; EV-P6 1734; EV-P7 2106; INDEX 375; INVENTORY 402; OIR 7923; STUDY 1020
 
-E. EVIDENCE-FILE CITATIONS (EV-HO, EV-INV, EV-P1 to EV-P7, INVENTORY)
-Line references by short name: EV-HO 103; EV-P1 5; EV-P2 3; EV-P3 4; EV-P5 2; EV-P7 10
+E. EVIDENCE-FILE CITATIONS (short names and file names)
+Line references by name: EV-HO 103; EV-INV (by file name) 5; EV-P1 5; EV-P2 3; EV-P3 4; EV-P4 (by file name) 1; EV-P5 2; EV-P7 10
 Quotations after a citation: found 93; not found 0
+Citations by file name or by 'INVENTORY' (cited line shown):
+  AUDIT 9750: A11_SOURCE_FILE_INVENTORY L112 -> | `capital/fund_manager.py` | 2583 | 118545 | A09 (index L129) | P4, P5, P6, P7 |
+  AUDIT 10343: A11_SOURCE_FILE_INVENTORY L116 -> | `config/expected_managers.yaml` | 386 | 22155 | A02 (index L66) | P3, P4, P5, P6 |
+  AUDIT 12008: A11_SOURCE_FILE_INVENTORY L116 -> | `config/expected_managers.yaml` | 386 | 22155 | A02 (index L66) | P3, P4, P5, P6 |
+  AUDIT 12650: A11_SOURCE_FILE_INVENTORY L112 -> | `capital/fund_manager.py` | 2583 | 118545 | A09 (index L129) | P4, P5, P6, P7 |
+  AUDIT 12659: A11_SOURCE_FILE_INVENTORY L112 -> | `capital/fund_manager.py` | 2583 | 118545 | A09 (index L129) | P4, P5, P6, P7 |
+  OIR 7602: A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE, L659-661 -> exit-leg `order_protocol` and `direction` fields are described as "populated for symmetry  [...]
 
 S, A. STUDY AND AUDIT LINE CITATIONS
-STUDY line citations: 21
+STUDY line citations: 21 (AUDIT 13; OIR 8)
 AUDIT line citations: 1257 (AFR 1248; AUDIT 9)
 
-O, F, R. REGISTER LINES AND EARLIER TOPICS' AUDIT LINES CITED IN THE AUDIT
+Files in the tree at 35a0516: 192
 Topic AUDIT files at 35a0516: A01 A01_AUDIT_2026-11-05.md; A02 A02_AUDIT_2026-11-08.md; A03 A03_AUDIT_2026-11-10.md; A04 A04_AUDIT_2026-11-13.md; A05 A05_AUDIT_2026-11-15.md; A06 A06_AUDIT_2026-11-18.md; A07 A07_AUDIT_2026-11-24.md; A08 A08_AUDIT_2026-11-29.md; A09 A09_AUDIT_2026-12-06.md; A10 A10_AUDIT_2026-12-09.md; A11 A11_AUDIT_2026-12-16.md
-OIR L citations in the AUDIT: 81; with an entry ID: 75, heading found 75
-AFR L citations in the AUDIT: 85; in '[record L; AFR L]' form: 46, first cell found 46
-Earlier topics' AUDIT lines ('[record L' or '[table L'): 117; the ID as heading 46, as row 71, elsewhere on the line 0, not found 0
+
+T. EARLIER TOPICS' AUDIT LINES ('<topic> AUDIT L<n>')
+  AUDIT 2311: A10 AUDIT L1824 (file 2435 lines): AL-15 on the cited lines; line 1824: | AL-15 | Failure continuation after a commit or record failure (A10-A [...]
+  AUDIT 2430: A10 AUDIT L1824 (file 2435 lines): AL-15 on the cited lines; line 1824: | AL-15 | Failure continuation after a commit or record failure (A10-A [...]
+  AUDIT 3145: A04 AUDIT L2115-2127 (file 5353 lines): OA-04 on the cited lines; line 2115: ##### OA-04 — `kite_status_code` is the exception's `code`, an HTTP st [...]
+  AUDIT 3542: A04 AUDIT L2286 (file 5353 lines): OA-16 on the heading of the block (line 2283); line 2286: - **Issue category:** Consistency across components (a conflict betwee [...]
+  AUDIT 3671: A04 AUDIT L2115-2127 (file 5353 lines): OA-04 on the cited lines; line 2115: ##### OA-04 — `kite_status_code` is the exception's `code`, an HTTP st [...]
+  AUDIT 10555: A01 AUDIT L391 (file 2663 lines): C20 on the cited lines; line 391: | C20 | Shutdown order against startup order | NARROWED to a documenta [...]
+  AUDIT 12088: A10 AUDIT L1824 (file 2435 lines): AL-15 on the cited lines; line 1824: | AL-15 | Failure continuation after a commit or record failure (A10-A [...]
+  AUDIT 12342: A04 AUDIT L2115-2127 (file 5353 lines): OA-04 on the cited lines; line 2115: ##### OA-04 — `kite_status_code` is the exception's `code`, an HTTP st [...]
+  AUDIT 12724: A02 AUDIT L2309 (file 2629 lines): cell text "NO MATCH PART: K-05" on the cited line(s); line 2309: | K-42 | `delivery_enabled` (L155; 1) | YAML L151 to L154, L273 to L28 [...]
+  AUDIT 13270: A01 AUDIT L298 (file 2663 lines): IC-55 on the cited lines; line 298: - IC-55. Shutdown order: "reverse of start", processor first (MAIN15)  [...]
+  AFR 2191: A04 AUDIT L2115-2127 (file 5353 lines): OA-04 on the cited lines; line 2115: ##### OA-04 — `kite_status_code` is the exception's `code`, an HTTP st [...]
+  OIR 7647: A02 AUDIT L2309 (file 2629 lines): cell text "NO MATCH PART: K-05" on the cited line(s); line 2309: | K-42 | `delivery_enabled` (L155; 1) | YAML L151 to L154, L273 to L28 [...]
+  OIR 7647: A02 AUDIT L2307-2309 (file 2629 lines): no '<topic> <ID>' just before or '(<ID>)' just after; line 2307: | K-40 | `force_intraday_only` (L142; 1) | YAML L138 to L141, L273 to  [...]
+Total: 13
+
+O, F, R. REGISTER LINES AND EARLIER TOPICS' RECORD AND TABLE LINES CITED IN THE AUDIT
+OIR L citations in the AUDIT: 81 (each the same line at 5537631 and 35a0516: 81); with an entry ID: 75, heading found 75
+OIR L citations without an entry ID in the citation (cited line shown):
+  AUDIT 624: OIR L1060 -> | Owner | Rama answers; Claude records. AUDIT Owner fields: P-01: A03 (the method's contra [...]
+  AUDIT 1297: OIR L1060 -> | Owner | Rama answers; Claude records. AUDIT Owner fields: P-01: A03 (the method's contra [...]
+  AUDIT 7901: OIR L766-782 -> ### A03-03 — H-05 (STUDY question 8, the GTT part): "At most one ACTIVE GTT row per open t [...]
+  AUDIT 7902: OIR L1628-1635 -> | Question or discrepancy | Two parts. (a) Was `scripts/t2_cnc_gtt_realtest.py`, the real- [...]
+  AUDIT 9082: OIR L777 -> | Next action | None in the intent discussion. H-05 stays UNKNOWN / NOT ESTABLISHED and re [...]
+  AUDIT 10686: OIR L1060 -> | Owner | Rama answers; Claude records. AUDIT Owner fields: P-01: A03 (the method's contra [...]
+AFR L citations in the AUDIT: 85 (each the same line at 5537631 and 35a0516: 85); with '<topic> <ID>' just before: 85, first cell found 85
+AFR L citations whose '<topic> <ID>' was taken from the same bracket elsewhere on the line: 6
+  AUDIT 561: AFR L474 -> '<topic> <ID>' from the same bracket elsewhere on the line: A03 R-14
+  AUDIT 563: AFR L780 -> '<topic> <ID>' from the same bracket elsewhere on the line: A04 OA-16
+  AUDIT 564: AFR L796 -> '<topic> <ID>' from the same bracket elsewhere on the line: A04 RD-05
+  AUDIT 564: AFR L796 -> '<topic> <ID>' from the same bracket elsewhere on the line: A04 RD-05
+  AUDIT 569: AFR L1662 -> '<topic> <ID>' from the same bracket elsewhere on the line: A09 PD-04
+  AUDIT 570: AFR L1888 -> '<topic> <ID>' from the same bracket elsewhere on the line: A10 AL-10
+AFR L citations without any '<topic> <ID>' (cited line shown): 0
+Earlier topics' AUDIT lines ('[record L' or '[table L'): 240; the ID as heading 82, as row 158, elsewhere on the line 0, not found 0; no '<topic> <ID>' 0
+Of these, '<topic> <ID>' taken from the same bracket elsewhere on the line: 14
+  AUDIT 561: [record L2587] -> '<topic> <ID>' from the same bracket elsewhere on the line: A03 R-14
+  AUDIT 563: [record L2283] -> '<topic> <ID>' from the same bracket elsewhere on the line: A04 OA-16
+  AUDIT 564: [record L2670] -> '<topic> <ID>' from the same bracket elsewhere on the line: A04 RD-05
+  AUDIT 564: [record L2670] -> '<topic> <ID>' from the same bracket elsewhere on the line: A04 RD-05
+  AUDIT 569: [record L947] -> '<topic> <ID>' from the same bracket elsewhere on the line: A09 PD-04
+  AUDIT 570: [record L1800] -> '<topic> <ID>' from the same bracket elsewhere on the line: A10 AL-10
+  AUDIT 577: [table L2333] -> '<topic> <ID>' from the same bracket elsewhere on the line: A02 K-66
+  AUDIT 595: [table L4963] -> '<topic> <ID>' from the same bracket elsewhere on the line: A04 CG-23
+  AUDIT 597: [table L1092] -> '<topic> <ID>' from the same bracket elsewhere on the line: A05 CA-25
+  AUDIT 599: [table L1517] -> '<topic> <ID>' from the same bracket elsewhere on the line: A08 FC-24
+  AUDIT 600: [table L3272] -> '<topic> <ID>' from the same bracket elsewhere on the line: A08 XW-12
+  AUDIT 601: [table L3275] -> '<topic> <ID>' from the same bracket elsewhere on the line: A08 XW-15
+  AUDIT 602: [table L3282] -> '<topic> <ID>' from the same bracket elsewhere on the line: A08 XW-22
+  AUDIT 605: [table L1419] -> '<topic> <ID>' from the same bracket elsewhere on the line: A10 AS-28
+
+X. MASTER SYSTEM INVESTIGATION INDEX LINES
+Index file: MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md (375 lines); identical at 5537631 and 35a0516: yes; versions (newest first): dcdc0c5,08b3bcb,1a81f54
+  AUDIT 4982: index L311 -> row of A12: | A12 | `eod_cleanup.py` | end-of-day cleanup of stale signa [...] | text before: stigation Index lists `eod_cleanup.py` under A12,
+  AUDIT 4982: index L224-228 -> entry A19: ### A19 — Testing, test infrastructure and validation | text before: leanup.py` under A12, index L311; A19 is testing,
+  AUDIT 5831: index L66 -> entry A02: - **Paths:** `config/` (all YAML and CSV, except `config/cro [...] | text before: .yaml`, which the index's path rule gives to A02 (
+  AUDIT 5841: index L183 -> entry A15: - **Paths:** `reports/`; `core/logger.py`; `core/evidence_co [...] | text before: egistry's consumer core/effect_telemetry.py (A15,
+  AUDIT 5841: index L66 -> entry A02: - **Paths:** `config/` (all YAML and CSV, except `config/cro [...] | text before: ted_managers.yaml (A02, by the index's path rule,
+  AUDIT 9750: index L129 -> entry A09: - **Paths:** `capital/` (`position_sizer.py`, `risk_engine.p [...] | text before: _FILE_INVENTORY L112 gives the file to A09 ("A09 (
+  AUDIT 10895: index L147 -> entry A11: - **Paths:** `orders/smart_tgt_manager.py`; `orders/breakeve [...] | text before: nine files are at
+  AUDIT 10895: index L282 -> outside the topic entries: Files per topic: A01 2, A02 1, A03 6, A04 3, A05 4, A06 1, A [...] | text before: nine files are at index L147; A11 owns no script (
+  AUDIT 10916: index L282 -> outside the topic entries: Files per topic: A01 2, A02 1, A03 6, A04 3, A05 4, A06 1, A [...] | text before: | A16 (L192) | none found (A11 owns no script,
+  AUDIT 11652: index L156 -> entry A12: - **Paths:** `orders/eod_squareoff.py`; `orders/mis_autosqua [...] | text before: s/mis_autosquareoff.py L628 and L999, A12's file,
+  AUDIT 11920: index L183 -> entry A15: - **Paths:** `reports/`; `core/logger.py`; `core/evidence_co [...] | text before: acts from the index (rule 11): reports/ is A15's (
+  AUDIT 11920: index L290 -> row of A03: | A03 | `backup_restore_drill.py` | monthly drill: restore t [...] | text before: pts/backup_restore_drill.py is A03's (Appendix A,
+  AUDIT 12005: index L66 -> entry A02: - **Paths:** `config/` (all YAML and CSV, except `config/cro [...] | text before: .yaml`, which the index's path rule gives to A02 (
+  AUDIT 12154: index L183 -> entry A15: - **Paths:** `reports/`; `core/logger.py`; `core/evidence_co [...] | text before: egistry's consumer core/effect_telemetry.py (A15,
+  AUDIT 12154: index L66 -> entry A02: - **Paths:** `config/` (all YAML and CSV, except `config/cro [...] | text before: ted_managers.yaml (A02, by the index's path rule,
+  AUDIT 12659: index L129 -> entry A09: - **Paths:** `capital/` (`position_sizer.py`, `risk_engine.p [...] | text before: 26-12-12.md L112 (`capital/fund_manager.py` "A09 (
+'index L' citations: 16; boundary-table rows '| <topic> (L<n>) |': 19, line n the Paths line of that topic's entry: 19
+
+D. DECISION REGISTER LINES ('DR L<n>')
+  AUDIT 7901: DR L730 -> | Exact decision | (D1) Option (a): under D-49 Q1 (b), A11 studies in full, as i [...] | text before: work,
+Total: 1
+
+N. FILE NAMES OF THE PROJECT FORM
+  A01_AUDIT_2026-11-05.md: 2 occurrence(s), first AUDIT 11171: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A01_SYSTEM_ORCHESTRATION_STARTUP_RUNTIME_AND_SHUTDOWN/A01_AUDIT_2026-11-05.md)
+  A02_AUDIT_2026-11-08.md: 2 occurrence(s), first AUDIT 12589: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A02_CONFIGURATION_AND_EFFECTIVE_SETTINGS/A02_AUDIT_2026-11-08.md)
+  A03_AUDIT_2026-11-10.md: 2 occurrence(s), first AUDIT 10325: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A03_DATABASE_PERSISTENCE_MIGRATIONS_AND_BACKUPS/A03_AUDIT_2026-11-10.md)
+  A10_AUDIT_2026-12-09.md: 4 occurrence(s), first AUDIT 54: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS/A10_AUDIT_2026-12-09.md)
+  A11_AUDIT_2026-12-16.md: 3 occurrence(s), first AFR 1903: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md)
+  A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt: 2 occurrence(s), first AUDIT 6021: not in the tree; named in AUDIT 16.4 as working material (not committed; D-17)
+  A11_AUDIT_CONSOLIDATED_RESOLUTION_AU1_TO_AU7_REV1_2026-12-16.txt: 1 occurrence(s), first AUDIT 13428: not in the tree; named in AUDIT 16.4 as working material (not committed; D-17)
+  A11_AUDIT_COVERAGE_KEYS_2026-12-16.txt: 1 occurrence(s), first AUDIT 13430: not in the tree; named in AUDIT 16.4 as working material (not committed; D-17)
+  A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 6 occurrence(s), first AUDIT 7: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md)
+  A11_AUDIT_INVESTIGATION_DIRECTION_FOR_CLAUDE_2026-12-13.txt: 3 occurrence(s), first AUDIT 4248: not in the tree; named in AUDIT 16.4 as working material (not committed; D-17)
+  A11_AUDIT_PLAN_CHECKPOINT_REV1_FOR_CHATGPT_2026-12-13.txt: 2 occurrence(s), first AUDIT 6020: not in the tree; named in AUDIT 16.4 as working material (not committed; D-17)
+  A11_AUDIT_RESOLUTION_ANNEX_A_VERDICT_INDEX_2026-12-15.tsv: 1 occurrence(s), first AUDIT 13429: not in the tree; named in AUDIT 16.4 as working material (not committed; D-17)
+  A11_CNC_GTT_PROTECTION_2026-12-12.md: 4 occurrence(s), first AUDIT 940: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md)
+  A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md: 5 occurrence(s), first AUDIT 936: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md)
+  A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md: 2 occurrence(s), first AUDIT 10480: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md)
+  A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md: 8 occurrence(s), first AUDIT 944: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md)
+  A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md: 1 occurrence(s), first AUDIT 13397: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md)
+  A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md: 4 occurrence(s), first AUDIT 941: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md)
+  A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md: 2 occurrence(s), first AUDIT 938: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md)
+  A11_SOURCE_FILE_INVENTORY_2026-12-12.md: 3 occurrence(s), first AUDIT 6029: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md)
+  A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md: 6 occurrence(s), first AUDIT 6025: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md)
+  A11_STUDY_2026-12-12.md: 8 occurrence(s), first AUDIT 7: in the tree (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_STUDY_2026-12-12.md)
+  MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md: 1 occurrence(s), first AUDIT 10894: in the tree (doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md)
+  OPEN_ISSUES_REGISTER_2026-11-05.md: 1 occurrence(s), first AUDIT 12662: in the tree (doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md)
 
 ID. STUDY STATEMENT IDS
-Statement lines per evidence file: EV-P1 168; EV-P2 214; EV-P3 152; EV-P4 196; EV-P5 128; EV-P6 146; EV-P7 135; EV-INV 0
-IDs defined on more than one statement line: 0 []
-Defined IDs by kind: P1-M 4; P1-S 164; P2-M 4; P2-S 210; P3-AP 29; P3-M 5; P3-S 118; P4-M 3; P4-S 193; P5-M 5; P5-S 123; P6-M 3; P6-S 143; P7-M 2; P7-S 133
+Statement lines per evidence file: EV-P1 168; EV-P2 214; EV-P3 152; EV-P4 196; EV-P5 128; EV-P6 146; EV-P7 135; EV-INV 10
+Statement lines in the STUDY file itself: 122; IDs found only in the STUDY file (not in an evidence file): 0 []
+IDs on more than one statement line (evidence files and STUDY): 60 ['P1-S024', 'P1-S158', 'P1-S159', 'P1-S160', 'P2-S139', 'P2-S206', 'P2-S208', 'P2-S209', 'P3-AP01', 'P3-AP02', 'P3-AP03', 'P3-AP04']
+IDs on more than one statement line within the evidence files: 0 []
+Defined IDs by kind: INV-S 10; P1-M 4; P1-S 164; P2-M 4; P2-S 210; P3-AP 29; P3-M 5; P3-S 118; P4-M 3; P4-S 193; P5-M 5; P5-S 123; P6-M 3; P6-S 143; P7-M 2; P7-S 133
 Distinct STUDY statement IDs cited (ranges expanded): 1096; occurrences 7276; not defined: 1
-  NOT DEFINED P2-M03 cited at AUDIT 937, AUDIT 2919
+  NOT DEFINED P2-M03 cited at AUDIT 937, AUDIT 2919; text after the ID: [' not adopted); state']
 
 IS. INTENT SOURCES, CONFLICTS AND RAMA RECORDS
 IS rows: 587; expected IS-001 to IS-587: missing []; extra []; repeated []
@@ -29,47 +140,47 @@ IC rows: 32; expected IC-001 to IC-032: missing []; extra []; repeated []
 RS rows: 15; expected RS-01 to RS-15: missing []; extra []; repeated []
 Cited (AUDIT, register parts and the intent-sources file itself; ranges expanded): IC 33 distinct, 257 occurrences; IS 587 distinct, 12182 occurrences; RS 15 distinct, 84 occurrences
 Cited but not defined: 1
-  NOT DEFINED IC-524 cited at AUDIT 552, AUDIT 1182, AUDIT 6283
+  NOT DEFINED IC-524 cited at AUDIT 552, AUDIT 1182, AUDIT 6283; inside a double-quoted text on the citing line: 3 of 3; defined elsewhere: ['A07 AUDIT line 549: | IC-524 | Steps 5 and 6 descriptions (new) | SX-16 |', 'A09 AUDIT line 549: | IC-524 | Whether the NET `pnl_delta` contract is adopted | RE-22, FL-09, FL-27 [...]']
 Defined but never cited in the AUDIT: 0 []
 
 H. SHA-256 VALUES OF STUDY SECTION 20 AND AUDIT SECTION 16
-STUDY section 20 (lines 1004-1021): file | Lines stated | lines at 35a0516 | SHA-256
+STUDY section 20 (lines 1004-1020): file | Lines stated | lines at 35a0516 | SHA-256
   line 1010: A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md | Lines 2123 | 2123 EQUAL
-  STUDY 20 line 1010 A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md: 1da6457c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1010 A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md: 1da6457c; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1011: A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md | Lines 1907 | 1907 EQUAL
-  STUDY 20 line 1011 A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md: 89b6dad6; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1011 A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md: 89b6dad6; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1012: A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md | Lines 1794 | 1794 EQUAL
-  STUDY 20 line 1012 A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md: 88c976d2; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1012 A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md: 88c976d2; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1013: A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | Lines 2025 | 2025 EQUAL
-  STUDY 20 line 1013 A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md: b5e40992; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1013 A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md: b5e40992; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1014: A11_CNC_GTT_PROTECTION_2026-12-12.md | Lines 2112 | 2112 EQUAL
-  STUDY 20 line 1014 A11_CNC_GTT_PROTECTION_2026-12-12.md: 443a50e5; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1014 A11_CNC_GTT_PROTECTION_2026-12-12.md: 443a50e5; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1015: A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | Lines 1734 | 1734 EQUAL
-  STUDY 20 line 1015 A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md: baa1a988; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1015 A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md: baa1a988; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1016: A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | Lines 2106 | 2106 EQUAL
-  STUDY 20 line 1016 A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md: e4ac2bd1; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1016 A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md: e4ac2bd1; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1017: A11_SOURCE_FILE_INVENTORY_2026-12-12.md | Lines 402 | 402 EQUAL
-  STUDY 20 line 1017 A11_SOURCE_FILE_INVENTORY_2026-12-12.md: 1a90301c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1017 A11_SOURCE_FILE_INVENTORY_2026-12-12.md: 1a90301c; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
   line 1018: A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md | Lines 2640 | 2640 EQUAL
-  STUDY 20 line 1018 A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md: 46e9fb80; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  STUDY 20 line 1018 A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md: 46e9fb80; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
 AUDIT 16.1 (lines 13391-13405)
-  AUDIT 16.1 line 13395 A11_STUDY_2026-12-12.md: fc61ea51; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13396 evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md: 1da6457c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13397 evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md: 89b6dad6; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13398 evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md: 88c976d2; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13399 evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md: b5e40992; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13400 evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md: 443a50e5; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13401 evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md: baa1a988; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13402 evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md: e4ac2bd1; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13403 evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md: 1a90301c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
-  AUDIT 16.1 line 13404 evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md: 46e9fb80; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13395 A11_STUDY_2026-12-12.md: fc61ea51; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13396 evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md: 1da6457c; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13397 evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md: 89b6dad6; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13398 evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md: 88c976d2; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13399 evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md: b5e40992; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13400 evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md: 443a50e5; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13401 evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md: baa1a988; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13402 evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md: e4ac2bd1; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13403 evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md: 1a90301c; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13404 evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md: 46e9fb80; equals the file at 35a0516: yes; at 5537631: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
 AUDIT 16.2 (lines 13406-13411)
-  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 18e8f4b5; equals the file at 35a0516: yes; versions of the file (newest first) 84749ee,b7a0377; value matches 84749ee
-  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 359708a3; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: the copy of ChatGPT's step-7 follow-up review, PASS WITH QUALIFICATIONS]
-  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 7db6a7ab; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches b7a0377 [stated with: committed at b7a0377]
-  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 0b762dde; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: the corrected copy accepted by ChatGPT and approved by Rama on 17-Dec-2026]
-  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: a802f62d; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: at the end of the assembly and the F-1 correction]
-AUDIT 16.4 (lines 13419-13435)
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 18e8f4b5; equals the file at 35a0516: yes; at 5537631: not present; versions of the file (newest first) 84749ee,b7a0377; value matches 84749ee
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 359708a3; equals the file at 35a0516: no (35a0516: 18e8f4b5); at 5537631: not present; versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: the copy of ChatGPT's step-7 follow-up review, PASS WITH QUALIFICATIONS]
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 7db6a7ab; equals the file at 35a0516: no (35a0516: 18e8f4b5); at 5537631: not present; versions of the file (newest first) 84749ee,b7a0377; value matches b7a0377 [stated with: committed at b7a0377]
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 0b762dde; equals the file at 35a0516: no (35a0516: 18e8f4b5); at 5537631: not present; versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: the corrected copy accepted by ChatGPT and approved by Rama on 17-Dec-2026]
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: a802f62d; equals the file at 35a0516: no (35a0516: 18e8f4b5); at 5537631: not present; versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: at the end of the assembly and the F-1 correction]
+AUDIT 16.4 (lines 13419-13434)
   AUDIT 16.4 line 13425 A11_AUDIT_INVESTIGATION_DIRECTION_FOR_CLAUDE_2026-12-13.txt: 39c65e0e -> not a committed file (working material)
   AUDIT 16.4 line 13426 A11_AUDIT_PLAN_CHECKPOINT_REV1_FOR_CHATGPT_2026-12-13.txt: f250f4ef -> not a committed file (working material)
   AUDIT 16.4 line 13427 A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt: 6eeaf114 -> not a committed file (working material)
@@ -79,14 +190,15 @@ AUDIT 16.4 (lines 13419-13435)
   AUDIT 16.4 line 13431 ASSEMBLY_OPERATIONS.jsonl: b08cd888 -> not a committed file (working material)
   AUDIT 16.4 line 13432 ASSEMBLY_LEDGER.tsv: f45756ae -> not a committed file (working material)
   AUDIT 16.4 line 13432 ASSEMBLY_LEDGER.tsv: 7a1f5492 -> not a committed file (working material) [stated with: at the end of the assembly]
+SHA-256 values: 33; matching a committed version 21; working material (16.4, not committed) 9; matching no committed version 3
 
 P. EVERY REFERENCE THAT DOES NOT RESOLVE
-  [ID] AUDIT line 937: STUDY statement ID P2-M03 not defined in the evidence files
-  [IS] AUDIT line 552: IC-524 not defined in the intent-sources file
-  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: 359708a3 matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md
-  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: 0b762dde matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md
-  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: a802f62d matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+  [ID] AUDIT line 937: STUDY statement ID P2-M03 not defined (text after it: [' not adopted); state'])
+  [IS] AUDIT line 552: IC-524 not defined in the intent-sources file (inside a quotation 3 of 3; defined elsewhere: A07 AUDIT line 549: | IC-524 | Steps 5 and 6 descriptions (new) | SX-16 |; A09 AUDIT line 549: | IC-524 | Whether the NET `pnl_delta` contract is adopted | RE-22, FL-09, FL-27 [...])
+  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: 359708a3 matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md [stated with: the copy of ChatGPT's step-7 follow-up review, PASS WITH QUALIFICATIONS]
+  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: 0b762dde matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md [stated with: the corrected copy accepted by ChatGPT and approved by Rama on 17-Dec-2026]
+  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: a802f62d matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md [stated with: at the end of the assembly and the F-1 correction]
 Total: 5
 
 SUMMARY
-Evidence-file line references 127 (quotations found 93, not found 0); STUDY line citations 21; AUDIT line citations 1257; OIR L 81 (entry headings 75 of 75); AFR L 85 (first cells 46 of 46); earlier AUDIT lines 117 (not found 0); STUDY IDs 1096 distinct (not defined 1); IS/IC/RS 635 distinct (not defined 1); problems 5
+Evidence-file line references 133 (quotations found 93, not found 0); STUDY line citations 21; AUDIT line citations 1257; earlier-topic 'AUDIT L' 13; OIR L 81 (entry headings 75 of 75); AFR L 85 (first cells 85 of 85); earlier record/table lines 240 (not found 0, no ID just before 0); index L 16 and boundary rows 19 (19 Paths lines); DR L 1; file names 24; STUDY IDs 1096 distinct (not defined 1); IS/IC/RS 635 distinct (not defined 1); SHA-256 values 33 (matching 21, working material 9, no committed match 3); problems 5

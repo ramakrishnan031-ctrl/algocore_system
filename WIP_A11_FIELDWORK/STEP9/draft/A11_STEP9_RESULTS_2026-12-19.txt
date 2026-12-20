@@ -637,7 +637,7 @@ Sources read: Audit Findings Register (35a0516), A11 section (lines 1901-2354; "
 1909-2133: the batch paragraphs B00 to B08, the part paragraphs AU4 to AU7, 35 group bullets and 111 record bullets;
 the finding rows); Open Issues Register, A11 section (lines 6572-7924; entries A11-01 to A11-84); Topic Completion
 Register entry A11 (lines 198-216). Provenance (relied on; pinned, every SHA-256 MATCH): Rama's answer files of B00,
-B01 to B08, AU4, AU5, AU6, AU7 and B22 (raw section G: each file with his words of acceptance). ChatGPT's guides
+B01 to B08, AU4, AU5, AU6, AU7 and B22 (raw section G: each file with Rama's words of acceptance). ChatGPT's guides
 were not compared word for word with the quoted recommendations (LIMITS).
 Label forms counted (raw sections A and H): L1 "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2
 input, not a design decision"; L1s "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only" (the answer sheets'
@@ -694,8 +694,65 @@ Found (raw/C11_phase2.txt):
   consideration is written as a requirement or a design.
 Result: PASS.
 
-C12. Evidence references resolve
-STATUS: IN PROGRESS
+C12. Evidence references resolve — PASS
+Scripts and raw files: work/c12_evidence_refs.py (with work/lib.py) -> raw/C12_evidence_refs.txt.
+Sources read (at 35a0516 unless stated): the AUDIT (13434 lines); the A11 parts of the Audit Findings Register
+(lines 1901-2353), the Open Issues Register (lines 6572-7923) and the Topic Completion Register (lines 198-216);
+Decision Register D-52 to D-56 (lines 723-793); the STUDY (1020 lines) and its nine evidence files; the
+intent-sources file; the Master System Investigation Index (doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/,
+375 lines); the A01 to A10 AUDITs; the 192 files of the tree. The Open Issues Register, Audit Findings Register and
+index lines that the AUDIT cites were also read at 5537631 (the D-54 state); for the SHA-256 values every committed
+version of each file was read (git log; git show <commit>:<path>). Citations of legacy code and legacy documents (for
+example "OP L2860", "SYSTEM_MAP L1375") are not checked: the legacy repository is not available (LIMITS).
+References checked (raw sections E to H and SUMMARY):
+- Evidence files, by the AUDIT's short names (16.1) or by file name: 133 line references (EV-HO 103, EV-P1 5, EV-P2
+  3, EV-P3 4, EV-P5 2, EV-P7 10; A11_SOURCE_FILE_INVENTORY by name 5; the P4 file by name 1, Open Issues Register
+  line 7602), every line within its file; 93 quotations follow a citation and all 93 are found in the cited lines.
+- STUDY lines: 21 (AUDIT 13, Open Issues Register 8), all within the STUDY.
+- "AUDIT line N": 1257 (Audit Findings Register 1248, the six field cells of its 208 rows, each matched with its
+  field line in C01; AUDIT 9), all within the AUDIT.
+- Earlier topics' AUDIT lines: 13 "<topic> AUDIT L<n>" (A01, A02, A04, A10; in the AUDIT 10, the Audit Findings
+  Register 1, the Open Issues Register 2), each within its file and holding what is named: AL-15, OA-04, OA-16 (at
+  its block heading, line 2283), C20, IC-55, and the A02 cell "NO MATCH PART: K-05" at L2309 (A02 L2307-2309, cited
+  in the same Open Issues Register entry, line 7647, are the rows K-40 to K-42, each with that cell). 240 "[record
+  L<n>" or "[table L<n>" after "<topic> <ID>": the ID is at the cited line every time (82 headings, 158 rows; for
+  14 the topic and ID were read from the same bracket earlier on the line).
+- "OIR L<n>" in the AUDIT: 81, each line the same at 5537631 and 35a0516; 75 name an entry, and each cited line is
+  that entry's heading; the other 6 hold the text cited (A03-22 Owner field, line 1060, "A11 (`ShadowTracker`)",
+  three times; A03-03, lines 766-782 and line 777, the quoted words; A04-06, lines 1628-1635, the T2 entry).
+- "AFR L<n>" in the AUDIT: 85, each line the same at 5537631 and 35a0516 and each a row whose first cell is the ID
+  named (for 6 the ID was read from the same bracket earlier on the line).
+- The index (identical at 5537631 and 35a0516): 16 "index L<n>" and 19 rows "| <topic> (L<n>) |" of AUDIT 11.2.6
+  Table 5, all within the file; each row's line is the "Paths" line of that topic's entry. "DR L730" (AUDIT line
+  7901): within the Decision Register (D-52, "Exact decision").
+- File names of the project form: 24; 18 in the tree; 6 are named in AUDIT 16.4 as working material, not committed
+  (D-17).
+- STUDY statement IDs: 1096 distinct cited (7276 occurrences; ranges expanded); 1149 defined (P1 168, P2 214, P3 123
+  and P3-AP01 to P3-AP29, P4 196, P5 128, P6 146, P7 135, INV-S01 to INV-S10), as STUDY section 20 counts them.
+  One cited ID is not defined: P2-M03 (AUDIT lines 937 and 2919), each time in the words "(P2-M03 not adopted)";
+  STUDY 20 (line 1011) lists P2-M01, P2-M02, P2-M04 and P2-M05 only. It names a statement that does not exist, as
+  the AUDIT says, and is not a broken reference.
+- Intent sources: the file holds IS-001 to IS-587, IC-001 to IC-032 and RS-01 to RS-15, none missing or repeated;
+  cited (AUDIT, register parts and the file itself): IS 587, IC 33, RS 15 distinct. One cited ID is not in the
+  file: IC-524 (AUDIT lines 552, 1182, 6283), each time inside a quotation of an A09 text ("whether the NET
+  contract was adopted is IC-524, counted as an ISSUE part in FL-09 (viii); owner A09"); the A09 AUDIT defines it
+  at line 549 ("| IC-524 | Whether the NET `pnl_delta` contract is adopted | RE-22, FL-09, FL-27 |"). It is A09's
+  ID, not an A11 intent-source citation. Every defined IS, IC and RS ID is cited in the AUDIT.
+- SHA-256 values (raw section H): 33.
+  STUDY section 20, nine files: each value equals the file at 35a0516 and at 5537631, the version committed at
+  5b97a5a (each file's only version); each "Lines" value equals the file.
+  AUDIT 16.1, the STUDY and the nine files: the same; the values refer to 5537631, as 16.1 states, and the files
+  are unchanged at 35a0516.
+  AUDIT 16.2, the intent-sources file (versions b7a0377, 84749ee): 18e8f4b5 ("Revision 1 after M-06") is the
+  version committed at 84749ee, the file at 35a0516; 7db6a7ab ("committed at b7a0377") is the version committed at
+  b7a0377. The other three values are of copies that 16.2 itself names and that were not committed: 359708a3 (the
+  copy of ChatGPT's step-7 follow-up review), 0b762dde (the corrected copy accepted by ChatGPT and approved by Rama
+  on 17-Dec-2026) and a802f62d (the end of the assembly and the F-1 correction); they match no committed version
+  and cannot be checked from committed files (LIMITS).
+  AUDIT 16.4: nine values of working material (D-17), not committed (LIMITS).
+References that do not resolve (raw section P, 5): P2-M03 and IC-524, explained above from the AUDIT's own words;
+the three 16.2 values of uncommitted copies. No other reference fails.
+Result: PASS.
 
 C13. Counts and the Topic Completion Register entry
 STATUS: IN PROGRESS

@@ -1,10 +1,8 @@
 # A11 RECONCILED TOPIC RECORD — Position Management, Protection and Trade Exits
 
-STATUS: IN PROGRESS
-
 **Status:** DRAFT (A11 step 10; Decision Register D-58): prepared by the read-only drafting helper from the files committed at algocore_system main 10a51ac only; not yet checked; not approved; A11 is not closed.
 
-**Date:** STATUS: IN PROGRESS
+**Date:** 21-Dec-2026 (IST; first complete version of this DRAFT; drafting started on 20-Dec-2026)
 
 **Revision history:** First version: drafted in A11 step 10 (Document 04, section 4, step 10) by the read-only drafting helper of D-58 (2) (method M1; Claude Opus 5.5 at max effort, D-57 (2)), from the files committed at algocore_system main 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1 only, pinned by SHA-256; every count and list made by a named script (section 25). Not yet checked: the checking helper's checks R1 to R10 and Claude's check of both (D-58 (2)) are to come; not reviewed by ChatGPT; not approved by Rama.
 
@@ -165,7 +163,7 @@ The part's opening line names the placer file `orders/cnc_gtt_placer.py` (STUDY 
 - 8.8 Configuration keys read (FACT): neither file reads configuration itself; the `shadow_tracker.*` keys and `slippage_bands` reach them through main.py; production values are UNKNOWN / NOT ESTABLISHED (P6-S105 to P6-S115).
 - 8.9 Threads, locks, errors and precision (FACT and INTERPRETATION): SR has no lock, ST one RLock; exceptions and their final handlers (P6-S116 to P6-S129) [refined: records observations on P6-S120 (the owner of capital/fund_manager.py's lock, A09 not A13) and on P6-S123 (3), AUDIT lines 12633, 12659 and 12660].
 - 8.10 The A15 boundary (FACT and INTERPRETATION): the excursion script, the other readers of the four tables and the effect-telemetry handle, none feeding a trading decision (P6-S130 to P6-S133).
-- 8.11 to 8.13: P6-S134 to P6-S136; P6 answers 12 primary L1 items, adds two, and six M1 records first; P6-S137 (UNKNOWN / NOT ESTABLISHED) and P6-S138, P6-S139 (points for the AUDIT) are carried in STUDY sections 17 and 18; P6-S140, P6-S141 and P6-S143 in section 14 [refined: records observation on P6-S140, AUDIT lines 12633 and 12659]; P6-S142 is answered by the approved index, as P7-S131 (STUDY 19.2).
+- 8.11 to 8.13: P6-S134 to P6-S136; P6 answers 12 primary L1 items, adds two, and six M1 records first; P6-S137 (UNKNOWN / NOT ESTABLISHED) and P6-S138, P6-S139 (points for the AUDIT) are carried in STUDY sections 17 and 18; P6-S140, P6-S141 and P6-S143 in section 14 [refined: records observation on P6-S140, AUDIT lines 12633 and 12659]; P6-S142 "is answered by the approved index" (the STUDY's words, STUDY line 582), as P7-S131 (STUDY 19.2).
 
 ### 4.7 Part P7: the cross-part synthesis (STUDY section 9) and sections 10 to 14
 
@@ -319,10 +317,10 @@ The facts of section 4 that cite a statement named in 6.1 (with a refining dispo
 
 ## 7. The existing technical records, as the AUDIT used them
 
-- What was read: the AUDIT read, at algocore_system 5537631, "the five existing legacy technical records" (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/) with the STUDY, the registers, Documents 04, 06 and 08, the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS and the Index (AUDIT 1.4, line 33). They are not among this record's pinned inputs and were not opened for this record.
+- What was read: the AUDIT read, at algocore_system 5537631, "the five existing legacy technical records" (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/) with the STUDY, the registers, Documents 04, 06 and 08, "the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS" and the Index (AUDIT 1.4, line 33). They are not among this record's pinned inputs and were not opened for this record.
 - How they were used: as one of the Document 04 section 5.1 intent-source families, "Documents and legacy technical records", which every part searched and every check searched again (AUDIT section 3, lines 1047 and 1054: 7 parts with a search entry; 41 IS numbers named in the checks' additions, as corrected at Claude's independent check, CC-027, line 1062). All legacy intent sources are HISTORICAL, and legacy texts that state runtime facts, including runtime counts, are HISTORICAL accounts (AUDIT 1.6, line 53; 1.9, line 75); for example IS-353, docs/audit/tick_candle_dormancy_25jul2026.md, "its production counts are not used as evidence, SH-29" (AUDIT line 10445). From the technical records themselves the intent-sources file carries IS-172, 02_REPOSITORY_AND_FILE_MAP.md L3515 and L2028 at 5537631 (intent-sources file line 253; AUDIT line 5981).
 - Records observations on them (AUDIT 13.2; observations only, no record changed): RO-04, 02_REPOSITORY_AND_FILE_MAP.md L1896 "Incomplete: it lists OP line 1906 among "Telegram sends via notifier.send" without noting that this call omits the required `severity` argument and so never sends (RO-01)"; "Descriptive record; no intent source taken from" it (AUDIT line 12265); CI-06, the same record's L1659, "Descriptive and incomplete for P1" on the kill switch's "last-mile gate" (AUDIT line 12297); the AU3 draft's notes 3 and 4 on L2028 (the construction of SmartTgtManager is unconditional at 970aabf; only the production half stays UNKNOWN, SB-33) and on L3515 (which agrees with the two dormant files' sizes, SB-41) (AUDIT lines 12361 to 12366); the AU4 check: "Errors in existing technical records or other topics' records: none found" (AUDIT line 12465).
-- Earlier topics' approved records and registers were a family of their own ("Earlier approved records and registers", AUDIT line 1059); A11's side of earlier topics' items is in section 15.
+- The intent-source family "Earlier approved records and registers" was searched as a family of its own (AUDIT section 3, line 1059: 7 parts with a search entry; 3 IS numbers named in the checks' additions); A11's side of earlier topics' items is in section 15.
 
 ## 8. What the study could not establish
 
@@ -2090,7 +2088,7 @@ Source: raw/L19_evidence.txt, table L19_FILES; this section, script l19_evidence
 
 ### 25.2 Scripts
 
-There is one row per script in draft/work/. The command is the exact one used: every script was run as "python3 -I -B" with its full path. The input commit is 10a51ac. Inputs are taken from the script's own source by l19_evidence.py: the pinned files it reads, each with its SHA-256 (first 8), and the fixed files it opens. Each script's docstring states its method, units and output. Two outputs carry no hash here: raw/L95_insert.txt changes when this index is inserted, and raw/L19_evidence.txt holds this table. Both, with raw/L99_selfcheck.txt, are hashed in the drafting helper's hand-back. l19_evidence.py itself is described here: it is run as "python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l19_evidence.py" on the same inputs, and it writes raw/L19_evidence.txt.
+There is one row per script in draft/work/. The command is the exact one used: every script was run as "python3 -I -B" with its full path. The input commit is 10a51ac. Inputs are taken from the script's own source by l19_evidence.py: the pinned files it reads, each with its SHA-256 (first 8), and the fixed files it opens. Each script's docstring states its method, units and output. Two outputs carry no hash here: raw/L95_insert.txt changes when this index is inserted, and raw/L19_evidence.txt holds this table. Both, with raw/L99_selfcheck.txt, are hashed in the drafting helper's hand-back. l19_evidence.py itself is described here: it is run as "python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l19_evidence.py" on the same inputs, and it writes raw/L19_evidence.txt. l99_selfcheck.py makes the scripted parts of the drafting helper's self-check (raw/L99_selfcheck.txt); the self-check itself is DRAFTER_SELF_CHECK_2026-12-20.txt, beside this record.
 
 | Script | SHA-256 | Exact command | Input commit | Inputs (pinned SHA-256, first 8) | Raw output file (SHA-256) | Output count |
 |---|---|---|---|---|---|---|
@@ -2116,6 +2114,7 @@ There is one row per script in draft/work/. The command is the exact one used: e
 | l20_places.py | a5622f26a881a51608999bc80ee0fe3340fae275a3eb0a3b2d8c2cf4cbeb1a29 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l20_places.py | 10a51ac | the record (draft) | raw/L20_places.txt (7ee53d2125bc9dc394cfb8c07337316ef8d03d4a44c1e950b08145a14d27142e) | lines 17; tables 1 (data rows: L20_PLACES 9) |
 | l21_closure.py | 41b5f6b85518a7a88cdb1c0280974a99255d0417250ff11745c0ac3aa635bc6d | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l21_closure.py | 10a51ac | AUDIT (f04343e8); OIR (77eaca0f); TCR (18e3dde9); imports l07_oir.py (functions only; the files are read here) | raw/L21_closure.txt (31d5b26e0b5fdbceac0df9b02ddc054c9fb4928e607a3998ab14bea6a301011b) | lines 8; tables 0 |
 | l95_insert.py | 675cf76b6f5d1dbbc3427936c53ee13562a92c3a329a0dfd4417f322c8faaaff | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l95_insert.py | 10a51ac | the record (draft); draft/raw/*.txt | raw/L95_insert.txt (hashed in the hand-back) | see the hand-back |
+| l99_selfcheck.py | 7900602af5dabebca976c0de4e0c6be709b61f9794b2e72dd99da2c6bd7ebb84 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l99_selfcheck.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8); DR (e3b2541b); ISF (18e8f4b5); OIR (77eaca0f); STUDY (fc61ea51); TCR (18e3dde9); inputs/COMMITTED_PINS.tsv; the record (draft); imports l04_afr.py, l07_oir.py (functions only; the files are read here) | raw/L99_selfcheck.txt (hashed in the hand-back) | see the hand-back |
 | lib.py | 7555a26f684954f8a8d3adf8477c38d49cc676b704ec9e6ece0114bb86fcca74 | python3 -I -B (imported, not run) | 10a51ac | inputs/COMMITTED_PINS.tsv | none (a module) | - |
 
 Source: raw/L19_evidence.txt, table L19_SCRIPTS; this section, script l19_evidence.py.

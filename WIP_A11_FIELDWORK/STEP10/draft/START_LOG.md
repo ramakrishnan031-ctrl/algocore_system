@@ -102,6 +102,16 @@ Provenance copies (working material, not repository files; D-17):
   "Run every command in the foreground". I stopped it at 23:17 IST by its process IDs (7527, 7529, 7530, 7531; exit
   144). It was read-only: it wrote nothing in draft/ (the harness kept its output in its own task file outside the
   fieldwork folder, which I did not create or read), and no backup was running at the time. `rev` is not used again.
+- D2, 20-Dec-2026 23:44 IST: sections 7 and 8 were saved, logged and backed up together, in one backup ("sections 7
+  and 8", a512356daec0036dc55a0404ffbe4b8a600435ce), not after each section as the drafter brief's section 5 asks.
+  No content was lost; the interval between backups stayed under 15 minutes.
+- D3, 20-Dec-2026 between 23:36 and 23:40 IST, and 21-Dec-2026 00:07 and 00:18 IST: some PROGRESS_LOG.md lines
+  carried a time written ahead of or after the actual clock time (minutes only). Each was corrected in the next
+  log line, which names the actual time; no line was rewritten.
+- Reading noted (not a deviation, for Claude's check): commit IDs appear in their seven-character form wherever the
+  committed files write them so, quoted as written, and in the record's source lists as the pins file gives them;
+  the common brief's rule on long hexadecimal strings (section 5) was read as covering longer strings. The backup's
+  identifier scan reported 0 findings on every save. Full IDs are given where this helper resolved them (section 16).
 
 ## The record's file name
 

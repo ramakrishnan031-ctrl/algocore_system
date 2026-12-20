@@ -1,0 +1,189 @@
+V82 — part D: the drafting helper's items, both sides re-read at 35a0516, counts recomputed (step9-checker)
+Inputs (SHA-256, first 8): AUDIT f04343e8; AFR 84a83e49; OIR 240548d4; TCR 65dc8b59
+
+S9-D01 (C01) XF-36: the finding cell against the title
+  [quote] AUDIT line 7433: "##### XF-36 —" -> FOUND
+  section of line 7433: line 6411 "### 8.3 ISSUE and UNKNOWN records"
+  [quote] AUDIT line 7433: "Draft wording: «`_FillEntry` describes the exit-leg protocol and direction as "not consulted", and the exit-fill handler reads both» (ISSUE, minor)" -> FOUND
+  text after the last » of the title: " (ISSUE, minor)"
+  AFR row XF-36 at line 2260
+  finding cell: cell [3] ends with "(corrected at check: AU4 check A, XF-36; RESOLUTION 6 (AU4)) (…)": YES; holds "(ISSUE, minor)": NO
+  "(ISSUE, minor)" anywhere in the AFR row: NO
+  [quote] AFR line 2260: "minor (basis: a docstring;" -> FOUND
+  a cell of the row begins "minor (basis: a docstring;": YES
+  [quote] AFR line 1907: "the finding is the record's title" -> FOUND
+  [quote] AFR line 1907: "the draft wordings that the AUDIT keeps after a correction marker ("Draft wording", "before:") are not entered" -> FOUND
+  14.2 line 12771 names XF-36: ..., XF-07, XF-08, XF-09, XF-10, XF-11, XF-12, XF-13, XF-14, XF-15, XF-16, XF-17, XF-21, XF-23, XF-25, XF-31, XF-60, XF-61 | 6: XF-14, XF-29, XF-33, XF-34, XF-35, XF-36 |...
+  record headings holding "Draft wording: «": 13
+    RQ-07 (line 3121): after the last »: ""; AFR row 2165: a cell ends with "(…)"
+    RQ-08 (line 3153): after the last »: ""; AFR row 2166: a cell ends with "(…)"
+    RQ-09 (line 3182): after the last »: ""; AFR row 2167: a cell ends with "(…)"
+    RQ-10 (line 3209): after the last »: ""; AFR row 2168: a cell ends with "(…)"
+    RQ-24 (line 3650): after the last »: ""; AFR row 2182: a cell ends with "(…)"
+    RQ-31 (line 3911): after the last »: ""; AFR row 2189: a cell ends with "(…)"
+    SB-04 (line 4583): after the last »: ""; AFR row 2194: a cell ends with "(…)"
+    SB-19 (line 5083): after the last »: ""; AFR row 2209: a cell ends with "(…)"
+    SB-02 (line 5718): after the last »: ""; AFR row -: -
+    XF-36 (line 7433): after the last »: " (ISSUE, minor)"; AFR row 2260: a cell ends with "(…)"
+    XF-20 (line 7628): after the last »: ""; AFR row -: -
+    SH-13 (line 9926): after the last »: ""; AFR row 2310: a cell ends with "(…)"
+    SH-28 (line 10319): after the last »: ""; AFR row -: -
+
+S9-D02 (C05) AUDIT 2.3: "Table rows in that subsection" against the rows of each n.2.2
+  section of line 432: line 407 "### 2.3 The 18 UNKNOWN items and the part-level H34 lists"
+  [quote] AUDIT line 432: "| Part | Place of the part's UNKNOWN items and H34 list | Table rows in that subsection |" -> FOUND
+  [quote] AUDIT line 434: "| AU1 | 5.2.2 UNKNOWN items allocated to AU1 and the part-level H34 list | 15 |" -> FOUND
+  [quote] AUDIT line 436: "| AU3 | 7.2.2 UNKNOWN items allocated to AU3 and the part-level H34 list | 2 |" -> FOUND
+  AU1 5.2.2: lines 1486 to 1506; tables 1; data rows 14; 2.3 states 15 (line 434): DIFFERENT
+    first cells: (1) route (c) with `qty_filled > 0` o... | (2) double delivery on route (a) (U-04) | (3) duration of the synchronous work ... | (4) a non-BrokerError from the target... | (5) a 0.0 fill price reached the prot... | (6) a process outside the code watche... | (7) protective orders recorded as pla... | (8) production values of the keys rea... | (9) how often the R:R fallback was us... | (10) a process stop left accepted ord... | (11) R-15's low-trigger case reached ... | (12) runtime truth of the legacy clai... | (13) prices submitted after the adapt... | (14) what the broker did with each re...
+    P1-S158 named in the subsection: YES; items (1) to (14) in the first cells: YES
+  AU2 6.2.2: lines 2782 to 2797; tables 1; data rows 12; 2.3 states 12 (line 435): EQUAL
+  AU3 7.2.2: lines 4371 to 4381; tables 1; data rows 7; 2.3 states 2 (line 436): DIFFERENT
+    first cells: D-U-12 A11-U-12 (broker behaviour on ... | D-U-13 A11-U-13 (BEM and SBM at run t... | H34 P3-S112 (C9 broker side of the tr... | H34 P3-S115 (production `smart_tgt_st... | H34 P3-S116 (broker behaviour of the ... | H34 P3-S117 (BEM and SBM at run time) | H34 P3-S118 (data shapes: NaN or infi...
+    rows that are UNKNOWN items (D-U-nn): 2 (D-U-12 A11-U-12 (broker beh..., D-U-13 A11-U-13 (BEM and SB...)
+  AU4 8.2.2: lines 6220 to 6247; tables 2; data rows 15; 2.3 states 15 (line 437): EQUAL
+  AU5 9.2.2: lines 8026 to 8048; tables 1; data rows 13; 2.3 states 13 (line 438): EQUAL
+  AU6 10.2.2: lines 9645 to 9663; tables 1; data rows 15; 2.3 states 15 (line 439): EQUAL
+  AU7 11.2.2: lines 10601 to 10629; tables 2; data rows 16; 2.3 states 16 (line 440): EQUAL
+
+S9-D03 (C06) AUDIT 2.2, key A-097
+  [quote] AUDIT line 305: "AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker answered" -> FOUND
+  2.2 line 305 disposition cell (cell 4 of the row): "AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker answered"
+  [quote] AUDIT line 188: "The disposition cell quotes, shortened where it ends in "…", the cell of the part's own row that states the disposition or outcome" -> FOUND
+  [quote] AUDIT line 12783: "CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; CORRECTED 1" -> FOUND
+  [quote] AUDIT line 12779: "the kind is the first of these words found in the entry, in this order:" -> FOUND
+  [quote] AUDIT line 6176: "| A-097 P4 AP-04 | Resting-exit cancel's result not read; CANCELLED written whatever the broker answered | CONFIRMED (KNOWN DEFECT considered, not given) | XF-04 |" -> FOUND
+  [quote] AUDIT line 6171: "| Item | Subject in brief | Disposition | Record(s) |" -> FOUND
+  A-097: part row line 6176 (rows found 1); kind by 14.3's rule on the 2.2 cell: answered; on the part's row: CONFIRMED; opening word of the part's Disposition cell: CONFIRMED; last word of the 2.2 cell: "answered"
+  kinds by 14.3's rule on the 2.2 cells: CONFIRMED 130; CORRECTED 1; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1; allocation note 1; answered 1
+  kinds by 14.3's rule on the parts' own rows: CONFIRMED 131; CORRECTED 1; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1; allocation note 1
+  [quote] AUDIT line 6218: "CONFIRMED 37" -> FOUND
+  [quote] AUDIT line 7708: "CONFIRMED 37" -> FOUND
+  AU4 rows by opening word: CONFIRMED 37; CORRECTED 1; EXTENDED 6
+  [quote] AUDIT line 13357: "the first cell of the part's row that carries a disposition or outcome word" -> FOUND
+  15.4 row 7 (line 13357): its last cell "open"; point keys it names: A-015
+  AUDIT lines naming A-097: 305, 6176
+
+S9-D04 (C14) Q3b: recall question (AFR) or intent question (OIR)
+  [quote] AFR line 1907: "UNKNOWN / NOT ESTABLISHED items receive no treatment, and three of them carry a recall question that the plan schedules (FP-16 in B20, SB-32 in B08, SH-29 in B16)" -> FOUND
+  [quote] AFR line 2222: "the AUDIT's recall question Q3b (section 7.8; records SB-04 and SB-32) asked in batch B08 on 18-Dec-2026 and answered OPEN by Rama" -> FOUND
+  AFR SB-32 row at line 2222; the quotation in its "Raised with Rama" cell (cell 13): YES; status cell (15): "UNKNOWN / NOT ESTABLISHED (no treatment)"
+  [quote] OIR line 6609: "AUDIT intent question Q3b (section 7.8; batch B08); records: SB-04, SB-32" -> FOUND
+  [quote] OIR line 6609: "History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)" -> FOUND
+  [quote] OIR line 7106: "Batch B08, intent question Q3b (the AUDIT's draft question, section 7.8, its wording unchanged)" -> FOUND
+  [quote] AFR line 2194: "intent question Q3b (records SB-04, SB-32), answered OPEN: Open Issues Register A11-30" -> FOUND
+  OIR summary row A11-30 (line 6609): status labels History
+  OIR summary row A11-50 (line 6629): status labels Recollection
+  OIR summary row A11-51 (line 6630): status labels Recollection
+  OIR summary row A11-52 (line 6631): status labels Recollection
+  OIR summary row A11-57 (line 6636): status labels Recollection
+  TCR line 206 "recall": ...read-back he confirmed the same day: the four intent questions of part AU6 and its three recall questions on the UNKNOWN / NOT ESTABLISHED record SH-29 ans... | ...irmed the same day: the eight intent questions of part AU7 and, beside AU7-Q4, part AU1's recall question Q-04 on the UNKNOWN / NOT ESTABLISHED record FP-16...
+  TCR line 210 "recall": ...gs in four treatment groups, three intent questions, AU6-Q1, AU6-Q2 and AU6-Q3, and three recall questions on SH-29, AU6-Q5a, AU6-Q5b and AU6-Q5c), batch B1... | ...treatment groups, five intent questions, AU7-Q1 to AU7-Q5, and, beside AU7-Q4, part AU1's recall question on FP-16, AU1-Q4) and batch B21 (A12's checks, pri...
+  TCR line 211 "recall": ...AU6, answered OPEN, the treatments of the findings they bear on T1, agreed; and its three recall questions on the UNKNOWN / NOT ESTABLISHED record SH-29, an... | ...U7, answered OPEN, the treatments of the findings they bear on T1, agreed; and part AU1's recall question Q-04 on the UNKNOWN / NOT ESTABLISHED record FP-16...
+  [quote] TCR line 211: "the nine questions of part AU3, five of them confirmation questions" -> FOUND
+  OIR line 7108: | Impact | No result, classification, severity word, latent label, owner, status or MATCH / ISSUE / UNKNOWN / NOT ESTABLISHED count changes on the answer, and no histo...
+  OIR line 7112: | Status | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). Treatment of SB-04: T1, AGREED (group B08-TG1). SB-32...
+  [quote] AUDIT line 5920: "Draft questions about intent for Rama" -> FOUND
+  [quote] AUDIT line 5930: "Q3b" -> FOUND
+  AUDIT lines with "recall" (any case): 10403, 10404, 10405, 10406
+    line 10403: 5. (SH-29) Three separate points of recall (split at Revision 1, M-05, into 5a to 5c; not asked; any answer would be recorded a...
+    line 10404: - 5a. Do you recall whether the shadow tracker kept running in production after it was switched off in July 2026?
+    line 10405: - 5b. Do you recall whether the shadow tracker ever received live prices?
+    line 10406: - 5c. Do you recall whether a trading process ever ran across two days?
+  drafter brief line 90: AU6-Q5a to Q5c (SH-29) and AU3-Q3b (naming SB-32); the Open Issues Register entries A11-01 to A11-61; provenance:
+
+S9-P01 (C06) the 197 points: combined dispositions and two counting conventions
+  14.3 order (line 12779) positions: CORRECTED 332, EXTENDED 343, NARROWED 353, CONFIRMED 363
+  14.3's rule on the text "CONFIRMED and EXTENDED": EXTENDED
+  [quote] AUDIT line 7708: "CONFIRMED 37, EXTENDED 6, NARROWED 0, CORRECTED 1" -> FOUND
+  [quote] AUDIT line 6218: "CONFIRMED 37, EXTENDED 6, NARROWED 0, CORRECTED 1" -> NOT FOUND at line 6218; in the file at: 7708
+  line 6218 holds "CONFIRMED 37": YES
+  line 6218 holds "EXTENDED 6": YES
+  line 6218 holds "NARROWED 0": YES
+  line 6218 holds "CORRECTED 1": YES
+  [quote] AUDIT line 11701: "CONFIRMED 15 (A-003 with an EXTENDED part, LC-13)" -> FOUND
+  [quote] AUDIT line 6167: "Disposition words: CONFIRMED (the point holds at 970aabf as the STUDY states it), EXTENDED (it holds and the record adds a related fact), NARROWED, CORRECTED." -> FOUND across lines 6167 to 6168
+  [quote] AUDIT line 5881: "29 (CONFIRMED, CONFIRMED and EXTENDED, or NARROWED; none CORRECTED)" -> FOUND
+  2.2 rows: 197; keys A-001 to A-197 each once: YES
+  parts' own rows: every key has exactly one: YES
+  2.2 cells naming two or three of the four words (outside parentheses and quotations): 38 (CONFIRMED+EXTENDED 29; CONFIRMED+EXTENDED+NARROWED 1; CONFIRMED+NARROWED 6; CONFIRMED+NARROWED+EXTENDED 2)
+  A-019: "CONFIRMED, with an EXTENDED part" in the 2.2 cell (line 227): YES; in the part's row (line 1468): YES; 14.3's rule EXTENDED; opening word CONFIRMED
+  A-023: "CONFIRMED; NARROWED for the resolver-None routes" in the 2.2 cell (line 231): YES; in the part's row (line 1472): YES; 14.3's rule NARROWED; opening word CONFIRMED
+  A-066: "CONFIRMED and EXTENDED as to the facts; NARROWED as to the result" in the 2.2 cell (line 274): YES; in the part's row (line 4342): YES; 14.3's rule EXTENDED; opening word CONFIRMED
+  convention 1, 14.3's rule on the 2.2 cells: CONFIRMED 130; CORRECTED 1; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1; allocation note 1; answered 1 (sum 197)
+  convention 2, the opening word of the parts' own rows: CONFIRMED 171; CORRECTED 1; EXTENDED 16; NARROWED 9 (sum 197)
+  opening word of the 2.2 cells: CONFIRMED 170; CORRECTED 1; EXTENDED 16; NARROWED 9; none 1
+  2.2 cells, opening word -> 14.3's kind: CONFIRMED -> CONFIRMED 130; CONFIRMED -> EXTENDED 32; CONFIRMED -> NARROWED 6; CONFIRMED -> OPEN FOR RAMA 1; CONFIRMED -> allocation note 1; CORRECTED -> CORRECTED 1; EXTENDED -> EXTENDED 16; NARROWED -> NARROWED 9; none -> answered 1
+  parts' rows, opening word -> 14.3's kind: CONFIRMED -> CONFIRMED 131; CONFIRMED -> EXTENDED 32; CONFIRMED -> NARROWED 6; CONFIRMED -> OPEN FOR RAMA 1; CONFIRMED -> allocation note 1; CORRECTED -> CORRECTED 1; EXTENDED -> EXTENDED 16; NARROWED -> NARROWED 9
+    parts' rows CONFIRMED -> EXTENDED: A-003, A-019, A-020, A-031, A-034, A-036, A-037, A-041, A-045, A-050, A-051, A-061, A-064, A-066, A-068, A-069, A-070, A-076, A-078, A-082, A-090, A-140, A-142, A-144, A-148, A-149, A-150, A-153, A-154, A-158, A-163, A-165
+    parts' rows CONFIRMED -> NARROWED: A-023, A-035, A-088, A-092, A-143, A-161
+    parts' rows CONFIRMED -> OPEN FOR RAMA: A-005
+    parts' rows CONFIRMED -> allocation note: A-103
+  AU1 rows 17: opening word CONFIRMED 17 | 14.3's rule CONFIRMED 11; EXTENDED 4; NARROWED 2
+  AU2 rows 29: opening word CONFIRMED 28; NARROWED 1 | 14.3's rule CONFIRMED 20; EXTENDED 8; NARROWED 1
+  AU3 rows 29: opening word CONFIRMED 28; NARROWED 1 | 14.3's rule CONFIRMED 18; EXTENDED 8; NARROWED 3
+  AU4 rows 44: opening word CONFIRMED 37; CORRECTED 1; EXTENDED 6 | 14.3's rule CONFIRMED 36; CORRECTED 1; EXTENDED 6; allocation note 1
+  AU5 rows 30: opening word CONFIRMED 30 | 14.3's rule CONFIRMED 17; EXTENDED 11; NARROWED 2
+  AU6 rows 30: opening word CONFIRMED 16; EXTENDED 10; NARROWED 4 | 14.3's rule CONFIRMED 16; EXTENDED 10; NARROWED 4
+  AU7 rows 18: opening word CONFIRMED 15; NARROWED 3 | 14.3's rule CONFIRMED 13; EXTENDED 1; NARROWED 3; OPEN FOR RAMA 1
+  stated by the parts: AU4 (lines 6218, 7708) CONFIRMED 37, EXTENDED 6, NARROWED 0, CORRECTED 1; AU7 (line 11701) CONFIRMED 15, NARROWED 3, CORRECTED 0, EXTENDED alone 0; AU3 (line 5881) CONFIRMED, CONFIRMED and EXTENDED, or NARROWED, none CORRECTED
+  stated by 14.3 row A (line 12783): CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; CORRECTED 1 (sum 197)
+  drafter brief line 106: DO: each of the 197 points with exactly one disposition (CONFIRMED / NARROWED / EXTENDED / CORRECTED) and its
+
+S9-P03 (C13) TCR line 208, "provisional until step 8"
+  [quote] TCR line 208: "Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not..." -> FOUND
+  [quote] TCR line 206: "answered by Rama" -> FOUND
+  [quote] TCR line 206: "recorded" -> FOUND
+  [quote] TCR line 206: "B22 items requiring an answer were answered OPEN" -> FOUND
+  [quote] TCR line 206: "Next, step 9 (findings reconciled with the supporting evidence), then steps 10 to 13, each on its own approval." -> FOUND
+  TCR line 206 "answered by Rama" occurrences: 9; parts named before them: AU1, AU2, AU3, AU4, AU5, AU6, AU7
+  [quote] TCR line 210: "Rama answered every item requiring an answer OPEN" -> FOUND
+  [quote] AFR line 1907: "no ISSUE entry is pending" -> FOUND
+  [quote] AFR line 2351: "treatment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), pending for 0" -> FOUND
+  recomputed: blocks by result {'ISSUE': 194, 'MATCH': 4, 'UNKNOWN': 14}; MATCH rows 121; records 333 (ISSUE 194, UNKNOWN 14, MATCH 125); coverage-key rows of section 2 (lines 186 to 983, the key rule of my v13_counts.py): 694 (A 197, B 169, C 29, D 18, E 140, F 38, G 99, H 4), distinct 694
+
+S9-P04 (C15) KNOWN DEFECT classes: units
+  [quote] AUDIT line 12764: "KNOWN DEFECT class of each block's result field, by script" -> FOUND
+  14.2 line 12770 AU3: given 0, contested 0, considered not given 27, not considered 9, not stated 0
+  14.2 line 12771 AU4: given 0, contested 1, considered not given 14, not considered 25, not stated 0
+  14.2 line 12773 AU6: given 0, contested 0, considered not given 11, not considered 21, not stated 0
+  14.2 line 12775 Total: given 0, contested 5, considered not given 119, not considered 87, not stated 1
+  [quote] TCR line 208: "considered and not given 119" -> FOUND
+  [quote] AUDIT line 5866: "Considered and not given (26 records)" -> FOUND
+  [quote] AUDIT line 5866: "SB-04 (token-map part)" -> FOUND
+  [quote] AUDIT line 5866: "SB-02 leaves the list: MATCH with a recorded conflict, not applicable" -> FOUND
+  [quote] AUDIT line 5866: "SB-46: not applicable to its MATCH reading" -> FOUND
+  [quote] AUDIT line 5868: "SB-04 (docstring part)" -> FOUND
+  [quote] AUDIT line 7694: "XF-20 leaves the list as MATCH: RESOLUTION 2.3" -> FOUND
+  [quote] AUDIT line 10369: "The other 19 ISSUE records" -> FOUND
+  10.6 lines 10367 to 10369 name SH-28: NO; SH-29: NO
+  [quote] AUDIT line 2471: "13 with FP-17 counted in both lists, 12 records by tools/counts.py" -> FOUND
+  [quote] AUDIT line 5809: "KNOWN DEFECT: not applicable to the MATCH" -> FOUND
+  [quote] AUDIT line 5810: "under the ISSUE reading" -> FOUND
+  blocks 212: given 0; contested 5; considered, not given 119; not considered 87; not stated 1
+  the ISSUE and UNKNOWN blocks 208: given 0; contested 5; considered, not given 117; not considered 85; not stated 1
+  the other blocks 4 (SB-02, SB-46, XF-20, SH-28): given 0; contested 0; considered, not given 2; not considered 2; not stated 0
+  SB-46 by the rule: considered, not given
+  n.6 lists (v15.section_f, run here): n.6 entries in all: considered, not given 119; not considered 84
+  n.6 lists (v15.section_f, run here): ID differences between the n.6 lists and 14.2's rule: 8 (FP-16, FP-17, SB-02, SB-04, SB-46, XF-20, SH-28, SH-29)
+  arithmetic: 117 + 2 (SB-02, SB-46) = 119; 85 + 2 (XF-20, SH-28) = 87; 14.2 totals 119 and 87
+  OIR A11 part lines naming 14.2: 6651, 6652, 7737, 7738, 7743, 7752, 7753
+    line 6651: ...1-72 | Records observation, batch B22, item B4; records: XF-61 (AUDIT 14.2 AU4 row; annex label) | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answered OPEN, 19-Dec-2026):...
+    line 6652: ...1-73 | Records observation, batch B22, item B5; records: LC-25 (AUDIT 14.2 AU7 row; annex label) | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answered OPEN, 19-Dec-2026):...
+    line 7737: ...ne of the common brief 5's latent kinds; same basis as XF-18)'. AUDIT 14.2's scripted table counts 23 for AU4, XF-61 included, and the plan's annex took its labels from 14.2. 14.2 stat...
+    line 7737: ...23 for AU4, XF-61 included, and the plan's annex took its labels from 14.2. 14.2 states its rule: negated uses "not minor", "\"minor\" not used", "not latent" and "no severity word" ar...
+    line 7737: ...AU4, XF-61 included, and the plan's annex took its labels from 14.2. 14.2 states its rule: negated uses "not minor", "\"minor\" not used", "not latent" and "no severity word" are not...
+    line 7737: ...ounted the word inside XF-61's negated phrase. OPEN QUESTION: whether 14.2 or the annex needs correction, and how the difference is to be recorded. Related (FACT, not a difference for...
+    line 7737: ...be recorded. Related (FACT, not a difference for the ISSUE records): 14.2 counts AU4 "not considered" as 25 against 8.6's 22 for the ISSUE records; 14.2 counts every block's result fi...
+    line 7737: ...ts AU4 "not considered" as 25 against 8.6's 22 for the ISSUE records; 14.2 counts every block's result field, and the blocks of XF-20 (MATCH) and XF-37, XF-38 (UNKNOWN) also say "not c...
+    line 7737: ...report, R8; ChatGPT's AU4 review, section 6. Record named: A11 AUDIT 14.2 (AU4 row) and the plan's annex label, against 8.6 and XF-61. (Claude's answer sheet for batch B22, Revision 1...
+    line 7738: ...cision (no R1 or R2). Record IDs covered by this answer: XF-61 (AUDIT 14.2 AU4 row; annex label). |...
+    line 7743: ....6 and XF-61's own record do not count XF-61 as latent; FACT: section 14.2 and the annex count it; INTERPRETATION: the script may be counting a negated phrase; OPEN QUESTION: whether s...
+    line 7743: ...ript may be counting a negated phrase; OPEN QUESTION: whether section 14.2 or the annex needs correction. Do not change XF-61's severity wording or force the counts to agree."; ChatGPT...
+    line 7752: ...not established, so "latent" is not supported on the evidence'. AUDIT 14.2's scripted table counts thirteen for AU7, LC-25 included, and the annex label also says "latent" for LC-25. I...
+    line 7752: ...upported', which is not a listed negated form. OPEN QUESTION: whether 14.2 or the annex needs correction, and how the difference is to be recorded. The AU7 sheet followed 11.6 and said...
+    line 7752: ...screpancy as a records observation for B22"). Record named: A11 AUDIT 14.2 (AU7 row) and the plan's annex label, against 11.6 and LC-25. (Claude's answer sheet for batch B22, Revision...
+    line 7753: ...cision (no R1 or R2). Record IDs covered by this answer: LC-25 (AUDIT 14.2 AU7 row; annex label). |...
+  [quote] OIR line 7737: "Related (FACT, not a difference for the ISSUE records)" -> FOUND
+  OIR summary row A11-72: status cell "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision"
+  AFR A11 part lines naming 14.2: 1905; TCR A11 entry lines naming 14.2: none

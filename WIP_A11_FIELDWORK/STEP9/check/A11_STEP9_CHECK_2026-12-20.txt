@@ -868,7 +868,67 @@ rev-parse at 5e0d9262f7a4ddace35dc4b15785561f46bf2e26; no author name or address
 
 5. PART D — THE DRAFTING HELPER'S ITEMS
 ---------------------------------------
-STATUS: IN PROGRESS
+STATUS: DONE
+My script and raw file: work/v82_items.py -> raw/V82_items.txt. Every quotation of each item was looked up at the
+line it cites in the committed file at 35a0516 ("[quote]" lines of the raw file); the counts were recomputed (S9-P04
+with my v15_denominator.py's class rule and n.6 parser, imported). Verdicts are on the facts only; no handling.
+- S9-D01 (C01, XF-36) — AS STATED. Side 1: AUDIT 8.3, line 7433 is XF-36's heading and holds 'Draft wording:
+  «`_FillEntry` describes ... reads both» (ISSUE, minor)'; the text after the last » is " (ISSUE, minor)". Side 2:
+  AFR line 2260, XF-36's finding cell ends "(corrected at check: AU4 check A, XF-36; RESOLUTION 6 (AU4)) (…)", and
+  "(ISSUE, minor)" is nowhere in the row; its severity cell begins "minor (basis: a docstring;"; line 1907 holds both
+  quoted phrases; 14.2 line 12771 lists XF-36 in AU4's "minor" cell. 13 headings keep a draft wording: the 10 entered
+  in the AFR (RQ-07, RQ-08, RQ-09, RQ-10, RQ-24, RQ-31, SB-04, SB-19, XF-36, SH-13), of which only XF-36 has words
+  after the », each with a finding cell ending "(…)", and 3 MATCH blocks the AFR does not enter (SB-02, XF-20,
+  SH-28).
+- S9-D02 (C05, AUDIT 2.3) — AS STATED. Lines 432, 434 and 436 read as quoted (section 2.3, line 407). 5.2.2 (heading
+  line 1486, rows to 1506, line 1507 blank): one table, 14 data rows, items (1) to (14), P1-S158 named; 7.2.2 (line
+  4371, rows to 4381, line 4382 blank): one table, 7 data rows: D-U-12, D-U-13 and H34 P3-S112, P3-S115, P3-S116,
+  P3-S117, P3-S118; 2 rows are UNKNOWN items (D-U-12, D-U-13). AU2, AU4, AU5, AU6, AU7: counted rows equal 2.3's
+  12, 15, 13, 15, 16. Differences: AU1 stated 15, counted 14; AU3 stated 2, counted 7.
+- S9-D03 (C06, A-097) — AS STATED. Line 305's disposition cell is "AU4: Resting-exit cancel's result not read;
+  CANCELLED written whatever the broker answered"; lines 188, 12779 and 12783 hold the quoted words; line 6176 is the
+  quoted row under the header of line 6171 (Subject in brief | Disposition), the Disposition "CONFIRMED (KNOWN DEFECT
+  considered, not given)". By 14.3's rule: on the 2.2 cells CONFIRMED 130, answered 1 (A-097, whose cell ends
+  "answered"); on the parts' own rows CONFIRMED 131 and no "answered". AU4 counts A-097 as CONFIRMED (its rows by
+  opening word: CONFIRMED 37, EXTENDED 6, CORRECTED 1; lines 6218, 7708). 15.4 row 7 (line 13357) holds the quoted
+  rule, its last cell is "open" and it names A-015 only; the AUDIT names A-097 at lines 305 and 6176 only.
+- S9-D04 (C14, Q3b) — AS STATED. AFR lines 1907, 2222 (SB-32's "Raised with Rama" cell; status "UNKNOWN / NOT
+  ESTABLISHED (no treatment)") and 2194, OIR lines 6609 and 7106 hold the quoted words. OIR summary labels: A11-30
+  "History: OPEN QUESTION"; A11-50, A11-51, A11-52, A11-57 "Recollection: OPEN QUESTION". TCR lines 206, 210 and 211
+  use "recall" only for SH-29's three questions and part AU1's question on FP-16; line 211 holds "the nine questions
+  of part AU3, five of them confirmation questions". OIR lines 7108 and 7112: "SB-32 is UNKNOWN / NOT ESTABLISHED and
+  has no treatment"; "SB-32: UNKNOWN / NOT ESTABLISHED, no treatment". AUDIT line 5920 "### 7.8 Draft questions about
+  intent for Rama (NOT asked)", Q3b at line 5930; "recall" only at lines 10403 to 10406 (SH-29's 5a to 5c). The
+  drafter brief, line 90 (C4), names "AU3-Q3b (naming SB-32)" among the recall questions.
+- S9-P01 (C06, two conventions) — AS STATED WITH A CORRECTION (exact words at a cited line): the quotation "CONFIRMED
+  37, EXTENDED 6, NARROWED 0, CORRECTED 1" is verbatim at line 7708 only; line 6218, cited with it, gives the same
+  four counts in other words ("CONFIRMED 37, of which 8 end in MATCH records; EXTENDED 6, of which 1 ends in a MATCH
+  record, A-114 / XF-20; NARROWED 0; CORRECTED 1, A-137"). The rest is as stated: line 12779's order puts CORRECTED,
+  EXTENDED and NARROWED before CONFIRMED, so "CONFIRMED and EXTENDED" is EXTENDED by it; lines 11701, 5881 and
+  6167 (the sentence runs on to line 6168) hold the quoted words; A-019, A-023 and A-066 carry the quoted texts in
+  their 2.2 cells and their parts' rows. Units and arithmetic, recomputed: one 2.2 cell per point (A-001 to A-197
+  each once) and one part row per point. Convention 1 (14.3's rule, first word in its order, on the 2.2 cells):
+  CONFIRMED 130, EXTENDED 48, NARROWED 15, CORRECTED 1, OPEN FOR RAMA 1, allocation note 1, answered 1 = 197, equal
+  to row A (line 12783). Convention 2 (opening word of the parts' own rows): CONFIRMED 171, EXTENDED 16, NARROWED 9,
+  CORRECTED 1 = 197; per part AU4 37/6/0/1 and AU7 15/3/0/0, as those parts state (lines 6218, 7708, 11701). The two
+  conventions differ on 40 points: the 38 combined dispositions (32 move to EXTENDED, 6 to NARROWED) and A-005 (OPEN
+  FOR RAMA) and A-103 (allocation note): 171 - 40 = 131 on the parts' rows, 16 + 32 = 48, 9 + 6 = 15. The 38 are
+  counted outside parentheses and quotations, as its raw file says (39 if counted anywhere in the cell; my C06).
+  The drafter brief, line 106, holds C6's quoted words.
+- S9-P03 (C13, TCR line 208) — AS STATED. Line 208 is as quoted; line 206 holds "answered by Rama" nine times (parts
+  AU1 to AU7 named), "recorded", "B22 items requiring an answer were answered OPEN" and the quoted "Next, step 9 ..."
+  sentence; line 210, AFR line 1907 and AFR line 2351 hold the quoted words. Line 208's counts recomputed: 333
+  records (ISSUE 194, UNKNOWN 14, MATCH 125 = 4 blocks + 121 rows), KNOWN DEFECT given 0, contested 5, considered and
+  not given 119 (14.2's rule over the 212 blocks), 694 coverage keys, each with one row.
+- S9-P04 (C15, units) — AS STATED. Lines 12764, 5866 (four quoted phrases), 5868, 7694, 10369, 2471, 5809 and 5810
+  and TCR line 208 hold the quoted words; 10.6 (lines 10367 to 10369) names neither SH-28 nor SH-29. 14.2's table:
+  AU3 considered, not given 27, AU4 not considered 25, AU6 not considered 21, totals 119 and 87. Recomputed units
+  and arithmetic: the 212 blocks 119 and 87; the 208 ISSUE and UNKNOWN blocks 117 and 85; the four MATCH blocks add 2
+  (SB-02, SB-46) and 2 (XF-20, SH-28): 117 + 2 = 119, 85 + 2 = 87. The n.6 lists: 119 and 84, that is 117 + FP-17
+  + SB-04 (in both lists) and 85 - SH-29 (not named); 8 IDs differ from 14.2's rule (FP-16, FP-17, SB-02, SB-04,
+  SB-46, XF-20, SH-28, SH-29). SB-46 is "considered, not given" by the rule. The OIR's A11 lines naming 14.2 (6651,
+  6652, 7737, 7738, 7743, 7752, 7753) concern XF-61's and LC-25's severity labels and, in line 7737 (A11-72, OPEN),
+  the AU4 case; the AFR names 14.2 at line 1905 (given and contested only), the TCR's A11 entry not at all.
 
 6. PART E — THE LIMITS
 ----------------------

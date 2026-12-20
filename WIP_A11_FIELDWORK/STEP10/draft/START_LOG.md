@@ -94,6 +94,15 @@ Provenance copies (working material, not repository files; D-17):
 | provenance/step9/resolution/A11_STEP9_RESOLUTION_REV1_2026-12-20.txt | 9edc5249 | 56247 |
 | provenance/step9/commit2/A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt | b3740945 | 4505 |
 
+## Deviations and events during the run (recorded as they happen)
+
+- D1, 20-Dec-2026 about 23:15 to 23:17 IST: a read-only display pipeline
+  (`sed -n '2138p' <cached AFR> | rev | cut -c1-3000 | rev`, then the same for line 2153) hung in `rev`; the harness
+  moved it to the background after its 120 s timeout (task bqhiliaaw), against the common brief's section 4 rule
+  "Run every command in the foreground". I stopped it at 23:17 IST by its process IDs (7527, 7529, 7530, 7531; exit
+  144). It was read-only: it wrote nothing in draft/ (the harness kept its output in its own task file outside the
+  fieldwork folder, which I did not create or read), and no backup was running at the time. `rev` is not used again.
+
 ## The record's file name
 
 draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md (IST date of the skeleton: 20-Dec-2026). The name is kept on resume

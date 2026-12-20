@@ -1,2 +1,4 @@
 # A11 step 10 progress log (helpers append one line per save)
 20-Dec-2026 23:13 IST step10-drafter pin checks passed (43 of 43, draft/START_LOG.md, draft/raw/L00_pins.txt); skeleton draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md written (every heading, STATUS: IN PROGRESS); first backup next
+20-Dec-2026 23:13 IST step10-drafter backup "step10-drafter skeleton": SAVED AND VERIFIED: wip/a11-fieldwork @ a04269644a81162b39cdfce87db7a4d1d9ce0a29
+20-Dec-2026 23:18 IST step10-drafter work/l01_cache.py run: 33 committed files cached in draft/work/cache/ (SHA-256 equal to COMMITTED_PINS.tsv; scanner patterns: no match), raw/L01_cache.txt; deviation D1 (a read-only pipeline moved to the background by the harness at its timeout, stopped 23:17 IST, nothing written) recorded in START_LOG.md; backup next

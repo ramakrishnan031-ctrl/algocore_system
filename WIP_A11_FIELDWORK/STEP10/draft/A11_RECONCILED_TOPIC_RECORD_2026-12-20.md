@@ -194,7 +194,128 @@ The part's opening line names the placer file `orders/cnc_gtt_placer.py` (STUDY 
 
 ## 6. Refinements the AUDIT made to the STUDY
 
-STATUS: IN PROGRESS
+The STUDY classifies nothing; its points for the AUDIT (STUDY section 18) are leads, not pre-decided outcomes (AUDIT 1.5, line 38). The AUDIT disposed of each of them (AUDIT 2.2), corrected one (A-137), and carried records observations on STUDY statements (AUDIT 13.2) without changing any STUDY statement. Counts in this section are made by l05_points.py (raw/L05_points.txt; section 25) over the AUDIT as committed.
+
+### 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed
+
+- Rows: AUDIT 2.2 (lines 207 to 405) has 197 rows with a key A-nnn, 197 distinct, A-001 to A-197 all present (unit: rows of 2.2, one per point; "every key is in exactly one row", AUDIT line 188). By the part named in each row (unit: points): AU1 17, AU2 29, AU3 29, AU4 44, AU5 30, AU6 30, AU7 18, as AUDIT 2.1's column A gives them (AUDIT lines 196 to 203).
+- By disposition, under two conventions, each named (S9-P01, section 23.2):
+  - AUDIT 14.3's order (AUDIT line 12779: "the kind is the first of these words found in the entry, in this order: ... allocation note, OPEN FOR RAMA, CORRECTED, EXTENDED, NARROWED, CONFIRMED, pointer, read in full, answered ..."), with 14.3's own note that "FH-37 cited only" in A-011 and A-130 does not decide the kind (AUDIT line 12793), unit: points: CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1 (A-005); answered 1 (A-097); allocation note 1 (A-103); CORRECTED 1 (A-137). This equals AUDIT 14.3's row A as committed (AUDIT line 12783), one of the five cells of section 23.1 (N4).
+  - Opening word (the first of CONFIRMED, EXTENDED, NARROWED and CORRECTED in the cell after its "AU<k>:" prefix, markers and kept draft wordings removed), unit: points: CONFIRMED 170; EXTENDED 16; NARROWED 9; CORRECTED 1; none of the four words 1 (A-097, whose 2.2 cell, AUDIT line 305, holds the subject text "Resting-exit cancel's result not read; CANCELLED written whatever the broker answered", one of the five cells of section 23.1 (N3); the part's own row gives "CONFIRMED (KNOWN DEFECT considered, not given)", AUDIT line 6176).
+  - The conventions differ on 41 points: 38 cells that name two or more of the four words (all open with CONFIRMED; 32 count as EXTENDED and 6 as NARROWED by 14.3's order), A-005 and A-103 (open with CONFIRMED; counted "OPEN FOR RAMA" and "allocation note" by 14.3's order) and A-097.
+- A-137, CORRECTED (AUDIT line 345; record XF-36): "AU4: CORRECTED: the docstring's "not consulted" concerns the four LIMIT_TRIPLE entry fields, which the handler indeed does not read; what the code contradicts is "populated for symmetry" (no exit-leg construction populates them)", corrected at the AU4 check (B, A-137; RESOLUTION 6 (AU4)); the draft's wording was «CONFIRMED».
+- The 67 points whose kind by 14.3's order or whose opening word is other than CONFIRMED, with the STUDY point each answers (the manifest line to its first " / "), the records and the AUDIT line of the row (the 130 points CONFIRMED under both conventions are in AUDIT 2.2):
+
+| Key | Part and place | STUDY point (manifest line, to its first " / ") | Kind, AUDIT 14.3 order | Opening word | Record(s) | AUDIT line |
+|---|---|---|---|---|---|---|
+| A-003 | AU7, 11.2.1 | P7-S118 point 3 | EXTENDED | CONFIRMED | RQ-18, LC-13 | 211 |
+| A-005 | AU7, 11.2.1 | P7-S118 point 5 | OPEN FOR RAMA | CONFIRMED | FP-02, RQ-29, LC-07 | 213 |
+| A-010 | AU7, 11.2.1 | P7-S118 point 10 | NARROWED | NARROWED | LC-10 | 218 |
+| A-013 | AU7, 11.2.1 | P7-S118 point 13 | NARROWED | NARROWED | RQ-14, XF-03, LC-01 | 221 |
+| A-018 | AU7, 11.2.1 | P7-S118 point 18 | NARROWED | NARROWED | LC-03 | 226 |
+| A-019 | AU1, 5.2.1 | P1-S159 (a) | EXTENDED | CONFIRMED | FP-40, FP-01, FP-20 | 227 |
+| A-020 | AU1, 5.2.1 | P1-S159 (b) | EXTENDED | CONFIRMED | FP-40, FP-01, FP-02 | 228 |
+| A-023 | AU1, 5.2.1 | P1-S159 (e) | NARROWED | CONFIRMED | FP-05, FP-06 | 231 |
+| A-031 | AU1, 5.2.1 | P1-S159 (m) | EXTENDED | CONFIRMED | FP-13 | 239 |
+| A-034 | AU1, 5.2.1 | P1-S159 (p) | EXTENDED | CONFIRMED | LC-05, FP-16 (Claude's independent check, CC-013) | 242 |
+| A-035 | AU1, 5.2.1 | P1-S159 (q) | NARROWED | CONFIRMED | FP-17 | 243 |
+| A-036 | AU2, 6.2.1 | P2-S208 point 1 | EXTENDED | CONFIRMED | RQ-01 | 244 |
+| A-037 | AU2, 6.2.1 | P2-S208 point 2 | EXTENDED | CONFIRMED | RQ-02 | 245 |
+| A-040 | AU2, 6.2.1 | P2-S208 point 5 | NARROWED | NARROWED | RQ-05 | 248 |
+| A-041 | AU2, 6.2.1 | P2-S208 point 6 | EXTENDED | CONFIRMED | RQ-09, RQ-06 | 249 |
+| A-045 | AU2, 6.2.1 | P2-S208 point 10 | EXTENDED | CONFIRMED | RQ-09 | 253 |
+| A-050 | AU2, 6.2.1 | P2-S208 point 15 | EXTENDED | CONFIRMED | RQ-14 | 258 |
+| A-051 | AU2, 6.2.1 | P2-S208 point 16 | EXTENDED | CONFIRMED | RQ-15 | 259 |
+| A-061 | AU2, 6.2.1 | P2-S208 point 26 | EXTENDED | CONFIRMED | RQ-25 | 269 |
+| A-064 | AU2, 6.2.1 | P2-S208 point 29 | EXTENDED | CONFIRMED | RQ-28 | 272 |
+| A-066 | AU3, 7.2.1 | P3-AP02 | EXTENDED | CONFIRMED | SB-02 | 274 |
+| A-068 | AU3, 7.2.1 | P3-AP04 | EXTENDED | CONFIRMED | SB-06 | 276 |
+| A-069 | AU3, 7.2.1 | P3-AP05 | EXTENDED | CONFIRMED | SB-07 | 277 |
+| A-070 | AU3, 7.2.1 | P3-AP06 | EXTENDED | CONFIRMED | SB-08 | 278 |
+| A-076 | AU3, 7.2.1 | P3-AP12 | EXTENDED | CONFIRMED | SB-14, SB-13 | 284 |
+| A-078 | AU3, 7.2.1 | P3-AP14 | EXTENDED | CONFIRMED | SB-16 | 286 |
+| A-082 | AU3, 7.2.1 | P3-AP18 | EXTENDED | CONFIRMED | SB-24 | 290 |
+| A-086 | AU3, 7.2.1 | P3-AP22 | NARROWED | NARROWED | SB-30, SB-35 | 294 |
+| A-088 | AU3, 7.2.1 | P3-AP24 | NARROWED | CONFIRMED | SB-27 | 296 |
+| A-090 | AU3, 7.2.1 | P3-AP26 | EXTENDED | CONFIRMED | SB-29 | 298 |
+| A-092 | AU3, 7.2.1 | P3-AP28 | NARROWED | CONFIRMED | SB-19 | 300 |
+| A-097 | AU4, 8.2.1 | P4 AP-04 | answered | none of the four words | XF-04 | 305 |
+| A-099 | AU4, 8.2.1 | P4 AP-06 | EXTENDED | EXTENDED | XF-06 | 307 |
+| A-103 | AU4, 8.2.1 | P4 AP-10 | allocation note | CONFIRMED | XF-09 | 311 |
+| A-105 | AU4, 8.2.1 | P4 AP-12 | EXTENDED | EXTENDED | XF-11 | 313 |
+| A-110 | AU4, 8.2.1 | P4 AP-17 | EXTENDED | EXTENDED | XF-16 | 318 |
+| A-114 | AU4, 8.2.1 | P4 AP-21 | EXTENDED | EXTENDED | XF-20 | 322 |
+| A-115 | AU4, 8.2.1 | P4 AP-22 | EXTENDED | EXTENDED | XF-21 | 323 |
+| A-134 | AU4, 8.2.1 | P4 AP-41 | EXTENDED | EXTENDED | XF-33 | 342 |
+| A-137 | AU4, 8.2.1 | P4 AP-44 | CORRECTED | CORRECTED | XF-36 | 345 |
+| A-140 | AU5, 9.2.1 | P5 AP-03 | EXTENDED | CONFIRMED | GT-02, GT-01 | 348 |
+| A-142 | AU5, 9.2.1 | P5 AP-05 | EXTENDED | CONFIRMED | GT-02 | 350 |
+| A-143 | AU5, 9.2.1 | P5 AP-06 | NARROWED | CONFIRMED | GT-03 | 351 |
+| A-144 | AU5, 9.2.1 | P5 AP-07 | EXTENDED | CONFIRMED | GT-04 | 352 |
+| A-148 | AU5, 9.2.1 | P5 AP-11 | EXTENDED | CONFIRMED | GT-08 | 356 |
+| A-149 | AU5, 9.2.1 | P5 AP-12 | EXTENDED | CONFIRMED | GT-09 | 357 |
+| A-150 | AU5, 9.2.1 | P5 AP-13 | EXTENDED | CONFIRMED | GT-10 | 358 |
+| A-153 | AU5, 9.2.1 | P5 AP-16 | EXTENDED | CONFIRMED | GT-13 | 361 |
+| A-154 | AU5, 9.2.1 | P5 AP-17 | EXTENDED | CONFIRMED | GT-14 | 362 |
+| A-158 | AU5, 9.2.1 | P5 AP-21 | EXTENDED | CONFIRMED | GT-18 | 366 |
+| A-161 | AU5, 9.2.1 | P5 AP-24 | NARROWED | CONFIRMED | GT-21 | 369 |
+| A-163 | AU5, 9.2.1 | P5 AP-26 | EXTENDED | CONFIRMED | GT-23 | 371 |
+| A-165 | AU5, 9.2.1 | P5 AP-28 | EXTENDED | CONFIRMED | GT-25 | 373 |
+| A-168 | AU6, 10.2.1 | P6 AP-01 | NARROWED | NARROWED | SH-30 | 376 |
+| A-171 | AU6, 10.2.1 | P6 AP-04 | EXTENDED | EXTENDED | SH-03 | 379 |
+| A-172 | AU6, 10.2.1 | P6 AP-05 | EXTENDED | EXTENDED | SH-04 | 380 |
+| A-174 | AU6, 10.2.1 | P6 AP-07 | EXTENDED | EXTENDED | SH-06 | 382 |
+| A-176 | AU6, 10.2.1 | P6 AP-09 | NARROWED | NARROWED | SH-31 | 384 |
+| A-180 | AU6, 10.2.1 | P6 AP-13 | NARROWED | NARROWED | SH-05, SH-32 | 388 |
+| A-181 | AU6, 10.2.1 | P6 AP-14 | EXTENDED | EXTENDED | SH-11 | 389 |
+| A-182 | AU6, 10.2.1 | P6 AP-15 | EXTENDED | EXTENDED | SH-12 | 390 |
+| A-184 | AU6, 10.2.1 | P6 AP-17 | EXTENDED | EXTENDED | SH-16 | 392 |
+| A-187 | AU6, 10.2.1 | P6 AP-20 | EXTENDED | EXTENDED | SH-19 | 395 |
+| A-190 | AU6, 10.2.1 | P6 AP-23 | EXTENDED | EXTENDED | SH-22, SH-43 | 398 |
+| A-191 | AU6, 10.2.1 | P6 AP-24 | EXTENDED | EXTENDED | SH-23 | 399 |
+| A-192 | AU6, 10.2.1 | P6 AP-25 | EXTENDED | EXTENDED | SH-24 | 400 |
+| A-197 | AU6, 10.2.1 | P6 AP-30 | NARROWED | NARROWED | SH-28 | 405 |
+
+Source: raw/L05_points.txt, table L05_NOT_CONFIRMED; section 25, row l05_points.py.
+
+### 6.2 Records observations that name a STUDY statement (AUDIT 13.2)
+
+AUDIT 13.2 quotes each part's draft section 11, its check's rows on it and the check's section I, and RESOLUTION section 10; "No record of any topic and no STUDY statement is changed by them" (AUDIT line 12248; D-55 (2)). The table rows of AUDIT 13.2 that name a STUDY statement ID (unit: table rows of 13.2, a check's row on a draft row counted as a row of its own), 24:
+
+| AUDIT line | Part (13.2 heading) | Row (first cell) | STUDY statement IDs as written (a range gives its two ends) |
+|---|---|---|---|
+| 12262 | Part AU1 | RO-01 | P1-S021, P1-S145, P1-S159 |
+| 12263 | Part AU1 | RO-02 | P1-S080, P1-S159 |
+| 12264 | Part AU1 | RO-03 | P1-S117, P1-S159 |
+| 12277 | Part AU1 | RO-01 | P1-S021, P1-S145 |
+| 12279 | Part AU1 | RO-03 | P1-S117 |
+| 12281 | Part AU1 | "Statements without a source: none found" | P1-S147 |
+| 12292 | Part AU1 | CI-01 | P1-S147 |
+| 12294 | Part AU1 | CI-03 | P1-S004, P1-S117 |
+| 12295 | Part AU1 | CI-04 | P1-S018 |
+| 12315 | Part AU2 | 5 | P2-S031, P2-S120, P2-S208 |
+| 12326 | Part AU2 | 5 | P2-S031, P2-S120, P2-S208 |
+| 12336 | Part AU2 | I-1 | P2-S031, P2-S080, P2-S081, P2-S082, P2-S085, P2-S087, P2-S119, P2-S120, P2-S154, P2-S185, P2-S206, P2-S208 |
+| 12337 | Part AU2 | I-2 | P2-S031, P2-S080, P2-S120, P2-S154, P2-S208 |
+| 12341 | Part AU2 | I-6 | P7-S132 |
+| 12470 | Part AU4 | 11 Records observations | P4-S077 |
+| 12558 | Part AU5 | 5 P7-S129's KNOWN DEFECT statement | P7-S129 |
+| 12633 | Part AU6 | "No P6 statement was found without a source or wrong at the  | P6-S120, P6-S123, P6-S140 |
+| 12659 | Part AU6 | I-1 | P6-S120, P6-S140 |
+| 12660 | Part AU6 | I-2 | P6-S123 |
+| 12684 | Part AU7 | O-01 | P4-S191, P7-S126, P7-S132 |
+| 12686 | Part AU7 | O-03 | P7-S083, P7-S091, P7-S133 |
+| 12695 | Part AU7 | O-01 | P7-S132 |
+| 12712 | Part AU7 | I-04 | P1-S158, P2-S206, P2-S207, P3-S112, P3-S115, P3-S118, P4-S135, P4-S185, P5-S117, P6-S137, P7-S117 |
+| 12713 | Part AU7 | I-05 | P7-S046, P7-S132 |
+
+Source: raw/L05_points.txt, table L05_13_2_STUDY; section 25, row l05_points.py.
+
+Among them (in the rows' own words): RO-01, "Wrong at the baseline on one point" on P1-S021 and P1-S145 (AUDIT line 12262, CONFIRMED by the AU1 check, line 12277); RO-02, a source omission at P1-S080 (line 12263); RO-03, an "Incomplete INTERPRETATION" at P1-S117 (line 12264; line 12279); CI-01, a source omission at P1-S147 (line 12292); the AU4 check's "CORRECTED" on P4-S077's last clause (line 12470); the AU5 check's row 2, "STUDY L448 `orders/cnc_gtt_placer.py`", "The file is orders/cnc_gtt.py (CG L2)" (line 12555; the RESOLUTION's section 10 item 1, line 12720; this row names a STUDY line, not a statement ID, and so is not in the table above); the AU6 check's "CORRECTED" on P6-S120, P6-S140 (capital/fund_manager.py's lock is A09's file, not A13's) and P6-S123 (3) (lines 12633, 12659, 12660); O-03, one-line differences at P7-S083 and P7-S091 with "no fact changed" (line 12686); I-04, the list at P7-S117 omits P3-S112 and P4-S135 (line 12712); I-05, P7-S046 "holds before a restart only" (line 12713). The records observations are carried for Rama as observations only (D-55 (2); section 20).
+
+### 6.3 Where the marks stand
+
+The facts of section 4 that cite a statement named in 6.1 (with a refining disposition) or in 6.2 carry a "[refined: ...]" mark with the AUDIT reference. No STUDY statement, evidence file or earlier record is changed by this record.
 
 ## 7. The existing technical records, as the AUDIT used them
 

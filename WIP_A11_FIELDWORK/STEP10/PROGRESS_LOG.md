@@ -12,3 +12,5 @@
 20-Dec-2026 23:37 IST step10-drafter section 4 written (one entry per STUDY subsection, refinement marks); work/l06_study.py with raw/L06_study.txt; backup next
 20-Dec-2026 23:38 IST step10-drafter backup "step10-drafter section 4": SAVED AND VERIFIED: wip/a11-fieldwork @ 5d6c931848d4e786c06039b091d3c56f02a26cba
 20-Dec-2026 23:40 IST step10-drafter section 5 written; backup next
+20-Dec-2026 23:38 IST step10-drafter backup "step10-drafter section 5": SAVED AND VERIFIED: wip/a11-fieldwork @ d7766dcca2aedabd290266f8d0ef404d95ae92b2 (the line above carries 23:40 for 23:38)
+20-Dec-2026 23:39 IST step10-drafter section 6 written; tables L05_NOT_CONFIRMED (67 rows) and L05_13_2_STUDY (24 rows) put in by work/l95_insert.py (verbatim check: 2 of 2); backup next

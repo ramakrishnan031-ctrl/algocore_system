@@ -1,0 +1,7 @@
+L95 insert: script-made tables in the record (verbatim and contiguous)
+record: draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md
+
+L05_13_2_STUDY | L05_points.txt | data rows 24 | SHA-256 01ef3171cbd0a8ae58f674152ebd46288af34e60e93881dd2540f72d5a5d5183 | in record: YES
+L05_NOT_CONFIRMED | L05_points.txt | data rows 67 | SHA-256 59b02d309fe6c6cb5a90a6f18f5ed8cc44d3e267f85f2d5656ffd2e17291d6c3 | in record: YES
+
+blocks in raw files: 2; in the record verbatim: 2; placeholders left: 0

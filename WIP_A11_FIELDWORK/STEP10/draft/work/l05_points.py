@@ -137,7 +137,8 @@ def main():
             hits.append((i + 1, part, c[0].strip(), sids))
     out.append("13.2 bounds: AUDIT lines %d to %d" % (a2 + 1, b2))
     out.append("BEGIN TABLE L05_13_2_STUDY")
-    out.append("| AUDIT line | Part (13.2 heading) | Row (first cell) | STUDY statements named |")
+    out.append("| AUDIT line | Part (13.2 heading) | Row (first cell) | STUDY statement IDs as written (a range gives "
+               "its two ends) |")
     out.append("|---|---|---|---|")
     for ln, p, first, sids in hits:
         out.append("| %d | %s | %s | %s |" % (ln, p, first[:60], ", ".join(sids)))

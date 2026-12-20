@@ -156,7 +156,7 @@ A-137 disposition cell (first 600 characters, markers kept): AU4: CORRECTED: the
 
 13.2 bounds: AUDIT lines 12247 to 12732
 BEGIN TABLE L05_13_2_STUDY
-| AUDIT line | Part (13.2 heading) | Row (first cell) | STUDY statements named |
+| AUDIT line | Part (13.2 heading) | Row (first cell) | STUDY statement IDs as written (a range gives its two ends) |
 |---|---|---|---|
 | 12262 | Part AU1 | RO-01 | P1-S021, P1-S145, P1-S159 |
 | 12263 | Part AU1 | RO-02 | P1-S080, P1-S159 |

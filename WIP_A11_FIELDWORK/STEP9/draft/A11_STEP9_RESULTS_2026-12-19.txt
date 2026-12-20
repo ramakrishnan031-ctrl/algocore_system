@@ -1,10 +1,10 @@
 A11 — STEP 9 RESULTS (Document 04, section 4, step 9) — THE DRAFTING HELPER'S RESULTS
 
-Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); results written by
-20-Dec-2026 11:25 IST (section 7 then added)
+Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); finished 20-Dec-2026
+12:10 IST (sections 1 to 6 by 11:25 IST; section 7 and the corrections it found by 12:10 IST)
 Prepared by the read-only drafting helper (step9-drafter; Claude Opus 5.5, xhigh effort, D-56 (4)), by script, from
 the files committed at algocore_system main 35a0516495c0ed0992ceed86247fefc7bac04f56 only.
-STATUS: IN PROGRESS (sections 1 to 6 done; section 7, the self-check, next)
+STATUS: DONE (sections 1 to 7)
 
 ========================================================================================================================
 1. HEADER
@@ -1212,4 +1212,55 @@ What the committed files could not settle, and what was not checked, with the re
 
 ========================================================================================================================
 7. DRAFTER'S SELF-CHECK
-STATUS: IN PROGRESS
+STATUS: DONE
+Script and raw file: work/c99_selfcheck.py -> raw/C99_selfcheck.txt (sections A to E), run on this file as it stands,
+sections 1 to 7. Sources: this file; every committed file at 35a0516 (git show of the tree and of each file); the five
+registers at 7b83e37, the commit before A11 opened (git show, for C07's quotation of an earlier wording); the
+provenance copies and the briefs, only to say where a quotation that is in no committed file comes from; the raw
+files. In this section single quotes mark words quoted elsewhere in this file; it has no quotation of its own.
+- A. Raw files reproduced: every script c00 to c15 and c50 was run again from the shell (20-Dec-2026, about 11:27
+  IST, after the last change to any of them); all 19 raw files came out byte for byte the same (SHA-256 before and
+  after equal, 19 of 19).
+- B. Quotations: 465 pairs of quotation marks, none unpaired; 438 looked up, 19 inside a longer quotation found as
+  a whole, 8 of under four characters (such as an ellipsis in quotation marks). None is missing. Where the 438 are:
+  - 400 in a committed file at 35a0516 that the text names near the quotation or earlier in its check: 243 within
+    three lines of a line number given near them, 157 elsewhere in the named file. 55 of the 157 have a line number
+    near them that is not theirs; each was read by hand (raw, B.1e and B.1f): 27 are labels, status words or
+    phrases that recur in the file (such as 'Result and classification', 'open', 'considered, not given'); 28 stand
+    where the text places them, the line being cited further back or the entry, row, field or heading form being
+    named instead (such as OIR line 7893 for ChatGPT's recommendation in A11-82, AUDIT line 6176 for the A-097 row,
+    TCR line 206 for the Status words on the B22 suggestions).
+  - 2 in a committed file the text does not name: section 6's examples of legacy citations, 'OP L2860' (AFR line
+    2142) and 'SYSTEM_MAP L1375' (AUDIT lines 252 and 2760).
+  - 1 in the Topic Completion Register at 7b83e37, line 200: the wording that commit 1c164c9 changed (C07).
+  - 12 in provenance copies, each in a check that says it relies on them: C02, the answer sheets' group label
+    (twice); C09, the B22 read-back (nine); C11, Rama's B01 answer file, line 112 (once).
+  - 3 in the drafter brief: the closing words it sets for each DISCREPANCY and POINT (in the header and in 5.10)
+    and C6's words in S9-P01.
+  - 10 in raw files: wording and forms that a raw file prints, each in a check that names that raw file.
+  - 10 forms with a placeholder (such as <group>, <n> or L<n>), not quotations: their literal words of four
+    characters or more are in a file the text names.
+  The review corrected two citations (S9-P03, side 2: TCR line 206's own words, and line 210 cited for its own;
+  S9-P01: the drafter brief's words for C6 in place of the plan's, which are only in the plan's provenance copy);
+  after the first run, two C03 citations one line off were corrected (field line ranges now given). No result,
+  count or status changed.
+- C. IDs: 449 distinct ID tokens. Records 223 of 223 (each an AUDIT block or n.4 row, except FP-41, which the AUDIT
+  names and C01 says is neither); A11 entries 84 of 84 (each with its OIR summary row and entry); earlier topics'
+  entries 8 of 8 (OIR); decisions 16 of 16 (14 Decision Register headings; D-1 and D-7 are the item labels of the
+  AUDIT's Round 10 check in 1.11, lines 149-157, as C10 says); deviations 29 of 33, the other four (C-40, C-41,
+  C-42, C-99) being the tokens that C10 reports searched for and found in no committed file; other IDs 81 of 81
+  (80 in the AUDIT, the STUDY or the registers; RE-22 in the A09 AUDIT, where C12 places it); 4 tokens are line
+  ranges, not IDs. Every S9 item named is defined (S9-D01 to S9-D04, S9-P01 to S9-P04).
+- D. Counts: 656 numbers in sections 1 and 3 to 6 and in C01 to C15 (line numbers, dates, times, section, row and
+  item numbers and IDs left out by rule; quotations left to B); 645 are tokens of the raw files the section names.
+  The script settles the other 11 one by one: 7 are line numbers (six n.2.1 table headings in C06; AFR line 1903
+  in C13); 3 are sums or differences of raw counts (C03: 129 less the two held records, 127; C12: the eight
+  per-file statement counts, 1149; C14: the 84 entries' TCR sentence counts, 256); 1 is C01's count of 208 ISSUE
+  and UNKNOWN blocks, used in C03.
+- E. Form: no line over 120 characters; check headings C01 to C15 and sections 1 to 7 present; every S9 item listed
+  in 5.10; none of the earlier-topic status wording the briefs keep out; seven Handling lines (four DISCREPANCIES,
+  three POINTS); no e-mail address, IP address, absolute path, drive-letter path, two-capitals-and-digits
+  identifier or hexadecimal string of a length other than 40 or 64.
+In short: every quotation is verbatim in the file it cites (at 35a0516 for committed files; the provenance copies,
+the drafter brief, the raw files and the register at 7b83e37 where those are what the text cites), every ID named
+exists where the text places it, and every count equals its raw file or is settled from it.

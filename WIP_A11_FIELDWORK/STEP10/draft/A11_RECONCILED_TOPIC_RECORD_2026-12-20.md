@@ -1709,7 +1709,37 @@ Source: raw/L15_open.txt, table L15_15_4; section 25, row l15_open.py.
 
 ## 21. UNKNOWN items carried forward
 
-STATUS: IN PROGRESS
+Nothing in A11 turns an UNKNOWN / NOT ESTABLISHED item into a FACT. In the STUDY's words: "No production database, log, broker, VM or runtime evidence was read in A11 (section 1.6). Each item below is UNKNOWN / NOT ESTABLISHED and stays so" (STUDY line 690). Runtime behaviour without evidence stays UNKNOWN / NOT ESTABLISHED (Document 06, section 4.2). Two sets are carried forward unchanged:
+
+- The STUDY's 18 UNKNOWN items, A11-U-01 to A11-U-18 (section 8.1). Each is allocated in AUDIT 2.3 (D-U-01 to D-U-18; section 12.2) and stays UNKNOWN / NOT ESTABLISHED in the part's own list (AUDIT 2.3; the part-level lists in section 12.3).
+- The AUDIT's 14 UNKNOWN / NOT ESTABLISHED records (section 12.1). Each is an Audit Findings Register entry with "Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)" and the status "UNKNOWN / NOT ESTABLISHED (no treatment)" (section 18.1, table L14_UNKNOWN). The register records that "The 14 UNKNOWN / NOT ESTABLISHED records are kept apart and receive no treatment" (OIR line 6576).
+
+l16_carried.py joins the two sets. For each STUDY item it takes the AUDIT 2.3 row and the records that the part names there, each with its own result. For the UNKNOWN / NOT ESTABLISHED records among them, it adds the Audit Findings Register line and status and the Open Issues Register entries whose summary row names them. Counted: 18 rows (unit: 2.3 rows, one per STUDY item). Of the 14 UNKNOWN / NOT ESTABLISHED records (unit: records), 7 are named in some 2.3 row. The other 7, FP-16, GT-26, GT-27, GT-31, RQ-51, SB-33 and XF-38, are named in none; each is UNKNOWN / NOT ESTABLISHED by its own record. For A11-U-01 to A11-U-11 the records named carry other results (MATCH or ISSUE), and the item itself stays UNKNOWN / NOT ESTABLISHED as the part states it. A11-U-17's row names no record.
+
+| STUDY item | AUDIT 2.3 key | Part and place | Records the part names, with result | UNKNOWN / NOT ESTABLISHED records among them: AFR line and status | Open Issues Register entries naming those records | AUDIT line |
+|---|---|---|---|---|---|---|
+| A11-U-01 | D-U-01 | AU7, 11.2.2 | LC-18 MATCH, LC-20 MATCH, LC-21 MATCH, SB-01 ISSUE | none | - | 411 |
+| A11-U-02 | D-U-02 | AU7, 11.2.2 | LC-16 ISSUE, LC-04 ISSUE | none | - | 412 |
+| A11-U-03 | D-U-03 | AU7, 11.2.2 | LC-02 ISSUE, LC-10 ISSUE | none | - | 413 |
+| A11-U-04 | D-U-04 | AU7, 11.2.2 | LC-24 MATCH, LC-02 ISSUE | none | - | 414 |
+| A11-U-05 | D-U-05 | AU7, 11.2.2 | LC-09 ISSUE, LC-10 ISSUE, LC-11 ISSUE | none | - | 415 |
+| A11-U-06 | D-U-06 | AU7, 11.2.2 | LC-15 ISSUE, LC-03 ISSUE, LC-05 ISSUE | none | - | 416 |
+| A11-U-07 | D-U-07 | AU7, 11.2.2 | LC-07 ISSUE | none | - | 417 |
+| A11-U-08 | D-U-08 | AU7, 11.2.2 | LC-03 ISSUE, LC-05 ISSUE, LC-06 ISSUE, RQ-27 ISSUE, LC-07 ISSUE, LC-04 ISSUE | none | - | 418 |
+| A11-U-09 | D-U-09 | AU7, 11.2.2 | GT-25 ISSUE, LC-08 ISSUE, LC-07 ISSUE | none | - | 419 |
+| A11-U-10 | D-U-10 | AU7, 11.2.2 | LC-12 ISSUE, LC-13 ISSUE | none | - | 420 |
+| A11-U-11 | D-U-11 | AU7, 11.2.2 | LC-19 MATCH, LC-01 ISSUE | none | - | 421 |
+| A11-U-12 | D-U-12 | AU3, 7.2.2 | SB-05 ISSUE, SB-06 ISSUE, SB-08 ISSUE, SB-31 UNKNOWN / NOT ESTABLISHED, SB-11 ISSUE, SB-09 ISSUE | SB-31: AFR line 2221, UNKNOWN / NOT ESTABLISHED (no treatment) | SB-31: none | 422 |
+| A11-U-13 | D-U-13 | AU3, 7.2.2 | SB-32 UNKNOWN / NOT ESTABLISHED, SB-03 ISSUE, SB-04 ISSUE, SB-22 ISSUE, SB-29 ISSUE | SB-32: AFR line 2222, UNKNOWN / NOT ESTABLISHED (no treatment) | SB-32: A11-30, A11-71 | 423 |
+| A11-U-14 | D-U-14 | AU7, 11.2.2 | LC-22 MATCH, LC-03 ISSUE, RQ-23 ISSUE, RQ-20 ISSUE, GT-09 ISSUE, XF-13 ISSUE, GT-29 UNKNOWN / NOT ESTABLISHED, GT-30 UNKNOWN / NOT ESTABLISHED | GT-29: AFR line 2293, UNKNOWN / NOT ESTABLISHED (no treatment); GT-30: AFR line 2294, UNKNOWN / NOT ESTABLISHED (no treatment) | GT-29: none; GT-30: none | 424 |
+| A11-U-15 | D-U-15 | AU6, 10.2.2 | SH-29 UNKNOWN / NOT ESTABLISHED, SH-06 ISSUE, SH-09 ISSUE | SH-29: AFR line 2325, UNKNOWN / NOT ESTABLISHED (no treatment) | SH-29: A11-50, A11-51, A11-52 | 425 |
+| A11-U-16 | D-U-16 | AU4, 8.2.2 | XF-19 ISSUE, XF-20 MATCH, XF-21 ISSUE, XF-22 ISSUE, XF-23 ISSUE, XF-37 UNKNOWN / NOT ESTABLISHED | XF-37: AFR line 2261, UNKNOWN / NOT ESTABLISHED (no treatment) | XF-37: none | 426 |
+| A11-U-17 | D-U-17 | AU7, 11.2.2 | - | none | - | 427 |
+| A11-U-18 | D-U-18 | AU7, 11.2.2 | GT-28 UNKNOWN / NOT ESTABLISHED | GT-28: AFR line 2292, UNKNOWN / NOT ESTABLISHED (no treatment) | GT-28: none | 428 |
+
+Source: raw/L16_carried.txt, table L16_U_ITEMS; section 25, row l16_carried.py.
+
+Rama answered OPEN the recall questions on SH-29 (A11-50 to A11-52) and on FP-16 (A11-57); both records stay UNKNOWN / NOT ESTABLISHED (section 17). Where an Open Issues Register entry names an UNKNOWN / NOT ESTABLISHED record (the column above, and table L08_UNKNOWN_RECORDS in section 12.1), the entry stays as recorded and settles no runtime fact.
 
 ## 22. Process deviations
 

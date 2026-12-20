@@ -38,5 +38,6 @@ L14_UNKNOWN | L14_treatments.txt | data rows 14 | SHA-256 ae77e6390ed389dbe608aa
 L15_13_2_PARTS | L15_open.txt | data rows 8 | SHA-256 74087673f5204ab31cf9d523e2c7e7a90722f0cccd587074070a0b0cdbff2bb6 | in record: YES
 L15_13_2_RES10 | L15_open.txt | data rows 8 | SHA-256 ed8c49b960fc66f67758783ac2be15a7f864c5e9585d20fb5fad0b15294ecddf | in record: YES
 L15_15_4 | L15_open.txt | data rows 18 | SHA-256 861f320b755e45f422628f6d25755871a19136fdb033ce3f45019c51447d745a | in record: YES
+L16_U_ITEMS | L16_carried.txt | data rows 18 | SHA-256 fc814d8d08c179b54cfc36b6108a0fac253a9fd0a5e7bf47b5112410b49449f4 | in record: YES
 
-blocks in raw files: 37; in the record verbatim: 36; placeholders left: 0
+blocks in raw files: 38; in the record verbatim: 37; placeholders left: 0

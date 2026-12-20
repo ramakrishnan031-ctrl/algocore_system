@@ -754,8 +754,70 @@ References that do not resolve (raw section P, 5): P2-M03 and IC-524, explained 
 the three 16.2 values of uncommitted copies. No other reference fails.
 Result: PASS.
 
-C13. Counts and the Topic Completion Register entry
-STATUS: IN PROGRESS
+C13. Counts and the Topic Completion Register entry — PASS; POINT S9-P03
+Scripts and raw files: work/c13_counts.py -> raw/C13_stated.txt (each sentence with a number that may be a count;
+each sentence with wording that may be stale); work/c13_table.py (with work/lib.py) -> raw/C13_table.txt (the count
+table).
+Sources read (35a0516): Topic Completion Register entry A11 (lines 198-216: Scope 204, Status 206, STUDY 207, AUDIT
+208, Issues raised with Rama 210, Open issues 211); Audit Findings Register A11 header lines (Source 1903, Entries
+1905, How this section is built 1907) and "A11 counts" (lines 2349-2353); Open Issues Register A11 Source line (6574)
+and Discussion note (6576); Decision Register D-52 to D-56 (lines 723-793). For D-56's "before this commit": the Open
+Issues Register at the parent of 35a0516 (git log --format=%P; git show <parent>:<path>). Counted values: recounted
+by script with the rules of C01 and C12, from the AUDIT's section 2 tables, or read from raw/C02 (groups and findings
+per batch), raw/C03 (KNOWN DEFECT classes) and raw/C04 (questions per batch); each row of the table names its source.
+Count table (raw/C13_table.txt): 238 rows, every stated value EQUAL to the value counted. In short:
+- Results: TCR 208 "333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125)"; AFR 1905 "208, proposed: 194
+  ... and 14", per part ISSUE 20, 32, 31, 37, 27, 30, 17 and UNKNOWN 1, 1, 3, 2, 6, 1, 0 (also AFR 1907, TCR 206 and
+  210, OIR 6576), "125 MATCH"; AFR 2351-2353 (194; 5 contested; AGREED 194; pending 0; 14; 208); OIR 6576 (194, 14);
+  D-56 (333, 208): as counted in C01.
+- KNOWN DEFECT (TCR 208; AFR 1905, 2351): given 0, contested 5, considered and not given 119; D-56 (2): 212 category
+  occurrences against 208 records: as raw/C03 counts them over the 212 blocks (over the 208 ISSUE and UNKNOWN
+  blocks: considered and not given 117, not considered 85; C15).
+- Treatment groups per part 9, 13, 13, 13, 12, 12, 8 (TCR 206, 210; OIR 6576); per batch, groups and findings (TCR
+  210, B01 to B21: 4/8, 5/12, 4/10, 5/11, 4/11, 4/9, 4/10, 5/12, 4/11, 3/8, 3/9, 3/9, 3/7, 4/10, 5/10, 4/8, 3/8, 3/8,
+  2/6, 4/8, 4/9): as raw/C02. The twelve safeguards of B05 (TCR 206): twelve numbered titles (AFR line 1947).
+- Questions: B00, five sub-questions of three items; per part 8; 6 and 2 readings; 9 (5 confirmation); 5 and 1
+  reading; 7 and 2 readings; 4 intent and 3 recall; 8 intent and AU1-Q4 (TCR 206, 210, 211); per batch (TCR 210);
+  "51 draft questions" (OIR 6576): as raw/C04.
+- Open Issues Register: "84 entries" and the batch named for each entry (OIR 6574): the 84 entries and their summary
+  rows; D-56 "83 A11 entries of the Open Issues Register before this commit": 83 at the parent commit.
+- "the 20 records whose "Depends on" field names one of the items" (OIR 6576): 17 blocks whose "Depends on" field
+  begins with P7-S129, P7-S130 or P7-S132 and 3 MATCH rows (GT-43, GT-47, XF-48) with "Depends on: P7-S130" or
+  "P7-S132": the 20 records that A11-01 to A11-05 list, each under one entry. Six more blocks (FP-40, LC-16,
+  LC-25, RQ-06, XF-09, XF-61) name an item in a "Depends on" field that begins "none" and says why it does not apply.
+- Allocation and coverage: 409 items (TCR 208; D-54) = 197 (AUDIT 2.2) + 169 (2.4) + 25 (2.5 owner entries) + 18
+  (2.3); 694 coverage keys (TCR 208) = the key rows of AUDIT 2.2 to 2.9 (A 197, B 169, C 29, D 18, E 140, FH 38, G
+  99, H 4); D-54's 25, 3 and 1 and the two lists of TCR 211 (25 entries whose Owner field names A11; A10-34, A10-37,
+  A10-40) = AUDIT 2.5; 140 functions (D-54) = AUDIT 2.6.
+- Inherited items (TCR 204; D-52 D2 and D3; D-54; D-56): 109 = 100 L1 (A01 9, A02 6, A03 17, A04 24, A05 12, A06 2,
+  A07 none, A08 11, A09 9, A10 10) + 9 L2; 54 M1 (16 in the AFR, 38 not; A01 2, A02 8, A03 17, A04 11, A05 3, A07 1,
+  A08 4, A09 3, A10 5); 6 M2; 169 in all: as AUDIT 2.4.
+- STUDY: 1,110 statements (TCR 207; D-54) = 1084 S and 26 M statement lines; 920 + 164 = 1084 (the 164 corrected
+  statements are not counted apart); "83 intent-source rows added" (TCR 208) = IS-505 to IS-587; "16 helper runs in
+  10 rounds" (TCR 207; D-52) = D-53's runs 1 to 16 in Rounds 1 to 10; "All sixteen helper runs" (TCR 208) and D-54's
+  "Sixteen runs in ten rounds" = the ten rounds that D-54 (1) lists.
+- B22: "the seven records observations of D-55 (2)", "seven further" and "the four Revision 1 resolutions" (TCR 210;
+  OIR 6576; D-55 (2)) = the B22 entries' items A1 to A7, B1 to B7 and C1 to C4; the 18 rows of AUDIT 15.4 (TCR 208).
+Not counted, with the reason: "about 3,000 lines" of A10's files (TCR 204; D-52 D1 and its rationale), an estimate
+of legacy code; "80 functions of A10's six order files" and A10's rounds (D-52 rationale), A10's facts; D-54's
+rationale, "24 to 86 items each" and "up to 145 items and 319 statements", the STUDY's parts and a grouping not
+used; D-49's "eleven items" (D-52 D2), A10's decision (the seven listed are counted); dates, times and step, round,
+row and item numbers.
+Stale wording (raw/C13_stated.txt, section B, 28 sentences read):
+- TCR line 208 (AUDIT field): "every count is provisional until step 8." The same entry records step 8 as done
+  (line 206: parts AU1 to AU7 and batch B22 answered and recorded; "Next, step 9 (findings reconciled with the
+  supporting evidence), then steps 10 to 13, each on its own approval."), as does the AFR (line 1907 "no ISSUE
+  entry is pending"; line 2351 "pending for 0"). POINT S9-P03.
+- Read and not stale: TCR 206 "every ISSUE entry pending in its batch" (the B00 record of 17-Dec-2026, followed by
+  each part's AGREED record); "Next, step 9" (step 9 is the step in hand); "Not started (step 10).", "None yet.",
+  "Not closed.", "DRAFT" (current); AFR 1905 "proposed" (the A01 to A10 sections say "approved by Rama" only after
+  the topic's approval); "submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its
+  commit" (TCR 206 and the DR Status fields: the register's wording at each commit); D-54 "every KNOWN DEFECT
+  provisional" (the method's rule); TCR 208 "the draft questions split, all NOT ASKED" (what AUDIT Revision 1
+  holds; the AUDIT is unchanged).
+- The Topic Completion Register does not record ChatGPT's PUSH VERIFIED of 35a0516: expected (it is recorded in the
+  next commit) and not a discrepancy, as the plan says.
+Result: PASS on every count (238 of 238 equal); POINT S9-P03 (stale wording).
 
 C14. Consistency across registers
 STATUS: IN PROGRESS
@@ -836,6 +898,22 @@ S9-P01 (C06) The 197 points: combined dispositions, counted by two stated conven
     where it is used, and each reproduces its own numbers (C06, sections D2 and D3; 14.3 apart from A-097, S9-D03).
     Whether a combined disposition meets the plan's "each with one disposition", and which convention the
     RECONCILED TOPIC RECORD quotes, is Claude's judgement.
+  Handling: FOR CLAUDE.
+
+S9-P02: not used (a point on A-015 was drafted at C06 and withdrawn before hand-back because AUDIT 15.4 row 7
+  already records it; the number is not reused).
+
+S9-P03 (C13) Topic Completion Register, entry A11, AUDIT field: stale wording "provisional until step 8".
+  Side 1: TCR line 208 (AUDIT): "Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125); KNOWN
+    DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 119; every one of
+    the 694 coverage keys has one row; every count is provisional until step 8."
+  Side 2: TCR line 206 (Status) records step 8 as done: each part AU1 to AU7 "answered by Rama" and "recorded", B22
+    "Rama answered every item requiring an answer OPEN", then "Next, step 9 (findings reconciled with the supporting
+    evidence), then steps 10 to 13, each on its own approval."; AFR line 1907: "no ISSUE entry is pending"; AFR
+    line 2351: "treatment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), pending for 0".
+  What needs judgement (no disagreement of fact): every count in the sentence equals the count made (C13); the
+  wording sets a stage that has passed. Whether it is brought up to date, and in which register correction, is
+  Claude's judgement.
   Handling: FOR CLAUDE.
 
 ========================================================================================================================

@@ -232,8 +232,45 @@ equal mine, including the two counts of its S9-D02 (AU1 15 against 14; AU3 2 aga
 disposition cells of D-U-07, D-U-14, D-U-17 and D-U-18 state static facts instead of "UNKNOWN / NOT ESTABLISHED"
 holds (lines 417, 424, 427, 428). S9-D02 is tested in part D.
 
-C06. STUDY refined by the AUDIT — (verdict pending)
-STATUS: IN PROGRESS
+C06. STUDY refined by the AUDIT — AGREE (with its S9-D03 on A-097's 2.2 cell; its S9-P01 tested in part D)
+STATUS: DONE
+My scripts and raw files: work/v06_study_refined.py -> raw/V06_study_refined.txt (A: the 197 points against the
+parts' own rows and 14.3; B: the STUDY corrections the AUDIT names; C: the STUDY's history).
+Sources read: AUDIT 2.2 (lines 205 to 406, rows A-001 to A-197), the parts' points tables (5.2.1 line 1464, 6.2.1
+2749, 7.2.1 4337, 8.2.1 6165, 9.2.1 7992, 10.2.1 9610, 11.2.1 10578), 13.2 (lines 12246 to 12732, with RESOLUTION
+section 10 quoted at lines 12716 to 12727), 14.3 (rule line 12779, row A line 12783, correction line 12793), 15.4
+row 7 (line 13357); git log and git diff of the STUDY and its nine evidence files.
+My counts (raw/V06_study_refined.txt):
+- 197 rows, A-001 to A-197 each once (AU1 17, AU2 29, AU3 29, AU4 44, AU5 30, AU6 30, AU7 18); each has its part's own
+  row in n.2.1, and 196 of the 197 2.2 cells stand in that row (a prefix where 2.2 cuts the cell with "…"; A-015's
+  cell ends at the "|" inside `isfinite|isnan|isinf` in line 10596, as 15.4 row 7 line 13357 says). Not A-097: its
+  2.2 cell (line 305) reads "AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker
+  answered", which is the subject cell of its part row (line 6176), whose disposition is "CONFIRMED (KNOWN DEFECT
+  considered, not given)".
+- Disposition words: counted anywhere in the 2.2 cell, one word 157, two or three 39, none 1 (A-097); counted outside
+  parentheses and quotations, one 158, two or three 38 (CONFIRMED+EXTENDED 29, CONFIRMED+NARROWED 6,
+  CONFIRMED+EXTENDED+NARROWED 1, CONFIRMED+NARROWED+EXTENDED 2), none 1 (A-097). Leading word of the 2.2 cells:
+  CONFIRMED 170, EXTENDED 16, NARROWED 9, CORRECTED 1 (A-137), none 1 (A-097).
+- 14.3's own rule (line 12779, with line 12793's "cited only" correction, A-011's "FH-37, cited only") applied to the
+  2.2 cells gives row A exactly: CONFIRMED 130, EXTENDED 48, NARROWED 15, OPEN FOR RAMA 1 (A-005), answered 1
+  (A-097), allocation note 1 (A-103), CORRECTED 1 (A-137); applied to the parts' own rows: CONFIRMED 131, no
+  "answered" (A-097).
+- Records: every 2.2 cell names a record; 203 distinct record IDs, all AUDIT blocks or MATCH rows; equal to the part
+  row's records cell 187; in the other 10 the 2.2 cell adds an ID written in the part's disposition text (A-008
+  GT-02, A-011 XF-48, A-015 XF-60, A-019 FP-40, A-020 FP-40, A-034 LC-05, A-041 RQ-09, A-086 SB-30, A-140 GT-02,
+  A-180 SH-05).
+- STUDY corrections the AUDIT names: RESOLUTION section 10 items 1 to 4 (lines 12720 to 12723: STUDY L448's file
+  name; P4-S077's last clause and STUDY P4 AP-44; STUDY 19.1 P7-S132 SQ1's "only through CHECK1", "SQ1 itself is not
+  reworded"; EV-P7 P7-S117's H34 list); items 5 to 8 name no STUDY statement. The one CORRECTED point: A-137 (line
+  345; part row line 6216). 36 table rows of 13.2 name a STUDY statement, an EV-P<n> file or the STUDY (each listed
+  with its line in my section B2; some say no statement was found wrong, e.g. lines 12325 and 12388).
+- The STUDY and its nine evidence files: one commit each, 5b97a5a; git diff 5b97a5a 35a0516 empty for all ten.
+Against the drafting helper (results C06, lines 403 to 459; raw/C06_study_refined.txt): every count above equals
+its (per part 197; words 158/38/1 under its convention, "counted outside parentheses and quotations", results lines
+412 to 413; 14.3's rule; records 187 + 10 with the same ten IDs; 203 distinct IDs; RESOLUTION items 1 to 4; A-137; 36 rows
+of 13.2; the history). Its 2.2-against-part comparison (EQUAL 178, prefix with "…" 17, A-015, A-097) is consistent
+with my containment test (196 stand in the part row). The counting convention changes the word counts by one row
+(157/39 anywhere, 158/38 outside parentheses and quotations): that is its S9-P01's subject, tested in part D.
 
 C07. Inherited items and earlier topics — (verdict pending)
 STATUS: IN PROGRESS

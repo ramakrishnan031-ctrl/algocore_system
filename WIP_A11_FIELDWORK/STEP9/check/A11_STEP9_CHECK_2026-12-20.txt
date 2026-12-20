@@ -70,8 +70,34 @@ status 194/14), except:
   helper's field pattern (draft/work/lib.py line 94) ends the name at the first colon ("Latent:"), which gives the
   cell's reading.
 
-C02. ISSUE treatments — (verdict pending)
-STATUS: IN PROGRESS
+C02. ISSUE treatments — AGREE
+STATUS: DONE
+My scripts and raw files: work/v02_treatments.py -> raw/V02_treatments.txt.
+Sources read: AFR (35a0516) "A11 treatment decisions" lines 1909 to 2133 (group bullets "- **Group <G> — ..." for B01
+to B08; one bullet "- **<ID> (item n; group <G> — ...)" per record for B09 to B21) and the A11 rows' "Raised with
+Rama", treatment and status cells; AUDIT results (C01's parse). Provenance, relied on (inputs/provenance/step8/,
+pinned): the Revision 1 sheets of B01 to B08 and parts AU4 to AU7 ("ITEM n - <ID>:" and "Treatment: in group <G>"),
+and Rama's answer files of the same batches (b01 7b30b434, b02 c147834d, b03 a4157618, b04 a4afc7ad, b05 7ceaf4ed,
+b06 df16d08f, b07 e611a307, b08 126144b2, au4 887cf7f1, au5 6a1a4d0e, au6 and au7 REPLY_TO_CLAUDE_..._DECISIONS).
+My counts (raw/V02_treatments.txt, A to D):
+- 80 groups; per part AU1 9, AU2 13, AU3 13, AU4 13, AU5 12, AU6 12, AU7 8: equal to the expected counts; per batch
+  B01 4, B02 5, B03 4, B04 5, B05 4, B06 4, B07 4, B08 5, B09 4, B10 3, B11 3, B12 3, B13 3, B14 4, B15 5, B16 4,
+  B17 3, B18 3, B19 2, B20 4, B21 4. 194 record IDs named, each once, each an ISSUE record; every group T1.
+- Rows: all 194 ISSUE rows name batch and group in "Raised with Rama" and in the treatment cell (193 in the common
+  form, SB-03 "T1 (its ISSUE part)"), each with "read-back confirmed by Rama on"; status AGREED; every group's IDs
+  equal the rows that name it. The 14 UNKNOWN rows: "Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)" and
+  "UNKNOWN / NOT ESTABLISHED (no treatment)".
+- Label of the accepted considerations: all 146 bullets "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a
+  Phase 2 input, not a design decision"; each quoted consideration found word for word in its batch's sheet (146 of
+  146). Rama's files use the same label ("CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only." in b02 to b08,
+  au4 and au5; "CARRIED FORWARD - NOT APPROVED" in b01; au7 asks for "carried forward, not approved").
+- Provenance: the sheet's group equals the register's for 194 of 194 records; Rama's answer gives T1 for 80 of 80
+  groups; 67 groups' answers list record IDs, all equal to the register's; the 13 AU4 groups are answered by group
+  only (IDs from the sheet); every answer file says that no finding is split out.
+Against the drafting helper (results C02, lines 86 to 195): its group table (lines 115 to 194) equals mine for 80 of
+80 groups (part, batch, record IDs in order, count; compared by script, raw/V02_treatments.txt section D); its other
+statements (T1 for 80 groups, 194 rows with SB-03's variant, the label, the 14 UNKNOWN cells, AU4 answered by group
+only) are the same as mine.
 
 C03. KNOWN DEFECT and severity words — (verdict pending)
 STATUS: IN PROGRESS

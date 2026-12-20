@@ -46,10 +46,10 @@ My counts (raw/V01_records.txt, A to D):
 - AFR: 208 rows of 15 cells = the 208 ISSUE and UNKNOWN blocks one to one, in the AUDIT's order; no MATCH ID entered.
   "AUDIT record" cell = "<section>, <ID>": 208 of 208. Classification cell's first word = the result field's: 208 of
   208, and each classification cell (without "(…)" and its line reference) is the opening of its result field: 208.
-- Finding cell against the title: 198 equal; 9 equal once the title's "Draft wording: «...»" is left out and the cell's
-  "(…)" set aside (RQ-07, RQ-08, RQ-09, RQ-10, RQ-24, RQ-31, SB-04, SB-19, SH-13), as AFR line 1907 says; 1 different:
-  XF-36 (AFR line 2260 against AUDIT line 7433): the title's result note "(ISSUE, minor)", which follows its draft
-  wording, is not in the cell.
+- Finding cell against the title: 198 equal; 9 equal once the title's "Draft wording: «...»" is left out and the
+  cell's "(…)" set aside (RQ-07, RQ-08, RQ-09, RQ-10, RQ-24, RQ-31, SB-04, SB-19, SH-13), as AFR line 1907 says; 1
+  different: XF-36 (AFR line 2260 against AUDIT line 7433): the title's result note "(ISSUE, minor)", which follows
+  its draft wording, is not in the cell.
 - "(AUDIT line N)" references in the six field cells: 1,248; 1,245 equal the start line of their field at 35a0516;
   the other 3 are the evidence cells of RQ-13 (AFR 2171), SB-07 (2197) and SB-24 (2214), blocks with no evidence field,
   whose cell says "no separate evidence field in the AUDIT record; its evidence is cited in its other fields" and
@@ -133,8 +133,8 @@ Against the drafting helper (results C03, lines 197 to 256; raw/C03_severity.txt
 "latent" and "minor" equal mine for 210 of 212 blocks (raw/V03_severity.txt, E); its per-part lists of lines 221 to
 242 equal mine. The two that differ:
 - S9-X03: XF-61 and LC-25: its raw file (lines 131, 214) counts both "latent", and its results lines 243 to 244
-  state "129 / 129, ID for ID equal to the 14.2 lists" (lines 246 to 251 then note that the two fields do not use the word
-  and that "Not counted, the "latent" records would be 127"); by the reading above I count neither (127; AU4 22
+  state "129 / 129, ID for ID equal to the 14.2 lists" (lines 246 to 251 then note that the two fields do not use the
+  word and that "Not counted, the "latent" records would be 127"); by the reading above I count neither (127; AU4 22
   against 14.2's 23, AU7 12 against 13). Both sides cite B22 items B4 and B5 (A11-72, A11-73).
 The three readings it says it set after its first run (its results lines 205 to 212; draft/work/c03_severity.py lines
 7 to 20), against the AUDIT's text:
@@ -151,8 +151,51 @@ The three readings it says it set after its first run (its results lines 205 to 
   a severity word only with its basis stated). Its list (draft/work/c03_severity.py lines 53 to 55) does not hold
   two forms of the same kind, 'no "latent" word' (XF-61) and '"latent" is not supported' (LC-25); that is S9-X03.
 
-C04. Questions — (verdict pending)
-STATUS: IN PROGRESS
+C04. Questions — AGREE
+STATUS: DONE
+My scripts and raw files: work/v04_questions.py -> raw/V04_questions.txt (1: the 51 AUDIT draft questions as my
+script delimits them, every note left out listed; 2: each question's entry, batch, records, status, summary row,
+sheet and answer; 3: B00; 4: the readings; 5: the question table; 6: counts).
+Sources read: AUDIT 5.8 (lines 2534 to 2551), 6.8 (4136 to 4149), 7.8 (5920 to 5936), 8.8 (7748 to 7761), 9.8 (9430
+to 9447), 10.8 (10397 to 10409), 11.8 (11743 to 11759), 12.1 (11829 to 11842); STUDY 19.1 (lines 967 to 977); OIR
+A11 summary rows (lines 6580 to 6640) and entries A11-01 to A11-61 ("Question or discrepancy", "Impact", "Raised with
+Rama", "Status", "Resolution"); AFR A11 rows ("Raised with Rama" column). Provenance (relied on; each file's SHA-256
+checked against inputs/PROVENANCE_PINS.tsv by the script): the sheets of B00 to B08 and the part sheets of AU4 to
+AU7 (which sheet and batch carried each question, and the wording it gave); Rama's answer files of B00 to B08 (B08
+with its read-back confirmation, 48327f68), AU4, AU5, AU6 and AU7.
+Method: the AUDIT's wording of a question is its table cell (AU1, AU2, AU4, AU5, AU7), its bullet item (AU3) or its
+numbered item or sub-bullet (AU6), with the AUDIT's own notes left out (superseded wordings, assembly markers and
+parenthetical notes about the question: "not asked", "split at", "added at check" and the like); AU3's Q2, Q3 and
+Q6 are split at their labels, Q6's common lead-in kept apart. Whitespace and line wrapping normalised (every run of
+white space one space), nothing else changed. The register's quoted wording must EQUAL that text as a whole.
+My counts (raw/V04_questions.txt, sections 1, 5, 6):
+- 51 AUDIT draft questions: AU1 9, AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8 (the two pointer rows of 9.8, lines 9445
+  and 9446, P7-S129 and P7-S130, are not questions). Each maps to exactly one entry; no question entry is left over.
+  The register states the AUDIT's own question ID and section for all 51 (AU1-Q4 = part AU1's Q-04, section 5.8).
+- Wording: EQUAL 51 of 51 (A11-27 and A11-28 with the common lead-in of Q6a and Q6b). B00: the AUDIT 12.1
+  quotation equals STUDY 19.1 (lines 969 to 977); each quoted segment of A11-01 to A11-05 (1, 1, 2, 3 and 2
+  segments) is found verbatim in STUDY 19.1, AUDIT 12.1 and the B00 sheet. The five readings (A11-16, A11-17 in B03;
+  A11-36 in B11; A11-44, A11-45 in B15) are not AUDIT draft questions: wording not compared.
+- Records: the AUDIT's records of each question = the entry's "Record IDs covered by this answer", 51 of 51; every
+  such record with an AFR row carries the entry's batch in "Raised with Rama" (no row: SB-02 for Q2a and Q2b, SB-46
+  for Q6a and Q6b, MATCH records); each reading's record row carries its batch.
+- Entries: 61 = 5 routing (B00) + 42 intent + 5 confirmation + 4 recall (AU1-Q4 of FP-16; AU6-Q5a to AU6-Q5c of
+  SH-29) + 5 readings, by the register's own words; A11-30 (AU3-Q3b) is an "intent question" naming SB-04 and SB-32.
+- Answer: all 61 Status cells read "Rama answered OPEN" ("History: OPEN QUESTION" 47, "OPEN FOR RAMA" 5 (B00),
+  "Reading: OPEN QUESTION" 5, "Recollection: OPEN QUESTION" 4), each summary row consistent; Rama's answer file of
+  the batch gives the ID with "OPEN" for all 61, and every quoted string in each entry's Resolution part (2) is found
+  in that file.
+- Batch: entry title = question cell = "Raised with Rama" cell = summary row, 61 of 61. Each question's block is
+  found once in the sheet of its batch, its quoted wording EQUAL to the AUDIT's, 51 of 51; the part sheets' section A
+  names each question in the entry's batch, except AU6-Q5a and AU6-Q5b, which the AU6 sheet names only in its
+  introduction and section B (AU6-Q5c is named in batch B16, sheet line 495; the register gives B16 for all three).
+Against the drafting helper (results C04, lines 258 to 350; raw/C04_questions.txt): its question table (results
+lines 285 to 345) equals mine row for row (entry, question ID, batch, AUDIT section and line, answer OPEN, wording
+EQUAL; readings n/a); its counts (61 entries; 51 = 42 intent + 5 confirmation + 4 recall; per part 9, 6, 9, 5, 7, 7,
+8; 56 of 56 wordings; 61 OPEN; batch 61 of 61) equal mine. Its method differs: it finds each quoted wording as a
+continuous string within the cited section (results lines 264 to 267) and takes the per-part question IDs from the
+register (raw lines 75 to 82); mine delimits each question in the AUDIT first and requires equality. The results
+agree. Its note on A11-57 (recall question, B22 item B6, A11-74) is C09's subject.
 
 C05. UNKNOWN / NOT ESTABLISHED — (verdict pending)
 STATUS: IN PROGRESS

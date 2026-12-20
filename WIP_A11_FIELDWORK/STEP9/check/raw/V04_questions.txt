@@ -1,0 +1,860 @@
+V04 QUESTIONS (step9-checker, work/v04_questions.py; the checker's own script)
+Inputs at 35a0516 (git show, pins checked): AUDIT f04343e8; STUDY fc61ea51; OPEN_ISSUES_REGISTER 240548d4
+Normalisation for every wording comparison: runs of white space (line wrapping included) -> one space, ends trimmed; nothing else changed.
+
+SECTION 1. AUDIT DRAFT QUESTIONS (sections 5.8 to 11.8), as delimited by this script
+AU1 Q-01a (step-8 ID Q-01a) AUDIT 5.8 line 2542; records FP-01, FP-02
+  wording: When the stop-loss order has been accepted by the broker and the target order then fails with an unexpected error (not a broker rejection), was the system meant to treat the position as unprotected, flatten it at market and stop trading, or to keep the accepted stop-loss and only retry the target?
+AU1 Q-01b (step-8 ID Q-01b) AUDIT 5.8 line 2543; records FP-01, FP-02
+  wording: In the same case, if the system flattens the position, was the accepted stop-loss meant to be cancelled first?
+  left out: before: «When the stop-loss order has been accepted by the broker and the target order then fails...
+  left out: (Q-01a and Q-01b split from Q-01 at Revision 1, M-05; not asked; )
+AU1 Q-02 (step-8 ID Q-02) AUDIT 5.8 line 2544; records FP-03, FP-04, FP-15
+  wording: The "exits verified" mark on a trade: was it meant to prove that the stop-loss and target are actually working at the broker, or only that the system recorded the orders it sent, with the values it meant to send?
+AU1 Q-03a (step-8 ID Q-03a) AUDIT 5.8 line 2545; records FP-06
+  wording: When the stop-loss and target are placed but the system cannot start watching them (tracking fails), what was meant to happen: cancel both and stop trading, keep them working and only alert, or something else?
+AU1 Q-03b (step-8 ID Q-03b) AUDIT 5.8 line 2546; records FP-06, FP-07
+  wording: When the system stops trading because the protective orders could not be recorded or watched, was it meant to flatten the position at market first?
+  left out: before: «When the stop-loss and target are placed but the system cannot start watching them (trac...
+  left out: (Q-03a and Q-03b split from Q-03 at Revision 1, M-05; not asked; , tied to FP-06, FP-07)
+AU1 Q-04 (step-8 ID AU1-Q4) AUDIT 5.8 line 2547; records FP-16
+  wording: After a restart, if an entry order that was still working before the restart then fills, what was meant to place its stop-loss and target?
+AU1 Q-05 (step-8 ID Q-05) AUDIT 5.8 line 2548; records FP-19
+  wording: On the cover-order route, if the target order fails while the cover order's own stop-loss is working, was that meant to be treated as a breach (stop trading at once) or, as on the limit route under the FIX-190 change, as a missed target with the stop still protecting?
+AU1 Q-06 (step-8 ID Q-06) AUDIT 5.8 line 2549; records FP-36
+  wording: If the system has already stopped trading with a hard kill when an entry fill arrives (for example because recording the capital commitment failed), was the stop-loss and target for that position still meant to be placed, or was the kill meant to block them and leave the position to the kill's own flatten?
+  left out: (added at check: AU1 check F.8, proposed Q-06; RESOLUTION 9.2; not asked)
+AU1 Q-07 (step-8 ID Q-07) AUDIT 5.8 line 2550; records FP-40
+  wording: When placing a stop-loss or a target order times out, so that the system does not know whether the broker received it, was that meant to be handled like a rejection (today: flatten and stop trading for the stop-loss; mark the target for retry), or as an unknown outcome to be checked with the broker first? This is distinct from OIR A04-16, which asks about the order's own record; A04-16 stays OPEN (Rama answered OPEN) and is not repeated, answered or changed.
+  left out: (added at check: AU1 check F.8, proposed Q-07; RESOLUTION 9.2; not asked)
+AU2 D-01 (step-8 ID D-01) AUDIT 6.8 line 4143; records RQ-01
+  wording: Should the TGT retry place targets while a SOFT_KILL is active (new entries blocked, exits allowed), or skip under any kill state as the code does?
+AU2 D-02 (step-8 ID D-02) AUDIT 6.8 line 4144; records RQ-02
+  wording: Which calendar should the TGT retry follow on weekends, holidays and special sessions: the shared market-window and holiday rules, or its own constants?
+AU2 D-03 (step-8 ID D-03) AUDIT 6.8 line 4145; records RQ-13
+  wording: Should protective exit orders (the exit retry's SL and TGT re-placement, the emergency exit) still be placed while HARD_KILL is active and its flatten runs, or should they stop?
+AU2 D-04 (step-8 ID D-04) AUDIT 6.8 line 4146; records RQ-16
+  wording: Should an emergency exit close the trade's own product quantity, or the symbol's whole net position across products?
+AU2 D-05 (step-8 ID D-05) AUDIT 6.8 line 4147; records RQ-27
+  wording: Was the exit-retry queue meant to survive a restart (as the TGT retry's state does), or is G5b's recovery after a restart the intended backstop?
+AU2 D-06 (step-8 ID D-06) AUDIT 6.8 line 4148; records RQ-21
+  wording: Should the fill of an emergency exit be stored with the exit reason EOD_SQUAREOFF, as FIX-165h records, or with a value of its own, given that the EOD leg is described as reserved for EOD square-off?
+  left out: (added at check: AU2 check F.4, missing D-06; RESOLUTION 9.2)
+AU3 Q1 (step-8 ID Q1) AUDIT 7.8 line 5926; records SB-01
+  wording: The settings file says that turning `smart_tgt.enabled` off makes the system skip the smart-target trail, but the code ignores that setting and the order message still says "Smart TGT monitoring: ACTIVE". Was this switch meant to turn the trail (and that message) off?
+AU3 Q2a (step-8 ID Q2a) AUDIT 7.8 line 5929; records SB-02
+  wording: A record of 24 July 2026 says the exits work, including the trailing stop and the breakeven manager, was closed and agreed by Rama. Is that closure still the intended state at this baseline?
+  left out: before Revision 1: «(a confirmation question only, now that SB-02 is MATCH with a recorded confli...
+  left out: Draft wording: «On the committed set-up no trade ever reaches the smart-target trail, because eve...
+  left out: (confirmation questions only, now that SB-02 is MATCH with a recorded conflict; split at Revision...
+  left out: ()
+  left out: (corrected at check: AU3 check F.4, Q2; RESOLUTION 2.2, 9.2)
+AU3 Q2b (step-8 ID Q2b) AUDIT 7.8 line 5929; records SB-02
+  wording: A record of 25 July 2026 says the live price feed was left off on purpose. Is that still the intended state at this baseline?
+  left out: before Revision 1: «(a confirmation question only, now that SB-02 is MATCH with a recorded confli...
+  left out: Draft wording: «On the committed set-up no trade ever reaches the smart-target trail, because eve...
+  left out: (confirmation questions only, now that SB-02 is MATCH with a recorded conflict; split at Revision...
+  left out: ()
+  left out: (corrected at check: AU3 check F.4, Q2; RESOLUTION 2.2, 9.2)
+AU3 Q3a (step-8 ID Q3a) AUDIT 7.8 line 5930; records SB-03
+  wording: the same confirmation as Q2: the breakeven manager is named in the 24 July 2026 closure of the exits work, and its entry in the expected-managers list gives the reason "exits thread CLOSED". Is that still the intended state at this baseline?
+  left out: Draft wording: «The breakeven manager and the backup stop-loss breach monitor are in the code but...
+  left out: (split at check)
+  left out: (corrected at check: AU3 check F.4, Q3; AU3 check H.4-3; RESOLUTION 6 (AU3), 9.2)
+AU3 Q3b (step-8 ID Q3b) AUDIT 7.8 line 5930; records SB-04, SB-32
+  wording: the question stays open: the monitor is in the code but nothing starts it; its only record is a finding (IA-P4-01b), and its wire-or-delete question (OQ-P4-2) was recorded on 1 August 2026 as open and Rama's. Was it meant to run, now or later?
+  left out: Draft wording: «The breakeven manager and the backup stop-loss breach monitor are in the code but...
+  left out: (split at check)
+  left out: (corrected at check: AU3 check F.4, Q3; AU3 check H.4-3; RESOLUTION 6 (AU3), 9.2)
+AU3 Q4 (step-8 ID Q4) AUDIT 7.8 line 5931; records SB-05, SB-06
+  wording: The trail can move a stop to a price the market has already passed (beyond the last candle's close), which would close the position at once, and a move against the trade can also advance the stop. Should a trailed stop ever be placed beyond the current price, or only on the protective side of it?
+AU3 Q5 (step-8 ID Q5) AUDIT 7.8 line 5934; records SB-19
+  wording: Each strategy file sets its own smart-target on or off switch (`smart_tgt_enabled`), but the system uses one system-wide setting for all strategies. Was the per-strategy switch meant to apply? (The per-strategy values are named and set aside by core/config_loader.py L1675-L1679: SB-19's MATCH part.)
+  left out: Draft wording: «Each strategy file sets its own smart-target values and on or off switch, but the...
+  left out: (corrected at check: AU3 check F.4, Q5; RESOLUTION 6 (AU3))
+AU3 Q6a (step-8 ID Q6a) AUDIT 7.8 line 5935; records SB-46
+  lead-in: A record of 25 July 2026 (docs/SYSTEM_MAP.md L82) says that the live tick-to-candle feed was left dormant on purpose ("THIS IS A DECISION"), but the lines read do not say who made that decision.
+  wording: Was that decision Rama's?
+  left out: before: «Was that decision Rama's, and is it still the intended state at this baseline?»
+  left out: (a confirmation question only; corrected at resolution: RESOLUTION 9.2, question added)
+  left out: (split at Revision 1, M-05, into Q6a and Q6b; not asked; )
+AU3 Q6b (step-8 ID Q6b) AUDIT 7.8 line 5935; records SB-46
+  lead-in: A record of 25 July 2026 (docs/SYSTEM_MAP.md L82) says that the live tick-to-candle feed was left dormant on purpose ("THIS IS A DECISION"), but the lines read do not say who made that decision.
+  wording: Is the dormant feed still the intended state at this baseline?
+  left out: before: «Was that decision Rama's, and is it still the intended state at this baseline?»
+  left out: (a confirmation question only; corrected at resolution: RESOLUTION 9.2, question added)
+  left out: (split at Revision 1, M-05, into Q6a and Q6b; not asked; )
+AU4 1 (step-8 ID AU4-Q1) AUDIT 8.8 line 7756; records XF-09
+  wording: When the structure exit closes a position because a support or resistance level broke, was its exit order meant to close the trade by itself when it fills (exit price, charges and capital release at that moment)? Or was the trade meant to stay "exiting" until the end-of-day checks find it?
+AU4 2 (step-8 ID AU4-Q2) AUDIT 8.8 line 7757; records XF-16
+  wording: Some 1-minute candles are filled in by the system when no trade happened in that minute. Should those candles be allowed to move the stop-loss, or to count as a break of a level? Or should only candles built from real trades count?
+AU4 3a (step-8 ID AU4-Q3a) AUDIT 8.8 line 7758; records XF-03
+  wording: Before the structure exit marks a trade as "exiting" and closes it, should it stand aside when the kill switch is on?
+AU4 3b (step-8 ID AU4-Q3b) AUDIT 8.8 line 7759; records XF-03
+  wording: Before the structure exit marks a trade as "exiting" and closes it, should it stand aside when the square-off time has passed?
+AU4 3c (step-8 ID AU4-Q3c) AUDIT 8.8 line 7760; records XF-03
+  wording: Before the structure exit marks a trade as "exiting" and closes it, should it stand aside when another exit has already marked the trade "exiting"?
+AU5 Q-1 (step-8 ID AU5-Q1) AUDIT 9.8 line 9438; records GT-01
+  wording: When the legacy system placed the overnight protection (GTT) for a delivery trade, was it meant to check the two exit prices it computed (for example, that each was above zero and on the right side of its trigger) before sending them?
+AU5 Q-2 (step-8 ID AU5-Q2) AUDIT 9.8 line 9439; records GT-02
+  wording: When a delivery trade filled but the protection could not be placed because no live price was available or a trigger was too close to the price, was the system meant to try again, or to exit the position at once and stop all trading?
+AU5 Q-3 (step-8 ID AU5-Q3) AUDIT 9.8 line 9440; records GT-04
+  wording: If the protection was placed at the broker but the system failed to save its own record of it, was the trade still meant to be marked as "exits verified"?
+AU5 Q-4 (step-8 ID AU5-Q4) AUDIT 9.8 line 9441; records GT-10
+  wording: Was it expected that the trading account could hold shares of a symbol outside the system's own delivery trade (for example, bought by hand)? If so, how was the overnight check meant to count them?
+AU5 Q-5 (step-8 ID AU5-Q5) AUDIT 9.8 line 9442; records GT-13
+  wording: If a delivery position protected by a GTT was sold outside the system (for example, by hand), how was the close meant to be labelled and alerted: as a GTT exit, or as an outside close that needs the operator's attention?
+AU5 Q-6 (step-8 ID AU5-Q6) AUDIT 9.8 line 9443; records GT-18
+  wording: When the system failed to put the protection back on a delivery position, was the trade meant to stay under the overnight check (with a flag for review), or to leave it for the operator to handle?
+AU5 Q-7 (step-8 ID AU5-Q7) AUDIT 9.8 line 9444; records GT-20
+  wording: Once a protection record was flagged for review after an anomaly, how was the flag meant to be cleared: by the operator, by the system when the situation changed, or by some other step?
+AU6 1 (step-8 ID AU6-Q1) AUDIT 10.8 line 10399; records SH-01
+  wording: The shadow tracker's innings cap: was it meant to be at most 3 innings, as the schema comment says, or anything from 1 to 5, as the spec and the loader allow?
+AU6 2 (step-8 ID AU6-Q2) AUDIT 10.8 line 10400; records SH-06
+  wording: The earlier locked design said that the shadow tracker registers its symbols with the live feed for tick callbacks (modules_38_39_40_final.txt L299-300), and the re-issued specification leaves that step out without saying so: was that omission meant?
+  left out: Draft wording: «2. (SH-06) Was the shadow tracker meant to subscribe the live prices of its own s...
+  left out: (Not asked.)
+  left out: (corrected at check: AU6 check F.4, question 2; AU6 check H.4 point 5; RESOLUTION 6 (AU6), 9.2)
+AU6 3 (step-8 ID AU6-Q3) AUDIT 10.8 line 10401; records SH-05
+  wording: When an inning's close failed to save, the log says it was left "for reconciler recovery": what was the operator expected to do, or was some other part meant to retry it?
+AU6 4 (step-8 ID AU6-Q4) AUDIT 10.8 line 10402; records SH-22
+  wording: Should the slippage damage figure measure the target fill against the original target, or against the target actually placed after the entry fill?
+AU6 5a (step-8 ID AU6-Q5a) AUDIT 10.8 line 10404; records SH-29
+  item line 10403 (its own words, not part of the sub-question): Three separate points of recall :
+  wording: Do you recall whether the shadow tracker kept running in production after it was switched off in July 2026?
+  left out: before: «Do you recall whether the shadow tracker kept running in production after it was switche...
+  left out: (split at Revision 1, M-05, into 5a to 5c; not asked; any answer would be recorded as your statem...
+AU6 5b (step-8 ID AU6-Q5b) AUDIT 10.8 line 10405; records SH-29
+  item line 10403 (its own words, not part of the sub-question): Three separate points of recall :
+  wording: Do you recall whether the shadow tracker ever received live prices?
+  left out: before: «Do you recall whether the shadow tracker kept running in production after it was switche...
+  left out: (split at Revision 1, M-05, into 5a to 5c; not asked; any answer would be recorded as your statem...
+AU6 5c (step-8 ID AU6-Q5c) AUDIT 10.8 line 10406; records SH-29
+  item line 10403 (its own words, not part of the sub-question): Three separate points of recall :
+  wording: Do you recall whether a trading process ever ran across two days?
+  left out: before: «Do you recall whether the shadow tracker kept running in production after it was switche...
+  left out: (split at Revision 1, M-05, into 5a to 5c; not asked; any answer would be recorded as your statem...
+AU7 Q-01 (step-8 ID AU7-Q1) AUDIT 11.8 line 11751; records LC-01
+  wording: When the emergency exit (and, if it were switched on, the structure exit) marks a trade as "exiting", was that mark meant to apply only while the trade is still open, as the kill switch's own mark does?
+AU7 Q-02 (step-8 ID AU7-Q2) AUDIT 11.8 line 11752; records LC-02
+  wording: Were the different ways a position can be exited (stop or target fill, the emergency exit, the target retry, the exit retry, the GTT monitor) meant to coordinate so that only one of them acts on a trade at a time?
+AU7 Q-03 (step-8 ID AU7-Q3) AUDIT 11.8 line 11753; records LC-03
+  wording: If the process stops just after the broker accepts a protective or closing order but before the system records it, how was that order meant to be found again on the next start?
+AU7 Q-04 (step-8 ID AU7-Q4) AUDIT 11.8 line 11754; records LC-05
+  wording: If an entry order is still working when the process stops and fills after the restart, was the system meant to place its stop and target at that point?
+AU7 Q-05 (step-8 ID AU7-Q5) AUDIT 11.8 line 11755; records LC-08
+  wording: Were failures that the system only writes to its log files (for example a fill that could not close a trade) meant to reach you as an alert?
+AU7 Q-06 (step-8 ID AU7-Q6) AUDIT 11.8 line 11756; records LC-10
+  wording: When the first target retry finds no stop yet (for example while a recovery stop is still being placed), was the retry meant to wait and try again rather than give up?
+AU7 Q-07 (step-8 ID AU7-Q7) AUDIT 11.8 line 11757; records LC-15
+  wording: When the broker shows a different position size from the system's own trade record (for example after a partial close), which of the two was an exit or a new stop meant to follow?
+AU7 Q-08 (step-8 ID AU7-Q8) AUDIT 11.8 line 11758; records LC-16
+  wording: When a delivery (overnight) trade is closed by a same-day order instead of its GTT (for example by the emergency exit), was its cost and the money it frees meant to be counted as delivery or as intraday?
+questions per part: AU1 9, AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8; total 51
+pointer row (not a draft question): AU5 line 9445: Whether any documented option could set the CO_PLUS_TGT prot...; records GT-03
+pointer row (not a draft question): AU5 line 9446: Whether A12 examines a delivery trade lost from the memory-o...; records GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47
+
+SECTION 2. THE 51 QUESTIONS: batch, answer, entry, wording
+AU1 Q-01a / Q-01a (AUDIT line 2542)
+  entry A11-06 (heading line 6740; question cell line 6746); kind 'intent'; batch: title B01, cell B01, raised-with-Rama cell B01 (18-Dec-2026)
+  register states: AUDIT question Q-01a, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-01, FP-02; register Impact FP-01, FP-02 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-01 B01 (line 2138); FP-02 B01 (line 2139) -> SAME BATCH for every record with a row
+  status cell (line 6752): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6585: AUDIT intent question Q-01a (section 5.8; batch B01); records: FP-0... | 18-Dec-2026, batch B01; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B01_FOR_RAMA_REV1_ line 493 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-01 (and FP-02 for the same ca...
+  Rama's answer (provenance): 7b30b434-A11_B01_RAMA_AN L15 'Q-01a - OPEN'
+  register Resolution (2) (line 6753): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU1 Q-01b / Q-01b (AUDIT line 2543)
+  entry A11-07 (heading line 6755; question cell line 6761); kind 'intent'; batch: title B01, cell B01, raised-with-Rama cell B01 (18-Dec-2026)
+  register states: AUDIT question Q-01b, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-01, FP-02; register Impact FP-01, FP-02 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-01 B01 (line 2138); FP-02 B01 (line 2139) -> SAME BATCH for every record with a row
+  status cell (line 6767): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6586: AUDIT intent question Q-01b (section 5.8; batch B01); records: FP-0... | 18-Dec-2026, batch B01; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B01_FOR_RAMA_REV1_ line 500 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-01 (and FP-02 for the same ca...
+  Rama's answer (provenance): 7b30b434-A11_B01_RAMA_AN L16 'Q-01b - OPEN'
+  register Resolution (2) (line 6768): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU1 Q-02 / Q-02 (AUDIT line 2544)
+  entry A11-12 (heading line 6830; question cell line 6836); kind 'intent'; batch: title B02, cell B02, raised-with-Rama cell B02 (18-Dec-2026)
+  register states: AUDIT question Q-02, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-03, FP-04, FP-15; register Impact FP-03, FP-04, FP-15 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-03 B02 (line 2140); FP-04 B02 (line 2141); FP-15 B02 (line 2152) -> SAME BATCH for every record with a row
+  status cell (line 6842): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6591: AUDIT intent question Q-02 (section 5.8; batch B02); records: FP-04... | 18-Dec-2026, batch B02; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B02_FOR_RAMA_REV1_ line 616 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-04 (also FP-15, FP-03)
+  Rama's answer (provenance): c147834d-A11_B02_RAMA_AN L11 'Q-02: OPEN'; c147834d-A11_B02_RAMA_AN L85 '- Q-02: OPEN'
+  register Resolution (2) (line 6843): 3 quoted string(s), 3 found in Rama's file (verbatim)
+AU1 Q-03a / Q-03a (AUDIT line 2545)
+  entry A11-08 (heading line 6770; question cell line 6776); kind 'intent'; batch: title B01, cell B01, raised-with-Rama cell B01 (18-Dec-2026)
+  register states: AUDIT question Q-03a, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-06; register Impact FP-06 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-06 B01 (line 2143) -> SAME BATCH for every record with a row
+  status cell (line 6782): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6587: AUDIT intent question Q-03a (section 5.8; batch B01); records: FP-06 | 18-Dec-2026, batch B01; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B01_FOR_RAMA_REV1_ line 505 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-06
+  Rama's answer (provenance): 7b30b434-A11_B01_RAMA_AN L17 'Q-03a - OPEN'
+  register Resolution (2) (line 6783): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU1 Q-03b / Q-03b (AUDIT line 2546)
+  entry A11-09 (heading line 6785; question cell line 6791); kind 'intent'; batch: title B01, cell B01, raised-with-Rama cell B01 (18-Dec-2026)
+  register states: AUDIT question Q-03b, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-06, FP-07; register Impact FP-06, FP-07 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-06 B01 (line 2143); FP-07 B01 (line 2144) -> SAME BATCH for every record with a row
+  status cell (line 6797): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6588: AUDIT intent question Q-03b (section 5.8; batch B01); records: FP-0... | 18-Dec-2026, batch B01; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B01_FOR_RAMA_REV1_ line 511 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-06, FP-07
+  Rama's answer (provenance): 7b30b434-A11_B01_RAMA_AN L18 'Q-03b - OPEN'
+  register Resolution (2) (line 6798): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU1 Q-04 / AU1-Q4 (AUDIT line 2547)
+  entry A11-57 (heading line 7505; question cell line 7511); kind 'recall'; batch: title B20, cell B20, raised-with-Rama cell B20 (19-Dec-2026)
+  register states: AUDIT question Q-04, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-16; register Impact FP-16 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-16 B20 (line 2153) -> SAME BATCH for every record with a row
+  status cell (line 7517): Recollection: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6636: AUDIT recall question AU1-Q4 (part AU1, section 5.8, Q-04; asked in... | 19-Dec-2026, part AU7, batch B20; read-bac... | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1179 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-16 (UNKNOWN / NOT ESTABLISHED...
+  part sheet section A names it in: B20 L379, B20 L390, B20 L393
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L17 '- AU1-Q4: OPEN'
+  register Resolution (2) (line 7518): 4 quoted string(s), 4 found in Rama's file (verbatim, whitespace-normalised)
+AU1 Q-05 / Q-05 (AUDIT line 2548)
+  entry A11-10 (heading line 6800; question cell line 6806); kind 'intent'; batch: title B01, cell B01, raised-with-Rama cell B01 (18-Dec-2026)
+  register states: AUDIT question Q-05, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-19; register Impact FP-19 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-19 B01 (line 2156) -> SAME BATCH for every record with a row
+  status cell (line 6812): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6589: AUDIT intent question Q-05 (section 5.8; batch B01); records: FP-19 | 18-Dec-2026, batch B01; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B01_FOR_RAMA_REV1_ line 517 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-19
+  Rama's answer (provenance): 7b30b434-A11_B01_RAMA_AN L19 'Q-05   - OPEN'
+  register Resolution (2) (line 6813): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU1 Q-06 / Q-06 (AUDIT line 2549)
+  entry A11-13 (heading line 6845; question cell line 6851); kind 'intent'; batch: title B02, cell B02, raised-with-Rama cell B02 (18-Dec-2026)
+  register states: AUDIT question Q-06, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-36; register Impact FP-36 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-36 B02 (line 2157) -> SAME BATCH for every record with a row
+  status cell (line 6857): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6592: AUDIT intent question Q-06 (section 5.8; batch B02); records: FP-36 | 18-Dec-2026, batch B02; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B02_FOR_RAMA_REV1_ line 622 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-36
+  Rama's answer (provenance): c147834d-A11_B02_RAMA_AN L12 'Q-06: OPEN'; c147834d-A11_B02_RAMA_AN L86 '- Q-06: OPEN'
+  register Resolution (2) (line 6858): 3 quoted string(s), 3 found in Rama's file (verbatim)
+AU1 Q-07 / Q-07 (AUDIT line 2550)
+  entry A11-11 (heading line 6815; question cell line 6821); kind 'intent'; batch: title B01, cell B01, raised-with-Rama cell B01 (18-Dec-2026)
+  register states: AUDIT question Q-07, section 5.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT FP-40; register Impact FP-40 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: FP-40 B01 (line 2158) -> SAME BATCH for every record with a row
+  status cell (line 6827): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6590: AUDIT intent question Q-07 (section 5.8; batch B01); records: FP-40 | 18-Dec-2026, batch B01; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B01_FOR_RAMA_REV1_ line 524 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: FP-40
+  Rama's answer (provenance): 7b30b434-A11_B01_RAMA_AN L20 'Q-07   - OPEN'
+  register Resolution (2) (line 6828): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU2 D-01 / D-01 (AUDIT line 4143)
+  entry A11-14 (heading line 6860; question cell line 6866); kind 'intent'; batch: title B03, cell B03, raised-with-Rama cell B03 (18-Dec-2026)
+  register states: AUDIT question D-01, section 6.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT RQ-01; register Impact RQ-01 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: RQ-01 B03 (line 2159) -> SAME BATCH for every record with a row
+  status cell (line 6872): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6593: AUDIT intent question D-01 (section 6.8; batch B03); records: RQ-01 | 18-Dec-2026, batch B03; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B03_FOR_RAMA_REV1_ line 574 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: RQ-01
+  Rama's answer (provenance): a4157618-A11_B03_RAMA_AN L12 'D-01: OPEN'
+  register Resolution (2) (line 6873): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU2 D-02 / D-02 (AUDIT line 4144)
+  entry A11-15 (heading line 6875; question cell line 6881); kind 'intent'; batch: title B03, cell B03, raised-with-Rama cell B03 (18-Dec-2026)
+  register states: AUDIT question D-02, section 6.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT RQ-02; register Impact RQ-02 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: RQ-02 B03 (line 2160) -> SAME BATCH for every record with a row
+  status cell (line 6887): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6594: AUDIT intent question D-02 (section 6.8; batch B03); records: RQ-02 | 18-Dec-2026, batch B03; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B03_FOR_RAMA_REV1_ line 580 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: RQ-02
+  Rama's answer (provenance): a4157618-A11_B03_RAMA_AN L13 'D-02: OPEN'
+  register Resolution (2) (line 6888): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU2 D-03 / D-03 (AUDIT line 4145)
+  entry A11-18 (heading line 6920; question cell line 6926); kind 'intent'; batch: title B04, cell B04, raised-with-Rama cell B04 (18-Dec-2026)
+  register states: AUDIT question D-03, section 6.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT RQ-13; register Impact RQ-13 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: RQ-13 B04 (line 2171) -> SAME BATCH for every record with a row
+  status cell (line 6932): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6597: AUDIT intent question D-03 (section 6.8; batch B04); records: RQ-13 | 18-Dec-2026, batch B04; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B04_FOR_RAMA_REV1_ line 659 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: RQ-13
+  Rama's answer (provenance): a4afc7ad-A11_B04_RAMA_AN L13 'D-03: OPEN'
+  register Resolution (2) (line 6933): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU2 D-04 / D-04 (AUDIT line 4146)
+  entry A11-20 (heading line 6950; question cell line 6956); kind 'intent'; batch: title B05, cell B05, raised-with-Rama cell B05 (18-Dec-2026)
+  register states: AUDIT question D-04, section 6.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT RQ-16; register Impact RQ-16 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: RQ-16 B05 (line 2174) -> SAME BATCH for every record with a row
+  status cell (line 6962): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6599: AUDIT intent question D-04 (section 6.8; batch B05); records: RQ-16 | 18-Dec-2026, batch B05; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B05_FOR_RAMA_REV1_ line 645 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: RQ-16
+  Rama's answer (provenance): 7ceaf4ed-A11_B05_RAMA_AN L12 'D-04: OPEN'
+  register Resolution (2) (line 6963): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU2 D-05 / D-05 (AUDIT line 4147)
+  entry A11-19 (heading line 6935; question cell line 6941); kind 'intent'; batch: title B04, cell B04, raised-with-Rama cell B04 (18-Dec-2026)
+  register states: AUDIT question D-05, section 6.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT RQ-27; register Impact RQ-27 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: RQ-27 B04 (line 2185) -> SAME BATCH for every record with a row
+  status cell (line 6947): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6598: AUDIT intent question D-05 (section 6.8; batch B04); records: RQ-27 | 18-Dec-2026, batch B04; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B04_FOR_RAMA_REV1_ line 665 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: RQ-27
+  Rama's answer (provenance): a4afc7ad-A11_B04_RAMA_AN L15 'D-05: OPEN'
+  register Resolution (2) (line 6948): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU2 D-06 / D-06 (AUDIT line 4148)
+  entry A11-21 (heading line 6965; question cell line 6971); kind 'intent'; batch: title B05, cell B05, raised-with-Rama cell B05 (18-Dec-2026)
+  register states: AUDIT question D-06, section 6.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT RQ-21; register Impact RQ-21 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: RQ-21 B05 (line 2179) -> SAME BATCH for every record with a row
+  status cell (line 6977): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6600: AUDIT intent question D-06 (section 6.8; batch B05); records: RQ-21 | 18-Dec-2026, batch B05; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B05_FOR_RAMA_REV1_ line 651 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: RQ-21
+  Rama's answer (provenance): 7ceaf4ed-A11_B05_RAMA_AN L14 'D-06: OPEN'
+  register Resolution (2) (line 6978): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU3 Q1 / Q1 (AUDIT line 5926)
+  entry A11-22 (heading line 6980; question cell line 6986); kind 'intent'; batch: title B06, cell B06, raised-with-Rama cell B06 (18-Dec-2026)
+  register states: AUDIT question Q1, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SB-01; register Impact SB-01 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-01 B06 (line 2192) -> SAME BATCH for every record with a row
+  status cell (line 6992): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6601: AUDIT intent question Q1 (section 7.8; batch B06); records: SB-01 | 18-Dec-2026, batch B06; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B06_FOR_RAMA_REV1_ line 579 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-01
+  Rama's answer (provenance): df16d08f-A11_STEP8_BATCH L16 'Q1: OPEN'
+  register Resolution (2) (line 6993): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU3 Q2a / Q2a (AUDIT line 5929)
+  entry A11-23 (heading line 6995; question cell line 7001); kind 'confirmation'; batch: title B06, cell B06, raised-with-Rama cell B06 (18-Dec-2026)
+  register states: AUDIT question Q2a, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SB-02; register Impact SB-02 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-02 no row -> SAME BATCH for every record with a row
+  status cell (line 7007): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6602: AUDIT confirmation question Q2a (section 7.8; batch B06); records: ... | 18-Dec-2026, batch B06; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B06_FOR_RAMA_REV1_ line 586 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-02
+  Rama's answer (provenance): df16d08f-A11_STEP8_BATCH L17 'Q2a: OPEN'
+  register Resolution (2) (line 7008): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU3 Q2b / Q2b (AUDIT line 5929)
+  entry A11-24 (heading line 7010; question cell line 7016); kind 'confirmation'; batch: title B06, cell B06, raised-with-Rama cell B06 (18-Dec-2026)
+  register states: AUDIT question Q2b, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SB-02; register Impact SB-02 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-02 no row -> SAME BATCH for every record with a row
+  status cell (line 7022): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6603: AUDIT confirmation question Q2b (section 7.8; batch B06); records: ... | 18-Dec-2026, batch B06; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B06_FOR_RAMA_REV1_ line 592 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-02
+  Rama's answer (provenance): df16d08f-A11_STEP8_BATCH L18 'Q2b: OPEN'
+  register Resolution (2) (line 7023): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU3 Q3a / Q3a (AUDIT line 5930)
+  entry A11-29 (heading line 7085; question cell line 7091); kind 'confirmation'; batch: title B08, cell B08, raised-with-Rama cell B08 (18-Dec-2026)
+  register states: AUDIT question Q3a, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SB-03; register Impact SB-03 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-03 B08 (line 2193) -> SAME BATCH for every record with a row
+  status cell (line 7097): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6608: AUDIT confirmation question Q3a (section 7.8; batch B08); records: ... | 18-Dec-2026, batch B08; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B08_FOR_RAMA_REV1_ line 708 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-03
+  Rama's answer (provenance): 126144b2-A11_B08_RAMA_AN L14 'Q3a - OPEN'; 48327f68-A11_B08_READBAC L15 '- Q3a: OPEN (A11-29).'
+  register Resolution (2) (line 7098): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU3 Q3b / Q3b (AUDIT line 5930)
+  entry A11-30 (heading line 7100; question cell line 7106); kind 'intent'; batch: title B08, cell B08, raised-with-Rama cell B08 (18-Dec-2026)
+  register states: AUDIT question Q3b, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SB-04, SB-32; register Impact SB-04, SB-32 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-04 B08 (line 2194); SB-32 B08 (line 2222) -> SAME BATCH for every record with a row
+  status cell (line 7112): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6609: AUDIT intent question Q3b (section 7.8; batch B08); records: SB-04,... | 18-Dec-2026, batch B08; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B08_FOR_RAMA_REV1_ line 715 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-04, SB-32
+  Rama's answer (provenance): 126144b2-A11_B08_RAMA_AN L16 'Q3b - OPEN'; 48327f68-A11_B08_READBAC L16 '- Q3b: OPEN (A11-30).'
+  register Resolution (2) (line 7113): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU3 Q4 / Q4 (AUDIT line 5931)
+  entry A11-25 (heading line 7025; question cell line 7031); kind 'intent'; batch: title B06, cell B06, raised-with-Rama cell B06 (18-Dec-2026)
+  register states: AUDIT question Q4, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SB-05, SB-06; register Impact SB-05, SB-06 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-05 B06 (line 2195); SB-06 B06 (line 2196) -> SAME BATCH for every record with a row
+  status cell (line 7037): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6604: AUDIT intent question Q4 (section 7.8; batch B06); records: SB-06, ... | 18-Dec-2026, batch B06; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B06_FOR_RAMA_REV1_ line 598 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-06, with SB-05
+  Rama's answer (provenance): df16d08f-A11_STEP8_BATCH L19 'Q4: OPEN'
+  register Resolution (2) (line 7038): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU3 Q5 / Q5 (AUDIT line 5934)
+  entry A11-26 (heading line 7040; question cell line 7046); kind 'intent'; batch: title B06, cell B06, raised-with-Rama cell B06 (18-Dec-2026)
+  register states: AUDIT question Q5, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SB-19; register Impact SB-19 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-19 B06 (line 2209) -> SAME BATCH for every record with a row
+  status cell (line 7052): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6605: AUDIT intent question Q5 (section 7.8; batch B06); records: SB-19 | 18-Dec-2026, batch B06; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B06_FOR_RAMA_REV1_ line 605 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-19
+  Rama's answer (provenance): df16d08f-A11_STEP8_BATCH L20 'Q5: OPEN'
+  register Resolution (2) (line 7053): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU3 Q6a / Q6a (AUDIT line 5935)
+  entry A11-27 (heading line 7055; question cell line 7061); kind 'confirmation'; batch: title B06, cell B06, raised-with-Rama cell B06 (18-Dec-2026)
+  register states: AUDIT question Q6a, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (2 segments) against the AUDIT: EQUAL
+  records: AUDIT SB-46; register Impact SB-46 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-46 no row -> SAME BATCH for every record with a row
+  status cell (line 7067): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6606: AUDIT confirmation question Q6a (section 7.8; batch B06); records: ... | 18-Dec-2026, batch B06; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B06_FOR_RAMA_REV1_ line 616 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-46
+  Rama's answer (provenance): df16d08f-A11_STEP8_BATCH L21 'Q6a: OPEN'
+  register Resolution (2) (line 7068): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU3 Q6b / Q6b (AUDIT line 5935)
+  entry A11-28 (heading line 7070; question cell line 7076); kind 'confirmation'; batch: title B06, cell B06, raised-with-Rama cell B06 (18-Dec-2026)
+  register states: AUDIT question Q6b, section 7.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (2 segments) against the AUDIT: EQUAL
+  records: AUDIT SB-46; register Impact SB-46 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SB-46 no row -> SAME BATCH for every record with a row
+  status cell (line 7082): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6607: AUDIT confirmation question Q6b (section 7.8; batch B06); records: ... | 18-Dec-2026, batch B06; read-back confirmed | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_BATCH_B06_FOR_RAMA_REV1_ line 621 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SB-46
+  Rama's answer (provenance): df16d08f-A11_STEP8_BATCH L22 'Q6b: OPEN'
+  register Resolution (2) (line 7083): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU4 1 / AU4-Q1 (AUDIT line 7756)
+  entry A11-31 (heading line 7115; question cell line 7121); kind 'intent'; batch: title B09, cell B09, raised-with-Rama cell B09 (18-Dec-2026)
+  register states: AUDIT question 1, section 8.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT XF-09; register Impact XF-09 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: XF-09 B09 (line 2234) -> SAME BATCH for every record with a row
+  status cell (line 7127): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6610: AUDIT intent question AU4-Q1 (section 8.8, question 1; batch B09); ... | 18-Dec-2026, part AU4, batch B09; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU4_B09_TO_B12_SHEE line 1796 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: XF-09
+  part sheet section A names it in: B09 L525, B09 L536
+  Rama's answer (provenance): 887cf7f1-A11_AU4_RAMA_AN L12 '- AU4-Q1: OPEN'
+  register Resolution (2) (line 7128): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU4 2 / AU4-Q2 (AUDIT line 7757)
+  entry A11-32 (heading line 7130; question cell line 7136); kind 'intent'; batch: title B10, cell B10, raised-with-Rama cell B10 (18-Dec-2026)
+  register states: AUDIT question 2, section 8.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT XF-16; register Impact XF-16 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: XF-16 B10 (line 2241) -> SAME BATCH for every record with a row
+  status cell (line 7142): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6611: AUDIT intent question AU4-Q2 (section 8.8, question 2; batch B10); ... | 18-Dec-2026, part AU4, batch B10; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU4_B09_TO_B12_SHEE line 1803 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: XF-16
+  part sheet section A names it in: B10 L845, B10 L858
+  Rama's answer (provenance): 887cf7f1-A11_AU4_RAMA_AN L13 '- AU4-Q2: OPEN'
+  register Resolution (2) (line 7143): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU4 3a / AU4-Q3a (AUDIT line 7758)
+  entry A11-33 (heading line 7145; question cell line 7151); kind 'intent'; batch: title B09, cell B09, raised-with-Rama cell B09 (18-Dec-2026)
+  register states: AUDIT question 3a, section 8.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT XF-03; register Impact XF-03 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: XF-03 B09 (line 2228) -> SAME BATCH for every record with a row
+  status cell (line 7157): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6612: AUDIT intent question AU4-Q3a (section 8.8, question 3a; batch B09)... | 18-Dec-2026, part AU4, batch B09; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU4_B09_TO_B12_SHEE line 1810 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: XF-03
+  part sheet section A names it in: B09 L256, B09 L267
+  Rama's answer (provenance): 887cf7f1-A11_AU4_RAMA_AN L14 '- AU4-Q3a: OPEN'
+  register Resolution (2) (line 7158): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU4 3b / AU4-Q3b (AUDIT line 7759)
+  entry A11-34 (heading line 7160; question cell line 7166); kind 'intent'; batch: title B09, cell B09, raised-with-Rama cell B09 (18-Dec-2026)
+  register states: AUDIT question 3b, section 8.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT XF-03; register Impact XF-03 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: XF-03 B09 (line 2228) -> SAME BATCH for every record with a row
+  status cell (line 7172): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6613: AUDIT intent question AU4-Q3b (section 8.8, question 3b; batch B09)... | 18-Dec-2026, part AU4, batch B09; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU4_B09_TO_B12_SHEE line 1816 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: XF-03
+  part sheet section A names it in: B09 L256, B09 L267
+  Rama's answer (provenance): 887cf7f1-A11_AU4_RAMA_AN L15 '- AU4-Q3b: OPEN'
+  register Resolution (2) (line 7173): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU4 3c / AU4-Q3c (AUDIT line 7760)
+  entry A11-35 (heading line 7175; question cell line 7181); kind 'intent'; batch: title B09, cell B09, raised-with-Rama cell B09 (18-Dec-2026)
+  register states: AUDIT question 3c, section 8.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT XF-03; register Impact XF-03 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: XF-03 B09 (line 2228) -> SAME BATCH for every record with a row
+  status cell (line 7187): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6614: AUDIT intent question AU4-Q3c (section 8.8, question 3c; batch B09)... | 18-Dec-2026, part AU4, batch B09; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU4_B09_TO_B12_SHEE line 1822 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: XF-03
+  part sheet section A names it in: B09 L256, B09 L267
+  Rama's answer (provenance): 887cf7f1-A11_AU4_RAMA_AN L16 '- AU4-Q3c: OPEN'
+  register Resolution (2) (line 7188): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU5 Q-1 / AU5-Q1 (AUDIT line 9438)
+  entry A11-37 (heading line 7205; question cell line 7211); kind 'intent'; batch: title B13, cell B13, raised-with-Rama cell B13 (18-Dec-2026)
+  register states: AUDIT question Q-1, section 9.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT GT-01; register Impact GT-01 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: GT-01 B13 (line 2265) -> SAME BATCH for every record with a row
+  status cell (line 7217): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6616: AUDIT intent question AU5-Q1 (section 9.8, question Q-1; batch B13)... | 18-Dec-2026, part AU5, batch B13; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU5_B13_TO_B15_SHEE line 1476 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: GT-01
+  part sheet section A names it in: B13 L186
+  Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L14 '- AU5-Q1 — OPEN'
+  register Resolution (2) (line 7218): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU5 Q-2 / AU5-Q2 (AUDIT line 9439)
+  entry A11-38 (heading line 7220; question cell line 7226); kind 'intent'; batch: title B13, cell B13, raised-with-Rama cell B13 (18-Dec-2026)
+  register states: AUDIT question Q-2, section 9.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT GT-02; register Impact GT-02 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: GT-02 B13 (line 2266) -> SAME BATCH for every record with a row
+  status cell (line 7232): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6617: AUDIT intent question AU5-Q2 (section 9.8, question Q-2; batch B13)... | 18-Dec-2026, part AU5, batch B13; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU5_B13_TO_B15_SHEE line 1483 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: GT-02
+  part sheet section A names it in: B13 L227, B13 L240
+  Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L15 '- AU5-Q2 — OPEN'
+  register Resolution (2) (line 7233): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU5 Q-3 / AU5-Q3 (AUDIT line 9440)
+  entry A11-39 (heading line 7235; question cell line 7241); kind 'intent'; batch: title B13, cell B13, raised-with-Rama cell B13 (18-Dec-2026)
+  register states: AUDIT question Q-3, section 9.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT GT-04; register Impact GT-04 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: GT-04 B13 (line 2268) -> SAME BATCH for every record with a row
+  status cell (line 7247): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6618: AUDIT intent question AU5-Q3 (section 9.8, question Q-3; batch B13)... | 18-Dec-2026, part AU5, batch B13; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU5_B13_TO_B15_SHEE line 1490 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: GT-04
+  part sheet section A names it in: B13 L380, B13 L392
+  Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L16 '- AU5-Q3 — OPEN'
+  register Resolution (2) (line 7248): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU5 Q-4 / AU5-Q4 (AUDIT line 9441)
+  entry A11-40 (heading line 7250; question cell line 7256); kind 'intent'; batch: title B14, cell B14, raised-with-Rama cell B14 (18-Dec-2026)
+  register states: AUDIT question Q-4, section 9.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT GT-10; register Impact GT-10 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: GT-10 B14 (line 2274) -> SAME BATCH for every record with a row
+  status cell (line 7262): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6619: AUDIT intent question AU5-Q4 (section 9.8, question Q-4; batch B14)... | 18-Dec-2026, part AU5, batch B14; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU5_B13_TO_B15_SHEE line 1496 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: GT-10
+  part sheet section A names it in: B14 L575, B14 L586
+  Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L17 '- AU5-Q4 — OPEN'
+  register Resolution (2) (line 7263): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU5 Q-5 / AU5-Q5 (AUDIT line 9442)
+  entry A11-41 (heading line 7265; question cell line 7271); kind 'intent'; batch: title B15, cell B15, raised-with-Rama cell B15 (18-Dec-2026)
+  register states: AUDIT question Q-5, section 9.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT GT-13; register Impact GT-13 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: GT-13 B15 (line 2277) -> SAME BATCH for every record with a row
+  status cell (line 7277): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6620: AUDIT intent question AU5-Q5 (section 9.8, question Q-5; batch B15)... | 18-Dec-2026, part AU5, batch B15; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU5_B13_TO_B15_SHEE line 1502 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: GT-13
+  part sheet section A names it in: B15 L1010, B15 L1020
+  Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L18 '- AU5-Q5 — OPEN'
+  register Resolution (2) (line 7278): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU5 Q-6 / AU5-Q6 (AUDIT line 9443)
+  entry A11-42 (heading line 7280; question cell line 7286); kind 'intent'; batch: title B15, cell B15, raised-with-Rama cell B15 (18-Dec-2026)
+  register states: AUDIT question Q-6, section 9.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT GT-18; register Impact GT-18 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: GT-18 B15 (line 2282) -> SAME BATCH for every record with a row
+  status cell (line 7292): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6621: AUDIT intent question AU5-Q6 (section 9.8, question Q-6; batch B15)... | 18-Dec-2026, part AU5, batch B15; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU5_B13_TO_B15_SHEE line 1508 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: GT-18
+  part sheet section A names it in: B15 L1251, B15 L1262
+  Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L19 '- AU5-Q6 — OPEN'
+  register Resolution (2) (line 7293): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU5 Q-7 / AU5-Q7 (AUDIT line 9444)
+  entry A11-43 (heading line 7295; question cell line 7301); kind 'intent'; batch: title B15, cell B15, raised-with-Rama cell B15 (18-Dec-2026)
+  register states: AUDIT question Q-7, section 9.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT GT-20; register Impact GT-20 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: GT-20 B15 (line 2284) -> SAME BATCH for every record with a row
+  status cell (line 7307): History: OPEN QUESTION, Rama answered OPEN 18-Dec-2026
+  summary row line 6622: AUDIT intent question AU5-Q7 (section 9.8, question Q-7; batch B15)... | 18-Dec-2026, part AU5, batch B15; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU5_B13_TO_B15_SHEE line 1514 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: GT-20
+  part sheet section A names it in: B15 L1343, B15 L1351
+  Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L20 '- AU5-Q7 — OPEN'
+  register Resolution (2) (line 7308): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU6 1 / AU6-Q1 (AUDIT line 10399)
+  entry A11-46 (heading line 7340; question cell line 7346); kind 'intent'; batch: title B16, cell B16, raised-with-Rama cell B16 (19-Dec-2026)
+  register states: AUDIT question 1, section 10.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SH-01; register Impact SH-01 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SH-01 B16 (line 2298) -> SAME BATCH for every record with a row
+  status cell (line 7352): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6625: AUDIT intent question AU6-Q1 (section 10.8, question 1; batch B16);... | 19-Dec-2026, part AU6, batch B16; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU6_B16_TO_B19_SHEE line 1679 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SH-01
+  part sheet section A names it in: B16 L189, B16 L198
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU6_ L12 '- AU6-Q1: OPEN'
+  register Resolution (2) (line 7353): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU6 2 / AU6-Q2 (AUDIT line 10400)
+  entry A11-47 (heading line 7355; question cell line 7361); kind 'intent'; batch: title B16, cell B16, raised-with-Rama cell B16 (19-Dec-2026)
+  register states: AUDIT question 2, section 10.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SH-06; register Impact SH-06 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SH-06 B16 (line 2303) -> SAME BATCH for every record with a row
+  status cell (line 7367): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6626: AUDIT intent question AU6-Q2 (section 10.8, question 2; batch B16);... | 19-Dec-2026, part AU6, batch B16; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU6_B16_TO_B19_SHEE line 1685 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SH-06
+  part sheet section A names it in: B16 L447, B16 L457
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU6_ L13 '- AU6-Q2: OPEN'
+  register Resolution (2) (line 7368): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU6 3 / AU6-Q3 (AUDIT line 10401)
+  entry A11-48 (heading line 7370; question cell line 7376); kind 'intent'; batch: title B16, cell B16, raised-with-Rama cell B16 (19-Dec-2026)
+  register states: AUDIT question 3, section 10.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SH-05; register Impact SH-05 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SH-05 B16 (line 2302) -> SAME BATCH for every record with a row
+  status cell (line 7382): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6627: AUDIT intent question AU6-Q3 (section 10.8, question 3; batch B16);... | 19-Dec-2026, part AU6, batch B16; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU6_B16_TO_B19_SHEE line 1692 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SH-05
+  part sheet section A names it in: B16 L394, B16 L403
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU6_ L14 '- AU6-Q3: OPEN'
+  register Resolution (2) (line 7383): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU6 4 / AU6-Q4 (AUDIT line 10402)
+  entry A11-49 (heading line 7385; question cell line 7391); kind 'intent'; batch: title B19, cell B19, raised-with-Rama cell B19 (19-Dec-2026)
+  register states: AUDIT question 4, section 10.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SH-22; register Impact SH-22 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SH-22 B19 (line 2319) -> SAME BATCH for every record with a row
+  status cell (line 7397): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6628: AUDIT intent question AU6-Q4 (section 10.8, question 4; batch B19);... | 19-Dec-2026, part AU6, batch B19; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU6_B16_TO_B19_SHEE line 1698 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SH-22
+  part sheet section A names it in: B19 L1500, B19 L1508
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU6_ L15 '- AU6-Q4: OPEN'
+  register Resolution (2) (line 7398): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU6 5a / AU6-Q5a (AUDIT line 10404)
+  entry A11-50 (heading line 7400; question cell line 7406); kind 'recall'; batch: title B16, cell B16, raised-with-Rama cell B16 (19-Dec-2026)
+  register states: AUDIT question 5a, section 10.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SH-29; register Impact SH-29 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SH-29 B16 (line 2325) -> SAME BATCH for every record with a row
+  status cell (line 7412): Recollection: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6629: AUDIT recall question AU6-Q5a (section 10.8, question 5a; batch B16... | 19-Dec-2026, part AU6, batch B16; read-bac... | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2... -> CONSISTENT
+  sheet A11_STEP8_PART_AU6_B16_TO_B19_SHEE line 1704 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SH-29 (UNKNOWN / NOT ESTABLISHED...
+  part sheet section A names it in: no batch section
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU6_ L16 '- AU6-Q5a: OPEN'
+  register Resolution (2) (line 7413): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU6 5b / AU6-Q5b (AUDIT line 10405)
+  entry A11-51 (heading line 7415; question cell line 7421); kind 'recall'; batch: title B16, cell B16, raised-with-Rama cell B16 (19-Dec-2026)
+  register states: AUDIT question 5b, section 10.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SH-29; register Impact SH-29 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SH-29 B16 (line 2325) -> SAME BATCH for every record with a row
+  status cell (line 7427): Recollection: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6630: AUDIT recall question AU6-Q5b (section 10.8, question 5b; batch B16... | 19-Dec-2026, part AU6, batch B16; read-bac... | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2... -> CONSISTENT
+  sheet A11_STEP8_PART_AU6_B16_TO_B19_SHEE line 1709 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SH-29 (UNKNOWN / NOT ESTABLISHED...
+  part sheet section A names it in: no batch section
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU6_ L17 '- AU6-Q5b: OPEN'
+  register Resolution (2) (line 7428): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU6 5c / AU6-Q5c (AUDIT line 10406)
+  entry A11-52 (heading line 7430; question cell line 7436); kind 'recall'; batch: title B16, cell B16, raised-with-Rama cell B16 (19-Dec-2026)
+  register states: AUDIT question 5c, section 10.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT SH-29; register Impact SH-29 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: SH-29 B16 (line 2325) -> SAME BATCH for every record with a row
+  status cell (line 7442): Recollection: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6631: AUDIT recall question AU6-Q5c (section 10.8, question 5c; batch B16... | 19-Dec-2026, part AU6, batch B16; read-bac... | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2... -> CONSISTENT
+  sheet A11_STEP8_PART_AU6_B16_TO_B19_SHEE line 1714 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: SH-29 (UNKNOWN / NOT ESTABLISHED...
+  part sheet section A names it in: B16 L495
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU6_ L18 '- AU6-Q5c: OPEN'
+  register Resolution (2) (line 7443): 2 quoted string(s), 2 found in Rama's file (verbatim)
+AU7 Q-01 / AU7-Q1 (AUDIT line 11751)
+  entry A11-53 (heading line 7445; question cell line 7451); kind 'intent'; batch: title B20, cell B20, raised-with-Rama cell B20 (19-Dec-2026)
+  register states: AUDIT question Q-01, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-01; register Impact LC-01 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-01 B20 (line 2329) -> SAME BATCH for every record with a row
+  status cell (line 7457): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6632: AUDIT intent question AU7-Q1 (section 11.8, Q-01; batch B20); recor... | 19-Dec-2026, part AU7, batch B20; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1155 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-01
+  part sheet section A names it in: B20 L199, B20 L214
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L13 '- AU7-Q1: OPEN'
+  register Resolution (2) (line 7458): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU7 Q-02 / AU7-Q2 (AUDIT line 11752)
+  entry A11-54 (heading line 7460; question cell line 7466); kind 'intent'; batch: title B20, cell B20, raised-with-Rama cell B20 (19-Dec-2026)
+  register states: AUDIT question Q-02, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-02; register Impact LC-02 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-02 B20 (line 2330) -> SAME BATCH for every record with a row
+  status cell (line 7472): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6633: AUDIT intent question AU7-Q2 (section 11.8, Q-02; batch B20); recor... | 19-Dec-2026, part AU7, batch B20; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1161 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-02
+  part sheet section A names it in: B20 L262, B20 L274
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L14 '- AU7-Q2: OPEN'
+  register Resolution (2) (line 7473): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU7 Q-03 / AU7-Q3 (AUDIT line 11753)
+  entry A11-55 (heading line 7475; question cell line 7481); kind 'intent'; batch: title B20, cell B20, raised-with-Rama cell B20 (19-Dec-2026)
+  register states: AUDIT question Q-03, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-03; register Impact LC-03 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-03 B20 (line 2331) -> SAME BATCH for every record with a row
+  status cell (line 7487): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6634: AUDIT intent question AU7-Q3 (section 11.8, Q-03; batch B20); recor... | 19-Dec-2026, part AU7, batch B20; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1167 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-03
+  part sheet section A names it in: B20 L315, B20 L331
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L15 '- AU7-Q3: OPEN'
+  register Resolution (2) (line 7488): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU7 Q-04 / AU7-Q4 (AUDIT line 11754)
+  entry A11-56 (heading line 7490; question cell line 7496); kind 'intent'; batch: title B20, cell B20, raised-with-Rama cell B20 (19-Dec-2026)
+  register states: AUDIT question Q-04, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-05; register Impact LC-05 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-05 B20 (line 2333) -> SAME BATCH for every record with a row
+  status cell (line 7502): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6635: AUDIT intent question AU7-Q4 (section 11.8, Q-04; batch B20); recor... | 19-Dec-2026, part AU7, batch B20; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1173 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-05
+  part sheet section A names it in: B20 L379, B20 L390, B20 L393
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L16 '- AU7-Q4: OPEN'
+  register Resolution (2) (line 7503): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU7 Q-05 / AU7-Q5 (AUDIT line 11755)
+  entry A11-58 (heading line 7520; question cell line 7526); kind 'intent'; batch: title B20, cell B20, raised-with-Rama cell B20 (19-Dec-2026)
+  register states: AUDIT question Q-05, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-08; register Impact LC-08 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-08 B20 (line 2336) -> SAME BATCH for every record with a row
+  status cell (line 7532): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6637: AUDIT intent question AU7-Q5 (section 11.8, Q-05; batch B20); recor... | 19-Dec-2026, part AU7, batch B20; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1185 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-08
+  part sheet section A names it in: B20 L609, B20 L619
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L18 '- AU7-Q5: OPEN'
+  register Resolution (2) (line 7533): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU7 Q-06 / AU7-Q6 (AUDIT line 11756)
+  entry A11-59 (heading line 7535; question cell line 7541); kind 'intent'; batch: title B21, cell B21, raised-with-Rama cell B21 (19-Dec-2026)
+  register states: AUDIT question Q-06, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-10; register Impact LC-10 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-10 B21 (line 2338) -> SAME BATCH for every record with a row
+  status cell (line 7547): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6638: AUDIT intent question AU7-Q6 (section 11.8, Q-06; batch B21); recor... | 19-Dec-2026, part AU7, batch B21; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1191 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-10
+  part sheet section A names it in: B21 L832, B21 L842
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L19 '- AU7-Q6: OPEN'
+  register Resolution (2) (line 7548): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU7 Q-07 / AU7-Q7 (AUDIT line 11757)
+  entry A11-60 (heading line 7550; question cell line 7556); kind 'intent'; batch: title B21, cell B21, raised-with-Rama cell B21 (19-Dec-2026)
+  register states: AUDIT question Q-07, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-15; register Impact LC-15 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-15 B21 (line 2343) -> SAME BATCH for every record with a row
+  status cell (line 7562): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6639: AUDIT intent question AU7-Q7 (section 11.8, Q-07; batch B21); recor... | 19-Dec-2026, part AU7, batch B21; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1197 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-15
+  part sheet section A names it in: B21 L1053, B21 L1065
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L20 '- AU7-Q7: OPEN'
+  register Resolution (2) (line 7563): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+AU7 Q-08 / AU7-Q8 (AUDIT line 11758)
+  entry A11-61 (heading line 7565; question cell line 7571); kind 'intent'; batch: title B21, cell B21, raised-with-Rama cell B21 (19-Dec-2026)
+  register states: AUDIT question Q-08, section 11.8, wording unchanged: True -> MATCHES the AUDIT's ID and section
+  register wording (1 segment) against the AUDIT: EQUAL
+  records: AUDIT LC-16; register Impact LC-16 -> SAME
+  Audit Findings Register rows' 'Raised with Rama' batch: LC-16 B21 (line 2344) -> SAME BATCH for every record with a row
+  status cell (line 7577): History: OPEN QUESTION, Rama answered OPEN 19-Dec-2026
+  summary row line 6640: AUDIT intent question AU7-Q8 (section 11.8, Q-08; batch B21); recor... | 19-Dec-2026, part AU7, batch B21; read-bac... | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026);... -> CONSISTENT
+  sheet A11_STEP8_PART_AU7_B20_AND_B21_SHE line 1203 (provenance): wording against the AUDIT: EQUAL; Record IDs covered by this answer: LC-16
+  part sheet section A names it in: B21 L1109, B21 L1122
+  Rama's answer (provenance): REPLY_TO_CLAUDE_A11_AU7_ L21 '- AU7-Q8: OPEN'
+  register Resolution (2) (line 7578): 2 quoted string(s), 2 found in Rama's file (verbatim, whitespace-normalised)
+
+SECTION 3. B00: THE FIVE SUB-QUESTIONS OF THE STUDY'S THREE ITEMS (STUDY 19.1; AUDIT 12.1)
+AUDIT 12.1 quotation (lines 11829-11842, '>' removed) against STUDY 19.1 (lines 967-977, after the heading): EQUAL
+A11-01 (line 6665) item 1 P7-S129: 1 quoted segment(s), each found in: STUDY/AUDIT/sheet -> FOUND VERBATIM
+  status (line 6677): OPEN FOR RAMA, Rama answered OPEN 17-Dec-2026; raised 17-Dec-2026, batch B00; Rama's answer (provenance): 883c10a9-RAMA_REPLY_TO_C L9 '1. P7-S129: OPEN'
+  register Resolution (2): 2 quoted string(s), 2 found in Rama's file
+  summary row line 6580: STUDY item P7-S129 (routing question; batch-B00 item 1); records: G... | 17-Dec-2026, batch B00; read-back confirmed | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 considerat... -> CONSISTENT
+A11-02 (line 6680) item 2 P7-S130: 1 quoted segment(s), each found in: STUDY/AUDIT/sheet -> FOUND VERBATIM
+  status (line 6692): OPEN FOR RAMA, Rama answered OPEN 17-Dec-2026; raised 17-Dec-2026, batch B00; Rama's answer (provenance): 883c10a9-RAMA_REPLY_TO_C L10 '2. P7-S130: OPEN'
+  register Resolution (2): 2 quoted string(s), 2 found in Rama's file
+  summary row line 6581: STUDY item P7-S130 (routing question; batch-B00 item 2); records: G... | 17-Dec-2026, batch B00; read-back confirmed | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 considerat... -> CONSISTENT
+A11-03 (line 6695) item 3 P7-S132 SQ1: 2 quoted segment(s), each found in: STUDY/AUDIT/sheet; STUDY/AUDIT/sheet -> FOUND VERBATIM
+  status (line 6707): OPEN FOR RAMA, Rama answered OPEN 17-Dec-2026; raised 17-Dec-2026, batch B00; Rama's answer (provenance): 883c10a9-RAMA_REPLY_TO_C L11 '3. P7-S132 SQ1: OPEN'
+  register Resolution (2): 2 quoted string(s), 2 found in Rama's file
+  summary row line 6582: STUDY item P7-S132 SQ1 (routing question; batch-B00 item 3); record... | 17-Dec-2026, batch B00; read-back confirmed | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 considerat... -> CONSISTENT
+A11-04 (line 6710) item 4 P7-S132 SQ2: 3 quoted segment(s), each found in: STUDY/AUDIT/sheet; STUDY/AUDIT/sheet; STUDY/AUDIT/sheet -> FOUND VERBATIM
+  status (line 6722): OPEN FOR RAMA, Rama answered OPEN 17-Dec-2026; raised 17-Dec-2026, batch B00; Rama's answer (provenance): 883c10a9-RAMA_REPLY_TO_C L12 '4. P7-S132 SQ2: OPEN'
+  register Resolution (2): 2 quoted string(s), 2 found in Rama's file
+  summary row line 6583: STUDY item P7-S132 SQ2 (routing question; batch-B00 item 4); record... | 17-Dec-2026, batch B00; read-back confirmed | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 considerat... -> CONSISTENT
+A11-05 (line 6725) item 5 P7-S132 SQ3: 2 quoted segment(s), each found in: STUDY/AUDIT/sheet; STUDY/AUDIT/sheet -> FOUND VERBATIM
+  status (line 6737): OPEN FOR RAMA, Rama answered OPEN 17-Dec-2026; raised 17-Dec-2026, batch B00; Rama's answer (provenance): 883c10a9-RAMA_REPLY_TO_C L13 '5. P7-S132 SQ3: OPEN'
+  register Resolution (2): 2 quoted string(s), 2 found in Rama's file
+  summary row line 6584: STUDY item P7-S132 SQ3 (routing question; batch-B00 item 5); record... | 17-Dec-2026, batch B00; read-back confirmed | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 considerat... -> CONSISTENT
+
+SECTION 4. THE FIVE CONTESTED KNOWN DEFECT READINGS (entries in A11-01 to A11-61; not AUDIT draft questions)
+A11-16 (line 6890) R-1 of record RQ-06, batch B03 (title B03); records in Impact: RQ-06
+  status (line 6902): Reading: OPEN QUESTION, Rama answered OPEN 18-Dec-2026; Rama's answer (provenance): a4157618-A11_B03_RAMA_AN L17 'R-1 (RQ-06): OPEN'; Resolution (2) quotes 2, found 2
+  Audit Findings Register row's batch: RQ-06 B03 (line 2164) -> SAME; summary row line 6595 -> CONSISTENT
+A11-17 (line 6905) R-2 of record RQ-26, batch B03 (title B03); records in Impact: RQ-26
+  status (line 6917): Reading: OPEN QUESTION, Rama answered OPEN 18-Dec-2026; Rama's answer (provenance): a4157618-A11_B03_RAMA_AN L18 'R-2 (RQ-26): OPEN'; Resolution (2) quotes 2, found 2
+  Audit Findings Register row's batch: RQ-26 B03 (line 2184) -> SAME; summary row line 6596 -> CONSISTENT
+A11-36 (line 7190) R-3 of record XF-22, batch B11 (title B11); records in Impact: XF-22
+  status (line 7202): Reading: OPEN QUESTION, Rama answered OPEN 18-Dec-2026; Rama's answer (provenance): 887cf7f1-A11_AU4_RAMA_AN L20 '- R-3 (XF-22): OPEN'; Resolution (2) quotes 2, found 2
+  Audit Findings Register row's batch: XF-22 B11 (line 2246) -> SAME; summary row line 6615 -> CONSISTENT
+A11-44 (line 7310) R-4 of record GT-13, batch B15 (title B15); records in Impact: GT-13
+  status (line 7322): Reading: OPEN QUESTION, Rama answered OPEN 18-Dec-2026; Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L28 '- R-4 (GT-13) — OPEN'; Resolution (2) quotes 2, found 2
+  Audit Findings Register row's batch: GT-13 B15 (line 2277) -> SAME; summary row line 6623 -> CONSISTENT
+A11-45 (line 7325) R-5 of record GT-18, batch B15 (title B15); records in Impact: GT-18
+  status (line 7337): Reading: OPEN QUESTION, Rama answered OPEN 18-Dec-2026; Rama's answer (provenance): 6a1a4d0e-A11_AU5_RAMA_AN L29 '- R-5 (GT-18) — OPEN'; Resolution (2) quotes 2, found 2
+  Audit Findings Register row's batch: GT-18 B15 (line 2282) -> SAME; summary row line 6624 -> CONSISTENT
+
+SECTION 5. THE QUESTION TABLE (question ID | part | AUDIT line | batch | entry | answer | wording)
+Q-01a | AU1 Q-01a | 2542 | B01 | A11-06 | OPEN | EQUAL
+Q-01b | AU1 Q-01b | 2543 | B01 | A11-07 | OPEN | EQUAL
+Q-02 | AU1 Q-02 | 2544 | B02 | A11-12 | OPEN | EQUAL
+Q-03a | AU1 Q-03a | 2545 | B01 | A11-08 | OPEN | EQUAL
+Q-03b | AU1 Q-03b | 2546 | B01 | A11-09 | OPEN | EQUAL
+AU1-Q4 | AU1 Q-04 | 2547 | B20 | A11-57 | OPEN | EQUAL
+Q-05 | AU1 Q-05 | 2548 | B01 | A11-10 | OPEN | EQUAL
+Q-06 | AU1 Q-06 | 2549 | B02 | A11-13 | OPEN | EQUAL
+Q-07 | AU1 Q-07 | 2550 | B01 | A11-11 | OPEN | EQUAL
+D-01 | AU2 D-01 | 4143 | B03 | A11-14 | OPEN | EQUAL
+D-02 | AU2 D-02 | 4144 | B03 | A11-15 | OPEN | EQUAL
+D-03 | AU2 D-03 | 4145 | B04 | A11-18 | OPEN | EQUAL
+D-04 | AU2 D-04 | 4146 | B05 | A11-20 | OPEN | EQUAL
+D-05 | AU2 D-05 | 4147 | B04 | A11-19 | OPEN | EQUAL
+D-06 | AU2 D-06 | 4148 | B05 | A11-21 | OPEN | EQUAL
+Q1 | AU3 Q1 | 5926 | B06 | A11-22 | OPEN | EQUAL
+Q2a | AU3 Q2a | 5929 | B06 | A11-23 | OPEN | EQUAL
+Q2b | AU3 Q2b | 5929 | B06 | A11-24 | OPEN | EQUAL
+Q3a | AU3 Q3a | 5930 | B08 | A11-29 | OPEN | EQUAL
+Q3b | AU3 Q3b | 5930 | B08 | A11-30 | OPEN | EQUAL
+Q4 | AU3 Q4 | 5931 | B06 | A11-25 | OPEN | EQUAL
+Q5 | AU3 Q5 | 5934 | B06 | A11-26 | OPEN | EQUAL
+Q6a | AU3 Q6a | 5935 | B06 | A11-27 | OPEN | EQUAL
+Q6b | AU3 Q6b | 5935 | B06 | A11-28 | OPEN | EQUAL
+AU4-Q1 | AU4 1 | 7756 | B09 | A11-31 | OPEN | EQUAL
+AU4-Q2 | AU4 2 | 7757 | B10 | A11-32 | OPEN | EQUAL
+AU4-Q3a | AU4 3a | 7758 | B09 | A11-33 | OPEN | EQUAL
+AU4-Q3b | AU4 3b | 7759 | B09 | A11-34 | OPEN | EQUAL
+AU4-Q3c | AU4 3c | 7760 | B09 | A11-35 | OPEN | EQUAL
+AU5-Q1 | AU5 Q-1 | 9438 | B13 | A11-37 | OPEN | EQUAL
+AU5-Q2 | AU5 Q-2 | 9439 | B13 | A11-38 | OPEN | EQUAL
+AU5-Q3 | AU5 Q-3 | 9440 | B13 | A11-39 | OPEN | EQUAL
+AU5-Q4 | AU5 Q-4 | 9441 | B14 | A11-40 | OPEN | EQUAL
+AU5-Q5 | AU5 Q-5 | 9442 | B15 | A11-41 | OPEN | EQUAL
+AU5-Q6 | AU5 Q-6 | 9443 | B15 | A11-42 | OPEN | EQUAL
+AU5-Q7 | AU5 Q-7 | 9444 | B15 | A11-43 | OPEN | EQUAL
+AU6-Q1 | AU6 1 | 10399 | B16 | A11-46 | OPEN | EQUAL
+AU6-Q2 | AU6 2 | 10400 | B16 | A11-47 | OPEN | EQUAL
+AU6-Q3 | AU6 3 | 10401 | B16 | A11-48 | OPEN | EQUAL
+AU6-Q4 | AU6 4 | 10402 | B19 | A11-49 | OPEN | EQUAL
+AU6-Q5a | AU6 5a | 10404 | B16 | A11-50 | OPEN | EQUAL
+AU6-Q5b | AU6 5b | 10405 | B16 | A11-51 | OPEN | EQUAL
+AU6-Q5c | AU6 5c | 10406 | B16 | A11-52 | OPEN | EQUAL
+AU7-Q1 | AU7 Q-01 | 11751 | B20 | A11-53 | OPEN | EQUAL
+AU7-Q2 | AU7 Q-02 | 11752 | B20 | A11-54 | OPEN | EQUAL
+AU7-Q3 | AU7 Q-03 | 11753 | B20 | A11-55 | OPEN | EQUAL
+AU7-Q4 | AU7 Q-04 | 11754 | B20 | A11-56 | OPEN | EQUAL
+AU7-Q5 | AU7 Q-05 | 11755 | B20 | A11-58 | OPEN | EQUAL
+AU7-Q6 | AU7 Q-06 | 11756 | B21 | A11-59 | OPEN | EQUAL
+AU7-Q7 | AU7 Q-07 | 11757 | B21 | A11-60 | OPEN | EQUAL
+AU7-Q8 | AU7 Q-08 | 11758 | B21 | A11-61 | OPEN | EQUAL
+P7-S129 | STUDY 19.1 | 967 | B00 | A11-01 | OPEN | FOUND VERBATIM
+P7-S130 | STUDY 19.1 | 967 | B00 | A11-02 | OPEN | FOUND VERBATIM
+P7-S132 SQ1 | STUDY 19.1 | 967 | B00 | A11-03 | OPEN | FOUND VERBATIM
+P7-S132 SQ2 | STUDY 19.1 | 967 | B00 | A11-04 | OPEN | FOUND VERBATIM
+P7-S132 SQ3 | STUDY 19.1 | 967 | B00 | A11-05 | OPEN | FOUND VERBATIM
+R-1 (RQ-06) | reading - | 0 | B03 | A11-16 | OPEN | n/a (a reading)
+R-2 (RQ-26) | reading - | 0 | B03 | A11-17 | OPEN | n/a (a reading)
+R-3 (XF-22) | reading - | 0 | B11 | A11-36 | OPEN | n/a (a reading)
+R-4 (GT-13) | reading - | 0 | B15 | A11-44 | OPEN | n/a (a reading)
+R-5 (GT-18) | reading - | 0 | B15 | A11-45 | OPEN | n/a (a reading)
+
+SECTION 6. COUNTS
+register entries A11-01 to A11-61 read: 61; by kind: confirmation 5, intent 42, reading 5, recall 4, routing 5
+status forms: History: OPEN QUESTION, Rama answered OPEN: 47; OPEN FOR RAMA, Rama answered OPEN: 5; Reading: OPEN QUESTION, Rama answered OPEN: 5; Recollection: OPEN QUESTION, Rama answered OPEN: 4
+AUDIT draft questions: 51; mapped one to one to an entry: 51; wording EQUAL 51, DIFFERENT 0
+question entries not mapped to an AUDIT question: none; unparsed entries: none
+batch: entry title = question cell = 'Raised with Rama' cell: 61 of 61
+rows in the question table: 61 (51 questions + 5 B00 items + 5 readings expected = 61)
+answers OPEN in the table: 61
+provenance files read (SHA-256, first 8): A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt 60cd8984; 887cf7f1-A11_AU4_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt 2bbc7399; A11_STEP8_PART_AU5_B13_TO_B15_SHEET_FOR_RAMA_REV1_2026-12-18.txt d573069d; 6a1a4d0e-A11_AU5_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt 7ac2131a; A11_STEP8_PART_AU6_B16_TO_B19_SHEET_FOR_RAMA_REV1_2026-12-19.txt 1aad52d2; REPLY_TO_CLAUDE_A11_AU6_RAMA_DECISIONS_2026-12-19.txt 988e16d1; A11_STEP8_PART_AU7_B20_AND_B21_SHEET_FOR_RAMA_REV1_2026-12-19.txt 4cfbb836; REPLY_TO_CLAUDE_A11_AU7_RAMA_DECISIONS_2026-12-19.txt 46d09f30; A11_STEP8_BATCH_B00_FOR_RAMA_REV1_2026-12-17.txt f8b204e2; 883c10a9-RAMA_REPLY_TO_CLAUDE_A11_B00_ALL_OPEN_PHASE2_SUGGESTIONS_ACCEPTED_2026-12-17.txt 29057335; A11_STEP8_BATCH_B01_FOR_RAMA_REV1_2026-12-17.txt bd8b6017; 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt 09749e59; A11_STEP8_BATCH_B02_FOR_RAMA_REV1_2026-12-18.txt 31ee131a; c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRUCTIONS_FOR_CLAUDE_2026-12-18.txt 5ef49edd; A11_STEP8_BATCH_B03_FOR_RAMA_REV1_2026-12-18.txt a0560386; a4157618-A11_B03_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt 5ab29c92; A11_STEP8_BATCH_B04_FOR_RAMA_REV1_2026-12-18.txt f19bc0f0; a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt dfe11445; A11_STEP8_BATCH_B05_FOR_RAMA_REV1_2026-12-18.txt 27ebc468; 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt a5411a78; A11_STEP8_BATCH_B06_FOR_RAMA_REV1_2026-12-18.txt b3a99903; df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt 46056ef8; A11_STEP8_BATCH_B07_FOR_RAMA_REV1_2026-12-18.txt 7c10b88d; A11_STEP8_BATCH_B08_FOR_RAMA_REV1_2026-12-18.txt 6fbb5469; 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRUCTIONS_FOR_CLAUDE_2026-12-18.txt 12d109b7; 48327f68-A11_B08_READBACK_CONFIRMATION_FOR_CLAUDE_2026-12-18.txt 44d066b6
+items to look at: 0

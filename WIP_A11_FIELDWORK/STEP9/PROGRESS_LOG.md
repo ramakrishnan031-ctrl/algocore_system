@@ -36,3 +36,5 @@
 20-Dec-2026 11:19 IST step9-drafter C15 done (work/c15_denominator.py -> raw/C15_denominator.txt 0077292b): PASS on the reconciliation (212 = 208 ISSUE and UNKNOWN blocks + 4 MATCH blocks SB-02, SB-46, XF-20, SH-28; one class per block, none counted twice); POINT S9-P04 (14.2 counts by block, the parts' n.6 lists by ISSUE and UNKNOWN record with FP-17 and SB-04 in two lists; the TCR's 119 names neither unit)
 20-Dec-2026 11:19 IST step9-drafter backup "step9-drafter C15 done" SAVED AND VERIFIED (wip/a11-fieldwork @ f2d1236b, 42 files, 0 findings)
 20-Dec-2026 11:20 IST step9-drafter closing sections 3 (DISCREPANCIES: S9-D01 to S9-D04) and 4 (POINTS: S9-P01, S9-P03, S9-P04; S9-P02 not used) done
+20-Dec-2026 11:21 IST step9-drafter backup "step9-drafter sections 3 and 4 done" SAVED AND VERIFIED (wip/a11-fieldwork @ b66faf71, 42 files, 0 findings)
+20-Dec-2026 11:23 IST step9-drafter closing section 5 (FOR STEP 10) done: lists 5.1 to 5.10; entry lists by work/c50_step10.py -> raw/C50_step10.txt (84 entries, every summary status OPEN)

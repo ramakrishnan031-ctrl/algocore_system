@@ -1,0 +1,445 @@
+C50 — FOR STEP 10 LISTS — raw output of work/c50_step10.py
+Commit: 35a0516495c0ed0992ceed86247fefc7bac04f56; Open Issues Register doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md
+
+====================================================================================================
+A. EVERY A11 ENTRY (summary row cells as recorded: ID | subject | raised | status)
+  A11-01 | summary line 6580 | entry line 6665
+     subject: STUDY item P7-S129 (routing question; batch-B00 item 1); records: GT-03
+     raised:  17-Dec-2026, batch B00; read-back confirmed
+     status:  OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved
+  A11-02 | summary line 6581 | entry line 6680
+     subject: STUDY item P7-S130 (routing question; batch-B00 item 2); records: GT-02, GT-08, GT-32, RQ-27, GT-04, GT-06, GT-23, GT-51, LC-03, LC-06; MATCH, no batch: GT-43, GT-47
+     raised:  17-Dec-2026, batch B00; read-back confirmed
+     status:  OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved
+  A11-03 | summary line 6582 | entry line 6695
+     subject: STUDY item P7-S132 SQ1 (routing question; batch-B00 item 3); records: LC-11; MATCH, no batch: XF-48
+     raised:  17-Dec-2026, batch B00; read-back confirmed
+     status:  OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved
+  A11-04 | summary line 6583 | entry line 6710
+     subject: STUDY item P7-S132 SQ2 (routing question; batch-B00 item 4); records: FP-02, RQ-29, LC-07
+     raised:  17-Dec-2026, batch B00; read-back confirmed
+     status:  OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved
+  A11-05 | summary line 6584 | entry line 6725
+     subject: STUDY item P7-S132 SQ3 (routing question; batch-B00 item 5); records: XF-18, XF-32
+     raised:  17-Dec-2026, batch B00; read-back confirmed
+     status:  OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved
+  A11-06 | summary line 6585 | entry line 6740
+     subject: AUDIT intent question Q-01a (section 5.8; batch B01); records: FP-01 (and FP-02 for the same case during shutdown)
+     raised:  18-Dec-2026, batch B01; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-01 and FP-02: T1, agreed (Audit Findings Register)
+  A11-07 | summary line 6586 | entry line 6755
+     subject: AUDIT intent question Q-01b (section 5.8; batch B01); records: FP-01 (and FP-02 for the same case during shutdown)
+     raised:  18-Dec-2026, batch B01; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-01 and FP-02: T1, agreed (Audit Findings Register)
+  A11-08 | summary line 6587 | entry line 6770
+     subject: AUDIT intent question Q-03a (section 5.8; batch B01); records: FP-06
+     raised:  18-Dec-2026, batch B01; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-06: T1, agreed (Audit Findings Register)
+  A11-09 | summary line 6588 | entry line 6785
+     subject: AUDIT intent question Q-03b (section 5.8; batch B01); records: FP-06, FP-07
+     raised:  18-Dec-2026, batch B01; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-06 and FP-07: T1, agreed (Audit Findings Register)
+  A11-10 | summary line 6589 | entry line 6800
+     subject: AUDIT intent question Q-05 (section 5.8; batch B01); records: FP-19
+     raised:  18-Dec-2026, batch B01; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-19: T1, agreed (Audit Findings Register)
+  A11-11 | summary line 6590 | entry line 6815
+     subject: AUDIT intent question Q-07 (section 5.8; batch B01); records: FP-40
+     raised:  18-Dec-2026, batch B01; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-40: T1, agreed (Audit Findings Register)
+  A11-12 | summary line 6591 | entry line 6830
+     subject: AUDIT intent question Q-02 (section 5.8; batch B02); records: FP-04 (also FP-15, FP-03)
+     raised:  18-Dec-2026, batch B02; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-04, FP-15 and FP-03: T1, agreed (Audit Findings Register)
+  A11-13 | summary line 6592 | entry line 6845
+     subject: AUDIT intent question Q-06 (section 5.8; batch B02); records: FP-36
+     raised:  18-Dec-2026, batch B02; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-36: T1, agreed (Audit Findings Register)
+  A11-14 | summary line 6593 | entry line 6860
+     subject: AUDIT intent question D-01 (section 6.8; batch B03); records: RQ-01
+     raised:  18-Dec-2026, batch B03; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-01: T1, agreed (Audit Findings Register)
+  A11-15 | summary line 6594 | entry line 6875
+     subject: AUDIT intent question D-02 (section 6.8; batch B03); records: RQ-02
+     raised:  18-Dec-2026, batch B03; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-02: T1, agreed (Audit Findings Register)
+  A11-16 | summary line 6595 | entry line 6890
+     subject: AUDIT contested KNOWN DEFECT reading R-1 (section 6.6.2; batch B03); records: RQ-06
+     raised:  18-Dec-2026, batch B03; read-back confirmed
+     status:  Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-06: T1, agreed (Audit Findings Register)
+  A11-17 | summary line 6596 | entry line 6905
+     subject: AUDIT contested KNOWN DEFECT reading R-2 (section 6.6.2; batch B03); records: RQ-26
+     raised:  18-Dec-2026, batch B03; read-back confirmed
+     status:  Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-26: T1, agreed (Audit Findings Register)
+  A11-18 | summary line 6597 | entry line 6920
+     subject: AUDIT intent question D-03 (section 6.8; batch B04); records: RQ-13
+     raised:  18-Dec-2026, batch B04; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-13: T1, agreed (Audit Findings Register)
+  A11-19 | summary line 6598 | entry line 6935
+     subject: AUDIT intent question D-05 (section 6.8; batch B04); records: RQ-27
+     raised:  18-Dec-2026, batch B04; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-27: T1, agreed (Audit Findings Register)
+  A11-20 | summary line 6599 | entry line 6950
+     subject: AUDIT intent question D-04 (section 6.8; batch B05); records: RQ-16
+     raised:  18-Dec-2026, batch B05; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-16: T1, agreed (Audit Findings Register)
+  A11-21 | summary line 6600 | entry line 6965
+     subject: AUDIT intent question D-06 (section 6.8; batch B05); records: RQ-21
+     raised:  18-Dec-2026, batch B05; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-21: T1, agreed (Audit Findings Register)
+  A11-22 | summary line 6601 | entry line 6980
+     subject: AUDIT intent question Q1 (section 7.8; batch B06); records: SB-01
+     raised:  18-Dec-2026, batch B06; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-01: T1, agreed (Audit Findings Register)
+  A11-23 | summary line 6602 | entry line 6995
+     subject: AUDIT confirmation question Q2a (section 7.8; batch B06); records: SB-02
+     raised:  18-Dec-2026, batch B06; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-02: MATCH, not an issue)
+  A11-24 | summary line 6603 | entry line 7010
+     subject: AUDIT confirmation question Q2b (section 7.8; batch B06); records: SB-02
+     raised:  18-Dec-2026, batch B06; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-02: MATCH, not an issue)
+  A11-25 | summary line 6604 | entry line 7025
+     subject: AUDIT intent question Q4 (section 7.8; batch B06); records: SB-06, with SB-05
+     raised:  18-Dec-2026, batch B06; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-06 and SB-05: T1, agreed (Audit Findings Register)
+  A11-26 | summary line 6605 | entry line 7040
+     subject: AUDIT intent question Q5 (section 7.8; batch B06); records: SB-19
+     raised:  18-Dec-2026, batch B06; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-19: T1, agreed (Audit Findings Register)
+  A11-27 | summary line 6606 | entry line 7055
+     subject: AUDIT confirmation question Q6a (section 7.8; batch B06); records: SB-46
+     raised:  18-Dec-2026, batch B06; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-46: MATCH, not an issue)
+  A11-28 | summary line 6607 | entry line 7070
+     subject: AUDIT confirmation question Q6b (section 7.8; batch B06); records: SB-46
+     raised:  18-Dec-2026, batch B06; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-46: MATCH, not an issue)
+  A11-29 | summary line 6608 | entry line 7085
+     subject: AUDIT confirmation question Q3a (section 7.8; batch B08); records: SB-03
+     raised:  18-Dec-2026, batch B08; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-03's ISSUE part: T1, agreed (Audit Findings Register); its MATCH part unchanged, no treatment
+  A11-30 | summary line 6609 | entry line 7100
+     subject: AUDIT intent question Q3b (section 7.8; batch B08); records: SB-04, SB-32
+     raised:  18-Dec-2026, batch B08; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-04: T1, agreed (Audit Findings Register)
+  A11-31 | summary line 6610 | entry line 7115
+     subject: AUDIT intent question AU4-Q1 (section 8.8, question 1; batch B09); records: XF-09
+     raised:  18-Dec-2026, part AU4, batch B09; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-09: T1, agreed (Audit Findings Register)
+  A11-32 | summary line 6611 | entry line 7130
+     subject: AUDIT intent question AU4-Q2 (section 8.8, question 2; batch B10); records: XF-16
+     raised:  18-Dec-2026, part AU4, batch B10; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-16: T1, agreed (Audit Findings Register)
+  A11-33 | summary line 6612 | entry line 7145
+     subject: AUDIT intent question AU4-Q3a (section 8.8, question 3a; batch B09); records: XF-03
+     raised:  18-Dec-2026, part AU4, batch B09; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-03: T1, agreed (Audit Findings Register)
+  A11-34 | summary line 6613 | entry line 7160
+     subject: AUDIT intent question AU4-Q3b (section 8.8, question 3b; batch B09); records: XF-03
+     raised:  18-Dec-2026, part AU4, batch B09; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-03: T1, agreed (Audit Findings Register)
+  A11-35 | summary line 6614 | entry line 7175
+     subject: AUDIT intent question AU4-Q3c (section 8.8, question 3c; batch B09); records: XF-03
+     raised:  18-Dec-2026, part AU4, batch B09; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-03: T1, agreed (Audit Findings Register)
+  A11-36 | summary line 6615 | entry line 7190
+     subject: AUDIT contested KNOWN DEFECT reading R-3 (section 8.6; batch B11); records: XF-22
+     raised:  18-Dec-2026, part AU4, batch B11; read-back confirmed
+     status:  Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-22: T1, agreed (Audit Findings Register)
+  A11-37 | summary line 6616 | entry line 7205
+     subject: AUDIT intent question AU5-Q1 (section 9.8, question Q-1; batch B13); records: GT-01
+     raised:  18-Dec-2026, part AU5, batch B13; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-01: T1, agreed (Audit Findings Register)
+  A11-38 | summary line 6617 | entry line 7220
+     subject: AUDIT intent question AU5-Q2 (section 9.8, question Q-2; batch B13); records: GT-02
+     raised:  18-Dec-2026, part AU5, batch B13; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-02: T1, agreed (Audit Findings Register)
+  A11-39 | summary line 6618 | entry line 7235
+     subject: AUDIT intent question AU5-Q3 (section 9.8, question Q-3; batch B13); records: GT-04
+     raised:  18-Dec-2026, part AU5, batch B13; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-04: T1, agreed (Audit Findings Register)
+  A11-40 | summary line 6619 | entry line 7250
+     subject: AUDIT intent question AU5-Q4 (section 9.8, question Q-4; batch B14); records: GT-10
+     raised:  18-Dec-2026, part AU5, batch B14; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-10: T1, agreed (Audit Findings Register)
+  A11-41 | summary line 6620 | entry line 7265
+     subject: AUDIT intent question AU5-Q5 (section 9.8, question Q-5; batch B15); records: GT-13
+     raised:  18-Dec-2026, part AU5, batch B15; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-13: T1, agreed (Audit Findings Register)
+  A11-42 | summary line 6621 | entry line 7280
+     subject: AUDIT intent question AU5-Q6 (section 9.8, question Q-6; batch B15); records: GT-18
+     raised:  18-Dec-2026, part AU5, batch B15; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-18: T1, agreed (Audit Findings Register)
+  A11-43 | summary line 6622 | entry line 7295
+     subject: AUDIT intent question AU5-Q7 (section 9.8, question Q-7; batch B15); records: GT-20
+     raised:  18-Dec-2026, part AU5, batch B15; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-20: T1, agreed (Audit Findings Register)
+  A11-44 | summary line 6623 | entry line 7310
+     subject: AUDIT contested KNOWN DEFECT reading R-4 (section 9.6; batch B15); records: GT-13
+     raised:  18-Dec-2026, part AU5, batch B15; read-back confirmed
+     status:  Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-13: T1, agreed (Audit Findings Register)
+  A11-45 | summary line 6624 | entry line 7325
+     subject: AUDIT contested KNOWN DEFECT reading R-5 (section 9.6; batch B15); records: GT-18
+     raised:  18-Dec-2026, part AU5, batch B15; read-back confirmed
+     status:  Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-18: T1, agreed (Audit Findings Register)
+  A11-46 | summary line 6625 | entry line 7340
+     subject: AUDIT intent question AU6-Q1 (section 10.8, question 1; batch B16); records: SH-01
+     raised:  19-Dec-2026, part AU6, batch B16; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-01: T1, agreed (Audit Findings Register)
+  A11-47 | summary line 6626 | entry line 7355
+     subject: AUDIT intent question AU6-Q2 (section 10.8, question 2; batch B16); records: SH-06
+     raised:  19-Dec-2026, part AU6, batch B16; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-06: T1, agreed (Audit Findings Register)
+  A11-48 | summary line 6627 | entry line 7370
+     subject: AUDIT intent question AU6-Q3 (section 10.8, question 3; batch B16); records: SH-05
+     raised:  19-Dec-2026, part AU6, batch B16; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-05: T1, agreed (Audit Findings Register)
+  A11-49 | summary line 6628 | entry line 7385
+     subject: AUDIT intent question AU6-Q4 (section 10.8, question 4; batch B19); records: SH-22
+     raised:  19-Dec-2026, part AU6, batch B19; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-22: T1, agreed (Audit Findings Register)
+  A11-50 | summary line 6629 | entry line 7400
+     subject: AUDIT recall question AU6-Q5a (section 10.8, question 5a; batch B16); records: SH-29 (UNKNOWN / NOT ESTABLISHED; recall only, no treatment)
+     raised:  19-Dec-2026, part AU6, batch B16; read-back confirmed
+     status:  Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: UNKNOWN / NOT ESTABLISHED, no treatment
+  A11-51 | summary line 6630 | entry line 7415
+     subject: AUDIT recall question AU6-Q5b (section 10.8, question 5b; batch B16); records: SH-29 (UNKNOWN / NOT ESTABLISHED; recall only, no treatment)
+     raised:  19-Dec-2026, part AU6, batch B16; read-back confirmed
+     status:  Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: UNKNOWN / NOT ESTABLISHED, no treatment
+  A11-52 | summary line 6631 | entry line 7430
+     subject: AUDIT recall question AU6-Q5c (section 10.8, question 5c; batch B16); records: SH-29 (UNKNOWN / NOT ESTABLISHED; recall only, no treatment)
+     raised:  19-Dec-2026, part AU6, batch B16; read-back confirmed
+     status:  Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: UNKNOWN / NOT ESTABLISHED, no treatment
+  A11-53 | summary line 6632 | entry line 7445
+     subject: AUDIT intent question AU7-Q1 (section 11.8, Q-01; batch B20); records: LC-01
+     raised:  19-Dec-2026, part AU7, batch B20; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-01: T1, agreed (Audit Findings Register)
+  A11-54 | summary line 6633 | entry line 7460
+     subject: AUDIT intent question AU7-Q2 (section 11.8, Q-02; batch B20); records: LC-02
+     raised:  19-Dec-2026, part AU7, batch B20; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-02: T1, agreed (Audit Findings Register)
+  A11-55 | summary line 6634 | entry line 7475
+     subject: AUDIT intent question AU7-Q3 (section 11.8, Q-03; batch B20); records: LC-03
+     raised:  19-Dec-2026, part AU7, batch B20; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-03: T1, agreed (Audit Findings Register)
+  A11-56 | summary line 6635 | entry line 7490
+     subject: AUDIT intent question AU7-Q4 (section 11.8, Q-04; batch B20); records: LC-05
+     raised:  19-Dec-2026, part AU7, batch B20; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-05: T1, agreed (Audit Findings Register)
+  A11-57 | summary line 6636 | entry line 7505
+     subject: AUDIT recall question AU1-Q4 (part AU1, section 5.8, Q-04; asked in batch B20 beside AU7-Q4); records: FP-16 (UNKNOWN / NOT ESTABLISHED; no treatment)
+     raised:  19-Dec-2026, part AU7, batch B20; read-back confirmed
+     status:  Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); FP-16: UNKNOWN / NOT ESTABLISHED, no treatment
+  A11-58 | summary line 6637 | entry line 7520
+     subject: AUDIT intent question AU7-Q5 (section 11.8, Q-05; batch B20); records: LC-08
+     raised:  19-Dec-2026, part AU7, batch B20; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-08: T1, agreed (Audit Findings Register)
+  A11-59 | summary line 6638 | entry line 7535
+     subject: AUDIT intent question AU7-Q6 (section 11.8, Q-06; batch B21); records: LC-10
+     raised:  19-Dec-2026, part AU7, batch B21; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-10: T1, agreed (Audit Findings Register)
+  A11-60 | summary line 6639 | entry line 7550
+     subject: AUDIT intent question AU7-Q7 (section 11.8, Q-07; batch B21); records: LC-15
+     raised:  19-Dec-2026, part AU7, batch B21; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-15: T1, agreed (Audit Findings Register)
+  A11-61 | summary line 6640 | entry line 7565
+     subject: AUDIT intent question AU7-Q8 (section 11.8, Q-08; batch B21); records: LC-16
+     raised:  19-Dec-2026, part AU7, batch B21; read-back confirmed
+     status:  History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-16: T1, agreed (Audit Findings Register)
+  A11-62 | summary line 6641 | entry line 7580
+     subject: Records observation 1 (RESOLUTION section 10, item 1; batch B22, item A1); records: STUDY L448
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-63 | summary line 6642 | entry line 7595
+     subject: Records observation 2 (RESOLUTION section 10, item 2; batch B22, item A2); records: P4-S077, AP-44 (linked A11 record: XF-36, already treated in B12)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-64 | summary line 6643 | entry line 7610
+     subject: Records observation 3 (RESOLUTION section 10, item 3; batch B22, item A3); records: P7-S132 SQ1 (A11-03 unchanged; linked A11 records XF-48, LC-11)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-65 | summary line 6644 | entry line 7625
+     subject: Records observation 4 (RESOLUTION section 10, item 4; batch B22, item A4); records: P7-S117
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-66 | summary line 6645 | entry line 7640
+     subject: Records observation 5 (RESOLUTION section 10, item 5; batch B22, item A5); records: R-19 (A02 K-40, K-41, K-42; linked A11 record GT-33)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-67 | summary line 6646 | entry line 7655
+     subject: Records observation 6 (RESOLUTION section 10, item 6; batch B22, item A6); records: A03-37 (linked A11 record SH-28)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-68 | summary line 6647 | entry line 7670
+     subject: Records observation 7 (RESOLUTION section 10, item 7; batch B22, item A7); records: the legacy texts listed in AUDIT 13.2, checks' section I (AU1 to AU7)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-69 | summary line 6648 | entry line 7685
+     subject: Records observation, batch B22, item B1; records: SB-05, SB-06, AU3 Q4
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-70 | summary line 6649 | entry line 7700
+     subject: Records observation, batch B22, item B2; records: SB-17 (A05 IN-02, A05-02 cited only)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-71 | summary line 6650 | entry line 7715
+     subject: Records observation, batch B22, item B3; records: SB-45 (AU3 Q3b: SB-04, SB-32)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-72 | summary line 6651 | entry line 7730
+     subject: Records observation, batch B22, item B4; records: XF-61 (AUDIT 14.2 AU4 row; annex label)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-73 | summary line 6652 | entry line 7745
+     subject: Records observation, batch B22, item B5; records: LC-25 (AUDIT 14.2 AU7 row; annex label)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-74 | summary line 6653 | entry line 7760
+     subject: Records observation, batch B22, item B6; records: FP-16 (AU1-Q4; A11-57 unchanged)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+  A11-75 | summary line 6654 | entry line 7775
+     subject: Records observation, batch B22, item B7; records: RO-01 (P1-S021, P1-S145; linked A11 record FP-13; A10-38 unchanged)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision; Phase 2 investigation input (not approved)
+  A11-76 | summary line 6655 | entry line 7790
+     subject: Records observations, batch B22, items B8 to B20 (one group answer); records: B8 to B20 (RO-02, RO-03, CI-03, CI-01, CI-02, AU2 item 5, AU2 I-2, AU3 check item 1, AU4 item 1, AU5 item 1, AU5 check item 2, AU6 I-1, AU6 I-2, AU7 O-03, AU7 I-06, AU3 check item 3, RO-04, CI-06, AU3 item 3, AU5 check item 1, AU6 I-3, AU7 O-04)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision; Phase 2 investigation input (not approved)
+  A11-77 | summary line 6656 | entry line 7805
+     subject: AUDIT 15.4 row 1 (Revision 1 resolution; batch B22, item C1); records: 15.4 row 1 (XF-60)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text
+  A11-78 | summary line 6657 | entry line 7820
+     subject: AUDIT 15.4 row 2 (Revision 1 resolution; batch B22, item C2); records: 15.4 row 2 (GT-03)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text
+  A11-79 | summary line 6658 | entry line 7835
+     subject: AUDIT 15.4 row 3 (Revision 1 resolution; batch B22, item C3); records: 15.4 row 3 (FP-02, RQ-27, RQ-29, XF-18, XF-32, XF-48, LC-03, LC-07, LC-11)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text
+  A11-80 | summary line 6659 | entry line 7850
+     subject: AUDIT 15.4 row 4 (Revision 1 resolution; batch B22, item C4); records: 15.4 row 4 (AUDIT 11.2.6, Tables 1 to 5)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text
+  A11-81 | summary line 6660 | entry line 7865
+     subject: AUDIT 15.4 rows 5 to 9, 16 and 17 (batch B22, section D, one answer); records: 15.4 rows 5, 6, 7, 8, 9, 16, 17
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): the seven rows stay unresolved method, coverage and count points
+  A11-82 | summary line 6661 | entry line 7880
+     subject: Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt
+  A11-83 | summary line 6662 | entry line 7895
+     subject: Optional stronger control, AUDIT 1.11 (batch B22, item F2); records: AUDIT 1.11 (RESOLUTION 11, optional control)
+     raised:  19-Dec-2026, batch B22; read-back confirmed
+     status:  OPEN (Rama answered OPEN, 19-Dec-2026): nothing is prepared, installed, activated or applied; Phase 2 investigation input (not approved)
+  A11-84 | summary line 6663 | entry line 7910
+     subject: Claude's process deviations C-38 and C-39 (reported after batch B22; numbered by Rama's decision, not a batch question); records: C-38, C-39
+     raised:  19-Dec-2026, Rama's decision card on the two events
+     status:  OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance
+  entries in the summary table: 84; entry headings: 84; summary rows without a heading: none; headings without a summary row: none
+  summary status cells containing the word OPEN: 84 of 84; without it: none
+
+====================================================================================================
+B. STATUS CELLS BY THEIR OPENING WORDS
+  47 | History: OPEN QUESTION | A11-06, A11-07, A11-08, A11-09, A11-10, A11-11, A11-12, A11-13, A11-14, A11-15, A11-18, A11-19, A11-20, A11-21, A11-22, A11-23, A11-24, A11-25, A11-26, A11-27, A11-28, A11-29, A11-30, A11-31, A11-32, A11-33, A11-34, A11-35, A11-37, A11-38, A11-39, A11-40, A11-41, A11-42, A11-43, A11-46, A11-47, A11-48, A11-49, A11-53, A11-54, A11-55, A11-56, A11-58, A11-59, A11-60, A11-61
+  22 | OPEN | A11-62, A11-63, A11-64, A11-65, A11-66, A11-67, A11-68, A11-69, A11-70, A11-71, A11-72, A11-73, A11-74, A11-75, A11-76, A11-77, A11-78, A11-79, A11-80, A11-81, A11-82, A11-83
+  5 | OPEN FOR RAMA | A11-01, A11-02, A11-03, A11-04, A11-05
+  5 | Reading: OPEN QUESTION | A11-16, A11-17, A11-36, A11-44, A11-45
+  4 | Recollection: OPEN QUESTION | A11-50, A11-51, A11-52, A11-57
+  1 | OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance | A11-84
+
+====================================================================================================
+C. ENTRIES BY THE OPENING WORDS OF THEIR SUBJECT CELL
+  5 | STUDY | A11-01, A11-02, A11-03, A11-04, A11-05
+  1 | AUDIT intent question Q-01a | A11-06
+  1 | AUDIT intent question Q-01b | A11-07
+  1 | AUDIT intent question Q-03a | A11-08
+  1 | AUDIT intent question Q-03b | A11-09
+  1 | AUDIT intent question Q-05 | A11-10
+  1 | AUDIT intent question Q-07 | A11-11
+  1 | AUDIT intent question Q-02 | A11-12
+  1 | AUDIT intent question Q-06 | A11-13
+  1 | AUDIT intent question D-01 | A11-14
+  1 | AUDIT intent question D-02 | A11-15
+  5 | AUDIT contested KNOWN DEFECT reading | A11-16, A11-17, A11-36, A11-44, A11-45
+  1 | AUDIT intent question D-03 | A11-18
+  1 | AUDIT intent question D-05 | A11-19
+  1 | AUDIT intent question D-04 | A11-20
+  1 | AUDIT intent question D-06 | A11-21
+  4 | AUDIT intent question | A11-22, A11-25, A11-26, A11-30
+  5 | AUDIT confirmation question | A11-23, A11-24, A11-27, A11-28, A11-29
+  1 | AUDIT intent question AU4-Q1 | A11-31
+  1 | AUDIT intent question AU4-Q2 | A11-32
+  1 | AUDIT intent question AU4-Q3a | A11-33
+  1 | AUDIT intent question AU4-Q3b | A11-34
+  1 | AUDIT intent question AU4-Q3c | A11-35
+  1 | AUDIT intent question AU5-Q1 | A11-37
+  1 | AUDIT intent question AU5-Q2 | A11-38
+  1 | AUDIT intent question AU5-Q3 | A11-39
+  1 | AUDIT intent question AU5-Q4 | A11-40
+  1 | AUDIT intent question AU5-Q5 | A11-41
+  1 | AUDIT intent question AU5-Q6 | A11-42
+  1 | AUDIT intent question AU5-Q7 | A11-43
+  1 | AUDIT intent question AU6-Q1 | A11-46
+  1 | AUDIT intent question AU6-Q2 | A11-47
+  1 | AUDIT intent question AU6-Q3 | A11-48
+  1 | AUDIT intent question AU6-Q4 | A11-49
+  1 | AUDIT recall question AU6-Q5a | A11-50
+  1 | AUDIT recall question AU6-Q5b | A11-51
+  1 | AUDIT recall question AU6-Q5c | A11-52
+  1 | AUDIT intent question AU7-Q1 | A11-53
+  1 | AUDIT intent question AU7-Q2 | A11-54
+  1 | AUDIT intent question AU7-Q3 | A11-55
+  1 | AUDIT intent question AU7-Q4 | A11-56
+  1 | AUDIT recall question AU1-Q4 | A11-57
+  1 | AUDIT intent question AU7-Q5 | A11-58
+  1 | AUDIT intent question AU7-Q6 | A11-59
+  1 | AUDIT intent question AU7-Q7 | A11-60
+  1 | AUDIT intent question AU7-Q8 | A11-61
+  1 | Records observation 1 | A11-62
+  1 | Records observation 2 | A11-63
+  1 | Records observation 3 | A11-64
+  1 | Records observation 4 | A11-65
+  1 | Records observation 5 | A11-66
+  1 | Records observation 6 | A11-67
+  1 | Records observation 7 | A11-68
+  7 | Records observation | A11-69, A11-70, A11-71, A11-72, A11-73, A11-74, A11-75
+  1 | Records observations | A11-76
+  1 | AUDIT 15.4 row 1 | A11-77
+  1 | AUDIT 15.4 row 2 | A11-78
+  1 | AUDIT 15.4 row 3 | A11-79
+  1 | AUDIT 15.4 row 4 | A11-80
+  1 | AUDIT 15.4 rows 5 to 9 | A11-81
+  1 | Claude's process deviations C-19 to C-37 | A11-82
+  1 | Optional stronger control | A11-83
+  1 | Claude's process deviations C-38 and C-39 | A11-84
+
+====================================================================================================
+D. THE UNKNOWN / NOT ESTABLISHED BLOCKS AND THE ENTRIES WHOSE SUMMARY ROW NAMES EACH
+  FP-16 (AU1, section 5.3, heading line 2172): entries A11-57, A11-74
+  RQ-51 (AU2, section 6.3, heading line 3992): entries none
+  SB-31 (AU3, section 7.3, heading line 5503): entries none
+  SB-32 (AU3, section 7.3, heading line 5534): entries A11-30, A11-71
+  SB-33 (AU3, section 7.3, heading line 5559): entries none
+  XF-37 (AU4, section 8.3, heading line 7452): entries none
+  XF-38 (AU4, section 8.3, heading line 7480): entries none
+  GT-26 (AU5, section 9.3, heading line 9051): entries none
+  GT-27 (AU5, section 9.3, heading line 9075): entries none
+  GT-28 (AU5, section 9.3, heading line 9104): entries none
+  GT-29 (AU5, section 9.3, heading line 9131): entries none
+  GT-30 (AU5, section 9.3, heading line 9151): entries none
+  GT-31 (AU5, section 9.3, heading line 9173): entries none
+  SH-29 (AU6, section 10.3, heading line 10138): entries A11-50, A11-51, A11-52
+  (14 blocks)
+
+====================================================================================================
+E. THE CONTESTED KNOWN DEFECT READINGS (entries whose subject names a contested reading)
+  A11-16 (summary line 6595): AUDIT contested KNOWN DEFECT reading R-1 (section 6.6.2; batch B03); records: RQ-06 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-06: T1, agreed (Audit Findings Register)
+  A11-17 (summary line 6596): AUDIT contested KNOWN DEFECT reading R-2 (section 6.6.2; batch B03); records: RQ-26 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-26: T1, agreed (Audit Findings Register)
+  A11-36 (summary line 6615): AUDIT contested KNOWN DEFECT reading R-3 (section 8.6; batch B11); records: XF-22 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-22: T1, agreed (Audit Findings Register)
+  A11-44 (summary line 6623): AUDIT contested KNOWN DEFECT reading R-4 (section 9.6; batch B15); records: GT-13 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-13: T1, agreed (Audit Findings Register)
+  A11-45 (summary line 6624): AUDIT contested KNOWN DEFECT reading R-5 (section 9.6; batch B15); records: GT-18 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-18: T1, agreed (Audit Findings Register)
+

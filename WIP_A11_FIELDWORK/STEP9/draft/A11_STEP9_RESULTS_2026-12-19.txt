@@ -1081,7 +1081,66 @@ S9-P04 (C15) KNOWN DEFECT classes: two counting units in the AUDIT, and a regist
 
 ========================================================================================================================
 5. FOR STEP 10 — WHAT THE RECONCILED TOPIC RECORD MUST CARRY
-STATUS: IN PROGRESS
+STATUS: DONE
+Lists with IDs and references only; no finding is reworded. Entry lists by work/c50_step10.py ->
+raw/C50_step10.txt (the Open Issues Register's A11 part at 35a0516; a list, not a check).
+5.1 Every OPEN Open Issues Register entry, A11-01 to A11-84: 84 summary rows and 84 entry headings, one for one;
+  each summary status holds "OPEN" (raw/C50_step10.txt, sections A and B). By the status as recorded:
+  - "OPEN FOR RAMA" (5): A11-01 (P7-S129), A11-02 (P7-S130), A11-03 to A11-05 (P7-S132 SQ1 to SQ3) (C04, C08).
+  - "History: OPEN QUESTION" (47): the intent and confirmation questions A11-06 to A11-15, A11-18 to A11-35, A11-37
+    to A11-43, A11-46 to A11-49, A11-53 to A11-56, A11-58 to A11-61 (C04).
+  - "Reading: OPEN QUESTION" (5): the contested KNOWN DEFECT readings A11-16, A11-17, A11-36, A11-44, A11-45 (5.7).
+  - "Recollection: OPEN QUESTION" (4): the recall questions A11-50 to A11-52 (SH-29, AU6-Q5a to AU6-Q5c) and A11-57
+    (FP-16, AU1-Q4) (C04; the AFR also calls Q3b, A11-30, SB-32's recall question: S9-D04).
+  - "OPEN (Rama answered OPEN, 19-Dec-2026)" (22): the B22 entries A11-62 to A11-83 (5.2).
+  - "OPEN: numbered as Rama decided" (1): A11-84, C-38 and C-39 (5.5).
+5.2 The B22 items and their entries (C09): A1 to A7 -> A11-62 to A11-68; B1 to B7 -> A11-69 to A11-75; B8 to B20
+  (one group answer) -> A11-76; C1 to C4 (AUDIT 15.4 rows 1 to 4) -> A11-77 to A11-80; D (15.4 rows 5 to 9, 16, 17)
+  -> A11-81; F1 (C-19 to C-37) -> A11-82; F2 (optional stronger control, AUDIT 1.11) -> A11-83; E (15.4 rows 10 to
+  15 and 18, deviations): no entry, no answer required; OIR line 6576: "its existing treatment under D-55 (3) is
+  preserved".
+5.3 The records observations (C09): RESOLUTION section 10 items 1 to 7 = B22 items A1 to A7 (A11-62 to A11-68);
+  item 8 is not a B22 item (D-55 (1) and (2)); the part-level observations of AUDIT 13.2 = B7 (RO-01, A11-75) and
+  the group B8 to B20 (A11-76); the further records observations B1 to B6 = A11-69 (SB-05, SB-06, AU3 Q4), A11-70
+  (SB-17), A11-71 (SB-45), A11-72 (XF-61), A11-73 (LC-25), A11-74 (FP-16).
+5.4 The XF-61 and LC-25 counts (C03; A11-72, A11-73): AUDIT 14.2 counts "latent" records AU4 23 (XF-61 included)
+  against 8.6's 22, and AU7 13 (LC-25 included) against 11.6's 12; the 14.2 total of 129 would be 127 without the
+  two; both entries "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision"; no count is changed. The
+  KNOWN DEFECT counting units: S9-P04 (C15).
+5.5 Process deviations, each group kept apart (C10; statuses as recorded):
+  - C-1 to C-18: completed deviations accepted with the AUDIT commit under D-55 (3) (DR line 772), not compliance.
+  - C-19 to C-37: A11-82, OPEN, neither accepted nor rejected (OIR line 7892).
+  - C-38 and C-39: A11-84, OPEN, numbered as Rama decided, neither accepted nor rejected; Claude-reported, not
+    independently verified (OIR summary line 6663, Status line 7922).
+  - The three events noted but not numbered (AU6 about 09:25 IST; AU7 register Revision 1; B22 Revision 1 about
+    16:37 IST, 19-Dec-2026): no C-number, no status of their own (OIR lines 7887 and 7917).
+  - Events 4 to 6 (about 19:51, 21:42 and 22:06 IST, 19-Dec-2026): Claude-reported, unnumbered candidates pending
+    Rama's decision; in no committed file (source: the drafter brief, C10).
+  - Separately, event group 7 (about 21:53, 22:10, 22:28 and 22:40 IST, 19-Dec-2026): the Claude-reported shell
+    here-document writes, a separate entry with no C-number and no status, pending Rama's decision on whether to
+    record them (source: the drafter brief, C10).
+  - AUDIT 15.4 rows 10 to 15 and 18 (deviation rows, "open"): under D-55 (3), no entry (B22 item E; C09, C10).
+5.6 The 14 UNKNOWN / NOT ESTABLISHED records (C01, C05; AFR status "UNKNOWN / NOT ESTABLISHED (no treatment)"):
+  FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, SH-29. Entries that
+  name them: FP-16 A11-57, A11-74; SB-32 A11-30, A11-71; SH-29 A11-50 to A11-52; the other eleven none
+  (raw/C50_step10.txt, section D).
+5.7 The five contested KNOWN DEFECT readings, none given (C03, C15): RQ-06 (A11-16, R-1), RQ-26 (A11-17, R-2), XF-22
+  (A11-36, R-3), GT-13 (A11-44, R-4), GT-18 (A11-45, R-5); each "Reading: OPEN QUESTION (Rama answered OPEN,
+  18-Dec-2026)" (raw/C50_step10.txt, section E).
+5.8 The STUDY corrections named by the AUDIT (C06; AUDIT 13.2, line 12248: "No record of any topic and no STUDY
+  statement is changed by them"): RESOLUTION section 10 items 1 to 4 (STUDY L448; P4-S077 and AP-44; P7-S132 SQ1;
+  P7-S117) = A11-62 to A11-65; the one CORRECTED disposition, A-137 (P4 AP-44; record XF-36); the 36 rows of 13.2
+  that name a STUDY statement, an EV-P<n> file or the STUDY (raw/C06_study_refined.txt, section G), among them
+  RO-01 (A11-75) and the items of the B8 to B20 group (A11-76). The STUDY and its nine evidence files are unchanged
+  since 5b97a5a.
+5.9 Handoffs by owner topic (C08; AUDIT n.5 rows naming the topic = 13.1 rows under it): A01 7, A02 7, A03 7, A04
+  7, A05 5, A06 3, A07 3, A08 2, A09 7, A10 18, A12 7, A13 7, A14 7, A15 7, A16 1, A17 1, A18 2, A19 3, A20 1; A11
+  itself 4; other A11 parts AU1 1, AU2 3, AU3 3, AU4 4, AU5 2, AU6 1, AU7 4 (raw/C08_handoffs.txt, section C). No
+  other topic's record or register entry changed (C07).
+5.10 Every S9-D and S9-P item, each "Handling: FOR CLAUDE": S9-D01 (C01, XF-36 finding cell), S9-D02 (C05, AUDIT
+  2.3 row counts of AU1 and AU3), S9-D03 (C06, A-097's 2.2 cell and 14.3), S9-D04 (C14, the kind of question Q3b),
+  S9-P01 (C06, combined dispositions), S9-P03 (C13, "provisional until step 8"), S9-P04 (C15, KNOWN DEFECT counting
+  units); S9-P02 not used.
 
 ========================================================================================================================
 6. LIMITS

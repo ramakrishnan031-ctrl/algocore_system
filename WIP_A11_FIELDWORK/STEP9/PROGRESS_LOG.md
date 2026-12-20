@@ -42,3 +42,6 @@
 20-Dec-2026 11:23 IST step9-drafter closing section 6 (LIMITS) done
 20-Dec-2026 11:24 IST step9-drafter backup "step9-drafter section 6 done" SAVED AND VERIFIED (wip/a11-fieldwork @ 017d4f98, 44 files, 0 findings)
 20-Dec-2026 11:25 IST step9-drafter section 1 (HEADER) written in full (inputs from START_LOG.md); next: section 7, the self-check (work/c99_selfcheck.py)
+20-Dec-2026 11:25 IST step9-drafter backup "step9-drafter header done" SAVED AND VERIFIED (wip/a11-fieldwork @ 2397883d, 44 files, 0 findings)
+20-Dec-2026 11:26 IST step9-drafter DEVIATION: a shell redirect wrote the raw files' hashes to a file in /tmp (outside draft/); deleted at once (11:26 IST); recorded in START_LOG.md ("Third deviation noted during RESUME 1") and for the hand-back
+20-Dec-2026 11:36 IST step9-drafter section 7 (self-check) IN PROGRESS, continues at the quotation lookup (work/c99_selfcheck.py section B): all scripts c00 to c15 and c50 run again (11:27 IST, every raw file's SHA-256 unchanged); first self-check run found two C03 citations one line off (LC-14 at field lines 11490-11491, SB-46 at field lines 5805-5810) and three quotation forms the lookup could not join; the C03 method sentence now cites the field line ranges and gives the four forms in single quotes (wording, results and counts unchanged)

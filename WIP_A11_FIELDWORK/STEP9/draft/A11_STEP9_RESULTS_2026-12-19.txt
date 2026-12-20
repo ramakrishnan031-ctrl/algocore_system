@@ -206,10 +206,10 @@ Method: the script applies the rule that 14.2 states (its opening text) to each 
 the script's docstring. Two clauses of that reading were set after a first run, from the fields' own words: "given"
 is not counted where the field names another record's KNOWN DEFECT (SH-17, line 9991: "A04 RD-01's KNOWN DEFECT
 (provisional) for the translator's category stays A04's record"), and "considered" includes a field that states the
-conditions without the word "considered" (SB-46, line 5805: "under the ISSUE reading (c) fails ... and (d) holds");
-the severity negations were widened to the forms the fields use ("\"Minor\" not given" (AU6 records), "the severity
-word \"minor\" is not used" (LC-14, line 11490), "so \"minor\" is not given" (SH-03, line 9794), "not \"minor\""
-(SH-13, line 9934)). The checker should judge these readings.
+conditions without the word "considered" (SB-46, field lines 5805-5810: "under the ISSUE reading (c) fails ... and
+(d) holds"); the severity negations were widened to the forms the fields use (in single quotes here: '"Minor" not
+given' (AU6 records), 'the severity word "minor" is not used' (LC-14, field lines 11490-11491), 'so "minor" is not
+given' (SH-03, line 9794), 'not "minor"' (SH-13, line 9934)). The checker should judge these readings.
 Found (raw/C03_severity.txt, sections A to F), per part, counted / 14.2:
 - KNOWN DEFECT given: 0 in every part / 0.
 - Contested (none given): RQ-06, RQ-26 (AU2), XF-22 (AU4), GT-13, GT-18 (AU5) = 5 / the same 5 IDs. Each has its

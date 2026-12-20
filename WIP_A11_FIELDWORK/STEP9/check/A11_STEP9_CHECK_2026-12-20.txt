@@ -99,8 +99,57 @@ Against the drafting helper (results C02, lines 86 to 195): its group table (lin
 statements (T1 for 80 groups, 194 rows with SB-03's variant, the label, the 14 UNKNOWN cells, AU4 answered by group
 only) are the same as mine.
 
-C03. KNOWN DEFECT and severity words — (verdict pending)
-STATUS: IN PROGRESS
+C03. KNOWN DEFECT and severity words — AGREE on the KNOWN DEFECT classes of all 212 blocks and on "minor";
+DIFFERENCE S9-X03 on "latent" for XF-61 and LC-25 (the held items B4 and B5)
+STATUS: DONE
+My scripts and raw files: work/v03_severity.py -> raw/V03_severity.txt (A: every block; B: per part against 14.2;
+C: held items and contested readings in the registers; D: the drafting helper's cited lines; E: record by record).
+Sources read: AUDIT 1.6 (lines 52 to 56), 14 (line 12735), 14.2 (rule line 12764, table lines 12768 to 12775), the
+"Result and classification" and "Severity or impact" fields of the 212 blocks (draft wording and assembly markers
+removed, as line 12735 says the tests do); AFR A11 rows; OIR A11-16, A11-17, A11-36, A11-44, A11-45, A11-72, A11-73.
+My reading, set from the AUDIT's text (14.2 line 12764; 1.6 line 54): given = "KNOWN DEFECT (provisional)" for the
+record itself (not another topic's: "A prior topic's KNOWN DEFECT keeps that topic's record", line 54); contested =
+the KNOWN DEFECT called contested (a field saying "not contested" is not), or (d) contested while no other condition
+fails or is not established; not considered = the field says so (with or without the words "KNOWN DEFECT", e.g.
+XF-33 to XF-36 "Not considered: (a) fails"); considered, not given = otherwise where the field considers the
+conditions; not stated = neither. Severity: a "latent" or "minor" use not negated or merely mentioned by the field
+(14.2's four negated forms and the fields' own forms of the same kind: "no latent word", 'no "latent" word', '"minor"
+not given', '"minor" is not given', 'the severity word "minor" is not used', '"latent" is not supported', "latent
+kinds").
+My counts (raw/V03_severity.txt, B): given 0; contested 5 (RQ-06, RQ-26, XF-22, GT-13, GT-18); considered, not
+given 119 (117 ISSUE + MATCH blocks SB-02, SB-46); not considered 87 (72 ISSUE + 13 UNKNOWN + MATCH blocks XF-20,
+SH-28); not stated 1 (FP-16): per part equal to 14.2 (AU1 0/0/12/8/1, AU2 0/2/20/11/0, AU3 0/0/27/9/0, AU4
+0/1/14/25/0, AU5 0/2/19/12/0, AU6 0/0/11/21/0, AU7 0/0/16/1/0). "minor": 13 records, ID for ID equal to 14.2.
+"latent": 127 records; 14.2 lists 129: its AU4 list adds XF-61 and its AU7 list adds LC-25, whose own fields read
+'no "latent" word (a store read failure is not one of the common brief 5's latent kinds; same' (line 7590) and 'no
+severity word: the reach is not established, so "latent" is not supported on the' (line 11630). These two are B22
+items B4 and B5, OPEN in the OIR (A11-72 line 7730, A11-73 line 7745: "OPEN (Rama answered OPEN, 19-Dec-2026): no
+R1 or R2 decision."). No MATCH block uses either word.
+Contested readings in the registers: each of the five has its OIR entry with Status "Reading: OPEN QUESTION (Rama
+answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records)" (A11-16
+line 6902, A11-17 line 6917, A11-36 line 7202, A11-44 line 7322, A11-45 line 7337); the AFR "Entries" line 1905 and
+counts line 2351 name the same five, none given.
+Against the drafting helper (results C03, lines 197 to 256; raw/C03_severity.txt): record by record, its class,
+"latent" and "minor" equal mine for 210 of 212 blocks (raw/V03_severity.txt, E); its per-part lists of lines 221 to
+242 equal mine. The two that differ:
+- S9-X03: XF-61 and LC-25: its raw file (lines 131, 214) counts both "latent", and its results lines 243 to 244
+  state "129 / 129, ID for ID equal to the 14.2 lists" (lines 246 to 251 then note that the two fields do not use the word
+  and that "Not counted, the "latent" records would be 127"); by the reading above I count neither (127; AU4 22
+  against 14.2's 23, AU7 12 against 13). Both sides cite B22 items B4 and B5 (A11-72, A11-73).
+The three readings it says it set after its first run (its results lines 205 to 212; draft/work/c03_severity.py lines
+7 to 20), against the AUDIT's text:
+- (1) "given" not counted where the field names another record's KNOWN DEFECT (SH-17, line 9991: "A04 RD-01's
+  KNOWN DEFECT (provisional) for the translator's category stays A04's record"): supported by 14.2 line 12764 ("for
+  the record itself") and 1.6 line 54 ("A prior topic's KNOWN DEFECT keeps that topic's record").
+- (2) "considered" includes a field that states the conditions without the word (SB-46, lines 5809 to 5810: "KNOWN
+  DEFECT: not applicable to the MATCH reading; under the ISSUE reading (c) fails (no registered trade; SB-02) and (d)
+  holds"): supported by 14.2 line 12764 ("considered, not given" otherwise where the field considers the conditions)
+  and 1.6 line 54 ("Each record that considers the rule states which conditions hold and which fail").
+- (3) the severity negations widened to the fields' forms ('"Minor" not given', 'the severity word "minor" is not
+  used' at lines 11490 to 11491, 'so "minor" is not given' at line 9794, 'not "minor"' at line 9934): supported by
+  14.2 line 12764 ("negated uses ... not counted"; its four forms read as examples of negation, and 1.6 line 56 allows
+  a severity word only with its basis stated). Its list (draft/work/c03_severity.py lines 53 to 55) does not hold
+  two forms of the same kind, 'no "latent" word' (XF-61) and '"latent" is not supported' (LC-25); that is S9-X03.
 
 C04. Questions — (verdict pending)
 STATUS: IN PROGRESS

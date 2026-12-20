@@ -1138,9 +1138,9 @@ E. STALE WORDING CANDIDATES (register L<line> field @offset word | my reading | 
   TCR L210 Issues raised with Rama @610 when | wording inside batch themes ('when a protective leg fails', 'when it acts') | ding. Step 8, part AU1, 18-Dec-2026: batch B01 (the first protection: [when] a protective leg fails or times out; 8 findings in four treatment gro
   TCR L210 Issues raised with Rama @2876 when | wording inside batch themes ('when a protective leg fails', 'when it acts') | ec-2026, on one combined answer sheet: batch B09 (the structure exit: [when] it acts and the break flatten; 11 findings in four treatment groups a
   TCR L213 Approval @0 None yet | current: the topic is not approved |  [None yet] . Rama approves or rejects the topic document and package (Document 07
-  AFR L1905 Entries @5 proposed | current: '208, proposed:'; the AFR sections of the approved topics A03 to A10 say 'approved by Rama on <date> with the topic package' instead (section D below); A11 is not approved (TCR L213) | 208, [proposed] : 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-
+  AFR L1905 Entries @5 proposed | current: '208, proposed:'; the AFR sections of the approved topics A03 to A10 say 'approved by Rama on <date> with the topic package' instead (section E4 below); A11 is not approved (TCR L213) | 208, [proposed] : 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-
   AFR L1907 How this section is built @1833 pending | current: 'no ISSUE entry is pending' | 26, each AGREED ("A11 treatment decisions", below); no ISSUE entry is [pending] ; UNKNOWN / NOT ESTABLISHED items receive no treatment, and three of t
-  AFR L2351 A11 counts ISSUE @176 pending | NO READING RECORDED | atment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), [pending] for 0)
+  AFR L2351 A11 counts ISSUE @176 pending | current: 'treatment AGREED for 194 ..., pending for 0' | atment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), [pending] for 0)
   OIR L6576 Discussion @747 proposed | method: 'Each batch is proposed by Claude' (the step-8 plan) | ontested KNOWN DEFECT readings are answered one by one. Each batch is [proposed] by Claude, reviewed by ChatGPT before Rama sees it, and answered by R
   OIR L6576 Discussion @461 later | method or wording: 'later batches add one entry ...' and 'Claude's later process deviations' | ns (section 13.2), the open method points (section 15.4) and Claude's [later] process deviations. Treatment is decided by treatment groups inside e
   OIR L6576 Discussion @1041 later | method or wording: 'later batches add one entry ...' and 'Claude's later process deviations' | n Register entry (D-13); an item Rama leaves OPEN gets an entry here; [later] batches add one entry for each question answered OPEN and for each tr
@@ -1161,7 +1161,7 @@ E. STALE WORDING CANDIDATES (register L<line> field @offset word | my reading | 
   DR L786 D-56 Exact decision @1129 proposed | current method: each discrepancy with a proposed handling (D-56) | D-17): each check PASS, DISCREPANCY or POINT, each discrepancy with a [proposed] handling (a separate register correction under its own exact-diff rev
   DR L786 D-56 Exact decision @3461 proposed | current method: each discrepancy with a proposed handling (D-56) | ution, are reviewed by ChatGPT and accepted by Rama, who decides each [proposed] register correction.
   DR L786 D-56 Exact decision @32 before step | current: step 9 is its own gate before step 10 | (1) P-1: step 9 is its own gate [before step] 10: its results are reviewed by ChatGPT and accepted by Rama before t
-  candidates without a reading: 1
+  candidates without a reading: 0
 
 E2. ENDINGS OF THE STATUS-LIKE FIELDS (last 300 characters)
   TCR L206 Status: ...tions C-38 and C-39, reported after batch B22, were numbered by Rama's decision of 19-Dec-2026 and are recorded, neither accepted nor rejected (Open Issues Register A11-84). This version of the entry was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.

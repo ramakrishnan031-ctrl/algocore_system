@@ -598,8 +598,75 @@ hold no reference to the P6 evidence file, and it states that every line is with
 reference fails; AUDIT line 9560 cites L1-1735 of a 1734-line file. Its other evidence-file references are among my
 144; its 93 quotations are among my 101 (all found on both sides).
 
-C13. Counts and the Topic Completion Register entry — (verdict pending)
-STATUS: IN PROGRESS
+C13. Counts and the Topic Completion Register entry — AGREE
+STATUS: DONE
+My scripts and raw files: work/v13_counts.py -> raw/V13_counts.txt (A: every number in the sources, with its place;
+B: the counted values, each read from my C01 to C12 raw file with its line, or counted here, marked "v13"; C: the
+count table; D: the numbers not in the table, each with its category; E: stale-wording candidates, each with my
+reading; E2: the endings of the status-like fields; E3: the Decision Register's status sentences and the TCR's
+verification records; E4: the AFR "Entries:" line of each topic). work/v13_probe.py printed eleven records' "Depends
+on" fields and AUDIT section 12's lines to the screen (no file).
+Sources read (35a0516): TCR entry A11 (lines 198 to 216); AFR A11 header lines 1903, 1905 and 1907 and, beyond them,
+the "A11 counts" table (lines 2351 to 2353, as the drafting helper read it); OIR A11 Source line 6574 and Discussion
+note 6576; DR D-52 to D-56 (lines 723 to 791). For the counts made here: AUDIT sections 2, 12 and 15.4 and the record
+blocks' "Depends on" fields; the intent-sources file at b7a0377, 84749ee, e00a1e4 and 35a0516; the OIR at 4ead07a
+(the parent of 35a0516); git log 7b83e37..35a0516; the register folder at 35a0516.
+My results (raw/V13_counts.txt):
+- Numbers: 422 in the sources (identifiers, dates, times and section, step, round, row and item numbers left out by
+  rule); 326 in the count table; 96 not: "one" as wording (one by one 16; one entry, one row, exactly one 29), one
+  combined answer sheet 13, one commit 4, one helper or one after the other 8, process facts 16 (helper runs, rounds,
+  reviews), inside a quotation 3 (Rama's "these five questions" twice; "One time information"), outside the checks 7
+  ("about 3,000 lines" twice, "80 functions of A10's six order files", "the seven D-49 carve-out calls", "three kinds
+  of statement", "two tenable readings").
+- Count table: 345 rows, 318 EQUAL, 0 DIFFERENT, 27 not counted (each with its reason). Results, from C01: 333
+  records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125); AFR 208 = 194 + 14 with the 14 IDs; per part ISSUE 20,
+  32, 31, 37, 27, 30, 17 and UNKNOWN 1, 1, 3, 2, 6, 1, 0; the "A11 counts" table (194, AGREED 194, pending 0, 14, 208).
+  KNOWN DEFECT, from C03: given 0, contested 5 (the five IDs), considered and not given 119; D-56's 212 occurrences =
+  0 + 5 + 119 + 87 + 1 against 208 records (C01). From C02: groups per part 9, 13, 13, 13, 12, 12, 8 and, per batch
+  B01 to B21, groups and findings. Entries AGREED per part (TCR 210, AFR 1907): the AFR status cells. Questions per
+  part and per batch, by kind (intent, confirmation, recall, reading): the OIR summary rows' kind and batch (C04: 61
+  entries, confirmation 5, intent 42, reading 5, recall 4, routing 5); 51 draft questions (C04). B00: five
+  sub-questions (C04) and five considerations (C11). The twelve B05 safeguards: twelve numbered titles at AFR line
+  1947. B22: seven, seven, one group and four = C09's items A1 to A7, B1 to B7, B8 to B20 and C1 to C4; 18 rows of
+  15.4. OIR: 84 entries, 83 at 4ead07a; C-38 and C-39 (A11-84's heading); three noted events (C10). Nine step-8
+  register commits (1bbf18a to 4ead07a, by git log); five registers; fifteen checks; P-1 to P-4; D1 to D5.
+- Inherited items, from C07: 109 = 100 L1 + 9 L2; L1 per topic A01 9, A02 6, A03 17, A04 24, A05 12, A06 2, A07 none,
+  A08 11, A09 9, A10 10; 54 M1 = 16 ISSUE or UNKNOWN + 38 MATCH, per topic as D-52 gives them; 6 M2; 169; D-49's seven
+  listed IDs with LF-13 and LF-17 = the nine L2 IDs; OIR entries 25 + 3 + 1 (25 owned by A11; A10-34, A10-37, A10-40;
+  the false match A09-10).
+- Counted here: 694 key rows in AUDIT section 2 (A 197, B 169, C 29, D 18, E 140, F 38, G 99, H 4; all distinct); 409
+  = A + B + D + C less the four reference-only entries; 140 functions (2.6) and FH-01 to FH-38 (2.7); nine A11 paths
+  (TCR Scope); 83 IS rows added at Revision 1 (587 at 84749ee, 504 at b7a0377).
+- STUDY, from C12: 1,110 = 1,084 Pn-Snnn + 26 Pn-Mnn definitions; 920 + 164 = 1,084 (the corrected-form count itself
+  not counted; STUDY line 1020 gives 164); nine evidence files; seven parts.
+- OIR 6576 "the 20 records whose "Depends on" field names one of the items (section 12)": by section 12's rule, 17
+  blocks whose field names P7-S129, P7-S130 or P7-S132 and does not begin "none", and 3 MATCH rows (XF-48, GT-43,
+  GT-47): 20, the same 20 IDs that A11-01 to A11-05 list, each in one entry. Six blocks name an item in a field that
+  begins "none" (FP-40, LC-16, LC-25, RQ-06, XF-09, XF-61); section 12 lists them apart.
+- AFR 1907 "three of them carry a recall question that the plan schedules (FP-16 in B20, SB-32 in B08, SH-29 in
+  B16)": the three UNKNOWN records named in question entries, FP-16 (A11-57, recall), SH-29 (A11-50 to A11-52,
+  recall) and SB-32 (A11-30, filed as an intent question, Q3b). The count is equal; the kind of Q3b is C14's subject.
+- Stale wording (E, 37 candidates, each read): one candidate, TCR line 208 (AUDIT field), "every count is provisional
+  until step 8", while line 206 records "With B22, step 8 of A11 is complete" and the same field ends "the AUDIT is
+  unchanged". The others are current or historical: TCR 206 "every ISSUE entry pending in its batch" (the B00 record
+  of 17-Dec-2026; each part later AGREED; AFR 1907 "no ISSUE entry is pending", AFR 2351 "pending for 0"), "Next,
+  step 9" (in the B22
+  sentence), "IN PROGRESS", "Not started (step 10).", "None yet."; AFR 1905 "proposed" (the approved topics A03 to
+  A10 read "approved by Rama on <date> with the topic package"); "(when created)" and "(when written)" in D-52 and
+  D-54 (decision-time wording); D-54 "every KNOWN DEFECT provisional" (the label's rule). The sentence "submitted for
+  ChatGPT's review of its exact diff and for Rama's separate approval of its commit" closes the Status of D-52 to D-56
+  only (none of the 51 earlier entries); TCR 206 records ChatGPT's verification of the commits that added D-52 to
+  D-55 (1c164c9, 5b97a5a, 5537631, b7a0377); I read the sentence as the record of each entry's submission, not a
+  pending status. The TCR does not record ChatGPT's PUSH VERIFIED of 35a0516: expected, not a discrepancy.
+Against the drafting helper (results C13, lines 791 to 855; raw/C13_stated.txt, raw/C13_table.txt): AGREE. Its table
+has 238 rows, all EQUAL; mine has 345 (318 EQUAL, 27 not counted): another unit (each ID list and each per-topic value
+is a row of mine, and the uncounted numbers are listed). Every count in its section equals mine, among them the 20
+records (17 + 3; the same six "none" blocks), 409 (197 + 169 + 25 + 18), 694 (the same key rows), the inherited items
+per topic, 1,110 = 1084 + 26 and 920 + 164 = 1084, the B22 counts and the 18 rows of 15.4. It also counted "16 helper
+runs in 10 rounds" and "sixteen helper runs" from D-53 and D-54 (1); I left process facts uncounted (no result
+differs). Stale wording: the same single candidate (its S9-P03, TCR line 208) and the same readings of the others
+(TCR 206 "pending" and "Next, step 9", AFR 1905 "proposed", the Decision Register's submission sentence, D-54
+"provisional"). Its note on the KNOWN DEFECT classes over the 208 ISSUE and UNKNOWN blocks (117, 85) is checked in C15.
 
 C14. Consistency across registers — (verdict pending)
 STATUS: IN PROGRESS

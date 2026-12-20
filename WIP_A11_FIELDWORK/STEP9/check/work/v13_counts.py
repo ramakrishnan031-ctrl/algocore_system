@@ -3,8 +3,9 @@
 drafting helper's C13).
 
 Sources (35a0516): the Topic Completion Register entry A11; the Audit Findings Register A11 header lines (the lines
-between the section heading and "### A11 treatment decisions": Source, Entries, How this section is built); the Open
-Issues Register A11 "Source" and "Discussion" lines; the Decision Register entries D-52 to D-56.
+between the section heading and "### A11 treatment decisions": Source, Entries, How this section is built) and, beyond
+them, its "### A11 counts" table (as the drafting helper also read it); the Open Issues Register A11 "Source" and
+"Discussion" lines; the Decision Register entries D-52 to D-56.
 A. Every number in those lines (digits and number words), with its place and a short context; numbers that belong to
    identifiers, dates, times and section, step, round, revision, item and similar labels are left out by rule.
 B. The counted values: from my own C1 to C12 raw files (raw/V01 ... raw/V12, each with the line it is read from), and,
@@ -862,9 +863,10 @@ READING = {
     ("TCR", 210, "when"): "wording inside batch themes ('when a protective leg fails', 'when it acts')",
     ("TCR", 213, "none yet"): "current: the topic is not approved",
     ("AFR", 1905, "proposed"): "current: '208, proposed:'; the AFR sections of the approved topics A03 to A10 say "
-                               "'approved by Rama on <date> with the topic package' instead (section D below); A11 is "
+                               "'approved by Rama on <date> with the topic package' instead (section E4 below); A11 is "
                                "not approved (TCR L213)",
     ("AFR", 1907, "pending"): "current: 'no ISSUE entry is pending'",
+    ("AFR", 2351, "pending"): "current: 'treatment AGREED for 194 ..., pending for 0'",
     ("OIR", 6576, "proposed"): "method: 'Each batch is proposed by Claude' (the step-8 plan)",
     ("OIR", 6576, "later"): "method or wording: 'later batches add one entry ...' and 'Claude's later process "
                             "deviations'",

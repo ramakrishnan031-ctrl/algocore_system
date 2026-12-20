@@ -876,7 +876,9 @@ Result: PASS on status, batch and entry for every item named in more than one re
 A11-30: a recall question for SB-32 in the AFR, an intent question in the OIR).
 
 C15. The KNOWN DEFECT denominator
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at: work/c15_denominator.py first run done (raw/C15_denominator.txt, sections A to
+  H: the 212 blocks by part and class, the per-part table, the four MATCH blocks); next: the parts' own KNOWN DEFECT
+  lists (n.6 Totals) against 14.2, the registers' statements (A11 parts only), then the C15 text.
 
 ========================================================================================================================
 3. DISCREPANCIES

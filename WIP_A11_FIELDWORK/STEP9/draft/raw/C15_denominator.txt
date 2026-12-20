@@ -1,0 +1,195 @@
+C15 — THE KNOWN DEFECT DENOMINATOR — raw output of work/c15_denominator.py
+Commit: 35a0516495c0ed0992ceed86247fefc7bac04f56; AUDIT doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md
+
+====================================================================================================
+A. WHAT SECTION 14 SAYS IT COUNTS (opening texts, verbatim)
+  14 opening, line 12735: Made by script (ASSEMBLY/tools/sec14.py, with counts.py, over the assembled AUDIT, the operations file, the ledger, the intent-sources file and the coverage keys). Records are counted from the part sections: each "##### <ID> — " block in n.3 and n.4 by the first word of its "Result and classification" field, and each row of an n.4 table whose first cell is a record ID of the part (MATCH). Superseded draft wording kept after a correction marker ("Draft wording: «...»") and the markers themselves are not read by the tests. Expected totals are not proof; the comparison with the RESOLUTION's expected counts is at the end.
+  14.2 opening, line 12764: KNOWN DEFECT class of each block's result field, by script (rule: "given" only where the field gives "KNOWN DEFECT (provisional)" for the record itself; "contested" where the KNOWN DEFECT itself is called contested, or condition (d) is contested while no other condition fails or is not established; "not considered" where the field says so, (a) failing for want of a mechanism; "considered, not given" otherwise where the field considers the conditions). MATCH rows carry no KNOWN DEFECT field. Severity words: the records whose "Severity or impact" field uses "latent" or "minor" for the record or one of its parts, negated uses ("not minor", "\"minor\" not used", "not latent", "no severity word") not counted.
+  section 15, line 13378: ...all 333 records (212 blocks, 121 MATCH rows): 234 citations by file:li...
+
+====================================================================================================
+B. AUDIT 14.1 AND 14.2 TABLES (as stated)
+  AU1 | 14.1 line 12741: ISSUE 20, UNKNOWN 1, MATCH 19, records 40 | 14.2 line 12768: given 0, contested 0, considered not given 12, not considered 8, not stated 1; sum 21
+  AU2 | 14.1 line 12742: ISSUE 32, UNKNOWN 1, MATCH 18, records 51 | 14.2 line 12769: given 0, contested 2, considered not given 20, not considered 11, not stated 0; sum 33
+  AU3 | 14.1 line 12743: ISSUE 31, UNKNOWN 3, MATCH 12, records 46 | 14.2 line 12770: given 0, contested 0, considered not given 27, not considered 9, not stated 0; sum 36
+  AU4 | 14.1 line 12744: ISSUE 37, UNKNOWN 2, MATCH 22, records 61 | 14.2 line 12771: given 0, contested 1, considered not given 14, not considered 25, not stated 0; sum 40
+  AU5 | 14.1 line 12745: ISSUE 27, UNKNOWN 6, MATCH 18, records 51 | 14.2 line 12772: given 0, contested 2, considered not given 19, not considered 12, not stated 0; sum 33
+  AU6 | 14.1 line 12746: ISSUE 30, UNKNOWN 1, MATCH 28, records 59 | 14.2 line 12773: given 0, contested 0, considered not given 11, not considered 21, not stated 0; sum 32
+  AU7 | 14.1 line 12747: ISSUE 17, UNKNOWN 0, MATCH 8, records 25 | 14.2 line 12774: given 0, contested 0, considered not given 16, not considered 1, not stated 0; sum 17
+  Total | 14.1 line 12748: ISSUE 194, UNKNOWN 14, MATCH 125, records 333 | 14.2 line 12775: given 0, contested 5, considered not given 119, not considered 87, not stated 1; sum 212
+
+====================================================================================================
+C. EVERY BLOCK BY PART AND CLASS (the IDs behind each 14.2 count; ISSUE and UNKNOWN blocks, then MATCH blocks)
+
+AU1:
+  KNOWN DEFECT given: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  contested (none given): 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  considered, not given: 14.2 12 | counted 12 = ISSUE/UNKNOWN 12 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40
+  not considered ((a) fails): 14.2 8 | counted 8 = ISSUE/UNKNOWN 8 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36
+  not stated in the result field: 14.2 1 | counted 1 = ISSUE/UNKNOWN 1 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: FP-16
+
+AU2:
+  KNOWN DEFECT given: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  contested (none given): 14.2 2 | counted 2 = ISSUE/UNKNOWN 2 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: RQ-06, RQ-26
+  considered, not given: 14.2 20 | counted 20 = ISSUE/UNKNOWN 20 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50
+  not considered ((a) fails): 14.2 11 | counted 11 = ISSUE/UNKNOWN 11 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51
+  not stated in the result field: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+
+AU3:
+  KNOWN DEFECT given: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  contested (none given): 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  considered, not given: 14.2 27 | counted 27 = ISSUE/UNKNOWN 25 + MATCH blocks 2 | EQUAL
+     ISSUE/UNKNOWN: SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45
+     MATCH blocks: SB-02, SB-46
+  not considered ((a) fails): 14.2 9 | counted 9 = ISSUE/UNKNOWN 9 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33
+  not stated in the result field: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+
+AU4:
+  KNOWN DEFECT given: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  contested (none given): 14.2 1 | counted 1 = ISSUE/UNKNOWN 1 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: XF-22
+  considered, not given: 14.2 14 | counted 14 = ISSUE/UNKNOWN 14 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61
+  not considered ((a) fails): 14.2 25 | counted 25 = ISSUE/UNKNOWN 24 + MATCH blocks 1 | EQUAL
+     ISSUE/UNKNOWN: XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-23, XF-27, XF-28, XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38
+     MATCH blocks: XF-20
+  not stated in the result field: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+
+AU5:
+  KNOWN DEFECT given: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  contested (none given): 14.2 2 | counted 2 = ISSUE/UNKNOWN 2 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: GT-13, GT-18
+  considered, not given: 14.2 19 | counted 19 = ISSUE/UNKNOWN 19 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32
+  not considered ((a) fails): 14.2 12 | counted 12 = ISSUE/UNKNOWN 12 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51
+  not stated in the result field: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+
+AU6:
+  KNOWN DEFECT given: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  contested (none given): 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  considered, not given: 14.2 11 | counted 11 = ISSUE/UNKNOWN 11 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58
+  not considered ((a) fails): 14.2 21 | counted 21 = ISSUE/UNKNOWN 20 + MATCH blocks 1 | EQUAL
+     ISSUE/UNKNOWN: SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27, SH-29, SH-57, SH-59
+     MATCH blocks: SH-28
+  not stated in the result field: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+
+AU7:
+  KNOWN DEFECT given: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  contested (none given): 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+  considered, not given: 14.2 16 | counted 16 = ISSUE/UNKNOWN 16 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25
+  not considered ((a) fails): 14.2 1 | counted 1 = ISSUE/UNKNOWN 1 + MATCH blocks 0 | EQUAL
+     ISSUE/UNKNOWN: LC-08
+  not stated in the result field: 14.2 0 | counted 0 = ISSUE/UNKNOWN 0 + MATCH blocks 0 | EQUAL
+
+C.check: listed IDs in 14.2 against the classes counted:
+  AU1: contested listed -, counted -: EQUAL; not stated listed ['FP-16'], counted ['FP-16']: EQUAL
+  AU2: contested listed ['RQ-06', 'RQ-26'], counted ['RQ-06', 'RQ-26']: EQUAL; not stated listed -, counted -: EQUAL
+  AU3: contested listed -, counted -: EQUAL; not stated listed -, counted -: EQUAL
+  AU4: contested listed ['XF-22'], counted ['XF-22']: EQUAL; not stated listed -, counted -: EQUAL
+  AU5: contested listed ['GT-13', 'GT-18'], counted ['GT-13', 'GT-18']: EQUAL; not stated listed -, counted -: EQUAL
+  AU6: contested listed -, counted -: EQUAL; not stated listed -, counted -: EQUAL
+  AU7: contested listed -, counted -: EQUAL; not stated listed -, counted -: EQUAL
+
+====================================================================================================
+D. UNIT OF COUNT: each block is put in exactly one class (one result field, one class)
+  blocks: 212; distinct IDs: 212; IDs with more than one block: 0 
+  blocks by result: {'ISSUE': 194, 'UNKNOWN / NOT ESTABLISHED': 14, 'MATCH': 4}
+  sum of the class counts over all blocks: 212 (= blocks 212)
+  MATCH table rows (not blocks): 121; 14.2: "MATCH rows carry no KNOWN DEFECT field."
+
+  Blocks whose result field holds more than one class phrase, or names KNOWN DEFECT more than once (the one class
+  the rule gives is shown; these are not counted twice):
+    FP-13 (AU1, ISSUE, line 2085): class 'not considered'; phrases ['not considered']; 'KNOWN DEFECT' 2 times
+    FP-14 (AU1, ISSUE, line 2124): class 'not considered'; phrases ['not considered', 'considered']; 'KNOWN DEFECT' 1 times
+    FP-17 (AU1, ISSUE, line 2222): class 'not considered'; phrases ['not considered', 'considered']; 'KNOWN DEFECT' 1 times
+    RQ-06 (AU2, ISSUE, line 3108): class 'contested'; phrases ['contested wording', '(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    RQ-26 (AU2, ISSUE, line 3753): class 'contested'; phrases ['contested wording', '(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    RQ-29 (AU2, ISSUE, line 3875): class 'considered, not given'; phrases ['(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    SB-04 (AU3, ISSUE, line 4604): class 'not considered'; phrases ['not considered', 'considered']; 'KNOWN DEFECT' 1 times
+    SB-05 (AU3, ISSUE, line 4643): class 'considered, not given'; phrases ['(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    SB-10 (AU3, ISSUE, line 4825): class 'considered, not given'; phrases ['(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    SB-15 (AU3, ISSUE, line 4978): class 'considered, not given'; phrases ['(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    SB-24 (AU3, ISSUE, line 5246): class 'considered, not given'; phrases ['(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    SB-27 (AU3, ISSUE, line 5361): class 'considered, not given'; phrases ['(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    XF-22 (AU4, ISSUE, line 7066): class 'contested'; phrases ['contested wording', 'considered']; 'KNOWN DEFECT' 2 times
+    GT-13 (AU5, ISSUE, line 8648): class 'contested'; phrases ['contested wording', '(d) contested', 'considered']; 'KNOWN DEFECT' 1 times
+    GT-18 (AU5, ISSUE, line 8821): class 'contested'; phrases ['contested wording', '(d) contested', 'considered']; 'KNOWN DEFECT' 2 times
+    SH-03 (AU6, ISSUE, line 9793): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-04 (AU6, ISSUE, line 9807): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-05 (AU6, ISSUE, line 9821): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-07 (AU6, ISSUE, line 9849): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-08 (AU6, ISSUE, line 9863): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-09 (AU6, ISSUE, line 9877): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-11 (AU6, ISSUE, line 9905): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-17 (AU6, ISSUE, line 9991): class 'considered, not given'; phrases []; 'KNOWN DEFECT' 3 times
+    SH-18 (AU6, ISSUE, line 10005): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-26 (AU6, ISSUE, line 10117): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    SH-58 (AU6, ISSUE, line 10231): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+    LC-25 (AU7, ISSUE, line 11625): class 'considered, not given'; phrases ['considered']; 'KNOWN DEFECT' 2 times
+  (27 blocks)
+
+====================================================================================================
+E. PER-PART RECONCILIATION: the 14.2 class sum against ISSUE + UNKNOWN of 14.1
+  Part | 14.2 sum | 14.1 ISSUE+UNKNOWN | difference | blocks counted by 14.2 that are not ISSUE/UNKNOWN (class) | ISSUE/UNKNOWN blocks not counted | IDs counted twice
+  AU1 | 21 | 21 | +0 | none | none | none
+  AU2 | 33 | 33 | +0 | none | none | none
+  AU3 | 36 | 34 | +2 | SB-02 (considered, not given), SB-46 (considered, not given) | none | none
+  AU4 | 40 | 39 | +1 | XF-20 (not considered) | none | none
+  AU5 | 33 | 33 | +0 | none | none | none
+  AU6 | 32 | 31 | +1 | SH-28 (not considered) | none | none
+  AU7 | 17 | 17 | +0 | none | none | none
+  Total | 212 | 208 | +4 | SB-02, SB-46, XF-20, SH-28
+
+  Over the 208 ISSUE and UNKNOWN blocks only (the same rule): KNOWN DEFECT given 0, contested (none given) 5, considered, not given 117, not considered ((a) fails) 85, not stated in the result field 1
+  Over the 4 MATCH blocks: KNOWN DEFECT given 0, contested (none given) 0, considered, not given 2, not considered ((a) fails) 2, not stated in the result field 0
+
+====================================================================================================
+F. THE MATCH BLOCKS COUNTED BY 14.2: each one's own text (heading, place, result field; draft wording removed)
+
+  SB-02 | part AU3, section 7.4, heading line 5718: SB-02 — STM receives no trade on the committed wiring: OP's CO_PLUS_TGT gate is never met and no restart route adds one (MATCH with a recorded conflict) (result changed at check: AU3 check A, SB-02; RESOLUTION 2.2; the block moved from draft section 3 to this table's section, ID kept) Draft wording: «(ISSUE)»
+    result field (line 5754), class 'considered, not given': MATCH with a recorded conflict (result changed at check: AU3 check A, SB-02; RESOLUTION 2.2) . FACT (the wiring); HISTORICAL (the sources); INTERPRETATION (the reading of the conflict). KNOWN DEFECT considered: (a) holds (the registration gate is implemented); (b) holds (the gate is false for certain on every committed entry); (c) fails (the case, a CO trade to trail, is not produced by the documented set-up); (d) fails (the later sources intend the dormancy: IS-446; EM L184-L190) (corrected at check: AU3 check A, SB-02; RESOLUTION 2.2) . Not given.
+    KNOWN DEFECT sentence: KNOWN DEFECT considered: (a) holds (the registration gate is implemented);
+    14.1 counts it as MATCH (part AU3: MATCH 12 = 10 table rows + 2 blocks)
+
+  SB-46 | part AU3, section 7.4, heading line 5768: SB-46 — No committed path subscribes an open position's token, so STM and BEM would receive no candle for it (MATCH with a recorded conflict; the alternative reading is ISSUE) (added at check: AU3 check C, proposed SB-46; RESOLUTION 4)
+    result field (line 5805), class 'considered, not given': MATCH with a recorded conflict, by the same reading as SB-02 as corrected (section A): the later dated decision states the actual state (nothing subscribes) as intended and supersedes the LOCKED v2 design's "subscribes to ALL open positions"; the conflict is recorded. Alternative reading, if Claude does not take the 25-Jul text as a decision with authority (its maker is not named in the lines read): ISSUE (intended against actual, against IS-458), Latent while no trade is registered. KNOWN DEFECT: not applicable to the MATCH reading; under the ISSUE reading (c) fails (no registered trade; SB-02) and (d) holds (the 25-Jul text names it).
+    KNOWN DEFECT sentence: KNOWN DEFECT: not applicable to the MATCH reading; under the ISSUE reading (c) fails (no registered trade;
+    14.1 counts it as MATCH (part AU3: MATCH 12 = 10 table rows + 2 blocks)
+
+  XF-20 | part AU4, section 8.4, heading line 7628: XF-20 — An exit leg that stays PARTIAL meets no timeout, re-placement or alert; the monitor's texts disagree on whether exit legs keep the timeout (MATCH (A11 side); the A04 text conflict is A04 MO-16's, cited) (result changed at check: AU4 check A, XF-20; RESOLUTION 2.3; the block moved from draft section 3 to this table's section, ID kept) Draft wording: «(ISSUE, with MATCH parts)»
+    result field (line 7645), class 'not considered': MATCH (A11 side); the A04 text conflict is A04 MO-16's, cited (L1-049: ISSUE, AGREED, A04 treatment group TG21); on A11's side the behaviour (no action; the leg's remainder stays live and protecting until it completes or A12's EOD square-off acts) matches IS-244 (MON L1079-1081: "they must remain open until price crosses or EOD squareoff handles cleanup"), and a lack of intent evidence alone does not make an ISSUE (result changed at check: AU4 check A, XF-20; RESOLUTION 2.3). . KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
+    KNOWN DEFECT sentence: KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
+    14.1 counts it as MATCH (part AU4: MATCH 22 = 21 table rows + 1 blocks)
+
+  SH-28 | part AU6, section 10.4, heading line 10319: SH-28 — Two of the store's innings readers have no non-test caller, and the summary reader's docstring describes a caller that does not exist (MATCH (A11 side); A03 Q-22 unchanged) (result changed at check: AU6 check A, SH-28; RESOLUTION 2.4; the block moved from draft section 3 to this table's section, ID kept) Draft wording: «(ISSUE, minor, with MATCH part)»
+    result field (line 10326), class 'not considered': MATCH (A11 side): `get_innings_for_date` has its report caller (reports/daily_report.py L127); `get_inning_summary_by_date` is kept as the documented backfill path of the deferred view (IS-483); `get_innings_for_trade` exists as SH10 lists; the tracker reads none back (the restart effect is SH-08). A03 Q-22's ISSUE, classification and status stay A03's. FACT. KNOWN DEFECT not considered (MATCH) (result changed at check: AU6 check A, SH-28; RESOLUTION 2.4).
+    KNOWN DEFECT sentence: KNOWN DEFECT not considered (MATCH) (result changed at check: AU6 check A, SH-28;
+    14.1 counts it as MATCH (part AU6: MATCH 28 = 27 table rows + 1 blocks)
+
+F.rows: MATCH table rows whose text names KNOWN DEFECT (not counted by 14.2, which counts blocks):
+  SH-34 (line 10295): ...w that the EOD module's recovery does not cover (INTERPRETATION). A03 P-01's classification (ISSUE; KNOWN DEFECT (provisional)) stays A03's, unchanged. Categories: restart; flow and state; consistency across components. ...
+  (1 rows)
+
+====================================================================================================
+G. WHERE THE REGISTERS AND THE AUDIT STATE THE KNOWN DEFECT COUNTS (sentence with its denominator)
+  TCR line 177: The 66 Open Issues Register entries (A09-01 to A09-66), including the 15 contested KNOWN DEFECT readings kept OPEN with no KNOWN DEFECT given (A09-01 to A09-12, A09-19 and A09-22;
+  TCR line 189: KNOWN DEFECT given 1 (provisional: AS-08 part (i)), considered and not given 24, of which one is a contested reading (AE-16).
+  TCR line 208: KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 119;
+  AFR line 2240: | 8.3, XF-15 | "sl_buffer_pct: 0.2 # SL-to-structure buffer (LONG below support.band_low / SHORT above resistance.band_high) — match Phase A" (IS-212, SYS L635) and the loader's "(match Phase A)" (CL L1589);
+  DR line 660: A09 closes, with its open items still visible and carried forward (the 36 batch-1 entries answered OPEN, A09-01 to A09-36, with the 15 contested KNOWN DEFECT readings kept OPEN and none given: A09-01 to A09-12, A09-19 and A09-22, FL-13 and FL-15 following A08-01;
+  DR line 786: check C15 reconciles, record by record, the 212 KNOWN DEFECT category occurrences of the AUDIT's section 14.2 with its 208 ISSUE and UNKNOWN / NOT ESTABLISHED records;
+  AUDIT line 9357: - Contested (two tenable readings stated, none given): 2: GT-13 ((d) contested), GT-18 ((d) contested); the AU5 check's F.2 change (contested 1, considered and not given 20) is not upheld, GT-18 stays contested (corrected at resolution: RESOLUTION 3.3, 13; recomputed at assembly; draft wording uncha
+
+====================================================================================================
+H. SUMMARY
+  14.2 class sum 212 = ISSUE/UNKNOWN blocks 208 + MATCH blocks 4 (SB-02, SB-46, XF-20, SH-28); MATCH rows not counted 121

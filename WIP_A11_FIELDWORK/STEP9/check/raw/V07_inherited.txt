@@ -1,0 +1,351 @@
+V07 inherited items and earlier topics (step9-checker, own script work/v07_inherited.py)
+commits: OLD 7b83e37 = 7b83e3792f8d7f12d3251370dd72c4420d2e4e89 ; NEW 35a0516 = 35a0516495c0ed0992ceed86247fefc7bac04f56
+
+A. REGISTERS, OLD -> NEW
+A.AFR AUDIT_FINDINGS_REGISTER_2026-11-06.md: lines 1899 -> 2353; sha b763bb3b -> 84a83e49; commits touching it in OLD..NEW: 8
+  A11 ranges at NEW: 1900-2353
+  opcode replace old 5-5 new 5-5
+  opcode insert old 1900-1899 new 1900-2353
+  changed lines + A11 part: 454
+  changed lines + revision-history: 1
+  changed lines - revision-history: 1
+  revision-history line 5: OLD length 39254, NEW length 47943, OLD line is the start of NEW line: yes
+A.OIR OPEN_ISSUES_REGISTER_2026-11-05.md: lines 6570 -> 7923; sha 8938a80b -> 240548d4; commits touching it in OLD..NEW: 10
+  A11 ranges at NEW: 6571-7923
+  opcode replace old 5-5 new 5-5
+  opcode insert old 6571-6570 new 6571-7923
+  changed lines + A11 part: 1353
+  changed lines + revision-history: 1
+  changed lines - revision-history: 1
+  revision-history line 5: OLD length 38877, NEW length 47229, OLD line is the start of NEW line: yes
+A.TCR TOPIC_COMPLETION_REGISTER_2026-11-04.md: lines 200 -> 219; sha bef094f6 -> 65dc8b59; commits touching it in OLD..NEW: 15
+  A11 ranges at NEW: 197-216
+  opcode replace old 5-5 new 5-5
+  opcode insert old 198-197 new 198-216
+  opcode replace old 200-200 new 219-219
+  changed lines + A11 part: 19
+  changed lines + other: 1
+  changed lines + revision-history: 1
+  changed lines - other: 1
+  changed lines - revision-history: 1
+  revision-history line 5: OLD length 41539, NEW length 52300, OLD line is the start of NEW line: yes
+  OTHER - line 200 (commit 1c164c94): A11 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous topic package has been reviewed by ChatGPT and ap [...]
+  OTHER + line 219 (commit 1c164c94): A12 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous topic package has been reviewed by ChatGPT and ap [...]
+A.DR DECISION_REGISTER_2026-11-04.md: lines 723 -> 793; sha 48c4ba3e -> 3d6096b2; commits touching it in OLD..NEW: 5
+  A11 ranges at NEW: 722-736, 737-750, 751-764, 765-778, 779-793
+  opcode replace old 5-5 new 5-5
+  opcode insert old 723-722 new 723-792
+  changed lines + A11 part: 70
+  changed lines + revision-history: 1
+  changed lines - revision-history: 1
+  revision-history line 5: OLD length 5560, NEW length 7247, OLD line is the start of NEW line: yes
+A.SI SOURCE_INVENTORY_2026-11-04.md: lines 113 -> 113; sha 9f76c4d6 -> 9f76c4d6; commits touching it in OLD..NEW: 0
+  A11 ranges at NEW: none
+A. other changed lines in total: 2
+
+A2. EACH COMMIT IN OLD..NEW, ITS OWN CHANGES TO EACH REGISTER (parent -> commit)
+A2.AFR 1bbf18aa: +A11_part=237 +revision-history=1 -revision-history=1 ; revision-history line extended only: yes
+A2.AFR c9065ff0: +A11_part=37 +revision-history=1 -A11_part=22 -revision-history=1 ; revision-history line extended only: yes
+A2.AFR 1863dada: +A11_part=56 +revision-history=1 -A11_part=34 -revision-history=1 ; revision-history line extended only: yes
+A2.AFR b1befd79: +A11_part=56 +revision-history=1 -A11_part=34 -revision-history=1 ; revision-history line extended only: yes
+A2.AFR 70590553: +A11_part=90 +revision-history=1 -A11_part=39 -revision-history=1 ; revision-history line extended only: yes
+A2.AFR bd43e29d: +A11_part=67 +revision-history=1 -A11_part=29 -revision-history=1 ; revision-history line extended only: yes
+A2.AFR 32b55091: +A11_part=77 +revision-history=1 -A11_part=33 -revision-history=1 ; revision-history line extended only: yes
+A2.AFR 8a9c1616: +A11_part=45 +revision-history=1 -A11_part=20 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR 1bbf18aa: +A11_part=89 +revision-history=1 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR c9065ff0: +A11_part=130 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR 1863dada: +A11_part=130 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR b1befd79: +A11_part=146 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR 70590553: +A11_part=98 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR bd43e29d: +A11_part=146 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR 32b55091: +A11_part=114 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR 8a9c1616: +A11_part=146 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR 4ead07af: +A11_part=354 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.OIR 35a05164: +A11_part=18 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 1c164c94: +A11_part=19 +other=1 +revision-history=1 -other=1 -revision-history=1 ; revision-history line extended only: yes
+  OTHER - line 200: A11 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous topic package has been reviewed by ChatGPT and ap [...]
+  OTHER + line 219: A12 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous topic package has been reviewed by ChatGPT and ap [...]
+A2.TCR 5b97a5ae: +A11_part=3 +revision-history=1 -A11_part=3 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 5537631d: +A11_part=2 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR b7a03770: +A11_part=3 +revision-history=1 -A11_part=3 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 84749ee2: +A11_part=2 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 1bbf18aa: +A11_part=5 +revision-history=1 -A11_part=5 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR c9065ff0: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 1863dada: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR b1befd79: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 70590553: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR bd43e29d: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 32b55091: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 8a9c1616: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 4ead07af: +A11_part=4 +revision-history=1 -A11_part=4 -revision-history=1 ; revision-history line extended only: yes
+A2.TCR 35a05164: +A11_part=2 +revision-history=1 -A11_part=2 -revision-history=1 ; revision-history line extended only: yes
+A2.DR 1c164c94: +A11_part=14 +revision-history=1 -revision-history=1 ; revision-history line extended only: yes
+A2.DR 5b97a5ae: +A11_part=14 +revision-history=1 -revision-history=1 ; revision-history line extended only: yes
+A2.DR 5537631d: +A11_part=14 +revision-history=1 -revision-history=1 ; revision-history line extended only: yes
+A2.DR b7a03770: +A11_part=14 +revision-history=1 -revision-history=1 ; revision-history line extended only: yes
+A2.DR 35a05164: +A11_part=14 +revision-history=1 -revision-history=1 ; revision-history line extended only: yes
+A2. other changed lines over all commits: 2
+
+A3. ALL FILES CHANGED IN THE REPOSITORY, OLD -> NEW (git diff --name-status)
+  A A11_AUDIT_2026-12-16.md [A11 topic folder]
+  A A11_STUDY_2026-12-12.md [A11 topic folder]
+  A evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md [A11 topic folder]
+  A evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md [A11 topic folder]
+  A evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md [A11 topic folder]
+  A evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md [A11 topic folder]
+  A evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md [A11 topic folder]
+  A evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md [A11 topic folder]
+  A evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md [A11 topic folder]
+  A evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md [A11 topic folder]
+  A evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md [A11 topic folder]
+  A evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md [A11 topic folder]
+  M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md [project registers]
+  M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md [project registers]
+  M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md [project registers]
+  M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md [project registers]
+A3. files by area: A11 topic folder 12, project registers 4
+
+B. THE OPEN ISSUES REGISTER ENTRIES (AUDIT 2.5 lines 616-651; 4.2 lines 1291-1324)
+  C-01 (2.5 line 622) A03-03 [stays as recorded]: OIR heading OLD L766 NEW L766; manifest line yes; identical yes; fields Topic A03 Issue ID A03-03; Owner sha fa36f799 Status sha 0b2c37c5 | 4.2 line 1295: 4.2 heading quote L766 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-02 (2.5 line 623) A03-17 [stays as recorded]: OIR heading OLD L976 NEW L976; manifest line yes; identical yes; fields Topic A03 Issue ID A03-17; Owner sha 65deef48 Status sha 0b2c37c5 | 4.2 line 1296: 4.2 heading quote L976 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-03 (2.5 line 624) A03-22 [stays as recorded]: OIR heading OLD L1051 NEW L1051; manifest line yes; identical yes; fields Topic A03 Issue ID A03-22; Owner sha c1b660c3 Status sha 0b2c37c5 | 4.2 line 1297: 4.2 heading quote L1051 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-04 (2.5 line 625) A03-30 [stays as recorded]: OIR heading OLD L1171 NEW L1171; manifest line yes; identical yes; fields Topic A03 Issue ID A03-30; Owner sha e9259bb3 Status sha e139af95 | 4.2 line 1298: 4.2 heading quote L1171 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-05 (2.5 line 626) A03-31 [stays as recorded]: OIR heading OLD L1186 NEW L1186; manifest line yes; identical yes; fields Topic A03 Issue ID A03-31; Owner sha bb578a75 Status sha e139af95 | 4.2 line 1299: 4.2 heading quote L1186 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-06 (2.5 line 627) A03-33 [stays as recorded]: OIR heading OLD L1216 NEW L1216; manifest line yes; identical yes; fields Topic A03 Issue ID A03-33; Owner sha 59edbebb Status sha ec92b5fa | 4.2 line 1300: 4.2 heading quote L1216 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-07 (2.5 line 628) A03-34 [stays as recorded]: OIR heading OLD L1231 NEW L1231; manifest line yes; identical yes; fields Topic A03 Issue ID A03-34; Owner sha 362afcbd Status sha e139af95 | 4.2 line 1301: 4.2 heading quote L1231 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-08 (2.5 line 629) A03-36 [stays as recorded]: OIR heading OLD L1261 NEW L1261; manifest line yes; identical yes; fields Topic A03 Issue ID A03-36; Owner sha e4d05f27 Status sha e139af95 | 4.2 line 1302: 4.2 heading quote L1261 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-09 (2.5 line 630) A03-37 [stays as recorded]: OIR heading OLD L1276 NEW L1276; manifest line yes; identical yes; fields Topic A03 Issue ID A03-37; Owner sha 6525a840 Status sha b533d961 | 4.2 line 1303: 4.2 heading quote L1276 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-10 (2.5 line 631) A03-38 [stays as recorded]: OIR heading OLD L1291 NEW L1291; manifest line yes; identical yes; fields Topic A03 Issue ID A03-38; Owner sha 8be53850 Status sha e139af95 | 4.2 line 1304: 4.2 heading quote L1291 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-11 (2.5 line 632) A04-17 [stays as recorded]: OIR heading OLD L1787 NEW L1787; manifest line yes; identical yes; fields Topic A04 Issue ID A04-17; Owner sha 673fc409 Status sha 717a853a | 4.2 line 1305: 4.2 heading quote L1787 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-12 (2.5 line 633) A04-19 [stays as recorded]: OIR heading OLD L1817 NEW L1817; manifest line yes; identical yes; fields Topic A04 Issue ID A04-19; Owner sha e2935bee Status sha 717a853a | 4.2 line 1306: 4.2 heading quote L1817 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-13 (2.5 line 634) A04-20 [stays as recorded]: OIR heading OLD L1832 NEW L1832; manifest line yes; identical yes; fields Topic A04 Issue ID A04-20; Owner sha 79178534 Status sha 717a853a | 4.2 line 1307: 4.2 heading quote L1832 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-14 (2.5 line 635) A04-26 [stays as recorded]: OIR heading OLD L1922 NEW L1922; manifest line yes; identical yes; fields Topic A04 Issue ID A04-26; Owner sha dbc1a9de Status sha 717a853a | 4.2 line 1308: 4.2 heading quote L1922 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-15 (2.5 line 636) A05-02 [stays as recorded]: OIR heading OLD L2179 NEW L2179; manifest line yes; identical yes; fields Topic A05 Issue ID A05-02; Owner sha 7f7d7279 Status sha d2ac3c12 | 4.2 line 1309: 4.2 heading quote L2179 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-16 (2.5 line 637) A05-12 [stays as recorded]: OIR heading OLD L2329 NEW L2329; manifest line yes; identical yes; fields Topic A05 Issue ID A05-12; Owner sha 3f901233 Status sha 920cc47a | 4.2 line 1310: 4.2 heading quote L2329 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-17 (2.5 line 638) A05-13 [stays as recorded]: OIR heading OLD L2344 NEW L2344; manifest line yes; identical yes; fields Topic A05 Issue ID A05-13; Owner sha 3f901233 Status sha 920cc47a | 4.2 line 1311: 4.2 heading quote L2344 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-18 (2.5 line 639) A05-14 [stays as recorded]: OIR heading OLD L2359 NEW L2359; manifest line yes; identical yes; fields Topic A05 Issue ID A05-14; Owner sha 60c687cb Status sha 920cc47a | 4.2 line 1312: 4.2 heading quote L2359 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-19 (2.5 line 640) A05-20 [stays as recorded]: OIR heading OLD L2449 NEW L2449; manifest line yes; identical yes; fields Topic A05 Issue ID A05-20; Owner sha 07a737df Status sha 920cc47a | 4.2 line 1313: 4.2 heading quote L2449 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-20 (2.5 line 641) A05-21 [stays as recorded]: OIR heading OLD L2464 NEW L2464; manifest line yes; identical yes; fields Topic A05 Issue ID A05-21; Owner sha d2739064 Status sha 920cc47a | 4.2 line 1314: 4.2 heading quote L2464 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-21 (2.5 line 642) A05-22 [stays as recorded]: OIR heading OLD L2479 NEW L2479; manifest line yes; identical yes; fields Topic A05 Issue ID A05-22; Owner sha 199ede8f Status sha 920cc47a | 4.2 line 1315: 4.2 heading quote L2479 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-22 (2.5 line 643) A05-55 [stays as recorded]: OIR heading OLD L2944 NEW L2944; manifest line yes; identical yes; fields Topic A05 Issue ID A05-55; Owner sha 48b681be Status sha 684af77b | 4.2 line 1316: 4.2 heading quote L2944 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-23 (2.5 line 644) A06-08 [stays as recorded]: OIR heading OLD L3120 NEW L3120; manifest line yes; identical yes; fields Topic A06 Issue ID A06-08; Owner sha 1b73fc6b Status sha 519ea48d | 4.2 line 1317: 4.2 heading quote L3120 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-24 (2.5 line 645) A08-22 [stays as recorded]: OIR heading OLD L4617 NEW L4617; manifest line yes; identical yes; fields Topic A08 Issue ID A08-22; Owner sha f73f5db6 Status sha a77f1a18 | 4.2 line 1318: 4.2 heading quote L4617 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-25 (2.5 line 646) A08-31 [stays as recorded]: OIR heading OLD L4752 NEW L4752; manifest line yes; identical yes; fields Topic A08 Issue ID A08-31; Owner sha 124d2d4e Status sha 4bf0c0ab | 4.2 line 1319: 4.2 heading quote L4752 = heading line, text found; Owner fragments 1 found; Status fragments 1 found
+  C-b1 (2.5 line 647) A09-10 [reference only]: OIR heading OLD L5052 NEW L5052; manifest line -; identical yes; fields Topic A09 Issue ID A09-10; Owner sha e3e1a9e1 Status sha 6e5322b6 | 4.2 line 1320: 4.2 bullet without quoted fields: the slice's words (manifest section C): "(false match; not an A11 handoff)"; EV-HO L2598-2 [...]
+  C-b2 (2.5 line 648) A10-34 [reference only]: OIR heading OLD L6452 NEW L6452; manifest line -; identical yes; fields Topic A10 Issue ID A10-34; Owner sha bc47c717 Status sha 0f02bd09 | 4.2 line 1321: 4.2 bullet without quoted fields: the slice's words (manifest section C): "(reference only)"; EV-HO L2601-2603 ends "Referen [...]
+  C-b3 (2.5 line 649) A10-37 [reference only]: OIR heading OLD L6497 NEW L6497; manifest line -; identical yes; fields Topic A10 Issue ID A10-37; Owner sha bc47c717 Status sha febae498 | 4.2 line 1322: 4.2 bullet without quoted fields: the slice's words (manifest section C): "(reference only)"; EV-HO L2604-2605 "Reference on [...]
+  C-b4 (2.5 line 650) A10-40 [reference only]: OIR heading OLD L6542 NEW L6542; manifest line -; identical yes; fields Topic A10 Issue ID A10-40; Owner sha bc47c717 Status sha c943237f | 4.2 line 1323: 4.2 bullet without quoted fields: the slice's words (manifest section C): "(reference only)"; EV-HO L2606-2607 "Reference on [...]
+B. rows: 29 ; by treatment: reference only 4, stays as recorded 25
+B. 4.2 bullets: 29 (keys 29)
+B. 4.2 Owner quote found: 25
+B. 4.2 Status quote found: 25
+B. 4.2 heading quote found: 25
+B. Topic and Issue ID fields as the ID: 29
+B. entry identical OLD/NEW: 29
+B. found at both: 29
+B. manifest OIR line = heading line at both: 25
+
+C. THE INHERITED ITEMS (AUDIT 2.4 lines 442-615; 4.1 lines 1068-1290)
+C. items: 169 ; forms: L1 100, L2 9, M1 54, M2 6 ; topics: A01 11, A02 14, A03 34, A04 42, A05 20, A06 2, A07 1, A08 16, A09 14, A10 15
+C. 4.1 bullets: 200 ; keys 169 ; keys of 2.4 without a 4.1 bullet: none
+  B-001 (2.4 line 446) L1 L1-001 AU2 [A01; also: -] C11: AFR exact lines 73 identical yes; M1 AFR line -; OIR entries A01-09 L174 identical yes; other lines naming it -
+  B-002 (2.4 line 447) L1 L1-002 AU7 [A01; also: -] C14: AFR exact lines 76 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-003 (2.4 line 448) L1 L1-003 AU7 [A01; also: -] C15: AFR exact lines 77 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-004 (2.4 line 449) L1 L1-004 AU3 [A01; also: -] C36a: AFR exact lines 94 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-005 (2.4 line 450) L1 L1-005 AU3 [A01; also: -] C37: AFR exact lines 97 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-006 (2.4 line 451) L1 L1-006 AU2 [A01; also: -] B-36: AFR exact lines 108 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-007 (2.4 line 452) L1 L1-007 AU4 [A01; also: -] M-28: AFR exact lines 146 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-008 (2.4 line 453) L1 L1-008 AU4 [A01; also: -] M-31: AFR exact lines 149 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-009 (2.4 line 454) L1 L1-009 AU3 [A01; also: -] M-44: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 1
+  B-010 (2.4 line 455) L1 L1-010 AU3 [A02; also: AU6] T-14: AFR exact lines 267 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-011 (2.4 line 456) L1 L1-011 AU4 [A02; also: AU2] K-07: AFR exact lines 303 identical yes; M1 AFR line -; OIR entries A02-11 L571 identical yes; other lines naming it -
+  B-012 (2.4 line 457) L1 L1-012 AU7 [A02; also: -] K-12: AFR exact lines 308 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-013 (2.4 line 458) L1 L1-013 AU7 [A02; also: -] K-21: AFR exact lines 317 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-014 (2.4 line 459) L1 L1-014 AU4 [A02; also: -] K-22: AFR exact lines 318 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-015 (2.4 line 460) L1 L1-015 AU3 [A02; also: -] K-28: AFR exact lines 324 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-016 (2.4 line 461) L1 L1-016 AU5 [A03; also: -] H-05: AFR exact lines 387 identical yes; M1 AFR line -; OIR entries A03-03 L766 identical yes; other lines naming it -
+  B-017 (2.4 line 462) L1 L1-017 AU6 [A03; also: -] H-10: AFR exact lines 392 identical yes; M1 AFR line -; OIR entries A03-17 L976 identical yes; other lines naming it -
+  B-018 (2.4 line 463) L1 L1-018 AU6 [A03; also: -] H-17: AFR exact lines 399 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-019 (2.4 line 464) L1 L1-019 AU6 [A03; also: -] P-01: AFR exact lines 423 identical yes; M1 AFR line -; OIR entries A03-22 L1051 identical yes; other lines naming it -
+  B-020 (2.4 line 465) L1 L1-020 AU2 [A03; also: -] P-05: AFR exact lines 427 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-021 (2.4 line 466) L1 L1-021 AU6 [A03; also: -] Q-04: AFR exact lines 439 identical yes; M1 AFR line -; OIR entries A03-38 L1291 identical yes; other lines naming it -
+  B-022 (2.4 line 467) L1 L1-022 AU5 [A03; also: -] Q-06: AFR exact lines 441 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-023 (2.4 line 468) L1 L1-023 AU5 [A03; also: -] Q-07: AFR exact lines 442 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-024 (2.4 line 469) L1 L1-024 AU5 [A03; also: -] Q-08: AFR exact lines 443 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-025 (2.4 line 470) L1 L1-025 AU5 [A03; also: AU3,AU6] Q-09: AFR exact lines 444 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-026 (2.4 line 471) L1 L1-026 AU3 [A03; also: -] Q-12: AFR exact lines 447 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-027 (2.4 line 472) L1 L1-027 AU6 [A03; also: -] Q-25: AFR exact lines 459 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-028 (2.4 line 473) L1 L1-028 AU4 [A03; also: AU7] R-02: AFR exact lines 462 identical yes; M1 AFR line -; OIR entries A03-30 L1171 identical yes; other lines naming it -
+  B-029 (2.4 line 474) L1 L1-029 AU4 [A03; also: -] R-03: AFR exact lines 463 identical yes; M1 AFR line -; OIR entries A03-31 L1186 identical yes; other lines naming it -
+  B-030 (2.4 line 475) L1 L1-030 AU3 [A03; also: -] R-34: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-031 (2.4 line 476) L1 L1-031 AU3 [A03; also: -] U-06: AFR exact lines 481 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-032 (2.4 line 477) L1 L1-032 AU5 [A03; also: -] U-28: AFR exact lines 501 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-033 (2.4 line 478) L1 L1-033 AU4 [A04; also: -] OA-12: AFR exact lines 776 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-034 (2.4 line 479) L1 L1-034 AU5 [A04; also: -] OA-17: AFR exact lines 781 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-035 (2.4 line 480) L1 L1-035 AU3 [A04; also: -] OA-22: AFR exact lines 786 identical yes; M1 AFR line -; OIR entries A04-26 L1922 identical yes; other lines naming it -
+  B-036 (2.4 line 481) L1 L1-036 AU5 [A04; also: -] OA-24: AFR exact lines 788 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-037 (2.4 line 482) L1 L1-037 AU5 [A04; also: -] OA-25: AFR exact lines 789 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-038 (2.4 line 483) L1 L1-038 AU6 [A04; also: -] RD-01: AFR exact lines 792 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-039 (2.4 line 484) L1 L1-039 AU5 [A04; also: -] RD-08: AFR exact lines 799 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-040 (2.4 line 485) L1 L1-040 AU3 [A04; also: AU5] RD-12: AFR exact lines 803 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-041 (2.4 line 486) L1 L1-041 AU5 [A04; also: -] RD-16: AFR exact lines 807 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-042 (2.4 line 487) L1 L1-042 AU5 [A04; also: -] RD-22: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-043 (2.4 line 488) L1 L1-043 AU4 [A04; also: -] CS-01: AFR exact lines 810 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-044 (2.4 line 489) L1 L1-044 AU3 [A04; also: -] CS-04: AFR exact lines 813 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-045 (2.4 line 490) L1 L1-045 AU4 [A04; also: AU2] CS-10: AFR exact lines 817 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-046 (2.4 line 491) L1 L1-046 AU5 [A04; also: -] CS-12: AFR exact lines 819 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-047 (2.4 line 492) L1 L1-047 AU3 [A04; also: -] RL-04: AFR exact lines 823 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-048 (2.4 line 493) L1 L1-048 AU6 [A04; also: AU4] MO-05: AFR exact lines 839 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-049 (2.4 line 494) L1 L1-049 AU4 [A04; also: -] MO-16: AFR exact lines 850 identical yes; M1 AFR line -; OIR entries A04-22 L1862 identical yes; other lines naming it -
+  B-050 (2.4 line 495) L1 L1-050 AU5 [A04; also: -] PR-01: AFR exact lines 863 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-051 (2.4 line 496) L1 L1-051 AU5 [A04; also: -] PR-13: AFR exact lines 875 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-052 (2.4 line 497) L1 L1-052 AU5 [A04; also: AU4] CG-06: AFR exact lines 883 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-053 (2.4 line 498) L1 L1-053 AU3 [A04; also: -] CG-11: AFR exact lines 888 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-054 (2.4 line 499) L1 L1-054 AU7 [A04; also: -] CG-12: AFR exact lines 889 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-055 (2.4 line 500) L1 L1-055 AU5 [A04; also: -] CG-15: AFR exact lines 892 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-056 (2.4 line 501) L1 L1-056 AU6 [A04; also: -] CG-26: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-057 (2.4 line 502) L1 L1-057 AU6 [A05; also: -] LF-12: AFR exact lines 970 identical yes; M1 AFR line -; OIR entries A05-12 L2329,A05-13 L2344,A05-14 L2359 identical yes; other lines naming it -
+  B-058 (2.4 line 503) L1 L1-058 AU3 [A05; also: -] CA-01: AFR exact lines 979 identical yes; M1 AFR line -; OIR entries A05-14 L2359,A05-20 L2449 identical yes; other lines naming it -
+  B-059 (2.4 line 504) L1 L1-059 AU3 [A05; also: AU4] CA-05: AFR exact lines 983 identical yes; M1 AFR line -; OIR entries A05-21 L2464 identical yes; other lines naming it -
+  B-060 (2.4 line 505) L1 L1-060 AU3 [A05; also: -] CA-11: AFR exact lines 989 identical yes; M1 AFR line -; OIR entries A05-22 L2479 identical yes; other lines naming it -
+  B-061 (2.4 line 506) L1 L1-061 AU4 [A05; also: -] HA-16: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 1
+  B-062 (2.4 line 507) L1 L1-062 AU3 [A05; also: -] IN-03: AFR exact lines 1018 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-063 (2.4 line 508) L1 L1-063 AU7 [A05; also: -] FB-01: AFR exact lines 1054 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-064 (2.4 line 509) L1 L1-064 AU7 [A05; also: -] FB-02: AFR exact lines 1055 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-065 (2.4 line 510) L1 L1-065 AU7 [A05; also: -] FB-07: AFR exact lines 1060 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-066 (2.4 line 511) L1 L1-066 AU7 [A05; also: -] FB-14: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 6
+  B-067 (2.4 line 512) L1 L1-067 AU7 [A05; also: -] XC-04: AFR exact lines 1065 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-068 (2.4 line 513) L1 L1-068 AU3 [A05; also: -] XC-06: AFR exact lines 1067 identical yes; M1 AFR line -; OIR entries A05-55 L2944 identical yes; other lines naming it -
+  B-069 (2.4 line 514) L1 L1-069 AU6 [A06; also: -] PQ-12: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-070 (2.4 line 515) L1 L1-070 AU6 [A06; also: -] PQ-13: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-071 (2.4 line 516) L1 L1-071 AU4 [A08; also: -] CZ-01: AFR exact lines 1502 identical yes; M1 AFR line -; OIR entries A08-10 L4437 identical yes; other lines naming it -
+  B-072 (2.4 line 517) L1 L1-072 AU4 [A08; also: -] CZ-12: AFR exact lines 1513 identical yes; M1 AFR line -; OIR entries A08-11 L4452 identical yes; other lines naming it -
+  B-073 (2.4 line 518) L1 L1-073 AU4 [A08; also: -] FC-05: AFR exact lines 1521 identical yes; M1 AFR line -; OIR entries A08-05 L4362 identical yes; other lines naming it -
+  B-074 (2.4 line 519) L1 L1-074 AU4 [A08; also: -] FC-06: AFR exact lines 1522 identical yes; M1 AFR line -; OIR entries A08-17 L4542 identical yes; other lines naming it -
+  B-075 (2.4 line 520) L1 L1-075 AU4 [A08; also: -] FC-11: AFR exact lines 1527 identical yes; M1 AFR line -; OIR entries A08-31 L4752 identical yes; other lines naming it -
+  B-076 (2.4 line 521) L1 L1-076 AU4 [A08; also: -] VO-11: AFR exact lines 1544 identical yes; M1 AFR line -; OIR entries A08-29 L4722 identical yes; other lines naming it -
+  B-077 (2.4 line 522) L1 L1-077 AU4 [A08; also: -] RT-02: AFR exact lines 1553 identical yes; M1 AFR line -; OIR entries A08-22 L4617 identical yes; other lines naming it -
+  B-078 (2.4 line 523) L1 L1-078 AU4 [A08; also: -] XW-01: AFR exact lines 1584 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-079 (2.4 line 524) L1 L1-079 AU4 [A08; also: -] XW-02: AFR exact lines 1585 identical yes; M1 AFR line -; OIR entries A08-03 L4332 identical yes; other lines naming it -
+  B-080 (2.4 line 525) L1 L1-080 AU4 [A08; also: -] XW-18: AFR none lines - identical yes; M1 AFR line -; OIR entries A08-31 L4752 identical yes; other lines naming it -
+  B-081 (2.4 line 526) L1 L1-081 AU4 [A08; also: -] XW-20: AFR none lines - identical yes; M1 AFR line -; OIR entries A08-29 L4722 identical yes; other lines naming it -
+  B-082 (2.4 line 527) L1 L1-082 AU6 [A09; also: -] PD-01: AFR exact lines 1659 identical yes; M1 AFR line -; OIR entries A09-38 L5472 identical yes; other lines naming it -
+  B-083 (2.4 line 528) L1 L1-083 AU3 [A09; also: -] PD-02: AFR exact lines 1660 identical yes; M1 AFR line -; OIR entries A09-38 L5472 identical yes; other lines naming it -
+  B-084 (2.4 line 529) L1 L1-084 AU5 [A09; also: AU2] PD-05: AFR exact lines 1663 identical yes; M1 AFR line -; OIR entries A09-37 L5457 identical yes; other lines naming it -
+  B-085 (2.4 line 530) L1 L1-085 AU7 [A09; also: -] PD-14: AFR exact lines 1672 identical yes; M1 AFR line -; OIR entries A09-03 L4947,A09-41 L5517 identical yes; other lines naming it -
+  B-086 (2.4 line 531) L1 L1-086 AU4 [A09; also: -] PD-20: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-087 (2.4 line 532) L1 L1-087 AU3 [A09; also: -] PD-28: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-088 (2.4 line 533) L1 L1-088 AU5 [A09; also: -] PD-29: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-089 (2.4 line 534) L1 L1-089 AU5 [A09; also: AU4] FL-09: AFR exact lines 1716 identical yes; M1 AFR line -; OIR entries A09-54 L5712 identical yes; other lines naming it -
+  B-090 (2.4 line 535) L1 L1-090 AU2 [A09; also: -] GA-02: AFR exact lines 1748 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-091 (2.4 line 536) L1 L1-091 AU1 [A10; also: AU3] AS-01: AFR exact lines 1864 identical yes; M1 AFR line -; OIR entries A10-17 L6197 identical yes; other lines naming it -
+  B-092 (2.4 line 537) L1 L1-092 AU1 [A10; also: AU4] AS-09: AFR exact lines 1872 identical yes; M1 AFR line -; OIR entries A10-30 L6392 identical yes; other lines naming it -
+  B-093 (2.4 line 538) L1 L1-093 AU1 [A10; also: -] AS-11: AFR exact lines 1874 identical yes; M1 AFR line -; OIR entries A10-31 L6407 identical yes; other lines naming it -
+  B-094 (2.4 line 539) L1 L1-094 AU3 [A10; also: -] AL-06: AFR exact lines 1884 identical yes; M1 AFR line -; OIR entries A10-39 L6527 identical yes; other lines naming it -
+  B-095 (2.4 line 540) L1 L1-095 AU1 [A10; also: -] AL-08: AFR exact lines 1886 identical yes; M1 AFR line -; OIR entries A10-37 L6497 identical yes; other lines naming it -
+  B-096 (2.4 line 541) L1 L1-096 AU2 [A10; also: -] AL-09: AFR exact lines 1887 identical yes; M1 AFR line -; OIR entries A10-40 L6542 identical yes; other lines naming it -
+  B-097 (2.4 line 542) L1 L1-097 AU1 [A10; also: AU2] AL-15: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 2
+  B-098 (2.4 line 543) L1 L1-098 AU1 [A10; also: -] AL-18: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 2
+  B-099 (2.4 line 544) L1 L1-099 AU1 [A10; also: AU2] AL-20: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 14
+  B-100 (2.4 line 545) L1 L1-100 AU2 [A10; also: -] AX-09: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 2
+  B-101 (2.4 line 546) L2 L2-01 AU2 [A05; also: -] IN-07: AFR exact lines 1022 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-102 (2.4 line 547) L2 L2-02 AU2 [A04; also: -] PR-10: AFR exact lines 872 identical yes; M1 AFR line -; OIR entries A04-33 L2027 identical yes; other lines naming it -
+  B-103 (2.4 line 548) L2 L2-03 AU2 [A04; also: -] PR-11: AFR exact lines 873 identical yes; M1 AFR line -; OIR entries A04-32 L2012 identical yes; other lines naming it -
+  B-104 (2.4 line 549) L2 L2-04 AU4 [A04; also: -] CG-02: AFR exact lines 879 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-105 (2.4 line 550) L2 L2-05 AU4 [A04; also: -] CG-05: AFR exact lines 882 identical yes; M1 AFR line -; OIR entries A04-34 L2042 identical yes; other lines naming it -
+  B-106 (2.4 line 551) L2 L2-06 AU4 [A04; also: -] CG-07: AFR exact lines 884 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-107 (2.4 line 552) L2 L2-07 AU4 [A09; also: -] FL-27: AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 2
+  B-108 (2.4 line 553) L2 L2-08 AU2 [A05; also: -] LF-13: AFR exact lines 971 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-109 (2.4 line 554) L2 L2-09 AU2 [A05; also: -] LF-17: AFR exact lines 975 identical yes; M1 AFR line -; OIR entries A05-11 L2314 identical yes; other lines naming it -
+  B-110 (2.4 line 555) M1 R-01 AU7 [A02; also: -] T-07: AFR exact lines 260 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-111 (2.4 line 556) M1 R-02 AU6 [A03; also: -] H-03: AFR exact lines 385 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-112 (2.4 line 557) M1 R-03 AU7 [A03; also: -] H-09: AFR exact lines 391 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-113 (2.4 line 558) M1 R-04 AU6 [A03; also: -] Q-22: AFR exact lines 456 identical yes; M1 AFR line yes; OIR entries A03-36 L1261,A03-37 L1276 identical yes; other lines naming it -
+  B-114 (2.4 line 559) M1 R-05 AU7 [A03; also: -] R-01: AFR exact lines 461 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-115 (2.4 line 560) M1 R-06 AU7 [A03; also: -] R-09: AFR exact lines 469 identical yes; M1 AFR line yes; OIR entries A03-34 L1231 identical yes; other lines naming it -
+  B-116 (2.4 line 561) M1 R-07 AU3 [A03; also: AU4] R-14: AFR exact lines 474 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-117 (2.4 line 562) M1 R-08 AU7 [A04; also: -] CL-17: AFR exact lines 712 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-118 (2.4 line 563) M1 R-09 AU2 [A04; also: AU3,AU4] OA-16: AFR exact lines 780 identical yes; M1 AFR line yes; OIR entries A04-17 L1787 identical yes; other lines naming it -
+  B-119 (2.4 line 564) M1 R-10 AU4 [A04; also: AU5] RD-05: AFR exact lines 796 identical yes; M1 AFR line yes; OIR entries A04-20 L1832 identical yes; other lines naming it -
+  B-120 (2.4 line 565) M1 R-11 AU7 [A04; also: -] RD-07: AFR exact lines 798 identical yes; M1 AFR line yes; OIR entries A04-19 L1817 identical yes; other lines naming it -
+  B-121 (2.4 line 566) M1 R-12 AU7 [A04; also: -] MO-25: AFR exact lines 858 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-122 (2.4 line 567) M1 R-13 AU3 [A05; also: -] CA-14: AFR exact lines 992 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-123 (2.4 line 568) M1 R-14 AU7 [A05; also: -] IN-09: AFR exact lines 1024 identical yes; M1 AFR line yes; OIR entries A05-02 L2179,A05-03 L2194 identical yes; other lines naming it -
+  B-124 (2.4 line 569) M1 R-15 AU3 [A09; also: AU1,AU4] PD-04: AFR exact lines 1662 identical yes; M1 AFR line yes; OIR entries A09-37 L5457 identical yes; other lines naming it -
+  B-125 (2.4 line 570) M1 R-16 AU4 [A10; also: AU7] AL-10: AFR exact lines 1888 identical yes; M1 AFR line yes; OIR entries - identical yes; other lines naming it -
+  B-126 (2.4 line 571) M1 R-17 AU7 [A01; also: -] S-28 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-127 (2.4 line 572) M1 R-18 AU7 [A01; also: -] S-29 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-128 (2.4 line 573) M1 R-19 AU5 [A02; also: -] K-42 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-129 (2.4 line 574) M1 R-20 AU7 [A02; also: -] K-47 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-130 (2.4 line 575) M1 R-21 AU2 [A02; also: -] K-59 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-131 (2.4 line 576) M1 R-22 AU6 [A02; also: -] K-60 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-132 (2.4 line 577) M1 R-23 AU4 [A02; also: -] K-66 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-133 (2.4 line 578) M1 R-24 AU3 [A02; also: -] K-67 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-134 (2.4 line 579) M1 R-25 AU6 [A02; also: -] K-69 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-135 (2.4 line 580) M1 R-26 AU7 [A03; also: -] H-28 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-136 (2.4 line 581) M1 R-27 AU5 [A03; also: -] H-47 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-137 (2.4 line 582) M1 R-28 AU2 [A03; also: -] P-36 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries A03-33 L1216,A03-34 L1231 identical yes; other lines naming it -
+  B-138 (2.4 line 583) M1 R-29 AU2 [A03; also: -] P-37 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-139 (2.4 line 584) M1 R-30 AU3 [A03; also: -] Q-32 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-140 (2.4 line 585) M1 R-31 AU5 [A03; also: -] Q-33 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-141 (2.4 line 586) M1 R-32 AU5 [A03; also: -] Q-34 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-142 (2.4 line 587) M1 R-33 AU5 [A03; also: -] Q-35 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-143 (2.4 line 588) M1 R-34 AU6 [A03; also: -] Q-44 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-144 (2.4 line 589) M1 R-35 AU7 [A03; also: -] R-25 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-145 (2.4 line 590) M1 R-36 AU7 [A03; also: -] R-42 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-146 (2.4 line 591) M1 R-37 AU5 [A04; also: -] RD-29 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-147 (2.4 line 592) M1 R-38 AU6 [A04; also: AU2] RD-34 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-148 (2.4 line 593) M1 R-39 AU7 [A04; also: -] CS-18 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-149 (2.4 line 594) M1 R-40 AU3 [A04; also: -] CS-28 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-150 (2.4 line 595) M1 R-41 AU5 [A04; also: AU4] CG-23 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-151 (2.4 line 596) M1 R-42 AU3 [A04; also: -] CG-27 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-152 (2.4 line 597) M1 R-43 AU3 [A05; also: AU4] CA-25 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-153 (2.4 line 598) M1 R-44 AU3 [A07; also: -] XS-19 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-154 (2.4 line 599) M1 R-45 AU4 [A08; also: -] FC-24 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-155 (2.4 line 600) M1 R-46 AU4 [A08; also: -] XW-12 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-156 (2.4 line 601) M1 R-47 AU4 [A08; also: -] XW-15 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-157 (2.4 line 602) M1 R-48 AU4 [A08; also: -] XW-22 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-158 (2.4 line 603) M1 R-49 AU5 [A09; also: AU1,AU2] PD-19 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-159 (2.4 line 604) M1 R-50 AU5 [A09; also: -] XC-10 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-160 (2.4 line 605) M1 R-51 AU4 [A10; also: -] AS-28 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-161 (2.4 line 606) M1 R-52 AU3 [A10; also: AU1] AX-04 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 2
+  B-162 (2.4 line 607) M1 R-53 AU3 [A10; also: AU1] AX-07 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 2
+  B-163 (2.4 line 608) M1 R-54 AU7 [A10; also: -] AX-10 (not in AFR stated): AFR none lines - identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it 0
+  B-164 (2.4 line 609) M2 A04 AU5 [A04; also: -] CL-10: AFR exact lines 705 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-165 (2.4 line 610) M2 A04 AU2 [A04; also: -] OA-07: AFR exact lines 771 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-166 (2.4 line 611) M2 A05 AU7 [A05; also: -] CA-10: AFR exact lines 988 identical yes; M1 AFR line -; OIR entries - identical yes; other lines naming it -
+  B-167 (2.4 line 612) M2 A05 AU3 [A05; also: AU4] HA-03: AFR exact lines 1008 identical yes; M1 AFR line -; OIR entries A05-17 L2404,A05-18 L2419 identical yes; other lines naming it -
+  B-168 (2.4 line 613) M2 A08 AU4 [A08; also: -] FC-16: AFR exact lines 1532 identical yes; M1 AFR line -; OIR entries A08-13 L4482 identical yes; other lines naming it -
+  B-169 (2.4 line 614) M2 A09 AU7 [A09; also: -] PD-03: AFR exact lines 1661 identical yes; M1 AFR line -; OIR entries A09-37 L5457 identical yes; other lines naming it -
+C. 4.1 Classification quote found in the AFR row: 23
+C. 4.1 Status quote found in the AFR row: 23
+C. 4.1 Treatment quote found in the AFR row: 23
+C. 4.1 bullets of items with an AFR row, without the three fields: 112
+C. 4.1 bullets with the three fields quoted: 15
+C. 4.1 bullets with the three fields unquoted: 8
+C. AFR row found (exact): 113
+C. AFR row found (none): 56
+C. AFR row identical OLD/NEW: 113
+C. M1 'not in AFR' and no AFR row: 38
+C. M1 AFR line = row line at both: 16
+C. OIR entries identical OLD/NEW: 51
+C. OIR entries naming the ID: found: 51
+C. neither AFR row nor OIR entry heading names the ID: 53
+C. no AFR row, not M1-stated: a 4.1 bullet gives 'MATCH (an AUDIT MATCH record ...': 18
+C. no AFR row, not M1-stated: every 4.1 bullet names MATCH: 18
+C. no AFR row, not M1-stated: items with two or more 4.1 bullets: 2
+C. of these, ID named nowhere in the topic's AFR and OIR sections: 43
+C. of these, ID named on some line of the topic's AFR or OIR section: 10
+
+D. A11 RECORDS ITS OWN SIDE ONLY
+  AUDIT line 618 (2.5 lead) holds 'A11 records its side only': yes
+  AUDIT line 1066 (section 4 lead): No other topic's record or register entry is changed, reclassified, answered or closed.
+  DR D-52 (line 723): D1 at offset 612: (D1) Option (a): under D-49 Q1 (b), A11 studies in full, as its functional scope, the protective and exit work inside A10's files `orders/order_placer.py`, `orders/order_protocol_limit.py`, `orders/order_manager.py`, `orders/full_entry_engi [...]
+  DR D-52 (line 723): D2 at offset 1830: (D2) Option (a): A11 examines its own side of 109 inherited items: the 100 items of the A11 owner rows of the approved A01 to A10 RECONCILED TOPIC RECORDS (A01 section 15, the others section 15.2: A01 9, A02 6, A03 17, A04 24, A05 12, A06 2 [...]
+  DR D-52 (line 723): D3 at offset 2340: (D3) Option (a), the form of D-42: A11 examines its own side of the 54 AUDIT records of A01 to A10 whose Owner text names A11 and which no owner row hands to A11 (16 ISSUE or UNKNOWN and 38 MATCH: A01 2, A02 8, A03 17, A04 11, A05 3, A07 1, [...]
+  DR D-52 (line 723): D4 at offset 2975: (D4) Option (a), the working method: the STUDY is done in seven parts (P1, the first protection after a fill; P2, protection failures, retries and the emergency exit; P3, the smart target, breakeven and the stop-loss breach; P4, structure e [...]
+  DR D-52 (line 723): D5 at offset 4547: (D5) Option (1): the helpers run on Claude Opus 5.5 at max effort on 11 and 12-Dec-2026; for any round that starts on or after 13-Dec-2026, Rama chooses max or high effort before that round starts. A change to this method or to a scope boun [...]
+  AFR A11 findings rows (lines 2134-2347): 208; first cell an A11 record ID: 208; other: 0
+  OIR A11 section (lines 6572-7923): entry headings 84; headings not 'A11-nn': 0; summary rows 84
+  AFR: lines before the A11 part at NEW (1-1899) equal OLD lines 1-1899 apart from line 5: yes
+  OIR: lines before the A11 part at NEW (1-6570) equal OLD lines 1-6570 apart from line 5: yes

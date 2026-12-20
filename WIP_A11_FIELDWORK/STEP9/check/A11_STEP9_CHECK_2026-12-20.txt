@@ -267,13 +267,60 @@ My counts (raw/V06_study_refined.txt):
 - The STUDY and its nine evidence files: one commit each, 5b97a5a; git diff 5b97a5a 35a0516 empty for all ten.
 Against the drafting helper (results C06, lines 403 to 459; raw/C06_study_refined.txt): every count above equals
 its (per part 197; words 158/38/1 under its convention, "counted outside parentheses and quotations", results lines
-412 to 413; 14.3's rule; records 187 + 10 with the same ten IDs; 203 distinct IDs; RESOLUTION items 1 to 4; A-137; 36 rows
-of 13.2; the history). Its 2.2-against-part comparison (EQUAL 178, prefix with "…" 17, A-015, A-097) is consistent
-with my containment test (196 stand in the part row). The counting convention changes the word counts by one row
-(157/39 anywhere, 158/38 outside parentheses and quotations): that is its S9-P01's subject, tested in part D.
+412 to 413; 14.3's rule; records 187 + 10 with the same ten IDs; 203 distinct IDs; RESOLUTION items 1 to 4; A-137;
+36 rows of 13.2; the history). Its 2.2-against-part comparison (EQUAL 178, prefix with "…" 17, A-015, A-097) is
+consistent with my containment test (196 stand in the part row). The counting convention changes the word counts by
+one row (157/39 anywhere, 158/38 outside parentheses and quotations): that is its S9-P01's subject, tested in part D.
 
-C07. Inherited items and earlier topics — (verdict pending)
-STATUS: IN PROGRESS
+C07. Inherited items and earlier topics — AGREE
+STATUS: DONE
+My scripts and raw files: work/v07_inherited.py -> raw/V07_inherited.txt (A: the registers 7b83e37 -> 35a0516,
+overall and commit by commit; A3: every changed file; B: the 29 Open Issues Register entries; C: the 169 inherited
+items; D: where A11 records its own side only).
+Sources read: the five registers at 7b83e37 (7b83e3792f8d7f12d3251370dd72c4420d2e4e89), at each commit of
+7b83e37..35a0516 that changed one (with its parent) and at 35a0516; git diff --name-status 7b83e37 35a0516; AUDIT
+(35a0516) 2.4 (lines 442 to 615), 2.5 (lines 616 to 651), the section 4 lead (line 1066), 4.1 (lines 1068 to 1290),
+4.2 (lines 1291 to 1324), 4.3 (line 1327); the Decision Register's D-52 (line 723).
+My results (raw/V07_inherited.txt):
+- Files changed 7b83e37 -> 35a0516: 16 = 12 in the A11 topic folder + 4 registers (AFR, OIR, TCR, DR); no other
+  file, so no earlier topic's documents changed; the Source Inventory unchanged (no commit touched it).
+- Overall, line by line (difflib): AFR 1899 -> 2353 lines: line 5 and 454 lines added at 1900 to 2353 (the "## A11 —"
+  section and the blank line before it); OIR 6570 -> 7923: line 5 and 1353 lines added at 6571 to 7923 (the same);
+  TCR 200 -> 219: line 5, 19 lines inserted at 198 to 216 (the A11 entry) and one changed line (below); DR 723 ->
+  793: line 5 and 70 lines added at 723 to 792 (D-52 to D-56, every title beginning "A11"). AFR lines 1 to 1899 and
+  OIR lines 1 to 6570 are the same at both commits apart from line 5. Line 5 is the revision-history line in each,
+  and the old line is the start of the new one (overall, and in each commit's own change).
+- Commit by commit: 15 of the 16 commits changed a register (e00a1e4 none); every changed line of every commit is
+  line 5 or lies in an A11 part, except one change, made in 1c164c94 (A11 opened): the TCR's "## Topics not yet
+  opened" line, old line 200 "A11 to A17, A20, A18 and A19, in that order (...)", new line 219 "A12 to A17, ...".
+  That line is outside the A11 parts and outside line 5; it holds no earlier topic's item or entry (it lists the
+  topics not yet opened). No other line changed, at the two ends or in any commit between.
+- The 29 entries of 2.5 / 4.2 (25 "stays as recorded", C-01 to C-25; 4 "reference only", C-b1 to C-b4; 29 bullets in
+  4.2): each "### <ID> — " found at the same line at both commits, the entry identical; its Topic and Issue ID
+  fields give the ID's topic and the ID; the "(OIR L<n>)" of the 25 manifest lines is the heading line (C-b1 to C-b4
+  give none); 4.2's quoted heading, Owner field and Status (25 each) stand in the entry (the parts around "…", in
+  order).
+- The 169 items of 2.4 (forms L1 100, L2 9, M1 54, M2 6; topics A01 11, A02 14, A03 34, A04 42, A05 20, A06 2, A07 1,
+  A08 16, A09 14, A10 15; 4.1 has 200 bullets for the 169 keys): 113 have a row with that Finding ID in their topic's
+  AFR findings table, the same text at the same line at both commits (the 16 M1 rows at the "AFR L<n>" their
+  manifest line gives); 51 are named in the heading of one of their topic's OIR entries, the entries identical at
+  both commits; 56 have no AFR row: the 38 M1 items whose manifest line says "not in AFR", and 18 (17 L1, 1 L2), each
+  with a 4.1 bullet giving "MATCH (an AUDIT MATCH record ..." (B-097 and B-099 have a second bullet, in AU2, naming
+  MATCH and "disposition in AU1"); two of the 18 (B-080 XW-18, B-081 XW-20) are named in OIR entry headings (A08-31,
+  A08-29). Where 4.1 gives an AFR item's Classification, Status and Treatment (23 bullets: 15 quoted, 8 not), each
+  stands in the row's cells. The forms agree with D-52: (D2) 109 inherited items (100 + 9), (D3) 54 AUDIT records
+  (16 ISSUE or UNKNOWN, 38 MATCH).
+- A11's own side only: the section 4 lead (line 1066: "No other topic's record or register entry is changed,
+  reclassified, answered or closed."), 2.5's lead (line 618) and 4.3 (line 1327) say so; the A11 parts hold A11's
+  own entries only (AFR A11 findings: 208 rows, every Finding ID an A11 record ID; OIR A11 section: 84 entry
+  headings, all A11-nn, and 84 summary rows).
+Against the drafting helper (results C07, lines 460 to 494; raw/C07_inherited.txt): equal on every count: 16 files
+(12 + 4); 16 commits, e00a1e4 changing no register (results line 475); line 5 only growing; the one TCR line, old 200
+and new 219, in 1c164c9 (results lines 473 to 475); the totals and added lines per register (its "2" per register
+for the revision-history line counts the old and the new line, as mine does); forms L1 100, L2 9, M1 54, M2 6; 200
+4.1 entries for 169 keys; 113 AFR rows, its AFR line equal to mine for all 169 keys, and the 16 M1 lines; 56 not in
+the AFR = 38 + 18 (results line 483); 29 entries found and identical. Its quotation of AUDIT 4.3 line 1327 (results
+line 490) is exact. My OIR-entry, field and quotation tests add to its method; none contradicts its result.
 
 C08. Cross-topic handoffs and the boundary map — (verdict pending)
 STATUS: IN PROGRESS

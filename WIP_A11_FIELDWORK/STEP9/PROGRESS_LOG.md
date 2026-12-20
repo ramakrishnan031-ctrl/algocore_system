@@ -38,3 +38,5 @@
 20-Dec-2026 11:20 IST step9-drafter closing sections 3 (DISCREPANCIES: S9-D01 to S9-D04) and 4 (POINTS: S9-P01, S9-P03, S9-P04; S9-P02 not used) done
 20-Dec-2026 11:21 IST step9-drafter backup "step9-drafter sections 3 and 4 done" SAVED AND VERIFIED (wip/a11-fieldwork @ b66faf71, 42 files, 0 findings)
 20-Dec-2026 11:23 IST step9-drafter closing section 5 (FOR STEP 10) done: lists 5.1 to 5.10; entry lists by work/c50_step10.py -> raw/C50_step10.txt (84 entries, every summary status OPEN)
+20-Dec-2026 11:23 IST step9-drafter backup "step9-drafter section 5 done" SAVED AND VERIFIED (wip/a11-fieldwork @ f2f1536c, 44 files, 0 findings)
+20-Dec-2026 11:23 IST step9-drafter closing section 6 (LIMITS) done

@@ -1144,7 +1144,36 @@ raw/C50_step10.txt (the Open Issues Register's A11 part at 35a0516; a list, not 
 
 ========================================================================================================================
 6. LIMITS
-STATUS: IN PROGRESS
+STATUS: DONE
+What the committed files could not settle, and what was not checked, with the reason:
+- Legacy code and documents: citations such as "OP L2860" or "SYSTEM_MAP L1375" are not checked, because the legacy
+  repository is not opened (D-12) (C12). A statement that only the legacy code could settle is taken as the AUDIT
+  and the registers record it.
+- Uncommitted material: the three AUDIT 16.2 SHA-256 values of copies that were not committed (359708a3, 0b762dde,
+  a802f62d) and the nine 16.4 values of working material (D-17) cannot be checked from committed files (C12). The
+  AUDIT's section-14 script (ASSEMBLY/tools/sec14.py with counts.py, AUDIT line 12735) was neither read nor run: its
+  rule is taken from 14.2's own text.
+- The IDs behind 14.2: 14.2 names IDs only in its contested and "not stated" columns. For the other columns the IDs
+  are those of the drafter's reading of 14.2's rule (work/c03_severity.py), which reproduces every per-part count
+  and every named ID, and which agrees with the parts' own n.6 lists except where C15 says. Three readings of the
+  rule were set after a first run (C03, Method); the checker should judge them. C15 reads the n.6 lists by a stated
+  rule (raw/C15_denominator.txt, section I, Method) and prints each item in full beside its reading.
+- Screenshots were not copied: where a read-back cites one (C09: Rama's chat message, 17:06 IST), the check relies on
+  the read-back. Provenance copies were used only to confirm that register entries carry Rama's answers (C02, C09,
+  C10, C11).
+- Events 4 to 6 and event group 7 are known only from the drafter brief (no committed file, no provenance copy);
+  their times and nature are not verified (C10).
+- ChatGPT's guides were not compared word for word with the recommendations the registers quote (C11). The five
+  contested readings quote the legacy texts and readings "as Claude's answer sheet gave them" and were not compared
+  with the AUDIT's own words (C04).
+- B22 grouping: the part-level observations of AUDIT 13.2 are taken as the sheet grouped them (B7, and the group B8
+  to B20); they are not split again (C09).
+- C13: the 164 corrected STUDY statements are not counted apart; a count is checked only where a value is stated.
+- C14: an item named in a register sentence is assigned to the sentence's entry or record by the script's clause
+  rules (context mentions, ranges, B22 item masks; raw/C14_registers.txt, sections A to F); a mention that the rules
+  treat as context is not compared.
+- C15: whether a MATCH block's KNOWN DEFECT sentence belongs in a class count (SB-46: "not applicable to the MATCH"
+  reading) turns on the reading of 14.2's rule: S9-P04.
 
 ========================================================================================================================
 7. DRAFTER'S SELF-CHECK

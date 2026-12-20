@@ -384,6 +384,17 @@ for i in sorted(entries):
             w("  %s %s L%d: (4) quotes %d string(s); first: \"%s\"" % (i, fname, n, len(qs), short(qs[0], 90)
                                                                      if qs else ""))
 
+w("B5. entries holding none of P1 to P5, with their occurrences of 'Phase 2', 'carried forward' or 'carry"
+  " forward' / 'carry-forward' (any field):")
+withp = set(i for k in pat_hits for i, _f, _n in pat_hits[k])
+rest_ids = [i for i in sorted(entries) if i not in withp]
+for i in rest_ids:
+    alltext = " ".join(t for _n, t in entries[i]["fields"].values())
+    p2 = len(re.findall(r"Phase 2", alltext))
+    cf = len(re.findall(r"carried forward|carry[- ]forward", alltext, re.I))
+    w("  %s: 'Phase 2' %d, carry/carried forward %d" % (i, p2, cf))
+w("  entries: %d with P1 to P5, %d without; total %d" % (len(withp), len(rest_ids), len(entries)))
+
 # ------------------------------------------------------------------ C. TCR
 w("")
 tcr = lib.lines(lib.TCR)
@@ -397,6 +408,24 @@ for n in range(198, 217):
             m = re.search(r"(ChatGPT's [^;]*?(?:recommendation|suggestion)[^;]*)", s)
             w("  L%d [%s]: %s" % (n, ",".join(forms_in(s)) or "NONE", short(m.group(1) if m else s, 250)))
 w("  occurrences: %d" % len(tcr_occ))
+
+w("")
+w("C2. OCCURRENCES OF EACH WORDING STRING (exclusive forms; every occurrence, not lines), per register part")
+XFORMS = [
+    ("X1 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision'",
+     r"CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision"),
+    ("X2 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' (not X1)",
+     r"CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only(?!; a Phase 2 input)"),
+    ("X3 'CARRIED FORWARD - NOT APPROVED' alone", r"CARRIED FORWARD - NOT APPROVED(?!; Phase 2)"),
+    ("X4 'carried forward, not approved'", r"carried forward, not approved"),
+    ("X5 'carry-forward, not approved'", r"carry-forward, not approved"),
+    ("X6 'Phase 2 investigation inputs only'", r"Phase 2 investigation inputs only"),
+    ("X7 'Phase 2 investigation input' (singular)", r"Phase 2 investigation input(?!s)"),
+]
+parts_txt = [("AFR A11 section", "\n".join(afr[s0 - 1:e0])), ("OIR A11 section", "\n".join(oir[os_ - 1:oe])),
+             ("TCR A11 entry", "\n".join(tcr[197:216]))]
+for name, rx in XFORMS:
+    w("  %s: %s" % (name, "; ".join("%s %d" % (pn, len(re.findall(rx, pt))) for pn, pt in parts_txt)))
 
 # ------------------------------------------------------------------ D. requirement / design words
 w("")
@@ -497,6 +526,21 @@ for b in ("B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "AU4", "AU5", 
         w("    %s %s: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x%d; register lines for the batch:"
           " %d" % (b, p.split("/")[-1][:45], t.count("CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only"),
                    len(per_batch.get(b if not b.startswith("AU") else b, []))))
+w("E2. the 146 quoted recommendations of A2 against their batch's sheet (Revision 1), after whitespace and quotation-"
+  "mark normalisation:")
+found = missing = 0
+miss = []
+for n, batch, ident, grp, par, quote in fsc:
+    sheet = [p for p in prov_files(BATCH_FOLDER[batch]) if "_REV1_" in p and "/rama/" not in p]
+    hits = find_quote(quote, sheet)
+    if hits:
+        found += 1
+    else:
+        missing += 1
+        miss.append("L%d %s" % (n, ident))
+    for p in sheet:
+        used.add(p)
+w("  found word for word: %d; not found: %d %s" % (found, missing, ", ".join(miss)))
 w("  provenance files read: %d; pins: %s" % (
     len(used), "all MATCH" if all(ptext(p)[1] for p in used) else
     "MISMATCH " + ", ".join(p for p in sorted(used) if not ptext(p)[1])))

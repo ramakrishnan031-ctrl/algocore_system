@@ -479,8 +479,71 @@ and its deviation table, row for row. The quotations in its eight CHECK sentence
 lines 6576, 6661, 7887, 7892, 7893, 7920; DR line 786). Our methods differ (it classifies sentences and lines, I
 classify tokens and take the lines by subtraction); the results agree.
 
-C11. Phase 2 inputs — (verdict pending)
-STATUS: IN PROGRESS
+C11. Phase 2 inputs — AGREE
+STATUS: DONE
+My scripts and raw files: work/v11_phase2.py -> raw/V11_phase2.txt (A: the Audit Findings Register's A11 header, "A11
+treatment decisions": each batch's acceptance and label, every "Future-system consideration accepted by Rama", B05's
+safeguards, the findings table's treatment cells; B: the Open Issues Register's A11 section by entry and field; C:
+the Topic Completion Register's A11 entry; C2: every occurrence of each wording string; D: requirement, design and
+approval words in the registers' own text; E: provenance).
+Sources read: the Audit Findings Register (35a0516), A11 section (lines 1901 to 2353; header lines 1901 to 2133,
+findings table lines 2134 to 2347); the Open Issues Register, A11 section (lines 6572 to 7923: discussion note line
+6576, summary rows, entries A11-01 to A11-84); the Topic Completion Register's A11 entry (lines 198 to 216).
+Provenance (59 files of B00 to B08, AU4 to AU7 and B22; pins all MATCH; used only to confirm that the registers carry
+Rama's acceptance as he gave it): his answer files, the files he gave with them, the sheets (Revision 1), the
+read-backs.
+My results (raw/V11_phase2.txt):
+- The register's header: 13 acceptance paragraphs (B00 to B08, lines 1915 to 1968; parts AU4 to AU7, lines 1976,
+  2027, 2065, 2109; the sub-batch paragraphs B09 to B21 hold none). B00 (line 1915): "Rama accepted ChatGPT's five
+  future-system suggestions for carry-forward, as Phase 2 considerations, carried forward, not approved"; B01 (line
+  1917): marked "CARRIED FORWARD - NOT APPROVED"; B02 to B08 and AU4 to AU7: the label "CARRIED FORWARD - NOT
+  APPROVED; Phase 2 consideration only." (B05 "recorded as"); B05's twelve safeguards (line 1947), recorded by their
+  titles and followed by "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only".
+- 146 "Future-system consideration accepted by Rama (...)": 35 group bullets of B01 to B08 (4, 5, 4, 5, 4, 4, 4, 5)
+  and 111 finding lines of AU4 (37 lines, 13 groups), AU5 (27, 12), AU6 (30, 12) and AU7 (17, 8); every parenthesis
+  holds "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision" (146 of
+  146); the lines of one group carry one text (no group differs). The findings table's treatment cells ("T1: carried
+  forward as a Phase 2 input", 194 rows, Status AGREED; 14 UNKNOWN / NOT ESTABLISHED rows without treatment) are the
+  treatment decisions, not considerations.
+- The Open Issues Register: A11-01 to A11-05 (B00): Status "Phase 2 consideration: carried forward, not approved.",
+  Resolution "Phase 2 consideration (... accepted by Rama for carry-forward; carried forward, not approved): "When the
+  new system is designed, consider ..."", "Raised with Rama" "accepted for carry-forward, not approved", summary rows
+  (lines 6580 to 6584) "Phase 2 consideration: carried forward, not approved"; 48 entries of A11-06 to A11-61,
+  Resolution "(3) Treatment: ... recorded with ChatGPT's recommendation for the group, accepted by Rama for
+  carry-forward, carried forward, not approved"; A11-75, A11-76, A11-83 (B22): Status "Phase 2 investigation input,
+  under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture,
+  design or implementation." Not a V2 design decision.", Resolution "(4) Phase 2 investigation inputs (...)", summary
+  rows (lines 6654, 6655, 6662) "Phase 2 investigation input (not approved)"; the discussion note (line 6576), per
+  batch or part, "carried forward, not approved", for B22 "Phase 2 investigation inputs only, not approved". The
+  other 28 entries (A11-23, A11-24, A11-27, A11-28, A11-50 to A11-52, A11-57, A11-62 to A11-74, A11-77 to A11-82,
+  A11-84) hold no "Phase 2" and no "carried forward" (56 + 28 = 84).
+- The Topic Completion Register (lines 206 and 210): 17 acceptance sentences, 15 "carried forward, not approved" (per
+  part; AU2 with "the twelve safeguards of its B05 briefing"; B00 "as Phase 2 considerations, carried forward, not
+  approved") and 2 "Phase 2 investigation inputs only, not approved" (B22).
+- Occurrences of each string (C2): AFR 146, 12, 1 and 1 (the parenthesis form; the sheets' label; "CARRIED FORWARD -
+  NOT APPROVED" alone; "carried forward, not approved"); OIR "carried forward, not approved" 71, "carry-forward, not
+  approved" 5, "Phase 2 investigation inputs only" 7, "Phase 2 investigation input" (singular) 6; TCR 15 and 2.
+- Two sentences that speak of an acceptance carry no form, neither about a consideration: AFR line 1913 (the step-8
+  plan "was accepted by Rama") and OIR line 7893 (ChatGPT's recommendation on C-19 to C-37, recorded only as shown).
+- Requirement, design and approval words in the registers' own text around the accepted items (quotations removed):
+  555 in 255 texts, all negated (for example "not a design decision", "not approved"). Inside the quotations
+  ChatGPT's words stand as quoted (57 of the 146 hold "must"), each under the label above.
+- Provenance: of the 83 strings quoted in the 13 acceptance paragraphs, 81 stand in the files Rama gave (his answer
+  files; B05's safeguard titles in ChatGPT's briefing he gave) and 2, the AU6 and AU7 label, in the sheet and the
+  read-back (the register says "as on Revision 1 of the sheet"); the B22 entries' (4) quotations, 9, stand in his B22
+  answers file. The label stands in each sheet once per group (B01 to B08: 4, 5, 4, 5, 4, 4, 4, 5; AU4 13, AU5 12,
+  AU6 12, AU7 8); the 146 quoted recommendations stand word for word in their sheets (146 of 146); the five B00
+  considerations stand in ChatGPT's file of proposed answers that he gave (cd76991d).
+Against the drafting helper (results C11, lines 668 to 729; raw/C11_phase2.txt): equal on the 146 bullets (35 and
+111, per part) and their label; the paragraphs B00 (its L2), B01 (L1b), B02 to AU7 and B05's safeguards (L1s); the
+form counts AFR 146, 12, 1, 1, OIR "carried forward, not approved" 71 and "Phase 2 investigation inputs only" 7, TCR
+15 and 2; the OIR entries 5 + 48 + 3 + 28 = 84, the same 28; the two sentences without a form (AFR line 1913, OIR line
+7893); no consideration written as a requirement or a design. Its L3s 10 counts every "Phase 2 investigation input"
+outside "inputs only": my 6 singular + "inputs (" 3 + "inputs from" 1 = 10. Its requirement-word count is another
+unit (234 lines, "required" included; I left "required" out). Its quotations stand as cited: Rama's B01 file line 112
+("Record the accepted ChatGPT future-system recommendations as "carried forward, not approved" Phase 2
+considerations.") and the B22 label in his B22 file (lines 78 and 79, under "Please record them as:", line 76). My
+sheet comparison (146 of 146) goes beyond its stated limit (the guides not compared); nothing contradicts it.
 
 C12. Evidence references resolve — (verdict pending)
 STATUS: IN PROGRESS

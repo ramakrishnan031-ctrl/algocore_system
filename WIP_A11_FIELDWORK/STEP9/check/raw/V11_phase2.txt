@@ -292,6 +292,36 @@ B4. the quoted considerations: A11-01 to A11-05 (B00) and the B22 entries' (4)
   A11-75 Resolution L7788: (4) quotes 4 string(s); first: "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]"
   A11-76 Resolution L7803: (4) quotes 19 string(s); first: "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]"
   A11-83 Resolution L7908: (4) quotes 4 string(s); first: "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]"
+B5. entries holding none of P1 to P5, with their occurrences of 'Phase 2', 'carried forward' or 'carry forward' / 'carry-forward' (any field):
+  A11-23: 'Phase 2' 0, carry/carried forward 0
+  A11-24: 'Phase 2' 0, carry/carried forward 0
+  A11-27: 'Phase 2' 0, carry/carried forward 0
+  A11-28: 'Phase 2' 0, carry/carried forward 0
+  A11-50: 'Phase 2' 0, carry/carried forward 0
+  A11-51: 'Phase 2' 0, carry/carried forward 0
+  A11-52: 'Phase 2' 0, carry/carried forward 0
+  A11-57: 'Phase 2' 0, carry/carried forward 0
+  A11-62: 'Phase 2' 0, carry/carried forward 0
+  A11-63: 'Phase 2' 0, carry/carried forward 0
+  A11-64: 'Phase 2' 0, carry/carried forward 0
+  A11-65: 'Phase 2' 0, carry/carried forward 0
+  A11-66: 'Phase 2' 0, carry/carried forward 0
+  A11-67: 'Phase 2' 0, carry/carried forward 0
+  A11-68: 'Phase 2' 0, carry/carried forward 0
+  A11-69: 'Phase 2' 0, carry/carried forward 0
+  A11-70: 'Phase 2' 0, carry/carried forward 0
+  A11-71: 'Phase 2' 0, carry/carried forward 0
+  A11-72: 'Phase 2' 0, carry/carried forward 0
+  A11-73: 'Phase 2' 0, carry/carried forward 0
+  A11-74: 'Phase 2' 0, carry/carried forward 0
+  A11-77: 'Phase 2' 0, carry/carried forward 0
+  A11-78: 'Phase 2' 0, carry/carried forward 0
+  A11-79: 'Phase 2' 0, carry/carried forward 0
+  A11-80: 'Phase 2' 0, carry/carried forward 0
+  A11-81: 'Phase 2' 0, carry/carried forward 0
+  A11-82: 'Phase 2' 0, carry/carried forward 0
+  A11-84: 'Phase 2' 0, carry/carried forward 0
+  entries: 56 with P1 to P5, 28 without; total 84
 
 C. TOPIC COMPLETION REGISTER, A11 ENTRY (lines 198-216): sentences on accepted recommendations, suggestions or considerations
   L206 [F2]: ChatGPT's recommendation for each group accepted by Rama for carry-forward, carried forward, not approved
@@ -312,6 +342,15 @@ C. TOPIC COMPLETION REGISTER, A11 ENTRY (lines 198-216): sentences on accepted r
   L210 [F2]: ChatGPT's recommendation for each group accepted by him for carry-forward, carried forward, not approved
   L210 [F3]: ChatGPT's future-system suggestions accepted by him as Phase 2 investigation inputs only, not approved
   occurrences: 17
+
+C2. OCCURRENCES OF EACH WORDING STRING (exclusive forms; every occurrence, not lines), per register part
+  X1 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision': AFR A11 section 146; OIR A11 section 0; TCR A11 entry 0
+  X2 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' (not X1): AFR A11 section 12; OIR A11 section 0; TCR A11 entry 0
+  X3 'CARRIED FORWARD - NOT APPROVED' alone: AFR A11 section 1; OIR A11 section 0; TCR A11 entry 0
+  X4 'carried forward, not approved': AFR A11 section 1; OIR A11 section 71; TCR A11 entry 15
+  X5 'carry-forward, not approved': AFR A11 section 0; OIR A11 section 5; TCR A11 entry 0
+  X6 'Phase 2 investigation inputs only': AFR A11 section 0; OIR A11 section 7; TCR A11 entry 2
+  X7 'Phase 2 investigation input' (singular): AFR A11 section 0; OIR A11 section 6; TCR A11 entry 0
 
 D. REQUIREMENT, DESIGN AND APPROVAL WORDS IN THE REGISTERS' OWN TEXT AROUND THE ACCEPTED ITEMS (quotations removed; a word counts as negated when 'not', 'no', 'neither', 'nor', 'without' or 'never' stands before it in its clause, or its clause ends ', none')
   texts examined: 255; such words: 555; negated: 555; not negated: 0
@@ -441,4 +480,6 @@ E. PROVENANCE (pins checked; used only to confirm that the registers carry Rama'
     AU5 A11_STEP8_PART_AU5_B13_TO_B15_SHEET_FOR_RAMA_: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x12; register lines for the batch: 27
     AU6 A11_STEP8_PART_AU6_B16_TO_B19_SHEET_FOR_RAMA_: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x12; register lines for the batch: 30
     AU7 A11_STEP8_PART_AU7_B20_AND_B21_SHEET_FOR_RAMA: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x8; register lines for the batch: 17
+E2. the 146 quoted recommendations of A2 against their batch's sheet (Revision 1), after whitespace and quotation-mark normalisation:
+  found word for word: 146; not found: 0 
   provenance files read: 59; pins: all MATCH

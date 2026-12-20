@@ -40,3 +40,5 @@
 20-Dec-2026 11:23 IST step9-drafter closing section 5 (FOR STEP 10) done: lists 5.1 to 5.10; entry lists by work/c50_step10.py -> raw/C50_step10.txt (84 entries, every summary status OPEN)
 20-Dec-2026 11:23 IST step9-drafter backup "step9-drafter section 5 done" SAVED AND VERIFIED (wip/a11-fieldwork @ f2f1536c, 44 files, 0 findings)
 20-Dec-2026 11:23 IST step9-drafter closing section 6 (LIMITS) done
+20-Dec-2026 11:24 IST step9-drafter backup "step9-drafter section 6 done" SAVED AND VERIFIED (wip/a11-fieldwork @ 017d4f98, 44 files, 0 findings)
+20-Dec-2026 11:25 IST step9-drafter section 1 (HEADER) written in full (inputs from START_LOG.md); next: section 7, the self-check (work/c99_selfcheck.py)

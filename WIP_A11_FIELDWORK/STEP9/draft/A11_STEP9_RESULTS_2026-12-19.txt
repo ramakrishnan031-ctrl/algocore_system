@@ -1,13 +1,46 @@
 A11 — STEP 9 RESULTS (Document 04, section 4, step 9) — THE DRAFTING HELPER'S RESULTS
 
-Date: 19-Dec-2026, started 23:17 IST
+Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); results written by
+20-Dec-2026 11:25 IST (section 7 then added)
 Prepared by the read-only drafting helper (step9-drafter; Claude Opus 5.5, xhigh effort, D-56 (4)), by script, from
 the files committed at algocore_system main 35a0516495c0ed0992ceed86247fefc7bac04f56 only.
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (sections 1 to 6 done; section 7, the self-check, next)
 
 ========================================================================================================================
 1. HEADER
-STATUS: IN PROGRESS
+STATUS: DONE
+Inputs (from START_LOG.md: SHA-256, first 8 characters, and last commit at 35a0516; all 21 committed pins and all
+64 provenance pins MATCH at the start, 19-Dec-2026 23:17 IST, and again at RESUME 1, 20-Dec-2026 09:17 IST):
+  A11 topic folder (.../TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/):
+    A11_AUDIT_2026-12-16.md                                                      f04343e8  e00a1e4
+    A11_STUDY_2026-12-12.md                                                      fc61ea51  5b97a5a
+    evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md                              18e8f4b5  84749ee
+    evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md                                443a50e5  5b97a5a
+    evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md              1da6457c  5b97a5a
+    evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md    e4ac2bd1  5b97a5a
+    evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md                              46e9fb80  5b97a5a
+    evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md     89b6dad6  5b97a5a
+    evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md                       baa1a988  5b97a5a
+    evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md              88c976d2  5b97a5a
+    evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md                             1a90301c  5b97a5a
+    evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md     b5e40992  5b97a5a
+  Registers:
+    AUDIT_FINDINGS_REGISTER_2026-11-06.md                                        84a83e49  8a9c161
+    OPEN_ISSUES_REGISTER_2026-11-05.md                                           240548d4  35a0516
+    TOPIC_COMPLETION_REGISTER_2026-11-04.md                                      65dc8b59  35a0516
+    DECISION_REGISTER_2026-11-04.md                                              3d6096b2  35a0516
+    SOURCE_INVENTORY_2026-11-04.md                                               9f76c4d6  dcdc0c5
+  Control documents:
+    04_TOPIC_INVESTIGATION_WORKFLOW_AND_AI_CONTINUITY_PROTOCOL_2026-11-03.md     07276b8c  08b3bcb
+    05_PROJECT_GOVERNANCE_AND_DECISION_CONTROL_2026-11-03.md                     366ba445  08b3bcb
+    07_REPOSITORY_DOCUMENTATION_AND_RECORD_MANAGEMENT_2026-11-03.md              4f6206a4  08b3bcb
+    08_LEGACY_STUDY_AND_AUDIT_METHODOLOGY_2026-11-03.md                          08bf9b7c  08b3bcb
+  Provenance copies (inputs/provenance/, 64 pinned files, inputs/PROVENANCE_PINS.tsv): used only to confirm that
+  register entries carry Rama's answers, as each check says.
+No legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. Working material,
+not for the repository (D-17).
+Checks: C01 to C15, every one PASS on its main question; DISCREPANCIES S9-D01 (C01), S9-D02 (C05), S9-D03 (C06),
+S9-D04 (C14); POINTS S9-P01 (C06), S9-P03 (C13), S9-P04 (C15); S9-P02 not used. Every item: "Handling: FOR CLAUDE".
 
 ========================================================================================================================
 2. THE CHECKS

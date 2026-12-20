@@ -51,8 +51,13 @@ def main():
     out += ["", "C. Per part: script count (ISSUE / UNKNOWN / MATCH / records) against AUDIT 14.1's table row"]
     tot = [0, 0, 0, 0]
     allok = True
+    trows = []
     for au, n, pre in lib.PARTS:
         pr = [r for r in recs if r["part"] == au]
+        trows.append("| %s (section %d) | %d | %d | %d | %d |" % (
+            au, n, sum(1 for r in pr if lib.record_result(r) == "ISSUE"),
+            sum(1 for r in pr if lib.record_result(r) == "UNKNOWN / NOT ESTABLISHED"),
+            sum(1 for r in pr if lib.record_result(r) == "MATCH"), len(pr)))
         cI = sum(1 for r in pr if lib.record_result(r) == "ISSUE")
         cU = sum(1 for r in pr if lib.record_result(r) == "UNKNOWN / NOT ESTABLISHED")
         cM = sum(1 for r in pr if lib.record_result(r) == "MATCH")
@@ -77,7 +82,14 @@ def main():
         *tot, t[4] if t else "-", *(t[:4] if t else ("-",) * 4)))
     out.append("FP-41 among the records: %s (AUDIT 14.1: retired, not counted)" % ("YES" if "FP-41" in ids else "no"))
     out.append("Completeness and counts against 14.1: %s" % ("ALL EQUAL" if allok else "DIFFERENCE (see above)"))
+    out.append("BEGIN TABLE L02_TOTALS")
+    out.append("| Part | ISSUE | UNKNOWN / NOT ESTABLISHED | MATCH | Records |")
+    out.append("|---|---|---|---|---|")
+    out.extend(trows)
+    out.append("| Total | %d | %d | %d | %d |" % tuple(tot))
+    out.append("END TABLE L02_TOTALS")
     out += ["", "D. MATCH records per part (ID | place | kind | AUDIT line)"]
+    mrows = []
     for au, n, pre in lib.PARTS:
         ms = [r for r in recs if r["part"] == au and lib.record_result(r) == "MATCH"]
         out.append("%s (%d): %s" % (au, len(ms), ", ".join(r["id"] for r in ms)))
@@ -85,6 +97,18 @@ def main():
         if blocks:
             out.append("   of which blocks in %d.4: %s" % (n, ", ".join("%s (line %d)" % (r["id"], r["line"])
                                                                    for r in blocks)))
+        mrows.append("| %s (section %d.4) | %d | %s | %s |" % (
+            au, n, len(ms), ", ".join(r["id"] for r in ms if r["kind"] == "row"),
+            ", ".join("%s (AUDIT line %d)" % (r["id"], r["line"]) for r in blocks) or "-"))
+    out.append("BEGIN TABLE L02_MATCH")
+    out.append("| Part | MATCH records | IDs, rows of the n.4 tables | IDs, blocks in n.4 whose result field begins with "
+               "MATCH |")
+    out.append("|---|---|---|---|")
+    out.extend(mrows)
+    out.append("END TABLE L02_MATCH")
+    allm = [r for r in recs if lib.record_result(r) == "MATCH"]
+    out.append("MATCH records: %d; of them n.4 table rows: %d; n.4 blocks: %d" % (
+        len(allm), sum(1 for r in allm if r["kind"] == "row"), sum(1 for r in allm if r["kind"] == "block")))
     out += ["", "E. Result as the heading's note opens, against the result field (blocks only): differences"]
     nd = 0
     for r in recs:

@@ -16,3 +16,5 @@
 20-Dec-2026 23:39 IST step10-drafter section 6 written; tables L05_NOT_CONFIRMED (67 rows) and L05_13_2_STUDY (24 rows) put in by work/l95_insert.py (verbatim check: 2 of 2); backup next
 20-Dec-2026 23:40 IST step10-drafter backup "step10-drafter section 6": SAVED AND VERIFIED: wip/a11-fieldwork @ cfd1f6af39f3048b010aaa2a365adaef9345c119
 20-Dec-2026 23:43 IST step10-drafter sections 7 and 8 written (table L08_STUDY_U put in by l95_insert.py); scripts work/l07_oir.py, l08_unknowns.py with raw/L07, L08; backup next (one backup for sections 7 and 8, saved together)
+20-Dec-2026 23:44 IST step10-drafter backup "step10-drafter sections 7 and 8": SAVED AND VERIFIED: wip/a11-fieldwork @ a512356daec0036dc55a0404ffbe4b8a600435ce
+20-Dec-2026 23:44 IST step10-drafter section 9 written (tables L02_TOTALS, L02_MATCH; l02_records.py extended with the two table blocks and re-run, counts unchanged); backup next

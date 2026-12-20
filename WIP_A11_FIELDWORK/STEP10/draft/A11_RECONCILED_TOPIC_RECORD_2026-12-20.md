@@ -370,7 +370,46 @@ What static evidence cannot establish is consolidated as H34 (STUDY line 130: P7
 
 ## 9. Method and totals
 
-STATUS: IN PROGRESS
+### 9.1 Method (AUDIT 1.5)
+
+- The eight steps of D-54 (1), Document 04, sections 5.1 to 5.4, and Document 08, section 6, in every part: start from the STUDY statements; seek intended behaviour in every Document 04 section 5.1 family, keeping a source that states intent apart from evidence of actual behaviour ("code is never an intent source for itself"); find every place each value or key is read, set, overridden or defaulted; trace each flow end to end on every route (AUDIT line 38).
+- Seven parts, AU1 to AU7 (AUDIT sections 5 to 11; record prefixes FP, RQ, SB, XF, GT, SH, LC), each written by one read-only helper and checked record by record and line by line by a second (AUDIT lines 19 and 40); Claude's consolidated resolution of the seven checks (the RESOLUTION, REV1 of 16-Dec-2026, accepted by ChatGPT on 16-Dec-2026) governed what was applied (AUDIT line 40).
+- The assembly (AUDIT Round 9) was made by a read-only helper, by script only; results that changed keep their IDs and move to the place of their new result (FP-36 to the ISSUE and UNKNOWN records; SB-02, XF-20 and SH-28 to the MATCH records); the 13 adopted proposals are added under their proposed IDs; FP-41 is not a record (its evidence is in LC-05; the ID is retired); "Nothing is dropped, merged or renumbered; one finding, one count" (AUDIT line 47). Section 14's counts are the assembly scripts' (ASSEMBLY/tools/), which are not committed (AUDIT line 48).
+- The AUDIT was checked at Round 10, corrected at Claude's independent check (AUDIT 15.2), revised after ChatGPT's step-7 review (Revision 1, AUDIT 15.5) and its section 15.5 status brought up to date by SC-1 (AUDIT line 3; line 13383); it is DRAFT, not approved by Rama.
+- Results (AUDIT 1.6, line 52): MATCH (the code does what the sources intend); ISSUE (a difference from intended behaviour; a conflict between sources that the code resolves one way; or, where intent is not established, a defect or weakness of a Document 04 section 5.3 kind that the code itself demonstrates); UNKNOWN / NOT ESTABLISHED (runtime evidence needed and not surviving, or intent not established and no defect demonstrated by the code). "A lack of intent evidence alone is not an ISSUE." An item with a MATCH part and an ISSUE part counts as ISSUE.
+
+### 9.2 Records by result (AUDIT 14.1)
+
+Unit: records. Counting convention (AUDIT line 12735, applied by l02_records.py): each "##### <ID> — " block in n.3 and n.4 by the first word of its "Result and classification" field, and each row of an n.4 table whose first cell is a record ID of the part (MATCH); markers and kept draft wordings not read. The script's counts and ID lists equal AUDIT 14.1's table and lists (AUDIT lines 12741 to 12748 and 12754 to 12760); FP-41 is not counted ("retired; its finding is counted once, in LC-05", AUDIT line 12750).
+
+| Part | ISSUE | UNKNOWN / NOT ESTABLISHED | MATCH | Records |
+|---|---|---|---|---|
+| AU1 (section 5) | 20 | 1 | 19 | 40 |
+| AU2 (section 6) | 32 | 1 | 18 | 51 |
+| AU3 (section 7) | 31 | 3 | 12 | 46 |
+| AU4 (section 8) | 37 | 2 | 22 | 61 |
+| AU5 (section 9) | 27 | 6 | 18 | 51 |
+| AU6 (section 10) | 30 | 1 | 28 | 59 |
+| AU7 (section 11) | 17 | 0 | 8 | 25 |
+| Total | 194 | 14 | 125 | 333 |
+
+Source: raw/L02_records.txt, table L02_TOTALS; section 25, row l02_records.py.
+
+### 9.3 The MATCH records by part
+
+Unit: records. 121 MATCH records are rows of the n.4 tables and 4 are blocks in n.4 whose result field begins with MATCH (SB-02, SB-46, XF-20, SH-28), 125 in all (l02_records.py):
+
+| Part | MATCH records | IDs, rows of the n.4 tables | IDs, blocks in n.4 whose result field begins with MATCH |
+|---|---|---|---|
+| AU1 (section 5.4) | 19 | FP-20, FP-21, FP-22, FP-23, FP-24, FP-25, FP-26, FP-27, FP-28, FP-29, FP-30, FP-31, FP-32, FP-33, FP-34, FP-35, FP-37, FP-38, FP-39 | - |
+| AU2 (section 6.4) | 18 | RQ-32, RQ-33, RQ-34, RQ-35, RQ-36, RQ-37, RQ-38, RQ-39, RQ-40, RQ-41, RQ-42, RQ-43, RQ-44, RQ-45, RQ-46, RQ-47, RQ-48, RQ-49 | - |
+| AU3 (section 7.4) | 12 | SB-34, SB-35, SB-36, SB-37, SB-38, SB-39, SB-40, SB-41, SB-42, SB-43 | SB-02 (AUDIT line 5718), SB-46 (AUDIT line 5768) |
+| AU4 (section 8.4) | 22 | XF-39, XF-40, XF-41, XF-42, XF-43, XF-44, XF-45, XF-46, XF-47, XF-48, XF-49, XF-50, XF-51, XF-52, XF-53, XF-54, XF-55, XF-56, XF-57, XF-58, XF-59 | XF-20 (AUDIT line 7628) |
+| AU5 (section 9.4) | 18 | GT-33, GT-34, GT-35, GT-36, GT-37, GT-38, GT-39, GT-40, GT-41, GT-42, GT-43, GT-44, GT-45, GT-46, GT-47, GT-48, GT-49, GT-50 | - |
+| AU6 (section 10.4) | 28 | SH-30, SH-31, SH-32, SH-33, SH-34, SH-35, SH-36, SH-37, SH-38, SH-39, SH-40, SH-41, SH-42, SH-43, SH-44, SH-45, SH-46, SH-47, SH-48, SH-49, SH-50, SH-51, SH-52, SH-53, SH-54, SH-55, SH-56 | SH-28 (AUDIT line 10319) |
+| AU7 (section 11.4) | 8 | LC-17, LC-18, LC-19, LC-20, LC-21, LC-22, LC-23, LC-24 | - |
+
+Source: raw/L02_records.txt, table L02_MATCH; section 25, row l02_records.py.
 
 ## 10. KNOWN DEFECTs and severity words
 

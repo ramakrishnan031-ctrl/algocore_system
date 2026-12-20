@@ -1,6 +1,8 @@
 L95 insert: script-made tables in the record (verbatim and contiguous)
 record: draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md
 
+L02_MATCH | L02_records.txt | data rows 7 | SHA-256 ca7c917fc265a657878f7f2b1e4e98511c58b0180134551d02d2bd3ba988376a | in record: YES
+L02_TOTALS | L02_records.txt | data rows 8 | SHA-256 6afc0d03f40a489c25f4513d6c3afd4ea6607ab702a597bfb87b32f18aa1b3b6 | in record: YES
 L05_13_2_STUDY | L05_points.txt | data rows 24 | SHA-256 01ef3171cbd0a8ae58f674152ebd46288af34e60e93881dd2540f72d5a5d5183 | in record: YES
 L05_NOT_CONFIRMED | L05_points.txt | data rows 67 | SHA-256 59b02d309fe6c6cb5a90a6f18f5ed8cc44d3e267f85f2d5656ffd2e17291d6c3 | in record: YES
 L07_OIR_B22 | L07_oir.txt | data rows 22 | SHA-256 1fdf571a7593f1b63c16868805851b87e4b0d9c600fbef754cac75b5fa1212ee | in record: NO
@@ -11,4 +13,4 @@ L08_AUDIT_2_3_PARTS | L08_unknowns.txt | data rows 7 | SHA-256 1178f2d8bcbac5233
 L08_STUDY_U | L08_unknowns.txt | data rows 18 | SHA-256 aee9e8e717cbac4837fb4c6b85add2b0f71c7527b3ee909f15462871d377158f | in record: YES
 L08_UNKNOWN_RECORDS | L08_unknowns.txt | data rows 14 | SHA-256 7aa349599180b0edcdfcdfa650dfff9c590c5bc0466dd2b3d8dfc55eeb8219fe | in record: NO
 
-blocks in raw files: 9; in the record verbatim: 3; placeholders left: 0
+blocks in raw files: 11; in the record verbatim: 5; placeholders left: 0

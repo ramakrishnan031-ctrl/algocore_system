@@ -1611,7 +1611,101 @@ Source: raw/L07_oir.txt, table L07_OIR_Q; section 25, row l07_oir.py.
 
 ## 20. The B22 entries and the records observations
 
-STATUS: IN PROGRESS
+The register records that batch B22 "asked about the project's own records and process, not about the legacy system's intent" (OIR line 6576). It raised no ISSUE finding and has no treatment group. It also states: "all B22 items requiring an answer were answered OPEN (no R1 or R2 decision; no resolution approved or rejected; C-19 to C-37 neither accepted nor rejected, their effects Claude's own reports, not verified by ChatGPT; nothing prepared for the control), so each item has one entry here (A11-62 to A11-83, B8 to B20 and rows 5 to 9, 16 and 17 each as one entry, as answered) and no Decision Register entry is made" (OIR line 6576).
+
+### 20.1 The B22 entries (A11-62 to A11-83)
+
+Counted by l07_oir.py: 22 entries (unit: entries), A11-62 to A11-83, each once. The summary Status cell of every one (22 of 22) says "Rama answered OPEN". Each row below gives the entry's own Status row as written.
+
+| Entry | Heading | Records named in the summary row | Status (the entry's Status row) | OIR line |
+|---|---|---|---|---|
+| A11-62 | Batch B22, item A1: The STUDY names a file that does not exist (RESOLUTION 10, item 1) | Records observation 1 (RESOLUTION section 10, item 1; batch B22, item A1); records: STUDY L448 | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7581 |
+| A11-63 | Batch B22, item A2: A STUDY statement misreads a code comment (RESOLUTION 10, item 2) | Records observation 2 (RESOLUTION section 10, item 2; batch B22, item A2); records: P4-S077, AP-44 (linked A11 record: XF-36, already treated in B12) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7596 |
+| A11-64 | Batch B22, item A3: The wording of an item Rama answered OPEN holds before a restart only (RESOLUTION 10, item 3) | Records observation 3 (RESOLUTION section 10, item 3; batch B22, item A3); records: P7-S132 SQ1 (A11-03 unchanged; linked A11 records XF-48, LC-11) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7611 |
+| A11-65 | Batch B22, item A4: An evidence file's list leaves out two statements (RESOLUTION 10, item 4) | Records observation 4 (RESOLUTION section 10, item 4; batch B22, item A4); records: P7-S117 | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7626 |
+| A11-66 | Batch B22, item A5: A cell of the approved A02 AUDIT reads differently from the A11 ledger (RESOLUTION 10, item 5) | Records observation 5 (RESOLUTION section 10, item 5; batch B22, item A5); records: R-19 (A02 K-40, K-41, K-42; linked A11 record GT-33) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7641 |
+| A11-67 | Batch B22, item A6: An earlier Open Issues Register entry says "no source" where three legacy documents speak (RESOLUTION 10, item 6) | Records observation 6 (RESOLUTION section 10, item 6; batch B22, item A6); records: A03-37 (linked A11 record SH-28) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7656 |
+| A11-68 | Batch B22, item A7: Legacy texts with stale or wrong cross-references (RESOLUTION 10, item 7) | Records observation 7 (RESOLUTION section 10, item 7; batch B22, item A7); records: the legacy texts listed in AUDIT 13.2, checks' section I (AU1 to AU7) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7671 |
+| A11-69 | Batch B22, item B1: Question Q4 of part AU3 names a record whose own field says no question is needed (batch B06, point P4) | Records observation, batch B22, item B1; records: SB-05, SB-06, AU3 Q4 | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7686 |
+| A11-70 | Batch B22, item B2: A record cites an earlier open issue loosely (batch B06, point P5) | Records observation, batch B22, item B2; records: SB-17 (A05 IN-02, A05-02 cited only) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7701 |
+| A11-71 | Batch B22, item B3: A record says a question covers it, but the question list does not tie it (batch B08, point P4) | Records observation, batch B22, item B3; records: SB-45 (AU3 Q3b: SB-04, SB-32) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7716 |
+| A11-72 | Batch B22, item B4: XF-61 is "latent" in the scripted count but not in its own record (part AU4) | Records observation, batch B22, item B4; records: XF-61 (AUDIT 14.2 AU4 row; annex label) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7731 |
+| A11-73 | Batch B22, item B5: LC-25 is "latent" in the scripted count but carries no severity word (part AU7) | Records observation, batch B22, item B5; records: LC-25 (AUDIT 14.2 AU7 row; annex label) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7746 |
+| A11-74 | Batch B22, item B6: AU1-Q4 is filed as a recall question but worded like an intent question (parts AU1 and AU7) | Records observation, batch B22, item B6; records: FP-16 (AU1-Q4; A11-57 unchanged) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. | 7761 |
+| A11-75 | Batch B22, item B7: Two STUDY statements say an alert is sent that is never sent (part AU1, RO-01; shown singly) | Records observation, batch B22, item B7; records: RO-01 (P1-S021, P1-S145; linked A11 record FP-13; A10-38 unchanged) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision. | 7776 |
+| A11-76 | Batch B22, items B8 to B20: The other part-level observations (one answer for all, with the right to split any item out) | Records observations, batch B22, items B8 to B20 (one group answer); records: B8 to B20 (RO-02, RO-03, CI-03, CI-01, CI-02, AU2 item 5, AU2 I-2, AU3 check item 1, AU4 item 1, AU5 item 1, AU5 check item 2, AU6 I-1, AU6 I-2, AU7 O-03, AU7 I-06, AU3 check item 3, RO-04, CI-06, AU3 item 3, AU5 check item 1, AU6 I-3, AU7 O-04) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision. | 7791 |
+| A11-77 | Batch B22, item C1: AUDIT 15.4 row 1: XF-60's "latent" basis | AUDIT 15.4 row 1 (Revision 1 resolution; batch B22, item C1); records: 15.4 row 1 (XF-60) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. Not a V2 design decision. | 7806 |
+| A11-78 | Batch B22, item C2: AUDIT 15.4 row 2: GT-03's "Depends on" field | AUDIT 15.4 row 2 (Revision 1 resolution; batch B22, item C2); records: 15.4 row 2 (GT-03) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. Not a V2 design decision. | 7821 |
+| A11-79 | Batch B22, item C3: AUDIT 15.4 row 3: nine further "Depends on" fields | AUDIT 15.4 row 3 (Revision 1 resolution; batch B22, item C3); records: 15.4 row 3 (FP-02, RQ-27, RQ-29, XF-18, XF-32, XF-48, LC-03, LC-07, LC-11) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. Not a V2 design decision. | 7836 |
+| A11-80 | Batch B22, item C4: AUDIT 15.4 row 4: the labels of five AU7 tables | AUDIT 15.4 row 4 (Revision 1 resolution; batch B22, item C4); records: 15.4 row 4 (AUDIT 11.2.6, Tables 1 to 5) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. Not a V2 design decision. | 7851 |
+| A11-81 | Batch B22, item D: AUDIT 15.4 rows 5 to 9, 16 and 17: method, coverage and count points | AUDIT 15.4 rows 5 to 9, 16 and 17 (batch B22, section D, one answer); records: 15.4 rows 5, 6, 7, 8, 9, 16, 17 | OPEN (Rama answered OPEN, 19-Dec-2026): the seven rows stay unresolved method, coverage and count points. Not a V2 design decision. | 7866 |
+| A11-82 | Batch B22, item F1: Claude's process deviations C-19 to C-37 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt. Not a V2 design decision. | 7881 |
+| A11-83 | Batch B22, item F2: the stronger control left for Rama's choice (AUDIT 1.11, RESOLUTION section 11) | Optional stronger control, AUDIT 1.11 (batch B22, item F2); records: AUDIT 1.11 (RESOLUTION 11, optional control) | OPEN (Rama answered OPEN, 19-Dec-2026): nothing is prepared, installed, activated or applied. Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision. | 7896 |
+
+Source: raw/L07_oir.txt, table L07_OIR_B22; section 25, row l07_oir.py.
+
+### 20.2 The records observations of AUDIT 13.2 (not counted)
+
+AUDIT 13.2 (AUDIT lines 12246 to 12732) quotes, for each part, the draft's section 11 and the check's rows on it. It ends with RESOLUTION section 10, "quoted unchanged". Its own words: "No record of any topic and no STUDY statement is changed by them" (AUDIT line 12248). l15_open.py lists 8 headings (unit: 13.2 headings) and the 8 items of RESOLUTION section 10 as 13.2 quotes them (unit: items). For each item it gives the Open Issues Register entry whose summary row names it. Items 1 to 7, the seven records observations of D-55 (2), are A11-62 to A11-68. No entry names item 8. The Topic Completion Register records the manifest's provenance under D-55: "the allocation manifest's provenance, the records observations carried for Rama and the process deviations of the AUDIT fieldwork are recorded as D-55" (TCR line 206). The further observations of the discussion and the parts are A11-69 to A11-75 (B1 to B7, each shown singly) and A11-76 (B8 to B20, one answer for all). Section 6.2 lists the 13.2 rows that name a STUDY statement.
+
+| 13.2 heading, as written | AUDIT lines |
+|---|---|
+| Part AU1 | 12250 to 12301 |
+| Part AU2 | 12302 to 12343 |
+| Part AU3 | 12344 to 12435 |
+| Part AU4 | 12436 to 12516 |
+| Part AU5 | 12517 to 12603 |
+| Part AU6 | 12604 to 12671 |
+| Part AU7 | 12672 to 12715 |
+| RESOLUTION section 10 (records observations for the AUDIT commit), quoted unchanged | 12716 to 12732 |
+
+Source: raw/L15_open.txt, table L15_13_2_PARTS; section 25, row l15_open.py.
+
+| Item | As 13.2 quotes it | AUDIT line | Open Issues Register entry |
+|---|---|---|---|
+| 1 | STUDY L448 names `orders/cnc_gtt_placer.py`; the file is orders/cnc_gtt.py (STUDY L12, L18 right). (Round 5 report 1.7.) | 12720 | A11-62 |
+| 2 | P4-S077's last clause and STUDY P4 AP-44 misread OP L491-492 (AU4 check section I; AU4 note 10). | 12721 | A11-63 |
+| 3 | STUDY 19.1 P7-S132 SQ1's "only through CHECK1" holds before a restart only (AU7 I-05; 5.7). SQ1 itself is not reworded. | 12722 | A11-64 |
+| 4 | EV-P7 P7-S117 omits P3-S112 and P4-S135 from its H34 list, which STUDY L130 and manifest L436 name (AU7 I-04). | 12723 | A11-65 |
+| 5 | A02 AUDIT L2309 cell "NO MATCH PART: K-05" against the ledger and manifest wording "MATCH" for R-19 (AU5 H-4); the AU5 quotation of the ledger stays exact. | 12724 | A11-66 |
+| 6 | OIR A03-37's Evidence sentence is incomplete for one method (AU6 I-4); A03's record unchanged. | 12725 | A11-67 |
+| 7 | Legacy texts with stale or wrong cross-references, as the checks' section I list them (AU1 to AU7), carried as observations only (for example SEM L350's "kill_switch.py:956-963", AU7 I-01; ORC L4088-4089's Telegram wording, AU7 I-02; OP L432-437's "Mirrors" comment, AU7 I-03; docs/closure_source_contract.md naming writers that do not write OWN_KILL or OWN_EOD, AU4 note 9, pointer A12 and A13). | 12726 | A11-68 |
+| 8 | The AUDIT commit's register entry records the manifest provenance (REV1 adopted by D-54; REV2 operative by Rama's decision of 13-Dec-2026 20:53 IST). | 12727 | no entry |
+
+Source: raw/L15_open.txt, table L15_13_2_RES10; section 25, row l15_open.py.
+
+### 20.3 The assembler's conflicts and open points (AUDIT 15.4)
+
+Counted by l15_open.py: 18 rows (unit: rows of AUDIT 15.4), numbered 1 to 18 in order.
+
+- By kind, as written: POINT FOR CLAUDE 3; POINT FOR CLAUDE (method) 1; Open point (method) 4; Open point (coverage) 1; Open point (counts) 1; Open point 1; Deviation (process) 7.
+- By status: "open" 14; a longer status text 4 (rows 1 to 4, each a resolution proposed at Revision 1, as written in the table).
+- As committed, row 7 (AUDIT line 13357) has seven cells, because its readings cell holds an unescaped vertical bar inside quotation marks; the status is its last cell.
+- Open Issues Register entries: rows 1 to 4 are A11-77 to A11-80; rows 5 to 9, 16 and 17 are A11-81.
+- Rows 10 to 15 and 18 have no entry. As the register records it, "section E (AUDIT 15.4 rows 10 to 15 and 18) was shown but required no answer, and its existing treatment under D-55 (3) is preserved" (OIR line 6576). These seven rows are also in section 22.
+
+| # | Kind | Subject | Status, as written | AUDIT line | Open Issues Register entry |
+|---|---|---|---|---|---|
+| 1 | POINT FOR CLAUDE | XF-60's "latent" basis under RESOLUTION 7.2 | resolution proposed at Revision 1 (M-04; 15.5): the latent basis is the switch alone (RESOLUTION 7.2); the infinite-quote condition stays a separate, unestablished trigger condition; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13351 | A11-77 |
+| 2 | POINT FOR CLAUDE | GT-03's "Depends on" kind (rule 8.1) | resolution proposed at Revision 1 (M-04; 15.5): GT-03's field is an audit-of-facts mark (the result does not turn on P7-S129); P7-S129 stays OPEN FOR RAMA, unanswered; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13352 | A11-78 |
+| 3 | POINT FOR CLAUDE | Nine further "Depends on" fields not in rule 8.1's words | resolution proposed at Revision 1 (M-04; 15.5): the nine fields are audit-of-facts marks, each keeping its limited clause; the items stay OPEN FOR RAMA, unanswered; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13353 | A11-79 |
+| 4 | POINT FOR CLAUDE (method) | AU7's draft headings 2.6.1 to 2.6.5 written "2.6 (1)" to "2.6 (5)" | resolution proposed at Revision 1 (M-04; 15.5): the five tables are labelled "11.2.6 — Table 1" to "11.2.6 — Table 5" and every text reference uses those labels except in the records observations of 13.2 and in draft-wording quotes, which keep the draft's numbers; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13354 | A11-80 |
+| 5 | Open point (method) | MOVE operations whose "new" is empty | open | 13355 | A11-81 |
+| 6 | Open point (coverage) | G-98 has no part | open | 13356 | A11-81 |
+| 7 | Open point (method) | Section 2's disposition cells are shortened quotes | open | 13357 | A11-81 |
+| 8 | Open point (method) | Quoted material outside the part sections | open | 13358 | A11-81 |
+| 9 | Open point | The drafts' scope notes are not each matched to a RESOLUTION item | open | 13359 | A11-81 |
+| 10 | Deviation (process) | A-1: one shell command began with an empty `python3 -` (python from standard input), about 10:38 IST | open | 13360 | no entry |
+| 11 | Deviation (process) | A-2 and A-3: a read-only inspection command piped through rev hung and was stopped by its task id (10:42 and 11:21 IST) | open | 13361 | no entry |
+| 12 | Deviation (process) | A-4: a shell command carrying an empty `python3 -` placeholder was refused, about 12:12 IST | open | 13362 | no entry |
+| 13 | Deviation (process) | Six context compactions, each followed by a stop and a controlled resume with every pin and check (i) to (v) repeated; the log records a stop backup for the last three (11:52, 12:14, 12:42 IST) and none for the first three (10:45, 11:08, 11:29 IST), whose stop-backup commits are on the backup branch (row 18; Claude's independent check, CC-018) | open | 13363 | no entry |
+| 14 | Deviation (process) | Two backups failed on the identifier scan, both in the assembler's own files, and were rerun after the fix | open | 13364 | no entry |
+| 15 | Deviation (process) | A-5: a shell command began with a stray `python3 -I -B -c` (no code given), about 12:35 IST | open | 13365 | no entry |
+| 16 | Open point (counts) | Section 14 against the RESOLUTION's expected counts | open | 13366 | A11-81 |
+| 17 | Open point (method) | Two local intent-source IDs that no source carries, mapped "retired" | open | 13367 | A11-81 |
+| 18 | Deviation (process) | Backups run but not logged, Round 9 (AC-032; CF-1) | open | 13368 | no entry |
+
+Source: raw/L15_open.txt, table L15_15_4; section 25, row l15_open.py.
 
 ## 21. UNKNOWN items carried forward
 

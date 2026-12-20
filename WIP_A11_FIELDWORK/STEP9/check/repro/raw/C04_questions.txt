@@ -1,0 +1,82 @@
+# C04 questions; Open Issues Register A11 entries A11-01 to A11-61
+## A. Question table: entry | question | kind | source section | source line of the wording | batch (summary / entry) | records (summary) | batch of the records (AFR) | register answer | Rama's file | wording
+A11-01 | P7-S129 | STUDY item (B00) | 19.1 | STUDY 19.1 line 971; AUDIT 12.1 line 11836 | B00 / B00 | GT-03 | B13 | OPEN | OPEN (b00 line 9) | EQUAL
+A11-02 | P7-S130 | STUDY item (B00) | 19.1 | STUDY 19.1 line 973; AUDIT 12.1 line 11838 | B00 / B00 | GT-02, GT-08, GT-32, RQ-27, GT-04, GT-06, GT-23, GT-51, LC-03, LC-06, GT-43, GT-47 | B04,B13,B14,B15,B20 | OPEN | OPEN (b00 line 10) | EQUAL
+A11-03 | P7-S132 SQ1 | STUDY item (B00) | 19.1 | STUDY 19.1 seg1 line 975; STUDY 19.1 seg2 line 975; AUDIT 12.1 seg1 line 11840; AUDIT 12.1 seg2 line 11840 | B00 / B00 | LC-11, XF-48 | B21 | OPEN | OPEN (b00 line 11) | EQUAL
+A11-04 | P7-S132 SQ2 | STUDY item (B00) | 19.1 | STUDY 19.1 seg1 line 975; STUDY 19.1 seg2 line 975; STUDY 19.1 seg3 line 976; AUDIT 12.1 seg1 line 11840; AUDIT 12.1 seg2 line 11840; AUDIT 12.1 seg3 line 11841 | B00 / B00 | FP-02, RQ-29, LC-07 | B01,B04,B20 | OPEN | OPEN (b00 line 12) | EQUAL
+A11-05 | P7-S132 SQ3 | STUDY item (B00) | 19.1 | STUDY 19.1 seg1 line 975; STUDY 19.1 seg2 line 975; AUDIT 12.1 seg1 line 11840; AUDIT 12.1 seg2 line 11840 | B00 / B00 | XF-18, XF-32 | B11,B12 | OPEN | OPEN (b00 line 13) | EQUAL
+A11-06 | Q-01a | intent question | 5.8 | AUDIT 5.8 line 2542 | B01 / B01 | FP-01, FP-02 | B01 | OPEN | OPEN (b01 line 15) | EQUAL
+A11-07 | Q-01b | intent question | 5.8 | AUDIT 5.8 line 2543 | B01 / B01 | FP-01, FP-02 | B01 | OPEN | OPEN (b01 line 16) | EQUAL
+A11-08 | Q-03a | intent question | 5.8 | AUDIT 5.8 line 2545 | B01 / B01 | FP-06 | B01 | OPEN | OPEN (b01 line 17) | EQUAL
+A11-09 | Q-03b | intent question | 5.8 | AUDIT 5.8 line 2546 | B01 / B01 | FP-06, FP-07 | B01 | OPEN | OPEN (b01 line 18) | EQUAL
+A11-10 | Q-05 | intent question | 5.8 | AUDIT 5.8 line 2548 | B01 / B01 | FP-19 | B01 | OPEN | OPEN (b01 line 19) | EQUAL
+A11-11 | Q-07 | intent question | 5.8 | AUDIT 5.8 line 2550 | B01 / B01 | FP-40 | B01 | OPEN | OPEN (b01 line 20) | EQUAL
+A11-12 | Q-02 | intent question | 5.8 | AUDIT 5.8 line 2544 | B02 / B02 | FP-04, FP-15, FP-03 | B02 | OPEN | OPEN (b02 line 11) | EQUAL
+A11-13 | Q-06 | intent question | 5.8 | AUDIT 5.8 line 2549 | B02 / B02 | FP-36 | B02 | OPEN | OPEN (b02 line 12) | EQUAL
+A11-14 | D-01 | intent question | 6.8 | AUDIT 6.8 line 4143 | B03 / B03 | RQ-01 | B03 | OPEN | OPEN (b03 line 12) | EQUAL
+A11-15 | D-02 | intent question | 6.8 | AUDIT 6.8 line 4144 | B03 / B03 | RQ-02 | B03 | OPEN | OPEN (b03 line 13) | EQUAL
+A11-16 | R-1 | contested KNOWN DEFECT reading | 6.6.2 | - | B03 / B03 | RQ-06 | B03 | OPEN | OPEN (b03 line 17) | n/a (reading: the texts and readings 'as Claude's answer sheet gave them')
+A11-17 | R-2 | contested KNOWN DEFECT reading | 6.6.2 | - | B03 / B03 | RQ-26 | B03 | OPEN | OPEN (b03 line 18) | n/a (reading: the texts and readings 'as Claude's answer sheet gave them')
+A11-18 | D-03 | intent question | 6.8 | AUDIT 6.8 line 4145 | B04 / B04 | RQ-13 | B04 | OPEN | OPEN (b04 line 13) | EQUAL
+A11-19 | D-05 | intent question | 6.8 | AUDIT 6.8 line 4147 | B04 / B04 | RQ-27 | B04 | OPEN | OPEN (b04 line 15) | EQUAL
+A11-20 | D-04 | intent question | 6.8 | AUDIT 6.8 line 4146 | B05 / B05 | RQ-16 | B05 | OPEN | OPEN (b05 line 12) | EQUAL
+A11-21 | D-06 | intent question | 6.8 | AUDIT 6.8 line 4148 | B05 / B05 | RQ-21 | B05 | OPEN | OPEN (b05 line 14) | EQUAL
+A11-22 | Q1 | intent question | 7.8 | AUDIT 7.8 line 5926 | B06 / B06 | SB-01 | B06 | OPEN | OPEN (b06 line 16) | EQUAL
+A11-23 | Q2a | confirmation question | 7.8 | AUDIT 7.8 line 5929 | B06 / B06 | SB-02 | - | OPEN | OPEN (b06 line 17) | EQUAL
+A11-24 | Q2b | confirmation question | 7.8 | AUDIT 7.8 line 5929 | B06 / B06 | SB-02 | - | OPEN | OPEN (b06 line 18) | EQUAL
+A11-25 | Q4 | intent question | 7.8 | AUDIT 7.8 line 5931 | B06 / B06 | SB-06, SB-05 | B06 | OPEN | OPEN (b06 line 19) | EQUAL
+A11-26 | Q5 | intent question | 7.8 | AUDIT 7.8 line 5934 | B06 / B06 | SB-19 | B06 | OPEN | OPEN (b06 line 20) | EQUAL
+A11-27 | Q6a | confirmation question | 7.8 | AUDIT 7.8 seg1 line 5935; AUDIT 7.8 seg2 line 5935 | B06 / B06 | SB-46 | - | OPEN | OPEN (b06 line 21) | EQUAL
+A11-28 | Q6b | confirmation question | 7.8 | AUDIT 7.8 seg1 line 5935; AUDIT 7.8 seg2 line 5935 | B06 / B06 | SB-46 | - | OPEN | OPEN (b06 line 22) | EQUAL
+A11-29 | Q3a | confirmation question | 7.8 | AUDIT 7.8 line 5930 | B08 / B08 | SB-03 | B08 | OPEN | OPEN (b08 line 14) | EQUAL
+A11-30 | Q3b | intent question | 7.8 | AUDIT 7.8 line 5930 | B08 / B08 | SB-04, SB-32 | B08 | OPEN | OPEN (b08 line 16) | EQUAL
+A11-31 | AU4-Q1 | intent question | 8.8 | AUDIT 8.8 line 7756 | B09 / B09 | XF-09 | B09 | OPEN | OPEN (au4 line 12) | EQUAL
+A11-32 | AU4-Q2 | intent question | 8.8 | AUDIT 8.8 line 7757 | B10 / B10 | XF-16 | B10 | OPEN | OPEN (au4 line 13) | EQUAL
+A11-33 | AU4-Q3a | intent question | 8.8 | AUDIT 8.8 line 7758 | B09 / B09 | XF-03 | B09 | OPEN | OPEN (au4 line 14) | EQUAL
+A11-34 | AU4-Q3b | intent question | 8.8 | AUDIT 8.8 line 7759 | B09 / B09 | XF-03 | B09 | OPEN | OPEN (au4 line 15) | EQUAL
+A11-35 | AU4-Q3c | intent question | 8.8 | AUDIT 8.8 line 7760 | B09 / B09 | XF-03 | B09 | OPEN | OPEN (au4 line 16) | EQUAL
+A11-36 | R-3 | contested KNOWN DEFECT reading | 8.6 | - | B11 / B11 | XF-22 | B11 | OPEN | OPEN (au4 line 20) | n/a (reading: the texts and readings 'as Claude's answer sheet gave them')
+A11-37 | AU5-Q1 | intent question | 9.8 | AUDIT 9.8 line 9438 | B13 / B13 | GT-01 | B13 | OPEN | OPEN (au5 line 14) | EQUAL
+A11-38 | AU5-Q2 | intent question | 9.8 | AUDIT 9.8 line 9439 | B13 / B13 | GT-02 | B13 | OPEN | OPEN (au5 line 15) | EQUAL
+A11-39 | AU5-Q3 | intent question | 9.8 | AUDIT 9.8 line 9440 | B13 / B13 | GT-04 | B13 | OPEN | OPEN (au5 line 16) | EQUAL
+A11-40 | AU5-Q4 | intent question | 9.8 | AUDIT 9.8 line 9441 | B14 / B14 | GT-10 | B14 | OPEN | OPEN (au5 line 17) | EQUAL
+A11-41 | AU5-Q5 | intent question | 9.8 | AUDIT 9.8 line 9442 | B15 / B15 | GT-13 | B15 | OPEN | OPEN (au5 line 18) | EQUAL
+A11-42 | AU5-Q6 | intent question | 9.8 | AUDIT 9.8 line 9443 | B15 / B15 | GT-18 | B15 | OPEN | OPEN (au5 line 19) | EQUAL
+A11-43 | AU5-Q7 | intent question | 9.8 | AUDIT 9.8 line 9444 | B15 / B15 | GT-20 | B15 | OPEN | OPEN (au5 line 20) | EQUAL
+A11-44 | R-4 | contested KNOWN DEFECT reading | 9.6 | - | B15 / B15 | GT-13 | B15 | OPEN | OPEN (au5 line 28) | n/a (reading: the texts and readings 'as Claude's answer sheet gave them')
+A11-45 | R-5 | contested KNOWN DEFECT reading | 9.6 | - | B15 / B15 | GT-18 | B15 | OPEN | OPEN (au5 line 29) | n/a (reading: the texts and readings 'as Claude's answer sheet gave them')
+A11-46 | AU6-Q1 | intent question | 10.8 | AUDIT 10.8 line 10399 | B16 / B16 | SH-01 | B16 | OPEN | OPEN (au6 line 12) | EQUAL
+A11-47 | AU6-Q2 | intent question | 10.8 | AUDIT 10.8 line 10400 | B16 / B16 | SH-06 | B16 | OPEN | OPEN (au6 line 13) | EQUAL
+A11-48 | AU6-Q3 | intent question | 10.8 | AUDIT 10.8 line 10401 | B16 / B16 | SH-05 | B16 | OPEN | OPEN (au6 line 14) | EQUAL
+A11-49 | AU6-Q4 | intent question | 10.8 | AUDIT 10.8 line 10402 | B19 / B19 | SH-22 | B19 | OPEN | OPEN (au6 line 15) | EQUAL
+A11-50 | AU6-Q5a | recall question | 10.8 | AUDIT 10.8 line 10404 | B16 / B16 | SH-29 | B16 | OPEN | OPEN (au6 line 16) | EQUAL
+A11-51 | AU6-Q5b | recall question | 10.8 | AUDIT 10.8 line 10405 | B16 / B16 | SH-29 | B16 | OPEN | OPEN (au6 line 17) | EQUAL
+A11-52 | AU6-Q5c | recall question | 10.8 | AUDIT 10.8 line 10406 | B16 / B16 | SH-29 | B16 | OPEN | OPEN (au6 line 18) | EQUAL
+A11-53 | AU7-Q1 | intent question | 11.8 | AUDIT 11.8 line 11751 | B20 / B20 | LC-01 | B20 | OPEN | OPEN (au7 line 13) | EQUAL
+A11-54 | AU7-Q2 | intent question | 11.8 | AUDIT 11.8 line 11752 | B20 / B20 | LC-02 | B20 | OPEN | OPEN (au7 line 14) | EQUAL
+A11-55 | AU7-Q3 | intent question | 11.8 | AUDIT 11.8 line 11753 | B20 / B20 | LC-03 | B20 | OPEN | OPEN (au7 line 15) | EQUAL
+A11-56 | AU7-Q4 | intent question | 11.8 | AUDIT 11.8 line 11754 | B20 / B20 | LC-05 | B20 | OPEN | OPEN (au7 line 16) | EQUAL
+A11-57 | AU1-Q4 | recall question | 5.8 | AUDIT 5.8 line 2547 | B20 / B20 | FP-16 | B20 | OPEN | OPEN (au7 line 17) | EQUAL
+A11-58 | AU7-Q5 | intent question | 11.8 | AUDIT 11.8 line 11755 | B20 / B20 | LC-08 | B20 | OPEN | OPEN (au7 line 18) | EQUAL
+A11-59 | AU7-Q6 | intent question | 11.8 | AUDIT 11.8 line 11756 | B21 / B21 | LC-10 | B21 | OPEN | OPEN (au7 line 19) | EQUAL
+A11-60 | AU7-Q7 | intent question | 11.8 | AUDIT 11.8 line 11757 | B21 / B21 | LC-15 | B21 | OPEN | OPEN (au7 line 20) | EQUAL
+A11-61 | AU7-Q8 | intent question | 11.8 | AUDIT 11.8 line 11758 | B21 / B21 | LC-16 | B21 | OPEN | OPEN (au7 line 21) | EQUAL
+
+## B. Summary
+entries read: 61 ; by kind: {'STUDY item (B00)': 5, 'intent question': 42, 'contested KNOWN DEFECT reading': 5, 'confirmation question': 5, 'recall question': 4}
+AUDIT draft questions (intent + confirmation + recall): 51
+wording equal (every quoted segment found continuous in every cited source): 56 ; not found: none ; not applicable (readings): ['A11-16', 'A11-17', 'A11-36', 'A11-44', 'A11-45']
+register answer OPEN (summary and Status): 61 ; not: none
+Rama's answer file gives OPEN: 61 ; not: none
+batch in the summary = batch in the entry: 61 ; differ: none
+AUDIT question or reading asked in a batch other than that of every record it names (AFR raised cells; B00 items excluded, being STUDY routing items): none
+records named by a question that have no AFR row (MATCH records): ['GT-43', 'GT-47', 'SB-02', 'SB-46', 'XF-48']
+
+## C. AUDIT question IDs per part as the register names them (from section B rows)
+5.8 9 Q-01a, Q-01b, Q-03a, Q-03b, Q-05, Q-07, Q-02, Q-06, AU1-Q4
+6.8 6 D-01, D-02, D-03, D-05, D-04, D-06
+7.8 9 Q1, Q2a, Q2b, Q4, Q5, Q6a, Q6b, Q3a, Q3b
+8.8 5 AU4-Q1, AU4-Q2, AU4-Q3a, AU4-Q3b, AU4-Q3c
+9.8 7 AU5-Q1, AU5-Q2, AU5-Q3, AU5-Q4, AU5-Q5, AU5-Q6, AU5-Q7
+10.8 7 AU6-Q1, AU6-Q2, AU6-Q3, AU6-Q4, AU6-Q5a, AU6-Q5b, AU6-Q5c
+11.8 8 AU7-Q1, AU7-Q2, AU7-Q3, AU7-Q4, AU7-Q5, AU7-Q6, AU7-Q7, AU7-Q8

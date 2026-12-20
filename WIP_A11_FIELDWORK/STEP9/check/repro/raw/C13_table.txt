@@ -1,0 +1,547 @@
+KNOWN DEFECT class names in raw/C03_severity.txt: ['considered, not given', 'contested', 'not considered', 'not stated']
+B22 summary rows by kind: {'A': 7, 'B': 7, 'B8-B20 group': 1, 'C': 4, 'D': 1, 'F': 2, 'other': 1}
+AUDIT section 2 key rows by prefix: {'A': 197, 'B': 169, 'C': 29, 'D': 18, 'E': 140, 'FH': 38, 'G': 99, 'H': 4}
+AUDIT 2.4 kinds: {'L1': 100, 'L2': 9, 'M1': 54, 'M2': 6}; L1 by topic: {'A01': 9, 'A02': 6, 'A03': 17, 'A04': 24, 'A05': 12, 'A06': 2, 'A08': 11, 'A09': 9, 'A10': 10}; M1 by topic: {'A01': 2, 'A02': 8, 'A03': 17, 'A04': 11, 'A05': 3, 'A07': 1, 'A08': 4, 'A09': 3, 'A10': 5}; M1 in the AFR 16, not in the AFR 38
+AUDIT 2.3 key rows: 18 (['D-U-01'] ... ['D-U-18'])
+AUDIT 2.5: owner entries 25 ['A03-03', 'A03-17', 'A03-22', 'A03-30', 'A03-31', 'A03-33', 'A03-34', 'A03-36', 'A03-37', 'A03-38', 'A04-17', 'A04-19', 'A04-20', 'A04-26', 'A05-02', 'A05-12', 'A05-13', 'A05-14', 'A05-20', 'A05-21', 'A05-22', 'A05-55', 'A06-08', 'A08-22', 'A08-31']; references 3 ['A10-34', 'A10-37', 'A10-40']; false match 1 ['A09-10']
+Record blocks whose 'Depends on' field mentions P7-S129, P7-S130 or P7-S132: 23 ['FP-02', 'FP-40', 'GT-02', 'GT-03', 'GT-04', 'GT-06', 'GT-08', 'GT-23', 'GT-32', 'GT-51', 'LC-03', 'LC-06', 'LC-07', 'LC-11', 'LC-16', 'LC-25', 'RQ-06', 'RQ-27', 'RQ-29', 'XF-09', 'XF-18', 'XF-32', 'XF-61']
+  of these, the field begins with the item (the item is the dependency): 17 ['FP-02', 'GT-02', 'GT-03', 'GT-04', 'GT-06', 'GT-08', 'GT-23', 'GT-32', 'GT-51', 'LC-03', 'LC-06', 'LC-07', 'LC-11', 'RQ-27', 'RQ-29', 'XF-18', 'XF-32']
+  the others (the field begins 'none' and says why the item does not apply): ['FP-40', 'LC-16', 'LC-25', 'RQ-06', 'XF-09', 'XF-61']
+MATCH table rows with 'Depends on: P7-S129/P7-S130/P7-S132': 3 ['GT-43', 'GT-47', 'XF-48']
+Records listed in the summary rows of A11-01 to A11-05: 20 (each under one entry: True) ['FP-02', 'GT-02', 'GT-03', 'GT-04', 'GT-06', 'GT-08', 'GT-23', 'GT-32', 'GT-43', 'GT-47', 'GT-51', 'LC-03', 'LC-06', 'LC-07', 'LC-11', 'RQ-27', 'RQ-29', 'XF-18', 'XF-32', 'XF-48']
+  listed and a 'Depends on' block naming an item: ['FP-02', 'GT-02', 'GT-03', 'GT-04', 'GT-06', 'GT-08', 'GT-23', 'GT-32', 'GT-43', 'GT-47', 'GT-51', 'LC-03', 'LC-06', 'LC-07', 'LC-11', 'RQ-27', 'RQ-29', 'XF-18', 'XF-32', 'XF-48']
+  listed, not such a block: [] (results: {})
+  such a block, not listed: []
+  Depends on of FP-02 (AUDIT line 1691): P7-S132 (OPEN FOR RAMA): audit of facts the item names (SQ2: the route's facts); the A11-side facts stand and the result does not turn on it (made explicit at Revision 1, M-04, 15.4 row 3; before: «P7-S132 (OPEN FOR RAMA).»)
+  Depends on of RQ-27 (AUDIT line 3797): P7-S130 (OPEN FOR RAMA): audit of facts the item names (the DELIVERY-queue facts: a DELIVERY trade queued at a stop; which topic examines it stays open); the A11-side facts stand and the result does not turn on it (made explicit a [...]
+  Depends on of RQ-29 (AUDIT line 3887): P7-S132 (OPEN FOR RAMA): audit of facts the item names (SQ2, the shutdown-abort part only; which topic examines the route stays open); the A11-side facts stand and the result does not turn on it (made explicit at Revision 1, M-04, [...]
+  Depends on of XF-18 (AUDIT line 6984): P7-S132 (OPEN FOR RAMA): audit of facts the item names (SQ3: the route's facts, an exception escaping the exit-fill handler ends in A04's monitor loop with no redelivery; whether the loss of redelivery is examined at A04, A10 or A [...]
+  Depends on of XF-32 (AUDIT line 7362): P7-S132 (OPEN FOR RAMA): audit of facts the item names (SQ3, the get_trade-exception part only, as XF-18; the other routes do not depend on it); the A11-side facts stand and the result does not turn on it (made explicit at Revisio [...]
+  Depends on of GT-02 (AUDIT line 8263): P7-S130 (OPEN FOR RAMA): the exit-retry half part (the memory-only exit-retry queue as it affects a DELIVERY trade); the fill-path half (OP L2909-2945) stands without it. (corrected at resolution: AU5 check G point 2; AU5 check F. [...]
+  Depends on of GT-03 (AUDIT line 8295): P7-S129 (OPEN FOR RAMA): audit of facts the item names (OP tests `is_gtt` at L2951 and L3652 but not in `_place_co_tgt_exit`, OP L3128 onward, which a new trade does not reach at the committed wiring); the A11-side facts stand and [...]
+  Depends on of GT-04 (AUDIT line 8347): P7-S130 (OPEN FOR RAMA): audit of facts the item names (a GTT placed without its gtt_state row, met by CGM's adoption prepass: the insert-failure route only; the leg-update route and the `exits_verified` write stand without it); t [...]
+  Depends on of GT-06 (AUDIT line 8414): P7-S130 (OPEN FOR RAMA): audit of facts the item names (the adoption prepass, part (4) only; parts (1) to (3) stand without it); the result does not turn on it. (corrected at resolution: AU5 check G point 2; AU5 check F.6; RESOLUT [...]
+  Depends on of GT-08 (AUDIT line 8484): P7-S130 (OPEN FOR RAMA): the exit-retry reach part (the reach that goes through the memory-only exit-retry queue for a DELIVERY trade); the finding (no DELIVERY test on the TGT-only route; FEE L146-150 wider than the code) and the [...]
+  Depends on of GT-23 (AUDIT line 8986): P7-S130 (OPEN FOR RAMA): audit of facts the item names (CGM's adoption prepass, part of AU5's share of P7-S130); the result does not turn on it. (corrected at check: AU5 check A, GT-23; AU5 check G point 2; AU5 check F.6; RESOLUTI [...]
+  Depends on of GT-32 (AUDIT line 9239): P7-S130 (OPEN FOR RAMA): the exit-retry part (the memory-only exit-retry queue as it affects a DELIVERY trade); the hydration half (CG L166-187) stands without it. (corrected at resolution: AU5 check G point 2; AU5 check F.6; RESO [...]
+  Depends on of GT-51 (AUDIT line 9282): P7-S130 (OPEN FOR RAMA): audit of facts the item names (a mark in the same sense as GT-23 and GT-47: the adoption prepass is AU5's share of P7-S130 under the writer's brief section 4); the result does not turn on it (corrected at  [...]
+  Depends on of LC-03 (AUDIT line 11070): P7-S130 (OPEN FOR RAMA): audit of facts the item names (the GTT-route MATCH part only: the adoption prepass, CGM L159-253, is a mechanism that P7-S130's facts name; the OP-route ISSUE is independent of it); the A11-side facts stan [...]
+  Depends on of LC-06 (AUDIT line 11191): P7-S130 (OPEN FOR RAMA), for the queued-exit-retry clause as it affects a DELIVERY trade only (the record's INTERPRETATION that an exit retry queued in the window is left to the next process, where the exit-retry queue is lost, RQ [...]
+  Depends on of LC-07 (AUDIT line 11236): P7-S132 (OPEN FOR RAMA): audit of facts the item names (SQ2: the route's facts; which topic examines the route stays open); the A11-side facts stand and the result does not turn on it (made explicit at Revision 1, M-04, 15.4 row 3 [...]
+  Depends on of LC-11 (AUDIT line 11376): P7-S132 (OPEN FOR RAMA): audit of facts the item names (SQ1, the A12-placed-exit part only: which topic follows the classification, costs and capital release stays open; the CHECK4 part is independent of it); the A11-side facts st [...]
+B05 safeguards paragraph: AFR line 1947, numbered titles 12
+
+COUNTED VALUES
+  15.4 rows = 18 [recounted (AUDIT 15.4 table rows numbered in the first cell)]
+  AFR AGREED = 194 [c01 rule, recounted (AFR A11 finding rows)]
+  AFR pending = 0 [c01 rule, recounted (AFR A11 finding rows)]
+  AFR rows = 208 [c01 rule, recounted (AFR A11 finding rows)]
+  B keys = 169 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  B22 A = 7 [recounted (OIR A11 summary rows of batch B22, 'item <letter><n>')]
+  B22 B = 7 [recounted (OIR A11 summary rows of batch B22, 'item <letter><n>')]
+  B22 C = 4 [recounted (OIR A11 summary rows of batch B22, 'item <letter><n>')]
+  B22 entries = 23 [recounted (OIR A11 summary rows of batch B22, 'item <letter><n>')]
+  IS added = 83 [recounted (rows IS-505 to IS-587)]
+  IS rows = 587 [c12 rule, recounted (intent-sources rows)]
+  ISSUE = 194 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE AU1 = 20 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE AU2 = 32 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE AU3 = 31 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE AU4 = 37 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE AU5 = 27 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE AU6 = 30 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE AU7 = 17 [c01 rule, recounted (lib.audit_ids)]
+  ISSUE+UNKNOWN = 208 [c01 rule, recounted (lib.audit_ids)]
+  KD ISSUE+UNKNOWN considered and not given = 117 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD ISSUE+UNKNOWN contested = 5 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD ISSUE+UNKNOWN given = 0 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD ISSUE+UNKNOWN not considered = 85 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD ISSUE+UNKNOWN not stated = 1 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD blocks = 212 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD considered and not given = 119 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD contested = 5 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD given = 0 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD not considered = 87 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  KD not stated = 1 [raw/C03_severity.txt section A (c03_severity.py), 212 blocks]
+  L1 = 100 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  L1 by topic = (9, 6, 17, 24, 12, 2, 0, 11, 9, 10) [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  L1+L2 = 109 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  L2 = 9 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  M statements = 26 [c12 rule, recounted (statement lines of the seven part files)]
+  M1 = 54 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  M1 ISSUE/UNKNOWN = 16 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) ('AFR L' in the cell)]
+  M1 MATCH = 38 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) ('not in AFR' in the cell)]
+  M1 by topic = (2, 8, 17, 11, 3, 1, 4, 3, 5) [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  M2 = 6 [recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell)]
+  MATCH = 125 [c01 rule, recounted (lib.audit_ids)]
+  OIR entries = 84 [recounted (lib.parse_oir_a11)]
+  OIR entries before = 83 [recounted at the parent commit 4ead07a (git log --format=%P; git show 4ead07a:<OIR>)]
+  OIR false = 1 [recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4)]
+  OIR mention = 3 [recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4)]
+  OIR owner = 25 [recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4)]
+  S statements = 1084 [c12 rule, recounted (statement lines of the seven part files)]
+  STUDY rounds = 10 [D-53 text: highest round number named]
+  STUDY runs = 16 [D-53 text: highest run number named]
+  UNKNOWN = 14 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN AU1 = 1 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN AU2 = 1 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN AU3 = 3 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN AU4 = 2 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN AU5 = 6 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN AU6 = 1 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN AU7 = 0 [c01 rule, recounted (lib.audit_ids)]
+  UNKNOWN items = 18 [recounted (AUDIT 2.3 key rows)]
+  allocated = 409 [recounted: AUDIT 2.2 + 2.4 + 2.5 owner entries + 2.3]
+  blocks = 212 [c01 rule, recounted (lib.audit_ids)]
+  confirmation = 5 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation AU1 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  confirmation AU2 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  confirmation AU3 = 5 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  confirmation AU4 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  confirmation AU5 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  confirmation AU6 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  confirmation AU7 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  confirmation B00 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B01 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B02 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B03 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B04 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B05 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B06 = 4 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B08 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B09 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B10 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B11 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B13 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B14 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B15 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B16 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B19 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B20 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  confirmation B21 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  depends = 20 [recounted (blocks whose 'Depends on' field begins with P7-S129, P7-S130 or P7-S132, and MATCH rows with 'Depends on: P7-S1..')]
+  draft questions = 51 [raw/C04_questions.txt section A (c04_questions.py)]
+  findings B01 = 8 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B02 = 12 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B03 = 10 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B04 = 11 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B05 = 11 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B06 = 9 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B07 = 10 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B08 = 12 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B09 = 11 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B10 = 8 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B11 = 9 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B12 = 9 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B13 = 7 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B14 = 10 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B15 = 10 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B16 = 8 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B17 = 8 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B18 = 8 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B19 = 6 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B20 = 8 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  findings B21 = 9 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups = 80 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups AU1 = 9 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups AU2 = 13 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups AU3 = 13 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups AU4 = 13 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups AU5 = 12 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups AU6 = 12 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups AU7 = 8 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B01 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B02 = 5 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B03 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B04 = 5 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B05 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B06 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B07 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B08 = 5 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B09 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B10 = 3 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B11 = 3 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B12 = 3 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B13 = 3 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B14 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B15 = 5 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B16 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B17 = 3 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B18 = 3 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B19 = 2 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B20 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  groups B21 = 4 [raw/C02_treatments.txt section B (c02_treatments.py)]
+  intent AU1 = 8 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  intent AU2 = 6 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  intent AU3 = 4 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  intent AU4 = 5 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  intent AU5 = 7 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  intent AU6 = 4 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  intent AU7 = 8 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  intent B00 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B01 = 6 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B02 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B03 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B04 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B05 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B06 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B08 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B09 = 4 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B10 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B11 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B13 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B14 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B15 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B16 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B19 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B20 = 5 [raw/C04_questions.txt section A (c04_questions.py)]
+  intent B21 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B00 = 5 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B01 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B02 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B03 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B04 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B05 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B06 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B08 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B09 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B10 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B11 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B13 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B14 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B15 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B16 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B19 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B20 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  items B21 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  keys = 694 [recounted (AUDIT 2.2 to 2.9 table rows, first cell a key)]
+  keys A = 197 [recounted (AUDIT 2.2 to 2.9 table rows, first cell a key)]
+  keys E = 140 [recounted (AUDIT 2.2 to 2.9 table rows, first cell a key)]
+  keys FH = 38 [recounted (AUDIT 2.2 to 2.9 table rows, first cell a key)]
+  listed B00 = 20 [recounted (record IDs in the summary rows of A11-01 to A11-05, after 'records:')]
+  no evidence field = 3 [c01 rule, recounted (AFR A11 finding rows)]
+  questions AU1 = 8 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  questions AU2 = 6 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  questions AU3 = 9 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  questions AU4 = 5 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  questions AU5 = 7 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  questions AU6 = 7 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  questions AU7 = 9 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  questions B00 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B01 = 6 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B02 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B03 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B04 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B05 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B06 = 7 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B08 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B09 = 4 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B10 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B11 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B13 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B14 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B15 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B16 = 6 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B19 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B20 = 6 [raw/C04_questions.txt section A (c04_questions.py)]
+  questions B21 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings AU1 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  readings AU2 = 2 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  readings AU3 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  readings AU4 = 1 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  readings AU5 = 2 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  readings AU6 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  readings AU7 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  readings B00 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B01 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B02 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B03 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B04 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B05 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B06 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B08 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B09 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B10 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B11 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B13 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B14 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B15 = 2 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B16 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B19 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B20 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  readings B21 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall = 4 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall AU1 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  recall AU2 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  recall AU3 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  recall AU4 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  recall AU5 = 0 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  recall AU6 = 3 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  recall AU7 = 1 [raw/C04_questions.txt section A (c04_questions.py), by the batches of the part]
+  recall B00 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B01 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B02 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B03 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B04 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B05 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B06 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B08 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B09 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B10 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B11 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B13 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B14 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B15 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B16 = 3 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B19 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B20 = 1 [raw/C04_questions.txt section A (c04_questions.py)]
+  recall B21 = 0 [raw/C04_questions.txt section A (c04_questions.py)]
+  records = 333 [c01 rule, recounted (lib.audit_ids)]
+  safeguards = 12 [recounted (numbered titles in the AFR B05 paragraph)]
+  statements = 1110 [c12 rule, recounted (statement lines of the seven part files)]
+
+Lines: TCR Scope 204, Status 206, STUDY 207, AUDIT 208, Issues raised 210, Open issues 211; AFR Entries 1905, built 1907, counts 2347-2353; OIR Source 6574, Discussion 6576; DR D-52 730/731, D-54 758, D-55 772, D-56 786/787
+
+COUNT TABLE: where stated | stated text | stated value | counted value | source of the count | result
+  TCR 204 Scope | own side of 109 inherited items | 109 | 109 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  TCR 204 Scope | the 100 items of the A11 owner rows | 100 | 100 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  TCR 204 Scope | A01 9, A02 6, A03 17, A04 24, A05 12, A06 2, A07 none, A08 11, A09 9, A10 10) | A01..A10 (A07 none) | (9, 6, 17, 24, 12, 2, 11, 9, 10) / A07 0 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  TCR 204 Scope | and nine items that A10 disposed of as pointers | nine | 9 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  TCR 204 Scope | own side of the 54 AUDIT records of A01 to A10 | 54 | 54 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  TCR 204 Scope | the six Audit Findings Register rows that name A11 | six | 6 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 730 D-52 | own side of 109 inherited items | 109 | 109 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 730 D-52 | the 100 items of the A11 owner rows | 100 | 100 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 730 D-52 | A01 9, A02 6, A03 17, A04 24, A05 12, A06 2, A07 none, A08 11, A09 9, A10 10) | A01..A10 (A07 none) | (9, 6, 17, 24, 12, 2, 11, 9, 10) / A07 0 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 730 D-52 | and nine items that A10 disposed of as pointers | nine | 9 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 730 D-52 | own side of the 54 AUDIT records of A01 to A10 | 54 | 54 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 730 D-52 | (16 ISSUE or UNKNOWN and 38 MATCH: A01 2, A02 8, A03 17, A04 11, A05 3, A07 1, A08 4, A09 3, A10 5) | 16 ISSUE/UNKNOWN, 38 MATCH | 16, 38 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) ('AFR L' in the cell) | EQUAL
+  DR 730 D-52 | M1 by topic (A06 not named) | (2, 8, 17, 11, 3, 1, 4, 3, 5) | (2, 8, 17, 11, 3, 1, 4, 3, 5) | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 730 D-52 | the six Audit Findings Register rows that name A11 | six | 6 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  TCR 206 Status | the 194 ISSUE findings in the themed batches | 194 | 194 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | Audit Findings Register, A11 section, 208 entries, every ISSUE entry pending | 208 | 208 | c01 rule, recounted (AFR A11 finding rows) | EQUAL
+  TCR 206 Status | all five OPEN | five | 5 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 206 Status | the eight intent questions of part AU1 answered OPEN | eight | 8 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the 20 AU1 ISSUE findings given T1 in nine treatment groups | 20 | 20 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | the 20 AU1 ISSUE findings given T1 in nine treatment groups | nine | 9 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 206 Status | the six intent questions of part AU2 and its two contested KNOWN DEFECT readings | six | 6 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the six intent questions of part AU2 and its two contested KNOWN DEFECT readings | two | 2 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the 32 AU2 ISSUE findings given T1 in thirteen treatment groups | 32 | 32 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | the 32 AU2 ISSUE findings given T1 in thirteen treatment groups | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 206 Status | the nine questions of part AU3 answered OPEN | nine | 9 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the 31 AU3 ISSUE findings given T1 in thirteen treatment groups | 31 | 31 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | the 31 AU3 ISSUE findings given T1 in thirteen treatment groups | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 206 Status | the five questions of part AU4 and the contested KNOWN DEFECT reading R-3 | five | 5 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the 37 AU4 ISSUE findings given T1 in thirteen treatment groups | 37 | 37 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | the 37 AU4 ISSUE findings given T1 in thirteen treatment groups | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 206 Status | the seven questions of part AU5 and the contested KNOWN DEFECT readings | seven | 7 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the 27 AU5 ISSUE findings given T1 in twelve treatment groups | 27 | 27 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | the 27 AU5 ISSUE findings given T1 in twelve treatment groups | twelve | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 206 Status | the four intent questions of part AU6 and its three recall questions | four | 4 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the four intent questions of part AU6 and its three recall questions | three | 3 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the 30 AU6 ISSUE findings given T1 in twelve treatment groups | 30 | 30 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | the 30 AU6 ISSUE findings given T1 in twelve treatment groups | twelve | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 206 Status | the eight intent questions of part AU7 and, beside AU7-Q4, part AU1's recall question | eight | 8 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 206 Status | the 17 AU7 ISSUE findings given T1 in eight treatment groups | 17 | 17 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 206 Status | the 17 AU7 ISSUE findings given T1 in eight treatment groups | eight | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 206 Status | the twelve safeguards of its B05 briefing | twelve | 12 | recounted (numbered titles in the AFR B05 paragraph) | EQUAL
+  TCR 207 STUDY | 16 helper runs in 10 rounds | 16 | 16 | D-53 text: highest run number named | EQUAL
+  TCR 207 STUDY | 16 helper runs in 10 rounds | 10 | 10 | D-53 text: highest round number named | EQUAL
+  TCR 207 STUDY | 1,110 statements (920 carried as written, 164 in corrected form, 26 added at check) | 1,110 | 1110 | c12 rule, recounted (statement lines of the seven part files) | EQUAL
+  TCR 207 STUDY | 1,110 statements (920 carried as written, 164 in corrected form, 26 added at check) | 26 | 26 | c12 rule, recounted (statement lines of the seven part files) | EQUAL
+  TCR 207 STUDY | carried as written + in corrected form | 920 + 164 = 1084 | 1084 | c12 rule, recounted (statement lines of the seven part files) (S statements; 164 not counted apart) | EQUAL
+  TCR 208 AUDIT | 409 allocated items in seven parts | 409 | 409 | recounted: AUDIT 2.2 + 2.4 + 2.5 owner entries + 2.3 | EQUAL
+  TCR 208 AUDIT | Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125) | 333 | 333 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 208 AUDIT | Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125) | 194 | 194 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 208 AUDIT | Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125) | 14 | 14 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 208 AUDIT | Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125) | 125 | 125 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 208 AUDIT | KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 1 [...] | 0 | 0 | raw/C03_severity.txt section A (c03_severity.py), 212 blocks | EQUAL
+  TCR 208 AUDIT | KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 1 [...] | 5 | 5 | raw/C03_severity.txt section A (c03_severity.py), 212 blocks | EQUAL
+  TCR 208 AUDIT | KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 1 [...] | 119 | 119 | raw/C03_severity.txt section A (c03_severity.py), 212 blocks | EQUAL
+  TCR 208 AUDIT | every one of the 694 coverage keys | 694 | 694 | recounted (AUDIT 2.2 to 2.9 table rows, first cell a key) | EQUAL
+  TCR 208 AUDIT | the 18 conflicts and open points | 18 | 18 | recounted (AUDIT 15.4 table rows numbered in the first cell) | EQUAL
+  TCR 208 AUDIT | 83 intent-source rows added | 83 | 83 | recounted (rows IS-505 to IS-587) | EQUAL
+  TCR 210 Issues raised | Step 8, batch B00, 17-Dec-2026: the five sub-questions of the STUDY's three items | five | 5 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B01 | findings: batch B01 (the first protection: when a protective leg fails or times out; 8 fin [...] | 8 | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B01 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B01 | questions: (same) | 6 | 6 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B01 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B02 | findings: batch B02 (what is checked, recorded and announced; 12 findings in five treatmen [...] | 12 | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B02 | groups: (same) | five | 5 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B02 | questions: (same) | 2 | 2 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B02 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B03 | findings: batch B03 (the target retry; 10 findings in four treatment groups, two intent qu [...] | 10 | 10 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B03 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B03 | questions: (same) | 2 | 2 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B03 | readings: (same) | 2 | 2 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B04 | findings: batch B04 (the exit retry queue; 11 findings in five treatment groups and two in [...] | 11 | 11 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B04 | groups: (same) | five | 5 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B04 | questions: (same) | 2 | 2 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B04 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B05 | findings: batch B05 (the emergency exit; 11 findings in four treatment groups and two inte [...] | 11 | 11 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B05 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B05 | questions: (same) | 2 | 2 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B05 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B06 | findings: batch B06 (the smart-target trail, its switch and how it moves the stop; 9 findi [...] | 9 | 9 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B06 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B06 | questions: (same) | 7 | 7 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B06 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B07 | findings: batch B07 (the trail's threads, restarts, stored state and alerts; 10 findings i [...] | 10 | 10 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B07 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B07 | questions: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B07 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B08 | findings: batch B08 (the breakeven manager and the stop-loss breach monitor, built but nev [...] | 12 | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B08 | groups: (same) | five | 5 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B08 | questions: (same) | 2 | 2 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B08 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B09 | findings: batch B09 (the structure exit: when it acts and the break flatten; 11 findings i [...] | 11 | 11 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B09 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B09 | questions: (same) | 4 | 4 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B09 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B10 | findings: batch B10 (the structure exit: the trail and its inputs; 8 findings in three tre [...] | 8 | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B10 | groups: (same) | three | 3 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B10 | questions: (same) | 1 | 1 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B10 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B11 | findings: batch B11 (exit fills: closing the trade; 9 findings in three treatment groups a [...] | 9 | 9 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B11 | groups: (same) | three | 3 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B11 | questions: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B11 | readings: (same) | 1 | 1 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B12 | findings: batch B12 (exit fills: after the close, restarts, alerts and texts; 9 findings i [...] | 9 | 9 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B12 | groups: (same) | three | 3 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B12 | questions: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B12 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B13 | findings: batch B13 (GTT protection of delivery trades: placing it; 7 findings in three tr [...] | 7 | 7 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B13 | groups: (same) | three | 3 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B13 | questions: (same) | 3 | 3 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B13 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B14 | findings: batch B14 (GTT monitor: reading the broker and the holding; 10 findings in four  [...] | 10 | 10 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B14 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B14 | questions: (same) | 1 | 1 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B14 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B15 | findings: batch B15 (GTT close, re-protection and the review flag; 10 findings in five tre [...] | 10 | 10 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B15 | groups: (same) | five | 5 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B15 | questions: (same) | 3 | 3 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B15 | readings: (same) | 2 | 2 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B16 | findings: batch B16 (shadow tracker: innings rules, closes and restarts; 8 findings in fou [...] | 8 | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B16 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B16 | questions: (same) | 6 | 6 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B16 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B17 | findings: batch B17 (shadow tracker: prices, threads and texts; 8 findings in three treatm [...] | 8 | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B17 | groups: (same) | three | 3 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B17 | questions: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B17 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B18 | findings: batch B18 (slippage recorder: failures, rate limits and threads; 8 findings in t [...] | 8 | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B18 | groups: (same) | three | 3 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B18 | questions: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B18 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B19 | findings: batch B19 (slippage records: what the stored figures mean; 6 findings in two tre [...] | 6 | 6 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B19 | groups: (same) | two | 2 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B19 | questions: (same) | 1 | 1 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B19 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B20 | findings: batch B20 (coordination, broker-first orders, restart and alerts; 8 findings in  [...] | 8 | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B20 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B20 | questions: (same) | 6 | 6 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B20 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B21 | findings: batch B21 (A12's checks, prices, statuses and quantities; 9 findings in four tre [...] | 9 | 9 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B21 | groups: (same) | four | 4 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised B21 | questions: (same) | 3 | 3 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised B21 | readings: (same) | 0 | 0 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 210 Issues raised AU1 | Rama answered the eight intent questions OPEN and chose T1 for the nine groups | eight | 8 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU1 | Rama answered the eight intent questions OPEN and chose T1 for the nine groups | nine | 9 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised AU2 | Rama answered the six intent questions and the two readings OPEN and chose T1 for the thirteen group [...] | six | 6 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU2 | Rama answered the six intent questions and the two readings OPEN and chose T1 for the thirteen group [...] | two | 2 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU2 | Rama answered the six intent questions and the two readings OPEN and chose T1 for the thirteen group [...] | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised AU3 | Rama answered the nine questions OPEN and chose T1 for the thirteen groups | nine | 9 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU3 | Rama answered the nine questions OPEN and chose T1 for the thirteen groups | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised AU4 | Rama answered the five questions and the reading OPEN and chose T1 for the thirteen groups | five | 5 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU4 | Rama answered the five questions and the reading OPEN and chose T1 for the thirteen groups | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised AU5 | Rama answered the seven questions and the two readings OPEN and chose T1 for the twelve groups | seven | 7 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU5 | Rama answered the seven questions and the two readings OPEN and chose T1 for the twelve groups | two | 2 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU5 | Rama answered the seven questions and the two readings OPEN and chose T1 for the twelve groups | twelve | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised AU6 | Rama answered the seven questions OPEN and chose T1 for the twelve groups | seven | 7 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU6 | Rama answered the seven questions OPEN and chose T1 for the twelve groups | twelve | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised AU7 | Rama answered the nine questions OPEN and chose T1 for the eight groups | nine | 9 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 210 Issues raised AU7 | Rama answered the nine questions OPEN and chose T1 for the eight groups | eight | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  TCR 210 Issues raised | 'Audit Findings Register, A11 section, <n> entries AGREED', per part in order | 20, 32, 31, 37, 27, 30, 17 | 20, 32, 31, 37, 27, 30, 17 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  TCR 210 Issues raised | the seven records observations of D-55 (2), seven further records observations | seven | 7 | recounted (OIR A11 summary rows of batch B22, 'item <letter><n>') | EQUAL
+  TCR 210 Issues raised | the seven records observations of D-55 (2), seven further records observations | seven | 7 | recounted (OIR A11 summary rows of batch B22, 'item <letter><n>') | EQUAL
+  TCR 211 Open issues | the five sub-questions of the STUDY's three items | five | 5 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  TCR 211 Open issues | the eight intent questions of part AU1 | eight | 8 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the six intent questions of part AU2 and the two contested | six | 6 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the six intent questions of part AU2 and the two contested | two | 2 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the nine questions of part AU3, five of them confirmation questions | nine | 9 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the nine questions of part AU3, five of them confirmation questions | five | 5 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the five intent questions of part AU4 | five | 5 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the seven intent questions of part AU5 | seven | 7 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the four intent questions of part AU6 | four | 4 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | its three recall questions on the UNKNOWN | three | 3 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | the eight intent questions of part AU7 | eight | 8 | raw/C04_questions.txt section A (c04_questions.py), by the batches of the part | EQUAL
+  TCR 211 Open issues | earlier topics' entries whose Owner field names A11 (listed) | 25 | 25 | recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4) | EQUAL
+  TCR 211 Open issues | the three that mention A11 in other fields (listed) | three (3 listed) | 3 | recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4) | EQUAL
+  AFR 1905 Entries | Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN | 208 | 208 | c01 rule, recounted (AFR A11 finding rows) | EQUAL
+  AFR 1905 Entries | Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN | 194 | 194 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 1905 Entries | Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN | 14 | 14 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 1905 Entries | ISSUE 20, 32, 31, 37, 27, 30 and 17; UNKNOWN / NOT ESTABLISHED 1, 1, 3, 2, 6, 1 and 0) | (20, 32, 31, 37, 27, 30, 17, 1, 1, 3, 2, 6, 1, 0) | (20, 32, 31, 37, 27, 30, 17, 1, 1, 3, 2, 6, 1, 0) | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 1905 Entries | UNKNOWN IDs listed | 14 | 14 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 1905 Entries | contested readings: 5 | 5 | 5 | raw/C03_severity.txt section A (c03_severity.py), 212 blocks | EQUAL
+  AFR 1905 Entries | Not entered: the 125 MATCH items | 125 | 125 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 1907 built | 'the <n> AU<k> ISSUE entries', per part | AU1 20, AU2 32, AU3 31, AU4 37, AU5 27, AU6 30, AU7 17 | AU1 20, AU2 32, AU3 31, AU4 37, AU5 27, AU6 30, AU7 17 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 1907 built | three records give no separate evidence field | three | 3 | c01 rule, recounted (AFR A11 finding rows) | EQUAL
+  AFR 2351 counts | | ISSUE | 194 (KNOWN DEFECT: none given; 5 contested readings | 194 | 194 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 2351 counts | | ISSUE | 194 (KNOWN DEFECT: none given; 5 contested readings | 5 | 5 | raw/C03_severity.txt section A (c03_severity.py), 212 blocks | EQUAL
+  AFR 2351 counts | treatment AGREED for 194 | 194 | 194 | c01 rule, recounted (AFR A11 finding rows) | EQUAL
+  AFR 2351 counts | pending for 0 | 0 | 0 | c01 rule, recounted (AFR A11 finding rows) | EQUAL
+  AFR 2352 counts | | UNKNOWN / NOT ESTABLISHED | 14 | 14 | 14 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  AFR 2353 counts | **208** | 208 | 208 | c01 rule, recounted (AFR A11 finding rows) | EQUAL
+  OIR 6574 Source | 84 entries: A11-01 to A11-05 | 84 | 84 | recounted (lib.parse_oir_a11) | EQUAL
+  OIR 6574 Source | entries per batch in the Source line, against each entry's summary row | 84 entries named | 84 summary rows | recounted (OIR A11 summary 'Raised with Rama' cell) | EQUAL
+  OIR 6576 Discussion | raise the AUDIT's 194 ISSUE findings by theme, with the AUDIT's 51 draft questions | 194 | 194 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion | raise the AUDIT's 194 ISSUE findings by theme, with the AUDIT's 51 draft questions | 51 | 51 | raw/C04_questions.txt section A (c04_questions.py) | EQUAL
+  OIR 6576 Discussion | The 14 UNKNOWN / NOT ESTABLISHED records are kept apart | 14 | 14 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion | the 20 records whose "Depends on" field names one of the items | 20 | 20 | recounted (blocks whose 'Depends on' field begins with P7-S129, P7-S130 or P7-S132, and MATCH rows with 'Depends on: P7-S1..') | EQUAL
+  OIR 6576 Discussion AU1 | each of nine treatment groups of the 20 AU1 ISSUE findings | nine | 9 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  OIR 6576 Discussion AU1 | each of nine treatment groups of the 20 AU1 ISSUE findings | 20 | 20 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion AU2 | each of thirteen treatment groups of the 32 AU2 ISSUE findings | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  OIR 6576 Discussion AU2 | each of thirteen treatment groups of the 32 AU2 ISSUE findings | 32 | 32 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion AU3 | each of thirteen treatment groups of the 31 AU3 ISSUE findings | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  OIR 6576 Discussion AU3 | each of thirteen treatment groups of the 31 AU3 ISSUE findings | 31 | 31 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion AU4 | each of thirteen treatment groups of the 37 AU4 ISSUE findings | thirteen | 13 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  OIR 6576 Discussion AU4 | each of thirteen treatment groups of the 37 AU4 ISSUE findings | 37 | 37 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion AU5 | each of twelve treatment groups of the 27 AU5 ISSUE findings | twelve | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  OIR 6576 Discussion AU5 | each of twelve treatment groups of the 27 AU5 ISSUE findings | 27 | 27 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion AU6 | each of twelve treatment groups of the 30 AU6 ISSUE findings | twelve | 12 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  OIR 6576 Discussion AU6 | each of twelve treatment groups of the 30 AU6 ISSUE findings | 30 | 30 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion AU7 | each of eight treatment groups of the 17 AU7 ISSUE findings | eight | 8 | raw/C02_treatments.txt section B (c02_treatments.py) | EQUAL
+  OIR 6576 Discussion AU7 | each of eight treatment groups of the 17 AU7 ISSUE findings | 17 | 17 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  OIR 6576 Discussion | the seven records observations of D-55 (2) (AUDIT 13.2 | seven | 7 | recounted (OIR A11 summary rows of batch B22, 'item <letter><n>') | EQUAL
+  OIR 6576 Discussion | seven further records observations held during the discussion | seven | 7 | recounted (OIR A11 summary rows of batch B22, 'item <letter><n>') | EQUAL
+  OIR 6576 Discussion | the four Revision 1 resolutions of AUDIT 15.4 rows 1 to 4 | four | 4 | recounted (OIR A11 summary rows of batch B22, 'item <letter><n>') | EQUAL
+  DR 730 D-52 | (16 helper runs in 10 rounds) | 16 | 16 | D-53 text: highest run number named | EQUAL
+  DR 730 D-52 | (16 helper runs in 10 rounds) | 10 | 10 | D-53 text: highest round number named | EQUAL
+  DR 730 D-52 | seven of D-49's eleven items (listed) | seven | 7 | counted here (IDs listed in the brackets) | EQUAL
+  DR 731 D-52 Rationale | and 54 AUDIT records whose Owner text names A11 | 54 | 54 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 758 D-54 | Before the fieldwork, 409 items | 409 | 409 | recounted: AUDIT 2.2 + 2.4 + 2.5 owner entries + 2.3 | EQUAL
+  DR 758 D-54 | the 197 points for the AUDIT of the STUDY | 197 | 197 | recounted (AUDIT 2.2 to 2.9 table rows, first cell a key) | EQUAL
+  DR 758 D-54 | the 169 inherited items and records of D-52 D2 and D3 (100 L1, 9 L2, 54 M1 and 6 M2) | 169 | 169 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 758 D-54 | the 169 inherited items and records of D-52 D2 and D3 (100 L1, 9 L2, 54 M1 and 6 M2) | 100 | 100 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 758 D-54 | the 169 inherited items and records of D-52 D2 and D3 (100 L1, 9 L2, 54 M1 and 6 M2) | 9 | 9 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 758 D-54 | the 169 inherited items and records of D-52 D2 and D3 (100 L1, 9 L2, 54 M1 and 6 M2) | 54 | 54 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 758 D-54 | the 169 inherited items and records of D-52 D2 and D3 (100 L1, 9 L2, 54 M1 and 6 M2) | 6 | 6 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+  DR 758 D-54 | the 18 UNKNOWN items A11-U-01 to A11-U-18 | 18 | 18 | recounted (AUDIT 2.3 key rows) | EQUAL
+  DR 758 D-54 | the 25 Open Issues Register entries whose Owner field names A11, in part AU7, the 3 entries that men [...] | 25 | 25 | recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4) | EQUAL
+  DR 758 D-54 | the 25 Open Issues Register entries whose Owner field names A11, in part AU7, the 3 entries that men [...] | 3 | 3 | recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4) | EQUAL
+  DR 758 D-54 | the 25 Open Issues Register entries whose Owner field names A11, in part AU7, the 3 entries that men [...] | 1 | 1 | recounted (AUDIT 2.5 rows C-01 to C-25 and C-b1 to C-b4) | EQUAL
+  DR 758 D-54 | Every one of the 140 functions and methods | 140 | 140 | recounted (AUDIT 2.2 to 2.9 table rows, first cell a key) | EQUAL
+  DR 758 D-54 | Sixteen runs in ten rounds (the rounds listed after the colon) | Sixteen / ten | 16 / 10 | counted here (the rounds listed in D-54 (1); 'writers'/'checkers' = 2) | EQUAL
+  TCR 208 AUDIT | All sixteen helper runs | sixteen | 16 | D-54 (1) rounds as above | EQUAL
+  DR 758 D-54 | every one of the STUDY's 1,110 statements | 1,110 | 1110 | c12 rule, recounted (statement lines of the seven part files) | EQUAL
+  DR 772 D-55 | Records observations: the seven observation | seven | 7 | recounted (OIR A11 summary rows of batch B22, 'item <letter><n>') | EQUAL
+  DR 786 D-56 | the 212 KNOWN DEFECT category occurrences of the AUDIT's section 14.2 with its 208 ISSUE and UNKNOWN | 212 | 212 | raw/C03_severity.txt section A (c03_severity.py), 212 blocks | EQUAL
+  DR 786 D-56 | the 212 KNOWN DEFECT category occurrences of the AUDIT's section 14.2 with its 208 ISSUE and UNKNOWN | 208 | 208 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  DR 787 D-56 Rationale | (333 AUDIT records, 208 Audit Findings Register entries, 83 A11 entries of the Open Issues Register  [...] | 333 | 333 | c01 rule, recounted (lib.audit_ids) | EQUAL
+  DR 787 D-56 Rationale | (333 AUDIT records, 208 Audit Findings Register entries, 83 A11 entries of the Open Issues Register  [...] | 208 | 208 | c01 rule, recounted (AFR A11 finding rows) | EQUAL
+  DR 787 D-56 Rationale | (333 AUDIT records, 208 Audit Findings Register entries, 83 A11 entries of the Open Issues Register  [...] | 83 | 83 | recounted at the parent commit 4ead07a (git log --format=%P; git show 4ead07a:<OIR>) | EQUAL
+  DR 787 D-56 Rationale | (333 AUDIT records, 208 Audit Findings Register entries, 83 A11 entries of the Open Issues Register  [...] | 169 | 169 | recounted (AUDIT 2.4 rows, kind and topic from the manifest-line cell) | EQUAL
+
+Rows: 238; {'EQUAL': 238}
+KNOWN DEFECT classes over the 208 ISSUE and UNKNOWN blocks (for C15): {'considered, not given': 117, 'contested': 5, 'not considered': 85, 'not stated': 1}
+KNOWN DEFECT classes over all 212 blocks: {'considered, not given': 119, 'contested': 5, 'not considered': 87, 'not stated': 1}

@@ -1,0 +1,137 @@
+# C09 records observations, B22 and AUDIT 15.4 (AUDIT and registers at 35a0516; B22 provenance pinned)
+provenance read: inputs/provenance/step8/b22/A11_STEP8_BATCH_B22_SHEET_FOR_RAMA_REV1_2026-12-19.txt 70a2b402
+provenance read: inputs/provenance/step8/b22/rama/REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWERS_2026-12-19.txt 87a4d11d
+provenance read: inputs/provenance/step8/b22/A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt f361b893
+provenance read: inputs/provenance/step8/b22/rama/REPLY_TO_CLAUDE_A11_STEP8_B22_READBACK_CONFIRMED_2026-12-19.txt 9a955720
+
+## A. B22 sheet items (sheet line | item | control field)
+103 | A1 | STUDY L448
+120 | A2 | P4-S077, AP-44 (linked A11 record: XF-36, already treated in B12)
+140 | A3 | P7-S132 SQ1 (A11-03 unchanged; linked A11 records XF-48, LC-11)
+159 | A4 | P7-S117
+175 | A5 | R-19 (A02 K-40, K-41, K-42; linked A11 record GT-33)
+192 | A6 | A03-37 (linked A11 record SH-28)
+209 | A7 | the legacy texts listed in AUDIT 13.2, checks' section I (AU1 to AU7)
+241 | B1 | SB-05, SB-06, AU3 Q4
+256 | B2 | SB-17 (A05 IN-02, A05-02 cited only)
+273 | B3 | SB-45 (AU3 Q3b: SB-04, SB-32)
+288 | B4 | XF-61 (AUDIT 14.2 AU4 row; annex label)
+317 | B5 | LC-25 (AUDIT 14.2 AU7 row; annex label)
+338 | B6 | FP-16 (AU1-Q4; A11-57 unchanged)
+366 | B7 | RO-01 (P1-S021, P1-S145; linked A11 record FP-13; A10-38 unchanged)
+382 | B8 to B20 | B8 to B20 (RO-02, RO-03, CI-03, CI-01, CI-02, AU2 item 5, AU2 I-2, AU3 check item 1, AU4 item 1, AU5 item 1, AU5 check item 2, AU6 I-1, AU6 I-2, AU7 O
+456 | C1 | 15.4 row 1 (XF-60)
+465 | C2 | 15.4 row 2 (GT-03)
+474 | C3 | 15.4 row 3 (FP-02, RQ-27, RQ-29, XF-18, XF-32, XF-48, LC-03, LC-07, LC-11)
+483 | C4 | 15.4 row 4 (AUDIT 11.2.6, Tables 1 to 5)
+494 | D | 15.4 rows 5, 6, 7, 8, 9, 16, 17
+522 | E | 15.4 rows 10, 11, 12, 13, 14, 15, 18
+542 | F1 | C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37
+615 | F2 | AUDIT 1.11 (RESOLUTION 11, optional control)
+items: 23
+
+## B. Rama's answers file (line | item | answer as written)
+A1 | 12 | OPEN
+A2 | 13 | OPEN
+A3 | 14 | OPEN
+A4 | 15 | OPEN
+A5 | 16 | OPEN
+A6 | 17 | OPEN
+A7 | 18 | OPEN
+B1 | 19 | OPEN
+B2 | 20 | OPEN
+B3 | 21 | OPEN
+B4 | 22 | OPEN
+B5 | 23 | OPEN
+B6 | 24 | OPEN
+B7 | 25 | OPEN
+B8 to B20 | 26 | OPEN as a group; no items split out.
+C1 | 40 | OPEN
+C2 | 41 | OPEN
+C3 | 42 | OPEN
+C4 | 43 | OPEN
+D | 48 | Please record OPEN.
+E | 56 | No answer is required. Preserve its existing treatment under D-55 (3).
+F1 | 62 | OPEN. I am not yet accepting or rejecting C-19 to C-37.
+F2 | 63 | OPEN. Do not prepare, install, activate or apply the optional hook
+every answerable item except D and E answered starting 'OPEN': True
+D answer starts 'Please record OPEN': True
+E answer starts 'No answer is required': True
+read-back 'So, per item' block at line: 39
+    A1 to A7 (the seven records observations of D-55 (2)): OPEN, each. No R1, no R2. A7: no legacy file is changed.
+    B1 to B7: OPEN, each. No R1, no R2.
+    B8 to B20: OPEN, as one group; no item split out.
+    C1 to C4 (AUDIT 15.4 rows 1 to 4): OPEN, each; the resolutions are neither approved nor rejected.
+    D (AUDIT 15.4 rows 5 to 9, 16 and 17): OPEN, as one answer.
+    E (rows 10 to 15 and 18): no answer; they stay within D-55 (3) as accepted completed deviations.
+    F1 (C-19 to C-37): OPEN; neither accepted nor rejected; the effects stay Claude's own reports, not verified by
+    ChatGPT; not described as compliance; no C-38. The three "noted, not numbered" runs stay notes.
+    F2 (the optional hook): OPEN; nothing is prepared, installed, activated or applied.
+    Cross-check (Claude): your answers match the sheet's items and options one for one (A7 offered R1 / R3; OPEN is R3).
+    No answer is a formal decision that resolves an open project item, so none needs a Decision Register entry.
+    ======================================================================
+confirmation file says 'Confirmed as written.': True
+
+## C. Open Issues Register entries A11-62 to A11-83 (35a0516)
+entry | summary line | B22 item named | records equal to the sheet's control field | Status begins 'OPEN (Rama answered OPEN, 19-Dec-2026)' | Status (first 110 characters)
+A11-62 | 6641 | A1 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-63 | 6642 | A2 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-64 | 6643 | A3 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-65 | 6644 | A4 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-66 | 6645 | A5 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-67 | 6646 | A6 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-68 | 6647 | A7 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-69 | 6648 | B1 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-70 | 6649 | B2 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-71 | 6650 | B3 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-72 | 6651 | B4 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-73 | 6652 | B5 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-74 | 6653 | B6 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-75 | 6654 | B7 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Phase 2 investigation input, under Rama's label 
+A11-76 | 6655 | B8 to B20 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Phase 2 investigation input, under Rama's label 
+A11-77 | 6656 | C1 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible
+A11-78 | 6657 | C2 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible
+A11-79 | 6658 | C3 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible
+A11-80 | 6659 | C4 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible
+A11-81 | 6660 | D | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): the seven rows stay unresolved method, coverage and count points. Not 
+A11-82 | 6661 | F1 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Cla
+A11-83 | 6662 | F2 | True | True (summary: True) | OPEN (Rama answered OPEN, 19-Dec-2026): nothing is prepared, installed, activated or applied. Phase 2 investig
+items with an entry: 22 | problems: none
+answerable sheet items without an entry: none
+entries naming an item the sheet does not have: none
+
+## D. RESOLUTION section 10 items (AUDIT 13.2) against items A1 to A7 and their entries
+item 1 | AUDIT line 12720 | sheet item A1 | entry A11-62 | entry cites RESOLUTION 10 item 1 | STUDY L448 names `orders/cnc_gtt_placer.py`; the file is orders/cnc_gtt.py (STUDY L12, L18
+item 2 | AUDIT line 12721 | sheet item A2 | entry A11-63 | entry cites RESOLUTION 10 item 2 | P4-S077's last clause and STUDY P4 AP-44 misread OP L491-492 (AU4 check section I; AU4 not
+item 3 | AUDIT line 12722 | sheet item A3 | entry A11-64 | entry cites RESOLUTION 10 item 3 | STUDY 19.1 P7-S132 SQ1's "only through CHECK1" holds before a restart only (AU7 I-05; 5.7)
+item 4 | AUDIT line 12723 | sheet item A4 | entry A11-65 | entry cites RESOLUTION 10 item 4 | EV-P7 P7-S117 omits P3-S112 and P4-S135 from its H34 list, which STUDY L130 and manifest L
+item 5 | AUDIT line 12724 | sheet item A5 | entry A11-66 | entry cites RESOLUTION 10 item 5 | A02 AUDIT L2309 cell "NO MATCH PART: K-05" against the ledger and manifest wording "MATCH"
+item 6 | AUDIT line 12725 | sheet item A6 | entry A11-67 | entry cites RESOLUTION 10 item 6 | OIR A03-37's Evidence sentence is incomplete for one method (AU6 I-4); A03's record unchan
+item 7 | AUDIT line 12726 | sheet item A7 | entry A11-68 | entry cites RESOLUTION 10 item 7 | Legacy texts with stale or wrong cross-references, as the checks' section I list them (AU1
+item 8 | AUDIT line 12727 | sheet item none | entry - | entry cites RESOLUTION 10 item - | The AUDIT commit's register entry records the manifest provenance (REV1 adopted by D-54; R
+
+## E. AUDIT 15.4 rows (lines 13345-13369): row | line | kind | status (first 120 characters) | B22 section | entry
+1 | 13351 | POINT FOR CLAUDE | resolution proposed at Revision 1 (M-04; 15.5): the latent basis is the switch alone (RESOLUTION 7.2); the infinite-quot | C1 | A11-77
+2 | 13352 | POINT FOR CLAUDE | resolution proposed at Revision 1 (M-04; 15.5): GT-03's field is an audit-of-facts mark (the result does not turn on P7- | C2 | A11-78
+3 | 13353 | POINT FOR CLAUDE | resolution proposed at Revision 1 (M-04; 15.5): the nine fields are audit-of-facts marks, each keeping its limited claus | C3 | A11-79
+4 | 13354 | POINT FOR CLAUDE (method) | resolution proposed at Revision 1 (M-04; 15.5): the five tables are labelled "11.2.6 — Table 1" to "11.2.6 — Table 5" an | C4 | A11-80
+5 | 13355 | Open point (method) | open | D | A11-81
+6 | 13356 | Open point (coverage) | open | D | A11-81
+7 | 13357 | Open point (method) | open | D | A11-81
+8 | 13358 | Open point (method) | open | D | A11-81
+9 | 13359 | Open point | open | D | A11-81
+10 | 13360 | Deviation (process) | open | E | - (no entry: section E, no answer)
+11 | 13361 | Deviation (process) | open | E | - (no entry: section E, no answer)
+12 | 13362 | Deviation (process) | open | E | - (no entry: section E, no answer)
+13 | 13363 | Deviation (process) | open | E | - (no entry: section E, no answer)
+14 | 13364 | Deviation (process) | open | E | - (no entry: section E, no answer)
+15 | 13365 | Deviation (process) | open | E | - (no entry: section E, no answer)
+16 | 13366 | Open point (counts) | open | D | A11-81
+17 | 13367 | Open point (method) | open | D | A11-81
+18 | 13368 | Deviation (process) | open | E | - (no entry: section E, no answer)
+rows: 18
+rows 1 to 4: every status says 'not approved by Rama': True
+rows 5 to 18: every status is 'open': True
+OIR A11 lines naming 15.4 rows 10 to 15 or 18 (line, words): [(6576, '15.4 rows 10 ')]
+OIR line 6576 | section E (AUDIT 15.4 rows 10 to 15 and 18) was shown but required no answer, and its existing treatment under D-55 (3) is preserved
+TCR line 210 | rows 10 to 15 and 18 shown, no answer required, within D-55 (3)

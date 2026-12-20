@@ -1,0 +1,176 @@
+# C08 cross-topic handoffs and the boundary map (AUDIT and OIR at 35a0516)
+
+## A. Rows of each part's section n.5
+AU1 section 5.5 (lines 2418-2450): rows 24
+   line 2426 | A10 | topics: A10 | parts: - | names another topic
+   line 2427 | A10 | topics: A10 | parts: - | names another topic
+   line 2428 | A10 | topics: A10 | parts: - | names another topic
+   line 2429 | A10 | topics: A10 | parts: - | names another topic
+   line 2430 | A10 | topics: A10 | parts: - | names another topic
+   line 2431 | A10 | topics: A10 | parts: - | names another topic
+   line 2432 | A10 | topics: A10 | parts: - | names another topic
+   line 2433 | A10 | topics: A10 | parts: - | names another topic
+   line 2434 | A10 | topics: A10 | parts: - | names another topic
+   line 2435 | A10 | topics: A10 | parts: - | names another topic
+   line 2436 | A09 | topics: A09 | parts: - | names another topic
+   line 2437 | A04 | topics: A04 | parts: - | names another topic
+   line 2438 | A13 | topics: A13 | parts: - | names another topic
+   line 2439 | A12 | topics: A12 | parts: - | names another topic
+   line 2440 | A01 | topics: A01 | parts: - | names another topic
+   line 2441 | A02 | topics: A02 | parts: - | names another topic
+   line 2442 | A03 | topics: A03 | parts: - | names another topic
+   line 2443 | A14 | topics: A14 | parts: - | names another topic
+   line 2444 | A15 | topics: A15 | parts: - | names another topic
+   line 2445 | AU2 (this AUDIT) | topics: - | parts: AU2 | names A11 or other A11 parts only
+   line 2446 | AU3 (this AUDIT) | topics: - | parts: AU3 | names A11 or other A11 parts only
+   line 2447 | AU4 (this AUDIT) | topics: - | parts: AU4 | names A11 or other A11 parts only
+   line 2448 | AU5 (this AUDIT) | topics: - | parts: AU5 | names A11 or other A11 parts only
+   line 2449 | AU7 (this AUDIT) | topics: - | parts: AU7 | names A11 or other A11 parts only
+AU2 section 6.5 (lines 4053-4073): rows 11
+   line 4062 | A01 | topics: A01 | parts: - | names another topic
+   line 4063 | A02 | topics: A02 | parts: - | names another topic
+   line 4064 | A03 | topics: A03 | parts: - | names another topic
+   line 4065 | A04 | topics: A04 | parts: - | names another topic
+   line 4066 | A05 | topics: A05 | parts: - | names another topic
+   line 4067 | A09 | topics: A09 | parts: - | names another topic
+   line 4068 | A10 | topics: A10 | parts: - | names another topic
+   line 4069 | A12 | topics: A12 | parts: - | names another topic
+   line 4070 | A13 | topics: A13 | parts: - | names another topic
+   line 4071 | A14 | topics: A14 | parts: - | names another topic
+   line 4072 | A15 | topics: A15 | parts: - | names another topic
+AU3 section 7.5 (lines 5822-5844): rows 14
+   line 5830 | A01 main.py (wiring and call sites) | topics: A01 | parts: - | names another topic
+   line 5831 | A02 configuration definitions | topics: A02 | parts: - | names another topic
+   line 5832 | A03 schema (A11's own reads, writes and predicates) | topics: A03,A11 | parts: - | names another topic
+   line 5833 | A04 broker protocol, adapter, rate limiter, order monitor | topics: A04 | parts: - | names another topic
+   line 5834 | A05 feed and caches | topics: A05 | parts: - | names another topic
+   line 5835 | A07 strategies | topics: A07 | parts: - | names another topic
+   line 5836 | A09 prices and capital formulas | topics: A09 | parts: - | names another topic
+   line 5837 | A10 entry and exit legs (OP, CO) | topics: A10 | parts: - | names another topic
+   line 5838 | A12 session close, square-off, closure, reconciliation | topics: A12 | parts: - | names another topic
+   line 5839 | A13 kill switch | topics: A13 | parts: - | names another topic
+   line 5840 | A14 alerting | topics: A14 | parts: - | names another topic
+   line 5841 | A15 reports | topics: A15 | parts: - | names another topic
+   line 5842 | A19 scripts | topics: A19 | parts: - | names another topic
+   line 5843 | AU7 (Round 3 part that consolidates the races across parts, P7) | topics: - | parts: AU7 | names A11 or other A11 parts only
+AU4 section 8.5 (lines 7655-7678): rows 14
+   line 7664 | A01 (main.py) | topics: A01 | parts: - | names another topic
+   line 7665 | A02 (configuration) | topics: A02 | parts: - | names another topic
+   line 7666 | A03 (schema) | topics: A03 | parts: - | names another topic
+   line 7667 | A04 (adapter, monitor, costs) | topics: A04 | parts: - | names another topic
+   line 7668 | A05 (candle feed) | topics: A05 | parts: - | names another topic
+   line 7669 | A08 (zones) | topics: A08 | parts: - | names another topic
+   line 7670 | A09 (formulas) | topics: A09 | parts: - | names another topic
+   line 7671 | A10 (placer and OM, entry side and file owner) | topics: A10 | parts: - | names another topic
+   line 7672 | A12 (square-off, CHECK1, reconciliation, closure classification) | topics: A12 | parts: - | names another topic
+   line 7673 | A13 (kill switch) | topics: A13 | parts: - | names another topic
+   line 7674 | A14 (alerts) | topics: A14 | parts: - | names another topic
+   line 7675 | A15 (telemetry, census) | topics: A15 | parts: - | names another topic
+   line 7676 | FH-37 (rehydration; P7 and A10) | topics: A10 | parts: - | names another topic
+   line 7677 | Other A11 parts (each disposition there; AU4 gives only its side) | topics: A11 | parts: AU4 | names A11 or other A11 parts only
+AU5 section 9.5 (lines 9314-9340): rows 18
+   line 9322 | A01 (main.py wiring and start-up order) | topics: A01 | parts: - | names another topic
+   line 9323 | A02 (configuration keys) | topics: A02 | parts: - | names another topic
+   line 9324 | A03 (schema and store methods) | topics: A03 | parts: - | names another topic
+   line 9325 | A04 (broker adapter) | topics: A04 | parts: - | names another topic
+   line 9326 | A06 or A10 (DUPLICATE_SYMBOL) | topics: A06,A10 | parts: - | names another topic
+   line 9327 | A09 (price helpers, capital) | topics: A09 | parts: - | names another topic
+   line 9328 | A10 (OP, FEE, OM files) | topics: A10 | parts: - | names another topic
+   line 9329 | A12 (order reconciler) | topics: A12 | parts: - | names another topic
+   line 9330 | A13 (kill switch) | topics: A13 | parts: - | names another topic
+   line 9331 | A14 (alerts) | topics: A14 | parts: - | names another topic
+   line 9332 | A15 (daily trade review) | topics: A15 | parts: - | names another topic
+   line 9333 | A19 (T2 script) | topics: A19 | parts: - | names another topic
+   line 9334 | AU1 | topics: - | parts: AU1 | names A11 or other A11 parts only
+   line 9335 | AU2 | topics: - | parts: AU2 | names A11 or other A11 parts only
+   line 9336 | AU3 | topics: - | parts: AU3 | names A11 or other A11 parts only
+   line 9337 | AU4 | topics: - | parts: AU4 | names A11 or other A11 parts only
+   line 9338 | AU6 | topics: - | parts: AU6 | names A11 or other A11 parts only
+   line 9339 | AU7 (P7 consolidation) | topics: - | parts: AU7 | names A11 or other A11 parts only
+AU6 section 10.5 (lines 10336-10358): rows 14
+   line 10342 | A01 (main.py, the bus, time) | topics: A01 | parts: - | names another topic
+   line 10343 | A02 (configuration definitions) | topics: A02 | parts: - | names another topic
+   line 10344 | A03 (store and schema) | topics: A03 | parts: - | names another topic
+   line 10345 | A04 (adapter and monitor) | topics: A04 | parts: - | names another topic
+   line 10346 | A05 (feed) | topics: A05 | parts: - | names another topic
+   line 10347 | A06, A07, A18 (signal processor guard and resume paths) | topics: A06,A07,A18 | parts: - | names another topic
+   line 10348 | A09 (price math) | topics: A09 | parts: - | names another topic
+   line 10349 | A10 (order placer) | topics: A10 | parts: - | names another topic
+   line 10350 | A12 (reconciler and EOD) | topics: A12 | parts: - | names another topic
+   line 10351 | A13 (kill switch) | topics: A13 | parts: - | names another topic
+   line 10352 | A14 (notifier) | topics: A14 | parts: - | names another topic
+   line 10353 | A15 (registry, dashboard, reports) | topics: A15 | parts: - | names another topic
+   line 10354 | AU2, AU3, AU4, AU5 (other A11 parts) | topics: A11 | parts: AU2,AU3,AU4,AU5 | names A11 or other A11 parts only
+   line 10355 | AU7 (A11 consolidation) | topics: A11 | parts: AU7 | names A11 or other A11 parts only
+AU7 section 11.5 (lines 11661-11685): rows 15
+   line 11670 | A01 | topics: A01 | parts: - | names another topic
+   line 11671 | A02 | topics: A02 | parts: - | names another topic
+   line 11672 | A03 | topics: A03 | parts: - | names another topic
+   line 11673 | A04 | topics: A04 | parts: - | names another topic
+   line 11674 | A05 | topics: A05 | parts: - | names another topic
+   line 11675 | A06, A07 | topics: A06,A07 | parts: - | names another topic
+   line 11676 | A08 | topics: A08 | parts: - | names another topic
+   line 11677 | A09 | topics: A09 | parts: - | names another topic
+   line 11678 | A10 | topics: A10 | parts: - | names another topic
+   line 11679 | A12 | topics: A12 | parts: - | names another topic
+   line 11680 | A13 | topics: A13 | parts: - | names another topic
+   line 11681 | A14 | topics: A14 | parts: - | names another topic
+   line 11682 | A15 | topics: A15 | parts: - | names another topic
+   line 11683 | A16, A17, A19, A20 | topics: A16,A17,A19,A20 | parts: - | names another topic
+   line 11684 | A18 | topics: A18 | parts: - | names another topic
+n.5 rows in all: 110 | {'names another topic': 95, 'names A11 or other A11 parts only': 15}
+rows naming no owner topic and no A11 part: none
+
+## B. AUDIT 13.1 (lines 11983-12245): subsections 27, rows 124
+expected 13.1 rows from the n.5 rows by 13.1's rule: 124
+13.1 rows equal to an expected row (subsection, part and place, first cell, rest): 123
+expected but not in 13.1: 1
+    Other part of this AUDIT: AU2 | AU1, 5.5 | AU2 (this AUDIT) | P2 ‖ The exit retry manager, the emergency exit's own body and its limiter use d
+in 13.1 but not expected: 1
+    Other part of this AUDIT: AU2 | AU1, 5.5 | AU2 (this AUDIT) | line [12203] | P2 ‖ The exit retry manager, the emergency exit's own body and its limiter use d
+
+## C. Handoff rows by owner topic: n.5 rows naming the topic, per part | 13.1 rows under the topic
+A01 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A02 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A03 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A04 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A05 | n.5 rows: 5 | AU2 1, AU3 1, AU4 1, AU6 1, AU7 1 | 13.1 rows: 5 | subsection present: True
+A06 | n.5 rows: 3 | AU5 1, AU6 1, AU7 1 | 13.1 rows: 3 | subsection present: True
+A07 | n.5 rows: 3 | AU3 1, AU6 1, AU7 1 | 13.1 rows: 3 | subsection present: True
+A08 | n.5 rows: 2 | AU4 1, AU7 1 | 13.1 rows: 2 | subsection present: True
+A09 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A10 | n.5 rows: 18 | AU1 10, AU2 1, AU3 1, AU4 2, AU5 2, AU6 1, AU7 1 | 13.1 rows: 18 | subsection present: True
+A11 | n.5 rows: 4 | AU3 1, AU4 1, AU6 2 | 13.1 rows: 4 | subsection present: True
+A12 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A13 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A14 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A15 | n.5 rows: 7 | AU1 1, AU2 1, AU3 1, AU4 1, AU5 1, AU6 1, AU7 1 | 13.1 rows: 7 | subsection present: True
+A16 | n.5 rows: 1 | AU7 1 | 13.1 rows: 1 | subsection present: True
+A17 | n.5 rows: 1 | AU7 1 | 13.1 rows: 1 | subsection present: True
+A18 | n.5 rows: 2 | AU6 1, AU7 1 | 13.1 rows: 2 | subsection present: True
+A19 | n.5 rows: 3 | AU3 1, AU5 1, AU7 1 | 13.1 rows: 3 | subsection present: True
+A20 | n.5 rows: 1 | AU7 1 | 13.1 rows: 1 | subsection present: True
+AU1 | n.5 rows: 1 | AU5 1 | 13.1 rows: 1 | subsection present: True
+AU2 | n.5 rows: 3 | AU1 1, AU5 1, AU6 1 | 13.1 rows: 3 | subsection present: True
+AU3 | n.5 rows: 3 | AU1 1, AU5 1, AU6 1 | 13.1 rows: 3 | subsection present: True
+AU4 | n.5 rows: 4 | AU1 1, AU4 1, AU5 1, AU6 1 | 13.1 rows: 4 | subsection present: True
+AU5 | n.5 rows: 2 | AU1 1, AU6 1 | 13.1 rows: 2 | subsection present: True
+AU6 | n.5 rows: 1 | AU5 1 | 13.1 rows: 1 | subsection present: True
+AU7 | n.5 rows: 4 | AU1 1, AU3 1, AU5 1, AU6 1 | 13.1 rows: 4 | subsection present: True
+other topics named by at least one n.5 row (19): A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, A12, A13, A14, A15, A16, A17, A18, A19, A20
+
+## D. The three items OPEN FOR RAMA
+AUDIT 12 opening (line 11827): P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA: nothing here answers, relabels, narrows or closes them, names an owner topic for them or turns them into alloca
+12.1 P7-S129 | line 11836 | 'OPEN FOR RAMA' in its quoted text: True
+12.1 P7-S130 | line 11838 | 'OPEN FOR RAMA' in its quoted text: True
+12.1 P7-S132 | line 11840 | 'OPEN FOR RAMA' in its quoted text: True
+A11-01 | summary line 6580 | summary status: OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration
+      entry line 6665 | item: P7-S129 | Status (line 6677): OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V
+A11-02 | summary line 6581 | summary status: OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration
+      entry line 6680 | item: P7-S130 | Status (line 6692): OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V
+A11-03 | summary line 6582 | summary status: OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration
+      entry line 6695 | item: P7-S132 SQ1 | Status (line 6707): OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V
+A11-04 | summary line 6583 | summary status: OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration
+      entry line 6710 | item: P7-S132 SQ2 | Status (line 6722): OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V
+A11-05 | summary line 6584 | summary status: OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration
+      entry line 6725 | item: P7-S132 SQ3 | Status (line 6737): OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V

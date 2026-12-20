@@ -1,0 +1,345 @@
+# C03 KNOWN DEFECT and severity words; AUDIT 14.2 table lines 12768 - 12775
+## A. Per record (all 212 blocks): ID | part | result | KNOWN DEFECT class | latent | minor | result line | severity line
+FP-01 | AU1 | ISSUE | considered, not given | latent | - | 1638 | 1647
+FP-02 | AU1 | ISSUE | considered, not given | latent | - | 1682 | 1686
+FP-03 | AU1 | ISSUE | considered, not given | latent | - | 1722 | 1728
+FP-04 | AU1 | ISSUE | considered, not given | - | - | 1776 | 1781
+FP-05 | AU1 | ISSUE | considered, not given | latent | - | 1810 | 1816
+FP-06 | AU1 | ISSUE | considered, not given | - | - | 1848 | 1852
+FP-07 | AU1 | ISSUE | not considered | latent | - | 1882 | 1886
+FP-08 | AU1 | ISSUE | considered, not given | - | - | 1915 | 1919
+FP-09 | AU1 | ISSUE | considered, not given | latent | - | 1946 | 1950
+FP-10 | AU1 | ISSUE | not considered | latent | minor | 1984 | 1988
+FP-11 | AU1 | ISSUE | not considered | - | minor | 2015 | 2017
+FP-12 | AU1 | ISSUE | considered, not given | - | - | 2047 | 2052
+FP-13 | AU1 | ISSUE | not considered | - | - | 2085 | 2089
+FP-14 | AU1 | ISSUE | not considered | latent | - | 2124 | 2128
+FP-15 | AU1 | ISSUE | considered, not given | latent | - | 2159 | 2164
+FP-16 | AU1 | UNKNOWN / NOT ESTABLISHED | not stated | - | - | 2193 | 2195
+FP-17 | AU1 | ISSUE | not considered | latent | - | 2222 | 2227
+FP-18 | AU1 | ISSUE | not considered | - | - | 2255 | 2259
+FP-19 | AU1 | ISSUE | considered, not given | latent | - | 2289 | 2294
+FP-36 | AU1 | ISSUE | not considered | - | - | 2308 | 2309
+FP-40 | AU1 | ISSUE | considered, not given | latent | - | 2364 | 2375
+RQ-01 | AU2 | ISSUE | considered, not given | - | - | 2946 | 2949
+RQ-02 | AU2 | ISSUE | considered, not given | latent | - | 2980 | 2983
+RQ-03 | AU2 | ISSUE | considered, not given | - | - | 3013 | 3017
+RQ-04 | AU2 | ISSUE | not considered | - | - | 3047 | 3050
+RQ-05 | AU2 | ISSUE | considered, not given | latent | - | 3077 | 3080
+RQ-06 | AU2 | ISSUE | contested | - | - | 3108 | 3114
+RQ-07 | AU2 | ISSUE | considered, not given | latent | - | 3144 | 3146
+RQ-08 | AU2 | ISSUE | considered, not given | latent | - | 3172 | 3175
+RQ-09 | AU2 | ISSUE | not considered | latent | - | 3200 | 3202
+RQ-10 | AU2 | ISSUE | not considered | latent | - | 3229 | 3231
+RQ-11 | AU2 | ISSUE | considered, not given | latent | - | 3261 | 3264
+RQ-12 | AU2 | ISSUE | not considered | - | minor | 3291 | 3293
+RQ-13 | AU2 | ISSUE | not considered | - | - | 3320 | 3322
+RQ-14 | AU2 | ISSUE | considered, not given | - | - | 3358 | 3361
+RQ-15 | AU2 | ISSUE | considered, not given | - | - | 3391 | 3395
+RQ-16 | AU2 | ISSUE | considered, not given | - | - | 3423 | 3427
+RQ-17 | AU2 | ISSUE | considered, not given | - | - | 3459 | 3463
+RQ-18 | AU2 | ISSUE | not considered | latent | - | 3492 | 3494
+RQ-19 | AU2 | ISSUE | considered, not given | latent | - | 3520 | 3523
+RQ-20 | AU2 | ISSUE | considered, not given | - | - | 3549 | 3553
+RQ-21 | AU2 | ISSUE | considered, not given | - | - | 3579 | 3582
+RQ-22 | AU2 | ISSUE | not considered | - | - | 3607 | 3609
+RQ-23 | AU2 | ISSUE | considered, not given | - | - | 3639 | 3642
+RQ-24 | AU2 | ISSUE | considered, not given | latent | - | 3667 | 3670
+RQ-25 | AU2 | ISSUE | not considered | latent | - | 3711 | 3714
+RQ-26 | AU2 | ISSUE | contested | - | - | 3753 | 3759
+RQ-27 | AU2 | ISSUE | not considered | latent | - | 3789 | 3792
+RQ-28 | AU2 | ISSUE | considered, not given | latent | - | 3830 | 3833
+RQ-29 | AU2 | ISSUE | considered, not given | latent | - | 3875 | 3879
+RQ-30 | AU2 | ISSUE | not considered | - | minor | 3902 | 3904
+RQ-31 | AU2 | ISSUE | considered, not given | latent | - | 3931 | 3934
+RQ-50 | AU2 | ISSUE | considered, not given | - | - | 3975 | 3981
+RQ-51 | AU2 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 4015 | 4018
+SB-01 | AU3 | ISSUE | not considered | latent | - | 4527 | 4530
+SB-03 | AU3 | ISSUE | considered, not given | latent | - | 4569 | 4573
+SB-04 | AU3 | ISSUE | not considered | latent | - | 4604 | 4608
+SB-05 | AU3 | ISSUE | considered, not given | latent | - | 4643 | 4648
+SB-06 | AU3 | ISSUE | considered, not given | latent | - | 4673 | 4676
+SB-07 | AU3 | ISSUE | considered, not given | latent | - | 4715 | 4719
+SB-08 | AU3 | ISSUE | considered, not given | latent | - | 4761 | 4764
+SB-09 | AU3 | ISSUE | considered, not given | latent | - | 4794 | 4797
+SB-10 | AU3 | ISSUE | considered, not given | latent | - | 4825 | 4829
+SB-11 | AU3 | ISSUE | considered, not given | latent | - | 4855 | 4858
+SB-12 | AU3 | ISSUE | considered, not given | latent | - | 4884 | 4887
+SB-13 | AU3 | ISSUE | considered, not given | latent | - | 4919 | 4922
+SB-14 | AU3 | ISSUE | considered, not given | latent | - | 4950 | 4952
+SB-15 | AU3 | ISSUE | considered, not given | latent | - | 4978 | 4981
+SB-16 | AU3 | ISSUE | considered, not given | latent | - | 5007 | 5011
+SB-17 | AU3 | ISSUE | considered, not given | latent | - | 5035 | 5037
+SB-18 | AU3 | ISSUE | not considered | latent | - | 5073 | 5075
+SB-19 | AU3 | ISSUE | not considered | latent | - | 5104 | 5106
+SB-20 | AU3 | ISSUE | not considered | - | - | 5130 | 5132
+SB-21 | AU3 | ISSUE | not considered | - | - | 5152 | 5153
+SB-22 | AU3 | ISSUE | considered, not given | latent | - | 5177 | 5182
+SB-23 | AU3 | ISSUE | considered, not given | latent | - | 5211 | 5214
+SB-24 | AU3 | ISSUE | considered, not given | latent | - | 5246 | 5249
+SB-25 | AU3 | ISSUE | considered, not given | latent | - | 5287 | 5291
+SB-26 | AU3 | ISSUE | considered, not given | latent | - | 5327 | 5330
+SB-27 | AU3 | ISSUE | considered, not given | latent | - | 5361 | 5364
+SB-28 | AU3 | ISSUE | considered, not given | latent | - | 5405 | 5410
+SB-29 | AU3 | ISSUE | considered, not given | latent | - | 5442 | 5446
+SB-30 | AU3 | ISSUE | considered, not given | latent | - | 5491 | 5494
+SB-31 | AU3 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 5525 | 5527
+SB-32 | AU3 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 5551 | 5553
+SB-33 | AU3 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 5582 | 5584
+SB-44 | AU3 | ISSUE | considered, not given | latent | - | 5631 | 5634
+SB-45 | AU3 | ISSUE | considered, not given | latent | - | 5683 | 5687
+SB-02 | AU3 | MATCH | considered, not given | - | - | 5754 | 5758
+SB-46 | AU3 | MATCH | considered, not given | - | - | 5805 | 5811
+XF-01 | AU4 | ISSUE | considered, not given | latent | - | 6441 | 6446
+XF-02 | AU4 | ISSUE | considered, not given | latent | - | 6473 | 6476
+XF-03 | AU4 | ISSUE | not considered | latent | - | 6507 | 6511
+XF-04 | AU4 | ISSUE | considered, not given | latent | - | 6543 | 6550
+XF-05 | AU4 | ISSUE | considered, not given | latent | - | 6579 | 6583
+XF-06 | AU4 | ISSUE | not considered | latent | - | 6611 | 6613
+XF-07 | AU4 | ISSUE | considered, not given | latent | - | 6637 | 6641
+XF-08 | AU4 | ISSUE | not considered | latent | - | 6664 | 6666
+XF-09 | AU4 | ISSUE | considered, not given | latent | - | 6698 | 6704
+XF-10 | AU4 | ISSUE | not considered | latent | - | 6726 | 6729
+XF-11 | AU4 | ISSUE | considered, not given | latent | - | 6759 | 6763
+XF-12 | AU4 | ISSUE | considered, not given | latent | - | 6789 | 6793
+XF-13 | AU4 | ISSUE | not considered | latent | - | 6820 | 6823
+XF-14 | AU4 | ISSUE | not considered | latent | minor | 6845 | 6847
+XF-15 | AU4 | ISSUE | not considered | latent | - | 6875 | 6877
+XF-16 | AU4 | ISSUE | not considered | latent | - | 6912 | 6916
+XF-17 | AU4 | ISSUE | not considered | latent | - | 6941 | 6945
+XF-18 | AU4 | ISSUE | not considered | - | - | 6976 | 6979
+XF-19 | AU4 | ISSUE | not considered | - | - | 7006 | 7009
+XF-21 | AU4 | ISSUE | considered, not given | latent | - | 7030 | 7034
+XF-22 | AU4 | ISSUE | contested | - | - | 7066 | 7072
+XF-23 | AU4 | ISSUE | not considered | latent | - | 7094 | 7097
+XF-24 | AU4 | ISSUE | considered, not given | - | - | 7119 | 7124
+XF-25 | AU4 | ISSUE | considered, not given | latent | - | 7150 | 7154
+XF-26 | AU4 | ISSUE | considered, not given | - | - | 7180 | 7185
+XF-27 | AU4 | ISSUE | not considered | - | - | 7205 | 7208
+XF-28 | AU4 | ISSUE | not considered | - | - | 7235 | 7238
+XF-29 | AU4 | ISSUE | not considered | - | minor | 7268 | 7272
+XF-30 | AU4 | ISSUE | not considered | - | - | 7296 | 7300
+XF-31 | AU4 | ISSUE | not considered | latent | - | 7329 | 7332
+XF-32 | AU4 | ISSUE | not considered | - | - | 7354 | 7358
+XF-33 | AU4 | ISSUE | not considered | - | minor | 7384 | 7386
+XF-34 | AU4 | ISSUE | not considered | - | minor | 7404 | 7406
+XF-35 | AU4 | ISSUE | not considered | - | minor | 7425 | 7426
+XF-36 | AU4 | ISSUE | not considered | - | minor | 7444 | 7445
+XF-37 | AU4 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 7471 | 7474
+XF-38 | AU4 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 7501 | 7503
+XF-60 | AU4 | ISSUE | considered, not given | latent | - | 7546 | 7551
+XF-61 | AU4 | ISSUE | considered, not given | latent | - | 7586 | 7590
+XF-20 | AU4 | MATCH | not considered | - | - | 7645 | 7648
+GT-01 | AU5 | ISSUE | considered, not given | latent | - | 8206 | 8210
+GT-02 | AU5 | ISSUE | considered, not given | - | - | 8253 | 8258
+GT-03 | AU5 | ISSUE | considered, not given | latent | - | 8288 | 8291
+GT-04 | AU5 | ISSUE | considered, not given | latent | - | 8335 | 8341
+GT-05 | AU5 | ISSUE | considered, not given | latent | - | 8370 | 8374
+GT-06 | AU5 | ISSUE | considered, not given | - | - | 8407 | 8409
+GT-07 | AU5 | ISSUE | considered, not given | - | - | 8440 | 8445
+GT-08 | AU5 | ISSUE | not considered | latent | - | 8479 | 8481
+GT-09 | AU5 | ISSUE | considered, not given | latent | - | 8510 | 8513
+GT-10 | AU5 | ISSUE | considered, not given | latent | - | 8545 | 8550
+GT-11 | AU5 | ISSUE | considered, not given | latent | - | 8581 | 8584
+GT-12 | AU5 | ISSUE | not considered | latent | - | 8611 | 8613
+GT-13 | AU5 | ISSUE | contested | latent | - | 8648 | 8655
+GT-14 | AU5 | ISSUE | considered, not given | latent | - | 8688 | 8691
+GT-15 | AU5 | ISSUE | considered, not given | latent | - | 8717 | 8720
+GT-16 | AU5 | ISSUE | considered, not given | - | - | 8751 | 8755
+GT-17 | AU5 | ISSUE | not considered | - | - | 8780 | 8782
+GT-18 | AU5 | ISSUE | contested | - | - | 8821 | 8828
+GT-19 | AU5 | ISSUE | considered, not given | latent | - | 8856 | 8859
+GT-20 | AU5 | ISSUE | not considered | - | - | 8884 | 8886
+GT-21 | AU5 | ISSUE | considered, not given | - | - | 8913 | 8917
+GT-22 | AU5 | ISSUE | considered, not given | - | - | 8941 | 8943
+GT-23 | AU5 | ISSUE | considered, not given | latent | - | 8977 | 8981
+GT-24 | AU5 | ISSUE | not considered | latent | - | 9009 | 9012
+GT-25 | AU5 | ISSUE | considered, not given | - | - | 9042 | 9044
+GT-26 | AU5 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 9067 | 9069
+GT-27 | AU5 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 9096 | 9098
+GT-28 | AU5 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 9123 | 9125
+GT-29 | AU5 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 9143 | 9145
+GT-30 | AU5 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 9165 | 9167
+GT-31 | AU5 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 9188 | 9190
+GT-32 | AU5 | ISSUE | considered, not given | latent | - | 9229 | 9233
+GT-51 | AU5 | ISSUE | not considered | latent | - | 9273 | 9275
+SH-01 | AU6 | ISSUE | not considered | latent | - | 9765 | 9766
+SH-02 | AU6 | ISSUE | not considered | latent | minor | 9779 | 9780
+SH-03 | AU6 | ISSUE | considered, not given | latent | - | 9793 | 9794
+SH-04 | AU6 | ISSUE | considered, not given | latent | - | 9807 | 9808
+SH-05 | AU6 | ISSUE | considered, not given | latent | - | 9821 | 9822
+SH-06 | AU6 | ISSUE | not considered | latent | - | 9835 | 9836
+SH-07 | AU6 | ISSUE | considered, not given | latent | - | 9849 | 9850
+SH-08 | AU6 | ISSUE | considered, not given | latent | - | 9863 | 9864
+SH-09 | AU6 | ISSUE | considered, not given | latent | - | 9877 | 9878
+SH-10 | AU6 | ISSUE | not considered | latent | - | 9891 | 9892
+SH-11 | AU6 | ISSUE | considered, not given | latent | - | 9905 | 9906
+SH-12 | AU6 | ISSUE | not considered | - | minor | 9919 | 9920
+SH-13 | AU6 | ISSUE | not considered | latent | - | 9933 | 9934
+SH-14 | AU6 | ISSUE | not considered | latent | - | 9947 | 9948
+SH-15 | AU6 | ISSUE | not considered | latent | - | 9961 | 9962
+SH-16 | AU6 | ISSUE | not considered | - | - | 9977 | 9978
+SH-17 | AU6 | ISSUE | considered, not given | latent | - | 9991 | 9992
+SH-18 | AU6 | ISSUE | considered, not given | - | - | 10005 | 10006
+SH-19 | AU6 | ISSUE | not considered | - | - | 10019 | 10020
+SH-20 | AU6 | ISSUE | not considered | - | minor | 10033 | 10034
+SH-21 | AU6 | ISSUE | not considered | latent | - | 10047 | 10048
+SH-22 | AU6 | ISSUE | not considered | latent | - | 10061 | 10062
+SH-23 | AU6 | ISSUE | not considered | latent | - | 10075 | 10076
+SH-24 | AU6 | ISSUE | not considered | - | - | 10089 | 10090
+SH-25 | AU6 | ISSUE | not considered | - | - | 10103 | 10104
+SH-26 | AU6 | ISSUE | considered, not given | - | - | 10117 | 10118
+SH-27 | AU6 | ISSUE | not considered | - | - | 10131 | 10132
+SH-29 | AU6 | UNKNOWN / NOT ESTABLISHED | not considered | - | - | 10145 | 10146
+SH-57 | AU6 | ISSUE | not considered | latent | - | 10186 | 10189
+SH-58 | AU6 | ISSUE | considered, not given | - | - | 10231 | 10236
+SH-59 | AU6 | ISSUE | not considered | latent | - | 10272 | 10275
+SH-28 | AU6 | MATCH | not considered | - | - | 10326 | 10327
+LC-01 | AU7 | ISSUE | considered, not given | latent | - | 10968 | 10974
+LC-02 | AU7 | ISSUE | considered, not given | - | - | 11017 | 11023
+LC-03 | AU7 | ISSUE | considered, not given | - | - | 11060 | 11064
+LC-04 | AU7 | ISSUE | considered, not given | latent | - | 11102 | 11106
+LC-05 | AU7 | ISSUE | considered, not given | latent | - | 11144 | 11148
+LC-06 | AU7 | ISSUE | considered, not given | - | - | 11184 | 11185
+LC-07 | AU7 | ISSUE | considered, not given | latent | - | 11225 | 11230
+LC-08 | AU7 | ISSUE | not considered | - | - | 11266 | 11269
+LC-09 | AU7 | ISSUE | considered, not given | latent | - | 11303 | 11307
+LC-10 | AU7 | ISSUE | considered, not given | latent | - | 11336 | 11339
+LC-11 | AU7 | ISSUE | considered, not given | latent | - | 11366 | 11370
+LC-12 | AU7 | ISSUE | considered, not given | latent | - | 11405 | 11409
+LC-13 | AU7 | ISSUE | considered, not given | latent | - | 11445 | 11450
+LC-14 | AU7 | ISSUE | considered, not given | latent | - | 11487 | 11490
+LC-15 | AU7 | ISSUE | considered, not given | latent | - | 11528 | 11532
+LC-16 | AU7 | ISSUE | considered, not given | latent | - | 11576 | 11582
+LC-25 | AU7 | ISSUE | considered, not given | latent | - | 11625 | 11630
+
+## B. Per part and category: IDs (ISSUE and UNKNOWN blocks; MATCH blocks listed apart)
+AU1 | given? | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU1 | contested | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU1 | considered, not given | ISSUE+UNKNOWN 12 | MATCH blocks 0  | with MATCH blocks 12 | 14.2 12 | EQUAL (ISSUE+UNKNOWN)
+    IDs: FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40
+AU1 | not considered | ISSUE+UNKNOWN 8 | MATCH blocks 0  | with MATCH blocks 8 | 14.2 8 | EQUAL (ISSUE+UNKNOWN)
+    IDs: FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36
+AU1 | not stated | ISSUE+UNKNOWN 1 | MATCH blocks 0  | with MATCH blocks 1 | 14.2 1 | EQUAL (ISSUE+UNKNOWN)
+    IDs: FP-16
+    AU1 contested IDs against 14.2 list: EQUAL
+    AU1 not stated IDs against 14.2 list: EQUAL
+AU2 | given? | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU2 | contested | ISSUE+UNKNOWN 2 | MATCH blocks 0  | with MATCH blocks 2 | 14.2 2 | EQUAL (ISSUE+UNKNOWN)
+    IDs: RQ-06, RQ-26
+AU2 | considered, not given | ISSUE+UNKNOWN 20 | MATCH blocks 0  | with MATCH blocks 20 | 14.2 20 | EQUAL (ISSUE+UNKNOWN)
+    IDs: RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50
+AU2 | not considered | ISSUE+UNKNOWN 11 | MATCH blocks 0  | with MATCH blocks 11 | 14.2 11 | EQUAL (ISSUE+UNKNOWN)
+    IDs: RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51
+AU2 | not stated | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+    AU2 contested IDs against 14.2 list: EQUAL
+    AU2 not stated IDs against 14.2 list: EQUAL
+AU3 | given? | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU3 | contested | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU3 | considered, not given | ISSUE+UNKNOWN 25 | MATCH blocks 2 ['SB-02', 'SB-46'] | with MATCH blocks 27 | 14.2 27 | EQUAL (with MATCH blocks)
+    IDs: SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45
+AU3 | not considered | ISSUE+UNKNOWN 9 | MATCH blocks 0  | with MATCH blocks 9 | 14.2 9 | EQUAL (ISSUE+UNKNOWN)
+    IDs: SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33
+AU3 | not stated | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+    AU3 contested IDs against 14.2 list: EQUAL
+    AU3 not stated IDs against 14.2 list: EQUAL
+AU4 | given? | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU4 | contested | ISSUE+UNKNOWN 1 | MATCH blocks 0  | with MATCH blocks 1 | 14.2 1 | EQUAL (ISSUE+UNKNOWN)
+    IDs: XF-22
+AU4 | considered, not given | ISSUE+UNKNOWN 14 | MATCH blocks 0  | with MATCH blocks 14 | 14.2 14 | EQUAL (ISSUE+UNKNOWN)
+    IDs: XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61
+AU4 | not considered | ISSUE+UNKNOWN 24 | MATCH blocks 1 ['XF-20'] | with MATCH blocks 25 | 14.2 25 | EQUAL (with MATCH blocks)
+    IDs: XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-23, XF-27, XF-28, XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38
+AU4 | not stated | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+    AU4 contested IDs against 14.2 list: EQUAL
+    AU4 not stated IDs against 14.2 list: EQUAL
+AU5 | given? | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU5 | contested | ISSUE+UNKNOWN 2 | MATCH blocks 0  | with MATCH blocks 2 | 14.2 2 | EQUAL (ISSUE+UNKNOWN)
+    IDs: GT-13, GT-18
+AU5 | considered, not given | ISSUE+UNKNOWN 19 | MATCH blocks 0  | with MATCH blocks 19 | 14.2 19 | EQUAL (ISSUE+UNKNOWN)
+    IDs: GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32
+AU5 | not considered | ISSUE+UNKNOWN 12 | MATCH blocks 0  | with MATCH blocks 12 | 14.2 12 | EQUAL (ISSUE+UNKNOWN)
+    IDs: GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51
+AU5 | not stated | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+    AU5 contested IDs against 14.2 list: EQUAL
+    AU5 not stated IDs against 14.2 list: EQUAL
+AU6 | given? | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU6 | contested | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU6 | considered, not given | ISSUE+UNKNOWN 11 | MATCH blocks 0  | with MATCH blocks 11 | 14.2 11 | EQUAL (ISSUE+UNKNOWN)
+    IDs: SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58
+AU6 | not considered | ISSUE+UNKNOWN 20 | MATCH blocks 1 ['SH-28'] | with MATCH blocks 21 | 14.2 21 | EQUAL (with MATCH blocks)
+    IDs: SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27, SH-29, SH-57, SH-59
+AU6 | not stated | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+    AU6 contested IDs against 14.2 list: EQUAL
+    AU6 not stated IDs against 14.2 list: EQUAL
+AU7 | given? | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU7 | contested | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+AU7 | considered, not given | ISSUE+UNKNOWN 16 | MATCH blocks 0  | with MATCH blocks 16 | 14.2 16 | EQUAL (ISSUE+UNKNOWN)
+    IDs: LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25
+AU7 | not considered | ISSUE+UNKNOWN 1 | MATCH blocks 0  | with MATCH blocks 1 | 14.2 1 | EQUAL (ISSUE+UNKNOWN)
+    IDs: LC-08
+AU7 | not stated | ISSUE+UNKNOWN 0 | MATCH blocks 0  | with MATCH blocks 0 | 14.2 0 | EQUAL (ISSUE+UNKNOWN)
+    IDs: -
+    AU7 contested IDs against 14.2 list: EQUAL
+    AU7 not stated IDs against 14.2 list: EQUAL
+Totals ISSUE+UNKNOWN: {'given?': 0, 'contested': 5, 'considered, not given': 117, 'not considered': 85, 'not stated': 1} ; MATCH blocks: {'given?': 0, 'contested': 0, 'considered, not given': 2, 'not considered': 2, 'not stated': 0}
+14.2 Total row: {'given': 0, 'contested_n': 5, 'considered': 119, 'notcons': 87, 'notstated_n': 1, 'latent_n': 129, 'minor_n': 13}
+sum of the 14.2 category counts per part (given+contested+considered+not considered+not stated): {'AU1': 21, 'AU2': 33, 'AU3': 36, 'AU4': 40, 'AU5': 33, 'AU6': 32, 'AU7': 17}
+
+## C. Severity words per part against 14.2 (IDs)
+AU1 latent | counted 12 | 14.2 12 | EQUAL
+AU2 latent | counted 15 | 14.2 15 | EQUAL
+AU3 latent | counted 29 | 14.2 29 | EQUAL
+AU4 latent | counted 23 | 14.2 23 | EQUAL
+AU5 latent | counted 17 | 14.2 17 | EQUAL
+AU6 latent | counted 20 | 14.2 20 | EQUAL
+AU7 latent | counted 13 | 14.2 13 | EQUAL
+total latent counted 129 | 14.2 total 129
+AU1 minor | counted 2 | 14.2 2 | EQUAL
+AU2 minor | counted 2 | 14.2 2 | EQUAL
+AU3 minor | counted 0 | 14.2 0 | EQUAL
+AU4 minor | counted 6 | 14.2 6 | EQUAL
+AU5 minor | counted 0 | 14.2 0 | EQUAL
+AU6 minor | counted 3 | 14.2 3 | EQUAL
+AU7 minor | counted 0 | 14.2 0 | EQUAL
+total minor counted 13 | 14.2 total 13
+severity words on MATCH blocks: [('SB-02', False, False), ('SB-46', False, False), ('XF-20', False, False), ('SH-28', False, False)]
+
+## D. Severity field text of the records that differ from 14.2 and of the held items XF-61, LC-25
+XF-61 severity line 7590 : no "latent" word (a store read failure is not one of the common brief 5's latent kinds; same basis as XF-18). Not minor: it bears on a protective sibling, a capital release and audit-trail integrity.
+LC-25 severity line 11630 : no severity word: the reach is not established, so "latent" is not supported on the evidence; where the case occurs it concerns the capital release, the costs and the closure record of a closed position (not minor).
+
+## E. Contested readings in the registers
+RQ-06 | AFR line 2164 | classification cell mentions 'contested': False | raised cell: 18-Dec-2026, A11 issue discussion batch B03 (treatment decision, group B03-TG2); read-back confirmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading R-1, answered OPEN: Open Issues Register A11-16
+    OIR A11-16 line 6890 | Batch B03, R-1: the contested reading of "NEVER raises" (record RQ-06) | Status: Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). 
+RQ-26 | AFR line 2184 | classification cell mentions 'contested': False | raised cell: 18-Dec-2026, A11 issue discussion batch B03 (treatment decision, group B03-TG4); read-back confirmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading R-2, answered OPEN: Open Issues Register A11-17
+    OIR A11-17 line 6905 | Batch B03, R-2: the contested reading of the stored-price comment (record RQ-26) | Status: Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). 
+XF-22 | AFR line 2246 | classification cell mentions 'contested': False | raised cell: 18-Dec-2026, A11 issue discussion part AU4, batch B11 (treatment decision, group B11-TG2); read-back confirmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading R-3, answered OPEN: Open Issues Register A11-36
+    OIR A11-36 line 7190 | Batch B11, R-3: the contested reading of whose step produces the 0 and NULL fill figures (record XF-22) | Status: Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). 
+GT-13 | AFR line 2277 | classification cell mentions 'contested': False | raised cell: 18-Dec-2026, A11 issue discussion part AU5, batch B15 (treatment decision, group B15-TG1); read-back confirmed by Rama on 18-Dec-2026; intent question AU5-Q5 (records GT-13), answered OPEN: Open Issues Register A11-41; contested KNOWN DEFECT reading R-4, answe
+    OIR A11-44 line 7310 | Batch B15, R-4: the contested reading of whether an outside close with the GTT still resting is meant to be a  | Status: Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). 
+GT-18 | AFR line 2282 | classification cell mentions 'contested': False | raised cell: 18-Dec-2026, A11 issue discussion part AU5, batch B15 (treatment decision, group B15-TG3); read-back confirmed by Rama on 18-Dec-2026; intent question AU5-Q6 (records GT-18), answered OPEN: Open Issues Register A11-42; contested KNOWN DEFECT reading R-5, answe
+    OIR A11-45 line 7325 | Batch B15, R-5: the contested reading of whether a failed re-protection is handled as intended (record GT-18) | Status: Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). 
+
+## F. Held items: Open Issues Register entries naming XF-61 or LC-25 in their title
+A11-72 line 7730 | Batch B22, item B4: XF-61 is "latent" in the scripted count but not in its own record (part AU4) | Status: OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+A11-73 line 7745 | Batch B22, item B5: LC-25 is "latent" in the scripted count but carries no severity word (part AU7) | Status: OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+
+## G. AUDIT section 1.6 (the KNOWN DEFECT rule): lines
+section 1.6 runs from line 50 to 57

@@ -1,0 +1,495 @@
+C10 PROCESS DEVIATIONS, EACH GROUP KEPT DISTINCT (raw output of work/c10_deviations.py; files at 35a0516495c0ed0992ceed86247fefc7bac04f56)
+Groups (drafter brief, C10): G1 = C-1 to C-18 (D-55 (3)); G2 = C-19 to C-37 (OIR A11-82); G3 = C-38, C-39 (OIR A11-84);
+  the three events noted but not numbered; events 4 to 6 and event group 7 (source: the drafter brief only).
+Token rule: 'C-' + one or two digits, not preceded by a letter, digit, '_' or '-'; a leading zero ('C-01') is the
+  AUDIT coverage-key form. Ranges 'C-a to C-b' are expanded.
+
+A. SOURCES
+AUDIT 1.11: lines 81-185
+AUDIT 15.4: lines 13345-13369
+  15.4 row 10 (line 13360): Kind 'Deviation (process)'; Status 'open'; Subject: A-1: one shell command began with an empty `python3 -` (python from standard input), about 10:38 IST
+  15.4 row 11 (line 13361): Kind 'Deviation (process)'; Status 'open'; Subject: A-2 and A-3: a read-only inspection command piped through rev hung and was stopped by its task id (10:42 and 11:21 IST)
+  15.4 row 12 (line 13362): Kind 'Deviation (process)'; Status 'open'; Subject: A-4: a shell command carrying an empty `python3 -` placeholder was refused, about 12:12 IST
+  15.4 row 13 (line 13363): Kind 'Deviation (process)'; Status 'open'; Subject: Six context compactions, each followed by a stop and a controlled resume with every pin and check (i) to (v) repeated; the log records a stop backup for the last three (11:52, 12:14, 12:42 IST) and no [...]
+  15.4 row 14 (line 13364): Kind 'Deviation (process)'; Status 'open'; Subject: Two backups failed on the identifier scan, both in the assembler's own files, and were rerun after the fix
+  15.4 row 15 (line 13365): Kind 'Deviation (process)'; Status 'open'; Subject: A-5: a shell command began with a stray `python3 -I -B -c` (no code given), about 12:35 IST
+  15.4 row 18 (line 13368): Kind 'Deviation (process)'; Status 'open'; Subject: Backups run but not logged, Round 9 (AC-032; CF-1)
+  15.4 rows of kind 'Deviation (process)': 7 (10, 11, 12, 13, 14, 15, 18)
+DR D-55: lines 765-778
+  D-55 Exact decision (line 772), clause (3): (3) Process deviations: the AUDIT, section 1.11, records the deviations of the fieldwork from its working controls, round by round: those of the helpers in Rounds 1 to 8, of the assembler (Round 9) and of the assembly checker (D-1 to D-7, Round 10), and Claude's own (C-1 to C-18), among them two breaches of the D-07 search procedure (C-3, Round 6, and K-1, Round 8: a search without the four exclusions; no excluded-file exposure established) and D-7 (no content read or content exposure is evidenced; metadata was accessed, and the prompt restriction was breached). None is recorded as changing a technical verdict. This entry records them; Rama's approval of the commit that records it is his acceptance of the completed deviations, not compliance with the controls.
+  D-55 Status (line 777): | Status | APPROVED: for (1), Rama's decision of 13-Dec-2026; for (2) and (3), by Rama's approval of the commit that records this entry, given after ChatGPT's review of its exact diff, for (3) an acceptance of deviations already completed (see the exact decision). The entry was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit. |
+DR D-56: lines 779-794
+  D-56 (line 786): check C10 keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Register A11-82), C-38 and C-39 (A11-84) and the three events noted but not numbered, which get no deviation ID.
+OIR A11 section: lines 6572-7924; entries 84 (A11-01 to A11-84)
+  A11-82 (heading line 7880, last field line 7893): Batch B22, item F1: Claude's process deviations C-19 to C-37
+    Status (line 7892): OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt. Not a V2 design decision.
+  A11-83 (heading line 7895, last field line 7908): Batch B22, item F2: the stronger control left for Rama's choice (AUDIT 1.11, RESOLUTION section 11)
+    Status (line 7907): OPEN (Rama answered OPEN, 19-Dec-2026): nothing is prepared, installed, activated or applied. Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision.
+  A11-84 (heading line 7910, last field line 7923): After batch B22: Claude's process deviations C-38 and C-39
+    Status (line 7922): OPEN: numbered by Rama's decision of 19-Dec-2026; neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance. Not a V2 design decision.
+TCR entry A11: lines 198-216
+AFR A11 section: lines 1901-2354
+Provenance: inputs/provenance/step8/b22/tcr142/rama/A11_STEP8_STRAY_COMMAND_EVENTS_RAMA_DECISION_2026-12-19.txt SHA-256 cd050112568ae8d58669609f6071396f5aaedb98c5fd08e4bb86c326eda163b7; pin cd050112568ae8d58669609f6071396f5aaedb98c5fd08e4bb86c326eda163b7; MATCH
+  provenance line 2: Date: 19-Dec-2026, 18:34 IST (13:04 UTC)
+  provenance line 4: Rama's decision (decision card in thread "Discussion - 20 (A11 to A11)"): option A, "Number them C-38 and C-39".
+  provenance line 8: C-38 (Claude's report, not independently verified): ~17:18 IST (11:48 UTC), in the B22 register work folder, Claude typed
+  provenance line 10: C-39 (Claude's report, not independently verified): ~18:23 IST (12:53 UTC), in the TCR 142nd-version work folder, Claude
+
+B. C-NUMBER TOKENS IN THE AUDIT, CLASSIFIED BY LINE
+B1. Coverage-key lines (leading-zero tokens, or rows '| C-nn | AU7', '- C-nn (AU7, 11.2.3)', 'C-nn A0n-nn',
+    'AU7 check B, C-nn', the list 'C-01, C-02, C-03 ...'): by section
+  section 2.5: 25 lines: 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646
+  section 4.2: 25 lines: 1295, 1296, 1297, 1298, 1299, 1300, 1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1310, 1311, 1312, 1313, 1314, 1315, 1316, 1317, 1318, 1319
+  section 4.3: 1 lines: 1327
+  section 11.2: 27 lines: 10684, 10685, 10686, 10687, 10688, 10689, 10690, 10691, 10692, 10693, 10694, 10695, 10696, 10697, 10698, 10699, 10700, 10701, 10702, 10703, 10704, 10705, 10706, 10707, 10708, 10907, 10915
+  section 11.3: 3 lines: 10980, 11494, 11495
+  section 11.4: 1 lines: 11652
+  section 11.5: 2 lines: 11675, 11676
+  section 11.6: 1 lines: 11703
+  section 13.1: 3 lines: 12051, 12059, 12066
+  section 14.3: 1 lines: 12793
+  section 15.2: 1 lines: 13312
+B2. Deviation-context lines (sections before 1, 1.x, 15.x, 16.x): 25
+  line 6 (section (before 1)): numbers C-3
+  line 32 (section 1.4): numbers C-3
+  line 79 (section 1.10): numbers C-3
+  line 104 (section 1.11): numbers C-1
+  line 105 (section 1.11): numbers C-2..C-3
+  line 109 (section 1.11): numbers C-4..C-5
+  line 110 (section 1.11): numbers C-6
+  line 115 (section 1.11): numbers C-7
+  line 119 (section 1.11): numbers C-1,C-4,C-6..C-7
+  line 129 (section 1.11): numbers C-1,C-4,C-6..C-8
+  line 130 (section 1.11): numbers C-9
+  line 139 (section 1.11): numbers C-10..C-11
+  line 143 (section 1.11): numbers C-12
+  line 144 (section 1.11): numbers C-13
+  line 145 (section 1.11): numbers C-14
+  line 146 (section 1.11): numbers C-15
+  line 162 (section 1.11): numbers C-16
+  line 163 (section 1.11): numbers C-17
+  line 164 (section 1.11): numbers C-9,C-15,C-18
+  line 165 (section 1.11): numbers C-16..C-18
+  line 180 (section 1.11): numbers C-16,C-19
+  line 181 (section 1.11): numbers C-17,C-20
+  line 13360 (section 15.4): numbers C-1,C-4,C-6..C-8
+  line 13376 (section 15.5): numbers C-3
+  line 13416 (section 16.3): numbers C-3
+B3. Lines with a token in no class: 0
+
+C. WHERE EACH C-NUMBER IS DESCRIBED (definition forms in the recording places)
+C-1 (G1): 1 description(s)
+   AUDIT 1.11 line 104 [Round 6]: C-1 (empty python
+C-2 (G1): 1 description(s)
+   AUDIT 1.11 line 105 [Round 6]: C-2 (misplaced option, git refused), C-3 (one git grep without the D-07 exclusions: a breach of the search rule; it printed only code hits and no line
+C-3 (G1): 1 description(s)
+   AUDIT 1.11 line 105 [Round 6]: C-3 (one git grep without the D-07 exclusions: a breach of the search rule; it printed only code hits and no line of an excluded file; no excluded-fil
+C-4 (G1): 1 description(s)
+   AUDIT 1.11 line 109 [Round 7]: C-4 (empty python heredoc), C-5 (own log wording tripped the identifier scan; L2 stopped and
+C-5 (G1): 1 description(s)
+   AUDIT 1.11 line 109 [Round 7]: C-5 (own log wording tripped the identifier scan; L2 stopped and
+C-6 (G1): 1 description(s)
+   AUDIT 1.11 line 110 [Round 7]: C-6 (stray empty python). Three stops (two on compaction, one at an own-choice saved point), three
+C-7 (G1): 1 description(s)
+   AUDIT 1.11 line 115 [Round 8]: C-7 (empty python heredoc, no code ran; a rule
+C-8 (G1): 1 description(s)
+   AUDIT 1.11 line 129 [Round 9 preparation (Claude, before the assembler run)]: C-8, about 09:15 IST 16-Dec-2026: Claude ran an empty `python3 -` (python from standard input). It waited for input and was stopped by its task id bef
+C-9 (G1): 1 description(s)
+   AUDIT 1.11 line 130 [Round 9 preparation (Claude, before the assembler run)]: C-9, about 09:05 to 09:15 IST 16-Dec-2026: four of Claude's commands wrote a Python script by here-document and ran it with `python3 -I -B <file>.py`
+C-10 (G1): 1 description(s)
+   AUDIT 1.11 line 139 [Round 9 assembler run (16-Dec-2026, 10:17 to 12:54 IST; completed at Claude's independent check, CC-032)]: C-10, about 12:44 IST: Claude's own launch-log wording of the assembler's dotted heading numbers tripped the identifier scan in the pins stage; reword
+C-11 (G1): 1 description(s)
+   AUDIT 1.11 line 139 [Round 9 assembler run (16-Dec-2026, 10:17 to 12:54 IST; completed at Claude's independent check, CC-032)]: C-11, about 12:57 IST: one Claude command ran `python3 -I -B` on standard input fed by an empty here-document (no code ran); it breaches controls (a)
+C-12 (G1): 1 description(s)
+   AUDIT 1.11 line 143 [Round 10 preparation (Claude, 16-Dec-2026, 14:05 to 16:48 IST)]: C-12, about 14:56 IST: one inspection command began with `python3 -I -B -c 1` (python with -c and the constant 1), placed by mistake before awk, head
+C-13 (G1): 1 description(s)
+   AUDIT 1.11 line 144 [Round 10 preparation (Claude, 16-Dec-2026, 14:05 to 16:48 IST)]: C-13, 14:04:10 and 14:05:37 IST, found at 15:01 IST by the prelaunch clone check: two `git status` runs without --no-optional-locks rewrote the .git/i
+C-14 (G1): 1 description(s)
+   AUDIT 1.11 line 145 [Round 10 preparation (Claude, 16-Dec-2026, 14:05 to 16:48 IST)]: C-14, about 15:43 IST: one command began with an empty `python3 - <<'EOF'` here-document (no code ran). Breach of controls (a) and (b).
+C-15 (G1): 1 description(s)
+   AUDIT 1.11 line 146 [Round 10 preparation (Claude, 16-Dec-2026, 14:05 to 16:48 IST)]: C-15, about 15:45 IST: one command wrote a .py file by here-document and, in the same command, ran `python3 -I -B tools/make_prompts_r10.py` (a file b
+C-16 (G1): 1 description(s)
+   AUDIT 1.11 line 162 [Claude's independent check, first part (correction package; 17-Dec-2026)]: C-16, about 09:45 IST: one command piped grep output into `python3 -I -B -c '<one-line JSON print>'` (it printed the end of one operation's "old" text
+C-17 (G1): 1 description(s)
+   AUDIT 1.11 line 163 [Claude's independent check, first part (correction package; 17-Dec-2026)]: C-17, about 09:47 IST: one command contained `python3 -I -B - <<'EOF'` with an empty here-document; no code ran. Breach of controls (a) and (b).
+C-18 (G1): 1 description(s)
+   AUDIT 1.11 line 164 [Claude's independent check, first part (correction package; 17-Dec-2026)]: C-18, 09:58 IST: one command wrote a .py file under the lead tools folder by here-document and, in the same command, ran that file with `python3 -I -B
+C-19 (G2): 2 description(s)
+   AUDIT 1.11 line 180 [Step-7 follow-up, AUDIT Revision 1 (17-Dec-2026)]: C-19, 17-Dec-2026 between 12:35 and 12:50 IST: one command began with `python3 -I -B -c "pass"` before listing a folder; the no-op ran, nothing was re
+   OIR A11-82 Evidence line 7887 [17-Dec-2026, between 12:35 and 12:50]: first reported: AUDIT 1.11 (Revision 1); typed: `python3 -I -B -c "pass"`; then: before listing a folder.
+C-20 (G2): 2 description(s)
+   AUDIT 1.11 line 181 [Step-7 follow-up, AUDIT Revision 1 (17-Dec-2026)]: C-20, 17-Dec-2026 about 12:56 IST: one command contained `python3 -I -B - <<'X'` with an empty here-document, followed by an echo; standard input was
+   OIR A11-82 Evidence line 7887 [17-Dec-2026, about 12:56]: first reported: AUDIT 1.11 (Revision 1); typed: `python3 -I -B - <<'X'`; then: with an empty here-document. Nothing executed.
+C-21 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [17-Dec-2026, about 19:52 to 19:54]: first reported: B00 register review request, P10; typed: `python3 -`; then: with no input; it waited 120 seconds and was stopped. Nothing executed.
+C-22 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 09:27]: first reported: B02 preparation check report (first version), P7; typed: `python3 -I -B -`; then: with its input from /dev/null. Nothing executed.
+C-23 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 12:37]: first reported: B06 preparation check report (first version), P10; typed: `python3 -I -B -`; then: with an empty here-document. Nothing executed.
+C-24 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 13:25]: first reported: B06 preparation check report, Revision 1, section 5; typed: `python3 -I -B -`; then: with its input from /dev/null. Nothing executed.
+C-25 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 15:45]: first reported: B08 preparation check report, Revision 1, P12; typed: `python3 -I -B - </dev/null 2>/dev/null`; then: Nothing executed.
+C-26 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 17:07]: first reported: AU3 register review request (first version), P12; typed: `python3 -I -B -`; then: with empty input, output discarded. Nothing executed.
+C-27 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 17:08]: first reported: AU3 register review request (first version), P12; typed: `python3 -I -B /dev/stdin </dev/null`; then: Nothing executed.
+C-28 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 18:32]: first reported: AU4 preparation check report (first version), P12; typed: `python3 - 2>/dev/null`; then: ; it waited about two minutes and was stopped. Nothing executed.
+C-29 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 19:11]: first reported: AU4 Revision 1 change report, R10; typed: `python3 -I -B - </dev/null 2>/dev/null`; then: Nothing executed.
+C-30 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 19:39]: first reported: AU4 register review request (first version), P15; typed: `python3 -I -B - </dev/null 2>/dev/null`; then: Nothing executed.
+C-31 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 20:04]: first reported: AU4 register review request, Revision 1, P15; typed: `python3 -I -B - </dev/null 2>/dev/null; true`; then: Nothing executed.
+C-32 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [18-Dec-2026, about 22:40]: first reported: AU5 register review request, P12; typed: `python3 - <<'EOF' 2>/dev/null \|\| true`; then: with an empty here-document. Nothing executed.
+C-33 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [19-Dec-2026, about 09:08]: first reported: AU6 preparation report (first version), P13; typed: `python3 -I -B - <<'EOF'`; then: with an empty here-document. Nothing executed.
+C-34 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [19-Dec-2026, about 10:19]: first reported: AU6 register review request, P13; typed: `python3 - 2>/dev/null;`; then: before a sed command. Nothing executed.
+C-35 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [19-Dec-2026, about 10:22]: first reported: AU6 register review request, P13; typed: `python3 -I -B - </dev/null 2>/dev/null; true`; then: Nothing executed.
+C-36 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [19-Dec-2026, about 10:27]: first reported: AU6 register review request, P13; typed: `python3 -I -B /dev/null;`; then: before a sed command. Nothing executed.
+C-37 (G2): 1 description(s)
+   OIR A11-82 Evidence line 7887 [19-Dec-2026, about 11:38]: first reported: AU7 preparation report (first version), P13; typed: `python3 -I -B - <<'X'`; then: with an empty here-document. Nothing executed.
+C-38 (G3): 1 description(s)
+   OIR A11-84 Evidence line 7917 [19-Dec-2026, about 17:18 IST]: typed: `python3 -I -B -`
+C-39 (G3): 1 description(s)
+   OIR A11-84 Evidence line 7917 [19-Dec-2026, about 18:23 IST]: typed: `&& python3 -I -B - </dev/null 2>/dev/null; echo ...`
+Descriptions of numbers outside 1-39: none
+Counts: AUDIT 1.11 describes C-1..C-20; A11-82 Evidence describes C-19..C-37; A11-84 Evidence describes C-38..C-39
+C-19 typed text: AUDIT 1.11 `python3 -I -B -c "pass"`; A11-82 `python3 -I -B -c "pass"`; EQUAL
+C-19 date and time: AUDIT 1.11 ('17-Dec-2026', 'between 12:35 and 12:50'); A11-82 ('17-Dec-2026', 'between 12:35 and 12:50'); EQUAL
+C-20 typed text: AUDIT 1.11 `python3 -I -B - <<'X'`; A11-82 `python3 -I -B - <<'X'`; EQUAL
+C-20 date and time: AUDIT 1.11 ('17-Dec-2026', 'about 12:56'); A11-82 ('17-Dec-2026', 'about 12:56'); EQUAL
+C-38: A11-84 about 17:18 IST, typed `python3 -I -B -`; provenance ~17:18 IST, typed `python3 -I -B -`; EQUAL
+C-39: A11-84 about 18:23 IST, typed `&& python3 -I -B - </dev/null 2>/dev/null; echo ...`; provenance ~18:23 IST, typed `&& python3 -I -B - </dev/null 2>/dev/null; echo ...`; EQUAL
+
+D. THE GROUP RECORDS
+D-55 (3) names Claude's own deviations: C-1 to C-18 -> C-1..C-18
+  all deviation numbers named in D-55 (3): C-1..C-18
+A11-82 Impact (line 7888) 'Record IDs covered by this answer:' C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 -> C-19..C-37
+A11-84 Impact (line 7918) 'Record IDs covered:' C-38, C-39 -> C-38..C-39
+  C-1: in group record(s) G1; expected G1; OK
+  C-2: in group record(s) G1; expected G1; OK
+  C-3: in group record(s) G1; expected G1; OK
+  C-4: in group record(s) G1; expected G1; OK
+  C-5: in group record(s) G1; expected G1; OK
+  C-6: in group record(s) G1; expected G1; OK
+  C-7: in group record(s) G1; expected G1; OK
+  C-8: in group record(s) G1; expected G1; OK
+  C-9: in group record(s) G1; expected G1; OK
+  C-10: in group record(s) G1; expected G1; OK
+  C-11: in group record(s) G1; expected G1; OK
+  C-12: in group record(s) G1; expected G1; OK
+  C-13: in group record(s) G1; expected G1; OK
+  C-14: in group record(s) G1; expected G1; OK
+  C-15: in group record(s) G1; expected G1; OK
+  C-16: in group record(s) G1; expected G1; OK
+  C-17: in group record(s) G1; expected G1; OK
+  C-18: in group record(s) G1; expected G1; OK
+  C-19: in group record(s) G2; expected G2; OK
+  C-20: in group record(s) G2; expected G2; OK
+  C-21: in group record(s) G2; expected G2; OK
+  C-22: in group record(s) G2; expected G2; OK
+  C-23: in group record(s) G2; expected G2; OK
+  C-24: in group record(s) G2; expected G2; OK
+  C-25: in group record(s) G2; expected G2; OK
+  C-26: in group record(s) G2; expected G2; OK
+  C-27: in group record(s) G2; expected G2; OK
+  C-28: in group record(s) G2; expected G2; OK
+  C-29: in group record(s) G2; expected G2; OK
+  C-30: in group record(s) G2; expected G2; OK
+  C-31: in group record(s) G2; expected G2; OK
+  C-32: in group record(s) G2; expected G2; OK
+  C-33: in group record(s) G2; expected G2; OK
+  C-34: in group record(s) G2; expected G2; OK
+  C-35: in group record(s) G2; expected G2; OK
+  C-36: in group record(s) G2; expected G2; OK
+  C-37: in group record(s) G2; expected G2; OK
+  C-38: in group record(s) G3; expected G3; OK
+  C-39: in group record(s) G3; expected G3; OK
+Group membership problems: 0
+A11-82 Status (line 7892): OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt. Not a V2 design decision.
+A11-84 Status (line 7922): OPEN: numbered by Rama's decision of 19-Dec-2026; neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance. Not a V2 design decision.
+
+E. EVERY SENTENCE THAT NAMES A DEVIATION C-NUMBER: A11 REGISTER PARTS, THE REGISTERS' HEADER LINES AND THE AUDIT
+   (deviation-context lines of section B2)
+Verdict rule: CHECK if a sentence names numbers of more than one group; or a G1 number with OPEN or not-accepted
+  words (unless it says 'unlike C-1 to C-18'); or a G2/G3 number with an accept word and no not-accepted words.
+  CONSISTENT otherwise. Every CHECK is explained in the results file.
+  AUDIT line 6 [(before 1)] numbers C-3 groups G1 words - -> CONSISTENT
+      "**Source:** trading-system-prod-snapshot, branch main, commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21; written 970aabf), read from the local read-only clone by static reading only (nothing in it written, run, imported, installed or tested), and algocore_system, branch main, commit 5537631d1fcfc732617cc02c9da02064518fbf51 (written 5537631), read only; the legacy searches carried the four D-07 exclusions (config/accounts.csv, **/.env*, **/*.local.yaml, **/*token*.json) with two recorded exceptions, C-3 and K-1 [...]"
+  AUDIT line 32 [1.4] numbers C-3 groups G1 words - -> CONSISTENT
+      "C-3 (Claude, Round 6, 15-Dec-2026 13:30 IST, the Round 6 spot re-proof): one `git grep -n OrderPartiallyTerminated` excluded tests and *.md but not the four D-07 patterns, so its search ran over the two tracked files that match them; it printed only code hits (broker/order_monitor.py, core/events.py, orders/order_placer.py) and no line of an excluded file, and it was rerun at once with the exclusions (the same three files)."
+  AUDIT line 79 [1.10] numbers C-3 groups G1 words - -> CONSISTENT
+      "config/accounts.csv, any .env*, any *.local.yaml and any *token*.json were never opened by name in any logged command; the legacy searches carried the four D-07 exclusions except C-3 and K-1, two recorded breaches for which no excluded-file content exposure was established (1.4), and the assembler's Round 9 searches are UNKNOWN / NOT ESTABLISHED (1.11) (corrected at Revision 1, M-01; before: «config/accounts.csv, any .env*, any *.local.yaml and any *token*.json were never opened; every git grep in the clone carried [...]"
+  AUDIT line 104 [1.11] numbers C-1 groups G1 words - -> CONSISTENT
+      "Claude C-1 (empty python"
+  AUDIT line 105 [1.11] numbers C-2..C-3 groups G1 words - -> CONSISTENT
+      "heredoc), C-2 (misplaced option, git refused), C-3 (one git grep without the D-07 exclusions: a breach of the search rule; it printed only code hits and no line of an excluded file; no excluded-file content exposure established; rerun at once with the exclusions; section 1.4; detail added at Revision 1, M-01)."
+  AUDIT line 109 [1.11] numbers C-4..C-5 groups G1 words - -> CONSISTENT
+      "Claude C-4 (empty python heredoc), C-5 (own log wording tripped the identifier scan;"
+  AUDIT line 110 [1.11] numbers C-6 groups G1 words - -> CONSISTENT
+      "retried), C-6 (stray empty python)."
+  AUDIT line 115 [1.11] numbers C-7 groups G1 words - -> CONSISTENT
+      "Claude C-7 (empty python heredoc, no code ran; a rule"
+  AUDIT line 119 [1.11] numbers C-1,C-4,C-6..C-7 groups G1 words - -> CONSISTENT
+      "Preventive control for Claude's repeated empty-python slips (C-1, C-4, C-6, C-7;"
+  AUDIT line 129 [1.11] numbers C-8 groups G1 words - -> CONSISTENT
+      "- C-8, about 09:15 IST 16-Dec-2026: Claude ran an empty `python3 -` (python from standard input)."
+  AUDIT line 129 [1.11] numbers C-1,C-4,C-6..C-7 groups G1 words - -> CONSISTENT
+      "It is the same slip as C-1, C-4, C-6 and C-7, so the written control (a) to (c) of RESOLUTION section 11 did not prevent it."
+  AUDIT line 130 [1.11] numbers C-9 groups G1 words - -> CONSISTENT
+      "- C-9, about 09:05 to 09:15 IST 16-Dec-2026: four of Claude's commands wrote a Python script by here-document and ran it with `python3 -I -B <file>.py` in the same command; three of those scripts were placed under /tmp, not in a tools/ folder."
+  AUDIT line 139 [1.11] numbers C-10 groups G1 words - -> CONSISTENT
+      "- Claude: C-10, about 12:44 IST: Claude's own launch-log wording of the assembler's dotted heading numbers tripped the identifier scan in the pins stage; reworded; not a secret exposure."
+  AUDIT line 139 [1.11] numbers C-11 groups G1 words - -> CONSISTENT
+      "C-11, about 12:57 IST: one Claude command ran `python3 -I -B` on standard input fed by an empty here-document (no code ran); it breaches controls (a) and (b) of RESOLUTION section 11."
+  AUDIT line 143 [1.11] numbers C-12 groups G1 words - -> CONSISTENT
+      "- C-12, about 14:56 IST: one inspection command began with `python3 -I -B -c 1` (python with -c and the constant 1), placed by mistake before awk, head and grep reads; it ran the constant, printed nothing and read or wrote no file."
+  AUDIT line 144 [1.11] numbers C-13 groups G1 words - -> CONSISTENT
+      "- C-13, 14:04:10 and 14:05:37 IST, found at 15:01 IST by the prelaunch clone check: two `git status` runs without --no-optional-locks rewrote the .git/index file (git's index and stat cache) of algocore_system (14:04:10) and of the legacy clone (14:05:37)."
+  AUDIT line 145 [1.11] numbers C-14 groups G1 words - -> CONSISTENT
+      "- C-14, about 15:43 IST: one command began with an empty `python3 - <<'EOF'` here-document (no code ran)."
+  AUDIT line 146 [1.11] numbers C-15 groups G1 words - -> CONSISTENT
+      "- C-15, about 15:45 IST: one command wrote a .py file by here-document and, in the same command, ran `python3 -I -B tools/make_prompts_r10.py` (a file by path)."
+  AUDIT line 162 [1.11] numbers C-16 groups G1 words - -> CONSISTENT
+      "- C-16, about 09:45 IST: one command piped grep output into `python3 -I -B -c '<one-line JSON print>'` (it printed the end of one operation's "old" text; nothing else read or written)."
+  AUDIT line 163 [1.11] numbers C-17 groups G1 words - -> CONSISTENT
+      "- C-17, about 09:47 IST: one command contained `python3 -I -B - <<'EOF'` with an empty here-document; no code ran."
+  AUDIT line 164 [1.11] numbers C-18 groups G1 words - -> CONSISTENT
+      "- C-18, 09:58 IST: one command wrote a .py file under the lead tools folder by here-document and, in the same command, ran that file with `python3 -I -B <path>.py` (control (a) met)."
+  AUDIT line 164 [1.11] numbers C-9,C-15 groups G1 words - -> CONSISTENT
+      "Breach of control (b), the same form as C-9 and C-15."
+  AUDIT line 165 [1.11] numbers C-16..C-18 groups G1 words - -> CONSISTENT
+      "- The written control (a) to (c) again did not prevent recurrence (C-16 to C-18 within 13 minutes)."
+  AUDIT line 180 [1.11] numbers C-19 groups G2 words - -> CONSISTENT
+      "- C-19, 17-Dec-2026 between 12:35 and 12:50 IST: one command began with `python3 -I -B -c "pass"` before listing a folder; the no-op ran, nothing was read or written by it."
+  AUDIT line 180 [1.11] numbers C-16 groups G1 words - -> CONSISTENT
+      "Breach of control (a) (no python with -c), the same kind as C-16."
+  AUDIT line 181 [1.11] numbers C-20 groups G2 words - -> CONSISTENT
+      "- C-20, 17-Dec-2026 about 12:56 IST: one command contained `python3 -I -B - <<'X'` with an empty here-document, followed by an echo; standard input was empty and no code ran."
+  AUDIT line 181 [1.11] numbers C-17 groups G1 words - -> CONSISTENT
+      "Breach of controls (a) and (b), the same form as C-17."
+  AUDIT line 13360 [15.4] numbers C-1,C-4,C-6..C-8 groups G1 words - -> CONSISTENT
+      "Same slip as C-1, C-4, C-6 to C-8 | open |"
+  AUDIT line 13376 [15.5] numbers C-3 groups G1 words - -> CONSISTENT
+      "| M-01 | The absolute statements that every legacy git grep carried the four D-07 exclusions replaced: the searches carried them with two recorded exceptions, C-3 (Claude's git grep, Round 6) and K-1 (the AU7 checker's recursive grep, Round 8), both breaches of the search rule, not waived, with no excluded-file content exposure established; the assembler's Round 9 searches stay UNKNOWN / NOT ESTABLISHED."
+  AUDIT line 13376 [15.5] numbers C-3 groups G1 words - -> CONSISTENT
+      ""never opened" narrowed to "never opened by name in any logged command" (C-3's search ran over the two tracked files that match the patterns and printed none of their lines)."
+  AUDIT line 13376 [15.5] numbers C-3 groups G1 words - -> CONSISTENT
+      "The statements of the correction step (1.11 first part; 15.2 (a)) are true of that step and are unchanged | Source line; 1.4; 1.10; 1.11 Round 6; 16.3; intent-sources 1.1 | the Round 6 and Round 8 results (C-3;"
+  AUDIT line 13416 [16.3] numbers C-3 groups G1 words - -> CONSISTENT
+      "DEAD / REFERENCE ONLY), branch main | 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21) | every code fact of every record, re-proved by each part at its own file:line and checked by its checker; read-only clone, static reading only, the searches with the four D-07 exclusions except the two recorded breaches C-3 and K-1 (no excluded-file content exposure established) and the assembler's Round 9 searches (UNKNOWN / NOT ESTABLISHED) (section 1.4; corrected at Revision 1, M-01; before: «every git grep with the four D-07  [...]"
+  OIR line 5 [register header (before the first '## ' heading)] numbers C-19..C-37 groups G2 words accept-word,not-accepted-word,OPEN -> CONSISTENT
+      "Eighty-first version, 2026-12-19: A11-62 to A11-83 added at A11's issue discussion, batch B22 (Document 04, section 4, step 8; the last batch): one entry for each item Rama left OPEN on 19-Dec-2026, in the sheet's order: the seven records observations of D-55 (2) (A11-62 to A11-68), seven further records observations (A11-69 to A11-75), the AUDIT's other part-level records observations as one group entry (A11-76), the four Revision 1 resolutions of AUDIT 15.4 rows 1 to 4 (A11-77 to A11-80), the method, coverage and [...]"
+  OIR line 5 [register header (before the first '## ' heading)] numbers C-38..C-39 groups G3 words accept-word,not-accepted-word -> CONSISTENT
+      "Eighty-second version, 2026-12-19: A11-84 added at the first commit of A11's step 9 (D-56): Claude's process deviations C-38 and C-39, reported by Claude on 19-Dec-2026 after batch B22's answers and numbered by Rama's decision of the same day, neither accepted nor rejected;"
+  TCR line 5 [register header (before the first '## ' heading)] numbers C-38..C-39 groups G3 words - -> CONSISTENT
+      "Claude's process deviations C-38 and C-39, numbered by Rama's decision of the same day, recorded (Open Issues Register A11-84);"
+  OIR line 6574 [A11 — Position management, protection an] numbers C-38..C-39 groups G3 words - -> CONSISTENT
+      "A11-84 (Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026 after batch B22), recorded at the first commit of step 9 (D-56)."
+  OIR line 6576 [A11 — Position management, protection an] numbers C-19..C-37 groups G2 words - -> CONSISTENT
+      "Batch B22 (the last batch; 19-Dec-2026) asked about the project's own records and process, not about the legacy system's intent: the seven records observations of D-55 (2) (AUDIT 13.2, the RESOLUTION's section 10, items 1 to 7), seven further records observations held during the discussion, the AUDIT's other part-level records observations as one group, the four Revision 1 resolutions of AUDIT 15.4 rows 1 to 4, the method, coverage and count points of rows 5 to 9, 16 and 17, Claude's process deviations C-19 to C-37 [...]"
+  OIR line 6576 [A11 — Position management, protection an] numbers C-19..C-37 groups G2 words accept-word,not-accepted-word -> CONSISTENT
+      "C-19 to C-37 neither accepted nor rejected, their effects Claude's own reports, not verified by ChatGPT; nothing prepared for the control), so each item has one entry here (A11-62 to A11-83, B8 to B20 and rows 5 to 9, 16 and 17 each as one entry, as answered) and no Decision Register entry is made;"
+  OIR line 6576 [A11 — Position management, protection an] numbers C-19..C-39 groups G2,G3 words accept-word,not-accepted-word -> CHECK (names more than one group)
+      "After batch B22, Claude reported two further process deviations of the same kind, C-38 and C-39; on 19-Dec-2026 Rama decided that they are numbered and carried into the first commit of step 9 (D-56), so they have their own entry (A11-84), neither accepted nor rejected, and A11-82, which records his answer on C-19 to C-37, is unchanged."
+  OIR line 6661 [A11 — Position management, protection an / A11-82] numbers C-19..C-38 groups G2,G3 words accept-word,not-accepted-word,OPEN,compliance-word -> CHECK (names more than one group)
+      "| A11-82 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt |"
+  OIR line 6663 [A11 — Position management, protection an / A11-84] numbers C-38..C-39 groups G3 words OPEN -> CONSISTENT
+      "| A11-84 | Claude's process deviations C-38 and C-39 (reported after batch B22; numbered by Rama's decision, not a batch question); records: C-38, C-39 | 19-Dec-2026, Rama's decision card on the two events | OPEN: numbered as Rama decided;"
+  OIR line 6663 [A11 — Position management, protection an / A11-84] numbers C-38..C-39 groups G3 words accept-word,not-accepted-word,compliance-word -> CONSISTENT
+      "C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance |"
+  OIR line 7880 [A11-82 — Batch B22, item F1: Claude's pr] numbers C-19..C-37 groups G2 words - -> CONSISTENT
+      "### A11-82 — Batch B22, item F1: Claude's process deviations C-19 to C-37"
+  OIR line 7886 [A11-82 — Batch B22, item F1: Claude's pr / Question or discrepancy] numbers C-19..C-37 groups G2 words - -> CONSISTENT
+      "| Question or discrepancy | Batch B22, item F1 (Claude's process deviations after D-55, as in AUDIT 1.11 and the step-8 reports, one answer): C-19 to C-37 (one answer, with the right to name any deviation for its own answer)."
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-1..C-18 groups G1 words accept-word,compliance-word -> CONSISTENT
+      "| Evidence | D-55 (3) recorded Claude's deviations C-1 to C-18, and Rama's approval of the AUDIT commit was his acceptance of them as completed deviations, not as compliance."
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-19..C-37 groups G2 words accept-word -> CHECK (G2/G3 number with an accept word and no not-accepted words)
+      "C-19 and C-20 (AUDIT Revision 1, recorded in AUDIT 1.11) and C-21 to C-37 of the issue discussion came after D-55, so no decision accepts them yet."
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-19 groups G2 words - -> CONSISTENT
+      "C-19 17-Dec-2026, between 12:35 and 12:50;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-20 groups G2 words - -> CONSISTENT
+      "C-20 17-Dec-2026, about 12:56;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-21 groups G2 words - -> CONSISTENT
+      "C-21 17-Dec-2026, about 19:52 to 19:54;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-22 groups G2 words - -> CONSISTENT
+      "C-22 18-Dec-2026, about 09:27;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-23 groups G2 words - -> CONSISTENT
+      "C-23 18-Dec-2026, about 12:37;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-24 groups G2 words - -> CONSISTENT
+      "C-24 18-Dec-2026, about 13:25;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-25 groups G2 words - -> CONSISTENT
+      "C-25 18-Dec-2026, about 15:45;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-26 groups G2 words - -> CONSISTENT
+      "C-26 18-Dec-2026, about 17:07;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-27 groups G2 words - -> CONSISTENT
+      "C-27 18-Dec-2026, about 17:08;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-28 groups G2 words - -> CONSISTENT
+      "C-28 18-Dec-2026, about 18:32;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-29 groups G2 words - -> CONSISTENT
+      "C-29 18-Dec-2026, about 19:11;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-30 groups G2 words - -> CONSISTENT
+      "C-30 18-Dec-2026, about 19:39;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-31 groups G2 words - -> CONSISTENT
+      "C-31 18-Dec-2026, about 20:04;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-32 groups G2 words - -> CONSISTENT
+      "C-32 18-Dec-2026, about 22:40;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-33 groups G2 words - -> CONSISTENT
+      "C-33 19-Dec-2026, about 09:08;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-34 groups G2 words - -> CONSISTENT
+      "C-34 19-Dec-2026, about 10:19;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-35 groups G2 words - -> CONSISTENT
+      "C-35 19-Dec-2026, about 10:22;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-36 groups G2 words - -> CONSISTENT
+      "C-36 19-Dec-2026, about 10:27;"
+  OIR line 7887 [A11-82 — Batch B22, item F1: Claude's pr / Evidence] numbers C-37 groups G2 words - -> CONSISTENT
+      "C-37 19-Dec-2026, about 11:38;"
+  OIR line 7888 [A11-82 — Batch B22, item F1: Claude's pr / Impact] numbers C-1..C-18 groups G1 words accept-word,not-accepted-word,compliance-word,unlike-C-1-to-C-18 -> CONSISTENT
+      "| Impact | No result, classification, severity word, latent label, KNOWN DEFECT position, owner, status or MATCH / ISSUE / UNKNOWN / NOT ESTABLISHED count changes on the answer, and no AUDIT, evidence, STUDY or earlier topic's record changes; the deviations are not accepted (unlike C-1 to C-18, D-55 (3)) and not described as compliance."
+  OIR line 7888 [A11-82 — Batch B22, item F1: Claude's pr / Impact] numbers C-19..C-37 groups G2 words - -> CONSISTENT
+      "Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |"
+  OIR line 7892 [A11-82 — Batch B22, item F1: Claude's pr / Status] numbers C-19..C-38 groups G2,G3 words accept-word,not-accepted-word,OPEN,compliance-word -> CHECK (names more than one group)
+      "| Status | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt."
+  OIR line 7893 [A11-82 — Batch B22, item F1: Claude's pr / Resolution] numbers C-19..C-37 groups G2 words accept-word,not-accepted-word -> CONSISTENT
+      "I am not yet accepting or rejecting C-19 to C-37." and "Keep the stated qualification that the reported effects of C-19 to C-37 are Claude's own reports and have not been independently verified by ChatGPT."
+  OIR line 7893 [A11-82 — Batch B22, item F1: Claude's pr / Resolution] numbers C-38 groups G3 words accept-word -> CHECK (G2/G3 number with an accept word and no not-accepted words)
+      "Do not describe them as compliant behaviour or create C-38 for the nonexistent-file attempt." The views put to him are recorded only as shown, not adopted: Claude's view, "none given; these are Claude's own deviations, for you to accept or not.";"
+  OIR line 7893 [A11-82 — Batch B22, item F1: Claude's pr / Resolution] numbers C-19..C-37 groups G2 words accept-word,compliance-word -> CHECK (G2/G3 number with an accept word and no not-accepted words)
+      "ChatGPT's recommendation (its first-version review of 19-Dec-2026), "Recommend "accept C-19 to C-37 as completed deviations, not compliance", limited strictly to the deviations as reported in the sheet."
+  OIR line 7902 [A11-83 — Batch B22, item F2: the stronge / Evidence] numbers C-27,C-36 groups G2 words - -> CONSISTENT
+      "Applied to the nineteen commands above (the typed text as reported), those two patterns match seventeen and miss two (C-27 with /dev/stdin, C-36 with /dev/null); the count is the preparation check's (check F2)."
+  OIR line 7910 [A11-84 — After batch B22: Claude's proce] numbers C-38..C-39 groups G3 words - -> CONSISTENT
+      "### A11-84 — After batch B22: Claude's process deviations C-38 and C-39"
+  OIR line 7917 [A11-84 — After batch B22: Claude's proce / Evidence] numbers C-38 groups G3 words - -> CONSISTENT
+      "C-38, 19-Dec-2026, about 17:18 IST, in the work folder of the batch B22 register change: Claude typed `python3 -I -B -` with empty standard input; it waited 120 seconds and Claude stopped it; nothing executed."
+  OIR line 7917 [A11-84 — After batch B22: Claude's proce / Evidence] numbers C-39 groups G3 words - -> CONSISTENT
+      "C-39, 19-Dec-2026, about 18:23 IST, in the work folder of the Topic Completion Register's post-push record: Claude appended `&& python3 -I -B - </dev/null 2>/dev/null; echo ...` to a sed command; auto mode blocked the whole command, and nothing ran (the sed did not run either)."
+  OIR line 7917 [A11-84 — After batch B22: Claude's proce / Evidence] numbers C-19..C-37 groups G2 words - -> CONSISTENT
+      "Both are of the kind of C-19 to C-37: a Python command that reads its program from standard input, against Claude's rule that Python runs only as a named .py file."
+  OIR line 7917 [A11-84 — After batch B22: Claude's proce / Evidence] numbers C-38 groups G3 words - -> CONSISTENT
+      "C-38 is not the nonexistent-file attempt of batch B22's Revision 1 (about 16:37 IST, `tools/splice_c15.py`), which Rama asked not to number (A11-82); that attempt and the two other events that A11-82 notes stay without a number. |"
+  OIR line 7918 [A11-84 — After batch B22: Claude's proce / Impact] numbers C-1..C-18 groups G1 words accept-word,not-accepted-word,compliance-word,unlike-C-1-to-C-18 -> CONSISTENT
+      "A11-82 is unchanged; the deviations are not accepted (unlike C-1 to C-18, D-55 (3)) and not described as compliance."
+  OIR line 7918 [A11-84 — After batch B22: Claude's proce / Impact] numbers C-38..C-39 groups G3 words - -> CONSISTENT
+      "Record IDs covered: C-38, C-39. |"
+  OIR line 7920 [A11-84 — After batch B22: Claude's proce / Raised with Rama] numbers C-21..C-22,C-37..C-39 groups G2,G3 words - -> CHECK (names more than one group)
+      "| Raised with Rama | 19-Dec-2026, on Claude's decision card on the two events, after ChatGPT's decision guide recommended the same option: Rama chose option A, "Number them C-38 and C-39", whose stated consequence was that both are listed as Claude's process deviations like C-21, C-22 and C-37 and carried into step 9's first commit, with nothing in a register before then;"
+  OIR line 7923 [A11-84 — After batch B22: Claude's proce / Resolution] numbers C-38..C-39 groups G3 words accept-word,not-accepted-word -> CONSISTENT
+      "(2) Rama's decision: option A, "Number them C-38 and C-39" (decision card, 19-Dec-2026, 18:34 IST); no acceptance or rejection decided."
+  TCR line 206 [A11 — Position management, protection an / Status] numbers C-19..C-37 groups G2 words accept-word,not-accepted-word,OPEN -> CONSISTENT
+      "Batch B22 (the last batch: the records observations, the AUDIT's open method points and Claude's later process deviations) was answered by Rama on 19-Dec-2026 and recorded after the read-back he confirmed the same day: all B22 items requiring an answer were answered OPEN (Open Issues Register A11-62 to A11-83: no R1 or R2 decision, the four Revision 1 resolutions of AUDIT 15.4 neither approved nor rejected, rows 5 to 9, 16 and 17 open, C-19 to C-37 neither accepted nor rejected, nothing prepared for the optional co [...]"
+  TCR line 206 [A11 — Position management, protection an / Status] numbers C-38..C-39 groups G3 words accept-word,not-accepted-word -> CONSISTENT
+      "Claude's process deviations C-38 and C-39, reported after batch B22, were numbered by Rama's decision of 19-Dec-2026 and are recorded, neither accepted nor rejected (Open Issues Register A11-84)."
+  TCR line 210 [A11 — Position management, protection an / Issues raised with Rama] numbers C-19..C-37 groups G2 words OPEN -> CONSISTENT
+      "Step 8, batch B22, 19-Dec-2026, the last batch (no ISSUE finding, no treatment group): the seven records observations of D-55 (2), seven further records observations, the AUDIT's other part-level records observations as one group, AUDIT 15.4 rows 1 to 4 (the Revision 1 resolutions) and rows 5 to 9, 16 and 17 (method, coverage and counts; rows 10 to 15 and 18 shown, no answer required, within D-55 (3)), Claude's process deviations C-19 to C-37 and the optional stronger control of AUDIT 1.11: Rama answered every item [...]"
+  TCR line 211 [A11 — Position management, protection an / Open issues] numbers C-19..C-37 groups G2 words OPEN -> CONSISTENT
+      "A11-62 to A11-83 (step 8, batch B22: the records observations, AUDIT 15.4 rows 1 to 9, 16 and 17, deviations C-19 to C-37 and the optional control of AUDIT 1.11, each answered OPEN)."
+  TCR line 211 [A11 — Position management, protection an / Open issues] numbers C-38..C-39 groups G3 words accept-word,not-accepted-word -> CONSISTENT
+      "A11-84 (step 9, first commit: Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026, neither accepted nor rejected)."
+  DR line 772 [D-55 — A11 AUDIT: the operative allocati / Exact decision] numbers C-1..C-18 groups G1 words - -> CONSISTENT
+      "(3) Process deviations: the AUDIT, section 1.11, records the deviations of the fieldwork from its working controls, round by round: those of the helpers in Rounds 1 to 8, of the assembler (Round 9) and of the assembly checker (D-1 to D-7, Round 10), and Claude's own (C-1 to C-18), among them two breaches of the D-07 search procedure (C-3, Round 6, and K-1, Round 8: a search without the four exclusions; no excluded-file exposure established) and D-7 (no content read or content exposure is evidenced; metadata was acc [...]"
+  DR line 786 [D-56 — A11 step 9: a separate gate, the  / Exact decision] numbers C-1..C-39 groups G1,G2,G3 words - -> CHECK (names more than one group)
+      "(2) The step follows Claude's step-9 plan, Revision 1 (19-Dec-2026): fifteen checks, C1 to C15, run by named scripts from the files committed at the verified commit only (the STUDY and its nine evidence files, the AUDIT and its intent-sources evidence file, and the five registers), the step-8 answer sheets, Rama's answer files and the read-backs being used only as provenance for the register checks; check C15 reconciles, record by record, the 212 KNOWN DEFECT category occurrences of the AUDIT's section 14.2 with it [...]"
+  DR line 786 [D-56 — A11 step 9: a separate gate, the  / Exact decision] numbers C-38..C-39 groups G3 words - -> CONSISTENT
+      "(5) P-4, option F1: before either helper runs, one register commit records this entry, the Open Issues Register entry A11-84 (C-38 and C-39) and the Topic Completion Register's update, after ChatGPT's review of its exact diff and Rama's separate approval of the commit."
+Sentences naming a deviation number: 89; CONSISTENT 81; CHECK 8
+CHECK sentences at: OIR line 6576; OIR line 6661; OIR line 7887; OIR line 7892; OIR line 7893; OIR line 7893; OIR line 7920; DR line 786
+
+F. THE THREE EVENTS NOTED BUT NOT NUMBERED
+A11-82 Evidence (line 7887): "Noted, not numbered (each named a .py file in tools/, so not a breach of the rule, but a needless run): AU6, about 09:25 IST on 19-Dec, `tools/prewrap_lines.py --help` took "--help" as a file name and wrote nothing; AU7 register REV1, tools/show_changes.py run with empty arguments (/dev/null), read and wrote nothing; B22 Revision 1, about 16:37 IST on 19-Dec, `python3 -I -B tools/splice_c15.py 2>/dev/null` named a file that did not exist: Python could not open it, so nothing ran."
+  C-number tokens in that passage: -
+A11-84 Evidence (line 7917): "C-38 is not the nonexistent-file attempt of batch B22's Revision 1 (about 16:37 IST, `tools/splice_c15.py`), which Rama asked not to number (A11-82); that attempt and the two other events that A11-82 notes stay without a number."
+A11-82 Status (line 7892) names 'C-38' only as: no C-38 for the nonexistent-file attempt. Not a V2 design decision.
+A11-82 Resolution (line 7893) names 'C-38' only as: Do not describe them as compliant behaviour or create C-38 for the nonexistent-file attempt
+  OIR line 7887: 'prewrap_lines' in a sentence naming deviation numbers -
+  OIR line 7887: 'show_changes' in a sentence naming deviation numbers -
+  OIR line 7887: 'splice_c15' in a sentence naming deviation numbers -
+  OIR line 7917: 'splice_c15' in a sentence naming deviation numbers C-38
+
+G. EVENTS 4 TO 6 AND EVENT GROUP 7: SEARCH OF EVERY COMMITTED FILE AT 35a0516
+Files walked (git show 35a0516:<dir>/ listings): 192
+G1. Tokens C-40 to C-99 (deviation form) in any committed file: 0
+  C-40: 0 occurrence(s)
+  C-41: 0 occurrence(s)
+  C-42: 0 occurrence(s)
+G2. The times of events 4 to 6 (19:51, 21:42, 22:06) and of event group 7 (21:53, 22:10, 22:28, 22:40) in any committed file: 2 occurrence(s)
+  19:51: 1 occurrence(s)
+    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md line 12949; dates within 200 characters before: -; numbers in the passage: -
+      ">    - (c) The backup-result lines for 19:51 to 20:01 IST were appended to the progress log together at 20:03 IST; each"
+  21:42: 0 occurrence(s)
+  22:06: 0 occurrence(s)
+  21:53: 0 occurrence(s)
+  22:10: 0 occurrence(s)
+  22:28: 0 occurrence(s)
+  22:40: 1 occurrence(s)
+    doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md line 7887; dates within 200 characters before: 18-Dec-2026; numbers in the passage: C-32
+      "8-Dec-2026, about 20:04; AU4 register review request, Revision 1, P15 `python3 -I -B - </dev/null 2>/dev/null; true`. Nothing executed. C-32 18-Dec-2026, about 22:40; AU5 register review request, P12 `python3 - <<'EOF' 2>/dev/null \|\| true` with an empty here-docu"
+
+H. C-NUMBER TOKENS IN THE REGISTERS OUTSIDE THEIR A11 PARTS (other series; listed for completeness)
+  AFR: 7 line(s) outside the A11 part
+    line 129 [A01 — System orchestration, startup, runtime and s]: C-3
+    line 331 [A02 — Configuration and effective settings]: C-2
+    line 562 [A03 — Database, persistence, migrations and backup]: C-4
+    line 706 [A04 — Broker interface, authentication and broker ]: C-1
+    line 708 [A04 — Broker interface, authentication and broker ]: C-1
+    line 1162 [A06 — Signal intake and webhook lifecycle]: C-2
+    line 1174 [A06 — Signal intake and webhook lifecycle]: C-2 C-2
+  OIR: 28 line(s) outside the A11 part
+    line 608 [A02 — Configuration and effective settings]: C-2
+    line 2106 [A05 — Market data, instruments and external refere]: C-1 C-2 C-1
+    line 2174 [A05 — Market data, instruments and external refere]: C-1 C-2
+    line 2177 [A05 — Market data, instruments and external refere]: C-1
+    line 2189 [A05 — Market data, instruments and external refere]: C-1 C-2
+    line 2204 [A05 — Market data, instruments and external refere]: C-1 C-2
+    line 2219 [A05 — Market data, instruments and external refere]: C-1 C-2
+    line 2222 [A05 — Market data, instruments and external refere]: C-2
+    line 2264 [A05 — Market data, instruments and external refere]: C-1 C-2
+    line 2279 [A05 — Market data, instruments and external refere]: C-1 C-2
+    line 2519 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2522 [A05 — Market data, instruments and external refere]: C-1
+    line 2534 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2549 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2564 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2579 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2594 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2609 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2624 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2639 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2654 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2669 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2684 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2699 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2714 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2729 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2744 [A05 — Market data, instruments and external refere]: C-1 C-1
+    line 2759 [A05 — Market data, instruments and external refere]: C-1 C-1
+  TCR: 2 line(s) outside the A11 part
+    line 74 [A04 — Broker interface, authentication and broker ]: C-1 C-6
+    line 96 [A05 — Market data, instruments and external refere]: C-1 C-2
+  DR: 10 line(s) outside the A11 part
+    line 143 [D-10 — Working commits, foundation-controlled file]: C-01 C-03
+    line 145 [D-10 — Working commits, foundation-controlled file]: C-03
+    line 155 [D-11 — Review and approval of Phase 1 topic docume]: C-02
+    line 157 [D-11 — Review and approval of Phase 1 topic docume]: C-02
+    line 158 [D-11 — Review and approval of Phase 1 topic docume]: C-02
+    line 171 [D-12 — OI-02: the other repositories, trading-syst]: C-04
+    line 172 [D-12 — OI-02: the other repositories, trading-syst]: C-04 C-05
+    line 185 [D-13 — OI-03: register and index governance]: C-06 C-07
+    line 187 [D-13 — OI-03: register and index governance]: C-03
+    line 199 [D-14 — End of GitHub's working period]: C-10
+  SI: 0 line(s) outside the A11 part
+
+I. SUMMARY
+AUDIT lines with tokens: coverage-key 90; deviation-context 25; unclassified 0
+C-numbers 1-39 described exactly once in their recording place (C-19, C-20 counted in A11-82; their AUDIT 1.11
+  descriptions compared in C): 39 of 39
+Group membership problems: 0
+Sentences naming a deviation number: 89 (CONSISTENT 81, CHECK 8)
+C-40/C-41/C-42 in committed files: 0; any C-40 to C-99 token: 0
+Time occurrences: events 4-6 times 1; group 7 times 1

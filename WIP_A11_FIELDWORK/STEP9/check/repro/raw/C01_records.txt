@@ -1,0 +1,628 @@
+# C01 records; AUDIT doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md at 35a0516
+## A. Record blocks ('##### <ID> — ' headings): 212 ; duplicated block IDs: none
+blocks outside their part's n.3 / n.4: none
+blocks without a readable result word: none
+
+## A1. Every block: ID | part | section | heading line | 'Result and classification' line | result word
+FP-01 | AU1 | 5.3 | 1600 | 1638 | ISSUE
+FP-02 | AU1 | 5.3 | 1659 | 1682 | ISSUE
+FP-03 | AU1 | 5.3 | 1694 | 1722 | ISSUE
+FP-04 | AU1 | 5.3 | 1737 | 1776 | ISSUE
+FP-05 | AU1 | 5.3 | 1789 | 1810 | ISSUE
+FP-06 | AU1 | 5.3 | 1823 | 1848 | ISSUE
+FP-07 | AU1 | 5.3 | 1859 | 1882 | ISSUE
+FP-08 | AU1 | 5.3 | 1894 | 1915 | ISSUE
+FP-09 | AU1 | 5.3 | 1927 | 1946 | ISSUE
+FP-10 | AU1 | 5.3 | 1957 | 1984 | ISSUE
+FP-11 | AU1 | 5.3 | 1998 | 2015 | ISSUE
+FP-12 | AU1 | 5.3 | 2024 | 2047 | ISSUE
+FP-13 | AU1 | 5.3 | 2060 | 2085 | ISSUE
+FP-14 | AU1 | 5.3 | 2096 | 2124 | ISSUE
+FP-15 | AU1 | 5.3 | 2137 | 2159 | ISSUE
+FP-16 | AU1 | 5.3 | 2172 | 2193 | UNKNOWN / NOT ESTABLISHED
+FP-17 | AU1 | 5.3 | 2203 | 2222 | ISSUE
+FP-18 | AU1 | 5.3 | 2235 | 2255 | ISSUE
+FP-19 | AU1 | 5.3 | 2267 | 2289 | ISSUE
+FP-36 | AU1 | 5.3 | 2300 | 2308 | ISSUE
+FP-40 | AU1 | 5.3 | 2316 | 2364 | ISSUE
+RQ-01 | AU2 | 6.3 | 2925 | 2946 | ISSUE
+RQ-02 | AU2 | 6.3 | 2957 | 2980 | ISSUE
+RQ-03 | AU2 | 6.3 | 2992 | 3013 | ISSUE
+RQ-04 | AU2 | 6.3 | 3024 | 3047 | ISSUE
+RQ-05 | AU2 | 6.3 | 3058 | 3077 | ISSUE
+RQ-06 | AU2 | 6.3 | 3086 | 3108 | ISSUE
+RQ-07 | AU2 | 6.3 | 3121 | 3144 | ISSUE
+RQ-08 | AU2 | 6.3 | 3153 | 3172 | ISSUE
+RQ-09 | AU2 | 6.3 | 3182 | 3200 | ISSUE
+RQ-10 | AU2 | 6.3 | 3209 | 3229 | ISSUE
+RQ-11 | AU2 | 6.3 | 3238 | 3261 | ISSUE
+RQ-12 | AU2 | 6.3 | 3271 | 3291 | ISSUE
+RQ-13 | AU2 | 6.3 | 3300 | 3320 | ISSUE
+RQ-14 | AU2 | 6.3 | 3332 | 3358 | ISSUE
+RQ-15 | AU2 | 6.3 | 3369 | 3391 | ISSUE
+RQ-16 | AU2 | 6.3 | 3403 | 3423 | ISSUE
+RQ-17 | AU2 | 6.3 | 3436 | 3459 | ISSUE
+RQ-18 | AU2 | 6.3 | 3472 | 3492 | ISSUE
+RQ-19 | AU2 | 6.3 | 3501 | 3520 | ISSUE
+RQ-20 | AU2 | 6.3 | 3530 | 3549 | ISSUE
+RQ-21 | AU2 | 6.3 | 3561 | 3579 | ISSUE
+RQ-22 | AU2 | 6.3 | 3590 | 3607 | ISSUE
+RQ-23 | AU2 | 6.3 | 3617 | 3639 | ISSUE
+RQ-24 | AU2 | 6.3 | 3650 | 3667 | ISSUE
+RQ-25 | AU2 | 6.3 | 3677 | 3711 | ISSUE
+RQ-26 | AU2 | 6.3 | 3725 | 3753 | ISSUE
+RQ-27 | AU2 | 6.3 | 3767 | 3789 | ISSUE
+RQ-28 | AU2 | 6.3 | 3800 | 3830 | ISSUE
+RQ-29 | AU2 | 6.3 | 3842 | 3875 | ISSUE
+RQ-30 | AU2 | 6.3 | 3890 | 3902 | ISSUE
+RQ-31 | AU2 | 6.3 | 3911 | 3931 | ISSUE
+RQ-50 | AU2 | 6.3 | 3942 | 3975 | ISSUE
+RQ-51 | AU2 | 6.3 | 3992 | 4015 | UNKNOWN / NOT ESTABLISHED
+SB-01 | AU3 | 7.3 | 4503 | 4527 | ISSUE
+SB-03 | AU3 | 7.3 | 4539 | 4569 | ISSUE
+SB-04 | AU3 | 7.3 | 4583 | 4604 | ISSUE
+SB-05 | AU3 | 7.3 | 4616 | 4643 | ISSUE
+SB-06 | AU3 | 7.3 | 4655 | 4673 | ISSUE
+SB-07 | AU3 | 7.3 | 4682 | 4715 | ISSUE
+SB-08 | AU3 | 7.3 | 4726 | 4761 | ISSUE
+SB-09 | AU3 | 7.3 | 4772 | 4794 | ISSUE
+SB-10 | AU3 | 7.3 | 4804 | 4825 | ISSUE
+SB-11 | AU3 | 7.3 | 4835 | 4855 | ISSUE
+SB-12 | AU3 | 7.3 | 4864 | 4884 | ISSUE
+SB-13 | AU3 | 7.3 | 4894 | 4919 | ISSUE
+SB-14 | AU3 | 7.3 | 4929 | 4950 | ISSUE
+SB-15 | AU3 | 7.3 | 4959 | 4978 | ISSUE
+SB-16 | AU3 | 7.3 | 4987 | 5007 | ISSUE
+SB-17 | AU3 | 7.3 | 5018 | 5035 | ISSUE
+SB-18 | AU3 | 7.3 | 5043 | 5073 | ISSUE
+SB-19 | AU3 | 7.3 | 5083 | 5104 | ISSUE
+SB-20 | AU3 | 7.3 | 5113 | 5130 | ISSUE
+SB-21 | AU3 | 7.3 | 5138 | 5152 | ISSUE
+SB-22 | AU3 | 7.3 | 5159 | 5177 | ISSUE
+SB-23 | AU3 | 7.3 | 5189 | 5211 | ISSUE
+SB-24 | AU3 | 7.3 | 5220 | 5246 | ISSUE
+SB-25 | AU3 | 7.3 | 5257 | 5287 | ISSUE
+SB-26 | AU3 | 7.3 | 5299 | 5327 | ISSUE
+SB-27 | AU3 | 7.3 | 5337 | 5361 | ISSUE
+SB-28 | AU3 | 7.3 | 5371 | 5405 | ISSUE
+SB-29 | AU3 | 7.3 | 5419 | 5442 | ISSUE
+SB-30 | AU3 | 7.3 | 5453 | 5491 | ISSUE
+SB-31 | AU3 | 7.3 | 5503 | 5525 | UNKNOWN / NOT ESTABLISHED
+SB-32 | AU3 | 7.3 | 5534 | 5551 | UNKNOWN / NOT ESTABLISHED
+SB-33 | AU3 | 7.3 | 5559 | 5582 | UNKNOWN / NOT ESTABLISHED
+SB-44 | AU3 | 7.3 | 5590 | 5631 | ISSUE
+SB-45 | AU3 | 7.3 | 5643 | 5683 | ISSUE
+SB-02 | AU3 | 7.4 | 5718 | 5754 | MATCH
+SB-46 | AU3 | 7.4 | 5768 | 5805 | MATCH
+XF-01 | AU4 | 8.3 | 6420 | 6441 | ISSUE
+XF-02 | AU4 | 8.3 | 6453 | 6473 | ISSUE
+XF-03 | AU4 | 8.3 | 6484 | 6507 | ISSUE
+XF-04 | AU4 | 8.3 | 6520 | 6543 | ISSUE
+XF-05 | AU4 | 8.3 | 6559 | 6579 | ISSUE
+XF-06 | AU4 | 8.3 | 6591 | 6611 | ISSUE
+XF-07 | AU4 | 8.3 | 6619 | 6637 | ISSUE
+XF-08 | AU4 | 8.3 | 6649 | 6664 | ISSUE
+XF-09 | AU4 | 8.3 | 6674 | 6698 | ISSUE
+XF-10 | AU4 | 8.3 | 6713 | 6726 | ISSUE
+XF-11 | AU4 | 8.3 | 6736 | 6759 | ISSUE
+XF-12 | AU4 | 8.3 | 6769 | 6789 | ISSUE
+XF-13 | AU4 | 8.3 | 6800 | 6820 | ISSUE
+XF-14 | AU4 | 8.3 | 6831 | 6845 | ISSUE
+XF-15 | AU4 | 8.3 | 6856 | 6875 | ISSUE
+XF-16 | AU4 | 8.3 | 6884 | 6912 | ISSUE
+XF-17 | AU4 | 8.3 | 6926 | 6941 | ISSUE
+XF-18 | AU4 | 8.3 | 6952 | 6976 | ISSUE
+XF-19 | AU4 | 8.3 | 6987 | 7006 | ISSUE
+XF-21 | AU4 | 8.3 | 7016 | 7030 | ISSUE
+XF-22 | AU4 | 8.3 | 7041 | 7066 | ISSUE
+XF-23 | AU4 | 8.3 | 7079 | 7094 | ISSUE
+XF-24 | AU4 | 8.3 | 7104 | 7119 | ISSUE
+XF-25 | AU4 | 8.3 | 7132 | 7150 | ISSUE
+XF-26 | AU4 | 8.3 | 7163 | 7180 | ISSUE
+XF-27 | AU4 | 8.3 | 7191 | 7205 | ISSUE
+XF-28 | AU4 | 8.3 | 7216 | 7235 | ISSUE
+XF-29 | AU4 | 8.3 | 7246 | 7268 | ISSUE
+XF-30 | AU4 | 8.3 | 7280 | 7296 | ISSUE
+XF-31 | AU4 | 8.3 | 7306 | 7329 | ISSUE
+XF-32 | AU4 | 8.3 | 7339 | 7354 | ISSUE
+XF-33 | AU4 | 8.3 | 7365 | 7384 | ISSUE
+XF-34 | AU4 | 8.3 | 7393 | 7404 | ISSUE
+XF-35 | AU4 | 8.3 | 7413 | 7425 | ISSUE
+XF-36 | AU4 | 8.3 | 7433 | 7444 | ISSUE
+XF-37 | AU4 | 8.3 | 7452 | 7471 | UNKNOWN / NOT ESTABLISHED
+XF-38 | AU4 | 8.3 | 7480 | 7501 | UNKNOWN / NOT ESTABLISHED
+XF-60 | AU4 | 8.3 | 7510 | 7546 | ISSUE
+XF-61 | AU4 | 8.3 | 7561 | 7586 | ISSUE
+XF-20 | AU4 | 8.4 | 7628 | 7645 | MATCH
+GT-01 | AU5 | 9.3 | 8178 | 8206 | ISSUE
+GT-02 | AU5 | 9.3 | 8220 | 8253 | ISSUE
+GT-03 | AU5 | 9.3 | 8267 | 8288 | ISSUE
+GT-04 | AU5 | 9.3 | 8299 | 8335 | ISSUE
+GT-05 | AU5 | 9.3 | 8351 | 8370 | ISSUE
+GT-06 | AU5 | 9.3 | 8381 | 8407 | ISSUE
+GT-07 | AU5 | 9.3 | 8417 | 8440 | ISSUE
+GT-08 | AU5 | 9.3 | 8453 | 8479 | ISSUE
+GT-09 | AU5 | 9.3 | 8487 | 8510 | ISSUE
+GT-10 | AU5 | 9.3 | 8521 | 8545 | ISSUE
+GT-11 | AU5 | 9.3 | 8559 | 8581 | ISSUE
+GT-12 | AU5 | 9.3 | 8591 | 8611 | ISSUE
+GT-13 | AU5 | 9.3 | 8620 | 8648 | ISSUE
+GT-14 | AU5 | 9.3 | 8665 | 8688 | ISSUE
+GT-15 | AU5 | 9.3 | 8700 | 8717 | ISSUE
+GT-16 | AU5 | 9.3 | 8727 | 8751 | ISSUE
+GT-17 | AU5 | 9.3 | 8762 | 8780 | ISSUE
+GT-18 | AU5 | 9.3 | 8789 | 8821 | ISSUE
+GT-19 | AU5 | 9.3 | 8836 | 8856 | ISSUE
+GT-20 | AU5 | 9.3 | 8866 | 8884 | ISSUE
+GT-21 | AU5 | 9.3 | 8893 | 8913 | ISSUE
+GT-22 | AU5 | 9.3 | 8923 | 8941 | ISSUE
+GT-23 | AU5 | 9.3 | 8950 | 8977 | ISSUE
+GT-24 | AU5 | 9.3 | 8989 | 9009 | ISSUE
+GT-25 | AU5 | 9.3 | 9020 | 9042 | ISSUE
+GT-26 | AU5 | 9.3 | 9051 | 9067 | UNKNOWN / NOT ESTABLISHED
+GT-27 | AU5 | 9.3 | 9075 | 9096 | UNKNOWN / NOT ESTABLISHED
+GT-28 | AU5 | 9.3 | 9104 | 9123 | UNKNOWN / NOT ESTABLISHED
+GT-29 | AU5 | 9.3 | 9131 | 9143 | UNKNOWN / NOT ESTABLISHED
+GT-30 | AU5 | 9.3 | 9151 | 9165 | UNKNOWN / NOT ESTABLISHED
+GT-31 | AU5 | 9.3 | 9173 | 9188 | UNKNOWN / NOT ESTABLISHED
+GT-32 | AU5 | 9.3 | 9197 | 9229 | ISSUE
+GT-51 | AU5 | 9.3 | 9242 | 9273 | ISSUE
+SH-01 | AU6 | 10.3 | 9758 | 9765 | ISSUE
+SH-02 | AU6 | 10.3 | 9772 | 9779 | ISSUE
+SH-03 | AU6 | 10.3 | 9786 | 9793 | ISSUE
+SH-04 | AU6 | 10.3 | 9800 | 9807 | ISSUE
+SH-05 | AU6 | 10.3 | 9814 | 9821 | ISSUE
+SH-06 | AU6 | 10.3 | 9828 | 9835 | ISSUE
+SH-07 | AU6 | 10.3 | 9842 | 9849 | ISSUE
+SH-08 | AU6 | 10.3 | 9856 | 9863 | ISSUE
+SH-09 | AU6 | 10.3 | 9870 | 9877 | ISSUE
+SH-10 | AU6 | 10.3 | 9884 | 9891 | ISSUE
+SH-11 | AU6 | 10.3 | 9898 | 9905 | ISSUE
+SH-12 | AU6 | 10.3 | 9912 | 9919 | ISSUE
+SH-13 | AU6 | 10.3 | 9926 | 9933 | ISSUE
+SH-14 | AU6 | 10.3 | 9940 | 9947 | ISSUE
+SH-15 | AU6 | 10.3 | 9954 | 9961 | ISSUE
+SH-16 | AU6 | 10.3 | 9970 | 9977 | ISSUE
+SH-17 | AU6 | 10.3 | 9984 | 9991 | ISSUE
+SH-18 | AU6 | 10.3 | 9998 | 10005 | ISSUE
+SH-19 | AU6 | 10.3 | 10012 | 10019 | ISSUE
+SH-20 | AU6 | 10.3 | 10026 | 10033 | ISSUE
+SH-21 | AU6 | 10.3 | 10040 | 10047 | ISSUE
+SH-22 | AU6 | 10.3 | 10054 | 10061 | ISSUE
+SH-23 | AU6 | 10.3 | 10068 | 10075 | ISSUE
+SH-24 | AU6 | 10.3 | 10082 | 10089 | ISSUE
+SH-25 | AU6 | 10.3 | 10096 | 10103 | ISSUE
+SH-26 | AU6 | 10.3 | 10110 | 10117 | ISSUE
+SH-27 | AU6 | 10.3 | 10124 | 10131 | ISSUE
+SH-29 | AU6 | 10.3 | 10138 | 10145 | UNKNOWN / NOT ESTABLISHED
+SH-57 | AU6 | 10.3 | 10152 | 10186 | ISSUE
+SH-58 | AU6 | 10.3 | 10200 | 10231 | ISSUE
+SH-59 | AU6 | 10.3 | 10245 | 10272 | ISSUE
+SH-28 | AU6 | 10.4 | 10319 | 10326 | MATCH
+LC-01 | AU7 | 11.3 | 10932 | 10968 | ISSUE
+LC-02 | AU7 | 11.3 | 10985 | 11017 | ISSUE
+LC-03 | AU7 | 11.3 | 11034 | 11060 | ISSUE
+LC-04 | AU7 | 11.3 | 11074 | 11102 | ISSUE
+LC-05 | AU7 | 11.3 | 11115 | 11144 | ISSUE
+LC-06 | AU7 | 11.3 | 11158 | 11184 | ISSUE
+LC-07 | AU7 | 11.3 | 11194 | 11225 | ISSUE
+LC-08 | AU7 | 11.3 | 11239 | 11266 | ISSUE
+LC-09 | AU7 | 11.3 | 11279 | 11303 | ISSUE
+LC-10 | AU7 | 11.3 | 11313 | 11336 | ISSUE
+LC-11 | AU7 | 11.3 | 11346 | 11366 | ISSUE
+LC-12 | AU7 | 11.3 | 11379 | 11405 | ISSUE
+LC-13 | AU7 | 11.3 | 11418 | 11445 | ISSUE
+LC-14 | AU7 | 11.3 | 11458 | 11487 | ISSUE
+LC-15 | AU7 | 11.3 | 11499 | 11528 | ISSUE
+LC-16 | AU7 | 11.3 | 11542 | 11576 | ISSUE
+LC-25 | AU7 | 11.3 | 11592 | 11625 | ISSUE
+
+## A2. Result against place
+(end of A2)
+
+## B. MATCH table rows in n.4 (first cell a record ID of the part), outside record blocks: 121
+FP-20 | AU1 | line 2396 | last cell starts: MATCH with a recorded conflict (the raise texts are replaced
+FP-21 | AU1 | line 2397 | last cell starts: MATCH; flow and state, failure handling; owner A11 (receivin
+FP-22 | AU1 | line 2398 | last cell starts: MATCH (static; occurrence UNKNOWN, P1-S158 (1), (2)); flow a
+FP-23 | AU1 | line 2399 | last cell starts: MATCH; failure handling, logic; owner A11; FP-14 (the other 
+FP-24 | AU1 | line 2400 | last cell starts: MATCH (narrowed: a BrokerTimeoutError at the SL call, broker
+FP-25 | AU1 | line 2401 | last cell starts: MATCH; logic and calculation, defaults and units (a fraction
+FP-26 | AU1 | line 2402 | last cell starts: MATCH (an empty or lower-case side would yield "BUY"; not re
+FP-27 | AU1 | line 2403 | last cell starts: MATCH; logic, failure handling, consistency across component
+FP-28 | AU1 | line 2404 | last cell starts: MATCH (the resolver routes: FP-05; the CO persist failure: F
+FP-29 | AU1 | line 2405 | last cell starts: MATCH (the failure route: FP-06; the rows' fields: FP-17); f
+FP-30 | AU1 | line 2406 | last cell starts: MATCH; flow, consistency across components; owner A11 (file 
+FP-31 | AU1 | line 2407 | last cell starts: MATCH (the empty-id raise and OP's kill: FP-19; the docstrin
+FP-32 | AU1 | line 2408 | last cell starts: MATCH (the literal floor and its effect on what the check ca
+FP-33 | AU1 | line 2409 | last cell starts: MATCH (the row count is not read; on P1's routes the trade r
+FP-34 | AU1 | line 2410 | last cell starts: MATCH; failure handling, consistency across components; owne
+FP-35 | AU1 | line 2411 | last cell starts: MATCH (as the later "expected-absent" texts and BL-7b state;
+FP-37 | AU1 | line 2412 | last cell starts: MATCH (the docstring's "both legs are present": FP-11; the G
+FP-38 | AU1 | line 2413 | last cell starts: MATCH (uses as the comments state; the comment's "Mirrors": 
+FP-39 | AU1 | line 2414 | last cell starts: MATCH; failure handling; owner A11 (the routing), AU2 (the e
+RQ-32 | AU2 | line 4034 | last cell starts: MATCH. Examined: intended against actual; logic and calculat
+RQ-33 | AU2 | line 4035 | last cell starts: MATCH. Examined: intended against actual; logic and calculat
+RQ-34 | AU2 | line 4036 | last cell starts: MATCH (the reads as TRM and OP use them). Examined: intended
+RQ-35 | AU2 | line 4037 | last cell starts: MATCH (the mapping and the setters' contract). Examined: int
+RQ-36 | AU2 | line 4038 | last cell starts: MATCH (lifecycle and liveness). Examined: all six. Owner: A1
+RQ-37 | AU2 | line 4039 | last cell starts: MATCH (the read-failure part; which kill states skip the cyc
+RQ-38 | AU2 | line 4040 | last cell starts: MATCH (the order and the routes). Examined: intended against
+RQ-39 | AU2 | line 4041 | last cell starts: MATCH (call and consequence; the persisted trigger label is 
+RQ-40 | AU2 | line 4042 | last cell starts: MATCH (the guards as designed). Examined: intended against a
+RQ-41 | AU2 | line 4043 | last cell starts: MATCH (the A11 sides). Examined: intended against actual; lo
+RQ-42 | AU2 | line 4044 | last cell starts: MATCH. Examined: intended against actual; flow and state; co
+RQ-43 | AU2 | line 4045 | last cell starts: MATCH (the A11 side of L1-006; no P2 caller of the class). E
+RQ-44 | AU2 | line 4046 | last cell starts: MATCH (the A11 side: the subscription is reachable as wired)
+RQ-45 | AU2 | line 4047 | last cell starts: MATCH (the lock use; the unlocked registration flag is RQ-08
+RQ-46 | AU2 | line 4048 | last cell starts: MATCH (the order of steps and the persist-failure branch). E
+RQ-47 | AU2 | line 4049 | last cell starts: MATCH (the full-success path; the SL-only result is RQ-11, t
+RQ-48 | AU2 | line 4050 | last cell starts: MATCH (the alert after acceptance; no alert on a failed orde
+RQ-49 | AU2 | line 4051 | last cell starts: MATCH (the confirmed long, short and flat cases). Examined: 
+SB-34 | AU3 | line 5707 | last cell starts: MATCH (the stated design; whether the design was wanted is n
+SB-35 | AU3 | line 5708 | last cell starts: MATCH: the comparison is with "the initial SL price" as the 
+SB-36 | AU3 | line 5709 | last cell starts: MATCH for favourable moves and the only-advance rule; the ad
+SB-37 | AU3 | line 5710 | last cell starts: MATCH: the order of broker, memory and store and the failure
+SB-38 | AU3 | line 5711 | last cell starts: MATCH. The token-0 case is SB-17, the history window SB-07. 
+SB-39 | AU3 | line 5712 | last cell starts: MATCH, each as its docstring states. That `disable` has no n
+SB-40 | AU3 | line 5713 | last cell starts: MATCH for definition, schema, loader, validation, read sites
+SB-41 | AU3 | line 5714 | last cell starts: MATCH: the calls exist as the records list them and are unre
+SB-42 | AU3 | line 5715 | last cell starts: MATCH for the consumer map as wired. That STM receives no tr
+SB-43 | AU3 | line 5716 | last cell starts: MATCH, each as its docstring or design text states. The ISSU
+XF-39 | AU4 | line 7606 | last cell starts: MATCH; intended against actual, flow and state, consistency;
+XF-40 | AU4 | line 7607 | last cell starts: MATCH; intended against actual, consistency; A01 (main.py), 
+XF-41 | AU4 | line 7608 | last cell starts: MATCH; flow and state, failure handling; A11 (A01 for the sh
+XF-42 | AU4 | line 7609 | last cell starts: MATCH; intended against actual, logic, failure handling; A11
+XF-43 | AU4 | line 7610 | last cell starts: MATCH; intended against actual, logic, consistency (with A08
+XF-44 | AU4 | line 7611 | last cell starts: MATCH; intended against actual, logic and calculation (signs
+XF-45 | AU4 | line 7612 | last cell starts: MATCH; intended against actual, logic and calculation (signs
+XF-46 | AU4 | line 7613 | last cell starts: MATCH, runtime part UNKNOWN / NOT ESTABLISHED; intended agai
+XF-47 | AU4 | line 7614 | last cell starts: MATCH; intended against actual, consistency (key, loader, co
+XF-48 | AU4 | line 7615 | last cell starts: MATCH (A11 side); flow and state, consistency across compone
+XF-49 | AU4 | line 7616 | last cell starts: MATCH (sequence and call sides); flow and state, failure han
+XF-50 | AU4 | line 7617 | last cell starts: MATCH (the transaction and the compare-and-swap); intended a
+XF-51 | AU4 | line 7618 | last cell starts: MATCH; intended against actual, consistency (label and sign 
+XF-52 | AU4 | line 7619 | last cell starts: MATCH (A11 side); intended against actual, failure handling,
+XF-53 | AU4 | line 7620 | last cell starts: MATCH; intended against actual, consistency across component
+XF-54 | AU4 | line 7621 | last cell starts: MATCH (committed wiring); intended against actual, consisten
+XF-55 | AU4 | line 7622 | last cell starts: MATCH; failure handling, flow and state, intended against ac
+XF-56 | AU4 | line 7623 | last cell starts: MATCH; flow and state (threads, locks), failure handling; A0
+XF-57 | AU4 | line 7624 | last cell starts: MATCH; consistency across components, intended against actua
+XF-58 | AU4 | line 7625 | last cell starts: MATCH; flow and state, consistency (classification by the fi
+XF-59 | AU4 | line 7626 | last cell starts: MATCH (the helpers as helpers); failure handling, logic (fal
+GT-33 | AU5 | line 9295 | last cell starts: MATCH with a recorded conflict, on the "names the earlier" l
+GT-34 | AU5 | line 9296 | last cell starts: MATCH: three sources state the reuse. Categories: intended a
+GT-35 | AU5 | line 9297 | last cell starts: MATCH: every source that describes the route describes it as
+GT-36 | AU5 | line 9298 | last cell starts: MATCH: wiring and cadence as stated; the tick contract holds
+GT-37 | AU5 | line 9299 | last cell starts: MATCH for the branch's own behaviour. The comment's "all cal
+GT-38 | AU5 | line 9300 | last cell starts: MATCH. The failure, race and adoption cases are GT-04, GT-06
+GT-39 | AU5 | line 9301 | last cell starts: MATCH: the cache is rebuilt from the durable rows before any
+GT-40 | AU5 | line 9302 | last cell starts: MATCH for the pass order, the Y4 exception branch and the al
+GT-41 | AU5 | line 9303 | last cell starts: MATCH: a second observer cannot close or release twice throu
+GT-42 | AU5 | line 9304 | last cell starts: MATCH: costs carry the delivery product, the release carries
+GT-43 | AU5 | line 9305 | last cell starts: MATCH for the stated rules (unknown left alone, forensic bef
+GT-44 | AU5 | line 9306 | last cell starts: MATCH: every A11 insert and read uses the store's named meth
+GT-45 | AU5 | line 9307 | last cell starts: MATCH for the call and its use of A04's translated fields (`
+GT-46 | AU5 | line 9308 | last cell starts: MATCH for the calls (arguments, order and offsets). The unch
+GT-47 | AU5 | line 9309 | last cell starts: MATCH for the warnings, the defer branch and the absence of 
+GT-48 | AU5 | line 9310 | last cell starts: MATCH: each key reaches the use its sources state, with defa
+GT-49 | AU5 | line 9311 | last cell starts: MATCH: on both A11 GTT paths a zero or missing LTP is treate
+GT-50 | AU5 | line 9312 | last cell starts: MATCH for the lock scopes and thread placement as the source
+SH-30 | AU6 | line 10291 | last cell starts: MATCH: every handler is a no-op and the table stays empty, a
+SH-31 | AU6 | line 10292 | last cell starts: MATCH (plain: no intent sources conflict; the difference bet
+SH-32 | AU6 | line 10293 | last cell starts: MATCH: the bus and the publishers do what EV4 states. The co
+SH-33 | AU6 | line 10294 | last cell starts: MATCH: construction failure does not break start-up or tradi
+SH-34 | AU6 | line 10295 | last cell starts: MATCH at A11's side: the tracker's restore does what IS-336 
+SH-35 | AU6 | line 10296 | last cell starts: MATCH: the recorder is a separate raw-data layer configured 
+SH-36 | AU6 | line 10297 | last cell starts: MATCH: the tracker answers what its docstring and the caller
+SH-37 | AU6 | line 10298 | last cell starts: MATCH: identical enforcement on the three paths, as stated. 
+SH-38 | AU6 | line 10299 | last cell starts: MATCH: each key is defined, validated, read and used as its 
+SH-39 | AU6 | line 10300 | last cell starts: MATCH: the key is read and used as grouping labels, re-banda
+SH-40 | AU6 | line 10301 | last cell starts: MATCH: the table and its two write helpers are as SH9 and SH
+SH-41 | AU6 | line 10302 | last cell starts: MATCH: the recorder uses the raw-dict contract as the docstr
+SH-42 | AU6 | line 10303 | last cell starts: MATCH: the signs are as the schema, the doc, the docstrings 
+SH-43 | AU6 | line 10304 | last cell starts: MATCH: the arithmetic is the stated formula with the stated 
+SH-44 | AU6 | line 10305 | last cell starts: MATCH: the labels follow the docstring and the tests; re-ban
+SH-45 | AU6 | line 10306 | last cell starts: MATCH: comparisons, order, boundary and P&L follow SH6, SH7 
+SH-46 | AU6 | line 10307 | last cell starts: MATCH for the parts named: inning 1's fields, persistence, a
+SH-47 | AU6 | line 10308 | last cell starts: MATCH with a recorded conflict: SH4 is where the earlier loc
+SH-48 | AU6 | line 10309 | last cell starts: MATCH: the token is resolved through the cache, an unknown t
+SH-49 | AU6 | line 10310 | last cell starts: MATCH: the helpers return what their docstrings state, and F
+SH-50 | AU6 | line 10311 | last cell starts: MATCH: one roll-up per `PositionClosed` from the trade row, 
+SH-51 | AU6 | line 10312 | last cell starts: MATCH: one construction, two asynchronous subscriptions, eac
+SH-52 | AU6 | line 10313 | last cell starts: MATCH: the enrichment keys on the broker id that is the `ord
+SH-53 | AU6 | line 10314 | last cell starts: MATCH: the tracker's shared dictionaries are guarded as SH14
+SH-54 | AU6 | line 10315 | last cell starts: MATCH: the records are raw facts read only by reports, dashb
+SH-55 | AU6 | line 10316 | last cell starts: MATCH for the parts named: per-date idempotence, mark before
+SH-56 | AU6 | line 10317 | last cell starts: MATCH for the parts named: the P&L, the update, the pop on s
+LC-17 | AU7 | line 11652 | last cell starts: MATCH: no A11 decision rests on the filter's membership, so 
+LC-18 | AU7 | line 11653 | last cell starts: MATCH (construction as the A01 rows and the cited texts stat
+LC-19 | AU7 | line 11654 | last cell starts: MATCH on the A11 side (every A11 status write is within the 
+LC-20 | AU7 | line 11655 | last cell starts: MATCH at the committed values (no floor or fallback changes 
+LC-21 | AU7 | line 11656 | last cell starts: MATCH on the reached A11 consumers (each applies the unit it
+LC-22 | AU7 | line 11657 | last cell starts: MATCH (each call names a method the passed adapter defines; 
+LC-23 | AU7 | line 11658 | last cell starts: MATCH (no A11 entry-side or exit decision reads the list, as
+LC-24 | AU7 | line 11659 | last cell starts: MATCH (at most one terminal close, one release and one Posit
+table rows inside record blocks (not counted): none
+duplicated row IDs: none ; IDs both a block and a row: none
+rows whose last cell does not start with MATCH: none
+
+## C. Counts by part: counted (blocks + n.4 rows) against AUDIT 14.1
+part | ISSUE counted/14.1 | UNKNOWN counted/14.1 | MATCH counted/14.1 (of which blocks) | records counted/14.1 | 14.1 line | result
+AU1 | 20/20 | 1/1 | 19/19 (0) | 40/40 | 12741 | EQUAL
+AU2 | 32/32 | 1/1 | 18/18 (0) | 51/51 | 12742 | EQUAL
+AU3 | 31/31 | 3/3 | 12/12 (2) | 46/46 | 12743 | EQUAL
+AU4 | 37/37 | 2/2 | 22/22 (1) | 61/61 | 12744 | EQUAL
+AU5 | 27/27 | 6/6 | 18/18 (0) | 51/51 | 12745 | EQUAL
+AU6 | 30/30 | 1/1 | 28/28 (1) | 59/59 | 12746 | EQUAL
+AU7 | 17/17 | 0/0 | 8/8 (0) | 25/25 | 12747 | EQUAL
+Total | 194/194 | 14/14 | 125/125 | 333/333 | 12748 | EQUAL
+
+## C1. Record IDs by part against the 14.1 lists
+AU1 14.1 line 12754 | listed 40 | counted 40 | listed not counted: none | counted not listed: none
+AU2 14.1 line 12755 | listed 51 | counted 51 | listed not counted: none | counted not listed: none
+AU3 14.1 line 12756 | listed 46 | counted 46 | listed not counted: none | counted not listed: none
+AU4 14.1 line 12757 | listed 61 | counted 61 | listed not counted: none | counted not listed: none
+AU5 14.1 line 12758 | listed 51 | counted 51 | listed not counted: none | counted not listed: none
+AU6 14.1 line 12759 | listed 59 | counted 59 | listed not counted: none | counted not listed: none
+AU7 14.1 line 12760 | listed 25 | counted 25 | listed not counted: none | counted not listed: none
+FP-41 as a block or an n.4 row: none
+ISSUE + UNKNOWN blocks: 208 ; ISSUE 194 ; UNKNOWN 14
+UNKNOWN / NOT ESTABLISHED block IDs: FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, SH-29
+
+## D. Audit Findings Register, A11 findings table: header line 2136 ; columns 15
+columns: Finding ID | Component | Area and flow | Finding | Issue category | AUDIT record | Intended behaviour and its source | Code path | Actual behaviour and effective value | Evidence | Classification | Severity or impact | Raised with Rama | Agreed treatment (Phase 2 input), or OPEN | Status
+rows: 208 ; rows with a column count other than 15 : none
+duplicated register IDs: none
+register IDs not ISSUE/UNKNOWN blocks: none
+ISSUE/UNKNOWN blocks not in the register: none
+MATCH IDs entered in the register: none
+register row order equals the AUDIT block order: True
+
+## E. Row by row (only differences are listed in full; every row's verdict at the end)
+TITLE: kept draft wording replaced by '(…)' RQ-07 register line 2165 AUDIT line 3121
+TITLE: kept draft wording replaced by '(…)' RQ-08 register line 2166 AUDIT line 3153
+TITLE: kept draft wording replaced by '(…)' RQ-09 register line 2167 AUDIT line 3182
+TITLE: kept draft wording replaced by '(…)' RQ-10 register line 2168 AUDIT line 3209
+no evidence field: RQ-13 | cell: no separate evidence field in the AUDIT record; its evidence is cited in its other fields (AUDIT line 3300)
+TITLE: kept draft wording replaced by '(…)' RQ-24 register line 2182 AUDIT line 3650
+TITLE: kept draft wording replaced by '(…)' RQ-31 register line 2189 AUDIT line 3911
+TITLE: kept draft wording replaced by '(…)' SB-04 register line 2194 AUDIT line 4583
+no evidence field: SB-07 | cell: no separate evidence field in the AUDIT record; its evidence is cited in its other fields (AUDIT line 4682)
+TITLE: kept draft wording replaced by '(…)' SB-19 register line 2209 AUDIT line 5083
+no evidence field: SB-24 | cell: no separate evidence field in the AUDIT record; its evidence is cited in its other fields (AUDIT line 5220)
+TITLE DIFFERS XF-36 register line 2260 AUDIT line 7433
+   register: `_FillEntry`'s docstring says the four LIMIT_TRIPLE entry fields are "populated for symmetry" on exit legs, and no exit-leg construction populates them (corrected at check: AU4 check A, XF-36; RESOLUTION 6 (AU4)) (…)
+   AUDIT   : `_FillEntry`'s docstring says the four LIMIT_TRIPLE entry fields are "populated for symmetry" on exit legs, and no exit-leg construction populates them (corrected at check: AU4 check A, XF-36; RESOLUTION 6 (AU4)) Draft wording: «`_FillEntry` describes the exit-leg protocol and direction as "not consulted", and the exit-fill handler reads both» (ISSUE, minor)
+TITLE: kept draft wording replaced by '(…)' SH-13 register line 2310 AUDIT line 9926
+
+## F. Summary of the row checks (rows: 208 )
+finding = record title, exactly: 198 ; equal after the AUDIT's kept draft wording is removed (register ends '(…)'): 9 ; different: ['XF-36']
+'AUDIT record' cell = '<section>, <ID>': 208 ; different: none
+classification cell's result word = block result word: 208 ; different: none
+'(AUDIT line N)' references equal to the field line: 1245 ; different: none
+cells without a field or a line reference: none
+cell openings found in the field text (raw): 1661 ; only after removing kept draft wording: 0  ; not found: none
+status by result:
+   ISSUE | AGREED | 194
+   UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | 14
+register rows by classification word: {'ISSUE': 194, 'UNKNOWN / NOT ESTABLISHED': 14}
+register rows by part (ISSUE/UNKNOWN): AU1 20/1, AU2 32/1, AU3 31/3, AU4 37/2, AU5 27/6, AU6 30/1, AU7 17/0
+
+## G. Register A11 header lines
+line 1903 : **Source:** `A11_AUDIT_2026-12-16.md` (DRAFT; committed at `b7a0377`; its Revision 1, after ChatGPT's step-7 review of 17-Dec-2026 had not passed the AUDIT (M-01 to M-05), passed ChatGPT's step-7 follow-up review of the same day with qualifications, Document 04, section 4, step 7, and was committed at `84749ee`, with the status correction SC-1 of its section 15.5 committed at `e00a1e4`; not approv ...
+line 1905 : **Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31 and SH-29), as classified in the AUDIT, sections 5.3, 6.3, 7.3, 8.3, 9.3, 10.3, 11.3 and 14.1 (parts AU1 to AU7: ISSUE 20, 32, 31, 37, 27, 30 and 17; UNKNOWN / NOT ESTABLISHED 1, 1, 3, 2, 6, 1 and 0); KNOWN DEFECT giv ...
+counts line 2349 : | Result | Entries |
+counts line 2350 : |---|---|
+counts line 2351 : | ISSUE | 194 (KNOWN DEFECT: none given; 5 contested readings, none given: RQ-06, RQ-26, XF-22, GT-13 and GT-18; treatment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), pending for 0) |
+counts line 2352 : | UNKNOWN / NOT ESTABLISHED | 14 |
+counts line 2353 : | **Entries** | **208** |
+
+## H. Verdict per register row: ID | register line | verdict
+FP-01 | 2138 | OK
+FP-02 | 2139 | OK
+FP-03 | 2140 | OK
+FP-04 | 2141 | OK
+FP-05 | 2142 | OK
+FP-06 | 2143 | OK
+FP-07 | 2144 | OK
+FP-08 | 2145 | OK
+FP-09 | 2146 | OK
+FP-10 | 2147 | OK
+FP-11 | 2148 | OK
+FP-12 | 2149 | OK
+FP-13 | 2150 | OK
+FP-14 | 2151 | OK
+FP-15 | 2152 | OK
+FP-16 | 2153 | OK
+FP-17 | 2154 | OK
+FP-18 | 2155 | OK
+FP-19 | 2156 | OK
+FP-36 | 2157 | OK
+FP-40 | 2158 | OK
+RQ-01 | 2159 | OK
+RQ-02 | 2160 | OK
+RQ-03 | 2161 | OK
+RQ-04 | 2162 | OK
+RQ-05 | 2163 | OK
+RQ-06 | 2164 | OK
+RQ-07 | 2165 | title = AUDIT title with its kept draft wording replaced by '(…)'
+RQ-08 | 2166 | title = AUDIT title with its kept draft wording replaced by '(…)'
+RQ-09 | 2167 | title = AUDIT title with its kept draft wording replaced by '(…)'
+RQ-10 | 2168 | title = AUDIT title with its kept draft wording replaced by '(…)'
+RQ-11 | 2169 | OK
+RQ-12 | 2170 | OK
+RQ-13 | 2171 | no-evidence-field
+RQ-14 | 2172 | OK
+RQ-15 | 2173 | OK
+RQ-16 | 2174 | OK
+RQ-17 | 2175 | OK
+RQ-18 | 2176 | OK
+RQ-19 | 2177 | OK
+RQ-20 | 2178 | OK
+RQ-21 | 2179 | OK
+RQ-22 | 2180 | OK
+RQ-23 | 2181 | OK
+RQ-24 | 2182 | title = AUDIT title with its kept draft wording replaced by '(…)'
+RQ-25 | 2183 | OK
+RQ-26 | 2184 | OK
+RQ-27 | 2185 | OK
+RQ-28 | 2186 | OK
+RQ-29 | 2187 | OK
+RQ-30 | 2188 | OK
+RQ-31 | 2189 | title = AUDIT title with its kept draft wording replaced by '(…)'
+RQ-50 | 2190 | OK
+RQ-51 | 2191 | OK
+SB-01 | 2192 | OK
+SB-03 | 2193 | OK
+SB-04 | 2194 | title = AUDIT title with its kept draft wording replaced by '(…)'
+SB-05 | 2195 | OK
+SB-06 | 2196 | OK
+SB-07 | 2197 | no-evidence-field
+SB-08 | 2198 | OK
+SB-09 | 2199 | OK
+SB-10 | 2200 | OK
+SB-11 | 2201 | OK
+SB-12 | 2202 | OK
+SB-13 | 2203 | OK
+SB-14 | 2204 | OK
+SB-15 | 2205 | OK
+SB-16 | 2206 | OK
+SB-17 | 2207 | OK
+SB-18 | 2208 | OK
+SB-19 | 2209 | title = AUDIT title with its kept draft wording replaced by '(…)'
+SB-20 | 2210 | OK
+SB-21 | 2211 | OK
+SB-22 | 2212 | OK
+SB-23 | 2213 | OK
+SB-24 | 2214 | no-evidence-field
+SB-25 | 2215 | OK
+SB-26 | 2216 | OK
+SB-27 | 2217 | OK
+SB-28 | 2218 | OK
+SB-29 | 2219 | OK
+SB-30 | 2220 | OK
+SB-31 | 2221 | OK
+SB-32 | 2222 | OK
+SB-33 | 2223 | OK
+SB-44 | 2224 | OK
+SB-45 | 2225 | OK
+XF-01 | 2226 | OK
+XF-02 | 2227 | OK
+XF-03 | 2228 | OK
+XF-04 | 2229 | OK
+XF-05 | 2230 | OK
+XF-06 | 2231 | OK
+XF-07 | 2232 | OK
+XF-08 | 2233 | OK
+XF-09 | 2234 | OK
+XF-10 | 2235 | OK
+XF-11 | 2236 | OK
+XF-12 | 2237 | OK
+XF-13 | 2238 | OK
+XF-14 | 2239 | OK
+XF-15 | 2240 | OK
+XF-16 | 2241 | OK
+XF-17 | 2242 | OK
+XF-18 | 2243 | OK
+XF-19 | 2244 | OK
+XF-21 | 2245 | OK
+XF-22 | 2246 | OK
+XF-23 | 2247 | OK
+XF-24 | 2248 | OK
+XF-25 | 2249 | OK
+XF-26 | 2250 | OK
+XF-27 | 2251 | OK
+XF-28 | 2252 | OK
+XF-29 | 2253 | OK
+XF-30 | 2254 | OK
+XF-31 | 2255 | OK
+XF-32 | 2256 | OK
+XF-33 | 2257 | OK
+XF-34 | 2258 | OK
+XF-35 | 2259 | OK
+XF-36 | 2260 | TITLE DIFFERS
+XF-37 | 2261 | OK
+XF-38 | 2262 | OK
+XF-60 | 2263 | OK
+XF-61 | 2264 | OK
+GT-01 | 2265 | OK
+GT-02 | 2266 | OK
+GT-03 | 2267 | OK
+GT-04 | 2268 | OK
+GT-05 | 2269 | OK
+GT-06 | 2270 | OK
+GT-07 | 2271 | OK
+GT-08 | 2272 | OK
+GT-09 | 2273 | OK
+GT-10 | 2274 | OK
+GT-11 | 2275 | OK
+GT-12 | 2276 | OK
+GT-13 | 2277 | OK
+GT-14 | 2278 | OK
+GT-15 | 2279 | OK
+GT-16 | 2280 | OK
+GT-17 | 2281 | OK
+GT-18 | 2282 | OK
+GT-19 | 2283 | OK
+GT-20 | 2284 | OK
+GT-21 | 2285 | OK
+GT-22 | 2286 | OK
+GT-23 | 2287 | OK
+GT-24 | 2288 | OK
+GT-25 | 2289 | OK
+GT-26 | 2290 | OK
+GT-27 | 2291 | OK
+GT-28 | 2292 | OK
+GT-29 | 2293 | OK
+GT-30 | 2294 | OK
+GT-31 | 2295 | OK
+GT-32 | 2296 | OK
+GT-51 | 2297 | OK
+SH-01 | 2298 | OK
+SH-02 | 2299 | OK
+SH-03 | 2300 | OK
+SH-04 | 2301 | OK
+SH-05 | 2302 | OK
+SH-06 | 2303 | OK
+SH-07 | 2304 | OK
+SH-08 | 2305 | OK
+SH-09 | 2306 | OK
+SH-10 | 2307 | OK
+SH-11 | 2308 | OK
+SH-12 | 2309 | OK
+SH-13 | 2310 | title = AUDIT title with its kept draft wording replaced by '(…)'
+SH-14 | 2311 | OK
+SH-15 | 2312 | OK
+SH-16 | 2313 | OK
+SH-17 | 2314 | OK
+SH-18 | 2315 | OK
+SH-19 | 2316 | OK
+SH-20 | 2317 | OK
+SH-21 | 2318 | OK
+SH-22 | 2319 | OK
+SH-23 | 2320 | OK
+SH-24 | 2321 | OK
+SH-25 | 2322 | OK
+SH-26 | 2323 | OK
+SH-27 | 2324 | OK
+SH-29 | 2325 | OK
+SH-57 | 2326 | OK
+SH-58 | 2327 | OK
+SH-59 | 2328 | OK
+LC-01 | 2329 | OK
+LC-02 | 2330 | OK
+LC-03 | 2331 | OK
+LC-04 | 2332 | OK
+LC-05 | 2333 | OK
+LC-06 | 2334 | OK
+LC-07 | 2335 | OK
+LC-08 | 2336 | OK
+LC-09 | 2337 | OK
+LC-10 | 2338 | OK
+LC-11 | 2339 | OK
+LC-12 | 2340 | OK
+LC-13 | 2341 | OK
+LC-14 | 2342 | OK
+LC-15 | 2343 | OK
+LC-16 | 2344 | OK
+LC-25 | 2345 | OK

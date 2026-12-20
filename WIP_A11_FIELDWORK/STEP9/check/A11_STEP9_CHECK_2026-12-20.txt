@@ -798,7 +798,34 @@ class either way.
 
 3. PART B — REPRODUCTION OF THE DRAFTING HELPER'S SCRIPTS
 ---------------------------------------------------------
-STATUS: IN PROGRESS
+STATUS: DONE
+My script and raw files: work/v80_repro.py ("copy", then "compare") -> raw/V80_repro_changes.txt and
+raw/V80_repro_compare.txt; the copies are in repro/work/, their outputs in repro/raw/.
+- Copy (about 15:37 IST): the 21 files of draft/work/ (20 scripts and lib.py) copied into repro/work/; 20 are byte
+  for byte equal to their source. One change (raw/V80_repro_changes.txt): lib.py line 16, before
+  'RAW = FIELD + "/draft/raw"', after 'RAW = FIELD + "/check/repro/raw"' (lib.py source 098d456a, copy 90be08bd).
+  Every write of the scripts goes through lib.Out (lib.py lines 79 to 82, into RAW); there is no other write, and
+  their git calls are read-only (show, log, diff, rev-parse, rev-list, cat-file -e, in REPO). Reads kept as they are:
+  c13_table.py lines 90, 108 and 125 read C03_severity.txt, C02_treatments.txt and C04_questions.txt through
+  lib.RAW, so its copy read the copies' own outputs in repro/raw/ (EQUAL to draft/raw/, below); c99_selfcheck.py
+  reads draft/raw/ through its own constants (lines 50 to 53), the results file, and every file of briefs/ (line 170).
+- Run (15:39 to 15:40 IST), in the drafting helper's order, each as
+  'python3 -I -B /home/user/a11_step9_fieldwork/check/repro/work/<name>.py': c00_pins, c01_records, c02_treatments,
+  c03_explore, c03_severity, c04_questions, c05_unknown, c06_study_refined, c07_inherited, c08_handoffs,
+  c09_records_b22, c10_deviations, c11_phase2, c12_evidence_refs, c13_counts, c13_table, c14_registers,
+  c15_denominator, c50_step10, c99_selfcheck. All 20 ran to the end with exit code 0; none failed; 20 files written.
+- Compare (raw/V80_repro_compare.txt): 20 files on each side, the same names; EQUAL 19, DIFFERENT 1, MISSING 0.
+  The 19 EQUAL files are the outputs of c00 to c15 and c50 (C00_pins.txt to C50_step10.txt), as its results lines
+  1221 to 1223 state for its own rerun ("all 19 raw files came out byte for byte the same").
+  DIFFERENT: C99_selfcheck.txt (draft/raw/ 5a95f1fa, repro/raw/ 123f7a72; 791 lines each; 5 lines differ: 61, 109,
+  111, 260 and 691). In all five the difference is where among the briefs a quotation is placed: for "Handling: FOR
+  CLAUDE" (results lines 43 and 1175) the copy names brief:BRIEF_STEP9_CHECKER.md:92 where the drafting helper's file
+  names brief:BRIEF_STEP9_DRAFTER.md:37 (lines 61, 111, 260, 691); for results line 1072 the copy adds
+  brief:BRIEF_STEP9_CHECKER.md to the briefs named near it (line 109). Both briefs hold those words (CHECKER brief
+  line 92, DRAFTER brief line 37). No count line of the file differs. The briefs/ folder changed after the drafting
+  helper's run: its C99_selfcheck.txt has the file time 12:11 IST (20-Dec-2026), BRIEF_STEP9_CHECKER.md and
+  BRIEF_STEP9_COMMON.md 12:41 IST; its START_LOG.md (lines 5, 26 and 27) records two briefs, COMMON Revision 3
+  (4a3354c5) and DRAFTER (1026abb8); the COMMON brief is now c9d44ccb. Listed as S9-X06 (section 9).
 
 4. PART C — PRESENCE ON THE TEMPORARY BRANCH
 --------------------------------------------

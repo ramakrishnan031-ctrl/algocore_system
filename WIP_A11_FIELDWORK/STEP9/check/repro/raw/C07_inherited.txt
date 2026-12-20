@@ -1,0 +1,346 @@
+# C07 inherited items and earlier topics (registers at 7b83e37 and 35a0516; AUDIT at 35a0516)
+
+## A. Files changed between 7b83e37 and 35a0516 (git diff --name-status)
+M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md | registers
+M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md | registers
+M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md | registers
+M doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md | registers
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_STUDY_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md | A11 topic folder
+A doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | A11 topic folder
+counts: {'A11 topic folder': 12, 'registers': 4, 'other': 0}
+
+## B. Register changes per A11 commit (16 commits), classified
+commit 1c164c9 | A11 opened: Topic Completion Register (IN PROGRESS) and D-52
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 19, 'OTHER': 2}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 584
+       OTHER - line 200 | section: ## Topics not yet opened | A11 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous
+       OTHER + line 219 | section: ## Topics not yet opened | A12 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous
+    DR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 14}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 300
+commit 5b97a5a | A11: STUDY and evidence committed as DRAFT; D-53; TCR
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 6}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 685
+    DR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 14}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 361
+commit 5537631 | A11: AUDIT method recorded (D-54); TCR
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 4}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 458
+    DR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 14}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 326
+commit b7a0377 | A11: AUDIT and intent-sources evidence committed as DRAFT; D-55; TCR
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 6}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 458
+    DR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 14}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 352
+commit 84749ee | A11: AUDIT Revision 1 (step-7 follow-up, M-01 to M-06); TCR
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 4}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 516
+commit e00a1e4 | A11: AUDIT status correction SC-1 (section 15.5)
+commit 1bbf18a | A11: issue discussion batch B00 recorded
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 237}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 872
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 89}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 711
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 10}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 799
+commit c9065ff | A11: issue discussion part AU1 recorded (batches B01 and B02)
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 59}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 937
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 132}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 682
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 706
+commit 1863dad | A11: issue discussion part AU2 recorded (batches B03, B04 and B05)
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 90}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 1127
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 132}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 845
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 755
+commit b1befd7 | A11: issue discussion part AU3 recorded (batches B06, B07 and B08)
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 90}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 1252
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 148}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 950
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 705
+commit 7059055 | A11: issue discussion part AU4 recorded (batches B09, B10, B11 and B12)
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 129}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 1062
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 100}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 877
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 830
+commit bd43e29 | A11: issue discussion part AU5 recorded (batches B13, B14 and B15)
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 96}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 1038
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 148}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 917
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 804
+commit 32b5509 | A11: issue discussion part AU6 recorded (batches B16 to B19)
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 110}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 1179
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 116}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 951
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 823
+commit 8a9c161 | A11: issue discussion part AU7 recorded (batches B20 and B21)
+    AFR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 65}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 1222
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 148}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 949
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 893
+commit 4ead07a | A11: issue discussion batch B22 recorded; step 8 complete
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 356}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 1067
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 8}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 959
+commit 35a0516 | A11: step 9 started; D-56, A11-84, ChatGPT's B22 PUSH VERIFIED
+    OIR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 20}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 403
+    TCR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 4}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 786
+    DR changed lines (- old, + new) by class: {'revision-history line': 2, 'A11 part': 14}
+       revision-history line (old line 5, new line 5): newer text begins with the older text: True | appended characters: 348
+
+## C. Register changes 7b83e37 -> 35a0516, classified
+AFR | lines (as wc -l counts them) 1899 -> 2353 | changed lines by class: {'revision-history line': 2, 'A11 part': 454}
+    A11 sections touched: ['## A11 — Position management, protection and trade exits']
+OIR | lines (as wc -l counts them) 6570 -> 7923 | changed lines by class: {'revision-history line': 2, 'A11 part': 1353}
+    A11 sections touched: ['## A11 — Position management, protection and trade exits']
+TCR | lines (as wc -l counts them) 200 -> 219 | changed lines by class: {'revision-history line': 2, 'A11 part': 19, 'OTHER': 2}
+    OTHER - line 200 | section: ## Topics not yet opened | A11 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous
+    OTHER + line 219 | section: ## Topics not yet opened | A12 to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous
+    A11 sections touched: ['## A11 — Position management, protection and trade exits']
+DR | lines (as wc -l counts them) 723 -> 793 | changed lines by class: {'revision-history line': 2, 'A11 part': 70}
+    A11 sections touched: ['## D-52 — A11 opening decisions: the protective and exit cod', "## D-53 — A11 STUDY: the helpers' effort in Rounds 4 to 10, ", '## D-54 — A11 AUDIT method: the parts, the allocation and it', '## D-55 — A11 AUDIT: the operative allocation manifest, the ', '## D-56 — A11 step 9: a separate gate, the checks, the two h']
+SI | lines (as wc -l counts them) 113 -> 113 | changed lines by class: none
+
+OTHER changed lines, per commit (B): 2
+OTHER changed lines, overall (C): 2
+revision-history lines not simply appended: none
+
+AUDIT 4.1 (lines 1068-1290): entries 200, for 169 distinct keys
+
+## D. AUDIT 2.4 (lines 442-615): 169 data rows; each earlier record looked up in the Audit Findings Register
+key | manifest form | topic ID | AFR line at 35a0516 (at 7b83e37) | row text equal at both commits | stated register place
+B-001 | L1 | A01 C11 | 73 (73) | True | -
+B-002 | L1 | A01 C14 | 76 (76) | True | -
+B-003 | L1 | A01 C15 | 77 (77) | True | -
+B-004 | L1 | A01 C36a | 94 (94) | True | -
+B-005 | L1 | A01 C37 | 97 (97) | True | -
+B-006 | L1 | A01 B-36 | 108 (108) | True | -
+B-007 | L1 | A01 M-28 | 146 (146) | True | -
+B-008 | L1 | A01 M-31 | 149 (149) | True | -
+B-009 | L1 | A01 M-44 | - | - | -
+B-010 | L1 | A02 T-14 | 267 (267) | True | -
+B-011 | L1 | A02 K-07 | 303 (303) | True | -
+B-012 | L1 | A02 K-12 | 308 (308) | True | -
+B-013 | L1 | A02 K-21 | 317 (317) | True | -
+B-014 | L1 | A02 K-22 | 318 (318) | True | -
+B-015 | L1 | A02 K-28 | 324 (324) | True | -
+B-016 | L1 | A03 H-05 | 387 (387) | True | -
+B-017 | L1 | A03 H-10 | 392 (392) | True | -
+B-018 | L1 | A03 H-17 | 399 (399) | True | -
+B-019 | L1 | A03 P-01 | 423 (423) | True | -
+B-020 | L1 | A03 P-05 | 427 (427) | True | -
+B-021 | L1 | A03 Q-04 | 439 (439) | True | -
+B-022 | L1 | A03 Q-06 | 441 (441) | True | -
+B-023 | L1 | A03 Q-07 | 442 (442) | True | -
+B-024 | L1 | A03 Q-08 | 443 (443) | True | -
+B-025 | L1 | A03 Q-09 | 444 (444) | True | -
+B-026 | L1 | A03 Q-12 | 447 (447) | True | -
+B-027 | L1 | A03 Q-25 | 459 (459) | True | -
+B-028 | L1 | A03 R-02 | 462 (462) | True | -
+B-029 | L1 | A03 R-03 | 463 (463) | True | -
+B-030 | L1 | A03 R-34 | - | - | -
+B-031 | L1 | A03 U-06 | 481 (481) | True | -
+B-032 | L1 | A03 U-28 | 501 (501) | True | -
+B-033 | L1 | A04 OA-12 | 776 (776) | True | -
+B-034 | L1 | A04 OA-17 | 781 (781) | True | -
+B-035 | L1 | A04 OA-22 | 786 (786) | True | -
+B-036 | L1 | A04 OA-24 | 788 (788) | True | -
+B-037 | L1 | A04 OA-25 | 789 (789) | True | -
+B-038 | L1 | A04 RD-01 | 792 (792) | True | -
+B-039 | L1 | A04 RD-08 | 799 (799) | True | -
+B-040 | L1 | A04 RD-12 | 803 (803) | True | -
+B-041 | L1 | A04 RD-16 | 807 (807) | True | -
+B-042 | L1 | A04 RD-22 | - | - | -
+B-043 | L1 | A04 CS-01 | 810 (810) | True | -
+B-044 | L1 | A04 CS-04 | 813 (813) | True | -
+B-045 | L1 | A04 CS-10 | 817 (817) | True | -
+B-046 | L1 | A04 CS-12 | 819 (819) | True | -
+B-047 | L1 | A04 RL-04 | 823 (823) | True | -
+B-048 | L1 | A04 MO-05 | 839 (839) | True | -
+B-049 | L1 | A04 MO-16 | 850 (850) | True | -
+B-050 | L1 | A04 PR-01 | 863 (863) | True | -
+B-051 | L1 | A04 PR-13 | 875 (875) | True | -
+B-052 | L1 | A04 CG-06 | 883 (883) | True | -
+B-053 | L1 | A04 CG-11 | 888 (888) | True | -
+B-054 | L1 | A04 CG-12 | 889 (889) | True | -
+B-055 | L1 | A04 CG-15 | 892 (892) | True | -
+B-056 | L1 | A04 CG-26 | - | - | -
+B-057 | L1 | A05 LF-12 | 970 (970) | True | -
+B-058 | L1 | A05 CA-01 | 979 (979) | True | -
+B-059 | L1 | A05 CA-05 | 983 (983) | True | -
+B-060 | L1 | A05 CA-11 | 989 (989) | True | -
+B-061 | L1 | A05 HA-16 | - | - | -
+B-062 | L1 | A05 IN-03 | 1018 (1018) | True | -
+B-063 | L1 | A05 FB-01 | 1054 (1054) | True | -
+B-064 | L1 | A05 FB-02 | 1055 (1055) | True | -
+B-065 | L1 | A05 FB-07 | 1060 (1060) | True | -
+B-066 | L1 | A05 FB-14 | - | - | -
+B-067 | L1 | A05 XC-04 | 1065 (1065) | True | -
+B-068 | L1 | A05 XC-06 | 1067 (1067) | True | -
+B-069 | L1 | A06 PQ-12 | - | - | -
+B-070 | L1 | A06 PQ-13 | - | - | -
+B-071 | L1 | A08 CZ-01 | 1502 (1502) | True | -
+B-072 | L1 | A08 CZ-12 | 1513 (1513) | True | -
+B-073 | L1 | A08 FC-05 | 1521 (1521) | True | -
+B-074 | L1 | A08 FC-06 | 1522 (1522) | True | -
+B-075 | L1 | A08 FC-11 | 1527 (1527) | True | -
+B-076 | L1 | A08 VO-11 | 1544 (1544) | True | -
+B-077 | L1 | A08 RT-02 | 1553 (1553) | True | -
+B-078 | L1 | A08 XW-01 | 1584 (1584) | True | -
+B-079 | L1 | A08 XW-02 | 1585 (1585) | True | -
+B-080 | L1 | A08 XW-18 | - | - | -
+B-081 | L1 | A08 XW-20 | - | - | -
+B-082 | L1 | A09 PD-01 | 1659 (1659) | True | -
+B-083 | L1 | A09 PD-02 | 1660 (1660) | True | -
+B-084 | L1 | A09 PD-05 | 1663 (1663) | True | -
+B-085 | L1 | A09 PD-14 | 1672 (1672) | True | -
+B-086 | L1 | A09 PD-20 | - | - | -
+B-087 | L1 | A09 PD-28 | - | - | -
+B-088 | L1 | A09 PD-29 | - | - | -
+B-089 | L1 | A09 FL-09 | 1716 (1716) | True | -
+B-090 | L1 | A09 GA-02 | 1748 (1748) | True | -
+B-091 | L1 | A10 AS-01 | 1864 (1864) | True | -
+B-092 | L1 | A10 AS-09 | 1872 (1872) | True | -
+B-093 | L1 | A10 AS-11 | 1874 (1874) | True | -
+B-094 | L1 | A10 AL-06 | 1884 (1884) | True | -
+B-095 | L1 | A10 AL-08 | 1886 (1886) | True | -
+B-096 | L1 | A10 AL-09 | 1887 (1887) | True | -
+B-097 | L1 | A10 AL-15 | - | - | -
+B-098 | L1 | A10 AL-18 | - | - | -
+B-099 | L1 | A10 AL-20 | - | - | -
+B-100 | L1 | A10 AX-09 | - | - | -
+B-101 | L2 | A05 IN-07 | 1022 (1022) | True | -
+B-102 | L2 | A04 PR-10 | 872 (872) | True | -
+B-103 | L2 | A04 PR-11 | 873 (873) | True | -
+B-104 | L2 | A04 CG-02 | 879 (879) | True | -
+B-105 | L2 | A04 CG-05 | 882 (882) | True | -
+B-106 | L2 | A04 CG-07 | 884 (884) | True | -
+B-107 | L2 | A09 FL-27 | - | - | -
+B-108 | L2 | A05 LF-13 | 971 (971) | True | -
+B-109 | L2 | A05 LF-17 | 975 (975) | True | -
+B-110 | M1 | A02 T-07 | 260 (260) | True | record L1058; AFR L260
+B-111 | M1 | A03 H-03 | 385 (385) | True | record L756; AFR L385
+B-112 | M1 | A03 H-09 | 391 (391) | True | record L840; AFR L391
+B-113 | M1 | A03 Q-22 | 456 (456) | True | record L2183; AFR L456
+B-114 | M1 | A03 R-01 | 461 (461) | True | record L2406; AFR L461
+B-115 | M1 | A03 R-09 | 469 (469) | True | record L2518; AFR L469
+B-116 | M1 | A03 R-14 | 474 (474) | True | record L2587; AFR L474
+B-117 | M1 | A04 CL-17 | 712 (712) | True | record L732; AFR L712
+B-118 | M1 | A04 OA-16 | 780 (780) | True | record L2283; AFR L780
+B-119 | M1 | A04 RD-05 | 796 (796) | True | record L2670; AFR L796
+B-120 | M1 | A04 RD-07 | 798 (798) | True | record L2698; AFR L798
+B-121 | M1 | A04 MO-25 | 858 (858) | True | record L4099; AFR L858
+B-122 | M1 | A05 CA-14 | 992 (992) | True | record L1038; AFR L992
+B-123 | M1 | A05 IN-09 | 1024 (1024) | True | record L1928; AFR L1024
+B-124 | M1 | A09 PD-04 | 1662 (1662) | True | record L947; AFR L1662
+B-125 | M1 | A10 AL-10 | 1888 (1888) | True | record L1800; AFR L1888
+B-126 | M1 | A01 S-28 | - | - | table L521; not in AFR
+B-127 | M1 | A01 S-29 | - | - | table L522; not in AFR
+B-128 | M1 | A02 K-42 | - | - | table L2309; not in AFR
+B-129 | M1 | A02 K-47 | - | - | table L2314; not in AFR
+B-130 | M1 | A02 K-59 | - | - | table L2326; not in AFR
+B-131 | M1 | A02 K-60 | - | - | table L2327; not in AFR
+B-132 | M1 | A02 K-66 | - | - | table L2333; not in AFR
+B-133 | M1 | A02 K-67 | - | - | table L2334; not in AFR
+B-134 | M1 | A02 K-69 | - | - | table L2336; not in AFR
+B-135 | M1 | A03 H-28 | - | - | table L1056; not in AFR
+B-136 | M1 | A03 H-47 | - | - | table L1075; not in AFR
+B-137 | M1 | A03 P-36 | - | - | table L1792; not in AFR
+B-138 | M1 | A03 P-37 | - | - | table L1793; not in AFR
+B-139 | M1 | A03 Q-32 | - | - | table L2259; not in AFR
+B-140 | M1 | A03 Q-33 | - | - | table L2260; not in AFR
+B-141 | M1 | A03 Q-34 | - | - | table L2261; not in AFR
+B-142 | M1 | A03 Q-35 | - | - | table L2262; not in AFR
+B-143 | M1 | A03 Q-44 | - | - | table L2271; not in AFR
+B-144 | M1 | A03 R-25 | - | - | table L2631; not in AFR
+B-145 | M1 | A03 R-42 | - | - | table L2648; not in AFR
+B-146 | M1 | A04 RD-29 | - | - | table L2881; not in AFR
+B-147 | M1 | A04 RD-34 | - | - | table L2886; not in AFR
+B-148 | M1 | A04 CS-18 | - | - | table L3184; not in AFR
+B-149 | M1 | A04 CS-28 | - | - | table L3194; not in AFR
+B-150 | M1 | A04 CG-23 | - | - | table L4963; not in AFR
+B-151 | M1 | A04 CG-27 | - | - | table L4967; not in AFR
+B-152 | M1 | A05 CA-25 | - | - | table L1092; not in AFR
+B-153 | M1 | A07 XS-19 | - | - | table L4305; not in AFR
+B-154 | M1 | A08 FC-24 | - | - | table L1517; not in AFR
+B-155 | M1 | A08 XW-12 | - | - | table L3272; not in AFR
+B-156 | M1 | A08 XW-15 | - | - | table L3275; not in AFR
+B-157 | M1 | A08 XW-22 | - | - | table L3282; not in AFR
+B-158 | M1 | A09 PD-19 | - | - | table L1156; not in AFR
+B-159 | M1 | A09 XC-10 | - | - | table L3807; not in AFR
+B-160 | M1 | A10 AS-28 | - | - | table L1419; not in AFR
+B-161 | M1 | A10 AX-04 | - | - | table L2095; not in AFR
+B-162 | M1 | A10 AX-07 | - | - | table L2098; not in AFR
+B-163 | M1 | A10 AX-10 | - | - | table L2101; not in AFR
+B-164 | M2 | A04 CL-10 | 705 (705) | True | -
+B-165 | M2 | A04 OA-07 | 771 (771) | True | -
+B-166 | M2 | A05 CA-10 | 988 (988) | True | -
+B-167 | M2 | A05 HA-03 | 1008 (1008) | True | -
+B-168 | M2 | A08 FC-16 | 1532 (1532) | True | -
+B-169 | M2 | A09 PD-03 | 1661 (1661) | True | -
+summary: {'in the AFR, row unchanged': 113, "not in the AFR: 4.1 gives the classification 'MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)'": 18, "not in the AFR: the manifest cell says '[table L..; not in AFR]' (MATCH record of the earlier AUDIT)": 38}
+manifest forms: {'L1': 100, 'L2': 9, 'M1': 54, 'M2': 6}
+problems: none
+
+## E. AUDIT 4.2 (lines 1291-1324): the Open Issues Register entries of earlier topics
+key | entry | cited OIR line | heading line at 35a0516 (at 7b83e37) | entry block equal at both commits | lines
+C-01 | A03-03 | 766 | 766 (766) | True | 15
+C-02 | A03-17 | 976 | 976 (976) | True | 15
+C-03 | A03-22 | 1051 | 1051 (1051) | True | 15
+C-04 | A03-30 | 1171 | 1171 (1171) | True | 15
+C-05 | A03-31 | 1186 | 1186 (1186) | True | 15
+C-06 | A03-33 | 1216 | 1216 (1216) | True | 15
+C-07 | A03-34 | 1231 | 1231 (1231) | True | 15
+C-08 | A03-36 | 1261 | 1261 (1261) | True | 15
+C-09 | A03-37 | 1276 | 1276 (1276) | True | 15
+C-10 | A03-38 | 1291 | 1291 (1291) | True | 15
+C-11 | A04-17 | 1787 | 1787 (1787) | True | 15
+C-12 | A04-19 | 1817 | 1817 (1817) | True | 15
+C-13 | A04-20 | 1832 | 1832 (1832) | True | 15
+C-14 | A04-26 | 1922 | 1922 (1922) | True | 15
+C-15 | A05-02 | 2179 | 2179 (2179) | True | 15
+C-16 | A05-12 | 2329 | 2329 (2329) | True | 15
+C-17 | A05-13 | 2344 | 2344 (2344) | True | 15
+C-18 | A05-14 | 2359 | 2359 (2359) | True | 15
+C-19 | A05-20 | 2449 | 2449 (2449) | True | 15
+C-20 | A05-21 | 2464 | 2464 (2464) | True | 15
+C-21 | A05-22 | 2479 | 2479 (2479) | True | 15
+C-22 | A05-55 | 2944 | 2944 (2944) | True | 15
+C-23 | A06-08 | 3120 | 3120 (3120) | True | 15
+C-24 | A08-22 | 4617 | 4617 (4617) | True | 15
+C-25 | A08-31 | 4752 | 4752 (4752) | True | 15
+C-b1 | A09-10 | - | 5052 (5052) | True | 15
+C-b2 | A10-34 | - | 6452 (6452) | True | 15
+C-b3 | A10-37 | - | 6497 (6497) | True | 15
+C-b4 | A10-40 | - | 6542 (6542) | True | 15
+entries listed in 4.2: 29
+problems: none
+
+## F. AUDIT 4.3 (lines 1325-1328), first sentence: Every inherited item and every register entry keeps its original topic, ID, owner, classification, status and treatment; the AUDIT records A11's side only (D-52; section 1.3: never change, reclassify, answer or close another topic's record or Open Issues Register entry). By the manifest's treatment,

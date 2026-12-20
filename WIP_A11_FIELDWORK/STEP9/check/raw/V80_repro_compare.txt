@@ -1,0 +1,57 @@
+V80 — part B: check/repro/raw/ against draft/raw/, byte for byte (step9-checker)
+
+How each copy ran (exit code, from the shell, in the drafting helper's order):
+  c00_pins=0
+  c01_records=0
+  c02_treatments=0
+  c03_explore=0
+  c03_severity=0
+  c04_questions=0
+  c05_unknown=0
+  c06_study_refined=0
+  c07_inherited=0
+  c08_handoffs=0
+  c09_records_b22=0
+  c10_deviations=0
+  c11_phase2=0
+  c12_evidence_refs=0
+  c13_counts=0
+  c13_table=0
+  c14_registers=0
+  c15_denominator=0
+  c50_step10=0
+  c99_selfcheck=0
+
+C00_pins.txt | fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a | fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a | EQUAL
+C01_records.txt | a16acf92a4faa303814bfd21325fb6dbd802831a1fe2943cd2a1440a2530034e | a16acf92a4faa303814bfd21325fb6dbd802831a1fe2943cd2a1440a2530034e | EQUAL
+C02_treatments.txt | 0f77f0b5b3b138eaa2b51a6a1f4f29cd74fdd75a88de94b6650747a67e3658c9 | 0f77f0b5b3b138eaa2b51a6a1f4f29cd74fdd75a88de94b6650747a67e3658c9 | EQUAL
+C03_explore.txt | e65fb69b582dbe9bbbd46ce1bee033f86ba67a7ab8f24176873cf53582081b47 | e65fb69b582dbe9bbbd46ce1bee033f86ba67a7ab8f24176873cf53582081b47 | EQUAL
+C03_severity.txt | 39cb36daa61a57aff362a1d48758bb5325f856df4ff46be325760baa2e6cc5e6 | 39cb36daa61a57aff362a1d48758bb5325f856df4ff46be325760baa2e6cc5e6 | EQUAL
+C04_questions.txt | eaa644f017f7e85ec881eaf51a0dc5b5a9d0090daa7f1ed84f07ba072d845d8a | eaa644f017f7e85ec881eaf51a0dc5b5a9d0090daa7f1ed84f07ba072d845d8a | EQUAL
+C05_unknown.txt | e7d53e4d7674d718c08e0a211d7a6e56300484f49cb1405727e497e28e7c399e | e7d53e4d7674d718c08e0a211d7a6e56300484f49cb1405727e497e28e7c399e | EQUAL
+C06_study_refined.txt | 5394577a849cd1c2b08ca7c85cff1c18e106c51d0a6fbea6fe8fe7fff0bb6abe | 5394577a849cd1c2b08ca7c85cff1c18e106c51d0a6fbea6fe8fe7fff0bb6abe | EQUAL
+C07_inherited.txt | d2abf5c563ce9f4f776cd2a205540a2ca873a3d8f934d6978dc042ea9a819693 | d2abf5c563ce9f4f776cd2a205540a2ca873a3d8f934d6978dc042ea9a819693 | EQUAL
+C08_handoffs.txt | 5ee9f07a03950fbb19ff9efb36930a9755b482ab0685b5c39448ced89bbdb2c6 | 5ee9f07a03950fbb19ff9efb36930a9755b482ab0685b5c39448ced89bbdb2c6 | EQUAL
+C09_records_b22.txt | f46c6b4304962345a5479b14c6680007c82da810ae566421bade7f3d44a86d31 | f46c6b4304962345a5479b14c6680007c82da810ae566421bade7f3d44a86d31 | EQUAL
+C10_deviations.txt | bac1cd35a29cce431b735334da775be36605b2ad4e240b47dfd701d4fd52dd6b | bac1cd35a29cce431b735334da775be36605b2ad4e240b47dfd701d4fd52dd6b | EQUAL
+C11_phase2.txt | 0ea1b6a17e9325457166bcfe9ccca0b50a5faf18056d289cb0046c2b446073ad | 0ea1b6a17e9325457166bcfe9ccca0b50a5faf18056d289cb0046c2b446073ad | EQUAL
+C12_evidence_refs.txt | 46e7e77441b56154bc53c6e80dc1fa6023281f92561d9e00e94c020d812f437c | 46e7e77441b56154bc53c6e80dc1fa6023281f92561d9e00e94c020d812f437c | EQUAL
+C13_stated.txt | 5dbcca74f51d90f71243feff5bca34de35a891b3ff38c24ff0b0a108d6e867a5 | 5dbcca74f51d90f71243feff5bca34de35a891b3ff38c24ff0b0a108d6e867a5 | EQUAL
+C13_table.txt | 88013a371250e637ff69bed2430363adb9334c618823d64d1c32a9fa4b12cfcc | 88013a371250e637ff69bed2430363adb9334c618823d64d1c32a9fa4b12cfcc | EQUAL
+C14_registers.txt | b1fbc4e96fe2fb742c4df518206e6ed71a73c0535aaf8f489b5e1057ba7b4e29 | b1fbc4e96fe2fb742c4df518206e6ed71a73c0535aaf8f489b5e1057ba7b4e29 | EQUAL
+C15_denominator.txt | 0077292b9c8064a563f9767568663efd1b2b76f3633e66d5a969ce315346320b | 0077292b9c8064a563f9767568663efd1b2b76f3633e66d5a969ce315346320b | EQUAL
+C50_step10.txt | 29f2a5929431e4f437a8fa1f63282058006512fb8f2cf24b02baaa2fe3f92554 | 29f2a5929431e4f437a8fa1f63282058006512fb8f2cf24b02baaa2fe3f92554 | EQUAL
+C99_selfcheck.txt | 5a95f1fac07d90730e39c4b99971a4e2a65ce7c8ad933cf9a449b48cbb29a662 | 123f7a72f94624ddfc159f62fc60f70fdcbcae49a43028c3ae7b2dba31a05b91 | DIFFERENT
+    lines: draft 791, repro 791; differing line positions: 5
+    line 61 draft:     results line 43 [1] | IN A FILE NOT NAMED (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:37 | lines given near it - | names near it DR
+    line 61 repro:     results line 43 [1] | IN A FILE NOT NAMED (BRIEF) | brief:BRIEF_STEP9_CHECKER.md:92 | lines given near it - | names near it DR
+    line 109 draft:     results line 1072 [4] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:106 | lines given near it - | names near it brief:BRIEF_STEP9_COMMON.md,brief:BRIEF_STEP9_DRAFTER.md
+    line 109 repro:     results line 1072 [4] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:106 | lines given near it - | names near it brief:BRIEF_STEP9_CHECKER.md,brief:BRIEF_STEP9_COMMON.md,brief:BRIEF_STEP9_DRAFTER.md
+    line 111 draft:     results line 1175 [5] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:37 | lines given near it - | names near it AFR,OIR,TCR ...
+    line 111 repro:     results line 1175 [5] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_CHECKER.md:92 | lines given near it - | names near it AFR,OIR,TCR ...
+    line 260 draft:       43 1    IN A FILE NOT NAMED (BRIEF)        brief:BRIEF_STEP9_DRAFTER.md:37      "Handling: FOR CLAUDE"
+    line 260 repro:       43 1    IN A FILE NOT NAMED (BRIEF)        brief:BRIEF_STEP9_CHECKER.md:92      "Handling: FOR CLAUDE"
+    line 691 draft:     1175 5    IN A NAMED FILE (BRIEF)            brief:BRIEF_STEP9_DRAFTER.md:37      "Handling: FOR CLAUDE"
+    line 691 repro:     1175 5    IN A NAMED FILE (BRIEF)            brief:BRIEF_STEP9_CHECKER.md:92      "Handling: FOR CLAUDE"
+
+files: 20; EQUAL 19; DIFFERENT 1; MISSING 0

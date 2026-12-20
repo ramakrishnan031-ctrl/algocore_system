@@ -545,8 +545,58 @@ unit (234 lines, "required" included; I left "required" out). Its quotations sta
 considerations.") and the B22 label in his B22 file (lines 78 and 79, under "Please record them as:", line 76). My
 sheet comparison (146 of 146) goes beyond its stated limit (the guides not compared); nothing contradicts it.
 
-C12. Evidence references resolve — (verdict pending)
-STATUS: IN PROGRESS
+C12. Evidence references resolve — AGREE on the other references; DIFFERENCE S9-X05 on one line range
+STATUS: DONE
+My scripts and raw files: work/v12_references.py -> raw/V12_references.txt (A: the A11 folder's 12 files; B: line
+references to them: B1 "AUDIT line N", B2 the evidence files, B3 statement-anchored; C: STUDY statement IDs; D:
+intent sources, conflicts and Rama records; E: the SHA-256 values; F: other repository files cited with lines).
+Sources read (35a0516): the AUDIT (13434 lines) and the registers' A11 parts (AFR lines 1901 to 2353, OIR 6572 to
+7923, TCR 198 to 216, DR D-52 to D-56, lines 723 to 793), searched; the STUDY (1020 lines), its nine evidence files
+and the intent-sources file; the Open Issues Register and Audit Findings Register at 5537631 and 35a0516 (for the
+AUDIT's "OIR L" and "AFR L"); the A01 to A10 AUDITs; the Master System Investigation Index; every committed version
+of the A11 folder's files in 7b83e37..35a0516 (for the SHA-256 values). Legacy code lines are not checked (the
+legacy repository is not opened).
+My results (raw/V12_references.txt):
+- "AUDIT line N": 1257 (AFR 1248, AUDIT 9), all within the AUDIT's 13434 lines.
+- Evidence-file line references (key EV-P1 to EV-P7, EV-HO, EV-INV, or the file name, then the line reference): 144;
+  143 within their files and one not: AUDIT line 9560 (10.1.1, part AU6's inputs) reads "the P6 evidence file
+  A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in full (L1-1735, 146 statements)"; the file has 1734 lines at
+  35a0516 and at its only version (5b97a5a), and STUDY section 20 (line 1015) gives 1734 (S9-X05). Of the 101
+  references followed by a quotation, all 101 have its first words on the cited lines (quotation-block markers
+  removed). The 23 statement-anchored references ("P1-S021 (L283-288)" and the like) each cover the statement: 20
+  hold its first line, 3 (P6-S140 L1678; AUDIT lines 941, 9750, 12633) fall inside it (lines 1644 to 1686).
+- Other files cited with lines, all within their files: STUDY lines 21 (AUDIT 13, OIR 8); "<topic> AUDIT L<n>" 13
+  (AUDIT 10, AFR 1, OIR 2); "[record L<n>" / "[table L<n>" 240, the ID named at the cited line in all 240; "OIR L<n>"
+  82 (AUDIT 81, AFR 1), each line the same at 5537631 and 35a0516, 76 naming the entry cited just before them (the
+  other 6: lines 1060 three times, 777, 766-782 and 1628-1635, text cited); "AFR L<n>" 86 (AUDIT 85, AFR 1), the
+  same at both commits, first cell equal to the ID cited just before in 80 (the other 6 take their ID from earlier in
+  the bracket: R-14, OA-16, RD-05 twice, PD-04, AL-10); "index L<n>" 18 and the 19 rows "| <topic> (L<n>)" of AUDIT
+  11.2.6 (each line a "Paths" line); "DR L730" 1.
+- STUDY statement IDs: 1149 defined in the evidence files that the STUDY names as holding them (P1 168, P2 214, P3
+  123 and P3-AP01 to P3-AP29, P4 196, P5 128, P6 146, P7 135, INV-S01 to INV-S10); cited 3556 times, 862 distinct
+  (ranges not expanded). One cited ID is not defined: P2-M03, in the words "(P2-M03 not adopted)" (AUDIT lines 937
+  and 2919; STUDY section 20 lists P2-M01, P2-M02, P2-M04, P2-M05). 135 defined IDs cited are not named in the
+  STUDY's own text (the statements stand in the evidence files).
+- Intent sources: the file holds IS-001 to IS-587, IC-001 to IC-032 and RS-01 to RS-15, no number missing; cited
+  3052 times (ranges not expanded), IS 587 distinct, IC 33, RS 3 (RS-01 to RS-15 as a range at AUDIT lines 1041 and
+  13410, RS-07 at line 13320). One cited ID is not in the file: IC-524 (AUDIT lines 552, 1182, 6283), inside a quoted
+  A09 text ("... is IC-524, counted as an ISSUE part in FL-09 (viii); owner A09").
+- SHA-256 values: 33. STUDY section 20, nine values: each equals the file at 35a0516, the version committed at
+  5b97a5a (each file's only version). AUDIT 16.1, the STUDY and the nine files: the same values, the same versions
+  (5b97a5a; unchanged at 5537631, the commit 16.1 names, and at 35a0516). AUDIT 16.2, the intent-sources file (line
+  13410): 18e8f4b5 equals the version committed at 84749ee, the file at 35a0516; 7db6a7ab the version committed at
+  b7a0377; 359708a3, 0b762dde and a802f62d equal no committed version (copies that 16.2 names). AUDIT 16.4: nine
+  values of working material, not committed (D-17).
+Against the drafting helper (results C12, lines 731 to 790; raw/C12_evidence_refs.txt): equal on "AUDIT line N" 1257
+(AFR 1248, AUDIT 9; its C01 text gives 1,245, see S9-X01); STUDY lines 21; "<topic> AUDIT L" 13; "[record / table
+L" 240; "OIR L" 81 in the AUDIT with the same 6 lines of cited text; "AFR L" 85 with the same 6 IDs from the bracket;
+the index rows 19 (its "index L" 16 are my 18 less "index, L311" at AUDIT lines 5842 and 12183); "DR L730"; the 1149
+definitions; P2-M03 and IC-524, read as it reads them; the 33 SHA-256 values, the versions each equals and the three
+16.2 values of uncommitted copies. Its statement-ID and intent-source counts expand ranges (1096 distinct, 7276
+occurrences; RS 15 distinct); mine do not: another unit. One difference, S9-X05: its 133 evidence-file references
+hold no reference to the P6 evidence file, and it states that every line is within its file and that no other
+reference fails; AUDIT line 9560 cites L1-1735 of a 1734-line file. Its other evidence-file references are among my
+144; its 93 quotations are among my 101 (all found on both sides).
 
 C13. Counts and the Topic Completion Register entry — (verdict pending)
 STATUS: IN PROGRESS

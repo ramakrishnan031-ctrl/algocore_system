@@ -41,10 +41,13 @@ C. PROGRESS_LOG.md lines 16 to 18 at the save of 10:03 (8e3cf365) and at the nex
 D. The C10 and C13 fixes
   c10_deviations.py at 8cfd142e: lines holding "[:]": 26, 29, 273, 281; lines holding a letter, colon and backslash: 0
   raw/C10_deviations.txt at 8cfd142e: bac1cd35; at 4ec8c550 (save before): absent
+  c10_deviations.py at 4ec8c550 (save before): absent
   c13_table.py at 35a9cc31: holds "KD ISSUE+UNKNOWN": YES; a two-capitals-and-three-digits token: NO
+  c13_table.py and raw/C13_table.txt at fda9202b (save before): absent, absent
   raw/C13_table.txt at 35a9cc31: 88013a37; final: 88013a37
-  PROGRESS_LOG.md at 35a9cc31: 24 lines; line 24: 20-Dec-2026 10:34 IST step9-drafter backup "step9-drafter C13 done" FAILED on the identifier scan (6 findings "client_id": a counted-value key of two capital letters and three digits, "KD" joined t...
+  PROGRESS_LOG.md at 35a9cc31: 24 lines; line 24 equal to the final line 24: YES; lines 1 to 24 equal to the final lines 1 to 24: YES; a two-capitals-and-three-digits token in it: NO
   saves between fda9202b (20-Dec 10:22:03) and 35a9cc31 (20-Dec 10:35:14), in branch order: none
+  saves between 4ec8c550 (20-Dec 09:39:34) and 8cfd142e (20-Dec 09:55:40), in branch order: none
 
 E. c99_selfcheck.py's kept hashes of the raw files
   name/hash pairs kept in c99_selfcheck.py: 19; equal to the raw file now: 19
@@ -82,16 +85,331 @@ G. The results file between consecutive saves from 2397883d to 5e0d9262 (git dif
     old line 1215 (1 lines) -> new line 1215 (52 lines); numbers DIFFER: removed []; added ['097', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10', '11', '11', '11', '112', '1149', '12', '120', '127', '129', '14', '149', '157', '157', '157', '16', '16', '19', '19', '19', '19', '1903', '2', '2', '2', '20', '200', '2026', '206', '206', '208', '210', '2142', '22', '223', '223', '243', '252', '256', '256', '27', '27', '2760', '28', '29', '3', '3', '3', '33', '4', '4', '40', '40', '400', '41', '41', '42', '438', '438', '449', '465', '5', '5', '55', '6', '6', '6176', '64', '645', '656', '7', '7', '7', '7', '7893', '8', '8', '8', '80', '81', '81', '82', '84', '84', '84', '99']; result and status words DIFFER: removed ['IN PROGRESS']; added ['DISCREPANCY', 'DONE', 'ISSUE', 'POINT', 'UNKNOWN']
       old: STATUS: IN PROGRESS
       new: STATUS: DONE Script and raw file: work/c99_selfcheck.py -> raw/C99_selfcheck.txt (sections A to E), run on this file as it stands, sections 1 to 7. Sources: this file; every committed file at 35a0516 (git show of the tree and o...
+  whole span 2397883d -> 5e0d9262: 6 hunks, 14 lines removed, 67 added
 
-H. Where START_LOG.md and PROGRESS_LOG.md lines 1 to 55 record each hand-back item (search words)
-  item 1 skeleton backup 403: START_LOG.md lines 95, 102; PROGRESS_LOG.md lines 3
-  item 2 time typos 10:04: START_LOG.md lines none; PROGRESS_LOG.md lines 18
-  item 3 lib.py helpers: START_LOG.md lines 44, 81, 151, 153; PROGRESS_LOG.md lines 9
-  item 4 .tmp_audit_check: START_LOG.md lines 161; PROGRESS_LOG.md lines 13
-  item 5 C10 windows_path: START_LOG.md lines none; PROGRESS_LOG.md lines 15
-  item 6 sed -i.bak: START_LOG.md lines 170; PROGRESS_LOG.md lines 16
-  item 7 C13 client_id: START_LOG.md lines none; PROGRESS_LOG.md lines 24
-  item 8 rev-list / cat-file / ls-tree / git grep: START_LOG.md lines none; PROGRESS_LOG.md lines 53
-  item 9 /tmp: START_LOG.md lines 177, 178; PROGRESS_LOG.md lines 46
-  item 10 S9-P01 provenance quotation: START_LOG.md lines none; PROGRESS_LOG.md lines 51
-  item 11 c13_table reads raw; c15 reuses C03: START_LOG.md lines none; PROGRESS_LOG.md lines 23, 24
+H. Where START_LOG.md and PROGRESS_LOG.md lines 1 to 55 record each hand-back item (search words; line: words)
+  item 1 skeleton backup refused (403), START_LOG.md: 95: "em/': The requested URL returned error: 403"; 102: "then the same 403 refusal and the same two FAIL lines."
+  item 1 skeleton backup refused (403), PROGRESS_LOG.md: 3: "19-Dec-2026 23:21 IST step9-drafter BACKUP FAILED 3 times ("step9-drafter skeleton"; 23:1"
+  item 1 backups of C01 to C04 on 19-Dec, START_LOG.md: none
+  item 1 backups of C01 to C04 on 19-Dec, PROGRESS_LOG.md: none
+  item 2 time typos 10:04, START_LOG.md: none
+  item 2 time typos 10:04, PROGRESS_LOG.md: 18: "two lines above were first written as "10:04 IST" by mistake (the date command gave"
+  item 3 lib.py, START_LOG.md: 44: "t/work/c00_pins.py` (helper module work/lib.py)."; 81: "36f5719cb79a26bd2b66ee74f4e draft/work/lib.py"; 151: "2584f712dd8fb1ec62447617cbb draft/work/lib.py"; 153: "(lib.py differs from the hash recorded at the f"
+  item 3 lib.py, PROGRESS_LOG.md: 9: "_refined.py, raw/C06_study_refined.txt; lib.py: two helpers appended): PASS on the 197"
+  item 4 .tmp_audit_check, START_LOG.md: 161: "me/user/a11_step9_fieldwork/draft/work/.tmp_audit_check` (meant as"
+  item 4 .tmp_audit_check, PROGRESS_LOG.md: 13: "256 f04343e8, as pinned) to draft/work/.tmp_audit_check by shell redirection, not by th..."
+  item 5 C10 windows_path, START_LOG.md: none
+  item 5 C10 windows_path, PROGRESS_LOG.md: 15: "LED on the identifier scan (5 findings "windows_path", the text d-colon-backslash-d in ..."
+  item 6 sed -i.bak, START_LOG.md: 170: "`sed -i.bak 's/x/x/' /dev/null 2>/dev/null; gre"
+  item 6 sed -i.bak, PROGRESS_LOG.md: 16: "DEVIATION at about 10:01 IST: a stray `sed -i.bak 's/x/x/' /dev/null` began one grep"
+  item 7 C13 client_id, START_LOG.md: none
+  item 7 C13 client_id, PROGRESS_LOG.md: 24: "LED on the identifier scan (6 findings "client_id": a counted-value key of two capital le"
+  item 8 rev-list, START_LOG.md: none
+  item 8 rev-list, PROGRESS_LOG.md: none
+  item 8 rev-parse, START_LOG.md: 10: "/home/user/a11_step9_ro/algocore_system rev-parse HEAD`"; 117: "/home/user/a11_step9_ro/algocore_system rev-parse HEAD`"
+  item 8 rev-parse, PROGRESS_LOG.md: none
+  item 8 cat-file or lib.exists, START_LOG.md: none
+  item 8 cat-file or lib.exists, PROGRESS_LOG.md: none
+  item 8 ls-tree, START_LOG.md: none
+  item 8 ls-tree, PROGRESS_LOG.md: none
+  item 8 git grep, START_LOG.md: 185: "the self-check's ID list, I ran `git -C <REPO> grep -l "RE-22" 35a0516 -- doc` to see w..."
+  item 8 git grep, PROGRESS_LOG.md: 53: "IATION: at about 12:08 IST a read-only `git grep` in REPO (not one of the listed read co"
+  item 9 /tmp, START_LOG.md: 177: "/tmp/step9_raw_before.sha` (run in draft/),"; 178: "Effect: a text file of 19 lines in /tmp, each a SHA-256 value and the name of o"
+  item 9 /tmp, PROGRESS_LOG.md: 46: "rote the raw files' hashes to a file in /tmp (outside draft/); deleted at once (11:2"
+  item 10 S9-P01's plan quotation, START_LOG.md: none
+  item 10 S9-P01's plan quotation, PROGRESS_LOG.md: 51: "for its own); S9-P01 quoted the step-9 plan's C6 words, found only in the plan's provena"
+  item 11 c13_table reads raw C02 to C04, START_LOG.md: none
+  item 11 c13_table reads raw C02 to C04, PROGRESS_LOG.md: 5: "r C02 done (work/c02_treatments.py, raw/C02_treatments.txt): PASS (80 groups, 194 ISSUE..."; 6: "ter C03 done (work/c03_severity.py, raw/C03_severity.txt): PASS against 14.2 (with the ..."; 7: "er C04 done (work/c04_questions.py, raw/C04_questions.txt): PASS (61 entries OPEN; 56 w..."
+  item 11 c15 reuses C03's rule, START_LOG.md: none
+  item 11 c15 reuses C03's rule, PROGRESS_LOG.md: none
+
+I. Every draft/work/ file: SHA-256 (first 8) at each save where it changed
+  draft/work/c00_pins.py: 5719cdb5 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton")
+  draft/work/c01_records.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 8a87c897 4cf4024a (19-Dec 23:25:52, "step9-drafter C01")
+  draft/work/c02_treatments.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 3245f65a c3beba48 (19-Dec 23:28:55, "step9-drafter C02")
+  draft/work/c03_explore.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 97b1f489 e82f1398 (19-Dec 23:33:15, "step9-drafter C03")
+  draft/work/c03_severity.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 9ff7466d e82f1398 (19-Dec 23:33:15, "step9-drafter C03")
+  draft/work/c04_questions.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> d661e3db 893100b4 (19-Dec 23:37:00, "step9-drafter C04")
+  draft/work/c05_unknown.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> b3fb6ee9 2ef0402f (20-Dec 09:16:33, "Claude: run 1 saves after refused pushes (C05 partial, not done)")
+  draft/work/c06_study_refined.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> a93fef62 3109da35 (20-Dec 09:28:09, "step9-drafter C06 done") -> 017e5624 4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done")
+  draft/work/c07_inherited.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> ffefb0d4 6822b7e9 (20-Dec 09:33:06, "step9-drafter C07 done")
+  draft/work/c08_handoffs.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 8d12e6d0 d824961b (20-Dec 09:35:19, "step9-drafter C08 done")
+  draft/work/c09_records_b22.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 3411acbd 4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done")
+  draft/work/c10_deviations.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 050b7901 8cfd142e (20-Dec 09:55:40, "step9-drafter C10 done (rerun after scan fix)")
+  draft/work/c11_phase2.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 2ca2347e 8e3cf365 (20-Dec 10:03:36, "step9-drafter C11 done")
+  draft/work/c12_evidence_refs.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> b63b9b86 0e0edb9d (20-Dec 10:15:33, "step9-drafter C12 in progress") -> 25a58d70 fda9202b (20-Dec 10:22:03, "step9-drafter C12 done")
+  draft/work/c13_counts.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> caf736b3 35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done")
+  draft/work/c13_table.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 9b1ea9a1 35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done")
+  draft/work/c14_registers.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> f7905ed7 4a36053d (20-Dec 10:51:35, "step9-drafter C14 in progress 2") -> a8ca0f2b 885b67ad (20-Dec 10:59:01, "step9-drafter C14 done")
+  draft/work/c15_denominator.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 32e13fed 094609fc (20-Dec 11:06:44, "step9-drafter C15 in progress") -> e9b89c82 f2d1236b (20-Dec 11:19:33, "step9-drafter C15 done")
+  draft/work/c50_step10.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 7b99ab89 f2f1536c (20-Dec 11:23:15, "step9-drafter section 5 done")
+  draft/work/c99_selfcheck.py: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> c293ae40 5ef93dc9 (20-Dec 11:35:59, "step9-drafter self-check in progress") -> 9d31f6d8 2cd87980 (20-Dec 11:56:32, "step9-drafter self-check in progress 2") -> 4d87ca53 f22e38ec (20-Dec 12:07:37, "step9-drafter self-check in progress 3")
+  draft/work/lib.py: 72c50be1 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 8e9744b6 4cf4024a (19-Dec 23:25:52, "step9-drafter C01") -> 162fcd3e e82f1398 (19-Dec 23:33:15, "step9-drafter C03") -> 098d456a 3109da35 (20-Dec 09:28:09, "step9-drafter C06 done")
+
+J. PROGRESS_LOG.md and START_LOG.md: lines changed after a save (removed or rewritten, not appended)
+  PROGRESS_LOG.md, d824961b -> 4ec8c550: 1 changed hunks (0 lines appended elsewhere)
+    old line 11 (1 lines) -> new line 11 (2 lines)
+      old: 20-Dec-2026 09:37 IST step9-drafter C08 done (work/c08_handoffs.py, raw/C08_handoffs.txt): PASS (110 n.5 rows, each naming a topic or part; 13.1's 124 rows reproduced, one differing only in a correction marker recorded in 15.2;...
+      new: 20-Dec-2026 09:35 IST step9-drafter C08 done (work/c08_handoffs.py, raw/C08_handoffs.txt): PASS (110 n.5 rows, each naming a topic or part; 13.1's 124 rows reproduced, one differing only in a correction marker recorded in 15.2;...
+  PROGRESS_LOG.md, 8e3cf365 -> 0e0edb9d: 1 changed hunks (0 lines appended elsewhere)
+    old line 16 (2 lines) -> new line 16 (4 lines)
+      old: 20-Dec-2026 10:04 IST step9-drafter DEVIATION at about 10:01 IST: a stray `sed -i.bak 's/x/x/' /dev/null` began one grep command; sed refused (not a regular file), nothing edited or created (checked: no *.bak, no hidden file in...
+      new: 20-Dec-2026 10:03 IST step9-drafter DEVIATION at about 10:01 IST: a stray `sed -i.bak 's/x/x/' /dev/null` began one grep command; sed refused (not a regular file), nothing edited or created (checked: no *.bak, no hidden file in...
+  draft/START_LOG.md: no line changed after a save; every save only appended
+
+K. The results file, save by save: sections changed (section: lines removed/added; numbers; result and status words); text of every changed line (removed and replaced, not only added)
+  61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 4cf4024a (19-Dec 23:25:52, "step9-drafter C01"):
+    C01: -2 +37; numbers differ; words differ
+      old line 15 (2) -> new line 15 (37); numbers DIFFER: removed []; added ['0', '0', '02', '04', '07', '07', '08', '09', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1,245', '1,661', '1,661', '10', '11', '11', '11', '12', '12', '121', '121', '125', '125', '12741', '12748', '12754', '12760', '13', '13', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '15', '16', '16', '17', '17', '18', '18', '19', '19', '1903', '1903', '1905', '1905', '1905', '1907', '1907', '194', '194', '194', '194', '198', '2', '2', '20', '20', '20', '208', '208', '208', '208', '208', '208', '208', '208', '212', '2136', '2138', '22', '2345', '2349', '2349', '2353', '2353', '24', '24', '25', '26', '27', '27', '27', '28', '28', '28', '29', '29', '3', '3', '3', '3', '3', '3', '30', '30', '30', '31', '31', '31', '31', '31', '32', '32', '32', '33', '333', '36', '36', '36', '37', '37', '37', '38', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '40', '41', '46', '46', '5', '5', '5', '51', '51', '51', '59', '6', '6', '61', '8', '9']; words DIFFER: removed ['IN PROGRESS']; added ['AGREED', 'DISCREPANCY', 'DISCREPANCY', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'PASS', 'PASS', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: C01. AUDIT records against the Audit Findings Register's A11 section STATUS: IN PROGRESS
+        new: C01. AUDIT records against the Audit Findings Register's A11 section — PASS on counts, IDs, classifications, line references and status; DISCREPANCY S9-D01 on one finding cell (XF-36) Scripts and raw files: work/c01_records.py ...
+    3: -0 +15; numbers differ; words differ
+  4cf4024a (19-Dec 23:25:52, "step9-drafter C01") -> c3beba48 (19-Dec 23:28:55, "step9-drafter C02"):
+    C02: -2 +110; numbers differ; words differ
+      old line 53 (2) -> new line 53 (110); numbers DIFFER: removed []; added ['0', '01', '01', '01', '01', '01', '01', '01', '02', '02', '02', '02', '02', '02', '03', '03', '03', '03', '03', '03', '03', '03', '04', '04', '04', '04', '04', '04', '04', '05', '05', '05', '05', '05', '05', '05', '06', '06', '06', '06', '06', '06', '06', '07', '07', '07', '07', '07', '07', '07', '08', '08', '08', '08', '08', '08', '08', '09', '09', '09', '09', '09', '09', '09', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10', '10', '10', '11', '11', '11', '11', '11', '11', '11', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '13', '13', '13', '13', '13', '13', '13', '13', '13', '13', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '15', '15', '15', '15', '15', '15', '15', '16', '16', '16', '16', '16', '16', '17', '17', '17', '17', '17', '17', '18', '18', '18', '18', '18', '18', '19', '19', '19', '19', '19', '19', '19', '1909', '193', '194', '194', '194', '194', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '20', '20', '20', '20', '21', '21', '21', '21', '21', '2133', '22', '22', '22', '22', '22', '23', '23', '23', '23', '23', '24', '24', '24', '24', '24', '25', '25', '25', '25', '25', '25', '26', '26', '26', '26', '27', '27', '27', '27', '28', '28', '28', '29', '29', '29', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '30', '30', '30', '31', '31', '32', '32', '33', '34', '35', '36', '36', '4', '4', '4', '4', '4', '4', '4', '4', '40', '44', '45', '50', '51', '57', '58', '59', '60', '61', '8', '80', '80', '80', '80', '80', '80', '9']; words DIFFER: removed ['IN PROGRESS']; added ['AGREED', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'OPEN', 'PASS', 'PASS', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: C02. ISSUE treatments STATUS: IN PROGRESS
+        new: C02. ISSUE treatments — PASS Scripts and raw files: work/c02_treatments.py -> raw/C02_treatments.txt. Sources read: Audit Findings Register (35a0516), "A11 treatment decisions" (lines 1909-2133: group bullets for batches B01 to...
+  c3beba48 (19-Dec 23:28:55, "step9-drafter C02") -> e82f1398 (19-Dec 23:33:15, "step9-drafter C03"):
+    C03: -2 +60; numbers differ; words differ
+      old line 164 (2) -> new line 164 (60); numbers DIFFER: removed []; added ['0', '0', '0', '0', '0', '01', '01', '01', '01', '01', '01', '01', '01', '02', '02', '02', '02', '02', '02', '02', '02', '02', '03', '03', '03', '03', '03', '03', '03', '03', '04', '04', '04', '04', '04', '04', '04', '05', '05', '05', '05', '05', '05', '05', '06', '06', '06', '06', '06', '06', '06', '06', '07', '07', '07', '07', '07', '07', '07', '08', '08', '08', '08', '08', '08', '08', '09', '09', '09', '09', '09', '09', '09', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10', '10', '10', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11490', '11630', '117', '119', '119', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '127', '12768', '12775', '129', '129', '129', '13', '13', '13', '13', '13', '13', '13', '13', '13', '13', '13', '13', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '15', '15', '15', '15', '15', '15', '15', '15', '16', '16', '16', '16', '16', '16', '16', '16', '16', '16', '16', '17', '17', '17', '17', '17', '17', '17', '17', '17', '17', '18', '18', '18', '18', '18', '18', '18', '18', '18', '19', '19', '19', '19', '19', '19', '19', '19', '19', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '20', '20', '20', '20', '20', '20', '20', '20', '20', '20', '20', '2026', '2026', '208', '21', '21', '21', '21', '21', '21', '21', '21', '212', '212', '22', '22', '22', '22', '22', '22', '23', '23', '23', '23', '23', '23', '24', '24', '24', '24', '24', '24', '25', '25', '25', '25', '25', '25', '25', '25', '25', '25', '25', '25', '26', '26', '26', '26', '26', '26', '27', '27', '27', '27', '27', '27', '27', '28', '28', '28', '28', '28', '28', '28', '29', '29', '29', '29', '29', '29', '3', '3', '30', '30', '30', '30', '31', '31', '31', '31', '32', '32', '32', '32', '33', '33', '33', '33', '34', '35', '36', '36', '36', '36', '37', '38', '4', '4', '40', '40', '44', '44', '45', '45', '46', '46', '46', '46', '5', '5', '5', '5', '5', '50', '50', '51', '51', '57', '57', '58', '5805', '59', '6', '6', '60', '61', '61', '61', '61', '6890', '6905', '7190', '72', '72', '73', '73', '7310', '7325', '7590', '7730', '7745', '8', '8', '85', '87', '87', '9', '9', '9', '9794', '9934', '9991']; words DIFFER: removed ['IN PROGRESS']; added ['ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'PASS', 'PASS', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: C03. KNOWN DEFECT and severity words STATUS: IN PROGRESS
+        new: C03. KNOWN DEFECT and severity words — PASS on the lists and counts against 14.2 (four MATCH blocks counted there: see C15); the held items XF-61 and LC-25 as already recorded OPEN (A11-72, A11-73) Scripts and raw files: work/c...
+  e82f1398 (19-Dec 23:33:15, "step9-drafter C03") -> 893100b4 (19-Dec 23:37:00, "step9-drafter C04"):
+    C04: -2 +91; numbers differ; words differ
+      old line 225 (2) -> new line 225 (91); numbers DIFFER: removed []; added ['01', '01', '01', '02', '02', '02', '02', '02', '03', '03', '03', '04', '04', '04', '05', '05', '05', '06', '06', '06', '06', '07', '07', '08', '09', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10', '10', '10', '10', '10', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11841', '12', '12', '12', '12', '12', '12', '12', '12', '13', '13', '14', '15', '16', '16', '16', '16', '17', '17', '18', '18', '19', '19', '19', '19', '19', '19', '19', '19', '2', '2', '2', '20', '2026', '21', '22', '22', '23', '24', '25', '26', '26', '27', '28', '29', '29', '3', '30', '30', '31', '32', '32', '33', '34', '35', '36', '37', '38', '39', '4', '4', '40', '41', '42', '42', '43', '43', '44', '45', '46', '46', '47', '47', '48', '48', '49', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '50', '51', '51', '51', '51', '52', '53', '54', '55', '56', '56', '56', '57', '57', '58', '59', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '60', '61', '61', '61', '61', '61', '61', '61', '6580', '6640', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '74', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '9', '9', '9', '9', '9', '9', '9', '9', '9', '9', '9', '9', '967', '976', '977']; words DIFFER: removed ['IN PROGRESS']; added ['ISSUE', 'MATCH', 'MATCH', 'MATCH', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'PASS', 'PASS']
+        old: C04. Questions STATUS: IN PROGRESS
+        new: C04. Questions — PASS Scripts and raw files: work/c04_questions.py -> raw/C04_questions.txt. Sources read: Open Issues Register (35a0516), A11 summary table (lines 6580-6640) and entries A11-01 to A11-61 ("Question or discrepan...
+  893100b4 (19-Dec 23:37:00, "step9-drafter C04") -> 2ef0402f (20-Dec 09:16:33, "Claude: run 1 saves after refused pushes (C05 partial, not done)"):
+    C05: -2 +51; numbers differ; words differ
+      old line 317 (2) -> new line 317 (51); numbers DIFFER: removed []; added ['01', '01', '01', '01', '01', '02', '02', '02', '02', '03', '03', '03', '03', '03', '03', '032', '039', '04', '04', '04', '04', '04', '041', '05', '05', '05', '05', '05', '06', '06', '06', '06', '06', '07', '07', '07', '07', '07', '07', '07', '08', '08', '08', '08', '09', '09', '09', '09', '09', '09', '1', '1', '1', '10', '10', '10', '10', '10', '10', '10', '10601', '10628', '10630', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '12', '12', '12', '12', '12', '12', '12', '12', '12', '13', '13', '13', '13', '13', '13', '13', '13', '13', '13', '13', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '1486', '15', '15', '15', '15', '15', '15', '15', '15', '1507', '16', '16', '16', '16', '16', '16', '16', '17', '17', '17', '17', '17', '17', '17', '17', '18', '18', '18', '18', '18', '18', '18', '18', '18', '19', '19', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '20', '20', '20', '21', '21', '2153', '2191', '22', '22', '22', '2221', '2223', '2261', '2262', '2290', '2295', '23', '23', '2325', '24', '25', '26', '27', '27', '2782', '2798', '28', '28', '28', '29', '29', '29', '29', '29', '3', '3', '3', '3', '3', '3', '3', '3', '30', '30', '31', '31', '31', '32', '32', '33', '37', '37', '38', '407', '411', '411', '412', '413', '414', '415', '416', '417', '418', '419', '420', '421', '422', '423', '424', '425', '426', '427', '428', '428', '432', '434', '4371', '4382', '440', '440', '441', '5', '5', '5', '51', '6', '6220', '6248', '688', '692', '692', '693', '694', '695', '696', '697', '698', '699', '7', '7', '7', '7', '700', '701', '702', '703', '704', '705', '706', '707', '708', '709', '709', '715', '722', '723', '8', '8', '8026', '8049', '82', '82', '82', '82', '9', '9645', '9664']; words DIFFER: removed ['IN PROGRESS']; added ['DISCREPANCY', 'DISCREPANCY', 'DISCREPANCY', 'MATCH', 'PASS', 'PASS', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: C05. UNKNOWN / NOT ESTABLISHED STATUS: IN PROGRESS
+        new: C05. UNKNOWN / NOT ESTABLISHED — PASS on the 14 records and on the trace of the 18 items and the 82 map items; DISCREPANCY S9-D02 on two row counts stated in AUDIT 2.3 Scripts and raw files: work/c05_unknown.py -> raw/C05_unkno...
+    3: -2 +15; numbers differ; words differ
+      old line 365 (2) -> new line 414 (15); numbers DIFFER: removed []; added ['1', '1', '12', '12', '12', '13', '13', '13', '14', '14', '14', '1486', '15', '15', '1507', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '3', '3', '432', '434', '436', '4371', '4382', '5', '5', '7', '7', '7', '7']; words DIFFER: removed []; added ['UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: wording, nothing follows the «...», and the register's "(…)" stands exactly for it (raw/C01_records.txt, section E).
+        new: wording, nothing follows the «...», and the register's "(…)" stands exactly for it (raw/C01_records.txt, section E). Handling: FOR CLAUDE. S9-D02 (C05) AUDIT 2.3: two of the seven "Table rows in that subsection" counts differ f...
+  d8da83ae (20-Dec 09:18:33, "step9-drafter resume 1 start") -> 3109da35 (20-Dec 09:28:09, "step9-drafter C06 done"):
+    C06: -2 +52; numbers differ; words differ
+      old line 369 (2) -> new line 369 (52); numbers DIFFER: removed []; added ['0', '0', '0', '001', '001', '003', '005', '008', '01', '010', '011', '013', '013', '015', '015', '015', '018', '019', '02', '02', '02', '020', '029', '03', '03', '034', '034', '04', '041', '05', '05', '05', '06', '086', '09', '097', '097', '097', '097', '097', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '103', '10578', '11', '11', '11', '11701', '11701', '12246', '12248', '12262', '12263', '12264', '12278', '12315', '12337', '12341', '12470', '12555', '12633', '12659', '12660', '12686', '12697', '12712', '12714', '12716', '12720', '12723', '12727', '12732', '12779', '12783', '12783', '13', '13', '13', '13', '13', '130', '131', '137', '137', '14', '14', '14', '14', '14', '140', '1464', '15', '15', '158', '16', '17', '17', '171', '178', '18', '180', '187', '188', '19', '190', '197', '197', '197', '197', '197', '197', '197', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '203', '204', '205', '2749', '29', '29', '29', '3', '3', '3', '3', '3', '3', '30', '30', '30', '345', '36', '36', '37', '38', '4', '40', '40', '406', '4337', '44', '44', '44', '48', '48', '5', '5', '5', '5881', '5881', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '60', '6165', '6218', '6218', '7', '7', '7', '7708', '7708', '7992', '8', '8', '8', '8', '8', '8', '9', '9', '9610']; words DIFFER: removed ['IN PROGRESS']; added ['CONFIRMED', 'CONFIRMED', 'CONFIRMED', 'CONFIRMED', 'CONFIRMED', 'CONFIRMED', 'CONFIRMED', 'CONFIRMED', 'CONFIRMED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'CORRECTED', 'DISCREPANCY', 'DISCREPANCY', 'EXTENDED', 'EXTENDED', 'EXTENDED', 'EXTENDED', 'EXTENDED', 'EXTENDED', 'EXTENDED', 'EXTENDED', 'MATCH', 'NARROWED', 'NARROWED', 'NARROWED', 'NARROWED', 'NARROWED', 'NARROWED', 'NARROWED', 'OPEN', 'PASS', 'PASS']
+        old: C06. STUDY refined by the AUDIT STATUS: IN PROGRESS
+        new: C06. STUDY refined by the AUDIT — PASS on the 197 points (one row, one disposition entry and at least one record each) and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097's 2.2 cell); POINTS S9-P01, S9-P02 Scripts and r...
+    3: -0 +16; numbers differ; words differ
+    4: -0 +29; numbers differ; words differ
+  3109da35 (20-Dec 09:28:09, "step9-drafter C06 done") -> 6822b7e9 (20-Dec 09:33:06, "step9-drafter C07 done"):
+    C07: -2 +34; numbers differ; words differ
+      old line 422 (2) -> new line 422 (34); numbers DIFFER: removed []; added ['1', '1', '100', '1068', '113', '12', '1290', '1291', '1324', '1325', '1327', '1328', '1353', '16', '16', '169', '18', '1899', '19', '2', '2', '2', '2', '2', '200', '200', '219', '219', '2353', '25', '29', '29', '3', '3', '38', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '442', '454', '52', '52', '54', '56', '56', '56', '6', '615', '6570', '70', '723', '7923', '793', '9']; words DIFFER: removed ['IN PROGRESS']; added ['ISSUE', 'MATCH', 'MATCH', 'MATCH', 'PASS', 'PASS', 'UNKNOWN']
+        old: C07. Inherited items and earlier topics STATUS: IN PROGRESS
+        new: C07. Inherited items and earlier topics — PASS Scripts and raw files: work/c07_inherited.py -> raw/C07_inherited.txt. Sources read: the five registers at 7b83e37 (before A11 opened), at each of the 16 A11 commits 1c164c9 to 35a...
+  6822b7e9 (20-Dec 09:33:06, "step9-drafter C07 done") -> d824961b (20-Dec 09:35:19, "step9-drafter C08 done"):
+    C08: -2 +28; numbers differ; words differ
+      old line 457 (2) -> new line 457 (28); numbers DIFFER: removed []; added ['005', '005', '005', '005', '01', '01', '02', '03', '05', '05', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10336', '10358', '11', '11', '110', '110', '11661', '11685', '11827', '11827', '11836', '11836', '11838', '11840', '11840', '11983', '11985', '12', '12', '12', '12', '12203', '12245', '123', '124', '124', '13', '13', '13', '13', '13', '13', '13', '13288', '13321', '13321', '14', '14', '14', '15', '15', '15', '15', '17', '18', '18', '19', '2', '2', '2', '2', '2', '2', '2026', '24', '2418', '2445', '2445', '2449', '2450', '27', '3', '3', '3', '3', '3', '3', '3', '4', '4', '4', '4053', '4073', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5822', '5844', '6', '6580', '6584', '6665', '6677', '6692', '6707', '6722', '6737', '6737', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7655', '7678', '8', '9', '9314', '9340', '95']; words DIFFER: removed ['IN PROGRESS']; added ['OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'PASS', 'PASS']
+        old: C08. Cross-topic handoffs and the boundary map STATUS: IN PROGRESS
+        new: C08. Cross-topic handoffs and the boundary map — PASS Scripts and raw files: work/c08_handoffs.py -> raw/C08_handoffs.txt. Sources read (35a0516): AUDIT sections 5.5 (lines 2418-2450), 6.5 (4053-4073), 7.5 (5822-5844), 8.5 (765...
+  d824961b (20-Dec 09:35:19, "step9-drafter C08 done") -> 4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done"):
+    C06: -4 +8; numbers differ; words differ
+      old line 370 (1) -> new line 370 (1); numbers the same; words DIFFER: removed []; added ['POINT']
+        old: each) and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097's 2.2 cell); POINTS S9-P01, S9-P02
+        new: each) and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097's 2.2 cell); POINT S9-P01
+      old line 385 (1) -> new line 385 (5); numbers DIFFER: removed []; added ['015', '015', '015', '1', '10596', '11', '13357', '15', '2', '360', '4', '6', '7', '81']; words DIFFER: removed []; added ['OPEN']
+        old: A-015 a prefix without "…" (S9-P02); A-097 different (S9-D03).
+        new: A-015 a prefix without "…"; A-097 different (S9-D03). A-015 is already recorded: AUDIT 15.4 row 7 (line 13357, status "open"; OPEN in A11-81, C09) says the cell "quotes the first cell of the part's row that carries a dispositio...
+      old line 419 (2) -> new line 423 (2); numbers DIFFER: removed ['015']; added []; words DIFFER: removed []; added ['POINT']
+        old: Result: PASS on the coverage of the 197 points and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097); POINTS S9-P01 (combined dispositions, two counting conventions) and S9-P02 (A-015).
+        new: Result: PASS on the coverage of the 197 points and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097); POINT S9-P01 (combined dispositions, two counting conventions).
+    C09: -2 +35; numbers differ; words differ
+      old line 486 (2) -> new line 490 (35); numbers DIFFER: removed []; added ['01', '06', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '12716', '12727', '13', '13', '13345', '13351', '13368', '13369', '15', '15', '15', '15', '15', '16', '17', '17', '18', '18', '18', '19', '19', '2', '2', '2', '2', '2026', '2026', '210', '210', '210', '22', '22', '22', '22', '22', '23', '3', '3', '3', '3', '39', '4', '4', '4', '4', '4', '4', '5', '55', '55', '55', '55', '55', '55', '62', '62', '62', '63', '64', '65', '6576', '6576', '66', '6641', '6662', '67', '68', '68', '69', '7', '7', '70', '71', '72', '73', '74', '75', '76', '77', '77', '772', '78', '79', '8', '80', '80', '81', '81', '82', '83', '83', '9']; words DIFFER: removed ['IN PROGRESS']; added ['OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'PASS', 'PASS']
+        old: C09. Records observations, B22 and AUDIT 15.4 STATUS: IN PROGRESS
+        new: C09. Records observations, B22 and AUDIT 15.4 — PASS Scripts and raw files: work/c09_records_b22.py -> raw/C09_records_b22.txt. Sources read: AUDIT (35a0516) 13.2, the quotation of RESOLUTION section 10 (lines 12716-12727), and...
+    3: -0 +4; numbers differ; words the same
+    4: -10 +0; numbers differ; words differ
+      old line 578 (10) -> new line 618 (0); numbers DIFFER: removed ['015', '1', '1', '1', '10596', '11', '11', '13', '188', '2', '2', '2', '2', '2', '2', '2', '2', '2', '223', '4', '6', '60']; added []; words DIFFER: removed ['CONFIRMED']; added []
+        old: S9-P02 (C06) A-015: an unescaped "|" in a code span splits the part's row; the 2.2 quotation stops there. Side 1: AUDIT, section 11.2.1, line 10596: the Disposition cell contains "`isfinite|isnan|isinf`"; read as a markdown tab...
+  4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done") -> 8cfd142e (20-Dec 09:55:40, "step9-drafter C10 done (rerun after scan fix)"):
+    C10: -2 +107; numbers differ; words differ
+      old line 526 (2) -> new line 526 (107); numbers DIFFER: removed []; added ['0', '0', '0', '01', '01', '03', '06', '06', '08', '09', '09', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10', '10', '10', '10', '10', '10', '10', '10', '10', '10', '104', '104', '105', '105', '105', '109', '109', '109', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '11', '110', '110', '115', '115', '115', '12', '12', '12', '12', '12', '12', '12', '12', '125', '129', '129', '12949', '13', '13', '130', '130', '132', '13345', '13360', '13365', '13368', '13369', '13376', '13416', '139', '139', '139', '14', '14', '140', '143', '143', '144', '145', '146', '146', '149', '15', '15', '15', '15', '15', '15', '15', '15', '15', '15', '15', '15', '157', '16', '16', '16', '16', '16', '16', '16', '162', '162', '163', '164', '164', '17', '17', '17', '17', '17', '17', '18', '18', '18', '18', '18', '18', '18', '18', '18', '18', '18', '18', '18', '180', '180', '181', '181', '185', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '19', '192', '192', '198', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '20', '20', '20', '20', '20', '20', '2026', '2026', '2026', '2026', '2026', '2026', '2026', '2026', '2026', '2026', '206', '21', '21', '21', '21', '21', '21', '216', '22', '22', '22', '22', '22', '22', '22', '22', '22', '22', '23', '23', '23', '23', '25', '25', '25', '25', '28', '28', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '32', '32', '32', '35', '37', '37', '37', '37', '37', '37', '37', '37', '37', '37', '37', '37', '37', '38', '38', '38', '38', '38', '38', '38', '38', '38', '38', '38', '39', '39', '39', '39', '39', '39', '39', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '40', '40', '40', '40', '40', '41', '42', '42', '42', '5', '5', '5', '5', '5', '5', '5', '50', '51', '51', '51', '53', '53', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '55', '56', '56', '56', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6572', '6574', '6576', '6576', '6576', '6661', '6661', '6663', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '765', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '772', '777', '777', '778', '786', '786', '7880', '7887', '7887', '7887', '7887', '7887', '7887', '7887', '7887', '7887', '7888', '7888', '7888', '7888', '7892', '7892', '7893', '7893', '7895', '79', '7908', '7910', '7917', '7917', '7917', '7917', '7917', '7917', '7917', '7918', '7918', '7918', '7918', '7920', '7922', '7923', '7924', '8', '8', '8', '8', '8', '8', '8', '8', '8', '81', '81', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '82', '83', '84', '84', '84', '84', '84', '84', '84', '84', '84', '84', '84', '84', '84', '84', '85', '88', '89', '9', '9', '9', '9', '9', '9', '9', '9', '9', '90', '99']; words DIFFER: removed ['IN PROGRESS']; added ['OPEN', 'OPEN', 'OPEN', 'PASS', 'PASS']
+        old: C10. Process deviations, each group kept distinct STATUS: IN PROGRESS
+        new: C10. Process deviations, each group kept distinct — PASS Scripts and raw files: work/c10_deviations.py -> raw/C10_deviations.txt. Sources read: AUDIT (35a0516) 1.11 (lines 81-185) and 15.4 (lines 13345-13369; the rows of kind "...
+  8cfd142e (20-Dec 09:55:40, "step9-drafter C10 done (rerun after scan fix)") -> 8e3cf365 (20-Dec 10:03:36, "step9-drafter C11 done"):
+    C11: -2 +62; numbers differ; words differ
+      old line 634 (2) -> new line 634 (62); numbers DIFFER: removed []; added ['01', '01', '01', '02', '05', '05', '06', '06', '1', '1', '1', '10', '111', '111', '112', '113', '12', '12', '13', '14', '14', '14', '146', '146', '146', '15', '15', '16', '16', '17', '17', '17', '19', '19', '1901', '1909', '1913', '1915', '1915', '1917', '1924', '1932', '1939', '1947', '1947', '1954', '1961', '1968', '1976', '198', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2026', '2026', '2027', '206', '206', '2065', '21', '21', '210', '2109', '2109', '2133', '216', '23', '234', '2354', '24', '241', '241', '256', '27', '27', '271', '273', '28', '28', '28', '29', '3', '3', '30', '31', '35', '35', '36', '37', '37', '4', '4', '48', '48', '5', '5', '50', '52', '57', '61', '62', '63', '6572', '6576', '7', '7', '71', '74', '75', '76', '76', '77', '7893', '79', '7924', '8', '82', '83', '84', '84', '84', '9']; words DIFFER: removed ['IN PROGRESS']; added ['MATCH', 'MATCH', 'PASS', 'PASS', 'UNKNOWN']
+        old: C11. Phase 2 inputs STATUS: IN PROGRESS
+        new: C11. Phase 2 inputs — PASS Scripts and raw files: work/c11_phase2.py -> raw/C11_phase2.txt. Sources read: Audit Findings Register (35a0516), A11 section (lines 1901-2354; "A11 treatment decisions", lines 1909-2133: the batch pa...
+  0e0edb9d (20-Dec 10:15:33, "step9-drafter C12 in progress") -> fda9202b (20-Dec 10:22:03, "step9-drafter C12 done"):
+    C11: -1 +1; numbers the same; words the same
+      old line 640 (1) -> new line 640 (1); numbers the same; words the same
+        old: B01 to B08, AU4, AU5, AU6, AU7 and B22 (raw section G: each file with his words of acceptance). ChatGPT's guides
+        new: B01 to B08, AU4, AU5, AU6, AU7 and B22 (raw section G: each file with Rama's words of acceptance). ChatGPT's guides
+    C12: -2 +59; numbers differ; words differ
+      old line 697 (2) -> new line 697 (59); numbers DIFFER: removed []; added ['001', '001', '01', '03', '032', '04', '05', '06', '06', '09', '09', '1', '1', '1', '1', '1', '1', '1', '10', '10', '1011', '1020', '103', '1060', '1096', '11', '1149', '1182', '123', '1248', '1257', '128', '13', '13', '133', '13434', '135', '14', '146', '15', '15', '15', '158', '16', '16', '16', '16', '16', '16', '16', '16', '16', '16', '1628', '1635', '168', '17', '17', '17', '18', '19', '1901', '192', '196', '198', '2', '2', '2', '2', '2', '2', '20', '20', '20', '2026', '208', '21', '214', '216', '22', '22', '2283', '2309', '2353', '24', '240', '256', '256', '27', '2919', '3', '33', '33', '375', '4', '4', '4', '40', '42', '5', '5', '5', '5', '52', '52', '524', '524', '524', '524', '54', '549', '55', '552', '5537631', '5537631', '5537631', '5537631', '5537631', '5537631', '56', '587', '587', '6', '6', '6', '6', '6283', '6572', '7', '723', '7276', '75', '7602', '7647', '766', '777', '782', '7901', '7923', '793', '8', '81', '82', '85', '9', '93', '93', '937']; words DIFFER: removed ['IN PROGRESS']; added ['ISSUE', 'MATCH', 'PASS', 'PASS']
+        old: C12. Evidence references resolve STATUS: IN PROGRESS
+        new: C12. Evidence references resolve — PASS Scripts and raw files: work/c12_evidence_refs.py (with work/lib.py) -> raw/C12_evidence_refs.txt. Sources read (at 35a0516 unless stated): the AUDIT (13434 lines); the A11 parts of the Au...
+  fda9202b (20-Dec 10:22:03, "step9-drafter C12 done") -> 35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done"):
+    C13: -2 +64; numbers differ; words differ
+      old line 757 (2) -> new line 757 (64); numbers DIFFER: removed []; added ['0', '0', '0', '0', '01', '05', '06', '09', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1,110', '10', '10', '10', '10', '10', '10', '10', '10', '10', '100', '1084', '1084', '109', '11', '11', '11', '11', '11', '117', '119', '12', '12', '12', '12', '12', '125', '125', '13', '13', '13', '13', '14', '14', '14', '14', '140', '140', '145', '15', '16', '16', '16', '16', '164', '164', '169', '169', '169', '17', '17', '17', '17', '17', '18', '18', '18', '1903', '1905', '1905', '1905', '1905', '1907', '1907', '1907', '194', '194', '194', '194', '194', '1947', '197', '197', '198', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '20', '20', '20', '2026', '204', '204', '204', '206', '206', '206', '206', '206', '206', '206', '206', '207', '207', '207', '208', '208', '208', '208', '208', '208', '208', '208', '208', '208', '208', '208', '208', '208', '208', '210', '210', '210', '210', '210', '210', '210', '211', '211', '211', '212', '212', '216', '2349', '2351', '2351', '2351', '2353', '2353', '238', '238', '238', '24', '24', '25', '25', '25', '25', '26', '27', '28', '29', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3,000', '30', '31', '319', '32', '333', '333', '34', '37', '37', '38', '38', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '40', '40', '409', '43', '47', '48', '49', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '505', '51', '52', '52', '52', '52', '52', '52', '53', '54', '54', '54', '54', '54', '54', '54', '54', '54', '54', '55', '55', '56', '56', '56', '56', '56', '56', '587', '6', '6', '6', '6', '6', '6', '61', '6574', '6574', '6576', '6576', '6576', '6576', '6576', '6576', '6576', '694', '7', '7', '723', '793', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '80', '83', '83', '83', '84', '84', '85', '86', '9', '9', '9', '9', '9', '9', '9', '9', '9', '9', '9', '9', '9', '920', '99']; words DIFFER: removed ['IN PROGRESS']; added ['AGREED', 'AGREED', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'MATCH', 'MATCH', 'MATCH', 'PASS', 'PASS', 'POINT', 'POINT', 'POINT', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: C13. Counts and the Topic Completion Register entry STATUS: IN PROGRESS
+        new: C13. Counts and the Topic Completion Register entry — PASS; POINT S9-P03 Scripts and raw files: work/c13_counts.py -> raw/C13_stated.txt (each sentence with a number that may be a count; each sentence with wording that may be s...
+    4: -0 +16; numbers differ; words differ
+  35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done") -> 9b8ca536 (20-Dec 10:44:23, "step9-drafter C14 in progress"):
+    C14: -1 +2; numbers differ; words the same
+      old line 823 (1) -> new line 823 (2); numbers DIFFER: removed []; added ['1901', '198', '215', '2353', '6572', '7923']; words the same
+        old: STATUS: IN PROGRESS
+        new: STATUS: IN PROGRESS, continues at work/c14_registers.py (register parts read: AFR lines 1901-2353, OIR lines 6572-7923, TCR lines 198-215)
+  4a36053d (20-Dec 10:51:35, "step9-drafter C14 in progress 2") -> 885b67ad (20-Dec 10:59:01, "step9-drafter C14 done"):
+    C02: -1 +1; numbers the same; words the same
+      old line 67 (1) -> new line 67 (1); numbers the same; words the same
+        old: - Rama's answer files give T1 for all 80 groups; where his file lists the IDs (all batches except part AU4, whose
+        new: - Rama's answer files give T1 for all 80 groups; where Rama's file lists the IDs (all batches except part AU4, whose
+    C04: -1 +2; numbers differ; words differ
+      old line 238 (1) -> new line 238 (2); numbers DIFFER: removed []; added ['32']; words DIFFER: removed []; added ['DISCREPANCY']
+        old: AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8. AU3-Q3b names SB-04 and SB-32 (A11-30).
+        new: AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8. AU3-Q3b names SB-04 and SB-32 (A11-30). The kinds are the OIR's labels; the AFR calls Q3b SB-32's recall question (C14, DISCREPANCY S9-D04).
+    C14: -3 +54; numbers differ; words differ
+      old line 822 (3) -> new line 823 (54); numbers DIFFER: removed []; added ['01', '01', '01', '01', '01', '02', '02', '02', '03', '03', '05', '05', '05', '09', '09', '1', '1', '1', '10', '10', '13', '13', '15', '15', '15', '15', '16', '16', '16', '17', '17', '17', '17', '17', '17', '18', '18', '18', '19', '19', '1909', '1943', '1988', '2026', '2026', '206', '206', '206', '21', '210', '210', '210', '210', '211', '211', '211', '2133', '2138', '2150', '22', '23', '2345', '2347', '2353', '25', '25', '256', '28', '29', '3', '3', '30', '30', '30', '32', '32', '32', '32', '37', '38', '39', '39', '4', '4', '4', '4', '43', '46', '47', '48', '48', '5', '5', '55', '61', '61', '62', '63', '6574', '6576', '6580', '6609', '6663', '6663', '6665', '7', '7108', '7112', '74', '75', '76', '77', '79', '7923', '80', '81', '82', '83', '84', '84', '84', '84', '84', '84', '88', '9', '9']; words DIFFER: removed ['IN PROGRESS']; added ['AGREED', 'DISCREPANCY', 'DISCREPANCY', 'ISSUE', 'MATCH', 'MATCH', 'MATCH', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'PASS', 'PASS', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: C14. Consistency across registers STATUS: IN PROGRESS, continues at work/c14_registers.py (register parts read: AFR lines 1901-2353, OIR lines 6572-7923, TCR lines 198-215)
+        new: C14. Consistency across registers — PASS on status, batch and entry; DISCREPANCY S9-D04 (the kind of question Q3b) Scripts and raw files: work/c14_registers.py (with work/lib.py) -> raw/C14_registers.txt. Sources read (35a0516)...
+    3: -0 +23; numbers differ; words differ
+  885b67ad (20-Dec 10:59:01, "step9-drafter C14 done") -> 094609fc (20-Dec 11:06:44, "step9-drafter C15 in progress"):
+    C15: -1 +3; numbers differ; words differ
+      old line 879 (1) -> new line 879 (3); numbers DIFFER: removed []; added ['14', '2', '212', '6']; words DIFFER: removed []; added ['MATCH']
+        old: STATUS: IN PROGRESS
+        new: STATUS: IN PROGRESS, continues at: work/c15_denominator.py first run done (raw/C15_denominator.txt, sections A to H: the 212 blocks by part and class, the per-part table, the four MATCH blocks); next: the parts' own KNOWN DEFEC...
+  094609fc (20-Dec 11:06:44, "step9-drafter C15 in progress") -> 102af948 (20-Dec 11:13:36, "step9-drafter C15 in progress 2"):
+    C15: -2 +4; numbers differ; words differ
+      old line 880 (2) -> new line 880 (4); numbers DIFFER: removed []; added ['02', '04', '14', '17', '2', '2', '20', '26', '27', '46', '5866', '6', '6', '7', '72', '7737']; words DIFFER: removed []; added ['MATCH']
+        old: H: the 212 blocks by part and class, the per-part table, the four MATCH blocks); next: the parts' own KNOWN DEFECT lists (n.6 Totals) against 14.2, the registers' statements (A11 parts only), then the C15 text.
+        new: H: the 212 blocks by part and class, the per-part table, the four MATCH blocks); being added: section I (the parts' own KNOWN DEFECT lists, n.6 Totals, against 14.2: seen by hand so far, 7.6.2 line 5866 "(26 records)" against 1...
+  102af948 (20-Dec 11:13:36, "step9-drafter C15 in progress 2") -> f2d1236b (20-Dec 11:19:33, "step9-drafter C15 done"):
+    C15: -6 +66; numbers differ; words differ
+      old line 878 (6) -> new line 878 (66); numbers DIFFER: removed []; added ['0', '0', '0', '0', '0', '0', '01', '02', '02', '02', '02', '02', '02', '03', '03', '04', '04', '06', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10145', '10295', '10319', '10326', '10369', '11', '117', '119', '119', '119', '119', '12', '121', '121', '121', '12735', '12741', '12743', '12744', '12746', '12748', '12764', '12764', '12764', '12764', '12768', '12775', '12832', '12832', '12833', '12833', '13', '13', '13366', '13366', '13378', '13378', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '14', '15', '15', '15', '15', '16', '16', '16', '16', '17', '17', '17', '18', '19', '19', '1901', '1905', '194', '198', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '20', '20', '20', '20', '20', '208', '208', '208', '208', '208', '208', '208', '21', '21', '21', '212', '212', '212', '212', '212', '212', '212', '212', '212', '212', '215', '22', '22', '22', '2351', '2353', '2471', '2475', '25', '25', '25', '26', '27', '28', '28', '28', '28', '28', '28', '29', '29', '3', '31', '32', '33', '33', '33', '33', '333', '34', '34', '36', '37', '38', '39', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '40', '46', '46', '46', '46', '46', '5', '5', '5', '5', '5', '5', '5', '56', '56', '5718', '5755', '5757', '5768', '5809', '5810', '5866', '5866', '5868', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6572', '7', '7', '7', '7', '7', '7', '7628', '7647', '7694', '786', '786', '7923', '8', '8', '8', '8', '84', '85', '87', '9']; words DIFFER: removed ['IN PROGRESS']; added ['ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'ISSUE', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'PASS', 'PASS', 'POINT', 'POINT', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN']
+        old: C15. The KNOWN DEFECT denominator STATUS: IN PROGRESS, continues at: work/c15_denominator.py first run done (raw/C15_denominator.txt, sections A to H: the 212 blocks by part and class, the per-part table, the four MATCH blocks)...
+        new: C15. The KNOWN DEFECT denominator — PASS on the reconciliation; POINT S9-P04 (two counting units) Scripts and raw files: work/c15_denominator.py -> raw/C15_denominator.txt (sections A to J; deterministic). The class rule is wor...
+    4: -0 +23; numbers differ; words differ
+  f2d1236b (20-Dec 11:19:33, "step9-drafter C15 done") -> b66faf71 (20-Dec 11:21:05, "step9-drafter sections 3 and 4 done"):
+    3: -1 +1; numbers the same; words differ
+      old line 947 (1) -> new line 947 (1); numbers the same; words DIFFER: removed ['IN PROGRESS']; added ['DONE']
+        old: STATUS: IN PROGRESS
+        new: STATUS: DONE (four: S9-D01 to S9-D04)
+    4: -1 +1; numbers the same; words differ
+      old line 1022 (1) -> new line 1022 (1); numbers the same; words DIFFER: removed ['IN PROGRESS']; added ['DONE']
+        old: STATUS: IN PROGRESS
+        new: STATUS: DONE (three: S9-P01, S9-P03, S9-P04; S9-P02 not used)
+  b66faf71 (20-Dec 11:21:05, "step9-drafter sections 3 and 4 done") -> f2f1536c (20-Dec 11:23:15, "step9-drafter section 5 done"):
+    5: -1 +60; numbers differ; words differ
+      old line 1084 (1) -> new line 1084 (60); numbers DIFFER: removed []; added ['01', '01', '01', '01', '02', '03', '05', '05', '06', '06', '06', '06', '09', '097', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10', '10', '11', '11', '12', '12248', '127', '129', '13', '13', '13', '13', '13', '13', '137', '14', '14', '14', '14', '15', '15', '15', '15', '15', '15', '15', '16', '16', '16', '16', '16', '16', '16', '16', '17', '17', '17', '17', '18', '18', '18', '18', '18', '18', '18', '19', '19', '19', '19', '19', '19', '19', '19', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2026', '2026', '2026', '2026', '2026', '2026', '21', '21', '22', '22', '22', '22', '22', '22', '22', '23', '25', '25', '25', '25', '26', '26', '27', '28', '28', '29', '29', '29', '29', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '30', '30', '30', '31', '31', '32', '32', '32', '33', '35', '36', '36', '36', '36', '36', '37', '37', '37', '37', '37', '38', '38', '38', '39', '39', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '40', '42', '43', '44', '44', '44', '44', '45', '45', '45', '46', '47', '49', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '50', '50', '51', '51', '52', '52', '53', '53', '55', '55', '55', '55', '56', '57', '57', '58', '6', '6', '6', '6', '61', '61', '61', '61', '62', '62', '62', '62', '65', '6576', '6663', '68', '68', '69', '69', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '7', '70', '71', '71', '72', '72', '73', '73', '74', '74', '75', '75', '75', '76', '76', '76', '77', '772', '7887', '7892', '7917', '7922', '8', '8', '8', '8', '80', '81', '82', '82', '83', '83', '84', '84', '84', '84', '84', '9', '9']; words DIFFER: removed ['IN PROGRESS']; added ['CORRECTED', 'DONE', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'OPEN', 'UNKNOWN', 'UNKNOWN']
+        old: STATUS: IN PROGRESS
+        new: STATUS: DONE Lists with IDs and references only; no finding is reworded. Entry lists by work/c50_step10.py -> raw/C50_step10.txt (the Open Issues Register's A11 part at 35a0516; a list, not a check). 5.1 Every OPEN Open Issues ...
+  f2f1536c (20-Dec 11:23:15, "step9-drafter section 5 done") -> 017d4f98 (20-Dec 11:24:03, "step9-drafter section 6 done"):
+    6: -1 +30; numbers differ; words differ
+      old line 1147 (1) -> new line 1147 (30); numbers DIFFER: removed []; added ['06', '12', '12735', '13', '14', '14', '14', '14', '14', '14', '16', '16', '164', '17', '17', '2', '2', '2', '2', '2', '2', '2', '256', '4', '4', '46', '6', '6', '6', '7']; words DIFFER: removed ['IN PROGRESS']; added ['DONE', 'MATCH', 'MATCH']
+        old: STATUS: IN PROGRESS
+        new: STATUS: DONE What the committed files could not settle, and what was not checked, with the reason: - Legacy code and documents: citations such as "OP L2860" or "SYSTEM_MAP L1375" are not checked, because the legacy repository i...
+  017d4f98 (20-Dec 11:24:03, "step9-drafter section 6 done") -> 2397883d (20-Dec 11:25:07, "step9-drafter header done"):
+    (before 1): -2 +3; numbers differ; words the same
+      old line 3 (1) -> new line 3 (2); numbers DIFFER: removed []; added ['09', '1', '11', '17', '20', '20', '2026', '2026', '25', '7']; words the same
+        old: Date: 19-Dec-2026, started 23:17 IST
+        new: Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); results written by 20-Dec-2026 11:25 IST (section 7 then added)
+      old line 6 (1) -> new line 7 (1); numbers DIFFER: removed []; added ['1', '6', '7']; words the same
+        old: STATUS: IN PROGRESS
+        new: STATUS: IN PROGRESS (sections 1 to 6 done; section 7, the self-check, next)
+    1: -1 +33; numbers differ; words differ
+      old line 10 (1) -> new line 11 (33); numbers DIFFER: removed []; added ['03', '03', '03', '03', '04', '04', '04', '05', '06', '09', '1', '11', '11', '11', '11', '11', '11', '11', '11', '11', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '16', '16', '17', '17', '17', '19', '20', '2026', '2026', '21', '23', '256', '64', '64', '8']; words DIFFER: removed ['IN PROGRESS']; added ['DONE', 'MATCH', 'PASS']
+        old: STATUS: IN PROGRESS
+        new: STATUS: DONE Inputs (from START_LOG.md: SHA-256, first 8 characters, and last commit at 35a0516; all 21 committed pins and all 64 provenance pins MATCH at the start, 19-Dec-2026 23:17 IST, and again at RESUME 1, 20-Dec-2026 09:...
+  2397883d (20-Dec 11:25:07, "step9-drafter header done") -> 5ef93dc9 (20-Dec 11:35:59, "step9-drafter self-check in progress"):
+    C03: -4 +4; numbers differ; words the same
+  2cd87980 (20-Dec 11:56:32, "step9-drafter self-check in progress 2") -> f22e38ec (20-Dec 12:07:37, "step9-drafter self-check in progress 3"):
+    4: -6 +8; numbers differ; words differ
+  f22e38ec (20-Dec 12:07:37, "step9-drafter self-check in progress 3") -> 5e0d9262 (20-Dec 12:11:45, "step9-drafter final"):
+    (before 1): -3 +3; numbers differ; words differ
+    7: -1 +52; numbers differ; words differ
+
+L. lib.py at each change: lines removed and added, functions added or removed
+  61bec321 -> 4cf4024a: 1 hunks; 0 lines removed, 144 added; functions added: part_of, heading_sections, is_heading, parse_audit_records, split_row, section_range, strip_draft; removed: none; lines before: 92; first hunk at old line 85
+  4cf4024a -> e82f1398: 1 hunks; 0 lines removed, 34 added; functions added: parse_oir_a11; removed: none; lines before: 236; first hunk at old line 229
+  e82f1398 -> 3109da35: 1 hunks; 0 lines removed, 50 added; functions added: audit_ids, table_rows; removed: none; lines before: 270; first hunk at old line 270
+
+M. raw/C06_study_refined.txt and c06_study_refined.py between 3109da35 and 4ec8c550
+  draft/work/c06_study_refined.py: 1 hunks; 0 lines removed, 10 added
+    old line 443 (0) -> new line 444 (10); numbers DIFFER: removed []; added ['015', '015', '015', '097', '097', '097', '1', '160', '160']
+      new: # ---------------------------------------------------------------- K. where the AUDIT names A-097 and A-015 out.w("") out.w("## K. Every AUDIT line that names A-097 or A-015 (line | section | first...
+  draft/raw/C06_study_refined.txt: 1 hunks; 0 lines removed, 11 added
+    old line 357 (0) -> new line 358 (11); numbers DIFFER: removed []; added ['0', '003', '015', '015', '015', '015', '015', '015', '04', '04', '07', '07', '085', '085', '097', '097', '097', '097', '1', '1', '1', '10516', '10596', '11', '11', '11', '11', '11453', '13357', '15', '15', '15', '15', '160', '18', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '223', '25', '26', '3', '3', '3', '305', '4', '5', '6176', '7', '8', '8', '9']
+      new: ## K. Every AUDIT line that names A-097 or A-015 (line | section | first 160 characters) A-097 lines: 2 305 | 2.2 | | A-097 | AU4, 8.2.1 | P4 AP-04 / AU4 / the resting-exit cancel's result is not r...
+
+N. The C05 section of the results file at 893100b4, 2ef0402f, d8da83ae and now
+  893100b4: 3 lines; heading: C05. UNKNOWN / NOT ESTABLISHED; STATUS lines: STATUS: IN PROGRESS; equal to the C05 section now: NO
+  2ef0402f: 52 lines; heading: C05. UNKNOWN / NOT ESTABLISHED — PASS on the 14 records and on the trace of the 18 items and the ...; STATUS lines: none; equal to the C05 section now: YES
+  d8da83ae: 52 lines; heading: C05. UNKNOWN / NOT ESTABLISHED — PASS on the 14 records and on the trace of the 18 items and the ...; STATUS lines: none; equal to the C05 section now: YES
+  3109da35: 52 lines; heading: C05. UNKNOWN / NOT ESTABLISHED — PASS on the 14 records and on the trace of the 18 items and the ...; STATUS lines: none; equal to the C05 section now: YES
+  now: 52 lines
+
+O. inputs/COMMITTED_PINS.tsv: the line holding f04343e8
+  line 3: path ends "A11_AUDIT_2026-12-16.md"
+
+P. Committed files at 35a0516 holding the token RE-22
+  committed paths: 192; holding RE-22: 2
+    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/A09_AUDIT_2026-12-06.md
+    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/A09_RECONCILED_TOPIC_RECORD_2026-12-08.md
+
+Q. draft/ now: hidden names, *.bak, links
+  files: 43; hidden: none; *.bak: none; links: none
+
+R. Time between consecutive saves (commit times, IST); gaps over 15 minutes marked
+  61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 4cf4024a (19-Dec 23:25:52, "step9-drafter C01"): 7 min 26 s
+  4cf4024a (19-Dec 23:25:52, "step9-drafter C01") -> c3beba48 (19-Dec 23:28:55, "step9-drafter C02"): 3 min 03 s
+  c3beba48 (19-Dec 23:28:55, "step9-drafter C02") -> e82f1398 (19-Dec 23:33:15, "step9-drafter C03"): 4 min 20 s
+  e82f1398 (19-Dec 23:33:15, "step9-drafter C03") -> 893100b4 (19-Dec 23:37:00, "step9-drafter C04"): 3 min 45 s
+  893100b4 (19-Dec 23:37:00, "step9-drafter C04") -> 2ef0402f (20-Dec 09:16:33, "Claude: run 1 saves after refused pushes (C05 partial, not done)"): 579 min 33 s  OVER 15 MINUTES
+  2ef0402f (20-Dec 09:16:33, "Claude: run 1 saves after refused pushes (C05 partial, not done)") -> d8da83ae (20-Dec 09:18:33, "step9-drafter resume 1 start"): 2 min 00 s
+  d8da83ae (20-Dec 09:18:33, "step9-drafter resume 1 start") -> 3109da35 (20-Dec 09:28:09, "step9-drafter C06 done"): 9 min 36 s
+  3109da35 (20-Dec 09:28:09, "step9-drafter C06 done") -> 6822b7e9 (20-Dec 09:33:06, "step9-drafter C07 done"): 4 min 57 s
+  6822b7e9 (20-Dec 09:33:06, "step9-drafter C07 done") -> d824961b (20-Dec 09:35:19, "step9-drafter C08 done"): 2 min 13 s
+  d824961b (20-Dec 09:35:19, "step9-drafter C08 done") -> 4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done"): 4 min 15 s
+  4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done") -> 8cfd142e (20-Dec 09:55:40, "step9-drafter C10 done (rerun after scan fix)"): 16 min 06 s  OVER 15 MINUTES
+  8cfd142e (20-Dec 09:55:40, "step9-drafter C10 done (rerun after scan fix)") -> 8e3cf365 (20-Dec 10:03:36, "step9-drafter C11 done"): 7 min 56 s
+  8e3cf365 (20-Dec 10:03:36, "step9-drafter C11 done") -> 0e0edb9d (20-Dec 10:15:33, "step9-drafter C12 in progress"): 11 min 57 s
+  0e0edb9d (20-Dec 10:15:33, "step9-drafter C12 in progress") -> fda9202b (20-Dec 10:22:03, "step9-drafter C12 done"): 6 min 30 s
+  fda9202b (20-Dec 10:22:03, "step9-drafter C12 done") -> 35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done"): 13 min 11 s
+  35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done") -> 9b8ca536 (20-Dec 10:44:23, "step9-drafter C14 in progress"): 9 min 09 s
+  9b8ca536 (20-Dec 10:44:23, "step9-drafter C14 in progress") -> 4a36053d (20-Dec 10:51:35, "step9-drafter C14 in progress 2"): 7 min 12 s
+  4a36053d (20-Dec 10:51:35, "step9-drafter C14 in progress 2") -> 885b67ad (20-Dec 10:59:01, "step9-drafter C14 done"): 7 min 26 s
+  885b67ad (20-Dec 10:59:01, "step9-drafter C14 done") -> 094609fc (20-Dec 11:06:44, "step9-drafter C15 in progress"): 7 min 43 s
+  094609fc (20-Dec 11:06:44, "step9-drafter C15 in progress") -> 102af948 (20-Dec 11:13:36, "step9-drafter C15 in progress 2"): 6 min 52 s
+  102af948 (20-Dec 11:13:36, "step9-drafter C15 in progress 2") -> f2d1236b (20-Dec 11:19:33, "step9-drafter C15 done"): 5 min 57 s
+  f2d1236b (20-Dec 11:19:33, "step9-drafter C15 done") -> b66faf71 (20-Dec 11:21:05, "step9-drafter sections 3 and 4 done"): 1 min 32 s
+  b66faf71 (20-Dec 11:21:05, "step9-drafter sections 3 and 4 done") -> f2f1536c (20-Dec 11:23:15, "step9-drafter section 5 done"): 2 min 10 s
+  f2f1536c (20-Dec 11:23:15, "step9-drafter section 5 done") -> 017d4f98 (20-Dec 11:24:03, "step9-drafter section 6 done"): 0 min 48 s
+  017d4f98 (20-Dec 11:24:03, "step9-drafter section 6 done") -> 2397883d (20-Dec 11:25:07, "step9-drafter header done"): 1 min 04 s
+  2397883d (20-Dec 11:25:07, "step9-drafter header done") -> 5ef93dc9 (20-Dec 11:35:59, "step9-drafter self-check in progress"): 10 min 52 s
+  5ef93dc9 (20-Dec 11:35:59, "step9-drafter self-check in progress") -> 2cd87980 (20-Dec 11:56:32, "step9-drafter self-check in progress 2"): 20 min 33 s  OVER 15 MINUTES
+  2cd87980 (20-Dec 11:56:32, "step9-drafter self-check in progress 2") -> f22e38ec (20-Dec 12:07:37, "step9-drafter self-check in progress 3"): 11 min 05 s
+  f22e38ec (20-Dec 12:07:37, "step9-drafter self-check in progress 3") -> 5e0d9262 (20-Dec 12:11:45, "step9-drafter final"): 4 min 08 s
+
+S. PROGRESS_LOG.md lines 1 to 55 that name a save: the line's time against the save's commit time (IST)
+  line 8: line time 20-Dec 09:18; save d8da83ae at 20-Dec 09:18:33
+  line 15: line time 20-Dec 09:55; save 8cfd142e at 20-Dec 09:55:40
+  line 18: line time 20-Dec 10:03; save 8e3cf365 at 20-Dec 10:03:36
+  line 20: line time 20-Dec 10:15; save 0e0edb9d at 20-Dec 10:15:33
+  line 22: line time 20-Dec 10:22; save fda9202b at 20-Dec 10:22:03
+  line 25: line time 20-Dec 10:38; save 35a9cc31 at 20-Dec 10:35:14
+  line 27: line time 20-Dec 10:44; save 9b8ca536 at 20-Dec 10:44:23
+  line 29: line time 20-Dec 10:51; save 4a36053d at 20-Dec 10:51:35
+  line 31: line time 20-Dec 10:59; save 885b67ad at 20-Dec 10:59:01
+  line 33: line time 20-Dec 11:06; save 094609fc at 20-Dec 11:06:44
+  line 35: line time 20-Dec 11:13; save 102af948 at 20-Dec 11:13:36
+  line 37: line time 20-Dec 11:19; save f2d1236b at 20-Dec 11:19:33
+  line 39: line time 20-Dec 11:21; save b66faf71 at 20-Dec 11:21:05
+  line 41: line time 20-Dec 11:23; save f2f1536c at 20-Dec 11:23:15
+  line 43: line time 20-Dec 11:24; save 017d4f98 at 20-Dec 11:24:03
+  line 45: line time 20-Dec 11:25; save 2397883d at 20-Dec 11:25:07
+  line 48: line time 20-Dec 11:36; save 5ef93dc9 at 20-Dec 11:35:59
+  line 50: line time 20-Dec 11:56; save 2cd87980 at 20-Dec 11:56:32
+  line 52: line time 20-Dec 12:07; save f22e38ec at 20-Dec 12:07:37
+  line 55: line time 20-Dec 12:11; save 5e0d9262 at 20-Dec 12:11:45
+
+T. PROGRESS_LOG.md lines 1 to 55: each line as first saved, its stated time against the time of that save; lines whose stated minute is later than the save that first holds them
+  line 11 as first saved in d824961b (20-Dec 09:35:19): stated 09:37; text now different (20-Dec-2026 09:35 IST step9-drafter C...)
+  line 16 as first saved in 8e3cf365 (20-Dec 10:03:36): stated 10:04; text now different (20-Dec-2026 10:03 IST step9-drafter D...)
+  line 17 as first saved in 8e3cf365 (20-Dec 10:03:36): stated 10:04; text now different (20-Dec-2026 10:03 IST step9-drafter C...)
+  line 47 as first saved in 5ef93dc9 (20-Dec 11:35:59): stated 11:36; text now the same
+  lines found: 4

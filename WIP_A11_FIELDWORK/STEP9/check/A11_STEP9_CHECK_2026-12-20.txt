@@ -197,8 +197,40 @@ continuous string within the cited section (results lines 264 to 267) and takes 
 register (raw lines 75 to 82); mine delimits each question in the AUDIT first and requires equality. The results
 agree. Its note on A11-57 (recall question, B22 item B6, A11-74) is C09's subject.
 
-C05. UNKNOWN / NOT ESTABLISHED — (verdict pending)
-STATUS: IN PROGRESS
+C05. UNKNOWN / NOT ESTABLISHED — AGREE (with its S9-D02 on two row counts of AUDIT 2.3)
+STATUS: DONE
+My scripts and raw files: work/v05_unknown.py -> raw/V05_unknown.txt (A: the UNKNOWN blocks and their AFR rows; B:
+STUDY 17; C: the 18 items of AUDIT 2.3, each traced; D: the n.2.2 row counts; E: the 82 map items; F: where each
+UNKNOWN block is named).
+Sources read: AUDIT 2.3 (lines 407 to 441: D-U rows 411 to 428, part-level table 434 to 440), the n.2.2 subsections
+(5.2.2 lines 1486 to 1507, 6.2.2 2782 to 2798, 7.2.2 4371 to 4382, 8.2.2 6220 to 6248, 9.2.2 8026 to 8049, 10.2.2
+9645 to 9664, 11.2.2 10601 to 10630) and the 14 UNKNOWN blocks; STUDY 17 (lines 688 to 723: items 692 to 709, map
+715 to 722); AFR A11 rows of the 14.
+My counts (raw/V05_unknown.txt):
+- A: 14 UNKNOWN blocks (AU1 1, AU2 1, AU3 3, AU4 2, AU5 6, AU6 1, AU7 0: FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37,
+  XF-38, GT-26 to GT-31, SH-29); each result field begins "UNKNOWN / NOT ESTABLISHED"; each AFR row has that
+  classification, the treatment "Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)" and the status "UNKNOWN /
+  NOT ESTABLISHED (no treatment)": 14 of 14.
+- C: the 18 items D-U-01 to D-U-18: each manifest's A11-U number equals its key's and its part equals the stated
+  place; each manifest text (shortened) is the beginning of the STUDY item of that number (18 of 18); every record
+  named in a "Record(s)" cell is an AUDIT block or MATCH row; each item's own row is found in the part's n.2.2
+  (18 of 18), the record IDs written in that row equal those of the 2.3 cell (18 of 18) and the 2.3 disposition text
+  stands in that row (18 of 18; D-U-14's cell is cut short with "…"). D-U-17 has no record: "no A11 record ID in the
+  part's row (outcome in the disposition cell)" (line 427).
+- E: the STUDY 17 map's 82 items (P1-S158 14, P2 12, P3 5, P4 14, P5 13, P6 13, P7-S116 11) each have a row in their
+  part's n.2.2 that keeps "UNKNOWN / NOT ESTABLISHED" and names records or a disposition: 82 of 82; the 38 rows that
+  give an A11-U number give the STUDY map's number; no record named in these rows is missing from the AUDIT.
+- D: data rows in each n.2.2 against 2.3's "Table rows in that subsection": AU2 12, AU4 15, AU5 13, AU6 15, AU7 16
+  equal; AU1 counted 14 (rows (1) to (14), lines 1493 to 1506), stated 15 (line 434); AU3 counted 7 (D-U-12, D-U-13
+  and the five H34 rows, lines 4375 to 4381), stated 2 (line 436).
+- Note, not a difference (both reports read the cell as written; the item traces to records either way): 2.3 line
+  423 names SB-22 and SB-29 for D-U-13 where 7.2.2 line 4376 writes "SB-22 to SB-29"; SB-23 to SB-28 are not named in
+  2.3.
+Against the drafting helper (results C05, lines 351 to 402; raw/C05_unknown.txt): A, the trace of the 18 items (its
+table equals my section C record for record), the 82 map items and the row counts (its raw lines 135 to 141) all
+equal mine, including the two counts of its S9-D02 (AU1 15 against 14; AU3 2 against 7). Its statement that the
+disposition cells of D-U-07, D-U-14, D-U-17 and D-U-18 state static facts instead of "UNKNOWN / NOT ESTABLISHED"
+holds (lines 417, 424, 427, 428). S9-D02 is tested in part D.
 
 C06. STUDY refined by the AUDIT — (verdict pending)
 STATUS: IN PROGRESS

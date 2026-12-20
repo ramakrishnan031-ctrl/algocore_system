@@ -1,0 +1,239 @@
+V05 UNKNOWN / NOT ESTABLISHED (step9-checker, work/v05_unknown.py; the checker's own script)
+Inputs at 35a0516 (git show, pins checked): AUDIT f04343e8; STUDY fc61ea51; AUDIT_FINDINGS_REGISTER 84a83e49
+
+A. THE UNKNOWN / NOT ESTABLISHED RECORD BLOCKS
+AU1 FP-16 heading line 2172; result field line 2193: UNKNOWN / NOT ESTABLISHED. FACT (P1's side); INTERPRETATION. Basis:...
+  AFR line 2153: classification "UNKNOWN / NOT ESTABLISHED. FACT (P1's..."; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU2 RQ-51 heading line 3992; result field line 4015: UNKNOWN / NOT ESTABLISHED, with a MATCH part (the message-text test...
+  AFR line 2191: classification 'UNKNOWN / NOT ESTABLISHED, with a MAT...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU3 SB-31 heading line 5503; result field line 5525: UNKNOWN / NOT ESTABLISHED. FACT (the request); UNKNOWN (the answer)...
+  AFR line 2221: classification 'UNKNOWN / NOT ESTABLISHED. FACT (the ...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU3 SB-32 heading line 5534; result field line 5551: UNKNOWN / NOT ESTABLISHED. FACT (no constructor; the calls the code...
+  AFR line 2222: classification 'UNKNOWN / NOT ESTABLISHED. FACT (no c...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU3 SB-33 heading line 5559; result field line 5582: UNKNOWN / NOT ESTABLISHED. FACT (the reads and guards); UNKNOWN (th...
+  AFR line 2223: classification 'UNKNOWN / NOT ESTABLISHED. FACT (the ...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU4 XF-37 heading line 7452; result field line 7471: UNKNOWN / NOT ESTABLISHED (runtime evidence needed and not survivin...
+  AFR line 2261: classification 'UNKNOWN / NOT ESTABLISHED (runtime ev...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU4 XF-38 heading line 7480; result field line 7501: UNKNOWN / NOT ESTABLISHED. Separate static records: (a) XF-39; (b) ...
+  AFR line 2262: classification 'UNKNOWN / NOT ESTABLISHED. Separate s...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU5 GT-26 heading line 9051; result field line 9067: UNKNOWN / NOT ESTABLISHED (intent not established; no defect demons...
+  AFR line 2290: classification 'UNKNOWN / NOT ESTABLISHED (intent not...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU5 GT-27 heading line 9075; result field line 9096: UNKNOWN / NOT ESTABLISHED (kept, as the inherited item). FACT for t...
+  AFR line 2291: classification 'UNKNOWN / NOT ESTABLISHED (kept, as t...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU5 GT-28 heading line 9104; result field line 9123: UNKNOWN / NOT ESTABLISHED (kept, as the inherited item); the A11 ca...
+  AFR line 2292: classification 'UNKNOWN / NOT ESTABLISHED (kept, as t...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU5 GT-29 heading line 9131; result field line 9143: UNKNOWN / NOT ESTABLISHED (kept). The static weaknesses of the pric...
+  AFR line 2293: classification 'UNKNOWN / NOT ESTABLISHED (kept). The...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU5 GT-30 heading line 9151; result field line 9165: UNKNOWN / NOT ESTABLISHED (kept). The account-level `held` and its ...
+  AFR line 2294: classification 'UNKNOWN / NOT ESTABLISHED (kept). The...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU5 GT-31 heading line 9173; result field line 9188: UNKNOWN / NOT ESTABLISHED (kept). The unlabelled price choice is th...
+  AFR line 2295: classification 'UNKNOWN / NOT ESTABLISHED (kept). The...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+AU6 SH-29 heading line 10138; result field line 10145: UNKNOWN / NOT ESTABLISHED for A11-U-15 (items (a) and (b): whether ...
+  AFR line 2325: classification 'UNKNOWN / NOT ESTABLISHED for A11-U-1...'; treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)'; status 'UNKNOWN / NOT ESTABLISHED (no treatment)' -> AS SPECIFIED
+UNKNOWN blocks: 14 (AU1 1, AU2 1, AU3 3, AU4 2, AU5 6, AU6 1, AU7 0); AFR rows as specified (classification UNKNOWN / NOT ESTABLISHED, treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)', status 'UNKNOWN / NOT ESTABLISHED (no treatment)'): 14
+
+B. STUDY SECTION 17 (lines 688 to 723): items A11-U-01 to A11-U-18: 18; map entries: 82
+map entries per part list: P1 14, P2 12, P3 5, P4 14, P5 13, P6 13, P7 11
+
+C. AUDIT 2.3 (lines 407 to 441): THE 18 UNKNOWN ITEMS, EACH TRACED
+D-U-01 (line 411) AU7, 11.2.2; manifest A11-U-01 / AU7 / the production configuration and whether...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-01 (line 692): YES
+  records (2.3): SB-01 = AU3 block line 4503 (ISSUE); LC-18 = MATCH row line 11653; LC-20 = MATCH row line 11655; LC-21 = MATCH row line 11656
+  part row line 10609 (11.2.2): record IDs written in the row SB-01, LC-18, LC-20, LC-21 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (production configuration)
+D-U-02 (line 412) AU7, 11.2.2; manifest A11-U-02 / AU7 / whether particular A11 paths occurred in...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-02 (line 693): YES
+  records (2.3): LC-04 = AU7 block line 11074 (ISSUE); LC-16 = AU7 block line 11542 (ISSUE)
+  part row line 10610 (11.2.2): record IDs written in the row LC-04, LC-16 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (occurrence of any DELIVERY entry, LTP-validation error, exit retry, em...
+D-U-03 (line 413) AU7, 11.2.2; manifest A11-U-03 / AU7 / interleavings: whether two paths acted o...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-03 (line 694): YES
+  records (2.3): LC-02 = AU7 block line 10985 (ISSUE); LC-10 = AU7 block line 11313 (ISSUE)
+  part row line 10611 (11.2.2): record IDs written in the row LC-02, LC-10 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (interleavings)
+D-U-04 (line 414) AU7, 11.2.2; manifest A11-U-04 / AU7 / repeated events and crossing actions: wh...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-04 (line 695): YES
+  records (2.3): LC-02 = AU7 block line 10985 (ISSUE); LC-24 = MATCH row line 11659
+  part row line 10612 (11.2.2): record IDs written in the row LC-02, LC-24 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (republished events; the broker's handling of repeated or crossing acti...
+D-U-05 (line 415) AU7, 11.2.2; manifest A11-U-05 / AU7 / which A12 handoffs of P7-S044 occurred (...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-05 (line 696): YES
+  records (2.3): LC-09 = AU7 block line 11279 (ISSUE); LC-10 = AU7 block line 11313 (ISSUE); LC-11 = AU7 block line 11346 (ISSUE)
+  part row line 10613 (11.2.2): record IDs written in the row LC-09, LC-10, LC-11 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (which handoffs occurred)
+D-U-06 (line 416) AU7, 11.2.2; manifest A11-U-06 / AU7 / disagreement between the broker, the tab...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-06 (line 697): YES
+  records (2.3): LC-03 = AU7 block line 11034 (ISSUE); LC-05 = AU7 block line 11115 (ISSUE); LC-15 = AU7 block line 11499 (ISSUE)
+  part row line 10614 (11.2.2): record IDs written in the row LC-03, LC-05, LC-15 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (disagreement for any trade)
+D-U-07 (line 417) AU7, 11.2.2; manifest A11-U-07 / AU7 / duration: the synchronous work on the or...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-07 (line 698): YES
+  records (2.3): LC-07 = AU7 block line 11194 (ISSUE)
+  part row line 10615 (11.2.2): record IDs written in the row LC-07 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (durations)
+D-U-08 (line 418) AU7, 11.2.2; manifest A11-U-08 / AU7 / start-up, shutdown and restart: whether ...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-08 (line 699): YES
+  records (2.3): RQ-27 = AU2 block line 3767 (ISSUE); LC-03 = AU7 block line 11034 (ISSUE); LC-04 = AU7 block line 11074 (ISSUE); LC-05 = AU7 block line 11115 (ISSUE); LC-06 = AU7 block line 11158 (ISSUE); LC-07 = AU7 block line 11194 (ISSUE)
+  part row line 10616 (11.2.2): record IDs written in the row RQ-27, LC-03, LC-04, LC-05, LC-06, LC-07 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (whether a start-up stopped part-way, what a stop left, an entry fill i...
+D-U-09 (line 419) AU7, 11.2.2; manifest A11-U-09 / AU7 / escaping exceptions, payload shapes and ...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-09 (line 700): YES
+  records (2.3): GT-25 = AU5 block line 9020 (ISSUE); LC-07 = AU7 block line 11194 (ISSUE); LC-08 = AU7 block line 11239 (ISSUE)
+  part row line 10617 (11.2.2): record IDs written in the row GT-25, LC-07, LC-08 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (occurrence; other payload shapes; whether logs were watched)
+D-U-10 (line 420) AU7, 11.2.2; manifest A11-U-10 / AU7 / non-finite, zero and missing values: whe...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-10 (line 701): YES
+  records (2.3): LC-12 = AU7 block line 11379 (ISSUE); LC-13 = AU7 block line 11418 (ISSUE)
+  part row line 10618 (11.2.2): record IDs written in the row LC-12, LC-13 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (whether such a value reached an A11 path)
+D-U-11 (line 421) AU7, 11.2.2; manifest A11-U-11 / AU7 / whether the production database carries ...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-11 (line 702): YES
+  records (2.3): LC-01 = AU7 block line 10932 (ISSUE); LC-19 = MATCH row line 11654
+  part row line 10619 (11.2.2): record IDs written in the row LC-01, LC-19 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (whether the production database carried them)
+D-U-12 (line 422) AU3, 7.2.2; manifest A11-U-12 / AU3 / the broker's behaviour on the smart-targ...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-12 (line 703): YES
+  records (2.3): SB-05 = AU3 block line 4616 (ISSUE); SB-06 = AU3 block line 4655 (ISSUE); SB-08 = AU3 block line 4726 (ISSUE); SB-09 = AU3 block line 4772 (ISSUE); SB-11 = AU3 block line 4835 (ISSUE); SB-31 = AU3 block line 5503 (UNKNOWN)
+  part row line 4375 (7.2.2): record IDs written in the row SB-05, SB-06, SB-08, SB-09, SB-11, SB-31 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (SB-31): no broker evidence is among the inputs or in the code read
+D-U-13 (line 423) AU3, 7.2.2; manifest A11-U-13 / AU3 / BEM and SBM at run time: no run-time beh...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-13 (line 704): YES
+  records (2.3): SB-03 = AU3 block line 4539 (ISSUE); SB-04 = AU3 block line 4583 (ISSUE); SB-22 = AU3 block line 5159 (ISSUE); SB-29 = AU3 block line 5419 (ISSUE); SB-32 = AU3 block line 5534 (UNKNOWN)
+  part row line 4376 (7.2.2): record IDs written in the row SB-03, SB-04, SB-22, SB-29, SB-32 -> SAME as 2.3; the row writes the range SB-22 to SB-29, which 2.3 gives by its two ends; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (SB-32)
+D-U-14 (line 424) AU7, 11.2.2; manifest A11-U-14 / AU7 / broker and SDK answers on the protection...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-14 (line 705): YES
+  records (2.3): RQ-20 = AU2 block line 3530 (ISSUE); RQ-23 = AU2 block line 3617 (ISSUE); XF-13 = AU4 block line 6800 (ISSUE); GT-09 = AU5 block line 8487 (ISSUE); GT-29 = AU5 block line 9131 (UNKNOWN); GT-30 = AU5 block line 9151 (UNKNOWN); LC-03 = AU7 block line 11034 (ISSUE); LC-22 = MATCH row line 11657
+  part row line 10620 (11.2.2): record IDs written in the row RQ-20, RQ-23, XF-13, GT-09, GT-29, GT-30, LC-03, LC-22 -> SAME as 2.3; 2.3 disposition text (cut short with '…' in 2.3) found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (the broker's and the SDK's answers)
+D-U-15 (line 425) AU6, 10.2.2; manifest A11-U-15 / AU6 / the shadow tracker and slippage recorder...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-15 (line 706): YES
+  records (2.3): SH-06 = AU6 block line 9828 (ISSUE); SH-09 = AU6 block line 9870 (ISSUE); SH-29 = AU6 block line 10138 (UNKNOWN)
+  part row line 9649 (10.2.2): record IDs written in the row SH-06, SH-09, SH-29 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (no new admissible evidence)
+D-U-16 (line 426) AU4, 8.2.2; manifest A11-U-16 / AU4 / exit-leg events and fill reports: how of...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-16 (line 707): YES
+  records (2.3): XF-19 = AU4 block line 6987 (ISSUE); XF-20 = AU4 block line 7628 (MATCH); XF-21 = AU4 block line 7016 (ISSUE); XF-22 = AU4 block line 7041 (ISSUE); XF-23 = AU4 block line 7079 (ISSUE); XF-37 = AU4 block line 7452 (UNKNOWN)
+  part row line 6226 (8.2.2): record IDs written in the row XF-19, XF-20, XF-21, XF-22, XF-23, XF-37 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (no new admissible evidence; a HISTORICAL legacy count noted, IS-263)
+D-U-17 (line 427) AU7, 11.2.2; manifest A11-U-17 / AU7 / row multiplicity: whether a trade can ha...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-17 (line 708): YES
+  records (2.3): none: no A11 record ID in the part's row (outcome in the disposition cell)
+  part row line 10621 (11.2.2): record IDs written in the row none -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED (row multiplicity at run time)
+D-U-18 (line 428) AU7, 11.2.2; manifest A11-U-18 / AU7 / legacy and test material at run time: th...
+  A11-U number = D-U number and part = place: YES; manifest text a prefix of STUDY A11-U-18 (line 709): YES
+  records (2.3): GT-28 = AU5 block line 9104 (UNKNOWN)
+  part row line 10622 (11.2.2): record IDs written in the row GT-28 -> SAME as 2.3; 2.3 disposition text found in the part row: YES
+  part row result cell: UNKNOWN / NOT ESTABLISHED
+18 items: manifest a prefix of the STUDY item 18; all named records in the AUDIT 18; part row found 18; records same as the part row 18; disposition text found in the part row 18
+
+D. THE PARTS' n.2.2 SUBSECTIONS: TABLE ROWS COUNTED AGAINST AUDIT 2.3 (lines 434, 435, 436, 437, 438, 439, 440)
+AU1 5.2.2 (lines 1486 to 1507): data rows 14 (D-U rows 0, other rows 14), tables 1; 2.3 states 15 -> DIFFERENT
+AU2 6.2.2 (lines 2782 to 2798): data rows 12 (D-U rows 0, other rows 12), tables 1; 2.3 states 12 -> EQUAL
+AU3 7.2.2 (lines 4371 to 4382): data rows 7 (D-U rows 2, other rows 5), tables 1; 2.3 states 2 -> DIFFERENT
+AU4 8.2.2 (lines 6220 to 6248): data rows 15 (D-U rows 1, other rows 14), tables 2; 2.3 states 15 -> EQUAL
+AU5 9.2.2 (lines 8026 to 8049): data rows 13 (D-U rows 0, other rows 13), tables 1; 2.3 states 13 -> EQUAL
+AU6 10.2.2 (lines 9645 to 9664): data rows 15 (D-U rows 1, other rows 14), tables 1; 2.3 states 15 -> EQUAL
+AU7 11.2.2 (lines 10601 to 10630): data rows 16 (D-U rows 14, other rows 2), tables 2; 2.3 states 16 -> EQUAL
+
+E. STUDY 17 MAP ITEMS -> THE PART'S H34 ROW (row found; result kept; U mapping where the row gives one; records or disposition)
+P1-S158 (1) (STUDY line 716, U 02) -> AU1 line 1493; result kept; U in row 02 (= STUDY); FP-22
+P1-S158 (2) (STUDY line 716, U 04) -> AU1 line 1494; result kept; U in row 04 (= STUDY); FP-22
+P1-S158 (3) (STUDY line 716, U 07) -> AU1 line 1495; result kept; U in row 07 (= STUDY); FP-21
+P1-S158 (4) (STUDY line 716, U 09) -> AU1 line 1496; result kept; U in row 09 (= STUDY); FP-01, FP-02
+P1-S158 (5) (STUDY line 716, U 10) -> AU1 line 1497; result kept; U in row 10 (= STUDY); FP-14, FP-15
+P1-S158 (6) (STUDY line 716, U 09) -> AU1 line 1498; result kept; U in row 09 (= STUDY); FP-03, FP-06
+P1-S158 (7) (STUDY line 716, U 06) -> AU1 line 1499; result kept; U in row 06 (= STUDY); FP-04
+P1-S158 (8) (STUDY line 716, U 01) -> AU1 line 1500; result kept; U in row 01 (= STUDY); FP-10, FP-25, FP-35
+P1-S158 (9) (STUDY line 716, U 02) -> AU1 line 1501; result kept; U in row 02 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED none (cited only)
+P1-S158 (10) (STUDY line 716, U 08) -> AU1 line 1502; result kept; U in row 08 (= STUDY); FP-02, FP-05
+P1-S158 (11) (STUDY line 716, U 02) -> AU1 line 1503; result kept; U in row 02 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED none (added side, disposition i...
+P1-S158 (12) (STUDY line 716, U 18) -> AU1 line 1504; result kept; U in row 18 (= STUDY); FP-04
+P1-S158 (13) (STUDY line 716, U 06) -> AU1 line 1505; result kept; U in row 06 (= STUDY); FP-04
+P1-S158 (14) (STUDY line 716, U 14) -> AU1 line 1506; result kept; U in row 14 (= STUDY); FP-04
+P2-S206 (a) (STUDY line 717, U 01) -> AU2 line 2786; result kept; U in row 01 (= STUDY); RQ-32, RQ-41
+P2-S206 (b) (STUDY line 717, U 02) -> AU2 line 2787; result kept; U in row 02 (= STUDY); RQ-02
+P2-S206 (c) (STUDY line 717, U 03) -> AU2 line 2788; result kept; U in row 03 (= STUDY); RQ-04
+P2-S206 (d) (STUDY line 717, U 02) -> AU2 line 2789; result kept; U in row 02 (= STUDY); RQ-07, RQ-08, RQ-09, RQ-40
+P2-S206 (e) (STUDY line 717, U 02) -> AU2 line 2790; result kept; U in row 02 (= STUDY); RQ-11
+P2-S206 (f) (STUDY line 717, U 02,10) -> AU2 line 2791; result kept; U in row 02,10 (= STUDY); RQ-16, RQ-17, RQ-18, RQ-19, RQ-22, RQ-26
+P2-S206 (g) (STUDY line 717, U 14) -> AU2 line 2792; result kept; U in row 14 (= STUDY); RQ-23
+P2-S206 (h) (STUDY line 717, U 03) -> AU2 line 2793; result kept; U in row 03 (= STUDY); RQ-13, RQ-24
+P2-S206 (i) (STUDY line 717, U 11) -> AU2 line 2794; result kept; U in row 11 (= STUDY); RQ-04, RQ-14
+P2-S206 (j) (STUDY line 717, U 14) -> AU2 line 2795; result kept; U in row 14 (= STUDY); RQ-20
+P2-S206 (k) (STUDY line 717, U 07,09) -> AU2 line 2796; result kept; U in row 07,09 (= STUDY); RQ-09, RQ-22
+P2-S207 (STUDY line 718, U 18) -> AU2 line 2797; result kept; U in row 18 (= STUDY); RQ-38, RQ-42, RQ-48
+P3-S112 (STUDY line 719, U 12) -> AU3 line 4377; result kept; U in row -; SB-11, SB-31
+P3-S115 (STUDY line 719, U 01,02) -> AU3 line 4378; result kept; U in row -; SB-13, SB-33, SB-40
+P3-S116 (STUDY line 719, U 12) -> AU3 line 4379; result kept; U in row -; SB-08, SB-09, SB-11, SB-31
+P3-S117 (STUDY line 719, U 13) -> AU3 line 4380; result kept; U in row -; SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-32
+P3-S118 (STUDY line 719, U 10,17) -> AU3 line 4381; result kept; U in row -; SB-12, SB-18, SB-23, SB-33
+P4-S135 (STUDY line 720, U 16) -> AU4 line 6232; result kept; U in row 16 (= STUDY); XF-19, XF-20, XF-21, XF-22, XF-23, XF-37
+P4-S185 (a) (STUDY line 720, U 01) -> AU4 line 6233; result kept; U in row -; XF-38, XF-39
+P4-S185 (b) (STUDY line 720, U 14) -> AU4 line 6234; result kept; U in row -; XF-05, XF-38, XF-46
+P4-S185 (c) (STUDY line 720, U 03) -> AU4 line 6235; result kept; U in row -; XF-08, XF-38
+P4-S185 (d) (STUDY line 720, U 17) -> AU4 line 6236; result kept; U in row -; XF-12, XF-38
+P4-S185 (e) (STUDY line 720, U 14) -> AU4 line 6237; result kept; U in row -; XF-03, XF-13, XF-38
+P4-S185 (f) (STUDY line 720, U 16) -> AU4 line 6238; result kept; U in row -; XF-23, XF-37
+P4-S185 (g) (STUDY line 720, U 10) -> AU4 line 6239; result kept; U in row -; XF-25, XF-38
+P4-S185 (h) (STUDY line 720, U 09) -> AU4 line 6240; result kept; U in row -; XF-38, XF-52
+P4-S185 (i) (STUDY line 720, U 16) -> AU4 line 6241; result kept; U in row -; XF-22, XF-37
+P4-S185 (j) (STUDY line 720, U 03) -> AU4 line 6242; result kept; U in row -; XF-03, XF-29, XF-30, XF-38
+P4-S185 (k) (STUDY line 720, U 16) -> AU4 line 6243; result kept; U in row -; XF-19, XF-20, XF-21, XF-37, XF-55
+P4-S185 (l) (STUDY line 720, U 08) -> AU4 line 6244; result kept; U in row -; XF-31, XF-38
+P4-S185 (m) (STUDY line 720, U 07) -> AU4 line 6245; result kept; U in row -; XF-38, XF-56
+P5-S117 (a) (STUDY line 721, U 01,02) -> AU5 line 8036; result kept; U in row -; GT-33, GT-36, GT-48
+P5-S117 (b) (STUDY line 721, U 14) -> AU5 line 8037; result kept; U in row -; GT-09
+P5-S117 (c) (STUDY line 721, U 14) -> AU5 line 8038; result kept; U in row -; GT-01, GT-04
+P5-S117 (d) (STUDY line 721, U 14) -> AU5 line 8039; result kept; U in row -; GT-02
+P5-S117 (e) (STUDY line 721, U 14) -> AU5 line 8040; result kept; U in row -; GT-04, GT-23, GT-38, GT-43
+P5-S117 (f) (STUDY line 721, U 14) -> AU5 line 8041; result kept; U in row -; GT-14, GT-23, GT-29
+P5-S117 (g) (STUDY line 721, U 14) -> AU5 line 8042; result kept; U in row -; GT-10, GT-30
+P5-S117 (h) (STUDY line 721, U 14) -> AU5 line 8043; result kept; U in row -; GT-11
+P5-S117 (i) (STUDY line 721, U 03) -> AU5 line 8044; result kept; U in row -; GT-06, GT-22, GT-27
+P5-S117 (j) (STUDY line 721, U 08) -> AU5 line 8045; result kept; U in row -; GT-16, GT-18
+P5-S117 (k) (STUDY line 721, U 06) -> AU5 line 8046; result kept; U in row -; GT-14, GT-31
+P5-S117 (l) (STUDY line 721, U 07) -> AU5 line 8047; result kept; U in row -; GT-50
+P5-S117 (m) (STUDY line 721, U 18) -> AU5 line 8048; result kept; U in row -; GT-28
+P6-S137 (a) (STUDY line 722, U 01) -> AU6 line 9650; result kept; U in row -; SH-38, SH-39
+P6-S137 (b) (STUDY line 722, U 15) -> AU6 line 9651; result kept; U in row -; SH-06, SH-09
+P6-S137 (c) (STUDY line 722, U 15) -> AU6 line 9652; result kept; U in row -; SH-08
+P6-S137 (d) (STUDY line 722, U 02) -> AU6 line 9653; result kept; U in row -; SH-07
+P6-S137 (e) (STUDY line 722, U 08) -> AU6 line 9654; result kept; U in row -; SH-26, SH-27
+P6-S137 (f) (STUDY line 722, U 15) -> AU6 line 9655; result kept; U in row -; SH-09
+P6-S137 (g) (STUDY line 722, U 10) -> AU6 line 9656; result kept; U in row -; SH-18, SH-45
+P6-S137 (h) (STUDY line 722, U 16) -> AU6 line 9657; result kept; U in row -; SH-21
+P6-S137 (i) (STUDY line 722, U 08) -> AU6 line 9658; result kept; U in row -; SH-16, SH-33
+P6-S137 (j) (STUDY line 722, U 15) -> AU6 line 9659; result kept; U in row -; SH-17
+P6-S137 (k) (STUDY line 722, U 04) -> AU6 line 9660; result kept; U in row -; SH-24
+P6-S137 (l) (STUDY line 722, U 18) -> AU6 line 9661; result kept; U in row -; SH-29
+P6-S137 (m) (STUDY line 722, U 08) -> AU6 line 9662; result kept; U in row -; SH-34
+P7-S116 (1) (STUDY line 715, U 01) -> AU7 line 10628; result kept; U in row 01 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (2) (STUDY line 715, U 02) -> AU7 line 10628; result kept; U in row 02 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (3) (STUDY line 715, U 03) -> AU7 line 10628; result kept; U in row 03 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (4) (STUDY line 715, U 04) -> AU7 line 10628; result kept; U in row 04 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (5) (STUDY line 715, U 05) -> AU7 line 10628; result kept; U in row 05 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (6) (STUDY line 715, U 06) -> AU7 line 10628; result kept; U in row 06 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (7) (STUDY line 715, U 07) -> AU7 line 10628; result kept; U in row 07 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (8) (STUDY line 715, U 08) -> AU7 line 10628; result kept; U in row 08 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (9) (STUDY line 715, U 09) -> AU7 line 10628; result kept; U in row 09 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (10) (STUDY line 715, U 10) -> AU7 line 10628; result kept; U in row 10 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+P7-S116 (11) (STUDY line 715, U 11) -> AU7 line 10628; result kept; U in row 11 (= STUDY); disposition: UNKNOWN / NOT ESTABLISHED, each kept
+map items 82; part row found 82; result UNKNOWN / NOT ESTABLISHED kept 82; rows giving a U mapping 38, equal to the STUDY's 38; rows naming records or a disposition 82; record IDs named but not in the AUDIT: none
+
+F. WHERE EACH UNKNOWN BLOCK IS NAMED IN 2.3 AND THE PARTS' n.2.2 TABLES
+FP-16: 2.3 none; n.2.2 rows none
+RQ-51: 2.3 none; n.2.2 rows none
+SB-31: 2.3 D-U-12; n.2.2 rows AU3 line 4375, AU3 line 4377, AU3 line 4379
+SB-32: 2.3 D-U-13; n.2.2 rows AU3 line 4376, AU3 line 4380
+SB-33: 2.3 none; n.2.2 rows AU3 line 4378, AU3 line 4381
+XF-37: 2.3 D-U-16; n.2.2 rows AU4 line 6226, AU4 line 6232, AU4 line 6238, AU4 line 6241, AU4 line 6243
+XF-38: 2.3 none; n.2.2 rows AU4 line 6233, AU4 line 6234, AU4 line 6235, AU4 line 6236, AU4 line 6237, AU4 line 6239, AU4 line 6240, AU4 line 6242, AU4 line 6244, AU4 line 6245
+GT-26: 2.3 none; n.2.2 rows none
+GT-27: 2.3 none; n.2.2 rows AU5 line 8044
+GT-28: 2.3 D-U-18; n.2.2 rows AU5 line 8048, AU7 line 10622
+GT-29: 2.3 D-U-14; n.2.2 rows AU5 line 8041, AU7 line 10620
+GT-30: 2.3 D-U-14; n.2.2 rows AU5 line 8042, AU7 line 10620
+GT-31: 2.3 none; n.2.2 rows AU5 line 8046
+SH-29: 2.3 D-U-15; n.2.2 rows AU6 line 9649, AU6 line 9661, AU6 line 9663

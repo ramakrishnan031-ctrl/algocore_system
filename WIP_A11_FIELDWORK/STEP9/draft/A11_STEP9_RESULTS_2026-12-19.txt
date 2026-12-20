@@ -1069,8 +1069,9 @@ S9-P01 (C06) The 197 points: combined dispositions, counted by two stated conven
     NARROWED for the resolver-None routes", A-066 "CONFIRMED and EXTENDED as to the facts; NARROWED as to the
     result"). Each point has one disposition entry, and one kind under either convention; each convention is stated
     where it is used, and each reproduces its own numbers (C06, sections D2 and D3; 14.3 apart from A-097, S9-D03).
-    Whether a combined disposition meets the plan's "each with one disposition", and which convention the
-    RECONCILED TOPIC RECORD quotes, is Claude's judgement.
+    Whether a combined disposition meets C6's "each of the 197 points with exactly one disposition" (drafter brief,
+    section 3, which restates the plan's check), and which convention the RECONCILED TOPIC RECORD quotes, is
+    Claude's judgement.
   Handling: FOR CLAUDE.
 
 S9-P02: not used (a point on A-015 was drafted at C06 and withdrawn before hand-back because AUDIT 15.4 row 7
@@ -1080,10 +1081,11 @@ S9-P03 (C13) Topic Completion Register, entry A11, AUDIT field: stale wording "p
   Side 1: TCR line 208 (AUDIT): "Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125); KNOWN
     DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 119; every one of
     the 694 coverage keys has one row; every count is provisional until step 8."
-  Side 2: TCR line 206 (Status) records step 8 as done: each part AU1 to AU7 "answered by Rama" and "recorded", B22
-    "Rama answered every item requiring an answer OPEN", then "Next, step 9 (findings reconciled with the supporting
-    evidence), then steps 10 to 13, each on its own approval."; AFR line 1907: "no ISSUE entry is pending"; AFR
-    line 2351: "treatment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), pending for 0".
+  Side 2: TCR line 206 (Status) records step 8 as done: each part AU1 to AU7 "answered by Rama" and "recorded",
+    "B22 items requiring an answer were answered OPEN", then "Next, step 9 (findings reconciled with the supporting
+    evidence), then steps 10 to 13, each on its own approval."; line 210 (Issues raised with Rama): "Rama answered
+    every item requiring an answer OPEN"; AFR line 1907: "no ISSUE entry is pending"; AFR line 2351: "treatment
+    AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), pending for 0".
   What needs judgement (no disagreement of fact): every count in the sentence equals the count made (C13); the
   wording sets a stage that has passed. Whether it is brought up to date, and in which register correction, is
   Claude's judgement.

@@ -26,289 +26,250 @@ A. RAW FILES: SHA-256 NOW AGAINST THE VALUES PRINTED BEFORE EVERY SCRIPT WAS RUN
 
 ====================================================================================================
 B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white space collapsed)
-  quotation marks in the results file: 928; pairs: 464; marks paired by position alone: 7 ['results line 51', 'results line 416', 'results line 465', 'results line 486', 'results line 534', 'results line 583', 'results line 985']
+  quotation marks in the results file: 930; pairs: 465; marks paired by position alone: 7 ['results line 51', 'results line 416', 'results line 465', 'results line 486', 'results line 534', 'results line 583', 'results line 985']
   pairs longer than 400 characters (results lines): [(606, 611)]
   unpaired marks: none
 
-  B.1 Listed for review: every quotation not at a line cited near it while lines are cited near it, every one
-      found outside the committed files or outside the files its text names, every form, every one found only
-      once markup is removed, every one not found and every one that spans a blank line:
-  results line 43 [1] | IN A FILE NOT NAMED (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:37 | lines cited near it - | names near it DR
-      "Handling: FOR CLAUDE"
-  results line 51 [C01] | FORM | literal parts ['#####'] found in AUDIT | lines cited near it 12741-12748,12754-12760 | names near it AUDIT,raw/C01_records.txt
-      "##### <ID> —"
-  results line 54 [C01] | FORM | literal parts ['AUDIT'] found in AFR | lines cited near it 1903,1905,2136,2138-2345,2349-2353 | names near it AFR,OIR,TCR ...
-      "AUDIT line N"
-  results line 60 [C01] | IN A NAMED FILE (RAW) | raw/C01_records.txt:95,96,136,201,223,224 ... [129 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it -
-      "MATCH"
-  results line 71 [C01] | IN A NAMED FILE | AUDIT:13,1327,1353,2387 | lines cited near it 1905 | names near it AUDIT
-      "AUDIT record"
-  results line 71 [C01] | FORM | no literal part of 4 characters | lines cited near it 1905 | names near it AUDIT
-      "<section>, <ID>"
-  results line 72 [C01] | AT A CITED LINE, FILE NOT NAMED | doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A05_MARKET_DATA_INSTRUMENTS_AND_EXTERNAL_REFERENCE_DATA/A05_AUDIT_2026-11-15.md:1908 | lines cited near it 1905 | names near it AUDIT
-      "Result and classification"
-  results line 73 [C01] | FORM | literal parts ['(AUDIT'] found in AUDIT | lines cited near it - | names near it -
-      "(AUDIT line N)"
-  results line 82 [C01] | IN A NAMED FILE | AFR:368,382,387,400,402,419 ... [201 occurrences in the file: a label or recurring phrase] | lines cited near it 208,2349-2353 | names near it AFR,OIR,TCR ...
-      "UNKNOWN / NOT ESTABLISHED (no treatment)"
-  results line 92 [C02] | FORM | literal parts ["Rama's treatment for"] found in provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt | lines cited near it - | names near it raw/C00_pins.txt,provenance:A10_STEP9_RESULTS_AND_CHECK_REPORT_2026-12-10.txt,provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt ...
-      "Rama's treatment for <group>"
-  results line 93 [C02] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:1884,1910,1935,1962,1986,2011 ... [13 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it raw/C00_pins.txt,provenance:A10_STEP9_RESULTS_AND_CHECK_REPORT_2026-12-10.txt,provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt ...
-      "Record IDs covered by this treatment"
-  results line 98 [C02] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:1884,1910,1935,1962,1986,2011 ... [13 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it AFR,OIR,TCR ...
-      "Record IDs covered by this treatment"
-  results line 104 [C02] | FORM | literal parts ['A11 batch', 'group', 'T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)'] found in AFR | lines cited near it - | names near it AFR,OIR,TCR ...
-      "A11 batch <Bnn>, group <group>, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)"
-  results line 195 [C02] | IN A NAMED FILE (RAW) | raw/C02_treatments.txt:123 | lines cited near it - | names near it raw/C02_treatments.txt
-      "Problems found: 0"
-  results line 202 [C03] | IN A NAMED FILE | AUDIT:61,1638,1682,1722,1776,1810 ... [218 occurrences in the file: a label or recurring phrase] | lines cited near it 50-57,12768-12775 | names near it AUDIT,raw/C03_explore.txt,raw/C03_severity.txt
-      "Result and classification"
-  results line 202 [C03] | IN A NAMED FILE | AUDIT:61,1647,1686,1728,1781,1816 ... [216 occurrences in the file: a label or recurring phrase] | lines cited near it 12768-12775 | names near it AUDIT,raw/C03_explore.txt
-      "Severity or impact"
-  results line 206 [C03] | IN A NAMED FILE | AFR:5,5,5,5,5,5 ... [216 occurrences in the file: a label or recurring phrase] | lines cited near it 9991 | names near it AFR,OIR,TCR ...
-      "given"
-  results line 208 [C03] | IN A NAMED FILE | AFR:392,1463,1474,1541,1649,1649 ... [256 occurrences in the file: a label or recurring phrase] | lines cited near it 5805-5810,9991 | names near it -
-      "considered"
-  results line 209 [C03] | IN A NAMED FILE | AFR:392,1463,1474,1541,1649,1649 ... [256 occurrences in the file: a label or recurring phrase] | lines cited near it 5805-5810 | names near it -
-      "considered"
-  results line 210 [C03] | IN A NAMED FILE | AFR:2224,2225,2312,2313,2315,2316 ... [12 occurrences in the file: a label or recurring phrase] | lines cited near it 5805-5810,9794,11490-11491 | names near it -
-      "Minor"
-  results line 250 [C03] | IN A NAMED FILE | OIR:406,407,1118,1133,1148,1373 ... [at least 400 occurrences in the file: a label or recurring phrase] | lines cited near it 7730,7745 | names near it OIR,AFR,TCR ...
-      "latent"
-  results line 264 [C04] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU5_READBACK_FOR_RAMA_2026-12-18.txt:81,83,85,87,89,91 ... [27 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it provenance:A10_STEP9_RESULTS_AND_CHECK_REPORT_2026-12-10.txt,provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt,provenance:A11_STEP8_PART_AU4_READBACK_FOR_RAMA_2026-12-18.txt ...
-      "...unchanged):"
-  results line 346 [C04] | IN A NAMED FILE | OIR:7511 | lines cited near it 11757,11758 | names near it OIR
-      "Recorded as a recall question, as the plan and FP-16's register row call it, although its wording asks what was meant"
-  results line 354 [C05] | AT A CITED LINE, FILE NOT NAMED | doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A02_CONFIGURATION_AND_EFFECTIVE_SETTINGS/A02_AUDIT_2026-11-08.md:408,436 | lines cited near it 148,407-441,411-428,432-440 | names near it AUDIT,raw/C05_unknown.txt
-      "Result and classification"
-  results line 420 [C06] | IN A NAMED FILE | AUDIT:6,6,17,34,79,79 ... [at least 400 occurrences in the file: a label or recurring phrase] | lines cited near it 13357 | names near it AUDIT
-      "open"
-  results line 438 [C06] | IN A NAMED FILE | AUDIT:242 | lines cited near it 12248 | names near it -
-      "(Claude's independent check, CC-013)"
-  results line 444 [C06] | IN A NAMED FILE | AUDIT:12722 | lines cited near it 448 | names near it STUDY
-      "SQ1 itself is not reworded."
-  results line 465 [C07] | IN A NAMED FILE | TCR:198 | lines cited near it 1068-1290,1291-1324,1325-1328 | names near it TCR,OIR,AFR ...
-      "## A11 — ..."
-  results line 466 [C07] | IN A NAMED FILE | DR:723 | lines cited near it 1325-1328 | names near it TCR,OIR,AFR ...
-      "## D-52"
-  results line 473 [C07] | AT A CITED LINE (HISTORY) | TCR at 7b83e37:200 | lines cited near it 200,219 | names near it TCR,AFR at 7b83e37,OIR at 7b83e37 ...
-      "A11 to A17, A20, A18 and A19, in that order ..."
-  results line 481 [C07] | FORM | no literal part of 4 characters | lines cited near it - | names near it AFR,TCR
-      "AFR L<n>"
-  results line 483 [C07] | FORM | literal parts ['[table', 'not in AFR]'] found in raw/C07_inherited.txt | lines cited near it - | names near it AFR
-      "[table L..; not in AFR]"
-  results line 483 [C07] | IN A NAMED FILE (RAW) | raw/C07_inherited.txt:308 | lines cited near it - | names near it AFR
-      "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)"
-  results line 486 [C07] | FORM | no literal part of 4 characters | lines cited near it 4 | names near it AFR,OIR,TCR ...
-      "### <ID> —"
-  results line 534 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:22 | lines cited near it - | names near it raw/C09_records_b22.txt
-      "- A1: OPEN"
-  results line 534 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:22 | lines cited near it - | names near it raw/C09_records_b22.txt
-      "- B7: OPEN"
-  results line 534 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:23 | lines cited near it - | names near it raw/C09_records_b22.txt
-      "- B8 to B20: OPEN as a group; no items split out."
-  results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:29 | lines cited near it - | names near it raw/C09_records_b22.txt
-      "- C1: OPEN"
-  results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:29 | lines cited near it - | names near it raw/C09_records_b22.txt
-      "- C4: OPEN"
-  results line 535 [C09] | IN A NAMED FILE (RAW) | raw/C09_records_b22.txt:53 | lines cited near it - | names near it -
-      "Please record OPEN."
-  results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:34 | lines cited near it 39 | names near it -
-      "- F1: OPEN. ..."
-  results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:34 | lines cited near it 39 | names near it -
-      "- F2: OPEN. ..."
-  results line 536 [C09] | IN A NAMED FILE (RAW) | raw/C09_records_b22.txt:54 | lines cited near it 39 | names near it -
-      "No answer is required. Preserve its existing treatment under D-55 (3)."
-  results line 536 [C09] | AT A CITED LINE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:39 | lines cited near it 39 | names near it -
-      "So, per item"
-  results line 537 [C09] | IN A NAMED FILE (RAW) | raw/C09_records_b22.txt:73 | lines cited near it 39 | names near it -
-      "Confirmed as written."
-  results line 538 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:172,214,264,314,360,483 ... [29 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it -
-      "records:"
-  results line 539 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:86,1800,1807,1813,1819,1825 ... [7 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it -
-      "Record IDs covered by this answer"
-  results line 540 [C09] | IN A NAMED FILE (RAW) | raw/C09_records_b22.txt:76,77,78,79,80,81 ... [23 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it -
-      "OPEN (Rama answered OPEN, 19-Dec-2026)"
-  results line 549 [C09] | IN A NAMED FILE (RAW) | raw/C09_records_b22.txt:111 | lines cited near it - | names near it OIR
-      "The AUDIT commit's register entry records the manifest provenance"
-  results line 555 [C09] | IN A NAMED FILE | AUDIT:13347 | lines cited near it 210,6576 | names near it OIR,AUDIT
-      "every row stays open"
-  results line 598 [C10] | IN A NAMED FILE | OIR:7893 | lines cited near it 7920 | names near it OIR
-      "accept C-19 to C-37 as completed deviations, not compliance"
-  results line 598 [C10] | IN A NAMED FILE | OIR:6678,6693,6708,6723,6738,7593 ... [27 occurrences in the file: a label or recurring phrase] | lines cited near it 786,7920 | names near it OIR
-      "recorded only as shown, not adopted"
-  results line 602 [C10] | IN A NAMED FILE | OIR:6661,7892 | lines cited near it 7917 | names near it OIR,DR
-      "no C-38"
-  results line 677 [C11] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:1880,1906,1931,1958,1982,2007 ... [13 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it -
-      "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only"
-  results line 678 [C11] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:1880,1906,1931,1958,1982,2007 ... [13 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it -
-      "CARRIED FORWARD - NOT APPROVED"
-  results line 678 [C11] | IN A NAMED FILE (PROVENANCE) | provenance:A10_STEP9_RESULTS_AND_CHECK_REPORT_2026-12-10.txt:71,74,214,520 | lines cited near it - | names near it -
-      "carried forward, not approved"
-  results line 678 [C11] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:57,127 | lines cited near it - | names near it -
-      "Phase 2 investigation inputs only"
-  results line 679 [C11] | IN A NAMED FILE (PROVENANCE) | provenance:a6bbb56d-A11_AU5_PLAIN_ENGLISH_MARKET_EXAMPLES_AND_CHATGPT_RECOMMENDATIONS_2026-12-18.txt:60 | lines cited near it - | names near it -
-      "Phase 2 investigation input"
-  results line 683 [C11] | IN A NAMED FILE | AFR:1250,1473,1474,1475,1476,1612 ... [pieces 669 lines apart; 45 occurrences in the file: a label or recurring phrase] | lines cited near it 1915 | names near it AFR,raw/C11_phase2.txt,TCR ...
-      "Future-system consideration accepted by Rama (... word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision): "...""
-  results line 689 [C11] | AT A CITED LINE (PROVENANCE) | provenance:7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt:112 | lines cited near it 112,1924,1932,1939,1947,1954,1961,1968,1976,2027,2065,2109 | names near it -
-      "Record the accepted ChatGPT future-system recommendations as "carried forward, not approved" Phase 2 considerations."
-  results line 695 [C11] | FORM | literal parts ["Phase 2 consideration (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item", 'accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, consider'] found in OIR | lines cited near it - | names near it OIR
-      "Phase 2 consideration (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item <n>, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, conside"
-  results line 697 [C11] | FORM | literal parts ['(3) Treatment', 'T1, a Phase 2 input, recorded with ChatGPT\'s recommendation for the group, accepted by Rama for carry-forward, carried forward, not approved (Audit Findings Register, "A11 treatment decisions")'] found in OIR | lines cited near it - | names near it OIR
-      "(3) Treatment: <group>, T1, a Phase 2 input, recorded with ChatGPT's recommendation for the group, accepted by Rama for carry-forward, carried forward, not approved (Audit Findings Register, "A11 treatment decisions")"
-  results line 700 [C11] | IN A NAMED FILE | OIR:7787,7802,7907 | lines cited near it 76-79 | names near it OIR
-      "Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision."
-  results line 702 [C11] | IN A NAMED FILE | OIR:7788,7803,7908 | lines cited near it 76-79 | names near it OIR
-      "(4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; ..."
-  results line 711 [C11] | IN A NAMED FILE | TCR:206 | lines cited near it 210 | names near it -
-      "ChatGPT's future-system suggestions accepted by Rama as Phase 2 investigation inputs only, not approved"
-  results line 724 [C11] | IN A NAMED FILE | OIR:1809,5590,5605,6353,6678,6693 ... [10 occurrences in the file: a label or recurring phrase] | lines cited near it 191 | names near it -
-      "designed"
-  results line 725 [C11] | IN A NAMED FILE | OIR:1650,1740,1740,1770,1935,2312 ... [93 occurrences in the file: a label or recurring phrase] | lines cited near it 1915,2109 | names near it -
-      "requirements"
-  results line 746 [C12] | FORM | literal parts ['AUDIT'] found in STUDY | lines cited near it - | names near it STUDY,AFR,OIR ...
-      "AUDIT line N"
-  results line 748 [C12] | FORM | literal parts ['AUDIT'] found in AFR | lines cited near it - | names near it AFR,OIR,TCR ...
-      "<topic> AUDIT L<n>"
-  results line 751 [C12] | FORM | literal parts ['[record'] found in AUDIT | lines cited near it 2307-2309,2309,7647 | names near it AFR,OIR,TCR ...
-      "[record L<n>"
-  results line 752 [C12] | FORM | literal parts ['[table'] found in AUDIT | lines cited near it 2307-2309,2309,7647 | names near it AFR,OIR,TCR ...
-      "[table L<n>"
-  results line 752 [C12] | FORM | no literal part of 4 characters | lines cited near it 2307-2309,7647 | names near it AFR,OIR,TCR ...
-      "<topic> <ID>"
-  results line 754 [C12] | FORM | no literal part of 4 characters | lines cited near it - | names near it AFR,OIR,TCR ...
-      "OIR L<n>"
-  results line 757 [C12] | FORM | no literal part of 4 characters | lines cited near it 766-782,777,1060,1628-1635 | names near it OIR
-      "AFR L<n>"
-  results line 759 [C12] | FORM | literal parts ['index'] found in AUDIT | lines cited near it - | names near it AUDIT,OIR
-      "index L<n>"
-  results line 759 [C12] | FORM | no literal part of 4 characters | lines cited near it 7901 | names near it AUDIT
-      "| <topic> (L<n>) |"
-  results line 760 [C12] | IN A NAMED FILE | AUDIT:10412,10894,11419 | lines cited near it 7901 | names near it AUDIT
-      "Paths"
-  results line 761 [C12] | IN A NAMED FILE | DR:16,30,44,58,72,86 ... [56 occurrences in the file: a label or recurring phrase] | lines cited near it 7901 | names near it DR,AFR,OIR ...
-      "Exact decision"
-  results line 773 [C12] | AT A CITED LINE, FILE NOT NAMED | doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/A09_AUDIT_2026-12-06.md:549 | lines cited near it 549 | names near it AUDIT
-      "| IC-524 | Whether the NET `pnl_delta` contract is adopted | RE-22, FL-09, FL-27 |"
-  results line 817 [C13] | IN A NAMED FILE | DR:787 | lines cited near it 6574,6576 | names near it DR,OIR,AFR ...
-      "83 A11 entries of the Open Issues Register before this commit"
-  results line 819 [C13] | IN A NAMED FILE | AUDIT:3797,8263,8263,8347,8347,8414 ... [18 occurrences in the file: a label or recurring phrase] | lines cited near it 6576 | names near it OIR,DR
-      "Depends on: P7-S130"
-  results line 820 [C13] | IN A NAMED FILE | OIR:5,6582,6583,6584,6643,6695 ... [24 occurrences in the file: a label or recurring phrase] | lines cited near it 6576 | names near it OIR
-      "P7-S132"
-  results line 821 [C13] | IN A NAMED FILE | OIR:6576,7820,7826,7835,7841 [5 occurrences in the file: a label or recurring phrase] | lines cited near it 208 | names near it OIR
-      "Depends on"
-  results line 832 [C13] | IN A NAMED FILE | DR:758 | lines cited near it 207,208,210 | names near it DR,TCR
-      "Sixteen runs in ten rounds"
-  results line 836 [C13] | IN A NAMED FILE | DR:731 | lines cited near it 204,208 | names near it DR,TCR,AUDIT ...
-      "80 functions of A10's six order files"
-  results line 846 [C13] | IN A NAMED FILE | TCR:5,209 | lines cited near it 1905 | names near it TCR,AFR
-      "Not started (step 10)."
-  results line 846 [C13] | IN A NAMED FILE | TCR:213 | lines cited near it 1905 | names near it TCR,AFR
-      "None yet."
-  results line 847 [C13] | IN A NAMED FILE | TCR:215 | lines cited near it 1905 | names near it TCR
-      "Not closed."
-  results line 849 [C13] | IN A NAMED FILE | DR:758 | lines cited near it 206,208 | names near it DR,AFR,OIR ...
-      "every KNOWN DEFECT provisional"
-  results line 889 [C14] | IN A NAMED FILE | OIR:5,5,5,5,5,5 ... [at least 400 occurrences in the file: a label or recurring phrase] | lines cited near it 7108,7112 | names near it OIR,STUDY
-      "AGREED"
-  results line 896 [C14] | IN A NAMED FILE | OIR:6576,7820,7826,7835,7841 [5 occurrences in the file: a label or recurring phrase] | lines cited near it 1943,1988 | names near it OIR,AFR,TCR
-      "Depends on"
-  results line 897 [C14] | FORM | no literal part of 4 characters | lines cited near it - | names near it OIR,AFR,TCR
-      "<record> (Bnn)"
-  results line 897 [C14] | FORM | no literal part of 4 characters | lines cited near it - | names near it OIR,AFR
-      "<record> in Bnn"
-  results line 897 [C14] | FORM | literal parts ['already treated in'] found in OIR | lines cited near it - | names near it OIR,AFR
-      "<record>, already treated in Bnn"
-  results line 906 [C14] | AT A CITED LINE, FILE NOT NAMED (PROVENANCE) | provenance:A11_STEP8_BATCH_B05_FOR_RAMA_REV1_2026-12-18.txt:206,207 | lines cited near it 206 | names near it TCR,DR,OIR ...
-      "history OPEN"
-  results line 906 [C14] | AT A CITED LINE, FILE NOT NAMED (PROVENANCE) | provenance:A11_AU6_RAMA_ANSWER_GUIDE_AND_FUTURE_SYSTEM_RECOMMENDATIONS_2026-12-19.txt:208 | lines cited near it 206 | names near it TCR,DR,OIR ...
-      "treatment OPEN"
-  results line 915 [C15] | IN A NAMED FILE | AUDIT:61,1638,1682,1722,1776,1810 ... [218 occurrences in the file: a label or recurring phrase] | lines cited near it 12741-12748,12764,12768-12775,12832-12833,13366,13378 | names near it AUDIT
-      "Result and classification"
-  results line 945 [C15] | IN A NAMED FILE | AFR:1889,2138,2142,2152,2226,2227 ... [41 occurrences in the file: a label or recurring phrase] | lines cited near it 5809,5810,7628 | names near it -
-      "considered, not given"
-  results line 962 [C15] | IN A NAMED FILE | AUDIT:12766 | lines cited near it 2475,10145 | names near it -
-      "not stated in the result field"
-  results line 1020 [3] | IN A NAMED FILE | AUDIT:326,6176,6197 | lines cited near it 6171 | names near it -
-      "CONFIRMED (KNOWN DEFECT considered, not given)"
-  results line 1022 [3] | IN A NAMED FILE | AUDIT:25,27,27,169,182,305 ... [121 occurrences in the file: a label or recurring phrase] | lines cited near it 6218,7708 | names near it -
-      "answered"
-  results line 1022 [3] | IN A NAMED FILE | AUDIT:12783,13312 | lines cited near it 6218,7708 | names near it -
-      "CONFIRMED 130"
-  results line 1022 [3] | IN A NAMED FILE | AUDIT:12783,12789 | lines cited near it 6218,7708,13357 | names near it -
-      "answered 1"
-  results line 1038 [3] | IN A NAMED FILE | OIR:5,60,75,90,105,120 ... [at least 400 occurrences in the file: a label or recurring phrase] | lines cited near it 2194,7106 | names near it OIR,AFR,TCR ...
-      "Question or discrepancy"
-  results line 1043 [3] | AT A CITED LINE, FILE NOT NAMED (RAW) | raw/C50_step10.txt:205,209,213 | lines cited near it 206,210,211 | names near it OIR,AFR
-      "Recollection: OPEN QUESTION"
-  results line 1061 [4] | IN A NAMED FILE | AUDIT:228,239,242,274,276,277 ... [26 occurrences in the file: a label or recurring phrase] | lines cited near it 8,6218,7708,12783 | names near it -
-      "CONFIRMED and EXTENDED"
-  results line 1068 [4] | IN A NAMED FILE (RAW) | raw/C06_study_refined.txt:77 | lines cited near it - | names near it raw/C06_study_refined.txt
-      "CONFIRMED, with an EXTENDED part"
-  results line 1068 [4] | IN A NAMED FILE (RAW) | raw/C06_study_refined.txt:81 | lines cited near it - | names near it raw/C06_study_refined.txt
-      "CONFIRMED; NARROWED for the resolver-None routes"
-  results line 1069 [4] | IN A NAMED FILE (RAW) | raw/C06_study_refined.txt:124 | lines cited near it - | names near it raw/C06_study_refined.txt
-      "CONFIRMED and EXTENDED as to the facts; NARROWED as to the result"
-  results line 1072 [4] | IN A FILE NOT NAMED (PROVENANCE) | provenance:A11_STEP9_PLAN_REV1_FOR_CHATGPT_REVIEW_2026-12-19.txt:78 | lines cited near it - | names near it -
-      "each with one disposition"
-  results line 1084 [4] | IN A NAMED FILE | TCR:210 | lines cited near it 206,1907 | names near it TCR
-      "Rama answered every item requiring an answer OPEN"
-  results line 1095 [4] | AT A CITED LINE, FILE NOT NAMED | doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/A09_AUDIT_2026-12-06.md:206 | lines cited near it 208 | names near it AUDIT
-      "not considered"
-  results line 1108 [4] | IN A NAMED FILE (RAW) | raw/C15_denominator.txt:7,27,38,47,58,69 ... [55 occurrences in the file: a label or recurring phrase] | lines cited near it 5809,5810,7737 | names near it raw/C15_denominator.txt,TCR
-      "considered, not given"
-  results line 1121 [5] | IN A NAMED FILE (RAW) | raw/C50_step10.txt:2,9,9,13,13,17 ... [187 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it raw/C50_step10.txt,OIR,AFR ...
-      "OPEN"
-  results line 1122 [5] | IN A NAMED FILE (RAW) | raw/C50_step10.txt:9,13,17,21,25,349 [6 occurrences in the file: a label or recurring phrase] | lines cited near it - | names near it raw/C50_step10.txt,OIR,AFR ...
-      "OPEN FOR RAMA"
-  results line 1161 [5] | IN A NAMED FILE (RAW) | raw/C50_step10.txt:69,73,149,181,185,440 ... [10 occurrences in the file: a label or recurring phrase] | lines cited near it 12248 | names near it raw/C50_step10.txt,OIR,raw/C50_step10.txt
-      "Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)"
-  results line 1173 [5] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:37 | lines cited near it - | names near it AFR,OIR,TCR ...
-      "Handling: FOR CLAUDE"
-  results line 1182 [6] | IN A FILE NOT NAMED | AFR:2142 | lines cited near it - | names near it -
-      "OP L2860"
-  results line 1182 [6] | IN A FILE NOT NAMED | AUDIT:252,2760 | lines cited near it - | names near it -
-      "SYSTEM_MAP L1375"
-  results line 1189 [6] | IN A NAMED FILE | AUDIT:3032,5917,6517,6923,9509,11853 ... [9 occurrences in the file: a label or recurring phrase] | lines cited near it 12735 | names near it AUDIT,DR
-      "not stated"
+  B.1 Listed for review (every quotation that is not at a line cited near it in a named committed file, and not
+      in a named committed file with no line number near it):
+
+  B.1a not found: 0
+
+  B.1b forms (a placeholder in the quotation): literal parts looked up: 10
+    results line 92 [C02] | FORM | literal parts ["Rama's treatment for"] found in OIR | lines given near it - | names near it raw/C00_pins.txt,provenance:A10_STEP9_RESULTS_AND_CHECK_REPORT_2026-12-10.txt,provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt ...
+        "Rama's treatment for <group>"
+    results line 104 [C02] | FORM | literal parts ['A11 batch', 'group', 'T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)'] found in AFR | lines given near it - | names near it AFR,OIR,TCR ...
+        "A11 batch <Bnn>, group <group>, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)"
+    results line 481 [C07] | FORM | no literal part of 4 characters | lines given near it - | names near it AFR,TCR
+        "AFR L<n>"
+    results line 695 [C11] | FORM | literal parts ["Phase 2 consideration (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item", 'accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, consider'] found in OIR | lines given near it - | names near it OIR
+        "Phase 2 consideration (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item <n>, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, conside"
+    results line 697 [C11] | FORM | literal parts ['(3) Treatment', 'T1, a Phase 2 input, recorded with ChatGPT\'s recommendation for the group, accepted by Rama for carry-forward, carried forward, not approved (Audit Findings Register, "A11 treatment decisions")'] found in OIR | lines given near it - | names near it OIR
+        "(3) Treatment: <group>, T1, a Phase 2 input, recorded with ChatGPT's recommendation for the group, accepted by Rama for carry-forward, carried forward, not approved (Audit Findings Register, "A11 treatment decisions")"
+    results line 751 [C12] | FORM | literal parts ['[record'] found in AUDIT | lines given near it 2307-2309,2309,7647 | names near it AFR,OIR,TCR ...
+        "[record L<n>"
+    results line 752 [C12] | FORM | literal parts ['[table'] found in AUDIT | lines given near it 2307-2309,2309,7647 | names near it AFR,OIR,TCR ...
+        "[table L<n>"
+    results line 754 [C12] | FORM | no literal part of 4 characters | lines given near it - | names near it AFR,OIR,TCR ...
+        "OIR L<n>"
+    results line 757 [C12] | FORM | no literal part of 4 characters | lines given near it 766-782,777,1060,1628-1635 | names near it OIR
+        "AFR L<n>"
+    results line 759 [C12] | FORM | literal parts ['index'] found in AUDIT | lines given near it - | names near it AUDIT,OIR
+        "index L<n>"
+
+  B.1c found only outside the committed files at 35a0516 (registers at 7b83e37, provenance copies, briefs, raw files): 26
+    results line 43 [1] | IN A FILE NOT NAMED (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:37 | lines given near it - | names near it DR
+        "Handling: FOR CLAUDE"
+    results line 71 [C01] | IN A NAMED FILE (RAW) | raw/C01_records.txt:400 [the form's words are the file's own] | lines given near it 1905 | names near it AUDIT
+        "<section>, <ID>"
+    results line 73 [C01] | IN A NAMED FILE (RAW) | raw/C01_records.txt:402 [the form's words are the file's own] | lines given near it - | names near it -
+        "(AUDIT line N)"
+    results line 93 [C02] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:1884,1910,1935,1962,1986,2011 ... [13 occurrences in the file] | lines given near it - | names near it raw/C00_pins.txt,provenance:A10_STEP9_RESULTS_AND_CHECK_REPORT_2026-12-10.txt,provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt ...
+        "Record IDs covered by this treatment"
+    results line 98 [C02] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_REV1_2026-12-18.txt:1884,1910,1935,1962,1986,2011 ... [13 occurrences in the file] | lines given near it - | names near it AFR,OIR,TCR ...
+        "Record IDs covered by this treatment"
+    results line 195 [C02] | IN A NAMED FILE (RAW) | raw/C02_treatments.txt:123 | lines given near it - | names near it raw/C02_treatments.txt
+        "Problems found: 0"
+    results line 473 [C07] | AT A CITED LINE (HISTORY) | TCR at 7b83e37:200 | lines given near it 200,219 | names near it TCR,AFR at 7b83e37,OIR at 7b83e37 ...
+        "A11 to A17, A20, A18 and A19, in that order ..."
+    results line 483 [C07] | IN A NAMED FILE (RAW) | raw/C07_inherited.txt:308 [the form's words are the file's own] | lines given near it - | names near it AFR
+        "[table L..; not in AFR]"
+    results line 534 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:22 | lines given near it - | names near it raw/C09_records_b22.txt
+        "- A1: OPEN"
+    results line 534 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:22 | lines given near it - | names near it raw/C09_records_b22.txt
+        "- B7: OPEN"
+    results line 534 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:23 | lines given near it - | names near it raw/C09_records_b22.txt
+        "- B8 to B20: OPEN as a group; no items split out."
+    results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:29 | lines given near it - | names near it raw/C09_records_b22.txt
+        "- C1: OPEN"
+    results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:29 | lines given near it - | names near it raw/C09_records_b22.txt
+        "- C4: OPEN"
+    results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:34 | lines given near it 39 | names near it -
+        "- F1: OPEN. ..."
+    results line 535 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:34 | lines given near it 39 | names near it -
+        "- F2: OPEN. ..."
+    results line 536 [C09] | IN A NAMED FILE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:33 | lines given near it 39 | names near it -
+        "No answer is required. Preserve its existing treatment under D-55 (3)."
+    results line 536 [C09] | AT A CITED LINE (PROVENANCE) | provenance:A11_STEP8_BATCH_B22_READBACK_FOR_RAMA_2026-12-19.txt:39 | lines given near it 39 | names near it -
+        "So, per item"
+    results line 689 [C11] | AT A CITED LINE (PROVENANCE) | provenance:7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE_2026-12-18.txt:112 | lines given near it 112,1924,1932,1939,1947,1954,1961,1968,1976,2027,2065,2109 | names near it -
+        "Record the accepted ChatGPT future-system recommendations as "carried forward, not approved" Phase 2 considerations."
+    results line 748 [C12] | IN A NAMED FILE (RAW) | raw/C12_evidence_refs.txt:27 [the form's words are the file's own] | lines given near it - | names near it AFR,OIR,TCR ...
+        "<topic> AUDIT L<n>"
+    results line 752 [C12] | IN A NAMED FILE (RAW) | raw/C12_evidence_refs.txt:40,52,53,54,55,56 [the form's words are the file's own] | lines given near it 2307-2309,7647 | names near it AFR,OIR,TCR ...
+        "<topic> <ID>"
+    results line 759 [C12] | IN A NAMED FILE (RAW) | raw/C12_evidence_refs.txt:96 [the form's words are the file's own] | lines given near it 7901 | names near it AUDIT
+        "| <topic> (L<n>) |"
+    results line 897 [C14] | IN A NAMED FILE (RAW) | raw/C14_registers.txt:1857 [the form's words are the file's own] | lines given near it - | names near it OIR,AFR,TCR
+        "<record> (Bnn)"
+    results line 897 [C14] | IN A NAMED FILE (RAW) | raw/C14_registers.txt:1857 [the form's words are the file's own] | lines given near it - | names near it OIR,AFR
+        "<record> in Bnn"
+    results line 897 [C14] | IN A NAMED FILE (RAW) | raw/C14_registers.txt:1857 [the form's words are the file's own] | lines given near it - | names near it OIR,AFR
+        "<record>, already treated in Bnn"
+    results line 1072 [4] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:106 | lines given near it - | names near it brief:BRIEF_STEP9_COMMON.md,brief:BRIEF_STEP9_DRAFTER.md
+        "each of the 197 points with exactly one disposition"
+    results line 1175 [5] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:37 | lines given near it - | names near it AFR,OIR,TCR ...
+        "Handling: FOR CLAUDE"
+
+  B.1d found in a committed file that the text does not name near it or earlier in its section: 2
+    results line 1184 [6] | IN A FILE NOT NAMED | AFR:2142 | lines given near it - | names near it -
+        "OP L2860"
+    results line 1184 [6] | IN A FILE NOT NAMED | AUDIT:252,2760 | lines given near it - | names near it -
+        "SYSTEM_MAP L1375"
+
+  B.1e in a named committed file, fewer than 5 occurrences, not within three lines of a line number given near it: 28
+    results line 51 [C01] | IN A NAMED FILE | AUDIT:61,12735 [the form's words are the file's own] | lines given near it 12741-12748,12754-12760 | names near it AUDIT,raw/C01_records.txt
+        "##### <ID> —"
+    results line 71 [C01] | IN A NAMED FILE | AUDIT:13,1327,1353,2387 | lines given near it 1905 | names near it AUDIT
+        "AUDIT record"
+    results line 346 [C04] | IN A NAMED FILE | OIR:7511 | lines given near it 11757,11758 | names near it OIR
+        "Recorded as a recall question, as the plan and FP-16's register row call it, although its wording asks what was meant"
+    results line 438 [C06] | IN A NAMED FILE | AUDIT:242 | lines given near it 12248 | names near it -
+        "(Claude's independent check, CC-013)"
+    results line 444 [C06] | IN A NAMED FILE | AUDIT:12722 | lines given near it 448 | names near it STUDY
+        "SQ1 itself is not reworded."
+    results line 465 [C07] | IN A NAMED FILE | TCR:198 | lines given near it 1068-1290,1291-1324,1325-1328 | names near it TCR,OIR,AFR ...
+        "## A11 — ..."
+    results line 466 [C07] | IN A NAMED FILE | DR:723 | lines given near it 1325-1328 | names near it TCR,OIR,AFR ...
+        "## D-52"
+    results line 486 [C07] | IN A NAMED FILE | AUDIT:61,12735 [the form's words are the file's own] | lines given near it 4 | names near it AFR,OIR,TCR ...
+        "### <ID> —"
+    results line 537 [C09] | IN A NAMED FILE | DR:691 | lines given near it 39 | names near it -
+        "Confirmed as written."
+    results line 555 [C09] | IN A NAMED FILE | AUDIT:13347 | lines given near it 210,6576 | names near it OIR,AUDIT
+        "every row stays open"
+    results line 598 [C10] | IN A NAMED FILE | OIR:7893 | lines given near it 7920 | names near it OIR
+        "accept C-19 to C-37 as completed deviations, not compliance"
+    results line 602 [C10] | IN A NAMED FILE | OIR:6661,7892 | lines given near it 7917 | names near it OIR,DR
+        "no C-38"
+    results line 700 [C11] | IN A NAMED FILE | OIR:7787,7802,7907 | lines given near it 76-79 | names near it OIR
+        "Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision."
+    results line 702 [C11] | IN A NAMED FILE | OIR:7788,7803,7908 | lines given near it 76-79 | names near it OIR
+        "(4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; ..."
+    results line 711 [C11] | IN A NAMED FILE | TCR:206 | lines given near it 210 | names near it -
+        "ChatGPT's future-system suggestions accepted by Rama as Phase 2 investigation inputs only, not approved"
+    results line 760 [C12] | IN A NAMED FILE | AUDIT:10412,10894,11419 | lines given near it 7901 | names near it AUDIT
+        "Paths"
+    results line 817 [C13] | IN A NAMED FILE | DR:787 | lines given near it 6574,6576 | names near it DR,OIR,AFR ...
+        "83 A11 entries of the Open Issues Register before this commit"
+    results line 832 [C13] | IN A NAMED FILE | DR:758 | lines given near it 207,208,210 | names near it DR,TCR
+        "Sixteen runs in ten rounds"
+    results line 836 [C13] | IN A NAMED FILE | DR:731 | lines given near it 204,208 | names near it DR,TCR,AUDIT ...
+        "80 functions of A10's six order files"
+    results line 846 [C13] | IN A NAMED FILE | TCR:5,209 | lines given near it 1905 | names near it TCR,AFR
+        "Not started (step 10)."
+    results line 846 [C13] | IN A NAMED FILE | TCR:213 | lines given near it 1905 | names near it TCR,AFR
+        "None yet."
+    results line 847 [C13] | IN A NAMED FILE | TCR:215 | lines given near it 1905 | names near it TCR
+        "Not closed."
+    results line 849 [C13] | IN A NAMED FILE | DR:758 | lines given near it 206,208 | names near it DR,AFR,OIR ...
+        "every KNOWN DEFECT provisional"
+    results line 906 [C14] | IN A NAMED FILE | TCR:115 | lines given near it 206 | names near it TCR,DR,OIR ...
+        "treatment OPEN"
+    results line 962 [C15] | IN A NAMED FILE | AUDIT:12766 | lines given near it 2475,10145 | names near it -
+        "not stated in the result field"
+    results line 1020 [3] | IN A NAMED FILE | AUDIT:326,6176,6197 | lines given near it 6171 | names near it -
+        "CONFIRMED (KNOWN DEFECT considered, not given)"
+    results line 1022 [3] | IN A NAMED FILE | AUDIT:12783,13312 | lines given near it 6218,7708 | names near it -
+        "CONFIRMED 130"
+    results line 1022 [3] | IN A NAMED FILE | AUDIT:12783,12789 | lines given near it 6218,7708,13357 | names near it -
+        "answered 1"
+
+  B.1f in a named committed file, 5 or more occurrences (a label, status word or recurring phrase), not within three lines of a line number given near it: 27
+    results line 72 [C01] | IN A NAMED FILE | AUDIT:61,1638,1682,1722,1776,1810 ... [218 occurrences in the file] | lines given near it 1905 | names near it AUDIT
+        "Result and classification"
+    results line 82 [C01] | IN A NAMED FILE | AFR:368,382,387,400,402,419 ... [201 occurrences in the file] | lines given near it 208,2349-2353 | names near it AFR,OIR,TCR ...
+        "UNKNOWN / NOT ESTABLISHED (no treatment)"
+    results line 202 [C03] | IN A NAMED FILE | AUDIT:61,1638,1682,1722,1776,1810 ... [218 occurrences in the file] | lines given near it 50-57,12768-12775 | names near it AUDIT,raw/C03_explore.txt,raw/C03_severity.txt
+        "Result and classification"
+    results line 202 [C03] | IN A NAMED FILE | AUDIT:61,1647,1686,1728,1781,1816 ... [216 occurrences in the file] | lines given near it 12768-12775 | names near it AUDIT,raw/C03_explore.txt
+        "Severity or impact"
+    results line 206 [C03] | IN A NAMED FILE | AFR:5,5,5,5,5,5 ... [216 occurrences in the file] | lines given near it 9991 | names near it AFR,OIR,TCR ...
+        "given"
+    results line 208 [C03] | IN A NAMED FILE | AFR:392,1463,1474,1541,1649,1649 ... [256 occurrences in the file] | lines given near it 5805-5810,9991 | names near it -
+        "considered"
+    results line 209 [C03] | IN A NAMED FILE | AFR:392,1463,1474,1541,1649,1649 ... [256 occurrences in the file] | lines given near it 5805-5810 | names near it -
+        "considered"
+    results line 210 [C03] | IN A NAMED FILE | AFR:2224,2225,2312,2313,2315,2316 ... [12 occurrences in the file] | lines given near it 5805-5810,9794,11490-11491 | names near it -
+        "Minor"
+    results line 354 [C05] | IN A NAMED FILE | AUDIT:61,1638,1682,1722,1776,1810 ... [218 occurrences in the file] | lines given near it 148,407-441,411-428,432-440 | names near it AUDIT,raw/C05_unknown.txt
+        "Result and classification"
+    results line 598 [C10] | IN A NAMED FILE | OIR:6678,6693,6708,6723,6738,7593 ... [27 occurrences in the file] | lines given near it 786,7920 | names near it OIR
+        "recorded only as shown, not adopted"
+    results line 683 [C11] | IN A NAMED FILE | AFR:1250,1473,1474,1475,1476,1612 ... [45 occurrences in the file] | lines given near it 1915 | names near it AFR,raw/C11_phase2.txt,TCR ...
+        "Future-system consideration accepted by Rama (... word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision): "...""
+    results line 724 [C11] | IN A NAMED FILE | OIR:1809,5590,5605,6353,6678,6693 ... [10 occurrences in the file] | lines given near it 191 | names near it -
+        "designed"
+    results line 725 [C11] | IN A NAMED FILE | OIR:1650,1740,1740,1770,1935,2312 ... [93 occurrences in the file] | lines given near it 1915,2109 | names near it -
+        "requirements"
+    results line 761 [C12] | IN A NAMED FILE | DR:16,30,44,58,72,86 ... [56 occurrences in the file] | lines given near it 7901 | names near it DR,AFR,OIR ...
+        "Exact decision"
+    results line 819 [C13] | IN A NAMED FILE | AUDIT:3797,8263,8263,8347,8347,8414 ... [18 occurrences in the file] | lines given near it 6576 | names near it OIR,DR
+        "Depends on: P7-S130"
+    results line 820 [C13] | IN A NAMED FILE | OIR:5,6582,6583,6584,6643,6695 ... [24 occurrences in the file] | lines given near it 6576 | names near it OIR
+        "P7-S132"
+    results line 821 [C13] | IN A NAMED FILE | OIR:6576,7820,7826,7835,7841 [5 occurrences in the file] | lines given near it 208 | names near it OIR
+        "Depends on"
+    results line 896 [C14] | IN A NAMED FILE | OIR:6576,7820,7826,7835,7841 [5 occurrences in the file] | lines given near it 1943,1988 | names near it OIR,AFR,TCR
+        "Depends on"
+    results line 906 [C14] | IN A NAMED FILE | TCR:59,59,59,59,78,97 ... [9 occurrences in the file] | lines given near it 206 | names near it TCR,DR,OIR ...
+        "history OPEN"
+    results line 915 [C15] | IN A NAMED FILE | AUDIT:61,1638,1682,1722,1776,1810 ... [218 occurrences in the file] | lines given near it 12741-12748,12764,12768-12775,12832-12833,13366,13378 | names near it AUDIT
+        "Result and classification"
+    results line 945 [C15] | IN A NAMED FILE | AFR:1889,2138,2142,2152,2226,2227 ... [41 occurrences in the file] | lines given near it 5809,5810,7628 | names near it -
+        "considered, not given"
+    results line 1043 [3] | IN A NAMED FILE | OIR:6629,6630,6631,6636,7412,7427 ... [9 occurrences in the file] | lines given near it 206,210,211 | names near it OIR,AFR
+        "Recollection: OPEN QUESTION"
+    results line 1061 [4] | IN A NAMED FILE | AUDIT:228,239,242,274,276,277 ... [26 occurrences in the file] | lines given near it 8,6218,7708,12783 | names near it -
+        "CONFIRMED and EXTENDED"
+    results line 1097 [4] | IN A NAMED FILE | AUDIT:54,1884,1986,2016,2087,2126 ... [95 occurrences in the file] | lines given near it 208 | names near it AUDIT
+        "not considered"
+    results line 1110 [4] | IN A NAMED FILE | AUDIT:69,326,1158,1600,1789,2137 ... [60 occurrences in the file] | lines given near it 5809,5810,7737 | names near it raw/C15_denominator.txt,TCR
+        "considered, not given"
+    results line 1163 [5] | IN A NAMED FILE | OIR:6595,6596,6615,6623,6624 [5 occurrences in the file] | lines given near it 12248 | names near it raw/C50_step10.txt,OIR,raw/C50_step10.txt
+        "Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)"
+    results line 1191 [6] | IN A NAMED FILE | AUDIT:3032,5917,6517,6923,9509,11853 ... [9 occurrences in the file] | lines given near it 12735 | names near it AUDIT,DR
+        "not stated"
+
+  B.1g found only once markup is removed, or spanning a blank line: 0
 
   B.2 Summary:
-    AT A CITED LINE                                  234
+    AT A CITED LINE                                  243
     AT A CITED LINE (HISTORY)                        1
     AT A CITED LINE (PROVENANCE)                     2
-    AT A CITED LINE, FILE NOT NAMED                  4
-    AT A CITED LINE, FILE NOT NAMED (PROVENANCE)     2
-    AT A CITED LINE, FILE NOT NAMED (RAW)            1
-    FORM                                             23
+    FORM                                             10
     IN A FILE NOT NAMED                              2
     IN A FILE NOT NAMED (BRIEF)                      1
-    IN A FILE NOT NAMED (PROVENANCE)                 1
-    IN A NAMED FILE                                  133
-    IN A NAMED FILE (BRIEF)                          1
-    IN A NAMED FILE (PROVENANCE)                     17
-    IN A NAMED FILE (RAW)                            15
-    listed in B.1                                    120
+    IN A NAMED FILE                                  157
+    IN A NAMED FILE (BRIEF)                          2
+    IN A NAMED FILE (PROVENANCE)                     10
+    IN A NAMED FILE (RAW)                            10
+    listed in B.1a                                   0
+    listed in B.1b                                   10
+    listed in B.1c                                   26
+    listed in B.1d                                   2
+    listed in B.1e                                   28
+    listed in B.1f                                   27
+    listed in B.1g                                   0
     inside a quotation found as a whole (not apart)  19
     short (under 4 characters), not looked up        8
-    quotation pairs in all                           464
+    quotation pairs in all                           465
     short ones: line 76 "(…)"; line 79 "(…)"; line 416 ";;"; line 418 "…"; line 419 "…"; line 465 "##"; line 572 "C-"; line 993 "(…)"
 
   B.3 Every quotation looked up, by results line: status | file:first line of each match | first 70 characters
       43 1    IN A FILE NOT NAMED (BRIEF)        brief:BRIEF_STEP9_DRAFTER.md:37      "Handling: FOR CLAUDE"
-      51 C01  FORM                               literal parts                        "##### <ID> —"
+      51 C01  IN A NAMED FILE                    AUDIT:61,12735                       "##### <ID> —"
       53 C01  AT A CITED LINE                    AFR:1903,2320                        "Source"
       53 C01  AT A CITED LINE                    AFR:1905,2349,2353                   "Entries"
       54 C01  AT A CITED LINE                    AFR:2347                             "A11 counts"
-      54 C01  FORM                               literal parts                        "AUDIT line N"
-      60 C01  IN A NAMED FILE (RAW)              raw/C01_records.txt:95,96,136,201,22 "MATCH"
+      54 C01  AT A CITED LINE                    AFR:1903                             "AUDIT line N"
+      60 C01  IN A NAMED FILE                    AUDIT:5,47,52,52,52,52 ...           "MATCH"
       66 C01  AT A CITED LINE                    AFR:1905                             "Entries"
       70 C01  AT A CITED LINE                    AFR:1905                             "Entries"
       71 C01  IN A NAMED FILE                    AUDIT:13,1327,1353,2387              "AUDIT record"
-      71 C01  FORM                               no literal part of 4 characters      "<section>, <ID>"
-      72 C01  AT A CITED LINE, FILE NOT NAMED    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT "Result and classification"
-      73 C01  FORM                               literal parts                        "(AUDIT line N)"
+      71 C01  IN A NAMED FILE (RAW)              raw/C01_records.txt:400              "<section>, <ID>"
+      72 C01  IN A NAMED FILE                    AUDIT:61,1638,1682,1722,1776,1810 .. "Result and classification"
+      73 C01  IN A NAMED FILE (RAW)              raw/C01_records.txt:402              "(AUDIT line N)"
       80 C01  AT A CITED LINE                    AFR:1907                             "the draft wordings that the AUDIT keeps after a correction marker ("Dr"
       82 C01  AT A CITED LINE                    AFR:205,206,207,208,210,210 ...      "AGREED"
       82 C01  IN A NAMED FILE                    AFR:368,382,387,400,402,419 ...      "UNKNOWN / NOT ESTABLISHED (no treatment)"
@@ -348,12 +309,12 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      246 C03  AT A CITED LINE                    AUDIT:7590                           "no "latent" word (a store read failure is not one of the common brief "
      247 C03  AT A CITED LINE                    AUDIT:11630                          "no severity word: the reach is not established, so "latent" is not sup"
      249 C03  AT A CITED LINE                    OIR:7727,7742                        "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision."
-     250 C03  IN A NAMED FILE                    OIR:406,407,1118,1133,1148,1373 ...  "latent"
+     250 C03  AT A CITED LINE                    OIR:7730,7743,7745                   "latent"
      256 C03  IN A NAMED FILE                    AUDIT:12764                          "each block's result field"
      261 C04  AT A CITED LINE                    OIR:967                              "Question or discrepancy"
-     261 C04  AT A CITED LINE                    OIR:973,976                          "Status"
+     261 C04  AT A CITED LINE                    OIR:973,976,6578                     "Status"
      262 C04  AT A CITED LINE                    OIR:971                              "Raised with Rama"
-     264 C04  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_PART_AU5_READBA "...unchanged):"
+     264 C04  IN A NAMED FILE                    AFR:285,1876,2144,2191               "...unchanged):"
      274 C04  IN A NAMED FILE                    OIR:6896,6911,7196,7316,7331         "as Claude's answer sheet gave them"
      276 C04  IN A NAMED FILE                    OIR:6585,6586,6587,6588,6589,6590 .. "History: OPEN QUESTION (Rama answered OPEN, ...)"
      277 C04  IN A NAMED FILE                    OIR:6629,6630,6631,6636,7412,7427 .. "Recollection: ..."
@@ -362,9 +323,9 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      278 C04  IN A NAMED FILE                    AUDIT:27,38,53,169,182,213 ...       "OPEN"
      280 C04  IN A NAMED FILE                    AFR:5,5,5,5,5,5 ...                  "Raised with Rama"
      346 C04  IN A NAMED FILE                    OIR:7511                             "Recorded as a recall question, as the plan and FP-16's register row ca"
-     354 C05  AT A CITED LINE, FILE NOT NAMED    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT "Result and classification"
-     361 C05  AT A CITED LINE                    OIR:2190,2220,2261,2261,2265,2291    "UNKNOWN / NOT ESTABLISHED"
-     362 C05  AT A CITED LINE                    OIR:2190,2220,2261,2261,2265,2291    "UNKNOWN / NOT ESTABLISHED"
+     354 C05  IN A NAMED FILE                    AUDIT:61,1638,1682,1722,1776,1810 .. "Result and classification"
+     361 C05  AT A CITED LINE                    AFR:2153,2153,2153,2153,2153,2155 .. "UNKNOWN / NOT ESTABLISHED"
+     362 C05  AT A CITED LINE                    AFR:2153,2153,2153,2153,2153,2155 .. "UNKNOWN / NOT ESTABLISHED"
      362 C05  AT A CITED LINE                    AFR:2153,2191,2221,2222,2223,2261 .. "Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)"
      363 C05  IN A NAMED FILE                    AFR:368,382,387,400,402,419 ...      "UNKNOWN / NOT ESTABLISHED (no treatment)"
      367 C05  IN A NAMED FILE                    AUDIT:207,409,444,620,654,801 ...    "Record(s)"
@@ -379,7 +340,7 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      396 C05  AT A CITED LINE                    AUDIT:10629                          "P7-S117"
      397 C05  AT A CITED LINE                    AUDIT:432                            "Table rows in that subsection"
      414 C06  IN A NAMED FILE                    AUDIT:24,219,338,627,799,808 ...     "cited only"
-     420 C06  IN A NAMED FILE                    AUDIT:6,6,17,34,79,79 ...            "open"
+     420 C06  AT A CITED LINE                    AUDIT:13355,13356,13357,13358,13359, "open"
      420 C06  AT A CITED LINE                    AUDIT:13357                          "quotes the first cell of the part's row that carries a disposition or "
      423 C06  AT A CITED LINE                    AUDIT:10596                          "`isfinite|isnan|isinf`"
      428 C06  AT A CITED LINE                    AUDIT:7708                           "CONFIRMED 37, EXTENDED 6, NARROWED 0, CORRECTED 1"
@@ -405,9 +366,9 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      477 C07  AT A CITED LINE                    OIR:6572                             "## A11 —"
      477 C07  AT A CITED LINE                    TCR:198                              "## A11 —"
      481 C07  FORM                               no literal part of 4 characters      "AFR L<n>"
-     483 C07  FORM                               literal parts                        "[table L..; not in AFR]"
-     483 C07  IN A NAMED FILE (RAW)              raw/C07_inherited.txt:308            "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records "
-     486 C07  FORM                               no literal part of 4 characters      "### <ID> —"
+     483 C07  IN A NAMED FILE (RAW)              raw/C07_inherited.txt:308            "[table L..; not in AFR]"
+     483 C07  IN A NAMED FILE                    AUDIT:454,475,487,501,506,511 ...    "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records "
+     486 C07  IN A NAMED FILE                    AUDIT:61,12735                       "### <ID> —"
      490 C07  AT A CITED LINE                    AUDIT:1327                           "Every inherited item and every register entry keeps its original topic"
      504 C08  AT A CITED LINE                    AUDIT:2445                           "AU2 (this AUDIT)"
      504 C08  AT A CITED LINE                    AUDIT:2449                           "AU7 (this AUDIT)"
@@ -424,20 +385,20 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      534 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "- B8 to B20: OPEN as a group; no items split out."
      535 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "- C1: OPEN"
      535 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "- C4: OPEN"
-     535 C09  IN A NAMED FILE (RAW)              raw/C09_records_b22.txt:53           "Please record OPEN."
+     535 C09  IN A NAMED FILE                    OIR:7878                             "Please record OPEN."
      535 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "- F1: OPEN. ..."
      535 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "- F2: OPEN. ..."
-     536 C09  IN A NAMED FILE (RAW)              raw/C09_records_b22.txt:54           "No answer is required. Preserve its existing treatment under D-55 (3)."
+     536 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "No answer is required. Preserve its existing treatment under D-55 (3)."
      536 C09  AT A CITED LINE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "So, per item"
-     537 C09  IN A NAMED FILE (RAW)              raw/C09_records_b22.txt:73           "Confirmed as written."
-     538 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_PART_AU4_B09_TO "records:"
-     539 C09  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_PART_AU4_B09_TO "Record IDs covered by this answer"
-     540 C09  IN A NAMED FILE (RAW)              raw/C09_records_b22.txt:76,77,78,79, "OPEN (Rama answered OPEN, 19-Dec-2026)"
+     537 C09  IN A NAMED FILE                    DR:691                               "Confirmed as written."
+     538 C09  IN A NAMED FILE                    DR:240                               "records:"
+     539 C09  IN A NAMED FILE                    OIR:6673,6688,6703,6718,6733,6748 .. "Record IDs covered by this answer"
+     540 C09  IN A NAMED FILE                    OIR:6641,6642,6643,6644,6645,6646 .. "OPEN (Rama answered OPEN, 19-Dec-2026)"
      545 C09  IN A NAMED FILE                    OIR:7592,7607,7622,7637,7652,7667 .. "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision."
      546 C09  IN A NAMED FILE                    OIR:7787,7802,7907                   "Phase 2 investigation input, under Rama's label"
      546 C09  IN A NAMED FILE                    OIR:6656,6657,6658,6659,7817,7832 .. "the resolution is neither approved nor rejected; the row stays visible"
      547 C09  IN A NAMED FILE                    OIR:6660,7877                        "the seven rows stay unresolved method, coverage and count points"
-     549 C09  IN A NAMED FILE (RAW)              raw/C09_records_b22.txt:111          "The AUDIT commit's register entry records the manifest provenance"
+     549 C09  IN A NAMED FILE                    AUDIT:12727                          "The AUDIT commit's register entry records the manifest provenance"
      550 C09  IN A NAMED FILE                    DR:772                               "the seven observations"
      553 C09  IN A NAMED FILE                    AUDIT:13332,13347,13351,13352,13353, "resolution proposed at Revision 1 ... not approved by Rama"
      554 C09  AT A CITED LINE                    OIR:6576                             "open"
@@ -481,11 +442,11 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      659 C10  AT A CITED LINE                    OIR:7917                             "stay without a number"
      670 C11  AT A CITED LINE                    AFR:1907,1909,2138,2139,2140,2141 .. "A11 treatment decisions"
      676 C11  IN A NAMED FILE                    AFR:1919,1920,1921,1922,1926,1927 .. "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 "
-     677 C11  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_PART_AU4_B09_TO "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only"
-     678 C11  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_PART_AU4_B09_TO "CARRIED FORWARD - NOT APPROVED"
-     678 C11  IN A NAMED FILE (PROVENANCE)       provenance:A10_STEP9_RESULTS_AND_CHE "carried forward, not approved"
-     678 C11  IN A NAMED FILE (PROVENANCE)       provenance:A11_STEP8_BATCH_B22_READB "Phase 2 investigation inputs only"
-     679 C11  IN A NAMED FILE (PROVENANCE)       provenance:a6bbb56d-A11_AU5_PLAIN_EN "Phase 2 investigation input"
+     677 C11  IN A NAMED FILE                    AFR:1919,1920,1921,1922,1924,1926 .. "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only"
+     678 C11  IN A NAMED FILE                    AFR:1917,1919,1920,1921,1922,1924 .. "CARRIED FORWARD - NOT APPROVED"
+     678 C11  IN A NAMED FILE                    AFR:5,5,5,5,5,5 ...                  "carried forward, not approved"
+     678 C11  IN A NAMED FILE                    OIR:5,6576,7787,7788,7802,7803 ...   "Phase 2 investigation inputs only"
+     679 C11  IN A NAMED FILE                    OIR:5,3722,3744,4002,4014,6576 ...   "Phase 2 investigation input"
      683 C11  IN A NAMED FILE                    AFR:1250,1473,1474,1475,1476,1612 .. "Future-system consideration accepted by Rama (... word for word; CARRI"
      686 C11  AT A CITED LINE                    AFR:1915                             "Rama accepted ChatGPT's five future-system suggestions for carry-forwa"
      687 C11  AT A CITED LINE                    AFR:1917                             "He accepted ChatGPT's future-system recommendations for carry-forward;"
@@ -524,23 +485,23 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      727 C11  AT A CITED LINE                    TCR:206                              "check C15 and the naming of three unnumbered events required"
      740 C12  IN A NAMED FILE                    AUDIT:1796,1831,2404                 "OP L2860"
      740 C12  IN A NAMED FILE                    AUDIT:252,2760                       "SYSTEM_MAP L1375"
-     746 C12  FORM                               literal parts                        "AUDIT line N"
-     748 C12  FORM                               literal parts                        "<topic> AUDIT L<n>"
+     746 C12  IN A NAMED FILE                    AFR:174,335,624,905,1083,1240        "AUDIT line N"
+     748 C12  IN A NAMED FILE (RAW)              raw/C12_evidence_refs.txt:27         "<topic> AUDIT L<n>"
      750 C12  AT A CITED LINE                    OIR:7647,7647                        "NO MATCH PART: K-05"
      751 C12  FORM                               literal parts                        "[record L<n>"
      752 C12  FORM                               literal parts                        "[table L<n>"
-     752 C12  FORM                               no literal part of 4 characters      "<topic> <ID>"
+     752 C12  IN A NAMED FILE (RAW)              raw/C12_evidence_refs.txt:40,52,53,5 "<topic> <ID>"
      754 C12  FORM                               no literal part of 4 characters      "OIR L<n>"
      755 C12  AT A CITED LINE                    OIR:1060                             "A11 (`ShadowTracker`)"
      757 C12  FORM                               no literal part of 4 characters      "AFR L<n>"
      759 C12  FORM                               literal parts                        "index L<n>"
-     759 C12  FORM                               no literal part of 4 characters      "| <topic> (L<n>) |"
+     759 C12  IN A NAMED FILE (RAW)              raw/C12_evidence_refs.txt:96         "| <topic> (L<n>) |"
      760 C12  IN A NAMED FILE                    AUDIT:10412,10894,11419              "Paths"
      760 C12  AT A CITED LINE                    AUDIT:7901                           "DR L730"
      761 C12  IN A NAMED FILE                    DR:16,30,44,58,72,86 ...             "Exact decision"
      766 C12  AT A CITED LINE                    AUDIT:937,2919                       "(P2-M03 not adopted)"
      771 C12  AT A CITED LINE                    AUDIT:552,1182,6283                  "whether the NET contract was adopted is IC-524, counted as an ISSUE pa"
-     773 C12  AT A CITED LINE, FILE NOT NAMED    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT "| IC-524 | Whether the NET `pnl_delta` contract is adopted | RE-22, FL"
+     773 C12  AT A CITED LINE                    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT "| IC-524 | Whether the NET `pnl_delta` contract is adopted | RE-22, FL"
      777 C12  IN A NAMED FILE                    STUDY:1008                           "Lines"
      780 C12  IN A NAMED FILE                    AUDIT:13410                          "Revision 1 after M-06"
      781 C12  IN A NAMED FILE                    AUDIT:13410                          "committed at b7a0377"
@@ -594,20 +555,20 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
      881 C14  AT A CITED LINE                    OIR:6663                             "not a batch question"
      886 C14  IN A NAMED FILE                    AFR:2139,2185,2187,2243,2256,2266 .. "was raised in batch B00 on 17-Dec-2026"
      888 C14  IN A NAMED FILE                    OIR:6585,6586,6587,6588,6589,6590 .. "T1, agreed"
-     889 C14  IN A NAMED FILE                    OIR:5,5,5,5,5,5 ...                  "AGREED"
+     889 C14  AT A CITED LINE                    OIR:7108,7112                        "AGREED"
      889 C14  AT A CITED LINE                    OIR:7107,7108,7108,7108,7112         "UNKNOWN / NOT ESTABLISHED"
      893 C14  AT A CITED LINE                    TCR:210                              "the Audit Findings Register unchanged"
      894 C14  AT A CITED LINE                    TCR:210                              "B00 treated no finding."
      896 C14  AT A CITED LINE                    AFR:1941,1942,1943,1944,1945,1985 .. "context only; unchanged, not reopened"
      896 C14  IN A NAMED FILE                    OIR:6576,7820,7826,7835,7841         "Depends on"
      896 C14  AT A CITED LINE                    OIR:1945                             "none"
-     897 C14  FORM                               no literal part of 4 characters      "<record> (Bnn)"
-     897 C14  FORM                               no literal part of 4 characters      "<record> in Bnn"
-     897 C14  FORM                               literal parts                        "<record>, already treated in Bnn"
+     897 C14  IN A NAMED FILE (RAW)              raw/C14_registers.txt:1857           "<record> (Bnn)"
+     897 C14  IN A NAMED FILE (RAW)              raw/C14_registers.txt:1857           "<record> in Bnn"
+     897 C14  IN A NAMED FILE (RAW)              raw/C14_registers.txt:1857           "<record>, already treated in Bnn"
      901 C14  AT A CITED LINE                    TCR:206,206,211                      "neither accepted nor rejected"
      902 C14  AT A CITED LINE                    AUDIT:213                            "Depends on"
-     906 C14  AT A CITED LINE, FILE NOT NAMED (P provenance:A11_STEP8_BATCH_B05_FOR_R "history OPEN"
-     906 C14  AT A CITED LINE, FILE NOT NAMED (P provenance:A11_AU6_RAMA_ANSWER_GUIDE "treatment OPEN"
+     906 C14  IN A NAMED FILE                    TCR:59,59,59,59,78,97 ...            "history OPEN"
+     906 C14  IN A NAMED FILE                    TCR:115                              "treatment OPEN"
      915 C15  IN A NAMED FILE                    AUDIT:61,1638,1682,1722,1776,1810 .. "Result and classification"
      919 C15  AT A CITED LINE                    AUDIT:12764                          "KNOWN DEFECT class of each block's result field, by script"
      921 C15  AT A CITED LINE                    AUDIT:12764                          "MATCH rows carry no KNOWN DEFECT field."
@@ -655,11 +616,11 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
     1019 3    AT A CITED LINE                    AUDIT:6171                           "| Item | Subject in brief | Disposition | Record(s) |"
     1019 3    AT A CITED LINE                    AUDIT:6171                           "Subject in brief"
     1020 3    IN A NAMED FILE                    AUDIT:326,6176,6197                  "CONFIRMED (KNOWN DEFECT considered, not given)"
-    1022 3    IN A NAMED FILE                    AUDIT:25,27,27,169,182,305 ...       "answered"
+    1022 3    AT A CITED LINE                    OIR:7710                             "answered"
     1022 3    IN A NAMED FILE                    AUDIT:12783,13312                    "CONFIRMED 130"
     1022 3    IN A NAMED FILE                    AUDIT:12783,12789                    "answered 1"
     1023 3    AT A CITED LINE                    AUDIT:6218,7708                      "CONFIRMED 37"
-    1024 3    AT A CITED LINE                    OIR:6219,7706                        "open"
+    1024 3    AT A CITED LINE                    AUDIT:13355,13356,13357,13358,13359, "open"
     1024 3    AT A CITED LINE                    AUDIT:13357                          "the first cell of the part's row that carries a disposition or outcome"
     1025 3    AT A CITED LINE                    AUDIT:305,6176                       "answered"
     1032 3    AT A CITED LINE                    AFR:1907                             "UNKNOWN / NOT ESTABLISHED items receive no treatment, and three of the"
@@ -667,11 +628,11 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
     1034 3    AT A CITED LINE                    AFR:2222                             "the AUDIT's recall question Q3b (section 7.8; records SB-04 and SB-32)"
     1036 3    AT A CITED LINE                    OIR:6609                             "AUDIT intent question Q3b (section 7.8; batch B08); records: SB-04, SB"
     1037 3    AT A CITED LINE                    OIR:6606,6607,6608,6609,6610,6611 .. "History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)"
-    1038 3    IN A NAMED FILE                    OIR:5,60,75,90,105,120 ...           "Question or discrepancy"
+    1038 3    AT A CITED LINE                    OIR:7106                             "Question or discrepancy"
     1038 3    AT A CITED LINE                    OIR:7106                             "Batch B08, intent question Q3b (the AUDIT's draft question, section 7."
     1039 3    AT A CITED LINE                    AFR:2194                             "intent question Q3b (records SB-04, SB-32), answered OPEN: Open Issues"
     1042 3    IN A NAMED FILE                    OIR:96,126,156,201,216,231 ...       "History: OPEN QUESTION"
-    1043 3    AT A CITED LINE, FILE NOT NAMED (R raw/C50_step10.txt:205,209,213       "Recollection: OPEN QUESTION"
+    1043 3    IN A NAMED FILE                    OIR:6629,6630,6631,6636,7412,7427 .. "Recollection: OPEN QUESTION"
     1044 3    AT A CITED LINE                    TCR:211                              "the nine questions of part AU3, five of them confirmation questions"
     1047 3    AT A CITED LINE                    AUDIT:5920                           "Draft questions about intent for Rama"
     1048 3    AT A CITED LINE                    AUDIT:10403,10403,10404,10405,10406  "recall"
@@ -681,102 +642,81 @@ B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white s
     1062 4    AT A CITED LINE                    AUDIT:7708                           "CONFIRMED 37, EXTENDED 6, NARROWED 0, CORRECTED 1"
     1063 4    AT A CITED LINE                    AUDIT:11701                          "CONFIRMED 15 (A-003 with an EXTENDED part, LC-13)"
     1064 4    AT A CITED LINE                    AUDIT:6167                           "Disposition words: CONFIRMED (the point holds at 970aabf as the STUDY "
-    1068 4    IN A NAMED FILE (RAW)              raw/C06_study_refined.txt:77         "CONFIRMED, with an EXTENDED part"
-    1068 4    IN A NAMED FILE (RAW)              raw/C06_study_refined.txt:81         "CONFIRMED; NARROWED for the resolver-None routes"
-    1069 4    IN A NAMED FILE (RAW)              raw/C06_study_refined.txt:124        "CONFIRMED and EXTENDED as to the facts; NARROWED as to the result"
-    1072 4    IN A FILE NOT NAMED (PROVENANCE)   provenance:A11_STEP9_PLAN_REV1_FOR_C "each with one disposition"
-    1079 4    AT A CITED LINE                    TCR:208                              "provisional until step 8"
-    1080 4    AT A CITED LINE                    TCR:208                              "Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 1"
-    1083 4    AT A CITED LINE                    TCR:206,206,206,206,206,206 ...      "answered by Rama"
-    1083 4    AT A CITED LINE                    TCR:206,206,206,206,206,206 ...      "recorded"
-    1084 4    IN A NAMED FILE                    TCR:210                              "Rama answered every item requiring an answer OPEN"
-    1084 4    AT A CITED LINE                    TCR:206                              "Next, step 9 (findings reconciled with the supporting evidence), then "
-    1085 4    AT A CITED LINE                    AFR:1907                             "no ISSUE entry is pending"
-    1086 4    AT A CITED LINE                    AFR:2351                             "treatment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1"
-    1093 4    AT A CITED LINE                    AUDIT:12764                          "KNOWN DEFECT class of each block's result field, by script"
-    1094 4    AT A CITED LINE                    AUDIT:12766                          "considered, not given"
-    1095 4    AT A CITED LINE                    AUDIT:12766                          "not considered"
-    1095 4    AT A CITED LINE, FILE NOT NAMED    doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT "not considered"
-    1096 4    AT A CITED LINE                    TCR:208                              "considered and not given 119"
-    1097 4    AT A CITED LINE                    AUDIT:5866                           "Considered and not given (26 records)"
-    1098 4    AT A CITED LINE                    AUDIT:5866,5866                      "SB-04 (token-map part)"
-    1098 4    AT A CITED LINE                    AUDIT:5868                           "SB-04 (docstring part)"
-    1098 4    AT A CITED LINE                    AUDIT:5866                           "SB-02 leaves the list: MATCH with a recorded conflict, not applicable"
-    1099 4    AT A CITED LINE                    AUDIT:5866                           "SB-46: not applicable to its MATCH reading"
-    1100 4    AT A CITED LINE                    AUDIT:7694                           "XF-20 leaves the list as MATCH: RESOLUTION 2.3"
-    1100 4    AT A CITED LINE                    AUDIT:10369,10369                    "The other 19 ISSUE records"
-    1101 4    AT A CITED LINE                    AUDIT:2471                           "13 with FP-17 counted in both lists, 12 records by tools/counts.py"
-    1104 4    IN A NAMED FILE                    AUDIT:69,326,1158,1600,1789,2137 ... "considered, not given"
-    1104 4    IN A NAMED FILE                    AUDIT:54,1884,1986,2016,2087,2126 .. "not considered"
-    1107 4    AT A CITED LINE                    AUDIT:5809                           "KNOWN DEFECT: not applicable to the MATCH"
-    1108 4    AT A CITED LINE                    AUDIT:5810                           "under the ISSUE reading"
-    1108 4    IN A NAMED FILE (RAW)              raw/C15_denominator.txt:7,27,38,47,5 "considered, not given"
-    1109 4    AT A CITED LINE                    OIR:7737                             "Related (FACT, not a difference for the ISSUE records)"
-    1121 5    IN A NAMED FILE (RAW)              raw/C50_step10.txt:2,9,9,13,13,17 .. "OPEN"
-    1122 5    IN A NAMED FILE (RAW)              raw/C50_step10.txt:9,13,17,21,25,349 "OPEN FOR RAMA"
-    1123 5    IN A NAMED FILE                    OIR:96,126,156,201,216,231 ...       "History: OPEN QUESTION"
-    1125 5    IN A NAMED FILE                    OIR:6595,6596,6615,6623,6624,6902 .. "Reading: OPEN QUESTION"
-    1126 5    IN A NAMED FILE                    OIR:6629,6630,6631,6636,7412,7427 .. "Recollection: OPEN QUESTION"
-    1128 5    IN A NAMED FILE                    OIR:6641,6642,6643,6644,6645,6646 .. "OPEN (Rama answered OPEN, 19-Dec-2026)"
-    1129 5    IN A NAMED FILE                    OIR:6663                             "OPEN: numbered as Rama decided"
-    1133 5    AT A CITED LINE                    OIR:6576                             "its existing treatment under D-55 (3) is preserved"
-    1139 5    IN A NAMED FILE                    AUDIT:56,56,231,234,243,377 ...      "latent"
-    1141 5    IN A NAMED FILE                    OIR:6641,6642,6643,6644,6645,6646 .. "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision"
-    1155 5    IN A NAMED FILE                    AUDIT:6,6,17,34,79,79 ...            "open"
-    1156 5    IN A NAMED FILE                    AFR:368,382,387,400,402,419 ...      "UNKNOWN / NOT ESTABLISHED (no treatment)"
-    1161 5    IN A NAMED FILE (RAW)              raw/C50_step10.txt:69,73,149,181,185 "Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)"
-    1163 5    AT A CITED LINE                    AUDIT:12248                          "No record of any topic and no STUDY statement is changed by them"
-    1173 5    IN A NAMED FILE (BRIEF)            brief:BRIEF_STEP9_DRAFTER.md:37      "Handling: FOR CLAUDE"
-    1175 5    IN A NAMED FILE                    TCR:208                              "provisional until step 8"
-    1182 6    IN A FILE NOT NAMED                AFR:2142                             "OP L2860"
-    1182 6    IN A FILE NOT NAMED                AUDIT:252,2760                       "SYSTEM_MAP L1375"
-    1189 6    IN A NAMED FILE                    AUDIT:3032,5917,6517,6923,9509,11853 "not stated"
-    1200 6    IN A NAMED FILE                    OIR:6896,6911,7196,7316,7331         "as Claude's answer sheet gave them"
-    1208 6    IN A NAMED FILE                    AUDIT:5809                           "not applicable to the MATCH"
+    1068 4    IN A NAMED FILE                    AUDIT:227,1468                       "CONFIRMED, with an EXTENDED part"
+    1068 4    IN A NAMED FILE                    AUDIT:231,1472                       "CONFIRMED; NARROWED for the resolver-None routes"
+    1069 4    IN A NAMED FILE                    AUDIT:274,4342                       "CONFIRMED and EXTENDED as to the facts; NARROWED as to the result"
+    1072 4    IN A NAMED FILE (BRIEF)            brief:BRIEF_STEP9_DRAFTER.md:106     "each of the 197 points with exactly one disposition"
+    1080 4    AT A CITED LINE                    TCR:208                              "provisional until step 8"
+    1081 4    AT A CITED LINE                    TCR:208                              "Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 1"
+    1084 4    AT A CITED LINE                    TCR:206,206,206,206,206,206 ...      "answered by Rama"
+    1084 4    AT A CITED LINE                    TCR:206,206,206,206,206,206 ...      "recorded"
+    1085 4    AT A CITED LINE                    TCR:206                              "B22 items requiring an answer were answered OPEN"
+    1085 4    AT A CITED LINE                    TCR:206                              "Next, step 9 (findings reconciled with the supporting evidence), then "
+    1086 4    AT A CITED LINE                    TCR:210                              "Rama answered every item requiring an answer OPEN"
+    1087 4    AT A CITED LINE                    AFR:1907                             "no ISSUE entry is pending"
+    1087 4    AT A CITED LINE                    AFR:2351                             "treatment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1"
+    1095 4    AT A CITED LINE                    AUDIT:12764                          "KNOWN DEFECT class of each block's result field, by script"
+    1096 4    AT A CITED LINE                    AUDIT:12766                          "considered, not given"
+    1097 4    AT A CITED LINE                    AUDIT:12766                          "not considered"
+    1097 4    IN A NAMED FILE                    AUDIT:54,1884,1986,2016,2087,2126 .. "not considered"
+    1098 4    AT A CITED LINE                    TCR:208                              "considered and not given 119"
+    1099 4    AT A CITED LINE                    AUDIT:5866                           "Considered and not given (26 records)"
+    1100 4    AT A CITED LINE                    AUDIT:5866,5866                      "SB-04 (token-map part)"
+    1100 4    AT A CITED LINE                    AUDIT:5868                           "SB-04 (docstring part)"
+    1100 4    AT A CITED LINE                    AUDIT:5866                           "SB-02 leaves the list: MATCH with a recorded conflict, not applicable"
+    1101 4    AT A CITED LINE                    AUDIT:5866                           "SB-46: not applicable to its MATCH reading"
+    1102 4    AT A CITED LINE                    AUDIT:7694                           "XF-20 leaves the list as MATCH: RESOLUTION 2.3"
+    1102 4    AT A CITED LINE                    AUDIT:10369,10369                    "The other 19 ISSUE records"
+    1103 4    AT A CITED LINE                    AUDIT:2471                           "13 with FP-17 counted in both lists, 12 records by tools/counts.py"
+    1106 4    IN A NAMED FILE                    AUDIT:69,326,1158,1600,1789,2137 ... "considered, not given"
+    1106 4    IN A NAMED FILE                    AUDIT:54,1884,1986,2016,2087,2126 .. "not considered"
+    1109 4    AT A CITED LINE                    AUDIT:5809                           "KNOWN DEFECT: not applicable to the MATCH"
+    1110 4    AT A CITED LINE                    AUDIT:5810                           "under the ISSUE reading"
+    1110 4    IN A NAMED FILE                    AUDIT:69,326,1158,1600,1789,2137 ... "considered, not given"
+    1111 4    AT A CITED LINE                    OIR:7737                             "Related (FACT, not a difference for the ISSUE records)"
+    1123 5    IN A NAMED FILE                    OIR:5,5,5,5,5,5 ...                  "OPEN"
+    1124 5    IN A NAMED FILE                    OIR:5,5,16,1798,3127,6574 ...        "OPEN FOR RAMA"
+    1125 5    IN A NAMED FILE                    OIR:96,126,156,201,216,231 ...       "History: OPEN QUESTION"
+    1127 5    IN A NAMED FILE                    OIR:6595,6596,6615,6623,6624,6902 .. "Reading: OPEN QUESTION"
+    1128 5    IN A NAMED FILE                    OIR:6629,6630,6631,6636,7412,7427 .. "Recollection: OPEN QUESTION"
+    1130 5    IN A NAMED FILE                    OIR:6641,6642,6643,6644,6645,6646 .. "OPEN (Rama answered OPEN, 19-Dec-2026)"
+    1131 5    IN A NAMED FILE                    OIR:6663                             "OPEN: numbered as Rama decided"
+    1135 5    AT A CITED LINE                    OIR:6576                             "its existing treatment under D-55 (3) is preserved"
+    1141 5    IN A NAMED FILE                    AUDIT:56,56,231,234,243,377 ...      "latent"
+    1143 5    IN A NAMED FILE                    OIR:6641,6642,6643,6644,6645,6646 .. "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision"
+    1157 5    IN A NAMED FILE                    AUDIT:6,6,17,34,79,79 ...            "open"
+    1158 5    IN A NAMED FILE                    AFR:368,382,387,400,402,419 ...      "UNKNOWN / NOT ESTABLISHED (no treatment)"
+    1163 5    IN A NAMED FILE                    OIR:6595,6596,6615,6623,6624         "Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)"
+    1165 5    AT A CITED LINE                    AUDIT:12248                          "No record of any topic and no STUDY statement is changed by them"
+    1175 5    IN A NAMED FILE (BRIEF)            brief:BRIEF_STEP9_DRAFTER.md:37      "Handling: FOR CLAUDE"
+    1177 5    IN A NAMED FILE                    TCR:208                              "provisional until step 8"
+    1184 6    IN A FILE NOT NAMED                AFR:2142                             "OP L2860"
+    1184 6    IN A FILE NOT NAMED                AUDIT:252,2760                       "SYSTEM_MAP L1375"
+    1191 6    IN A NAMED FILE                    AUDIT:3032,5917,6517,6923,9509,11853 "not stated"
+    1202 6    IN A NAMED FILE                    OIR:6896,6911,7196,7316,7331         "as Claude's answer sheet gave them"
+    1210 6    IN A NAMED FILE                    AUDIT:5809                           "not applicable to the MATCH"
 
 ====================================================================================================
 C. IDs NAMED IN THE RESULTS FILE
-  A11 entry                          named   84, found   84
-  line range L<n>-<n> (not an ID)    named    4, found    4
-  other (A)                          named   24, found   24
-  other (A03)                        named    2, found    2
-  other (A04)                        named    1, found    1
-  other (A05)                        named    1, found    1
-  other (A06)                        named    1, found    1
-  other (A10)                        named    3, found    3
-  other (AC)                         named    1, found    1
-  other (AL)                         named    2, found    2
-  other (AP)                         named    2, found    2
-  other (C)                          named   33, found   29
-  other (CC)                         named    3, found    3
-  other (CF)                         named    1, found    1
-  other (D)                          named   16, found   16
-  other (F)                          named    1, found    1
-  other (FL)                         named    2, found    2
-  other (I)                          named    6, found    6
-  other (IC)                         named    4, found    4
-  other (IS)                         named    3, found    3
-  other (K)                          named    3, found    3
-  other (M)                          named    2, found    2
-  other (O)                          named    1, found    1
-  other (OA)                         named    2, found    2
-  other (P)                          named    1, found    1
-  other (Q)                          named    8, found    8
-  other (R)                          named    7, found    7
-  other (RD)                         named    1, found    1
-  other (RE)                         named    1, found    1
-  other (RO)                         named    3, found    3
-  other (RS)                         named    2, found    2
-  other (SHA)                        named    1, found    1
-  record                             named  223, found  223
+  decision D-nn (Decision Register heading; else a D-n label in the AUDIT or registers) named   16, found   16
+  deviation C-n (AUDIT or registers)                                                 named   33, found   29
+  earlier topic's entry Ann-nn (OIR)                                                 named    8, found    8
+  entry A11-nn (OIR summary row and entry)                                           named   84, found   84
+  line range L<n>-<n> (not an ID)                                                    named    4, found    4
+  other ID (AUDIT, STUDY or registers; else A11 files; else any committed file)      named   81, found   81
+  record (AUDIT block or n.4 row)                                                    named  223, found  223
+  other IDs found in AUDIT/STUDY/registers: A-001, A-003, A-005, A-008, A-010, A-011, A-013, A-015, A-018, A-019, A-020, A-023, A-034, A-041, A-066, A-086, A-097, A-1, A-103, A-137, A-140, A-180, A-197, A-5, AC-005, AL-10, AL-15, AP-04, AP-44, CC-005, CC-013, CC-029, CF-3, F-1, FL-09, FL-27, I-04, I-05, I-06, I-1, I-2, I-6, IC-001, IC-032, IC-524, IC-55, IS-001, IS-505, IS-587, K-05, K-40, K-42, M-03, M-06, O-03, OA-04, OA-16, P-01, Q-01a, Q-01b, Q-02, Q-03a, Q-03b, Q-05, Q-06, Q-07, R-07, R-1, R-16, R-2, R-3, R-4, R-5, RD-01, RO-01, RO-02, RO-03, RS-01, RS-15, SHA-256
+  other IDs found in AUDIT/STUDY/registers as a label, not a decision heading: D-1, D-7
+  other IDs found in another committed file: RE-22
   records named that are not a block or an n.4 row but are named in the AUDIT: FP-41
   not found (each with the results text around it):
-    C-40 (other (C)), results line 614: ...7917. - Events 4 to 6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:...
-    C-40 (other (C)), results line 614: ... 4 to 6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:06, 21:...
-    C-41 (other (C)), results line 614: ...6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:06, 21:53, 22...
-    C-42 (other (C)), results line 614: ...event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:06, 21:53, 22:10 an...
-    C-99 (other (C)), results line 614: ...Events 4 to 6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:0...
+    C-40 (deviation C-n (AUDIT or registers)), results line 614: ...7917. - Events 4 to 6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:...
+    C-40 (deviation C-n (AUDIT or registers)), results line 614: ... 4 to 6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:06, 21:...
+    C-41 (deviation C-n (AUDIT or registers)), results line 614: ...6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:06, 21:53, 22...
+    C-42 (deviation C-n (AUDIT or registers)), results line 614: ...event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:06, 21:53, 22:10 an...
+    C-99 (deviation C-n (AUDIT or registers)), results line 614: ...Events 4 to 6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42: 0 each); 21:42, 22:0...
   S9 items defined (sections 3 and 4): S9-D01, S9-D02, S9-D03, S9-D04, S9-P01, S9-P02, S9-P03, S9-P04
+  S9 items named anywhere in the results file: S9-D01, S9-D02, S9-D03, S9-D04, S9-P01, S9-P02, S9-P03, S9-P04; named and not defined: none
 
 ====================================================================================================
 D. COUNTS: NUMBERS IN EACH SECTION LOOKED UP IN THE RAW FILES IT NAMES
@@ -813,12 +753,26 @@ D. COUNTS: NUMBERS IN EACH SECTION LOOKED UP IN THE RAW FILES IT NAMES
   section 6: raw files C00_pins.txt, C02_treatments.txt, C03_explore.txt, C03_severity.txt, C04_questions.txt, C09_records_b22.txt, C10_deviations.txt, C11_phase2.txt, C12_evidence_refs.txt, C13_stated.txt, C13_table.txt, C14_registers.txt, C15_denominator.txt; numbers 4; in the raw files 4; not in them 0
   D.summary: numbers 656; found in the section's raw files 645; not found 11 (each listed above)
 
+  D.2 The numbers not found as a token, settled one by one:
+    C03 127: raw/C03_severity.txt 'total latent counted 129' True; the two held records the sentence names (XF-61, LC-25) carry 'latent' there: ['XF-61', 'LC-25']; 129 - 2 = 127 -> SETTLED
+    C03 208: raw/C01_records.txt 'ISSUE + UNKNOWN blocks: 208' (C01's count, which C03 uses): True -> SETTLED
+    C06 2749: a line number: AUDIT line 2749 is the heading '#### 6.2.1 ...': True -> SETTLED
+    C06 4337: a line number: AUDIT line 4337 is the heading '#### 7.2.1 ...': True -> SETTLED
+    C06 6165: a line number: AUDIT line 6165 is the heading '#### 8.2.1 ...': True -> SETTLED
+    C06 7992: a line number: AUDIT line 7992 is the heading '#### 9.2.1 ...': True -> SETTLED
+    C06 9610: a line number: AUDIT line 9610 is the heading '#### 10.2.1 ...': True -> SETTLED
+    C06 10578: a line number: AUDIT line 10578 is the heading '#### 11.2.1 ...': True -> SETTLED
+    C12 1149: sum of raw/C12_evidence_refs.txt 'Statement lines per evidence file' [168, 214, 152, 196, 128, 146, 135, 10] = 1149 -> SETTLED
+    C13 1903: a line number: AFR line 1903 begins '**Source:** `A11_AUDIT_2026-12': True -> SETTLED
+    C14 256: sum of raw/C14_registers.txt section B 'TCR: N sentence(s)' over 84 entries = 256 -> SETTLED
+    settled: 11 of 11
+
 ====================================================================================================
 E. FORM
   lines over 120 characters: none
   check headings: C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15
   closing section headings: 1, 2, 3, 4, 5, 6, 7
-  'STATUS:' lines: [(7, 'STATUS: IN PROGRESS (sections 1 to 6 done; section 7, the self-check, next)'), (11, 'STATUS: DONE'), (980, 'STATUS: DONE (four: S9-D01 to S9-D04)'), (1055, 'STATUS: DONE (three: S9-P01, S9-P03, S9-P04; S9-P02 not used)'), (1117, 'STATUS: DONE'), (1180, 'STATUS: DONE'), (1213, 'STATUS: IN PROGRESS')]
+  'STATUS:' lines: [(7, 'STATUS: IN PROGRESS (sections 1 to 6 done; section 7, the self-check, next)'), (11, 'STATUS: DONE'), (980, 'STATUS: DONE (four: S9-D01 to S9-D04)'), (1055, 'STATUS: DONE (three: S9-P01, S9-P03, S9-P04; S9-P02 not used)'), (1119, 'STATUS: DONE'), (1182, 'STATUS: DONE'), (1215, 'STATUS: IN PROGRESS')]
   'Result:' lines: 15
   S9 items listed in 5.10 and after: S9-D01, S9-D02, S9-D03, S9-D04, S9-P01, S9-P02, S9-P03, S9-P04
   masked earlier-topic status wording in the results file: 0

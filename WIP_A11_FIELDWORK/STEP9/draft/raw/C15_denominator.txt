@@ -158,22 +158,26 @@ F. THE MATCH BLOCKS COUNTED BY 14.2: each one's own text (heading, place, result
 
   SB-02 | part AU3, section 7.4, heading line 5718: SB-02 — STM receives no trade on the committed wiring: OP's CO_PLUS_TGT gate is never met and no restart route adds one (MATCH with a recorded conflict) (result changed at check: AU3 check A, SB-02; RESOLUTION 2.2; the block moved from draft section 3 to this table's section, ID kept) Draft wording: «(ISSUE)»
     result field (line 5754), class 'considered, not given': MATCH with a recorded conflict (result changed at check: AU3 check A, SB-02; RESOLUTION 2.2) . FACT (the wiring); HISTORICAL (the sources); INTERPRETATION (the reading of the conflict). KNOWN DEFECT considered: (a) holds (the registration gate is implemented); (b) holds (the gate is false for certain on every committed entry); (c) fails (the case, a CO trade to trail, is not produced by the documented set-up); (d) fails (the later sources intend the dormancy: IS-446; EM L184-L190) (corrected at check: AU3 check A, SB-02; RESOLUTION 2.2) . Not given.
-    KNOWN DEFECT sentence: KNOWN DEFECT considered: (a) holds (the registration gate is implemented);
+    verbatim, line 5755: KNOWN DEFECT considered: (a) holds (the registration gate is implemented); (b) holds (the gate is false
+    verbatim, line 5756: for certain on every committed entry); (c) fails (the case, a CO trade to trail, is not produced by the documented
+    verbatim, line 5757: set-up); (d) fails (the later sources intend the dormancy: IS-446; EM L184-L190) (corrected at check: AU3 check A, SB-02; RESOLUTION 2.2) Draft wording: «(d) contested (EM L184-L190 records dormancy as expected)». Not given.
     14.1 counts it as MATCH (part AU3: MATCH 12 = 10 table rows + 2 blocks)
 
   SB-46 | part AU3, section 7.4, heading line 5768: SB-46 — No committed path subscribes an open position's token, so STM and BEM would receive no candle for it (MATCH with a recorded conflict; the alternative reading is ISSUE) (added at check: AU3 check C, proposed SB-46; RESOLUTION 4)
     result field (line 5805), class 'considered, not given': MATCH with a recorded conflict, by the same reading as SB-02 as corrected (section A): the later dated decision states the actual state (nothing subscribes) as intended and supersedes the LOCKED v2 design's "subscribes to ALL open positions"; the conflict is recorded. Alternative reading, if Claude does not take the 25-Jul text as a decision with authority (its maker is not named in the lines read): ISSUE (intended against actual, against IS-458), Latent while no trade is registered. KNOWN DEFECT: not applicable to the MATCH reading; under the ISSUE reading (c) fails (no registered trade; SB-02) and (d) holds (the 25-Jul text names it).
-    KNOWN DEFECT sentence: KNOWN DEFECT: not applicable to the MATCH reading; under the ISSUE reading (c) fails (no registered trade;
+    verbatim, line 5809: KNOWN DEFECT: not applicable to the MATCH
+    verbatim, line 5810: reading; under the ISSUE reading (c) fails (no registered trade; SB-02) and (d) holds (the 25-Jul text names it).
     14.1 counts it as MATCH (part AU3: MATCH 12 = 10 table rows + 2 blocks)
 
   XF-20 | part AU4, section 8.4, heading line 7628: XF-20 — An exit leg that stays PARTIAL meets no timeout, re-placement or alert; the monitor's texts disagree on whether exit legs keep the timeout (MATCH (A11 side); the A04 text conflict is A04 MO-16's, cited) (result changed at check: AU4 check A, XF-20; RESOLUTION 2.3; the block moved from draft section 3 to this table's section, ID kept) Draft wording: «(ISSUE, with MATCH parts)»
     result field (line 7645), class 'not considered': MATCH (A11 side); the A04 text conflict is A04 MO-16's, cited (L1-049: ISSUE, AGREED, A04 treatment group TG21); on A11's side the behaviour (no action; the leg's remainder stays live and protecting until it completes or A12's EOD square-off acts) matches IS-244 (MON L1079-1081: "they must remain open until price crosses or EOD squareoff handles cleanup"), and a lack of intent evidence alone does not make an ISSUE (result changed at check: AU4 check A, XF-20; RESOLUTION 2.3). . KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
-    KNOWN DEFECT sentence: KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
+    verbatim, line 7646: KNOWN DEFECT
+    verbatim, line 7647: not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
     14.1 counts it as MATCH (part AU4: MATCH 22 = 21 table rows + 1 blocks)
 
   SH-28 | part AU6, section 10.4, heading line 10319: SH-28 — Two of the store's innings readers have no non-test caller, and the summary reader's docstring describes a caller that does not exist (MATCH (A11 side); A03 Q-22 unchanged) (result changed at check: AU6 check A, SH-28; RESOLUTION 2.4; the block moved from draft section 3 to this table's section, ID kept) Draft wording: «(ISSUE, minor, with MATCH part)»
     result field (line 10326), class 'not considered': MATCH (A11 side): `get_innings_for_date` has its report caller (reports/daily_report.py L127); `get_inning_summary_by_date` is kept as the documented backfill path of the deferred view (IS-483); `get_innings_for_trade` exists as SH10 lists; the tracker reads none back (the restart effect is SH-08). A03 Q-22's ISSUE, classification and status stay A03's. FACT. KNOWN DEFECT not considered (MATCH) (result changed at check: AU6 check A, SH-28; RESOLUTION 2.4).
-    KNOWN DEFECT sentence: KNOWN DEFECT not considered (MATCH) (result changed at check: AU6 check A, SH-28;
+    verbatim, line 10326: KNOWN DEFECT not considered (MATCH) (result changed at check: AU6 check A, SH-28; RESOLUTION 2.4). Draft wording: «ISSUE with MATCH part (a docstring describing a non-existent wiring; a planned reader with no caller). FACT. KNOWN DEFECT not considered: (a) fails (no mechanism; unused readers).»
     14.1 counts it as MATCH (part AU6: MATCH 28 = 27 table rows + 1 blocks)
 
 F.rows: MATCH table rows whose text names KNOWN DEFECT (not counted by 14.2, which counts blocks):
@@ -181,15 +185,180 @@ F.rows: MATCH table rows whose text names KNOWN DEFECT (not counted by 14.2, whi
   (1 rows)
 
 ====================================================================================================
-G. WHERE THE REGISTERS AND THE AUDIT STATE THE KNOWN DEFECT COUNTS (sentence with its denominator)
-  TCR line 177: The 66 Open Issues Register entries (A09-01 to A09-66), including the 15 contested KNOWN DEFECT readings kept OPEN with no KNOWN DEFECT given (A09-01 to A09-12, A09-19 and A09-22;
-  TCR line 189: KNOWN DEFECT given 1 (provisional: AS-08 part (i)), considered and not given 24, of which one is a contested reading (AE-16).
-  TCR line 208: KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 119;
-  AFR line 2240: | 8.3, XF-15 | "sl_buffer_pct: 0.2 # SL-to-structure buffer (LONG below support.band_low / SHORT above resistance.band_high) — match Phase A" (IS-212, SYS L635) and the loader's "(match Phase A)" (CL L1589);
-  DR line 660: A09 closes, with its open items still visible and carried forward (the 36 batch-1 entries answered OPEN, A09-01 to A09-36, with the 15 contested KNOWN DEFECT readings kept OPEN and none given: A09-01 to A09-12, A09-19 and A09-22, FL-13 and FL-15 following A08-01;
+G. WHERE THE REGISTERS AND THE AUDIT STATE THE KNOWN DEFECT COUNTS (A11 parts of the registers; each sentence that
+   names KNOWN DEFECT and a count; Decision Register: the lines naming check C15; AUDIT: 14.7 and 15.4)
+  (AFR A11 part: lines 1901 to 2353)
+  (OIR A11 part: lines 6572 to 7923)
+  (TCR A11 part: lines 198 to 215)
+  AFR line 1905: **Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31 and SH-29), as classified in the AUDIT, sections 5.3, 6.3, 7.3, 8.3, 9.3, 10.3, 11.3 and 14.1 (parts AU1 to AU7: ISSUE 20, 32, 31, 37, 27, 30 and 17; UNKNOWN / NOT ESTABLISHED 1, 1, 3, 2, 6, 1 and 0); KNOWN DEFECT given: none; contested readings: 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), none given (section 14.2).
+  AFR line 2351: | ISSUE | 194 (KNOWN DEFECT: none given; 5 contested readings, none given: RQ-06, RQ-26, XF-22, GT-13 and GT-18; treatment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), pending for 0) |
+  TCR line 208: Results: 333 records (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), considered and not given 119; every one of the 694 coverage keys has one row; every count is provisional until step 8.
+  DR line 5: Thirty-eighth version, 2026-12-19: decision D-56 (the A11 step-9 method: step 9 as its own gate before step 10, the checks C1 to C15, a drafting and a checking helper and their effort, xhigh as a step-9 variation from D-53 clause (5), the first commit and the gates), Rama's decision of 19-Dec-2026, recorded with the first commit of A11's step 9.
+  DR line 786: (2) The step follows Claude's step-9 plan, Revision 1 (19-Dec-2026): fifteen checks, C1 to C15, run by named scripts from the files committed at the verified commit only (the STUDY and its nine evidence files, the AUDIT and its intent-sources evidence file, and the five registers), the step-8 answer sheets, Rama's answer files and the read-backs being used only as provenance for the register checks;
   DR line 786: check C15 reconciles, record by record, the 212 KNOWN DEFECT category occurrences of the AUDIT's section 14.2 with its 208 ISSUE and UNKNOWN / NOT ESTABLISHED records;
-  AUDIT line 9357: - Contested (two tenable readings stated, none given): 2: GT-13 ((d) contested), GT-18 ((d) contested); the AU5 check's F.2 change (contested 1, considered and not given 20) is not upheld, GT-18 stays contested (corrected at resolution: RESOLUTION 3.3, 13; recomputed at assembly; draft wording uncha
+  DR line 787: Its first review did not pass the plan's first version and required check C15 and the naming of the three unnumbered events in C10;
+  AUDIT 14.7 line 12832: | KNOWN DEFECT given | 0 | 0 | none |
+  AUDIT 14.7 line 12833: | KNOWN DEFECT contested | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | none |
+  AUDIT 15.4 line 13366: | 16 | Open point (counts) | Section 14 against the RESOLUTION's expected counts | 14.7 | No difference: records 194/14/125 (333) by part as expected; KNOWN DEFECT given 0 and contested 5 as expected; slice lines 707 as RESOLUTION 1.1 (against the allocation files). The counts are the assembler's script's; Round 10 re-counts them | open |
+  (10 statements)
+
+====================================================================================================
+I. THE PARTS' OWN KNOWN DEFECT LISTS (AUDIT n.6 Totals) AGAINST 14.2 (14.2's classes as counted in section C)
+  Method: each bullet or table row of the part's n.6 section whose label names a KNOWN DEFECT class; draft wording
+  removed; bracketed notes removed unless they open with a record ID list; 'XX-nn to XX-mm' expanded; IDs taken
+  from the label sentence and from sentences opening with 'Added:', 'The other' or a class label; an ID that
+  'leaves the list' or is 'not applicable' is shown apart; other sentences naming IDs are shown, not counted.
+
+AU1 (section 5.6, heading line 2451):
+  lines 2464-2464 [given?]: Given: none.
+  lines 2465-2466 [contested]: Contested: none. (FP-19 records a contested reading of OP-LM3's intent, two readings and none given; that is a contest about intent, not about the KNOWN DEFECT conditions, which FP-19 considers with (b) failing.)
+  lines 2467-2471 [considered, not given]: Considered and not given (12): FP-01 ((c) not established); FP-02 ((c) not established; depends on P7-S132); FP-03 ((c) fails for route (i), not established for route (ii)); FP-04 ((b) fails); FP-05 ((c) fails); FP-06 ((b) fails); FP-08 ((b) fails); FP-09 ((a), (b), (d) hold, (c) fails: the STUDY's provisional label at P1-S055 is not supported); FP-12 ((d) fails; (c) not established); FP-15 ((c) not established); FP-17, derivation part ((c) fails); FP-19 ((b) fails). Added: FP-40 ((a) holds for the SL sub-case and fails for the TGT sub-case; (b) fails): 13 with FP-17 counted in both lists, 12 records by tools/counts.py (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «(12)»).
+  lines 2472-2474 [not considered]: Not considered, "(a) fails (no mechanism)" (7): FP-07; FP-10; FP-11; FP-13 (the texts; for the delivery, A10 AL-04's consideration stands); FP-14 (the absent checks; their consequences are considered in FP-01 and FP-15); FP-17, docstring part; FP-18. Added: FP-36 (no kill-state check at P1's placement): 8 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «(7)»; AU1 check F.6).
+  lines 2475-2475 [not stated]: Not applicable: FP-16 (UNKNOWN / NOT ESTABLISHED) and the MATCH records.
+  KNOWN DEFECT given: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  contested (none given): n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  considered, not given: n.6 lists 13 ['FP-01', 'FP-02', 'FP-03', 'FP-04', 'FP-05', 'FP-06', 'FP-08', 'FP-09', 'FP-12', 'FP-15', 'FP-17', 'FP-19', 'FP-40'] | 14.2 class 12 | n.6 only: ['FP-17']; 14.2 only: -
+  not considered ((a) fails): n.6 lists 8 ['FP-07', 'FP-10', 'FP-11', 'FP-13', 'FP-14', 'FP-17', 'FP-18', 'FP-36'] | 14.2 class 8 | SAME IDs
+  not stated in the result field: n.6 lists 1 ['FP-16'] | 14.2 class 1 | SAME IDs
+  IDs in more than one n.6 list: FP-17
+  record parts named: FP-17 (derivation part, in the 'considered, not given' item); FP-17 (docstring part, in the 'not considered' item)
+  named as leaving the list or not applicable: none
+  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): none
+  blocks of the part named in no n.6 KNOWN DEFECT item: none
+
+AU2 (section 6.6, heading line 4074):
+  lines 4085-4085 [given?]: Given: none (RQ-07's KNOWN DEFECT (provisional) not supported at check: (c) not established). (corrected at resolution: AU2 check F.2, 6.2; RESOLUTION 3.1, 13; recomputed at assembly) Draft wording: «RQ-07 (all four conditions hold; this differs from EV-P2's check, which left (c) not established: section 12, point 3).»
+  lines 4086-4086 [contested]: Contested, no classification given: RQ-06 (on (d)); RQ-26 (on (d)).
+  lines 4087-4087 [considered, not given]: Considered and not given: (20 records) RQ-01 ((d) fails, also because the sources conflict); RQ-02 ((a) fails for the calendar case); RQ-03 ((c) not established); RQ-05 ((b) fails); RQ-07 ((c) not established: a broker LTP-validation reject of unestablished form is needed, A04 OA-04); RQ-08 ((b) fails); RQ-11 ((a) fails); RQ-14 ((b) fails); RQ-15 ((c) fails, (d) fails); RQ-16 ((c) not established, (d) fails); RQ-17 ((b) fails in part, (c) not established); RQ-19 ((a) fails); RQ-20 ((b) fails, (c) not established); RQ-21 ((d) fails, on a dated record that names the exit reason, IS-432); RQ-23 ((b) fails); RQ-24 ((b) fails); RQ-28 ((c) fails); RQ-29 ((c) not established; (d) at most contested); RQ-31 ((a) not established); RQ-50 ((a) holds, (b) fails). (corrected at resolution: AU2 check F.2, 6.2; RESOLUTION 3.1, 13; recomputed at assembly) Draft wording: «RQ-01 ((d) fails); RQ-02 ((a) fails for the calendar case); RQ-03 ((c) not established); RQ-05 ((b) fails); RQ-08 ((b) fails); RQ-11 ((a) fails); RQ-14 ((b) fails); RQ-15 ((c) not established, (d) fails); RQ-16 ((c) not established, (d) fails); RQ-17 ((b) fails in part, (c) not established); RQ-19 ((a) fails); RQ-20 ((b) fails, (c) not established); RQ-21 ((d) fails); RQ-23 ((b) fails); RQ-24 ((b) fails); RQ-28 ((c) fails); RQ-29 ((c) not established, (d) fails); RQ-31 ((a) not established).»
+  lines 4088-4088 [not considered]: Not considered, (a) fails (no mechanism): RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30.
+  lines 4089-4089 [not considered]: Not considered, the field's content not established ((b) and (c) fail, as in A04 OA-04): RQ-51 (added at check: AU2 check C, proposed RQ-51; RESOLUTION 4, 13; recomputed at assembly).
+  KNOWN DEFECT given: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  contested (none given): n.6 lists 2 ['RQ-06', 'RQ-26'] | 14.2 class 2 | SAME IDs
+  considered, not given: n.6 lists 20 ['RQ-01', 'RQ-02', 'RQ-03', 'RQ-05', 'RQ-07', 'RQ-08', 'RQ-11', 'RQ-14', 'RQ-15', 'RQ-16', 'RQ-17', 'RQ-19', 'RQ-20', 'RQ-21', 'RQ-23', 'RQ-24', 'RQ-28', 'RQ-29', 'RQ-31', 'RQ-50'] | 14.2 class 20 | SAME IDs
+  not considered ((a) fails): n.6 lists 11 ['RQ-04', 'RQ-09', 'RQ-10', 'RQ-12', 'RQ-13', 'RQ-18', 'RQ-22', 'RQ-25', 'RQ-27', 'RQ-30', 'RQ-51'] | 14.2 class 11 | SAME IDs
+  not stated in the result field: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  IDs in more than one n.6 list: none
+  record parts named: none
+  named as leaving the list or not applicable: none
+  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): none
+  blocks of the part named in no n.6 KNOWN DEFECT item: none
+
+AU3 (section 7.6, heading line 5845):
+  lines 5864-5865 [given?]: KNOWN DEFECT given: none. Condition (c) fails in every record where it was reached: STM has no registrable trade on the committed wiring (SB-02) and BEM and SBM are not constructed (SB-03, SB-04).
+     not counted (sentence of the item that is not a list): Condition fails in every record where it was reached: STM has no registrable trade on the committed wiring SB-02 and BEM and SBM are not constructed SB-03, SB-04 .
+  lines 5866-5866 [considered, not given]: Considered and not given (26 records) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «(25 records)»): SB-03, SB-04 (token-map part), SB-05, SB-06 ((a) fails), SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17 ((a) fails), SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44 ((a) fails; (c) fails), SB-45 ((a) holds in part; (c) fails) (added at check: AU3 check C, proposed SB-44 and proposed SB-45; RESOLUTION 4). SB-02 leaves the list: MATCH with a recorded conflict, not applicable (result changed at check: AU3 check A, SB-02; RESOLUTION 2.2). SB-46: not applicable to its MATCH reading; under its alternative ISSUE reading (c) fails and (d) holds (added at check: AU3 check C, proposed SB-46; RESOLUTION 4). (corrected at resolution: AU3 check F.2, 6.2; RESOLUTION 13; recomputed at assembly; draft wording: «SB-02, SB-03, SB-04 (token-map part), SB-05, SB-06 ((a) fails), SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17 ((a) fails), SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30.»)
+  lines 5868-5869 [not considered]: Not considered, (a) fails (no mechanism; wording or an unread field): SB-01, SB-04 (docstring part), SB-18, SB-19, SB-20, SB-21. Not considered (no established behaviour): SB-31, SB-32, SB-33. MATCH rows: not applicable.
+  KNOWN DEFECT given: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  contested (none given): n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  considered, not given: n.6 lists 26 ['SB-03', 'SB-04', 'SB-05', 'SB-06', 'SB-07', 'SB-08', 'SB-09', 'SB-10', 'SB-11', 'SB-12', 'SB-13', 'SB-14', 'SB-15', 'SB-16', 'SB-17', 'SB-22', 'SB-23', 'SB-24', 'SB-25', 'SB-26', 'SB-27', 'SB-28', 'SB-29', 'SB-30', 'SB-44', 'SB-45'] | 14.2 class 27 | n.6 only: ['SB-04']; 14.2 only: ['SB-02', 'SB-46']
+  not considered ((a) fails): n.6 lists 9 ['SB-01', 'SB-04', 'SB-18', 'SB-19', 'SB-20', 'SB-21', 'SB-31', 'SB-32', 'SB-33'] | 14.2 class 9 | SAME IDs
+  not stated in the result field: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  IDs in more than one n.6 list: SB-04
+  record parts named: SB-04 (token-map part, in the 'considered, not given' item); SB-04 (docstring part, in the 'not considered' item)
+  named as leaving the list or not applicable: SB-02 (line 5866; 14.2 class 'considered, not given'), SB-46 (line 5866; 14.2 class 'considered, not given')
+  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): none
+  blocks of the part named in no n.6 KNOWN DEFECT item: none
+
+AU4 (section 8.6, heading line 7679):
+  lines 7691-7691 [given?]: given: none.
+  lines 7692-7692 [contested]: contested (two readings tenable, none given): 1 (XF-22; on attribution, A11's FH-04 write against A04's producing step, not on (d): AU4 check A, XF-22; RESOLUTION 3.4) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «1 (XF-22; condition (d)).»)
+  lines 7693-7693 [considered, not given]: considered and not given: 14 (XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61). Each record says which condition fails: (c) for XF-01, XF-02, XF-04, XF-07, XF-09, XF-11 and XF-12 (switch setting or wiring); (c) not established for XF-05, XF-21, XF-25, XF-26, XF-60 and XF-61; (d) for XF-24; (b) not certain also for XF-12 (added at check: AU4 check C, proposed XF-60 and proposed XF-61; RESOLUTION 4) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «12 (XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26). ... (c) not established for XF-05, XF-21, XF-25 and XF-26; ...»).
+     not counted (sentence of the item that is not a list): Each record says which condition fails: for XF-01, XF-02, XF-04, XF-07, XF-09, XF-11 and XF-12 ; not established for XF-05, XF-21, XF-25, XF-26, XF-60 and XF-61; for XF-24; not certain also for XF-12 .
+  lines 7694-7694 [not considered]: not considered, (a) fails (no mechanism): the other 22 ISSUE records (XF-03, XF-06, XF-08, XF-10, XF-13 to XF-19, XF-23, XF-27 to XF-36; XF-20 leaves the list as MATCH: RESOLUTION 2.3) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «the other 23 ISSUE records (XF-03, XF-06, XF-08, XF-10, XF-13 to XF-20, XF-23, XF-27 to XF-36)»); the UNKNOWN records XF-37 and XF-38 put no mechanism under test.
+  KNOWN DEFECT given: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  contested (none given): n.6 lists 1 ['XF-22'] | 14.2 class 1 | SAME IDs
+  considered, not given: n.6 lists 14 ['XF-01', 'XF-02', 'XF-04', 'XF-05', 'XF-07', 'XF-09', 'XF-11', 'XF-12', 'XF-21', 'XF-24', 'XF-25', 'XF-26', 'XF-60', 'XF-61'] | 14.2 class 14 | SAME IDs
+  not considered ((a) fails): n.6 lists 24 ['XF-03', 'XF-06', 'XF-08', 'XF-10', 'XF-13', 'XF-14', 'XF-15', 'XF-16', 'XF-17', 'XF-18', 'XF-19', 'XF-23', 'XF-27', 'XF-28', 'XF-29', 'XF-30', 'XF-31', 'XF-32', 'XF-33', 'XF-34', 'XF-35', 'XF-36', 'XF-37', 'XF-38'] | 14.2 class 25 | n.6 only: -; 14.2 only: ['XF-20']
+  not stated in the result field: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  IDs in more than one n.6 list: none
+  record parts named: none
+  named as leaving the list or not applicable: XF-20 (line 7694; 14.2 class 'not considered')
+  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): none
+  blocks of the part named in no n.6 KNOWN DEFECT item: none
+
+AU5 (section 9.6, heading line 9341):
+  lines 9356-9356 [given?]: Given: 0 (none).
+  lines 9357-9357 [contested]: Contested (two tenable readings stated, none given): 2: GT-13 ((d) contested), GT-18 ((d) contested); the AU5 check's F.2 change (contested 1, considered and not given 20) is not upheld, GT-18 stays contested (corrected at resolution: RESOLUTION 3.3, 13; recomputed at assembly; draft wording unchanged).
+  lines 9358-9359 [considered, not given]: Considered and not given (conditions stated in each record): 19: GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32.
+  lines 9360-9360 [not considered]: Not considered, "(a) fails (no mechanism)": 6: GT-08, GT-12, GT-17, GT-20, GT-24, GT-51 (added at check: AU5 check C, proposed GT-51; RESOLUTION 4) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «5: GT-08, GT-12, GT-17, GT-20, GT-24»).
+  lines 9361-9361 [not considered]: Not considered (no defect demonstrated; UNKNOWN): 6: GT-26 to GT-31. MATCH rows: not considered (no defect).
+  KNOWN DEFECT given: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  contested (none given): n.6 lists 2 ['GT-13', 'GT-18'] | 14.2 class 2 | SAME IDs
+  considered, not given: n.6 lists 19 ['GT-01', 'GT-02', 'GT-03', 'GT-04', 'GT-05', 'GT-06', 'GT-07', 'GT-09', 'GT-10', 'GT-11', 'GT-14', 'GT-15', 'GT-16', 'GT-19', 'GT-21', 'GT-22', 'GT-23', 'GT-25', 'GT-32'] | 14.2 class 19 | SAME IDs
+  not considered ((a) fails): n.6 lists 12 ['GT-08', 'GT-12', 'GT-17', 'GT-20', 'GT-24', 'GT-26', 'GT-27', 'GT-28', 'GT-29', 'GT-30', 'GT-31', 'GT-51'] | 14.2 class 12 | SAME IDs
+  not stated in the result field: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  IDs in more than one n.6 list: none
+  record parts named: none
+  named as leaving the list or not applicable: none
+  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): none
+  blocks of the part named in no n.6 KNOWN DEFECT item: none
+
+AU6 (section 10.6, heading line 10359):
+  lines 10367-10367 [given?]: KNOWN DEFECT (provisional) given: 0
+  lines 10368-10368 [contested]: KNOWN DEFECT contested: 0
+  lines 10369-10369 [considered, not given]: KNOWN DEFECT considered and not given: 11: SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18 (consideration added at check: AU6 check A.2), SH-26, SH-58 (added at check: AU6 check C). The other 19 ISSUE records (SH-01, SH-02, SH-06, SH-10, SH-12 to SH-16, SH-19 to SH-25, SH-27, SH-57, SH-59): not considered, (a) fails (no mechanism). Inherited KNOWN DEFECTs cited unchanged: A03 P-01 (SH-34), A04 RD-01 (SH-17) (corrected at resolution: RESOLUTION 4, 6 (AU6), 13; recomputed at assembly; draft wording: «9: SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-26. The other 19 ISSUE records: not considered, (a) fails (no mechanism).»)
+  KNOWN DEFECT given: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  contested (none given): n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  considered, not given: n.6 lists 11 ['SH-03', 'SH-04', 'SH-05', 'SH-07', 'SH-08', 'SH-09', 'SH-11', 'SH-17', 'SH-18', 'SH-26', 'SH-58'] | 14.2 class 11 | SAME IDs
+  not considered ((a) fails): n.6 lists 19 ['SH-01', 'SH-02', 'SH-06', 'SH-10', 'SH-12', 'SH-13', 'SH-14', 'SH-15', 'SH-16', 'SH-19', 'SH-20', 'SH-21', 'SH-22', 'SH-23', 'SH-24', 'SH-25', 'SH-27', 'SH-57', 'SH-59'] | 14.2 class 21 | n.6 only: -; 14.2 only: ['SH-28', 'SH-29']
+  not stated in the result field: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  IDs in more than one n.6 list: none
+  record parts named: none
+  named as leaving the list or not applicable: none
+  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): SH-34, SH-17
+  blocks of the part named in no n.6 KNOWN DEFECT item: SH-28 (MATCH; 14.2 'not considered'), SH-29 (UNKNOWN / NOT ESTABLISHED; 14.2 'not considered')
+     SH-28 verbatim, line 10326: ...KNOWN DEFECT not considered (MATCH) (result changed at check: AU6 check A, SH-28; RESOLUTION 2.4). Draft wording: «ISSUE with MATCH part (a docstring describing a non-existent wiring; a planned reader
+     SH-29 verbatim, line 10145: ...KNOWN DEFECT not considered (no mechanism question; runtime only).
+
+AU7 (section 11.6, heading line 11686):
+  lines 11696-11696 [given?]: KNOWN DEFECT (provisional) given: 0: none
+  lines 11697-11697 [contested]: KNOWN DEFECT contested: 0: none
+  lines 11698-11698 [considered, not given]: KNOWN DEFECT considered and not given: 16 (corrected at resolution: RESOLUTION 4, 13; recomputed at assembly; draft wording: «15»): LC-01 to LC-07, LC-09 to LC-16, LC-25 (each record states which conditions hold and which fail; the condition lists of LC-04, LC-06, LC-10, LC-12, LC-14 and LC-15 completed at check, AU7 check A; RESOLUTION 3.5) (corrected at resolution: RESOLUTION 3.5, 4, 13; recomputed at assembly; draft wording: «LC-01 to LC-07, LC-09 to LC-16 (each record states which conditions hold and which fail)»)
+  lines 11699-11699 [not considered]: KNOWN DEFECT not considered ((a) fails, no mechanism): 1: LC-08
+  KNOWN DEFECT given: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  contested (none given): n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  considered, not given: n.6 lists 16 ['LC-01', 'LC-02', 'LC-03', 'LC-04', 'LC-05', 'LC-06', 'LC-07', 'LC-09', 'LC-10', 'LC-11', 'LC-12', 'LC-13', 'LC-14', 'LC-15', 'LC-16', 'LC-25'] | 14.2 class 16 | SAME IDs
+  not considered ((a) fails): n.6 lists 1 ['LC-08'] | 14.2 class 1 | SAME IDs
+  not stated in the result field: n.6 lists 0 - | 14.2 class 0 | SAME IDs
+  IDs in more than one n.6 list: none
+  record parts named: none
+  named as leaving the list or not applicable: none
+  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): none
+  blocks of the part named in no n.6 KNOWN DEFECT item: none
+
+I.summary: every ID listed differently by n.6 and 14.2 (part, ID, 14.2's class or the n.6 list, side):
+  AU1 FP-17: considered, not given (n.6 only)
+  AU3 SB-04: considered, not given (n.6 only)
+  AU3 SB-02: considered, not given (14.2 only)
+  AU3 SB-46: considered, not given (14.2 only)
+  AU4 XF-20: not considered (14.2 only)
+  AU6 SH-28: not considered (14.2 only)
+  AU6 SH-29: not considered (14.2 only)
+  (7 differences)
+  Totals by class: n.6 list entries (an ID listed in two lists counts in each) | 14.2 (212 blocks) | the same
+  rule over the 208 ISSUE and UNKNOWN blocks only:
+    KNOWN DEFECT given: n.6 0 | 14.2 0 | 208 blocks 0
+    contested (none given): n.6 5 | 14.2 5 | 208 blocks 5
+    considered, not given: n.6 119 | 14.2 119 | 208 blocks 117
+    not considered ((a) fails): n.6 84 | 14.2 87 | 208 blocks 85
+    not stated in the result field: n.6 1 | 14.2 1 | 208 blocks 1
+
+====================================================================================================
+J. REGISTER TEXTS (A11 parts of the AFR, OIR and TCR) ON THE KNOWN DEFECT CLASSES OF 14.2 AND THE n.6 LISTS
+J.1 sentences naming AUDIT 14.2 together with 'considered' (the classes that differ in section I):
+  OIR line 7737: Related (FACT, not a difference for the ISSUE records): 14.2 counts AU4 "not considered" as 25 against 8.6's 22 for the ISSUE records; 14.2 counts every block's result field, and the blocks of XF-20 (MATCH) and XF-37, XF-38 (UNKNOWN) also say "not considered".
+  (1 sentences)
+J.2 sentences naming KNOWN DEFECT together with one of the IDs of section I.summary:
+  AFR line 1905 [SH-29]: **Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31 and SH-29), as classified in the AUDIT, sections 5.3, 6.3, 7.3, 8.3, 9.3, 10.3, 11.3 and 14.1 (parts AU1 to AU7: ISSUE 20, 32, 31, 37, 27, 30 and 17; UNKNOWN / NOT ESTABLISHED 1, 1, 3, 2, 6, 1 and 0); KNOWN DEFECT given: none; contested readings: 5 (RQ-06, RQ-26, XF-22, GT-13 and GT-18), none given (section 14.2).
+  AFR line 2065 [SH-29]: Part AU6 of A11's issue discussion (Document 04, section 4, step 8; part AU6, slippage and shadow records: batches B16, B17, B18 and B19; 30 ISSUE findings in twelve treatment groups, each group inside its batch; the AUDIT's four draft intent questions 1 to 4, section 10.8, labelled AU6-Q1 to AU6-Q4; and its three recall questions 5a, 5b and 5c, labelled AU6-Q5a to AU6-Q5c, on the UNKNOWN / NOT ESTABLISHED record SH-29, which is not a finding and has no treatment; no contested KNOWN DEFECT readi
+  AFR line 2205 [SB-02]: KNOWN DEFECT considered: (a) holds; (b) holds for the cleanup (a row of an EXITING or UNKNOWN_IN_FLIGHT trade is deleted for certain); (c) fails (no row exists on the committed wiring, SB-02) (…) (AUDIT line 4978) | Latent (it needs registered trades).
+  AFR line 2216 [SB-04]: KNOWN DEFECT considered: (a) holds; (b) holds (a CO trade has no SL row, so it is selected for certain); (c) fails (SBM is not constructed, SB-04) (…) (AUDIT line 5327) | Latent (it needs a constructed and fed SBM).
+  AFR line 2222 [SB-04]: KNOWN DEFECT: not considered. (AUDIT line 5551) | not assessed (unknown); none on the committed wiring. (AUDIT line 5553) | Not raised for treatment: UNKNOWN / NOT ESTABLISHED items receive no treatment; the AUDIT's recall question Q3b (section 7.8; records SB-04 and SB-32) asked in batch B08 on 18-Dec-2026 and answered OPEN by Rama, read-back confirmed the same day (Open Issues Register A11-30); his answer is recorded as his statement, not as runtime evidence | Not applicable — no treatment (UN
+  OIR line 6576 [SH-29]: Part AU6 (batches B16, B17, B18 and B19, slippage and shadow records; 19-Dec-2026; one combined answer sheet) asked the AUDIT's four questions of part AU6 (section 10.8, questions 1 to 4) about the legacy system's intent and its three recall questions (5a, 5b and 5c) on the UNKNOWN / NOT ESTABLISHED record SH-29, one by one, and a treatment for each of twelve treatment groups of the 30 AU6 ISSUE findings; the part has no contested KNOWN DEFECT reading: Rama answered every question OPEN and chose
+  TCR line 206 [SH-29]: Part AU6 (batches B16, B17, B18 and B19: slippage and shadow records) was answered by Rama on 19-Dec-2026 and recorded after the read-back he confirmed the same day: the four intent questions of part AU6 and its three recall questions on the UNKNOWN / NOT ESTABLISHED record SH-29 answered OPEN (Open Issues Register A11-46 to A11-52; SH-29 stays UNKNOWN / NOT ESTABLISHED, with no treatment); no contested KNOWN DEFECT reading in the part; the 30 AU6 ISSUE findings given T1 in twelve treatment grou
+  (7 sentences)
 
 ====================================================================================================
 H. SUMMARY
   14.2 class sum 212 = ISSUE/UNKNOWN blocks 208 + MATCH blocks 4 (SB-02, SB-46, XF-20, SH-28); MATCH rows not counted 121
+  blocks counted twice by 14.2: 0; n.6 against 14.2: 7 ID differences (section I.summary)

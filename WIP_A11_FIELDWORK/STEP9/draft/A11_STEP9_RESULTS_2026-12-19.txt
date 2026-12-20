@@ -875,12 +875,72 @@ Found:
 Result: PASS on status, batch and entry for every item named in more than one register; DISCREPANCY S9-D04 (Q3b,
 A11-30: a recall question for SB-32 in the AFR, an intent question in the OIR).
 
-C15. The KNOWN DEFECT denominator
-STATUS: IN PROGRESS, continues at: work/c15_denominator.py first run done (raw/C15_denominator.txt, sections A to
-  H: the 212 blocks by part and class, the per-part table, the four MATCH blocks); being added: section I (the parts'
-  own KNOWN DEFECT lists, n.6 Totals, against 14.2: seen by hand so far, 7.6.2 line 5866 "(26 records)" against
-  14.2's AU3 27; SB-02, SB-46, XF-20 leave the n.6 lists as MATCH; FP-17 and SB-04 listed in two classes by part)
-  and section J (register texts on it: OIR line 7737, A11-72 Evidence, names the AU4 case); then the C15 text.
+C15. The KNOWN DEFECT denominator — PASS on the reconciliation; POINT S9-P04 (two counting units)
+Scripts and raw files: work/c15_denominator.py -> raw/C15_denominator.txt (sections A to J; deterministic). The
+  class rule is work/c03_severity.py's, copied unchanged (C03 found its counts equal to 14.2's per part).
+Sources: AUDIT section 14 (line 12735), 14.1 (lines 12741-12748), 14.2 (opening line 12764, table lines
+  12768-12775), 14.7 (lines 12832-12833), 15.4 row 16 (line 13366), 15.5 row M-03 (line 13378); the "Result and
+  classification" field of all 212 blocks; the n.4 MATCH tables (121 rows); the KNOWN DEFECT items of the parts'
+  Totals 5.6, 6.6.2, 7.6.2, 8.6, 9.6, 10.6 and 11.6; the A11 parts of the AFR (lines 1901-2353), OIR (lines
+  6572-7923) and TCR (lines 198-215); Decision Register D-56 (2), line 786.
+Unit of count: 14.2 counts the "KNOWN DEFECT class of each block's result field, by script" (line 12764), one
+  class per block: 212 blocks (ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 4), 212 distinct IDs, none counted
+  twice. "MATCH rows carry no KNOWN DEFECT field." (line 12764): the 121 MATCH rows are not counted. The 212 are
+  unique records, not record parts or several class occurrences: 27 blocks hold more than one class phrase or name
+  KNOWN DEFECT more than once, and each is in one class (raw, section D). 15.5 row M-03 (line 13378) gives the same
+  split: "all 333 records (212 blocks, 121 MATCH rows)".
+Per part, 14.2 against 14.1 (raw, section E):
+  Part   14.2 sum  14.1 ISSUE+UNKNOWN  difference  records behind the difference (14.2 class)
+  AU1    21        21                   0
+  AU2    33        33                   0
+  AU3    36        34                  +2          SB-02, SB-46 (MATCH blocks; considered, not given)
+  AU4    40        39                  +1          XF-20 (MATCH block; not considered)
+  AU5    33        33                   0
+  AU6    32        31                  +1          SH-28 (MATCH block; not considered)
+  AU7    17        17                   0
+  Total  212       208                 +4          SB-02, SB-46, XF-20, SH-28
+  Every ISSUE and UNKNOWN block is counted once. Per part and class the rule's counts equal 14.2's, and the IDs
+  that 14.2 names (contested: RQ-06, RQ-26, XF-22, GT-13, GT-18; not stated: FP-16) are the IDs counted (raw,
+  section C, with every ID per part and class). Over the 208 ISSUE and UNKNOWN blocks alone the rule gives given 0,
+  contested 5, considered, not given 117, not considered 85, not stated 1; the MATCH blocks add 2 and 2 (14.2: 119
+  and 87).
+The four MATCH blocks, from their own fields (each also in 14.1's MATCH count, lines 12743, 12744 and 12746):
+  SB-02 (7.4, heading line 5718): "KNOWN DEFECT considered: (a) holds (the registration gate is implemented)"
+    (line 5755); (c) and (d) fail; the field ends "Not given." (line 5757).
+  SB-46 (7.4, heading line 5768): "KNOWN DEFECT: not applicable to the MATCH" (line 5809), then "under the ISSUE
+    reading (c) fails (no registered trade; SB-02) and (d) holds (the 25-Jul text names it)." (line 5810); the rule
+    counts it as "considered, not given" because the field considers conditions (c) and (d).
+  XF-20 (8.4, heading line 7628): "not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism
+    is A04's." (line 7647).
+  SH-28 (10.4, heading line 10319): "KNOWN DEFECT not considered (MATCH)" (line 10326).
+  SB-02, XF-20 and SH-28 became MATCH at check and kept their blocks; SB-46 was added at check (headings, raw
+  section F). The one MATCH row naming KNOWN DEFECT, SH-34 (line 10295), cites an earlier topic's record: "A03
+  P-01's classification (ISSUE; KNOWN DEFECT (provisional)) stays A03's, unchanged."; rows are not counted.
+Why 212 and 208 differ: they are not meant to be the same denominator. 14.2 counts blocks (its rule, line 12764),
+  four of them MATCH; 208 counts the ISSUE and UNKNOWN records of 14.1. D-56 (2) (DR line 786) calls the 212 "KNOWN
+  DEFECT category occurrences"; they are 212 blocks with one class each.
+The parts' own KNOWN DEFECT lists (n.6) use another unit (raw, section I). They leave the MATCH blocks out: 7.6.2,
+  line 5866: "SB-02 leaves the list: MATCH with a recorded conflict, not applicable" and "SB-46: not applicable to
+  its MATCH reading; under its alternative ISSUE reading (c) fails and (d) holds"; 8.6, line 7694: "XF-20 leaves
+  the list as MATCH: RESOLUTION 2.3"; 10.6, line 10369, lists "The other 19 ISSUE records" without SH-28. They list
+  two records by part in two classes: 5.6, line 2471: "13 with FP-17 counted in both lists, 12 records by
+  tools/counts.py"; 7.6.2 lists "SB-04 (token-map part)" (line 5866) and "SB-04 (docstring part)" (line 5868). 10.6
+  gives no class for SH-29 (UNKNOWN), whose field says "KNOWN DEFECT not considered (no mechanism question; runtime
+  only)." (line 10145). 5.6 (line 2475) files FP-16 under "Not applicable", 14.2 under "not stated in the result
+  field". For every other ISSUE and UNKNOWN record the n.6 lists and the rule agree (seven ID differences: FP-17,
+  SB-04, SB-02, SB-46, XF-20, SH-28, SH-29). The stated counts differ for AU3 ("Considered and not given (26
+  records)", line 5866, against 14.2's 27), AU4 (22 ISSUE records and XF-37, XF-38 against 25) and AU6 (19 against
+  21). In all, the n.6 lists name 119 entries as considered and not given and 84 as not considered.
+Registers: TCR line 208 states "considered and not given 119", the 14.2 total, without its unit; AFR lines 1905 and
+  2351 state given and contested only, the same over 208 or 212. A11-72's Evidence (OIR line 7737) records the AU4
+  case: "Related (FACT, not a difference for the ISSUE records): 14.2 counts AU4 "not considered" as 25 against
+  8.6's 22 for the ISSUE records; 14.2 counts every block's result field". No register text found names the AU1,
+  AU3 or AU6 cases (raw, section J). AUDIT 14.7 (lines 12832-12833) and 15.4 row 16 (line 13366) compare only
+  given (0) and contested (5).
+Result: PASS on the reconciliation: the 212 are the 208 ISSUE and UNKNOWN blocks and 4 MATCH blocks, each counted
+  once, by 14.2's own unit. POINT S9-P04: the AUDIT counts the KNOWN DEFECT classes in two units (14.2 by block,
+  MATCH blocks included; the n.6 lists by ISSUE and UNKNOWN record, two records listed by part in two classes), and
+  the TCR's 119 names neither.
 
 ========================================================================================================================
 3. DISCREPANCIES
@@ -994,6 +1054,29 @@ S9-P03 (C13) Topic Completion Register, entry A11, AUDIT field: stale wording "p
   What needs judgement (no disagreement of fact): every count in the sentence equals the count made (C13); the
   wording sets a stage that has passed. Whether it is brought up to date, and in which register correction, is
   Claude's judgement.
+  Handling: FOR CLAUDE.
+
+S9-P04 (C15) KNOWN DEFECT classes: two counting units in the AUDIT, and a register count that names neither.
+  Side 1: AUDIT 14.2, line 12764: "KNOWN DEFECT class of each block's result field, by script"; its table (lines
+    12768-12775) puts each block in one class, the four MATCH blocks included: AU3 "considered, not given" 27 (with
+    SB-02 and SB-46), AU4 "not considered" 25 (with XF-20), AU6 "not considered" 21 (with SH-28 and SH-29); totals
+    119 and 87. TCR line 208: "considered and not given 119".
+  Side 2: the parts' Totals list ISSUE and UNKNOWN records: 7.6.2, line 5866: "Considered and not given (26
+    records)", with "SB-04 (token-map part)" (and "SB-04 (docstring part)" as not considered, line 5868), "SB-02
+    leaves the list: MATCH with a recorded conflict, not applicable" and "SB-46: not applicable to its MATCH
+    reading"; 8.6, line 7694: "XF-20 leaves the list as MATCH: RESOLUTION 2.3"; 10.6, line 10369: "The other 19
+    ISSUE records", SH-28 and SH-29 not named; 5.6, line 2471: "13 with FP-17 counted in both lists, 12 records by
+    tools/counts.py".
+  What needs judgement (no disagreement of fact; each count follows the unit its own text states): over the 208
+    ISSUE and UNKNOWN records with one class each, the rule gives "considered, not given" 117 and "not considered"
+    85; 14.2 gives 119 and 87 (the MATCH blocks added) and the n.6 lists 119 and 84 (FP-17 and SB-04 in both lists,
+    SH-29 not named), so the 119 of 14.2, of the n.6 lists and of the TCR stand on different records
+    (raw/C15_denominator.txt, sections E and I). SB-46's field says "KNOWN DEFECT: not applicable to the MATCH" (line
+    5809) and weighs (c) and (d) only "under the ISSUE reading" (line 5810); 14.2's rule counts it as "considered,
+    not given". The registers record the AU4 case as "Related (FACT, not a difference for the ISSUE records)" (OIR
+    line 7737, A11-72, OPEN); no register text found names the AU1, AU3 or AU6 cases. Which unit the RECONCILED
+    TOPIC RECORD states for the KNOWN DEFECT counts, and whether the TCR's 119 needs its unit named, is Claude's
+    judgement.
   Handling: FOR CLAUDE.
 
 ========================================================================================================================

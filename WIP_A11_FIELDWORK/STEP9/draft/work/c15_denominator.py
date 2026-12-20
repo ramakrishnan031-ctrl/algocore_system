@@ -62,14 +62,6 @@ def phrases(t):
     return p
 
 
-def sentences_with(t, word):
-    out_ = []
-    for s in re.split(r"(?<=[.;])\s+(?=[A-Z(])", t):
-        if word in s:
-            out_.append(s.strip())
-    return out_
-
-
 CATS = ["given?", "contested", "considered, not given", "not considered", "not stated"]
 CATNAME = {"given?": "KNOWN DEFECT given", "contested": "contested (none given)",
            "considered, not given": "considered, not given", "not considered": "not considered ((a) fails)",
@@ -207,10 +199,12 @@ for p in lib.PARTS:
     extra = [(x["id"], x["kd"]) for x in rows if x["part"] == p and x["result"] == "MATCH"]
     counted_iu = [x["id"] for x in rows if x["part"] == p and x["result"] != "MATCH"]
     missing = iu - len(counted_iu)
+    twice = sorted(k for k in dup if lib.PREFIX_PART.get(k[:2]) == p)
     tot[0] += ssum
     tot[1] += iu
-    W("  %s | %d | %d | %+d | %s | %s | none" % (p, ssum, iu, ssum - iu, ", ".join(
-        "%s (%s)" % e for e in extra) or "none", "none" if missing == 0 else str(missing)))
+    W("  %s | %d | %d | %+d | %s | %s | %s" % (p, ssum, iu, ssum - iu, ", ".join(
+        "%s (%s)" % e for e in extra) or "none", "none" if missing == 0 else str(missing),
+        ", ".join(twice) or "none"))
 W("  Total | %d | %d | %+d | %s" % (tot[0], tot[1], tot[0] - tot[1], ", ".join(
     x["id"] for x in rows if x["result"] == "MATCH")))
 W("")
@@ -230,8 +224,16 @@ for x in rows:
     W("  %s | part %s, section %s, heading line %d: %s" % (x["id"], x["part"], x["section"], x["line"],
                                                           A[x["line"] - 1][6:]))
     W("    result field (line %s), class '%s': %s" % (x["rline"], x["kd"], x["text"]))
-    for s in sentences_with(x["text"], "KNOWN DEFECT"):
-        W("    KNOWN DEFECT sentence: %s" % s)
+    fl = [x["rline"]]
+    while fl[-1] < len(A) and A[fl[-1]].startswith("  ") and A[fl[-1]].strip():
+        fl.append(fl[-1] + 1)
+    first = next((n for n in fl if "KNOWN DEFECT" in A[n - 1]), None)
+    for n in fl:
+        if first and n >= first:
+            t_ = A[n - 1].strip()
+            if n == first:
+                t_ = t_[t_.find("KNOWN DEFECT"):]
+            W("    verbatim, line %d: %s" % (n, t_))
     W("    14.1 counts it as MATCH (part %s: MATCH %d = %d table rows + %d blocks)" % (
         x["part"], t141[x["part"]]["MATCH"], sum(1 for k in mrows if ids[k]["part"] == x["part"]),
         sum(1 for y in rows if y["part"] == x["part"] and y["result"] == "MATCH")))
@@ -249,24 +251,239 @@ W("")
 
 # ---------------------------------------------------------------------------------------------------------------
 W("=" * 100)
-W("G. WHERE THE REGISTERS AND THE AUDIT STATE THE KNOWN DEFECT COUNTS (sentence with its denominator)")
-src = [("TCR", lib.TCR), ("AFR", lib.AFR), ("DR", lib.DR)]
-for lab, path in src:
-    L = lib.show_lines(path)
-    for i, ln in enumerate(L):
-        if not re.search(r"KNOWN DEFECT", ln):
+W("G. WHERE THE REGISTERS AND THE AUDIT STATE THE KNOWN DEFECT COUNTS (A11 parts of the registers; each sentence that")
+W("   names KNOWN DEFECT and a count; Decision Register: the lines naming check C15; AUDIT: 14.7 and 15.4)")
+
+
+def part_bounds(lines, prefix):
+    s_, e_ = lib.section_range(lines, prefix)
+    while e_ > s_ and not lines[e_ - 1].strip():
+        e_ -= 1
+    return s_, e_
+
+
+AFRL = lib.show_lines(lib.AFR)
+OIRL = lib.show_lines(lib.OIR)
+TCRL = lib.show_lines(lib.TCR)
+DRL = lib.show_lines(lib.DR)
+REG = [("AFR", AFRL) + part_bounds(AFRL, "## A11 "), ("OIR", OIRL) + part_bounds(OIRL, "## A11 "),
+       ("TCR", TCRL) + part_bounds(TCRL, "## A11 ")]
+for lab, L, s_, e_ in REG:
+    W("  (%s A11 part: lines %d to %d)" % (lab, s_ + 1, e_))
+CNT = re.compile(r"KNOWN DEFECT given:? (?:\d+|none)|contested(?: readings)?:? \d+|(?<![-\w])\d+ contested|"
+                 r"considered(?:,| and) not given:? \d+|not considered:? \d+|\"not considered\" as \d+|"
+                 r"(?<![-\w.])(?:212|208|119|117|87|85)(?![-\w.])")
+ng = 0
+for lab, L, s_, e_ in REG:
+    for i in range(s_, e_):
+        if "KNOWN DEFECT" not in L[i]:
             continue
-        for s in re.split(r"(?<=[.;])\s+", ln):
-            if re.search(r"considered and not given \d+|considered, not given \d+|\b212\b|contested (?:readings: )?5\b"
-                         r"|contested 5\b|5 contested", s) and ("KNOWN DEFECT" in s or "212" in s):
-                W("  %s line %d: %s" % (lab, i + 1, lib.norm_ws(s)[:600]))
-for i, ln in enumerate(A):
-    if re.search(r"considered, not given \d+|considered and not given \d+", ln):
-        W("  AUDIT line %d: %s" % (i + 1, lib.norm_ws(ln)[:300]))
+        for snt in re.split(r"(?<=\.)\s+(?=[A-Z])", L[i]):
+            if "KNOWN DEFECT" in snt and CNT.search(snt):
+                ng += 1
+                W("  %s line %d: %s" % (lab, i + 1, lib.norm_ws(snt)[:700]))
+for i, ln in enumerate(DRL):
+    if "C15" in ln:
+        for snt in re.split(r"(?<=[.;])\s+", ln):
+            if "C15" in snt:
+                ng += 1
+                W("  DR line %d: %s" % (i + 1, lib.norm_ws(snt)[:700]))
+for (lab, pref) in (("14.7", "### 14.7 "), ("15.4", "### 15.4 ")):
+    s_, e_ = lib.section_range(A, pref)
+    for i in range(s_, e_):
+        if "KNOWN DEFECT" in A[i]:
+            ng += 1
+            W("  AUDIT %s line %d: %s" % (lab, i + 1, lib.norm_ws(A[i])[:600]))
+W("  (%d statements)" % ng)
+W("")
+
+# ---------------------------------------------------------------------------------------------------------------
+W("=" * 100)
+W("I. THE PARTS' OWN KNOWN DEFECT LISTS (AUDIT n.6 Totals) AGAINST 14.2 (14.2's classes as counted in section C)")
+W("  Method: each bullet or table row of the part's n.6 section whose label names a KNOWN DEFECT class; draft wording")
+W("  removed; bracketed notes removed unless they open with a record ID list; 'XX-nn to XX-mm' expanded; IDs taken")
+W("  from the label sentence and from sentences opening with 'Added:', 'The other' or a class label; an ID that")
+W("  'leaves the list' or is 'not applicable' is shown apart; other sentences naming IDs are shown, not counted.")
+LIST_PAREN = re.compile(r"^\s*" + lib.ID_RE + r"(?:\s*(?:[,;)]|to\b)|\s*$)")
+RANGE = re.compile(r"(" + lib.ID_RE + r")(?:\s+to\s+(" + lib.ID_RE + r"))?")
+LABELS = [("given?", re.compile(r"^(?:KNOWN DEFECT (?:\(provisional\) )?)?[Gg]iven\b")),
+          ("contested", re.compile(r"^(?:KNOWN DEFECT )?[Cc]ontested\b")),
+          ("considered, not given", re.compile(r"^(?:KNOWN DEFECT )?[Cc]onsidered and not given\b")),
+          ("not considered", re.compile(r"^(?:KNOWN DEFECT )?[Nn]ot considered\b")),
+          ("not stated", re.compile(r"^Not applicable\b"))]
+OUTSIDE = re.compile(r"(" + lib.ID_RE + r")(?:\s+leaves the list|:\s+not applicable)")
+PARTNOTE = re.compile(r"(" + lib.ID_RE + r")(?:,\s*|\s+\(|\s+)([a-z-]+ part)\b")
+
+
+def expand(t):
+    o = []
+    for m in RANGE.finditer(t):
+        a, b = m.group(1), m.group(2)
+        if b and a[:2] == b[:2] and int(b[3:]) >= int(a[3:]):
+            o += ["%s-%02d" % (a[:2], n) for n in range(int(a[3:]), int(b[3:]) + 1)]
+        else:
+            o.append(a)
+    return o
+
+
+def drop_notes(t):
+    while True:
+        m = re.search(r"\(([^()]*)\)", t)
+        if not m:
+            return t
+        keep = m.group(1) if LIST_PAREN.match(m.group(1)) else ""
+        t = t[:m.start()] + " " + keep + " " + t[m.end():]
+
+
+def label_of(t):
+    for k, rx in LABELS:
+        if rx.search(t.strip()):
+            return k
+    return None
+
+
+def n6_items(p):
+    s_, e_ = lib.section_range(A, "### %d.6 " % lib.PART_SECTION[p])
+    items = []
+    i = s_ + 1
+    while i < e_:
+        ln = A[i]
+        if ln.startswith("- "):
+            j = i + 1
+            while j < e_ and A[j].startswith("  ") and A[j].strip():
+                j += 1
+            items.append((i + 1, j, " ".join(x.strip() for x in A[i:j])[2:]))
+            i = j
+            continue
+        if ln.startswith("|"):
+            c = lib.split_row(ln)
+            if c and "KNOWN DEFECT" in c[0]:
+                items.append((i + 1, i + 1, ": ".join(c)))
+        i += 1
+    return s_ + 1, items
+
+
+diffs = []
+n6tot = {}
+for p in lib.PARTS:
+    hl, items = n6_items(p)
+    W("")
+    W("%s (section %d.6, heading line %d):" % (p, lib.PART_SECTION[p], hl))
+    got = {k: [] for k in CATS}
+    outside, inherited, notes = [], [], []
+    for (l1, l2, raw) in items:
+        k0 = label_of(raw)
+        if not k0:
+            continue
+        W("  lines %d-%d [%s]: %s" % (l1, l2, k0, lib.norm_ws(raw)))
+        t = lib.strip_draft(raw)
+        for m in PARTNOTE.finditer(t):
+            notes.append("%s (%s, in the '%s' item)" % (m.group(1), m.group(2), k0))
+        for m in OUTSIDE.finditer(t):
+            outside.append((m.group(1), l1))
+        t = OUTSIDE.sub(" ", t)
+        t = drop_notes(t)
+        for n_, snt in enumerate(re.split(r"(?<=\.)\s+(?=[A-Z])", t)):
+            ids_ = expand(snt)
+            k = label_of(snt) if n_ else k0
+            if n_ and k is None and re.match(r"^(?:Added:|The other\b)", snt.strip()):
+                k = k0
+                if snt.strip().startswith("The other"):
+                    if re.search(r"\b[Nn]ot considered\b", snt):
+                        k = "not considered"
+                    elif re.search(r"\b[Cc]onsidered and not given\b", snt):
+                        k = "considered, not given"
+            if snt.strip().startswith("Inherited"):
+                inherited += ids_
+                continue
+            if k is None:
+                if ids_:
+                    W("     not counted (sentence of the item that is not a list): %s" % lib.norm_ws(snt))
+                continue
+            for x in ids_:
+                if x not in got[k]:
+                    got[k].append(x)
+    for k in CATS:
+        c142 = sorted(recount[(p, k)][0] + recount[(p, k)][1])
+        n6 = sorted(got[k])
+        only6 = [x for x in n6 if x not in c142]
+        only14 = [x for x in c142 if x not in n6]
+        W("  %s: n.6 lists %d %s | 14.2 class %d | %s" % (
+            CATNAME[k], len(n6), n6 or "-", len(c142), "SAME IDs" if not (only6 or only14) else
+            "n.6 only: %s; 14.2 only: %s" % (only6 or "-", only14 or "-")))
+        for x in only6 + only14:
+            diffs.append((p, x, k, "n.6 only" if x in only6 else "14.2 only"))
+    multi = sorted(x for x in set(sum(got.values(), [])) if sum(1 for k in CATS if x in got[k]) > 1)
+    W("  IDs in more than one n.6 list: %s" % (", ".join(multi) or "none"))
+    W("  record parts named: %s" % ("; ".join(notes) or "none"))
+    W("  named as leaving the list or not applicable: %s" % (", ".join(
+        "%s (line %d; 14.2 class '%s')" % (x, ln_, next(r["kd"] for r in rows if r["id"] == x)) for x, ln_ in outside)
+        or "none"))
+    W("  inherited KNOWN DEFECTs cited (earlier topics' records, not A11 classes): %s" % (", ".join(inherited)
+                                                                                          or "none"))
+    blocks_p = sorted(x["id"] for x in rows if x["part"] == p)
+    named = set(sum(got.values(), [])) | set(x for x, _ in outside)
+    W("  blocks of the part named in no n.6 KNOWN DEFECT item: %s" % (", ".join(
+        "%s (%s; 14.2 '%s')" % (b, next(r["result"] for r in rows if r["id"] == b),
+                                next(r["kd"] for r in rows if r["id"] == b)) for b in blocks_p if b not in named)
+        or "none"))
+    for b in blocks_p:
+        if b in named:
+            continue
+        r = next(r for r in rows if r["id"] == b)
+        fl = [r["rline"]]
+        while fl[-1] < len(A) and A[fl[-1]].startswith("  ") and A[fl[-1]].strip():
+            fl.append(fl[-1] + 1)
+        for n in fl:
+            if "KNOWN DEFECT" in A[n - 1]:
+                t_ = A[n - 1].strip()
+                W("     %s verbatim, line %d: ...%s" % (b, n, t_[t_.find("KNOWN DEFECT"):][:200]))
+    for k in CATS:
+        n6tot.setdefault(k, 0)
+        n6tot[k] += len(got[k])
+W("")
+W("I.summary: every ID listed differently by n.6 and 14.2 (part, ID, 14.2's class or the n.6 list, side):")
+for d in diffs:
+    W("  %s %s: %s (%s)" % d)
+W("  (%d differences)" % len(diffs))
+W("  Totals by class: n.6 list entries (an ID listed in two lists counts in each) | 14.2 (212 blocks) | the same")
+W("  rule over the 208 ISSUE and UNKNOWN blocks only:")
+for k in CATS:
+    W("    %s: n.6 %d | 14.2 %d | 208 blocks %d" % (CATNAME[k], n6tot[k], t142["Total"][k], sum(
+        1 for x in rows if x["kd"] == k and x["result"] != "MATCH")))
+W("")
+
+# ---------------------------------------------------------------------------------------------------------------
+W("=" * 100)
+W("J. REGISTER TEXTS (A11 parts of the AFR, OIR and TCR) ON THE KNOWN DEFECT CLASSES OF 14.2 AND THE n.6 LISTS")
+W("J.1 sentences naming AUDIT 14.2 together with 'considered' (the classes that differ in section I):")
+nj = 0
+for lab, L, s_, e_ in REG:
+    for i in range(s_, e_):
+        for snt in re.split(r"(?<=\.)\s+(?=[A-Z])", L[i]):
+            if "14.2" in snt and "considered" in snt:
+                nj += 1
+                W("  %s line %d: %s" % (lab, i + 1, lib.norm_ws(snt)[:900]))
+W("  (%d sentences)" % nj)
+W("J.2 sentences naming KNOWN DEFECT together with one of the IDs of section I.summary:")
+DIFF_IDS = sorted(set(d[1] for d in diffs))
+nj2 = 0
+for lab, L, s_, e_ in REG:
+    for i in range(s_, e_):
+        if "KNOWN DEFECT" not in L[i]:
+            continue
+        for snt in re.split(r"(?<=\.)\s+(?=[A-Z])", L[i]):
+            hit = [x for x in DIFF_IDS if re.search(r"\b%s\b" % x, snt)]
+            if hit and "KNOWN DEFECT" in snt:
+                nj2 += 1
+                W("  %s line %d [%s]: %s" % (lab, i + 1, ", ".join(hit), lib.norm_ws(snt)[:500]))
+W("  (%d sentences)" % nj2)
 W("")
 W("=" * 100)
 W("H. SUMMARY")
 W("  14.2 class sum %d = ISSUE/UNKNOWN blocks %d + MATCH blocks %d (%s); MATCH rows not counted %d" % (
     tot[0], sum(1 for x in rows if x["result"] != "MATCH"), sum(1 for x in rows if x["result"] == "MATCH"),
     ", ".join(x["id"] for x in rows if x["result"] == "MATCH"), len(mrows)))
+W("  blocks counted twice by 14.2: %d; n.6 against 14.2: %d ID differences (section I.summary)" % (len(dup),
+                                                                                                  len(diffs)))
 print("C15: wrote", out.close())

@@ -2,8 +2,12 @@ V14 — C14 consistency across registers (step9-checker, own script, 35a0516)
 
 A. INVENTORY
   record IDs named: AFR 238, OIR 89, TCR 10; in two or more registers: 85 (all three: 10)
-  by result (in two or more): {'ISSUE': 73, 'UNKNOWN': 6, 'not an A11 record': 1, 'MATCH': 5}
+  by result (in two or more): {'ISSUE': 73, 'MATCH': 5, 'UNKNOWN': 6, 'not an A11 record': 1}
   record IDs by registers naming them: OIR 4, AFR 153, AFR+OIR 75, AFR+OIR+TCR 10
+  OIR A11 entries by kind: {'confirmation': 5, 'control': 1, 'deviations': 2, 'intent': 42, 'reading': 5, 'recall': 4, 'records': 15, 'routing': 5, 'row154': 5}
+  counted over every line of each A11 part (all cells of the AFR rows, the AFR counts lines, every OIR line): AFR 251, OIR 89, TCR 10; in two or more registers: 88 (all three: 10)
+  in two or more registers by this count but not by the first: SB-36 (MATCH), SH-28 (MATCH), XF-20 (MATCH)
+  in two or more registers by the first count but not by this one: none
 
 B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
   FP-01 (ISSUE)
@@ -43,12 +47,12 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR decision lines: 3 (as a finding: none; other mentions at L2109, L2111, L2116)
     OIR summary rows naming it as a record: A11-57 recall B20 [Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); FP-16: ]; A11-74 records B22 [OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision]
     OIR other mentions (entries' fields or summary text): A11-76
-    TCR L206 (batch before it: -): rt AU1's recall question Q-04 on the UNKNOWN / NOT ESTABLISHED record [FP-16] answered OPEN (Open Issues Register A11-53 to A11-61; FP-16
-    TCR L206 (batch before it: -): ED record FP-16 answered OPEN (Open Issues Register A11-53 to A11-61; [FP-16] stays UNKNOWN / NOT ESTABLISHED, with no treatment); no con
-    TCR L210 (batch before it: B20): , AU7-Q1 to AU7-Q5, and, beside AU7-Q4, part AU1's recall question on [FP-16] , AU1-Q4) and batch B21 (A12's checks, prices, statuses and
-    TCR L210 (batch before it: B21): estions OPEN and chose T1 for the eight groups, no finding split out; [FP-16] stays UNKNOWN / NOT ESTABLISHED; ChatGPT's recommendation f
-    TCR L211 (batch before it: -): rt AU1's recall question Q-04 on the UNKNOWN / NOT ESTABLISHED record [FP-16] , answered OPEN, FP-16 with no treatment). A11-62 to A11-83
-    TCR L211 (batch before it: -): on Q-04 on the UNKNOWN / NOT ESTABLISHED record FP-16, answered OPEN, [FP-16] with no treatment). A11-62 to A11-83 (step 8, batch B22: th
+    TCR L206 (batch context: B20/B21): rt AU1's recall question Q-04 on the UNKNOWN / NOT ESTABLISHED record [FP-16] answered OPEN (Open Issues Register A11-53 to A11-61; FP-16
+    TCR L206 (batch context: B20/B21): ED record FP-16 answered OPEN (Open Issues Register A11-53 to A11-61; [FP-16] stays UNKNOWN / NOT ESTABLISHED, with no treatment); no con
+    TCR L210 (batch context: B20): , AU7-Q1 to AU7-Q5, and, beside AU7-Q4, part AU1's recall question on [FP-16] , AU1-Q4) and batch B21 (A12's checks, prices, statuses and
+    TCR L210 (batch context: B21): estions OPEN and chose T1 for the eight groups, no finding split out; [FP-16] stays UNKNOWN / NOT ESTABLISHED; ChatGPT's recommendation f
+    TCR L211 (batch context: B20/B21): rt AU1's recall question Q-04 on the UNKNOWN / NOT ESTABLISHED record [FP-16] , answered OPEN, FP-16 with no treatment). A11-62 to A11-83
+    TCR L211 (batch context: B20/B21): on Q-04 on the UNKNOWN / NOT ESTABLISHED record FP-16, answered OPEN, [FP-16] with no treatment). A11-62 to A11-83 (step 8, batch B22: th
   FP-18 (ISSUE)
     AFR row L2155: status AGREED; batch B02; group B02-TG4; treatment T1; entries cited -
     AFR decision lines: 2 (as a finding: L1924 batch list (B02) batch B02; L1929 group line (group B02-TG4) batch B02; other mentions at none)
@@ -105,18 +109,18 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR row L2277: status AGREED; batch B15; group B15-TG1; treatment T1; entries cited A11-41, A11-44
     AFR decision lines: 6 (as a finding: L2052 batch list (B15) batch B15; L2054 finding line (group B15-TG1) batch B15; other mentions at L2027, L2041, L2043, L2055)
     OIR summary rows naming it as a record: A11-41 intent B15 [History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]; A11-44 reading B15 [Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]
-    TCR L206 (batch before it: -): questions of part AU5 and the contested KNOWN DEFECT readings R-4 of [GT-13] and R-5 of GT-18 answered OPEN (Open Issues Register A11-37
-    TCR L208 (batch before it: -): , MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, [GT-13] and GT-18), considered and not given 119; every one of the
-    TCR L210 (batch before it: B15): Q5, AU5-Q6 and AU5-Q7, and the contested KNOWN DEFECT readings R-4 of [GT-13] and R-5 of GT-18): Rama answered the seven questions and th
-    TCR L211 (batch before it: -): questions of part AU5 and the contested KNOWN DEFECT readings R-4 of [GT-13] and R-5 of GT-18, answered OPEN; the treatments of the find
+    TCR L206 (batch context: B13/B14/B15): questions of part AU5 and the contested KNOWN DEFECT readings R-4 of [GT-13] and R-5 of GT-18 answered OPEN (Open Issues Register A11-37
+    TCR L208 (batch context: -): , MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, [GT-13] and GT-18), considered and not given 119; every one of the
+    TCR L210 (batch context: B15): Q5, AU5-Q6 and AU5-Q7, and the contested KNOWN DEFECT readings R-4 of [GT-13] and R-5 of GT-18): Rama answered the seven questions and th
+    TCR L211 (batch context: B13/B14/B15): questions of part AU5 and the contested KNOWN DEFECT readings R-4 of [GT-13] and R-5 of GT-18, answered OPEN; the treatments of the find
   GT-18 (ISSUE)
     AFR row L2282: status AGREED; batch B15; group B15-TG3; treatment T1; entries cited A11-42, A11-45
     AFR decision lines: 7 (as a finding: L2052 batch list (B15) batch B15; L2059 finding line (group B15-TG3) batch B15; other mentions at L2027, L2042, L2057, L2060, L2061)
     OIR summary rows naming it as a record: A11-42 intent B15 [History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]; A11-45 reading B15 [Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]
-    TCR L206 (batch before it: -): t AU5 and the contested KNOWN DEFECT readings R-4 of GT-13 and R-5 of [GT-18] answered OPEN (Open Issues Register A11-37 to A11-45); the
-    TCR L208 (batch before it: -): 5); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and [GT-18] ), considered and not given 119; every one of the 694 covera
-    TCR L210 (batch before it: B15): 5-Q7, and the contested KNOWN DEFECT readings R-4 of GT-13 and R-5 of [GT-18] ): Rama answered the seven questions and the two readings OP
-    TCR L211 (batch before it: -): t AU5 and the contested KNOWN DEFECT readings R-4 of GT-13 and R-5 of [GT-18] , answered OPEN; the treatments of the findings they bear on
+    TCR L206 (batch context: B13/B14/B15): t AU5 and the contested KNOWN DEFECT readings R-4 of GT-13 and R-5 of [GT-18] answered OPEN (Open Issues Register A11-37 to A11-45); the
+    TCR L208 (batch context: -): 5); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, XF-22, GT-13 and [GT-18] ), considered and not given 119; every one of the 694 covera
+    TCR L210 (batch context: B15): 5-Q7, and the contested KNOWN DEFECT readings R-4 of GT-13 and R-5 of [GT-18] ): Rama answered the seven questions and the two readings OP
+    TCR L211 (batch context: B13/B14/B15): t AU5 and the contested KNOWN DEFECT readings R-4 of GT-13 and R-5 of [GT-18] , answered OPEN; the treatments of the findings they bear on
   GT-20 (ISSUE)
     AFR row L2284: status AGREED; batch B15; group B15-TG4; treatment T1; entries cited A11-43
     AFR decision lines: 6 (as a finding: L2052 batch list (B15) batch B15; L2061 finding line (group B15-TG4) batch B15; other mentions at L2027, L2049, L2059, L2062)
@@ -203,8 +207,8 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR row L2164: status AGREED; batch B03; group B03-TG2; treatment T1; entries cited A11-16
     AFR decision lines: 3 (as a finding: L1932 batch list (B03) batch B03; L1935 group line (group B03-TG2) batch B03; other mentions at L2119)
     OIR summary rows naming it as a record: A11-16 reading B03 [Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]
-    TCR L208 (batch before it: -): / NOT ESTABLISHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 ( [RQ-06] , RQ-26, XF-22, GT-13 and GT-18), considered and not given 1
-    TCR L211 (batch before it: B00): questions of part AU2 and the two contested KNOWN DEFECT readings of [RQ-06] and RQ-26, answered OPEN; the treatments of the findings th
+    TCR L208 (batch context: -): / NOT ESTABLISHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 ( [RQ-06] , RQ-26, XF-22, GT-13 and GT-18), considered and not given 1
+    TCR L211 (batch context: B03/B04/B05): questions of part AU2 and the two contested KNOWN DEFECT readings of [RQ-06] and RQ-26, answered OPEN; the treatments of the findings th
   RQ-09 (ISSUE)
     AFR row L2167: status AGREED; batch B04; group B04-TG1; treatment T1; entries cited -
     AFR decision lines: 3 (as a finding: L1939 batch list (B04) batch B04; L1941 group line (group B04-TG1) batch B04; other mentions at L2120)
@@ -226,8 +230,8 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR row L2184: status AGREED; batch B03; group B03-TG4; treatment T1; entries cited A11-17
     AFR decision lines: 2 (as a finding: L1932 batch list (B03) batch B03; L1937 group line (group B03-TG4) batch B03; other mentions at none)
     OIR summary rows naming it as a record: A11-17 reading B03 [Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]
-    TCR L208 (batch before it: -): ESTABLISHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, [RQ-26] , XF-22, GT-13 and GT-18), considered and not given 119; eve
-    TCR L211 (batch before it: B00): of part AU2 and the two contested KNOWN DEFECT readings of RQ-06 and [RQ-26] , answered OPEN; the treatments of the findings they bear on
+    TCR L208 (batch context: -): ESTABLISHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, [RQ-26] , XF-22, GT-13 and GT-18), considered and not given 119; eve
+    TCR L211 (batch context: B03/B04/B05): of part AU2 and the two contested KNOWN DEFECT readings of RQ-06 and [RQ-26] , answered OPEN; the treatments of the findings they bear on
   RQ-27 (ISSUE)
     AFR row L2185: status AGREED; batch B00/B04; group B04-TG4; treatment T1; entries cited A11-02, A11-19
     AFR decision lines: 4 (as a finding: L1939 batch list (B04) batch B04; L1944 group line (group B04-TG4) batch B04; other mentions at L1915, L2118)
@@ -245,13 +249,13 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR decision lines: 1 (as a finding: none; other mentions at L1954)
     OIR summary rows naming it as a record: A11-23 confirmation B06 [History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment]; A11-24 confirmation B06 [History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment]
     OIR other mentions (entries' fields or summary text): A11-22, A11-81
-    TCR L210 (batch before it: B06): n questions, four of them confirmation questions on the MATCH records [SB-02] and SB-46), batch B07 (the trail's threads, restarts, store
-    TCR L211 (batch before it: -): f part AU3, five of them confirmation questions, on the MATCH records [SB-02] and SB-46 and on SB-03's MATCH part, answered OPEN; the tre
+    TCR L210 (batch context: B06): n questions, four of them confirmation questions on the MATCH records [SB-02] and SB-46), batch B07 (the trail's threads, restarts, store
+    TCR L211 (batch context: B06/B07/B08): f part AU3, five of them confirmation questions, on the MATCH records [SB-02] and SB-46 and on SB-03's MATCH part, answered OPEN; the tre
   SB-03 (ISSUE)
     AFR row L2193: status AGREED; batch B08; group B08-TG1; treatment T1; entries cited A11-29
     AFR decision lines: 2 (as a finding: L1968 batch list (B08) batch B08; L1970 group line (group B08-TG1) batch B08; other mentions at none)
     OIR summary rows naming it as a record: A11-29 confirmation B08 [History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]
-    TCR L211 (batch before it: -): m confirmation questions, on the MATCH records SB-02 and SB-46 and on [SB-03] 's MATCH part, answered OPEN; the treatments of the issue fi
+    TCR L211 (batch context: B06/B07/B08): m confirmation questions, on the MATCH records SB-02 and SB-46 and on [SB-03] 's MATCH part, answered OPEN; the treatments of the issue fi
   SB-04 (ISSUE)
     AFR row L2194: status AGREED; batch B08; group B08-TG1; treatment T1; entries cited A11-30
     AFR decision lines: 2 (as a finding: L1968 batch list (B08) batch B08; L1970 group line (group B08-TG1) batch B08; other mentions at none)
@@ -294,8 +298,8 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR row: none
     AFR decision lines: 1 (as a finding: none; other mentions at L1954)
     OIR summary rows naming it as a record: A11-27 confirmation B06 [History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment]; A11-28 confirmation B06 [History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment]
-    TCR L210 (batch before it: B06): s, four of them confirmation questions on the MATCH records SB-02 and [SB-46] ), batch B07 (the trail's threads, restarts, stored state an
-    TCR L211 (batch before it: -): , five of them confirmation questions, on the MATCH records SB-02 and [SB-46] and on SB-03's MATCH part, answered OPEN; the treatments of
+    TCR L210 (batch context: B06): s, four of them confirmation questions on the MATCH records SB-02 and [SB-46] ), batch B07 (the trail's threads, restarts, stored state an
+    TCR L211 (batch context: B06/B07/B08): , five of them confirmation questions, on the MATCH records SB-02 and [SB-46] and on SB-03's MATCH part, answered OPEN; the treatments of
   SH-01 (ISSUE)
     AFR row L2298: status AGREED; batch B16; group B16-TG1; treatment T1; entries cited A11-46
     AFR decision lines: 3 (as a finding: L2067 batch list (B16) batch B16; L2069 finding line (group B16-TG1) batch B16; other mentions at L2070)
@@ -332,12 +336,12 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR decision lines: 9 (as a finding: none; other mentions at L2065, L2067, L2073, L2074, L2075, L2076, L2091, L2096, L2097)
     OIR summary rows naming it as a record: A11-50 recall B16 [Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: ]; A11-51 recall B16 [Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: ]; A11-52 recall B16 [Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: ]
     OIR other mentions (entries' fields or summary text): A11-46, A11-47, A11-48, A11-49
-    TCR L206 (batch before it: -): nd its three recall questions on the UNKNOWN / NOT ESTABLISHED record [SH-29] answered OPEN (Open Issues Register A11-46 to A11-52; SH-29
-    TCR L206 (batch before it: -): ED record SH-29 answered OPEN (Open Issues Register A11-46 to A11-52; [SH-29] stays UNKNOWN / NOT ESTABLISHED, with no treatment); no con
-    TCR L210 (batch before it: B16): t questions, AU6-Q1, AU6-Q2 and AU6-Q3, and three recall questions on [SH-29] , AU6-Q5a, AU6-Q5b and AU6-Q5c), batch B17 (shadow tracker:
-    TCR L210 (batch before it: B19): stions OPEN and chose T1 for the twelve groups, no finding split out; [SH-29] stays UNKNOWN / NOT ESTABLISHED; ChatGPT's recommendation f
-    TCR L211 (batch before it: -): nd its three recall questions on the UNKNOWN / NOT ESTABLISHED record [SH-29] , answered OPEN, SH-29 with no treatment). A11-53 to A11-61
-    TCR L211 (batch before it: -): estions on the UNKNOWN / NOT ESTABLISHED record SH-29, answered OPEN, [SH-29] with no treatment). A11-53 to A11-61 (step 8, part AU7, bat
+    TCR L206 (batch context: B16/B17/B18/B19): nd its three recall questions on the UNKNOWN / NOT ESTABLISHED record [SH-29] answered OPEN (Open Issues Register A11-46 to A11-52; SH-29
+    TCR L206 (batch context: B16/B17/B18/B19): ED record SH-29 answered OPEN (Open Issues Register A11-46 to A11-52; [SH-29] stays UNKNOWN / NOT ESTABLISHED, with no treatment); no con
+    TCR L210 (batch context: B16): t questions, AU6-Q1, AU6-Q2 and AU6-Q3, and three recall questions on [SH-29] , AU6-Q5a, AU6-Q5b and AU6-Q5c), batch B17 (shadow tracker:
+    TCR L210 (batch context: B19): stions OPEN and chose T1 for the twelve groups, no finding split out; [SH-29] stays UNKNOWN / NOT ESTABLISHED; ChatGPT's recommendation f
+    TCR L211 (batch context: B16/B17/B18/B19): nd its three recall questions on the UNKNOWN / NOT ESTABLISHED record [SH-29] , answered OPEN, SH-29 with no treatment). A11-53 to A11-61
+    TCR L211 (batch context: B16/B17/B18/B19): estions on the UNKNOWN / NOT ESTABLISHED record SH-29, answered OPEN, [SH-29] with no treatment). A11-53 to A11-61 (step 8, part AU7, bat
   XF-03 (ISSUE)
     AFR row L2228: status AGREED; batch B09; group B09-TG2; treatment T1; entries cited A11-33, A11-34, A11-35
     AFR decision lines: 4 (as a finding: L1978 batch list (B09) batch B09; L1982 finding line (group B09-TG2) batch B09; other mentions at L1976, L2113)
@@ -359,10 +363,10 @@ B. RECORDS NAMED IN TWO OR MORE REGISTERS (one block per record)
     AFR row L2246: status AGREED; batch B11; group B11-TG2; treatment T1; entries cited A11-36
     AFR decision lines: 3 (as a finding: L2003 batch list (B11) batch B11; L2009 finding line (group B11-TG2) batch B11; other mentions at L1976)
     OIR summary rows naming it as a record: A11-36 reading B11 [Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of]
-    TCR L206 (batch before it: B22): e questions of part AU4 and the contested KNOWN DEFECT reading R-3 of [XF-22] answered OPEN (Open Issues Register A11-31 to A11-36); the
-    TCR L208 (batch before it: -): SHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, [XF-22] , GT-13 and GT-18), considered and not given 119; every one
-    TCR L210 (batch before it: B11): three treatment groups and the contested KNOWN DEFECT reading R-3 of [XF-22] ) and batch B12 (exit fills: after the close, restarts, aler
-    TCR L211 (batch before it: -): t questions of part AU4 and the contested KNOWN DEFECT reading R-3 of [XF-22] , answered OPEN; the treatments of the findings they bear on
+    TCR L206 (batch context: B09/B10/B11/B12): e questions of part AU4 and the contested KNOWN DEFECT reading R-3 of [XF-22] answered OPEN (Open Issues Register A11-31 to A11-36); the
+    TCR L208 (batch context: -): SHED 14, MATCH 125); KNOWN DEFECT given 0, contested 5 (RQ-06, RQ-26, [XF-22] , GT-13 and GT-18), considered and not given 119; every one
+    TCR L210 (batch context: B11): three treatment groups and the contested KNOWN DEFECT reading R-3 of [XF-22] ) and batch B12 (exit fills: after the close, restarts, aler
+    TCR L211 (batch context: B09/B10/B11/B12): t questions of part AU4 and the contested KNOWN DEFECT reading R-3 of [XF-22] , answered OPEN; the treatments of the findings they bear on
   XF-31 (ISSUE)
     AFR row L2255: status AGREED; batch B12; group B12-TG2; treatment T1; entries cited -
     AFR decision lines: 2 (as a finding: L2015 batch list (B12) batch B12; L2021 finding line (group B12-TG2) batch B12; other mentions at none)
@@ -418,401 +422,606 @@ B4. THE UNKNOWN / NOT ESTABLISHED RECORDS
   XF-37: AFR UNKNOWN / NOT ESTABLISHED (no treatment) | OIR none: - | TCR: -
   XF-38: AFR UNKNOWN / NOT ESTABLISHED (no treatment) | OIR none: - | TCR: -
 
-B. CHECKS: B1 batch in the AFR 17 differences; B2 question entry batch 0; B3 'treatment of' 0; B4 UNKNOWN 0; B5 entries cited 18
+B. CHECKS: B1 one batch per ISSUE record in the AFR: 73 records, 0 differences; B2 question or reading entry in the record's batch: 54 pairs, 0 differences; B3 'treatment of': 53, 0 differences; B4 UNKNOWN: 0 differences; B5 entries cited by the AFR row: 79 rows, 0 differences
 
 C. QUESTIONS AND READINGS (OIR A11-06 to A11-61): MENTIONS IN THE AFR AND THE TCR
   A11-06 Q-01a: OIR kind intent, batch B01, records FP-01, FP-02; mentions 4
-    AFR L1917 line | kind intent (before) | batch context B01 | reatment groups, and the AUDIT's six draft intent questions [Q-01a] , Q-01b, Q-03a, Q-03b, Q-05 and Q-07, se
-    AFR L1919 line | kind - (-) | batch context B01 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-01a] and Q-01b (FP-01, and FP-02 for the sam
-    AFR L2138 row FP-01 | kind intent (before) | batch context B01 | ead-back confirmed by Rama on 18-Dec-2026; intent questions [Q-01a] and Q-01b, answered OPEN: Open Issues R
-    AFR L2139 row FP-02 | kind intent (before) | batch context B00/B01 | ead-back confirmed by Rama on 18-Dec-2026; intent questions [Q-01a] and Q-01b, answered OPEN: Open Issues R
+    OIR entry L6740: kind words in its heading and fields: intent; batch in its heading: B01
+    AFR L1917 line | kind intent (before) | batch B01 (AFR context) | reatment groups, and the AUDIT's six draft intent questions [Q-01a] , Q-01b, Q-03a, Q-03b, Q-05 and Q-07, se
+    AFR L1919 line | kind - (-) | batch B01 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-01a] and Q-01b (FP-01, and FP-02 for the sam
+    AFR L2138 row FP-01 | kind intent (before) | batch B01 (AFR context) | ead-back confirmed by Rama on 18-Dec-2026; intent questions [Q-01a] and Q-01b, answered OPEN: Open Issues R
+    AFR L2139 row FP-02 | kind intent (before) | batch B00/B01 (AFR context) | ead-back confirmed by Rama on 18-Dec-2026; intent questions [Q-01a] and Q-01b, answered OPEN: Open Issues R
   A11-07 Q-01b: OIR kind intent, batch B01, records FP-01, FP-02; mentions 4
-    AFR L1917 line | kind intent (before) | batch context B01 | t groups, and the AUDIT's six draft intent questions Q-01a, [Q-01b] , Q-03a, Q-03b, Q-05 and Q-07, section 5
-    AFR L1919 line | kind - (-) | batch context B01 | rry forward as a Phase 2 input. Intent questions: Q-01a and [Q-01b] (FP-01, and FP-02 for the same case dur
-    AFR L2138 row FP-01 | kind intent (before) | batch context B01 | onfirmed by Rama on 18-Dec-2026; intent questions Q-01a and [Q-01b] , answered OPEN: Open Issues Register A1
-    AFR L2139 row FP-02 | kind intent (before) | batch context B00/B01 | onfirmed by Rama on 18-Dec-2026; intent questions Q-01a and [Q-01b] , answered OPEN: Open Issues Register A1
+    OIR entry L6755: kind words in its heading and fields: intent; batch in its heading: B01
+    AFR L1917 line | kind intent (before) | batch B01 (AFR context) | t groups, and the AUDIT's six draft intent questions Q-01a, [Q-01b] , Q-03a, Q-03b, Q-05 and Q-07, section 5
+    AFR L1919 line | kind - (-) | batch B01 (AFR context) | rry forward as a Phase 2 input. Intent questions: Q-01a and [Q-01b] (FP-01, and FP-02 for the same case dur
+    AFR L2138 row FP-01 | kind intent (before) | batch B01 (AFR context) | onfirmed by Rama on 18-Dec-2026; intent questions Q-01a and [Q-01b] , answered OPEN: Open Issues Register A1
+    AFR L2139 row FP-02 | kind intent (before) | batch B00/B01 (AFR context) | onfirmed by Rama on 18-Dec-2026; intent questions Q-01a and [Q-01b] , answered OPEN: Open Issues Register A1
   A11-08 Q-03a: OIR kind intent, batch B01, records FP-06; mentions 3
-    AFR L1917 line | kind intent (before) | batch context B01 | s, and the AUDIT's six draft intent questions Q-01a, Q-01b, [Q-03a] , Q-03b, Q-05 and Q-07, section 5.8), 18
-    AFR L1921 line | kind - (-) | batch context B01 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-03a] (FP-06), Q-03b (FP-06, FP-07) and Q-05
-    AFR L2143 row FP-06 | kind intent (before) | batch context B01 | ead-back confirmed by Rama on 18-Dec-2026; intent questions [Q-03a] and Q-03b, answered OPEN: Open Issues R
+    OIR entry L6770: kind words in its heading and fields: intent; batch in its heading: B01
+    AFR L1917 line | kind intent (before) | batch B01 (AFR context) | s, and the AUDIT's six draft intent questions Q-01a, Q-01b, [Q-03a] , Q-03b, Q-05 and Q-07, section 5.8), 18
+    AFR L1921 line | kind - (-) | batch B01 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-03a] (FP-06), Q-03b (FP-06, FP-07) and Q-05
+    AFR L2143 row FP-06 | kind intent (before) | batch B01 (AFR context) | ead-back confirmed by Rama on 18-Dec-2026; intent questions [Q-03a] and Q-03b, answered OPEN: Open Issues R
   A11-09 Q-03b: OIR kind intent, batch B01, records FP-06, FP-07; mentions 5
-    AFR L1917 line | kind intent (before) | batch context B01 | the AUDIT's six draft intent questions Q-01a, Q-01b, Q-03a, [Q-03b] , Q-05 and Q-07, section 5.8), 18-Dec-20
-    AFR L1921 line | kind - (-) | batch context B01 | orward as a Phase 2 input. Intent questions: Q-03a (FP-06), [Q-03b] (FP-06, FP-07) and Q-05 (FP-19), answer
-    AFR L1922 line | kind - (-) | batch context B01 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-03b] (FP-06, FP-07), answered OPEN (Open Iss
-    AFR L2143 row FP-06 | kind intent (before) | batch context B01 | onfirmed by Rama on 18-Dec-2026; intent questions Q-03a and [Q-03b] , answered OPEN: Open Issues Register A1
-    AFR L2144 row FP-07 | kind intent (before) | batch context B01 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-03b] , answered OPEN: Open Issues Register A1
-  A11-10 Q-05: OIR kind intent, batch B01, records FP-19; mentions 4
-    AFR L1917 line | kind intent (before) | batch context B01 | IT's six draft intent questions Q-01a, Q-01b, Q-03a, Q-03b, [Q-05] and Q-07, section 5.8), 18-Dec-2026: Ra
-    AFR L1921 line | kind - (-) | batch context B01 | . Intent questions: Q-03a (FP-06), Q-03b (FP-06, FP-07) and [Q-05] (FP-19), answered OPEN (Open Issues Reg
-    AFR L2111 line | kind - (-) | batch context B20 | BATCH DIFFERS four treatment groups, the AUDIT's draft questions Q-01 to [Q-05] (AU7-Q1 to AU7-Q5), answered OPEN (Open
-    AFR L2156 row FP-19 | kind intent (before) | batch context B01 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-05] , answered OPEN: Open Issues Register A1
-  A11-11 Q-07: OIR kind intent, batch B01, records FP-40; mentions 5
-    AFR L1917 line | kind intent (before) | batch context B01 | draft intent questions Q-01a, Q-01b, Q-03a, Q-03b, Q-05 and [Q-07] , section 5.8), 18-Dec-2026: Rama answer
-    AFR L1920 line | kind - (-) | batch context B01 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-07] (FP-40), answered OPEN (Open Issues Reg
-    AFR L2059 line | kind - (-) | batch context B15 | BATCH DIFFERS whose item numbers these are): Audit Findings Register: A03 [Q-07] (the recreate commits the old status fi
-    AFR L2122 line | kind - (-) | batch context B21 | BATCH DIFFERS in four treatment groups, the AUDIT's draft questions Q-06, [Q-07] and Q-08 (AU7-Q6, AU7-Q7, AU7-Q8), answ
-    AFR L2158 row FP-40 | kind intent (before) | batch context B01 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-07] , answered OPEN: Open Issues Register A1
+    OIR entry L6785: kind words in its heading and fields: intent; batch in its heading: B01
+    AFR L1917 line | kind intent (before) | batch B01 (AFR context) | the AUDIT's six draft intent questions Q-01a, Q-01b, Q-03a, [Q-03b] , Q-05 and Q-07, section 5.8), 18-Dec-20
+    AFR L1921 line | kind - (-) | batch B01 (AFR context) | orward as a Phase 2 input. Intent questions: Q-03a (FP-06), [Q-03b] (FP-06, FP-07) and Q-05 (FP-19), answer
+    AFR L1922 line | kind - (-) | batch B01 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-03b] (FP-06, FP-07), answered OPEN (Open Iss
+    AFR L2143 row FP-06 | kind intent (before) | batch B01 (AFR context) | onfirmed by Rama on 18-Dec-2026; intent questions Q-03a and [Q-03b] , answered OPEN: Open Issues Register A1
+    AFR L2144 row FP-07 | kind intent (before) | batch B01 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-03b] , answered OPEN: Open Issues Register A1
+  A11-10 Q-05: OIR kind intent, batch B01, records FP-19; mentions 3
+    OIR entry L6800: kind words in its heading and fields: intent; batch in its heading: B01
+    AFR L1917 line | kind intent (before) | batch B01 (AFR context) | IT's six draft intent questions Q-01a, Q-01b, Q-03a, Q-03b, [Q-05] and Q-07, section 5.8), 18-Dec-2026: Ra
+    AFR L1921 line | kind - (-) | batch B01 (AFR context) | . Intent questions: Q-03a (FP-06), Q-03b (FP-06, FP-07) and [Q-05] (FP-19), answered OPEN (Open Issues Reg
+    AFR L2156 row FP-19 | kind intent (before) | batch B01 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-05] , answered OPEN: Open Issues Register A1
+  A11-11 Q-07: OIR kind intent, batch B01, records FP-40; mentions 3
+    OIR entry L6815: kind words in its heading and fields: intent; batch in its heading: B01
+    AFR L1917 line | kind intent (before) | batch B01 (AFR context) | draft intent questions Q-01a, Q-01b, Q-03a, Q-03b, Q-05 and [Q-07] , section 5.8), 18-Dec-2026: Rama answer
+    AFR L1920 line | kind - (-) | batch B01 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-07] (FP-40), answered OPEN (Open Issues Reg
+    AFR L2158 row FP-40 | kind intent (before) | batch B01 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-07] , answered OPEN: Open Issues Register A1
   A11-12 Q-02: OIR kind intent, batch B02, records FP-04, FP-15, FP-03; mentions 7
-    AFR L1924 line | kind intent (before) | batch context B02 | reatment groups, and the AUDIT's two draft intent questions [Q-02] and Q-06, section 5.8), 18-Dec-2026: Ra
-    AFR L1924 line | kind - (-) | batch context B02 | answered both intent questions OPEN; in his file's words, " [Q-02] : OPEN", "Q-06: OPEN", "Record both inte
-    AFR L1924 line | kind - (-) | batch context B02 | ptance of the future-system recommendations does not answer [Q-02] or Q-06." (Open Issues Register A11-12
-    AFR L1926 line | kind - (-) | batch context B02 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-02] (FP-04, also FP-15 and FP-03), answered
-    AFR L2140 row FP-03 | kind intent (before) | batch context B02 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-02] , answered OPEN: Open Issues Register A1
-    AFR L2141 row FP-04 | kind intent (before) | batch context B02 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-02] , answered OPEN: Open Issues Register A1
-    AFR L2152 row FP-15 | kind intent (before) | batch context B02 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-02] , answered OPEN: Open Issues Register A1
-  A11-13 Q-06: OIR kind intent, batch B02, records FP-36; mentions 10
-    AFR L1924 line | kind intent (before) | batch context B02 | groups, and the AUDIT's two draft intent questions Q-02 and [Q-06] , section 5.8), 18-Dec-2026: Rama answer
-    AFR L1924 line | kind - (-) | batch context B02 | intent questions OPEN; in his file's words, "Q-02: OPEN", " [Q-06] : OPEN", "Record both intent questions a
-    AFR L1924 line | kind - (-) | batch context B02 | f the future-system recommendations does not answer Q-02 or [Q-06] ." (Open Issues Register A11-12 and A11-
-    AFR L1928 line | kind - (-) | batch context B02 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-06] (FP-36), answered OPEN (Open Issues Reg
-    AFR L1928 line | kind - (-) | batch context B02 | vant A13 investigation; this recommendation does not answer [Q-06] about historical intent."
-    AFR L1943 line | kind - (-) | batch context B04 | BATCH DIFFERS reopened): RQ-13: Open Issues Register A11-13 (batch B02's [Q-06] , answered OPEN; related to D-03, kept s
-    AFR L2055 line | kind - (-) | batch context B15 | BATCH DIFFERS whose item numbers these are): Audit Findings Register: A03 [Q-06] (the GTT close as separate commits, wit
-    AFR L2058 line | kind - (-) | batch context B15 | BATCH DIFFERS whose item numbers these are): Audit Findings Register: A03 [Q-06] (the GTT exit as a sequence of separate
-    AFR L2122 line | kind - (-) | batch context B21 | BATCH DIFFERS C-16, in four treatment groups, the AUDIT's draft questions [Q-06] , Q-07 and Q-08 (AU7-Q6, AU7-Q7, AU7-Q8)
-    AFR L2157 row FP-36 | kind intent (before) | batch context B02 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-06] , answered OPEN: Open Issues Register A1
+    OIR entry L6830: kind words in its heading and fields: intent; batch in its heading: B02
+    AFR L1924 line | kind intent (before) | batch B02 (AFR context) | reatment groups, and the AUDIT's two draft intent questions [Q-02] and Q-06, section 5.8), 18-Dec-2026: Ra
+    AFR L1924 line | kind - (-) | batch B02 (AFR context) | answered both intent questions OPEN; in his file's words, " [Q-02] : OPEN", "Q-06: OPEN", "Record both inte
+    AFR L1924 line | kind - (-) | batch B02 (AFR context) | ptance of the future-system recommendations does not answer [Q-02] or Q-06." (Open Issues Register A11-12
+    AFR L1926 line | kind - (-) | batch B02 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-02] (FP-04, also FP-15 and FP-03), answered
+    AFR L2140 row FP-03 | kind intent (before) | batch B02 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-02] , answered OPEN: Open Issues Register A1
+    AFR L2141 row FP-04 | kind intent (before) | batch B02 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-02] , answered OPEN: Open Issues Register A1
+    AFR L2152 row FP-15 | kind intent (before) | batch B02 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-02] , answered OPEN: Open Issues Register A1
+  A11-13 Q-06: OIR kind intent, batch B02, records FP-36; mentions 7
+    OIR entry L6845: kind words in its heading and fields: intent; batch in its heading: B02
+    AFR L1924 line | kind intent (before) | batch B02 (AFR context) | groups, and the AUDIT's two draft intent questions Q-02 and [Q-06] , section 5.8), 18-Dec-2026: Rama answer
+    AFR L1924 line | kind - (-) | batch B02 (AFR context) | intent questions OPEN; in his file's words, "Q-02: OPEN", " [Q-06] : OPEN", "Record both intent questions a
+    AFR L1924 line | kind - (-) | batch B02 (AFR context) | f the future-system recommendations does not answer Q-02 or [Q-06] ." (Open Issues Register A11-12 and A11-
+    AFR L1928 line | kind - (-) | batch B02 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q-06] (FP-36), answered OPEN (Open Issues Reg
+    AFR L1928 line | kind - (-) | batch B02 (AFR context) | vant A13 investigation; this recommendation does not answer [Q-06] about historical intent."
+    AFR L1943 line | kind - (-) | batch B02 (stated beside it) | reopened): RQ-13: Open Issues Register A11-13 (batch B02's [Q-06] , answered OPEN; related to D-03, kept s
+    AFR L2157 row FP-36 | kind intent (before) | batch B02 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q-06] , answered OPEN: Open Issues Register A1
   A11-14 D-01: OIR kind intent, batch B03, records RQ-01; mentions 4
-    AFR L1932 line | kind intent (before) | batch context B03 | ur treatment groups, the AUDIT's two draft intent questions [D-01] and D-02, section 6.8, and its two cont
-    AFR L1932 line | kind - (-) | batch context B03 | ent questions and both readings OPEN; in his file's words, " [D-01] : OPEN", "D-02: OPEN", "R-1 (RQ-06): OPE
-    AFR L1934 line | kind - (-) | batch context B03 | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-01] (RQ-01) and D-02 (RQ-02), answered OPEN
-    AFR L2159 row RQ-01 | kind intent (before) | batch context B03 | read-back confirmed by Rama on 18-Dec-2026; intent question [D-01] , answered OPEN: Open Issues Register A1
+    OIR entry L6860: kind words in its heading and fields: intent; batch in its heading: B03
+    AFR L1932 line | kind intent (before) | batch B03 (AFR context) | ur treatment groups, the AUDIT's two draft intent questions [D-01] and D-02, section 6.8, and its two cont
+    AFR L1932 line | kind - (-) | batch B03 (AFR context) | ent questions and both readings OPEN; in his file's words, " [D-01] : OPEN", "D-02: OPEN", "R-1 (RQ-06): OPE
+    AFR L1934 line | kind - (-) | batch B03 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-01] (RQ-01) and D-02 (RQ-02), answered OPEN
+    AFR L2159 row RQ-01 | kind intent (before) | batch B03 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [D-01] , answered OPEN: Open Issues Register A1
   A11-15 D-02: OIR kind intent, batch B03, records RQ-02; mentions 4
-    AFR L1932 line | kind intent (before) | batch context B03 | ent groups, the AUDIT's two draft intent questions D-01 and [D-02] , section 6.8, and its two contested KNO
-    AFR L1932 line | kind - (-) | batch context B03 | and both readings OPEN; in his file's words, "D-01: OPEN", " [D-02] : OPEN", "R-1 (RQ-06): OPEN", "R-2 (RQ-2
-    AFR L1934 line | kind - (-) | batch context B03 | ward as a Phase 2 input. Intent questions: D-01 (RQ-01) and [D-02] (RQ-02), answered OPEN (Open Issues Reg
-    AFR L2160 row RQ-02 | kind intent (before) | batch context B03 | read-back confirmed by Rama on 18-Dec-2026; intent question [D-02] , answered OPEN: Open Issues Register A1
+    OIR entry L6875: kind words in its heading and fields: intent; batch in its heading: B03
+    AFR L1932 line | kind intent (before) | batch B03 (AFR context) | ent groups, the AUDIT's two draft intent questions D-01 and [D-02] , section 6.8, and its two contested KNO
+    AFR L1932 line | kind - (-) | batch B03 (AFR context) | and both readings OPEN; in his file's words, "D-01: OPEN", " [D-02] : OPEN", "R-1 (RQ-06): OPEN", "R-2 (RQ-2
+    AFR L1934 line | kind - (-) | batch B03 (AFR context) | ward as a Phase 2 input. Intent questions: D-01 (RQ-01) and [D-02] (RQ-02), answered OPEN (Open Issues Reg
+    AFR L2160 row RQ-02 | kind intent (before) | batch B03 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [D-02] , answered OPEN: Open Issues Register A1
   A11-16 R-1: OIR kind reading, batch B03, records RQ-06; mentions 3
-    AFR L1932 line | kind - (-) | batch context B03 | ngs OPEN; in his file's words, "D-01: OPEN", "D-02: OPEN", " [R-1] (RQ-06): OPEN", "R-2 (RQ-26): OPEN" and
-    AFR L1935 line | kind reading (before) | batch context B03 | put. Intent questions: none; contested KNOWN DEFECT reading [R-1] (RQ-06), answered OPEN (Open Issues Reg
-    AFR L2164 row RQ-06 | kind reading (before) | batch context B03 | rmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading [R-1] , answered OPEN: Open Issues Register A1
+    OIR entry L6890: kind words in its heading and fields: reading; batch in its heading: B03
+    AFR L1932 line | kind - (-) | batch B03 (AFR context) | ngs OPEN; in his file's words, "D-01: OPEN", "D-02: OPEN", " [R-1] (RQ-06): OPEN", "R-2 (RQ-26): OPEN" and
+    AFR L1935 line | kind reading (before) | batch B03 (AFR context) | put. Intent questions: none; contested KNOWN DEFECT reading [R-1] (RQ-06), answered OPEN (Open Issues Reg
+    AFR L2164 row RQ-06 | kind reading (before) | batch B03 (AFR context) | rmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading [R-1] , answered OPEN: Open Issues Register A1
   A11-17 R-2: OIR kind reading, batch B03, records RQ-26; mentions 3
-    AFR L1932 line | kind - (-) | batch context B03 | 's words, "D-01: OPEN", "D-02: OPEN", "R-1 (RQ-06): OPEN", " [R-2] (RQ-26): OPEN" and "No historical inten
-    AFR L1937 line | kind reading (before) | batch context B03 | put. Intent questions: none; contested KNOWN DEFECT reading [R-2] (RQ-26), answered OPEN (Open Issues Reg
-    AFR L2184 row RQ-26 | kind reading (before) | batch context B03 | rmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading [R-2] , answered OPEN: Open Issues Register A1
+    OIR entry L6905: kind words in its heading and fields: reading; batch in its heading: B03
+    AFR L1932 line | kind - (-) | batch B03 (AFR context) | 's words, "D-01: OPEN", "D-02: OPEN", "R-1 (RQ-06): OPEN", " [R-2] (RQ-26): OPEN" and "No historical inten
+    AFR L1937 line | kind reading (before) | batch B03 (AFR context) | put. Intent questions: none; contested KNOWN DEFECT reading [R-2] (RQ-26), answered OPEN (Open Issues Reg
+    AFR L2184 row RQ-26 | kind reading (before) | batch B03 (AFR context) | rmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading [R-2] , answered OPEN: Open Issues Register A1
   A11-18 D-03: OIR kind intent, batch B04, records RQ-13; mentions 7
-    AFR L1939 line | kind intent (before) | batch context B04 | reatment groups, and the AUDIT's two draft intent questions [D-03] and D-05, section 6.8), 18-Dec-2026: Ra
-    AFR L1939 line | kind - (-) | batch context B04 | answered both intent questions OPEN; in his file's words, " [D-03] : OPEN", "D-05: OPEN" and "These questio
-    AFR L1939 line | kind - (-) | batch context B04 | ish what the legacy system was historically intended to do. [D-03] and D-05 remain OPEN.", recorded exactl
-    AFR L1943 line | kind - (-) | batch context B04 | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-03] (RQ-13), answered OPEN (Open Issues Reg
-    AFR L1943 line | kind - (-) | batch context B04 | egister A11-13 (batch B02's Q-06, answered OPEN; related to [D-03] , kept separate). Future-system consider
-    AFR L1943 line | kind - (-) | batch context B04 | ns the position is flat. This consideration does not answer [D-03] or choose the legacy system's historica
-    AFR L2171 row RQ-13 | kind intent (before) | batch context B04 | read-back confirmed by Rama on 18-Dec-2026; intent question [D-03] , answered OPEN: Open Issues Register A1
+    OIR entry L6920: kind words in its heading and fields: intent; batch in its heading: B04
+    AFR L1939 line | kind intent (before) | batch B04 (AFR context) | reatment groups, and the AUDIT's two draft intent questions [D-03] and D-05, section 6.8), 18-Dec-2026: Ra
+    AFR L1939 line | kind - (-) | batch B04 (AFR context) | answered both intent questions OPEN; in his file's words, " [D-03] : OPEN", "D-05: OPEN" and "These questio
+    AFR L1939 line | kind - (-) | batch B04 (AFR context) | ish what the legacy system was historically intended to do. [D-03] and D-05 remain OPEN.", recorded exactl
+    AFR L1943 line | kind - (-) | batch B04 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-03] (RQ-13), answered OPEN (Open Issues Reg
+    AFR L1943 line | kind - (-) | batch B04 (AFR context) | egister A11-13 (batch B02's Q-06, answered OPEN; related to [D-03] , kept separate). Future-system consider
+    AFR L1943 line | kind - (-) | batch B04 (AFR context) | ns the position is flat. This consideration does not answer [D-03] or choose the legacy system's historica
+    AFR L2171 row RQ-13 | kind intent (before) | batch B04 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [D-03] , answered OPEN: Open Issues Register A1
   A11-19 D-05: OIR kind intent, batch B04, records RQ-27; mentions 6
-    AFR L1939 line | kind intent (before) | batch context B04 | groups, and the AUDIT's two draft intent questions D-03 and [D-05] , section 6.8), 18-Dec-2026: Rama answer
-    AFR L1939 line | kind - (-) | batch context B04 | intent questions OPEN; in his file's words, "D-03: OPEN", " [D-05] : OPEN" and "These questions remain OPEN
-    AFR L1939 line | kind - (-) | batch context B04 | the legacy system was historically intended to do. D-03 and [D-05] remain OPEN.", recorded exactly as on R
-    AFR L1944 line | kind - (-) | batch context B04 | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-05] (RQ-27), answered OPEN (Open Issues Reg
-    AFR L1944 line | kind - (-) | batch context B04 | echanism is for Phase 2; this consideration does not answer [D-05] or select the legacy system's historica
-    AFR L2185 row RQ-27 | kind intent (before) | batch context B00/B04 | read-back confirmed by Rama on 18-Dec-2026; intent question [D-05] , answered OPEN: Open Issues Register A1
+    OIR entry L6935: kind words in its heading and fields: intent; batch in its heading: B04
+    AFR L1939 line | kind intent (before) | batch B04 (AFR context) | groups, and the AUDIT's two draft intent questions D-03 and [D-05] , section 6.8), 18-Dec-2026: Rama answer
+    AFR L1939 line | kind - (-) | batch B04 (AFR context) | intent questions OPEN; in his file's words, "D-03: OPEN", " [D-05] : OPEN" and "These questions remain OPEN
+    AFR L1939 line | kind - (-) | batch B04 (AFR context) | the legacy system was historically intended to do. D-03 and [D-05] remain OPEN.", recorded exactly as on R
+    AFR L1944 line | kind - (-) | batch B04 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-05] (RQ-27), answered OPEN (Open Issues Reg
+    AFR L1944 line | kind - (-) | batch B04 (AFR context) | echanism is for Phase 2; this consideration does not answer [D-05] or select the legacy system's historica
+    AFR L2185 row RQ-27 | kind intent (before) | batch B00/B04 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [D-05] , answered OPEN: Open Issues Register A1
   A11-20 D-04: OIR kind intent, batch B05, records RQ-16; mentions 5
-    AFR L1947 line | kind intent (before) | batch context B05 | reatment groups, and the AUDIT's two draft intent questions [D-04] and D-06, section 6.8), 18-Dec-2026: Ra
-    AFR L1947 line | kind - (-) | batch context B05 | answered both intent questions OPEN; in his file's words, " [D-04] : OPEN", "D-06: OPEN" and "Both historic
-    AFR L1950 line | kind - (-) | batch context B05 | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-04] (RQ-16), answered OPEN (Open Issues Reg
-    AFR L1950 line | kind - (-) | batch context B05 | the close is treated as complete. The historical answer to [D-04] remains separate and unresolved unless
-    AFR L2174 row RQ-16 | kind intent (before) | batch context B05 | read-back confirmed by Rama on 18-Dec-2026; intent question [D-04] , answered OPEN: Open Issues Register A1
+    OIR entry L6950: kind words in its heading and fields: intent; batch in its heading: B05
+    AFR L1947 line | kind intent (before) | batch B05 (AFR context) | reatment groups, and the AUDIT's two draft intent questions [D-04] and D-06, section 6.8), 18-Dec-2026: Ra
+    AFR L1947 line | kind - (-) | batch B05 (AFR context) | answered both intent questions OPEN; in his file's words, " [D-04] : OPEN", "D-06: OPEN" and "Both historic
+    AFR L1950 line | kind - (-) | batch B05 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-04] (RQ-16), answered OPEN (Open Issues Reg
+    AFR L1950 line | kind - (-) | batch B05 (AFR context) | the close is treated as complete. The historical answer to [D-04] remains separate and unresolved unless
+    AFR L2174 row RQ-16 | kind intent (before) | batch B05 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [D-04] , answered OPEN: Open Issues Register A1
   A11-21 D-06: OIR kind intent, batch B05, records RQ-21; mentions 5
-    AFR L1947 line | kind intent (before) | batch context B05 | groups, and the AUDIT's two draft intent questions D-04 and [D-06] , section 6.8), 18-Dec-2026: Rama answer
-    AFR L1947 line | kind - (-) | batch context B05 | intent questions OPEN; in his file's words, "D-04: OPEN", " [D-06] : OPEN" and "Both historical-intent ques
-    AFR L1952 line | kind - (-) | batch context B05 | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-06] (RQ-21), answered OPEN (Open Issues Reg
-    AFR L1952 line | kind - (-) | batch context B05 | position outcome are established. The historical answer to [D-06] remains separate and unresolved unless
-    AFR L2179 row RQ-21 | kind intent (before) | batch context B05 | read-back confirmed by Rama on 18-Dec-2026; intent question [D-06] , answered OPEN: Open Issues Register A1
+    OIR entry L6965: kind words in its heading and fields: intent; batch in its heading: B05
+    AFR L1947 line | kind intent (before) | batch B05 (AFR context) | groups, and the AUDIT's two draft intent questions D-04 and [D-06] , section 6.8), 18-Dec-2026: Rama answer
+    AFR L1947 line | kind - (-) | batch B05 (AFR context) | intent questions OPEN; in his file's words, "D-04: OPEN", " [D-06] : OPEN" and "Both historical-intent ques
+    AFR L1952 line | kind - (-) | batch B05 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [D-06] (RQ-21), answered OPEN (Open Issues Reg
+    AFR L1952 line | kind - (-) | batch B05 (AFR context) | position outcome are established. The historical answer to [D-06] remains separate and unresolved unless
+    AFR L2179 row RQ-21 | kind intent (before) | batch B05 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [D-06] , answered OPEN: Open Issues Register A1
   A11-22 Q1: OIR kind intent, batch B06, records SB-01; mentions 5
-    AFR L1954 line | kind - (-) | batch context B06 | our treatment groups, and the AUDIT's seven draft questions [Q1] , Q2a, Q2b, Q4, Q5, Q6a and Q6b, section
-    AFR L1954 line | kind - (-) | batch context B06 | PEN; in his file's words, "All seven questions are OPEN.", " [Q1] : OPEN", "Q2a: OPEN", "Q2b: OPEN", "Q4:
-    AFR L1956 line | kind - (-) | batch context B06 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q1] (SB-01) and Q5 (SB-19), answered OPEN (
-    AFR L2192 row SB-01 | kind intent (before) | batch context B06 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q1] (records SB-01), answered OPEN: Open Is
-    TCR L204 line | kind - (-) | batch context - | ry fills, is A11's to study, the files staying A10's (D-49, [Q1] ). Opening decisions of 11-Dec-2026, wit
+    OIR entry L6980: kind words in its heading and fields: intent; batch in its heading: B06
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | our treatment groups, and the AUDIT's seven draft questions [Q1] , Q2a, Q2b, Q4, Q5, Q6a and Q6b, section
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | PEN; in his file's words, "All seven questions are OPEN.", " [Q1] : OPEN", "Q2a: OPEN", "Q2b: OPEN", "Q4:
+    AFR L1956 line | kind - (-) | batch B06 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q1] (SB-01) and Q5 (SB-19), answered OPEN (
+    AFR L2192 row SB-01 | kind intent (before) | batch B06 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q1] (records SB-01), answered OPEN: Open Is
+    TCR L204 line | kind - (-) | batch - (TCR context) | ry fills, is A11's to study, the files staying A10's (D-49, [Q1] ). Opening decisions of 11-Dec-2026, wit
   A11-23 Q2a: OIR kind confirmation, batch B06, records SB-02; mentions 3
-    AFR L1954 line | kind - (-) | batch context B06 | treatment groups, and the AUDIT's seven draft questions Q1, [Q2a] , Q2b, Q4, Q5, Q6a and Q6b, section 7.8,
-    AFR L1954 line | kind - (-) | batch context B06 | , Q2a, Q2b, Q4, Q5, Q6a and Q6b, section 7.8, four of them ( [Q2a] , Q2b, Q6a, Q6b) confirmation questions
-    AFR L1954 line | kind - (-) | batch context B06 | file's words, "All seven questions are OPEN.", "Q1: OPEN", " [Q2a] : OPEN", "Q2b: OPEN", "Q4: OPEN", "Q5: O
+    OIR entry L6995: kind words in its heading and fields: confirmation; batch in its heading: B06
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | treatment groups, and the AUDIT's seven draft questions Q1, [Q2a] , Q2b, Q4, Q5, Q6a and Q6b, section 7.8,
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | , Q2a, Q2b, Q4, Q5, Q6a and Q6b, section 7.8, four of them ( [Q2a] , Q2b, Q6a, Q6b) confirmation questions
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | file's words, "All seven questions are OPEN.", "Q1: OPEN", " [Q2a] : OPEN", "Q2b: OPEN", "Q4: OPEN", "Q5: O
   A11-24 Q2b: OIR kind confirmation, batch B06, records SB-02; mentions 3
-    AFR L1954 line | kind - (-) | batch context B06 | ment groups, and the AUDIT's seven draft questions Q1, Q2a, [Q2b] , Q4, Q5, Q6a and Q6b, section 7.8, four
-    AFR L1954 line | kind - (-) | batch context B06 | , Q2b, Q4, Q5, Q6a and Q6b, section 7.8, four of them (Q2a, [Q2b] , Q6a, Q6b) confirmation questions on th
-    AFR L1954 line | kind - (-) | batch context B06 | "All seven questions are OPEN.", "Q1: OPEN", "Q2a: OPEN", " [Q2b] : OPEN", "Q4: OPEN", "Q5: OPEN", "Q6a: O
+    OIR entry L7010: kind words in its heading and fields: confirmation; batch in its heading: B06
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | ment groups, and the AUDIT's seven draft questions Q1, Q2a, [Q2b] , Q4, Q5, Q6a and Q6b, section 7.8, four
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | , Q2b, Q4, Q5, Q6a and Q6b, section 7.8, four of them (Q2a, [Q2b] , Q6a, Q6b) confirmation questions on th
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | "All seven questions are OPEN.", "Q1: OPEN", "Q2a: OPEN", " [Q2b] : OPEN", "Q4: OPEN", "Q5: OPEN", "Q6a: O
   A11-25 Q4: OIR kind intent, batch B06, records SB-06, SB-05; mentions 5
-    AFR L1954 line | kind - (-) | batch context B06 | groups, and the AUDIT's seven draft questions Q1, Q2a, Q2b, [Q4] , Q5, Q6a and Q6b, section 7.8, four of
-    AFR L1954 line | kind - (-) | batch context B06 | uestions are OPEN.", "Q1: OPEN", "Q2a: OPEN", "Q2b: OPEN", " [Q4] : OPEN", "Q5: OPEN", "Q6a: OPEN", "Q6b:
-    AFR L1957 line | kind - (-) | batch context B06 | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q4] (SB-06, with SB-05), answered OPEN (Ope
-    AFR L2195 row SB-05 | kind intent (before) | batch context B06 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q4] (records SB-06, SB-05), answered OPEN:
-    AFR L2196 row SB-06 | kind intent (before) | batch context B06 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q4] (records SB-06, SB-05), answered OPEN:
+    OIR entry L7025: kind words in its heading and fields: intent; batch in its heading: B06
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | groups, and the AUDIT's seven draft questions Q1, Q2a, Q2b, [Q4] , Q5, Q6a and Q6b, section 7.8, four of
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | uestions are OPEN.", "Q1: OPEN", "Q2a: OPEN", "Q2b: OPEN", " [Q4] : OPEN", "Q5: OPEN", "Q6a: OPEN", "Q6b:
+    AFR L1957 line | kind - (-) | batch B06 (AFR context) | ce: T1, carry forward as a Phase 2 input. Intent questions: [Q4] (SB-06, with SB-05), answered OPEN (Ope
+    AFR L2195 row SB-05 | kind intent (before) | batch B06 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q4] (records SB-06, SB-05), answered OPEN:
+    AFR L2196 row SB-06 | kind intent (before) | batch B06 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q4] (records SB-06, SB-05), answered OPEN:
   A11-26 Q5: OIR kind intent, batch B06, records SB-19; mentions 4
-    AFR L1954 line | kind - (-) | batch context B06 | ps, and the AUDIT's seven draft questions Q1, Q2a, Q2b, Q4, [Q5] , Q6a and Q6b, section 7.8, four of them
-    AFR L1954 line | kind - (-) | batch context B06 | OPEN.", "Q1: OPEN", "Q2a: OPEN", "Q2b: OPEN", "Q4: OPEN", " [Q5] : OPEN", "Q6a: OPEN", "Q6b: OPEN" and "D
-    AFR L1956 line | kind - (-) | batch context B06 | orward as a Phase 2 input. Intent questions: Q1 (SB-01) and [Q5] (SB-19), answered OPEN (Open Issues Reg
-    AFR L2209 row SB-19 | kind intent (before) | batch context B06 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q5] (records SB-19), answered OPEN: Open Is
+    OIR entry L7040: kind words in its heading and fields: intent; batch in its heading: B06
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | ps, and the AUDIT's seven draft questions Q1, Q2a, Q2b, Q4, [Q5] , Q6a and Q6b, section 7.8, four of them
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | OPEN.", "Q1: OPEN", "Q2a: OPEN", "Q2b: OPEN", "Q4: OPEN", " [Q5] : OPEN", "Q6a: OPEN", "Q6b: OPEN" and "D
+    AFR L1956 line | kind - (-) | batch B06 (AFR context) | orward as a Phase 2 input. Intent questions: Q1 (SB-01) and [Q5] (SB-19), answered OPEN (Open Issues Reg
+    AFR L2209 row SB-19 | kind intent (before) | batch B06 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q5] (records SB-19), answered OPEN: Open Is
   A11-27 Q6a: OIR kind confirmation, batch B06, records SB-46; mentions 3
-    AFR L1954 line | kind - (-) | batch context B06 | and the AUDIT's seven draft questions Q1, Q2a, Q2b, Q4, Q5, [Q6a] and Q6b, section 7.8, four of them (Q2a
-    AFR L1954 line | kind - (-) | batch context B06 | , Q4, Q5, Q6a and Q6b, section 7.8, four of them (Q2a, Q2b, [Q6a] , Q6b) confirmation questions on the MAT
-    AFR L1954 line | kind - (-) | batch context B06 | : OPEN", "Q2a: OPEN", "Q2b: OPEN", "Q4: OPEN", "Q5: OPEN", " [Q6a] : OPEN", "Q6b: OPEN" and "Do not infer h
+    OIR entry L7055: kind words in its heading and fields: confirmation; batch in its heading: B06
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | and the AUDIT's seven draft questions Q1, Q2a, Q2b, Q4, Q5, [Q6a] and Q6b, section 7.8, four of them (Q2a
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | , Q4, Q5, Q6a and Q6b, section 7.8, four of them (Q2a, Q2b, [Q6a] , Q6b) confirmation questions on the MAT
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | : OPEN", "Q2a: OPEN", "Q2b: OPEN", "Q4: OPEN", "Q5: OPEN", " [Q6a] : OPEN", "Q6b: OPEN" and "Do not infer h
   A11-28 Q6b: OIR kind confirmation, batch B06, records SB-46; mentions 3
-    AFR L1954 line | kind - (-) | batch context B06 | AUDIT's seven draft questions Q1, Q2a, Q2b, Q4, Q5, Q6a and [Q6b] , section 7.8, four of them (Q2a, Q2b, Q
-    AFR L1954 line | kind - (-) | batch context B06 | Q5, Q6a and Q6b, section 7.8, four of them (Q2a, Q2b, Q6a, [Q6b] ) confirmation questions on the MATCH re
-    AFR L1954 line | kind - (-) | batch context B06 | : OPEN", "Q2b: OPEN", "Q4: OPEN", "Q5: OPEN", "Q6a: OPEN", " [Q6b] : OPEN" and "Do not infer historical int
+    OIR entry L7070: kind words in its heading and fields: confirmation; batch in its heading: B06
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | AUDIT's seven draft questions Q1, Q2a, Q2b, Q4, Q5, Q6a and [Q6b] , section 7.8, four of them (Q2a, Q2b, Q
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | Q5, Q6a and Q6b, section 7.8, four of them (Q2a, Q2b, Q6a, [Q6b] ) confirmation questions on the MATCH re
+    AFR L1954 line | kind - (-) | batch B06 (AFR context) | : OPEN", "Q2b: OPEN", "Q4: OPEN", "Q5: OPEN", "Q6a: OPEN", " [Q6b] : OPEN" and "Do not infer historical int
   A11-29 Q3a: OIR kind confirmation, batch B08, records SB-03; mentions 7
-    AFR L1968 line | kind - (-) | batch context B08 | ups, and the AUDIT's draft question Q3, split at check into [Q3a] and Q3b, section 7.8, Q3a a confirmatio
-    AFR L1968 line | kind - (-) | batch context B08 | question Q3, split at check into Q3a and Q3b, section 7.8, [Q3a] a confirmation question, Q3b also namin
-    AFR L1968 line | kind - (-) | batch context B08 | 7. Rama answered both questions OPEN; in his file's words, " [Q3a] - OPEN", "Q3b - OPEN" and "Both questio
-    AFR L1968 line | kind - (-) | batch context B08 | "These are Phase 2 considerations only. They do not settle [Q3a] or Q3b and do not approve V2 design, ar
-    AFR L1970 line | kind confirmation (after (parenthesis)) | batch context B08 | 's choice: T1, carry forward as a Phase 2 input. Questions: [Q3a] (SB-03, a confirmation question on its
-    AFR L2193 row SB-03 | kind confirmation (before) | batch context B08 | ack confirmed by Rama on 18-Dec-2026; confirmation question [Q3a] (records SB-03), answered OPEN: Open Is
-    TCR L210 line | kind confirmation (after) | batch context B08 | ed; 12 findings in five treatment groups and two questions, [Q3a] , a confirmation question, and Q3b): Ram
+    OIR entry L7085: kind words in its heading and fields: confirmation; batch in its heading: B08
+    AFR L1968 line | kind - (-) | batch B08 (AFR context) | ups, and the AUDIT's draft question Q3, split at check into [Q3a] and Q3b, section 7.8, Q3a a confirmatio
+    AFR L1968 line | kind confirmation (after) | batch B08 (AFR context) | question Q3, split at check into Q3a and Q3b, section 7.8, [Q3a] a confirmation question, Q3b also namin
+    AFR L1968 line | kind - (-) | batch B08 (AFR context) | 7. Rama answered both questions OPEN; in his file's words, " [Q3a] - OPEN", "Q3b - OPEN" and "Both questio
+    AFR L1968 line | kind - (-) | batch B08 (AFR context) | "These are Phase 2 considerations only. They do not settle [Q3a] or Q3b and do not approve V2 design, ar
+    AFR L1970 line | kind confirmation (after (parenthesis)) | batch B08 (AFR context) | 's choice: T1, carry forward as a Phase 2 input. Questions: [Q3a] (SB-03, a confirmation question on its
+    AFR L2193 row SB-03 | kind confirmation (before) | batch B08 (AFR context) | ack confirmed by Rama on 18-Dec-2026; confirmation question [Q3a] (records SB-03), answered OPEN: Open Is
+    TCR L210 line | kind confirmation (after) | batch B08 (TCR context) | ed; 12 findings in five treatment groups and two questions, [Q3a] , a confirmation question, and Q3b): Ram
   A11-30 Q3b: OIR kind intent, batch B08, records SB-04, SB-32; mentions 8
-    AFR L1968 line | kind - (-) | batch context B08 | the AUDIT's draft question Q3, split at check into Q3a and [Q3b] , section 7.8, Q3a a confirmation questi
-    AFR L1968 line | kind confirmation (before) | batch context B08 | KIND DIFFERS into Q3a and Q3b, section 7.8, Q3a a confirmation question, [Q3b] also naming the UNKNOWN / NOT ESTABLISH
-    AFR L1968 line | kind - (-) | batch context B08 | ed both questions OPEN; in his file's words, "Q3a - OPEN", " [Q3b] - OPEN" and "Both questions are OPEN. D
-    AFR L1968 line | kind - (-) | batch context B08 | are Phase 2 considerations only. They do not settle Q3a or [Q3b] and do not approve V2 design, architect
-    AFR L1970 line | kind - (-) | batch context B08 | Q3a (SB-03, a confirmation question on its MATCH part) and [Q3b] (SB-04, with the UNKNOWN / NOT ESTABLIS
-    AFR L2194 row SB-04 | kind intent (before) | batch context B08 | read-back confirmed by Rama on 18-Dec-2026; intent question [Q3b] (records SB-04, SB-32), answered OPEN:
-    AFR L2222 row SB-32 | kind recall (before) | batch context B08 | KIND DIFFERS HED items receive no treatment; the AUDIT's recall question [Q3b] (section 7.8; records SB-04 and SB-32)
-    TCR L210 line | kind confirmation (before) | batch context B08 | KIND DIFFERS groups and two questions, Q3a, a confirmation question, and [Q3b] ): Rama answered the nine questions OPEN
+    OIR entry L7100: kind words in its heading and fields: intent; batch in its heading: B08
+    AFR L1968 line | kind - (-) | batch B08 (AFR context) | the AUDIT's draft question Q3, split at check into Q3a and [Q3b] , section 7.8, Q3a a confirmation questi
+    AFR L1968 line | kind - (kind word in apposition to another ID) | batch B08 (AFR context) | into Q3a and Q3b, section 7.8, Q3a a confirmation question, [Q3b] also naming the UNKNOWN / NOT ESTABLISH
+    AFR L1968 line | kind - (-) | batch B08 (AFR context) | ed both questions OPEN; in his file's words, "Q3a - OPEN", " [Q3b] - OPEN" and "Both questions are OPEN. D
+    AFR L1968 line | kind - (-) | batch B08 (AFR context) | are Phase 2 considerations only. They do not settle Q3a or [Q3b] and do not approve V2 design, architect
+    AFR L1970 line | kind - (-) | batch B08 (AFR context) | Q3a (SB-03, a confirmation question on its MATCH part) and [Q3b] (SB-04, with the UNKNOWN / NOT ESTABLIS
+    AFR L2194 row SB-04 | kind intent (before) | batch B08 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [Q3b] (records SB-04, SB-32), answered OPEN:
+    AFR L2222 row SB-32 | kind recall (before) | batch B08 (AFR context) | KIND DIFFERS HED items receive no treatment; the AUDIT's recall question [Q3b] (section 7.8; records SB-04 and SB-32)
+    TCR L210 line | kind - (kind word in apposition to another ID) | batch B08 (TCR context) | groups and two questions, Q3a, a confirmation question, and [Q3b] ): Rama answered the nine questions OPEN
   A11-31 AU4-Q1: OIR kind intent, batch B09, records XF-09; mentions 6
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | draft questions 1, 2, 3a, 3b and 3c, section 8.8, labelled [AU4-Q1] to AU4-Q3c; and the contested KNOWN DEF
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | five questions and the reading OPEN; in his file's words, " [AU4-Q1] : OPEN", "AU4-Q2: OPEN", "AU4-Q3a: OPEN"
-    AFR L1978 line | kind - (-) | batch context B09 | t groups, and the AUDIT's draft questions 1, 3a, 3b and 3c ( [AU4-Q1] , AU4-Q3a, AU4-Q3b, AU4-Q3c), answered O
-    AFR L1988 line | kind - (-) | batch context B09 | forward as a Phase 2 input; not split out. Intent question: [AU4-Q1] , answered OPEN (Open Issues Register A1
-    AFR L2234 row XF-09 | kind intent (before) | batch context B09 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU4-Q1] (records XF-09), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B09 | n; 11 findings in four treatment groups and four questions, [AU4-Q1] , AU4-Q3a, AU4-Q3b and AU4-Q3c), batch B
+    OIR entry L7115: kind words in its heading and fields: intent; batch in its heading: B09
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | draft questions 1, 2, 3a, 3b and 3c, section 8.8, labelled [AU4-Q1] to AU4-Q3c; and the contested KNOWN DEF
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | five questions and the reading OPEN; in his file's words, " [AU4-Q1] : OPEN", "AU4-Q2: OPEN", "AU4-Q3a: OPEN"
+    AFR L1978 line | kind - (-) | batch B09 (AFR context) | t groups, and the AUDIT's draft questions 1, 3a, 3b and 3c ( [AU4-Q1] , AU4-Q3a, AU4-Q3b, AU4-Q3c), answered O
+    AFR L1988 line | kind - (-) | batch B09 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU4-Q1] , answered OPEN (Open Issues Register A1
+    AFR L2234 row XF-09 | kind intent (before) | batch B09 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU4-Q1] (records XF-09), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B09 (TCR context) | n; 11 findings in four treatment groups and four questions, [AU4-Q1] , AU4-Q3a, AU4-Q3b and AU4-Q3c), batch B
   A11-32 AU4-Q2: OIR kind intent, batch B10, records XF-16; mentions 5
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | and the reading OPEN; in his file's words, "AU4-Q1: OPEN", " [AU4-Q2] : OPEN", "AU4-Q3a: OPEN", "AU4-Q3b: OPEN
-    AFR L1992 line | kind - (-) | batch context B10 | n three treatment groups, and the AUDIT's draft question 2 ( [AU4-Q2] ), answered OPEN (Open Issues Register A
-    AFR L1998 line | kind - (-) | batch context B10 | forward as a Phase 2 input; not split out. Intent question: [AU4-Q2] , answered OPEN (Open Issues Register A1
-    AFR L2241 row XF-16 | kind intent (before) | batch context B10 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU4-Q2] (records XF-16), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B10 | uts; 8 findings in three treatment groups and one question, [AU4-Q2] ), batch B11 (exit fills: closing the tr
+    OIR entry L7130: kind words in its heading and fields: intent; batch in its heading: B10
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | and the reading OPEN; in his file's words, "AU4-Q1: OPEN", " [AU4-Q2] : OPEN", "AU4-Q3a: OPEN", "AU4-Q3b: OPEN
+    AFR L1992 line | kind - (-) | batch B10 (AFR context) | n three treatment groups, and the AUDIT's draft question 2 ( [AU4-Q2] ), answered OPEN (Open Issues Register A
+    AFR L1998 line | kind - (-) | batch B10 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU4-Q2] , answered OPEN (Open Issues Register A1
+    AFR L2241 row XF-16 | kind intent (before) | batch B10 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU4-Q2] (records XF-16), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B10 (TCR context) | uts; 8 findings in three treatment groups and one question, [AU4-Q2] ), batch B11 (exit fills: closing the tr
   A11-33 AU4-Q3a: OIR kind intent, batch B09, records XF-03; mentions 5
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | OPEN; in his file's words, "AU4-Q1: OPEN", "AU4-Q2: OPEN", " [AU4-Q3a] : OPEN", "AU4-Q3b: OPEN", "AU4-Q3c: OPEN
-    AFR L1978 line | kind - (-) | batch context B09 | , and the AUDIT's draft questions 1, 3a, 3b and 3c (AU4-Q1, [AU4-Q3a] , AU4-Q3b, AU4-Q3c), answered OPEN (Open
-    AFR L1982 line | kind - (-) | batch context B09 | orward as a Phase 2 input; not split out. Intent questions: [AU4-Q3a] , AU4-Q3b and AU4-Q3c, answered OPEN (Op
-    AFR L2228 row XF-03 | kind intent (before) | batch context B09 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU4-Q3a] (records XF-03), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B09 | ndings in four treatment groups and four questions, AU4-Q1, [AU4-Q3a] , AU4-Q3b and AU4-Q3c), batch B10 (the s
+    OIR entry L7145: kind words in its heading and fields: intent; batch in its heading: B09
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | OPEN; in his file's words, "AU4-Q1: OPEN", "AU4-Q2: OPEN", " [AU4-Q3a] : OPEN", "AU4-Q3b: OPEN", "AU4-Q3c: OPEN
+    AFR L1978 line | kind - (-) | batch B09 (AFR context) | , and the AUDIT's draft questions 1, 3a, 3b and 3c (AU4-Q1, [AU4-Q3a] , AU4-Q3b, AU4-Q3c), answered OPEN (Open
+    AFR L1982 line | kind - (-) | batch B09 (AFR context) | orward as a Phase 2 input; not split out. Intent questions: [AU4-Q3a] , AU4-Q3b and AU4-Q3c, answered OPEN (Op
+    AFR L2228 row XF-03 | kind intent (before) | batch B09 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU4-Q3a] (records XF-03), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B09 (TCR context) | ndings in four treatment groups and four questions, AU4-Q1, [AU4-Q3a] , AU4-Q3b and AU4-Q3c), batch B10 (the s
   A11-34 AU4-Q3b: OIR kind intent, batch B09, records XF-03; mentions 5
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | 's words, "AU4-Q1: OPEN", "AU4-Q2: OPEN", "AU4-Q3a: OPEN", " [AU4-Q3b] : OPEN", "AU4-Q3c: OPEN" and "R-3 (XF-22
-    AFR L1978 line | kind - (-) | batch context B09 | AUDIT's draft questions 1, 3a, 3b and 3c (AU4-Q1, AU4-Q3a, [AU4-Q3b] , AU4-Q3c), answered OPEN (Open Issues R
-    AFR L1982 line | kind - (-) | batch context B09 | a Phase 2 input; not split out. Intent questions: AU4-Q3a, [AU4-Q3b] and AU4-Q3c, answered OPEN (Open Issues
-    AFR L2228 row XF-03 | kind intent (before) | batch context B09 | answered OPEN: Open Issues Register A11-33; intent question [AU4-Q3b] (records XF-03), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B09 | four treatment groups and four questions, AU4-Q1, AU4-Q3a, [AU4-Q3b] and AU4-Q3c), batch B10 (the structure
+    OIR entry L7160: kind words in its heading and fields: intent; batch in its heading: B09
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | 's words, "AU4-Q1: OPEN", "AU4-Q2: OPEN", "AU4-Q3a: OPEN", " [AU4-Q3b] : OPEN", "AU4-Q3c: OPEN" and "R-3 (XF-22
+    AFR L1978 line | kind - (-) | batch B09 (AFR context) | AUDIT's draft questions 1, 3a, 3b and 3c (AU4-Q1, AU4-Q3a, [AU4-Q3b] , AU4-Q3c), answered OPEN (Open Issues R
+    AFR L1982 line | kind - (-) | batch B09 (AFR context) | a Phase 2 input; not split out. Intent questions: AU4-Q3a, [AU4-Q3b] and AU4-Q3c, answered OPEN (Open Issues
+    AFR L2228 row XF-03 | kind intent (before) | batch B09 (AFR context) | answered OPEN: Open Issues Register A11-33; intent question [AU4-Q3b] (records XF-03), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B09 (TCR context) | four treatment groups and four questions, AU4-Q1, AU4-Q3a, [AU4-Q3b] and AU4-Q3c), batch B10 (the structure
   A11-35 AU4-Q3c: OIR kind intent, batch B09, records XF-03; mentions 6
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | stions 1, 2, 3a, 3b and 3c, section 8.8, labelled AU4-Q1 to [AU4-Q3c] ; and the contested KNOWN DEFECT reading
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | : OPEN", "AU4-Q2: OPEN", "AU4-Q3a: OPEN", "AU4-Q3b: OPEN", " [AU4-Q3c] : OPEN" and "R-3 (XF-22): OPEN" (Open Is
-    AFR L1978 line | kind - (-) | batch context B09 | draft questions 1, 3a, 3b and 3c (AU4-Q1, AU4-Q3a, AU4-Q3b, [AU4-Q3c] ), answered OPEN (Open Issues Register A
-    AFR L1982 line | kind - (-) | batch context B09 | nput; not split out. Intent questions: AU4-Q3a, AU4-Q3b and [AU4-Q3c] , answered OPEN (Open Issues Register A1
-    AFR L2228 row XF-03 | kind intent (before) | batch context B09 | answered OPEN: Open Issues Register A11-34; intent question [AU4-Q3c] (records XF-03), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B09 | ent groups and four questions, AU4-Q1, AU4-Q3a, AU4-Q3b and [AU4-Q3c] ), batch B10 (the structure exit: the tr
+    OIR entry L7175: kind words in its heading and fields: intent; batch in its heading: B09
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | stions 1, 2, 3a, 3b and 3c, section 8.8, labelled AU4-Q1 to [AU4-Q3c] ; and the contested KNOWN DEFECT reading
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | : OPEN", "AU4-Q2: OPEN", "AU4-Q3a: OPEN", "AU4-Q3b: OPEN", " [AU4-Q3c] : OPEN" and "R-3 (XF-22): OPEN" (Open Is
+    AFR L1978 line | kind - (-) | batch B09 (AFR context) | draft questions 1, 3a, 3b and 3c (AU4-Q1, AU4-Q3a, AU4-Q3b, [AU4-Q3c] ), answered OPEN (Open Issues Register A
+    AFR L1982 line | kind - (-) | batch B09 (AFR context) | nput; not split out. Intent questions: AU4-Q3a, AU4-Q3b and [AU4-Q3c] , answered OPEN (Open Issues Register A1
+    AFR L2228 row XF-03 | kind intent (before) | batch B09 (AFR context) | answered OPEN: Open Issues Register A11-34; intent question [AU4-Q3c] (records XF-03), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B09 (TCR context) | ent groups and four questions, AU4-Q1, AU4-Q3a, AU4-Q3b and [AU4-Q3c] ), batch B10 (the structure exit: the tr
   A11-36 R-3: OIR kind reading, batch B11, records XF-22; mentions 8
-    AFR L1976 line | kind reading (before) | batch context B09/B10/B11/B12 | o AU4-Q3c; and the contested KNOWN DEFECT reading of XF-22, [R-3] , section 8.6), 18-Dec-2026. By Rama's p
-    AFR L1976 line | kind - (-) | batch context B09/B10/B11/B12 | EN", "AU4-Q3a: OPEN", "AU4-Q3b: OPEN", "AU4-Q3c: OPEN" and " [R-3] (XF-22): OPEN" (Open Issues Register A1
-    AFR L2003 line | kind reading (before) | batch context B11 | , no draft question, and the contested KNOWN DEFECT reading [R-3] of XF-22, answered OPEN (Open Issues Re
-    AFR L2009 line | kind reading (before) | batch context B11 | rafts none for this record); contested KNOWN DEFECT reading [R-3] (contested on attribution), answered OP
-    AFR L2246 row XF-22 | kind reading (before) | batch context B11 | rmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading [R-3] , answered OPEN: Open Issues Register A1
-    TCR L206 line | kind reading (before) | batch context B22 | BATCH DIFFERS uestions of part AU4 and the contested KNOWN DEFECT reading [R-3] of XF-22 answered OPEN (Open Issues Reg
-    TCR L210 line | kind reading (before) | batch context B11 | ree treatment groups and the contested KNOWN DEFECT reading [R-3] of XF-22) and batch B12 (exit fills: af
-    TCR L211 line | kind reading (before) | batch context - | uestions of part AU4 and the contested KNOWN DEFECT reading [R-3] of XF-22, answered OPEN; the treatments
+    OIR entry L7190: kind words in its heading and fields: intent, reading; batch in its heading: B11
+    AFR L1976 line | kind reading (before) | batch B09/B10/B11/B12 (AFR context) | o AU4-Q3c; and the contested KNOWN DEFECT reading of XF-22, [R-3] , section 8.6), 18-Dec-2026. By Rama's p
+    AFR L1976 line | kind - (-) | batch B09/B10/B11/B12 (AFR context) | EN", "AU4-Q3a: OPEN", "AU4-Q3b: OPEN", "AU4-Q3c: OPEN" and " [R-3] (XF-22): OPEN" (Open Issues Register A1
+    AFR L2003 line | kind reading (before) | batch B11 (AFR context) | , no draft question, and the contested KNOWN DEFECT reading [R-3] of XF-22, answered OPEN (Open Issues Re
+    AFR L2009 line | kind reading (before) | batch B11 (AFR context) | rafts none for this record); contested KNOWN DEFECT reading [R-3] (contested on attribution), answered OP
+    AFR L2246 row XF-22 | kind reading (before) | batch B11 (AFR context) | rmed by Rama on 18-Dec-2026; contested KNOWN DEFECT reading [R-3] , answered OPEN: Open Issues Register A1
+    TCR L206 line | kind reading (before) | batch B09/B10/B11/B12 (TCR context) | uestions of part AU4 and the contested KNOWN DEFECT reading [R-3] of XF-22 answered OPEN (Open Issues Reg
+    TCR L210 line | kind reading (before) | batch B11 (TCR context) | ree treatment groups and the contested KNOWN DEFECT reading [R-3] of XF-22) and batch B12 (exit fills: af
+    TCR L211 line | kind reading (before) | batch B09/B10/B11/B12 (TCR context) | uestions of part AU4 and the contested KNOWN DEFECT reading [R-3] of XF-22, answered OPEN; the treatments
   A11-37 AU5-Q1: OIR kind intent, batch B13, records GT-01; mentions 6
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | T's seven draft questions Q-1 to Q-7, section 9.8, labelled [AU5-Q1] to AU5-Q7; and the two contested KNOWN
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | questions and the two readings OPEN; in his file's words, " [AU5-Q1] — OPEN", "AU5-Q2 — OPEN", "AU5-Q3 — OPE
-    AFR L2029 line | kind - (-) | batch context B13 | t groups, and the AUDIT's draft questions Q-1, Q-2 and Q-3 ( [AU5-Q1] , AU5-Q2, AU5-Q3), answered OPEN (Open I
-    AFR L2031 line | kind - (-) | batch context B13 | forward as a Phase 2 input; not split out. Intent question: [AU5-Q1] , answered OPEN (Open Issues Register A1
-    AFR L2265 row GT-01 | kind intent (before) | batch context B13 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q1] (records GT-01), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B13 | ; 7 findings in three treatment groups and three questions, [AU5-Q1] , AU5-Q2 and AU5-Q3), batch B14 (GTT mon
+    OIR entry L7205: kind words in its heading and fields: intent; batch in its heading: B13
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | T's seven draft questions Q-1 to Q-7, section 9.8, labelled [AU5-Q1] to AU5-Q7; and the two contested KNOWN
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | questions and the two readings OPEN; in his file's words, " [AU5-Q1] — OPEN", "AU5-Q2 — OPEN", "AU5-Q3 — OPE
+    AFR L2029 line | kind - (-) | batch B13 (AFR context) | t groups, and the AUDIT's draft questions Q-1, Q-2 and Q-3 ( [AU5-Q1] , AU5-Q2, AU5-Q3), answered OPEN (Open I
+    AFR L2031 line | kind - (-) | batch B13 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU5-Q1] , answered OPEN (Open Issues Register A1
+    AFR L2265 row GT-01 | kind intent (before) | batch B13 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q1] (records GT-01), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B13 (TCR context) | ; 7 findings in three treatment groups and three questions, [AU5-Q1] , AU5-Q2 and AU5-Q3), batch B14 (GTT mon
   A11-38 AU5-Q2: OIR kind intent, batch B13, records GT-02; mentions 5
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | e two readings OPEN; in his file's words, "AU5-Q1 — OPEN", " [AU5-Q2] — OPEN", "AU5-Q3 — OPEN", "AU5-Q4 — OPE
-    AFR L2029 line | kind - (-) | batch context B13 | , and the AUDIT's draft questions Q-1, Q-2 and Q-3 (AU5-Q1, [AU5-Q2] , AU5-Q3), answered OPEN (Open Issues Re
-    AFR L2032 line | kind - (-) | batch context B13 | forward as a Phase 2 input; not split out. Intent question: [AU5-Q2] , answered OPEN (Open Issues Register A1
-    AFR L2266 row GT-02 | kind intent (before) | batch context B00/B13 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q2] (records GT-02), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B13 | ings in three treatment groups and three questions, AU5-Q1, [AU5-Q2] and AU5-Q3), batch B14 (GTT monitor: re
+    OIR entry L7220: kind words in its heading and fields: intent; batch in its heading: B13
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | e two readings OPEN; in his file's words, "AU5-Q1 — OPEN", " [AU5-Q2] — OPEN", "AU5-Q3 — OPEN", "AU5-Q4 — OPE
+    AFR L2029 line | kind - (-) | batch B13 (AFR context) | , and the AUDIT's draft questions Q-1, Q-2 and Q-3 (AU5-Q1, [AU5-Q2] , AU5-Q3), answered OPEN (Open Issues Re
+    AFR L2032 line | kind - (-) | batch B13 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU5-Q2] , answered OPEN (Open Issues Register A1
+    AFR L2266 row GT-02 | kind intent (before) | batch B00/B13 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q2] (records GT-02), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B13 (TCR context) | ings in three treatment groups and three questions, AU5-Q1, [AU5-Q2] and AU5-Q3), batch B14 (GTT monitor: re
   A11-39 AU5-Q3: OIR kind intent, batch B13, records GT-04; mentions 5
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | EN; in his file's words, "AU5-Q1 — OPEN", "AU5-Q2 — OPEN", " [AU5-Q3] — OPEN", "AU5-Q4 — OPEN", "AU5-Q5 — OPE
-    AFR L2029 line | kind - (-) | batch context B13 | e AUDIT's draft questions Q-1, Q-2 and Q-3 (AU5-Q1, AU5-Q2, [AU5-Q3] ), answered OPEN (Open Issues Register A
-    AFR L2035 line | kind - (-) | batch context B13 | forward as a Phase 2 input; not split out. Intent question: [AU5-Q3] , answered OPEN (Open Issues Register A1
-    AFR L2268 row GT-04 | kind intent (before) | batch context B00/B13 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q3] (records GT-04), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B13 | ee treatment groups and three questions, AU5-Q1, AU5-Q2 and [AU5-Q3] ), batch B14 (GTT monitor: reading the b
+    OIR entry L7235: kind words in its heading and fields: intent; batch in its heading: B13
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | EN; in his file's words, "AU5-Q1 — OPEN", "AU5-Q2 — OPEN", " [AU5-Q3] — OPEN", "AU5-Q4 — OPEN", "AU5-Q5 — OPE
+    AFR L2029 line | kind - (-) | batch B13 (AFR context) | e AUDIT's draft questions Q-1, Q-2 and Q-3 (AU5-Q1, AU5-Q2, [AU5-Q3] ), answered OPEN (Open Issues Register A
+    AFR L2035 line | kind - (-) | batch B13 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU5-Q3] , answered OPEN (Open Issues Register A1
+    AFR L2268 row GT-04 | kind intent (before) | batch B00/B13 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q3] (records GT-04), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B13 (TCR context) | ee treatment groups and three questions, AU5-Q1, AU5-Q2 and [AU5-Q3] ), batch B14 (GTT monitor: reading the b
   A11-40 AU5-Q4: OIR kind intent, batch B14, records GT-10; mentions 5
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | words, "AU5-Q1 — OPEN", "AU5-Q2 — OPEN", "AU5-Q3 — OPEN", " [AU5-Q4] — OPEN", "AU5-Q5 — OPEN", "AU5-Q6 — OPE
-    AFR L2039 line | kind - (-) | batch context B14 | four treatment groups, and the AUDIT's draft question Q-4 ( [AU5-Q4] ), answered OPEN (Open Issues Register A
-    AFR L2042 line | kind - (-) | batch context B14 | forward as a Phase 2 input; not split out. Intent question: [AU5-Q4] , answered OPEN (Open Issues Register A1
-    AFR L2274 row GT-10 | kind intent (before) | batch context B14 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q4] (records GT-10), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B14 | ing; 10 findings in four treatment groups and one question, [AU5-Q4] ) and batch B15 (GTT close, re-protectio
+    OIR entry L7250: kind words in its heading and fields: intent; batch in its heading: B14
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | words, "AU5-Q1 — OPEN", "AU5-Q2 — OPEN", "AU5-Q3 — OPEN", " [AU5-Q4] — OPEN", "AU5-Q5 — OPEN", "AU5-Q6 — OPE
+    AFR L2039 line | kind - (-) | batch B14 (AFR context) | four treatment groups, and the AUDIT's draft question Q-4 ( [AU5-Q4] ), answered OPEN (Open Issues Register A
+    AFR L2042 line | kind - (-) | batch B14 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU5-Q4] , answered OPEN (Open Issues Register A1
+    AFR L2274 row GT-10 | kind intent (before) | batch B14 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q4] (records GT-10), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B14 (TCR context) | ing; 10 findings in four treatment groups and one question, [AU5-Q4] ) and batch B15 (GTT close, re-protectio
   A11-41 AU5-Q5: OIR kind intent, batch B15, records GT-13; mentions 5
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | OPEN", "AU5-Q2 — OPEN", "AU5-Q3 — OPEN", "AU5-Q4 — OPEN", " [AU5-Q5] — OPEN", "AU5-Q6 — OPEN", "AU5-Q7 — OPE
-    AFR L2052 line | kind - (-) | batch context B15 | tment groups, the AUDIT's draft questions Q-5, Q-6 and Q-7 ( [AU5-Q5] , AU5-Q6, AU5-Q7), answered OPEN (Open I
-    AFR L2054 line | kind - (-) | batch context B15 | forward as a Phase 2 input; not split out. Intent question: [AU5-Q5] , answered OPEN (Open Issues Register A1
-    AFR L2277 row GT-13 | kind intent (before) | batch context B15 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q5] (records GT-13), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B15 | lag; 10 findings in five treatment groups, three questions, [AU5-Q5] , AU5-Q6 and AU5-Q7, and the contested K
+    OIR entry L7265: kind words in its heading and fields: intent; batch in its heading: B15
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | OPEN", "AU5-Q2 — OPEN", "AU5-Q3 — OPEN", "AU5-Q4 — OPEN", " [AU5-Q5] — OPEN", "AU5-Q6 — OPEN", "AU5-Q7 — OPE
+    AFR L2052 line | kind - (-) | batch B15 (AFR context) | tment groups, the AUDIT's draft questions Q-5, Q-6 and Q-7 ( [AU5-Q5] , AU5-Q6, AU5-Q7), answered OPEN (Open I
+    AFR L2054 line | kind - (-) | batch B15 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU5-Q5] , answered OPEN (Open Issues Register A1
+    AFR L2277 row GT-13 | kind intent (before) | batch B15 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q5] (records GT-13), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B15 (TCR context) | lag; 10 findings in five treatment groups, three questions, [AU5-Q5] , AU5-Q6 and AU5-Q7, and the contested K
   A11-42 AU5-Q6: OIR kind intent, batch B15, records GT-18; mentions 5
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | OPEN", "AU5-Q3 — OPEN", "AU5-Q4 — OPEN", "AU5-Q5 — OPEN", " [AU5-Q6] — OPEN", "AU5-Q7 — OPEN", "R-4 (GT-13)
-    AFR L2052 line | kind - (-) | batch context B15 | oups, the AUDIT's draft questions Q-5, Q-6 and Q-7 (AU5-Q5, [AU5-Q6] , AU5-Q7), answered OPEN (Open Issues Re
-    AFR L2059 line | kind - (-) | batch context B15 | forward as a Phase 2 input; not split out. Intent question: [AU5-Q6] , answered OPEN (Open Issues Register A1
-    AFR L2282 row GT-18 | kind intent (before) | batch context B15 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q6] (records GT-18), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B15 | findings in five treatment groups, three questions, AU5-Q5, [AU5-Q6] and AU5-Q7, and the contested KNOWN DEF
+    OIR entry L7280: kind words in its heading and fields: intent; batch in its heading: B15
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | OPEN", "AU5-Q3 — OPEN", "AU5-Q4 — OPEN", "AU5-Q5 — OPEN", " [AU5-Q6] — OPEN", "AU5-Q7 — OPEN", "R-4 (GT-13)
+    AFR L2052 line | kind - (-) | batch B15 (AFR context) | oups, the AUDIT's draft questions Q-5, Q-6 and Q-7 (AU5-Q5, [AU5-Q6] , AU5-Q7), answered OPEN (Open Issues Re
+    AFR L2059 line | kind - (-) | batch B15 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU5-Q6] , answered OPEN (Open Issues Register A1
+    AFR L2282 row GT-18 | kind intent (before) | batch B15 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q6] (records GT-18), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B15 (TCR context) | findings in five treatment groups, three questions, AU5-Q5, [AU5-Q6] and AU5-Q7, and the contested KNOWN DEF
   A11-43 AU5-Q7: OIR kind intent, batch B15, records GT-20; mentions 6
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | draft questions Q-1 to Q-7, section 9.8, labelled AU5-Q1 to [AU5-Q7] ; and the two contested KNOWN DEFECT rea
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | OPEN", "AU5-Q4 — OPEN", "AU5-Q5 — OPEN", "AU5-Q6 — OPEN", " [AU5-Q7] — OPEN", "R-4 (GT-13) — OPEN", "R-5 (GT
-    AFR L2052 line | kind - (-) | batch context B15 | e AUDIT's draft questions Q-5, Q-6 and Q-7 (AU5-Q5, AU5-Q6, [AU5-Q7] ), answered OPEN (Open Issues Register A
-    AFR L2061 line | kind - (-) | batch context B15 | forward as a Phase 2 input; not split out. Intent question: [AU5-Q7] , answered OPEN (Open Issues Register A1
-    AFR L2284 row GT-20 | kind intent (before) | batch context B15 | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q7] (records GT-20), answered OPEN: Open Is
-    TCR L210 line | kind - (-) | batch context B15 | five treatment groups, three questions, AU5-Q5, AU5-Q6 and [AU5-Q7] , and the contested KNOWN DEFECT reading
+    OIR entry L7295: kind words in its heading and fields: intent; batch in its heading: B15
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | draft questions Q-1 to Q-7, section 9.8, labelled AU5-Q1 to [AU5-Q7] ; and the two contested KNOWN DEFECT rea
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | OPEN", "AU5-Q4 — OPEN", "AU5-Q5 — OPEN", "AU5-Q6 — OPEN", " [AU5-Q7] — OPEN", "R-4 (GT-13) — OPEN", "R-5 (GT
+    AFR L2052 line | kind - (-) | batch B15 (AFR context) | e AUDIT's draft questions Q-5, Q-6 and Q-7 (AU5-Q5, AU5-Q6, [AU5-Q7] ), answered OPEN (Open Issues Register A
+    AFR L2061 line | kind - (-) | batch B15 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU5-Q7] , answered OPEN (Open Issues Register A1
+    AFR L2284 row GT-20 | kind intent (before) | batch B15 (AFR context) | read-back confirmed by Rama on 18-Dec-2026; intent question [AU5-Q7] (records GT-20), answered OPEN: Open Is
+    TCR L210 line | kind - (-) | batch B15 (TCR context) | five treatment groups, three questions, AU5-Q5, AU5-Q6 and [AU5-Q7] , and the contested KNOWN DEFECT reading
   A11-44 R-4: OIR kind reading, batch B15, records GT-13; mentions 8
-    AFR L2027 line | kind reading (before) | batch context B13/B14/B15 | the two contested KNOWN DEFECT readings of GT-13 and GT-18, [R-4] and R-5, section 9.6), 18-Dec-2026, on
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | OPEN", "AU5-Q5 — OPEN", "AU5-Q6 — OPEN", "AU5-Q7 — OPEN", " [R-4] (GT-13) — OPEN", "R-5 (GT-18) — OPEN" (
-    AFR L2052 line | kind reading (before) | batch context B15 | A11-41 to A11-43), and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18, answered OPE
-    AFR L2054 line | kind reading (before) | batch context B15 | pen Issues Register A11-41); contested KNOWN DEFECT reading [R-4] , answered OPEN (Open Issues Register A1
-    AFR L2277 row GT-13 | kind reading (before) | batch context B15 | Open Issues Register A11-41; contested KNOWN DEFECT reading [R-4] , answered OPEN: Open Issues Register A1
-    TCR L206 line | kind reading (before) | batch context - | estions of part AU5 and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18 answered OPEN
-    TCR L210 line | kind reading (before) | batch context B15 | AU5-Q6 and AU5-Q7, and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18): Rama answer
-    TCR L211 line | kind reading (before) | batch context - | estions of part AU5 and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18, answered OPE
+    OIR entry L7310: kind words in its heading and fields: reading; batch in its heading: B15
+    AFR L2027 line | kind reading (before) | batch B13/B14/B15 (AFR context) | the two contested KNOWN DEFECT readings of GT-13 and GT-18, [R-4] and R-5, section 9.6), 18-Dec-2026, on
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | OPEN", "AU5-Q5 — OPEN", "AU5-Q6 — OPEN", "AU5-Q7 — OPEN", " [R-4] (GT-13) — OPEN", "R-5 (GT-18) — OPEN" (
+    AFR L2052 line | kind reading (before) | batch B15 (AFR context) | A11-41 to A11-43), and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18, answered OPE
+    AFR L2054 line | kind reading (before) | batch B15 (AFR context) | pen Issues Register A11-41); contested KNOWN DEFECT reading [R-4] , answered OPEN (Open Issues Register A1
+    AFR L2277 row GT-13 | kind reading (before) | batch B15 (AFR context) | Open Issues Register A11-41; contested KNOWN DEFECT reading [R-4] , answered OPEN: Open Issues Register A1
+    TCR L206 line | kind reading (before) | batch B13/B14/B15 (TCR context) | estions of part AU5 and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18 answered OPEN
+    TCR L210 line | kind reading (before) | batch B15 (TCR context) | AU5-Q6 and AU5-Q7, and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18): Rama answer
+    TCR L211 line | kind reading (before) | batch B13/B14/B15 (TCR context) | estions of part AU5 and the contested KNOWN DEFECT readings [R-4] of GT-13 and R-5 of GT-18, answered OPE
   A11-45 R-5: OIR kind reading, batch B15, records GT-18; mentions 8
-    AFR L2027 line | kind reading (before) | batch context B13/B14/B15 | contested KNOWN DEFECT readings of GT-13 and GT-18, R-4 and [R-5] , section 9.6), 18-Dec-2026, on one comb
-    AFR L2027 line | kind - (-) | batch context B13/B14/B15 | ", "AU5-Q6 — OPEN", "AU5-Q7 — OPEN", "R-4 (GT-13) — OPEN", " [R-5] (GT-18) — OPEN" (Open Issues Register A
-    AFR L2052 line | kind reading (before) | batch context B15 | ), and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18, answered OPEN (Open Issues Re
-    AFR L2059 line | kind reading (before) | batch context B15 | pen Issues Register A11-42); contested KNOWN DEFECT reading [R-5] , answered OPEN (Open Issues Register A1
-    AFR L2282 row GT-18 | kind reading (before) | batch context B15 | Open Issues Register A11-42; contested KNOWN DEFECT reading [R-5] , answered OPEN: Open Issues Register A1
-    TCR L206 line | kind reading (before) | batch context - | U5 and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18 answered OPEN (Open Issues Reg
-    TCR L210 line | kind reading (before) | batch context B15 | 7, and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18): Rama answered the seven ques
-    TCR L211 line | kind reading (before) | batch context - | U5 and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18, answered OPEN; the treatments
+    OIR entry L7325: kind words in its heading and fields: reading; batch in its heading: B15
+    AFR L2027 line | kind reading (before) | batch B13/B14/B15 (AFR context) | contested KNOWN DEFECT readings of GT-13 and GT-18, R-4 and [R-5] , section 9.6), 18-Dec-2026, on one comb
+    AFR L2027 line | kind - (-) | batch B13/B14/B15 (AFR context) | ", "AU5-Q6 — OPEN", "AU5-Q7 — OPEN", "R-4 (GT-13) — OPEN", " [R-5] (GT-18) — OPEN" (Open Issues Register A
+    AFR L2052 line | kind reading (before) | batch B15 (AFR context) | ), and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18, answered OPEN (Open Issues Re
+    AFR L2059 line | kind reading (before) | batch B15 (AFR context) | pen Issues Register A11-42); contested KNOWN DEFECT reading [R-5] , answered OPEN (Open Issues Register A1
+    AFR L2282 row GT-18 | kind reading (before) | batch B15 (AFR context) | Open Issues Register A11-42; contested KNOWN DEFECT reading [R-5] , answered OPEN: Open Issues Register A1
+    TCR L206 line | kind reading (before) | batch B13/B14/B15 (TCR context) | U5 and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18 answered OPEN (Open Issues Reg
+    TCR L210 line | kind reading (before) | batch B15 (TCR context) | 7, and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18): Rama answered the seven ques
+    TCR L211 line | kind reading (before) | batch B13/B14/B15 (TCR context) | U5 and the contested KNOWN DEFECT readings R-4 of GT-13 and [R-5] of GT-18, answered OPEN; the treatments
   A11-46 AU6-Q1: OIR kind intent, batch B16, records SH-01; mentions 8
-    AFR L2065 line | kind intent (before) | batch context B16/B17/B18/B19 | four draft intent questions 1 to 4, section 10.8, labelled [AU6-Q1] to AU6-Q4; and its three recall questio
-    AFR L2065 line | kind - (-) | batch context B16/B17/B18/B19 | ma answered the seven questions OPEN; in his file's words, " [AU6-Q1] : OPEN", "AU6-Q2: OPEN", "AU6-Q3: OPEN",
-    AFR L2067 line | kind - (-) | batch context B16 | r treatment groups, the AUDIT's draft questions 1, 2 and 3 ( [AU6-Q1] , AU6-Q2, AU6-Q3), answered OPEN (Open I
-    AFR L2069 line | kind - (-) | batch context B16 | forward as a Phase 2 input; not split out. Intent question: [AU6-Q1] , answered OPEN (Open Issues Register A1
-    AFR L2069 line | kind - (-) | batch context B16 | er an open inning was meant to use NULL or a literal value; [AU6-Q1] and the legacy evidence remain separate
-    AFR L2070 line | kind - (-) | batch context B16 | er an open inning was meant to use NULL or a literal value; [AU6-Q1] and the legacy evidence remain separate
-    AFR L2298 row SH-01 | kind intent (before) | batch context B16 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q1] (records SH-01), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B16 | findings in four treatment groups, three intent questions, [AU6-Q1] , AU6-Q2 and AU6-Q3, and three recall qu
+    OIR entry L7340: kind words in its heading and fields: intent; batch in its heading: B16
+    AFR L2065 line | kind intent (before) | batch B16/B17/B18/B19 (AFR context) | four draft intent questions 1 to 4, section 10.8, labelled [AU6-Q1] to AU6-Q4; and its three recall questio
+    AFR L2065 line | kind - (-) | batch B16/B17/B18/B19 (AFR context) | ma answered the seven questions OPEN; in his file's words, " [AU6-Q1] : OPEN", "AU6-Q2: OPEN", "AU6-Q3: OPEN",
+    AFR L2067 line | kind - (-) | batch B16 (AFR context) | r treatment groups, the AUDIT's draft questions 1, 2 and 3 ( [AU6-Q1] , AU6-Q2, AU6-Q3), answered OPEN (Open I
+    AFR L2069 line | kind - (-) | batch B16 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU6-Q1] , answered OPEN (Open Issues Register A1
+    AFR L2069 line | kind - (-) | batch B16 (AFR context) | er an open inning was meant to use NULL or a literal value; [AU6-Q1] and the legacy evidence remain separate
+    AFR L2070 line | kind - (-) | batch B16 (AFR context) | er an open inning was meant to use NULL or a literal value; [AU6-Q1] and the legacy evidence remain separate
+    AFR L2298 row SH-01 | kind intent (before) | batch B16 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q1] (records SH-01), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B16 (TCR context) | findings in four treatment groups, three intent questions, [AU6-Q1] , AU6-Q2 and AU6-Q3, and three recall qu
   A11-47 AU6-Q2: OIR kind intent, batch B16, records SH-06; mentions 7
-    AFR L2065 line | kind - (-) | batch context B16/B17/B18/B19 | seven questions OPEN; in his file's words, "AU6-Q1: OPEN", " [AU6-Q2] : OPEN", "AU6-Q3: OPEN", "AU6-Q4: OPEN",
-    AFR L2067 line | kind - (-) | batch context B16 | ent groups, the AUDIT's draft questions 1, 2 and 3 (AU6-Q1, [AU6-Q2] , AU6-Q3), answered OPEN (Open Issues Re
-    AFR L2073 line | kind - (-) | batch context B16 | genuine market outcome. This consideration does not answer [AU6-Q2] or AU6-Q3."
-    AFR L2074 line | kind - (-) | batch context B16 | forward as a Phase 2 input; not split out. Intent question: [AU6-Q2] , answered OPEN (Open Issues Register A1
-    AFR L2074 line | kind - (-) | batch context B16 | genuine market outcome. This consideration does not answer [AU6-Q2] or AU6-Q3."
-    AFR L2303 row SH-06 | kind intent (before) | batch context B16 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q2] (records SH-06), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B16 | s in four treatment groups, three intent questions, AU6-Q1, [AU6-Q2] and AU6-Q3, and three recall questions
+    OIR entry L7355: kind words in its heading and fields: intent; batch in its heading: B16
+    AFR L2065 line | kind - (-) | batch B16/B17/B18/B19 (AFR context) | seven questions OPEN; in his file's words, "AU6-Q1: OPEN", " [AU6-Q2] : OPEN", "AU6-Q3: OPEN", "AU6-Q4: OPEN",
+    AFR L2067 line | kind - (-) | batch B16 (AFR context) | ent groups, the AUDIT's draft questions 1, 2 and 3 (AU6-Q1, [AU6-Q2] , AU6-Q3), answered OPEN (Open Issues Re
+    AFR L2073 line | kind - (-) | batch B16 (AFR context) | genuine market outcome. This consideration does not answer [AU6-Q2] or AU6-Q3."
+    AFR L2074 line | kind - (-) | batch B16 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU6-Q2] , answered OPEN (Open Issues Register A1
+    AFR L2074 line | kind - (-) | batch B16 (AFR context) | genuine market outcome. This consideration does not answer [AU6-Q2] or AU6-Q3."
+    AFR L2303 row SH-06 | kind intent (before) | batch B16 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q2] (records SH-06), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B16 (TCR context) | s in four treatment groups, three intent questions, AU6-Q1, [AU6-Q2] and AU6-Q3, and three recall questions
   A11-48 AU6-Q3: OIR kind intent, batch B16, records SH-05; mentions 7
-    AFR L2065 line | kind - (-) | batch context B16/B17/B18/B19 | OPEN; in his file's words, "AU6-Q1: OPEN", "AU6-Q2: OPEN", " [AU6-Q3] : OPEN", "AU6-Q4: OPEN", "AU6-Q5a: OPEN"
-    AFR L2067 line | kind - (-) | batch context B16 | ps, the AUDIT's draft questions 1, 2 and 3 (AU6-Q1, AU6-Q2, [AU6-Q3] ), answered OPEN (Open Issues Register A
-    AFR L2073 line | kind - (-) | batch context B16 | forward as a Phase 2 input; not split out. Intent question: [AU6-Q3] , answered OPEN (Open Issues Register A1
-    AFR L2073 line | kind - (-) | batch context B16 | arket outcome. This consideration does not answer AU6-Q2 or [AU6-Q3] ."
-    AFR L2074 line | kind - (-) | batch context B16 | arket outcome. This consideration does not answer AU6-Q2 or [AU6-Q3] ."
-    AFR L2302 row SH-05 | kind intent (before) | batch context B16 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q3] (records SH-05), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B16 | reatment groups, three intent questions, AU6-Q1, AU6-Q2 and [AU6-Q3] , and three recall questions on SH-29, A
+    OIR entry L7370: kind words in its heading and fields: intent; batch in its heading: B16
+    AFR L2065 line | kind - (-) | batch B16/B17/B18/B19 (AFR context) | OPEN; in his file's words, "AU6-Q1: OPEN", "AU6-Q2: OPEN", " [AU6-Q3] : OPEN", "AU6-Q4: OPEN", "AU6-Q5a: OPEN"
+    AFR L2067 line | kind - (-) | batch B16 (AFR context) | ps, the AUDIT's draft questions 1, 2 and 3 (AU6-Q1, AU6-Q2, [AU6-Q3] ), answered OPEN (Open Issues Register A
+    AFR L2073 line | kind - (-) | batch B16 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU6-Q3] , answered OPEN (Open Issues Register A1
+    AFR L2073 line | kind - (-) | batch B16 (AFR context) | arket outcome. This consideration does not answer AU6-Q2 or [AU6-Q3] ."
+    AFR L2074 line | kind - (-) | batch B16 (AFR context) | arket outcome. This consideration does not answer AU6-Q2 or [AU6-Q3] ."
+    AFR L2302 row SH-05 | kind intent (before) | batch B16 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q3] (records SH-05), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B16 (TCR context) | reatment groups, three intent questions, AU6-Q1, AU6-Q2 and [AU6-Q3] , and three recall questions on SH-29, A
   A11-49 AU6-Q4: OIR kind intent, batch B19, records SH-22; mentions 9
-    AFR L2065 line | kind intent (before) | batch context B16/B17/B18/B19 | t intent questions 1 to 4, section 10.8, labelled AU6-Q1 to [AU6-Q4] ; and its three recall questions 5a, 5b
-    AFR L2065 line | kind - (-) | batch context B16/B17/B18/B19 | e's words, "AU6-Q1: OPEN", "AU6-Q2: OPEN", "AU6-Q3: OPEN", " [AU6-Q4] : OPEN", "AU6-Q5a: OPEN", "AU6-Q5b: OPEN
-    AFR L2100 line | kind - (-) | batch context B19 | in two treatment groups, and the AUDIT's draft question 4 ( [AU6-Q4] ), answered OPEN (Open Issues Register A
-    AFR L2102 line | kind - (-) | batch context B19 | ed. The intended basis for the legacy damage figure remains [AU6-Q4] and is not answered by this considerati
-    AFR L2103 line | kind - (-) | batch context B19 | ed. The intended basis for the legacy damage figure remains [AU6-Q4] and is not answered by this considerati
-    AFR L2104 line | kind - (-) | batch context B19 | forward as a Phase 2 input; not split out. Intent question: [AU6-Q4] , answered OPEN (Open Issues Register A1
-    AFR L2104 line | kind - (-) | batch context B19 | ed. The intended basis for the legacy damage figure remains [AU6-Q4] and is not answered by this considerati
-    AFR L2319 row SH-22 | kind intent (before) | batch context B19 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q4] (records SH-22), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B19 | 6 findings in two treatment groups and one intent question, [AU6-Q4] ): Rama answered the seven questions OPE
+    OIR entry L7385: kind words in its heading and fields: intent; batch in its heading: B19
+    AFR L2065 line | kind intent (before) | batch B16/B17/B18/B19 (AFR context) | t intent questions 1 to 4, section 10.8, labelled AU6-Q1 to [AU6-Q4] ; and its three recall questions 5a, 5b
+    AFR L2065 line | kind - (-) | batch B16/B17/B18/B19 (AFR context) | e's words, "AU6-Q1: OPEN", "AU6-Q2: OPEN", "AU6-Q3: OPEN", " [AU6-Q4] : OPEN", "AU6-Q5a: OPEN", "AU6-Q5b: OPEN
+    AFR L2100 line | kind - (-) | batch B19 (AFR context) | in two treatment groups, and the AUDIT's draft question 4 ( [AU6-Q4] ), answered OPEN (Open Issues Register A
+    AFR L2102 line | kind - (-) | batch B19 (AFR context) | ed. The intended basis for the legacy damage figure remains [AU6-Q4] and is not answered by this considerati
+    AFR L2103 line | kind - (-) | batch B19 (AFR context) | ed. The intended basis for the legacy damage figure remains [AU6-Q4] and is not answered by this considerati
+    AFR L2104 line | kind - (-) | batch B19 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU6-Q4] , answered OPEN (Open Issues Register A1
+    AFR L2104 line | kind - (-) | batch B19 (AFR context) | ed. The intended basis for the legacy damage figure remains [AU6-Q4] and is not answered by this considerati
+    AFR L2319 row SH-22 | kind intent (before) | batch B19 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU6-Q4] (records SH-22), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B19 (TCR context) | 6 findings in two treatment groups and one intent question, [AU6-Q4] ): Rama answered the seven questions OPE
   A11-50 AU6-Q5a: OIR kind recall, batch B16, records SH-29; mentions 5
-    AFR L2065 line | kind recall (before) | batch context B16/B17/B18/B19 | -Q4; and its three recall questions 5a, 5b and 5c, labelled [AU6-Q5a] to AU6-Q5c, on the UNKNOWN / NOT ESTABL
-    AFR L2065 line | kind - (-) | batch context B16/B17/B18/B19 | Q1: OPEN", "AU6-Q2: OPEN", "AU6-Q3: OPEN", "AU6-Q4: OPEN", " [AU6-Q5a] : OPEN", "AU6-Q5b: OPEN", "AU6-Q5c: OPEN
-    AFR L2067 line | kind recall (before) | batch context B16 | o A11-48), and its recall questions 5a, 5b and 5c on SH-29 ( [AU6-Q5a] , AU6-Q5b, AU6-Q5c), answered OPEN (Open
-    AFR L2325 row SH-29 | kind - (-) | batch context B16 | ; the AUDIT's recall questions 5a, 5b and 5c (section 10.8; [AU6-Q5a] , AU6-Q5b and AU6-Q5c) asked in batch B1
-    TCR L210 line | kind recall (before) | batch context B16 | Q1, AU6-Q2 and AU6-Q3, and three recall questions on SH-29, [AU6-Q5a] , AU6-Q5b and AU6-Q5c), batch B17 (shado
+    OIR entry L7400: kind words in its heading and fields: recall; batch in its heading: B16
+    AFR L2065 line | kind recall (before) | batch B16/B17/B18/B19 (AFR context) | -Q4; and its three recall questions 5a, 5b and 5c, labelled [AU6-Q5a] to AU6-Q5c, on the UNKNOWN / NOT ESTABL
+    AFR L2065 line | kind - (-) | batch B16/B17/B18/B19 (AFR context) | Q1: OPEN", "AU6-Q2: OPEN", "AU6-Q3: OPEN", "AU6-Q4: OPEN", " [AU6-Q5a] : OPEN", "AU6-Q5b: OPEN", "AU6-Q5c: OPEN
+    AFR L2067 line | kind recall (before) | batch B16 (AFR context) | o A11-48), and its recall questions 5a, 5b and 5c on SH-29 ( [AU6-Q5a] , AU6-Q5b, AU6-Q5c), answered OPEN (Open
+    AFR L2325 row SH-29 | kind - (-) | batch B16 (AFR context) | ; the AUDIT's recall questions 5a, 5b and 5c (section 10.8; [AU6-Q5a] , AU6-Q5b and AU6-Q5c) asked in batch B1
+    TCR L210 line | kind recall (before) | batch B16 (TCR context) | Q1, AU6-Q2 and AU6-Q3, and three recall questions on SH-29, [AU6-Q5a] , AU6-Q5b and AU6-Q5c), batch B17 (shado
   A11-51 AU6-Q5b: OIR kind recall, batch B16, records SH-29; mentions 4
-    AFR L2065 line | kind - (-) | batch context B16/B17/B18/B19 | 2: OPEN", "AU6-Q3: OPEN", "AU6-Q4: OPEN", "AU6-Q5a: OPEN", " [AU6-Q5b] : OPEN", "AU6-Q5c: OPEN" (Open Issues Re
-    AFR L2067 line | kind recall (before) | batch context B16 | , and its recall questions 5a, 5b and 5c on SH-29 (AU6-Q5a, [AU6-Q5b] , AU6-Q5c), answered OPEN (Open Issues R
-    AFR L2325 row SH-29 | kind - (-) | batch context B16 | IT's recall questions 5a, 5b and 5c (section 10.8; AU6-Q5a, [AU6-Q5b] and AU6-Q5c) asked in batch B16 on 19-D
-    TCR L210 line | kind recall (before) | batch context B16 | 2 and AU6-Q3, and three recall questions on SH-29, AU6-Q5a, [AU6-Q5b] and AU6-Q5c), batch B17 (shadow tracker
+    OIR entry L7415: kind words in its heading and fields: recall; batch in its heading: B16
+    AFR L2065 line | kind - (-) | batch B16/B17/B18/B19 (AFR context) | 2: OPEN", "AU6-Q3: OPEN", "AU6-Q4: OPEN", "AU6-Q5a: OPEN", " [AU6-Q5b] : OPEN", "AU6-Q5c: OPEN" (Open Issues Re
+    AFR L2067 line | kind recall (before) | batch B16 (AFR context) | , and its recall questions 5a, 5b and 5c on SH-29 (AU6-Q5a, [AU6-Q5b] , AU6-Q5c), answered OPEN (Open Issues R
+    AFR L2325 row SH-29 | kind - (-) | batch B16 (AFR context) | IT's recall questions 5a, 5b and 5c (section 10.8; AU6-Q5a, [AU6-Q5b] and AU6-Q5c) asked in batch B16 on 19-D
+    TCR L210 line | kind recall (before) | batch B16 (TCR context) | 2 and AU6-Q3, and three recall questions on SH-29, AU6-Q5a, [AU6-Q5b] and AU6-Q5c), batch B17 (shadow tracker
   A11-52 AU6-Q5c: OIR kind recall, batch B16, records SH-29; mentions 5
-    AFR L2065 line | kind recall (before) | batch context B16/B17/B18/B19 | s three recall questions 5a, 5b and 5c, labelled AU6-Q5a to [AU6-Q5c] , on the UNKNOWN / NOT ESTABLISHED recor
-    AFR L2065 line | kind - (-) | batch context B16/B17/B18/B19 | : OPEN", "AU6-Q4: OPEN", "AU6-Q5a: OPEN", "AU6-Q5b: OPEN", " [AU6-Q5c] : OPEN" (Open Issues Register A11-46 to
-    AFR L2067 line | kind recall (before) | batch context B16 | recall questions 5a, 5b and 5c on SH-29 (AU6-Q5a, AU6-Q5b, [AU6-Q5c] ), answered OPEN (Open Issues Register A
-    AFR L2325 row SH-29 | kind - (-) | batch context B16 | questions 5a, 5b and 5c (section 10.8; AU6-Q5a, AU6-Q5b and [AU6-Q5c] ) asked in batch B16 on 19-Dec-2026 and
-    TCR L210 line | kind recall (before) | batch context B16 | , and three recall questions on SH-29, AU6-Q5a, AU6-Q5b and [AU6-Q5c] ), batch B17 (shadow tracker: prices, th
+    OIR entry L7430: kind words in its heading and fields: recall; batch in its heading: B16
+    AFR L2065 line | kind recall (before) | batch B16/B17/B18/B19 (AFR context) | s three recall questions 5a, 5b and 5c, labelled AU6-Q5a to [AU6-Q5c] , on the UNKNOWN / NOT ESTABLISHED recor
+    AFR L2065 line | kind - (-) | batch B16/B17/B18/B19 (AFR context) | : OPEN", "AU6-Q4: OPEN", "AU6-Q5a: OPEN", "AU6-Q5b: OPEN", " [AU6-Q5c] : OPEN" (Open Issues Register A11-46 to
+    AFR L2067 line | kind recall (before) | batch B16 (AFR context) | recall questions 5a, 5b and 5c on SH-29 (AU6-Q5a, AU6-Q5b, [AU6-Q5c] ), answered OPEN (Open Issues Register A
+    AFR L2325 row SH-29 | kind - (-) | batch B16 (AFR context) | questions 5a, 5b and 5c (section 10.8; AU6-Q5a, AU6-Q5b and [AU6-Q5c] ) asked in batch B16 on 19-Dec-2026 and
+    TCR L210 line | kind recall (before) | batch B16 (TCR context) | , and three recall questions on SH-29, AU6-Q5a, AU6-Q5b and [AU6-Q5c] ), batch B17 (shadow tracker: prices, th
   A11-53 AU7-Q1: OIR kind intent, batch B20, records LC-01; mentions 6
-    AFR L2109 line | kind intent (before) | batch context B20/B21 | questions of part AU7, section 11.8, Q-01 to Q-08, labelled [AU7-Q1] to AU7-Q8; and, beside AU7-Q4, part AU1
-    AFR L2109 line | kind - (-) | batch context B20/B21 | ama answered the nine questions OPEN; in his file's words, " [AU7-Q1] : OPEN", "AU7-Q2: OPEN", "AU7-Q3: OPEN",
-    AFR L2111 line | kind - (-) | batch context B20 | treatment groups, the AUDIT's draft questions Q-01 to Q-05 ( [AU7-Q1] to AU7-Q5), answered OPEN (Open Issues
-    AFR L2113 line | kind - (-) | batch context B20 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q1] , answered OPEN (Open Issues Register A1
-    AFR L2329 row LC-01 | kind intent (before) | batch context B20 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q1] (records LC-01), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B20 | 8 findings in four treatment groups, five intent questions, [AU7-Q1] to AU7-Q5, and, beside AU7-Q4, part AU1
+    OIR entry L7445: kind words in its heading and fields: intent; batch in its heading: B20
+    AFR L2109 line | kind intent (before) | batch B20/B21 (AFR context) | questions of part AU7, section 11.8, Q-01 to Q-08, labelled [AU7-Q1] to AU7-Q8; and, beside AU7-Q4, part AU1
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | ama answered the nine questions OPEN; in his file's words, " [AU7-Q1] : OPEN", "AU7-Q2: OPEN", "AU7-Q3: OPEN",
+    AFR L2111 line | kind - (-) | batch B20 (AFR context) | treatment groups, the AUDIT's draft questions Q-01 to Q-05 ( [AU7-Q1] to AU7-Q5), answered OPEN (Open Issues
+    AFR L2113 line | kind - (-) | batch B20 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q1] , answered OPEN (Open Issues Register A1
+    AFR L2329 row LC-01 | kind intent (before) | batch B20 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q1] (records LC-01), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B20 (TCR context) | 8 findings in four treatment groups, five intent questions, [AU7-Q1] to AU7-Q5, and, beside AU7-Q4, part AU1
   A11-54 AU7-Q2: OIR kind intent, batch B20, records LC-02; mentions 3
-    AFR L2109 line | kind - (-) | batch context B20/B21 | nine questions OPEN; in his file's words, "AU7-Q1: OPEN", " [AU7-Q2] : OPEN", "AU7-Q3: OPEN", "AU7-Q4: OPEN",
-    AFR L2114 line | kind - (-) | batch context B20 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q2] , answered OPEN (Open Issues Register A1
-    AFR L2330 row LC-02 | kind intent (before) | batch context B20 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q2] (records LC-02), answered OPEN: Open Is
+    OIR entry L7460: kind words in its heading and fields: intent; batch in its heading: B20
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | nine questions OPEN; in his file's words, "AU7-Q1: OPEN", " [AU7-Q2] : OPEN", "AU7-Q3: OPEN", "AU7-Q4: OPEN",
+    AFR L2114 line | kind - (-) | batch B20 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q2] , answered OPEN (Open Issues Register A1
+    AFR L2330 row LC-02 | kind intent (before) | batch B20 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q2] (records LC-02), answered OPEN: Open Is
   A11-55 AU7-Q3: OIR kind intent, batch B20, records LC-03; mentions 3
-    AFR L2109 line | kind - (-) | batch context B20/B21 | OPEN; in his file's words, "AU7-Q1: OPEN", "AU7-Q2: OPEN", " [AU7-Q3] : OPEN", "AU7-Q4: OPEN", "AU1-Q4: OPEN",
-    AFR L2115 line | kind - (-) | batch context B20 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q3] , answered OPEN (Open Issues Register A1
-    AFR L2331 row LC-03 | kind intent (before) | batch context B00/B20 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q3] (records LC-03), answered OPEN: Open Is
+    OIR entry L7475: kind words in its heading and fields: intent; batch in its heading: B20
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | OPEN; in his file's words, "AU7-Q1: OPEN", "AU7-Q2: OPEN", " [AU7-Q3] : OPEN", "AU7-Q4: OPEN", "AU1-Q4: OPEN",
+    AFR L2115 line | kind - (-) | batch B20 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q3] , answered OPEN (Open Issues Register A1
+    AFR L2331 row LC-03 | kind intent (before) | batch B00/B20 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q3] (records LC-03), answered OPEN: Open Is
   A11-56 AU7-Q4: OIR kind intent, batch B20, records LC-05; mentions 9
-    AFR L2109 line | kind - (-) | batch context B20/B21 | 11.8, Q-01 to Q-08, labelled AU7-Q1 to AU7-Q8; and, beside [AU7-Q4] , part AU1's recall question Q-04, secti
-    AFR L2109 line | kind - (-) | batch context B20/B21 | e's words, "AU7-Q1: OPEN", "AU7-Q2: OPEN", "AU7-Q3: OPEN", " [AU7-Q4] : OPEN", "AU1-Q4: OPEN", "AU7-Q5: OPEN",
-    AFR L2111 line | kind - (-) | batch context B20 | n Issues Register A11-53 to A11-56 and A11-58), and, beside [AU7-Q4] , part AU1's recall question Q-04 on FP-
-    AFR L2116 line | kind - (-) | batch context B20 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q4] , answered OPEN (Open Issues Register A1
-    AFR L2116 line | kind - (-) | batch context B20 | ABLISHED; no treatment; its question AU1-Q4 is asked beside [AU7-Q4] ); XF-48 (MATCH; not treated); the propo
-    AFR L2153 row FP-16 | kind - (-) | batch context B20 | 5.8; AU1-Q4) asked in batch B20, beside part AU7's question [AU7-Q4] , on 19-Dec-2026 and answered OPEN by Ra
-    AFR L2333 row LC-05 | kind intent (before) | batch context B20 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q4] (records LC-05), answered OPEN: Open Is
-    TCR L206 line | kind intent (before) | batch context - | ame day: the eight intent questions of part AU7 and, beside [AU7-Q4] , part AU1's recall question Q-04 on the
-    TCR L210 line | kind intent (before) | batch context B20 | roups, five intent questions, AU7-Q1 to AU7-Q5, and, beside [AU7-Q4] , part AU1's recall question on FP-16, A
+    OIR entry L7490: kind words in its heading and fields: intent; batch in its heading: B20
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | 11.8, Q-01 to Q-08, labelled AU7-Q1 to AU7-Q8; and, beside [AU7-Q4] , part AU1's recall question Q-04, secti
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | e's words, "AU7-Q1: OPEN", "AU7-Q2: OPEN", "AU7-Q3: OPEN", " [AU7-Q4] : OPEN", "AU1-Q4: OPEN", "AU7-Q5: OPEN",
+    AFR L2111 line | kind - (-) | batch B20 (AFR context) | n Issues Register A11-53 to A11-56 and A11-58), and, beside [AU7-Q4] , part AU1's recall question Q-04 on FP-
+    AFR L2116 line | kind - (-) | batch B20 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q4] , answered OPEN (Open Issues Register A1
+    AFR L2116 line | kind - (-) | batch B20 (AFR context) | ABLISHED; no treatment; its question AU1-Q4 is asked beside [AU7-Q4] ); XF-48 (MATCH; not treated); the propo
+    AFR L2153 row FP-16 | kind - (-) | batch B20 (AFR context) | 5.8; AU1-Q4) asked in batch B20, beside part AU7's question [AU7-Q4] , on 19-Dec-2026 and answered OPEN by Ra
+    AFR L2333 row LC-05 | kind intent (before) | batch B20 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q4] (records LC-05), answered OPEN: Open Is
+    TCR L206 line | kind intent (before) | batch B20/B21 (TCR context) | ame day: the eight intent questions of part AU7 and, beside [AU7-Q4] , part AU1's recall question Q-04 on the
+    TCR L210 line | kind intent (before) | batch B20 (TCR context) | roups, five intent questions, AU7-Q1 to AU7-Q5, and, beside [AU7-Q4] , part AU1's recall question on FP-16, A
   A11-57 AU1-Q4: OIR kind recall, batch B20, records FP-16; mentions 8
-    AFR L2109 line | kind recall (before) | batch context B20/B21 | -Q4, part AU1's recall question Q-04, section 5.8, labelled [AU1-Q4] , on the UNKNOWN / NOT ESTABLISHED recor
-    AFR L2109 line | kind - (-) | batch context B20/B21 | Q1: OPEN", "AU7-Q2: OPEN", "AU7-Q3: OPEN", "AU7-Q4: OPEN", " [AU1-Q4] : OPEN", "AU7-Q5: OPEN", "AU7-Q6: OPEN",
-    AFR L2111 line | kind recall (before) | batch context B20 | d, beside AU7-Q4, part AU1's recall question Q-04 on FP-16 ( [AU1-Q4] ), answered OPEN (Open Issues Register A
-    AFR L2116 line | kind recall (before) | batch context B20 | ues Register A11-56); beside it, part AU1's recall question [AU1-Q4] on the UNKNOWN / NOT ESTABLISHED record
-    AFR L2116 line | kind - (-) | batch context B20 | P-16 (UNKNOWN / NOT ESTABLISHED; no treatment; its question [AU1-Q4] is asked beside AU7-Q4); XF-48 (MATCH;
-    AFR L2153 row FP-16 | kind - (-) | batch context B20 | o treatment; the AUDIT's recall question Q-04 (section 5.8; [AU1-Q4] ) asked in batch B20, beside part AU7's
-    AFR L2333 row LC-05 | kind recall (before) | batch context B20 | sues Register A11-56; beside it, part AU1's recall question [AU1-Q4] on FP-16, answered OPEN: Open Issues Re
-    TCR L210 line | kind recall (before) | batch context B20 | 5, and, beside AU7-Q4, part AU1's recall question on FP-16, [AU1-Q4] ) and batch B21 (A12's checks, prices, s
+    OIR entry L7505: kind words in its heading and fields: recall; batch in its heading: B20
+    AFR L2109 line | kind recall (before) | batch B20/B21 (AFR context) | -Q4, part AU1's recall question Q-04, section 5.8, labelled [AU1-Q4] , on the UNKNOWN / NOT ESTABLISHED recor
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | Q1: OPEN", "AU7-Q2: OPEN", "AU7-Q3: OPEN", "AU7-Q4: OPEN", " [AU1-Q4] : OPEN", "AU7-Q5: OPEN", "AU7-Q6: OPEN",
+    AFR L2111 line | kind recall (before) | batch B20 (AFR context) | d, beside AU7-Q4, part AU1's recall question Q-04 on FP-16 ( [AU1-Q4] ), answered OPEN (Open Issues Register A
+    AFR L2116 line | kind recall (before) | batch B20 (AFR context) | ues Register A11-56); beside it, part AU1's recall question [AU1-Q4] on the UNKNOWN / NOT ESTABLISHED record
+    AFR L2116 line | kind - (-) | batch B20 (AFR context) | P-16 (UNKNOWN / NOT ESTABLISHED; no treatment; its question [AU1-Q4] is asked beside AU7-Q4); XF-48 (MATCH;
+    AFR L2153 row FP-16 | kind - (-) | batch B20 (AFR context) | o treatment; the AUDIT's recall question Q-04 (section 5.8; [AU1-Q4] ) asked in batch B20, beside part AU7's
+    AFR L2333 row LC-05 | kind recall (before) | batch B20 (AFR context) | sues Register A11-56; beside it, part AU1's recall question [AU1-Q4] on FP-16, answered OPEN: Open Issues Re
+    TCR L210 line | kind recall (before) | batch B20 (TCR context) | 5, and, beside AU7-Q4, part AU1's recall question on FP-16, [AU1-Q4] ) and batch B21 (A12's checks, prices, s
   A11-58 AU7-Q5: OIR kind intent, batch B20, records LC-08; mentions 5
-    AFR L2109 line | kind - (-) | batch context B20/B21 | Q2: OPEN", "AU7-Q3: OPEN", "AU7-Q4: OPEN", "AU1-Q4: OPEN", " [AU7-Q5] : OPEN", "AU7-Q6: OPEN", "AU7-Q7: OPEN",
-    AFR L2111 line | kind - (-) | batch context B20 | groups, the AUDIT's draft questions Q-01 to Q-05 (AU7-Q1 to [AU7-Q5] ), answered OPEN (Open Issues Register A
-    AFR L2120 line | kind - (-) | batch context B20 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q5] , answered OPEN (Open Issues Register A1
-    AFR L2336 row LC-08 | kind intent (before) | batch context B20 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q5] (records LC-08), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B20 | in four treatment groups, five intent questions, AU7-Q1 to [AU7-Q5] , and, beside AU7-Q4, part AU1's recall
+    OIR entry L7520: kind words in its heading and fields: intent; batch in its heading: B20
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | Q2: OPEN", "AU7-Q3: OPEN", "AU7-Q4: OPEN", "AU1-Q4: OPEN", " [AU7-Q5] : OPEN", "AU7-Q6: OPEN", "AU7-Q7: OPEN",
+    AFR L2111 line | kind - (-) | batch B20 (AFR context) | groups, the AUDIT's draft questions Q-01 to Q-05 (AU7-Q1 to [AU7-Q5] ), answered OPEN (Open Issues Register A
+    AFR L2120 line | kind - (-) | batch B20 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q5] , answered OPEN (Open Issues Register A1
+    AFR L2336 row LC-08 | kind intent (before) | batch B20 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q5] (records LC-08), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B20 (TCR context) | in four treatment groups, five intent questions, AU7-Q1 to [AU7-Q5] , and, beside AU7-Q4, part AU1's recall
   A11-59 AU7-Q6: OIR kind intent, batch B21, records LC-10; mentions 5
-    AFR L2109 line | kind - (-) | batch context B20/B21 | Q3: OPEN", "AU7-Q4: OPEN", "AU1-Q4: OPEN", "AU7-Q5: OPEN", " [AU7-Q6] : OPEN", "AU7-Q7: OPEN", "AU7-Q8: OPEN"
-    AFR L2122 line | kind - (-) | batch context B21 | nt groups, the AUDIT's draft questions Q-06, Q-07 and Q-08 ( [AU7-Q6] , AU7-Q7, AU7-Q8), answered OPEN (Open I
-    AFR L2127 line | kind - (-) | batch context B21 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q6] , answered OPEN (Open Issues Register A1
-    AFR L2338 row LC-10 | kind intent (before) | batch context B21 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q6] (records LC-10), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B21 | ndings in four treatment groups and three intent questions, [AU7-Q6] , AU7-Q7 and AU7-Q8): Rama answered the
+    OIR entry L7535: kind words in its heading and fields: intent; batch in its heading: B21
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | Q3: OPEN", "AU7-Q4: OPEN", "AU1-Q4: OPEN", "AU7-Q5: OPEN", " [AU7-Q6] : OPEN", "AU7-Q7: OPEN", "AU7-Q8: OPEN"
+    AFR L2122 line | kind - (-) | batch B21 (AFR context) | nt groups, the AUDIT's draft questions Q-06, Q-07 and Q-08 ( [AU7-Q6] , AU7-Q7, AU7-Q8), answered OPEN (Open I
+    AFR L2127 line | kind - (-) | batch B21 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q6] , answered OPEN (Open Issues Register A1
+    AFR L2338 row LC-10 | kind intent (before) | batch B21 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q6] (records LC-10), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B21 (TCR context) | ndings in four treatment groups and three intent questions, [AU7-Q6] , AU7-Q7 and AU7-Q8): Rama answered the
   A11-60 AU7-Q7: OIR kind intent, batch B21, records LC-15; mentions 5
-    AFR L2109 line | kind - (-) | batch context B20/B21 | Q4: OPEN", "AU1-Q4: OPEN", "AU7-Q5: OPEN", "AU7-Q6: OPEN", " [AU7-Q7] : OPEN", "AU7-Q8: OPEN" (Open Issues Reg
-    AFR L2122 line | kind - (-) | batch context B21 | s, the AUDIT's draft questions Q-06, Q-07 and Q-08 (AU7-Q6, [AU7-Q7] , AU7-Q8), answered OPEN (Open Issues Re
-    AFR L2131 line | kind - (-) | batch context B21 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q7] , answered OPEN (Open Issues Register A1
-    AFR L2343 row LC-15 | kind intent (before) | batch context B21 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q7] (records LC-15), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B21 | n four treatment groups and three intent questions, AU7-Q6, [AU7-Q7] and AU7-Q8): Rama answered the nine que
+    OIR entry L7550: kind words in its heading and fields: intent; batch in its heading: B21
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | Q4: OPEN", "AU1-Q4: OPEN", "AU7-Q5: OPEN", "AU7-Q6: OPEN", " [AU7-Q7] : OPEN", "AU7-Q8: OPEN" (Open Issues Reg
+    AFR L2122 line | kind - (-) | batch B21 (AFR context) | s, the AUDIT's draft questions Q-06, Q-07 and Q-08 (AU7-Q6, [AU7-Q7] , AU7-Q8), answered OPEN (Open Issues Re
+    AFR L2131 line | kind - (-) | batch B21 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q7] , answered OPEN (Open Issues Register A1
+    AFR L2343 row LC-15 | kind intent (before) | batch B21 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q7] (records LC-15), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B21 (TCR context) | n four treatment groups and three intent questions, AU7-Q6, [AU7-Q7] and AU7-Q8): Rama answered the nine que
   A11-61 AU7-Q8: OIR kind intent, batch B21, records LC-16; mentions 6
-    AFR L2109 line | kind intent (before) | batch context B20/B21 | of part AU7, section 11.8, Q-01 to Q-08, labelled AU7-Q1 to [AU7-Q8] ; and, beside AU7-Q4, part AU1's recall
-    AFR L2109 line | kind - (-) | batch context B20/B21 | Q4: OPEN", "AU7-Q5: OPEN", "AU7-Q6: OPEN", "AU7-Q7: OPEN", " [AU7-Q8] : OPEN" (Open Issues Register A11-53 to
-    AFR L2122 line | kind - (-) | batch context B21 | UDIT's draft questions Q-06, Q-07 and Q-08 (AU7-Q6, AU7-Q7, [AU7-Q8] ), answered OPEN (Open Issues Register A
-    AFR L2132 line | kind - (-) | batch context B21 | forward as a Phase 2 input; not split out. Intent question: [AU7-Q8] , answered OPEN (Open Issues Register A1
-    AFR L2344 row LC-16 | kind intent (before) | batch context B21 | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q8] (records LC-16), answered OPEN: Open Is
-    TCR L210 line | kind intent (before) | batch context B21 | tment groups and three intent questions, AU7-Q6, AU7-Q7 and [AU7-Q8] ): Rama answered the nine questions OPEN
-  mentions: {'AFR': 264, 'TCR': 39}
+    OIR entry L7565: kind words in its heading and fields: intent; batch in its heading: B21
+    AFR L2109 line | kind intent (before) | batch B20/B21 (AFR context) | of part AU7, section 11.8, Q-01 to Q-08, labelled AU7-Q1 to [AU7-Q8] ; and, beside AU7-Q4, part AU1's recall
+    AFR L2109 line | kind - (-) | batch B20/B21 (AFR context) | Q4: OPEN", "AU7-Q5: OPEN", "AU7-Q6: OPEN", "AU7-Q7: OPEN", " [AU7-Q8] : OPEN" (Open Issues Register A11-53 to
+    AFR L2122 line | kind - (-) | batch B21 (AFR context) | UDIT's draft questions Q-06, Q-07 and Q-08 (AU7-Q6, AU7-Q7, [AU7-Q8] ), answered OPEN (Open Issues Register A
+    AFR L2132 line | kind - (-) | batch B21 (AFR context) | forward as a Phase 2 input; not split out. Intent question: [AU7-Q8] , answered OPEN (Open Issues Register A1
+    AFR L2344 row LC-16 | kind intent (before) | batch B21 (AFR context) | read-back confirmed by Rama on 19-Dec-2026; intent question [AU7-Q8] (records LC-16), answered OPEN: Open Is
+    TCR L210 line | kind intent (before) | batch B21 (TCR context) | tment groups and three intent questions, AU7-Q6, AU7-Q7 and [AU7-Q8] ): Rama answered the nine questions OPEN
+  mentions: {'AFR': 258, 'TCR': 39}; with a kind word attached: {'AFR': 95, 'TCR': 25}; OIR entries read against their summary rows: 56
 
-D. OIR ENTRIES CITED IN THE AFR AND THE TCR (single IDs and ranges): BATCH OF THE CITING PLACE, STATUS WORDS
-  AFR L1919 line: A11-04 | context batches B01 | OIR A11-04 B00 | CHECK
-  AFR L1942 line: A11-04 | context batches B04 | OIR A11-04 B00 | CHECK
-  AFR L1943 line: A11-13 | context batches B04 | OIR A11-13 B02 | CHECK
-  AFR L1944 line: A11-02 | context batches B04 | OIR A11-02 B00 | CHECK
-  AFR L1988 line: A11-03 | context batches B09 | OIR A11-03 B00 | CHECK
-  AFR L2005 line: A11-05 | context batches B11 | OIR A11-05 B00 | CHECK
-  AFR L2022 line: A11-05 | context batches B12 | OIR A11-05 B00 | CHECK
-  AFR L2027 line: A11-01 | context batches B13/B14/B15 | OIR A11-01 B00 | CHECK
-  AFR L2027 line: A11-02 | context batches B13/B14/B15 | OIR A11-02 B00 | CHECK
-  AFR L2032 line: A11-02 | context batches B13 | OIR A11-02 B00 | CHECK
-  AFR L2033 line: A11-01 | context batches B13 | OIR A11-01 B00 | CHECK
-  AFR L2034 line: A11-02 | context batches B13 | OIR A11-02 B00 | CHECK
-  AFR L2035 line: A11-02 | context batches B13 | OIR A11-02 B00 | CHECK
-  AFR L2045 line: A11-02 | context batches B14 | OIR A11-02 B00 | CHECK
-  AFR L2047 line: A11-02 | context batches B14 | OIR A11-02 B00 | CHECK
-  AFR L2048 line: A11-02 | context batches B14 | OIR A11-02 B00 | CHECK
-  AFR L2063 line: A11-02 | context batches B15 | OIR A11-02 B00 | CHECK
-  AFR L2065 line: A11-01 | context batches B16/B17/B18/B19 | OIR A11-01 B00 | CHECK
-  AFR L2065 line: A11-02 | context batches B16/B17/B18/B19 | OIR A11-02 B00 | CHECK
-  AFR L2109 line: A11-02 | context batches B20/B21 | OIR A11-02 B00 | CHECK
-  AFR L2109 line: A11-03 | context batches B20/B21 | OIR A11-03 B00 | CHECK
-  AFR L2109 line: A11-04 | context batches B20/B21 | OIR A11-04 B00 | CHECK
-  AFR L2115 line: A11-02 | context batches B20 | OIR A11-02 B00 | CHECK
-  AFR L2118 line: A11-02 | context batches B20 | OIR A11-02 B00 | CHECK
-  AFR L2119 line: A11-04 | context batches B20 | OIR A11-04 B00 | CHECK
-  AFR L2128 line: A11-03 | context batches B21 | OIR A11-03 B00 | CHECK
-  TCR L206 line: A11-53 to A11-61 | context batches B01/B02 | OIR A11-53 B20, A11-54 B20, A11-55 B20, A11-56 B20, A11-57 B20, A11-58 B20, A11-59 B21, A11-60 B21, A11-61 B21 | CHECK
-  TCR L210 line: A11-53 to A11-61 | context batches B01/B02 | OIR A11-53 B20, A11-54 B20, A11-55 B20, A11-56 B20, A11-57 B20, A11-58 B20, A11-59 B21, A11-60 B21, A11-61 B21 | CHECK
-  TCR L211 line: A11-84 | context batches B01/B02 | OIR A11-84 - | CHECK
-  citations read: 215 (only those outside their batch context or not OPEN are printed above; TCR citations outside the context are printed for reading, not counted as differences unless listed in F)
+C2. 'INTENT / RECALL / CONFIRMATION QUESTION' PHRASES THAT NAME RECORDS WITH A BATCH, A QUESTION ID OR 'ON <record>'
+  AFR L1907 line: 'recall question' with FP-16 in B20; OIR entries naming FP-16 in B20: A11-57 (recall AU1-Q4)
+  AFR L1907 line: 'recall question' with SB-32 in B08; OIR entries naming SB-32 in B08: A11-30 (intent Q3b)
+  AFR L1907 line: 'recall question' with SH-29 in B16; OIR entries naming SH-29 in B16: A11-50 (recall AU6-Q5a), A11-51 (recall AU6-Q5b), A11-52 (recall AU6-Q5c)
+  AFR L1917 line: 'intent question Q-01a'; OIR A11-06 kind intent
+  AFR L1924 line: 'intent question Q-02'; OIR A11-12 kind intent
+  AFR L2116 line: 'recall question AU1-Q4'; OIR A11-57 kind recall
+  AFR L2138 row FP-01: 'intent question Q-01a'; OIR A11-06 kind intent
+  AFR L2139 row FP-02: 'intent question Q-01a'; OIR A11-06 kind intent
+  AFR L2140 row FP-03: 'intent question Q-02'; OIR A11-12 kind intent
+  AFR L2141 row FP-04: 'intent question Q-02'; OIR A11-12 kind intent
+  AFR L2143 row FP-06: 'intent question Q-03a'; OIR A11-08 kind intent
+  AFR L2144 row FP-07: 'intent question Q-03b'; OIR A11-09 kind intent
+  AFR L2152 row FP-15: 'intent question Q-02'; OIR A11-12 kind intent
+  AFR L2156 row FP-19: 'intent question Q-05'; OIR A11-10 kind intent
+  AFR L2157 row FP-36: 'intent question Q-06'; OIR A11-13 kind intent
+  AFR L2158 row FP-40: 'intent question Q-07'; OIR A11-11 kind intent
+  AFR L2192 row SB-01: 'intent question Q1'; OIR A11-22 kind intent
+  AFR L2193 row SB-03: 'confirmation question Q3a'; OIR A11-29 kind confirmation
+  AFR L2194 row SB-04: 'intent question Q3b'; OIR A11-30 kind intent
+  AFR L2195 row SB-05: 'intent question Q4'; OIR A11-25 kind intent
+  AFR L2196 row SB-06: 'intent question Q4'; OIR A11-25 kind intent
+  AFR L2209 row SB-19: 'intent question Q5'; OIR A11-26 kind intent
+  AFR L2222 row SB-32: 'recall question Q3b'; OIR A11-30 kind intent
+  AFR L2228 row XF-03: 'intent question AU4-Q3a'; OIR A11-33 kind intent
+  AFR L2228 row XF-03: 'intent question AU4-Q3b'; OIR A11-34 kind intent
+  AFR L2228 row XF-03: 'intent question AU4-Q3c'; OIR A11-35 kind intent
+  AFR L2234 row XF-09: 'intent question AU4-Q1'; OIR A11-31 kind intent
+  AFR L2241 row XF-16: 'intent question AU4-Q2'; OIR A11-32 kind intent
+  AFR L2265 row GT-01: 'intent question AU5-Q1'; OIR A11-37 kind intent
+  AFR L2266 row GT-02: 'intent question AU5-Q2'; OIR A11-38 kind intent
+  AFR L2268 row GT-04: 'intent question AU5-Q3'; OIR A11-39 kind intent
+  AFR L2274 row GT-10: 'intent question AU5-Q4'; OIR A11-40 kind intent
+  AFR L2277 row GT-13: 'intent question AU5-Q5'; OIR A11-41 kind intent
+  AFR L2282 row GT-18: 'intent question AU5-Q6'; OIR A11-42 kind intent
+  AFR L2284 row GT-20: 'intent question AU5-Q7'; OIR A11-43 kind intent
+  AFR L2298 row SH-01: 'intent question AU6-Q1'; OIR A11-46 kind intent
+  AFR L2302 row SH-05: 'intent question AU6-Q3'; OIR A11-48 kind intent
+  AFR L2303 row SH-06: 'intent question AU6-Q2'; OIR A11-47 kind intent
+  AFR L2319 row SH-22: 'intent question AU6-Q4'; OIR A11-49 kind intent
+  AFR L2329 row LC-01: 'intent question AU7-Q1'; OIR A11-53 kind intent
+  AFR L2330 row LC-02: 'intent question AU7-Q2'; OIR A11-54 kind intent
+  AFR L2331 row LC-03: 'intent question AU7-Q3'; OIR A11-55 kind intent
+  AFR L2333 row LC-05: 'intent question AU7-Q4'; OIR A11-56 kind intent
+  AFR L2333 row LC-05: 'recall question AU1-Q4'; OIR A11-57 kind recall
+  AFR L2336 row LC-08: 'intent question AU7-Q5'; OIR A11-58 kind intent
+  AFR L2338 row LC-10: 'intent question AU7-Q6'; OIR A11-59 kind intent
+  AFR L2343 row LC-15: 'intent question AU7-Q7'; OIR A11-60 kind intent
+  AFR L2344 row LC-16: 'intent question AU7-Q8'; OIR A11-61 kind intent
+  TCR L210 line: 'recall question(s) on SH-29'; OIR recall entries naming SH-29: A11-50, A11-51, A11-52
+  TCR L210 line: 'recall question(s) on FP-16'; OIR recall entries naming FP-16: A11-57
+  OIR L6585 line: 'intent question Q-01a'; OIR A11-06 kind intent
+  OIR L6586 line: 'intent question Q-01b'; OIR A11-07 kind intent
+  OIR L6587 line: 'intent question Q-03a'; OIR A11-08 kind intent
+  OIR L6588 line: 'intent question Q-03b'; OIR A11-09 kind intent
+  OIR L6589 line: 'intent question Q-05'; OIR A11-10 kind intent
+  OIR L6590 line: 'intent question Q-07'; OIR A11-11 kind intent
+  OIR L6591 line: 'intent question Q-02'; OIR A11-12 kind intent
+  OIR L6592 line: 'intent question Q-06'; OIR A11-13 kind intent
+  OIR L6601 line: 'intent question Q1'; OIR A11-22 kind intent
+  OIR L6602 line: 'confirmation question Q2a'; OIR A11-23 kind confirmation
+  OIR L6603 line: 'confirmation question Q2b'; OIR A11-24 kind confirmation
+  OIR L6604 line: 'intent question Q4'; OIR A11-25 kind intent
+  OIR L6605 line: 'intent question Q5'; OIR A11-26 kind intent
+  OIR L6606 line: 'confirmation question Q6a'; OIR A11-27 kind confirmation
+  OIR L6607 line: 'confirmation question Q6b'; OIR A11-28 kind confirmation
+  OIR L6608 line: 'confirmation question Q3a'; OIR A11-29 kind confirmation
+  OIR L6609 line: 'intent question Q3b'; OIR A11-30 kind intent
+  OIR L6610 line: 'intent question AU4-Q1'; OIR A11-31 kind intent
+  OIR L6611 line: 'intent question AU4-Q2'; OIR A11-32 kind intent
+  OIR L6612 line: 'intent question AU4-Q3a'; OIR A11-33 kind intent
+  OIR L6613 line: 'intent question AU4-Q3b'; OIR A11-34 kind intent
+  OIR L6614 line: 'intent question AU4-Q3c'; OIR A11-35 kind intent
+  OIR L6616 line: 'intent question AU5-Q1'; OIR A11-37 kind intent
+  OIR L6617 line: 'intent question AU5-Q2'; OIR A11-38 kind intent
+  OIR L6618 line: 'intent question AU5-Q3'; OIR A11-39 kind intent
+  OIR L6619 line: 'intent question AU5-Q4'; OIR A11-40 kind intent
+  OIR L6620 line: 'intent question AU5-Q5'; OIR A11-41 kind intent
+  OIR L6621 line: 'intent question AU5-Q6'; OIR A11-42 kind intent
+  OIR L6622 line: 'intent question AU5-Q7'; OIR A11-43 kind intent
+  OIR L6625 line: 'intent question AU6-Q1'; OIR A11-46 kind intent
+  OIR L6626 line: 'intent question AU6-Q2'; OIR A11-47 kind intent
+  OIR L6627 line: 'intent question AU6-Q3'; OIR A11-48 kind intent
+  OIR L6628 line: 'intent question AU6-Q4'; OIR A11-49 kind intent
+  OIR L6629 line: 'recall question AU6-Q5a'; OIR A11-50 kind recall
+  OIR L6630 line: 'recall question AU6-Q5b'; OIR A11-51 kind recall
+  OIR L6631 line: 'recall question AU6-Q5c'; OIR A11-52 kind recall
+  OIR L6632 line: 'intent question AU7-Q1'; OIR A11-53 kind intent
+  OIR L6633 line: 'intent question AU7-Q2'; OIR A11-54 kind intent
+  OIR L6634 line: 'intent question AU7-Q3'; OIR A11-55 kind intent
+  OIR L6635 line: 'intent question AU7-Q4'; OIR A11-56 kind intent
+  OIR L6636 line: 'recall question AU1-Q4'; OIR A11-57 kind recall
+  OIR L6637 line: 'intent question AU7-Q5'; OIR A11-58 kind intent
+  OIR L6638 line: 'intent question AU7-Q6'; OIR A11-59 kind intent
+  OIR L6639 line: 'intent question AU7-Q7'; OIR A11-60 kind intent
+  OIR L6640 line: 'intent question AU7-Q8'; OIR A11-61 kind intent
+  OIR L6746 line: 'intent question Q-01a'; OIR A11-06 kind intent
+  OIR L6761 line: 'intent question Q-01b'; OIR A11-07 kind intent
+  OIR L6776 line: 'intent question Q-03a'; OIR A11-08 kind intent
+  OIR L6791 line: 'intent question Q-03b'; OIR A11-09 kind intent
+  OIR L6806 line: 'intent question Q-05'; OIR A11-10 kind intent
+  OIR L6821 line: 'intent question Q-07'; OIR A11-11 kind intent
+  OIR L6836 line: 'intent question Q-02'; OIR A11-12 kind intent
+  OIR L6851 line: 'intent question Q-06'; OIR A11-13 kind intent
+  OIR L6986 line: 'intent question Q1'; OIR A11-22 kind intent
+  OIR L7001 line: 'confirmation question Q2a'; OIR A11-23 kind confirmation
+  OIR L7016 line: 'confirmation question Q2b'; OIR A11-24 kind confirmation
+  OIR L7031 line: 'intent question Q4'; OIR A11-25 kind intent
+  OIR L7046 line: 'intent question Q5'; OIR A11-26 kind intent
+  OIR L7061 line: 'confirmation question Q6a'; OIR A11-27 kind confirmation
+  OIR L7076 line: 'confirmation question Q6b'; OIR A11-28 kind confirmation
+  OIR L7091 line: 'confirmation question Q3a'; OIR A11-29 kind confirmation
+  OIR L7106 line: 'intent question Q3b'; OIR A11-30 kind intent
+  OIR L7121 line: 'intent question AU4-Q1'; OIR A11-31 kind intent
+  OIR L7136 line: 'intent question AU4-Q2'; OIR A11-32 kind intent
+  OIR L7151 line: 'intent question AU4-Q3a'; OIR A11-33 kind intent
+  OIR L7166 line: 'intent question AU4-Q3b'; OIR A11-34 kind intent
+  OIR L7181 line: 'intent question AU4-Q3c'; OIR A11-35 kind intent
+  OIR L7211 line: 'intent question AU5-Q1'; OIR A11-37 kind intent
+  OIR L7226 line: 'intent question AU5-Q2'; OIR A11-38 kind intent
+  OIR L7241 line: 'intent question AU5-Q3'; OIR A11-39 kind intent
+  OIR L7256 line: 'intent question AU5-Q4'; OIR A11-40 kind intent
+  OIR L7271 line: 'intent question AU5-Q5'; OIR A11-41 kind intent
+  OIR L7286 line: 'intent question AU5-Q6'; OIR A11-42 kind intent
+  OIR L7301 line: 'intent question AU5-Q7'; OIR A11-43 kind intent
+  OIR L7346 line: 'intent question AU6-Q1'; OIR A11-46 kind intent
+  OIR L7361 line: 'intent question AU6-Q2'; OIR A11-47 kind intent
+  OIR L7376 line: 'intent question AU6-Q3'; OIR A11-48 kind intent
+  OIR L7391 line: 'intent question AU6-Q4'; OIR A11-49 kind intent
+  OIR L7406 line: 'recall question AU6-Q5a'; OIR A11-50 kind recall
+  OIR L7421 line: 'recall question AU6-Q5b'; OIR A11-51 kind recall
+  OIR L7436 line: 'recall question AU6-Q5c'; OIR A11-52 kind recall
+  OIR L7451 line: 'intent question AU7-Q1'; OIR A11-53 kind intent
+  OIR L7466 line: 'intent question AU7-Q2'; OIR A11-54 kind intent
+  OIR L7481 line: 'intent question AU7-Q3'; OIR A11-55 kind intent
+  OIR L7496 line: 'intent question AU7-Q4'; OIR A11-56 kind intent
+  OIR L7511 line: 'recall question AU1-Q4'; OIR A11-57 kind recall
+  OIR L7526 line: 'intent question AU7-Q5'; OIR A11-58 kind intent
+  OIR L7541 line: 'intent question AU7-Q6'; OIR A11-59 kind intent
+  OIR L7556 line: 'intent question AU7-Q7'; OIR A11-60 kind intent
+  OIR L7571 line: 'intent question AU7-Q8'; OIR A11-61 kind intent
+  phrases checked: 140
+
+D. OIR ENTRIES CITED IN THE AFR AND THE TCR (single IDs and ranges): BATCH OF THE CITING PLACE, STATUS WORDS;
+   D2: each single citation of a routing entry (A11-01 to A11-05) with the STUDY item named beside it
+  D2 AFR L1919 line: A11-04 named with P7-S132 SQ2 (after it); OIR: P7-S132 SQ2
+  D2 AFR L1988 line: A11-03 named with P7-S132 SQ1 (after it); OIR: P7-S132 SQ1
+  D2 AFR L2005 line: A11-05 named with P7-S132 SQ3 (after it); OIR: P7-S132 SQ3
+  D2 AFR L2022 line: A11-05 named with P7-S132 SQ3 (after it); OIR: P7-S132 SQ3
+  D2 AFR L2027 line: A11-01 named with P7-S129 (before it); OIR: P7-S129
+  D2 AFR L2027 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2032 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2033 line: A11-01 named with P7-S129 (before it); OIR: P7-S129
+  D2 AFR L2034 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2035 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2045 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2047 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2048 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2063 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2065 line: A11-01 named with P7-S129 (before it); OIR: P7-S129
+  D2 AFR L2065 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2109 line: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2109 line: A11-03 named with P7-S132 SQ1 (before it); OIR: P7-S132 SQ1
+  D2 AFR L2109 line: A11-04 named with P7-S132 SQ2 (before it); OIR: P7-S132 SQ2
+  D2 AFR L2115 line: A11-02 named with P7-S130 (after it); OIR: P7-S130
+  D2 AFR L2118 line: A11-02 named with P7-S130 (after it); OIR: P7-S130
+  D2 AFR L2119 line: A11-04 named with P7-S132 SQ2 (after it); OIR: P7-S132 SQ2
+  D2 AFR L2128 line: A11-03 named with P7-S132 SQ1 (after it); OIR: P7-S132 SQ1
+  D2 AFR L2139 row FP-02: A11-04 named with P7-S132 SQ2 (before it); OIR: P7-S132 SQ2
+  D2 AFR L2185 row RQ-27: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2187 row RQ-29: A11-04 named with P7-S132 SQ2 (before it); OIR: P7-S132 SQ2
+  D2 AFR L2243 row XF-18: A11-05 named with P7-S132 SQ3 (before it); OIR: P7-S132 SQ3
+  D2 AFR L2256 row XF-32: A11-05 named with P7-S132 SQ3 (before it); OIR: P7-S132 SQ3
+  D2 AFR L2266 row GT-02: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2267 row GT-03: A11-01 named with P7-S129 (before it); OIR: P7-S129
+  D2 AFR L2268 row GT-04: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2270 row GT-06: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2272 row GT-08: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2287 row GT-23: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2296 row GT-32: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2297 row GT-51: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2331 row LC-03: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2334 row LC-06: A11-02 named with P7-S130 (before it); OIR: P7-S130
+  D2 AFR L2335 row LC-07: A11-04 named with P7-S132 SQ2 (before it); OIR: P7-S132 SQ2
+  D2 AFR L2339 row LC-11: A11-03 named with P7-S132 SQ1 (before it); OIR: P7-S132 SQ1
+  citations read: 215; outside the batch context of the citing place (B22 places and records entries aside): 26 (each listed in F or in G); single routing-entry citations: 42
 
 E. READINGS R-1 TO R-5 WITH THEIR RECORDS; DEVIATION NUMBERS C-19 TO C-39
   R-1: OIR records RQ-06; named with RQ-06 in: AFR L1932, AFR L1935, OIR L6903
@@ -823,76 +1032,64 @@ E. READINGS R-1 TO R-5 WITH THEIR RECORDS; DEVIATION NUMBERS C-19 TO C-39
   C-19 to C-37: OIR A11-82 status: OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independ | other places: TCR L206 (neither accepted nor rejected); TCR L210; TCR L211
   C-38 and C-39: OIR A11-84 status: OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified;  | other places: TCR L206 (neither accepted nor rejected); TCR L211 (neither accepted nor rejected)
 
-F. DIFFERENCES FOUND: 72
-  B1 FP-02: batches in the AFR differ: row ['B00', 'B01'], decision lines ['B01']
-  B5 FP-02: OIR question or reading entries cited by its AFR row ['A11-04', 'A11-06', 'A11-07']; OIR question or reading entries naming it as a record ['A11-06', 'A11-07']
-  B1 GT-02: batches in the AFR differ: row ['B00', 'B13'], decision lines ['B13']
-  B5 GT-02: OIR question or reading entries cited by its AFR row ['A11-02', 'A11-38']; OIR question or reading entries naming it as a record ['A11-38']
-  B1 GT-03: batches in the AFR differ: row ['B00', 'B13'], decision lines ['B13']
-  B5 GT-03: OIR question or reading entries cited by its AFR row ['A11-01']; OIR question or reading entries naming it as a record none
-  B1 GT-04: batches in the AFR differ: row ['B00', 'B13'], decision lines ['B13']
-  B5 GT-04: OIR question or reading entries cited by its AFR row ['A11-02', 'A11-39']; OIR question or reading entries naming it as a record ['A11-39']
-  B1 GT-06: batches in the AFR differ: row ['B00', 'B14'], decision lines ['B14']
-  B5 GT-06: OIR question or reading entries cited by its AFR row ['A11-02']; OIR question or reading entries naming it as a record none
-  B1 GT-08: batches in the AFR differ: row ['B00', 'B13'], decision lines ['B13']
-  B5 GT-08: OIR question or reading entries cited by its AFR row ['A11-02']; OIR question or reading entries naming it as a record none
-  B1 GT-23: batches in the AFR differ: row ['B00', 'B14'], decision lines ['B14']
-  B5 GT-23: OIR question or reading entries cited by its AFR row ['A11-02']; OIR question or reading entries naming it as a record none
-  B1 GT-32: batches in the AFR differ: row ['B00', 'B15'], decision lines ['B15']
-  B5 GT-32: OIR question or reading entries cited by its AFR row ['A11-02']; OIR question or reading entries naming it as a record none
-  B1 GT-51: batches in the AFR differ: row ['B00', 'B14'], decision lines ['B14']
-  B5 GT-51: OIR question or reading entries cited by its AFR row ['A11-02']; OIR question or reading entries naming it as a record none
-  B1 LC-03: batches in the AFR differ: row ['B00', 'B20'], decision lines ['B20']
-  B5 LC-03: OIR question or reading entries cited by its AFR row ['A11-02', 'A11-55']; OIR question or reading entries naming it as a record ['A11-55']
-  B5 LC-05: OIR question or reading entries cited by its AFR row ['A11-56', 'A11-57']; OIR question or reading entries naming it as a record ['A11-56']
-  B1 LC-06: batches in the AFR differ: row ['B00', 'B20'], decision lines ['B20']
-  B5 LC-06: OIR question or reading entries cited by its AFR row ['A11-02']; OIR question or reading entries naming it as a record none
-  B1 LC-07: batches in the AFR differ: row ['B00', 'B20'], decision lines ['B20']
-  B5 LC-07: OIR question or reading entries cited by its AFR row ['A11-04']; OIR question or reading entries naming it as a record none
-  B1 LC-11: batches in the AFR differ: row ['B00', 'B21'], decision lines ['B21']
-  B5 LC-11: OIR question or reading entries cited by its AFR row ['A11-03']; OIR question or reading entries naming it as a record none
-  B1 RQ-27: batches in the AFR differ: row ['B00', 'B04'], decision lines ['B04']
-  B5 RQ-27: OIR question or reading entries cited by its AFR row ['A11-02', 'A11-19']; OIR question or reading entries naming it as a record ['A11-19']
-  B1 RQ-29: batches in the AFR differ: row ['B00', 'B04'], decision lines ['B04']
-  B5 RQ-29: OIR question or reading entries cited by its AFR row ['A11-04']; OIR question or reading entries naming it as a record none
-  B1 XF-18: batches in the AFR differ: row ['B00', 'B11'], decision lines ['B11']
-  B5 XF-18: OIR question or reading entries cited by its AFR row ['A11-05']; OIR question or reading entries naming it as a record none
-  B1 XF-32: batches in the AFR differ: row ['B00', 'B12'], decision lines ['B12']
-  B5 XF-32: OIR question or reading entries cited by its AFR row ['A11-05']; OIR question or reading entries naming it as a record none
-  C A11-10 Q-05: OIR batch B01; AFR L2111 line in batch context B20 (four treatment groups, the AUDIT's draft questions Q-01 to [Q-05] (AU7-Q1 to AU7-Q5), answered OPEN (Open)
-  C A11-11 Q-07: OIR batch B01; AFR L2059 line in batch context B15 (whose item numbers these are): Audit Findings Register: A03 [Q-07] (the recreate commits the old status fi)
-  C A11-11 Q-07: OIR batch B01; AFR L2122 line in batch context B21 (in four treatment groups, the AUDIT's draft questions Q-06, [Q-07] and Q-08 (AU7-Q6, AU7-Q7, AU7-Q8), answ)
-  C A11-13 Q-06: OIR batch B02; AFR L1943 line in batch context B04 (reopened): RQ-13: Open Issues Register A11-13 (batch B02's [Q-06] , answered OPEN; related to D-03, kept s)
-  C A11-13 Q-06: OIR batch B02; AFR L2055 line in batch context B15 (whose item numbers these are): Audit Findings Register: A03 [Q-06] (the GTT close as separate commits, wit)
-  C A11-13 Q-06: OIR batch B02; AFR L2058 line in batch context B15 (whose item numbers these are): Audit Findings Register: A03 [Q-06] (the GTT exit as a sequence of separate)
-  C A11-13 Q-06: OIR batch B02; AFR L2122 line in batch context B21 (C-16, in four treatment groups, the AUDIT's draft questions [Q-06] , Q-07 and Q-08 (AU7-Q6, AU7-Q7, AU7-Q8))
-  C A11-30 Q3b: OIR kind intent; AFR L1968 line says confirmation (into Q3a and Q3b, section 7.8, Q3a a confirmation question, [Q3b] also naming the UNKNOWN / NOT ESTABLISH)
+F. DIFFERENCES FOUND: 3
   C A11-30 Q3b: OIR kind intent; AFR L2222 row SB-32 says recall (HED items receive no treatment; the AUDIT's recall question [Q3b] (section 7.8; records SB-04 and SB-32))
-  C A11-30 Q3b: OIR kind intent; TCR L210 line says confirmation (groups and two questions, Q3a, a confirmation question, and [Q3b] ): Rama answered the nine questions OPEN)
-  C A11-36 R-3: OIR batch B11; TCR L206 line in batch context B22 (uestions of part AU4 and the contested KNOWN DEFECT reading [R-3] of XF-22 answered OPEN (Open Issues Reg)
-  D AFR L1919 line: cites A11-04 in batch context B01; OIR batches A11-04 B00
-  D AFR L1942 line: cites A11-04 in batch context B04; OIR batches A11-04 B00
-  D AFR L1943 line: cites A11-13 in batch context B04; OIR batches A11-13 B02
-  D AFR L1944 line: cites A11-02 in batch context B04; OIR batches A11-02 B00
-  D AFR L1988 line: cites A11-03 in batch context B09; OIR batches A11-03 B00
-  D AFR L2005 line: cites A11-05 in batch context B11; OIR batches A11-05 B00
-  D AFR L2022 line: cites A11-05 in batch context B12; OIR batches A11-05 B00
-  D AFR L2027 line: cites A11-01 in batch context B13/B14/B15; OIR batches A11-01 B00
-  D AFR L2027 line: cites A11-02 in batch context B13/B14/B15; OIR batches A11-02 B00
-  D AFR L2032 line: cites A11-02 in batch context B13; OIR batches A11-02 B00
-  D AFR L2033 line: cites A11-01 in batch context B13; OIR batches A11-01 B00
-  D AFR L2034 line: cites A11-02 in batch context B13; OIR batches A11-02 B00
-  D AFR L2035 line: cites A11-02 in batch context B13; OIR batches A11-02 B00
-  D AFR L2045 line: cites A11-02 in batch context B14; OIR batches A11-02 B00
-  D AFR L2047 line: cites A11-02 in batch context B14; OIR batches A11-02 B00
-  D AFR L2048 line: cites A11-02 in batch context B14; OIR batches A11-02 B00
-  D AFR L2063 line: cites A11-02 in batch context B15; OIR batches A11-02 B00
-  D AFR L2065 line: cites A11-01 in batch context B16/B17/B18/B19; OIR batches A11-01 B00
-  D AFR L2065 line: cites A11-02 in batch context B16/B17/B18/B19; OIR batches A11-02 B00
-  D AFR L2109 line: cites A11-02 in batch context B20/B21; OIR batches A11-02 B00
-  D AFR L2109 line: cites A11-03 in batch context B20/B21; OIR batches A11-03 B00
-  D AFR L2109 line: cites A11-04 in batch context B20/B21; OIR batches A11-04 B00
-  D AFR L2115 line: cites A11-02 in batch context B20; OIR batches A11-02 B00
-  D AFR L2118 line: cites A11-02 in batch context B20; OIR batches A11-02 B00
-  D AFR L2119 line: cites A11-04 in batch context B20; OIR batches A11-04 B00
-  D AFR L2128 line: cites A11-03 in batch context B21; OIR batches A11-03 B00
+  C2 AFR L1907 line: 'recall question' with SB-32 in B08; the OIR entries naming SB-32 in B08 are A11-30 (intent question Q3b)
+  C2 AFR L2222 row SB-32: 'recall question Q3b'; OIR A11-30 records it as intent question Q3b (TABLISHED items receive no treatment; the AUDIT's [recall question] Q3b (section 7.8; records SB-04 and SB-32) asked in batch B08 on 18-Dec-2026 and answered)
+
+G. SET APART WITH THE REASON (read; not differences): 55
+  B1 FP-02: AFR row L2139 names batch B00 beside B01: the routing batch (OIR A11-04, kind routing, names the record)
+  B1 GT-02: AFR row L2266 names batch B00 beside B13: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 GT-03: AFR row L2267 names batch B00 beside B13: the routing batch (OIR A11-01, kind routing, names the record)
+  B1 GT-04: AFR row L2268 names batch B00 beside B13: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 GT-06: AFR row L2270 names batch B00 beside B14: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 GT-08: AFR row L2272 names batch B00 beside B13: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 GT-23: AFR row L2287 names batch B00 beside B14: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 GT-32: AFR row L2296 names batch B00 beside B15: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 GT-51: AFR row L2297 names batch B00 beside B14: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 LC-03: AFR row L2331 names batch B00 beside B20: the routing batch (OIR A11-02, kind routing, names the record)
+  B5 LC-05: AFR row L2333 cites A11-57 (recall, batch B20), which does not name it as a record; the entry's own text names LC-05; row text: s Register A11-56; beside it, part AU1's recall question AU1-Q4 on FP-16, answered OPEN: Open Issues Register [A11-57] | A11 batch B20, group B20-TG
+  B1 LC-06: AFR row L2334 names batch B00 beside B20: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 LC-07: AFR row L2335 names batch B00 beside B20: the routing batch (OIR A11-04, kind routing, names the record)
+  B1 LC-11: AFR row L2339 names batch B00 beside B21: the routing batch (OIR A11-03, kind routing, names the record)
+  B1 RQ-27: AFR row L2185 names batch B00 beside B04: the routing batch (OIR A11-02, kind routing, names the record)
+  B1 RQ-29: AFR row L2187 names batch B00 beside B04: the routing batch (OIR A11-04, kind routing, names the record)
+  B1 XF-18: AFR row L2243 names batch B00 beside B11: the routing batch (OIR A11-05, kind routing, names the record)
+  B1 XF-32: AFR row L2256 names batch B00 beside B12: the routing batch (OIR A11-05, kind routing, names the record)
+  C A11-10 Q-05: AFR L2111 line: part AU7's draft question number (four treatment groups, the AUDIT's draft questions Q-01 to [Q-05] (AU7-Q1 to AU7-Q5), answered OPEN (Open)
+  C A11-11 Q-07: AFR L2059 line: another topic's question (whose item numbers these are): Audit Findings Register: A03 [Q-07] (the recreate commits the old status fi)
+  C A11-11 Q-07: AFR L2122 line: part AU7's draft question number (in four treatment groups, the AUDIT's draft questions Q-06, [Q-07] and Q-08 (AU7-Q6, AU7-Q7, AU7-Q8), answ)
+  C A11-13 Q-06: AFR L2055 line: another topic's question (whose item numbers these are): Audit Findings Register: A03 [Q-06] (the GTT close as separate commits, wit)
+  C A11-13 Q-06: AFR L2058 line: another topic's question (whose item numbers these are): Audit Findings Register: A03 [Q-06] (the GTT exit as a sequence of separate)
+  C A11-13 Q-06: AFR L2122 line: part AU7's draft question number (C-16, in four treatment groups, the AUDIT's draft questions [Q-06] , Q-07 and Q-08 (AU7-Q6, AU7-Q7, AU7-Q8))
+  C A11-36 R-3: OIR entry L7190 uses more than one kind word (intent, reading); the summary row: reading
+  D AFR L1919 line: cites A11-04 in batch context B01, with its own batch stated beside it (B00): Issues Register A10-37: a missing fill price can be used as 0.0; treatment OPEN); FP-02: Open Issues Register [A11-04] (batch B00, P7-S132 SQ2, OPEN FOR RAMA); FP-09: A
+  D2 AFR L1942 line: cites A11-04 without naming the STUDY item beside it: r entries it touches (context only; unchanged, not reopened): RQ-29: Open Issues Register [A11-04] (batch B00, answered OPEN; the result d
+  D AFR L1942 line: cites A11-04 in batch context B04, with its own batch stated beside it (B00): Earlier register entries it touches (context only; unchanged, not reopened): RQ-29: Open Issues Register [A11-04] (batch B00, answered OPEN; the result does not tu
+  D AFR L1943 line: cites A11-13 in batch context B04, with its own batch stated beside it (B02): Earlier register entries it touches (context only; unchanged, not reopened): RQ-13: Open Issues Register [A11-13] (batch B02's Q-06, answered OPEN; related to D-03
+  D2 AFR L1944 line: cites A11-02 without naming the STUDY item beside it: r entries it touches (context only; unchanged, not reopened): RQ-27: Open Issues Register [A11-02] (batch B00, answered OPEN; the result d
+  D AFR L1944 line: cites A11-02 in batch context B04, with its own batch stated beside it (B00): Earlier register entries it touches (context only; unchanged, not reopened): RQ-27: Open Issues Register [A11-02] (batch B00, answered OPEN; the result does not tu
+  D AFR L1988 line: cites A11-03 in batch context B09, with its own batch stated beside it (B00): Earlier register entries it touches (context only; unchanged, not reopened): Open Issues Register [A11-03] (batch B00, P7-S132's first sub-question, OPEN; n
+  D AFR L2005 line: cites A11-05 in batch context B11, with its own batch stated beside it (B00): Earlier register entries it touches (context only; unchanged, not reopened): Open Issues Register [A11-05] (batch B00, P7-S132's third sub-question, OPEN; n
+  D AFR L2022 line: cites A11-05 in batch context B12, with its own batch stated beside it (B00): Earlier register entries it touches (context only; unchanged, not reopened): Open Issues Register [A11-05] (batch B00, P7-S132's third sub-question, OPEN; n
+  D AFR L2027 line: cites the routing entry A11-01 (OIR batch B00) in batch context B13/B14/B15 by its STUDY item P7-S129, as the OIR summary row names it (D2): P7-S129 (Open Issues Register [A11-01] ) and P7-S130 (A11-02) stay OPEN. No Decision Regi
+  D AFR L2027 line: cites the routing entry A11-02 (OIR batch B00) in batch context B13/B14/B15 by its STUDY item P7-S130, as the OIR summary row names it (D2): P7-S129 (Open Issues Register A11-01) and P7-S130 ( [A11-02] ) stay OPEN. No Decision Register entry.
+  D AFR L2032 line: cites A11-02 in batch context B13, with its own batch stated beside it (B00): P7-S130: Open Issues Register [A11-02] (batch B00, OPEN; not re-asked). The hard kill is
+  D AFR L2033 line: cites A11-01 in batch context B13, with its own batch stated beside it (B00): P7-S129: Open Issues Register [A11-01] (batch B00, OPEN; not re-asked). Linked A11 recor
+  D AFR L2034 line: cites A11-02 in batch context B13, with its own batch stated beside it (B00): P7-S130: Open Issues Register [A11-02] (batch B00, OPEN; not re-asked). Linked A11 recor
+  D AFR L2035 line: cites A11-02 in batch context B13, with its own batch stated beside it (B00): P7-S130: Open Issues Register [A11-02] (batch B00, OPEN; not re-asked). CHECK1, G5b and
+  D AFR L2045 line: cites A11-02 in batch context B14, with its own batch stated beside it (B00): P7-S130: Open Issues Register [A11-02] (batch B00, OPEN; not re-asked). The reconciler's
+  D AFR L2047 line: cites A11-02 in batch context B14, with its own batch stated beside it (B00): P7-S130: Open Issues Register [A11-02] (batch B00, OPEN; not re-asked). Linked A11 recor
+  D AFR L2048 line: cites A11-02 in batch context B14, with its own batch stated beside it (B00): P7-S130: Open Issues Register [A11-02] (batch B00, OPEN; not re-asked). Linked A11 recor
+  D AFR L2063 line: cites A11-02 in batch context B15, with its own batch stated beside it (B00): P7-S130: Open Issues Register [A11-02] (batch B00, OPEN; not re-asked). Linked A11 recor
+  D AFR L2065 line: cites the routing entry A11-01 (OIR batch B00) in batch context B16/B17/B18/B19 by its STUDY item P7-S129, as the OIR summary row names it (D2): P7-S129 (Open Issues Register [A11-01] ) and P7-S130 (A11-02) stay OPEN. No Decision Regi
+  D AFR L2065 line: cites the routing entry A11-02 (OIR batch B00) in batch context B16/B17/B18/B19 by its STUDY item P7-S130, as the OIR summary row names it (D2): P7-S129 (Open Issues Register A11-01) and P7-S130 ( [A11-02] ) stay OPEN. No Decision Register entry.
+  D AFR L2109 line: cites the routing entry A11-02 (OIR batch B00) in batch context B20/B21 by its STUDY item P7-S130, as the OIR summary row names it (D2): P7-S130 (Open Issues Register [A11-02] ) and P7-S132 SQ1 and SQ2 (A11-03, A11-04) stay OP
+  D AFR L2109 line: cites the routing entry A11-03 (OIR batch B00) in batch context B20/B21 by its STUDY item P7-S132, as the OIR summary row names it (D2): P7-S130 (Open Issues Register A11-02) and P7-S132 SQ1 and SQ2 ( [A11-03] , A11-04) stay OPEN. With part AU7 every ISSUE ent
+  D AFR L2109 line: cites the routing entry A11-04 (OIR batch B00) in batch context B20/B21 by its STUDY item P7-S132, as the OIR summary row names it (D2): P7-S130 (Open Issues Register A11-02) and P7-S132 SQ1 and SQ2 (A11-03, [A11-04] ) stay OPEN. With part AU7 every ISSUE entry of th
+  D AFR L2115 line: cites the routing entry A11-02 (OIR batch B00) in batch context B20 by its STUDY item P7-S130, as the OIR summary row names it (D2): Open Issues Register: [A11-02] (P7-S130; OPEN FOR RAMA, Rama answered OPEN, 17-D
+  D AFR L2118 line: cites the routing entry A11-02 (OIR batch B00) in batch context B20 by its STUDY item P7-S130, as the OIR summary row names it (D2): Open Issues Register: [A11-02] (P7-S130; OPEN FOR RAMA, Rama answered OPEN, 17-D
+  D AFR L2119 line: cites the routing entry A11-04 (OIR batch B00) in batch context B20 by its STUDY item P7-S132, as the OIR summary row names it (D2): Open Issues Register: [A11-04] (P7-S132 SQ2; OPEN FOR RAMA, Rama answered OPEN,
+  D AFR L2128 line: cites the routing entry A11-03 (OIR batch B00) in batch context B21 by its STUDY item P7-S132, as the OIR summary row names it (D2): Open Issues Register: [A11-03] (P7-S132 SQ1; OPEN FOR RAMA, Rama answered OPEN,
+  D TCR L206 line: cites A11-84, an entry with no batch (OIR A11-84 19-Dec-2026, Rama's decision card on the): corded, neither accepted nor rejected (Open Issues Register [A11-84] ). This version of the entry was submitted for ChatGPT's rev
+  D TCR L211 line: cites A11-84, an entry with no batch (OIR A11-84 19-Dec-2026, Rama's decision card on the):  [A11-84] (step 9, first commit: Claude's process deviations C-38 and

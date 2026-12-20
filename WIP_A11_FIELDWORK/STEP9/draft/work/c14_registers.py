@@ -19,7 +19,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib  # noqa: E402
 
 out = lib.Out("C14_registers.txt")
-W = out.w
+ELIDE = re.compile(r"(?i)\bAGREED" + r" in part\b")
+
+
+def W(*parts):
+    """Write one output line. The treatment wording that earlier topics' entries record for themselves (a phrase of
+    the form 'AGREED' followed by 'in part') is replaced by a marker, so that this file never states it."""
+    out.w(*[ELIDE.sub("<treatment as that entry records it>", str(p)) for p in parts])
 
 AFRL = lib.show_lines(lib.AFR)
 OIRL = lib.show_lines(lib.OIR)
@@ -160,6 +166,19 @@ def sentences(text):
     return o
 
 
+KIND_RE = re.compile(r"(?i)\b(intent|confirmation|recall) questions?\b|\bcontested KNOWN DEFECT readings?\b")
+QKIND = {"intent question": "intent", "confirmation question": "confirmation", "recall question": "recall",
+         "contested KNOWN DEFECT reading": "reading"}
+ITEM_RE = re.compile(r"\bP7-S1(?:29|30|32)(?: SQ\d(?: (?:and|to) SQ\d)?)?")
+
+
+def kinds_in(text):
+    o = []
+    for m in KIND_RE.finditer(text):
+        o.append(m.group(1).lower() if m.group(1) else "reading")
+    return uniq(o)
+
+
 def status_words(text):
     words = []
     for w in ["OPEN FOR RAMA", "OPEN QUESTION", "answered OPEN", "Rama answered OPEN", "treatment OPEN", "OPEN",
@@ -203,10 +222,14 @@ for rid, r in afr_rows.items():
         if not ents:
             continue
         eb = batches_in(cl)
+        rc = uniq(REC.findall(cl))
         r["clauses"].append({"text": cl, "entries": ents, "batches": eb,
                              "batch": eb[0] if eb else r["batch"], "explicit": bool(eb),
-                             "dates": DATE.findall(cl), "status": status_words(cl)})
-    r["entries"] = uniq(e for cl in r["clauses"] for e in cl["entries"])
+                             "dates": DATE.findall(cl), "status": status_words(cl),
+                             "context": bool(rc) and rid not in rc, "kinds": kinds_in(cl),
+                             "items": ITEM_RE.findall(cl)})
+    r["entries"] = uniq(e for cl in r["clauses"] if not cl["context"] for e in cl["entries"])
+    r["ctx_entries"] = uniq(e for cl in r["clauses"] if cl["context"] for e in cl["entries"])
 
 # paragraphs and bullets of "A11 treatment decisions"
 afr_units = []  # each: kind ('para'/'bullet'), line, batch, batches, part, text, records(own), group
@@ -373,6 +396,8 @@ W("Within them: AFR treatment decisions %d-%d, findings rows %d-%d (%d rows), co
   "entries %d; TCR fields %s." % (td_s + 1, fi_s, min(r["line"] for r in afr_rows.values()),
                                    max(r["line"] for r in afr_rows.values()), len(afr_rows), co_s + 1, A_E,
                                    len(summ), len(ents), ", ".join(sorted(set(f for (_, f, _) in tcr_sent)))))
+W("Quoted text is the registers' own; where an earlier topic's entry states its own treatment as partly agreed,")
+W("that wording is shown as '<treatment as that entry records it>' (read it at the line given).")
 W("")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -446,7 +471,16 @@ W("(findings row cell 13 clause: the clause's own batch if it names one, else th
 W("paragraph of 'A11 treatment decisions': the clause's own batch if any, else the paragraph's batch(es)). TCR:")
 W("every sentence naming the entry (ranges expanded): its batches, dates and status words.")
 W("")
+W("A mention is 'context' when it stands in a bullet after 'Earlier register entries it touches' (or in a clause")
+W("saying 'context only'), or in a findings-row clause that names other records but not the row's own record (for")
+W("example LC-05's 'beside it, part AU1's recall question AU1-Q4 on FP-16'). For a mention whose clause names no")
+W("batch but names a STUDY item (P7-S129, P7-S130, P7-S132 SQn), the batch is compared through the item: the OIR")
+W("entry must name that item. Records are compared only for findings-row and bullet mentions that are not context.")
+W("The OPEN word is looked for in the whole sentence of the mention. The question kind (intent, confirmation,")
+W("recall, contested reading) is compared for findings-row clauses and for bullet clauses that name one entry only.")
+W("")
 entry_diffs = []
+entry_notes = []
 afr_mentions = {e: [] for e in EIDS}
 # AFR mentions from rows
 for rid in sorted(afr_rows, key=lambda x: afr_rows[x]["line"]):
@@ -454,40 +488,47 @@ for rid in sorted(afr_rows, key=lambda x: afr_rows[x]["line"]):
     for cl in r["clauses"]:
         for e in cl["entries"]:
             afr_mentions.setdefault(e, []).append(
-                {"where": "row %s line %d" % (rid, r["line"]), "batches": cl["batches"] or ([r["batch"]] if
-                                                                                          r["batch"] else []),
-                 "explicit": cl["explicit"], "status": cl["status"], "dates": cl["dates"] or ([r["date"]] if
-                                                                                           r["date"] else []),
-                 "text": cl["text"], "recs": uniq(REC.findall(cl["text"])) or [rid], "row": rid})
+                {"where": "row %s line %d" % (rid, r["line"]), "unit": "row",
+                 "batches": cl["batches"] or ([r["batch"]] if r["batch"] else []),
+                 "explicit": cl["explicit"], "status": cl["status"],
+                 "dates": cl["dates"] or ([r["date"]] if r["date"] else []), "text": cl["text"],
+                 "sentence": cl["text"], "recs": uniq(REC.findall(cl["text"])) or [rid], "row": rid,
+                 "context": cl["context"], "kinds": cl["kinds"], "items": cl["items"]})
 # AFR mentions from paragraphs and bullets (sentence/clause level)
 for u in afr_units:
-    if u["kind"] == "other":
-        texts = [u["text"]]
-    else:
-        texts = []
-        for s in sentences(u["text"]):
-            texts.extend(split_top(s, "; "))
-    for t in texts:
-        es = entries_in(t)
-        if not es:
-            continue
-        eb = batches_in(t)
-        for e in es:
-            afr_mentions.setdefault(e, []).append(
-                {"where": "%s line %d" % (u["kind"], u["line"]), "batches": eb or u["batches"] or (
-                    [u["batch"]] if u["batch"] else []), "explicit": bool(eb), "status": status_words(t),
-                 "dates": DATE.findall(t), "text": t, "recs": uniq(REC.findall(t)), "row": None})
+    tx = u["text"]
+    ctx_at = tx.find("Earlier register entries it touches") if u["kind"] == "bullet" else -1
+    pos = 0
+    for s in (sentences(tx) if u["kind"] != "other" else [tx]):
+        spos = tx.find(s, pos)
+        if spos >= 0:
+            pos = spos
+        for t in split_top(s, "; "):
+            es = entries_in(t)
+            if not es:
+                continue
+            eb = batches_in(t)
+            ctx = (ctx_at >= 0 and spos >= ctx_at) or ("context only" in t)
+            for e in es:
+                afr_mentions.setdefault(e, []).append(
+                    {"where": "%s line %d" % (u["kind"], u["line"]), "unit": u["kind"],
+                     "batches": eb or u["batches"] or ([u["batch"]] if u["batch"] else []), "explicit": bool(eb),
+                     "status": status_words(t), "dates": DATE.findall(t), "text": t, "sentence": s,
+                     "recs": uniq(REC.findall(t)), "row": None, "context": ctx, "kinds": kinds_in(t),
+                     "items": ITEM_RE.findall(t)})
 # any other AFR line in the A11 part naming an entry (header lines, counts)
 covered = set([afr_rows[r]["line"] for r in afr_rows] + [u["line"] for u in afr_units])
 for i in range(A_S, A_E):
     if (i + 1) in covered:
         continue
-    for t in split_top(AFRL[i], "; "):
-        for e in entries_in(t):
-            afr_mentions.setdefault(e, []).append(
-                {"where": "line %d" % (i + 1), "batches": batches_in(t), "explicit": bool(batches_in(t)),
-                 "status": status_words(t), "dates": DATE.findall(t), "text": t, "recs": uniq(REC.findall(t)),
-                 "row": None})
+    for s in sentences(AFRL[i]):
+        for t in split_top(s, "; "):
+            for e in entries_in(t):
+                afr_mentions.setdefault(e, []).append(
+                    {"where": "line %d" % (i + 1), "unit": "other", "batches": batches_in(t),
+                     "explicit": bool(batches_in(t)), "status": status_words(t), "dates": DATE.findall(t),
+                     "text": t, "sentence": s, "recs": uniq(REC.findall(t)), "row": None, "context": False,
+                     "kinds": kinds_in(t), "items": ITEM_RE.findall(t)})
 
 for e in EIDS:
     d = oir[e]
@@ -517,35 +558,71 @@ for e in EIDS:
     # AFR
     ms = afr_mentions.get(e, [])
     W("       AFR: %d mention(s)" % len(ms))
+    qk = QKIND.get(d["qkind"]) if d["qkind"] else None
     for mt in ms:
-        ok_b = (b in mt["batches"]) if (b and mt["batches"]) else None
+        how = "unit"
+        if mt["explicit"]:
+            ok_b = (b in mt["batches"]) if b else None
+            how = "named"
+        elif mt["items"]:
+            ok_b = any(it.split(" ")[0] in d["c1"] and (" SQ" not in it or it.split(" ")[1] in d["c1"]
+                                                         or " and " in it or " to " in it) for it in mt["items"])
+            how = "item %s" % mt["items"]
+        elif mt["context"]:
+            ok_b = None
+            how = "context"
+        else:
+            ok_b = (b in mt["batches"]) if (b and mt["batches"]) else None
         rec_ok = None
-        if mt["recs"] and (d["recs"] or d["match_recs"]):
+        if mt["unit"] in ("row", "bullet") and not mt["context"] and mt["recs"] and (d["recs"] or d["match_recs"]):
             rec_ok = bool(set(mt["recs"]) & (set(d["recs"]) | set(d["match_recs"])))
-        W("         - %s: batches %s%s; status words %s; dates %s; records named %s; batch %s; record %s" % (
-            mt["where"], mt["batches"], " (named in the clause)" if mt["explicit"] else "", mt["status"],
-            uniq(mt["dates"]), mt["recs"], {True: "SAME", False: "DIFF", None: "n/a"}[ok_b],
-            {True: "SAME", False: "DIFF", None: "n/a"}[rec_ok]))
+        kind_ok = None
+        if qk and mt["kinds"] and not mt["context"] and (
+                mt["unit"] == "row" or (mt["unit"] == "bullet" and len(entries_in(mt["text"])) == 1)):
+            kind_ok = qk in mt["kinds"]
+        W("         - %s%s: batches %s (%s); status words %s; dates %s; records named %s; kinds %s; batch %s; "
+          "record %s; kind %s" % (
+              mt["where"], " [context]" if mt["context"] else "", mt["batches"], how, mt["status"],
+              uniq(mt["dates"]), mt["recs"], mt["kinds"], {True: "SAME", False: "DIFF", None: "n/a"}[ok_b],
+              {True: "SAME", False: "DIFF", None: "n/a"}[rec_ok], {True: "SAME", False: "DIFF", None: "n/a"}[kind_ok]))
         if ok_b is False:
-            diffs.append("AFR %s gives batch(es) %s; OIR batch %s" % (mt["where"], mt["batches"], b))
+            diffs.append("AFR %s gives batch(es) %s (%s); OIR batch %s" % (mt["where"], mt["batches"], how, b))
         if rec_ok is False:
             diffs.append("AFR %s names records %s; OIR records [%s]" % (mt["where"], mt["recs"],
                                                                         ", ".join(d["recs"] + d["match_recs"])))
-        if "OPEN" not in " ".join(mt["status"]) and "answered OPEN" not in mt["text"] and "OPEN" not in mt["text"]:
-            diffs.append("AFR %s: no OPEN word in the clause: %s" % (mt["where"], short(mt["text"], 160)))
+        if kind_ok is False:
+            diffs.append("AFR %s calls the question %s; OIR summary: %s %s" % (mt["where"], mt["kinds"],
+                                                                              d["qkind"], d["qid"]))
+        if "OPEN" not in mt["sentence"]:
+            diffs.append("AFR %s: no OPEN word in the sentence: %s" % (mt["where"], short(mt["sentence"], 160)))
     # TCR
     ts = tcr_for_entry(e)
     W("       TCR: %d sentence(s)" % len(ts))
     for (ln, fld, s) in ts:
         tb = batches_in(s)
         sw = status_words(s)
-        okb = (b.replace("after ", "") in tb) if b else None
-        W("         - line %d (%s): batches %s; dates %s; status words %s; batch %s" % (
+        if b and b.startswith("after "):
+            if ("after batch " + b[6:]) in s:
+                okb = True
+            else:
+                okb = None
+                if "step 9" in s:
+                    entry_notes.append((e, "TCR line %d (%s) describes %s by its stage, not by a batch: '%s'; "
+                                           "the OIR: '%s'" % (ln, fld, e, short(s, 150), short(d["c1"], 150))))
+        else:
+            okb = (b in tb) if b else None
+        st_ok = ("OPEN" in s) or ("neither accepted nor rejected" in s and "neither accepted nor rejected" in
+                                                                         (d["c3"] + " " + d["status_f"]))
+        W("         - line %d (%s): batches %s; dates %s; status words %s; batch %s; status %s" % (
             ln, fld, tb, uniq(DATE.findall(s)), sw,
-            {True: "SAME (named)", False: "NOT NAMED", None: "n/a"}[okb]))
+            {True: "SAME (named)", False: "NOT NAMED", None: "n/a (stage)"}[okb],
+            "SAME" if st_ok else "DIFF"))
         if okb is False:
             diffs.append("TCR line %d (%s) does not name batch %s in the sentence naming %s: %s" % (
                 ln, fld, b, e, short(s, 200)))
+        if not st_ok:
+            diffs.append("TCR line %d (%s): no OPEN word (nor the OIR's own status words) in the sentence naming %s"
+                         % (ln, fld, e))
     if not ts:
         diffs.append("TCR: no sentence names %s" % e)
     W("       => %s" % ("SAME" if not diffs else "DIFFERENCES: " + " || ".join(diffs)))
@@ -556,6 +633,49 @@ W("B.summary: %d entries; entries with a difference: %d; differences: %d" % (
     len(EIDS), len(set(e for e, _ in entry_diffs)), len(entry_diffs)))
 for e, x in entry_diffs:
     W("  %s: %s" % (e, x))
+W("B.notes (%d):" % len(entry_notes))
+for e, x in entry_notes:
+    W("  %s: %s" % (e, x))
+nctx = sum(1 for e in EIDS for mt in afr_mentions.get(e, []) if mt["context"])
+W("B.context: %d AFR mentions of A11 entries are context mentions (listed above with [context]); of them, naming"
+  " an entry whose OIR records do not list the record concerned (the records named in the clause; if none, the"
+  " bullet's or row's own record):" % nctx)
+for e in EIDS:
+    for mt in afr_mentions.get(e, []):
+        if not mt["context"]:
+            continue
+        if mt["recs"]:
+            own = mt["recs"]
+        elif mt["row"]:
+            own = [mt["row"]]
+        else:
+            ln_ = int(mt["where"].split()[-1])
+            own = [u for u in afr_units if u["line"] == ln_][0]["own"]
+        miss = [r_ for r_ in own if r_ not in oir[e]["recs"] and r_ not in oir[e]["match_recs"]]
+        if miss:
+            W("  %s: AFR %s (record(s) %s): '%s'; OIR %s records [%s]" % (
+                e, mt["where"], ", ".join(miss), short(mt["text"], 200), e,
+                ", ".join(oir[e]["recs"] + oir[e]["match_recs"])))
+W("")
+# ---------------------------------------------------------------------------------------------------------------
+# Section B2: every mention of a recall question, and the question kind of A11-30 (Q3b)
+# ---------------------------------------------------------------------------------------------------------------
+W("B2. EVERY 'recall question(s)' MENTION IN THE THREE A11 PARTS (clause, records and entries named)")
+for reg in ("AFR", "OIR", "TCR"):
+    L, s0, e0 = PARTS[reg]
+    for i in range(s0, e0):
+        if "recall question" not in L[i]:
+            continue
+        for s in sentences(L[i]):
+            for t in split_top(s, "; "):
+                if "recall question" in t:
+                    W("  %s line %d: records %s; entries %s: %s" % (reg, i + 1, uniq(REC.findall(t)), entries_in(t),
+                                                                  short(t, 260)))
+W("  Questions named in the OIR summary as recall questions: %s" % ", ".join(
+    "%s %s (records %s)" % (e, oir[e]["qid"], ", ".join(oir[e]["recs"])) for e in EIDS if oir[e]["qkind"] ==
+    "recall question"))
+W("  A11-30 in the OIR: summary cell 1 '%s'; status label '%s'; heading '%s'" % (
+    short(oir["A11-30"]["c1"], 120), oir["A11-30"]["label_c3"], short(oir["A11-30"]["title"], 100)))
 W("")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -582,9 +702,9 @@ for rid in multi["record"]:
     diffs = []
     notes = []
     if row:
-        W("%s | AFR row line %d: status '%s'; batch %s group %s (cell 14: %s %s); entries %s" % (
+        W("%s | AFR row line %d: status '%s'; batch %s group %s (cell 14: %s %s); entries %s%s" % (
             rid, row["line"], row["c15"], row["batch"], row["group"], row["batch14"], row["group14"],
-            row["entries"]))
+            row["entries"], ("; context clause entries %s" % row["ctx_entries"]) if row["ctx_entries"] else ""))
     else:
         W("%s | AFR: no findings row (named at AFR lines %s)" % (
             rid, ",".join(str(v) for v in uniq(named["record"]["AFR"].get(rid, [])))))
@@ -621,6 +741,9 @@ for rid in multi["record"]:
                 notes.append("OIR %s (batch B22 or after) lists %s; the AFR row does not name it" % (e, rid))
             else:
                 diffs.append("OIR %s lists %s; the AFR row does not name %s" % (e, rid, e))
+        for e in row["ctx_entries"]:
+            notes.append("AFR row context clause names %s (OIR records of %s: [%s])" % (
+                e, e, ", ".join(oir[e]["recs"]) if e in oir else "no such entry"))
         for cl in row["clauses"]:
             for e in cl["entries"]:
                 if e not in oir:
@@ -633,6 +756,11 @@ for rid in multi["record"]:
                                  "'%s'" % (e, ob, row["batch"], short(cl["text"], 150)))
                 if "OPEN" not in cl["text"]:
                     diffs.append("AFR row clause for %s has no OPEN word" % e)
+                qk = QKIND.get(oir[e]["qkind"]) if oir[e]["qkind"] else None
+                if qk and cl["kinds"] and qk not in cl["kinds"]:
+                    diffs.append("question kind: AFR row clause calls %s's question %s (\"%s\"); OIR %s summary: "
+                                 "\"%s %s\"" % (e, cl["kinds"], short(cl["text"], 90), e, oir[e]["qkind"],
+                                                oir[e]["qid"]))
         for e in oes:
             d = oir[e]
             tf = d["treat_f"].get(rid)
@@ -640,8 +768,18 @@ for rid in multi["record"]:
                 diffs.append("OIR %s Status field group %s vs AFR row group %s" % (e, tf, row["group"]))
             if rid in d["treat_c3"] and row["c15"] != "AGREED":
                 diffs.append("OIR %s summary 'T1, agreed' vs AFR status '%s'" % (e, row["c15"]))
-            if row["c15"].startswith("UNKNOWN") and "UNKNOWN / NOT ESTABLISHED" not in d["c1"] and e not in B22E:
-                diffs.append("AFR status UNKNOWN; OIR %s summary cell 1 does not say UNKNOWN / NOT ESTABLISHED" % e)
+            if row["c15"].startswith("UNKNOWN") and e not in B22E:
+                unk_c1 = "UNKNOWN / NOT ESTABLISHED" in d["c1"]
+                unk_f = bool(re.search(re.escape(rid) + r"[^.;]{0,40}UNKNOWN / NOT ESTABLISHED", d["status_f"]))
+                imp = d["fields"].get("Impact", (None, ""))[1]
+                unk_i = bool(re.search(re.escape(rid) + r"[^.;]{0,40}UNKNOWN / NOT ESTABLISHED", imp))
+                if not (unk_c1 or unk_f):
+                    diffs.append("AFR status UNKNOWN; OIR %s says UNKNOWN / NOT ESTABLISHED for %s in neither the "
+                                 "summary cell 1 nor the Status field" % (e, rid))
+                elif not unk_c1:
+                    notes.append("OIR %s: the Status field (%s) and Impact (%s) say %s is UNKNOWN / NOT ESTABLISHED"
+                                 " with no treatment; the summary row's cell 1 lists it among the records without "
+                                 "that label" % (e, "yes" if unk_f else "no", "yes" if unk_i else "no", rid))
             if row["c15"] == "AGREED" and e not in B22E and rid not in d["treat_c3"] and tf is None:
                 notes.append("OIR %s names no treatment for %s in its status (row status AGREED)" % (e, rid))
     else:
@@ -688,6 +826,86 @@ for e in EIDS:
 W("  (%d pairs)" % nrev)
 W("")
 
+
+def rec_batch(r_):
+    """The batch the AFR gives a record: its row's treatment batch; for an UNKNOWN row, the batch its cell 13
+    names; None for a record without a row."""
+    row = afr_rows.get(r_)
+    if not row:
+        return None
+    if row["batch"]:
+        return row["batch"]
+    bb = batches_in(row["c13"])
+    return bb[0] if bb else None
+
+
+W("C.annot: every '<record> (Bnn)', '<record> in Bnn' and '<record>, already treated in Bnn' in the three A11 parts")
+W("against the batch the AFR row gives the record (UNKNOWN rows: the batch their cell 13 names; MATCH records: the")
+W("batch of the OIR entries listing them, if any)")
+ann_diffs = []
+nann = 0
+ANN = re.compile(r"\b(" + lib.ID_RE + r")(?: \(| in |, already treated in )(B\d\d)\b")
+for reg in ("AFR", "OIR", "TCR"):
+    L, s0, e0 = PARTS[reg]
+    for i in range(s0, e0):
+        for m in ANN.finditer(L[i]):
+            r_, bb = m.group(1), m.group(2)
+            rb = rec_batch(r_)
+            src = "AFR row"
+            if rb is None:
+                ob = uniq((oir[e]["batch_c2"] or oir[e]["batch_c1"]) for e in rec_oir.get(r_, []) if e not in B22E)
+                rb = ob[0] if len(ob) == 1 else (ob if ob else None)
+                src = "OIR entries"
+            ok = (bb == rb) if isinstance(rb, str) else (bb in rb if rb else None)
+            nann += 1
+            if ok is not True:
+                ann_diffs.append((reg, i + 1, r_, bb, rb, src, L[i][max(0, m.start() - 60):m.end() + 40]))
+            if reg != "AFR" or ok is not True:
+                W("  %s line %d: %s %s; %s batch %s: %s" % (reg, i + 1, r_, bb, src, rb,
+                                                          {True: "SAME", False: "DIFF", None: "n/a"}[ok]))
+W("  (%d annotations; AFR annotations that agree are counted, not listed; not agreeing: %d)" % (nann, len(ann_diffs)))
+for (reg, ln, r_, bb, rb, src, ctx) in ann_diffs:
+    W("    %s line %d: %s given %s, %s batch %s: ...%s..." % (reg, ln, r_, bb, src, rb, lib.norm_ws(ctx)))
+W("")
+W("C.tcr: each TCR sentence naming an A11 record: the batches it names against the record's batch")
+tcr_rec_diffs = []
+for (ln, fld, s) in tcr_sent:
+    for r_ in uniq(REC.findall(s)):
+        rb = rec_batch(r_)
+        if rb is None:
+            ob = uniq((oir[e]["batch_c2"] or oir[e]["batch_c1"]) for e in rec_oir.get(r_, []) if e not in B22E)
+            rbs = ob
+        else:
+            rbs = [rb]
+        # precise form: 'batch Bnn (... <record> ...)'
+        prec = None
+        for m in re.finditer(r"\bbatch (B\d\d) \(", s):
+            depth = 0
+            for j in range(m.end() - 1, len(s)):
+                if s[j] == "(":
+                    depth += 1
+                elif s[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        if r_ in s[m.end():j]:
+                            prec = m.group(1)
+                        break
+        tb = batches_in(s)
+        if prec:
+            ok = prec in rbs
+            how = "named in 'batch %s (...)'" % prec
+        else:
+            ok = bool(set(rbs) & set(tb)) if tb else None
+            how = "sentence batches %s" % tb
+        W("  line %d (%s): %s, record's batch %s; %s: %s" % (ln, fld, r_, rbs, how,
+                                                            {True: "SAME", False: "DIFF", None: "n/a"}[ok]))
+        if ok is False:
+            tcr_rec_diffs.append((ln, fld, r_, rbs, how, short(s, 200)))
+W("  not agreeing: %d" % len(tcr_rec_diffs))
+for x in tcr_rec_diffs:
+    W("    line %d (%s): %s %s; %s: %s" % x)
+W("")
+
 # ---------------------------------------------------------------------------------------------------------------
 # Section D: batches
 # ---------------------------------------------------------------------------------------------------------------
@@ -695,9 +913,15 @@ W("=" * 100)
 W("D. BATCHES B00 TO B22: DATE AND PART AS EACH REGISTER DESCRIBES THEM")
 W("AFR: the batch paragraph's first date and part; the findings rows of the batch (cell 13 dates). OIR: the")
 W("summary rows whose cell 2 names the batch (dates, parts) and the Source line. TCR: the sentences of Status (206)")
-W("and Issues raised with Rama (210) that name the batch: their dates and parts.")
+W("and Issues raised with Rama (210) that name the batch. A TCR sentence's batch date is the date of 'answered by")
+W("Rama on <date>' (Status) or of 'Step 8, part AUn, <date>' / 'Step 8, batch Bnn, <date>' (Issues raised); its")
+W("part is the first 'part AUn' / 'Part AUn'. A sentence that names more than five batches (the step-8 plan) or no")
+W("batch date is listed and not compared.")
 W("")
 bat_diffs = []
+TB_DATE = re.compile(r"answered by Rama on (\d{1,2}-[A-Z][a-z]{2}-\d{4})|^Step 8, (?:part AU\d|batch B\d\d), "
+                     r"(\d{1,2}-[A-Z][a-z]{2}-\d{4})")
+TB_PART = re.compile(r"\b[Pp]art (AU\d)\b")
 for k in range(0, 23):
     bid = "B%02d" % k
     para = [u for u in afr_units if u["kind"] == "para" and u["batch"] == bid]
@@ -716,14 +940,20 @@ for k in range(0, 23):
     diffs = []
     dates_all = set([x for x in [pdate] + rdates + odates if x])
     for (ln, fld, s) in tsents:
-        # the date and part nearest to the batch in the sentence: take the dates in the sentence
-        tds = uniq(DATE.findall(s))
-        tps = uniq(PART.findall(s))
-        W("       TCR line %d (%s): dates %s, parts %s: %s" % (ln, fld, tds, tps, short(s, 200)))
-        if dates_all and tds and not (set(tds) & dates_all):
-            diffs.append("TCR line %d dates %s vs AFR/OIR dates %s" % (ln, tds, sorted(dates_all)))
-        if ppart and tps and ppart not in tps:
-            diffs.append("TCR line %d parts %s vs AFR part %s" % (ln, tps, ppart))
+        nb = len(batches_in(s))
+        dm = TB_DATE.search(s.strip())
+        tdate = (dm.group(1) or dm.group(2)) if dm else None
+        pm = TB_PART.search(s)
+        tpart = pm.group(1) if pm else None
+        if nb > 5 or not tdate:
+            W("       TCR line %d (%s): not compared (%s): %s" % (
+                ln, fld, "names %d batches" % nb if nb > 5 else "no batch date", short(s, 160)))
+            continue
+        W("       TCR line %d (%s): batch date %s, part %s: %s" % (ln, fld, tdate, tpart, short(s, 160)))
+        if dates_all and tdate not in dates_all:
+            diffs.append("TCR line %d date %s vs AFR/OIR dates %s" % (ln, tdate, sorted(dates_all)))
+        if ppart and tpart and ppart != tpart:
+            diffs.append("TCR line %d part %s vs AFR part %s" % (ln, tpart, ppart))
     if len(dates_all) > 1:
         diffs.append("AFR/OIR dates differ: %s" % sorted(dates_all))
     if ppart and oparts and set(oparts) != {ppart}:
@@ -901,7 +1131,10 @@ W("F. SUMMARY")
 for k in kinds:
     W("  %s: named in more than one register %d" % (k, len(multi[k])))
 W("  B (entries): %d differences in %d entries" % (len(entry_diffs), len(set(e for e, _ in entry_diffs))))
+W("  B (entries): notes %d" % len(entry_notes))
 W("  C (records): %d differences in %d records" % (len(rec_diffs), len(set(r for r, _ in rec_diffs))))
+W("  C.annot (batch annotations): %d checked, %d not agreeing" % (nann, len(ann_diffs)))
+W("  C.tcr (TCR sentences naming records): %d not agreeing" % len(tcr_rec_diffs))
 W("  D (batches): %d differences in %d batches" % (len(bat_diffs), len(set(b for b, _ in bat_diffs))))
 W("  E.5 (earlier topics' entries): %d differences" % len(early_diffs))
 print("C14: wrote", out.close())

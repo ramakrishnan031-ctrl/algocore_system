@@ -1,16 +1,16 @@
 V90 — part G: quotations, IDs and numbers in the drafting helper's results file (step9-checker)
 Results file: draft/A11_STEP9_RESULTS_2026-12-19.txt, 1266 lines. Sources: 192 committed files at 35a0516; 5 registers at 7b83e37; 3 briefs; 19 raw files, 20 scripts, START_LOG.md, PROGRESS_LOG.md lines 1 to 55; the results file.
 
-A. Quotations: 469 (double-quote pairs 465, none unpaired; single-quoted forms holding a double quote 4)
-  in a file named next to it: 274
-  in a file named in its paragraph: 116
+A. Quotations: 473 (double-quote pairs 465, none unpaired; single-quoted forms holding a double quote 4; nested quotations also checked whole 4)
+  in a file named next to it: 276
+  in a file named in its paragraph: 117
   in a file named in its section: 44
   in a file not named next to it: 0
   no file named next to it: 0
-  placeholder form: 35
+  placeholder form: 36
   names a provenance copy, not found elsewhere: 0
   NOT FOUND: 0
-  of those in a named file with a line number right before or after: at the cited line (2 either side) 51; not there 25
+  of those in a named file with a line number right before or after: at the cited line (2 either side) 52; not there 25
 
 A.1 — in a file not named next to it (0)
 
@@ -20,7 +20,7 @@ A.3 — names a provenance copy, not found elsewhere (0)
 
 A.4 — NOT FOUND (0)
 
-A.5 — placeholder form (35)
+A.5 — placeholder form (36)
   line 51 (C01, double): "##### <ID> —"
   line 71 (C01, double): "<section>, <ID>"
   line 76 (C01, double): "(…)"
@@ -40,6 +40,7 @@ A.5 — placeholder form (35)
   line 688 (C11, double): ""
   line 692 (C11, double): ""
   line 695 (C11, double): "Phase 2 consideration (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item <..."
+  line 695 (C11, nested (outer)): "Phase 2 consideration (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item <..."
   line 697 (C11, double): ""
   line 697 (C11, double): "(3) Treatment: <group>, T1, a Phase 2 input, recorded with ChatGPT's recommendation for the group, accepted..."
   line 699 (C11, double): ")"
@@ -57,32 +58,32 @@ A.5 — placeholder form (35)
   line 988 (3, double): ","
   line 993 (3, double): "(…)"
 
-A.6 — in a named file, but not at the line number next to it (25)
-  line 66: "Entries"; cited "line 1905"; file: raw:C01_records.txt
-  line 70: "Entries"; cited "line 1905"; file: committed:A11_AUDIT_2026-12-16.md
-  line 71: "AUDIT record"; cited "line 1905. -"; file: committed:A11_AUDIT_2026-12-16.md
-  line 212: "minor"; cited "line 9794), 'not"; file: raw:C03_severity.txt
-  line 247: "no severity word: the reach is not established, so"; cited "line 11630)"; file: committed:OPEN_ISSUES_REGISTER_2026-11-05.md
-  line 249: "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision."; cited "line 7745), each"; file: committed:OPEN_ISSUES_REGISTER_2026-11-05.md
-  line 474: "A12 to A17, A20, A18 and A19, in that order ..."; cited "(old line 200"; file: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md
-  line 536: "So, per item"; cited "block (line 39"; file: provenance via my C09:V09_records_obs.txt
-  line 678: "carried forward, not approved"; cited "L2"; file: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md, committed:OPEN_ISSUES_REGISTER_2026-11-05.md, 7b83e37:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md, 7b83e37:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md
-  line 720: "was accepted by Rama"; cited ") and OIR line 7893"; file: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md
-  line 726: "required one correction"; cited "line 1915),"; file: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md
-  line 726: "required no answer"; cited "line 2109),"; file: committed:OPEN_ISSUES_REGISTER_2026-11-05.md, committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md, self:results file
-  line 726: "required no new answer"; cited "line 6576),"; file: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md
-  line 740: "SYSTEM_MAP L1375"; cited "L2860","; file: committed:A11_AUDIT_2026-12-16.md
-  line 750: "NO MATCH PART: K-05"; cited "at L2309"; file: committed:OPEN_ISSUES_REGISTER_2026-11-05.md, committed:A11_AUDIT_2026-12-16.md
-  line 915: "Result and classification"; cited "line 13378); the"; file: committed:A11_AUDIT_2026-12-16.md, self:results file
-  line 987: "(ISSUE, minor)"; cited "; register line 1907"; file: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md, committed:A11_AUDIT_2026-12-16.md
-  line 991: "minor (basis: a docstring;"; cited "line 2260, begins"; file: committed:A11_AUDIT_2026-12-16.md
-  line 1012: "AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker answered"; cited "; line 188"; file: committed:A11_AUDIT_2026-12-16.md
-  line 1015: "CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; alloca..."; cited "line 12783:"; file: raw:C06_study_refined.txt
-  line 1032: "UNKNOWN / NOT ESTABLISHED items receive no treatment, and three of them carry a recall ..."; cited "; line 2222"; file: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md
-  line 1037: "History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)"; cited "; line 7106"; file: committed:OPEN_ISSUES_REGISTER_2026-11-05.md
-  line 1085: "Next, step 9 (findings reconciled with the supporting evidence), then steps 10 to 13, e..."; cited "; line 210"; file: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md
-  line 1110: "under the ISSUE reading"; cited "(line 5810"; file: raw:C15_denominator.txt
-  line 1184: "SYSTEM_MAP L1375"; cited "L2860" or"; file: self:results file
+A.6 — in a named file, but not at the line number next to it (25); the sources that hold it at that line
+  line 66: "Entries"; cited "line 1905"; found in: raw:C01_records.txt; at that line in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md; first found at: raw:C01_records.txt line 413, 414, 418
+  line 70: "Entries"; cited "line 1905"; found in: committed:A11_AUDIT_2026-12-16.md; at that line in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md; first found at: committed:A11_AUDIT_2026-12-16.md line 4042, 4169
+  line 71: "AUDIT record"; cited "line 1905. -"; found in: committed:A11_AUDIT_2026-12-16.md; at that line in: no source; first found at: committed:A11_AUDIT_2026-12-16.md line 13, 1327, 1353, 2387
+  line 212: "minor"; cited "line 9794), 'not"; found in: raw:C03_severity.txt; at that line in: committed:A11_AUDIT_2026-12-16.md; first found at: raw:C03_severity.txt line 2, 12, 13, 35
+  line 247: "no severity word: the reach is not established, so"; cited "line 11630)"; found in: committed:OPEN_ISSUES_REGISTER_2026-11-05.md; at that line in: committed:A11_AUDIT_2026-12-16.md; first found at: committed:OPEN_ISSUES_REGISTER_2026-11-05.md line 7752
+  line 249: "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision."; cited "line 7745), each"; found in: committed:OPEN_ISSUES_REGISTER_2026-11-05.md; at that line in: no source; within 15 lines after it in: committed:OPEN_ISSUES_REGISTER_2026-11-05.md; first found at: committed:OPEN_ISSUES_REGISTER_2026-11-05.md line 6641, 6642, 6643, 6644
+  line 474: "A12 to A17, A20, A18 and A19, in that order ..."; cited "(old line 200"; found in: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md; at that line in: no source; first found at: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md line 219
+  line 536: "So, per item"; cited "block (line 39"; found in: provenance via my C09:V09_records_obs.txt; at that line in: no source; first found at: provenance via my C09:V09_records_obs.txt line 284
+  line 678: "carried forward, not approved"; cited "L2"; found in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md, committed:OPEN_ISSUES_REGISTER_2026-11-05.md, 7b83e37:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md, 7b83e37:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md; at that line in: no source; within 15 lines after it in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md, committed:OPEN_ISSUES_REGISTER_2026-11-05.md, 7b83e37:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md, 7b83e37:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md; first found at: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md line 5, 1779, 1781, 1782; committed:OPEN_ISSUES_REGISTER_2026-11-05.md line 5, 5911, 5915, 5916
+  line 720: "was accepted by Rama"; cited ") and OIR line 7893"; found in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md; at that line in: no source; first found at: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md line 1913
+  line 726: "required one correction"; cited "line 1915),"; found in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md; at that line in: no source; first found at: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md line 2109
+  line 726: "required no answer"; cited "line 2109),"; found in: committed:OPEN_ISSUES_REGISTER_2026-11-05.md, committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md, self:results file; at that line in: no source; first found at: committed:OPEN_ISSUES_REGISTER_2026-11-05.md line 6576; committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md line 5, 208
+  line 726: "required no new answer"; cited "line 6576),"; found in: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md; at that line in: no source; first found at: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md line 206
+  line 740: "SYSTEM_MAP L1375"; cited "L2860","; found in: committed:A11_AUDIT_2026-12-16.md; at that line in: no source; first found at: committed:A11_AUDIT_2026-12-16.md line 252, 2760
+  line 750: "NO MATCH PART: K-05"; cited "at L2309"; found in: committed:OPEN_ISSUES_REGISTER_2026-11-05.md, committed:A11_AUDIT_2026-12-16.md; at that line in: committed:A02_AUDIT_2026-11-08.md; first found at: committed:OPEN_ISSUES_REGISTER_2026-11-05.md line 7647; committed:A11_AUDIT_2026-12-16.md line 12724
+  line 915: "Result and classification"; cited "line 13378); the"; found in: committed:A11_AUDIT_2026-12-16.md, self:results file; at that line in: no source; first found at: committed:A11_AUDIT_2026-12-16.md line 61, 1638, 1682, 1722
+  line 987: "(ISSUE, minor)"; cited "; register line 1907"; found in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md, committed:A11_AUDIT_2026-12-16.md; at that line in: no source; first found at: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md line 2257, 2258, 2259, 2309; committed:A11_AUDIT_2026-12-16.md line 835, 1237, 1478, 6374
+  line 991: "minor (basis: a docstring;"; cited "line 2260, begins"; found in: committed:A11_AUDIT_2026-12-16.md; at that line in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md; first found at: committed:A11_AUDIT_2026-12-16.md line 7445
+  line 1012: "AU4: Resting-exit cancel's result not read; CANCELLED written whatever the br..."; cited "; line 188"; found in: committed:A11_AUDIT_2026-12-16.md; at that line in: no source; first found at: committed:A11_AUDIT_2026-12-16.md line 305
+  line 1015: "CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered..."; cited "line 12783:"; found in: raw:C06_study_refined.txt; at that line in: committed:A11_AUDIT_2026-12-16.md; first found at: raw:C06_study_refined.txt line 35, 36
+  line 1032: "UNKNOWN / NOT ESTABLISHED items receive no treatment, and three of them carry..."; cited "; line 2222"; found in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md; at that line in: no source; first found at: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md line 5, 180, 339, 628
+  line 1037: "History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026)"; cited "; line 7106"; found in: committed:OPEN_ISSUES_REGISTER_2026-11-05.md; at that line in: no source; first found at: committed:OPEN_ISSUES_REGISTER_2026-11-05.md line 436, 437, 438, 439
+  line 1085: "Next, step 9 (findings reconciled with the supporting evidence), then steps 1..."; cited "; line 210"; found in: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md; at that line in: no source; first found at: committed:TOPIC_COMPLETION_REGISTER_2026-11-04.md line 206
+  line 1110: "under the ISSUE reading"; cited "(line 5810"; found in: raw:C15_denominator.txt; at that line in: committed:A11_AUDIT_2026-12-16.md; first found at: raw:C15_denominator.txt line 167, 169
+  line 1184: "SYSTEM_MAP L1375"; cited "L2860" or"; found in: self:results file; at that line in: no source; first found at: -
 
 B. IDs
   distinct tokens: 530; the drafting helper's own S9- IDs: 8 (S9-D01, S9-D02, S9-D03, S9-D04, S9-P01, S9-P02, S9-P03, S9-P04)
@@ -103,22 +104,16 @@ B. IDs
   tokens by prefix: A 92, A- 24, AC- 1, AL- 2, AP- 2, AU 29, B 6, C- 33, CC- 3, CF- 1, D- 16, EV-P 5, F- 1, FL- 2, FP- 22, GT- 35, I- 6, IC- 4, INV-S 2, IS- 3, K- 3, L 4, LC- 23, M- 2, Non-A 1, O- 1, OA- 2, P 30, P- 1, Q- 8, R- 7, RD- 1, RE- 1, RO- 3, RQ- 33, RS- 2, SB- 36, SH- 33, Step- 1, XF- 41
 
 C. Numbers that may be counts, against the raw files named in their paragraph or section
-  numbers: 1187; found as a token in a raw file named in the paragraph or section: 1169; not found: 18
-    line 1 ((top)): 9 — raw files: none — "A11 — STEP 9 RESULTS (Document 04, section 4, step 9) — THE DRAFTING HELPER'S RESULTS"
-    line 3 ((top)): 19 — raw files: none — "Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); finis..."
-    line 3 ((top)): 20 — raw files: none — "Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); finis..."
-    line 3 ((top)): 1 — raw files: none — "Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); finis..."
-    line 3 ((top)): 20 — raw files: none — "Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); finis..."
-    line 5 ((top)): 4 — raw files: none — "Prepared by the read-only drafting helper (step9-drafter; Claude Opus 5.5, xhigh effort, D-56 (4)..."
-    line 13 (1): 64 — raw files: C01_records.txt, C05_unknown.txt, C06_study_refined.txt, C15_denominator.txt — "64 provenance pins MATCH at the start, 19-Dec-2026 23:17 IST, and again at RESUME 1, 20-Dec-2026 ..."
-    line 38 (1): 64 — raw files: C01_records.txt, C05_unknown.txt, C06_study_refined.txt, C15_denominator.txt — "Provenance copies (inputs/provenance/, 64 pinned files, inputs/PROVENANCE_PINS.tsv): used only to..."
-    line 46 (2): 2 — raw files: none — "2. THE CHECKS"
-    line 250 (C03): 127 — raw files: C03_explore.txt, C03_severity.txt — "answered OPEN, 19-Dec-2026): no R1 or R2 decision." Not counted, the "latent" records would be 12..."
-    line 407 (C06): 2749 — raw files: C06_study_refined.txt — "A-001 to A-197; the matrix rule, line 188); each part's n.2.1 table (headings: 5.2.1 line 1464, 6..."
-    line 408 (C06): 4337 — raw files: C06_study_refined.txt — "4337, 8.2.1 6165, 9.2.1 7992, 10.2.1 9610, 11.2.1 10578); section 14.3 (rule line 12779, row A li..."
-    line 408 (C06): 6165 — raw files: C06_study_refined.txt — "4337, 8.2.1 6165, 9.2.1 7992, 10.2.1 9610, 11.2.1 10578); section 14.3 (rule line 12779, row A li..."
-    line 408 (C06): 7992 — raw files: C06_study_refined.txt — "4337, 8.2.1 6165, 9.2.1 7992, 10.2.1 9610, 11.2.1 10578); section 14.3 (rule line 12779, row A li..."
-    line 408 (C06): 9610 — raw files: C06_study_refined.txt — "4337, 8.2.1 6165, 9.2.1 7992, 10.2.1 9610, 11.2.1 10578); section 14.3 (rule line 12779, row A li..."
-    line 408 (C06): 10578 — raw files: C06_study_refined.txt — "4337, 8.2.1 6165, 9.2.1 7992, 10.2.1 9610, 11.2.1 10578); section 14.3 (rule line 12779, row A li..."
-    line 764 (C12): 1149 — raw files: C12_evidence_refs.txt — "- STUDY statement IDs: 1096 distinct cited (7276 occurrences; ranges expanded); 1149 defined (P1 ..."
-    line 879 (C14): 256 — raw files: C14_registers.txt — "an OPEN word; each of the 256 TCR sentence-and-entry pairs names the entry's batch and an OPEN wo..."
+  numbers: 936; found as a token in a raw file named in the paragraph or section: 925; not found there: 11
+    line 13 (1): 64 — found in raw/C00_pins.txt ("provenance pins checked: 64"), which the header's paragraph does not name: EQUAL
+    line 38 (1): 64 — found in raw/C00_pins.txt ("provenance pins checked: 64"), which the header's paragraph does not name: EQUAL
+    line 250 (C03): 127 — recomputed: raw/C03_severity.txt section A rows marked latent 129, less the held items XF-61 and LC-25 = 127: EQUAL
+    line 407 (C06): 2749 — a line number (the 6.2.1 heading): AUDIT line 2749 holds "6.2.1": yes: EQUAL
+    line 408 (C06): 4337 — a line number (the 7.2.1 heading): AUDIT line 4337 holds "7.2.1": yes: EQUAL
+    line 408 (C06): 6165 — a line number (the 8.2.1 heading): AUDIT line 6165 holds "8.2.1": yes: EQUAL
+    line 408 (C06): 7992 — a line number (the 9.2.1 heading): AUDIT line 7992 holds "9.2.1": yes: EQUAL
+    line 408 (C06): 9610 — a line number (the 10.2.1 heading): AUDIT line 9610 holds "10.2.1": yes: EQUAL
+    line 408 (C06): 10578 — a line number (the 11.2.1 heading): AUDIT line 10578 holds "11.2.1": yes: EQUAL
+    line 764 (C12): 1149 — recomputed: the sum of raw/C12_evidence_refs.txt "Defined IDs by kind" = 1149: EQUAL
+    line 879 (C14): 256 — recomputed: the sum of the TCR counts of the 84 entries in raw/C14_registers.txt A.entry = 256: EQUAL
+  not settled (0):

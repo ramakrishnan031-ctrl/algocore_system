@@ -227,13 +227,21 @@ def at_line(ps, key, n1, n2):
 # ---- A. quotations -------------------------------------------------------------------------------------------------------
 qs = []
 dq = [m.start() for m in re.finditer('"', RES)]
-for a, b in zip(dq[0::2], dq[1::2]):
+prs = list(zip(dq[0::2], dq[1::2]))
+for j, (a, b) in enumerate(prs):
     qs.append((a, b + 1, RES[a + 1:b], "double"))
+    # a quotation nested at the end of another ("... marked "X"") pairs as a fragment and an empty pair: the outer
+    # quotation, inner marks kept, is checked as a whole too
+    if b == a + 1 and j > 0:
+        a0 = prs[j - 1][0]
+        qs.append((a0, b + 1, RES[a0 + 1:b], "nested (outer)"))
 for m in re.finditer(r"(?<![A-Za-z0-9])'([^'\n]*(?:\n[^'\n]*)?\"[^'\n]*(?:\n[^'\n]*)?)'(?![A-Za-z0-9])", RES):
     qs.append((m.start(), m.end(), m.group(1), "single"))
 qs.sort()
-w("A. Quotations: %d (double-quote pairs %d, %s unpaired; single-quoted forms holding a double quote %d)" % (
-    len(qs), len(dq) // 2, "none" if len(dq) % 2 == 0 else "one", sum(1 for x in qs if x[3] == "single")))
+w("A. Quotations: %d (double-quote pairs %d, %s unpaired; single-quoted forms holding a double quote %d; nested "
+  "quotations also checked whole %d)" % (
+      len(qs), len(dq) // 2, "none" if len(dq) % 2 == 0 else "one", sum(1 for x in qs if x[3] == "single"),
+      sum(1 for x in qs if x[3] == "nested (outer)")))
 cats = {"in a file named next to it": [], "in a file named in its paragraph": [], "in a file named in its section": [],
         "in a file not named next to it": [], "no file named next to it": [],
         "placeholder form": [], "names a provenance copy, not found elsewhere": [], "NOT FOUND": []}
@@ -309,9 +317,27 @@ for k in ("in a file not named next to it", "no file named next to it", "names a
                 ", ".join(srcshort(x) for x in hits[:4]) + (" (+%d more)" % (len(hits) - 4) if len(hits) > 4 else "")
                 if hits else "none"))
     w("")
-w("A.6 — in a named file, but not at the line number next to it (%d)" % len(linechk["cited line differs"]))
+w("A.6 — in a named file, but not at the line number next to it (%d); the sources that hold it at that line" % len(
+    linechk["cited line differs"]))
 for n, q, cite, inn in linechk["cited line differs"]:
-    w("  line %d: \"%s\"; cited \"%s\"; file: %s" % (n, short(q, 90), norm(cite), ", ".join(srcshort(x) for x in inn)))
+    mm = re.search(r"(\d{1,5})(?:\s?(?:-|–|to)\s?(\d{1,5}))?", cite)
+    n1 = int(mm.group(1))
+    n2 = int(mm.group(2)) if mm.group(2) else n1
+    ps = parts_of(q)
+    there = [k for k in SRC if k != "self:results file" and at_line(ps, k, n1, n2)]
+    near15 = [k for k in inn if k != "self:results file" and at_line(ps, k, n1 + 2, n2 + 15)]
+    firsts = []
+    for k in inn[:2]:
+        if k == "self:results file":
+            continue
+        key = ps[0][:40]
+        hit = [j for j, x in enumerate(LINES[k], 1) if key in norm(x)]
+        firsts.append("%s line %s" % (srcshort(k), ", ".join(map(str, hit[:4])) or "(spans lines)"))
+    w("  line %d: \"%s\"; cited \"%s\"; found in: %s; at that line in: %s%s; first found at: %s" % (
+        n, short(q, 80), norm(cite), ", ".join(srcshort(x) for x in inn),
+        ", ".join(srcshort(x) for x in there) or "no source",
+        "; within 15 lines after it in: " + ", ".join(srcshort(x) for x in near15) if near15 else "",
+        "; ".join(firsts) or "-"))
 w("")
 
 # ---- B. IDs ---------------------------------------------------------------------------------------------------------------
@@ -373,6 +399,10 @@ for i, t in enumerate(RL, 1):
         before = t[:m.start()]
         if re.search(r"(\d{1,2}-[A-Za-z]{3}-)$", before) or s in ("2026",):
             continue
+        if re.match(r"^-[A-Z][a-z]{2}-\d{4}", t[m.end():]) or re.search(r"(STEP|RESUME)\s*$", before) or (
+                before.endswith("(") and t[m.end():m.end() + 1] == ")") or (
+                m.start() == 0 and re.match(r"^\d{1,2}\. [A-Z]", t)):
+            continue   # a date, a title or label number, a clause number, a heading number
         if SKIP_BEFORE.search(before[-22:]):
             # a line, section, step, revision, row or range end; but keep "and"/"or"/"," lists of counts below
             if not re.search(r"(?:\band|\bor|,|\bto)\s*$", before[-6:]) or re.search(
@@ -396,9 +426,63 @@ for i, t in enumerate(RL, 1):
             found += 1
         else:
             notf.append((i, sec, s, sorted(rawn), t))
-w("  numbers: %d; found as a token in a raw file named in the paragraph or section: %d; not found: %d" % (
+w("  numbers: %d; found as a token in a raw file named in the paragraph or section: %d; not found there: %d" % (
     total, found, len(notf)))
+
+
+def rawtext(fn):
+    return open(os.path.join(lib.DRAFT, "raw", fn), encoding="utf-8").read()
+
+
+def settle(i, s):
+    """Numbers settled from the raw files or the committed files (recomputed, or found in another named file)."""
+    if s == "1149":
+        ln = [x for x in rawtext("C12_evidence_refs.txt").split("\n") if x.startswith("Defined IDs by kind:")][0]
+        v = sum(int(x) for x in re.findall(r" (\d+)(?:;|$)", ln))
+        return "recomputed: the sum of raw/C12_evidence_refs.txt \"Defined IDs by kind\" = %d" % v, v == 1149
+    if s == "256":
+        v = 0
+        f = False
+        for x in rawtext("C14_registers.txt").split("\n"):
+            if x.startswith("A.entry:"):
+                f = True
+                continue
+            if f and re.match(r"^[A-Z]\.", x):
+                f = False
+            if f and re.match(r"^  A11-\d+ \|", x):
+                mm = re.search(r"TCR (\d+)", x)
+                v += int(mm.group(1)) if mm else 0
+        return "recomputed: the sum of the TCR counts of the 84 entries in raw/C14_registers.txt A.entry = %d" % v, \
+            v == 256
+    if s == "127":
+        rows = [x.split(" | ") for x in rawtext("C03_severity.txt").split("\n") if re.match(r"^[A-Z]{2}-\d\d \|", x)]
+        lat = [r[0] for r in rows if len(r) > 4 and r[4].strip() == "latent"]
+        held = [h for h in ("XF-61", "LC-25") if h in lat]
+        return "recomputed: raw/C03_severity.txt section A rows marked latent %d, less the held items %s = %d" % (
+            len(lat), " and ".join(held), len(lat) - len(held)), len(lat) - len(held) == 127
+    if s == "64":
+        ok = "provenance pins checked: 64" in rawtext("C00_pins.txt")
+        return "found in raw/C00_pins.txt (\"provenance pins checked: 64\"), which the header's paragraph does not " \
+               "name", ok
+    if s in ("2749", "4337", "6165", "7992", "9610", "10578"):
+        sec = {"2749": "6.2.1", "4337": "7.2.1", "6165": "8.2.1", "7992": "9.2.1", "9610": "10.2.1",
+               "10578": "11.2.1"}[s]
+        al = lib.lines(lib.AUDIT)
+        ok = sec in al[int(s) - 1]
+        return "a line number (the %s heading): AUDIT line %s holds \"%s\": %s" % (sec, s, sec, "yes" if ok else "no"), \
+            ok
+    return None
+
+
+left = []
 for i, sec, s, rawn, t in notf:
+    r = settle(i, s)
+    if r:
+        w("    line %d (%s): %s — %s: %s" % (i, sec, s, r[0], "EQUAL" if r[1] else "NOT EQUAL"))
+    else:
+        left.append((i, sec, s, rawn, t))
+w("  not settled (%d):" % len(left))
+for i, sec, s, rawn, t in left:
     w("    line %d (%s): %s — raw files: %s — \"%s\"" % (i, sec, s, ", ".join(rawn) or "none", short(t, 100)))
 
 lib.write_raw("V90_results_check.txt", OUT)

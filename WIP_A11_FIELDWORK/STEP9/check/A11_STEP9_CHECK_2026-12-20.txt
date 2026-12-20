@@ -1115,7 +1115,46 @@ left unpushed by a refused push goes out with the next run that pushes (line 49)
 
 8. PART G — QUOTATIONS, IDs AND NUMBERS IN ITS RESULTS FILE
 -----------------------------------------------------------
-STATUS: IN PROGRESS
+STATUS: DONE
+My script and raw file: work/v90_results_check.py -> raw/V90_results_check.txt (not its c99_selfcheck.py; its
+C99_selfcheck.txt and c99_selfcheck.py are left out of the sources because they hold copies of its quotations).
+Sources searched: the 192 committed files at 35a0516, the five registers at 7b83e37, the drafter brief, the common
+brief as on the branch (Revision 3) and now, its raw files, scripts, START_LOG.md, PROGRESS_LOG.md lines 1 to 55, and
+the results file itself with the quotation's own place blanked. Provenance copies were not opened for part G; for
+Rama's B22 answers I relied on my C09 raw file (raw/V09_records_obs.txt), which holds his answer lines as my C09 read
+them from the pinned provenance copy to confirm the register entries.
+- Quotations [A]: 473 checked (465 double-quote pairs, none unpaired; 4 single-quoted forms holding a double
+  quotation; 4 nested quotations also checked whole). Not found anywhere: 0. Found in a file named next to the
+  quotation 276, in a file named in its paragraph 117, in a file named in its section 44; placeholder forms
+  (patterns such as "##### <ID> —", "AFR L<n>", empty or one-character pairs left by nested quotation marks, and
+  "…") 36, which are not quotations of a text and are listed in A.5. The 7 C09 quotations of Rama's answers
+  ("- A1: OPEN" and the like) are found in his answer lines in my C09 raw file.
+- Line numbers next to a quotation [A, A.6]: 52 at the cited line (2 lines either side); 25 not there, each read:
+  8 are at that line in another committed file (lines 66, 70, 212, 247, 750, 991, 1015, 1110: the AFR, the AUDIT,
+  the A02 AUDIT); 1 lies in the OIR entry that starts at the cited line (line 249, A11-73); and in 15 the number
+  next to the quotation belongs to another reference or is not a line: lines 71, 915 and 987 (the
+  number cites the neighbouring text), 474 ("old line 200" cites the older wording; the quotation is TCR line 219,
+  the "new line 219" it gives), 678 ("L2" is a C11 label), 720 and 726 (each quotation is at the line given after
+  it: AFR 1913, AFR 2109, OIR 6576, TCR 206), 740 and 1184 ("L2860" is part of the quoted legacy citation), 1012
+  (AUDIT line 305, given before it), 1032 (AFR line 1907, given before it), 1037 (OIR line 6609, given before it) and
+  1085 (TCR line 206). The read-back's "So, per item" block "(line 39)" (line 536) is in a provenance copy and its
+  line was not looked up. I found no quotation at a wrong line.
+- IDs [B]: 530 distinct tokens of the form PREFIX-NUMBER; 8 are its own S9- IDs; of the other 522, 509 are found as
+  tokens in the committed files. The 13 not found: C-40, C-41, C-42 and C-99 (the tokens C10 reports as absent, by
+  design); AU3-Q3b (the committed registers write Q3b, AFR 9 lines, OIR 13, TCR 1); B01-B08, B09-B12, B09-B21,
+  B13-B15, B16-B19 and B20-B21 (ranges of batch labels; each label is in the three registers); L975-976 (a line range
+  in a STUDY reference); Non-A11 (a word). Every record, entry, decision and deviation ID it names is in the
+  committed files, apart from the four searched-for tokens.
+- Numbers [C]: 936 numbers that may be counts (not lines, sections, dates, times, years, clause or heading numbers,
+  IDs or hashes); 925 found as tokens in a raw file its paragraph or section names; the other 11 settled: 64 (lines
+  13 and 38) is in raw/C00_pins.txt, which the header's paragraph does not name; 127 (line 250) = raw/C03_severity.txt
+  section A's 129 latent rows less XF-61 and LC-25; 1149 (line 764) = the sum of raw/C12_evidence_refs.txt "Defined
+  IDs by kind"; 256 (line 879) = the sum of the TCR counts of the 84 entries in raw/C14_registers.txt A.entry; 2749,
+  4337, 6165, 7992, 9610 and 10578 (lines 407 to 408) are line numbers, each the AUDIT line of the n.2.1 heading it
+  names. None left unsettled. A number found as a token shows only that the raw file holds that number; which
+  stated counts I recomputed independently is in part A (C01 to C15).
+Result: no quotation not found, no ID missing beyond the four tokens C10 searched for, no number unsettled. The
+1,245 of results line 74 is in its raw file; that it differs from my count is S9-X01 (part A, C01).
 
 9. DIFFERENCES
 --------------

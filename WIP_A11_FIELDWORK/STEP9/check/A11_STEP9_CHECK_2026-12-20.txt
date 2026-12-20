@@ -668,8 +668,68 @@ differs). Stale wording: the same single candidate (its S9-P03, TCR line 208) an
 (TCR 206 "pending" and "Next, step 9", AFR 1905 "proposed", the Decision Register's submission sentence, D-54
 "provisional"). Its note on the KNOWN DEFECT classes over the 208 ISSUE and UNKNOWN blocks (117, 85) is checked in C15.
 
-C14. Consistency across registers — (verdict pending)
-STATUS: IN PROGRESS
+C14. Consistency across registers — AGREE
+STATUS: DONE
+My scripts and raw files: work/v14_consistency.py -> raw/V14_consistency.txt. Sections A to E and the checks in them
+were written and run before I read the drafting helper's C14 section (I knew the subject of its S9-D04 from its list
+of items); section H and the second record count in A were added after reading it, to check its numbers; F lists the
+differences, G what was set apart, each with the reason. work/v14_probe.py, v14_probe2.py and v14_probe3.py printed
+register text and structure to the screen (no file).
+Sources read (35a0516): the AFR A11 part (lines 1901 to 2353); the OIR A11 part (6572 to 7923: Source, Discussion,
+summary rows 6580 to 6663, the 84 entries) and the Status field of each earlier topic's entry named in the A11 parts;
+the TCR entry A11 (198 to 216); the AUDIT's record blocks and MATCH rows, for each record's result.
+My results (raw/V14_consistency.txt):
+- Named in two or more registers, counted over every line of each part: 88 record IDs (named in AFR 251, OIR 89, TCR
+  10; in all three 10). My first count (row IDs, decision lines, header lines) gave 85; the other three, SB-36, SH-28
+  and XF-20 (MATCH), are named in the AFR only inside other rows' cells. Both counts include FP-41, an ID the AUDIT
+  retired (line 2199: "the ID FP-41 retired"), named at AFR 1905, 2116 and 2333 and in A11-76. Entries 84 (A11-01 to
+  A11-61 in all three; A11-62 to A11-84 in the OIR and the TCR only); batches 23 (all three); deviation numbers 21
+  (C-19 to C-39, OIR and TCR; C-1 to C-18 in the OIR only; none in the AFR); STUDY items 3 (all three); earlier
+  topics' entries 25 (A05-02 in all three); records observations 1 (RO-01); AUDIT 15.4 rows 18 (OIR and TCR).
+- Records (B, H4 to H7): one batch per ISSUE record in the AFR (73 records; the B00 that 17 rows name beside their own
+  batch is the batch of the routing entry, A11-01 to A11-05, that lists the record); the question and reading entries
+  that list an ISSUE record are in its batch (54 pairs); "treatment of <ID>: T1, agreed" in the OIR summary rows (53)
+  and "Treatment of <ID>: T1, AGREED (group <G>)" in the Status fields (53) equal the AFR rows' status, treatment and
+  group; the 14 UNKNOWN records: "UNKNOWN / NOT ESTABLISHED (no treatment)" in the AFR, no treatment in the OIR (for
+  SB-32 the label stands in A11-30's Impact and Status fields, not in its summary row). The routing, question and
+  reading entries each AFR row cites equal those that list the record, both ways: 83 entry and record pairs of A11-01
+  to A11-61, 76 with a row (each cited by it) and 7 of MATCH records with no row (GT-43, GT-47, XF-48, SB-02 twice,
+  SB-46 twice); LC-05's row also cites A11-57, which lists FP-16 and names LC-05 in its own text ("beside it, part
+  AU1's recall question AU1-Q4 on FP-16"). The three UNKNOWN rows with questions cite their 5 entries and the batch
+  where each was asked (FP-16 B20; SB-32 B08; SH-29 B16).
+- Citations of entries (D, H3, H13): 215 in the AFR and the TCR, each inside its batch or with the entry's batch or
+  STUDY item beside it (40 of the 42 single citations of a routing entry name its STUDY item, each as the OIR does;
+  the AFR's context links of XF-09 to A11-03, line 1988, and of RQ-13 to A11-13, line 1943, give the entry's own
+  batch; those entries list LC-11 and XF-48, and FP-36). The 256 TCR sentence-and-entry pairs name the entry's batch
+  and an OPEN word, except A11-84 at line 211 ("step 9, first commit"; the OIR: "not a batch question"). Every AFR
+  citation (185) has an OPEN word in its sentence or, for 9, in the passage it closes, Rama's quoted words between.
+- Entries (H2): summary row, heading and fields agree for all 84 (batch, raised date, status label, answer date,
+  records against "Record IDs covered by this answer"; A11-84: "Record IDs covered: C-38, C-39"). Batches B00 to B22
+  (H11): one date each and the same part in the AFR paragraphs and rows, the OIR summary rows and TCR line 210. 74
+  batch annotations ("<record> (Bnn)", "in Bnn", "already treated in Bnn") equal the AFR row's batch. The B22 entries
+  list records with an AFR row 22 times (entry and record pairs), none cited by the rows. A11-01 to A11-05: no
+  treatment (each Resolution: "No treatment: batch B00 treats no finding."), 17 ISSUE records. Earlier topics'
+  entries: 59 status words beside 31 mentions, each in the entry's own Status field. C-19 to C-37 (A11-82) and
+  C-38, C-39 (A11-84): "neither accepted nor rejected" in the OIR and at TCR line 206 for both groups; at line 211
+  for C-38 and C-39 (C-19 to C-37 there: "each answered OPEN").
+- One difference, on one subject (F, three lines): the kind of question Q3b. OIR A11-30 (summary row 6609; entry,
+  "Question or discrepancy", line 7106) and the AFR's SB-04 row (line 2194) call Q3b an intent question; the AFR's
+  SB-32 row (line 2222) calls it "the AUDIT's recall question Q3b", and AFR line 1907 counts SB-32 in B08 among the
+  UNKNOWN records that "carry a recall question". The TCR names recall questions on SH-29 and FP-16 only (lines 206,
+  210, 211) and gives Q3b no kind (line 210: "Q3a, a confirmation question, and Q3b"). Batch, entry, answer and
+  SB-32's status agree.
+Against the drafting helper (results C14, lines 856 to 910; raw/C14_registers.txt): AGREE: PASS on status, batch and
+entry, and its DISCREPANCY S9-D04 on the same subject with the same places (AFR 1907 and 2222 against OIR 6609 and
+7106 and AFR 2194). Its numbers equal mine: 88 records (AFR 251, OIR 89, TCR 10), 84 entries, 23 batches, 21
+deviation numbers, 3 STUDY items, 25 earlier topics' entries, RO-01, 18 rows of 15.4, 256 TCR pairs, 83 pairs (76 +
+7), 17 B00 rows, the 5 links of the UNKNOWN rows, 22 B22 pairs, 17 ISSUE records of A11-01 to A11-05, 74 annotations,
+no earlier topic's status word outside its Status field. I also confirmed the further facts its S9-D04 gives: the
+four recall entries carry "Recollection: OPEN QUESTION", A11-30 "History: OPEN QUESTION"; the AUDIT holds Q3b under
+"Draft questions about intent for Rama" (section 7.8, line 5920; Q3b line 5930) and uses "recall" only for SH-29's
+points (lines 10403 to 10406); the drafter brief's C4 lists AU3-Q3b among the recall questions. Two details of
+wording, no result changed: its "C-19 to C-37 (A11-82) and C-38, C-39 (A11-84) with the same entry and "neither
+accepted nor rejected" in the OIR and the TCR (lines 206, 211)": at line 211 the words stand for C-38 and C-39 only;
+its 88 "A11 records" include FP-41, a retired ID, as my count by the same pattern does.
 
 C15. The KNOWN DEFECT denominator — (verdict pending)
 STATUS: IN PROGRESS

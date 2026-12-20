@@ -1032,6 +1032,170 @@ E. READINGS R-1 TO R-5 WITH THEIR RECORDS; DEVIATION NUMBERS C-19 TO C-39
   C-19 to C-37: OIR A11-82 status: OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independ | other places: TCR L206 (neither accepted nor rejected); TCR L210; TCR L211
   C-38 and C-39: OIR A11-84 status: OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified;  | other places: TCR L206 (neither accepted nor rejected); TCR L211 (neither accepted nor rejected)
 
+H. CHECKS OF THE DRAFTING HELPER'S C14 NUMBERS AND STATEMENTS (section added after reading its C14 section)
+  H1. Items named in each A11 part, by kind (every line of each part; ranges expanded)
+    entry: AFR 61, OIR 84, TCR 84; in two or more: 84; in all three: 61
+      entries in all three: A11-01 to A11-61; in the OIR and the TCR only: A11-62 to A11-84; AFR-only or other combinations: none
+    batch: AFR 23, OIR 23, TCR 23; in two or more: 23; in all three: 23
+      by register: AFR B00, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22; OIR B00, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22; TCR B00, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22
+    deviation: AFR 0, OIR 39, TCR 21; in two or more: 21; in all three: 0
+      deviation numbers by register: AFR none; OIR C-1 to C-39; TCR C-19 to C-39
+    study: AFR 3, OIR 3, TCR 3; in two or more: 3; in all three: 3 (P7-S129, P7-S130, P7-S132)
+      by register: AFR P7-S129, P7-S130, P7-S132; OIR P7-S129, P7-S130, P7-S132; TCR P7-S129, P7-S130, P7-S132
+    earlier: AFR 37, OIR 10, TCR 28; in two or more: 25; in all three: 1 (A05-02)
+    ro: AFR 1, OIR 8, TCR 0; in two or more: 1; in all three: 0
+      by register: AFR RO-01; OIR CI-01, CI-02, CI-03, CI-06, RO-01, RO-02, RO-03, RO-04; TCR -
+    row154: AFR 0, OIR 18, TCR 18; in two or more: 18; in all three: 0
+      by register: AFR -; OIR 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18; TCR 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+  H2. The 84 OIR A11 entries: summary row, heading and fields (batch, raised date, status label, answer date,
+      records against the entry's 'Record IDs covered by this answer')
+    A11-01: batch B00/B00/B00; raised 17-Dec-2026/17-Dec-2026; status OPEN FOR RAMA/OPEN FOR RAMA; answered 17-Dec-2026/17-Dec-2026; records 1/1
+    A11-02: batch B00/B00/B00; raised 17-Dec-2026/17-Dec-2026; status OPEN FOR RAMA/OPEN FOR RAMA; answered 17-Dec-2026/17-Dec-2026; records 12/12
+    A11-03: batch B00/B00/B00; raised 17-Dec-2026/17-Dec-2026; status OPEN FOR RAMA/OPEN FOR RAMA; answered 17-Dec-2026/17-Dec-2026; records 2/2
+    A11-04: batch B00/B00/B00; raised 17-Dec-2026/17-Dec-2026; status OPEN FOR RAMA/OPEN FOR RAMA; answered 17-Dec-2026/17-Dec-2026; records 3/3
+    A11-05: batch B00/B00/B00; raised 17-Dec-2026/17-Dec-2026; status OPEN FOR RAMA/OPEN FOR RAMA; answered 17-Dec-2026/17-Dec-2026; records 2/2
+    A11-06: batch B01/B01/B01; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 2/2
+    A11-07: batch B01/B01/B01; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 2/2
+    A11-08: batch B01/B01/B01; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-09: batch B01/B01/B01; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 2/2
+    A11-10: batch B01/B01/B01; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-11: batch B01/B01/B01; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-12: batch B02/B02/B02; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 3/3
+    A11-13: batch B02/B02/B02; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-14: batch B03/B03/B03; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-15: batch B03/B03/B03; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-16: batch B03/B03/B03; raised 18-Dec-2026/18-Dec-2026; status -/-; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-17: batch B03/B03/B03; raised 18-Dec-2026/18-Dec-2026; status -/-; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-18: batch B04/B04/B04; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-19: batch B04/B04/B04; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-20: batch B05/B05/B05; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-21: batch B05/B05/B05; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-22: batch B06/B06/B06; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-23: batch B06/B06/B06; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-24: batch B06/B06/B06; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-25: batch B06/B06/B06; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 2/2
+    A11-26: batch B06/B06/B06; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-27: batch B06/B06/B06; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-28: batch B06/B06/B06; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-29: batch B08/B08/B08; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-30: batch B08/B08/B08; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 2/2
+    A11-31: batch B09/B09/B09; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-32: batch B10/B10/B10; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-33: batch B09/B09/B09; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-34: batch B09/B09/B09; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-35: batch B09/B09/B09; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-36: batch B11/B11/B11; raised 18-Dec-2026/18-Dec-2026; status -/-; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-37: batch B13/B13/B13; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-38: batch B13/B13/B13; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-39: batch B13/B13/B13; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-40: batch B14/B14/B14; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-41: batch B15/B15/B15; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-42: batch B15/B15/B15; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-43: batch B15/B15/B15; raised 18-Dec-2026/18-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-44: batch B15/B15/B15; raised 18-Dec-2026/18-Dec-2026; status -/-; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-45: batch B15/B15/B15; raised 18-Dec-2026/18-Dec-2026; status -/-; answered 18-Dec-2026/18-Dec-2026; records 1/1
+    A11-46: batch B16/B16/B16; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-47: batch B16/B16/B16; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-48: batch B16/B16/B16; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-49: batch B19/B19/B19; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-50: batch B16/B16/B16; raised 19-Dec-2026/19-Dec-2026; status -/-; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-51: batch B16/B16/B16; raised 19-Dec-2026/19-Dec-2026; status -/-; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-52: batch B16/B16/B16; raised 19-Dec-2026/19-Dec-2026; status -/-; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-53: batch B20/B20/B20; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-54: batch B20/B20/B20; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-55: batch B20/B20/B20; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-56: batch B20/B20/B20; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-57: batch B20/B20/B20; raised 19-Dec-2026/19-Dec-2026; status -/-; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-58: batch B20/B20/B20; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-59: batch B21/B21/B21; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-60: batch B21/B21/B21; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-61: batch B21/B21/B21; raised 19-Dec-2026/19-Dec-2026; status History: OPEN QUESTION/History: OPEN QUESTION; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-62: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 0/0
+    A11-63: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-64: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 2/2
+    A11-65: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 0/0
+    A11-66: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-67: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-68: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 0/0
+    A11-69: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 2/2
+    A11-70: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-71: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 3/3
+    A11-72: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-73: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-74: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-75: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-76: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 0/0
+    A11-77: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-78: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 1/1
+    A11-79: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 9/9
+    A11-80: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 0/0
+    A11-81: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 0/0
+    A11-82: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 19/19
+    A11-83: batch B22/B22/B22; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered 19-Dec-2026/19-Dec-2026; records 0/0
+    A11-84: batch -/after B22/-; raised 19-Dec-2026/19-Dec-2026; status OPEN/OPEN; answered -/-; records 2/2
+    entries read: 84 (summary/heading/Raised field; summary/field; summary/Status field; records: summary/covered)
+  H3. TCR sentences naming A11 entries (ranges expanded): the entry's batch named in the sentence; an OPEN word
+    TCR L211 A11-84: batch - named: no; OPEN word: yes | A11-84 (step 9, first commit: Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026, neither accepted nor rejected).
+    sentence-and-entry pairs: 256; without the entry's batch or an OPEN word: 1 (listed above)
+  H4. Entry and record pairs of A11-01 to A11-61 (summary records lists) against the AFR rows
+    pairs: 83; record with an AFR row: 76 (the row cites the entry: 76); no AFR row: 7 (GT-43 A11-02 (MATCH), GT-47 A11-02 (MATCH), XF-48 A11-03 (MATCH), SB-02 A11-23 (MATCH), SB-02 A11-24 (MATCH), SB-46 A11-27 (MATCH), SB-46 A11-28 (MATCH))
+    AFR rows citing an entry of A11-01 to A11-61 that does not list the record: LC-05 cites A11-57
+  H5. The UNKNOWN rows and their entries
+    FP-16: row cites A11-57; entries listing it A11-57 (batches B20); the row's 'asked in batch' B20
+    SB-32: row cites A11-30; entries listing it A11-30 (batches B08); the row's 'asked in batch' B08
+    SH-29: row cites A11-50, A11-51, A11-52; entries listing it A11-50, A11-51, A11-52 (batches B16, B16, B16); the row's 'asked in batch' B16
+  H6. 'Treatment of <records>: T1, AGREED (group G)' in the OIR Status fields against the AFR rows
+    record statements read: 53
+  H7. The UNKNOWN records in the OIR entries: where the label 'UNKNOWN / NOT ESTABLISHED' stands beside the ID
+    FP-16: A11-57 [fields: Impact, Next action, Question or discrepancy, Resolution, Status; summary row: yes]; A11-74 [fields: Evidence; summary row: no]; A11-76 [fields: none; summary row: no]
+    SB-31: A11-25 [fields: none; summary row: no]
+    SB-32: A11-30 [fields: Impact, Status; summary row: no]; A11-71 [fields: none; summary row: no]
+    SH-29: A11-46 [fields: none; summary row: no]; A11-47 [fields: none; summary row: no]; A11-48 [fields: none; summary row: no]; A11-49 [fields: none; summary row: no]; A11-50 [fields: Impact, Next action, Question or discrepancy, Resolution, Status; summary row: yes]; A11-51 [fields: Impact, Next action, Question or discrepancy, Resolution, Status; summary row: yes]; A11-52 [fields: Impact, Next action, Question or discrepancy, Resolution, Status; summary row: yes]
+    XF-37: A11-72 [fields: none; summary row: no]
+    XF-38: A11-72 [fields: none; summary row: no]
+  H8. B22 entries (A11-62 to A11-84) and the records they list that have an AFR row
+    from the summary records lists: 22 pairs in A11-63 to A11-64, A11-69 to A11-75, A11-77 to A11-79; from 'Record IDs covered by this answer': 22 pairs
+      pairs (summary): A11-63 XF-36, A11-64 LC-11, A11-69 SB-05, A11-69 SB-06, A11-70 SB-17, A11-71 SB-45, A11-71 SB-04, A11-71 SB-32, A11-72 XF-61, A11-73 LC-25, A11-74 FP-16, A11-75 FP-13, A11-77 XF-60, A11-78 GT-03, A11-79 FP-02, A11-79 RQ-27, A11-79 RQ-29, A11-79 XF-18, A11-79 XF-32, A11-79 LC-03, A11-79 LC-07, A11-79 LC-11
+      the AFR rows cite none of them: yes
+      MATCH records listed by B22 entries: GT-33, SH-28, XF-48
+  H9. A11-01 to A11-05: no treatment in their Status and Resolution fields
+    A11-01: records 1 (ISSUE 1); Status names a treatment: no; Resolution: 'No treatment: batch B00 treats no finding.'
+    A11-02: records 12 (ISSUE 10); Status names a treatment: no; Resolution: 'No treatment: batch B00 treats no finding.'
+    A11-03: records 2 (ISSUE 1); Status names a treatment: no; Resolution: 'No treatment: batch B00 treats no finding.'
+    A11-04: records 3 (ISSUE 3); Status names a treatment: no; Resolution: 'No treatment: batch B00 treats no finding.'
+    A11-05: records 2 (ISSUE 2); Status names a treatment: no; Resolution: 'No treatment: batch B00 treats no finding.'
+    ISSUE records of A11-01 to A11-05: 17
+  H10. Batch annotations '<record> (Bnn)', '<record> in Bnn', '<record>, already treated in Bnn' against the AFR row's batch
+    annotations: 74; not equal to the AFR row's batch: 0
+  H11. Batches B00 to B22: dates and parts in the AFR paragraphs and rows, the OIR summary rows and TCR line 210
+    B00: dates AFR para 17-Dec-2026; OIR 17-Dec-2026; TCR 210 17-Dec-2026; parts -
+    B01: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU1; TCR 210 AU1
+    B02: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU1; TCR 210 AU1
+    B03: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU2; TCR 210 AU2
+    B04: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU2; TCR 210 AU2
+    B05: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU2; TCR 210 AU2
+    B06: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU3; TCR 210 AU3
+    B07: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU3; TCR 210 AU3
+    B08: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU3; TCR 210 AU3
+    B09: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU4; AFR rows AU4; OIR AU4; TCR 210 AU4
+    B10: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU4; AFR rows AU4; OIR AU4; TCR 210 AU4
+    B11: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU4; AFR rows AU4; OIR AU4; TCR 210 AU4
+    B12: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU4; AFR rows AU4; TCR 210 AU4
+    B13: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU5; AFR rows AU5; OIR AU5; TCR 210 AU5
+    B14: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU5; AFR rows AU5; OIR AU5; TCR 210 AU5
+    B15: dates AFR para 18-Dec-2026; AFR rows 18-Dec-2026; OIR 18-Dec-2026; TCR 210 18-Dec-2026; parts AFR para AU5; AFR rows AU5; OIR AU5; TCR 210 AU5
+    B16: dates AFR para 19-Dec-2026; AFR rows 19-Dec-2026; OIR 19-Dec-2026; TCR 210 19-Dec-2026; parts AFR para AU6; AFR rows AU6; OIR AU6; TCR 210 AU6
+    B17: dates AFR para 19-Dec-2026; AFR rows 19-Dec-2026; TCR 210 19-Dec-2026; parts AFR para AU6; AFR rows AU6; TCR 210 AU6
+    B18: dates AFR para 19-Dec-2026; AFR rows 19-Dec-2026; TCR 210 19-Dec-2026; parts AFR para AU6; AFR rows AU6; TCR 210 AU6
+    B19: dates AFR para 19-Dec-2026; AFR rows 19-Dec-2026; OIR 19-Dec-2026; TCR 210 19-Dec-2026; parts AFR para AU6; AFR rows AU6; OIR AU6; TCR 210 AU6
+    B20: dates AFR para 19-Dec-2026; AFR rows 19-Dec-2026; OIR 19-Dec-2026; TCR 210 19-Dec-2026; parts AFR para AU7; AFR rows AU7; OIR AU7; TCR 210 AU7
+    B21: dates AFR para 19-Dec-2026; AFR rows 19-Dec-2026; OIR 19-Dec-2026; TCR 210 19-Dec-2026; parts AFR para AU7; AFR rows AU7; OIR AU7; TCR 210 AU7
+    B22: dates OIR 19-Dec-2026; TCR 210 19-Dec-2026; parts -
+  H12. Earlier topics' entries named in the A11 parts with status words: each word against the entry's own Status field
+    mentions with status words: 31; words: 59; words not found in the entry's own Status field: 0
+  H13. AFR citations of A11 entries: an OPEN word in the same sentence, else in the passage the citation closes
+    citations: 185; OPEN word not in the sentence but in the passage the citation closes (since the previous citation; Rama's quoted words come between): 9 (L1917 line A11-06 to A11-11, L1924 line A11-12, L1924 line A11-13, L1939 line A11-18, L1939 line A11-19, L1947 line A11-20, L1947 line A11-21, L1968 line A11-29, L1968 line A11-30); without an OPEN word: 0
+
 F. DIFFERENCES FOUND: 3
   C A11-30 Q3b: OIR kind intent; AFR L2222 row SB-32 says recall (HED items receive no treatment; the AUDIT's recall question [Q3b] (section 7.8; records SB-04 and SB-32))
   C2 AFR L1907 line: 'recall question' with SB-32 in B08; the OIR entries naming SB-32 in B08 are A11-30 (intent question Q3b)

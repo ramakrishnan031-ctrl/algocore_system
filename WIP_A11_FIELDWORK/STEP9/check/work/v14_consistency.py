@@ -145,6 +145,416 @@ def study_named(t, a, b):
     return mm.group(1), (sqs[idx] if idx < len(sqs) else (sqs[-1] if sqs else "")), "before"
 
 
+DATE_RX = re.compile(r"\b\d{2}-[A-Z][a-z]{2}-\d{4}\b")
+
+
+def expand(rx_single, text, width=2):
+    """IDs of one kind in a text, with 'X to Y' ranges expanded (prefix kept; numbers with the given width)."""
+    out = []
+    for m in re.finditer(r"(%s)(\d+)(?: to (?:%s)?(\d+))?" % (rx_single, rx_single), text):
+        a = int(m.group(2))
+        b = int(m.group(3)) if m.group(3) else a
+        for n in range(a, b + 1) if b >= a and b - a < 60 else [a]:
+            out.append("%s%0*d" % (m.group(1), width, n))
+    return out
+
+
+def row154(text):
+    """AUDIT 15.4 row numbers named in a text: in each sentence holding '15.4', every 'row(s) n, n to m and n' list."""
+    out = set()
+    for sent in re.split(r"(?<=\.)\s+(?=[A-Z])", text):
+        if "15.4" not in sent:
+            continue
+        for m in re.finditer(r"\brows? (\d+(?:(?:, | to | and |, and )\d+)*)", sent[sent.find("15.4"):]):
+            parts = re.split(r"(, and |, | and )", m.group(1))
+            for p in parts:
+                mm = re.fullmatch(r"(\d+) to (\d+)", p)
+                if mm:
+                    out.update(range(int(mm.group(1)), int(mm.group(2)) + 1))
+                elif p.isdigit():
+                    out.add(int(p))
+    return set(x for x in out if 1 <= x <= 18)
+
+
+def section_h(afr, a0, a1, f0, rows, arow, oir, ent, summ, o0, o1, tcr, t0, t1, result, okind, obatch, ostatus, orecs,
+              places):
+    w("")
+    w("H. CHECKS OF THE DRAFTING HELPER'S C14 NUMBERS AND STATEMENTS (section added after reading its C14 section)")
+    parts = {"AFR": [afr[i - 1] for i in range(a0, a1 + 1)], "OIR": [oir[i - 1] for i in range(o0, o1 + 1)],
+             "TCR": [tcr[i - 1] for i in range(t0, t1 + 1)]}
+    # H1 inventory by kind
+    w("  H1. Items named in each A11 part, by kind (every line of each part; ranges expanded)")
+    kinds = collections.OrderedDict()
+    item_mask = re.compile(r"\bitems? [A-F]\d{1,2}(?:(?:, | and | to )[A-F]?\d{1,2})*")
+    for reg, ls in parts.items():
+        txt = "\n".join(ls)
+        txt_b = item_mask.sub(" ", txt)
+        kinds.setdefault("entry", {})[reg] = set(expand(r"A11-", txt))
+        kinds.setdefault("batch", {})[reg] = set(x for x in expand(r"B", txt_b) if re.fullmatch(r"B(0\d|1\d|2[0-2])", x)
+                                                 and re.search(r"(?<![\w-])%s(?![\w-])" % x, txt_b))
+        kinds.setdefault("deviation", {})[reg] = set(
+            "C-%d" % int(m.group(1)) for m in re.finditer(r"(?<![\w-])C-([1-9]\d?)(?![\w-])", txt)) | set(
+            "C-%d" % n for m in re.finditer(r"(?<![\w-])C-([1-9]\d?) to C-([1-9]\d?)(?![\w-])", txt)
+            for n in range(int(m.group(1)), int(m.group(2)) + 1))
+        kinds.setdefault("study", {})[reg] = set(re.findall(r"\bP7-S13[02]\b|\bP7-S129\b", txt))
+        kinds.setdefault("earlier", {})[reg] = set(x for x in expand(r"A(?:0[1-9]|10)-", txt))
+        kinds.setdefault("ro", {})[reg] = set(re.findall(r"\b(?:RO|CI)-\d{2}\b", txt))
+        kinds.setdefault("row154", {})[reg] = row154(txt)
+    for kd, per in kinds.items():
+        allx = set().union(*per.values())
+        multi = sorted(x for x in allx if sum(1 for r in per if x in per[r]) >= 2)
+        three = [x for x in multi if all(x in per[r] for r in per)]
+        w("    %s: AFR %d, OIR %d, TCR %d; in two or more: %d; in all three: %d%s" % (
+            kd, len(per["AFR"]), len(per["OIR"]), len(per["TCR"]), len(multi), len(three),
+            (" (%s)" % ", ".join(str(x) for x in three)) if 0 < len(three) <= 5 else ""))
+        if kd == "entry":
+            w("      entries in all three: %s; in the OIR and the TCR only: %s; AFR-only or other combinations: %s" % (
+                rng(three), rng([x for x in multi if x not in per["AFR"]]),
+                rng([x for x in multi if x in per["AFR"] and x not in three])))
+        if kd == "deviation":
+            w("      deviation numbers by register: AFR %s; OIR %s; TCR %s" % tuple(
+                rngc(per[r]) for r in ("AFR", "OIR", "TCR")))
+        if kd in ("ro", "row154", "study", "batch"):
+            w("      by register: AFR %s; OIR %s; TCR %s" % tuple(
+                ", ".join(str(x) for x in sorted(per[r])) or "-" for r in ("AFR", "OIR", "TCR")))
+    # H2 entries: summary row, heading and fields
+    w("  H2. The 84 OIR A11 entries: summary row, heading and fields (batch, raised date, status label, answer date,")
+    w("      records against the entry's 'Record IDs covered by this answer')")
+    nh2 = 0
+    for k in sorted(summ):
+        e = ent[k]
+        c = summ[k][1]
+        f = {n: v for n, (_l, v) in e["fields"].items()}
+        sb = obatch[k]
+        hb = re.match(r"^Batch (B\d\d)\b", e["title"])
+        hb = hb.group(1) if hb else ("after B22" if e["title"].startswith("After batch B22") else "-")
+        rb = re.search(r"\(A11 (?:part AU\d, )?batch (B\d\d)", f.get("Raised with Rama", ""))
+        rb = rb.group(1) if rb else "-"
+        sd = DATE_RX.search(c[2])
+        fd = DATE_RX.search(f.get("Raised with Rama", ""))
+        sl = re.match(r"^(OPEN FOR RAMA|History: OPEN QUESTION|OPEN)\b", c[3])
+        fl = re.match(r"^(OPEN FOR RAMA|History: OPEN QUESTION|OPEN)\b", f.get("Status", ""))
+        sa = re.search(r"Rama answered OPEN, (\d{2}-[A-Z][a-z]{2}-\d{4})", c[3])
+        fa = re.search(r"Rama answered OPEN, (\d{2}-[A-Z][a-z]{2}-\d{4})", f.get("Status", ""))
+        mr = re.search(r"records?: (.*)$", c[1])
+        srec = set(lib.ID_RE.findall(mr.group(1))) if mr else set()
+        srec = set("%s-%s" % x for x in srec) | set(re.findall(r"\bC-\d+\b", mr.group(1) if mr else ""))
+        cov = " ".join(f.values())
+        mc = re.search(r"Record IDs covered(?: by this answer)?: ([^|]*?)(?:\.\s*$|\.\s+[A-Z]|$)", cov)
+        crec = set(m.group(0) for m in lib.ID_RE.finditer(mc.group(1))) | set(re.findall(r"\bC-\d+\b", mc.group(1))) \
+            if mc else None
+        probs = []
+        if sb != "-" and (hb != sb or (rb != "-" and rb != sb)):
+            probs.append("batch: summary %s, heading %s, Raised field %s" % (sb, hb, rb))
+        if sd and fd and sd.group(0) != fd.group(0):
+            probs.append("raised date: summary %s, field %s" % (sd.group(0), fd.group(0)))
+        if (sl.group(1) if sl else "-") != (fl.group(1) if fl else "-"):
+            probs.append("status label: summary %s, Status field %s" % (sl.group(1) if sl else "-",
+                                                                       fl.group(1) if fl else "-"))
+        if (sa.group(1) if sa else "-") != (fa.group(1) if fa else "-"):
+            probs.append("answer date: summary %s, Status field %s" % (sa.group(1) if sa else "-",
+                                                                      fa.group(1) if fa else "-"))
+        if crec is None:
+            probs.append("no 'Record IDs covered by this answer'")
+        elif crec != srec:
+            probs.append("records: summary %s; covered %s" % (", ".join(sorted(srec)) or "-",
+                                                               ", ".join(sorted(crec)) or "-"))
+        nh2 += 1
+        w("    %s: batch %s/%s/%s; raised %s/%s; status %s/%s; answered %s/%s; records %d/%s%s" % (
+            k, sb, hb, rb, sd.group(0) if sd else "-", fd.group(0) if fd else "-", sl.group(1) if sl else "-",
+            fl.group(1) if fl else "-", sa.group(1) if sa else "-", fa.group(1) if fa else "-", len(srec),
+            len(crec) if crec is not None else "-", (" | DIFFERS: " + "; ".join(probs)) if probs else ""))
+        for p in probs:
+            diff("H2 %s: %s" % (k, p))
+    w("    entries read: %d (summary/heading/Raised field; summary/field; summary/Status field; records: summary/covered)"
+      % nh2)
+    # H3 TCR sentence-and-entry pairs
+    w("  H3. TCR sentences naming A11 entries (ranges expanded): the entry's batch named in the sentence; an OPEN word")
+    npairs = nbad = 0
+    for i in range(t0, t1 + 1):
+        t = tcr[i - 1]
+        for sent in re.split(r"(?<=[.])\s+(?=[A-Z(])", t):
+            ids = expand(r"A11-", sent)
+            if not ids:
+                continue
+            bs = set(re.findall(r"\bB\d\d\b", item_mask.sub(" ", sent)))
+            for mm in re.finditer(r"\bB(\d\d) to B(\d\d)\b", sent):
+                bs.update("B%02d" % n for n in range(int(mm.group(1)), int(mm.group(2)) + 1))
+            for mm in re.finditer(r"\bpart (AU\d)\b", sent):
+                bs.update(PART_BATCHES[mm.group(1)])
+            has_open = bool(re.search(r"\bOPEN\b", sent))
+            for x in ids:
+                if x not in summ:
+                    continue
+                npairs += 1
+                ok_b = obatch[x] in bs or (obatch[x] == "-" and "B22" in bs)
+                ok_o = has_open or (x == "A11-84" and "neither accepted nor rejected" in sent)
+                if not (ok_b and ok_o):
+                    nbad += 1
+                    w("    TCR L%d %s: batch %s named: %s; OPEN word: %s | %s" % (
+                        i, x, obatch[x], "yes" if ok_b else "no", "yes" if ok_o else "no", lib.norm(sent)[:220]))
+    w("    sentence-and-entry pairs: %d; without the entry's batch or an OPEN word: %d (listed above)" % (npairs, nbad))
+    # H4 records pairs of A11-01 to A11-61
+    w("  H4. Entry and record pairs of A11-01 to A11-61 (summary records lists) against the AFR rows")
+    pairs = [(k, x) for k in sorted(summ) if int(k[4:]) <= 61 for x in orecs[k]]
+    with_row = [(k, x) for k, x in pairs if x in arow]
+    cited = [(k, x) for k, x in with_row if k in arow[x]["entries"]]
+    norow = [(k, x) for k, x in pairs if x not in arow]
+    w("    pairs: %d; record with an AFR row: %d (the row cites the entry: %d); no AFR row: %d (%s)" % (
+        len(pairs), len(with_row), len(cited), len(norow), ", ".join("%s %s (%s)" % (x, k, result.get(x, "?"))
+                                                                    for k, x in norow)))
+    rev = sorted((x, k) for x in arow for k in arow[x]["entries"] if k in summ and int(k[4:]) <= 61 and
+                 x not in orecs[k])
+    w("    AFR rows citing an entry of A11-01 to A11-61 that does not list the record: %s" % (
+        ", ".join("%s cites %s" % p for p in rev) or "none"))
+    # H5 UNKNOWN rows
+    w("  H5. The UNKNOWN rows and their entries")
+    for x in sorted(k for k, v in result.items() if v == "UNKNOWN"):
+        r = arow.get(x)
+        es = sorted(k for k in summ if x in orecs[k] and int(k[4:]) <= 61)
+        if not es and not (r and r["entries"]):
+            continue
+        rb = re.findall(r"asked in batch (B\d\d)", r["raised"]) if r else []
+        w("    %s: row cites %s; entries listing it %s (batches %s); the row's 'asked in batch' %s" % (
+            x, ", ".join(r["entries"]) if r else "-", ", ".join(es) or "none",
+            ", ".join(obatch[k] for k in es) or "-", ", ".join(rb) or "-"))
+        if r and (set(r["entries"]) != set(es) or any(obatch[k] not in rb for k in es)):
+            diff("H5 %s: row cites %s, asked in %s; entries %s" % (x, r["entries"], rb, es))
+    # H6 groups in the OIR Status fields
+    w("  H6. 'Treatment of <records>: T1, AGREED (group G)' in the OIR Status fields against the AFR rows")
+    n6 = 0
+    for k in sorted(ent):
+        st = ent[k]["fields"].get("Status", (0, ""))[1]
+        for m in re.finditer(r"Treatments? of ((?:[A-Z]{2}-\d{2})(?:(?:, | and )[A-Z]{2}-\d{2})*): (T\d), AGREED"
+                             r"(?: \(groups? ([^)]*)\))?", st):
+            for x in re.findall(r"[A-Z]{2}-\d{2}", m.group(1)):
+                n6 += 1
+                r = arow.get(x)
+                g = re.findall(r"B\d\d-TG\d+", m.group(3) or "")
+                ok = r and r["status"] == "AGREED" and r["T"] == m.group(2) and (not g or set(r["groups"]) & set(g))
+                if not ok:
+                    diff("H6 %s: Status gives %s %s group %s; AFR row: %s" % (
+                        k, x, m.group(2), "/".join(g) or "-", ("%s %s %s" % (r["status"], r["T"], "/".join(
+                            r["groups"]))) if r else "none"))
+    w("    record statements read: %d" % n6)
+    # H7 UNKNOWN label in the OIR entries
+    w("  H7. The UNKNOWN records in the OIR entries: where the label 'UNKNOWN / NOT ESTABLISHED' stands beside the ID")
+    for x in sorted(k for k, v in result.items() if v == "UNKNOWN"):
+        es = sorted(k for k in ent if any(re.search(r"\b%s\b" % x, v) for _n, (_l, v) in ent[k]["fields"].items()))
+        if not es:
+            continue
+        out = []
+        for k in es:
+            lab = [n for n, (_l, v) in sorted(ent[k]["fields"].items()) if re.search(
+                r"\b%s(?::| \(|,| is| stays)? ?UNKNOWN / NOT ESTABLISHED|UNKNOWN / NOT ESTABLISHED (?:record )?%s\b" % (
+                    x, x), v)]
+            srow = bool(re.search(r"\b%s(?::| \()? ?UNKNOWN / NOT ESTABLISHED" % x, " ".join(summ[k][1])))
+            out.append("%s [fields: %s; summary row: %s]" % (k, ", ".join(lab) or "none", "yes" if srow else "no"))
+        w("    %s: %s" % (x, "; ".join(out)))
+    # H8 B22 entries naming records with an AFR row
+    w("  H8. B22 entries (A11-62 to A11-84) and the records they list that have an AFR row")
+    b22 = [k for k in sorted(summ) if int(k[4:]) >= 62]
+    pr = [(k, x) for k in b22 for x in orecs[k] if x in arow]
+    cov = []
+    for k in b22:
+        allf = " ".join(v for _n, (_l, v) in ent[k]["fields"].items())
+        mc = re.search(r"Record IDs covered(?: by this answer)?: ([^|]*?)(?:\.\s*$|\.\s+[A-Z]|$)", allf)
+        if mc:
+            cov.extend((k, m.group(0)) for m in lib.ID_RE.finditer(mc.group(1)) if m.group(0) in arow)
+    w("    from the summary records lists: %d pairs in %s; from 'Record IDs covered by this answer': %d pairs" % (
+        len(pr), rng(sorted(set(k for k, _x in pr))), len(set(cov))))
+    w("      pairs (summary): %s" % ", ".join("%s %s" % p for p in pr))
+    if set(pr) != set(cov):
+        w("      pairs only in the summary lists: %s; only in 'covered': %s" % (
+            ", ".join("%s %s" % p for p in sorted(set(pr) - set(cov))) or "none",
+            ", ".join("%s %s" % p for p in sorted(set(cov) - set(pr))) or "none"))
+    w("      the AFR rows cite none of them: %s" % ("yes" if not any(k in arow[x]["entries"] for k, x in pr)
+                                                    else "no"))
+    m_named = sorted(set(x for k in b22 for x in orecs[k] if result.get(x) == "MATCH"))
+    w("      MATCH records listed by B22 entries: %s" % (", ".join(m_named) or "none"))
+    # H9 A11-01 to A11-05
+    w("  H9. A11-01 to A11-05: no treatment in their Status and Resolution fields")
+    iss = 0
+    for k in ("A11-01", "A11-02", "A11-03", "A11-04", "A11-05"):
+        st = ent[k]["fields"]["Status"][1]
+        rs = ent[k]["fields"]["Resolution"][1]
+        n_iss = sum(1 for x in orecs[k] if result.get(x) == "ISSUE")
+        iss += n_iss
+        w("    %s: records %d (ISSUE %d); Status names a treatment: %s; Resolution: %s" % (
+            k, len(orecs[k]), n_iss, "yes" if re.search(r"Treatment of|\bT[1-4]\b", st) else "no",
+            "'No treatment: batch B00 treats no finding.'" if "No treatment: batch B00 treats no finding" in rs else
+            "other"))
+    w("    ISSUE records of A11-01 to A11-05: %d" % iss)
+    # H10 batch annotations
+    w("  H10. Batch annotations '<record> (Bnn)', '<record> in Bnn', '<record>, already treated in Bnn' against the AFR"
+      " row's batch")
+    n10 = 0
+    bad10 = []
+    for reg, ls in parts.items():
+        for t in ls:
+            for m in re.finditer(r"\b((?:FP|RQ|SB|XF|GT|SH|LC)-\d{2})(?: \((B\d\d)\)| in (B\d\d)\b|, already treated in "
+                                 r"(B\d\d)\b)", t):
+                b = m.group(2) or m.group(3) or m.group(4)
+                n10 += 1
+                r = arow.get(m.group(1))
+                if not r or b not in r["batches"]:
+                    bad10.append("%s %s %s (row: %s)" % (reg, m.group(1), b, "/".join(r["batches"]) if r else "none"))
+    w("    annotations: %d; not equal to the AFR row's batch: %d%s" % (n10, len(bad10), (" (" + "; ".join(bad10) + ")")
+                                                                       if bad10 else ""))
+    for s in bad10:
+        diff("H10 " + s)
+    # H11 batches: dates and parts
+    w("  H11. Batches B00 to B22: dates and parts in the AFR paragraphs and rows, the OIR summary rows and TCR line 210")
+    bd = collections.defaultdict(lambda: collections.defaultdict(set))
+    bp = collections.defaultdict(lambda: collections.defaultdict(set))
+    part_date = {}
+    for i in range(a0, a1 + 1):
+        t = afr[i - 1]
+        mp = re.match(r"^Part (AU\d) of A11's issue discussion", t)
+        if mp:
+            d = DATE_RX.search(t)
+            part_date[mp.group(1)] = d.group(0) if d else None
+    for i in range(a0, a1 + 1):
+        t = afr[i - 1]
+        mb = re.match(r"^Batch (B\d\d) of A11's issue discussion", t)
+        if mb:
+            b = mb.group(1)
+            p = re.search(r"\bpart (AU\d)\b", t)
+            d = DATE_RX.search(t)
+            if p:
+                bp[b]["AFR para"].add(p.group(1))
+            dd = d.group(0) if d else (part_date.get(p.group(1)) if p else None)
+            if dd:
+                bd[b]["AFR para"].add(dd)
+    for x, r in arow.items():
+        d = DATE_RX.search(r["raised"])
+        for mm in re.finditer(r"(?:(\d{2}-[A-Z][a-z]{2}-\d{4}), )?A11 issue discussion (?:part (AU\d), )?batch (B\d\d)",
+                              r["raised"]):
+            if mm.group(1):
+                bd[mm.group(3)]["AFR rows"].add(mm.group(1))
+            if mm.group(2):
+                bp[mm.group(3)]["AFR rows"].add(mm.group(2))
+    for k, (ln, c) in summ.items():
+        mm = re.match(r"^(\d{2}-[A-Z][a-z]{2}-\d{4}), (?:part (AU\d), )?batch (B\d\d)", c[2])
+        if mm:
+            bd[mm.group(3)]["OIR"].add(mm.group(1))
+            if mm.group(2):
+                bp[mm.group(3)]["OIR"].add(mm.group(2))
+    t210 = tcr[209]
+    for seg in re.split(r"(?=Step 8, )", t210):
+        mm = re.match(r"^Step 8, (?:part (AU\d), |batch (B\d\d), )(\d{2}-[A-Z][a-z]{2}-\d{4})", seg)
+        if not mm:
+            continue
+        bs = set(re.findall(r"\bbatch (B\d\d)\b", seg))
+        for b in bs:
+            bd[b]["TCR 210"].add(mm.group(3))
+            if mm.group(1):
+                bp[b]["TCR 210"].add(mm.group(1))
+    n11 = 0
+    for b in ["B%02d" % n for n in range(23)]:
+        ds = set().union(*bd[b].values()) if bd[b] else set()
+        ps = set().union(*bp[b].values()) if bp[b] else set()
+        want_p = {BATCH_PART[b]} if b in BATCH_PART else set()
+        flag = ""
+        if len(ds) != 1 or (ps and ps != want_p):
+            flag = " | DIFFERS"
+            diff("H11 %s: dates %s; parts %s" % (b, dict((k2, sorted(v)) for k2, v in bd[b].items()),
+                                                 dict((k2, sorted(v)) for k2, v in bp[b].items())))
+        n11 += 1
+        w("    %s: dates %s; parts %s%s" % (b, "; ".join("%s %s" % (k2, "/".join(sorted(v))) for k2, v in
+                                                       sorted(bd[b].items())) or "-",
+                                         "; ".join("%s %s" % (k2, "/".join(sorted(v))) for k2, v in
+                                                   sorted(bp[b].items())) or "-", flag))
+    # H12 earlier topics' entries: status words against their own Status fields
+    w("  H12. Earlier topics' entries named in the A11 parts with status words: each word against the entry's own"
+      " Status field")
+    est = {}
+    cur = None
+    for i in range(1, len(oir) + 1):
+        t = oir[i - 1]
+        mh = re.match(r"^### (A(?:0[1-9]|10)-\d\d) — ", t)
+        if mh:
+            cur = mh.group(1)
+            continue
+        if t.startswith("### "):
+            cur = None
+            continue
+        if cur and t.startswith("| Status |"):
+            est[cur] = lib.split_row(t)[1] if len(lib.split_row(t)) > 1 else ""
+    n12 = nw = 0
+    miss = []
+    for reg, ls in parts.items():
+        for t in ls:
+            for m in re.finditer(r"\b(A(?:0[1-9]|10)-\d\d)(?:: [^;()]{0,80}?)? \(([^()]*)\)", t):
+                words = re.findall(r"\b(?:(?:history|treatment|History|Treatment):? )?(?:OPEN FOR RAMA|OPEN QUESTION|"
+                                   r"OPEN|AGREED(?: in part)?|CLOSED|RESOLVED|PARTIAL)\b", m.group(2))
+                if not words:
+                    continue
+                n12 += 1
+                st = est.get(m.group(1))
+                st_n = re.sub(r"\s+", " ", re.sub(r"[:;,.()]", " ", st)).lower() if st is not None else None
+                for wd in words:
+                    nw += 1
+                    wd_n = re.sub(r"\s+", " ", wd.replace(":", " ")).lower()
+                    if st_n is None or wd_n not in st_n:
+                        miss.append((reg, m.group(1), wd, "no Status field found" if st is None else "not in it"))
+    w("    mentions with status words: %d; words: %d; words not found in the entry's own Status field: %d" % (
+        n12, nw, len(miss)))
+    for reg, x, wd, why in miss:
+        w("      %s %s: a status word given beside it is %s" % (reg, x, why))
+        diff("H12 %s %s: a status word given beside it is %s" % (reg, x, why))
+    # H13 AFR citations of entries: an OPEN word nearby
+    w("  H13. AFR citations of A11 entries: an OPEN word in the same sentence, else in the passage the citation closes")
+    n13 = 0
+    no_open = []
+    via_quote = []
+    for reg, i, what, t, _b in places:
+        if reg != "AFR":
+            continue
+        for m in re.finditer(r"\bA11-\d\d(?: to A11-\d\d)?\b", t):
+            n13 += 1
+            s0 = t.rfind(". ", 0, m.start())
+            s1 = t.find(". ", m.end())
+            sent = t[s0 + 1 if s0 >= 0 else 0:s1 if s1 >= 0 else len(t)]
+            if re.search(r"\bOPEN\b", sent):
+                continue
+            prev = [mm.end() for mm in re.finditer(r"\bA11-\d\d\b", t[:m.start()])
+                    if not re.match(r"^(?:, | and | to )", t[mm.end():mm.end() + 5])]
+            passage = t[prev[-1] if prev else 0:m.start()]
+            if re.search(r"\bOPEN\b", passage):
+                via_quote.append("L%d %s %s" % (i, what, m.group(0)))
+                continue
+            no_open.append("L%d %s %s: %s" % (i, what, m.group(0), ctx_s(t, m.start(), m.end(), 100, 60)))
+    w("    citations: %d; OPEN word not in the sentence but in the passage the citation closes (since the previous "
+      "citation; Rama's quoted words come between): %d (%s); without an OPEN word: %d" % (
+          n13, len(via_quote), ", ".join(via_quote) or "none", len(no_open)))
+    for s in no_open:
+        w("      " + s)
+
+
+def rng(ids):
+    """A list of A11 entries as ranges."""
+    ns = sorted(int(x[4:]) for x in ids)
+    out = []
+    for n in ns:
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(("A11-%02d" % a) if a == b else ("A11-%02d to A11-%02d" % (a, b)) for a, b in out) or "none"
+
+
+def rngc(ids):
+    ns = sorted(int(x[2:]) for x in ids)
+    out = []
+    for n in ns:
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(("C-%d" % a) if a == b else ("C-%d to C-%d" % (a, b)) for a, b in out) or "none"
+
+
 def main():
     afr = lib.lines(lib.AFR)
     rows, f0, f1 = lib.afr_a11_rows(afr)
@@ -642,6 +1052,10 @@ def main():
                 places_c.append("%s L%d%s" % (reg, i, " (neither accepted nor rejected)" if "neither accepted nor "
                                                                                           "rejected" in tail else ""))
         w("  %s: OIR %s status: %s | other places: %s" % (rng, ek, lib.norm(st)[:150], "; ".join(places_c) or "none"))
+
+    # ---------------------------------------------------------------- H. the drafting helper's C14 numbers
+    section_h(afr, a0, a1, f0, rows, arow, oir, ent, summ, o0, o1, tcr, t0, t1, result, okind, obatch, ostatus, orecs,
+              places)
 
     # ---------------------------------------------------------------- F and G
     w("")

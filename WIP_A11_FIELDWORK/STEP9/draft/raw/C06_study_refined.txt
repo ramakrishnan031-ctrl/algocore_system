@@ -355,3 +355,14 @@ A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | commits: 5b97a5a | last: 5b97a5a
 A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | commits: 5b97a5a | last: 5b97a5a | diff 5b97a5a..35a0516: none | UNCHANGED SINCE 5b97a5a
 A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md | commits: 5b97a5a | last: 5b97a5a | diff 5b97a5a..35a0516: none | UNCHANGED SINCE 5b97a5a
 all ten unchanged since 5b97a5a: True
+
+## K. Every AUDIT line that names A-097 or A-015 (line | section | first 160 characters)
+A-097 lines: 2
+    305 | 2.2 | | A-097 | AU4, 8.2.1 | P4 AP-04 / AU4 / the resting-exit cancel's result is not read and CANCELLED is written for each row whatever the broker | AU4: Resting-ex
+    6176 | 8.2 | | A-097 P4 AP-04 | Resting-exit cancel's result not read; CANCELLED written whatever the broker answered | CONFIRMED (KNOWN DEFECT considered, not given) | XF-0
+A-015 lines: 5
+    223 | 2.2 | | A-015 | AU7, 11.2.1 | P7-S118 point 15 / AU7 / No A11 exit path tests for a non-finite price (P7-S102). | AU7: CONFIRMED: `git grep` (D-07) of `isfinite | LC-
+    10516 | 11.1 | ':(exclude,glob)**/*token*.json'`): `isfinite|isnan|isinf` over OP, FEE, LIM, CO, PM and the nine A11 files (A-015,
+    10596 | 11.2 | | A-015 P7-S118 point 15 | No A11 exit path tests for a non-finite price | CONFIRMED: `git grep` (D-07) of `isfinite|isnan|isinf` finds nothing in OP, FEE, LIM,
+    11453 | 11.3 | - **Cross-reference:** P7-S118 points 3 and 15 (A-003, A-015); L1-085 (B-085, section 2.3); RQ-18, XF-25, XF-26,
+    13357 | 15.4 | | 7 | Open point (method) | Section 2's disposition cells are shortened quotes | 2.2 to 2.9 | Each cell quotes the first cell of the part's row that carries a d

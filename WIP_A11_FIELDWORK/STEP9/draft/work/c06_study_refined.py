@@ -441,6 +441,16 @@ for f in files:
           "| diff 5b97a5a..35a0516:", "none" if diff == "" else diff.replace("\n", " / "), "|",
           "UNCHANGED SINCE 5b97a5a" if ok else "CHANGED")
 out.w("all ten unchanged since 5b97a5a:", allok)
+
+# ---------------------------------------------------------------- K. where the AUDIT names A-097 and A-015
+out.w("")
+out.w("## K. Every AUDIT line that names A-097 or A-015 (line | section | first 160 characters)")
+secs = lib.heading_sections(A)
+for key in ["A-097", "A-015"]:
+    hits = [i for i, x in enumerate(A) if re.search(r"\b%s\b" % key, x)]
+    out.w(key, "lines:", len(hits))
+    for i in hits:
+        out.w("   ", i + 1, "|", secs[i], "|", A[i][:160])
 out.close()
 print("rows", len(rows), "single", cat_count["single"], "combined", cat_count["combined"], "none",
       cat_count["none"], "problems", len(problems), "G rows", sum(count_g.values()))

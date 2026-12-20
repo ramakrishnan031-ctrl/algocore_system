@@ -367,7 +367,7 @@ Found (raw/C05_unknown.txt):
 Result: PASS on A, B and C; DISCREPANCY S9-D02 on two of the seven stated row counts (D).
 
 C06. STUDY refined by the AUDIT — PASS on the 197 points (one row, one disposition entry and at least one record
-each) and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097's 2.2 cell); POINTS S9-P01, S9-P02
+each) and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097's 2.2 cell); POINT S9-P01
 Scripts and raw files: work/c06_study_refined.py (with work/lib.py) -> raw/C06_study_refined.txt.
 Sources read (35a0516): AUDIT section 2.1 (table lines 190-204, column A); section 2.2 (lines 205-406: data rows
 A-001 to A-197; the matrix rule, line 188); each part's n.2.1 table (headings: 5.2.1 line 1464, 6.2.1 2749, 7.2.1
@@ -382,7 +382,11 @@ Found (raw/C06_study_refined.txt):
 - 197 data rows in 2.2, keys A-001 to A-197 in order, each once, each with one part entry (no ";;"); per part AU1
   17, AU2 29, AU3 29, AU4 44, AU5 30, AU6 30, AU7 18 = 197, equal to 2.1 column A (sections A to C).
 - 2.2 disposition cell against the part's own n.2.1 row (section F, summary): EQUAL 178; a prefix ending in "…" 17;
-  A-015 a prefix without "…" (S9-P02); A-097 different (S9-D03).
+  A-015 a prefix without "…"; A-097 different (S9-D03). A-015 is already recorded: AUDIT 15.4 row 7 (line 13357,
+  status "open"; OPEN in A11-81, C09) says the cell "quotes the first cell of the part's row that carries a
+  disposition or outcome word, cut at 360 characters with "…"; where a part's row holds an unescaped "|" inside
+  code (for example A-015) the quoted cell ends there; the record IDs are taken from the whole row"; the part's row
+  (11.2.1 line 10596) holds "`isfinite|isnan|isinf`" and reads as 6 cells. No item is raised for A-015.
 - Disposition words on the 2.2 texts (section D): exactly one of the four words 158; two or three words 38
   (CONFIRMED+EXTENDED 29, CONFIRMED+NARROWED 6, CONFIRMED+EXTENDED+NARROWED 1, CONFIRMED+NARROWED+EXTENDED 2); none 1
   (A-097). Every part's own row opens with exactly one of the four words (section D3): CONFIRMED 171, CORRECTED 1
@@ -416,8 +420,8 @@ Found (raw/C06_study_refined.txt):
       (lines 12712-12714).
 - The STUDY and its nine evidence files: one commit each, 5b97a5a, and no difference between 5b97a5a and 35a0516
   for any of the ten (section J): unchanged since their commit.
-Result: PASS on the coverage of the 197 points and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097); POINTS
-S9-P01 (combined dispositions, two counting conventions) and S9-P02 (A-015).
+Result: PASS on the coverage of the 197 points and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097); POINT
+S9-P01 (combined dispositions, two counting conventions).
 
 C07. Inherited items and earlier topics — PASS
 Scripts and raw files: work/c07_inherited.py -> raw/C07_inherited.txt.
@@ -483,8 +487,41 @@ Found (raw/C08_handoffs.txt):
   consideration: carried forward, not approved. Not a V2 design decision."
 Result: PASS.
 
-C09. Records observations, B22 and AUDIT 15.4
-STATUS: IN PROGRESS
+C09. Records observations, B22 and AUDIT 15.4 — PASS
+Scripts and raw files: work/c09_records_b22.py -> raw/C09_records_b22.txt.
+Sources read: AUDIT (35a0516) 13.2, the quotation of RESOLUTION section 10 (lines 12716-12727), and 15.4 (lines
+13345-13369, rows 1 to 18 at lines 13351-13368); Open Issues Register (35a0516) A11 discussion note (line 6576),
+summary rows (lines 6641-6662) and entries A11-62 to A11-83; Topic Completion Register line 210; Decision Register
+D-55 (line 772: clauses (1) to (3)). Provenance (relied on; pinned): the B22 sheet, Revision 1 (70a2b402), Rama's
+answers (87a4d11d), the read-back (f361b893) and Rama's confirmation (9a955720). The read-back also cites a
+screenshot of Rama's chat message (17:06 IST), not copied: for it this check relies on the read-back.
+Found (raw/C09_records_b22.txt):
+- The sheet has 23 items (section A): A1 to A7, B1 to B7, B8 to B20 (one group), C1 to C4, D, E, F1, F2. Rama's
+  answers file (section B): every answerable item OPEN ("- A1: OPEN" to "- B7: OPEN", "- B8 to B20: OPEN as a
+  group; no items split out.", "- C1: OPEN" to "- C4: OPEN", D "Please record OPEN.", "- F1: OPEN. ...", "- F2:
+  OPEN. ..."), and E "No answer is required. Preserve its existing treatment under D-55 (3)."; the read-back's "So,
+  per item" block (line 39) says the same, and the confirmation reads "Confirmed as written.".
+- Each of the 22 answerable items has one entry (section C), its summary row naming the item, its "records:" text
+  equal to the sheet's "Record IDs covered by this answer" (22 of 22), and its Status and summary status beginning
+  "OPEN (Rama answered OPEN, 19-Dec-2026)" (22 of 22); no item without an entry, no entry without an item.
+  B22 item -> entry:
+    A1 A11-62   A2 A11-63   A3 A11-64   A4 A11-65   A5 A11-66   A6 A11-67   A7 A11-68
+    B1 A11-69   B2 A11-70   B3 A11-71   B4 A11-72   B5 A11-73   B6 A11-74   B7 A11-75   B8 to B20 A11-76
+    C1 A11-77   C2 A11-78   C3 A11-79   C4 A11-80   D A11-81    F1 A11-82   F2 A11-83   E: no entry (no answer)
+  Status wording: A1 to B6 "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision."; B7 and B8 to B20 add
+  "Phase 2 investigation input, under Rama's label"; C1 to C4 "the resolution is neither approved nor rejected; the
+  row stays visible"; D "the seven rows stay unresolved method, coverage and count points"; F1 and F2: C10, C11.
+- The records observations of RESOLUTION section 10 (section D): items 1 to 7 are B22 items A1 to A7, entries
+  A11-62 to A11-68, each entry citing its own item number; item 8 ("The AUDIT commit's register entry records the
+  manifest provenance") is not a B22 item: D-55 (2) carries "the seven observations" (items 1 to 7) and D-55 (1)
+  records the manifest provenance. The part-level observations of 13.2 are B7 (RO-01) and the group B8 to B20, as
+  the sheet grouped them (LIMITS).
+- AUDIT 15.4 (section E): rows 1 to 4, status "resolution proposed at Revision 1 ... not approved by Rama" (4 of 4),
+  -> C1 to C4, A11-77 to A11-80, OPEN; rows 5 to 9, 16, 17, status "open" -> D, A11-81, OPEN; rows 10 to 15 and 18
+  (deviations), status "open" (15.4: "every row stays open"), -> section E: no entry; the OIR discussion note (line
+  6576) and the TCR (line 210) say they were shown, required no answer and stay under D-55 (3) ("rows 10 to 15 and
+  18 shown, no answer required, within D-55 (3)", TCR line 210); no A11 entry names them as its records.
+Result: PASS.
 
 C10. Process deviations, each group kept distinct
 STATUS: IN PROGRESS
@@ -550,6 +587,10 @@ S9-D03 (C06) AUDIT 2.2, key A-097: the disposition cell quotes the part row's su
   What differs: 2.2 gives A-097 no disposition word, where the part's own row gives CONFIRMED. On the parts' own
     rows 14.3's rule gives CONFIRMED 131 and no "answered", against 14.3's "CONFIRMED 130" and "answered 1". The AU4
     part's own count (8.2.1 line 6218; 8.6 line 7708: "CONFIRMED 37") counts A-097 as CONFIRMED (C06, section D3).
+    AUDIT 15.4 row 7 (line 13357, "open") describes the quoting as "the first cell of the part's row that carries a
+    disposition or outcome word", which fits the subject cell's last word "answered"; row 7 names A-015 only, and the
+    AUDIT names A-097 at lines 305 and 6176 only (raw/C06_study_refined.txt, section K): its quotation and the
+    effect on 14.3 are recorded nowhere.
   Handling: FOR CLAUDE.
 
 ========================================================================================================================
@@ -573,16 +614,6 @@ S9-P01 (C06) The 197 points: combined dispositions, counted by two stated conven
     where it is used, and each reproduces its own numbers (C06, sections D2 and D3; 14.3 apart from A-097, S9-D03).
     Whether a combined disposition meets the plan's "each with one disposition", and which convention the
     RECONCILED TOPIC RECORD quotes, is Claude's judgement.
-  Handling: FOR CLAUDE.
-
-S9-P02 (C06) A-015: an unescaped "|" in a code span splits the part's row; the 2.2 quotation stops there.
-  Side 1: AUDIT, section 11.2.1, line 10596: the Disposition cell contains "`isfinite|isnan|isinf`"; read as a
-    markdown table, the row has 6 cells instead of 4 (raw/C06_study_refined.txt, section F, "part rows with an
-    unescaped '|' inside the disposition text").
-  Side 2: AUDIT, section 2.2, line 223: the disposition cell ends "of `isfinite" (cut at the first "|"), without the
-    "…" that line 188 says marks a shortened quotation; its record cell "LC-13, XF-60" is complete.
-  What needs judgement (no disagreement of substance): formatting only; the disposition word (CONFIRMED) and the
-    records stand; a reader of 2.2 or of the rendered 11.2.1 table loses the rest of the cell.
   Handling: FOR CLAUDE.
 
 ========================================================================================================================

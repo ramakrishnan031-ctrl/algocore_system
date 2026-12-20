@@ -1,4 +1,4 @@
-V13 — C13 counts and the Topic Completion Register entry (step9-checker, 35a0516)
+V13 — C13 counts and the Topic Completion Register entry (step9-checker, own script, 35a0516)
 
 SEGMENTS (register, line, field, characters)
   TCR L202 Topic ID: 3
@@ -18,6 +18,9 @@ SEGMENTS (register, line, field, characters)
   AFR L1903 Source: 751
   AFR L1905 Entries: 801
   AFR L1907 How this section is built: 2141
+  AFR L2351 A11 counts ISSUE: 190
+  AFR L2352 A11 counts UNKNOWN / NOT ESTABLISHED: 2
+  AFR L2353 A11 counts Entries: 7
   OIR L6574 Source: 1760
   OIR L6576 Discussion: 10579
   DR L723 D-52 heading: 179
@@ -297,6 +300,12 @@ A. NUMBERS (register L<line> field @offset token | context)
   AFR L1907 How this section is built @1698 one | entries, and batches B20 and B21 (part AU7, on [one] combined answer sheet) the 17 AU7 ISSUE entries, on 19-Dec-2026, each A
   AFR L1907 How this section is built @1729 17 | 21 (part AU7, on one combined answer sheet) the [17] AU7 ISSUE entries, on 19-Dec-2026, each AGREED ("A11 treatment decision
   AFR L1907 How this section is built @1900 three | NOT ESTABLISHED items receive no treatment, and [three] of them carry a recall question that the plan schedules (FP-16 in B20,
+  AFR L2351 A11 counts ISSUE @0 194 |  [194] (KNOWN DEFECT: none given; 5 contested readings, none given: RQ-06, RQ-
+  AFR L2351 A11 counts ISSUE @31 5 | 194 (KNOWN DEFECT: none given; [5] contested readings, none given: RQ-06, RQ-26, XF-22, GT-13 and GT-18; t
+  AFR L2351 A11 counts ISSUE @124 194 | 6, XF-22, GT-13 and GT-18; treatment AGREED for [194] (parts AU1 to AU7, batches B01 to B21, all T1), pending for 0)
+  AFR L2351 A11 counts ISSUE @188 0 | o AU7, batches B01 to B21, all T1), pending for [0] )
+  AFR L2352 A11 counts UNKNOWN / NOT ESTABLISHED @0 14 |  [14] 
+  AFR L2353 A11 counts Entries @2 208 | ** [208] **
   OIR L6574 Source @708 three | ADE_EXITS/`; the STUDY's section 19.1 holds its [three] statements OPEN FOR RAMA, quoted in the AUDIT, section 12.1. Section an
   OIR L6574 Source @850 84 | es below without a file name are to that AUDIT. [84] entries: A11-01 to A11-05 (batch B00), raised with Rama on 17-Dec-2026;
   OIR L6576 Discussion @143 five | atGPT PASS; not kept, D-17): batch B00 asks the [five] sub-questions of the STUDY's three items OPEN FOR RAMA; batches B01 to
@@ -360,8 +369,6 @@ A. NUMBERS (register L<line> field @offset token | context)
   OIR L6576 Discussion @6563 one | entry here (A11-37 to A11-45) and no group has [one] ; the readings answered OPEN leave the KNOWN DEFECT position of GT-13 an
   OIR L6576 Discussion @6971 one | B19, slippage and shadow records; 19-Dec-2026; [one] combined answer sheet) asked the AUDIT's four questions of part AU6 (se
   OIR L6576 Discussion @7016 four | 6; one combined answer sheet) asked the AUDIT's [four] questions of part AU6 (section 10.8, questions 1 to 4) about the legacy
-  OIR L6576 Discussion @7068 1 | questions of part AU6 (section 10.8, questions [1] to 4) about the legacy system's intent and its three recall questions (
-  OIR L6576 Discussion @7073 4 | tions of part AU6 (section 10.8, questions 1 to [4] ) about the legacy system's intent and its three recall questions (5a, 5
   OIR L6576 Discussion @7117 three | to 4) about the legacy system's intent and its [three] recall questions (5a, 5b and 5c) on the UNKNOWN / NOT ESTABLISHED recor
   OIR L6576 Discussion @7203 one | on the UNKNOWN / NOT ESTABLISHED record SH-29, [one] by one, and a treatment for each of twelve treatment groups of the 30 A
   OIR L6576 Discussion @7210 one | UNKNOWN / NOT ESTABLISHED record SH-29, one by [one] , and a treatment for each of twelve treatment groups of the 30 AU6 ISSU
@@ -490,60 +497,708 @@ A. NUMBERS (register L<line> field @offset token | context)
   DR L789 D-56 Rama approval @186 four | w?": "Option A", the first option, "Approve all [four] as recommended" (separate step 9 gate, two independent helpers at xhigh
   DR L789 D-56 Rama approval @230 two | all four as recommended" (separate step 9 gate, [two] independent helpers at xhigh, then one small first commit).
   DR L789 D-56 Rama approval @269 one | 9 gate, two independent helpers at xhigh, then [one] small first commit).
-  total numbers: 418
+  total numbers: 422
 
-B. STALE WORDING CANDIDATES (register L<line> field @offset word | context)
-  TCR L206 Status @3335 pending | er A11-01 to A11-05; Audit Findings Register, A11 section, 208 entries, every ISSUE entry [pending] in its batch); no Decision Register entry; ChatGPT verified that commit (`1bbf18a`, PUSH VERIFIED, 17-Dec-202
-  TCR L206 Status @0 IN PROGRESS |  [IN PROGRESS] , since 2026-12-11: opened on ChatGPT's A11 investigation direction (dated 11-Dec-2026; Document 04, section 4
-  TCR L206 Status @9356 Next | on E (AUDIT 15.4 rows 10 to 15 and 18) required no new answer and remains under D-55 (3). [Next] , step 9 (findings reconciled with the supporting evidence), then steps 10 to 13, each on its own approval. Ch
-  TCR L206 Status @8497 later | 22 (the last batch: the records observations, the AUDIT's open method points and Claude's [later] process deviations) was answered by Rama on 19-Dec-2026 and recorded after the read-back he confirmed the sam
-  TCR L206 Status @9857 before step | ng of three unnumbered events required; Revision 1 passed) (D-56): step 9 is its own gate [before step] 10; fifteen checks, C1 to C15, by named scripts from committed files only; a read-only drafting helper and an
-  TCR L207 STUDY @861 next | s recorded in the STUDY, section 1.4, and in D-53. ChatGPT reviewed each round before the [next] run started; its step-5 review of 13-Dec-2026 passed the STUDY and its nine evidence files for Rama's review
-  TCR L208 AUDIT @1419 provisional | sidered and not given 119; every one of the 694 coverage keys has one row; every count is [provisional] until step 8. P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA (D-54 (3)); the 18 conflicts and open points of
-  TCR L208 AUDIT @1431 until step | not given 119; every one of the 694 coverage keys has one row; every count is provisional [until step] 8. P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA (D-54 (3)); the 18 conflicts and open points of the AUDIT'
-  TCR L208 AUDIT @2819 later | 2 (the records observations of section 13.2, the open points of section 15.4 and Claude's [later] process deviations) was raised on 19-Dec-2026, every item requiring an answer answered OPEN (section E, rows
-  TCR L208 AUDIT @1431 until | not given 119; every one of the 694 coverage keys has one row; every count is provisional [until] step 8. P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA (D-54 (3)); the 18 conflicts and open points of the A
-  TCR L209 RECONCILED TOPIC RECORD @0 Not started |  [Not started] (step 10).
-  TCR L210 Issues raised with Rama @610 when | . B00 treated no finding. Step 8, part AU1, 18-Dec-2026: batch B01 (the first protection: [when] a protective leg fails or times out; 8 findings in four treatment groups and six intent questions) and batch
-  TCR L210 Issues raised with Rama @2876 when | ep 8, part AU4, 18-Dec-2026, on one combined answer sheet: batch B09 (the structure exit: [when] it acts and the break flatten; 11 findings in four treatment groups and four questions, AU4-Q1, AU4-Q3a, AU4-
-  TCR L213 Approval @0 None yet |  [None yet] . Rama approves or rejects the topic document and package (Document 07, section 6.3).
-  AFR L1905 Entries @5 proposed | 208, [proposed] : 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, X
-  AFR L1907 How this section is built @1833 pending | ntries, on 19-Dec-2026, each AGREED ("A11 treatment decisions", below); no ISSUE entry is [pending] ; UNKNOWN / NOT ESTABLISHED items receive no treatment, and three of them carry a recall question that the pla
-  OIR L6576 Discussion @747 proposed | out; questions and contested KNOWN DEFECT readings are answered one by one. Each batch is [proposed] by Claude, reviewed by ChatGPT before Rama sees it, and answered by Rama with no answer preselected; the reco
-  OIR L6576 Discussion @461 later | e records observations (section 13.2), the open method points (section 15.4) and Claude's [later] process deviations. Treatment is decided by treatment groups inside each batch (G2): each record is shown on
-  OIR L6576 Discussion @1041 later | DY item by a Decision Register entry (D-13); an item Rama leaves OPEN gets an entry here; [later] batches add one entry for each question answered OPEN and for each treatment group left OPEN (T3). The 14 UNK
-  DR L730 D-52 Exact decision @3273 next | 49 applied it to A10); read-only helpers on both repositories, at most two at a time, the [next] pair started only after both helpers of the current pair have returned (16 helper runs in 10 rounds); work an
-  DR L734 D-52 Affected documents @82 when | The A11 investigation direction (not kept as a file, D-17); the A11 topic folder ( [when] created); the Topic Completion Register, entry A11.
-  DR L744 D-53 Exact decision @749 later | ound 9 (run 15, the assembly) on 12-Dec-2026 at 01:16 IST. No variation carried over to a [later] round: each was asked for and given again. Claude's own session also worked at xhigh effort from 17:21 IST on
-  DR L745 D-53 Rationale @627 later | Rounds 6 to 10 preceded each round and left its effort to Rama's explicit choice, and its [later] reviews accepted each xhigh run as a separate Rama-authorised variation. ChatGPT's step-5 review of the A11 S
-  DR L758 D-54 Exact decision @2302 provisional | e of the A01 AUDIT, section 1.6, as the A09 and A10 AUDITs applied it, every KNOWN DEFECT [provisional] ; "minor" is used only where the evidence shows that the case changes no protective order, exit, close, stored
-  DR L758 D-54 Exact decision @1434 next | wn side only. Sixteen runs in ten rounds of read-only helpers, at most two at a time, the [next] round only after both helpers of the current round have returned: the AU1 and AU2 writers; their checkers; th
-  DR L758 D-54 Exact decision @3027 next | rk. ChatGPT reviews a readiness package before Round 1, and each completed round with the [next] round's readiness package, and Rama's go precedes every round. (2) R-2, option (a): this entry records the me
-  DR L759 D-54 Rationale @344 to be | ement-count line; passed the manifest's Revision 1 conditionally, asking for the manifest [to be] pinned in the plan, for the function and FH-row coverage to be proved by script, for the stricter meaning of
-  DR L759 D-54 Rationale @407 to be | y, asking for the manifest to be pinned in the plan, for the function and FH-row coverage [to be] proved by script, for the stricter meaning of "minor", for this entry to be committed before Round 1, and for
-  DR L759 D-54 Rationale @483 to be | -row coverage to be proved by script, for the stricter meaning of "minor", for this entry [to be] committed before Round 1, and for the effort not to be put to Rama again as it is set by D-53; and passed the
-  DR L759 D-54 Rationale @538 to be | meaning of "minor", for this entry to be committed before Round 1, and for the effort not [to be] put to Rama again as it is set by D-53; and passed the plan's Revision 1, recommending options (a) for R-1, R
-  DR L762 D-54 Affected documents @52 when | The A11 AUDIT and its intent-sources evidence file ( [when] written); the Topic Completion Register, entry A11. D-52 and D-53 are not changed.
-  DR L773 D-55 Rationale @181 to be | ChatGPT's conditions for the manifest's authority (13-Dec-2026) asked for the provenance [to be] recorded at the AUDIT commit, after its review of this entry's exact diff. (2) The consolidated resolution, a
-  DR L773 D-55 Rationale @534 to be | cord is changed during the fieldwork. (3) ChatGPT's round reviews required the deviations [to be] kept visible (Round 6: never an unqualified PASS; Round 8: K-1 a real breach; Round 10: D-4 a genuine method
-  DR L786 D-56 Exact decision @1129 proposed | e working material (D-17): each check PASS, DISCREPANCY or POINT, each discrepancy with a [proposed] handling (a separate register correction under its own exact-diff review and Rama's approval; a point carried
-  DR L786 D-56 Exact decision @3461 proposed | t and Claude's resolution, are reviewed by ChatGPT and accepted by Rama, who decides each [proposed] register correction.
-  DR L786 D-56 Exact decision @32 before step | (1) P-1: step 9 is its own gate [before step] 10: its results are reviewed by ChatGPT and accepted by Rama before the RECONCILED TOPIC RECORD is drafted, a
+B. COUNTED VALUES (key | value | where: my raw file and line, or v13 = counted here)
+  IC | 32 | C12 V12 L214
+  IS | 587 | C12 V12 L214
+  ISSUE | 194 | C01 V01 L14
+  IS_added | 83 | v13 IS rows at b7a0377 504, 84749ee 587, e00a1e4 587, 35a0516 587
+  L1 | 100 | C07 V07 L149
+  L2 | 9 | C07 V07 L149
+  M1 | 54 | C07 V07 L149
+  M1_iu | 16 | C07 V07 L330
+  M1_match | 38 | C07 V07 L329
+  M2 | 6 | C07 V07 L149
+  MATCH | 125 | C01 V01 L14
+  RS | 15 | C12 V12 L214
+  UNKNOWN | 14 | C01 V01 L14
+  a11_paths | 9 | v13 TCR Scope: the `orders/` files named before 'the index assigns' (breakeven_manager.py, cnc_gtt.py, cnc_gtt_monitor.py, shadow_tracker.py, sl_breach_monitor.py, slippage_recorder.py, smart_tgt_manager.py, structure_exit_manager.py, tgt_retry_manager.py)
+  afr_rows | 208 | C01 V01 L30
+  agreed | 194 | C01 V01 L57
+  alloc | 409 | v13 AUDIT section 2 keys A 197 + B 169 + D 18 + C 29, less the 4 reference-only entries (C07)
+  b00_fsc | 5 | C11 V11 L465 to L469 (A11-01 to A11-05, each with its quoted consideration)
+  b00_record_ids | FP-02, GT-02, GT-03, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47, GT-51, LC-03, LC-06, LC-07, LC-11, RQ-27, RQ-29, XF-18, XF-32, XF-48 | v13
+  b00_records | 20 | v13 record IDs in the AUDIT IDs cells of A11-01 to A11-05 (summary rows); IDs in more than one of the five: none; equal to the section 12 set: yes
+  b22_A | 7 | C09 V09 L32 (A1 to A7)
+  b22_B | 7 | C09 V09 L32 (B1 to B7)
+  b22_C | 4 | C09 V09 L32 (C1 to C4)
+  b22_group | 1 | C09 V09 L32 (B8 to B20, one item)
+  b22_items | 23 | C09 V09 L32
+  bf:B01 | 8 | C02 V02 group table (from L7)
+  bf:B02 | 12 | C02 V02 group table (from L7)
+  bf:B03 | 10 | C02 V02 group table (from L7)
+  bf:B04 | 11 | C02 V02 group table (from L7)
+  bf:B05 | 11 | C02 V02 group table (from L7)
+  bf:B06 | 9 | C02 V02 group table (from L7)
+  bf:B07 | 10 | C02 V02 group table (from L7)
+  bf:B08 | 12 | C02 V02 group table (from L7)
+  bf:B09 | 11 | C02 V02 group table (from L7)
+  bf:B10 | 8 | C02 V02 group table (from L7)
+  bf:B11 | 9 | C02 V02 group table (from L7)
+  bf:B12 | 9 | C02 V02 group table (from L7)
+  bf:B13 | 7 | C02 V02 group table (from L7)
+  bf:B14 | 10 | C02 V02 group table (from L7)
+  bf:B15 | 10 | C02 V02 group table (from L7)
+  bf:B16 | 8 | C02 V02 group table (from L7)
+  bf:B17 | 8 | C02 V02 group table (from L7)
+  bf:B18 | 8 | C02 V02 group table (from L7)
+  bf:B19 | 6 | C02 V02 group table (from L7)
+  bf:B20 | 8 | C02 V02 group table (from L7)
+  bf:B21 | 9 | C02 V02 group table (from L7)
+  bg:B01 | 4 | C02 V02 L88
+  bg:B02 | 5 | C02 V02 L88
+  bg:B03 | 4 | C02 V02 L88
+  bg:B04 | 5 | C02 V02 L88
+  bg:B05 | 4 | C02 V02 L88
+  bg:B06 | 4 | C02 V02 L88
+  bg:B07 | 4 | C02 V02 L88
+  bg:B08 | 5 | C02 V02 L88
+  bg:B09 | 4 | C02 V02 L88
+  bg:B10 | 3 | C02 V02 L88
+  bg:B11 | 3 | C02 V02 L88
+  bg:B12 | 3 | C02 V02 L88
+  bg:B13 | 3 | C02 V02 L88
+  bg:B14 | 4 | C02 V02 L88
+  bg:B15 | 5 | C02 V02 L88
+  bg:B16 | 4 | C02 V02 L88
+  bg:B17 | 3 | C02 V02 L88
+  bg:B18 | 3 | C02 V02 L88
+  bg:B19 | 2 | C02 V02 L88
+  bg:B20 | 4 | C02 V02 L88
+  bg:B21 | 4 | C02 V02 L88
+  c38_39 | 2 | v13 C-numbers in the heading of entry A11-84: C-38, C-39
+  checks | 15 | the range C1 to C15 named in the same sentence
+  contested_ids | GT-13, GT-18, RQ-06, RQ-26, XF-22 | C03 V03 per-part lines
+  d_choices | 5 | v13 D-52 Exact decision: (D1) to (D5)
+  dep_ids | FP-02, GT-02, GT-03, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47, GT-51, LC-03, LC-06, LC-07, LC-11, RQ-27, RQ-29, XF-18, XF-32, XF-48 | v13
+  dep_records | 20 | v13 AUDIT section 12's rule: record blocks whose 'Depends on' field names P7-S129, P7-S130 or P7-S132 and does not begin 'none' (17) + MATCH rows naming one (3: XF-48 (row L7615, cell 6), GT-43 (row L9305, cell 6), GT-47 (row L9309, cell 6)); fields that name an item but begin 'none' (not counted): FP-40, LC-16, LC-25, RQ-06, XF-09, XF-61
+  draft_q | 51 | C04 V04 L153
+  ev_files | 9 | C12 V12 L3 (less the AUDIT, the STUDY and the intent-sources file)
+  fsc | 146 | C11 V11 L47
+  groups | 80 | C02 V02 L88
+  inh | 169 | C07 V07 L149
+  inh_LL | 109 | C07 V07 L149 (L1 + L2)
+  iu_blocks | 208 | C01 V01 L30
+  kd_blocks | 212 | C03 V03 L242
+  kd_considered | 119 | C03 V03 L242
+  kd_contested | 5 | C03 V03 L242
+  kd_given | 0 | C03 V03 L242
+  kd_notconsidered | 87 | C03 V03 L242
+  kd_notstated | 1 | C03 V03 L242
+  kd_occ | 212 | C03 V03 L242 (given + contested + considered + not considered + not stated)
+  keys | 694 | v13 AUDIT section 2 table rows by key (lines 186-983): A 197, B 169, C 29, D 18, E 140, F 38, G 99, H 4; distinct 694
+  keys_E | 140 | v13 AUDIT section 2.6 rows (E keys)
+  keys_F | 38 | v13 AUDIT section 2.7 rows (FH-01 to FH-38)
+  l1:A01 | 9 | C07 V07 section C item lines (form L1, topic A01)
+  l1:A02 | 6 | C07 V07 section C item lines (form L1, topic A02)
+  l1:A03 | 17 | C07 V07 section C item lines (form L1, topic A03)
+  l1:A04 | 24 | C07 V07 section C item lines (form L1, topic A04)
+  l1:A05 | 12 | C07 V07 section C item lines (form L1, topic A05)
+  l1:A06 | 2 | C07 V07 section C item lines (form L1, topic A06)
+  l1:A07 | 0 | C07 V07 section C item lines (form L1, topic A07)
+  l1:A08 | 11 | C07 V07 section C item lines (form L1, topic A08)
+  l1:A09 | 9 | C07 V07 section C item lines (form L1, topic A09)
+  l1:A10 | 10 | C07 V07 section C item lines (form L1, topic A10)
+  l2_ids | CG-02, CG-05, CG-07, FL-27, IN-07, LF-13, LF-17, PR-10, PR-11 | C07 V07 section C L2 item lines
+  l2_lf13_lf17 | 2 | C07 V07 section C L2 item lines
+  m1:A01 | 2 | C07 V07 section C item lines (form M1, topic A01)
+  m1:A02 | 8 | C07 V07 section C item lines (form M1, topic A02)
+  m1:A03 | 17 | C07 V07 section C item lines (form M1, topic A03)
+  m1:A04 | 11 | C07 V07 section C item lines (form M1, topic A04)
+  m1:A05 | 3 | C07 V07 section C item lines (form M1, topic A05)
+  m1:A06 | 0 | C07 V07 section C item lines (form M1, topic A06)
+  m1:A07 | 1 | C07 V07 section C item lines (form M1, topic A07)
+  m1:A08 | 4 | C07 V07 section C item lines (form M1, topic A08)
+  m1:A09 | 3 | C07 V07 section C item lines (form M1, topic A09)
+  m1:A10 | 5 | C07 V07 section C item lines (form M1, topic A10)
+  noevid | 3 | C01 V01 L52
+  noevid_ids | RQ-13, SB-07, SB-24 | C01 V01 L52
+  noted_events | 3 | C10 V10 L427 (events 1 to 3)
+  oir_entries | 84 | v13 OIR A11 entries at 35a0516 (headings '### A11-nn'); summary rows 84
+  oir_entries_4ead07a | 83 | v13 OIR A11 entries at 4ead07a (the commit before 35a0516)
+  oir_false | 1 | C07 V07 L138 (A09-10, the false match)
+  oir_inh | 29 | C07 V07 L138
+  oir_ref | 4 | C07 V07 L138
+  oir_ref_other | 3 | C07 V07 L138 (reference only, less the false match A09-10)
+  oir_stays | 25 | C07 V07 L138
+  p_choices | 4 | v13 D-56 Exact decision: P-1 to P-4 named
+  pa:AU1 | 20 | v13 AFR A11 findings rows with status AGREED, part AU1
+  pa:AU2 | 32 | v13 AFR A11 findings rows with status AGREED, part AU2
+  pa:AU3 | 31 | v13 AFR A11 findings rows with status AGREED, part AU3
+  pa:AU4 | 37 | v13 AFR A11 findings rows with status AGREED, part AU4
+  pa:AU5 | 27 | v13 AFR A11 findings rows with status AGREED, part AU5
+  pa:AU6 | 30 | v13 AFR A11 findings rows with status AGREED, part AU6
+  pa:AU7 | 17 | v13 AFR A11 findings rows with status AGREED, part AU7
+  pending | 0 | C01 V01 L57 (ISSUE rows not AGREED)
+  pg:AU1 | 9 | C02 V02 L88
+  pg:AU2 | 13 | C02 V02 L88
+  pg:AU3 | 13 | C02 V02 L88
+  pg:AU4 | 13 | C02 V02 L88
+  pg:AU5 | 12 | C02 V02 L88
+  pg:AU6 | 12 | C02 V02 L88
+  pg:AU7 | 8 | C02 V02 L88
+  pi:AU1 | 20 | C01 V01 L7
+  pi:AU2 | 32 | C01 V01 L8
+  pi:AU3 | 31 | C01 V01 L9
+  pi:AU4 | 37 | C01 V01 L10
+  pi:AU5 | 27 | C01 V01 L11
+  pi:AU6 | 30 | C01 V01 L12
+  pi:AU7 | 17 | C01 V01 L13
+  points | 197 | C06 V06 L214
+  pu:AU1 | 1 | C01 V01 L7
+  pu:AU2 | 1 | C01 V01 L8
+  pu:AU3 | 3 | C01 V01 L9
+  pu:AU4 | 2 | C01 V01 L10
+  pu:AU5 | 6 | C01 V01 L11
+  pu:AU6 | 1 | C01 V01 L12
+  pu:AU7 | 0 | C01 V01 L13
+  q_entries | 61 | C04 V04 L852
+  q_unknown | 3 | v13 UNKNOWN records named in OIR question entries (intent, confirmation or recall): FP-16 (A11-57 recall), SB-32 (A11-30 intent), SH-29 (A11-50 recall, A11-51 recall, A11-52 recall)
+  q_unknown_ids | FP-16, SB-32, SH-29 | v13 UNKNOWN records named in OIR question entries (intent, confirmation or recall)
+  qkind:confirmation | 5 | C04 V04 L852
+  qkind:intent | 42 | C04 V04 L852
+  qkind:reading | 5 | C04 V04 L852
+  qkind:recall | 4 | C04 V04 L852
+  qkind:routing | 5 | C04 V04 L852
+  recall_unknown | 2 | v13 UNKNOWN records named in OIR entries filed as recall questions: FP-16, SH-29
+  records | 333 | C01 V01 L14
+  registers | 5 | v13 files in doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/ at 35a0516
+  rows154 | 18 | v13 AUDIT 15.4 table rows 1 to 18 (lines 13345-13369); C09 mapped rows 1 to 18
+  rows154_res | 4 | v13 AUDIT 15.4 rows 1 to 4 (the Revision 1 resolutions); OIR A11-77 to A11-80
+  s8_commits | 9 | v13 git log 7b83e37..35a0516, subjects with 'issue discussion': 1bbf18a, c9065ff, 1863dad, b1befd7, 7059055, bd43e29, 32b5509, 8a9c161, 4ead07a
+  safeguards | 12 | v13 AFR L1947: the titles quoted after 'by their titles in the briefing:' (numbers 1 to 12)
+  study_M | 26 | C12 V12 L208 (P1-M to P7-M)
+  study_S | 1084 | C12 V12 L208 (P1-S to P7-S)
+  study_SM | 1110 | C12 V12 L208 (P1-S to P7-S + P1-M to P7-M)
+  study_parts | 7 | C12 V12 L208 (P1 to P7)
+  u_items | 18 | C05 V05 L35
+  unk_status | 14 | C01 V01 L57
+  unknown_ids | FP-16, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, RQ-51, SB-31, SB-32, SB-33, SH-29, XF-37, XF-38 | C01 V01 L74
 
-B2. LAST 400 CHARACTERS OF EACH STATUS-LIKE FIELD
-  TCR L206 Status: ...checks change nothing in the STUDY, the AUDIT, the evidence or the registers. Claude's process deviations C-38 and C-39, reported after batch B22, were numbered by Rama's decision of 19-Dec-2026 and are recorded, neither accepted nor rejected (Open Issues Register A11-84). This version of the entry was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
-  TCR L207 STUDY: ...7 (P4-S191, P4-S193 and P5-S121 carried as allocation notes). No finding is classified in the STUDY, and no KNOWN DEFECT label is used; three statements remain OPEN FOR RAMA (P7-S129, P7-S130 and P7-S132; STUDY, section 19.1); their five sub-questions were raised with Rama in step-8 batch B00 and answered OPEN on 17-Dec-2026, so all three stay OPEN FOR RAMA (Open Issues Register A11-01 to A11-05).
-  TCR L208 AUDIT: ...7 (batches B20 and B21) on 19-Dec-2026; every A11 ISSUE finding has now been raised (batches B01 to B21); batch B22 (the records observations of section 13.2, the open points of section 15.4 and Claude's later process deviations) was raised on 19-Dec-2026, every item requiring an answer answered OPEN (section E, rows 10 to 15 and 18, shown but required no answer, D-55 (3)); the AUDIT is unchanged.
+C. THE COUNT TABLE (claim | where stated | subject | stated | counted | verdict | source of the count)
+  T01 | TCR L204 Scope | inherited items (L1 + L2) | stated 109 | counted 109 | EQUAL | C07 V07 L149 (L1 + L2)
+  T01 | TCR L204 Scope | owner-row items (L1) | stated 100 | counted 100 | EQUAL | C07 V07 L149
+  T02 | TCR L204 Scope | L1 items of A01 | stated 9 | counted 9 | EQUAL | C07 V07 section C item lines (form L1, topic A01)
+  T02 | TCR L204 Scope | L1 items of A02 | stated 6 | counted 6 | EQUAL | C07 V07 section C item lines (form L1, topic A02)
+  T02 | TCR L204 Scope | L1 items of A03 | stated 17 | counted 17 | EQUAL | C07 V07 section C item lines (form L1, topic A03)
+  T02 | TCR L204 Scope | L1 items of A04 | stated 24 | counted 24 | EQUAL | C07 V07 section C item lines (form L1, topic A04)
+  T02 | TCR L204 Scope | L1 items of A05 | stated 12 | counted 12 | EQUAL | C07 V07 section C item lines (form L1, topic A05)
+  T02 | TCR L204 Scope | L1 items of A06 | stated 2 | counted 2 | EQUAL | C07 V07 section C item lines (form L1, topic A06)
+  T02 | TCR L204 Scope | L1 items of A07 | stated none | counted 0 | EQUAL | C07 V07 section C item lines (form L1, topic A07)
+  T02 | TCR L204 Scope | L1 items of A08 | stated 11 | counted 11 | EQUAL | C07 V07 section C item lines (form L1, topic A08)
+  T02 | TCR L204 Scope | L1 items of A09 | stated 9 | counted 9 | EQUAL | C07 V07 section C item lines (form L1, topic A09)
+  T02 | TCR L204 Scope | L1 items of A10 | stated 10 | counted 10 | EQUAL | C07 V07 section C item lines (form L1, topic A10)
+  T02 | TCR L204 Scope | A10 pointer items (L2) | stated nine | counted 9 | EQUAL | C07 V07 L149
+  T03 | TCR L204 Scope | earlier records naming A11 (M1) | stated 54 | counted 54 | EQUAL | C07 V07 L149
+  T04 | TCR L204 Scope | AFR rows naming A11 elsewhere (M2) | stated six | counted 6 | EQUAL | C07 V07 L149
+  T05 | TCR L204 Scope | lines in A10's files | stated 3,000 | counted - | NOT COUNTED | not counted (legacy code, not opened)
+  T06 | TCR L206 Status | ISSUE findings | stated 194 | counted 194 | EQUAL | C01 V01 L14
+  T07 | TCR L206 Status | B00 sub-questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B00, kind routing: A11-01, A11-02, A11-03, A11-04, A11-05
+  T07 | TCR L206 Status | STUDY items OPEN FOR RAMA | stated three | counted - | NOT COUNTED | three IDs P7-S129, P7-S130, P7-S132 (C04, C08)
+  T08 | TCR L206 Status | B00 answers OPEN | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B00, kind routing: A11-01, A11-02, A11-03, A11-04, A11-05
+  T09 | TCR L206 Status | AFR A11 entries | stated 208 | counted 208 | EQUAL | C01 V01 L30
+  T10-AU1 | TCR L206 Status | AU1 questions | stated eight | counted 8 | EQUAL | v13 OIR summary rows, batch B01/B02, kind intent: A11-06, A11-07, A11-08, A11-09, A11-10, A11-11, A11-12, A11-13
+  T10-AU1 | TCR L206 Status | AU1 ISSUE findings | stated 20 | counted 20 | EQUAL | C01 V01 L7
+  T10-AU1 | TCR L206 Status | AU1 groups | stated nine | counted 9 | EQUAL | C02 V02 L88
+  T10-AU2 | TCR L206 Status | AU2 questions | stated six | counted 6 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind intent: A11-14, A11-15, A11-18, A11-19, A11-20, A11-21
+  T10-AU2 | TCR L206 Status | AU2 contested readings | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind reading: A11-16, A11-17
+  T10-AU2 | TCR L206 Status | AU2 ISSUE findings | stated 32 | counted 32 | EQUAL | C01 V01 L8
+  T10-AU2 | TCR L206 Status | AU2 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  T10-AU3 | TCR L206 Status | AU3 questions | stated nine | counted 9 | EQUAL | v13 OIR summary rows, batch B06/B07/B08, kind intent+confirmation: A11-22, A11-23, A11-24, A11-25, A11-26, A11-27, A11-28, A11-29, A11-30
+  T10-AU3 | TCR L206 Status | AU3 ISSUE findings | stated 31 | counted 31 | EQUAL | C01 V01 L9
+  T10-AU3 | TCR L206 Status | AU3 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  T10-AU4 | TCR L206 Status | AU4 questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B09/B10/B11/B12, kind intent: A11-31, A11-32, A11-33, A11-34, A11-35
+  T10-AU4 | TCR L206 Status | AU4 ISSUE findings | stated 37 | counted 37 | EQUAL | C01 V01 L10
+  T10-AU4 | TCR L206 Status | AU4 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  T10-AU5 | TCR L206 Status | AU5 questions | stated seven | counted 7 | EQUAL | v13 OIR summary rows, batch B13/B14/B15, kind intent: A11-37, A11-38, A11-39, A11-40, A11-41, A11-42, A11-43
+  T10-AU5 | TCR L206 Status | AU5 ISSUE findings | stated 27 | counted 27 | EQUAL | C01 V01 L11
+  T10-AU5 | TCR L206 Status | AU5 groups | stated twelve | counted 12 | EQUAL | C02 V02 L88
+  T10-AU6 | TCR L206 Status | AU6 questions | stated four | counted 4 | EQUAL | v13 OIR summary rows, batch B16/B17/B18/B19, kind intent: A11-46, A11-47, A11-48, A11-49
+  T10-AU6 | TCR L206 Status | AU6 recall questions | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B16/B17/B18/B19, kind recall: A11-50, A11-51, A11-52
+  T10-AU6 | TCR L206 Status | AU6 ISSUE findings | stated 30 | counted 30 | EQUAL | C01 V01 L12
+  T10-AU6 | TCR L206 Status | AU6 groups | stated twelve | counted 12 | EQUAL | C02 V02 L88
+  T10-AU7 | TCR L206 Status | AU7 questions | stated eight | counted 8 | EQUAL | v13 OIR summary rows, batch B20/B21, kind intent: A11-53, A11-54, A11-55, A11-56, A11-58, A11-59, A11-60, A11-61
+  T10-AU7 | TCR L206 Status | AU7 ISSUE findings | stated 17 | counted 17 | EQUAL | C01 V01 L13
+  T10-AU7 | TCR L206 Status | AU7 groups | stated eight | counted 8 | EQUAL | C02 V02 L88
+  T11 | TCR L206 Status | B05 safeguards | stated twelve | counted 12 | EQUAL | v13 AFR L1947: the titles quoted after 'by their titles in the briefing:' (numbers 1 to 12)
+  T12 | TCR L206 Status | 15.4 rows 1 to 4 | stated four | counted 4 | EQUAL | v13 AUDIT 15.4 rows 1 to 4 (the Revision 1 resolutions); OIR A11-77 to A11-80
+  T13 | TCR L206 Status | step-8 register commits | stated nine | counted 9 | EQUAL | v13 git log 7b83e37..35a0516, subjects with 'issue discussion': 1bbf18a, c9065ff, 1863dad, b1befd7, 7059055, bd43e29, 32b5509, 8a9c161, 4ead07a
+  T14 | TCR L206 Status | noted, unnumbered events | stated three | counted 3 | EQUAL | C10 V10 L427 (events 1 to 3)
+  T15 | TCR L206 Status | checks | stated fifteen | counted 15 | EQUAL | the range C1 to C15 named in the same sentence
+  T16 | TCR L206 Status | STUDY evidence files | stated nine | counted 9 | EQUAL | C12 V12 L3 (less the AUDIT, the STUDY and the intent-sources file)
+  T17 | TCR L207 STUDY | STUDY evidence files | stated nine | counted 9 | EQUAL | C12 V12 L3 (less the AUDIT, the STUDY and the intent-sources file)
+  T18 | TCR L207 STUDY | STUDY parts | stated seven | counted 7 | EQUAL | C12 V12 L208 (P1 to P7)
+  T19 | TCR L207 STUDY | STUDY helper runs | stated 16 | counted - | NOT COUNTED | process fact, not counted
+  T19 | TCR L207 STUDY | STUDY rounds | stated 10 | counted - | NOT COUNTED | process fact, not counted
+  T19 | TCR L207 STUDY | STUDY statements | stated 1,110 | counted 1110 | EQUAL | C12 V12 L208 (P1-S to P7-S + P1-M to P7-M)
+  T19 | TCR L207 STUDY | carried as written | stated 920 | counted - | NOT COUNTED | not counted in C1 to C12 as such; 920 + 164 = 1,084 = the Pn-Snnn definitions counted in C12 (1084)
+  T19 | TCR L207 STUDY | carried in corrected form | stated 164 | counted - | NOT COUNTED | not counted in C1 to C12 (the corrected-form marker was not counted); STUDY section 20, L1020, gives 164
+  T19 | TCR L207 STUDY | added at check | stated 26 | counted 26 | EQUAL | C12 V12 L208 (P1-M to P7-M)
+  T20 | TCR L207 STUDY | STUDY evidence files | stated nine | counted 9 | EQUAL | C12 V12 L3 (less the AUDIT, the STUDY and the intent-sources file)
+  T21 | TCR L207 STUDY | statements OPEN FOR RAMA | stated three | counted 3 | EQUAL | the IDs named in the same sentence (P7-S129, P7-S130, P7-S132)
+  T22 | TCR L207 STUDY | B00 sub-questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B00, kind routing: A11-01, A11-02, A11-03, A11-04, A11-05
+  T23 | TCR L207 STUDY | statements OPEN FOR RAMA | stated three | counted - | NOT COUNTED | the three IDs named in the field
+  T24 | TCR L208 AUDIT | allocated items | stated 409 | counted 409 | EQUAL | v13 AUDIT section 2 keys A 197 + B 169 + D 18 + C 29, less the 4 reference-only entries (C07)
+  T24 | TCR L208 AUDIT | AUDIT parts | stated seven | counted - | NOT COUNTED | AU1 to AU7, seven
+  T25 | TCR L208 AUDIT | records | stated 333 | counted 333 | EQUAL | C01 V01 L14
+  T25 | TCR L208 AUDIT | ISSUE | stated 194 | counted 194 | EQUAL | C01 V01 L14
+  T25 | TCR L208 AUDIT | UNKNOWN / NOT ESTABLISHED | stated 14 | counted 14 | EQUAL | C01 V01 L14
+  T25 | TCR L208 AUDIT | MATCH | stated 125 | counted 125 | EQUAL | C01 V01 L14
+  T26 | TCR L208 AUDIT | KNOWN DEFECT given | stated 0 | counted 0 | EQUAL | C03 V03 L242
+  T26 | TCR L208 AUDIT | contested | stated 5 | counted 5 | EQUAL | C03 V03 L242
+  T26 | TCR L208 AUDIT | contested IDs | stated GT-13, GT-18, RQ-06, RQ-26, XF-22 | counted GT-13, GT-18, RQ-06, RQ-26, XF-22 | EQUAL | C03 V03 per-part lines
+  T26 | TCR L208 AUDIT | considered and not given | stated 119 | counted 119 | EQUAL | C03 V03 L242
+  T27 | TCR L208 AUDIT | coverage keys | stated 694 | counted 694 | EQUAL | v13 AUDIT section 2 table rows by key (lines 186-983): A 197, B 169, C 29, D 18, E 140, F 38, G 99, H 4; distinct 694
+  T28 | TCR L208 AUDIT | 15.4 rows | stated 18 | counted 18 | EQUAL | v13 AUDIT 15.4 table rows 1 to 18 (lines 13345-13369); C09 mapped rows 1 to 18
+  T29 | TCR L208 AUDIT | count_r10 figures | stated two | counted - | NOT COUNTED | not counted
+  T30 | TCR L208 AUDIT | IS rows added at Revision 1 | stated 83 | counted 83 | EQUAL | v13 IS rows at b7a0377 504, 84749ee 587, e00a1e4 587, 35a0516 587
+  T31 | TCR L208 AUDIT | IS rows (range end) | stated 587 | counted 587 | EQUAL | C12 V12 L214
+  T31 | TCR L208 AUDIT | IC rows (range end) | stated 032 | counted 32 | EQUAL | C12 V12 L214
+  T31 | TCR L208 AUDIT | RS rows (range end) | stated 15 | counted 15 | EQUAL | C12 V12 L214
+  T32 | TCR L210 Issues raised with Rama | B00 sub-questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B00, kind routing: A11-01, A11-02, A11-03, A11-04, A11-05
+  T32 | TCR L210 Issues raised with Rama | STUDY items OPEN FOR RAMA | stated three | counted 3 | EQUAL | the IDs named in the same sentence (P7-S129, P7-S130, P7-S132)
+  T32b | TCR L210 Issues raised with Rama | B05 safeguards | stated twelve | counted 12 | EQUAL | v13 AFR L1947: the titles quoted after 'by their titles in the briefing:' (numbers 1 to 12)
+  T32c | TCR L208 AUDIT | part checks | stated seven | counted - | NOT COUNTED | one check per part, AU1 to AU7
+  T32d | DR L759 D-54 Rationale | AUDIT parts | stated Seven | counted - | NOT COUNTED | AU1 to AU7, seven
+  T33 | TCR L210 Issues raised with Rama | B00 considerations | stated five | counted 5 | EQUAL | C11 V11 L465 to L469 (A11-01 to A11-05, each with its quoted consideration)
+  T34-B01 | TCR L210 Issues raised with Rama | B01 findings | stated 8 | counted 8 | EQUAL | C02 V02 group table (from L7)
+  T34-B01 | TCR L210 Issues raised with Rama | B01 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B01 | TCR L210 Issues raised with Rama | B01 intent | stated six | counted 6 | EQUAL | v13 OIR summary rows, batch B01, kind intent: A11-06, A11-07, A11-08, A11-09, A11-10, A11-11
+  T34-B02 | TCR L210 Issues raised with Rama | B02 findings | stated 12 | counted 12 | EQUAL | C02 V02 group table (from L7)
+  T34-B02 | TCR L210 Issues raised with Rama | B02 groups | stated five | counted 5 | EQUAL | C02 V02 L88
+  T34-B02 | TCR L210 Issues raised with Rama | B02 intent | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B02, kind intent: A11-12, A11-13
+  T34-B03 | TCR L210 Issues raised with Rama | B03 findings | stated 10 | counted 10 | EQUAL | C02 V02 group table (from L7)
+  T34-B03 | TCR L210 Issues raised with Rama | B03 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B03 | TCR L210 Issues raised with Rama | B03 intent | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B03, kind intent: A11-14, A11-15
+  T34-B03 | TCR L210 Issues raised with Rama | B03 reading | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B03, kind reading: A11-16, A11-17
+  T34-B04 | TCR L210 Issues raised with Rama | B04 findings | stated 11 | counted 11 | EQUAL | C02 V02 group table (from L7)
+  T34-B04 | TCR L210 Issues raised with Rama | B04 groups | stated five | counted 5 | EQUAL | C02 V02 L88
+  T34-B04 | TCR L210 Issues raised with Rama | B04 intent | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B04, kind intent: A11-18, A11-19
+  T34-B05 | TCR L210 Issues raised with Rama | B05 findings | stated 11 | counted 11 | EQUAL | C02 V02 group table (from L7)
+  T34-B05 | TCR L210 Issues raised with Rama | B05 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B05 | TCR L210 Issues raised with Rama | B05 intent | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B05, kind intent: A11-20, A11-21
+  T34-B06 | TCR L210 Issues raised with Rama | B06 findings | stated 9 | counted 9 | EQUAL | C02 V02 group table (from L7)
+  T34-B06 | TCR L210 Issues raised with Rama | B06 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B06 | TCR L210 Issues raised with Rama | B06 intent+confirmation | stated seven | counted 7 | EQUAL | v13 OIR summary rows, batch B06, kind intent+confirmation: A11-22, A11-23, A11-24, A11-25, A11-26, A11-27, A11-28
+  T34-B06 | TCR L210 Issues raised with Rama | B06 confirmation | stated four | counted 4 | EQUAL | v13 OIR summary rows, batch B06, kind confirmation: A11-23, A11-24, A11-27, A11-28
+  T34-B07 | TCR L210 Issues raised with Rama | B07 findings | stated 10 | counted 10 | EQUAL | C02 V02 group table (from L7)
+  T34-B07 | TCR L210 Issues raised with Rama | B07 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B07 | TCR L210 Issues raised with Rama | B07 intent+confirmation+recall+reading | stated no | counted 0 | EQUAL | v13 OIR summary rows, batch B07, kind intent+confirmation+recall+reading: none
+  T34-B08 | TCR L210 Issues raised with Rama | B08 findings | stated 12 | counted 12 | EQUAL | C02 V02 group table (from L7)
+  T34-B08 | TCR L210 Issues raised with Rama | B08 groups | stated five | counted 5 | EQUAL | C02 V02 L88
+  T34-B08 | TCR L210 Issues raised with Rama | B08 intent+confirmation | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B08, kind intent+confirmation: A11-29, A11-30
+  T34-B09 | TCR L210 Issues raised with Rama | B09 findings | stated 11 | counted 11 | EQUAL | C02 V02 group table (from L7)
+  T34-B09 | TCR L210 Issues raised with Rama | B09 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B09 | TCR L210 Issues raised with Rama | B09 intent | stated four | counted 4 | EQUAL | v13 OIR summary rows, batch B09, kind intent: A11-31, A11-33, A11-34, A11-35
+  T34-B10 | TCR L210 Issues raised with Rama | B10 findings | stated 8 | counted 8 | EQUAL | C02 V02 group table (from L7)
+  T34-B10 | TCR L210 Issues raised with Rama | B10 groups | stated three | counted 3 | EQUAL | C02 V02 L88
+  T34-B10 | TCR L210 Issues raised with Rama | B10 intent | stated one | counted 1 | EQUAL | v13 OIR summary rows, batch B10, kind intent: A11-32
+  T34-B11 | TCR L210 Issues raised with Rama | B11 findings | stated 9 | counted 9 | EQUAL | C02 V02 group table (from L7)
+  T34-B11 | TCR L210 Issues raised with Rama | B11 groups | stated three | counted 3 | EQUAL | C02 V02 L88
+  T34-B12 | TCR L210 Issues raised with Rama | B12 findings | stated 9 | counted 9 | EQUAL | C02 V02 group table (from L7)
+  T34-B12 | TCR L210 Issues raised with Rama | B12 groups | stated three | counted 3 | EQUAL | C02 V02 L88
+  T34-B13 | TCR L210 Issues raised with Rama | B13 findings | stated 7 | counted 7 | EQUAL | C02 V02 group table (from L7)
+  T34-B13 | TCR L210 Issues raised with Rama | B13 groups | stated three | counted 3 | EQUAL | C02 V02 L88
+  T34-B13 | TCR L210 Issues raised with Rama | B13 intent | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B13, kind intent: A11-37, A11-38, A11-39
+  T34-B14 | TCR L210 Issues raised with Rama | B14 findings | stated 10 | counted 10 | EQUAL | C02 V02 group table (from L7)
+  T34-B14 | TCR L210 Issues raised with Rama | B14 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B14 | TCR L210 Issues raised with Rama | B14 intent | stated one | counted 1 | EQUAL | v13 OIR summary rows, batch B14, kind intent: A11-40
+  T34-B15 | TCR L210 Issues raised with Rama | B15 findings | stated 10 | counted 10 | EQUAL | C02 V02 group table (from L7)
+  T34-B15 | TCR L210 Issues raised with Rama | B15 groups | stated five | counted 5 | EQUAL | C02 V02 L88
+  T34-B15 | TCR L210 Issues raised with Rama | B15 intent | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B15, kind intent: A11-41, A11-42, A11-43
+  T34-B16 | TCR L210 Issues raised with Rama | B16 findings | stated 8 | counted 8 | EQUAL | C02 V02 group table (from L7)
+  T34-B16 | TCR L210 Issues raised with Rama | B16 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B16 | TCR L210 Issues raised with Rama | B16 intent | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B16, kind intent: A11-46, A11-47, A11-48
+  T34-B16 | TCR L210 Issues raised with Rama | B16 recall | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B16, kind recall: A11-50, A11-51, A11-52
+  T34-B17 | TCR L210 Issues raised with Rama | B17 findings | stated 8 | counted 8 | EQUAL | C02 V02 group table (from L7)
+  T34-B17 | TCR L210 Issues raised with Rama | B17 groups | stated three | counted 3 | EQUAL | C02 V02 L88
+  T34-B18 | TCR L210 Issues raised with Rama | B18 findings | stated 8 | counted 8 | EQUAL | C02 V02 group table (from L7)
+  T34-B18 | TCR L210 Issues raised with Rama | B18 groups | stated three | counted 3 | EQUAL | C02 V02 L88
+  T34-B19 | TCR L210 Issues raised with Rama | B19 findings | stated 6 | counted 6 | EQUAL | C02 V02 group table (from L7)
+  T34-B19 | TCR L210 Issues raised with Rama | B19 groups | stated two | counted 2 | EQUAL | C02 V02 L88
+  T34-B19 | TCR L210 Issues raised with Rama | B19 intent | stated one | counted 1 | EQUAL | v13 OIR summary rows, batch B19, kind intent: A11-49
+  T34-B20 | TCR L210 Issues raised with Rama | B20 findings | stated 8 | counted 8 | EQUAL | C02 V02 group table (from L7)
+  T34-B20 | TCR L210 Issues raised with Rama | B20 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B20 | TCR L210 Issues raised with Rama | B20 intent | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B20, kind intent: A11-53, A11-54, A11-55, A11-56, A11-58
+  T34-B21 | TCR L210 Issues raised with Rama | B21 findings | stated 9 | counted 9 | EQUAL | C02 V02 group table (from L7)
+  T34-B21 | TCR L210 Issues raised with Rama | B21 groups | stated four | counted 4 | EQUAL | C02 V02 L88
+  T34-B21 | TCR L210 Issues raised with Rama | B21 intent | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B21, kind intent: A11-59, A11-60, A11-61
+  T35-AU1 | TCR L210 Issues raised with Rama | AU1 AFR entries AGREED | stated 20 | counted 20 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU1
+  T35-AU2 | TCR L210 Issues raised with Rama | AU2 AFR entries AGREED | stated 32 | counted 32 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU2
+  T35-AU3 | TCR L210 Issues raised with Rama | AU3 AFR entries AGREED | stated 31 | counted 31 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU3
+  T35-AU4 | TCR L210 Issues raised with Rama | AU4 AFR entries AGREED | stated 37 | counted 37 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU4
+  T35-AU5 | TCR L210 Issues raised with Rama | AU5 AFR entries AGREED | stated 27 | counted 27 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU5
+  T35-AU6 | TCR L210 Issues raised with Rama | AU6 AFR entries AGREED | stated 30 | counted 30 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU6
+  T35-AU7 | TCR L210 Issues raised with Rama | AU7 AFR entries AGREED | stated 17 | counted 17 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU7
+  T36 | TCR L210 Issues raised with Rama | AU1 questions | stated eight | counted 8 | EQUAL | v13 OIR summary rows, batch B01/B02, kind intent: A11-06, A11-07, A11-08, A11-09, A11-10, A11-11, A11-12, A11-13
+  T36 | TCR L210 Issues raised with Rama | AU1 groups | stated nine | counted 9 | EQUAL | C02 V02 L88
+  T37 | TCR L210 Issues raised with Rama | AU2 questions | stated six | counted 6 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind intent: A11-14, A11-15, A11-18, A11-19, A11-20, A11-21
+  T37 | TCR L210 Issues raised with Rama | AU2 readings | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind reading: A11-16, A11-17
+  T37 | TCR L210 Issues raised with Rama | AU2 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  T38 | TCR L210 Issues raised with Rama | AU3 questions | stated nine | counted 9 | EQUAL | v13 OIR summary rows, batch B06/B07/B08, kind intent+confirmation: A11-22, A11-23, A11-24, A11-25, A11-26, A11-27, A11-28, A11-29, A11-30
+  T38 | TCR L210 Issues raised with Rama | AU3 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  T39 | TCR L210 Issues raised with Rama | AU4 questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B09/B10/B11/B12, kind intent: A11-31, A11-32, A11-33, A11-34, A11-35
+  T39 | TCR L210 Issues raised with Rama | AU4 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  T40 | TCR L210 Issues raised with Rama | AU5 questions | stated seven | counted 7 | EQUAL | v13 OIR summary rows, batch B13/B14/B15, kind intent: A11-37, A11-38, A11-39, A11-40, A11-41, A11-42, A11-43
+  T40 | TCR L210 Issues raised with Rama | AU5 readings | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B13/B14/B15, kind reading: A11-44, A11-45
+  T40 | TCR L210 Issues raised with Rama | AU5 groups | stated twelve | counted 12 | EQUAL | C02 V02 L88
+  T41 | TCR L210 Issues raised with Rama | AU6 questions (intent + recall) | stated seven | counted 7 | EQUAL | v13 OIR summary rows, batch B16/B17/B18/B19, kind intent+recall: A11-46, A11-47, A11-48, A11-49, A11-50, A11-51, A11-52
+  T41 | TCR L210 Issues raised with Rama | AU6 groups | stated twelve | counted 12 | EQUAL | C02 V02 L88
+  T42 | TCR L210 Issues raised with Rama | AU7 questions (intent + AU1's recall) | stated nine | counted 9 | EQUAL | v13 OIR summary rows, batch B20/B21, kind intent+recall: A11-53, A11-54, A11-55, A11-56, A11-57, A11-58, A11-59, A11-60, A11-61
+  T42 | TCR L210 Issues raised with Rama | AU7 groups | stated eight | counted 8 | EQUAL | C02 V02 L88
+  T43 | TCR L210 Issues raised with Rama | B22 A items | stated seven | counted 7 | EQUAL | C09 V09 L32 (A1 to A7)
+  T43 | TCR L210 Issues raised with Rama | B22 B1 to B7 | stated seven | counted 7 | EQUAL | C09 V09 L32 (B1 to B7)
+  T43 | TCR L210 Issues raised with Rama | B22 B8 to B20 group | stated one | counted 1 | EQUAL | C09 V09 L32 (B8 to B20, one item)
+  T44 | TCR L211 Open issues | A11-01 to A11-05 | stated five | counted 5 | EQUAL | v13 OIR summary rows A11-01 to A11-05
+  T44 | TCR L211 Open issues | STUDY items | stated three | counted - | NOT COUNTED | the three IDs P7-S129, P7-S130, P7-S132
+  T45 | TCR L211 Open issues | A11-06 to A11-13 | stated eight | counted 8 | EQUAL | v13 OIR summary rows A11-06 to A11-13
+  T46 | TCR L211 Open issues | A11-14 to A11-21 intent | stated six | counted 6 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind intent: A11-14, A11-15, A11-18, A11-19, A11-20, A11-21
+  T46 | TCR L211 Open issues | A11-14 to A11-21 readings | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind reading: A11-16, A11-17
+  T47 | TCR L211 Open issues | A11-22 to A11-30 | stated nine | counted 9 | EQUAL | v13 OIR summary rows A11-22 to A11-30
+  T47 | TCR L211 Open issues | confirmation questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B06/B07/B08, kind confirmation: A11-23, A11-24, A11-27, A11-28, A11-29
+  T48 | TCR L211 Open issues | AU4 intent questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B09/B10/B11/B12, kind intent: A11-31, A11-32, A11-33, A11-34, A11-35
+  T49 | TCR L211 Open issues | AU5 intent questions | stated seven | counted 7 | EQUAL | v13 OIR summary rows, batch B13/B14/B15, kind intent: A11-37, A11-38, A11-39, A11-40, A11-41, A11-42, A11-43
+  T50 | TCR L211 Open issues | AU6 intent questions | stated four | counted 4 | EQUAL | v13 OIR summary rows, batch B16/B17/B18/B19, kind intent: A11-46, A11-47, A11-48, A11-49
+  T50 | TCR L211 Open issues | AU6 recall questions | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B16/B17/B18/B19, kind recall: A11-50, A11-51, A11-52
+  T51 | TCR L211 Open issues | AU7 intent questions | stated eight | counted 8 | EQUAL | v13 OIR summary rows, batch B20/B21, kind intent: A11-53, A11-54, A11-55, A11-56, A11-58, A11-59, A11-60, A11-61
+  T52 | TCR L211 Open issues | earlier entries mentioning A11 elsewhere | stated three | counted 3 | EQUAL | C07 V07 L138 (reference only, less the false match A09-10)
+  F01 | AFR L1905 Entries | AFR A11 entries | stated 208 | counted 208 | EQUAL | C01 V01 L30
+  F01 | AFR L1905 Entries | ISSUE | stated 194 | counted 194 | EQUAL | C01 V01 L14
+  F01 | AFR L1905 Entries | UNKNOWN / NOT ESTABLISHED | stated 14 | counted 14 | EQUAL | C01 V01 L14
+  F01 | AFR L1905 Entries | UNKNOWN IDs | stated FP-16, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, RQ-51, SB-31, SB-32, SB-33, SH-29, XF-37, XF-38 | counted FP-16, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, RQ-51, SB-31, SB-32, SB-33, SH-29, XF-37, XF-38 | EQUAL | C01 V01 L74
+  F02 | AFR L1905 Entries | AU1 ISSUE | stated 20 | counted 20 | EQUAL | C01 V01 L7
+  F02 | AFR L1905 Entries | AU2 ISSUE | stated 32 | counted 32 | EQUAL | C01 V01 L8
+  F02 | AFR L1905 Entries | AU3 ISSUE | stated 31 | counted 31 | EQUAL | C01 V01 L9
+  F02 | AFR L1905 Entries | AU4 ISSUE | stated 37 | counted 37 | EQUAL | C01 V01 L10
+  F02 | AFR L1905 Entries | AU5 ISSUE | stated 27 | counted 27 | EQUAL | C01 V01 L11
+  F02 | AFR L1905 Entries | AU6 ISSUE | stated 30 | counted 30 | EQUAL | C01 V01 L12
+  F02 | AFR L1905 Entries | AU7 ISSUE | stated 17 | counted 17 | EQUAL | C01 V01 L13
+  F02 | AFR L1905 Entries | AU1 UNKNOWN | stated 1 | counted 1 | EQUAL | C01 V01 L7
+  F02 | AFR L1905 Entries | AU2 UNKNOWN | stated 1 | counted 1 | EQUAL | C01 V01 L8
+  F02 | AFR L1905 Entries | AU3 UNKNOWN | stated 3 | counted 3 | EQUAL | C01 V01 L9
+  F02 | AFR L1905 Entries | AU4 UNKNOWN | stated 2 | counted 2 | EQUAL | C01 V01 L10
+  F02 | AFR L1905 Entries | AU5 UNKNOWN | stated 6 | counted 6 | EQUAL | C01 V01 L11
+  F02 | AFR L1905 Entries | AU6 UNKNOWN | stated 1 | counted 1 | EQUAL | C01 V01 L12
+  F02 | AFR L1905 Entries | AU7 UNKNOWN | stated 0 | counted 0 | EQUAL | C01 V01 L13
+  F03 | AFR L1905 Entries | KNOWN DEFECT given | stated none | counted 0 | EQUAL | C03 V03 L242
+  F03 | AFR L1905 Entries | contested | stated 5 | counted 5 | EQUAL | C03 V03 L242
+  F03 | AFR L1905 Entries | contested IDs | stated GT-13, GT-18, RQ-06, RQ-26, XF-22 | counted GT-13, GT-18, RQ-06, RQ-26, XF-22 | EQUAL | C03 V03 per-part lines
+  F04 | AFR L1905 Entries | MATCH records | stated 125 | counted 125 | EQUAL | C01 V01 L14
+  F05 | AFR L1907 How this section is built | records without an evidence field | stated three | counted 3 | EQUAL | C01 V01 L52
+  F05 | AFR L1907 How this section is built | their IDs | stated RQ-13, SB-07, SB-24 | counted RQ-13, SB-07, SB-24 | EQUAL | C01 V01 L52
+  F06 | AFR L1907 How this section is built | AU1 AGREED | stated 20 | counted 20 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU1
+  F06 | AFR L1907 How this section is built | AU2 AGREED | stated 32 | counted 32 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU2
+  F06 | AFR L1907 How this section is built | AU3 AGREED | stated 31 | counted 31 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU3
+  F06 | AFR L1907 How this section is built | AU4 AGREED | stated 37 | counted 37 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU4
+  F06 | AFR L1907 How this section is built | AU5 AGREED | stated 27 | counted 27 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU5
+  F06 | AFR L1907 How this section is built | AU6 AGREED | stated 30 | counted 30 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU6
+  F06 | AFR L1907 How this section is built | AU7 AGREED | stated 17 | counted 17 | EQUAL | v13 AFR A11 findings rows with status AGREED, part AU7
+  F07 | AFR L1907 How this section is built | UNKNOWN records with a scheduled question | stated three | counted 3 | EQUAL | v13 UNKNOWN records named in OIR question entries (intent, confirmation or recall): FP-16 (A11-57 recall), SB-32 (A11-30 intent), SH-29 (A11-50 recall, A11-51 recall, A11-52 recall)
+  F07 | AFR L1907 How this section is built | their IDs | stated FP-16, SB-32, SH-29 | counted FP-16, SB-32, SH-29 | EQUAL | v13 UNKNOWN records named in OIR question entries (intent, confirmation or recall)
+  F08 | AFR L2351 A11 counts ISSUE | ISSUE | stated 194 | counted 194 | EQUAL | C01 V01 L14
+  F08 | AFR L2351 A11 counts ISSUE | KNOWN DEFECT given | stated none | counted 0 | EQUAL | C03 V03 L242
+  F08 | AFR L2351 A11 counts ISSUE | contested | stated 5 | counted 5 | EQUAL | C03 V03 L242
+  F08 | AFR L2351 A11 counts ISSUE | contested IDs | stated GT-13, GT-18, RQ-06, RQ-26, XF-22 | counted GT-13, GT-18, RQ-06, RQ-26, XF-22 | EQUAL | C03 V03 per-part lines
+  F08 | AFR L2351 A11 counts ISSUE | AGREED | stated 194 | counted 194 | EQUAL | C01 V01 L57
+  F08 | AFR L2351 A11 counts ISSUE | pending | stated 0 | counted 0 | EQUAL | C01 V01 L57 (ISSUE rows not AGREED)
+  F09 | AFR L2352 A11 counts UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | stated 14 | counted 14 | EQUAL | C01 V01 L14
+  F10 | AFR L2353 A11 counts Entries | entries | stated 208 | counted 208 | EQUAL | C01 V01 L30
+  O01 | OIR L6574 Source | statements OPEN FOR RAMA | stated three | counted - | NOT COUNTED | three IDs (C04, C08)
+  O02 | OIR L6574 Source | OIR A11 entries | stated 84 | counted 84 | EQUAL | v13 OIR A11 entries at 35a0516 (headings '### A11-nn'); summary rows 84
+  O03 | OIR L6576 Discussion | B00 sub-questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B00, kind routing: A11-01, A11-02, A11-03, A11-04, A11-05
+  O03 | OIR L6576 Discussion | STUDY items | stated three | counted - | NOT COUNTED | three IDs (C04, C08)
+  O04 | OIR L6576 Discussion | ISSUE findings | stated 194 | counted 194 | EQUAL | C01 V01 L14
+  O04 | OIR L6576 Discussion | AUDIT draft questions | stated 51 | counted 51 | EQUAL | C04 V04 L153
+  O05 | OIR L6576 Discussion | UNKNOWN records | stated 14 | counted 14 | EQUAL | C01 V01 L14
+  O06 | OIR L6576 Discussion | B00 routing questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B00, kind routing: A11-01, A11-02, A11-03, A11-04, A11-05
+  O07 | OIR L6576 Discussion | B00 answers OPEN | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B00, kind routing: A11-01, A11-02, A11-03, A11-04, A11-05
+  O08 | OIR L6576 Discussion | records depending on the three items | stated 20 | counted 20 | EQUAL | v13 AUDIT section 12's rule: record blocks whose 'Depends on' field names P7-S129, P7-S130 or P7-S132 and does not begin 'none' (17) + MATCH rows naming one (3: XF-48 (row L7615, cell 6), GT-43 (row L9305, cell 6), GT-47 (row L9309, cell 6)); fields that name an item but begin 'none' (not counted): FP-40, LC-16, LC-25, RQ-06, XF-09, XF-61
+  O09-AU1 | OIR L6576 Discussion | AU1 questions | stated eight | counted 8 | EQUAL | v13 OIR summary rows, batch B01/B02, kind intent: A11-06, A11-07, A11-08, A11-09, A11-10, A11-11, A11-12, A11-13
+  O09-AU1 | OIR L6576 Discussion | AU1 groups | stated nine | counted 9 | EQUAL | C02 V02 L88
+  O09-AU1 | OIR L6576 Discussion | AU1 ISSUE findings | stated 20 | counted 20 | EQUAL | C01 V01 L7
+  O09-AU2 | OIR L6576 Discussion | AU2 questions | stated six | counted 6 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind intent: A11-14, A11-15, A11-18, A11-19, A11-20, A11-21
+  O09-AU2 | OIR L6576 Discussion | AU2 readings | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B03/B04/B05, kind reading: A11-16, A11-17
+  O09-AU2 | OIR L6576 Discussion | AU2 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  O09-AU2 | OIR L6576 Discussion | AU2 ISSUE findings | stated 32 | counted 32 | EQUAL | C01 V01 L8
+  O09-AU3 | OIR L6576 Discussion | AU3 questions | stated nine | counted 9 | EQUAL | v13 OIR summary rows, batch B06/B07/B08, kind intent+confirmation: A11-22, A11-23, A11-24, A11-25, A11-26, A11-27, A11-28, A11-29, A11-30
+  O09-AU3 | OIR L6576 Discussion | AU3 confirmation questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B06/B07/B08, kind confirmation: A11-23, A11-24, A11-27, A11-28, A11-29
+  O09-AU3 | OIR L6576 Discussion | AU3 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  O09-AU3 | OIR L6576 Discussion | AU3 ISSUE findings | stated 31 | counted 31 | EQUAL | C01 V01 L9
+  O09-AU4 | OIR L6576 Discussion | AU4 questions | stated five | counted 5 | EQUAL | v13 OIR summary rows, batch B09/B10/B11/B12, kind intent: A11-31, A11-32, A11-33, A11-34, A11-35
+  O09-AU4 | OIR L6576 Discussion | AU4 groups | stated thirteen | counted 13 | EQUAL | C02 V02 L88
+  O09-AU4 | OIR L6576 Discussion | AU4 ISSUE findings | stated 37 | counted 37 | EQUAL | C01 V01 L10
+  O09-AU5 | OIR L6576 Discussion | AU5 questions | stated seven | counted 7 | EQUAL | v13 OIR summary rows, batch B13/B14/B15, kind intent: A11-37, A11-38, A11-39, A11-40, A11-41, A11-42, A11-43
+  O09-AU5 | OIR L6576 Discussion | AU5 readings | stated two | counted 2 | EQUAL | v13 OIR summary rows, batch B13/B14/B15, kind reading: A11-44, A11-45
+  O09-AU5 | OIR L6576 Discussion | AU5 groups | stated twelve | counted 12 | EQUAL | C02 V02 L88
+  O09-AU5 | OIR L6576 Discussion | AU5 ISSUE findings | stated 27 | counted 27 | EQUAL | C01 V01 L11
+  O09-AU6 | OIR L6576 Discussion | AU6 questions | stated four | counted 4 | EQUAL | v13 OIR summary rows, batch B16/B17/B18/B19, kind intent: A11-46, A11-47, A11-48, A11-49
+  O09-AU6 | OIR L6576 Discussion | AU6 recall questions | stated three | counted 3 | EQUAL | v13 OIR summary rows, batch B16/B17/B18/B19, kind recall: A11-50, A11-51, A11-52
+  O09-AU6 | OIR L6576 Discussion | AU6 groups | stated twelve | counted 12 | EQUAL | C02 V02 L88
+  O09-AU6 | OIR L6576 Discussion | AU6 ISSUE findings | stated 30 | counted 30 | EQUAL | C01 V01 L12
+  O09-AU7 | OIR L6576 Discussion | AU7 questions | stated eight | counted 8 | EQUAL | v13 OIR summary rows, batch B20/B21, kind intent: A11-53, A11-54, A11-55, A11-56, A11-58, A11-59, A11-60, A11-61
+  O09-AU7 | OIR L6576 Discussion | AU7 groups | stated eight | counted 8 | EQUAL | C02 V02 L88
+  O09-AU7 | OIR L6576 Discussion | AU7 ISSUE findings | stated 17 | counted 17 | EQUAL | C01 V01 L13
+  O10 | OIR L6576 Discussion | B05 safeguards | stated twelve | counted 12 | EQUAL | v13 AFR L1947: the titles quoted after 'by their titles in the briefing:' (numbers 1 to 12)
+  O11 | OIR L6576 Discussion | B22 A items | stated seven | counted 7 | EQUAL | C09 V09 L32 (A1 to A7)
+  O11 | OIR L6576 Discussion | B22 B1 to B7 | stated seven | counted 7 | EQUAL | C09 V09 L32 (B1 to B7)
+  O11 | OIR L6576 Discussion | B22 B8 to B20 group | stated one | counted 1 | EQUAL | C09 V09 L32 (B8 to B20, one item)
+  O11 | OIR L6576 Discussion | 15.4 rows 1 to 4 | stated four | counted 4 | EQUAL | C09 V09 L32 (C1 to C4)
+  O12 | OIR L6576 Discussion | C-numbers in A11-84 | stated two | counted 2 | EQUAL | v13 C-numbers in the heading of entry A11-84: C-38, C-39
+  D01 | DR L730 D-52 Exact decision | inherited items (L1 + L2) | stated 109 | counted 109 | EQUAL | C07 V07 L149 (L1 + L2)
+  D01 | DR L730 D-52 Exact decision | owner-row items (L1) | stated 100 | counted 100 | EQUAL | C07 V07 L149
+  D02 | DR L730 D-52 Exact decision | L1 items of A01 | stated 9 | counted 9 | EQUAL | C07 V07 section C item lines (form L1, topic A01)
+  D02 | DR L730 D-52 Exact decision | L1 items of A02 | stated 6 | counted 6 | EQUAL | C07 V07 section C item lines (form L1, topic A02)
+  D02 | DR L730 D-52 Exact decision | L1 items of A03 | stated 17 | counted 17 | EQUAL | C07 V07 section C item lines (form L1, topic A03)
+  D02 | DR L730 D-52 Exact decision | L1 items of A04 | stated 24 | counted 24 | EQUAL | C07 V07 section C item lines (form L1, topic A04)
+  D02 | DR L730 D-52 Exact decision | L1 items of A05 | stated 12 | counted 12 | EQUAL | C07 V07 section C item lines (form L1, topic A05)
+  D02 | DR L730 D-52 Exact decision | L1 items of A06 | stated 2 | counted 2 | EQUAL | C07 V07 section C item lines (form L1, topic A06)
+  D02 | DR L730 D-52 Exact decision | L1 items of A07 | stated none | counted 0 | EQUAL | C07 V07 section C item lines (form L1, topic A07)
+  D02 | DR L730 D-52 Exact decision | L1 items of A08 | stated 11 | counted 11 | EQUAL | C07 V07 section C item lines (form L1, topic A08)
+  D02 | DR L730 D-52 Exact decision | L1 items of A09 | stated 9 | counted 9 | EQUAL | C07 V07 section C item lines (form L1, topic A09)
+  D02 | DR L730 D-52 Exact decision | L1 items of A10 | stated 10 | counted 10 | EQUAL | C07 V07 section C item lines (form L1, topic A10)
+  D02 | DR L730 D-52 Exact decision | A10 pointer items (L2) | stated nine | counted 9 | EQUAL | C07 V07 L149
+  D03 | DR L730 D-52 Exact decision | D-49 items listed | stated seven | counted 7 | EQUAL | the IDs named in the same sentence (IN-07, PR-10, PR-11, CG-02, CG-05, CG-07, FL-27)
+  D03 | DR L730 D-52 Exact decision | D-49 items | stated eleven | counted - | NOT COUNTED | not counted (D-49, an A10 decision)
+  D03 | DR L730 D-52 Exact decision | (the seven IDs) | stated A05 IN-07; A04 PR-10, PR-11, CG-02, CG-05 and CG-07; A09 FL-27 | counted - | NOT COUNTED | -
+  D03b | DR L730 D-52 Exact decision | the nine L2 item IDs | stated CG-02, CG-05, CG-07, FL-27, IN-07, LF-13, LF-17, PR-10, PR-11 | counted CG-02, CG-05, CG-07, FL-27, IN-07, LF-13, LF-17, PR-10, PR-11 | EQUAL | C07 V07 section C L2 item lines
+  D04 | DR L730 D-52 Exact decision | M1 records | stated 54 | counted 54 | EQUAL | C07 V07 L149
+  D04 | DR L730 D-52 Exact decision | M1 ISSUE or UNKNOWN | stated 16 | counted 16 | EQUAL | C07 V07 L330
+  D04 | DR L730 D-52 Exact decision | M1 MATCH | stated 38 | counted 38 | EQUAL | C07 V07 L329
+  D04 | DR L730 D-52 Exact decision | M1 of A01 | stated 2 | counted 2 | EQUAL | C07 V07 section C item lines (form M1, topic A01)
+  D04 | DR L730 D-52 Exact decision | M1 of A02 | stated 8 | counted 8 | EQUAL | C07 V07 section C item lines (form M1, topic A02)
+  D04 | DR L730 D-52 Exact decision | M1 of A03 | stated 17 | counted 17 | EQUAL | C07 V07 section C item lines (form M1, topic A03)
+  D04 | DR L730 D-52 Exact decision | M1 of A04 | stated 11 | counted 11 | EQUAL | C07 V07 section C item lines (form M1, topic A04)
+  D04 | DR L730 D-52 Exact decision | M1 of A05 | stated 3 | counted 3 | EQUAL | C07 V07 section C item lines (form M1, topic A05)
+  D04 | DR L730 D-52 Exact decision | M1 of A07 | stated 1 | counted 1 | EQUAL | C07 V07 section C item lines (form M1, topic A07)
+  D04 | DR L730 D-52 Exact decision | M1 of A08 | stated 4 | counted 4 | EQUAL | C07 V07 section C item lines (form M1, topic A08)
+  D04 | DR L730 D-52 Exact decision | M1 of A09 | stated 3 | counted 3 | EQUAL | C07 V07 section C item lines (form M1, topic A09)
+  D04 | DR L730 D-52 Exact decision | M1 of A10 | stated 5 | counted 5 | EQUAL | C07 V07 section C item lines (form M1, topic A10)
+  D05 | DR L730 D-52 Exact decision | M2 rows | stated six | counted 6 | EQUAL | C07 V07 L149
+  D06 | DR L730 D-52 Exact decision | STUDY parts | stated seven | counted 7 | EQUAL | C12 V12 L208 (P1 to P7)
+  D07 | DR L730 D-52 Exact decision | STUDY helper runs | stated 16 | counted - | NOT COUNTED | process fact, not counted
+  D07 | DR L730 D-52 Exact decision | STUDY rounds | stated 10 | counted - | NOT COUNTED | process fact, not counted
+  D08 | DR L731 D-52 Rationale | A10 pointer items (L2) | stated nine | counted 9 | EQUAL | C07 V07 L149
+  D08 | DR L731 D-52 Rationale | named in the sentence | stated two | counted 2 | EQUAL | the IDs named in the same sentence (LF-13, LF-17)
+  D08 | DR L731 D-52 Rationale | (names) | stated A05 LF-13 and LF-17 | counted - | NOT COUNTED | the two IDs; both among the L2 items: yes
+  D09 | DR L731 D-52 Rationale | M1 records | stated 54 | counted 54 | EQUAL | C07 V07 L149
+  D10 | DR L733 D-52 Rama approval | D-52 decisions D1 to D5 | stated five | counted 5 | EQUAL | v13 D-52 Exact decision: (D1) to (D5)
+  D11 | DR L751 D-54 heading | statements OPEN FOR RAMA | stated three | counted - | NOT COUNTED | three IDs (C04, C08)
+  D12 | DR L758 D-54 Exact decision | AUDIT parts | stated Seven | counted - | NOT COUNTED | AU1 to AU7, seven
+  D13 | DR L758 D-54 Exact decision | allocated items | stated 409 | counted 409 | EQUAL | v13 AUDIT section 2 keys A 197 + B 169 + D 18 + C 29, less the 4 reference-only entries (C07)
+  D13 | DR L758 D-54 Exact decision | points | stated 197 | counted 197 | EQUAL | C06 V06 L214
+  D13 | DR L758 D-54 Exact decision | inherited items | stated 169 | counted 169 | EQUAL | C07 V07 L149
+  D13 | DR L758 D-54 Exact decision | L1 | stated 100 | counted 100 | EQUAL | C07 V07 L149
+  D13 | DR L758 D-54 Exact decision | L2 | stated 9 | counted 9 | EQUAL | C07 V07 L149
+  D13 | DR L758 D-54 Exact decision | M1 | stated 54 | counted 54 | EQUAL | C07 V07 L149
+  D13 | DR L758 D-54 Exact decision | M2 | stated 6 | counted 6 | EQUAL | C07 V07 L149
+  D13 | DR L758 D-54 Exact decision | UNKNOWN items | stated 18 | counted 18 | EQUAL | C05 V05 L35
+  D13 | DR L758 D-54 Exact decision | OIR entries owned by A11 | stated 25 | counted 25 | EQUAL | C07 V07 L138
+  D13 | DR L758 D-54 Exact decision | OIR entries mentioning A11 | stated 3 | counted 3 | EQUAL | C07 V07 L138 (reference only, less the false match A09-10)
+  D13 | DR L758 D-54 Exact decision | false match | stated 1 | counted 1 | EQUAL | C07 V07 L138 (A09-10, the false match)
+  D14 | DR L758 D-54 Exact decision | functions (section 2.6) | stated 140 | counted 140 | EQUAL | v13 AUDIT section 2.6 rows (E keys)
+  D14 | DR L758 D-54 Exact decision | A11 paths | stated nine | counted 9 | EQUAL | v13 TCR Scope: the `orders/` files named before 'the index assigns' (breakeven_manager.py, cnc_gtt.py, cnc_gtt_monitor.py, shadow_tracker.py, sl_breach_monitor.py, slippage_recorder.py, smart_tgt_manager.py, structure_exit_manager.py, tgt_retry_manager.py)
+  D14 | DR L758 D-54 Exact decision | FH rows (section 2.7) | stated 38 | counted 38 | EQUAL | v13 AUDIT section 2.7 rows (FH-01 to FH-38)
+  D15 | DR L758 D-54 Exact decision | allocated items | stated 409 | counted 409 | EQUAL | v13 AUDIT section 2 keys A 197 + B 169 + D 18 + C 29, less the 4 reference-only entries (C07)
+  D15 | DR L758 D-54 Exact decision | STUDY statements | stated 1,110 | counted 1110 | EQUAL | C12 V12 L208 (P1-S to P7-S + P1-M to P7-M)
+  D16 | DR L759 D-54 Rationale | smallest part | stated 24 | counted - | NOT COUNTED | not counted (STUDY parts' sizes)
+  D16 | DR L759 D-54 Rationale | largest part | stated 86 | counted - | NOT COUNTED | not counted
+  D16 | DR L759 D-54 Rationale | A10 form parts | stated four | counted - | NOT COUNTED | not counted
+  D16 | DR L759 D-54 Rationale | items | stated 145 | counted - | NOT COUNTED | not counted
+  D16 | DR L759 D-54 Rationale | statements | stated 319 | counted - | NOT COUNTED | not counted
+  D17 | DR L772 D-55 Exact decision | records observations of D-55 (2) | stated seven | counted 7 | EQUAL | C09 V09 L32 (A1 to A7)
+  D18 | DR L772 D-55 Exact decision | breaches named | stated two | counted 2 | EQUAL | the IDs named in the same sentence (C-3, K-1)
+  D18 | DR L772 D-55 Exact decision | (names) | stated C-3, Round 6, and K-1 | counted - | NOT COUNTED | the two IDs named; C-1 to C-18 are counted in C10
+  D19 | DR L786 D-56 Exact decision | checks | stated fifteen | counted 15 | EQUAL | the range C1 to C15 named in the same sentence
+  D20 | DR L786 D-56 Exact decision | STUDY evidence files | stated nine | counted 9 | EQUAL | C12 V12 L3 (less the AUDIT, the STUDY and the intent-sources file)
+  D20 | DR L786 D-56 Exact decision | registers | stated five | counted 5 | EQUAL | v13 files in doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/ at 35a0516
+  D21 | DR L786 D-56 Exact decision | category occurrences | stated 212 | counted 212 | EQUAL | C03 V03 L242 (given + contested + considered + not considered + not stated)
+  D21 | DR L786 D-56 Exact decision | ISSUE + UNKNOWN records | stated 208 | counted 208 | EQUAL | C01 V01 L30
+  D22 | DR L786 D-56 Exact decision | noted events | stated three | counted 3 | EQUAL | C10 V10 L427 (events 1 to 3)
+  D23 | DR L787 D-56 Rationale | records | stated 333 | counted 333 | EQUAL | C01 V01 L14
+  D23 | DR L787 D-56 Rationale | AFR A11 entries | stated 208 | counted 208 | EQUAL | C01 V01 L30
+  D23 | DR L787 D-56 Rationale | OIR A11 entries at 4ead07a | stated 83 | counted 83 | EQUAL | v13 OIR A11 entries at 4ead07a (the commit before 35a0516)
+  D23 | DR L787 D-56 Rationale | inherited items | stated 169 | counted 169 | EQUAL | C07 V07 L149
+  D24 | DR L787 D-56 Rationale | noted events | stated three | counted 3 | EQUAL | C10 V10 L427 (events 1 to 3)
+  D25 | DR L789 D-56 Rama approval | plan choices | stated four | counted 4 | EQUAL | v13 D-56 Exact decision: P-1 to P-4 named
+  D26 | DR L789 D-56 Rama approval | plan choices | stated four | counted 4 | EQUAL | v13 D-56 Exact decision: P-1 to P-4 named
+  verdicts: EQUAL 318, DIFFERENT 0, NOT COUNTED 27, PATTERN NOT FOUND 0
+
+D. NUMBERS NOT IN THE COUNT TABLE (register L<line> field @offset token | category | context)
+  TCR L206 Status @2977 one | process: one commit | t groups inside each batch (G2) and [one] register commit per part (C2: B00; AU1 to AU7; B2
+  TCR L206 Status @5400 one | process: one combined answer sheet | part (AU4 to AU7) is put to Rama on [one] combined answer sheet, each batch keeping its own
+  TCR L206 Status @5492 one | process: one commit | ndings, treatment groups and order; [one] register commit per part (C2) and batch B22's sep
+  TCR L206 Status @10018 one | process: one helper / one after the other | ependent read-only checking helper, [one] after the other, on Claude Opus 5.5 at xhigh effo
+  TCR L207 STUDY @349 one | process: one helper / one after the other | under D-52 D4: each part written by [one] helper and checked statement by statement against
+  TCR L208 AUDIT @454 one | process: one helper / one after the other | parts, AU1 to AU7, each written by [one] read-only helper and checked record by record by
+  TCR L208 AUDIT @1039 sixteen | process fact, not a count of a C1 to C12 result (not counted) | d Rama approved on 17-Dec-2026. All [sixteen] helper runs used Claude Opus 5.5 at xhigh effort
+  TCR L208 AUDIT @1362 one | wording: one entry / one row / exactly one (method wording) | considered and not given 119; every [one] of the 694 coverage keys has one row; every count
+  TCR L208 AUDIT @1395 one | wording: one entry / one row / exactly one (method wording) | ry one of the 694 coverage keys has [one] row; every count is provisional until step 8. P7-
+  TCR L210 Issues raised with Rama @324 five | inside a quotation (the words quoted, not a register count) | a routing decision on any of these [five] questions now."; ChatGPT's five future-system sug
+  TCR L210 Issues raised with Rama @2818 one | process: one combined answer sheet | . Step 8, part AU4, 18-Dec-2026, on [one] combined answer sheet: batch B09 (the structure e
+  TCR L210 Issues raised with Rama @3744 one | process: one combined answer sheet | . Step 8, part AU5, 18-Dec-2026, on [one] combined answer sheet: batch B13 (GTT protection
+  TCR L210 Issues raised with Rama @4629 one | process: one combined answer sheet | . Step 8, part AU6, 19-Dec-2026, on [one] combined answer sheet: batch B16 (shadow tracker:
+  TCR L210 Issues raised with Rama @5597 one | process: one combined answer sheet | . Step 8, part AU7, 19-Dec-2026, on [one] combined answer sheet: batch B20 (coordination, b
+  AFR L1907 How this section is built @1398 one | process: one combined answer sheet | B09, B10, B11 and B12 (part AU4, on [one] combined answer sheet) the 37 AU4 ISSUE entries,
+  AFR L1907 How this section is built @1494 one | process: one combined answer sheet | ches B13, B14 and B15 (part AU5, on [one] combined answer sheet) the 27 AU5 ISSUE entries,
+  AFR L1907 How this section is built @1607 one | process: one combined answer sheet | B16, B17, B18 and B19 (part AU6, on [one] combined answer sheet) the 30 AU6 ISSUE entries,
+  AFR L1907 How this section is built @1698 one | process: one combined answer sheet | d batches B20 and B21 (part AU7, on [one] combined answer sheet) the 17 AU7 ISSUE entries,
+  OIR L6576 Discussion @605 one | wording: one entry / one row / exactly one (method wording) | own on its own and named in exactly [one] treatment answer, and Rama may split any record o
+  OIR L6576 Discussion @721 one | wording: one by one | KNOWN DEFECT readings are answered [one] by one. Each batch is proposed by Claude, reviewe
+  OIR L6576 Discussion @728 one | wording: one by one | DEFECT readings are answered one by [one] . Each batch is proposed by Claude, reviewed by Ch
+  OIR L6576 Discussion @1059 one | wording: one entry / one row / exactly one (method wording) | ts an entry here; later batches add [one] entry for each question answered OPEN and for eac
+  OIR L6576 Discussion @1638 five | inside a quotation (the words quoted, not a register count) | a routing decision on any of these [five] questions now." The three kinds of statement are
+  OIR L6576 Discussion @1663 three | not counted in C1 to C12 (outside the checks) | y of these five questions now." The [three] kinds of statement are kept apart: the routing, O
+  OIR L6576 Discussion @1822 one | wording: one entry / one row / exactly one (method wording) | nt, not asked; future-system input, [one] Phase 2 consideration for each item, ChatGPT's su
+  OIR L6576 Discussion @2095 one | wording: one entry / one row / exactly one (method wording) | ords whose "Depends on" field names [one] of the items (section 12), each under exactly one
+  OIR L6576 Discussion @2145 one | wording: one entry / one row / exactly one (method wording) | ms (section 12), each under exactly [one] entry. Batches B01 and B02 (part AU1, the first p
+  OIR L6576 Discussion @2323 one | wording: one by one | ) about the legacy system's intent, [one] by one, and a treatment for each of nine treatmen
+  OIR L6576 Discussion @2330 one | wording: one by one | the legacy system's intent, one by [one] , and a treatment for each of nine treatment group
+  OIR L6576 Discussion @2553 one | wording: one entry / one row / exactly one (method wording) | t decisions"), so each question has [one] entry here (A11-06 to A11-13) and no group has on
+  OIR L6576 Discussion @2604 one | wording: one entry / one row / exactly one (method wording) | (A11-06 to A11-13) and no group has [one] ; ChatGPT's recommendation for each group, accepte
+  OIR L6576 Discussion @3112 one | wording: one by one | xt was meant, for RQ-06 and RQ-26), [one] by one, and a treatment for each of thirteen trea
+  OIR L6576 Discussion @3119 one | wording: one by one | meant, for RQ-06 and RQ-26), one by [one] , and a treatment for each of thirteen treatment g
+  OIR L6576 Discussion @3381 one | wording: one entry / one row / exactly one (method wording) | each question and each reading has [one] entry here (A11-14 to A11-21) and no group has on
+  OIR L6576 Discussion @3432 one | wording: one entry / one row / exactly one (method wording) | (A11-14 to A11-21) and no group has [one] ; a reading answered OPEN leaves the AUDIT's KNOWN
+  OIR L6576 Discussion @3957 one | wording: one by one | ) about the legacy system's intent, [one] by one (five of them confirmation questions: Q2a,
+  OIR L6576 Discussion @3964 one | wording: one by one | the legacy system's intent, one by [one] (five of them confirmation questions: Q2a, Q2b, Q
+  OIR L6576 Discussion @4396 one | wording: one entry / one row / exactly one (method wording) | t decisions"), so each question has [one] entry here (A11-22 to A11-30) and no group has on
+  OIR L6576 Discussion @4447 one | wording: one entry / one row / exactly one (method wording) | (A11-22 to A11-30) and no group has [one] ; an answer to a confirmation question leaves the
+  OIR L6576 Discussion @4936 one | process: one combined answer sheet | ls and position close; 18-Dec-2026; [one] combined answer sheet, by Rama's plan change of 1
+  OIR L6576 Discussion @5094 one | wording: one by one | ) about the legacy system's intent, [one] by one, and its contested KNOWN DEFECT reading R-
+  OIR L6576 Discussion @5101 one | wording: one by one | the legacy system's intent, one by [one] , and its contested KNOWN DEFECT reading R-3 of XF
+  OIR L6576 Discussion @5505 one | wording: one entry / one row / exactly one (method wording) | each question and the reading have [one] entry here (A11-31 to A11-36) and no group has on
+  OIR L6576 Discussion @5556 one | wording: one entry / one row / exactly one (method wording) | (A11-31 to A11-36) and no group has [one] ; the reading answered OPEN leaves XF-22's KNOWN D
+  OIR L6576 Discussion @5935 one | process: one combined answer sheet | 5, CNC GTT protection; 18-Dec-2026; [one] combined answer sheet) asked the AUDIT's seven qu
+  OIR L6576 Discussion @6056 one | wording: one by one | ) about the legacy system's intent, [one] by one, and its two contested KNOWN DEFECT readin
+  OIR L6576 Discussion @6063 one | wording: one by one | the legacy system's intent, one by [one] , and its two contested KNOWN DEFECT readings R-4
+  OIR L6576 Discussion @6211 two | not counted in C1 to C12 (outside the checks) | and (c) hold and (d) is contested, [two] tenable readings of the intent sources), and a tr
+  OIR L6576 Discussion @6512 one | wording: one entry / one row / exactly one (method wording) | each question and each reading have [one] entry here (A11-37 to A11-45) and no group has on
+  OIR L6576 Discussion @6563 one | wording: one entry / one row / exactly one (method wording) | (A11-37 to A11-45) and no group has [one] ; the readings answered OPEN leave the KNOWN DEFEC
+  OIR L6576 Discussion @6971 one | process: one combined answer sheet | ge and shadow records; 19-Dec-2026; [one] combined answer sheet) asked the AUDIT's four que
+  OIR L6576 Discussion @7203 one | wording: one by one | OWN / NOT ESTABLISHED record SH-29, [one] by one, and a treatment for each of twelve treatm
+  OIR L6576 Discussion @7210 one | wording: one by one | OT ESTABLISHED record SH-29, one by [one] , and a treatment for each of twelve treatment gro
+  OIR L6576 Discussion @7483 one | wording: one entry / one row / exactly one (method wording) | t decisions"), so each question has [one] entry here (A11-46 to A11-52) and no group has on
+  OIR L6576 Discussion @7534 one | wording: one entry / one row / exactly one (method wording) | (A11-46 to A11-52) and no group has [one] ; the recall answers are his statements, not runti
+  OIR L6576 Discussion @7938 one | process: one combined answer sheet | tart and boundary map; 19-Dec-2026; [one] combined answer sheet) asked the AUDIT's eight qu
+  OIR L6576 Discussion @8186 one | wording: one by one | OWN / NOT ESTABLISHED record FP-16, [one] by one, and a treatment for each of eight treatme
+  OIR L6576 Discussion @8193 one | wording: one by one | OT ESTABLISHED record FP-16, one by [one] , and a treatment for each of eight treatment grou
+  OIR L6576 Discussion @8465 one | wording: one entry / one row / exactly one (method wording) | t decisions"), so each question has [one] entry here (A11-53 to A11-61) and no group has on
+  OIR L6576 Discussion @8516 one | wording: one entry / one row / exactly one (method wording) | (A11-53 to A11-61) and no group has [one] ; the recall answer is his statement, not runtime
+  OIR L6576 Discussion @9852 one | wording: one entry / one row / exactly one (method wording) | for the control), so each item has [one] entry here (A11-62 to A11-83, B8 to B20 and rows
+  OIR L6576 Discussion @9931 one | wording: one entry / one row / exactly one (method wording) | and rows 5 to 9, 16 and 17 each as [one] entry, as answered) and no Decision Register entr
+  DR L730 D-52 Exact decision @304 3,000 | not counted in C1 to C12 (outside the checks) | tocol_co.py` at the baseline, about [3,000] lines: the protective-leg placement after an entr
+  DR L730 D-52 Exact decision @709 seven | not counted in C1 to C12 (outside the checks) | s, without studying them again, the [seven] D-49 carve-out calls (row FH-36, whose caller-sid
+  DR L730 D-52 Exact decision @2770 one | process: one helper / one after the other | synthesis); each part is drafted by [one] read-only helper and checked line by line by a se
+  DR L730 D-52 Exact decision @2870 one | process: one helper / one after the other | t the repository code and evidence; [one] read-only helper assembles the STUDY from the che
+  DR L730 D-52 Exact decision @3254 two | process fact, not a count of a C1 to C12 result (not counted) | lpers on both repositories, at most [two] at a time, the next pair started only after both
+  DR L731 D-52 Rationale @296 3,000 | not counted in C1 to C12 (outside the checks) | 49 Q1 (b) gives A11 to study, about [3,000] lines inside A10's files; nine A10 pointer items
+  DR L731 D-52 Rationale @889 five | process fact, not a count of a C1 to C12 result (not counted) | and at max in rounds 4 to 6 (D-50), [five] of the twelve A08 STUDY part-helper runs at high
+  DR L731 D-52 Rationale @901 twelve | process fact, not a count of a C1 to C12 result (not counted) | n rounds 4 to 6 (D-50), five of the [twelve] A08 STUDY part-helper runs at high (A08 STUDY, se
+  DR L731 D-52 Rationale @1143 80 | not counted in C1 to C12 (outside the checks) | A07 records. Claude's check of all [80] functions of A10's six order files, made on that
+  DR L731 D-52 Rationale @1165 six | not counted in C1 to C12 (outside the checks) | check of all 80 functions of A10's [six] order files, made on that caution, found no prote
+  DR L733 D-52 Rama approval @552 One | inside a quotation (the words quoted, not a register count) | ssion of the same day (09:43 IST): " [One] time information: Today & tomorrow you're allowed
+  DR L758 D-54 Exact decision @459 one | wording: one entry / one row / exactly one (method wording) | items are each allocated to exactly [one] part: the 197 points for the AUDIT of the STUDY,
+  DR L758 D-54 Exact decision @965 one | wording: one entry / one row / exactly one (method wording) | ng listed as references only. Every [one] of the 140 functions and methods of the nine A11
+  DR L758 D-54 Exact decision @1193 one | wording: one entry / one row / exactly one (method wording) | reported apart from the 409; every [one] of the STUDY's 1,110 statements is read. Earlier
+  DR L758 D-54 Exact decision @1358 Sixteen | process fact, not a count of a C1 to C12 result (not counted) | ent; A11 records its own side only. [Sixteen] runs in ten rounds of read-only helpers, at most
+  DR L758 D-54 Exact decision @1374 ten | process fact, not a count of a C1 to C12 result (not counted) | its own side only. Sixteen runs in [ten] rounds of read-only helpers, at most two at a tim
+  DR L758 D-54 Exact decision @1415 two | process fact, not a count of a C1 to C12 result (not counted) | ounds of read-only helpers, at most [two] at a time, the next round only after both helpers
+  DR L758 D-54 Exact decision @1836 eight | process fact, not a count of a C1 to C12 result (not counted) | ning accountable for the AUDIT. The [eight] -step method of Document 04, sections 5.1 to 5.4,
+  DR L758 D-54 Exact decision @2077 three | process fact, not a count of a C1 to C12 result (not counted) | t-source completeness is checked at [three] levels (writer, part checker, assembly checker);
+  DR L758 D-54 Exact decision @3639 sixteen | process fact, not a count of a C1 to C12 result (not counted) | them. (4) The helpers' effort: all [sixteen] A11 AUDIT helper runs use Claude Opus 5.5 at xhig
+  DR L759 D-54 Rationale @217 one | wording: one entry / one row / exactly one (method wording) | an's method (Revision 0) subject to [one] correction of the manifest's statement-count line
+  DR L759 D-54 Rationale @848 one | wording: one entry / one row / exactly one (method wording) | to 145 items and 319 statements in [one] part. ChatGPT's reviews assumed high effort under
+  DR L760 D-54 Evidence @214 three | process fact, not a count of a C1 to C12 result (not counted) | , the correction reports, ChatGPT's [three] reviews of the plan, the decision card given to R
+  DR L761 D-54 Rama approval @372 sixteen | process fact, not a count of a C1 to C12 result (not counted) | or extra" is read as xhigh for all [sixteen] AUDIT helper runs and that Claude's own work stay
+  DR L772 D-55 Exact decision @262 one | wording: one entry / one row / exactly one (method wording) | evision 1, section 5.2 states; that [one] line is the only difference of Revision 2 (SHA-25
+  DR L772 D-55 Exact decision @1563 four | process fact, not a count of a C1 to C12 result (not counted) | K-1, Round 8: a search without the [four] exclusions; no excluded-file exposure established
+  DR L779 D-56 heading @52 two | process fact, not a count of a C1 to C12 result (not counted) | 9: a separate gate, the checks, the [two] helpers and their effort, the first commit and th
+  DR L786 D-56 Exact decision @1759 one | process: one helper / one after the other | t is contacted. (3) P-2, method M1: [one] read-only drafting helper runs the checks and wri
+  DR L786 D-56 Exact decision @1834 one | process: one helper / one after the other | checks and writes the results; then [one] read-only checking helper re-runs every check ind
+  DR L786 D-56 Exact decision @2137 one | process: one helper / one after the other | le for the results. The helpers run [one] after the other, read-only on algocore_system, wi
+  DR L786 D-56 Exact decision @2620 one | process: one commit | tion F1: before either helper runs, [one] register commit records this entry, the Open Issu
+  DR L788 D-56 Evidence @109 two | process fact, not a count of a C1 to C12 result (not counted) | t diff and scan outputs), ChatGPT's [two] reviews of 19-Dec-2026 and Claude's decision card
+  DR L789 D-56 Rama approval @230 two | process fact, not a count of a C1 to C12 result (not counted) | recommended" (separate step 9 gate, [two] independent helpers at xhigh, then one small firs
+  DR L789 D-56 Rama approval @269 one | process: one commit | independent helpers at xhigh, then [one] small first commit).
+  by category: inside a quotation (the words quoted, not a register count) 3; not counted in C1 to C12 (outside the checks) 7; process fact, not a count of a C1 to C12 result (not counted) 16; process: one combined answer sheet 13; process: one commit 4; process: one helper / one after the other 8; wording: one by one 16; wording: one entry / one row / exactly one (method wording) 29
+  numbers in the count table: 326; not in it: 96; total 422
+
+E. STALE WORDING CANDIDATES (register L<line> field @offset word | my reading | context)
+  TCR L206 Status @3335 pending | historical: the state recorded with batch B00 (17-Dec-2026, 'every ISSUE entry pending in its batch'); the same field then gives each part's findings T1 (AGREED), and AFR L1907 says 'no ISSUE entry is pending'; not a statement of the state at 35a0516 | Audit Findings Register, A11 section, 208 entries, every ISSUE entry [pending] in its batch); no Decision Register entry; ChatGPT verified that comm
+  TCR L206 Status @0 IN PROGRESS | current: Status IN PROGRESS (topic open; step 9 started) |  [IN PROGRESS] , since 2026-12-11: opened on ChatGPT's A11 investigation direction (d
+  TCR L206 Status @9356 Next | historical: 'Next, step 9 ...' in the B22 sentence; the same field then records step 9's start (D-56) | s 10 to 15 and 18) required no new answer and remains under D-55 (3). [Next] , step 9 (findings reconciled with the supporting evidence), then step
+  TCR L206 Status @8497 later | wording: 'Claude's later process deviations' (not a stage) | the records observations, the AUDIT's open method points and Claude's [later] process deviations) was answered by Rama on 19-Dec-2026 and recorded
+  TCR L206 Status @9857 before step | current: 'step 9 is its own gate before step 10' (D-56 (1)) | ed events required; Revision 1 passed) (D-56): step 9 is its own gate [before step] 10; fifteen checks, C1 to C15, by named scripts from committed files
+  TCR L207 STUDY @861 next | historical: the STUDY's rounds ('before the next run started') | UDY, section 1.4, and in D-53. ChatGPT reviewed each round before the [next] run started; its step-5 review of 13-Dec-2026 passed the STUDY and it
+  TCR L208 AUDIT @1419 provisional | STALE CANDIDATE: 'every count is provisional until step 8': step 8 is complete (TCR L206: 'With B22, step 8 of A11 is complete'); the same field goes on to record batches B00 to B22 and ends 'the AUDIT is unchanged'; the sentence keeps the wording of the AUDIT stage | n 119; every one of the 694 coverage keys has one row; every count is [provisional] until step 8. P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA (D-54 (
+  TCR L208 AUDIT @1431 until step | the same sentence as 'provisional' (above) | one of the 694 coverage keys has one row; every count is provisional [until step] 8. P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA (D-54 (3)); the 18
+  TCR L208 AUDIT @2819 later | wording: 'Claude's later process deviations' (not a stage) | vations of section 13.2, the open points of section 15.4 and Claude's [later] process deviations) was raised on 19-Dec-2026, every item requiring a
+  TCR L209 RECONCILED TOPIC RECORD @0 Not started | current: no RECONCILED TOPIC RECORD yet (step 10) |  [Not started] (step 10).
+  TCR L210 Issues raised with Rama @610 when | wording inside batch themes ('when a protective leg fails', 'when it acts') | ding. Step 8, part AU1, 18-Dec-2026: batch B01 (the first protection: [when] a protective leg fails or times out; 8 findings in four treatment gro
+  TCR L210 Issues raised with Rama @2876 when | wording inside batch themes ('when a protective leg fails', 'when it acts') | ec-2026, on one combined answer sheet: batch B09 (the structure exit: [when] it acts and the break flatten; 11 findings in four treatment groups a
+  TCR L213 Approval @0 None yet | current: the topic is not approved |  [None yet] . Rama approves or rejects the topic document and package (Document 07
+  AFR L1905 Entries @5 proposed | current: '208, proposed:'; the AFR sections of the approved topics A03 to A10 say 'approved by Rama on <date> with the topic package' instead (section D below); A11 is not approved (TCR L213) | 208, [proposed] : 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-
+  AFR L1907 How this section is built @1833 pending | current: 'no ISSUE entry is pending' | 26, each AGREED ("A11 treatment decisions", below); no ISSUE entry is [pending] ; UNKNOWN / NOT ESTABLISHED items receive no treatment, and three of t
+  AFR L2351 A11 counts ISSUE @176 pending | NO READING RECORDED | atment AGREED for 194 (parts AU1 to AU7, batches B01 to B21, all T1), [pending] for 0)
+  OIR L6576 Discussion @747 proposed | method: 'Each batch is proposed by Claude' (the step-8 plan) | ontested KNOWN DEFECT readings are answered one by one. Each batch is [proposed] by Claude, reviewed by ChatGPT before Rama sees it, and answered by R
+  OIR L6576 Discussion @461 later | method or wording: 'later batches add one entry ...' and 'Claude's later process deviations' | ns (section 13.2), the open method points (section 15.4) and Claude's [later] process deviations. Treatment is decided by treatment groups inside e
+  OIR L6576 Discussion @1041 later | method or wording: 'later batches add one entry ...' and 'Claude's later process deviations' | n Register entry (D-13); an item Rama leaves OPEN gets an entry here; [later] batches add one entry for each question answered OPEN and for each tr
+  DR L730 D-52 Exact decision @3273 next | decision-time method wording (D-52 D4) | ); read-only helpers on both repositories, at most two at a time, the [next] pair started only after both helpers of the current pair have returne
+  DR L734 D-52 Affected documents @82 when | decision-time wording '(when created)': the folder exists since 5b97a5a; a Decision Register entry records the decision as made | stigation direction (not kept as a file, D-17); the A11 topic folder ( [when] created); the Topic Completion Register, entry A11.
+  DR L744 D-53 Exact decision @749 later | historical (D-53 (1)) | assembly) on 12-Dec-2026 at 01:16 IST. No variation carried over to a [later] round: each was asked for and given again. Claude's own session also
+  DR L745 D-53 Rationale @627 later | historical (ChatGPT's later reviews) | ded each round and left its effort to Rama's explicit choice, and its [later] reviews accepted each xhigh run as a separate Rama-authorised variati
+  DR L758 D-54 Exact decision @2302 provisional | method: the label 'KNOWN DEFECT (provisional)' (D-54) | section 1.6, as the A09 and A10 AUDITs applied it, every KNOWN DEFECT [provisional] ; "minor" is used only where the evidence shows that the case changes
+  DR L758 D-54 Exact decision @1434 next | decision-time method wording (rounds) | n runs in ten rounds of read-only helpers, at most two at a time, the [next] round only after both helpers of the current round have returned: the
+  DR L758 D-54 Exact decision @3027 next | decision-time method wording (rounds) | a readiness package before Round 1, and each completed round with the [next] round's readiness package, and Rama's go precedes every round. (2) R-
+  DR L759 D-54 Rationale @344 to be | historical: what ChatGPT asked for (D-54 rationale) | ssed the manifest's Revision 1 conditionally, asking for the manifest [to be] pinned in the plan, for the function and FH-row coverage to be proved
+  DR L759 D-54 Rationale @407 to be | historical: what ChatGPT asked for (D-54 rationale) | nifest to be pinned in the plan, for the function and FH-row coverage [to be] proved by script, for the stricter meaning of "minor", for this entry
+  DR L759 D-54 Rationale @483 to be | historical: what ChatGPT asked for (D-54 rationale) | proved by script, for the stricter meaning of "minor", for this entry [to be] committed before Round 1, and for the effort not to be put to Rama ag
+  DR L759 D-54 Rationale @538 to be | historical: what ChatGPT asked for (D-54 rationale) | for this entry to be committed before Round 1, and for the effort not [to be] put to Rama again as it is set by D-53; and passed the plan's Revisio
+  DR L762 D-54 Affected documents @52 when | decision-time wording '(when written)': the AUDIT exists since b7a0377 | The A11 AUDIT and its intent-sources evidence file ( [when] written); the Topic Completion Register, entry A11. D-52 and D-53 are
+  DR L773 D-55 Rationale @181 to be | historical: what ChatGPT asked for (D-55 rationale) | s for the manifest's authority (13-Dec-2026) asked for the provenance [to be] recorded at the AUDIT commit, after its review of this entry's exact
+  DR L773 D-55 Rationale @534 to be | historical: what ChatGPT asked for (D-55 rationale) | ng the fieldwork. (3) ChatGPT's round reviews required the deviations [to be] kept visible (Round 6: never an unqualified PASS; Round 8: K-1 a real
+  DR L786 D-56 Exact decision @1129 proposed | current method: each discrepancy with a proposed handling (D-56) | D-17): each check PASS, DISCREPANCY or POINT, each discrepancy with a [proposed] handling (a separate register correction under its own exact-diff rev
+  DR L786 D-56 Exact decision @3461 proposed | current method: each discrepancy with a proposed handling (D-56) | ution, are reviewed by ChatGPT and accepted by Rama, who decides each [proposed] register correction.
+  DR L786 D-56 Exact decision @32 before step | current: step 9 is its own gate before step 10 | (1) P-1: step 9 is its own gate [before step] 10: its results are reviewed by ChatGPT and accepted by Rama before t
+  candidates without a reading: 1
+
+E2. ENDINGS OF THE STATUS-LIKE FIELDS (last 300 characters)
+  TCR L206 Status: ...tions C-38 and C-39, reported after batch B22, were numbered by Rama's decision of 19-Dec-2026 and are recorded, neither accepted nor rejected (Open Issues Register A11-84). This version of the entry was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
+  TCR L207 STUDY: ...and no KNOWN DEFECT label is used; three statements remain OPEN FOR RAMA (P7-S129, P7-S130 and P7-S132; STUDY, section 19.1); their five sub-questions were raised with Rama in step-8 batch B00 and answered OPEN on 17-Dec-2026, so all three stay OPEN FOR RAMA (Open Issues Register A11-01 to A11-05).
+  TCR L208 AUDIT: ...B21); batch B22 (the records observations of section 13.2, the open points of section 15.4 and Claude's later process deviations) was raised on 19-Dec-2026, every item requiring an answer answered OPEN (section E, rows 10 to 15 and 18, shown but required no answer, D-55 (3)); the AUDIT is unchanged.
   TCR L209 RECONCILED TOPIC RECORD: ...Not started (step 10).
-  TCR L210 Issues raised with Rama: ...required, within D-55 (3)), Claude's process deviations C-19 to C-37 and the optional stronger control of AUDIT 1.11: Rama answered every item requiring an answer OPEN; ChatGPT's future-system suggestions accepted by him as Phase 2 investigation inputs only, not approved; read-back confirmed (Open Issues Register A11-62 to A11-83; no Decision Register entry; the Audit Findings Register unchanged).
-  TCR L211 Open issues: ...whose Owner field names A11 (A03-03, A03-17, A03-22, A03-30, A03-31, A03-33, A03-34, A03-36, A03-37, A03-38, A04-17, A04-19, A04-20, A04-26, A05-02, A05-12, A05-13, A05-14, A05-20, A05-21, A05-22, A05-55, A06-08, A08-22 and A08-31), and the three that mention A11 in other fields (A10-34, A10-37 and A10-40), stay in the Open Issues Register under their topics, with their IDs and statuses unchanged.
+  TCR L210 Issues raised with Rama: ...ol of AUDIT 1.11: Rama answered every item requiring an answer OPEN; ChatGPT's future-system suggestions accepted by him as Phase 2 investigation inputs only, not approved; read-back confirmed (Open Issues Register A11-62 to A11-83; no Decision Register entry; the Audit Findings Register unchanged).
+  TCR L211 Open issues: ...A03-38, A04-17, A04-19, A04-20, A04-26, A05-02, A05-12, A05-13, A05-14, A05-20, A05-21, A05-22, A05-55, A06-08, A08-22 and A08-31), and the three that mention A11 in other fields (A10-34, A10-37 and A10-40), stay in the Open Issues Register under their topics, with their IDs and statuses unchanged.
   TCR L213 Approval: ...None yet. Rama approves or rejects the topic document and package (Document 07, section 6.3).
   TCR L215 Closure date: ...Not closed.
-  AFR L1903 Source: ....5 committed at `e00a1e4`; not approved by Rama), with its evidence file `evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md`, and the STUDY (`A11_STUDY_2026-12-12.md`, DRAFT; committed at `5b97a5a`), all in `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/`. "AUDIT line N" in a cell is the line of that AUDIT, as committed at `e00a1e4`.
-  OIR L6574 Source: ...-50 to A11-52 (batch B16) and A11-49 (batch B19), raised with Rama on 19-Dec-2026; A11-53 to A11-58 (batch B20) and A11-59 to A11-61 (batch B21), raised with Rama on 19-Dec-2026; A11-62 to A11-83 (batch B22), raised with Rama on 19-Dec-2026; A11-84 (Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026 after batch B22), recorded at the first commit of step 9 (D-56).
-  OIR L6576 Discussion: ...e quoted in A11-75, A11-76 and A11-83 and answer no item here. After batch B22, Claude reported two further process deviations of the same kind, C-38 and C-39; on 19-Dec-2026 Rama decided that they are numbered and carried into the first commit of step 9 (D-56), so they have their own entry (A11-84), neither accepted nor rejected, and A11-82, which records his answer on C-19 to C-37, is unchanged.
+  AFR L1903 Source: ...SOURCES_2026-12-16.md`, and the STUDY (`A11_STUDY_2026-12-12.md`, DRAFT; committed at `5b97a5a`), all in `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/`. "AUDIT line N" in a cell is the line of that AUDIT, as committed at `e00a1e4`.
+  AFR L1905 Entries: ...cord is A11's side of an earlier topic's item (the AUDIT, section 4), it is entered as an A11 entry, and the earlier item's classification, status and treatment stay its own topic's, unchanged. Not entered: the 125 MATCH items, which stay in the AUDIT; FP-41, retired, is not a record (section 14.1).
+  OIR L6574 Source: ...(batch B20) and A11-59 to A11-61 (batch B21), raised with Rama on 19-Dec-2026; A11-62 to A11-83 (batch B22), raised with Rama on 19-Dec-2026; A11-84 (Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026 after batch B22), recorded at the first commit of step 9 (D-56).
+  OIR L6576 Discussion: ...further process deviations of the same kind, C-38 and C-39; on 19-Dec-2026 Rama decided that they are numbered and carried into the first commit of step 9 (D-56), so they have their own entry (A11-84), neither accepted nor rejected, and A11-82, which records his answer on C-19 to C-37, is unchanged.
   DR L735 D-52 Status: ...APPROVED: Rama's decisions of 11-Dec-2026 (D1 to D5), which he confirmed at the read-back the same day. Their entry in this register was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
   DR L749 D-53 Status: ...APPROVED: Rama's decisions of 11 to 13-Dec-2026, each given before the round it governs, and his standing instruction of 13-Dec-2026. Their entry in this register was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
   DR L763 D-54 Status: ...APPROVED: Rama's decisions of 13-Dec-2026, which he confirmed at the read-back the same day. Their entry in this register was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
-  DR L777 D-55 Status: ...APPROVED: for (1), Rama's decision of 13-Dec-2026; for (2) and (3), by Rama's approval of the commit that records this entry, given after ChatGPT's review of its exact diff, for (3) an acceptance of deviations already completed (see the exact decision). The entry was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
+  DR L777 D-55 Status: ...3), by Rama's approval of the commit that records this entry, given after ChatGPT's review of its exact diff, for (3) an acceptance of deviations already completed (see the exact decision). The entry was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
   DR L791 D-56 Status: ...APPROVED: Rama's decision of 19-Dec-2026. Its entry in this register was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit.
+
+E3. THE DECISION REGISTER: STATUS FIELDS WITH THE SENTENCE 'submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit'
+  with the sentence: D-52, D-53, D-54, D-55, D-56; Status fields without it: 51
+  verification records in TCR L206 ('verified' within 90 characters before): 1c164c9 (11-Dec-2026, PUSH VERIFIED), 5b97a5a (13-Dec-2026), 5537631 (13-Dec-2026), b7a0377 (17-Dec-2026, PUSH VERIFIED), 84749ee (17-Dec-2026), e00a1e4 (17-Dec-2026, PUSH VERIFIED), 1bbf18a (17-Dec-2026, PUSH VERIFIED), c9065ff (18-Dec-2026, PUSH VERIFIED), 1863dad (18-Dec-2026, PUSH VERIFIED), b1befd7 (18-Dec-2026, PUSH VERIFIED), 7059055 (18-Dec-2026, PUSH VERIFIED), bd43e29 (19-Dec-2026, PUSH VERIFIED), 32b5509 (19-Dec-2026, PUSH VERIFIED), 8a9c161 (19-Dec-2026, PUSH VERIFIED), 4ead07a (19-Dec-2026, PUSH VERIFIED)
+  D-52: entry added in commit 1c164c9; TCR L206 records ChatGPT's verification of that commit: yes (11-Dec-2026, PUSH VERIFIED)
+  D-53: entry added in commit 5b97a5a; TCR L206 records ChatGPT's verification of that commit: yes (13-Dec-2026)
+  D-54: entry added in commit 5537631; TCR L206 records ChatGPT's verification of that commit: yes (13-Dec-2026)
+  D-55: entry added in commit b7a0377; TCR L206 records ChatGPT's verification of that commit: yes (17-Dec-2026, PUSH VERIFIED)
+  D-56: entry added in commit 35a0516; TCR L206 records ChatGPT's verification of that commit: no (expected for 35a0516, the commit under review)
+
+E4. THE AFR 'Entries:' LINE OF EACH TOPIC SECTION (first words)
+  A02: **Entries:** 111: the 103 ISSUEs (two of them KNOWN DEFECTs, provisional, as Rama's treatments keep them (batc
+  A03: **Entries:** 248, approved by Rama on 2026-11-11 with the A03 topic package (Decision Register, D-32): the 206
+  A04: **Entries:** 198, approved by Rama on 2026-11-14 with the A04 topic package (Decision Register, D-33): the 178
+  A05: **Entries:** 113, approved by Rama on 2026-11-17 with the A05 topic package (Decision Register, D-35): the 89
+  A06: **Entries:** 98, approved by Rama on 2026-11-20 with the A06 topic package (Decision Register, D-37): 84 ISSUE
+  A07: **Entries:** 133, approved by Rama on 2026-11-25 with the A07 topic package (Decision Register, D-40): 87 ISSU
+  A08: **Entries:** 87, approved by Rama on 2026-11-30 with the A08 topic package (D-43): 72 ISSUE-category items (in
+  A09: **Entries:** 99, approved by Rama on 2026-12-08 with the A09 topic package (D-47): 80 ISSUE-category items and
+  A10: **Entries:** 45, approved by Rama on 2026-12-10 with the A10 topic package (D-51): 40 ISSUE-category items and
+  A11: **Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-16, RQ-51, SB-

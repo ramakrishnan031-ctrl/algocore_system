@@ -820,7 +820,8 @@ Stale wording (raw/C13_stated.txt, section B, 28 sentences read):
 Result: PASS on every count (238 of 238 equal); POINT S9-P03 (stale wording).
 
 C14. Consistency across registers
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at work/c14_registers.py (register parts read: AFR lines 1901-2353, OIR lines
+6572-7923, TCR lines 198-215)
 
 C15. The KNOWN DEFECT denominator
 STATUS: IN PROGRESS

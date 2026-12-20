@@ -899,7 +899,262 @@ Every one of these entries was answered OPEN by Rama (sections 16 and 19); the s
 
 ## 15. Cross-topic handoffs
 
-STATUS: IN PROGRESS
+The rule, as the AUDIT states it (section 4, AUDIT line 1066; section 4.3, AUDIT line 1327): "Every inherited item and every register entry keeps its original topic, ID, owner, classification, status and treatment; the AUDIT records A11's side only (D-52; section 1.3: never change, reclassify, answer or close another topic's record or Open Issues Register entry)." This record keeps the same rule. Nothing below changes, reclassifies, answers or closes an item or entry of an earlier topic. Each row names the item by its existing ID, as the AUDIT writes it, and gives A11's side in short: the A11 records that the part's row names, each with its result as the record states it (lib.record_result, the method of section 9.1). The part's full disposition of each item is at the AUDIT line given in the row, and again by part in AUDIT 4.1 (AUDIT lines 1068 to 1290) and 4.2 (AUDIT lines 1291 to 1324).
+
+### 15.1 The inherited items (AUDIT 2.4 and 4.1)
+
+Counted by l12_handoffs.py from AUDIT 2.4 (AUDIT lines 442 to 615): 169 rows (unit: rows of AUDIT 2.4, one per inherited item or record, that is one per key of the manifest's section B), 169 distinct, B-001 to B-169 in order. By kind, as the manifest line gives it: L1 100; L2 9; M1 54; M2 6. The plan's figure (169 inherited items) is the same.
+
+- "Ledger ID" and "Existing ID" are taken from the AUDIT's "Manifest line (shortened)" cell, as written: for kinds L1, L2 and M1 the existing ID is the topic and ID that the cell names after the part; for kind M2 it is the topic and ID of the M2 form. No ID was not parsed (0).
+- The "A11's side" column gives each record's own result. It is not the outcome kind of the part's entry. AUDIT 14.3, row B (AUDIT line 12784), sorts the part entries for these keys by outcome kind, by its own order rule (AUDIT line 12779). This record does not recount row B.
+
+| Key | Kind | Ledger ID | Existing ID (topic and ID, as written) | Part and place | Also | A11's side: record(s) named, with result | AUDIT line |
+|---|---|---|---|---|---|---|---|
+| B-001 | L1 | L1-001 | A01 C11 | AU2, 6.2.3 | - | RQ-02 ISSUE, RQ-01 ISSUE | 446 |
+| B-002 | L1 | L1-002 | A01 C14 | AU7, 11.2.3 | - | LC-04 ISSUE | 447 |
+| B-003 | L1 | L1-003 | A01 C15 | AU7, 11.2.3 | - | LC-04 ISSUE, SB-13 ISSUE | 448 |
+| B-004 | L1 | L1-004 | A01 C36a | AU3, 7.2.3 | - | SB-01 ISSUE, SB-02 MATCH | 449 |
+| B-005 | L1 | L1-005 | A01 C37 | AU3, 7.2.3 | - | SB-07 ISSUE | 450 |
+| B-006 | L1 | L1-006 | A01 B-36 | AU2, 6.2.3 | - | RQ-43 MATCH | 451 |
+| B-007 | L1 | L1-007 | A01 M-28 | AU4, 8.2.3 | - | XF-53 MATCH | 452 |
+| B-008 | L1 | L1-008 | A01 M-31 | AU4, 8.2.3 | - | XF-33 ISSUE, XF-57 MATCH | 453 |
+| B-009 | L1 | L1-009 | A01 M-44 | AU3, 7.2.3 | - | SB-42 MATCH, SB-04 ISSUE | 454 |
+| B-010 | L1 | L1-010 | A02 T-14 | AU3, 7.2.3; AU6, 10.2.3 | AU6 | SB-19 ISSUE, SB-03 ISSUE, SB-24 ISSUE, SH-11 ISSUE | 455 |
+| B-011 | L1 | L1-011 | A02 K-07 | AU4, 8.2.3; AU2, 6.2.3 | AU2 | XF-07 ISSUE, XF-47 MATCH, RQ-41 MATCH | 456 |
+| B-012 | L1 | L1-012 | A02 K-12 | AU7, 11.2.3 | - | SB-40 MATCH, XF-15 ISSUE, LC-20 MATCH | 457 |
+| B-013 | L1 | L1-013 | A02 K-21 | AU7, 11.2.3 | - | LC-21 MATCH | 458 |
+| B-014 | L1 | L1-014 | A02 K-22 | AU4, 8.2.3 | - | XF-15 ISSUE | 459 |
+| B-015 | L1 | L1-015 | A02 K-28 | AU3, 7.2.3 | - | SB-01 ISSUE | 460 |
+| B-016 | L1 | L1-016 | A03 H-05 | AU5, 9.2.3 | - | GT-27 UNKNOWN / NOT ESTABLISHED, GT-06 ISSUE, GT-23 ISSUE, GT-24 ISSUE | 461 |
+| B-017 | L1 | L1-017 | A03 H-10 | AU6, 10.2.3 | - | SH-01 ISSUE, SH-02 ISSUE, SH-06 ISSUE, SH-12 ISSUE, SH-30 MATCH | 462 |
+| B-018 | L1 | L1-018 | A03 H-17 | AU6, 10.2.3 | - | SH-25 ISSUE | 463 |
+| B-019 | L1 | L1-019 | A03 P-01 | AU6, 10.2.3 | - | SH-34 MATCH, SH-31 MATCH | 464 |
+| B-020 | L1 | L1-020 | A03 P-05 | AU2, 6.2.3 | - | RQ-04 ISSUE | 465 |
+| B-021 | L1 | L1-021 | A03 Q-04 | AU6, 10.2.3 | - | SH-16 ISSUE | 466 |
+| B-022 | L1 | L1-022 | A03 Q-06 | AU5, 9.2.3 | - | GT-16 ISSUE, GT-17 ISSUE | 467 |
+| B-023 | L1 | L1-023 | A03 Q-07 | AU5, 9.2.3 | - | GT-18 ISSUE | 468 |
+| B-024 | L1 | L1-024 | A03 Q-08 | AU5, 9.2.3 | - | GT-20 ISSUE | 469 |
+| B-025 | L1 | L1-025 | A03 Q-09 | AU5, 9.2.3; AU3, 7.2.3; AU6, 10.2.3 | AU3,AU6 | GT-22 ISSUE, GT-05 ISSUE, SB-15 ISSUE, SB-28 ISSUE, SH-03 ISSUE | 470 |
+| B-026 | L1 | L1-026 | A03 Q-12 | AU3, 7.2.3 | - | SB-14 ISSUE, SB-13 ISSUE | 471 |
+| B-027 | L1 | L1-027 | A03 Q-25 | AU6, 10.2.3 | - | SH-08 ISSUE, SH-29 UNKNOWN / NOT ESTABLISHED | 472 |
+| B-028 | L1 | L1-028 | A03 R-02 | AU4, 8.2.3; AU7, 11.2.3 | AU7 | XF-03 ISSUE, XF-50 MATCH, LC-01 ISSUE, LC-19 MATCH | 473 |
+| B-029 | L1 | L1-029 | A03 R-03 | AU4, 8.2.3 | - | XF-04 ISSUE, XF-22 ISSUE, XF-29 ISSUE | 474 |
+| B-030 | L1 | L1-030 | A03 R-34 | AU3, 7.2.3 | - | SB-41 MATCH | 475 |
+| B-031 | L1 | L1-031 | A03 U-06 | AU3, 7.2.3 | - | SB-15 ISSUE, SB-13 ISSUE | 476 |
+| B-032 | L1 | L1-032 | A03 U-28 | AU5, 9.2.3 | - | GT-28 UNKNOWN / NOT ESTABLISHED | 477 |
+| B-033 | L1 | L1-033 | A04 OA-12 | AU4, 8.2.3 | - | XF-45 MATCH, XF-13 ISSUE | 478 |
+| B-034 | L1 | L1-034 | A04 OA-17 | AU5, 9.2.3 | - | GT-04 ISSUE, GT-09 ISSUE | 479 |
+| B-035 | L1 | L1-035 | A04 OA-22 | AU3, 7.2.3 | - | SB-11 ISSUE, SB-31 UNKNOWN / NOT ESTABLISHED | 480 |
+| B-036 | L1 | L1-036 | A04 OA-24 | AU5, 9.2.3 | - | GT-38 MATCH, GT-04 ISSUE, GT-23 ISSUE, GT-43 MATCH | 481 |
+| B-037 | L1 | L1-037 | A04 OA-25 | AU5, 9.2.3 | - | GT-46 MATCH, GT-35 MATCH, GT-01 ISSUE | 482 |
+| B-038 | L1 | L1-038 | A04 RD-01 | AU6, 10.2.3 | - | SH-17 ISSUE, SH-41 MATCH | 483 |
+| B-039 | L1 | L1-039 | A04 RD-08 | AU5, 9.2.3 | - | GT-29 UNKNOWN / NOT ESTABLISHED, GT-14 ISSUE | 484 |
+| B-040 | L1 | L1-040 | A04 RD-12 | AU3, 7.2.3; AU5, 9.2.3 | AU5 | SB-12 ISSUE, GT-49 MATCH | 485 |
+| B-041 | L1 | L1-041 | A04 RD-16 | AU5, 9.2.3 | - | GT-30 UNKNOWN / NOT ESTABLISHED, GT-10 ISSUE | 486 |
+| B-042 | L1 | L1-042 | A04 RD-22 | AU5, 9.2.3 | - | GT-10 ISSUE | 487 |
+| B-043 | L1 | L1-043 | A04 CS-01 | AU4, 8.2.3 | - | XF-04 ISSUE | 488 |
+| B-044 | L1 | L1-044 | A04 CS-04 | AU3, 7.2.3 | - | SB-09 ISSUE, SB-25 ISSUE | 489 |
+| B-045 | L1 | L1-045 | A04 CS-10 | AU4, 8.2.3; AU2, 6.2.3 | AU2 | XF-07 ISSUE, XF-46 MATCH, XF-59 MATCH, RQ-41 MATCH, RQ-26 ISSUE | 490 |
+| B-046 | L1 | L1-046 | A04 CS-12 | AU5, 9.2.3 | - | GT-12 ISSUE, GT-25 ISSUE, GT-23 ISSUE | 491 |
+| B-047 | L1 | L1-047 | A04 RL-04 | AU3, 7.2.3 | - | SB-10 ISSUE | 492 |
+| B-048 | L1 | L1-048 | A04 MO-05 | AU6, 10.2.3; AU4, 8.2.3 | AU4 | SH-21 ISSUE, XF-23 ISSUE | 493 |
+| B-049 | L1 | L1-049 | A04 MO-16 | AU4, 8.2.3 | - | XF-20 MATCH | 494 |
+| B-050 | L1 | L1-050 | A04 PR-01 | AU5, 9.2.3 | - | GT-38 MATCH, GT-42 MATCH | 495 |
+| B-051 | L1 | L1-051 | A04 PR-13 | AU5, 9.2.3 | - | GT-10 ISSUE | 496 |
+| B-052 | L1 | L1-052 | A04 CG-06 | AU5, 9.2.3; AU4, 8.2.3 | AU4 | GT-42 MATCH, GT-14 ISSUE, XF-53 MATCH | 497 |
+| B-053 | L1 | L1-053 | A04 CG-11 | AU3, 7.2.3 | - | SB-18 ISSUE | 498 |
+| B-054 | L1 | L1-054 | A04 CG-12 | AU7, 11.2.3 | - | LC-12 ISSUE | 499 |
+| B-055 | L1 | L1-055 | A04 CG-15 | AU5, 9.2.3 | - | GT-31 UNKNOWN / NOT ESTABLISHED, GT-14 ISSUE | 500 |
+| B-056 | L1 | L1-056 | A04 CG-26 | AU6, 10.2.3 | - | SH-35 MATCH | 501 |
+| B-057 | L1 | L1-057 | A05 LF-12 | AU6, 10.2.3 | - | SH-09 ISSUE, SH-45 MATCH | 502 |
+| B-058 | L1 | L1-058 | A05 CA-01 | AU3, 7.2.3 | - | SB-20 ISSUE | 503 |
+| B-059 | L1 | L1-059 | A05 CA-05 | AU3, 7.2.3; AU4, 8.2.3 | AU4 | SB-07 ISSUE, XF-16 ISSUE | 504 |
+| B-060 | L1 | L1-060 | A05 CA-11 | AU3, 7.2.3 | - | SB-07 ISSUE | 505 |
+| B-061 | L1 | L1-061 | A05 HA-16 | AU4, 8.2.3 | - | XF-43 MATCH | 506 |
+| B-062 | L1 | L1-062 | A05 IN-03 | AU3, 7.2.3 | - | SB-18 ISSUE | 507 |
+| B-063 | L1 | L1-063 | A05 FB-01 | AU7, 11.2.3 | - | LC-23 MATCH | 508 |
+| B-064 | L1 | L1-064 | A05 FB-02 | AU7, 11.2.3 | - | LC-23 MATCH | 509 |
+| B-065 | L1 | L1-065 | A05 FB-07 | AU7, 11.2.3 | - | LC-23 MATCH | 510 |
+| B-066 | L1 | L1-066 | A05 FB-14 | AU7, 11.2.3 | - | LC-23 MATCH | 511 |
+| B-067 | L1 | L1-067 | A05 XC-04 | AU7, 11.2.3 | - | LC-12 ISSUE | 512 |
+| B-068 | L1 | L1-068 | A05 XC-06 | AU3, 7.2.3 | - | SB-04 ISSUE, SB-03 ISSUE | 513 |
+| B-069 | L1 | L1-069 | A06 PQ-12 | AU6, 10.2.3 | - | SH-36 MATCH | 514 |
+| B-070 | L1 | L1-070 | A06 PQ-13 | AU6, 10.2.3 | - | SH-37 MATCH | 515 |
+| B-071 | L1 | L1-071 | A08 CZ-01 | AU4, 8.2.3 | - | XF-43 MATCH | 516 |
+| B-072 | L1 | L1-072 | A08 CZ-12 | AU4, 8.2.3 | - | XF-43 MATCH | 517 |
+| B-073 | L1 | L1-073 | A08 FC-05 | AU4, 8.2.3 | - | XF-43 MATCH, XF-17 ISSUE | 518 |
+| B-074 | L1 | L1-074 | A08 FC-06 | AU4, 8.2.3 | - | XF-43 MATCH | 519 |
+| B-075 | L1 | L1-075 | A08 FC-11 | AU4, 8.2.3 | - | XF-17 ISSUE | 520 |
+| B-076 | L1 | L1-076 | A08 VO-11 | AU4, 8.2.3 | - | XF-15 ISSUE, XF-45 MATCH | 521 |
+| B-077 | L1 | L1-077 | A08 RT-02 | AU4, 8.2.3 | - | XF-44 MATCH | 522 |
+| B-078 | L1 | L1-078 | A08 XW-01 | AU4, 8.2.3 | - | XF-15 ISSUE | 523 |
+| B-079 | L1 | L1-079 | A08 XW-02 | AU4, 8.2.3 | - | XF-02 ISSUE | 524 |
+| B-080 | L1 | L1-080 | A08 XW-18 | AU4, 8.2.3 | - | XF-39 MATCH | 525 |
+| B-081 | L1 | L1-081 | A08 XW-20 | AU4, 8.2.3 | - | XF-44 MATCH, XF-43 MATCH | 526 |
+| B-082 | L1 | L1-082 | A09 PD-01 | AU6, 10.2.3 | - | SH-11 ISSUE, SH-13 ISSUE | 527 |
+| B-083 | L1 | L1-083 | A09 PD-02 | AU3, 7.2.3 | - | SB-18 ISSUE | 528 |
+| B-084 | L1 | L1-084 | A09 PD-05 | AU5, 9.2.3; AU2, 6.2.3 | AU2 | GT-01 ISSUE, GT-02 ISSUE, RQ-19 ISSUE, RQ-18 ISSUE | 529 |
+| B-085 | L1 | L1-085 | A09 PD-14 | AU7, 11.2.3 | - | LC-13 ISSUE | 530 |
+| B-086 | L1 | L1-086 | A09 PD-20 | AU4, 8.2.3 | - | XF-07 ISSUE, XF-47 MATCH | 531 |
+| B-087 | L1 | L1-087 | A09 PD-28 | AU3, 7.2.3 | - | SB-03 ISSUE, SB-04 ISSUE, SB-41 MATCH | 532 |
+| B-088 | L1 | L1-088 | A09 PD-29 | AU5, 9.2.3 | - | GT-36 MATCH | 533 |
+| B-089 | L1 | L1-089 | A09 FL-09 | AU5, 9.2.3; AU4, 8.2.3 | AU4 | GT-15 ISSUE, GT-16 ISSUE, GT-41 MATCH, XF-25 ISSUE, XF-49 MATCH | 534 |
+| B-090 | L1 | L1-090 | A09 GA-02 | AU2, 6.2.3 | - | RQ-04 ISSUE, RQ-14 ISSUE | 535 |
+| B-091 | L1 | L1-091 | A10 AS-01 | AU1, 5.2.3; AU3, 7.2.3 | AU3 | FP-18 ISSUE, FP-35 MATCH, FP-10 ISSUE, FP-09 ISSUE, FP-19 ISSUE, SB-02 MATCH, SB-05 ISSUE, SB-17 ISSUE | 536 |
+| B-092 | L1 | L1-092 | A10 AS-09 | AU1, 5.2.3; AU4, 8.2.3 | AU4 | FP-34 MATCH, FP-09 ISSUE, XF-54 MATCH | 537 |
+| B-093 | L1 | L1-093 | A10 AS-11 | AU1, 5.2.3 | - | FP-13 ISSUE, FP-18 ISSUE | 538 |
+| B-094 | L1 | L1-094 | A10 AL-06 | AU3, 7.2.3 | - | SB-03 ISSUE, SB-02 MATCH, SB-17 ISSUE, SB-24 ISSUE | 539 |
+| B-095 | L1 | L1-095 | A10 AL-08 | AU1, 5.2.3 | - | FP-15 ISSUE, FP-14 ISSUE, FP-01 ISSUE | 540 |
+| B-096 | L1 | L1-096 | A10 AL-09 | AU2, 6.2.3 | - | RQ-12 ISSUE, RQ-38 MATCH | 541 |
+| B-097 | L1 | L1-097 | A10 AL-15 | AU1, 5.2.3; AU2, 6.2.3 | AU2 | FP-36 ISSUE, FP-12 ISSUE, RQ-01 ISSUE, RQ-13 ISSUE | 542 |
+| B-098 | L1 | L1-098 | A10 AL-18 | AU1, 5.2.3 | - | FP-21 MATCH, FP-05 ISSUE, FP-09 ISSUE, FP-14 ISSUE | 543 |
+| B-099 | L1 | L1-099 | A10 AL-20 | AU1, 5.2.3; AU2, 6.2.3 | AU2 | FP-27 MATCH, RQ-05 ISSUE, RQ-26 ISSUE | 544 |
+| B-100 | L1 | L1-100 | A10 AX-09 | AU2, 6.2.3 | - | RQ-45 MATCH, RQ-08 ISSUE | 545 |
+| B-101 | L2 | L2-01 | A05 IN-07 | AU2, 6.2.3 | - | RQ-07 ISSUE | 546 |
+| B-102 | L2 | L2-02 | A04 PR-10 | AU2, 6.2.3 | - | RQ-16 ISSUE | 547 |
+| B-103 | L2 | L2-03 | A04 PR-11 | AU2, 6.2.3 | - | RQ-17 ISSUE | 548 |
+| B-104 | L2 | L2-04 | A04 CG-02 | AU4, 8.2.3 | - | XF-25 ISSUE | 549 |
+| B-105 | L2 | L2-05 | A04 CG-05 | AU4, 8.2.3 | - | XF-24 ISSUE | 550 |
+| B-106 | L2 | L2-06 | A04 CG-07 | AU4, 8.2.3 | - | XF-52 MATCH | 551 |
+| B-107 | L2 | L2-07 | A09 FL-27 | AU4, 8.2.3 | - | XF-49 MATCH | 552 |
+| B-108 | L2 | L2-08 | A05 LF-13 | AU2, 6.2.3 | - | RQ-08 ISSUE | 553 |
+| B-109 | L2 | L2-09 | A05 LF-17 | AU2, 6.2.3 | - | RQ-44 MATCH | 554 |
+| B-110 | M1 | R-01 | A02 T-07 | AU7, 11.2.3 | - | LC-21 MATCH | 555 |
+| B-111 | M1 | R-02 | A03 H-03 | AU6, 10.2.3 | - | SH-24 ISSUE | 556 |
+| B-112 | M1 | R-03 | A03 H-09 | AU7, 11.2.3 | - | LC-19 MATCH, LC-01 ISSUE | 557 |
+| B-113 | M1 | R-04 | A03 Q-22 | AU6, 10.2.3 | - | SH-28 MATCH | 558 |
+| B-114 | M1 | R-05 | A03 R-01 | AU7, 11.2.3 | - | LC-01 ISSUE, LC-19 MATCH, LC-14 ISSUE | 559 |
+| B-115 | M1 | R-06 | A03 R-09 | AU7, 11.2.3 | - | LC-14 ISSUE | 560 |
+| B-116 | M1 | R-07 | A03 R-14 | AU3, 7.2.3; AU4, 8.2.3 | AU4 | SB-33 UNKNOWN / NOT ESTABLISHED, SB-23 ISSUE, SB-26 ISSUE, XF-12 ISSUE | 561 |
+| B-117 | M1 | R-08 | A04 CL-17 | AU7, 11.2.3 | - | LC-22 MATCH | 562 |
+| B-118 | M1 | R-09 | A04 OA-16 | AU2, 6.2.3; AU3, 7.2.3; AU4, 8.2.3 | AU3,AU4 | RQ-20 ISSUE, SB-27 ISSUE, XF-46 MATCH | 563 |
+| B-119 | M1 | R-10 | A04 RD-05 | AU4, 8.2.3; AU5, 9.2.3 | AU5 | XF-05 ISSUE, GT-09 ISSUE | 564 |
+| B-120 | M1 | R-11 | A04 RD-07 | AU7, 11.2.3 | - | LC-17 MATCH | 565 |
+| B-121 | M1 | R-12 | A04 MO-25 | AU7, 11.2.3 | - | LC-14 ISSUE | 566 |
+| B-122 | M1 | R-13 | A05 CA-14 | AU3, 7.2.3 | - | SB-20 ISSUE | 567 |
+| B-123 | M1 | R-14 | A05 IN-09 | AU7, 11.2.3 | - | LC-12 ISSUE, RQ-07 ISSUE | 568 |
+| B-124 | M1 | R-15 | A09 PD-04 | AU3, 7.2.3; AU1, 5.2.3; AU4, 8.2.3 | AU1,AU4 | SB-25 ISSUE, FP-14 ISSUE, XF-13 ISSUE | 569 |
+| B-125 | M1 | R-16 | A10 AL-10 | AU4, 8.2.3; AU7, 11.2.3 | AU7 | XF-37 UNKNOWN / NOT ESTABLISHED | 570 |
+| B-126 | M1 | R-17 | A01 S-28 | AU7, 11.2.3 | - | LC-18 MATCH | 571 |
+| B-127 | M1 | R-18 | A01 S-29 | AU7, 11.2.3 | - | LC-18 MATCH | 572 |
+| B-128 | M1 | R-19 | A02 K-42 | AU5, 9.2.3 | - | GT-33 MATCH | 573 |
+| B-129 | M1 | R-20 | A02 K-47 | AU7, 11.2.3 | - | LC-20 MATCH, LC-21 MATCH, FP-25 MATCH, GT-34 MATCH, GT-48 MATCH, RQ-41 MATCH | 574 |
+| B-130 | M1 | R-21 | A02 K-59 | AU2, 6.2.3 | - | RQ-32 MATCH | 575 |
+| B-131 | M1 | R-22 | A02 K-60 | AU6, 10.2.3 | - | SH-01 ISSUE, SH-38 MATCH | 576 |
+| B-132 | M1 | R-23 | A02 K-66 | AU4, 8.2.3 | - | XF-39 MATCH, XF-43 MATCH, XF-44 MATCH, XF-45 MATCH, XF-15 ISSUE | 577 |
+| B-133 | M1 | R-24 | A02 K-67 | AU3, 7.2.3 | - | SB-40 MATCH, SB-01 ISSUE | 578 |
+| B-134 | M1 | R-25 | A02 K-69 | AU6, 10.2.3 | - | SH-39 MATCH, SH-44 MATCH | 579 |
+| B-135 | M1 | R-26 | A03 H-28 | AU7, 11.2.3 | - | LC-19 MATCH | 580 |
+| B-136 | M1 | R-27 | A03 H-47 | AU5, 9.2.3 | - | GT-11 ISSUE, GT-44 MATCH | 581 |
+| B-137 | M1 | R-28 | A03 P-36 | AU2, 6.2.3 | - | RQ-34 MATCH, RQ-09 ISSUE, RQ-15 ISSUE | 582 |
+| B-138 | M1 | R-29 | A03 P-37 | AU2, 6.2.3 | - | RQ-35 MATCH, RQ-04 ISSUE | 583 |
+| B-139 | M1 | R-30 | A03 Q-32 | AU3, 7.2.3 | - | SB-37 MATCH, SB-13 ISSUE, SB-14 ISSUE | 584 |
+| B-140 | M1 | R-31 | A03 Q-33 | AU5, 9.2.3 | - | GT-44 MATCH | 585 |
+| B-141 | M1 | R-32 | A03 Q-34 | AU5, 9.2.3 | - | GT-41 MATCH, GT-16 ISSUE | 586 |
+| B-142 | M1 | R-33 | A03 Q-35 | AU5, 9.2.3 | - | GT-16 ISSUE, GT-42 MATCH | 587 |
+| B-143 | M1 | R-34 | A03 Q-44 | AU6, 10.2.3 | - | SH-40 MATCH | 588 |
+| B-144 | M1 | R-35 | A03 R-25 | AU7, 11.2.3 | - | LC-19 MATCH, LC-01 ISSUE | 589 |
+| B-145 | M1 | R-36 | A03 R-42 | AU7, 11.2.3 | - | GT-16 ISSUE, SH-20 ISSUE, LC-15 ISSUE | 590 |
+| B-146 | M1 | R-37 | A04 RD-29 | AU5, 9.2.3 | - | GT-14 ISSUE, GT-45 MATCH | 591 |
+| B-147 | M1 | R-38 | A04 RD-34 | AU6, 10.2.3; AU2, 6.2.3 | AU2 | SH-41 MATCH, RQ-41 MATCH | 592 |
+| B-148 | M1 | R-39 | A04 CS-18 | AU7, 11.2.3 | - | LC-22 MATCH | 593 |
+| B-149 | M1 | R-40 | A04 CS-28 | AU3, 7.2.3 | - | SB-41 MATCH | 594 |
+| B-150 | M1 | R-41 | A04 CG-23 | AU5, 9.2.3; AU4, 8.2.3 | AU4 | GT-42 MATCH, XF-52 MATCH, XF-24 ISSUE | 595 |
+| B-151 | M1 | R-42 | A04 CG-27 | AU3, 7.2.3 | - | SB-18 ISSUE | 596 |
+| B-152 | M1 | R-43 | A05 CA-25 | AU3, 7.2.3; AU4, 8.2.3 | AU4 | SB-38 MATCH, SB-07 ISSUE, XF-16 ISSUE, XF-41 MATCH | 597 |
+| B-153 | M1 | R-44 | A07 XS-19 | AU3, 7.2.3 | - | SB-02 MATCH, SB-11 ISSUE | 598 |
+| B-154 | M1 | R-45 | A08 FC-24 | AU4, 8.2.3 | - | XF-43 MATCH, XF-17 ISSUE | 599 |
+| B-155 | M1 | R-46 | A08 XW-12 | AU4, 8.2.3 | - | XF-44 MATCH, XF-45 MATCH, XF-47 MATCH | 600 |
+| B-156 | M1 | R-47 | A08 XW-15 | AU4, 8.2.3 | - | XF-39 MATCH, XF-40 MATCH | 601 |
+| B-157 | M1 | R-48 | A08 XW-22 | AU4, 8.2.3 | - | XF-43 MATCH, XF-44 MATCH | 602 |
+| B-158 | M1 | R-49 | A09 PD-19 | AU5, 9.2.3; AU1, 5.2.3; AU2, 6.2.3 | AU1,AU2 | GT-01 ISSUE, GT-46 MATCH, FP-15 ISSUE, FP-04 ISSUE, RQ-05 ISSUE, RQ-29 ISSUE | 603 |
+| B-159 | M1 | R-50 | A09 XC-10 | AU5, 9.2.3 | - | GT-33 MATCH | 604 |
+| B-160 | M1 | R-51 | A10 AS-28 | AU4, 8.2.3 | - | XF-53 MATCH | 605 |
+| B-161 | M1 | R-52 | A10 AX-04 | AU3, 7.2.3; AU1, 5.2.3 | AU1 | SB-40 MATCH, SB-36 MATCH, FP-35 MATCH | 606 |
+| B-162 | M1 | R-53 | A10 AX-07 | AU3, 7.2.3; AU1, 5.2.3 | AU1 | SB-03 ISSUE, FP-35 MATCH | 607 |
+| B-163 | M1 | R-54 | A10 AX-10 | AU7, 11.2.3 | - | LC-05 ISSUE | 608 |
+| B-164 | M2 | - | A04 CL-10 | AU5, 9.2.3 | - | GT-36 MATCH | 609 |
+| B-165 | M2 | - | A04 OA-07 | AU2, 6.2.3 | - | RQ-06 ISSUE, RQ-11 ISSUE, RQ-22 ISSUE, RQ-29 ISSUE | 610 |
+| B-166 | M2 | - | A05 CA-10 | AU7, 11.2.3 | - | LC-06 ISSUE | 611 |
+| B-167 | M2 | - | A05 HA-03 | AU3, 7.2.3; AU4, 8.2.3 | AU4 | SB-38 MATCH, SB-07 ISSUE, SB-22 ISSUE, XF-16 ISSUE, XF-43 MATCH | 612 |
+| B-168 | M2 | - | A08 FC-16 | AU4, 8.2.3 | - | XF-43 MATCH | 613 |
+| B-169 | M2 | - | A09 PD-03 | AU7, 11.2.3 | - | LC-12 ISSUE | 614 |
+
+Source: raw/L12_handoffs.txt, table L12_INHERITED; section 25, row l12_handoffs.py.
+
+### 15.2 The earlier topics' Open Issues Register entries (AUDIT 2.5, 4.2 and 4.3)
+
+Counted by l12_handoffs.py from AUDIT 2.5 (AUDIT lines 616 to 651): 29 rows (unit: Open Issues Register entries, one per key of the manifest's section C), 29 distinct. By treatment, as the part states it (the cell up to its first "(" or ";"): "stays as recorded" 25 (C-01 to C-25); "reference only" 4 (C-b1 to C-b4). The AUDIT states the same 25 and 4 (2.5, AUDIT line 618; 4.3, AUDIT line 1327). The plan's figure (29 earlier-topic entries) is the same. Every one of these entries stays as recorded in the Open Issues Register, under its own topic and ID. C-b1's entry cell reads, as written, "A09-10 (false match; not an A11 handoff)".
+
+| Key | Register entry | Part and place | Treatment, as the part states it (to its first "(" or ";") | A11's side: record(s) named, with result | AUDIT line |
+|---|---|---|---|---|---|
+| C-01 | A03-03 | AU7, 11.2.3 | stays as recorded | GT-27 UNKNOWN / NOT ESTABLISHED, GT-06 ISSUE, GT-22 ISSUE | 622 |
+| C-02 | A03-17 | AU7, 11.2.3 | stays as recorded | LC-14 ISSUE, XF-35 ISSUE | 623 |
+| C-03 | A03-22 | AU7, 11.2.3 | stays as recorded | SH-34 MATCH, SH-31 MATCH | 624 |
+| C-04 | A03-30 | AU7, 11.2.3 | stays as recorded | LC-01 ISSUE, RQ-14 ISSUE, XF-03 ISSUE | 625 |
+| C-05 | A03-31 | AU7, 11.2.3 | stays as recorded | XF-04 ISSUE | 626 |
+| C-06 | A03-33 | AU7, 11.2.3 | stays as recorded | RQ-34 MATCH, RQ-15 ISSUE | 627 |
+| C-07 | A03-34 | AU7, 11.2.3 | stays as recorded | LC-14 ISSUE, RQ-15 ISSUE | 628 |
+| C-08 | A03-36 | AU7, 11.2.3 | stays as recorded | SH-28 MATCH | 629 |
+| C-09 | A03-37 | AU7, 11.2.3 | stays as recorded | SH-28 MATCH | 630 |
+| C-10 | A03-38 | AU7, 11.2.3 | stays as recorded | SH-16 ISSUE, LC-08 ISSUE | 631 |
+| C-11 | A04-17 | AU7, 11.2.3 | stays as recorded | RQ-20 ISSUE | 632 |
+| C-12 | A04-19 | AU7, 11.2.3 | stays as recorded | LC-17 MATCH | 633 |
+| C-13 | A04-20 | AU7, 11.2.3 | stays as recorded | GT-09 ISSUE, GT-25 ISSUE, LC-13 ISSUE | 634 |
+| C-14 | A04-26 | AU7, 11.2.3 | stays as recorded | SB-11 ISSUE, SB-02 MATCH | 635 |
+| C-15 | A05-02 | AU7, 11.2.3 | stays as recorded | LC-12 ISSUE, RQ-07 ISSUE | 636 |
+| C-16 | A05-12 | AU7, 11.2.3 | stays as recorded | SH-09 ISSUE | 637 |
+| C-17 | A05-13 | AU7, 11.2.3 | stays as recorded | SH-09 ISSUE | 638 |
+| C-18 | A05-14 | AU7, 11.2.3 | stays as recorded | SB-20 ISSUE, SH-09 ISSUE | 639 |
+| C-19 | A05-20 | AU7, 11.2.3 | stays as recorded | SB-20 ISSUE | 640 |
+| C-20 | A05-21 | AU7, 11.2.3 | stays as recorded | SB-07 ISSUE, XF-16 ISSUE | 641 |
+| C-21 | A05-22 | AU7, 11.2.3 | stays as recorded | SB-07 ISSUE | 642 |
+| C-22 | A05-55 | AU7, 11.2.3 | stays as recorded | LC-18 MATCH, SB-03 ISSUE, SB-04 ISSUE | 643 |
+| C-23 | A06-08 | AU7, 11.2.3 | stays as recorded | no A11 record ID in the part's row (outcome in the disposition cell) | 644 |
+| C-24 | A08-22 | AU7, 11.2.3 | stays as recorded | XF-44 MATCH | 645 |
+| C-25 | A08-31 | AU7, 11.2.3 | stays as recorded | XF-17 ISSUE | 646 |
+| C-b1 | A09-10 (false match; not an A11 handoff) | AU7, 11.2.3 | reference only | no A11 record ID in the part's row (outcome in the disposition cell) | 647 |
+| C-b2 | A10-34 (reference only) | AU7, 11.2.3 | reference only | no A11 record ID in the part's row (outcome in the disposition cell) | 648 |
+| C-b3 | A10-37 (reference only) | AU7, 11.2.3 | reference only | no A11 record ID in the part's row (outcome in the disposition cell) | 649 |
+| C-b4 | A10-40 (reference only) | AU7, 11.2.3 | reference only | no A11 record ID in the part's row (outcome in the disposition cell) | 650 |
+
+Source: raw/L12_handoffs.txt, table L12_OIR_ENTRIES; section 25, row l12_handoffs.py.
+
+### 15.3 A11's items by owner topic (AUDIT 13.1)
+
+AUDIT 13.1 (AUDIT lines 11983 to 12245) carries the rows of each part's section n.5, grouped by the owner topic that the row's first cell names; "a row naming two topics is listed under each" (AUDIT line 11985). Counted by l12_handoffs.py: 27 headings. Twenty are "Owner topic A01" to "Owner topic A20", with 106 rows. Seven are "Other part of this AUDIT: AU1" to "AU7", with 18 rows; these are handoffs between the AUDIT's own parts. In all there are 124 rows (unit: 13.1 table rows; a row is counted under each heading that lists it). The "Owner topic A11" heading (AUDIT lines 12107 to 12110) holds four rows on A11's own reads and writes and on dispositions that another A11 part gives. The single "Owner topic A20" row (AUDIT line 12191) names A16, A17, A19 and A20 and reads, as written, "none ‖ No crossing relied on (section 11.2.6 — Table 5)". The rows' text is not restated here; each heading's rows are at the AUDIT lines given.
+
+| 13.1 heading, as written | Rows | Parts and places of the rows (rows each) | AUDIT lines |
+|---|---|---|---|
+| Owner topic A01 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 11991 to 11997 |
+| Owner topic A02 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12003 to 12009 |
+| Owner topic A03 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12015 to 12021 |
+| Owner topic A04 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12027 to 12033 |
+| Owner topic A05 | 5 | AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12039 to 12043 |
+| Owner topic A06 | 3 | AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12049 to 12051 |
+| Owner topic A07 | 3 | AU3, 7.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12057 to 12059 |
+| Owner topic A08 | 2 | AU4, 8.5 (1); AU7, 11.5 (1) | 12065 to 12066 |
+| Owner topic A09 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12072 to 12078 |
+| Owner topic A10 | 18 | AU1, 5.5 (10); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (2); AU5, 9.5 (2); AU6, 10.5 (1); AU7, 11.5 (1) | 12084 to 12101 |
+| Owner topic A11 | 4 | AU3, 7.5 (1); AU4, 8.5 (1); AU6, 10.5 (2) | 12107 to 12110 |
+| Owner topic A12 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12116 to 12122 |
+| Owner topic A13 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12128 to 12134 |
+| Owner topic A14 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12140 to 12146 |
+| Owner topic A15 | 7 | AU1, 5.5 (1); AU2, 6.5 (1); AU3, 7.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1); AU7, 11.5 (1) | 12152 to 12158 |
+| Owner topic A16 | 1 | AU7, 11.5 (1) | 12164 to 12164 |
+| Owner topic A17 | 1 | AU7, 11.5 (1) | 12170 to 12170 |
+| Owner topic A18 | 2 | AU6, 10.5 (1); AU7, 11.5 (1) | 12176 to 12177 |
+| Owner topic A19 | 3 | AU3, 7.5 (1); AU5, 9.5 (1); AU7, 11.5 (1) | 12183 to 12185 |
+| Owner topic A20 | 1 | AU7, 11.5 (1) | 12191 to 12191 |
+| Other part of this AUDIT: AU1 | 1 | AU5, 9.5 (1) | 12197 to 12197 |
+| Other part of this AUDIT: AU2 | 3 | AU1, 5.5 (1); AU5, 9.5 (1); AU6, 10.5 (1) | 12203 to 12205 |
+| Other part of this AUDIT: AU3 | 3 | AU1, 5.5 (1); AU5, 9.5 (1); AU6, 10.5 (1) | 12211 to 12213 |
+| Other part of this AUDIT: AU4 | 4 | AU1, 5.5 (1); AU4, 8.5 (1); AU5, 9.5 (1); AU6, 10.5 (1) | 12219 to 12222 |
+| Other part of this AUDIT: AU5 | 2 | AU1, 5.5 (1); AU6, 10.5 (1) | 12228 to 12229 |
+| Other part of this AUDIT: AU6 | 1 | AU5, 9.5 (1) | 12235 to 12235 |
+| Other part of this AUDIT: AU7 | 4 | AU1, 5.5 (1); AU3, 7.5 (1); AU5, 9.5 (1); AU6, 10.5 (1) | 12241 to 12244 |
+
+Source: raw/L12_handoffs.txt, table L12_13_1; section 25, row l12_handoffs.py.
 
 ---
 

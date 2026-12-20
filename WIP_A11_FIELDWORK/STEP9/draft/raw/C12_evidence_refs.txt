@@ -1,0 +1,92 @@
+C12 EVIDENCE REFERENCES RESOLVE (raw output of work/c12_evidence_refs.py; files at 35a0516495c0ed0992ceed86247fefc7bac04f56)
+Texts searched: the AUDIT (13435 lines) and the A11 parts of the AFR, OIR and TCR and DR D-52 to D-56 (1898 lines)
+File line counts at 35a0516: AFR 2353; AUDIT 13434; EV-HO 2640; EV-INV 402; EV-P1 2123; EV-P2 1907; EV-P3 1794; EV-P4 2025; EV-P5 2112; EV-P6 1734; EV-P7 2106; INVENTORY 402; OIR 7923; STUDY 1020
+
+E. EVIDENCE-FILE CITATIONS (EV-HO, EV-INV, EV-P1 to EV-P7, INVENTORY)
+Line references by short name: EV-HO 103; EV-P1 5; EV-P2 3; EV-P3 4; EV-P5 2; EV-P7 10
+Quotations after a citation: found 93; not found 0
+
+S, A. STUDY AND AUDIT LINE CITATIONS
+STUDY line citations: 21
+AUDIT line citations: 1257 (AFR 1248; AUDIT 9)
+
+O, F, R. REGISTER LINES AND EARLIER TOPICS' AUDIT LINES CITED IN THE AUDIT
+Topic AUDIT files at 35a0516: A01 A01_AUDIT_2026-11-05.md; A02 A02_AUDIT_2026-11-08.md; A03 A03_AUDIT_2026-11-10.md; A04 A04_AUDIT_2026-11-13.md; A05 A05_AUDIT_2026-11-15.md; A06 A06_AUDIT_2026-11-18.md; A07 A07_AUDIT_2026-11-24.md; A08 A08_AUDIT_2026-11-29.md; A09 A09_AUDIT_2026-12-06.md; A10 A10_AUDIT_2026-12-09.md; A11 A11_AUDIT_2026-12-16.md
+OIR L citations in the AUDIT: 81; with an entry ID: 75, heading found 75
+AFR L citations in the AUDIT: 85; in '[record L; AFR L]' form: 46, first cell found 46
+Earlier topics' AUDIT lines ('[record L' or '[table L'): 117; the ID as heading 46, as row 71, elsewhere on the line 0, not found 0
+
+ID. STUDY STATEMENT IDS
+Statement lines per evidence file: EV-P1 168; EV-P2 214; EV-P3 152; EV-P4 196; EV-P5 128; EV-P6 146; EV-P7 135; EV-INV 0
+IDs defined on more than one statement line: 0 []
+Defined IDs by kind: P1-M 4; P1-S 164; P2-M 4; P2-S 210; P3-AP 29; P3-M 5; P3-S 118; P4-M 3; P4-S 193; P5-M 5; P5-S 123; P6-M 3; P6-S 143; P7-M 2; P7-S 133
+Distinct STUDY statement IDs cited (ranges expanded): 1096; occurrences 7276; not defined: 1
+  NOT DEFINED P2-M03 cited at AUDIT 937, AUDIT 2919
+
+IS. INTENT SOURCES, CONFLICTS AND RAMA RECORDS
+IS rows: 587; expected IS-001 to IS-587: missing []; extra []; repeated []
+IC rows: 32; expected IC-001 to IC-032: missing []; extra []; repeated []
+RS rows: 15; expected RS-01 to RS-15: missing []; extra []; repeated []
+Cited (AUDIT, register parts and the intent-sources file itself; ranges expanded): IC 33 distinct, 257 occurrences; IS 587 distinct, 12182 occurrences; RS 15 distinct, 84 occurrences
+Cited but not defined: 1
+  NOT DEFINED IC-524 cited at AUDIT 552, AUDIT 1182, AUDIT 6283
+Defined but never cited in the AUDIT: 0 []
+
+H. SHA-256 VALUES OF STUDY SECTION 20 AND AUDIT SECTION 16
+STUDY section 20 (lines 1004-1021): file | Lines stated | lines at 35a0516 | SHA-256
+  line 1010: A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md | Lines 2123 | 2123 EQUAL
+  STUDY 20 line 1010 A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md: 1da6457c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1011: A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md | Lines 1907 | 1907 EQUAL
+  STUDY 20 line 1011 A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md: 89b6dad6; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1012: A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md | Lines 1794 | 1794 EQUAL
+  STUDY 20 line 1012 A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md: 88c976d2; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1013: A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | Lines 2025 | 2025 EQUAL
+  STUDY 20 line 1013 A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md: b5e40992; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1014: A11_CNC_GTT_PROTECTION_2026-12-12.md | Lines 2112 | 2112 EQUAL
+  STUDY 20 line 1014 A11_CNC_GTT_PROTECTION_2026-12-12.md: 443a50e5; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1015: A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | Lines 1734 | 1734 EQUAL
+  STUDY 20 line 1015 A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md: baa1a988; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1016: A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | Lines 2106 | 2106 EQUAL
+  STUDY 20 line 1016 A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md: e4ac2bd1; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1017: A11_SOURCE_FILE_INVENTORY_2026-12-12.md | Lines 402 | 402 EQUAL
+  STUDY 20 line 1017 A11_SOURCE_FILE_INVENTORY_2026-12-12.md: 1a90301c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  line 1018: A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md | Lines 2640 | 2640 EQUAL
+  STUDY 20 line 1018 A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md: 46e9fb80; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+AUDIT 16.1 (lines 13391-13405)
+  AUDIT 16.1 line 13395 A11_STUDY_2026-12-12.md: fc61ea51; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13396 evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md: 1da6457c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13397 evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md: 89b6dad6; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13398 evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md: 88c976d2; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13399 evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md: b5e40992; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13400 evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md: 443a50e5; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13401 evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md: baa1a988; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13402 evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md: e4ac2bd1; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13403 evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md: 1a90301c; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+  AUDIT 16.1 line 13404 evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md: 46e9fb80; equals the file at 35a0516: yes; versions of the file (newest first) 5b97a5a; value matches 5b97a5a
+AUDIT 16.2 (lines 13406-13411)
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 18e8f4b5; equals the file at 35a0516: yes; versions of the file (newest first) 84749ee,b7a0377; value matches 84749ee
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 359708a3; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: the copy of ChatGPT's step-7 follow-up review, PASS WITH QUALIFICATIONS]
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 7db6a7ab; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches b7a0377 [stated with: committed at b7a0377]
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: 0b762dde; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: the corrected copy accepted by ChatGPT and approved by Rama on 17-Dec-2026]
+  AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md: a802f62d; equals the file at 35a0516: no (35a0516: 18e8f4b5); versions of the file (newest first) 84749ee,b7a0377; value matches NONE [stated with: at the end of the assembly and the F-1 correction]
+AUDIT 16.4 (lines 13419-13435)
+  AUDIT 16.4 line 13425 A11_AUDIT_INVESTIGATION_DIRECTION_FOR_CLAUDE_2026-12-13.txt: 39c65e0e -> not a committed file (working material)
+  AUDIT 16.4 line 13426 A11_AUDIT_PLAN_CHECKPOINT_REV1_FOR_CHATGPT_2026-12-13.txt: f250f4ef -> not a committed file (working material)
+  AUDIT 16.4 line 13427 A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt: 6eeaf114 -> not a committed file (working material)
+  AUDIT 16.4 line 13428 A11_AUDIT_CONSOLIDATED_RESOLUTION_AU1_TO_AU7_REV1_2026-12-16.txt: 32285c26 -> not a committed file (working material)
+  AUDIT 16.4 line 13429 A11_AUDIT_RESOLUTION_ANNEX_A_VERDICT_INDEX_2026-12-15.tsv: 16f734c1 -> not a committed file (working material)
+  AUDIT 16.4 line 13430 A11_AUDIT_COVERAGE_KEYS_2026-12-16.txt: 5638c6bc -> not a committed file (working material)
+  AUDIT 16.4 line 13431 ASSEMBLY_OPERATIONS.jsonl: b08cd888 -> not a committed file (working material)
+  AUDIT 16.4 line 13432 ASSEMBLY_LEDGER.tsv: f45756ae -> not a committed file (working material)
+  AUDIT 16.4 line 13432 ASSEMBLY_LEDGER.tsv: 7a1f5492 -> not a committed file (working material) [stated with: at the end of the assembly]
+
+P. EVERY REFERENCE THAT DOES NOT RESOLVE
+  [ID] AUDIT line 937: STUDY statement ID P2-M03 not defined in the evidence files
+  [IS] AUDIT line 552: IC-524 not defined in the intent-sources file
+  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: 359708a3 matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: 0b762dde matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+  [H] AUDIT 16.2 line 13410 evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md line 0: a802f62d matches no committed version of A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+Total: 5
+
+SUMMARY
+Evidence-file line references 127 (quotations found 93, not found 0); STUDY line citations 21; AUDIT line citations 1257; OIR L 81 (entry headings 75 of 75); AFR L 85 (first cells 46 of 46); earlier AUDIT lines 117 (not found 0); STUDY IDs 1096 distinct (not defined 1); IS/IC/RS 635 distinct (not defined 1); problems 5

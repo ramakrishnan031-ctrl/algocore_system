@@ -104,3 +104,53 @@ Attempt 3 (23:21:04 IST, after a 125-second wait): the same output as attempt 2.
 After three failures (common brief section 6): noted in PROGRESS_LOG.md, work continues; each later save point will
 run the backup again; reported in the hand-back. The cause is outside the helper's reach (the session's git proxy
 does not authorize pushes to this repository); the script, scanner and allowlists were not touched.
+
+## RESUME 1
+
+Resumed: 20-Dec-2026 09:17 IST (`TZ=Asia/Kolkata date '+%d-%b-%Y %H:%M IST'`), after a stop; Claude Opus 5.5, xhigh
+effort (D-56 (4)). Briefs read again in full first: briefs/BRIEF_STEP9_COMMON.md (Revision 3),
+briefs/BRIEF_STEP9_DRAFTER.md (Revision 2). Then read: PROGRESS_LOG.md (last line 19-Dec-2026 23:36 IST, C04 done),
+this START_LOG.md, and the results file A11_STEP9_RESULTS_2026-12-19.txt (kept; no second results file).
+Last saved point found: C01 to C05 written in the results file (C05 with S9-D02; file time 23:42 IST on 19-Dec);
+PROGRESS_LOG.md has no C05 line and no backup of 19-Dec printed SAVED AND VERIFIED. Work continues at C06.
+
+a. Command: `git -C /home/user/a11_step9_ro/algocore_system rev-parse HEAD`
+```
+35a0516495c0ed0992ceed86247fefc7bac04f56
+```
+Expected 35a0516495c0ed0992ceed86247fefc7bac04f56: MATCH.
+
+b. Command: `sha256sum` of the two tools and the two briefs
+```
+550f806d310039217ea93298074b09c5f6797af4a1aa24cba4ed3ab6312df9e4  /home/user/a11_step9_fieldwork/tools/backup_wip_step9.sh
+67acaae52a5dedaa91516bb10cbc1a8815671b05d115bb22262d97afb95b96d5  /home/user/a11_step9_fieldwork/tools/scan_identifiers.py
+4a3354c562b521d7390e1b7400bcf7e02603ffd520ef2763edbf9a5b4921b0e6  /home/user/a11_step9_fieldwork/briefs/BRIEF_STEP9_COMMON.md
+1026abb8f4091aa958e59aee8aba9ce0ca27359dc97e02f1c9351fd511a15ddf  /home/user/a11_step9_fieldwork/briefs/BRIEF_STEP9_DRAFTER.md
+```
+All four equal the values in the prompt: MATCH.
+
+c. Command: `sha256sum /home/user/a11_step9_fieldwork/inputs/COMMITTED_PINS.tsv
+/home/user/a11_step9_fieldwork/inputs/PROVENANCE_PINS.tsv`
+```
+681084a4cdd11708d221298809ca152708d6c2d24de44e3d9414ed617d6ddbde  /home/user/a11_step9_fieldwork/inputs/COMMITTED_PINS.tsv
+3539234aa7d47b29d97022f94a1d5eca340800b26dacc8fa20fbc3f6e824f38d  /home/user/a11_step9_fieldwork/inputs/PROVENANCE_PINS.tsv
+```
+Both equal the values in the prompt: MATCH.
+
+d. Command: `python3 -I -B /home/user/a11_step9_fieldwork/draft/work/c00_pins.py`
+Console output:
+```
+committed 21 provenance 64 failures 0
+```
+raw/C00_pins.txt: "HEAD 35a0516495c0ed0992ceed86247fefc7bac04f56 OK"; "committed pins checked: 21"; "provenance pins checked:
+64"; "TOTAL FAILURES: 0"; "RESULT: ALL PINS MATCH" (86 lines end "OK", none "FAIL"). The raw file is byte-identical
+to the first run (SHA-256 fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a).
+Script hashes now:
+```
+5719cdb5f88c1a64376b810817346d889b771ec0bbf4af9426a7e88030b0bc53  draft/work/c00_pins.py
+162fcd3e982e571d653a8f4f83a85d3f51fcd2584f712dd8fb1ec62447617cbb  draft/work/lib.py
+```
+(lib.py differs from the hash recorded at the first pin check, 72c50be1: helpers were added to it during C03 on
+19-Dec, file time 23:30 IST; c00_pins.py itself is unchanged.)
+
+RESULT: every pin check passed (RESUME 1). Next: the backup "step9-drafter resume 1 start", then C06.

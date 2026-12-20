@@ -1,0 +1,244 @@
+V81 — part C: the drafting helper's output on the temporary branch (step9-checker)
+DWIP at 5e0d9262f7a4ddace35dc4b15785561f46bf2e26 (git rev-parse HEAD: 5e0d9262f7a4ddace35dc4b15785561f46bf2e26); branch folder WIP_A11_FIELDWORK/STEP9/
+
+A. draft/ here against WIP_A11_FIELDWORK/STEP9/draft/ at 5e0d9262, file by file (SHA-256)
+  files here: 43; on the branch: 43; EQUAL 43; DIFFERENT 0; ONLY HERE 0; ONLY ON THE BRANCH 0
+  A11_STEP9_RESULTS_2026-12-19.txt | 4a95a7e1f066aab5340af08764431fe950ac30853d7a667583034b8d31604aa2 | 4a95a7e1f066aab5340af08764431fe950ac30853d7a667583034b8d31604aa2 | mode 100644 | EQUAL
+  START_LOG.md | bf852eaae5a6a581b06e4d9ac5b048e287cf3b561d6cf3e9616bb6259064831b | bf852eaae5a6a581b06e4d9ac5b048e287cf3b561d6cf3e9616bb6259064831b | mode 100644 | EQUAL
+  raw/C00_pins.txt | fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a | fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a | mode 100644 | EQUAL
+  raw/C01_records.txt | a16acf92a4faa303814bfd21325fb6dbd802831a1fe2943cd2a1440a2530034e | a16acf92a4faa303814bfd21325fb6dbd802831a1fe2943cd2a1440a2530034e | mode 100644 | EQUAL
+  raw/C02_treatments.txt | 0f77f0b5b3b138eaa2b51a6a1f4f29cd74fdd75a88de94b6650747a67e3658c9 | 0f77f0b5b3b138eaa2b51a6a1f4f29cd74fdd75a88de94b6650747a67e3658c9 | mode 100644 | EQUAL
+  raw/C03_explore.txt | e65fb69b582dbe9bbbd46ce1bee033f86ba67a7ab8f24176873cf53582081b47 | e65fb69b582dbe9bbbd46ce1bee033f86ba67a7ab8f24176873cf53582081b47 | mode 100644 | EQUAL
+  raw/C03_severity.txt | 39cb36daa61a57aff362a1d48758bb5325f856df4ff46be325760baa2e6cc5e6 | 39cb36daa61a57aff362a1d48758bb5325f856df4ff46be325760baa2e6cc5e6 | mode 100644 | EQUAL
+  raw/C04_questions.txt | eaa644f017f7e85ec881eaf51a0dc5b5a9d0090daa7f1ed84f07ba072d845d8a | eaa644f017f7e85ec881eaf51a0dc5b5a9d0090daa7f1ed84f07ba072d845d8a | mode 100644 | EQUAL
+  raw/C05_unknown.txt | e7d53e4d7674d718c08e0a211d7a6e56300484f49cb1405727e497e28e7c399e | e7d53e4d7674d718c08e0a211d7a6e56300484f49cb1405727e497e28e7c399e | mode 100644 | EQUAL
+  raw/C06_study_refined.txt | 5394577a849cd1c2b08ca7c85cff1c18e106c51d0a6fbea6fe8fe7fff0bb6abe | 5394577a849cd1c2b08ca7c85cff1c18e106c51d0a6fbea6fe8fe7fff0bb6abe | mode 100644 | EQUAL
+  raw/C07_inherited.txt | d2abf5c563ce9f4f776cd2a205540a2ca873a3d8f934d6978dc042ea9a819693 | d2abf5c563ce9f4f776cd2a205540a2ca873a3d8f934d6978dc042ea9a819693 | mode 100644 | EQUAL
+  raw/C08_handoffs.txt | 5ee9f07a03950fbb19ff9efb36930a9755b482ab0685b5c39448ced89bbdb2c6 | 5ee9f07a03950fbb19ff9efb36930a9755b482ab0685b5c39448ced89bbdb2c6 | mode 100644 | EQUAL
+  raw/C09_records_b22.txt | f46c6b4304962345a5479b14c6680007c82da810ae566421bade7f3d44a86d31 | f46c6b4304962345a5479b14c6680007c82da810ae566421bade7f3d44a86d31 | mode 100644 | EQUAL
+  raw/C10_deviations.txt | bac1cd35a29cce431b735334da775be36605b2ad4e240b47dfd701d4fd52dd6b | bac1cd35a29cce431b735334da775be36605b2ad4e240b47dfd701d4fd52dd6b | mode 100644 | EQUAL
+  raw/C11_phase2.txt | 0ea1b6a17e9325457166bcfe9ccca0b50a5faf18056d289cb0046c2b446073ad | 0ea1b6a17e9325457166bcfe9ccca0b50a5faf18056d289cb0046c2b446073ad | mode 100644 | EQUAL
+  raw/C12_evidence_refs.txt | 46e7e77441b56154bc53c6e80dc1fa6023281f92561d9e00e94c020d812f437c | 46e7e77441b56154bc53c6e80dc1fa6023281f92561d9e00e94c020d812f437c | mode 100644 | EQUAL
+  raw/C13_stated.txt | 5dbcca74f51d90f71243feff5bca34de35a891b3ff38c24ff0b0a108d6e867a5 | 5dbcca74f51d90f71243feff5bca34de35a891b3ff38c24ff0b0a108d6e867a5 | mode 100644 | EQUAL
+  raw/C13_table.txt | 88013a371250e637ff69bed2430363adb9334c618823d64d1c32a9fa4b12cfcc | 88013a371250e637ff69bed2430363adb9334c618823d64d1c32a9fa4b12cfcc | mode 100644 | EQUAL
+  raw/C14_registers.txt | b1fbc4e96fe2fb742c4df518206e6ed71a73c0535aaf8f489b5e1057ba7b4e29 | b1fbc4e96fe2fb742c4df518206e6ed71a73c0535aaf8f489b5e1057ba7b4e29 | mode 100644 | EQUAL
+  raw/C15_denominator.txt | 0077292b9c8064a563f9767568663efd1b2b76f3633e66d5a969ce315346320b | 0077292b9c8064a563f9767568663efd1b2b76f3633e66d5a969ce315346320b | mode 100644 | EQUAL
+  raw/C50_step10.txt | 29f2a5929431e4f437a8fa1f63282058006512fb8f2cf24b02baaa2fe3f92554 | 29f2a5929431e4f437a8fa1f63282058006512fb8f2cf24b02baaa2fe3f92554 | mode 100644 | EQUAL
+  raw/C99_selfcheck.txt | 5a95f1fac07d90730e39c4b99971a4e2a65ce7c8ad933cf9a449b48cbb29a662 | 5a95f1fac07d90730e39c4b99971a4e2a65ce7c8ad933cf9a449b48cbb29a662 | mode 100644 | EQUAL
+  work/c00_pins.py | 5719cdb5f88c1a64376b810817346d889b771ec0bbf4af9426a7e88030b0bc53 | 5719cdb5f88c1a64376b810817346d889b771ec0bbf4af9426a7e88030b0bc53 | mode 100644 | EQUAL
+  work/c01_records.py | 8a87c897d777c436c1bead6eb8a2cb1d3737702cee6a74bc0f84ac570450d09c | 8a87c897d777c436c1bead6eb8a2cb1d3737702cee6a74bc0f84ac570450d09c | mode 100644 | EQUAL
+  work/c02_treatments.py | 3245f65a88dc39e7d81c298738d389f4173f254d756ada38754d4452128cf9c2 | 3245f65a88dc39e7d81c298738d389f4173f254d756ada38754d4452128cf9c2 | mode 100644 | EQUAL
+  work/c03_explore.py | 97b1f489775a66f7ac5286c7d9e29578aecb6043704590f027b0f5de81933e1a | 97b1f489775a66f7ac5286c7d9e29578aecb6043704590f027b0f5de81933e1a | mode 100644 | EQUAL
+  work/c03_severity.py | 9ff7466def21ff874041a390261d0b117069bbc4ddbbeb2cd9bd335867ba4ff3 | 9ff7466def21ff874041a390261d0b117069bbc4ddbbeb2cd9bd335867ba4ff3 | mode 100644 | EQUAL
+  work/c04_questions.py | d661e3db0250eada7f5745ce7eb548600bcc2da6df71ed9c84fb591ea792ba75 | d661e3db0250eada7f5745ce7eb548600bcc2da6df71ed9c84fb591ea792ba75 | mode 100644 | EQUAL
+  work/c05_unknown.py | b3fb6ee976dadb048d7c9502d758c0ce06de605389207928f2f1f6f8d3fca2eb | b3fb6ee976dadb048d7c9502d758c0ce06de605389207928f2f1f6f8d3fca2eb | mode 100644 | EQUAL
+  work/c06_study_refined.py | 017e562403ec4de25fe59d6cf0a14c380cf8a141af4b945f84a2d8de7e95998c | 017e562403ec4de25fe59d6cf0a14c380cf8a141af4b945f84a2d8de7e95998c | mode 100644 | EQUAL
+  work/c07_inherited.py | ffefb0d4acf221f0c8c88c30c922c492bdc016776a2cccaab7bd995a156f325b | ffefb0d4acf221f0c8c88c30c922c492bdc016776a2cccaab7bd995a156f325b | mode 100644 | EQUAL
+  work/c08_handoffs.py | 8d12e6d00d267e1817eb0a7719854044c14c6e56cba3476946e13439a4b5393d | 8d12e6d00d267e1817eb0a7719854044c14c6e56cba3476946e13439a4b5393d | mode 100644 | EQUAL
+  work/c09_records_b22.py | 3411acbd8e716418cca7eaae50e3a46a8d8d07f49e2af49dfca04c9c73edba44 | 3411acbd8e716418cca7eaae50e3a46a8d8d07f49e2af49dfca04c9c73edba44 | mode 100644 | EQUAL
+  work/c10_deviations.py | 050b790110bf5d10a4613eebf50c83bd212e63c85dbe80a884a9dac62334166e | 050b790110bf5d10a4613eebf50c83bd212e63c85dbe80a884a9dac62334166e | mode 100644 | EQUAL
+  work/c11_phase2.py | 2ca2347e9dadb984a804eb4b864d151e96faed86b0f0b1cabeb58ea0c11da9f8 | 2ca2347e9dadb984a804eb4b864d151e96faed86b0f0b1cabeb58ea0c11da9f8 | mode 100644 | EQUAL
+  work/c12_evidence_refs.py | 25a58d701e3e2c9d22bbd53cb7de30c0cc248da6301dfc978bdf35aee0a5a35e | 25a58d701e3e2c9d22bbd53cb7de30c0cc248da6301dfc978bdf35aee0a5a35e | mode 100644 | EQUAL
+  work/c13_counts.py | caf736b3db28dcb12245ba76266a965a9bab1c6473aac3d069aa7901924bea1d | caf736b3db28dcb12245ba76266a965a9bab1c6473aac3d069aa7901924bea1d | mode 100644 | EQUAL
+  work/c13_table.py | 9b1ea9a1ab364fa6593a91d4739066a6d85e83df726bba5c01396d04c3ed6d0b | 9b1ea9a1ab364fa6593a91d4739066a6d85e83df726bba5c01396d04c3ed6d0b | mode 100644 | EQUAL
+  work/c14_registers.py | a8ca0f2b063438c3c4c9b1bbd3d519ae13cb167113aa0e6c2de5aa969e6a8d63 | a8ca0f2b063438c3c4c9b1bbd3d519ae13cb167113aa0e6c2de5aa969e6a8d63 | mode 100644 | EQUAL
+  work/c15_denominator.py | e9b89c828e268d8c42ae3e303c9bdf69bbc4628ac8698728db1ca50ac60e127b | e9b89c828e268d8c42ae3e303c9bdf69bbc4628ac8698728db1ca50ac60e127b | mode 100644 | EQUAL
+  work/c50_step10.py | 7b99ab89996c8c2633dca95a692c0132504f9564874069f956d5036cf186122c | 7b99ab89996c8c2633dca95a692c0132504f9564874069f956d5036cf186122c | mode 100644 | EQUAL
+  work/c99_selfcheck.py | 4d87ca5323f1381519b4a88d2b6cd1884938595ddcb9fa1749d25c2bb5fc9fdf | 4d87ca5323f1381519b4a88d2b6cd1884938595ddcb9fa1749d25c2bb5fc9fdf | mode 100644 | EQUAL
+  work/lib.py | 098d456a67ad42417f1c9e691cc3c38e2b5a2131a4e7d1559bccdbda13b66a27 | 098d456a67ad42417f1c9e691cc3c38e2b5a2131a4e7d1559bccdbda13b66a27 | mode 100644 | EQUAL
+  entries under WIP_A11_FIELDWORK/STEP9/ that are not plain files (links, submodules, an entry named .git): none
+  entries under WIP_A11_FIELDWORK/STEP9/ at 5e0d9262, by folder: PROGRESS_LOG.md 1, briefs 2, draft 43
+  inputs/checker/DRAFTER_OUTPUT_PINS.tsv: 43 draft/ files pinned; pinned SHA-256 equal to the branch copy: 43; not equal or absent: none
+  other pin line: lines1-55 | dcdc1e57bea6ea33239243d1e4f79745c256492052e90707997e9dfc26d8611e | 14779 | PROGRESS_LOG.md
+
+B. PROGRESS_LOG.md lines 1 to 55 against WIP_A11_FIELDWORK/STEP9/PROGRESS_LOG.md at 5e0d9262
+  here: lines 1 to 55 (the drafting helper's lines; the checking helper appends after them): SHA-256 dcdc1e57bea6ea33239243d1e4f79745c256492052e90707997e9dfc26d8611e
+  pinned (PROGRESS_LOG.md): dcdc1e57bea6ea33239243d1e4f79745c256492052e90707997e9dfc26d8611e -> MATCH
+  branch copy: 54 lines, SHA-256 3e5d591b8a299bead0c3bbad45f977415544024eb63feedc3470041547fa78e0
+  branch copy equal to lines 1 to 54 here, byte for byte: YES
+  lines among 1 to 55 here that the branch copy does not hold at the same place: 55
+    line 55 here: 20-Dec-2026 12:11 IST step9-drafter backup "step9-drafter final" SAVED AND VERIFIED (wip/a11-fieldwork @ 5e0d9262, 46 files, 0 findings); hand-back ne
+  the hand-back says: The PROGRESS_LOG line that records this backup was written just after it, so the backed-up PROGRESS_LOG is missing that one line.
+  confirmed: YES (the branch copy is lines 1 to 54; line 55 records the backup of 5e0d9262)
+
+C. Saves on the branch: git log 5e0d9262 -- WIP_A11_FIELDWORK/STEP9/ (oldest first), against PROGRESS_LOG.md lines 1 to 55
+  commits: 30
+   1. 61bec321 | committed 19-Dec-2026 23:18:26 IST | authored 19-Dec-2026 23:18:26 IST | parents 1 | "step9-drafter skeleton"
+      files under STEP9: A 8 | log lines naming its ID: none | naming its label in quotes: 3 | log lines of the same minute: 2
+      changed: A PROGRESS_LOG.md; A briefs/BRIEF_STEP9_COMMON.md; A briefs/BRIEF_STEP9_DRAFTER.md; A draft/A11_STEP9_RESULTS_2026-12-19.txt; A draft/START_LOG.md; A draft/raw/C00_pins.txt; A draft/work/c00_pins.py; A draft/work/lib.py
+   2. 4cf4024a | committed 19-Dec-2026 23:25:52 IST | authored 19-Dec-2026 23:25:52 IST | parents 1 | "step9-drafter C01"
+      files under STEP9: A 2, M 4 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: 4
+      changed: A draft/raw/C01_records.txt; A draft/work/c01_records.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/START_LOG.md; M draft/work/lib.py
+   3. c3beba48 | committed 19-Dec-2026 23:28:55 IST | authored 19-Dec-2026 23:28:55 IST | parents 1 | "step9-drafter C02"
+      files under STEP9: A 2, M 2 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: 5
+      changed: A draft/raw/C02_treatments.txt; A draft/work/c02_treatments.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+   4. e82f1398 | committed 19-Dec-2026 23:33:15 IST | authored 19-Dec-2026 23:33:15 IST | parents 1 | "step9-drafter C03"
+      files under STEP9: A 4, M 3 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: 6
+      changed: A draft/raw/C03_explore.txt; A draft/raw/C03_severity.txt; A draft/work/c03_explore.py; A draft/work/c03_severity.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/work/lib.py
+   5. 893100b4 | committed 19-Dec-2026 23:37:00 IST | authored 19-Dec-2026 23:37:00 IST | parents 1 | "step9-drafter C04"
+      files under STEP9: A 2, M 2 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: none
+      changed: A draft/raw/C04_questions.txt; A draft/work/c04_questions.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+   6. 2ef0402f | committed 20-Dec-2026 09:16:33 IST | authored 20-Dec-2026 09:16:33 IST | parents 1 | "Claude: run 1 saves after refused pushes (C05 partial, not done)"
+      files under STEP9: A 2, M 1 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: none
+      changed: A draft/raw/C05_unknown.txt; A draft/work/c05_unknown.py; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+   7. d8da83ae | committed 20-Dec-2026 09:18:33 IST | authored 20-Dec-2026 09:18:33 IST | parents 1 | "step9-drafter resume 1 start"
+      files under STEP9: M 1 | log lines naming its ID: 8 | naming its label in quotes: 8 | log lines of the same minute: 8
+      changed: M draft/START_LOG.md
+   8. 3109da35 | committed 20-Dec-2026 09:28:09 IST | authored 20-Dec-2026 09:28:09 IST | parents 1 | "step9-drafter C06 done"
+      files under STEP9: A 2, M 3 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: 9
+      changed: A draft/raw/C06_study_refined.txt; A draft/work/c06_study_refined.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/work/lib.py
+   9. 6822b7e9 | committed 20-Dec-2026 09:33:06 IST | authored 20-Dec-2026 09:33:06 IST | parents 1 | "step9-drafter C07 done"
+      files under STEP9: A 2, M 2 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: none
+      changed: A draft/raw/C07_inherited.txt; A draft/work/c07_inherited.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  10. d824961b | committed 20-Dec-2026 09:35:19 IST | authored 20-Dec-2026 09:35:19 IST | parents 1 | "step9-drafter C08 done"
+      files under STEP9: A 2, M 2 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: 11
+      changed: A draft/raw/C08_handoffs.txt; A draft/work/c08_handoffs.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  11. 4ec8c550 | committed 20-Dec-2026 09:39:34 IST | authored 20-Dec-2026 09:39:34 IST | parents 1 | "step9-drafter C09 done"
+      files under STEP9: A 2, M 4 | log lines naming its ID: none | naming its label in quotes: none | log lines of the same minute: 12
+      changed: A draft/raw/C09_records_b22.txt; A draft/work/c09_records_b22.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/raw/C06_study_refined.txt; M draft/work/c06_study_refined.py
+  12. 8cfd142e | committed 20-Dec-2026 09:55:40 IST | authored 20-Dec-2026 09:55:40 IST | parents 1 | "step9-drafter C10 done (rerun after scan fix)"
+      files under STEP9: A 2, M 3 | log lines naming its ID: 15 | naming its label in quotes: 15 | log lines of the same minute: 15
+      changed: A draft/raw/C10_deviations.txt; A draft/work/c10_deviations.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/START_LOG.md
+  13. 8e3cf365 | committed 20-Dec-2026 10:03:36 IST | authored 20-Dec-2026 10:03:36 IST | parents 1 | "step9-drafter C11 done"
+      files under STEP9: A 2, M 3 | log lines naming its ID: 18 | naming its label in quotes: 18 | log lines of the same minute: 16, 17, 18
+      changed: A draft/raw/C11_phase2.txt; A draft/work/c11_phase2.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/START_LOG.md
+  14. 0e0edb9d | committed 20-Dec-2026 10:15:33 IST | authored 20-Dec-2026 10:15:33 IST | parents 1 | "step9-drafter C12 in progress"
+      files under STEP9: A 2, M 1 | log lines naming its ID: 20 | naming its label in quotes: 20 | log lines of the same minute: 19, 20
+      changed: A draft/raw/C12_evidence_refs.txt; A draft/work/c12_evidence_refs.py; M PROGRESS_LOG.md
+  15. fda9202b | committed 20-Dec-2026 10:22:03 IST | authored 20-Dec-2026 10:22:03 IST | parents 1 | "step9-drafter C12 done"
+      files under STEP9: M 4 | log lines naming its ID: 22 | naming its label in quotes: 22 | log lines of the same minute: 22
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/raw/C12_evidence_refs.txt; M draft/work/c12_evidence_refs.py
+  16. 35a9cc31 | committed 20-Dec-2026 10:35:14 IST | authored 20-Dec-2026 10:35:14 IST | parents 1 | "step9-drafter C13 done"
+      files under STEP9: A 4, M 2 | log lines naming its ID: 25 | naming its label in quotes: 24, 25 | log lines of the same minute: none
+      changed: A draft/raw/C13_stated.txt; A draft/raw/C13_table.txt; A draft/work/c13_counts.py; A draft/work/c13_table.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  17. 9b8ca536 | committed 20-Dec-2026 10:44:23 IST | authored 20-Dec-2026 10:44:23 IST | parents 1 | "step9-drafter C14 in progress"
+      files under STEP9: M 2 | log lines naming its ID: 27 | naming its label in quotes: 27 | log lines of the same minute: 26, 27
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  18. 4a36053d | committed 20-Dec-2026 10:51:35 IST | authored 20-Dec-2026 10:51:35 IST | parents 1 | "step9-drafter C14 in progress 2"
+      files under STEP9: A 2, M 1 | log lines naming its ID: 29 | naming its label in quotes: 29 | log lines of the same minute: 28, 29
+      changed: A draft/raw/C14_registers.txt; A draft/work/c14_registers.py; M PROGRESS_LOG.md
+  19. 885b67ad | committed 20-Dec-2026 10:59:01 IST | authored 20-Dec-2026 10:59:01 IST | parents 1 | "step9-drafter C14 done"
+      files under STEP9: M 4 | log lines naming its ID: 31 | naming its label in quotes: 31 | log lines of the same minute: 31
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/raw/C14_registers.txt; M draft/work/c14_registers.py
+  20. 094609fc | committed 20-Dec-2026 11:06:44 IST | authored 20-Dec-2026 11:06:44 IST | parents 1 | "step9-drafter C15 in progress"
+      files under STEP9: A 2, M 2 | log lines naming its ID: 33 | naming its label in quotes: 33 | log lines of the same minute: 32, 33
+      changed: A draft/raw/C15_denominator.txt; A draft/work/c15_denominator.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  21. 102af948 | committed 20-Dec-2026 11:13:36 IST | authored 20-Dec-2026 11:13:36 IST | parents 1 | "step9-drafter C15 in progress 2"
+      files under STEP9: M 2 | log lines naming its ID: 35 | naming its label in quotes: 35 | log lines of the same minute: 34, 35
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  22. f2d1236b | committed 20-Dec-2026 11:19:33 IST | authored 20-Dec-2026 11:19:33 IST | parents 1 | "step9-drafter C15 done"
+      files under STEP9: M 4 | log lines naming its ID: 37 | naming its label in quotes: 37 | log lines of the same minute: 36, 37
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/raw/C15_denominator.txt; M draft/work/c15_denominator.py
+  23. b66faf71 | committed 20-Dec-2026 11:21:05 IST | authored 20-Dec-2026 11:21:05 IST | parents 1 | "step9-drafter sections 3 and 4 done"
+      files under STEP9: M 2 | log lines naming its ID: 39 | naming its label in quotes: 39 | log lines of the same minute: 39
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  24. f2f1536c | committed 20-Dec-2026 11:23:15 IST | authored 20-Dec-2026 11:23:15 IST | parents 1 | "step9-drafter section 5 done"
+      files under STEP9: A 2, M 2 | log lines naming its ID: 41 | naming its label in quotes: 41 | log lines of the same minute: 40, 41, 42
+      changed: A draft/raw/C50_step10.txt; A draft/work/c50_step10.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  25. 017d4f98 | committed 20-Dec-2026 11:24:03 IST | authored 20-Dec-2026 11:24:03 IST | parents 1 | "step9-drafter section 6 done"
+      files under STEP9: M 2 | log lines naming its ID: 43 | naming its label in quotes: 43 | log lines of the same minute: 43
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  26. 2397883d | committed 20-Dec-2026 11:25:07 IST | authored 20-Dec-2026 11:25:07 IST | parents 1 | "step9-drafter header done"
+      files under STEP9: M 2 | log lines naming its ID: 45 | naming its label in quotes: 45 | log lines of the same minute: 44, 45
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt
+  27. 5ef93dc9 | committed 20-Dec-2026 11:35:59 IST | authored 20-Dec-2026 11:35:59 IST | parents 1 | "step9-drafter self-check in progress"
+      files under STEP9: A 2, M 3 | log lines naming its ID: 48 | naming its label in quotes: 48 | log lines of the same minute: none
+      changed: A draft/raw/C99_selfcheck.txt; A draft/work/c99_selfcheck.py; M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/START_LOG.md
+  28. 2cd87980 | committed 20-Dec-2026 11:56:32 IST | authored 20-Dec-2026 11:56:32 IST | parents 1 | "step9-drafter self-check in progress 2"
+      files under STEP9: M 3 | log lines naming its ID: 50 | naming its label in quotes: 50 | log lines of the same minute: 49, 50
+      changed: M PROGRESS_LOG.md; M draft/raw/C99_selfcheck.txt; M draft/work/c99_selfcheck.py
+  29. f22e38ec | committed 20-Dec-2026 12:07:37 IST | authored 20-Dec-2026 12:07:37 IST | parents 1 | "step9-drafter self-check in progress 3"
+      files under STEP9: M 4 | log lines naming its ID: 52 | naming its label in quotes: 52 | log lines of the same minute: 51, 52
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/raw/C99_selfcheck.txt; M draft/work/c99_selfcheck.py
+  30. 5e0d9262 | committed 20-Dec-2026 12:11:45 IST | authored 20-Dec-2026 12:11:45 IST | parents 1 | "step9-drafter final"
+      files under STEP9: M 4 | log lines naming its ID: 55 | naming its label in quotes: 55 | log lines of the same minute: 54, 55
+      changed: M PROGRESS_LOG.md; M draft/A11_STEP9_RESULTS_2026-12-19.txt; M draft/START_LOG.md; M draft/raw/C99_selfcheck.txt
+
+  log lines 1 to 55 recording a backup or naming a commit ID:
+    line 3 (19-Dec-2026 23:21 IST): FAILED; IDs none; among the commits: -
+    line 8 (20-Dec-2026 09:18 IST): SAVED AND VERIFIED; IDs d8da83ae; among the commits: d8da83ae yes
+    line 15 (20-Dec-2026 09:55 IST): SAVED AND VERIFIED and FAILED; IDs 8cfd142e; among the commits: 8cfd142e yes
+    line 18 (20-Dec-2026 10:03 IST): SAVED AND VERIFIED; IDs 8e3cf365; among the commits: 8e3cf365 yes
+    line 19 (20-Dec-2026 10:15 IST): no outcome word; IDs none; among the commits: -
+    line 20 (20-Dec-2026 10:15 IST): SAVED AND VERIFIED; IDs 0e0edb9d; among the commits: 0e0edb9d yes
+    line 22 (20-Dec-2026 10:22 IST): SAVED AND VERIFIED; IDs fda9202b; among the commits: fda9202b yes
+    line 24 (20-Dec-2026 10:34 IST): FAILED; IDs none; among the commits: -
+    line 25 (20-Dec-2026 10:38 IST): SAVED AND VERIFIED and FAILED; IDs 35a9cc31; among the commits: 35a9cc31 yes
+    line 26 (20-Dec-2026 10:44 IST): no outcome word; IDs none; among the commits: -
+    line 27 (20-Dec-2026 10:44 IST): SAVED AND VERIFIED; IDs 9b8ca536; among the commits: 9b8ca536 yes
+    line 28 (20-Dec-2026 10:51 IST): no outcome word; IDs none; among the commits: -
+    line 29 (20-Dec-2026 10:51 IST): SAVED AND VERIFIED; IDs 4a36053d; among the commits: 4a36053d yes
+    line 31 (20-Dec-2026 10:59 IST): SAVED AND VERIFIED; IDs 885b67ad; among the commits: 885b67ad yes
+    line 32 (20-Dec-2026 11:06 IST): no outcome word; IDs none; among the commits: -
+    line 33 (20-Dec-2026 11:06 IST): SAVED AND VERIFIED; IDs 094609fc; among the commits: 094609fc yes
+    line 34 (20-Dec-2026 11:13 IST): no outcome word; IDs none; among the commits: -
+    line 35 (20-Dec-2026 11:13 IST): SAVED AND VERIFIED; IDs 102af948; among the commits: 102af948 yes
+    line 37 (20-Dec-2026 11:19 IST): SAVED AND VERIFIED; IDs f2d1236b; among the commits: f2d1236b yes
+    line 39 (20-Dec-2026 11:21 IST): SAVED AND VERIFIED; IDs b66faf71; among the commits: b66faf71 yes
+    line 41 (20-Dec-2026 11:23 IST): SAVED AND VERIFIED; IDs f2f1536c; among the commits: f2f1536c yes
+    line 43 (20-Dec-2026 11:24 IST): SAVED AND VERIFIED; IDs 017d4f98; among the commits: 017d4f98 yes
+    line 45 (20-Dec-2026 11:25 IST): SAVED AND VERIFIED; IDs 2397883d; among the commits: 2397883d yes
+    line 48 (20-Dec-2026 11:36 IST): SAVED AND VERIFIED; IDs 5ef93dc9; among the commits: 5ef93dc9 yes
+    line 50 (20-Dec-2026 11:56 IST): SAVED AND VERIFIED; IDs 2cd87980; among the commits: 2cd87980 yes
+    line 52 (20-Dec-2026 12:07 IST): SAVED AND VERIFIED; IDs f22e38ec; among the commits: f22e38ec yes
+    line 55 (20-Dec-2026 12:11 IST): SAVED AND VERIFIED; IDs 5e0d9262; among the commits: 5e0d9262 yes
+  commits not named by ID in lines 1 to 55: 61bec321 ("step9-drafter skeleton"), 4cf4024a ("step9-drafter C01"), c3beba48 ("step9-drafter C02"), e82f1398 ("step9-drafter C03"), 893100b4 ("step9-drafter C04"), 2ef0402f ("Claude: run 1 saves after refused pushes (C05 partial, not done)"), 3109da35 ("step9-drafter C06 done"), 6822b7e9 ("step9-drafter C07 done"), d824961b ("step9-drafter C08 done"), 4ec8c550 ("step9-drafter C09 done")
+  IDs named in lines 1 to 55 that are not among the commits: none
+
+D. Briefs on the branch (WIP_A11_FIELDWORK/STEP9/briefs/) against briefs/ now and the drafting helper's START_LOG.md
+  BRIEF_STEP9_CHECKER.md | branch at 5e0d9262 - | briefs/ now c863037fe24cf1d13ef63b308d030def67409de7b39ab7a74c8fb2148e545adc | ONLY NOW
+  BRIEF_STEP9_COMMON.md | branch at 5e0d9262 4a3354c562b521d7390e1b7400bcf7e02603ffd520ef2763edbf9a5b4921b0e6 | briefs/ now c9d44ccb6b8640a0c5ded99102ec3e27d74278fb0ec4be1870cc3fd6a7373192 | DIFFERENT
+  BRIEF_STEP9_DRAFTER.md | branch at 5e0d9262 1026abb8f4091aa958e59aee8aba9ce0ca27359dc97e02f1c9351fd511a15ddf | briefs/ now 1026abb8f4091aa958e59aee8aba9ce0ca27359dc97e02f1c9351fd511a15ddf | EQUAL
+  draft/START_LOG.md line 26: BRIEF_STEP9_COMMON.md 4a3354c5; branch copy at 5e0d9262 EQUAL
+  draft/START_LOG.md line 27: BRIEF_STEP9_DRAFTER.md 1026abb8; branch copy at 5e0d9262 EQUAL
+  draft/START_LOG.md line 127: BRIEF_STEP9_COMMON.md 4a3354c5; branch copy at 5e0d9262 EQUAL
+  draft/START_LOG.md line 128: BRIEF_STEP9_DRAFTER.md 1026abb8; branch copy at 5e0d9262 EQUAL
+  commits that change WIP_A11_FIELDWORK/STEP9/briefs/: 61bec321 19-Dec-2026 23:18:26 IST
+  briefs at the first save 61bec321: BRIEF_STEP9_COMMON.md 4a3354c5; BRIEF_STEP9_DRAFTER.md 1026abb8
+
+E. The hand-back's file list (line count, SHA-256) against the files here and on the branch
+  draft/A11_STEP9_RESULTS_2026-12-19.txt | stated 1266 lines, 4a95a7e1 | here equal | branch equal
+  draft/START_LOG.md | stated 189 lines, bf852eaa | here equal | branch equal
+  PROGRESS_LOG.md | stated 55 lines, dcdc1e57 | here equal | branch n/a
+  draft/work/c00_pins.py | stated 62 lines, 5719cdb5 | here equal | branch equal
+  draft/work/c01_records.py | stated 330 lines, 8a87c897 | here equal | branch equal
+  draft/work/c02_treatments.py | stated 283 lines, 3245f65a | here equal | branch equal
+  draft/work/c03_explore.py | stated 22 lines, 97b1f489 | here equal | branch equal
+  draft/work/c03_severity.py | stated 190 lines, 9ff7466d | here equal | branch equal
+  draft/work/c04_questions.py | stated 198 lines, d661e3db | here equal | branch equal
+  draft/work/c05_unknown.py | stated 204 lines, b3fb6ee9 | here equal | branch equal
+  draft/work/c06_study_refined.py | stated 456 lines, 017e5624 | here equal | branch equal
+  draft/work/c07_inherited.py | stated 315 lines, ffefb0d4 | here equal | branch equal
+  draft/work/c08_handoffs.py | stated 144 lines, 8d12e6d0 | here equal | branch equal
+  draft/work/c09_records_b22.py | stated 200 lines, 3411acbd | here equal | branch equal
+  draft/work/c10_deviations.py | stated 471 lines, 050b7901 | here equal | branch equal
+  draft/work/c11_phase2.py | stated 321 lines, 2ca2347e | here equal | branch equal
+  draft/work/c12_evidence_refs.py | stated 737 lines, 25a58d70 | here equal | branch equal
+  draft/work/c13_counts.py | stated 142 lines, caf736b3 | here equal | branch equal
+  draft/work/c13_table.py | stated 686 lines, 9b1ea9a1 | here equal | branch equal
+  draft/work/c14_registers.py | stated 1140 lines, a8ca0f2b | here equal | branch equal
+  draft/work/c15_denominator.py | stated 489 lines, e9b89c82 | here equal | branch equal
+  draft/work/c50_step10.py | stated 97 lines, 7b99ab89 | here equal | branch equal
+  draft/work/c99_selfcheck.py | stated 831 lines, 4d87ca53 | here equal | branch equal
+  draft/work/lib.py | stated 320 lines, 098d456a | here equal | branch equal
+  draft/raw/C00_pins.txt | stated 96 lines, fad98244 | here equal | branch equal
+  draft/raw/C01_records.txt | stated 628 lines, a16acf92 | here equal | branch equal
+  draft/raw/C02_treatments.txt | stated 123 lines, 0f77f0b5 | here equal | branch equal
+  draft/raw/C03_explore.txt | stated 212 lines, e65fb69b | here equal | branch equal
+  draft/raw/C03_severity.txt | stated 345 lines, 39cb36da | here equal | branch equal
+  draft/raw/C04_questions.txt | stated 82 lines, eaa644f0 | here equal | branch equal
+  draft/raw/C05_unknown.txt | stated 142 lines, e7d53e4d | here equal | branch equal
+  draft/raw/C06_study_refined.txt | stated 368 lines, 5394577a | here equal | branch equal
+  draft/raw/C07_inherited.txt | stated 346 lines, d2abf5c5 | here equal | branch equal
+  draft/raw/C08_handoffs.txt | stated 176 lines, 5ee9f07a | here equal | branch equal
+  draft/raw/C09_records_b22.txt | stated 137 lines, f46c6b43 | here equal | branch equal
+  draft/raw/C10_deviations.txt | stated 495 lines, bac1cd35 | here equal | branch equal
+  draft/raw/C11_phase2.txt | stated 1216 lines, 0ea1b6a1 | here equal | branch equal
+  draft/raw/C12_evidence_refs.txt | stated 204 lines, 46e7e774 | here equal | branch equal
+  draft/raw/C13_stated.txt | stated 152 lines, 5dbcca74 | here equal | branch equal
+  draft/raw/C13_table.txt | stated 547 lines, 88013a37 | here equal | branch equal
+  draft/raw/C14_registers.txt | stated 2328 lines, b1fbc4e9 | here equal | branch equal
+  draft/raw/C15_denominator.txt | stated 364 lines, 0077292b | here equal | branch equal
+  draft/raw/C50_step10.txt | stated 445 lines, 29f2a592 | here equal | branch equal
+  draft/raw/C99_selfcheck.txt | stated 790 lines, 5a95f1fa | here equal | branch equal
+  entries: 44 equal; not equal: none (PROGRESS_LOG.md is taken as its lines 1 to 55; the branch holds 54)

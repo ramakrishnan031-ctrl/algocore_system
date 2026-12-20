@@ -42,7 +42,7 @@ C14_registers.txt | b1fbc4e96fe2fb742c4df518206e6ed71a73c0535aaf8f489b5e1057ba7b
 C15_denominator.txt | 0077292b9c8064a563f9767568663efd1b2b76f3633e66d5a969ce315346320b | 0077292b9c8064a563f9767568663efd1b2b76f3633e66d5a969ce315346320b | EQUAL
 C50_step10.txt | 29f2a5929431e4f437a8fa1f63282058006512fb8f2cf24b02baaa2fe3f92554 | 29f2a5929431e4f437a8fa1f63282058006512fb8f2cf24b02baaa2fe3f92554 | EQUAL
 C99_selfcheck.txt | 5a95f1fac07d90730e39c4b99971a4e2a65ce7c8ad933cf9a449b48cbb29a662 | 123f7a72f94624ddfc159f62fc60f70fdcbcae49a43028c3ae7b2dba31a05b91 | DIFFERENT
-    lines: draft 791, repro 791; differing line positions: 5
+    lines (newline-ended, as wc -l counts): draft 790, repro 790; differing line positions: 5
     line 61 draft:     results line 43 [1] | IN A FILE NOT NAMED (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:37 | lines given near it - | names near it DR
     line 61 repro:     results line 43 [1] | IN A FILE NOT NAMED (BRIEF) | brief:BRIEF_STEP9_CHECKER.md:92 | lines given near it - | names near it DR
     line 109 draft:     results line 1072 [4] | IN A NAMED FILE (BRIEF) | brief:BRIEF_STEP9_DRAFTER.md:106 | lines given near it - | names near it brief:BRIEF_STEP9_COMMON.md,brief:BRIEF_STEP9_DRAFTER.md

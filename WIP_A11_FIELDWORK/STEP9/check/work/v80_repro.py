@@ -115,7 +115,8 @@ def compare(args):
         lr = br.decode("utf-8", "replace").split("\n")
         diffs = [i for i in range(max(len(ld), len(lr))) if (ld[i] if i < len(ld) else None) !=
                  (lr[i] if i < len(lr) else None)]
-        out.append("    lines: draft %d, repro %d; differing line positions: %d" % (len(ld), len(lr), len(diffs)))
+        out.append("    lines (newline-ended, as wc -l counts): draft %d, repro %d; differing line positions: %d"
+                   % (bd.count(b"\n"), br.count(b"\n"), len(diffs)))
         for i in diffs[:6]:
             out.append("    line %d draft: %s" % (i + 1, safe(ld[i]) if i < len(ld) else "(none)"))
             out.append("    line %d repro: %s" % (i + 1, safe(lr[i]) if i < len(lr) else "(none)"))

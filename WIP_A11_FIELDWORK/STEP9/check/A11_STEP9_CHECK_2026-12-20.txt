@@ -542,7 +542,7 @@ form counts AFR 146, 12, 1, 1, OIR "carried forward, not approved" 71 and "Phase
 outside "inputs only": my 6 singular + "inputs (" 3 + "inputs from" 1 = 10. Its requirement-word count is another
 unit (234 lines, "required" included; I left "required" out). Its quotations stand as cited: Rama's B01 file line 112
 ("Record the accepted ChatGPT future-system recommendations as "carried forward, not approved" Phase 2
-considerations.") and the B22 label in his B22 file (lines 78 and 79, under "Please record them as:", line 76). My
+considerations.") and the B22 label in his B22 file (lines 78 and 79, introduced on line 76). My
 sheet comparison (146 of 146) goes beyond its stated limit (the guides not compared); nothing contradicts it.
 
 C12. Evidence references resolve — AGREE on the other references; DIFFERENCE S9-X05 on one line range
@@ -588,15 +588,15 @@ My results (raw/V12_references.txt):
   b7a0377; 359708a3, 0b762dde and a802f62d equal no committed version (copies that 16.2 names). AUDIT 16.4: nine
   values of working material, not committed (D-17).
 Against the drafting helper (results C12, lines 731 to 790; raw/C12_evidence_refs.txt): equal on "AUDIT line N" 1257
-(AFR 1248, AUDIT 9; its C01 text gives 1,245, see S9-X01); STUDY lines 21; "<topic> AUDIT L" 13; "[record / table
-L" 240; "OIR L" 81 in the AUDIT with the same 6 lines of cited text; "AFR L" 85 with the same 6 IDs from the bracket;
-the index rows 19 (its "index L" 16 are my 18 less "index, L311" at AUDIT lines 5842 and 12183); "DR L730"; the 1149
-definitions; P2-M03 and IC-524, read as it reads them; the 33 SHA-256 values, the versions each equals and the three
-16.2 values of uncommitted copies. Its statement-ID and intent-source counts expand ranges (1096 distinct, 7276
-occurrences; RS 15 distinct); mine do not: another unit. One difference, S9-X05: its 133 evidence-file references
-hold no reference to the P6 evidence file, and it states that every line is within its file and that no other
-reference fails; AUDIT line 9560 cites L1-1735 of a 1734-line file. Its other evidence-file references are among my
-144; its 93 quotations are among my 101 (all found on both sides).
+(AFR 1248, AUDIT 9; its C01 text gives 1,245, see S9-X01); STUDY lines 21; "<topic> AUDIT L" 13; "[record L<n>"
+and "[table L<n>" together 240; "OIR L" 81 in the AUDIT with the same 6 lines of cited text; "AFR L" 85 with the
+same 6 IDs from the bracket; the index rows 19 (its "index L" 16 are my 18 less "index, L311" at AUDIT lines 5842
+and 12183); "DR L730"; the 1149 definitions; P2-M03 and IC-524, read as it reads them; the 33 SHA-256 values,
+the versions each equals and the three 16.2 values of uncommitted copies. Its statement-ID and intent-source counts
+expand ranges (1096 distinct, 7276 occurrences; RS 15 distinct); mine do not: another unit. One difference,
+S9-X05: its 133 evidence-file references hold no reference to the P6 evidence file, and it states that every line
+is within its file and that no other reference fails; AUDIT line 9560 cites L1-1735 of a 1734-line file. Its
+other evidence-file references are among my 144; its 93 quotations are among my 101 (all found on both sides).
 
 C13. Counts and the Topic Completion Register entry — AGREE
 STATUS: DONE
@@ -791,8 +791,9 @@ Against the drafting helper (results C15, lines 911 to 978; raw/C15_denominator.
 reconciliation, the same per-part table, the same four MATCH blocks and classes, the same 117 and 85 over the 208,
 the same SH-34 row and M-03 line; its POINT S9-P04 (two counting units, the TCR's 119 naming neither) stands on
 counts equal to mine (119 and 84 in the n.6 lists; its "seven ID differences" are my eight less FP-16, which it gives
-apart as "Not applicable" against "not stated"). One count differs by definition only: its 27 blocks "with more than
-one class phrase, or naming KNOWN DEFECT more than once" against my 28; my looser test also takes FP-19, whose
+apart as "Not applicable" against "not stated"). One count differs by definition only: its 27 blocks whose result
+field "holds more than one class phrase, or names KNOWN DEFECT more than once" (raw/C15_denominator.txt line 110)
+against my 28; my looser test also takes FP-19, whose
 "contested" concerns intent (5.6: "a contest about intent, not about the KNOWN DEFECT conditions"); FP-19 is in one
 class either way.
 
@@ -958,7 +959,8 @@ limit:
 - ChatGPT's guides — a real limit: no committed path is a guide; three provenance copies are, and the briefs keep
   provenance copies to confirming Rama's answers. The five contested readings — not a limit of the committed files:
   both sides are committed. My script finds every quoted legacy text of the five entries in its record's block (17
-  of 17), and none of the 13 "The texts / The outcome / Reading 1 / Reading 2" passages verbatim in the AUDIT, which
+  of 17), and none of the 13 passages headed "The texts", "The outcome", "Reading 1" or "Reading 2" verbatim in
+  the AUDIT, which
   states each contest in the record's own prose; the passages are the answer sheet's wording, as the OIR entries say
   ("as Claude's answer sheet gave them"); whether that wording keeps the AUDIT's sense is a reading of the texts.
 - B22 grouping — not a limit of the committed files: the OIR itself records the grouping (A11-75, line 6654: "batch
@@ -974,7 +976,7 @@ limit:
   "considered, not given"; whether a MATCH block belongs in the count is the judgement of S9-P04.
 What the specification asks for and its results do not cover: C4's "the register's quoted wording against the AUDIT,
 word for word" for the five contested readings (A11-16, A11-17, A11-36, A11-44, A11-45), which its question table
-marks "n/a (a reading)" and its LIMITS names; my C04 treated them the same way (they are not AUDIT draft questions);
+marks "n/a (reading)" and its LIMITS names; my C04 treated them the same way (they are not AUDIT draft questions);
 the facts are as given above. I found no other element of the DO and OUTPUT lines of C1 to C15, or of sections 1 to
 7 of its form, without a result in its file (part A, check by check).
 

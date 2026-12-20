@@ -1,0 +1,81 @@
+V99 — the checker's self-check of check/A11_STEP9_CHECK_2026-12-20.txt (step9-checker)
+Report: 1281 lines. Sources: 192 committed files; 5 registers at 7b83e37; 4 briefs; the drafting helper's files; PROGRESS_LOG.md; the hand-back; the input lists; my START_LOG.md, 23 raw files, 20 repro raw files, 28 scripts.
+
+A. Quotations: 568 (double-quote pairs 553, none unpaired; single-quoted forms 14; nested checked whole 1)
+  found in a file named next to it: 367
+  found in a file named in its paragraph: 79
+  found in a file named in its section: 77
+  elsewhere only: 6
+  in the report only: 0
+  placeholder form: 39
+  NOT FOUND: 0
+  -- elsewhere only:
+    line 40 (C01, double): "- **Name:**"; found in: mine work:lib.py
+    line 40 (C01, double): "- Name:"; found in: mine work:lib.py
+    line 378 (C09, double): "covered (no answer)"; found in: draft work:c09_records_b22.py
+    line 848 (4, double): "(temporary branch; never merged into main)"; found in: tools:backup_wip_step9.sh
+    line 977 (6, double): "the register's quoted wording against the AUDIT, word for word"; found in: brief:BRIEF_STEP9_DRAFTER.md
+    line 1090 (2, double): "line 11490"; found in: committed:AUDIT_FINDINGS_REGISTER_2026-11-06.md, DWIP 2397883d:results
+  -- in the report only:
+  -- NOT FOUND:
+  -- placeholder form:
+    line 37 (C01, double): "##### <ID> —"
+    line 47 (C01, double): "<section>, <ID>"
+    line 48 (C01, double): "(…)"
+    line 50 (C01, double): "(…)"
+    line 76 (C02, double): "- **Group <G> — ..."
+    line 77 (C02, double): "- **<ID> (item n; group <G> — ...)"
+    line 79 (C02, double): "ITEM n - <ID>:"
+    line 79 (C02, double): "Treatment: in group <G>"
+    line 218 (C05, double): "…"
+    line 245 (C06, double): "…"
+    line 246 (C06, double): "|"
+    line 271 (C06, double): "…"
+    line 299 (C07, double): "### <ID> —"
+    line 300 (C07, double): "(OIR L<n>)"
+    line 301 (C07, double): "…"
+    line 305 (C07, double): "AFR L<n>"
+    line 319 (C07, double): "2"
+    line 340 (C08, double): "‖"
+    line 510 (C11, double): ""
+    line 568 (C12, double): "<topic> AUDIT L<n>"
+    line 569 (C12, double): "[record L<n>"
+    line 569 (C12, double): "[table L<n>"
+    line 569 (C12, double): "OIR L<n>"
+    line 571 (C12, double): "AFR L<n>"
+    line 573 (C12, double): "index L<n>"
+    line 573 (C12, double): "| <topic> (L<n>)"
+    line 591 (C12, double): "<topic> AUDIT L"
+    line 591 (C12, double): "[record L<n>"
+    line 592 (C12, double): "[table L<n>"
+    line 655 (C13, double): "approved by Rama on <date> with the topic package"
+    line 691 (C14, double): "treatment of <ID>: T1, agreed"
+    line 692 (C14, double): "Treatment of <ID>: T1, AGREED (group <G>)"
+    line 709 (C14, double): "<record> (Bnn)"
+    line 743 (C15, double): "##### <ID> —"
+    line 882 (5, double): "(…)"
+    line 1131 (8, double): "##### <ID> —"
+    line 1131 (8, double): "AFR L<n>"
+    line 1132 (8, double): "…"
+    line 1139 (8, double): "L2"
+
+B. IDs
+  distinct tokens: 272; my S9-X IDs: 10, each with its entry in section 9: yes
+  in the committed files: 241; only in the drafting helper's files, the briefs, the logs or my raw files: 21 (AU3-Q3b, B01-B08, B09-B12, B09-B21, B13-B15, B16-B19, B20-B21, C-40, C-41, C-42, C-99, L975-976, Non-A11, S9-D01, S9-D02, S9-D03, S9-D04, S9-P01, S9-P02, S9-P03, S9-P04)
+  found nowhere: 0
+
+C. Numbers that may be counts
+  numbers: 1439; found as a token in: named raw file of mine 1325; another raw file of mine 101; the drafting helper's file or a log 0; in none: 13
+    line 159 (C04): 4136 — "Sources read: AUDIT 5.8 (lines 2534 to 2551), 6.8 (4136 to 4149), 7.8 (5920 to 5936), 8.8 (7748 t..."
+    line 159 (C04): 4149 — "Sources read: AUDIT 5.8 (lines 2534 to 2551), 6.8 (4136 to 4149), 7.8 (5920 to 5936), 8.8 (7748 t..."
+    line 159 (C04): 5936 — "Sources read: AUDIT 5.8 (lines 2534 to 2551), 6.8 (4136 to 4149), 7.8 (5920 to 5936), 8.8 (7748 t..."
+    line 159 (C04): 7748 — "Sources read: AUDIT 5.8 (lines 2534 to 2551), 6.8 (4136 to 4149), 7.8 (5920 to 5936), 8.8 (7748 t..."
+    line 159 (C04): 7761 — "Sources read: AUDIT 5.8 (lines 2534 to 2551), 6.8 (4136 to 4149), 7.8 (5920 to 5936), 8.8 (7748 t..."
+    line 159 (C04): 9430 — "Sources read: AUDIT 5.8 (lines 2534 to 2551), 6.8 (4136 to 4149), 7.8 (5920 to 5936), 8.8 (7748 t..."
+    line 160 (C04): 9447 — "to 9447), 10.8 (10397 to 10409), 11.8 (11743 to 11759), 12.1 (11829 to 11842); STUDY 19.1 (lines ..."
+    line 160 (C04): 10397 — "to 9447), 10.8 (10397 to 10409), 11.8 (11743 to 11759), 12.1 (11829 to 11842); STUDY 19.1 (lines ..."
+    line 160 (C04): 10409 — "to 9447), 10.8 (10397 to 10409), 11.8 (11743 to 11759), 12.1 (11829 to 11842); STUDY 19.1 (lines ..."
+    line 160 (C04): 11743 — "to 9447), 10.8 (10397 to 10409), 11.8 (11743 to 11759), 12.1 (11829 to 11842); STUDY 19.1 (lines ..."
+    line 160 (C04): 11759 — "to 9447), 10.8 (10397 to 10409), 11.8 (11743 to 11759), 12.1 (11829 to 11842); STUDY 19.1 (lines ..."
+    line 820 (3): 1223 — "1221 to 1223 state for its own rerun ("all 19 raw files came out byte for byte the same")."
+    line 1062 (2): 1073 — "to 1073 (the plan's words "each with one disposition") became lines 1072 to 1074 (C6's words "eac..."

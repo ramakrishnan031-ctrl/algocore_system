@@ -253,3 +253,38 @@ PROGRESS_LOG.md line and the first backup.
    143). It had written nothing: no raw/V10 file existed afterwards, and it writes only at its end. The script was
    made faster (heading look-ups by bisection, regions computed only for lines that name a C-number) and rerun in
    the foreground at 14:09 IST in 3 seconds.
+5. More context compactions, at about 14:10, 14:40, 15:12, 15:37 and 16:06 IST, and one stop of the session's server
+   at about 16:49 IST (resumed automatically at 16:50 IST; every file of mine intact, the last save then being
+   16:42 IST, af23499e). Each time the work resumed from the saved files; nothing saved was redone from memory.
+6. About 14:33 IST one read-only pipeline held `> /dev/stdout` (a redirection to the terminal, not to a file); it
+   wrote no file, but the common brief (Revision 4) counts any redirection as a write. Not repeated.
+7. Two backups failed the identifier scan on my own files and were fixed and rerun the same minute, each then
+   SAVED AND VERIFIED: 14:09 IST (windows_path: a time pattern in a regular expression in work/v10_deviations.py
+   line 152, the colon rewritten as [:], raw output unchanged) and 14:39 IST (long_token: a 37-character fragment of
+   a SHA-256 value in raw/V12_references.txt line 243; my script now prints such fragments as <value>); both are in
+   PROGRESS_LOG.md (14:17 and 14:39 IST lines).
+8. Log-line time: the PROGRESS_LOG.md line for the part-D backup was first typed "15:56 IST" before the date command
+   was run; the command gave 15:55 and the line was corrected to 15:55 before any backup saved it.
+9. Notes, not deviations: I used `cd` before read-only commands (git show, log, diff and grep on a commit in REPO and
+   DWIP; grep, sed and awk in check/ and draft/); for part F I ran `ls -la /tmp/step9_raw_before.sha` (read-only;
+   the file does not exist) and read lines 60 to 111 of tools/backup_wip_step9.sh to see when it commits (nothing of
+   it copied into my files beyond line numbers and a commit-message suffix).
+   At 17:09 IST I compared the closing pin output with the 12:58 output above by a read-only
+   `diff <(sed -n '64,222p' START_LOG.md) raw/V00_pins.txt` (process substitution: a pipe that is read, no file
+   written).
+
+## Closing pin re-run — 20-Dec-2026 17:09 IST
+
+Command (foreground, the `ls` line first):
+
+```
+ls -la /home/user/a11_step9_fieldwork/check/work/v00_pins.py && timeout 280 python3 -I -B /home/user/a11_step9_fieldwork/check/work/v00_pins.py
+```
+
+Result: "RESULT: ALL PIN CHECKS MATCH" — (a) both heads, (b) and (c) all 9 files, (d1) 21 of 21, (d2) 64 of 64 and 0
+unlisted, (d3) 44 of 44 with 43 draft/ files, none extra, none missing.
+The script writes only check/raw/V00_pins.txt, so this run rewrote it: now 158 lines, SHA-256
+d73251bd92335458d6a8ff1ee17661649e62a36d49c07522040fade08566b903 (the 8b65b515 value above is the 12:58 run's).
+Against the 12:58 output above, the only changed line is line 154, PROGRESS_LOG.md's present size: then "(file now
+14779 bytes, 55 lines)", now "(file now 37593 bytes, 128 lines)", the growth being my own log lines appended since;
+its first 55 lines (the drafter's) still MATCH at 14779 bytes. The report cites neither value.

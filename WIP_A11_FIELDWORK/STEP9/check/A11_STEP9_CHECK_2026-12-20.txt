@@ -3,7 +3,7 @@ A11 — STEP 9 CHECK (Document 04, section 4, step 9) — THE CHECKING HELPER'S 
 
 1. HEADER
 ---------
-Date and time: 20-Dec-2026 13:00 IST (skeleton); updated at each save.
+Date and time: started 20-Dec-2026 12:56 IST (pin checks; skeleton 13:00 IST); finished 20-Dec-2026 17:11 IST.
 Prepared by the read-only checking helper (step9-checker; Claude Opus 5.5, max effort), by script, from the files
 committed at algocore_system main 35a0516495c0ed0992ceed86247fefc7bac04f56 and the drafting helper's output pinned in
 inputs/checker/DRAFTER_OUTPUT_PINS.tsv.
@@ -24,7 +24,9 @@ Inputs (SHA-256, first 8 characters; all verified in START_LOG.md and raw/V00_pi
   tools/backup_wip_step9.sh 550f806d; tools/scan_identifiers.py 67acaae5.
 No legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. Working material,
 not for the repository (D-17).
-STATUS: IN PROGRESS
+STATUS: DONE (sections 1 to 11). Part A: AGREE in 11 checks (C02, C04 to C07, C09 to C11, C13 to C15); a
+DIFFERENCE in 4 (C01: S9-X01, S9-X02; C03: S9-X03; C08: S9-X04; C12: S9-X05), each heading saying on what it
+agrees. Part B: 19 EQUAL, 1 DIFFERENT (S9-X06). Part F: S9-X07 to S9-X10. Each S9-X item is for Claude.
 
 2. PART A — THE CHECKS C1 TO C15
 --------------------------------
@@ -1278,4 +1280,27 @@ STATUS: DONE
 
 11. CHECKER'S SELF-CHECK
 ------------------------
-STATUS: IN PROGRESS
+STATUS: DONE
+My script and raw file: work/v99_selfcheck.py -> raw/V99_selfcheck.txt (81 lines), run on this report's sections 1
+to 10 (lines 1 to 1280); this section only copies its counts. Sources: the committed files at 35a0516, the five
+registers at 7b83e37, the briefs (and the common brief as on the branch), the drafting helper's files, the results
+file as saved in 2397883d, PROGRESS_LOG.md, the hand-back, the input lists, my START_LOG.md, raw files, repro raw
+files and scripts, and the report with each quotation's own place blanked.
+- Quotations [A]: 568 (553 double-quote pairs, none unpaired; 14 single-quoted forms; 1 nested quotation checked
+  whole). Not found: 0. In a file named next to it 367, in its paragraph 79, in its section 77; placeholder forms
+  39. Found only in a file the text does not name: 6, each read: "- **Name:**" and "- Name:" (C01) are the AUDIT's
+  two field forms, as my lib.py reads them; "covered (no answer)" (C09) is item E's field in the B22 sheet, as its
+  c09_records_b22.py also holds it; "(temporary branch; never merged into main)" (part C) is the end of each save's
+  label, written by the backup script; part E's C4 words are the drafter brief's (the specification it names); "line
+  11490" (part F) is the results file as saved in 2397883d. The first runs found 4 quotations of mine not in their
+  files; I corrected the wording in the report (C11, C12, C15, part E), and none changed a verdict or a count.
+- IDs [B]: 272 distinct tokens; my 10 S9-X IDs each have their entry in section 9; 241 are in the committed files;
+  21 only in the drafting helper's files, the briefs, the logs or my raw files (its S9-D and S9-P IDs, C-40 to C-42
+  and C-99, AU3-Q3b, the batch ranges, L975-976, Non-A11), as part G explains; found nowhere: 0.
+- Counts [C]: 1444 numbers that may be counts; 1330 found as tokens in a raw file of mine that the paragraph or
+  section names, 101 in another raw file of mine; 13 in none, all line numbers in ranges (C04's source lines 2534 to
+  11842; the results lines 1221 to 1223 and 1072 to 1073), not counts. A number found as a token shows that my raw
+  file holds it; each count's derivation is in the check's own section and raw file.
+- Form: every line of this report is at most 120 characters; it is plain text.
+- Pins at the end: work/v00_pins.py rerun at 17:09 IST: ALL PIN CHECKS MATCH (START_LOG.md, closing re-run); it
+  rewrote raw/V00_pins.txt, whose only changed line is PROGRESS_LOG.md's present size.

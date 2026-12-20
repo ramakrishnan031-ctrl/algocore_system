@@ -151,7 +151,7 @@ MATCH  bytes 23075  links 1  draft/work/c15_denominator.py
 MATCH  bytes 4148  links 1  draft/work/c50_step10.py
 MATCH  bytes 36357  links 1  draft/work/c99_selfcheck.py
 MATCH  bytes 11512  links 1  draft/work/lib.py
-MATCH  first 55 lines: bytes 14779  (file now 14779 bytes, 55 lines)  PROGRESS_LOG.md
+MATCH  first 55 lines: bytes 14779  (file now 37593 bytes, 128 lines)  PROGRESS_LOG.md
 drafter output pins: 44 lines, 44 match
 files under draft/: 43; listed: 43; extra (not listed): 0; missing: 0; links/special: 0
 

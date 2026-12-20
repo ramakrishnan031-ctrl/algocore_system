@@ -74,6 +74,9 @@ for fn in sorted(os.listdir(os.path.join(lib.CHECK, "repro", "raw"))):
 for fn in sorted(os.listdir(os.path.join(lib.CHECK, "work"))):
     SRC["mine work:" + fn] = rd(os.path.join(lib.CHECK, "work", fn))
 RES = rd(REP)
+# section 11 reports this script's own counts (copied from this raw file); it is checked by that copying, not here
+CUT = RES.find("\n11. CHECKER'S SELF-CHECK\n")
+RES = RES[:CUT + 1] if CUT >= 0 else RES
 NSRC = {k: norm(v) for k, v in SRC.items()}
 RL = RES.split("\n")
 starts = []
@@ -83,7 +86,8 @@ for ln in RL:
     o += len(ln) + 1
 
 w("V99 — the checker's self-check of check/A11_STEP9_CHECK_2026-12-20.txt (step9-checker)")
-w("Report: %d lines. Sources: %d committed files; 5 registers at 7b83e37; %d briefs; the drafting helper's files; "
+w("Report: lines 1 to %d (sections 1 to 10; section 11 holds this file's counts). Sources: %d committed files; "
+  "5 registers at 7b83e37; %d briefs; the drafting helper's files; "
   "PROGRESS_LOG.md; the hand-back; the input lists; my START_LOG.md, %d raw files, %d repro raw files, %d scripts." % (
       len(RL) - 1, len(paths), sum(1 for k in SRC if k.startswith("brief:")),
       sum(1 for k in SRC if k.startswith("mine raw:")), sum(1 for k in SRC if k.startswith("mine repro:")),

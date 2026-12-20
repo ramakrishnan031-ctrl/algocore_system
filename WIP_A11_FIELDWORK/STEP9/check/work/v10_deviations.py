@@ -77,6 +77,9 @@ def reg_region(ls, n):
 
 occ = collections.defaultdict(list)     # n -> [(file, line, region, how)]
 keys25 = 0
+# AUDIT places where "C-nn" is AU7's key for an Open Issues Register entry (11.2.3, as 2.5's C-01 to C-25) or an AU7
+# check item; listed in section A with their context, not counted as deviation numbers
+AU7_KEYS = ("11.2", "11.4", "11.5", "11.6", "13.1")
 scan = [(p, "A11") for p in a11_files] + [(lib.AFR, "REG"), (lib.OIR, "REG"), (lib.TCR, "REG"), (lib.DR, "REG"),
                                           (lib.SI, "REG")]
 for path, kind in scan:
@@ -109,10 +112,20 @@ for path, kind in scan:
         if path == lib.AUDIT and region in ("2.5", "4.2", "4.3"):
             keys25 += len(TOK.findall(l))
             continue
+        if path == lib.AUDIT and region in AU7_KEYS:
+            for m in TOK.finditer(l):
+                occ["au7keys"].append((name, i, region, cut(l[max(0, m.start() - 40):m.end() + 30], 90)))
+            continue
+        if kind == "A11" and path != lib.AUDIT and re.search(r"section 11, C-1\)", l):
+            occ["round2"].append((name, i, region, cut(l[max(0, l.find("C-1") - 50):l.find("C-1") + 10], 70)))
+            continue
         spans = []
         for m in RNG.finditer(l):
             a_, b_ = int(m.group(1)), int(m.group(2))
             spans.append((m.start(), m.end()))
+            if m.group(1).startswith("0"):
+                occ["padded"].append((name, i, region, m.group(0)))
+                continue
             for n in range(a_, b_ + 1):
                 occ[n].append((name, i, region, "range C-%d to C-%d" % (a_, b_)))
         for m in TOK.finditer(l):
@@ -124,6 +137,13 @@ for path, kind in scan:
                 continue
             occ[int(g)].append((name, i, region, "single"))
 w("A. AUDIT 2.5 / 4.2 / 4.3 key tokens set aside: %d" % keys25)
+w("A. AUDIT 11.2, 11.4, 11.5, 11.6 and 13.1 tokens set aside (AU7's keys of the Open Issues Register entries, as "
+  "2.5's, and AU7 check items), with context: %d" % len(occ["au7keys"]))
+for f, l, r, h in occ["au7keys"]:
+    w("    L%d (%s): %s" % (l, r, h))
+w("A. evidence-file tokens 'section 11, C-1' (a Round 2 record's item) set aside: %d" % len(occ["round2"]))
+for f, l, r, h in occ["round2"]:
+    w("    %s L%d: %s" % (f.split("/")[-1], l, h))
 w("A. zero-padded tokens C-0n elsewhere: %d %s" % (len(occ["padded"]), "; ".join(
     "%s L%d %s" % (f, l, h) for f, l, r, h in occ["padded"][:10])))
 w("A. register lines with a C-token outside the A11 parts and line 5 (other topics' own IDs; not counted): %d" % len(
@@ -131,7 +151,7 @@ w("A. register lines with a C-token outside the A11 parts and line 5 (other topi
 for f, l, r, h in occ["outside"]:
     w("    %s L%d (%s)" % (f, l, r))
 w("")
-w("A2. EACH NUMBER: LINES NAMING IT SINGLY / IN A RANGE, BY PLACE")
+w("A2. EACH NUMBER: MENTIONS SINGLY / INSIDE A RANGE 'C-n to C-m' (one per occurrence), BY PLACE")
 for n in range(1, 40):
     o = occ.get(n, [])
     single = [x for x in o if x[3] == "single"]
@@ -141,6 +161,47 @@ for n in range(1, 40):
         "%s x%d" % (k, places[k]) for k in sorted(places))))
 others = sorted(k for k in occ if isinstance(k, int) and k > 39)
 w("A2. numbers above 39 found: %s" % (", ".join("C-%d" % k for k in others) or "none"))
+alines = sorted(set(x[1] for n in range(1, 40) for x in occ.get(n, []) if x[0] == lib.AUDIT[len(lib.TOPIC):]))
+w("A2. AUDIT lines with a deviation mention: %d (%s)" % (len(alines), ", ".join(str(x) for x in alines)))
+p_ = subprocess.run(["git", "-C", lib.REPO, "grep", "-c", "-E", r"(^|[^A-Za-z0-9-])C-[0-9]{1,2}([^0-9]|$)", lib.COMMIT,
+                     "--", lib.AUDIT], capture_output=True)
+w("A2. AUDIT lines with any C-token (git grep -c): %s" % p_.stdout.decode().strip().split(":")[-1])
+w("")
+w("A4. CONTEXT OF EVERY MENTION (singly: per number; ranges: once per line)")
+_lines = {}
+
+
+def line_of(name, ln):
+    for path, kind in scan:
+        nm = path.split("/")[-1].split("_2026")[0] if kind == "REG" else path[len(lib.TOPIC):]
+        if nm == name:
+            if path not in _lines:
+                _lines[path] = lib.lines(path)
+            return _lines[path][ln - 1]
+    return ""
+
+
+for n in range(1, 40):
+    done = set()
+    for f, ln, region, how in occ.get(n, []):
+        if how != "single" or (f, ln) in done:
+            continue
+        done.add((f, ln))
+        l = line_of(f, ln)
+        for m in TOK.finditer(l):
+            if int(m.group(1)) == n:
+                w("  C-%-2d %s L%d (%s): %s" % (n, f.split("/")[-1][:30], ln, region,
+                                               cut(l[max(0, m.start() - 90):m.end() + 70], 175)))
+seen = set()
+for n in range(1, 40):
+    for f, ln, region, how in occ.get(n, []):
+        if how == "single" or (f, ln, how) in seen:
+            continue
+        seen.add((f, ln, how))
+        l = line_of(f, ln)
+        k = l.find(how.replace("range ", ""))
+        w("  %s: %s L%d (%s): %s" % (how, f.split("/")[-1][:30], ln, region,
+                                     cut(l[max(0, k - 90):k + len(how) + 60], 185)))
 w("")
 
 # definitions

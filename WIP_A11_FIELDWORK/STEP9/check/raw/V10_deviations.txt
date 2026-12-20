@@ -2,7 +2,55 @@ V10 process deviations (step9-checker, own script work/v10_deviations.py)
 A11 topic folder files at 35a0516: 12
 
 A. AUDIT 2.5 / 4.2 / 4.3 key tokens set aside: 106
-A. zero-padded tokens C-0n elsewhere: 18 A11_AUDIT_2026-12-16.md L10684 C-01; A11_AUDIT_2026-12-16.md L10685 C-02; A11_AUDIT_2026-12-16.md L10686 C-03; A11_AUDIT_2026-12-16.md L10687 C-04; A11_AUDIT_2026-12-16.md L10688 C-05; A11_AUDIT_2026-12-16.md L10689 C-06; A11_AUDIT_2026-12-16.md L10690 C-07; A11_AUDIT_2026-12-16.md L10691 C-08; A11_AUDIT_2026-12-16.md L10691 C-08; A11_AUDIT_2026-12-16.md L10692 C-09
+A. AUDIT 11.2, 11.4, 11.5, 11.6 and 13.1 tokens set aside (AU7's keys of the Open Issues Register entries, as 2.5's, and AU7 check items), with context: 43
+    L10684 (11.2): | C-01 A03-03 | OIR L766 "A03-03 — H
+    L10685 (11.2): | C-02 A03-17 | OIR L976 "A03-17 — H
+    L10686 (11.2): | C-03 A03-22 | OIR L1051 "A03-22 —
+    L10687 (11.2): | C-04 A03-30 | OIR L1171 "A03-30 —
+    L10688 (11.2): | C-05 A03-31 | OIR L1186 "A03-31 —
+    L10689 (11.2): | C-06 A03-33 | OIR L1216 "A03-33 —
+    L10690 (11.2): | C-07 A03-34 | OIR L1231 "A03-34 —
+    L10691 (11.2): | C-08 A03-36 | OIR L1261 "A03-36 —
+    L10691 (11.2): rds them) (added at check: AU7 check B, C-08; RESOLUTION 2.4) |
+    L10692 (11.2): | C-09 A03-37 | OIR L1276 "A03-37 —
+    L10693 (11.2): | C-10 A03-38 | OIR L1291 "A03-38 —
+    L10694 (11.2): | C-11 A04-17 | OIR L1787 "A04-17 —
+    L10695 (11.2): | C-12 A04-19 | OIR L1817 "A04-19 —
+    L10696 (11.2): | C-13 A04-20 | OIR L1832 "A04-20 —
+    L10697 (11.2): | C-14 A04-26 | OIR L1922 "A04-26 —
+    L10698 (11.2): | C-15 A05-02 | OIR L2179 "A05-02 —
+    L10699 (11.2): | C-16 A05-12 | OIR L2329 "A05-12 —
+    L10700 (11.2): | C-17 A05-13 | OIR L2344 "A05-13 —
+    L10700 (11.2): t: AGREED in part (16-Nov-2026: …" | As C-16: the A11 side named in the ow
+    L10701 (11.2): | C-18 A05-14 | OIR L2359 "A05-14 —
+    L10701 (11.2): -01)) (corrected at check: AU7 check B, C-18; AU7 check G point 2; RESOLUT
+    L10702 (11.2): | C-19 A05-20 | OIR L2449 "A05-20 —
+    L10702 (11.2): t: AGREED in part (16-Nov-2026: …" | As C-18 | pointer to SB-20 (AU3) |
+    L10703 (11.2): | C-20 A05-21 | OIR L2464 "A05-21 —
+    L10704 (11.2): | C-21 A05-22 | OIR L2479 "A05-22 —
+    L10705 (11.2): | C-22 A05-55 | OIR L2944 "A05-55 —
+    L10706 (11.2): | C-23 A06-08 | OIR L3120 "A06-08 —
+    L10707 (11.2): | C-24 A08-22 | OIR L4617 "A08-22 —
+    L10708 (11.2): | C-25 A08-31 | OIR L4752 "A08-31 —
+    L10907 (11.2): y L3974) | main.py L3974 | none | none (C-23: no A11 side found) |
+    L10915 (11.2): readers are A15's | LC-08; SH-28 (AU6), C-08, C-09 |
+    L10915 (11.2): s are A15's | LC-08; SH-28 (AU6), C-08, C-09 |
+    L11652 (11.4): R-11 (A04 RD-07), A11 side; OIR A04-19 (C-12): whether any A11 code relies
+    L11652 (11.4): N (the callers); cross-reference B-120, C-12, LC-14 |
+    L11675 (11.5): | A06, A07 | OIR A06-08 (C-23) | No direct crossing: A11 re
+    L11676 (11.5): | A08 | OIR A08-22, A08-31 (C-24, C-25) | SEM's import of `_st
+    L11676 (11.5): | A08 | OIR A08-22, A08-31 (C-24, C-25) | SEM's import of `_strong_c
+    L11703 (11.6): n C (Open Issues Register) | 29 of 29 | C-01 to C-25 with an A11-side disp
+    L11703 (11.6): n Issues Register) | 29 of 29 | C-01 to C-25 with an A11-side disposition
+    L12051 (13.1): | A06, A07 | AU7, 11.5 | OIR A06-08 (C-23) ‖ No direct crossing: A11 re
+    L12059 (13.1): | A06, A07 | AU7, 11.5 | OIR A06-08 (C-23) ‖ No direct crossing: A11 re
+    L12066 (13.1): | A08 | AU7, 11.5 | OIR A08-22, A08-31 (C-24, C-25) ‖ SEM's import of `_st
+    L12066 (13.1): | AU7, 11.5 | OIR A08-22, A08-31 (C-24, C-25) ‖ SEM's import of `_strong_c
+A. evidence-file tokens 'section 11, C-1' (a Round 2 record's item) set aside: 3
+    A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md L471: 4: Round 2 record, section 7, P2-M04; section 11, C-1)
+    A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md L473: n (Round 2 record, section 7, P2-M04; section 11, C-1): Clau
+    A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md L842: tion (Round 2 record, section 7, M04; section 11, C-1): ADOP
+A. zero-padded tokens C-0n elsewhere: 6 A11_AUDIT_2026-12-16.md L10980 C-04; A11_AUDIT_2026-12-16.md L11494 C-02; A11_AUDIT_2026-12-16.md L11495 C-07; A11_AUDIT_2026-12-16.md L12793 C-06; A11_AUDIT_2026-12-16.md L13312 C-06; A11_AUDIT_2026-12-16.md L13312 C-06
 A. register lines with a C-token outside the A11 parts and line 5 (other topics' own IDs; not counted): 47
     AUDIT_FINDINGS_REGISTER L129 (A01)
     AUDIT_FINDINGS_REGISTER L331 (A02)
@@ -52,32 +100,32 @@ A. register lines with a C-token outside the A11 parts and line 5 (other topics'
     DECISION_REGISTER L187 (D-13)
     DECISION_REGISTER L199 (D-14)
 
-A2. EACH NUMBER: LINES NAMING IT SINGLY / IN A RANGE, BY PLACE
-  C-1  single  7, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3; A11_AUDIT_2026-12-16.m 15.4 x1; A11_HANDOFF_RECEIPT_AN - x2; A11_PROTECTION_FAILURE - x1
-  C-2  single  1, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
-  C-3  single 10, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.10 x1; A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 1.4 x1; A11_AUDIT_2026-12-16.m 15.5 x3; A11_AUDIT_2026-12-16.m 16.3 x1; A11_AUDIT_2026-12-16.m ? x1; A11_AUDIT_INTENT_SOURC - x1; DECISION_REGISTER D-55 x1
-  C-4  single  4, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3; A11_AUDIT_2026-12-16.m 15.4 x1
-  C-5  single  1, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
-  C-6  single  3, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3
-  C-7  single  3, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3
-  C-8  single  1, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
-  C-9  single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2
-  C-10 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
-  C-11 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
-  C-12 single  4, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1; A11_AUDIT_2026-12-16.m 11.4 x2
-  C-13 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
-  C-14 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
-  C-15 single  3, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2; A11_AUDIT_2026-12-16.m 11.2 x1
-  C-16 single  4, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2; A11_AUDIT_2026-12-16.m 11.2 x2
-  C-17 single  3, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2; A11_AUDIT_2026-12-16.m 11.2 x1
-  C-18 single  4, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x3
-  C-19 single  6, in ranges 18 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x3
-  C-20 single  6, in ranges 18 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x3
-  C-21 single  5, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x1
-  C-22 single  5, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x1
-  C-23 single  8, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x2; A11_AUDIT_2026-12-16.m 11.5 x1; A11_AUDIT_2026-12-16.m 13.1 x2; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
-  C-24 single  6, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; A11_AUDIT_2026-12-16.m 11.5 x1; A11_AUDIT_2026-12-16.m 13.1 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
-  C-25 single  6, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; A11_AUDIT_2026-12-16.m 11.5 x1; A11_AUDIT_2026-12-16.m 13.1 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+A2. EACH NUMBER: MENTIONS SINGLY / INSIDE A RANGE 'C-n to C-m' (one per occurrence), BY PLACE
+  C-1  single  4, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3; A11_AUDIT_2026-12-16.m 15.4 x1
+  C-2  single  1, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-3  single 10, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.10 x1; A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 1.4 x1; A11_AUDIT_2026-12-16.m 15.5 x3; A11_AUDIT_2026-12-16.m 16.3 x1; A11_AUDIT_2026-12-16.m ? x1; A11_AUDIT_INTENT_SOURC - x1; DECISION_REGISTER D-55 x1
+  C-4  single  4, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3; A11_AUDIT_2026-12-16.m 15.4 x1
+  C-5  single  1, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-6  single  3, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3
+  C-7  single  3, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3
+  C-8  single  1, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-9  single  2, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2
+  C-10 single  1, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-11 single  1, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-12 single  1, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-13 single  1, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-14 single  1, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-15 single  2, in ranges  5 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2
+  C-16 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2
+  C-17 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2
+  C-18 single  1, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-19 single  5, in ranges 17 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x3
+  C-20 single  5, in ranges 17 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x3
+  C-21 single  4, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x1
+  C-22 single  4, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x1
+  C-23 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-24 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-25 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
   C-26 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
   C-27 single  4, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-83 x1
   C-28 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
@@ -93,6 +141,179 @@ A2. EACH NUMBER: LINES NAMING IT SINGLY / IN A RANGE, BY PLACE
   C-38 single 20, in ranges  0 ; single by place: DECISION_REGISTER D-56 x2; OPEN_ISSUES_REGISTER A11 x6; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x6; OPEN_ISSUES_REGISTER revision-history line x1; TOPIC_COMPLETION_REGIS A11 x2; TOPIC_COMPLETION_REGIS revision-history line x1
   C-39 single 16, in ranges  0 ; single by place: DECISION_REGISTER D-56 x2; OPEN_ISSUES_REGISTER A11 x5; OPEN_ISSUES_REGISTER A11-84 x5; OPEN_ISSUES_REGISTER revision-history line x1; TOPIC_COMPLETION_REGIS A11 x2; TOPIC_COMPLETION_REGIS revision-history line x1
 A2. numbers above 39 found: none
+A2. AUDIT lines with a deviation mention: 25 (6, 32, 79, 104, 105, 109, 110, 115, 119, 129, 130, 139, 143, 144, 145, 146, 162, 163, 164, 165, 180, 181, 13360, 13376, 13416)
+A2. AUDIT lines with any C-token (git grep -c): 115
+
+A4. CONTEXT OF EVERY MENTION (singly: per number; ranges: once per line)
+  C-1  A11_AUDIT_2026-12-16.md L104 (1.11): count and time-stamp quality; Q-6 three compaction stops each, controlled resumes. Claude C-1 (empty python
+  C-1  A11_AUDIT_2026-12-16.md L119 (1.11): Preventive control for Claude's repeated empty-python slips (C-1, C-4, C-6, C-7; ChatGPT: "command review has not yet
+  C-1  A11_AUDIT_2026-12-16.md L129 (1.11): task id before any code ran; the rest of that command did not run. It is the same slip as C-1, C-4, C-6 and C-7, so the written control (a) to (c) of RESOLUTION se
+  C-1  A11_AUDIT_2026-12-16.md L13360 (15.4): n) | The permission system refused the command before it ran; no python ran. Same slip as C-1, C-4, C-6 to C-8 | open |
+  C-2  A11_AUDIT_2026-12-16.md L105 (1.11): heredoc), C-2 (misplaced option, git refused), C-3 (one git grep without the D-07 e
+  C-3  A11_AUDIT_2026-12-16.md L6 (?): g/accounts.csv, **/.env*, **/*.local.yaml, **/*token*.json) with two recorded exceptions, C-3 and K-1, each a breach of the search rule for which no excluded-file
+  C-3  A11_AUDIT_2026-12-16.md L32 (1.4): son'), with two recorded exceptions, both breaches of the search rule and neither waived. C-3 (Claude, Round 6, 15-Dec-2026 13:30 IST, the Round 6 spot re-proof):
+  C-3  A11_AUDIT_2026-12-16.md L79 (1.10): y name in any logged command; the legacy searches carried the four D-07 exclusions except C-3 and K-1, two recorded breaches for which no excluded-file content exp
+  C-3  A11_AUDIT_2026-12-16.md L105 (1.11): heredoc), C-2 (misplaced option, git refused), C-3 (one git grep without the D-07 exclusions: a breach of the search rul
+  C-3  A11_AUDIT_2026-12-16.md L13376 (15.5): he four D-07 exclusions replaced: the searches carried them with two recorded exceptions, C-3 (Claude's git grep, Round 6) and K-1 (the AU7 checker's recursive gre
+  C-3  A11_AUDIT_2026-12-16.md L13376 (15.5): NOT ESTABLISHED. "never opened" narrowed to "never opened by name in any logged command" (C-3's search ran over the two tracked files that match the patterns and p
+  C-3  A11_AUDIT_2026-12-16.md L13376 (15.5): ine; 1.4; 1.10; 1.11 Round 6; 16.3; intent-sources 1.1 | the Round 6 and Round 8 results (C-3; K-1 and Claude's re-check); 1.11; D-55 |
+  C-3  A11_AUDIT_2026-12-16.md L13416 (16.3): reading only, the searches with the four D-07 exclusions except the two recorded breaches C-3 and K-1 (no excluded-file content exposure established) and the assem
+  C-3  A11_AUDIT_INTENT_SOURCES_2026- L16 (-): ic reading only; the searches with the four D-07 exclusions except two recorded breaches, C-3 and K-1, for which no excluded-file content exposure was established,
+  C-3  DECISION_REGISTER L772 (D-55): 0), and Claude's own (C-1 to C-18), among them two breaches of the D-07 search procedure (C-3, Round 6, and K-1, Round 8: a search without the four exclusions; no
+  C-4  A11_AUDIT_2026-12-16.md L109 (1.11): 12, item 6). Claude C-4 (empty python heredoc), C-5 (own log wording tripped the identifier s
+  C-4  A11_AUDIT_2026-12-16.md L119 (1.11): Preventive control for Claude's repeated empty-python slips (C-1, C-4, C-6, C-7; ChatGPT: "command review has not yet
+  C-4  A11_AUDIT_2026-12-16.md L129 (1.11): id before any code ran; the rest of that command did not run. It is the same slip as C-1, C-4, C-6 and C-7, so the written control (a) to (c) of RESOLUTION section
+  C-4  A11_AUDIT_2026-12-16.md L13360 (15.4): The permission system refused the command before it ran; no python ran. Same slip as C-1, C-4, C-6 to C-8 | open |
+  C-5  A11_AUDIT_2026-12-16.md L109 (1.11): 12, item 6). Claude C-4 (empty python heredoc), C-5 (own log wording tripped the identifier scan; L2 stopped and
+  C-6  A11_AUDIT_2026-12-16.md L110 (1.11): retried), C-6 (stray empty python). Three stops (two on compaction, one at an own-c
+  C-6  A11_AUDIT_2026-12-16.md L119 (1.11): Preventive control for Claude's repeated empty-python slips (C-1, C-4, C-6, C-7; ChatGPT: "command review has not yet
+  C-6  A11_AUDIT_2026-12-16.md L129 (1.11): fore any code ran; the rest of that command did not run. It is the same slip as C-1, C-4, C-6 and C-7, so the written control (a) to (c) of RESOLUTION section 11 d
+  C-7  A11_AUDIT_2026-12-16.md L115 (1.11): recursive grep refused before it ran (attempted, not a read). Claude C-7 (empty python heredoc, no code ran; a rule
+  C-7  A11_AUDIT_2026-12-16.md L119 (1.11): Preventive control for Claude's repeated empty-python slips (C-1, C-4, C-6, C-7; ChatGPT: "command review has not yet
+  C-7  A11_AUDIT_2026-12-16.md L129 (1.11): code ran; the rest of that command did not run. It is the same slip as C-1, C-4, C-6 and C-7, so the written control (a) to (c) of RESOLUTION section 11 did not p
+  C-8  A11_AUDIT_2026-12-16.md L129 (1.11): - C-8, about 09:15 IST 16-Dec-2026: Claude ran an empty `python3 -` (python
+  C-9  A11_AUDIT_2026-12-16.md L130 (1.11): - C-9, about 09:05 to 09:15 IST 16-Dec-2026: four of Claude's commands wrot
+  C-9  A11_AUDIT_2026-12-16.md L164 (1.11): with `python3 -I -B <path>.py` (control (a) met). Breach of control (b), the same form as C-9 and C-15.
+  C-10 A11_AUDIT_2026-12-16.md L139 (1.11): - Claude: C-10, about 12:44 IST: Claude's own launch-log wording of the assembler's
+  C-11 A11_AUDIT_2026-12-16.md L139 (1.11): g numbers tripped the identifier scan in the pins stage; reworded; not a secret exposure. C-11, about 12:57 IST: one Claude command ran `python3 -I -B` on standard
+  C-12 A11_AUDIT_2026-12-16.md L143 (1.11): - C-12, about 14:56 IST: one inspection command began with `python3 -I -B -c
+  C-13 A11_AUDIT_2026-12-16.md L144 (1.11): - C-13, 14:04:10 and 14:05:37 IST, found at 15:01 IST by the prelaunch clone
+  C-14 A11_AUDIT_2026-12-16.md L145 (1.11): - C-14, about 15:43 IST: one command began with an empty `python3 - <<'EOF'`
+  C-15 A11_AUDIT_2026-12-16.md L146 (1.11): - C-15, about 15:45 IST: one command wrote a .py file by here-document and,
+  C-15 A11_AUDIT_2026-12-16.md L164 (1.11): thon3 -I -B <path>.py` (control (a) met). Breach of control (b), the same form as C-9 and C-15.
+  C-16 A11_AUDIT_2026-12-16.md L162 (1.11): - C-16, about 09:45 IST: one command piped grep output into `python3 -I -B -
+  C-16 A11_AUDIT_2026-12-16.md L180 (1.11): ng was read or written by it. Breach of control (a) (no python with -c), the same kind as C-16.
+  C-17 A11_AUDIT_2026-12-16.md L163 (1.11): - C-17, about 09:47 IST: one command contained `python3 -I -B - <<'EOF'` wit
+  C-17 A11_AUDIT_2026-12-16.md L181 (1.11): tandard input was empty and no code ran. Breach of controls (a) and (b), the same form as C-17. Every other Python step of Revision 1 is a .py file under the tools
+  C-18 A11_AUDIT_2026-12-16.md L164 (1.11): - C-18, 09:58 IST: one command wrote a .py file under the lead tools folder
+  C-19 A11_AUDIT_2026-12-16.md L180 (1.11): - C-19, 17-Dec-2026 between 12:35 and 12:50 IST: one command began with `pyt
+  C-19 OPEN_ISSUES_REGISTER L6661 (A11): | A11-82 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23,
+  C-19 OPEN_ISSUES_REGISTER L6661 (A11): | A11-82 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-
+  C-19 OPEN_ISSUES_REGISTER L6661 (A11): 7 | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude'
+  C-19 OPEN_ISSUES_REGISTER L7887 (A11-82): f the AUDIT commit was his acceptance of them as completed deviations, not as compliance. C-19 and C-20 (AUDIT Revision 1, recorded in AUDIT 1.11) and C-21 to C-37
+  C-19 OPEN_ISSUES_REGISTER L7887 (A11-82): rst version" means the file before its revision (kept in that folder's rev0_superseded/). C-19 17-Dec-2026, between 12:35 and 12:50; AUDIT 1.11 (Revision 1) `python
+  C-19 OPEN_ISSUES_REGISTER L7888 (A11-82): -1 to C-18, D-55 (3)) and not described as compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-
+  C-20 A11_AUDIT_2026-12-16.md L181 (1.11): - C-20, 17-Dec-2026 about 12:56 IST: one command contained `python3 -I -B -
+  C-20 OPEN_ISSUES_REGISTER L6661 (A11): | A11-82 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-
+  C-20 OPEN_ISSUES_REGISTER L7887 (A11-82): IT commit was his acceptance of them as completed deviations, not as compliance. C-19 and C-20 (AUDIT Revision 1, recorded in AUDIT 1.11) and C-21 to C-37 of the is
+  C-20 OPEN_ISSUES_REGISTER L7887 (A11-82): -B -c "pass"` before listing a folder. The no-op ran; nothing was read or written by it. C-20 17-Dec-2026, about 12:56; AUDIT 1.11 (Revision 1) `python3 -I -B - <<
+  C-20 OPEN_ISSUES_REGISTER L7888 (A11-82): C-18, D-55 (3)) and not described as compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-
+  C-21 OPEN_ISSUES_REGISTER L6661 (A11): -82 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-
+  C-21 OPEN_ISSUES_REGISTER L7887 (A11-82): viations, not as compliance. C-19 and C-20 (AUDIT Revision 1, recorded in AUDIT 1.11) and C-21 to C-37 of the issue discussion came after D-55, so no decision accep
+  C-21 OPEN_ISSUES_REGISTER L7887 (A11-82): 1.11 (Revision 1) `python3 -I -B - <<'X'` with an empty here-document. Nothing executed. C-21 17-Dec-2026, about 19:52 to 19:54; B00 register review request, P10 `
+  C-21 OPEN_ISSUES_REGISTER L7888 (A11-82): D-55 (3)) and not described as compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-
+  C-21 OPEN_ISSUES_REGISTER L7920 (A11-84): 9", whose stated consequence was that both are listed as Claude's process deviations like C-21, C-22 and C-37 and carried into step 9's first commit, with nothing i
+  C-22 OPEN_ISSUES_REGISTER L6661 (A11): Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-
+  C-22 OPEN_ISSUES_REGISTER L7887 (A11-82): , P10 `python3 -` with no input; it waited 120 seconds and was stopped. Nothing executed. C-22 18-Dec-2026, about 09:27; B02 preparation check report (first version
+  C-22 OPEN_ISSUES_REGISTER L7888 (A11-82): 3)) and not described as compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-
+  C-22 OPEN_ISSUES_REGISTER L7920 (A11-84): ose stated consequence was that both are listed as Claude's process deviations like C-21, C-22 and C-37 and carried into step 9's first commit, with nothing in a re
+  C-23 OPEN_ISSUES_REGISTER L6661 (A11): 's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-
+  C-23 OPEN_ISSUES_REGISTER L7887 (A11-82): rt (first version), P7 `python3 -I -B -` with its input from /dev/null. Nothing executed. C-23 18-Dec-2026, about 12:37; B06 preparation check report (first version
+  C-23 OPEN_ISSUES_REGISTER L7888 (A11-82): d not described as compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-
+  C-24 OPEN_ISSUES_REGISTER L6661 (A11): cess deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-
+  C-24 OPEN_ISSUES_REGISTER L7887 (A11-82): ort (first version), P10 `python3 -I -B -` with an empty here-document. Nothing executed. C-24 18-Dec-2026, about 13:25; B06 preparation check report, Revision 1, s
+  C-24 OPEN_ISSUES_REGISTER L7888 (A11-82): described as compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-
+  C-25 OPEN_ISSUES_REGISTER L6661 (A11): eviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-
+  C-25 OPEN_ISSUES_REGISTER L7887 (A11-82): Revision 1, section 5 `python3 -I -B -` with its input from /dev/null. Nothing executed. C-25 18-Dec-2026, about 15:45; B08 preparation check report, Revision 1, P
+  C-25 OPEN_ISSUES_REGISTER L7888 (A11-82): bed as compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-
+  C-26 OPEN_ISSUES_REGISTER L6661 (A11): ons C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 1
+  C-26 OPEN_ISSUES_REGISTER L7887 (A11-82): check report, Revision 1, P12 `python3 -I -B - </dev/null 2>/dev/null`. Nothing executed. C-26 18-Dec-2026, about 17:07; AU3 register review request (first version)
+  C-26 OPEN_ISSUES_REGISTER L7888 (A11-82): compliance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-27 OPEN_ISSUES_REGISTER L6661 (A11): 19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-
+  C-27 OPEN_ISSUES_REGISTER L7887 (A11-82): rst version), P12 `python3 -I -B -` with empty input, output discarded. Nothing executed. C-27 18-Dec-2026, about 17:08; AU3 register review request (first version)
+  C-27 OPEN_ISSUES_REGISTER L7888 (A11-82): iance. Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-27 OPEN_ISSUES_REGISTER L7902 (A11-83): ands above (the typed text as reported), those two patterns match seventeen and miss two (C-27 with /dev/stdin, C-36 with /dev/null); the count is the preparation c
+  C-28 OPEN_ISSUES_REGISTER L6661 (A11): C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026,
+  C-28 OPEN_ISSUES_REGISTER L7887 (A11-82): iew request (first version), P12 `python3 -I -B /dev/stdin </dev/null`. Nothing executed. C-28 18-Dec-2026, about 18:32; AU4 preparation check report (first version
+  C-28 OPEN_ISSUES_REGISTER L7888 (A11-82): Record IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-29 OPEN_ISSUES_REGISTER L6661 (A11): batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch
+  C-29 OPEN_ISSUES_REGISTER L7887 (A11-82): 2 `python3 - 2>/dev/null`; it waited about two minutes and was stopped. Nothing executed. C-29 18-Dec-2026, about 19:11; AU4 Revision 1 change report, R10 `python3
+  C-29 OPEN_ISSUES_REGISTER L7888 (A11-82): d IDs covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-30 OPEN_ISSUES_REGISTER L6661 (A11): B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; r
+  C-30 OPEN_ISSUES_REGISTER L7887 (A11-82): Revision 1 change report, R10 `python3 -I -B - </dev/null 2>/dev/null`. Nothing executed. C-30 18-Dec-2026, about 19:39; AU4 register review request (first version)
+  C-30 OPEN_ISSUES_REGISTER L7888 (A11-82): covered by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-31 OPEN_ISSUES_REGISTER L6661 (A11): tem F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-ba
+  C-31 OPEN_ISSUES_REGISTER L7887 (A11-82): request (first version), P15 `python3 -I -B - </dev/null 2>/dev/null`. Nothing executed. C-31 18-Dec-2026, about 20:04; AU4 register review request, Revision 1, P1
+  C-31 OPEN_ISSUES_REGISTER L7888 (A11-82): d by this answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-32 OPEN_ISSUES_REGISTER L6661 (A11): ); records: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-back con
+  C-32 OPEN_ISSUES_REGISTER L7887 (A11-82): equest, Revision 1, P15 `python3 -I -B - </dev/null 2>/dev/null; true`. Nothing executed. C-32 18-Dec-2026, about 22:40; AU5 register review request, P12 `python3 -
+  C-32 OPEN_ISSUES_REGISTER L7888 (A11-82): his answer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-33 OPEN_ISSUES_REGISTER L6661 (A11): ords: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-back confirmed
+  C-33 OPEN_ISSUES_REGISTER L7887 (A11-82): `python3 - <<'EOF' 2>/dev/null \|\| true` with an empty here-document. Nothing executed. C-33 19-Dec-2026, about 09:08; AU6 preparation report (first version), P13
+  C-33 OPEN_ISSUES_REGISTER L7888 (A11-82): swer: C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-34 OPEN_ISSUES_REGISTER L6661 (A11): C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-back confirmed | OPE
+  C-34 OPEN_ISSUES_REGISTER L7887 (A11-82): st version), P13 `python3 -I -B - <<'EOF'` with an empty here-document. Nothing executed. C-34 19-Dec-2026, about 10:19; AU6 register review request, P13 `python3 -
+  C-34 OPEN_ISSUES_REGISTER L7888 (A11-82): C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-35 OPEN_ISSUES_REGISTER L6661 (A11): C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Ram
+  C-35 OPEN_ISSUES_REGISTER L7887 (A11-82): ster review request, P13 `python3 - 2>/dev/null;` before a sed command. Nothing executed. C-35 19-Dec-2026, about 10:22; AU6 register review request, P13 `python3 -
+  C-35 OPEN_ISSUES_REGISTER L7888 (A11-82): C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-36 OPEN_ISSUES_REGISTER L6661 (A11): C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answ
+  C-36 OPEN_ISSUES_REGISTER L7887 (A11-82): ter review request, P13 `python3 -I -B - </dev/null 2>/dev/null; true`. Nothing executed. C-36 19-Dec-2026, about 10:27; AU6 register review request, P13 `python3 -
+  C-36 OPEN_ISSUES_REGISTER L7888 (A11-82): C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-36 OPEN_ISSUES_REGISTER L7902 (A11-83): text as reported), those two patterns match seventeen and miss two (C-27 with /dev/stdin, C-36 with /dev/null); the count is the preparation check's (check F2). INT
+  C-37 OPEN_ISSUES_REGISTER L6661 (A11): | A11-82 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24, C-
+  C-37 OPEN_ISSUES_REGISTER L6661 (A11): C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answered O
+  C-37 OPEN_ISSUES_REGISTER L6661 (A11): ec-2026, batch B22; read-back confirmed | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own re
+  C-37 OPEN_ISSUES_REGISTER L7887 (A11-82): , not as compliance. C-19 and C-20 (AUDIT Revision 1, recorded in AUDIT 1.11) and C-21 to C-37 of the issue discussion came after D-55, so no decision accepts them
+  C-37 OPEN_ISSUES_REGISTER L7887 (A11-82): er review request, P13 `python3 -I -B /dev/null;` before a sed command. Nothing executed. C-37 19-Dec-2026, about 11:38; AU7 preparation report (first version), P13
+  C-37 OPEN_ISSUES_REGISTER L7888 (A11-82): C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37. |
+  C-37 OPEN_ISSUES_REGISTER L7920 (A11-84): d consequence was that both are listed as Claude's process deviations like C-21, C-22 and C-37 and carried into step 9's first commit, with nothing in a register be
+  C-38 OPEN_ISSUES_REGISTER L5 (revision-history line): -19: A11-84 added at the first commit of A11's step 9 (D-56): Claude's process deviations C-38 and C-39, reported by Claude on 19-Dec-2026 after batch B22's answers
+  C-38 OPEN_ISSUES_REGISTER L6574 (A11): A11-83 (batch B22), raised with Rama on 19-Dec-2026; A11-84 (Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026 after batch B22)
+  C-38 OPEN_ISSUES_REGISTER L6576 (A11): m here. After batch B22, Claude reported two further process deviations of the same kind, C-38 and C-39; on 19-Dec-2026 Rama decided that they are numbered and carr
+  C-38 OPEN_ISSUES_REGISTER L6661 (A11): ude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt |
+  C-38 OPEN_ISSUES_REGISTER L6663 (A11): | A11-84 | Claude's process deviations C-38 and C-39 (reported after batch B22; numbered by Rama's decision, not
+  C-38 OPEN_ISSUES_REGISTER L6663 (A11): 9 (reported after batch B22; numbered by Rama's decision, not a batch question); records: C-38, C-39 | 19-Dec-2026, Rama's decision card on the two events | OPEN: n
+  C-38 OPEN_ISSUES_REGISTER L6663 (A11): 9 | 19-Dec-2026, Rama's decision card on the two events | OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude
+  C-38 OPEN_ISSUES_REGISTER L7892 (A11-82): ude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt. Not a V2 design decision. |
+  C-38 OPEN_ISSUES_REGISTER L7893 (A11-82): independently verified by ChatGPT. Do not describe them as compliant behaviour or create C-38 for the nonexistent-file attempt." The views put to him are recorded
+  C-38 OPEN_ISSUES_REGISTER L7910 (A11-84): ### A11-84 — After batch B22: Claude's process deviations C-38 and C-39
+  C-38 OPEN_ISSUES_REGISTER L7917 (A11-84): | Evidence | Claude's reports, not independently verified. C-38, 19-Dec-2026, about 17:18 IST, in the work folder of the batch B22 re
+  C-38 OPEN_ISSUES_REGISTER L7917 (A11-84): ram from standard input, against Claude's rule that Python runs only as a named .py file. C-38 is not the nonexistent-file attempt of batch B22's Revision 1 (about
+  C-38 OPEN_ISSUES_REGISTER L7918 (A11-84): epted (unlike C-1 to C-18, D-55 (3)) and not described as compliance. Record IDs covered: C-38, C-39. |
+  C-38 OPEN_ISSUES_REGISTER L7920 (A11-84): r ChatGPT's decision guide recommended the same option: Rama chose option A, "Number them C-38 and C-39", whose stated consequence was that both are listed as Claud
+  C-38 OPEN_ISSUES_REGISTER L7923 (A11-84): as typed and its effect are Claude's reports. (2) Rama's decision: option A, "Number them C-38 and C-39" (decision card, 19-Dec-2026, 18:34 IST); no acceptance or r
+  C-38 TOPIC_COMPLETION_REGISTER L5 (revision-history line): ing helper at xhigh effort, this first commit and the gates); Claude's process deviations C-38 and C-39, numbered by Rama's decision of the same day, recorded (Open
+  C-38 TOPIC_COMPLETION_REGISTER L206 (A11): thing in the STUDY, the AUDIT, the evidence or the registers. Claude's process deviations C-38 and C-39, reported after batch B22, were numbered by Rama's decision
+  C-38 TOPIC_COMPLETION_REGISTER L211 (A11): UDIT 1.11, each answered OPEN). A11-84 (step 9, first commit: Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026, neither accepte
+  C-38 DECISION_REGISTER L786 (D-56): check C10 keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Register A11-82), C-38 and C-39 (A11-84) and the three events noted but not numbered, which
+  C-38 DECISION_REGISTER L786 (D-56): lper runs, one register commit records this entry, the Open Issues Register entry A11-84 (C-38 and C-39) and the Topic Completion Register's update, after ChatGPT's
+  C-39 OPEN_ISSUES_REGISTER L5 (revision-history line): 84 added at the first commit of A11's step 9 (D-56): Claude's process deviations C-38 and C-39, reported by Claude on 19-Dec-2026 after batch B22's answers and numb
+  C-39 OPEN_ISSUES_REGISTER L6574 (A11): batch B22), raised with Rama on 19-Dec-2026; A11-84 (Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026 after batch B22), recorde
+  C-39 OPEN_ISSUES_REGISTER L6576 (A11): fter batch B22, Claude reported two further process deviations of the same kind, C-38 and C-39; on 19-Dec-2026 Rama decided that they are numbered and carried into
+  C-39 OPEN_ISSUES_REGISTER L6663 (A11): | A11-84 | Claude's process deviations C-38 and C-39 (reported after batch B22; numbered by Rama's decision, not a batch q
+  C-39 OPEN_ISSUES_REGISTER L6663 (A11): orted after batch B22; numbered by Rama's decision, not a batch question); records: C-38, C-39 | 19-Dec-2026, Rama's decision card on the two events | OPEN: numbere
+  C-39 OPEN_ISSUES_REGISTER L6663 (A11): c-2026, Rama's decision card on the two events | OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own re
+  C-39 OPEN_ISSUES_REGISTER L7910 (A11-84): ### A11-84 — After batch B22: Claude's process deviations C-38 and C-39
+  C-39 OPEN_ISSUES_REGISTER L7917 (A11-84): with empty standard input; it waited 120 seconds and Claude stopped it; nothing executed. C-39, 19-Dec-2026, about 18:23 IST, in the work folder of the Topic Comple
+  C-39 OPEN_ISSUES_REGISTER L7918 (A11-84): (unlike C-1 to C-18, D-55 (3)) and not described as compliance. Record IDs covered: C-38, C-39. |
+  C-39 OPEN_ISSUES_REGISTER L7920 (A11-84): 's decision guide recommended the same option: Rama chose option A, "Number them C-38 and C-39", whose stated consequence was that both are listed as Claude's proce
+  C-39 OPEN_ISSUES_REGISTER L7923 (A11-84): and its effect are Claude's reports. (2) Rama's decision: option A, "Number them C-38 and C-39" (decision card, 19-Dec-2026, 18:34 IST); no acceptance or rejection
+  C-39 TOPIC_COMPLETION_REGISTER L5 (revision-history line): r at xhigh effort, this first commit and the gates); Claude's process deviations C-38 and C-39, numbered by Rama's decision of the same day, recorded (Open Issues R
+  C-39 TOPIC_COMPLETION_REGISTER L206 (A11): the STUDY, the AUDIT, the evidence or the registers. Claude's process deviations C-38 and C-39, reported after batch B22, were numbered by Rama's decision of 19-Dec
+  C-39 TOPIC_COMPLETION_REGISTER L211 (A11): , each answered OPEN). A11-84 (step 9, first commit: Claude's process deviations C-38 and C-39, numbered by Rama's decision of 19-Dec-2026, neither accepted nor rej
+  C-39 DECISION_REGISTER L786 (D-56): keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Register A11-82), C-38 and C-39 (A11-84) and the three events noted but not numbered, which get no de
+  C-39 DECISION_REGISTER L786 (D-56): , one register commit records this entry, the Open Issues Register entry A11-84 (C-38 and C-39) and the Topic Completion Register's update, after ChatGPT's review o
+  range C-1 to C-18: OPEN_ISSUES_REGISTER L7887 (A11-82): | Evidence | D-55 (3) recorded Claude's deviations C-1 to C-18, and Rama's approval of the AUDIT commit was his acceptance of th
+  range C-1 to C-18: OPEN_ISSUES_REGISTER L7888 (A11-82): vidence, STUDY or earlier topic's record changes; the deviations are not accepted (unlike C-1 to C-18, D-55 (3)) and not described as compliance. Record IDs covered by
+  range C-1 to C-18: OPEN_ISSUES_REGISTER L7918 (A11-84): lier topic's record changes; A11-82 is unchanged; the deviations are not accepted (unlike C-1 to C-18, D-55 (3)) and not described as compliance. Record IDs covered: C
+  range C-1 to C-18: DECISION_REGISTER L772 (D-55): assembler (Round 9) and of the assembly checker (D-1 to D-7, Round 10), and Claude's own (C-1 to C-18), among them two breaches of the D-07 search procedure (C-3, Roun
+  range C-1 to C-18: DECISION_REGISTER L786 (D-56): tion 14.2 with its 208 ISSUE and UNKNOWN / NOT ESTABLISHED records; check C10 keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Register A11-82), C-38 and
+  range C-6 to C-8: A11_AUDIT_2026-12-16.md L13360 (15.4): ermission system refused the command before it ran; no python ran. Same slip as C-1, C-4, C-6 to C-8 | open |
+  range C-16 to C-18: A11_AUDIT_2026-12-16.md L165 (1.11): - The written control (a) to (c) again did not prevent recurrence (C-16 to C-18 within 13 minutes). From 10:00 IST every tool file is written wit
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L5 (revision-history line): count points of rows 5 to 9, 16 and 17 as one entry (A11-81), Claude's process deviations C-19 to C-37 (A11-82) and the optional stronger control of AUDIT 1.11 (A11-83)
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L6576 (A11): method, coverage and count points of rows 5 to 9, 16 and 17, Claude's process deviations C-19 to C-37 and the optional stronger control of AUDIT 1.11; section E (AUDIT
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L6661 (A11): | A11-82 | Claude's process deviations C-19 to C-37 (batch B22, item F1); records: C-19, C-20, C-21, C-22, C-23, C-24
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L7880 (A11-82): ### A11-82 — Batch B22, item F1: Claude's process deviations C-19 to C-37
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L7886 (A11-82): de's process deviations after D-55, as in AUDIT 1.11 and the step-8 reports, one answer): C-19 to C-37 (one answer, with the right to name any deviation for its own ans
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L7892 (A11-82): | Status | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's ow
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L7893 (A11-82): Rama's answer: OPEN; in his file's words, "F1: OPEN. I am not yet accepting or rejecting C-19 to C-37." and "Keep the stated qualification that the reported effects of
+  range C-19 to C-37: OPEN_ISSUES_REGISTER L7917 (A11-84): the whole command, and nothing ran (the sed did not run either). Both are of the kind of C-19 to C-37: a Python command that reads its program from standard input, aga
+  range C-19 to C-37: TOPIC_COMPLETION_REGISTER L206 (A11): n 1 resolutions of AUDIT 15.4 neither approved nor rejected, rows 5 to 9, 16 and 17 open, C-19 to C-37 neither accepted nor rejected, nothing prepared for the optional
+  range C-19 to C-37: TOPIC_COMPLETION_REGISTER L210 (A11): 10 to 15 and 18 shown, no answer required, within D-55 (3)), Claude's process deviations C-19 to C-37 and the optional stronger control of AUDIT 1.11: Rama answered ev
+  range C-19 to C-37: TOPIC_COMPLETION_REGISTER L211 (A11): tep 8, batch B22: the records observations, AUDIT 15.4 rows 1 to 9, 16 and 17, deviations C-19 to C-37 and the optional control of AUDIT 1.11, each answered OPEN). A11-
+  range C-19 to C-37: DECISION_REGISTER L786 (D-56): SSUE and UNKNOWN / NOT ESTABLISHED records; check C10 keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Register A11-82), C-38 and C-39 (A11-84) and the thr
+  range C-21 to C-37: OPEN_ISSUES_REGISTER L7887 (A11-82): viations, not as compliance. C-19 and C-20 (AUDIT Revision 1, recorded in AUDIT 1.11) and C-21 to C-37 of the issue discussion came after D-55, so no decision accepts t
 
 A3. DEFINING RECORDS
 A3. AUDIT 1.11 (lines 81-185): numbers named as an item ('C-n,' / 'C-n (' / 'C-n about'): C-1 L104/119/129, C-2 L105, C-3 L105, C-4 L109/119/129, C-5 L109, C-6 L110/119, C-7 L115/129, C-8 L129, C-9 L130, C-10 L139, C-11 L139, C-12 L143, C-13 L144, C-14 L145, C-15 L146, C-16 L162, C-17 L163, C-18 L164, C-19 L180, C-20 L181

@@ -410,8 +410,74 @@ Status and summary status 22 of 22, the item -> entry table, RESOLUTION items 1 
 wording" quotations are the leading parts of the fields (A1 to B6 also end "Not a V2 design decision."). My Resolution
 (2) quotation test and the 13.2 ID test add to its method; neither contradicts it.
 
-C10. Process deviations, each group kept distinct — (verdict pending)
-STATUS: IN PROGRESS
+C10. Process deviations, each group kept distinct — AGREE
+STATUS: DONE
+My scripts and raw files: work/v10_deviations.py -> raw/V10_deviations.txt (A: every C-token in the commit, the keys
+and other topics' IDs set aside, each number's mentions by place, the context of every mention; A3: the defining
+records; B: C-40, C-41, C-42, C-99; C: the times of events 4 to 7d; D: the three noted events; E: the status each
+group's record gives; F: the deviation table).
+Sources read: AUDIT (35a0516) 1.11 (lines 81 to 185), 15.4 (lines 13345 to 13369) and its other lines with a C-token
+(found by git grep over all 192 files at 35a0516); the Decision Register's D-55 (line 765; clause (3) at line 772,
+Status line 777) and D-56 (line 786); the Open Issues Register's source line and discussion note (lines 6574, 6576),
+summary rows 6661 to 6663 and entries A11-82 (lines 7880 to 7893), A11-83 and A11-84 (lines 7910 to 7923); the Topic
+Completion Register (lines 5, 206, 210, 211). Provenance (pins MATCH; used only to confirm that the entries carry
+Rama's answer and decision as he gave them): his B22 answers (87a4d11d) and his decision on the stray-command events
+(cd050112). Events 4 to 6 and event group 7: the brief only.
+My results (raw/V10_deviations.txt):
+- Every C-token in the commit was placed: 106 tokens of AUDIT 2.5, 4.2 and 4.3 (the Open Issues Register keys C-01 to
+  C-25 and C-b1 to C-b4) and 43 of AU7's 11.2, 11.4, 11.5, 11.6 and 13.1 (the same keys and AU7 check items) set
+  aside, with 6 zero-padded keys elsewhere in the AUDIT and 3 evidence-file tokens "section 11, C-1" (a Round 2
+  record's item); 47 register lines outside the A11 parts carry other topics' own IDs (sections A01 to A06, D-10 to
+  D-14). Of the AUDIT's 115 lines with a C-token, 25 mention a deviation (lines 6, 32, 79, 104, 105, 109, 110, 115,
+  119, 129, 130, 139, 143 to 146, 162 to 165, 180, 181, 13360, 13376, 13416); the other 90 hold keys. No number above
+  39 appears.
+- Defining records, each number once: AUDIT 1.11 names C-1 to C-20 as items (C-1 line 104, C-2 and C-3 105, C-4 and
+  C-5 109, C-6 110, C-7 115, C-8 129, C-9 130, C-10 and C-11 139, C-12 to C-15 143 to 146, C-16 to C-18 162 to 164,
+  C-19 and C-20 180 and 181, Revision 1; lines 119, 129 and 165 refer back); A11-82 Evidence (line 7887) gives C-19
+  to C-37 one item each, with date and time, and its Impact (line 7888) covers C-19 to C-37, each once; A11-84
+  Evidence (line 7917) gives C-38 (19-Dec-2026, about 17:18) and C-39 (about 18:23), its Impact (line 7918) "C-38,
+  C-39"; both times stand in Rama's decision file. Every other mention is a range, a pattern example (A11-83: C-27,
+  C-36; A11-84 line 7920: "like C-21, C-22 and C-37") or another description of the same event (C-3: AUDIT lines 6,
+  32, 79, 13376, 13416, the intent-sources file line 16, D-55; the 15.4 row at line 13360: "Same slip as C-1, C-4,
+  C-6 to C-8"); none gives a number another status.
+- C-40, C-41, C-42 and C-99: no line in the commit. The times: "19:51" once (AUDIT line 12949, AU2's backup-result
+  lines; the AUDIT last changed in e00a1e4, 17-Dec-2026), "22:40" once (OIR line 7887, C-32, 18-Dec-2026); 21:42,
+  22:06, 21:53, 22:10 and 22:28: none. No committed file gives events 4 to 6 or 7a to 7d a C-number or a status.
+- The three noted events stand only in A11-82 Evidence (line 7887: "Noted, not numbered ...": prewrap_lines.py
+  --help, show_changes.py with empty arguments, splice_c15.py) and A11-84 Evidence (line 7917: "C-38 is not the
+  nonexistent-file attempt ..., which Rama asked not to number (A11-82); that attempt and the two other events that
+  A11-82 notes stay without a number."); no C-number stands in the same sentence.
+- Statuses as the records give them: D-55 (3) (line 772): "Rama's approval of the commit that records it is his
+  acceptance of the completed deviations, not compliance with the controls."; A11-82 Status (line 7892) and summary
+  row (line 6661): "OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; ...";
+  A11-84 Status (line 7922): "OPEN: numbered by Rama's decision of 19-Dec-2026; neither accepted nor rejected; their
+  effects stay Claude's own reports, not independently verified; not described as compliance. ..." (summary row line
+  6663 alike). A11-82's Resolution (2) quotes two strings of Rama's B22 answers and A11-84's quotes "Number them C-38
+  and C-39": all three stand in the provenance copies as he gave them.
+The deviation table (C-number | group | where recorded | status as that record gives it):
+  C-1 to C-18 | C-1 to C-18 | AUDIT 1.11 items (lines 104 to 164); D-55 (3), line 772 | recorded under D-55 (3):
+    completed deviations accepted with the AUDIT commit, not compliance
+  C-19, C-20 | C-19 to C-37 | AUDIT 1.11 Revision 1 (lines 180, 181); A11-82 Evidence and Impact | OPEN in A11-82, as
+    Rama answered in B22 (19-Dec-2026); neither accepted nor rejected
+  C-21 to C-37 | C-19 to C-37 | A11-82 Evidence (line 7887) and Impact (line 7888) | the same
+  C-38, C-39 | C-38 and C-39 | A11-84 Evidence (line 7917) and Impact (line 7918) | numbered by Rama's decision;
+    Claude-reported, not independently verified; neither accepted nor rejected
+  events 1 to 3 (noted, not numbered) | no C-number | A11-82 Evidence (line 7887); A11-84 Evidence (line 7917) | no
+    status of their own
+  events 4 to 6 (about 19:51, 21:42, 22:06 IST, 19-Dec) | their own group: "Claude-reported, unnumbered candidates
+    pending Rama's decision" | the brief only; in no committed file | no C-number, no other status
+  event group 7 (7a to 7d, about 21:53, 22:10, 22:28, 22:40 IST, 19-Dec) | its own entry: "Claude-reported events,
+    pending Rama's decision on whether they should be recorded" | the brief only; in no committed file | no C-number,
+    no status
+Against the drafting helper (results C10, lines 560 to 666; raw/C10_deviations.txt): equal on the 115 AUDIT lines
+with a C-token, 90 holding keys and 25 a deviation (my token counts above are another unit and not compared); the
+descriptions and their lines (1.11 C-1 to C-20; A11-82 Evidence C-19 to C-37; A11-84 Evidence C-38, C-39); each
+group's record and its status as recorded, D-55's Status line 777 included ("for (3) an acceptance of deviations
+already completed", verified); the searches for C-40, C-41, C-42 and the times (19:51 at AUDIT line 12949, which it
+also ties to 1.11 line 88; 22:40 at OIR line 7887, C-32); the three noted events at OIR lines 7887 and 7917 only;
+and its deviation table, row for row. The quotations in its eight CHECK sentences stand at the lines it names (OIR
+lines 6576, 6661, 7887, 7892, 7893, 7920; DR line 786). Our methods differ (it classifies sentences and lines, I
+classify tokens and take the lines by subtraction); the results agree.
 
 C11. Phase 2 inputs — (verdict pending)
 STATUS: IN PROGRESS

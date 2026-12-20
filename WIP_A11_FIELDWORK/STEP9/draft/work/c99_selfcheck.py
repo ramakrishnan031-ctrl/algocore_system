@@ -2,20 +2,33 @@
 """C99 — the drafting helper's self-check (A11 step 9; read-only). Results form, section 7.
 
 Reads: the results file (draft/A11_STEP9_RESULTS_2026-12-19.txt); every committed file at 35a0516 (git show
-listings and git show of each file, through work/lib.py); the provenance copies under inputs/provenance/; the two
-briefs (only to tell a quotation of a brief from a quotation of a record); the raw files in draft/raw/.
-Writes raw/C99_selfcheck.txt. Deterministic; no timestamps.
+listings and git show of each file, through work/lib.py); the five registers at 7b83e37, the commit before A11 opened
+(git show 7b83e37:<path>, for quotations of an earlier wording); inputs/COMMITTED_PINS.tsv (paths only); the
+provenance copies under inputs/provenance/ and the two briefs (only to tell where a quotation that is not in a
+committed file comes from); the raw files in draft/raw/. Writes raw/C99_selfcheck.txt. Deterministic; no timestamps.
 
-  A. raw files: SHA-256 now against the values taken before every script was run again (all scripts were run again
+  A. raw files: SHA-256 now against the values printed before every script was run again (all scripts were run again
      from the shell just before this one; the values below were printed before that run);
-  B. quotations: every straight-quoted string of the results file, joined across its line wraps, looked up word for
-     word (white space collapsed) in the file and line its context cites, else in every committed file, else in the
-     provenance copies, the briefs or the raw files; an elided quotation ("..." or "…") is looked up piece by piece;
+  B. quotations: every straight-quoted string of the results file, joined across its line wraps, white space
+     collapsed; quotation marks are paired as opening and closing marks (a quotation inside a quotation is paired
+     inside it). From the results text around it (quoted text left out): the line numbers it gives within 160
+     characters before or after the quotation ("line N", "lines N-M, K and J", "L<n>" with 3 to 5 digits,
+     "<register> N", "N:"), and the files the text names within 300 characters before it, in the parenthesis right
+     after it, or earlier in its own section (AUDIT, STUDY, a register's short or full name, "register", D-nn for
+     the Decision Register, Annn-nn entries for the Open Issues Register, a document number, "brief", "provenance",
+     a raw file). The quotation is looked up word for word in the named files first, then in every committed file,
+     the registers at 7b83e37, the provenance copies, the briefs and the raw files. AT A CITED LINE: its first piece
+     begins within three lines of a line number given near it. An elided quotation ("..." or "…") is looked up piece
+     by piece, in order. A quotation holding a placeholder (<...>, "line N", "L<n>", "Bnn", "L..") is a form, not a
+     quotation: its literal parts are looked up. A quotation not found as written is looked up again with markup
+     (** and backquotes, backslashes) removed and typographic quotation marks made straight; that is said.
   C. IDs: every token of the form PREFIX-NN named in the results file, looked up in the AUDIT's records, the Open
-     Issues Register's A11 entries, or the committed text;
-  D. counts: every number in the text of each check section C01 to C15 that is not a line number, date, time,
-     section number or ID, looked up as a token in the raw files that the section names;
-  E. form: line lengths, statuses, the S9 items defined and listed, and words the briefs keep out.
+     Issues Register's A11 entries, the results file's own S9 items, or the committed text;
+  D. counts: every number in the text of each check section C01 to C15 and of sections 1 and 3 to 6 that is not a
+     line number, date, time, section number or ID, looked up as a token in the raw files that the section names
+     (sections 1 and 3 to 6: also the raw files named in the check sections they cite);
+  E. form: line lengths, statuses, the S9 items defined and listed, words the briefs keep out, quotation marks in
+     pairs, and forms the briefs do not allow (addresses, long hexadecimal strings, absolute paths).
 """
 import bisect
 import hashlib
@@ -38,6 +51,7 @@ ROOT = "/home/user/a11_step9_fieldwork"
 DRAFT = os.path.join(ROOT, "draft")
 RES = os.path.join(DRAFT, "A11_STEP9_RESULTS_2026-12-19.txt")
 RAWD = os.path.join(DRAFT, "raw")
+PARENT = "7b83e37"
 
 BEFORE = {
     "C00_pins.txt": "fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a",
@@ -114,7 +128,6 @@ class Src:
     """A file as one white-space-collapsed text, with the line number of each character offset."""
 
     def __init__(self, lines):
-        self.text = ""
         self.starts = []
         self.lnos = []
         parts = []
@@ -132,19 +145,6 @@ class Src:
     def line_at(self, off):
         return self.lnos[max(0, bisect.bisect_right(self.starts, off) - 1)] if self.lnos else 0
 
-    def spans(self, q):
-        """(first line, last line) of every occurrence of q."""
-        res = []
-        k = self.text.find(q)
-        while k >= 0:
-            res.append((self.line_at(k), self.line_at(k + len(q) - 1)))
-            k = self.text.find(q, k + 1)
-        return res
-
-
-CSRC = {p: Src(L) for p, L in COMMITTED.items()}
-CNORM = {p: s.text for p, s in CSRC.items()}
-
 
 def read_tree(base):
     d = {}
@@ -160,65 +160,233 @@ def read_tree(base):
     return d
 
 
-PROV = read_tree(os.path.join(ROOT, "inputs", "provenance"))
-BRIEFS = read_tree(os.path.join(ROOT, "briefs"))
-RAWS = {"draft/raw/" + n: open(os.path.join(RAWD, n), encoding="utf-8").read().split("\n")
-        for n in sorted(os.listdir(RAWD)) if n != "C99_selfcheck.txt"}
-OTHER = [("provenance", PROV), ("brief", BRIEFS), ("raw", RAWS)]
-ONORM = {(k, p): norm(" ".join(L)) for k, D in OTHER for p, L in D.items()}
+REGS = [lib.AFR, lib.OIR, lib.TCR, lib.DR, lib.SI]
+LINES = dict(COMMITTED)
+KIND = {p: "committed" for p in COMMITTED}
+for rp in REGS:
+    LINES[PARENT + ":" + rp] = lib.show_bytes(rp, PARENT).decode("utf-8").split("\n")
+    KIND[PARENT + ":" + rp] = "history"
+for kind, D in (("provenance", read_tree(os.path.join(ROOT, "inputs", "provenance"))),
+                ("brief", read_tree(os.path.join(ROOT, "briefs")))):
+    for p in sorted(D):
+        LINES[p] = D[p]
+        KIND[p] = kind
+for n in sorted(os.listdir(RAWD)):
+    if n == "C99_selfcheck.txt":
+        continue
+    with open(os.path.join(RAWD, n), encoding="utf-8") as f:
+        LINES["draft/raw/" + n] = f.read().split("\n")
+    KIND["draft/raw/" + n] = "raw"
+SRC = {p: Src(L) for p, L in LINES.items()}
+KORDER = ["committed", "history", "provenance", "brief", "raw"]
+ORDER = sorted(SRC, key=lambda p: (KORDER.index(KIND[p]), p))
 
-HINTS = [(re.compile(r"\bAUDIT\b"), lib.AUDIT), (re.compile(r"\bSTUDY\b"), lib.STUDY),
-         (re.compile(r"\bAFR\b|Audit Findings Register"), lib.AFR),
-         (re.compile(r"\bOIR\b|Open Issues Register"), lib.OIR),
-         (re.compile(r"\bTCR\b|Topic Completion Register"), lib.TCR),
-         (re.compile(r"\bDR\b|Decision Register"), lib.DR),
-         (re.compile(r"intent-sources"), lib.INTENT)]
 
+def strip_mk(s):
+    s = s.replace("**", "").replace("`", "").replace("\\", "")
+    for a, b in (("\u2018", "'"), ("\u2019", "'"), ("\u201c", '"'), ("\u201d", '"')):
+        s = s.replace(a, b)
+    return s
+
+
+SSRC = {}
+
+
+def ssrc(p):
+    if p not in SSRC:
+        SSRC[p] = Src([strip_mk(x) for x in LINES[p]])
+    return SSRC[p]
+
+
+SHORT = {lib.AUDIT: "AUDIT", lib.STUDY: "STUDY", lib.INTENT: "INTENT-SOURCES", lib.AFR: "AFR", lib.OIR: "OIR",
+         lib.TCR: "TCR", lib.DR: "DR", lib.SI: "SI"}
+
+
+def short(p):
+    if p is None:
+        return "-"
+    if p in SHORT:
+        return SHORT[p]
+    k = KIND.get(p)
+    if k == "committed":
+        return ("A11/" + p[len(lib.A11DIR):]) if p.startswith(lib.A11DIR) else p
+    if k == "history":
+        return "%s %s" % (SHORT[p.split(":", 1)[1]], "at " + PARENT)
+    if k == "raw":
+        return "raw/" + os.path.basename(p)
+    return "%s:%s" % (k, os.path.basename(p))
+
+
+PINS = {}
+with open(os.path.join(ROOT, "inputs", "COMMITTED_PINS.tsv"), encoding="utf-8") as f:
+    for ln in f:
+        c = ln.rstrip("\n").split("\t")
+        if c and c[0] and not c[0].startswith("#") and "/" in c[0]:
+            PINS[os.path.basename(c[0])] = c[0]
+
+
+def byname(base):
+    if base in PINS and PINS[base] in COMMITTED:
+        return PINS[base]
+    hits = [p for p in sorted(COMMITTED) if os.path.basename(p) == base]
+    return hits[0] if hits else None
+
+
+HINTS = [(re.compile(r"\bAUDIT\b"), [lib.AUDIT]), (re.compile(r"\bSTUDY\b"), [lib.STUDY]),
+         (re.compile(r"\bAFR\b|Audit Findings Register"), [lib.AFR]),
+         (re.compile(r"\bOIR\b|Open Issues Register|\bA\d\d-\d\d\b"), [lib.OIR]),
+         (re.compile(r"\bTCR\b|Topic Completion Register"), [lib.TCR]),
+         (re.compile(r"\bDR\b|Decision Register|\bD-\d\d\b"), [lib.DR]),
+         (re.compile(r"\bSI\b|Source Inventory"), [lib.SI]),
+         (re.compile(r"(?i)intent-sources|intent sources"), [lib.INTENT]),
+         (re.compile(r"\bDocument 04\b"), [byname("04_TOPIC_INVESTIGATION_WORKFLOW_AND_AI_CONTINUITY_PROTOCOL_"
+                                                  "2026-11-03.md")]),
+         (re.compile(r"\bDocument 05\b"), [byname("05_PROJECT_GOVERNANCE_AND_DECISION_CONTROL_2026-11-03.md")]),
+         (re.compile(r"\bDocument 07\b"), [byname("07_REPOSITORY_DOCUMENTATION_AND_RECORD_MANAGEMENT_2026-11-03.md")]),
+         (re.compile(r"\bDocument 08\b"), [byname("08_LEGACY_STUDY_AND_AUDIT_METHODOLOGY_2026-11-03.md")]),
+         (re.compile(r"(?i)\bregisters?\b"), REGS),
+         (re.compile(r"\b1c164c9\b|\b%s\b|\bold line\b" % PARENT), [PARENT + ":" + rp for rp in REGS]),
+         (re.compile(r"(?i)\bbriefs?\b"), [p for p in ORDER if KIND[p] == "brief"]),
+         (re.compile(r"(?i)\bprovenance\b"), [p for p in ORDER if KIND[p] == "provenance"])]
+EVID = re.compile(r"\b(A11_[A-Z][A-Z_]+_2026-12-\d\d\.md)")
+RAWN = re.compile(r"raw/(C\d\d[A-Za-z0-9_]*\.txt)")
+
+
+def named(text):
+    """Files the text names, nearest the end of the text first (each list of a hint in its own order)."""
+    hits = []
+    for rx, paths in HINTS:
+        for m in rx.finditer(text):
+            hits.append((m.start(), [x for x in paths if x]))
+    for m in EVID.finditer(text):
+        p = byname(m.group(1))
+        if p:
+            hits.append((m.start(), [p]))
+    for m in RAWN.finditer(text):
+        p = "draft/raw/" + m.group(1)
+        if p in SRC:
+            hits.append((m.start(), [p]))
+    seq = []
+    for _, paths in sorted(hits, key=lambda h: -h[0]):
+        for x in paths:
+            if x not in seq:
+                seq.append(x)
+    return seq
+
+
+# ------------------------------------------------------------------------------------------------------------- results text
 with open(RES, encoding="utf-8") as f:
     RL = f.read().split("\n")
-# the results text joined across line wraps, with a map from character offset to results line
-JT = []
-OFF = []
-for i, ln in enumerate(RL):
+RESTXT = "\n".join(RL)
+line_starts = []
+parts_j = []
+o = 0
+for ln in RL:
     s = ln.strip()
-    if not s:
-        s = ""
-    JT.append(s)
-    OFF.append(i + 1)
-joined = ""
-starts = []
-for s, n in zip(JT, OFF):
-    starts.append((len(joined), n))
-    joined += s + " "
+    line_starts.append(o)
+    parts_j.append(s)
+    o += len(s) + 1
+joined = " ".join(parts_j)
 
 
 def res_line(off):
-    lo = 0
-    for (o, n) in starts:
-        if o <= off:
-            lo = n
+    return bisect.bisect_right(line_starts, off)
+
+
+SECT_HEADS = []
+for i, ln in enumerate(RL):
+    m = re.match(r"^(C\d\d)\. ", ln) or re.match(r"^(\d)\. [A-Z]", ln)
+    if m:
+        SECT_HEADS.append((i + 1, m.group(1)))
+
+
+def sect_of(lno):
+    s, start = "top", 1
+    for n, c in SECT_HEADS:
+        if n <= lno:
+            s, start = c, n
         else:
             break
-    return lo
+    return s, start
 
 
-def find_in_lines(L, q, n=None, span=3):
-    """Line (1-based) where q starts, searching lines n-span..n+span joined (or the whole file)."""
-    if n is not None:
-        a = max(0, n - 1 - span)
-        b = min(len(L), n + span)
-        rng = range(a, b)
-    else:
-        rng = range(len(L))
-    for i in rng:
-        for k in range(0, 6):
-            if i + k >= len(L):
-                break
-            if q in norm(" ".join(L[i:i + k + 1])):
-                return i + 1
-            if k == 0 and len(norm(L[i])) >= len(q) + 400:
-                break
-    return None
+OPEN_PREV = set(" ([{'\"/\u2014\u2013-")
+CLOSE_NEXT = set(" .,;:)]}!?'\"/\u2014\u2013-")
+
+
+def pair_quotes(t):
+    """Pairs (opening index, closing index) of straight quotation marks, nested pairs included; unpaired marks."""
+    stack = []
+    pairs = []
+    ambig = []
+    unpaired = []
+    for i, ch in enumerate(t):
+        if ch != '"':
+            continue
+        prev = t[i - 1] if i > 0 else " "
+        nxt = t[i + 1] if i + 1 < len(t) else " "
+        can_open = prev in OPEN_PREV and not nxt.isspace() and (nxt not in ")]},.;:" or t[i + 1:i + 4] == "...")
+        can_close = nxt in CLOSE_NEXT and not prev.isspace()
+        if can_open and not can_close:
+            closing = False
+        elif can_close and not can_open:
+            closing = True
+        else:
+            ambig.append(i)
+            closing = bool(stack)
+        if closing and stack:
+            pairs.append((stack.pop(), i))
+        elif closing:
+            unpaired.append(i)
+        else:
+            stack.append(i)
+    unpaired.extend(stack)
+    return sorted(pairs), sorted(ambig), sorted(unpaired)
+
+
+PAIRS, ODD, UNPAIRED = pair_quotes(joined)
+mk = list(joined)
+for a, b in PAIRS:
+    for i in range(a + 1, b):
+        mk[i] = " "
+masked = "".join(mk)
+
+NUMSEQ = r"(\d{1,5}(?:\s?(?:-|to)\s?\d{1,5})?(?:(?:,\s?|\sand\s)\d{1,5}(?:\s?(?:-|to)\s?\d{1,5})?)*)"
+LINE_TOK = re.compile(r"\b(?:lines?\s?|L(?=\d{3,5}\b))" + NUMSEQ)
+REGSEQ = r"(\d{2,5}(?![.\d])(?:\s?-\s?\d{1,5})?(?:(?:,\s?|\sand\s)\d{2,5}(?![.\d])(?:\s?-\s?\d{1,5})?)*)"
+REG_TOK = re.compile(r"\b(?:AFR|OIR|TCR|DR|SI)\s(?:line\s)?" + REGSEQ)
+COLON_TOK = re.compile(r"(?<![\w.,:-])(\d{3,5})(?:-(\d{3,5}))?:(?=\s)")
+
+
+def fix_range(a, b):
+    a = int(a)
+    if b is None:
+        return (a, a)
+    sa, sb = str(a), str(b)
+    bb = int(sb)
+    if bb < a and len(sb) < len(sa):
+        bb = int(sa[:len(sa) - len(sb)] + sb)
+    return (a, bb)
+
+
+def ranges(seq):
+    res = []
+    for part in re.split(r",\s?|\sand\s", seq):
+        m = re.match(r"(\d{1,5})(?:\s?(?:-|to)\s?(\d{1,5}))?$", part.strip())
+        if m:
+            res.append(fix_range(m.group(1), m.group(2)))
+    return res
+
+
+def cited_near(text):
+    res = []
+    for t in LINE_TOK.finditer(text):
+        res += ranges(t.group(1))
+    for t in REG_TOK.finditer(text):
+        res += ranges(t.group(1))
+    for t in COLON_TOK.finditer(text):
+        res.append(fix_range(t.group(1), t.group(2)))
+    return sorted(set(res))
 
 
 def pieces(q):
@@ -226,94 +394,187 @@ def pieces(q):
     return [x for x in ps if len(x) >= 4]
 
 
-def located(q, path_norm):
-    return all(x in path_norm for x in pieces(q)) if pieces(q) else False
+def find_seq(src, ps, limit=400):
+    """Every in-order occurrence of the pieces ps in src.text: list of (first line, last line)."""
+    t = src.text
+    res = []
+    k = t.find(ps[0])
+    while k >= 0 and len(res) < limit:
+        cur = k + len(ps[0])
+        last = cur - 1
+        ok = True
+        for x in ps[1:]:
+            j = t.find(x, cur)
+            if j < 0:
+                ok = False
+                break
+            cur = j + len(x)
+            last = cur - 1
+        if not ok:
+            break
+        res.append((src.line_at(k), src.line_at(last)))
+        k = t.find(ps[0], k + 1)
+    return res
 
+
+def near(m, cited):
+    return any(a - 3 <= m[0] <= b + 3 for (a, b) in cited)
+
+
+def cand_order(seq):
+    res = []
+    seen = set()
+    for p in list(seq) + ORDER:
+        if p in SRC and p not in seen:
+            seen.add(p)
+            res.append(p)
+    return res
+
+
+def lookup(ps, cited, order):
+    """(at a cited line?, path, matches, stripped) for the pieces ps; path None if not found."""
+    cache = {}
+
+    def ms(p, stripped):
+        if (p, stripped) not in cache:
+            if stripped:
+                cache[(p, stripped)] = find_seq(ssrc(p), [strip_mk(x) for x in ps])
+            else:
+                cache[(p, stripped)] = find_seq(SRC[p], ps)
+        return cache[(p, stripped)]
+
+    if cited:
+        for p in order:
+            for stripped in (False, True):
+                at = [m for m in ms(p, stripped) if near(m, cited)]
+                if at:
+                    return True, p, at, stripped
+    for p in order:
+        for stripped in (False, True):
+            if ms(p, stripped):
+                return False, p, ms(p, stripped), stripped
+    return False, None, [], False
+
+
+FORM_RX = re.compile(r"<[^<>\"]{1,40}>|\bline N\b|L<n>|\bBnn\b|\bL\.\.")
 
 # ------------------------------------------------------------------------------------------------------------- B
 W("=" * 100)
-W("B. QUOTATIONS (straight double quotes; joined across line wraps; white space collapsed)")
-segs = joined.split('"')
-pos = 0
-quotes = []
-for k, sgm in enumerate(segs):
-    if k % 2 == 1:
-        quotes.append((pos, sgm))
-    pos += len(sgm) + 1
-stats = {}
+W("B. QUOTATIONS (straight double quotes, paired; joined across line wraps; white space collapsed)")
+W("  quotation marks in the results file: %d; pairs: %d; marks paired by position alone: %d %s" % (
+    joined.count('"'), len(PAIRS), len(ODD), ["results line %d" % res_line(i) for i in ODD]))
+LONGP = [(res_line(a), res_line(b)) for a, b in PAIRS if b - a > 400]
+W("  pairs longer than 400 characters (results lines): %s" % (LONGP or "none"))
+W("  unpaired marks: %s" % (["results line %d" % res_line(i) for i in UNPAIRED] or "none"))
 rows_b = []
-for (off, q) in quotes:
-    qn = norm(q)
-    if len(qn) < 4:
-        stats["short (under 4 characters), not looked up"] = stats.get("short (under 4 characters), not looked up",
-                                                                         0) + 1
+short_q = []
+done_outer = []
+inner_ok = 0
+for (a, b) in PAIRS:
+    off, end = a + 1, b
+    qn = norm(joined[off:end])
+    rl = res_line(off)
+    sc, s0 = sect_of(rl)
+    blank = any(RL[i].strip() == "" for i in range(rl - 1, res_line(end)))
+    outer = [x for x in done_outer if x[0] < a and b < x[1]]
+    if outer:
+        inner_ok += 1
         continue
-    before = joined[max(0, off - 220):off]
-    after = joined[off + len(q) + 1:off + len(q) + 40]
-    mline = None
-    ma = re.match(r"\s*\((?:[^()]*?, )?lines? (\d{1,5})", after)
-    if ma:
-        mline = int(ma.group(1))
+    if len(qn) < 4:
+        short_q.append((rl, qn))
+        continue
+    cited = cited_near(masked[max(0, a - 160):a] + " | " + masked[b + 1:b + 161])
+    mpar = re.match(r"\s*[.,;:]?\s*\(([^()]{0,160})", masked[b + 1:b + 200])
+    near_names = named(mpar.group(1) if mpar else "") + named(masked[max(0, a - 300):a])
+    sect_names = named(masked[line_starts[s0 - 1]:a])
+    nset = set(near_names) | set(sect_names)
+    order = cand_order(near_names + sect_names)
+    if FORM_RX.search(qn):
+        lits = [x.strip(" ,;:.") for x in re.split(FORM_RX.pattern + r"|\.\.\.|…", qn)]
+        lits = [x for x in lits if len(x) >= 4]
+        where = None
+        for p in order:
+            if lits and all(x in SRC[p].text for x in lits):
+                where = p
+                break
+        if where:
+            det = "literal parts %s found in %s%s" % (lits, short(where), "" if where in nset else
+                                                        " (file not named)")
+        elif not lits:
+            det = "no literal part of 4 characters"
+        else:
+            det = "literal parts %s not found together in any file read" % lits
+        rows_b.append((rl, sc, "FORM", det, qn, cited, near_names, blank))
+        continue
+    ps = pieces(qn) or [qn]
+    at, p, mm, stripped = lookup(ps, cited, order)
+    if p is None:
+        rows_b.append((rl, sc, "NOT FOUND", "-", qn, cited, near_names, blank))
+        continue
+    done_outer.append((a, b))
+    kind = KIND[p]
+    if at:
+        st = "AT A CITED LINE" + ("" if p in nset else ", FILE NOT NAMED")
+    elif p in nset:
+        st = "IN A NAMED FILE"
     else:
-        mb = list(re.finditer(r"\blines? (\d{1,5})(?:-\d{1,5})?\b[^\"]{0,40}$", before))
-        if mb:
-            mline = int(mb[-1].group(1))
-    hint = None
-    best = -1
-    for rx, path in HINTS:
-        for m in rx.finditer(before):
-            if m.start() > best:
-                best = m.start()
-                hint = path
-    status = None
-    where = None
-    cands = ([hint] if hint else []) + [p for p in COMMITTED if p != hint]
-    if mline is not None:
-        for p in cands:
-            if p not in COMMITTED:
-                continue
-            ok = True
-            first = None
-            for x in (pieces(qn) or [qn]):
-                f_ = find_in_lines(COMMITTED[p], x, mline)
-                if f_ is None:
-                    ok = False
-                    break
-                first = first or f_
-            if ok:
-                status = "VERBATIM AT CITED LINE"
-                where = "%s:%d" % (p, first)
-                break
-    if status is None:
-        for p in cands:
-            if p in CNORM and located(qn, CNORM[p]) or (p in CNORM and qn in CNORM[p]):
-                f_ = find_in_lines(COMMITTED[p], (pieces(qn) or [qn])[0])
-                status = "VERBATIM IN COMMITTED FILE" + (" (cited line %d not matched)" % mline if mline else "")
-                where = "%s:%s" % (p, f_)
-                break
-    if status is None:
-        for (kind, D) in OTHER:
-            for p in D:
-                if located(qn, ONORM[(kind, p)]) or qn in ONORM[(kind, p)]:
-                    f_ = find_in_lines(D[p], (pieces(qn) or [qn])[0])
-                    status = "VERBATIM IN %s COPY" % kind.upper()
-                    where = "%s:%s" % (p, f_)
-                    break
-            if status:
-                break
-    if status is None:
-        status = "NOT FOUND"
-        where = "-"
-    stats[status.split(" (")[0]] = stats.get(status.split(" (")[0], 0) + 1
-    rows_b.append((res_line(off), status, where, qn))
-for (rl, st, wh, qn) in rows_b:
-    if st != "VERBATIM AT CITED LINE":
-        W("  results line %d | %s | %s | \"%s\"" % (rl, st, wh, qn[:160]))
+        st = "IN A FILE NOT NAMED"
+    if kind != "committed":
+        st += " (%s)" % kind.upper()
+    flag = []
+    if stripped:
+        flag.append("found once markup is removed")
+    if len(ps) > 1 and mm[0][1] - mm[0][0] > 20:
+        flag.append("pieces %d lines apart" % (mm[0][1] - mm[0][0]))
+    if not at and len(mm) >= 5:
+        flag.append("%s%d occurrences in the file: a label or recurring phrase" % ("" if len(mm) < 400 else "at least ",
+                                                                                   len(mm)))
+    det = "%s:%s%s" % (short(p), ",".join(str(m[0]) for m in mm[:6]) + (" ..." if len(mm) > 6 else ""),
+                       (" [" + "; ".join(flag) + "]") if flag else "")
+    rows_b.append((rl, sc, st, det, qn, cited, near_names, blank))
+
+
+def listed_b(r):
+    rl, sc, st, det, qn, cited, nn, blank = r
+    if blank or "markup" in det:
+        return True
+    if st == "AT A CITED LINE":
+        return False
+    if st == "IN A NAMED FILE" and not cited:
+        return False
+    return True
+
+
 W("")
-W("  B.summary:")
+W("  B.1 Listed for review: every quotation not at a line cited near it while lines are cited near it, every one")
+W("      found outside the committed files or outside the files its text names, every form, every one found only")
+W("      once markup is removed, every one not found and every one that spans a blank line:")
+for r in rows_b:
+    if not listed_b(r):
+        continue
+    rl, sc, st, det, qn, cited, nn, blank = r
+    W("  results line %d [%s] | %s | %s | lines cited near it %s | names near it %s%s" % (
+        rl, sc, st, det, ",".join("%d-%d" % c if c[0] != c[1] else str(c[0]) for c in cited) or "-",
+        ",".join(short(x) for x in nn[:3]) + (" ..." if len(nn) > 3 else "") or "-",
+        " | SPANS A BLANK LINE" if blank else ""))
+    W("      \"%s\"" % qn[:220])
+W("")
+W("  B.2 Summary:")
+stats = {}
+for r in rows_b:
+    key = r[2] + (" (markup removed)" if "markup" in r[3] else "")
+    stats[key] = stats.get(key, 0) + 1
 for k in sorted(stats):
-    W("    %s: %d" % (k, stats[k]))
-W("  (quotations found at their cited line are counted, not listed)")
+    W("    %-48s %d" % (k, stats[k]))
+W("    %-48s %d" % ("listed in B.1", sum(1 for r in rows_b if listed_b(r))))
+W("    %-48s %d" % ("inside a quotation found as a whole (not apart)", inner_ok))
+W("    %-48s %d" % ("short (under 4 characters), not looked up", len(short_q)))
+W("    %-48s %d" % ("quotation pairs in all", len(PAIRS)))
+W("    short ones: %s" % "; ".join("line %d \"%s\"" % (x, y) for x, y in short_q))
+W("")
+W("  B.3 Every quotation looked up, by results line: status | file:first line of each match | first 70 characters")
+for (rl, sc, st, det, qn, cited, nn, blank) in rows_b:
+    W("    %4d %-4s %-34s %-36s \"%s\"" % (rl, sc, st[:34], det.split(" [")[0][:36], qn[:70]))
 W("")
 
 # ------------------------------------------------------------------------------------------------------------- C
@@ -323,26 +584,27 @@ A = COMMITTED[lib.AUDIT]
 recs = lib.parse_audit_records(A)
 ids = lib.audit_ids(A, recs)
 summ, ents = lib.parse_oir_a11(COMMITTED[lib.OIR])
-RESTXT = "\n".join(RL)
 defined_s9 = set(re.findall(r"^(S9-[DP]\d\d)\b", RESTXT, re.M))
 TOK = re.compile(r"(?<![\w-])([A-Z][A-Z0-9]{0,5}-\d{1,3}[a-c]?)(?![\w-])")
-allc = "\n".join(CNORM[p] for p in sorted(CNORM))
+allc = "\n".join(SRC[p].text for p in ORDER if KIND[p] == "committed")
 kinds = {}
 notfound = []
 for t in sorted(set(TOK.findall(RESTXT))):
     pre = t.split("-")[0]
-    if re.fullmatch(r"FP|RQ|SB|XF|GT|SH|LC", pre):
+    if re.fullmatch(r"L\d+", pre):
+        k = "line range L<n>-<n> (not an ID)"
+        ok = True
+    elif re.fullmatch(r"FP|RQ|SB|XF|GT|SH|LC", pre):
         k = "record"
-        ok = t in ids or ("named in the AUDIT, not a record" if re.search(r"\b%s\b" % t, CNORM[lib.AUDIT]) else
-                          False)
+        ok = t in ids or re.search(r"(?<![\w-])%s(?![\w-])" % t, SRC[lib.AUDIT].text) is not None
     elif pre == "A11":
         k = "A11 entry"
         ok = t in ents and t in summ
     elif pre == "S9":
         k = "S9 item"
-        ok = t in defined_s9 or (t == "S9-P02")
+        ok = t in defined_s9
     else:
-        k = "other (%s)" % pre if pre in ("C", "D", "IS", "IC", "RS", "A", "B", "R", "RO", "CI") else "other"
+        k = "other (%s)" % pre
         ok = re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(t), allc) is not None
     kinds.setdefault(k, [0, 0])
     kinds[k][0] += 1
@@ -351,35 +613,65 @@ for t in sorted(set(TOK.findall(RESTXT))):
     else:
         notfound.append((k, t))
 for k in sorted(kinds):
-    W("  %-22s named %4d, found %4d" % (k, kinds[k][0], kinds[k][1]))
-W("  not found: %s" % (", ".join("%s (%s)" % (t, k) for k, t in notfound) or "none"))
+    W("  %-34s named %4d, found %4d" % (k, kinds[k][0], kinds[k][1]))
+W("  records named that are not a block or an n.4 row but are named in the AUDIT: %s" % (
+    ", ".join(t for t in sorted(set(TOK.findall(RESTXT))) if re.fullmatch(r"(?:FP|RQ|SB|XF|GT|SH|LC)-\d+[a-c]?", t)
+              and t not in ids) or "none"))
+W("  not found (each with the results text around it):")
+for k, t in notfound:
+    for m in re.finditer(r"(?<![\w-])%s(?![\w-])" % re.escape(t), joined):
+        W("    %s (%s), results line %d: ...%s..." % (t, k, res_line(m.start()),
+                                                    joined[max(0, m.start() - 90):m.end() + 40]))
+if not notfound:
+    W("    none")
 W("  S9 items defined (sections 3 and 4): %s" % ", ".join(sorted(defined_s9)))
 W("")
 
 # ------------------------------------------------------------------------------------------------------------- D
 W("=" * 100)
-W("D. COUNTS: NUMBERS IN EACH CHECK SECTION LOOKED UP IN THE RAW FILES IT NAMES")
-heads = [(i, m.group(1)) for i, ln in enumerate(RL) for m in [re.match(r"^(C\d\d)\. ", ln)] if m]
-end3 = next(i for i, ln in enumerate(RL) if ln.startswith("3. DISCREPANCIES"))
+W("D. COUNTS: NUMBERS IN EACH SECTION LOOKED UP IN THE RAW FILES IT NAMES")
 NUM = re.compile(r"(?<![\w.:/#-])(\d{1,3}(?:,\d{3})+|\d+)(?![\w:/-]|\.\d)")
 SKIP_BEFORE = re.compile(r"(?:\blines?|\bline\(s\)|\bL|\bl\.|\brows?|\bitems?|\bsections?|\bRounds?|\bbatch(?:es)?|"
                          r"\bpart|\bpoints?|\bsteps?|\bclauses?|\bRevision|\bto|\bversion|\(|\bfirst|\bpage|"
                          r"\bnumber|\bstage)\s*$")
+blocks = []
+heads = [(i, m.group(1)) for i, ln in enumerate(RL) for m in [re.match(r"^(C\d\d)\. ", ln)] if m]
+closing = [(i, m.group(1)) for i, ln in enumerate(RL) for m in [re.match(r"^(\d)\. [A-Z]", ln)] if m]
+allheads = sorted(heads + closing)
+for j, (i0, cid) in enumerate(allheads):
+    i1 = allheads[j + 1][0] if j + 1 < len(allheads) else len(RL)
+    if cid in ("2", "7"):
+        continue
+    blocks.append((cid, i0, i1))
+raw_of = {}
+for cid, i0, i1 in blocks:
+    raw_of[cid] = sorted(set(re.findall(r"raw/(C\d\d[A-Za-z0-9_]*\.txt)", "\n".join(RL[i0:i1]))))
 tot_d = [0, 0]
-for j, (i0, cid) in enumerate(heads):
-    i1 = heads[j + 1][0] if j + 1 < len(heads) else end3
+for cid, i0, i1 in blocks:
     text = "\n".join(RL[i0:i1])
-    raws = sorted(set(re.findall(r"raw/(C\d\d[A-Za-z0-9_]*\.txt)", text)))
+    raws = set(raw_of[cid])
+    if not cid.startswith("C"):
+        for c in set(re.findall(r"\b(C\d\d)\b", text)):
+            raws |= set(raw_of.get(c, []))
+        if cid == "1":
+            raws.add("C00_pins.txt")
+    raws = sorted(raws)
     rawtok = set()
     for r in raws:
         p = os.path.join(RAWD, r)
         if os.path.exists(p):
-            rawtok |= set(x.replace(",", "") for x in re.findall(r"\d[\d,]*", open(p, encoding="utf-8").read()))
-    # quotations are checked in B; numbers inside them are not counts of this check
+            with open(p, encoding="utf-8") as f:
+                rawtok |= set(x.replace(",", "") for x in re.findall(r"\d[\d,]*", f.read()))
+    # quotations are checked in B; numbers inside them are not counts of this section
     tq = re.sub(r'"[^"]*"', " ", re.sub(r"\s*\n\s*", " ", text))
+    # line numbers: a "line(s) N, M and K" / "lines N-M" / "L<n>" list, or "<register> N" (a register line)
+    lspans = [(t.start(1), t.end(1)) for t in LINE_TOK.finditer(tq)] + [(t.start(1), t.end(1))
+                                                                        for t in REG_TOK.finditer(tq)]
     miss = []
     n = 0
     for m in NUM.finditer(tq):
+        if any(x <= m.start() < y for x, y in lspans):
+            continue
         if SKIP_BEFORE.search(tq[max(0, m.start() - 14):m.start()]):
             continue
         v = m.group(1).replace(",", "")
@@ -387,11 +679,11 @@ for j, (i0, cid) in enumerate(heads):
             continue
         n += 1
         if v not in rawtok:
-            miss.append((v, norm(tq[max(0, m.start() - 50):m.end() + 30])))
+            miss.append((v, norm(tq[max(0, m.start() - 60):m.end() + 30])))
     tot_d[0] += n
     tot_d[1] += n - len(miss)
-    W("  %s: raw files %s; numbers %d; in the raw files %d; not in them %d" % (cid, raws or "none", n, n - len(miss),
-                                                                            len(miss)))
+    W("  %s: raw files %s; numbers %d; in the raw files %d; not in them %d" % (
+        cid if cid.startswith("C") else "section " + cid, ", ".join(raws) or "none", n, n - len(miss), len(miss)))
     for v, ctx in miss:
         W("     %s | ...%s..." % (v, ctx))
 W("  D.summary: numbers %d; found in the section's raw files %d; not found %d (each listed above)" % (
@@ -403,12 +695,26 @@ W("=" * 100)
 W("E. FORM")
 longl = [i + 1 for i, ln in enumerate(RL) if len(ln) > 120]
 W("  lines over 120 characters: %s" % (longl or "none"))
-W("  check headings C01 to C15: %s" % ", ".join(c for _, c in heads))
-W("  'Result:' lines: %d" % sum(1 for ln in RL if ln.startswith("Result:")))
+W("  check headings: %s" % ", ".join(c for _, c in heads))
+W("  closing section headings: %s" % ", ".join(c for _, c in closing))
 W("  'STATUS:' lines: %s" % [(i + 1, ln) for i, ln in enumerate(RL) if ln.startswith("STATUS:")])
+W("  'Result:' lines: %d" % sum(1 for ln in RL if ln.startswith("Result:")))
 listed = set(re.findall(r"\bS9-[DP]\d\d\b", "\n".join(RL[next(i for i, ln in enumerate(RL)
                                                                if ln.startswith("5.10 ")):])))
 W("  S9 items listed in 5.10 and after: %s" % ", ".join(sorted(listed)))
 W("  masked earlier-topic status wording in the results file: %d" % len(ELIDE.findall(RESTXT)))
 W("  'Handling: FOR CLAUDE.' lines: %d" % sum(1 for ln in RL if ln.strip() == "Handling: FOR CLAUDE."))
+W("  unpaired quotation marks: %s" % (["results line %d" % res_line(i) for i in UNPAIRED] or "none"))
+EMAIL = re.compile(r"[\w.+-]+\x40[\w-]+\.[A-Za-z]{2,}")
+IPV4 = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])")
+HEX = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{9,}(?![0-9a-fA-F])")
+ABS = re.compile(r"(?<![\w.])/(?:home|Users|mnt|root|var|opt|srv|etc)/[^\s\"')]*")
+WIN = re.compile(r"[A-Za-z]:" + "\\" * 2)
+CID = re.compile(r"\b[A-Z]{2}[0-9]{3,}\b")
+for name, rx in (("e-mail form", EMAIL), ("IPv4 form", IPV4), ("absolute path", ABS), ("drive-letter path", WIN),
+                 ("two capitals and 3+ digits", CID)):
+    hits = [(i + 1, m.group(0)) for i, ln in enumerate(RL) for m in rx.finditer(ln)]
+    W("  %s: %s" % (name, hits or "none"))
+hx = [(i + 1, m.group(0)) for i, ln in enumerate(RL) for m in HEX.finditer(ln) if len(m.group(0)) not in (40, 64)]
+W("  hexadecimal strings of 9 or more characters that are not 40 or 64 long: %s" % (hx or "none"))
 print("C99: wrote", out.close())

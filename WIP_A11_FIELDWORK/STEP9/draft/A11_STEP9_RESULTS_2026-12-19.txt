@@ -419,8 +419,40 @@ Found (raw/C06_study_refined.txt):
 Result: PASS on the coverage of the 197 points and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097); POINTS
 S9-P01 (combined dispositions, two counting conventions) and S9-P02 (A-015).
 
-C07. Inherited items and earlier topics
-STATUS: IN PROGRESS
+C07. Inherited items and earlier topics — PASS
+Scripts and raw files: work/c07_inherited.py -> raw/C07_inherited.txt.
+Sources read: the five registers at 7b83e37 (before A11 opened), at each of the 16 A11 commits 1c164c9 to 35a0516
+and at 35a0516; `git diff --name-status 7b83e37 35a0516`; AUDIT (35a0516) sections 2.4 (lines 442-615), 4.1
+(lines 1068-1290), 4.2 (lines 1291-1324), 4.3 (lines 1325-1328).
+Method (script docstring): a register line belongs to its last "## " heading; the A11 parts are "## A11 — ..." (AFR,
+OIR, TCR) and "## D-52" to "## D-56" (DR); the revision-history line is the preamble line "**Revision
+history:**"; changes found line by line (difflib) per commit and overall.
+Found (raw/C07_inherited.txt):
+- Files changed between 7b83e37 and 35a0516 (section A): 16 = 12 in the A11 topic folder + 4 registers (AFR, OIR,
+  TCR, DR); no other file; the Source Inventory unchanged.
+- Per commit (section B): in every register changed by an A11 commit, the revision-history line only grows (the
+  newer text begins with the older one, in every case) and every other changed line lies in an A11 part, with one
+  exception: commit 1c164c9 (A11 opened) changed the TCR's "## Topics not yet opened" line from "A11 to A17, A20,
+  A18 and A19, in that order ..." to "A12 to A17, A20, A18 and A19, in that order ..." (old line 200, new line 219):
+  A11 leaving that list when it was opened; no earlier topic's content. e00a1e4 changed no register.
+- Overall, 7b83e37 -> 35a0516 (section C): AFR 1899 -> 2353 lines (454 added lines, all in "## A11 —"); OIR 6570 ->
+  7923 (1353, all in "## A11 —"); TCR 200 -> 219 (19 in "## A11 —", and the line above); DR 723 -> 793 (70, in
+  D-52 to D-56); each also its revision-history line; SI unchanged. Non-A11 register differences: none, apart from
+  the revision-history lines and the TCR line above.
+- The 169 inherited items of 2.4 (section D; manifest forms L1 100, L2 9, M1 54, M2 6): 113 are rows of their
+  topic's section in the AFR, with the same text at the same line at both commits (and, for M1 rows, at the "AFR
+  L<n>" the manifest states); 56 are MATCH records of the earlier AUDITs, not entered in the AFR: 38 whose manifest
+  cell says "[table L..; not in AFR]" and 18 whose 4.1 entry gives the classification "MATCH (an AUDIT MATCH
+  record; the AFR holds ISSUE and UNKNOWN records only)"; their AUDIT files are among no changed files (section A).
+  Problems: none.
+- The 29 Open Issues Register entries of 4.2 (section E): each found as "### <ID> — " at the line 4.2 cites (25
+  entries; the four reference-only entries C-b1 to C-b4 cite none and were found by ID), at the same line at both
+  commits, the entry block identical at both commits. Problems: none.
+- So each inherited item and each of the 29 entries keeps its original topic, ID, owner, classification, status and
+  treatment in the registers; A11 recorded its own side in its own parts only (AUDIT 4.3, line 1327: "Every
+  inherited item and every register entry keeps its original topic, ID, owner, classification, status and
+  treatment; the AUDIT records A11's side only").
+Result: PASS.
 
 C08. Cross-topic handoffs and the boundary map
 STATUS: IN PROGRESS

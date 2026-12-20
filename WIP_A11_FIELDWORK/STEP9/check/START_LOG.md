@@ -242,3 +242,14 @@ PROGRESS_LOG.md line and the first backup.
    given 13:08 (corrected to 13:08 after the C01 backup had saved it), and the next backup line was first written as
    "13:10 IST" without running the date command (it gave 13:08; corrected before any backup). No other content
    changed.
+3. Context compactions: at about 13:17 IST and again at about 13:41 IST my working context was summarised and the
+   work resumed from the saved files (PROGRESS_LOG.md, this log, the report and the raw files), without re-running
+   anything already saved; recorded in PROGRESS_LOG.md (C04 line). No file content came from a reconstructed context
+   without being re-read or re-computed.
+4. 20-Dec-2026, about 14:03 IST (during C10): the foreground command `ls -la .../check/work/v10_deviations.py &&
+   python3 -I -B /home/user/a11_step9_fieldwork/check/work/v10_deviations.py && ...` ran past the tool's 300-second
+   time limit, and the harness moved it to the background (task bolivwexf) on its own; the common brief allows
+   foreground commands only. I stopped it at 14:08 IST by its process id (kill 25945; the task ended with exit code
+   143). It had written nothing: no raw/V10 file existed afterwards, and it writes only at its end. The script was
+   made faster (heading look-ups by bisection, regions computed only for lines that name a C-number) and rerun in
+   the foreground at 14:09 IST in 3 seconds.

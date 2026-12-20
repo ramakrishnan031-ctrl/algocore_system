@@ -1,0 +1,208 @@
+V10 process deviations (step9-checker, own script work/v10_deviations.py)
+A11 topic folder files at 35a0516: 12
+
+A. AUDIT 2.5 / 4.2 / 4.3 key tokens set aside: 106
+A. zero-padded tokens C-0n elsewhere: 18 A11_AUDIT_2026-12-16.md L10684 C-01; A11_AUDIT_2026-12-16.md L10685 C-02; A11_AUDIT_2026-12-16.md L10686 C-03; A11_AUDIT_2026-12-16.md L10687 C-04; A11_AUDIT_2026-12-16.md L10688 C-05; A11_AUDIT_2026-12-16.md L10689 C-06; A11_AUDIT_2026-12-16.md L10690 C-07; A11_AUDIT_2026-12-16.md L10691 C-08; A11_AUDIT_2026-12-16.md L10691 C-08; A11_AUDIT_2026-12-16.md L10692 C-09
+A. register lines with a C-token outside the A11 parts and line 5 (other topics' own IDs; not counted): 47
+    AUDIT_FINDINGS_REGISTER L129 (A01)
+    AUDIT_FINDINGS_REGISTER L331 (A02)
+    AUDIT_FINDINGS_REGISTER L562 (A03)
+    AUDIT_FINDINGS_REGISTER L706 (A04)
+    AUDIT_FINDINGS_REGISTER L708 (A04)
+    AUDIT_FINDINGS_REGISTER L1162 (A06)
+    AUDIT_FINDINGS_REGISTER L1174 (A06)
+    OPEN_ISSUES_REGISTER L608 (A02)
+    OPEN_ISSUES_REGISTER L2106 (A05)
+    OPEN_ISSUES_REGISTER L2174 (A05)
+    OPEN_ISSUES_REGISTER L2177 (A05)
+    OPEN_ISSUES_REGISTER L2189 (A05)
+    OPEN_ISSUES_REGISTER L2204 (A05)
+    OPEN_ISSUES_REGISTER L2219 (A05)
+    OPEN_ISSUES_REGISTER L2222 (A05)
+    OPEN_ISSUES_REGISTER L2264 (A05)
+    OPEN_ISSUES_REGISTER L2279 (A05)
+    OPEN_ISSUES_REGISTER L2519 (A05)
+    OPEN_ISSUES_REGISTER L2522 (A05)
+    OPEN_ISSUES_REGISTER L2534 (A05)
+    OPEN_ISSUES_REGISTER L2549 (A05)
+    OPEN_ISSUES_REGISTER L2564 (A05)
+    OPEN_ISSUES_REGISTER L2579 (A05)
+    OPEN_ISSUES_REGISTER L2594 (A05)
+    OPEN_ISSUES_REGISTER L2609 (A05)
+    OPEN_ISSUES_REGISTER L2624 (A05)
+    OPEN_ISSUES_REGISTER L2639 (A05)
+    OPEN_ISSUES_REGISTER L2654 (A05)
+    OPEN_ISSUES_REGISTER L2669 (A05)
+    OPEN_ISSUES_REGISTER L2684 (A05)
+    OPEN_ISSUES_REGISTER L2699 (A05)
+    OPEN_ISSUES_REGISTER L2714 (A05)
+    OPEN_ISSUES_REGISTER L2729 (A05)
+    OPEN_ISSUES_REGISTER L2744 (A05)
+    OPEN_ISSUES_REGISTER L2759 (A05)
+    TOPIC_COMPLETION_REGISTER L74 (A04)
+    TOPIC_COMPLETION_REGISTER L96 (A05)
+    DECISION_REGISTER L143 (D-10)
+    DECISION_REGISTER L145 (D-10)
+    DECISION_REGISTER L155 (D-11)
+    DECISION_REGISTER L157 (D-11)
+    DECISION_REGISTER L158 (D-11)
+    DECISION_REGISTER L171 (D-12)
+    DECISION_REGISTER L172 (D-12)
+    DECISION_REGISTER L185 (D-13)
+    DECISION_REGISTER L187 (D-13)
+    DECISION_REGISTER L199 (D-14)
+
+A2. EACH NUMBER: LINES NAMING IT SINGLY / IN A RANGE, BY PLACE
+  C-1  single  7, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3; A11_AUDIT_2026-12-16.m 15.4 x1; A11_HANDOFF_RECEIPT_AN - x2; A11_PROTECTION_FAILURE - x1
+  C-2  single  1, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-3  single 10, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.10 x1; A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 1.4 x1; A11_AUDIT_2026-12-16.m 15.5 x3; A11_AUDIT_2026-12-16.m 16.3 x1; A11_AUDIT_2026-12-16.m ? x1; A11_AUDIT_INTENT_SOURC - x1; DECISION_REGISTER D-55 x1
+  C-4  single  4, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3; A11_AUDIT_2026-12-16.m 15.4 x1
+  C-5  single  1, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-6  single  3, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3
+  C-7  single  3, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x3
+  C-8  single  1, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1
+  C-9  single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2
+  C-10 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
+  C-11 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
+  C-12 single  4, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1; A11_AUDIT_2026-12-16.m 11.4 x2
+  C-13 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
+  C-14 single  2, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1
+  C-15 single  3, in ranges  6 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2; A11_AUDIT_2026-12-16.m 11.2 x1
+  C-16 single  4, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2; A11_AUDIT_2026-12-16.m 11.2 x2
+  C-17 single  3, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x2; A11_AUDIT_2026-12-16.m 11.2 x1
+  C-18 single  4, in ranges  7 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x3
+  C-19 single  6, in ranges 18 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x3
+  C-20 single  6, in ranges 18 ; single by place: A11_AUDIT_2026-12-16.m 1.11 x1; A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x3
+  C-21 single  5, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x1
+  C-22 single  5, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x1
+  C-23 single  8, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x2; A11_AUDIT_2026-12-16.m 11.5 x1; A11_AUDIT_2026-12-16.m 13.1 x2; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-24 single  6, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; A11_AUDIT_2026-12-16.m 11.5 x1; A11_AUDIT_2026-12-16.m 13.1 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-25 single  6, in ranges 19 ; single by place: A11_AUDIT_2026-12-16.m 11.2 x1; A11_AUDIT_2026-12-16.m 11.5 x1; A11_AUDIT_2026-12-16.m 13.1 x1; OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-26 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-27 single  4, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-83 x1
+  C-28 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-29 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-30 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-31 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-32 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-33 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-34 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-35 single  3, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2
+  C-36 single  4, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-83 x1
+  C-37 single  4, in ranges 18 ; single by place: OPEN_ISSUES_REGISTER A11 x1; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x1
+  C-38 single 20, in ranges  0 ; single by place: DECISION_REGISTER D-56 x2; OPEN_ISSUES_REGISTER A11 x6; OPEN_ISSUES_REGISTER A11-82 x2; OPEN_ISSUES_REGISTER A11-84 x6; OPEN_ISSUES_REGISTER revision-history line x1; TOPIC_COMPLETION_REGIS A11 x2; TOPIC_COMPLETION_REGIS revision-history line x1
+  C-39 single 16, in ranges  0 ; single by place: DECISION_REGISTER D-56 x2; OPEN_ISSUES_REGISTER A11 x5; OPEN_ISSUES_REGISTER A11-84 x5; OPEN_ISSUES_REGISTER revision-history line x1; TOPIC_COMPLETION_REGIS A11 x2; TOPIC_COMPLETION_REGIS revision-history line x1
+A2. numbers above 39 found: none
+
+A3. DEFINING RECORDS
+A3. AUDIT 1.11 (lines 81-185): numbers named as an item ('C-n,' / 'C-n (' / 'C-n about'): C-1 L104/119/129, C-2 L105, C-3 L105, C-4 L109/119/129, C-5 L109, C-6 L110/119, C-7 L115/129, C-8 L129, C-9 L130, C-10 L139, C-11 L139, C-12 L143, C-13 L144, C-14 L145, C-15 L146, C-16 L162, C-17 L163, C-18 L164, C-19 L180, C-20 L181
+A3. A11-82 Evidence items 'C-n <date> <time>': 19 ; numbers C-19, C-20, C-21, C-22, C-23, C-24, C-25, C-26, C-27, C-28, C-29, C-30, C-31, C-32, C-33, C-34, C-35, C-36, C-37 ; each once: yes
+    C-19 17-Dec-2026 between 12:35 and 12:50
+    C-20 17-Dec-2026 about 12:56
+    C-21 17-Dec-2026 about 19:52 to 19:54
+    C-22 18-Dec-2026 about 09:27
+    C-23 18-Dec-2026 about 12:37
+    C-24 18-Dec-2026 about 13:25
+    C-25 18-Dec-2026 about 15:45
+    C-26 18-Dec-2026 about 17:07
+    C-27 18-Dec-2026 about 17:08
+    C-28 18-Dec-2026 about 18:32
+    C-29 18-Dec-2026 about 19:11
+    C-30 18-Dec-2026 about 19:39
+    C-31 18-Dec-2026 about 20:04
+    C-32 18-Dec-2026 about 22:40
+    C-33 19-Dec-2026 about 09:08
+    C-34 19-Dec-2026 about 10:19
+    C-35 19-Dec-2026 about 10:22
+    C-36 19-Dec-2026 about 10:27
+    C-37 19-Dec-2026 about 11:38
+A3. A11-84 Evidence items 'C-n, <date>, <time>': C-38 19-Dec-2026 about 17:18; C-39 19-Dec-2026 about 18:23
+A3. A11-82 Impact 'Record IDs covered': 19 IDs, C-19 to C-37 each once: yes
+A3. A11-84 Impact 'Record IDs covered': C-38, C-39
+
+B. C-40, C-41, C-42, C-99 ANYWHERE IN THE COMMIT 35a0516
+  C-40: 0 line(s)
+  C-41: 0 line(s)
+  C-42: 0 line(s)
+  C-99: 0 line(s)
+
+C. THE TIMES OF THE EVENTS REPORTED AFTER 35a0516, ANYWHERE IN THE COMMIT (git grep)
+  19:51 (event 4): 1 line(s), 1 occurrence(s)
+    A11_AUDIT_2026-12-16.md L12949: > - (c) The backup-result lines for 19:51 to 20:01 IST were appended to the progress log to
+  21:42 (event 5): 0 line(s), 0 occurrence(s)
+  22:06 (event 6): 0 line(s), 0 occurrence(s)
+  21:53 (event 7a): 0 line(s), 0 occurrence(s)
+  22:10 (event 7b): 0 line(s), 0 occurrence(s)
+  22:28 (event 7c): 0 line(s), 0 occurrence(s)
+  22:40 (event 7d): 1 line(s), 1 occurrence(s)
+    OPEN_ISSUES_REGISTER_2026-11-05.md L7887: ev/null 2>/dev/null; true`. Nothing executed. C-32 18-Dec-2026, about 22:40; AU5 register review request, P12 `python3 - <<'E
+
+D. THE THREE EVENTS NOTED BUT NOT NUMBERED
+  prewrap_lines: OPEN_ISSUES_REGISTER_2026-11-05.md L7887 (A11-82); a C-number in the same sentence: none
+    context: ; AU7 preparation report (first version), P13 `python3 -I -B - <<'X'` with an empty here-document. Nothing executed. Noted, not numbered (each named a .py file in tools/, so not a breach of the rule, but a needless run): AU6, about 09:25 IST on 19-Dec, `tools/prewrap_lines.py --help` took "--help" as a file name and wrote nothing; AU7 register REV1, tools/show_changes.py run with empty arguments (/dev/null), read and wrote nothing; B22 Revision 1, about 16:37 IST on 19-Dec, ` [...]
+  show_changes: OPEN_ISSUES_REGISTER_2026-11-05.md L7887 (A11-82); a C-number in the same sentence: none
+    context: Nothing executed. Noted, not numbered (each named a .py file in tools/, so not a breach of the rule, but a needless run): AU6, about 09:25 IST on 19-Dec, `tools/prewrap_lines.py --help` took "--help" as a file name and wrote nothing; AU7 register REV1, tools/show_changes.py run with empty arguments (/dev/null), read and wrote nothing; B22 Revision 1, about 16:37 IST on 19-Dec, `python3 -I -B tools/splice_c15.py 2>/dev/null` named a file that did not exist: Python could not op [...]
+  splice_c15: OPEN_ISSUES_REGISTER_2026-11-05.md L7887 (A11-82); a C-number in the same sentence: none
+    context: T on 19-Dec, `tools/prewrap_lines.py --help` took "--help" as a file name and wrote nothing; AU7 register REV1, tools/show_changes.py run with empty arguments (/dev/null), read and wrote nothing; B22 Revision 1, about 16:37 IST on 19-Dec, `python3 -I -B tools/splice_c15.py 2>/dev/null` named a file that did not exist: Python could not open it, so nothing ran. FACT: the written controls of the RESOLUTION's section 11 did not prevent recurrence: nineteen more after D-55. (Claud [...]
+  splice_c15: OPEN_ISSUES_REGISTER_2026-11-05.md L7917 (A11-84); a C-number in the same sentence: none
+    context: r). Both are of the kind of C-19 to C-37: a Python command that reads its program from standard input, against Claude's rule that Python runs only as a named .py file. C-38 is not the nonexistent-file attempt of batch B22's Revision 1 (about 16:37 IST, `tools/splice_c15.py`), which Rama asked not to number (A11-82); that attempt and the two other events that A11-82 notes stay without a number. |
+
+E. THE STATUS EACH GROUP'S RECORD GIVES
+  D-55 (3) 'C-1 to C-18' at offset 268: ntrols, round by round: those of the helpers in Rounds 1 to 8, of the assembler (Round 9) and of the assembly checker (D-1 to D-7, Round 10), and Claude's own (C-1 to C-18), among them two breaches of the D-07 search procedure (C-3, Round 6, and K-1, Round 8: a search without the four exclusions; no excluded-file exposure established) and D-7 (no content rea
+  D-55 (3) 'accept' at offset 697: ompt restriction was breached). None is recorded as changing a technical verdict. This entry records them; Rama's approval of the commit that records it is his acceptance of the completed deviations, not compliance with the controls. | | Rationale | (1) D-54 (1) names the manifest's Revision 1, and no register changes during the fieldwork; ChatGPT's conditio
+  D-55 (3) 'complian' at offset 741: rded as changing a technical verdict. This entry records them; Rama's approval of the commit that records it is his acceptance of the completed deviations, not compliance with the controls. | | Rationale | (1) D-54 (1) names the manifest's Revision 1, and no register changes during the fieldwork; ChatGPT's conditions for the manifest's authority (13-Dec-2026
+  D-55 (3) 'completed deviation' at offset 715: as breached). None is recorded as changing a technical verdict. This entry records them; Rama's approval of the commit that records it is his acceptance of the completed deviations, not compliance with the controls. | | Rationale | (1) D-54 (1) names the manifest's Revision 1, and no register changes during the fieldwork; ChatGPT's conditions for the manifes
+  A11-82 Status (line 7892): OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt. Not a V2 design decision.
+  A11-82 summary row line 6661 status: OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt
+  A11-84 Status (line 7922): OPEN: numbered by Rama's decision of 19-Dec-2026; neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance. Not a V2 design decision.
+  A11-84 summary row line 6663 status: OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance
+  provenance REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWERS_2026-12-19.txt: sha 87a4d11d, pin MATCH
+  provenance A11_STEP8_STRAY_COMMAND_EVENTS_RAMA_DECISION_2026-12-19.txt: sha cd050112, pin MATCH
+  A11-82 Resolution (2): quoted strings 2, found in the B22 answers file: 2 (F1: OPEN. I am not yet accepting or rejecting C-19 to C-37. | Keep the stated qualification that the reported effects of C-19 to C-3 [...])
+  A11-84 Resolution (2): quoted strings 1, found in the stray-command decision file: 1 (Number them C-38 and C-39)
+  time 17:18 in A11-84 Evidence: yes ; in the decision file: yes
+  time 18:23 in A11-84 Evidence: yes ; in the decision file: yes
+
+F. THE DEVIATION TABLE (C-number | group | defining record | status as that record gives it)
+  C-1  | C-1 to C-18   | AUDIT 1.11 (line 104/119/129); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-2  | C-1 to C-18   | AUDIT 1.11 (line 105); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-3  | C-1 to C-18   | AUDIT 1.11 (line 105); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-4  | C-1 to C-18   | AUDIT 1.11 (line 109/119/129); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-5  | C-1 to C-18   | AUDIT 1.11 (line 109); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-6  | C-1 to C-18   | AUDIT 1.11 (line 110/119); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-7  | C-1 to C-18   | AUDIT 1.11 (line 115/129); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-8  | C-1 to C-18   | AUDIT 1.11 (line 129); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-9  | C-1 to C-18   | AUDIT 1.11 (line 130); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-10 | C-1 to C-18   | AUDIT 1.11 (line 139); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-11 | C-1 to C-18   | AUDIT 1.11 (line 139); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-12 | C-1 to C-18   | AUDIT 1.11 (line 143); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-13 | C-1 to C-18   | AUDIT 1.11 (line 144); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-14 | C-1 to C-18   | AUDIT 1.11 (line 145); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-15 | C-1 to C-18   | AUDIT 1.11 (line 146); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-16 | C-1 to C-18   | AUDIT 1.11 (line 162); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-17 | C-1 to C-18   | AUDIT 1.11 (line 163); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-18 | C-1 to C-18   | AUDIT 1.11 (line 164); D-55 (3) | recorded under D-55 (3): completed deviations accepted with the AUDIT commit, not compliance
+  C-19 | C-19 to C-37  | AUDIT 1.11 Revision 1 (line 180); A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-20 | C-19 to C-37  | AUDIT 1.11 Revision 1 (line 181); A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-21 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-22 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-23 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-24 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-25 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-26 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-27 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-28 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-29 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-30 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-31 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-32 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-33 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-34 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-35 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-36 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-37 | C-19 to C-37  | A11-82 Evidence | OPEN in A11-82 (Rama answered OPEN, 19-Dec-2026)
+  C-38 | C-38 and C-39 | A11-84 Evidence | A11-84: numbered by Rama's decision; Claude-reported, not independently verified; neither accepted nor rejected
+  C-39 | C-38 and C-39 | A11-84 Evidence | A11-84: numbered by Rama's decision; Claude-reported, not independently verified; neither accepted nor rejected
+  events 1 to 3 (noted, not numbered) | no C-number | where noted: section D | no status
+  events 4 to 6 (about 19:51, 21:42, 22:06 IST, 19-Dec) | own group: Claude-reported, unnumbered candidates pending Rama's decision | source: the brief only; in no committed file (sections B, C) | no C-number, no status
+  event group 7 (7a to 7d, about 21:53, 22:10, 22:28, 22:40 IST) | own entry: Claude-reported events, pending Rama's decision on whether they should be recorded | source: the brief only | no C-number, no status

@@ -8,3 +8,5 @@
 20-Dec-2026 23:31 IST step10-drafter record header (Date pending) and sections 1 (1.1-1.3) and 2 written; next Part A, section 3; backup next
 20-Dec-2026 23:31 IST step10-drafter backup "step10-drafter header and sections 1-2": SAVED AND VERIFIED: wip/a11-fieldwork @ db7c40004c44c4b23ca2184453dadcf8378a92a1
 20-Dec-2026 23:36 IST step10-drafter section 3 written; work/l05_points.py with raw/L05_points.txt (AUDIT 2.2: 197 rows; 14.3 order reproduced); backup next
+20-Dec-2026 23:35 IST step10-drafter backup "step10-drafter section 3": SAVED AND VERIFIED: wip/a11-fieldwork @ 64f189ec788bb8bc27fe729a41e48632555c7852 (the line above was written just before it, with 23:36 for 23:35)
+20-Dec-2026 23:37 IST step10-drafter section 4 written (one entry per STUDY subsection, refinement marks); work/l06_study.py with raw/L06_study.txt; backup next

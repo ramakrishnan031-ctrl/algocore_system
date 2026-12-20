@@ -10,3 +10,5 @@
 20-Dec-2026 23:36 IST step10-drafter section 3 written; work/l05_points.py with raw/L05_points.txt (AUDIT 2.2: 197 rows; 14.3 order reproduced); backup next
 20-Dec-2026 23:35 IST step10-drafter backup "step10-drafter section 3": SAVED AND VERIFIED: wip/a11-fieldwork @ 64f189ec788bb8bc27fe729a41e48632555c7852 (the line above was written just before it, with 23:36 for 23:35)
 20-Dec-2026 23:37 IST step10-drafter section 4 written (one entry per STUDY subsection, refinement marks); work/l06_study.py with raw/L06_study.txt; backup next
+20-Dec-2026 23:38 IST step10-drafter backup "step10-drafter section 4": SAVED AND VERIFIED: wip/a11-fieldwork @ 5d6c931848d4e786c06039b091d3c56f02a26cba
+20-Dec-2026 23:40 IST step10-drafter section 5 written; backup next

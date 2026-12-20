@@ -48,3 +48,5 @@
 21-Dec-2026 00:15 IST step10-drafter section 23 written (23.1: table L18_CELLS, 5 rows, work/l18_n_cells.py, and table L20_PLACES, 9 rows, work/l20_places.py; 23.2: step-9 carry-over with counts, P-01 onward none raised, plan figures all reproduced); backup next
 21-Dec-2026 00:15 IST step10-drafter backup "step10-drafter section 23": SAVED AND VERIFIED: wip/a11-fieldwork @ 36cb99cf90973c7db79ebb868061e62ef4089a79
 21-Dec-2026 00:18 IST step10-drafter section 24 written (closure table; table L07_OIR_CLOSURE, 85 rows; work/l21_closure.py with raw/L21_closure.txt); backup next
+21-Dec-2026 00:17 IST step10-drafter backup "step10-drafter section 24": SAVED AND VERIFIED: wip/a11-fieldwork @ ba67e0d62e72754258dbc751e86b6a598c675d01 (the line before was written at 00:17 IST, not 00:18)
+21-Dec-2026 00:19 IST step10-drafter section 25 written (tables L19_FILES, 33 rows, L19_SCRIPTS, 23 rows, L19_WORKING, 3 rows; work/l19_evidence.py with raw/L19_evidence.txt); all 44 table blocks in the record verbatim, 0 placeholders; Part D done; self-check next

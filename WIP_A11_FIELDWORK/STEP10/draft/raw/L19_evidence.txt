@@ -1,0 +1,77 @@
+L19 evidence index (inputs pinned at 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1)
+
+BEGIN TABLE L19_FILES
+| Committed file (path under the repository) | SHA-256, first 8 | Last commit (as pinned) |
+|---|---|---|
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md | f04343e8 | e00a1e4 |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_STUDY_2026-12-12.md | fc61ea51 | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md | 18e8f4b5 | 84749ee |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md | 443a50e5 | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md | 1da6457c | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | e4ac2bd1 | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md | 46e9fb80 | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md | 89b6dad6 | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | baa1a988 | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md | 88c976d2 | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md | 1a90301c | 5b97a5a |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | b5e40992 | 5b97a5a |
+| doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md | 6a59a5a0 | b931af7 |
+| doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md | 77eaca0f | 10a51ac |
+| doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md | 18e3dde9 | 10a51ac |
+| doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md | e3b2541b | 10a51ac |
+| doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/SOURCE_INVENTORY_2026-11-04.md | 9f76c4d6 | dcdc0c5 |
+| doc/00_PROJECT_CONTROL/01_PROJECT_FOUNDATION/04_TOPIC_INVESTIGATION_WORKFLOW_AND_AI_CONTINUITY_PROTOCOL_2026-11-03.md | 07276b8c | 08b3bcb |
+| doc/00_PROJECT_CONTROL/01_PROJECT_FOUNDATION/05_PROJECT_GOVERNANCE_AND_DECISION_CONTROL_2026-11-03.md | 366ba445 | 08b3bcb |
+| doc/00_PROJECT_CONTROL/01_PROJECT_FOUNDATION/06_TECHNICAL_ENVIRONMENT_TOOLS_AND_RESEARCH_SOURCES_2026-11-03.md | 4a5bc654 | 6574d4c |
+| doc/00_PROJECT_CONTROL/01_PROJECT_FOUNDATION/07_REPOSITORY_DOCUMENTATION_AND_RECORD_MANAGEMENT_2026-11-03.md | 4f6206a4 | 08b3bcb |
+| doc/00_PROJECT_CONTROL/01_PROJECT_FOUNDATION/08_LEGACY_STUDY_AND_AUDIT_METHODOLOGY_2026-11-03.md | 08bf9b7c | 08b3bcb |
+| doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md | a022fb38 | dcdc0c5 |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A01_SYSTEM_ORCHESTRATION_STARTUP_RUNTIME_AND_SHUTDOWN/A01_RECONCILED_TOPIC_RECORD_2026-11-06.md | 2bdf4c80 | b25c7e1 |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A02_CONFIGURATION_AND_EFFECTIVE_SETTINGS/A02_RECONCILED_TOPIC_RECORD_2026-11-09.md | a06a3254 | b41006e |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A03_DATABASE_PERSISTENCE_MIGRATIONS_AND_BACKUPS/A03_RECONCILED_TOPIC_RECORD_2026-11-11.md | 7a4d1fd6 | 6bc2dd2 |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A04_BROKER_INTERFACE_AUTHENTICATION_AND_BROKER_STATE/A04_RECONCILED_TOPIC_RECORD_2026-11-14.md | dcd35f5f | 946468c |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A05_MARKET_DATA_INSTRUMENTS_AND_EXTERNAL_REFERENCE_DATA/A05_RECONCILED_TOPIC_RECORD_2026-11-17.md | eeecbfcf | 4049917 |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A06_SIGNAL_INTAKE_AND_WEBHOOK_LIFECYCLE/A06_RECONCILED_TOPIC_RECORD_2026-11-20.md | ca099d8f | b243758 |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A07_STRATEGIES_SCREENING_FILTERING_AND_TRADE_DECISION/A07_RECONCILED_TOPIC_RECORD_2026-11-25.md | fff92e8d | cdb0ee5 |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A08_TECHNICAL_ANALYSIS_SR_AND_RETEST_CONTEXT/A08_RECONCILED_TOPIC_RECORD_2026-11-30.md | d90b0616 | 95abcca |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/A09_RECONCILED_TOPIC_RECORD_2026-12-08.md | de1ec711 | 3d46edb |
+| doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS/A10_RECONCILED_TOPIC_RECORD_2026-12-10.md | d2709d26 | 8da2d19 |
+END TABLE L19_FILES
+committed files pinned: 33
+
+BEGIN TABLE L19_SCRIPTS
+| Script | SHA-256 | Exact command | Input commit | Inputs (pinned SHA-256, first 8) | Raw output file (SHA-256) | Output count |
+|---|---|---|---|---|---|---|
+| l00_pins.py | 8d8eebe9cb958809e7c3ab45b6aac14ec8facb6013731fbf3029dce513bfdb94 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l00_pins.py | 10a51ac | inputs/COMMITTED_PINS.tsv; inputs/PROVENANCE_PINS.tsv | raw/L00_pins.txt (260fb08f61df40f278515936f8927467a26581f0761c59788cfc762ecbdc5c65) | lines 56; tables 0 |
+| l01_cache.py | 75e6737196c8eeac53a294d218387d4cc310fa19bd0d95a334cf15194a1978e0 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l01_cache.py | 10a51ac | inputs/COMMITTED_PINS.tsv; all 33 pinned files | raw/L01_cache.txt (df7d79aeb3a0524c0c867c5ffde18bcb03b6dd64f09e9dbae3801d0dd6293452) | lines 38; tables 0 |
+| l02_records.py | 762698a7a79123729b23f697d0ca8564b2127b0a227996dfa20a95899c72449e | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l02_records.py | 10a51ac | AUDIT (f04343e8); inputs/COMMITTED_PINS.tsv | raw/L02_records.txt (4f478792d1a7e2bb843e9a44cce4cca9386cad800ba6f2629533d1ce5da42a3e) | lines 413; tables 2 (data rows: L02_TOTALS 8; L02_MATCH 7) |
+| l03_kd_severity.py | 06a8b01a2ad13ed5de7948d23fab9ed2c5e479209f94c2f974270d109ff85c32 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l03_kd_severity.py | 10a51ac | AUDIT (f04343e8) | raw/L03_kd_severity.txt (bb868962d7c47a2e2c5f625efdd910880cce4c0566a319006309e8f3822c4068) | lines 110; tables 2 (data rows: L03_KD_PRINTED 8; L03_KD_DERIVED 6) |
+| l04_afr.py | d23bdbf9d713d7ae2b88d8636079ace4af20a5a234886de1c36f51cd597cae4f | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l04_afr.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8) | raw/L04_afr.txt (711c5bf3eacc1aa0a271461ff0d0ce25b85ccc8271f81f9b7974ecc22f87c68f) | lines 389; tables 0 |
+| l05_points.py | faf7740ae7d4bc5b00d105ba7799d955a29edd75e2ac3b809ff90e2a56059c58 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l05_points.py | 10a51ac | AUDIT (f04343e8) | raw/L05_points.txt (73168f1ff1820dfee41767487f895757e68fb30974ded0149054d04bf5201bf4) | lines 186; tables 2 (data rows: L05_NOT_CONFIRMED 67; L05_13_2_STUDY 24) |
+| l06_study.py | 5e49a0ba79f1f10ba52bb7c704ac024ad08289bfe26b3cff970f762e9040e078 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l06_study.py | 10a51ac | AUDIT (f04343e8); STUDY (fc61ea51) | raw/L06_study.txt (ff5ca53bbe65a74b09a641483a1c5838f1a7d7960fede2e2815b2f6bd3f394f2) | lines 610; tables 0 |
+| l07_oir.py | 4eac150045056d76df9d5adecae27b7d13849d982e2e77fb4f7a7b52769cdb3e | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l07_oir.py | 10a51ac | OIR (77eaca0f) | raw/L07_oir.txt (c6c4520e1c57a2dd90ceabee7e4e0bff4690d1b3e4a1fd6f1a98ec650ea50f71) | lines 298; tables 3 (data rows: L07_OIR_Q 61; L07_OIR_B22 22; L07_OIR_CLOSURE 85) |
+| l08_unknowns.py | 278a9a1efc0e8d6bee48f042c24a76857b6021e9022514a1ecd06829a9f6912b | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l08_unknowns.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8); OIR (77eaca0f); STUDY (fc61ea51); imports l07_oir.py (functions only; the files are read here) | raw/L08_unknowns.txt (865078c1cf0ef30faf8691a700f920eba44a861716cacfa1b0ea7ac5fe519471) | lines 90; tables 4 (data rows: L08_STUDY_U 18; L08_AUDIT_2_3 18; L08_AUDIT_2_3_PARTS 7; L08_UNKNOWN_RECORDS 14) |
+| l09_issues.py | c51ab8a829402da51b18c21d07f4ac68d45eb9d7eb669143422f4a59d234be83 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l09_issues.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8); OIR (77eaca0f); imports l07_oir.py (functions only; the files are read here) | raw/L09_issues.txt (ddb186f3fc4b567e9d0a4d2d335e6a6b15bd1b57feea37ddf9190c410ba01863) | lines 263; tables 7 (data rows: L09_ISSUES_AU1 20; L09_ISSUES_AU2 32; L09_ISSUES_AU3 31; L09_ISSUES_AU4 37; L09_ISSUES_AU5 27; L09_ISSUES_AU6 30; L09_ISSUES_AU7 17) |
+| l10_ic_rs.py | b3218a40051c9bf23d50b815cf8cce7ded95f8234b258cf08db5505c8a7de7fa | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l10_ic_rs.py | 10a51ac | ISF (18e8f4b5) | raw/L10_ic_rs.txt (cc1d54b983cbba37b606173873e8e340e5e920baf23e7a1785b677e8b3cbb4c6) | lines 64; tables 2 (data rows: L10_IC 32; L10_RS 15) |
+| l11_questions.py | 90ae787111478a619a4f1bec900575052f71ac56db092a3105374ce11ef996f5 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l11_questions.py | 10a51ac | AUDIT (f04343e8); OIR (77eaca0f); imports l07_oir.py (functions only; the files are read here) | raw/L11_questions.txt (9c2ab241c5c5d9a42d2059aece18df15ff9cac72fa27e4098ec8299246ce12f2) | lines 80; tables 2 (data rows: L11_QUESTIONS 51; L11_OTHER 10) |
+| l12_handoffs.py | 47e7bd0ac7cab661feb64c3feaaf7fad55a4d9d995880d462094371b9a1fd805 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l12_handoffs.py | 10a51ac | AUDIT (f04343e8) | raw/L12_handoffs.txt (e8e4adb6223b01114cab3d6de52ee76c7f2d94cd6daec45e4731eec63f5690ee) | lines 251; tables 3 (data rows: L12_INHERITED 169; L12_OIR_ENTRIES 29; L12_13_1 27) |
+| l13_decisions.py | 1e17c8469dd1e3f92d3207a520399a9547161ac49fabbc5229965c00b3470b6e | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l13_decisions.py | 10a51ac | AFR (6a59a5a0); TCR (18e3dde9); imports l04_afr.py (functions only; the files are read here) | raw/L13_decisions.txt (a5b54cb534a4099bc230dbe3c9987b5bf515f8008f1be384b00836361643a1b9) | lines 59; tables 2 (data rows: L13_BATCHES 26; L13_COMMITS 9) |
+| l14_treatments.py | 8e5fad7fb3e43164a7ba7523bd58b9bc467b49792341a782260cf74e34d705d6 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l14_treatments.py | 10a51ac | AFR (6a59a5a0); OIR (77eaca0f); imports l04_afr.py, l07_oir.py (functions only; the files are read here) | raw/L14_treatments.txt (14b42f44ac516ce4043bea72cce64b4b01ca546de9e7f0242a97585645595153) | lines 222; tables 5 (data rows: L14_GROUPS 80; L14_RECOMMENDATIONS 80; L14_BATCH_NOTES 8; L14_UNKNOWN 14; L14_B22 3) |
+| l15_open.py | 5b27d09f8c5f9aca9016becb98c4801d663a8efbc2a9eb280ab53dcceef3b372 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l15_open.py | 10a51ac | AUDIT (f04343e8); OIR (77eaca0f); imports l07_oir.py (functions only; the files are read here) | raw/L15_open.txt (8d947e239c8908f84d817759fa194a43ccbb0268e57fed1098287c670d9d0613) | lines 55; tables 3 (data rows: L15_13_2_PARTS 8; L15_13_2_RES10 8; L15_15_4 18) |
+| l16_carried.py | 977be0357c9c8f97557bfd0da3fe1c6f1acdae23bb01b73669e9d52158ecd643 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l16_carried.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8); OIR (77eaca0f); imports l04_afr.py, l07_oir.py (functions only; the files are read here) | raw/L16_carried.txt (b357a7da18df41aeed753e8307d2eaf4d51188e6afc90b22326c0e14d92bb755) | lines 27; tables 1 (data rows: L16_U_ITEMS 18) |
+| l17_deviations.py | e586739f87c90b24060ddc46d60e6d44b23c3fd90c4ce1b7c06c24fbca4c2dcc | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l17_deviations.py | 10a51ac | AUDIT (f04343e8); DR (e3b2541b); OIR (77eaca0f); TCR (18e3dde9); imports l07_oir.py (functions only; the files are read here) | raw/L17_deviations.txt (782eedd1f440403e86fd94f5a02ae0539da42b5d73f0b7abba94115440e4f1b4) | lines 68; tables 1 (data rows: L17_DEVIATIONS 58) |
+| l18_n_cells.py | cc5bf670c28da418df232bb28089200f5830df7ce4110fa88ebecda2f7bfe919 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l18_n_cells.py | 10a51ac | AUDIT (f04343e8); inputs/PROVENANCE_PINS.tsv; Claude's step-10 notes (working material, b3740945); the AUDIT at 35a0516 (compared) | raw/L18_n_cells.txt (e81357c51daab7387ba1059747a2c0ad1fe655c44537fd6f0e3646c2a374c177) | lines 13; tables 1 (data rows: L18_CELLS 5) |
+| l20_places.py | a5622f26a881a51608999bc80ee0fe3340fae275a3eb0a3b2d8c2cf4cbeb1a29 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l20_places.py | 10a51ac | the record (draft) | raw/L20_places.txt (7ee53d2125bc9dc394cfb8c07337316ef8d03d4a44c1e950b08145a14d27142e) | lines 17; tables 1 (data rows: L20_PLACES 9) |
+| l21_closure.py | 41b5f6b85518a7a88cdb1c0280974a99255d0417250ff11745c0ac3aa635bc6d | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l21_closure.py | 10a51ac | AUDIT (f04343e8); OIR (77eaca0f); TCR (18e3dde9); imports l07_oir.py (functions only; the files are read here) | raw/L21_closure.txt (31d5b26e0b5fdbceac0df9b02ddc054c9fb4928e607a3998ab14bea6a301011b) | lines 8; tables 0 |
+| l95_insert.py | 675cf76b6f5d1dbbc3427936c53ee13562a92c3a329a0dfd4417f322c8faaaff | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l95_insert.py | 10a51ac | the record (draft); draft/raw/*.txt | raw/L95_insert.txt (hashed in the hand-back) | see the hand-back |
+| lib.py | 7555a26f684954f8a8d3adf8477c38d49cc676b704ec9e6ece0114bb86fcca74 | python3 -I -B (imported, not run) | 10a51ac | inputs/COMMITTED_PINS.tsv | none (a module) | - |
+END TABLE L19_SCRIPTS
+scripts listed: 23 (this script, l19_evidence.py, not listed: its own output holds this table)
+
+BEGIN TABLE L19_WORKING
+| Working material (not committed; D-17) | SHA-256, first 8 |
+|---|---|
+| A11_STEP10_PLAN_REV1_FOR_CHATGPT_REVIEW_2026-12-20.txt | 3e77717f |
+| A11_STEP9_RESOLUTION_REV1_2026-12-20.txt | 9edc5249 |
+| A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt | b3740945 |
+END TABLE L19_WORKING

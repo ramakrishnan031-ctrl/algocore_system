@@ -41,6 +41,9 @@ L15_15_4 | L15_open.txt | data rows 18 | SHA-256 861f320b755e45f422628f6d2575587
 L16_U_ITEMS | L16_carried.txt | data rows 18 | SHA-256 fc814d8d08c179b54cfc36b6108a0fac253a9fd0a5e7bf47b5112410b49449f4 | in record: YES
 L17_DEVIATIONS | L17_deviations.txt | data rows 58 | SHA-256 2259f53b8848efcf8a717496a399f4cccd799158580ed6c667acb196641315bd | in record: YES
 L18_CELLS | L18_n_cells.txt | data rows 5 | SHA-256 d2ce526d943bb3a3d92334d8c396520c7303a5e0adfc9dc96ef337d492f55d32 | in record: YES
+L19_FILES | L19_evidence.txt | data rows 33 | SHA-256 722ecae9e83da8ca5c409ff31cf0b1fa13ff157e0f893080110da9baffb874ee | in record: YES
+L19_SCRIPTS | L19_evidence.txt | data rows 23 | SHA-256 4bc133031acd8dbd3ebe6ed9d066859f07c07565ab4b3915aee4bb7bab1e5e51 | in record: YES
+L19_WORKING | L19_evidence.txt | data rows 3 | SHA-256 4660212746d3ce54b18667ab4013ceb4054b2081485db3e1f6513f2de0635096 | in record: YES
 L20_PLACES | L20_places.txt | data rows 9 | SHA-256 d63e515a88920466d0255fe751e0ed000bae8436cfb417c013d1030a7bd599de | in record: YES
 
-blocks in raw files: 41; in the record verbatim: 41; placeholders left: 0
+blocks in raw files: 44; in the record verbatim: 44; placeholders left: 0

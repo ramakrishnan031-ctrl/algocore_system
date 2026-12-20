@@ -1,0 +1,142 @@
+# C05 UNKNOWN / NOT ESTABLISHED
+## A. The 14 UNKNOWN blocks: ID | heading line | result line | register line | treatment cell | status cell
+FP-16 | 2172 | 2193 | 2153 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+RQ-51 | 3992 | 4015 | 2191 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+SB-31 | 5503 | 5525 | 2221 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+SB-32 | 5534 | 5551 | 2222 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+SB-33 | 5559 | 5582 | 2223 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+XF-37 | 7452 | 7471 | 2261 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+XF-38 | 7480 | 7501 | 2262 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+GT-26 | 9051 | 9067 | 2290 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+GT-27 | 9075 | 9096 | 2291 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+GT-28 | 9104 | 9123 | 2292 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+GT-29 | 9131 | 9143 | 2293 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+GT-30 | 9151 | 9165 | 2294 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+GT-31 | 9173 | 9188 | 2295 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+SH-29 | 10138 | 10145 | 2325 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | OK
+blocks: 14 ; register rows as expected: 14
+
+## B. STUDY section 17 items (lines 688-723): 18; AUDIT 2.3 keys: 18
+STUDY item | STUDY line | AUDIT key | 2.3 line | part and place | records named | records not found as AUDIT records | disposition (start)
+A11-U-01 | 692 | D-U-01 | 411 | AU7, 11.2.2 | LC-18, LC-20, LC-21, SB-01 | none | AU7: UNKNOWN / NOT ESTABLISHED (production configuration)
+A11-U-02 | 693 | D-U-02 | 412 | AU7, 11.2.2 | LC-16, LC-04 | none | AU7: UNKNOWN / NOT ESTABLISHED (occurrence of any DELIVERY entry, LTP-validation error, exit retry, emergency 
+A11-U-03 | 694 | D-U-03 | 413 | AU7, 11.2.2 | LC-02, LC-10 | none | AU7: UNKNOWN / NOT ESTABLISHED (interleavings)
+A11-U-04 | 695 | D-U-04 | 414 | AU7, 11.2.2 | LC-24, LC-02 | none | AU7: UNKNOWN / NOT ESTABLISHED (republished events; the broker's handling of repeated or crossing actions)
+A11-U-05 | 696 | D-U-05 | 415 | AU7, 11.2.2 | LC-09, LC-10, LC-11 | none | AU7: UNKNOWN / NOT ESTABLISHED (which handoffs occurred)
+A11-U-06 | 697 | D-U-06 | 416 | AU7, 11.2.2 | LC-15, LC-03, LC-05 | none | AU7: UNKNOWN / NOT ESTABLISHED (disagreement for any trade)
+A11-U-07 | 698 | D-U-07 | 417 | AU7, 11.2.2 | LC-07 | none | AU7: The synchronous A11 work on the order monitor's poll thread (exit-fill close, first placement with its br
+A11-U-08 | 699 | D-U-08 | 418 | AU7, 11.2.2 | LC-03, LC-05, LC-06, RQ-27, LC-07, LC-04 | none | AU7: UNKNOWN / NOT ESTABLISHED (whether a start-up stopped part-way, what a stop left, an entry fill in the wi
+A11-U-09 | 700 | D-U-09 | 419 | AU7, 11.2.2 | GT-25, LC-08, LC-07 | none | AU7: UNKNOWN / NOT ESTABLISHED (occurrence; other payload shapes; whether logs were watched)
+A11-U-10 | 701 | D-U-10 | 420 | AU7, 11.2.2 | LC-12, LC-13 | none | AU7: UNKNOWN / NOT ESTABLISHED (whether such a value reached an A11 path)
+A11-U-11 | 702 | D-U-11 | 421 | AU7, 11.2.2 | LC-19, LC-01 | none | AU7: UNKNOWN / NOT ESTABLISHED (whether the production database carried them)
+A11-U-12 | 703 | D-U-12 | 422 | AU3, 7.2.2 | SB-05, SB-06, SB-08, SB-31, SB-11, SB-09 | none | AU3: UNKNOWN / NOT ESTABLISHED (SB-31): no broker evidence is among the inputs or in the code read
+A11-U-13 | 704 | D-U-13 | 423 | AU3, 7.2.2 | SB-32, SB-03, SB-04, SB-22, SB-29 | none | AU3: UNKNOWN / NOT ESTABLISHED (SB-32)
+A11-U-14 | 705 | D-U-14 | 424 | AU7, 11.2.2 | LC-22, LC-03, RQ-23, RQ-20, GT-09, XF-13, GT-29, GT-30 | none | AU7: The adapter methods A11 calls exist on the passed adapter (LC-22); the A11 code does not read the broker'
+A11-U-15 | 706 | D-U-15 | 425 | AU6, 10.2.2 | SH-29, SH-06, SH-09 | none | AU6: UNKNOWN / NOT ESTABLISHED (no new admissible evidence)
+A11-U-16 | 707 | D-U-16 | 426 | AU4, 8.2.2 | XF-19, XF-20, XF-21, XF-22, XF-23, XF-37 | none | AU4: UNKNOWN / NOT ESTABLISHED (no new admissible evidence; a HISTORICAL legacy count noted, IS-263)
+A11-U-17 | 708 | D-U-17 | 427 | AU7, 11.2.2 | no A11 record ID in the part's row (outcome in the dispositi | none | AU7: The orders table's only key is `order_id` (core/schema.sql L315-316) with plain indexes on `trade_id`, `s
+A11-U-18 | 709 | D-U-18 | 428 | AU7, 11.2.2 | GT-28 | none | AU7: No test, script run or legacy runtime claim is used as evidence in this part; the legacy texts cited are 
+STUDY items traced to an AUDIT 2.3 key: 18 of 18 ; 2.3 keys not tied to a STUDY item: none
+
+## C. STUDY section 17 map: part items: 82
+P7-S116 (1) | U: U-01 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (2) | U: U-02 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (3) | U: U-03 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (4) | U: U-04 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (5) | U: U-05 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (6) | U: U-06 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (7) | U: U-07 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (8) | U: U-08 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (9) | U: U-09 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (10) | U: U-10 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P7-S116 (11) | U: U-11 | STUDY line 715 | AUDIT AU7 line 10628 | UNKNOWN kept | records: -
+P1-S158 (1) | U: U-02 | STUDY line 716 | AUDIT AU1 line 1493 | UNKNOWN kept | records: FP-22
+P1-S158 (2) | U: U-04 | STUDY line 716 | AUDIT AU1 line 1494 | UNKNOWN kept | records: FP-22
+P1-S158 (3) | U: U-07 | STUDY line 716 | AUDIT AU1 line 1495 | UNKNOWN kept | records: FP-21
+P1-S158 (4) | U: U-09 | STUDY line 716 | AUDIT AU1 line 1496 | UNKNOWN kept | records: FP-01, FP-02
+P1-S158 (5) | U: U-10 | STUDY line 716 | AUDIT AU1 line 1497 | UNKNOWN kept | records: FP-14, FP-15
+P1-S158 (6) | U: U-09 | STUDY line 716 | AUDIT AU1 line 1498 | UNKNOWN kept | records: FP-03, FP-06
+P1-S158 (7) | U: U-06 | STUDY line 716 | AUDIT AU1 line 1499 | UNKNOWN kept | records: FP-04
+P1-S158 (8) | U: U-01 | STUDY line 716 | AUDIT AU1 line 1500 | UNKNOWN kept | records: FP-25, FP-10, FP-35
+P1-S158 (9) | U: U-02 | STUDY line 716 | AUDIT AU1 line 1501 | UNKNOWN kept | records: -
+P1-S158 (10) | U: U-08 | STUDY line 716 | AUDIT AU1 line 1502 | UNKNOWN kept | records: FP-02, FP-05, FP-02, FP-05
+P1-S158 (11) | U: U-02 | STUDY line 716 | AUDIT AU1 line 1503 | UNKNOWN kept | records: -
+P1-S158 (12) | U: U-18 | STUDY line 716 | AUDIT AU1 line 1504 | UNKNOWN kept | records: FP-04
+P1-S158 (13) | U: U-06 | STUDY line 716 | AUDIT AU1 line 1505 | UNKNOWN kept | records: FP-04
+P1-S158 (14) | U: U-14 | STUDY line 716 | AUDIT AU1 line 1506 | UNKNOWN kept | records: FP-04
+P2-S206 (a) | U: U-01 | STUDY line 717 | AUDIT AU2 line 2786 | UNKNOWN kept | records: RQ-32, RQ-41
+P2-S206 (b) | U: U-02 | STUDY line 717 | AUDIT AU2 line 2787 | UNKNOWN kept | records: RQ-02
+P2-S206 (c) | U: U-03 | STUDY line 717 | AUDIT AU2 line 2788 | UNKNOWN kept | records: RQ-04
+P2-S206 (d) | U: U-02 | STUDY line 717 | AUDIT AU2 line 2789 | UNKNOWN kept | records: RQ-07, RQ-08, RQ-09, RQ-40
+P2-S206 (e) | U: U-02 | STUDY line 717 | AUDIT AU2 line 2790 | UNKNOWN kept | records: RQ-11
+P2-S206 (f) | U: U-02,U-10 | STUDY line 717 | AUDIT AU2 line 2791 | UNKNOWN kept | records: RQ-16, RQ-17, RQ-18, RQ-19, RQ-22, RQ-26
+P2-S206 (g) | U: U-14 | STUDY line 717 | AUDIT AU2 line 2792 | UNKNOWN kept | records: RQ-23
+P2-S206 (h) | U: U-03 | STUDY line 717 | AUDIT AU2 line 2793 | UNKNOWN kept | records: RQ-13, RQ-24
+P2-S206 (i) | U: U-11 | STUDY line 717 | AUDIT AU2 line 2794 | UNKNOWN kept | records: RQ-04, RQ-14
+P2-S206 (j) | U: U-14 | STUDY line 717 | AUDIT AU2 line 2795 | UNKNOWN kept | records: RQ-20
+P2-S206 (k) | U: U-07,U-09 | STUDY line 717 | AUDIT AU2 line 2796 | UNKNOWN kept | records: RQ-22, RQ-09
+P2-S207  | U: U-18 | STUDY line 718 | AUDIT AU2 line 2797 | UNKNOWN kept | records: RQ-38, RQ-42, RQ-48
+P3-S112  | U: U-12 | STUDY line 719 | AUDIT AU3 line 4377 | UNKNOWN kept | records: SB-31, SB-11
+P3-S115  | U: U-01,U-02 | STUDY line 719 | AUDIT AU3 line 4378 | UNKNOWN kept | records: SB-33, SB-13, SB-40
+P3-S116  | U: U-12 | STUDY line 719 | AUDIT AU3 line 4379 | UNKNOWN kept | records: SB-31, SB-11, SB-09, SB-08
+P3-S117  | U: U-13 | STUDY line 719 | AUDIT AU3 line 4380 | UNKNOWN kept | records: SB-32, SB-22, SB-29
+P3-S118  | U: U-10,U-17 | STUDY line 719 | AUDIT AU3 line 4381 | UNKNOWN kept | records: SB-33, SB-12, SB-18, SB-23
+P4-S135  | U: U-16 | STUDY line 720 | AUDIT AU4 line 6232 | UNKNOWN kept | records: XF-19, XF-23, XF-37
+P4-S185 (a) | U: U-01 | STUDY line 720 | AUDIT AU4 line 6233 | UNKNOWN kept | records: XF-39, XF-38
+P4-S185 (b) | U: U-14 | STUDY line 720 | AUDIT AU4 line 6234 | UNKNOWN kept | records: XF-05, XF-46, XF-38
+P4-S185 (c) | U: U-03 | STUDY line 720 | AUDIT AU4 line 6235 | UNKNOWN kept | records: XF-08, XF-38
+P4-S185 (d) | U: U-17 | STUDY line 720 | AUDIT AU4 line 6236 | UNKNOWN kept | records: XF-12, XF-38
+P4-S185 (e) | U: U-14 | STUDY line 720 | AUDIT AU4 line 6237 | UNKNOWN kept | records: XF-13, XF-03, XF-38
+P4-S185 (f) | U: U-16 | STUDY line 720 | AUDIT AU4 line 6238 | UNKNOWN kept | records: XF-23, XF-37
+P4-S185 (g) | U: U-10 | STUDY line 720 | AUDIT AU4 line 6239 | UNKNOWN kept | records: XF-25, XF-38
+P4-S185 (h) | U: U-09 | STUDY line 720 | AUDIT AU4 line 6240 | UNKNOWN kept | records: XF-52, XF-38
+P4-S185 (i) | U: U-16 | STUDY line 720 | AUDIT AU4 line 6241 | UNKNOWN kept | records: XF-22, XF-37
+P4-S185 (j) | U: U-03 | STUDY line 720 | AUDIT AU4 line 6242 | UNKNOWN kept | records: XF-30, XF-29, XF-03, XF-38
+P4-S185 (k) | U: U-16 | STUDY line 720 | AUDIT AU4 line 6243 | UNKNOWN kept | records: XF-19, XF-20, XF-21, XF-55, XF-37
+P4-S185 (l) | U: U-08 | STUDY line 720 | AUDIT AU4 line 6244 | UNKNOWN kept | records: XF-31, XF-38
+P4-S185 (m) | U: U-07 | STUDY line 720 | AUDIT AU4 line 6245 | UNKNOWN kept | records: XF-56, XF-38
+P5-S117 (a) | U: U-01,U-02 | STUDY line 721 | AUDIT AU5 line 8036 | UNKNOWN kept | records: GT-33, GT-48, GT-36
+P5-S117 (b) | U: U-14 | STUDY line 721 | AUDIT AU5 line 8037 | UNKNOWN kept | records: GT-09
+P5-S117 (c) | U: U-14 | STUDY line 721 | AUDIT AU5 line 8038 | UNKNOWN kept | records: GT-01, GT-04
+P5-S117 (d) | U: U-14 | STUDY line 721 | AUDIT AU5 line 8039 | UNKNOWN kept | records: GT-02
+P5-S117 (e) | U: U-14 | STUDY line 721 | AUDIT AU5 line 8040 | UNKNOWN kept | records: GT-04, GT-23, GT-43, GT-38
+P5-S117 (f) | U: U-14 | STUDY line 721 | AUDIT AU5 line 8041 | UNKNOWN kept | records: GT-14, GT-29, GT-23
+P5-S117 (g) | U: U-14 | STUDY line 721 | AUDIT AU5 line 8042 | UNKNOWN kept | records: GT-10, GT-30
+P5-S117 (h) | U: U-14 | STUDY line 721 | AUDIT AU5 line 8043 | UNKNOWN kept | records: GT-11
+P5-S117 (i) | U: U-03 | STUDY line 721 | AUDIT AU5 line 8044 | UNKNOWN kept | records: GT-06, GT-22, GT-27, GT-06, GT-22, GT-27
+P5-S117 (j) | U: U-08 | STUDY line 721 | AUDIT AU5 line 8045 | UNKNOWN kept | records: GT-16, GT-18
+P5-S117 (k) | U: U-06 | STUDY line 721 | AUDIT AU5 line 8046 | UNKNOWN kept | records: GT-14, GT-31
+P5-S117 (l) | U: U-07 | STUDY line 721 | AUDIT AU5 line 8047 | UNKNOWN kept | records: GT-50, GT-50
+P5-S117 (m) | U: U-18 | STUDY line 721 | AUDIT AU5 line 8048 | UNKNOWN kept | records: GT-28
+P6-S137 (a) | U: U-01 | STUDY line 722 | AUDIT AU6 line 9650 | UNKNOWN kept | records: SH-38, SH-39
+P6-S137 (b) | U: U-15 | STUDY line 722 | AUDIT AU6 line 9651 | UNKNOWN kept | records: SH-06, SH-09
+P6-S137 (c) | U: U-15 | STUDY line 722 | AUDIT AU6 line 9652 | UNKNOWN kept | records: SH-08
+P6-S137 (d) | U: U-02 | STUDY line 722 | AUDIT AU6 line 9653 | UNKNOWN kept | records: SH-07
+P6-S137 (e) | U: U-08 | STUDY line 722 | AUDIT AU6 line 9654 | UNKNOWN kept | records: SH-26, SH-27
+P6-S137 (f) | U: U-15 | STUDY line 722 | AUDIT AU6 line 9655 | UNKNOWN kept | records: SH-09
+P6-S137 (g) | U: U-10 | STUDY line 722 | AUDIT AU6 line 9656 | UNKNOWN kept | records: SH-45, SH-18
+P6-S137 (h) | U: U-16 | STUDY line 722 | AUDIT AU6 line 9657 | UNKNOWN kept | records: SH-21
+P6-S137 (i) | U: U-08 | STUDY line 722 | AUDIT AU6 line 9658 | UNKNOWN kept | records: SH-16, SH-33
+P6-S137 (j) | U: U-15 | STUDY line 722 | AUDIT AU6 line 9659 | UNKNOWN kept | records: SH-17
+P6-S137 (k) | U: U-04 | STUDY line 722 | AUDIT AU6 line 9660 | UNKNOWN kept | records: SH-24
+P6-S137 (l) | U: U-18 | STUDY line 722 | AUDIT AU6 line 9661 | UNKNOWN kept | records: SH-29
+P6-S137 (m) | U: U-08 | STUDY line 722 | AUDIT AU6 line 9662 | UNKNOWN kept | records: SH-34
+part items traced to a row of their part's n.2.2 list: 82 of 82 ; not found: none
+   AU1 STUDY map items 14 ; n.2.2 rows read (keyed) 14
+   AU2 STUDY map items 12 ; n.2.2 rows read (keyed) 12
+   AU3 STUDY map items 5 ; n.2.2 rows read (keyed) 5
+   AU4 STUDY map items 14 ; n.2.2 rows read (keyed) 14
+   AU5 STUDY map items 13 ; n.2.2 rows read (keyed) 13
+   AU6 STUDY map items 13 ; n.2.2 rows read (keyed) 13
+   AU7 STUDY map items 11 ; n.2.2 rows read (keyed) 12
+
+## D. AUDIT 2.3 part-level table ('Table rows in that subsection') against the data rows counted in n.2.2
+(a data row: a line starting '|' that is neither a separator row nor the header row just above one)
+AU1 | n.2.2 lines 1486-1507 | tables 1 | data rows counted 14 | stated 15 (2.3 line 434) | DIFFERENT
+AU2 | n.2.2 lines 2782-2798 | tables 1 | data rows counted 12 | stated 12 (2.3 line 435) | EQUAL
+AU3 | n.2.2 lines 4371-4382 | tables 1 | data rows counted 7 | stated 2 (2.3 line 436) | DIFFERENT
+AU4 | n.2.2 lines 6220-6248 | tables 2 | data rows counted 15 | stated 15 (2.3 line 437) | EQUAL
+AU5 | n.2.2 lines 8026-8049 | tables 1 | data rows counted 13 | stated 13 (2.3 line 438) | EQUAL
+AU6 | n.2.2 lines 9645-9664 | tables 1 | data rows counted 15 | stated 15 (2.3 line 439) | EQUAL
+AU7 | n.2.2 lines 10601-10630 | tables 2 | data rows counted 16 | stated 16 (2.3 line 440) | EQUAL
+parts equal: 5 of 7

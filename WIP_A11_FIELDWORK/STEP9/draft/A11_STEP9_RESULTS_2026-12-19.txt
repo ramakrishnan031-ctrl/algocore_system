@@ -314,8 +314,57 @@ FP-16's register row call it, although its wording asks what was meant"; the sam
 A11-74 (C09).
 Result: PASS.
 
-C05. UNKNOWN / NOT ESTABLISHED
-STATUS: IN PROGRESS
+C05. UNKNOWN / NOT ESTABLISHED — PASS on the 14 records and on the trace of the 18 items and the 82 map items;
+DISCREPANCY S9-D02 on two row counts stated in AUDIT 2.3
+Scripts and raw files: work/c05_unknown.py -> raw/C05_unknown.txt.
+Sources read (35a0516): AUDIT, the 14 UNKNOWN record blocks (heading and "Result and classification" lines in raw
+section A); section 2.3 (lines 407-441: D-U rows lines 411-428; part-level table lines 432-440); the parts' n.2.2
+subsections (AU1 5.2.2 lines 1486-1507, AU2 6.2.2 2782-2798, AU3 7.2.2 4371-4382, AU4 8.2.2 6220-6248, AU5 9.2.2
+8026-8049, AU6 10.2.2 9645-9664, AU7 11.2.2 10601-10630); STUDY section 17 (lines 688-723: items A11-U-01 to
+A11-U-18 lines 692-709; the map of the parts' H34 lists lines 715-722); Audit Findings Register A11 rows of the 14.
+Found (raw/C05_unknown.txt):
+- A. The 14 UNKNOWN blocks: FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30,
+  GT-31, SH-29. Each result field begins "UNKNOWN / NOT ESTABLISHED"; each register row (lines 2153, 2191,
+  2221-2223, 2261-2262, 2290-2295, 2325) has the classification "UNKNOWN / NOT ESTABLISHED", the treatment "Not
+  applicable — no treatment (UNKNOWN / NOT ESTABLISHED)" and the status "UNKNOWN / NOT ESTABLISHED (no treatment)":
+  14 of 14.
+- B. STUDY section 17 has 18 items; each is traced to the AUDIT 2.3 key of the same number (the key's manifest
+  line begins with the STUDY item ID): 18 of 18; no 2.3 key without a STUDY item. Every record named in a 2.3
+  "Record(s)" cell exists as an AUDIT record block or MATCH row (none missing). The disposition cell gives
+  "UNKNOWN / NOT ESTABLISHED" for every key except D-U-07, D-U-14, D-U-17 and D-U-18, which state the static facts
+  and name the earlier item that stays UNKNOWN ("R-16 A10 AL-10 stays UNKNOWN"; "L1-039 and L1-041 stay UNKNOWN";
+  "R-07 stays UNKNOWN (A10's)"; "L1-032 stays UNKNOWN (GT-28, AU5)"); D-U-17's record cell reads "no A11 record ID
+  in the part's row (outcome in the disposition cell)". Trace table (STUDY item (STUDY line) -> AUDIT key (2.3
+  line), part and place: records named in the 2.3 cell):
+    A11-U-01 (692) -> D-U-01 (411), AU7 11.2.2: LC-18, LC-20, LC-21, SB-01
+    A11-U-02 (693) -> D-U-02 (412), AU7 11.2.2: LC-16, LC-04
+    A11-U-03 (694) -> D-U-03 (413), AU7 11.2.2: LC-02, LC-10
+    A11-U-04 (695) -> D-U-04 (414), AU7 11.2.2: LC-24, LC-02
+    A11-U-05 (696) -> D-U-05 (415), AU7 11.2.2: LC-09, LC-10, LC-11
+    A11-U-06 (697) -> D-U-06 (416), AU7 11.2.2: LC-15, LC-03, LC-05
+    A11-U-07 (698) -> D-U-07 (417), AU7 11.2.2: LC-07
+    A11-U-08 (699) -> D-U-08 (418), AU7 11.2.2: LC-03, LC-05, LC-06, RQ-27, LC-07, LC-04
+    A11-U-09 (700) -> D-U-09 (419), AU7 11.2.2: GT-25, LC-08, LC-07
+    A11-U-10 (701) -> D-U-10 (420), AU7 11.2.2: LC-12, LC-13
+    A11-U-11 (702) -> D-U-11 (421), AU7 11.2.2: LC-19, LC-01
+    A11-U-12 (703) -> D-U-12 (422), AU3 7.2.2: SB-05, SB-06, SB-08, SB-31, SB-11, SB-09
+    A11-U-13 (704) -> D-U-13 (423), AU3 7.2.2: SB-32, SB-03, SB-04, SB-22, SB-29
+    A11-U-14 (705) -> D-U-14 (424), AU7 11.2.2: LC-22, LC-03, RQ-23, RQ-20, GT-09, XF-13, GT-29, GT-30
+    A11-U-15 (706) -> D-U-15 (425), AU6 10.2.2: SH-29, SH-06, SH-09
+    A11-U-16 (707) -> D-U-16 (426), AU4 8.2.2: XF-19, XF-20, XF-21, XF-22, XF-23, XF-37
+    A11-U-17 (708) -> D-U-17 (427), AU7 11.2.2: no A11 record ID (outcome in the disposition cell)
+    A11-U-18 (709) -> D-U-18 (428), AU7 11.2.2: GT-28
+- C. The STUDY 17 map names 82 part items (P1-S158 (1) to (14); P2-S206 (a) to (k); P2-S207; P3-S112, P3-S115 to
+  P3-S118; P4-S135; P4-S185 (a) to (m); P5-S117 (a) to (m); P6-S137 (a) to (m); P7-S116 (1) to (11)). Each is traced
+  to a row of its part's n.2.2 list whose result keeps "UNKNOWN / NOT ESTABLISHED": 82 of 82, none not found. Map
+  items against keyed n.2.2 rows: AU1 14/14, AU2 12/12, AU3 5/5, AU4 14/14, AU5 13/13, AU6 13/13, AU7 11/12. In AU7
+  the one row "P7-S116 (1) to (11)" (line 10628) refers each item to the D-U row of the same number; the twelfth
+  keyed row is "P7-S117" (the parts' own lists stand as their records), which the STUDY 17 map does not list.
+- D. AUDIT 2.3's part-level table ("Table rows in that subsection", lines 434-440) against the data rows counted in
+  each n.2.2 (a data row: a table line that is neither a separator nor the header just above one): AU2 12 = 12,
+  AU4 15 = 15, AU5 13 = 13, AU6 15 = 15, AU7 16 = 16; AU1 stated 15, counted 14; AU3 stated 2, counted 7 (the two
+  rows D-U-12 and D-U-13 and the five H34 rows P3-S112, P3-S115 to P3-S118): DISCREPANCY S9-D02.
+Result: PASS on A, B and C; DISCREPANCY S9-D02 on two of the seven stated row counts (D).
 
 C06. STUDY refined by the AUDIT
 STATUS: IN PROGRESS
@@ -362,8 +411,21 @@ S9-D01 (C01) XF-36: the register's finding cell omits the words that follow the 
   What differs: once the draft wording is removed, the AUDIT title still ends "(ISSUE, minor)"; the register's
     finding cell does not carry it. (The register's severity cell for XF-36, line 2260, begins "minor (basis: a
     docstring;", and the AUDIT's 14.2 lists XF-36 under "minor": C03.) In the nine other titles with a kept draft
-    wording, nothing follows
-    the «...», and the register's "(…)" stands exactly for it (raw/C01_records.txt, section E).
+    wording, nothing follows the «...», and the register's "(…)" stands exactly for it (raw/C01_records.txt,
+    section E).
+  Handling: FOR CLAUDE.
+
+S9-D02 (C05) AUDIT 2.3: two of the seven "Table rows in that subsection" counts differ from the rows in n.2.2.
+  Side 1: AUDIT, section 2.3, part-level table (header line 432): line 434 "| AU1 | 5.2.2 UNKNOWN items allocated to
+    AU1 and the part-level H34 list | 15 |"; line 436 "| AU3 | 7.2.2 UNKNOWN items allocated to AU3 and the
+    part-level H34 list | 2 |".
+  Side 2: AUDIT, section 5.2.2 (lines 1486-1507): one table, 14 data rows, items (1) to (14) of P1-S158; section
+    7.2.2 (lines 4371-4382): one table, 7 data rows (D-U-12 A11-U-12, D-U-13 A11-U-13, H34 P3-S112, P3-S115,
+    P3-S116, P3-S117, P3-S118). Counted by work/c05_unknown.py (raw/C05_unknown.txt, section D); the same rule
+    gives the stated count for the other five parts.
+  What differs: AU1 stated 15, counted 14; AU3 stated 2, counted 7 (the stated 2 equals the number of UNKNOWN items
+    allocated to AU3, D-U-12 and D-U-13, not the rows of the subsection). The trace of the items themselves is
+    complete (C05, B and C).
   Handling: FOR CLAUDE.
 
 ========================================================================================================================

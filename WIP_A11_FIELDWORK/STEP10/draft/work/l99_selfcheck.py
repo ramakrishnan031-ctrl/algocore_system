@@ -94,6 +94,49 @@ def main():
     out.append("R1 ISSUE rows %d (distinct %d); UNKNOWN rows %d; MATCH IDs %d; union %d, equal to the AUDIT's records "
                "with matching results: %s; lines naming FP-41 as retired: %d" % (
                    len(iss), len(set(iss)), len(unk), len(mat), len(set(union)), "yes" if ok1 else "NO", len(fp41)))
+    # R1 field mapping: each ISSUE and UNKNOWN row's result as headed and its title against the record's AUDIT
+    # heading, re-read here ("##### <ID> — " lines, assembly markers removed); the heading's KNOWN DEFECT phrase
+    # against the derived class (L03_KD_DERIVED); the heading's severity words against 14.2's printed lists
+    # (L03_KD_PRINTED)
+    heads = {}
+    for j, l in enumerate(A):
+        m = re.match(r"^##### ((?:FP|RQ|SB|XF|GT|SH|LC)-\d\d) — (.*)$", l)
+        if m:
+            heads.setdefault(m.group(1), []).append(m.group(2))
+    rows1 = [(r[0], r[1], r[2]) for k in sorted(T) if k.startswith("L09_ISSUES_AU") for r in T[k]]
+    rows1 += [(r[0], r[2], r[3]) for r in T["L08_UNKNOWN_RECORDS"]]
+    badh = [rid for rid, note, title in rows1
+            if not any(lib.strip_markers(h).strip() == "%s (%s)" % (title, note) for h in heads.get(rid, []))]
+    out.append("R1 rows of L09_ISSUES_AU1..7 and L08_UNKNOWN_RECORDS: %d; result as headed and title equal to the "
+               "record's AUDIT heading (markers removed): %d; not equal: %s" % (
+                   len(rows1), len(rows1) - len(badh), badh or "none"))
+    kd = {}
+    for r in T["L03_KD_DERIVED"]:
+        for x in ID.findall(r[4]):
+            kd[x] = r[0]
+    nkd, badkd = 0, []
+    for rid, note, title in rows1:
+        m = re.search(r"KNOWN DEFECT (contested|considered, not given|not considered|given)", note)
+        if m:
+            nkd += 1
+            if kd.get(rid) != m.group(1):
+                badkd.append((rid, m.group(1), kd.get(rid)))
+    out.append("R1 headings naming a KNOWN DEFECT position: %d; equal to the record's class in L03_KD_DERIVED: %d; "
+               "not equal: %s" % (nkd, nkd - len(badkd), badkd or "none"))
+    lat, mino = set(), set()
+    for r in T["L03_KD_PRINTED"]:
+        if r[0].startswith("AU"):
+            lat |= set(ID.findall(r[6]))
+            mino |= set(ID.findall(r[7]))
+    nsev, badsev = 0, []
+    for rid, note, title in rows1:
+        for w, S in (("latent", lat), ("minor", mino)):
+            if re.search(r"\b%s\b" % w, note, re.I):
+                nsev += 1
+                if rid not in S:
+                    badsev.append((rid, w))
+    out.append("R1 severity words in the headings' result notes (latent, minor; case ignored): %d; the record in "
+               "14.2's printed list for that word: %d; not in it: %s" % (nsev, nsev - len(badsev), badsev or "none"))
     # R2
     O = lib.lines_of("OIR")
     _, _, _, entries = l07_oir.parse(O)

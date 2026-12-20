@@ -1,6 +1,9 @@
 L99 self-check (scripted parts), record A11_RECONCILED_TOPIC_RECORD_2026-12-20.md
 
 R1 ISSUE rows 194 (distinct 194); UNKNOWN rows 14; MATCH IDs 125; union 333, equal to the AUDIT's records with matching results: yes; lines naming FP-41 as retired: 4
+R1 rows of L09_ISSUES_AU1..7 and L08_UNKNOWN_RECORDS: 208; result as headed and title equal to the record's AUDIT heading (markers removed): 208; not equal: none
+R1 headings naming a KNOWN DEFECT position: 37; equal to the record's class in L03_KD_DERIVED: 37; not equal: none
+R1 severity words in the headings' result notes (latent, minor; case ignored): 98; the record in 14.2's printed list for that word: 98; not in it: none
 R2 OIR entries in L07_OIR_CLOSURE: 85, equal to the register's in order: yes; L07_OIR_Q + L07_OIR_B22 = A11-01..A11-83 in order: yes; AFR entries in L14_GROUPS + L14_UNKNOWN: 208 distinct, equal to the register's 208 with equal status/treatment cells: yes 
 R3 L02_records.txt: raw "Total: script 194 / 14 / 125 / 333" found; record "| 333 records | 333 |" found
 R3 L05_points.txt: raw "rows with a key A-nnn: 197; distinct keys: 197" found; record "| 197 points | 197 |" found
@@ -32,7 +35,7 @@ R6 lines opening "STATUS:": 0
 R7 L07_OIR_CLOSURE rows 85; five fields present in every row: yes
 R8 labels in 23.2: S9-P01 yes; S9-P04 yes; S9-X02 yes; S9-X03 yes
 R8 deviation rows 58; pointers resolving to a line that names the row: 58; not resolved: none
-R9 PROGRESS_LOG backup lines of step10-drafter: 25; with SAVED AND VERIFIED: 25
+R9 PROGRESS_LOG backup lines of step10-drafter: 26; with SAVED AND VERIFIED: 26
 R10 l00_pins.py -> raw/L00_pins.txt: before 260fb08f61df40f2; run 1 260fb08f61df40f2 (exit 0); run 2 260fb08f61df40f2 (exit 0): same bytes
 R10 l01_cache.py -> raw/L01_cache.txt: before df7d79aeb3a0524c; run 1 df7d79aeb3a0524c (exit 0); run 2 df7d79aeb3a0524c (exit 0): same bytes
 R10 l02_records.py -> raw/L02_records.txt: before 4f478792d1a7e2bb; run 1 4f478792d1a7e2bb (exit 0); run 2 4f478792d1a7e2bb (exit 0): same bytes
@@ -54,6 +57,6 @@ R10 l17_deviations.py -> raw/L17_deviations.txt: before 782eedd1f440403e; run 1 
 R10 l18_n_cells.py -> raw/L18_n_cells.txt: before e81357c51daab738; run 1 e81357c51daab738 (exit 0); run 2 e81357c51daab738 (exit 0): same bytes
 R10 l20_places.py -> raw/L20_places.txt: before 7ee53d2125bc9dc3; run 1 7ee53d2125bc9dc3 (exit 0); run 2 7ee53d2125bc9dc3 (exit 0): same bytes
 R10 l21_closure.py -> raw/L21_closure.txt: before 31d5b26e0b5fdbce; run 1 31d5b26e0b5fdbce (exit 0); run 2 31d5b26e0b5fdbce (exit 0): same bytes
-R10 l19_evidence.py -> raw/L19_evidence.txt: before 732366d9a3e273c2; run 1 732366d9a3e273c2 (exit 0); run 2 732366d9a3e273c2 (exit 0): same bytes
-R10 l95_insert.py -> raw/L95_insert.txt: before 4acce8eb99fd1561; run 1 4acce8eb99fd1561 (exit 0); run 2 4acce8eb99fd1561 (exit 0): same bytes
+R10 l19_evidence.py -> raw/L19_evidence.txt: before 9fb44941b9983e84; run 1 9fb44941b9983e84 (exit 0); run 2 9fb44941b9983e84 (exit 0): same bytes
+R10 l95_insert.py -> raw/L95_insert.txt: before d3e3a488edb8b514; run 1 d3e3a488edb8b514 (exit 0); run 2 d3e3a488edb8b514 (exit 0): same bytes
 R10 all list scripts re-run twice with the same bytes: yes

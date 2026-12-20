@@ -1,0 +1,116 @@
+A11 STEP 10 - THE DRAFTING HELPER'S SELF-CHECK OF THE DRAFT RECORD
+Record: draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md (DRAFT; inputs: files committed at algocore_system main
+10a51ac, pinned by SHA-256)
+Checked by: step10-drafter (the read-only drafting helper), 21-Dec-2026 00:33 IST
+Rule: BRIEF_STEP10_DRAFTER.md section 4 (checks R1 to R10 of the step-10 plan's section 4, as the brief states them)
+Scripted parts: work/l99_selfcheck.py, raw/L99_selfcheck.txt (last run 21-Dec-2026 00:32 IST, exit 0)
+Other parts: by reading, as stated under each check.
+Result: R1 to R10 PASS. The self-check raised no POINT (record section 23.2: P-01 onward, none raised).
+This self-check is the drafting helper's own; the checking helper repeats every check independently.
+
+R1  PASS. Each AUDIT record once, with its result, severity word, latent label and KNOWN DEFECT position as in the
+    AUDIT; FP-41 retired.
+    - Scripted: ISSUE rows 194 (distinct 194), UNKNOWN / NOT ESTABLISHED rows 14, MATCH IDs 125 (tables
+      L09_ISSUES_AU1 to AU7, L08_UNKNOWN_RECORDS, L02_MATCH); union 333, equal to the AUDIT's records, each with the
+      same result.
+    - Field mapping: in all 208 rows of L09_ISSUES_AU1 to AU7 and L08_UNKNOWN_RECORDS, the result as headed and the
+      title equal the record's own "##### <ID> — " heading, re-read from the AUDIT with assembly markers left out:
+      208 of 208.
+    - KNOWN DEFECT position: the 37 headings that name one agree with the record's class in table L03_KD_DERIVED;
+      the derived classes equal AUDIT 14.2's printed counts and IDs part by part (raw/L03_kd_severity.txt, part B).
+    - Severity words: each of the 98 "latent" or "minor" words in the headings' result notes is matched by 14.2's
+      printed list for that part; the printed totals, 129 "latent" and 13 "minor", are copied as printed.
+    - FP-41: shown as retired and not counted, on 4 record lines.
+    - By reading: the record gives each record's result as the AUDIT heads it. It does not restate the text of each
+      record's "Result and classification" field (FACT, HISTORICAL and so on); section 11's row form is the brief's
+      (section 2: ID, result as headed, title, group, entry). Nothing of that field is reworded.
+
+R2  PASS. Each Open Issues Register and Audit Findings Register A11 entry once, with status, treatment and group as
+    recorded.
+    - Scripted: table L07_OIR_CLOSURE holds the register's 85 entries, A11-01 to A11-85, in order; tables L07_OIR_Q
+      (61 rows) and L07_OIR_B22 (22 rows) hold A11-01 to A11-83 in order; A11-84 and A11-85 are in section 22.
+    - Scripted: tables L14_GROUPS (80 groups, 194 records) and L14_UNKNOWN (14 records) hold the register's 208 A11
+      rows, each once, with treatment (cell 14) and status (cell 15) equal to the register's cells.
+    - Groups: 80 treatment groups (Bnn-TGn) over 194 records, as the AFR's "A11 treatment decisions" record them
+      (raw/L13_decisions.txt, raw/L14_treatments.txt).
+
+R3  PASS. Every count against its raw file, with its unit.
+    - Scripted: 16 key counts found both in their raw file and in the record: 333 records; 197 points; 169 inherited
+      items; 29 earlier-topic entries; 208 AFR entries; 129 "latent"; IC 32; RS 15; A11-01 to A11-85; 194 records in
+      treatment answers; 80 groups; 193 standard treatment cells; 18 rows of AUDIT 15.4; 7 of 14 UNKNOWN records
+      named in AUDIT 2.3; 58 deviation and event rows; 85 entries in the closure row.
+    - By reading: every other count was taken from a raw file when it was written, with its unit and convention,
+      and its script named in the text or in the table's "Source:" line. Counts are of the AUDIT as committed
+      (e00a1e4), before any correction of N1 to N5.
+    - The plan's figures are all reproduced (section 23.2, the plan-figure table); none differs.
+
+R4  PASS. Every citation resolves at 10a51ac and every quotation is word for word.
+    - Scripted: 101 double-quoted passages of 20 characters or more (in the prose and in the 38 table rows not made
+      by a script) found word for word in the committed files at 10a51ac (the cached copies, SHA-256 checked against
+      the pins); 0 not found. Four quotations with a quoted word inside (record lines 140, 204 and 322) were checked
+      as one passage each.
+    - Not quotations, listed apart: one file name (line 1843) and two commands (lines 2049 and 2091).
+    - Script-made tables: 44 of 44 blocks stand in the record verbatim and contiguous (raw/L95_insert.txt).
+    - Line citations: 252 "<file> line(s) N" citations, all within the length of the file cited at 10a51ac.
+    - Limits: the script finds each quotation in some committed file, not only in the file cited; quoted terms of
+      under 20 characters (labels, severity words, status words) were checked by reading; the content of the cited
+      lines was read when each passage was written; the 58 deviation pointers also resolve by script (R8).
+    - Reading kept from START_LOG: seven-character commit IDs are quoted as the committed files write them.
+
+R5  PASS. The parts kept distinct.
+    - Scripted: Part A stands before section 3, Part B between 8 and 9, Part C between 15 and 16, Part D between 18
+      and 19; sections 1 to 25 are numbered in order.
+    - By reading: Part A states the STUDY's findings, marked "[refined: ...]" where the AUDIT refines them; Part B
+      the AUDIT's conclusions; Part C Rama's decisions as recorded; Part D what stays OPEN. Working material (the
+      plan, the step-9 resolution, Claude's step-10 notes) is named where it is used (section 25.3) and is never
+      cited as committed evidence.
+
+R6  PASS. Labels, the runtime limit, the Phase 2 wording, no "approved" for what Rama has not approved.
+    - Labels: the six classifications of Document 04, section 6, plus OPEN FOR RAMA (record line 32).
+    - Runtime limit: Document 06, section 4.2 (record line 42; section 21; section 24).
+    - Phase 2 wording: "carried forward, not approved" (lines 32 and 1397); the B22 suggestions as "Phase 2
+      investigation inputs only" (section 18.3).
+    - "AGREED in part": in no line. No line opens with "STATUS:".
+    - "approved" stands in 10 prose lines, each read: lines 3, 7 and 376 say "not approved"; lines 32 and 1397 hold
+      the Phase 2 wording; lines 1503 and 1612 quote the Open Issues Register; lines 166, 320 and 323 quote the STUDY
+      or the AUDIT ("is answered by the approved index"; "the approved A01 to A10 AUDITs and RECONCILED TOPIC
+      RECORDS"; the family "Earlier approved records and registers"). At this check those three lines were put in
+      quotation marks with their citation; their content is unchanged.
+    - "requirement" stands in 3 prose lines (1278, 1399 and 1503): each a negation or a quotation of the register.
+
+R7  PASS. Each OPEN item points to an entry with the five fields of Document 05, section 11.2.
+    - Scripted: table L07_OIR_CLOSURE, 85 rows; the five fields are present in every entry, each with its line.
+    - By reading: the OPEN items of Part D point to these entries: section 19 to A11-01 to A11-61; section 20 to
+      A11-62 to A11-83 (AUDIT 15.4 rows 1 to 4 to A11-77 to A11-80, rows 5 to 9, 16 and 17 to A11-81); section 22 to
+      A11-82, A11-84 and A11-85.
+    - As committed, these have no entry, and the record states why in the committed words: RESOLUTION section 10
+      item 8 (the manifest's provenance, recorded under D-55; TCR line 206); AUDIT 15.4 rows 10 to 15 and 18
+      ("shown but required no answer", their D-55 (3) treatment preserved; OIR line 6576); the four shell
+      here-document writes of 19-Dec-2026 (unnumbered events "with no C-number, no status of their own and no Open
+      Issues Register entry"; TCR line 206); C-1 to C-18 are recorded under D-55 (3).
+
+R8  PASS. The step-9 carry-over, and each deviation pointer resolving to one place.
+    - The labels S9-P01, S9-P04, S9-X02 and S9-X03 are in section 23.2 with their counts (working material: the
+      step-9 resolution, Revision 1, named in section 25.3).
+    - Table L17_DEVIATIONS: 58 rows; each row's pointer names one place, and the line there names the row: 58 of 58.
+    - The record numbers, accepts, rejects and merges no deviation event.
+
+R9  PASS. Every save scanned with exit 0 (the backup's scan).
+    - Every backup of the drafting helper printed "SCANNED n files; FINDINGS 0" and "SAVED AND VERIFIED".
+      PROGRESS_LOG holds 26 such lines at the last l99 run; the backup of 00:30 IST is logged after it. The
+      self-check backup and the final backup follow this file.
+
+R10 PASS. Every list script re-run, same bytes.
+    - 23 list scripts (l00 to l18, l20 and l21, then l19 and l95), each run twice by l99: the SHA-256 of the raw
+      output before, after run 1 and after run 2 is the same for all 23; every run ended with exit 0.
+    - l99_selfcheck.py is the self-check's script, not a list script; raw/L99_selfcheck.txt is hashed in the
+      hand-back.
+
+Changes made during the self-check (no count, status or ID was changed):
+- work/l99_selfcheck.py: R4 first paired a closing quotation mark with the next opening one (33 false "not found");
+  it now pairs them in order along the line, also reads the table rows not made by a script, and joins a quotation
+  with a quoted word inside. R1 gained the field-mapping checks above. Two code lines were wrapped.
+- Record lines 166, 320 and 323: the committed wording that holds "approved" put in quotation marks with its
+  citation.
+- Record section 25.2: the row of l99_selfcheck.py added to table L19_SCRIPTS (from raw/L19_evidence.txt), and one
+  sentence naming this file.

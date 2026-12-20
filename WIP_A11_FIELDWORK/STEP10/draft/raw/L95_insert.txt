@@ -21,5 +21,7 @@ L09_ISSUES_AU4 | L09_issues.txt | data rows 37 | SHA-256 e6cd841467313f7cd5aa118
 L09_ISSUES_AU5 | L09_issues.txt | data rows 27 | SHA-256 8e62d197eb2ddac32b7fc553222a1d40804d0b91e4c11da4139dd08977fca5a7 | in record: YES
 L09_ISSUES_AU6 | L09_issues.txt | data rows 30 | SHA-256 97510a66b9c30d394adf431509b9a04204647c54f55cb0f28fa27b226e6df214 | in record: YES
 L09_ISSUES_AU7 | L09_issues.txt | data rows 17 | SHA-256 042167a4366acbffc4a171f5a7259d2fcec659dcc6e365943ce3f84911bf9009 | in record: YES
+L10_IC | L10_ic_rs.txt | data rows 32 | SHA-256 94756721e12c89b4850534485e49b6aa9120223f1e2599e91ad6d2b473f0537b | in record: YES
+L10_RS | L10_ic_rs.txt | data rows 15 | SHA-256 20f874652088d818df08ca13b29c96c6d42cc6e1ec8ae720bf689e974350e564 | in record: NO
 
-blocks in raw files: 20; in the record verbatim: 17; placeholders left: 0
+blocks in raw files: 22; in the record verbatim: 18; placeholders left: 0

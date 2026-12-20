@@ -1,0 +1,45 @@
+V80 — part B: copies of draft/work/ in check/repro/work/ (step9-checker)
+
+files in draft/work/: 21
+  c00_pins.py | source 5719cdb5f88c1a64376b810817346d889b771ec0bbf4af9426a7e88030b0bc53 | copy 5719cdb5f88c1a64376b810817346d889b771ec0bbf4af9426a7e88030b0bc53 | EQUAL
+  c01_records.py | source 8a87c897d777c436c1bead6eb8a2cb1d3737702cee6a74bc0f84ac570450d09c | copy 8a87c897d777c436c1bead6eb8a2cb1d3737702cee6a74bc0f84ac570450d09c | EQUAL
+  c02_treatments.py | source 3245f65a88dc39e7d81c298738d389f4173f254d756ada38754d4452128cf9c2 | copy 3245f65a88dc39e7d81c298738d389f4173f254d756ada38754d4452128cf9c2 | EQUAL
+  c03_explore.py | source 97b1f489775a66f7ac5286c7d9e29578aecb6043704590f027b0f5de81933e1a | copy 97b1f489775a66f7ac5286c7d9e29578aecb6043704590f027b0f5de81933e1a | EQUAL
+  c03_severity.py | source 9ff7466def21ff874041a390261d0b117069bbc4ddbbeb2cd9bd335867ba4ff3 | copy 9ff7466def21ff874041a390261d0b117069bbc4ddbbeb2cd9bd335867ba4ff3 | EQUAL
+  c04_questions.py | source d661e3db0250eada7f5745ce7eb548600bcc2da6df71ed9c84fb591ea792ba75 | copy d661e3db0250eada7f5745ce7eb548600bcc2da6df71ed9c84fb591ea792ba75 | EQUAL
+  c05_unknown.py | source b3fb6ee976dadb048d7c9502d758c0ce06de605389207928f2f1f6f8d3fca2eb | copy b3fb6ee976dadb048d7c9502d758c0ce06de605389207928f2f1f6f8d3fca2eb | EQUAL
+  c06_study_refined.py | source 017e562403ec4de25fe59d6cf0a14c380cf8a141af4b945f84a2d8de7e95998c | copy 017e562403ec4de25fe59d6cf0a14c380cf8a141af4b945f84a2d8de7e95998c | EQUAL
+  c07_inherited.py | source ffefb0d4acf221f0c8c88c30c922c492bdc016776a2cccaab7bd995a156f325b | copy ffefb0d4acf221f0c8c88c30c922c492bdc016776a2cccaab7bd995a156f325b | EQUAL
+  c08_handoffs.py | source 8d12e6d00d267e1817eb0a7719854044c14c6e56cba3476946e13439a4b5393d | copy 8d12e6d00d267e1817eb0a7719854044c14c6e56cba3476946e13439a4b5393d | EQUAL
+  c09_records_b22.py | source 3411acbd8e716418cca7eaae50e3a46a8d8d07f49e2af49dfca04c9c73edba44 | copy 3411acbd8e716418cca7eaae50e3a46a8d8d07f49e2af49dfca04c9c73edba44 | EQUAL
+  c10_deviations.py | source 050b790110bf5d10a4613eebf50c83bd212e63c85dbe80a884a9dac62334166e | copy 050b790110bf5d10a4613eebf50c83bd212e63c85dbe80a884a9dac62334166e | EQUAL
+  c11_phase2.py | source 2ca2347e9dadb984a804eb4b864d151e96faed86b0f0b1cabeb58ea0c11da9f8 | copy 2ca2347e9dadb984a804eb4b864d151e96faed86b0f0b1cabeb58ea0c11da9f8 | EQUAL
+  c12_evidence_refs.py | source 25a58d701e3e2c9d22bbd53cb7de30c0cc248da6301dfc978bdf35aee0a5a35e | copy 25a58d701e3e2c9d22bbd53cb7de30c0cc248da6301dfc978bdf35aee0a5a35e | EQUAL
+  c13_counts.py | source caf736b3db28dcb12245ba76266a965a9bab1c6473aac3d069aa7901924bea1d | copy caf736b3db28dcb12245ba76266a965a9bab1c6473aac3d069aa7901924bea1d | EQUAL
+  c13_table.py | source 9b1ea9a1ab364fa6593a91d4739066a6d85e83df726bba5c01396d04c3ed6d0b | copy 9b1ea9a1ab364fa6593a91d4739066a6d85e83df726bba5c01396d04c3ed6d0b | EQUAL
+  c14_registers.py | source a8ca0f2b063438c3c4c9b1bbd3d519ae13cb167113aa0e6c2de5aa969e6a8d63 | copy a8ca0f2b063438c3c4c9b1bbd3d519ae13cb167113aa0e6c2de5aa969e6a8d63 | EQUAL
+  c15_denominator.py | source e9b89c828e268d8c42ae3e303c9bdf69bbc4628ac8698728db1ca50ac60e127b | copy e9b89c828e268d8c42ae3e303c9bdf69bbc4628ac8698728db1ca50ac60e127b | EQUAL
+  c50_step10.py | source 7b99ab89996c8c2633dca95a692c0132504f9564874069f956d5036cf186122c | copy 7b99ab89996c8c2633dca95a692c0132504f9564874069f956d5036cf186122c | EQUAL
+  c99_selfcheck.py | source 4d87ca5323f1381519b4a88d2b6cd1884938595ddcb9fa1749d25c2bb5fc9fdf | copy 4d87ca5323f1381519b4a88d2b6cd1884938595ddcb9fa1749d25c2bb5fc9fdf | EQUAL
+  lib.py | source 098d456a67ad42417f1c9e691cc3c38e2b5a2131a4e7d1559bccdbda13b66a27 | copy 90be08bd8f709b6d937cb0a959372e63f18bd64fc14211a6e922e803e41ee7d9 | CHANGED
+
+CHANGES (file | line | before | after): 1
+  lib.py | 16 | RAW = FIELD + "/draft/raw" | RAW = FIELD + "/check/repro/raw"
+
+Other references to draft/ in the sources, kept unchanged (reads, comments):
+  c13_table.py line 90: for ln in open(os.path.join(lib.RAW, "C03_severity.txt"), encoding="utf-8"):
+  c13_table.py line 108: for ln in open(os.path.join(lib.RAW, "C02_treatments.txt"), encoding="utf-8"):
+  c13_table.py line 125: for ln in open(os.path.join(lib.RAW, "C04_questions.txt"), encoding="utf-8"):
+  c99_selfcheck.py line 8: committed file comes from); the raw files in draft/raw/. Writes raw/C99_selfcheck.txt. Deterministic; no timestamps.
+  c99_selfcheck.py line 51: DRAFT = os.path.join(ROOT, "draft")
+  c99_selfcheck.py line 53: RAWD = os.path.join(DRAFT, "raw")
+  c99_selfcheck.py line 92: p = os.path.join(RAWD, name)
+  c99_selfcheck.py line 99: others = sorted(set(os.listdir(RAWD)) - set(BEFORE) - {"C99_selfcheck.txt"})
+  c99_selfcheck.py line 174: for n in sorted(os.listdir(RAWD)):
+  c99_selfcheck.py line 177: with open(os.path.join(RAWD, n), encoding="utf-8") as f:
+  c99_selfcheck.py line 178: LINES["draft/raw/" + n] = f.read().split("\n")
+  c99_selfcheck.py line 179: KIND["draft/raw/" + n] = "raw"
+  c99_selfcheck.py line 267: p = "draft/raw/" + m.group(1)
+  c99_selfcheck.py line 735: p = os.path.join(RAWD, r)
+  c99_selfcheck.py line 770: with open(os.path.join(RAWD, name), encoding="utf-8") as f:
+  lib.py line 4: Nothing here writes outside /home/user/a11_step9_fieldwork/draft/raw/.

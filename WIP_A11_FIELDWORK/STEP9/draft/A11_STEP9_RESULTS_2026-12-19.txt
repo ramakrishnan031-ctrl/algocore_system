@@ -944,7 +944,7 @@ Result: PASS on the reconciliation: the 212 are the 208 ISSUE and UNKNOWN blocks
 
 ========================================================================================================================
 3. DISCREPANCIES
-STATUS: IN PROGRESS
+STATUS: DONE (four: S9-D01 to S9-D04)
 
 S9-D01 (C01) XF-36: the register's finding cell omits the words that follow the kept draft wording in the AUDIT title.
   Side 1: AUDIT, section 8.3, line 7433 (heading of XF-36), after the correction marker: "Draft wording:
@@ -1019,7 +1019,7 @@ S9-D04 (C14) Question Q3b (Open Issues Register A11-30): a recall question for S
 
 ========================================================================================================================
 4. POINTS
-STATUS: IN PROGRESS
+STATUS: DONE (three: S9-P01, S9-P03, S9-P04; S9-P02 not used)
 
 S9-P01 (C06) The 197 points: combined dispositions, counted by two stated conventions.
   Side 1: AUDIT, section 14.3, line 12779: "the kind is the first of these words found in the entry, in this order:"

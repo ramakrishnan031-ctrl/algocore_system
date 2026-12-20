@@ -1,0 +1,444 @@
+V11 Phase 2 inputs (step9-checker, own script work/v11_phase2.py)
+Wording forms searched: F1 'CARRIED FORWARD - NOT APPROVED'; F2 'carried forward, not approved'; F3 'Phase 2 investigation inputs only - not approved'; F4 'Phase 2 investigation input (not approved)'; F5 'Phase 2 considerations only'; F6 'carry-forward, not approved'
+
+A. AUDIT FINDINGS REGISTER, A11 SECTION (lines 1901-2353), HEADER LINES 1901-2133
+A1. batch / part paragraphs: 26 (B00 L1915, B01 L1917, B02 L1924, B03 L1932, B04 L1939, B05 L1947, B06 L1954, B07 L1961, B08 L1968, AU4 L1976, B09 L1978, B10 L1992, B11 L2003, B12 L2015, AU5 L2027, B13 L2029, B14 L2039, B15 L2052, AU6 L2065, B16 L2067, B17 L2078, B18 L2089, B19 L2100, AU7 L2109, B20 L2111, B21 L2122)
+  B00 L1915: forms F2; labels quoted: none
+    acceptance: Rama accepted ChatGPT's five future-system suggestions for carry-forward, as Phase 2 considerations, carried forward, not approved; in his words, "This is NOT approval of a V2 design, architecture, requirement, implementation, or technical solution."
+  B01 L1917: forms F1; labels quoted: CARRIED FORWARD - NOT APPROVED
+    acceptance: He accepted ChatGPT's future-system recommendations for carry-forward; in his words, "I accept ChatGPT's future-system recommendations in the B01 briefing.", marked "CARRIED FORWARD - NOT APPROVED", covering, in his words: "1. Keep broker order status, local database-recording status and monitoring status separate."; "2. Capture and durably correlate each broker-accepted protective order so that a later application failure does not make the order unidentifiable."; "3. Treat a protective-order timeout or lost connection as an UNKNOWN submission outcome until broker status is checked. Do not blindly retry, cancel or flatten on the assumption that the order was rejected."; "4. Establish one exp [...]
+  B02 L1924: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "Rama accepts ChatGPT's future-system suggestions for all five B02 groups for carry-forward as Phase 2 considerations.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only."; the accepted considerations cover, in his file's words: "TG1: truthful protection-verification states, evidence sources, actual operation outcomes, confirmed retry persistence and valid fill-price inputs."; "TG2: protective-order input validation and visible reporting when broker band/quote checks cannot run."; "TG3: one explicit emergency-stop policy coordinating order per [...]
+  B03 L1932: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "ChatGPT's recommendations for all four groups are accepted for carry-forward as Phase 2 considerations only." and "This acceptance does not approve any V2 requirement, architecture, design or implementation. It does not authorise V2 design or development during Phase 1.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.".
+  B04 L1939: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "I accept all five ChatGPT future-system recommendations for carry-forward as Phase 2 considerations only.", "These recommendations are not approved V2 requirements, architecture, design decisions or implementation instructions." and "The T1 treatments do not establish what the legacy system was historically intended to do. D-03 and D-05 remain OPEN.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.".
+  B05 L1947: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's suggestions for carry-forward; in his file's words, "I accept ChatGPT's future-system suggestions in the B05 plain-English briefing.", this acceptance including "all four ChatGPT recommendations recorded under B05-TG1 to B05-TG4; and" and "the additional future-system safeguards listed in section 5 of the briefing.", recorded as "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", and "This is acceptance to retain the recommendations for Phase 2 assessment. It is NOT approval of a V2 requirement, architecture, design, implementation approach or development activity. No recommendation is to be treated as an approved design decision during Phase 1." The four gro [...]
+  B06 L1954: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "I accept ChatGPT's future-system recommendations for all four B06 groups for carry-forward as Phase 2 considerations only.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", and "These recommendations are accepted only as future-system considerations. They are not approved V2 requirements, architecture, detailed design or implementation instructions. No V2 design or development may begin during Phase 1." His four "accepted recommendation areas", recorded for the batch as his summary of the same four recommendations: "1. TG1 - Establish a c [...]
+  B07 L1961: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "ChatGPT's four recommendations in B07 are accepted for carry-forward as Phase 2 considerations only.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", and "This acceptance means the recommendations may be retained as inputs for Phase 2 consideration. It does NOT approve a V2 design, create V2 requirements, authorise development, or mean that legacy behaviour should be carried into the new system."
+  B08 L1968: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "I accept all five ChatGPT recommendations exactly as presented in the B08 Revision 1 sheet, one under each treatment group.", recorded with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", and "These are Phase 2 considerations only. They do not settle Q3a or Q3b and do not approve V2 design, architecture, implementation or development." His summary of the accepted considerations, recorded for the batch as his summary of the same five recommendations: "1. Explicitly deciding which protective components are required, and ensuring every included component has an owner, start-up path, verified  [...]
+  AU4 L1976: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "I accept all thirteen ChatGPT recommendations for carry-forward as Phase 2 considerations only.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", and "This acceptance does NOT approve V2 requirements, architecture, design or implementation. Do not treat these recommendations as historical evidence or use them to resolve any OPEN historical-intent question or contested reading."
+  B09 L1978: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B10 L1992: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B11 L2003: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B12 L2015: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  AU5 L2027: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "I accept ChatGPT's recommendations for all twelve treatment groups for carry-forward as future-system considerations.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", and "They are not approved V2 requirements, architecture, implementation instructions or final design decisions. No V2 design work is authorised by this acceptance."
+  B13 L2029: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B14 L2039: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B15 L2052: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  AU6 L2065: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward, recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only."; in his file's words, "My acceptance of ChatGPT's recommendations means these considerations are to be carried forward for Phase 2 review only." and "It does NOT approve a V2 requirement, architecture, implementation or development. It does not decide that the future system must contain a shadow tracker or reproduce the legacy slippage recorder. Those questions remain for the authorised Phase 2 design process."
+  B16 L2067: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B17 L2078: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B18 L2089: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B19 L2100: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  AU7 L2109: forms F1,F5; labels quoted: CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+    acceptance: He accepted ChatGPT's recommendations for carry-forward, recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only."; in his file's words, "My acceptance of ChatGPT's suggestions means that the stated future-system considerations are to be carried forward as Phase 2 inputs only." and "This does NOT approve any V2 requirement, architecture, design, implementation or development. It does not commit the project to reproducing the legacy implementation or to adopting any particular technical mechanism. Those decisions remain subject to the authorised Phase 2 design process and my approval."
+  B20 L2111: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+  B21 L2122: no 'accepted ChatGPT's' sentence (sub-batch of a part, or no acceptance here)
+
+A2. 'Future-system consideration accepted by Rama (...)': every occurrence in the header
+  occurrences: 146
+  AU4: 37 line(s), 13 group(s): B09-TG1, B09-TG2, B09-TG3, B09-TG4, B10-TG1, B10-TG2, B10-TG3, B11-TG1, B11-TG2, B11-TG3, B12-TG1, B12-TG2, B12-TG3
+  AU5: 27 line(s), 12 group(s): B13-TG1, B13-TG2, B13-TG3, B14-TG1, B14-TG2, B14-TG3, B14-TG4, B15-TG1, B15-TG2, B15-TG3, B15-TG4, B15-TG5
+  AU6: 30 line(s), 12 group(s): B16-TG1, B16-TG2, B16-TG3, B16-TG4, B17-TG1, B17-TG2, B17-TG3, B18-TG1, B18-TG2, B18-TG3, B19-TG1, B19-TG2
+  AU7: 17 line(s), 8 group(s): B20-TG1, B20-TG2, B20-TG3, B20-TG4, B21-TG1, B21-TG2, B21-TG3, B21-TG4
+  B01: 4 line(s), 4 group(s): B01-TG1, B01-TG2, B01-TG3, B01-TG4
+  B02: 5 line(s), 5 group(s): B02-TG1, B02-TG2, B02-TG3, B02-TG4, B02-TG5
+  B03: 4 line(s), 4 group(s): B03-TG1, B03-TG2, B03-TG3, B03-TG4
+  B04: 5 line(s), 5 group(s): B04-TG1, B04-TG2, B04-TG3, B04-TG4, B04-TG5
+  B05: 4 line(s), 4 group(s): B05-TG1, B05-TG2, B05-TG3, B05-TG4
+  B06: 4 line(s), 4 group(s): B06-TG1, B06-TG2, B06-TG3, B06-TG4
+  B07: 4 line(s), 4 group(s): B07-TG1, B07-TG2, B07-TG3, B07-TG4
+  B08: 5 line(s), 5 group(s): B08-TG1, B08-TG2, B08-TG3, B08-TG4, B08-TG5
+  label 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' in the parenthesis: 146 of 146
+  'a Phase 2 input, not a design decision' in the parenthesis: 146 of 146
+  parenthesis forms (batch, group and date replaced by #):
+     17 x (ChatGPT's recommendation for group # on Claude's answer sheet, #, Revision 1, from ChatGPT's corrected recommendations of #, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision)
+     94 x (ChatGPT's recommendation for group # on Claude's answer sheet, #, Revision 1, from ChatGPT's review of #, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision)
+     35 x (ChatGPT's recommendation for the group on Claude's answer sheet, #, Revision 1, from ChatGPT's review of #, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision)
+  groups whose lines carry different texts: 0 
+  the occurrences (line | batch | item | group | quoted text, start):
+    L1919 | B01 | B01-TG1 | B01-TG1 | The future system should consider capturing and durably correlating each broker-accepted p [...]
+    L1920 | B01 | B01-TG2 | B01-TG2 | The future system should consider representing a protective-order timeout or lost connecti [...]
+    L1921 | B01 | B01-TG3 | B01-TG3 | The future system should consider one explicit failure-state policy covering the different [...]
+    L1922 | B01 | B01-TG4 | B01-TG4 | The future system should consider recording the actual trigger, caller, route, entry metho [...]
+    L1926 | B02 | B02-TG1 | B02-TG1 | The future system should consider maintaining an explicit protection-verification state th [...]
+    L1927 | B02 | B02-TG2 | B02-TG2 | The future system should consider validating all protective-order inputs before sending an [...]
+    L1928 | B02 | B02-TG3 | B02-TG3 | The future system should consider one explicit emergency-stop policy governing whether pro [...]
+    L1929 | B02 | B02-TG4 | B02-TG4 | The future system should consider carrying the actual entry method, product type and trade [...]
+    L1930 | B02 | B02-TG5 | B02-TG5 | The future system should consider treating configuration descriptions, code comments, docs [...]
+    L1934 | B03 | B03-TG1 | B03-TG1 | The future system should consider using one authoritative policy for deciding whether an o [...]
+    L1935 | B03 | B03-TG2 | B03-TG2 | The future system should consider explicit worker-cycle outcomes that distinguish successf [...]
+    L1936 | B03 | B03-TG3 | B03-TG3 | The future system should consider enforcing a single, race-safe owner or atomic mechanism  [...]
+    L1937 | B03 | B03-TG4 | B03-TG4 | The future system should consider making database updates conditional on the trade state e [...]
+    L1941 | B04 | B04-TG1 | B04-TG1 | The future system should consider isolating each trade's pending protection retry so that  [...]
+    L1942 | B04 | B04-TG2 | B04-TG2 | The future system should consider one consistent, order-aware outcome policy across initia [...]
+    L1943 | B04 | B04-TG3 | B04-TG3 | The future system should consider one authoritative kill-state gate that every order-place [...]
+    L1944 | B04 | B04-TG4 | B04-TG4 | The future system should consider durably recording every outstanding protection task, inc [...]
+    L1945 | B04 | B04-TG5 | B04-TG5 | The future system should consider keeping operational records and explanatory text factual [...]
+    L1949 | B05 | B05-TG1 | B05-TG1 | The future system should consider a single, race-safe closing workflow with explicit owner [...]
+    L1950 | B05 | B05-TG2 | B05-TG2 | The future system should consider an explicitly defined position scope for every forced ex [...]
+    L1951 | B05 | B05-TG3 | B05-TG3 | The future system should consider validating every emergency-exit price before submission, [...]
+    L1952 | B05 | B05-TG4 | B05-TG4 | The future system should consider recording an emergency exit with a distinct, accurate ex [...]
+    L1956 | B06 | B06-TG1 | B06-TG1 | Define one explicit and testable source of truth for whether trailing is enabled, includin [...]
+    L1957 | B06 | B06-TG2 | B06-TG2 | Validate every price and calculation input before using it: prices must be finite and posi [...]
+    L1958 | B06 | B06-TG3 | B06-TG3 | Use one authoritative, documented tick-size source and one shared validation and rounding  [...]
+    L1959 | B06 | B06-TG4 | B06-TG4 | Use the broker-documented modification operation, order variety and correct order or prote [...]
+    L1963 | B07 | B07-TG1 | B07-TG1 | The future system should consider rebuilding or recovering position-management state only  [...]
+    L1964 | B07 | B07-TG2 | B07-TG2 | The future system should consider enforcing one authoritative, concurrency-safe update seq [...]
+    L1965 | B07 | B07-TG3 | B07-TG3 | The future system should consider classifying broker responses using structured, documente [...]
+    L1966 | B07 | B07-TG4 | B07-TG4 | The future system should consider keeping code and configuration unambiguous: remove unuse [...]
+    L1970 | B08 | B08-TG1 | B08-TG1 | Before any protective component is included in a future system, make an explicit decision  [...]
+    L1971 | B08 | B08-TG2 | B08-TG2 | Any future stop-advancement capability must use price data belonging to the specific posit [...]
+    L1972 | B08 | B08-TG3 | B08-TG3 | Any future protection-monitoring capability must determine whether a position is unprotect [...]
+    L1973 | B08 | B08-TG4 | B08-TG4 | Any future emergency-exit path must report each stage truthfully: breach detected, exit re [...]
+    L1974 | B08 | B08-TG5 | B08-TG5 | Any future position-management system must have one explicit, authoritative coordination m [...]
+    L1980 | AU4 | XF-01 | B09-TG1 | component lifecycle truth, registration and operational visibility.
+    L1981 | AU4 | XF-02 | B09-TG1 | component lifecycle truth, registration and operational visibility.
+    L1982 | AU4 | XF-03 | B09-TG2 | safe exit coordination, current trade state, broker cancellation outcomes and session/kill [...]
+    L1983 | AU4 | XF-04 | B09-TG2 | safe exit coordination, current trade state, broker cancellation outcomes and session/kill [...]
+    L1984 | AU4 | XF-05 | B09-TG3 | flatten-order quantity, price, broker constraints and authoritative position state.
+    L1985 | AU4 | XF-06 | B09-TG3 | flatten-order quantity, price, broker constraints and authoritative position state.
+    L1986 | AU4 | XF-07 | B09-TG3 | flatten-order quantity, price, broker constraints and authoritative position state.
+    L1987 | AU4 | XF-08 | B09-TG4 | durable exit tracking, close outcome, alert accuracy and failure handling.
+    L1988 | AU4 | XF-09 | B09-TG4 | durable exit tracking, close outcome, alert accuracy and failure handling.
+    L1989 | AU4 | XF-10 | B09-TG4 | durable exit tracking, close outcome, alert accuracy and failure handling.
+    L1990 | AU4 | XF-60 | B09-TG4 | durable exit tracking, close outcome, alert accuracy and failure handling.
+    L1994 | AU4 | XF-11 | B10-TG1 | stop-order identity, trail comparison and safe price modification.
+    L1995 | AU4 | XF-12 | B10-TG1 | stop-order identity, trail comparison and safe price modification.
+    L1996 | AU4 | XF-13 | B10-TG1 | stop-order identity, trail comparison and safe price modification.
+    L1997 | AU4 | XF-15 | B10-TG2 | configuration, candle provenance and zone-data integrity for trailing decisions.
+    L1998 | AU4 | XF-16 | B10-TG2 | configuration, candle provenance and zone-data integrity for trailing decisions.
+    L1999 | AU4 | XF-17 | B10-TG2 | configuration, candle provenance and zone-data integrity for trailing decisions.
+    L2000 | AU4 | XF-14 | B10-TG3 | bounded housekeeping and truthful component messages.
+    L2001 | AU4 | XF-33 | B10-TG3 | bounded housekeeping and truthful component messages.
+    L2005 | AU4 | XF-18 | B11-TG1 | terminal/partial exit outcomes, unprotected positions, failed close processing and recover [...]
+    L2006 | AU4 | XF-19 | B11-TG1 | terminal/partial exit outcomes, unprotected positions, failed close processing and recover [...]
+    L2007 | AU4 | XF-21 | B11-TG1 | terminal/partial exit outcomes, unprotected positions, failed close processing and recover [...]
+    L2008 | AU4 | XF-26 | B11-TG1 | terminal/partial exit outcomes, unprotected positions, failed close processing and recover [...]
+    L2009 | AU4 | XF-22 | B11-TG2 | broker-reported fill facts, persisted order-fill records and explicit marking of estimates [...]
+    L2010 | AU4 | XF-23 | B11-TG2 | broker-reported fill facts, persisted order-fill records and explicit marking of estimates [...]
+    L2011 | AU4 | XF-24 | B11-TG3 | direction-correct costs, entry-price integrity and partial-fill accounting.
+    L2012 | AU4 | XF-25 | B11-TG3 | direction-correct costs, entry-price integrity and partial-fill accounting.
+    L2013 | AU4 | XF-27 | B11-TG3 | direction-correct costs, entry-price integrity and partial-fill accounting.
+    L2017 | AU4 | XF-28 | B12-TG1 | post-close OCO cleanup, late fills, state-copy consistency and read-back reliability.
+    L2018 | AU4 | XF-29 | B12-TG1 | post-close OCO cleanup, late fills, state-copy consistency and read-back reliability.
+    L2019 | AU4 | XF-30 | B12-TG1 | post-close OCO cleanup, late fills, state-copy consistency and read-back reliability.
+    L2020 | AU4 | XF-61 | B12-TG1 | post-close OCO cleanup, late fills, state-copy consistency and read-back reliability.
+    L2021 | AU4 | XF-31 | B12-TG2 | restart recovery and operator visibility for trades left open.
+    L2022 | AU4 | XF-32 | B12-TG2 | restart recovery and operator visibility for trades left open.
+    L2023 | AU4 | XF-34 | B12-TG3 | accurate and complete close-related operational text.
+    L2024 | AU4 | XF-35 | B12-TG3 | accurate and complete close-related operational text.
+    L2025 | AU4 | XF-36 | B12-TG3 | accurate and complete close-related operational text.
+    L2031 | AU5 | GT-01 | B13-TG1 | The future system should validate every protective-order price after all calculations and  [...]
+    L2032 | AU5 | GT-02 | B13-TG1 | The future system should validate every protective-order price after all calculations and  [...]
+    L2033 | AU5 | GT-03 | B13-TG2 | The future system should have one authoritative, product-aware protection policy that ever [...]
+    L2034 | AU5 | GT-08 | B13-TG2 | The future system should have one authoritative, product-aware protection policy that ever [...]
+    L2035 | AU5 | GT-04 | B13-TG3 | The future system should keep broker acknowledgement, durable local persistence and protec [...]
+    L2036 | AU5 | GT-05 | B13-TG3 | The future system should keep broker acknowledgement, durable local persistence and protec [...]
+    L2037 | AU5 | GT-07 | B13-TG3 | The future system should keep broker acknowledgement, durable local persistence and protec [...]
+    L2041 | AU5 | GT-09 | B14-TG1 | The future system should distinguish a valid empty broker response from a failed, incomple [...]
+    L2042 | AU5 | GT-10 | B14-TG1 | The future system should distinguish a valid empty broker response from a failed, incomple [...]
+    L2043 | AU5 | GT-11 | B14-TG1 | The future system should distinguish a valid empty broker response from a failed, incomple [...]
+    L2044 | AU5 | GT-12 | B14-TG1 | The future system should distinguish a valid empty broker response from a failed, incomple [...]
+    L2045 | AU5 | GT-06 | B14-TG2 | The future system should coordinate all lifecycle actions for one trade's protection so th [...]
+    L2046 | AU5 | GT-22 | B14-TG2 | The future system should coordinate all lifecycle actions for one trade's protection so th [...]
+    L2047 | AU5 | GT-23 | B14-TG3 | The future system should treat adoption as a controlled reconciliation operation that upda [...]
+    L2048 | AU5 | GT-51 | B14-TG3 | The future system should treat adoption as a controlled reconciliation operation that upda [...]
+    L2049 | AU5 | GT-24 | B14-TG4 | The future system should isolate processing by trade or protection record so that one malf [...]
+    L2050 | AU5 | GT-25 | B14-TG4 | The future system should isolate processing by trade or protection record so that one malf [...]
+    L2054 | AU5 | GT-13 | B15-TG1 | The future system should record separately who or what caused a close and how the exit was [...]
+    L2055 | AU5 | GT-17 | B15-TG1 | The future system should record separately who or what caused a close and how the exit was [...]
+    L2056 | AU5 | GT-14 | B15-TG2 | The future system should account for exits from the actual fills attributable to the trade [...]
+    L2057 | AU5 | GT-15 | B15-TG2 | The future system should account for exits from the actual fills attributable to the trade [...]
+    L2058 | AU5 | GT-16 | B15-TG2 | The future system should account for exits from the actual fills attributable to the trade [...]
+    L2059 | AU5 | GT-18 | B15-TG3 | The future system should maintain continuous ownership and monitoring of a position while  [...]
+    L2060 | AU5 | GT-19 | B15-TG3 | The future system should maintain continuous ownership and monitoring of a position while  [...]
+    L2061 | AU5 | GT-20 | B15-TG4 | The future system should define a complete review-flag lifecycle: what sets the flag, who  [...]
+    L2062 | AU5 | GT-21 | B15-TG4 | The future system should define a complete review-flag lifecycle: what sets the flag, who  [...]
+    L2063 | AU5 | GT-32 | B15-TG5 | The future system should make pending protective work durable across restarts, including r [...]
+    L2069 | AU6 | SH-01 | B16-TG1 | The future system should consider having one authoritative definition for each stored-reco [...]
+    L2070 | AU6 | SH-02 | B16-TG1 | The future system should consider having one authoritative definition for each stored-reco [...]
+    L2071 | AU6 | SH-03 | B16-TG2 | The future system should consider making each record close a conditional, atomic operation [...]
+    L2072 | AU6 | SH-04 | B16-TG2 | The future system should consider making each record close a conditional, atomic operation [...]
+    L2073 | AU6 | SH-05 | B16-TG3 | The future system should consider giving every failed record write a real, defined recover [...]
+    L2074 | AU6 | SH-06 | B16-TG3 | The future system should consider giving every failed record write a real, defined recover [...]
+    L2075 | AU6 | SH-07 | B16-TG4 | The future system should consider separating trading-day state from process-lifetime state [...]
+    L2076 | AU6 | SH-08 | B16-TG4 | The future system should consider separating trading-day state from process-lifetime state [...]
+    L2080 | AU6 | SH-09 | B17-TG1 | If a future system includes simulation or shadow measurement, it should consider using the [...]
+    L2081 | AU6 | SH-11 | B17-TG1 | If a future system includes simulation or shadow measurement, it should consider using the [...]
+    L2082 | AU6 | SH-13 | B17-TG1 | If a future system includes simulation or shadow measurement, it should consider using the [...]
+    L2083 | AU6 | SH-10 | B17-TG2 | The future system should consider isolating each live-data consumer so that one consumer's [...]
+    L2084 | AU6 | SH-57 | B17-TG2 | The future system should consider isolating each live-data consumer so that one consumer's [...]
+    L2085 | AU6 | SH-12 | B17-TG3 | The future system should consider validating component registries and descriptive referenc [...]
+    L2086 | AU6 | SH-14 | B17-TG3 | The future system should consider validating component registries and descriptive referenc [...]
+    L2087 | AU6 | SH-15 | B17-TG3 | The future system should consider validating component registries and descriptive referenc [...]
+    L2091 | AU6 | SH-16 | B18-TG1 | The future system should consider making the record-keeping layer's data quality explicit  [...]
+    L2092 | AU6 | SH-20 | B18-TG1 | The future system should consider making the record-keeping layer's data quality explicit  [...]
+    L2093 | AU6 | SH-21 | B18-TG1 | The future system should consider making the record-keeping layer's data quality explicit  [...]
+    L2094 | AU6 | SH-17 | B18-TG2 | The future system should consider protecting risk-critical broker operations from competit [...]
+    L2095 | AU6 | SH-58 | B18-TG2 | The future system should consider protecting risk-critical broker operations from competit [...]
+    L2096 | AU6 | SH-26 | B18-TG3 | The future system should consider an event-delivery design in which a failure in a non-tra [...]
+    L2097 | AU6 | SH-27 | B18-TG3 | The future system should consider an event-delivery design in which a failure in a non-tra [...]
+    L2098 | AU6 | SH-59 | B18-TG3 | The future system should consider an event-delivery design in which a failure in a non-tra [...]
+    L2102 | AU6 | SH-18 | B19-TG1 | The future system should consider giving every stored slippage field one precise, document [...]
+    L2103 | AU6 | SH-19 | B19-TG1 | The future system should consider giving every stored slippage field one precise, document [...]
+    L2104 | AU6 | SH-22 | B19-TG1 | The future system should consider giving every stored slippage field one precise, document [...]
+    L2105 | AU6 | SH-23 | B19-TG2 | The future system should consider establishing one authoritative trade and order record, w [...]
+    L2106 | AU6 | SH-24 | B19-TG2 | The future system should consider establishing one authoritative trade and order record, w [...]
+    L2107 | AU6 | SH-25 | B19-TG2 | The future system should consider establishing one authoritative trade and order record, w [...]
+    L2113 | AU7 | LC-01 | B20-TG1 | A future system should have one consistent, conditional rule for changing a trade’s status [...]
+    L2114 | AU7 | LC-02 | B20-TG1 | A future system should have one consistent, conditional rule for changing a trade’s status [...]
+    L2115 | AU7 | LC-03 | B20-TG2 | A future system should be able to recover every broker order and fill across a process sto [...]
+    L2116 | AU7 | LC-05 | B20-TG2 | A future system should be able to recover every broker order and fill across a process sto [...]
+    L2117 | AU7 | LC-04 | B20-TG3 | A future system should treat start-up and shutdown as controlled lifecycle transitions. A  [...]
+    L2118 | AU7 | LC-06 | B20-TG3 | A future system should treat start-up and shutdown as controlled lifecycle transitions. A  [...]
+    L2119 | AU7 | LC-07 | B20-TG3 | A future system should treat start-up and shutdown as controlled lifecycle transitions. A  [...]
+    L2120 | AU7 | LC-08 | B20-TG4 | A future system should define an operator-alerting path for failures that can leave a posi [...]
+    L2124 | AU7 | LC-09 | B21-TG1 | A future system should define shared, authoritative meanings for trade states, live/termin [...]
+    L2125 | AU7 | LC-14 | B21-TG1 | A future system should define shared, authoritative meanings for trade states, live/termin [...]
+    L2126 | AU7 | LC-25 | B21-TG1 | A future system should define shared, authoritative meanings for trade states, live/termin [...]
+    L2127 | AU7 | LC-10 | B21-TG2 | A future system should have a clearly assigned owner for restoring the complete protective [...]
+    L2128 | AU7 | LC-11 | B21-TG2 | A future system should have a clearly assigned owner for restoring the complete protective [...]
+    L2129 | AU7 | LC-12 | B21-TG3 | A future system should validate prices and instrument tick values at the point they enter  [...]
+    L2130 | AU7 | LC-13 | B21-TG3 | A future system should validate prices and instrument tick values at the point they enter  [...]
+    L2131 | AU7 | LC-15 | B21-TG4 | A future system should define authoritative, trade-specific sources for open quantity, pro [...]
+    L2132 | AU7 | LC-16 | B21-TG4 | A future system should define authoritative, trade-specific sources for open quantity, pro [...]
+
+A2b. header item lines without a future-system consideration (lines '- **<ID> (item n; group ...' or '- **Group'):
+
+A3. B05's safeguards (the batch paragraph):
+  B05 L1947 [F1,F5]: and" and "the additional future-system safeguards listed in section 5 of the briefing.", recorded as "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", and "This is acceptance to retain the recommendations for Phase 2 assessment. It is NOT approval of a V2 requirement, architecture, design, implementation approach or development activity. No recommendation is to be treated as an approved design decision during Phase 1." The four group recommendations are recorded exactly as on Revision 1 of the sheet with that label. The twelve safeguards of the briefing's section 5, accepted by Rama, are recorded for the batch as a whole, by their titles in the briefing: "1. ONE OWNER FOR EACH CLOSE"; "2. POSITION SCOPE MUST BE EXPLICIT"; "3. UNKNOWN IS NOT FLAT"; "4. ORDER ACKNOWLEDGEMENT MUST BE TRACKED"; "5. CANCEL REQUEST IS NOT CANCEL CONFIRMATION"; "6. DO NOT REMOVE PROTECTION WITHOUT  [...]
+  B05 L1947 [F1,F5]: The twelve safeguards of the briefing's section 5, accepted by Rama, are recorded for the batch as a whole, by their titles in the briefing: "1. ONE OWNER FOR EACH CLOSE"; "2. POSITION SCOPE MUST BE EXPLICIT"; "3. UNKNOWN IS NOT FLAT"; "4. ORDER ACKNOWLEDGEMENT MUST BE TRACKED"; "5. CANCEL REQUEST IS NOT CANCEL CONFIRMATION"; "6. DO NOT REMOVE PROTECTION WITHOUT A SAFE PLAN"; "7. VALIDATE PRICE AND ORDER PARAMETERS"; "8. EMERGENCY ESCALATION MUST SURVIVE AN INTERNAL ERROR"; "9. ACCEPTED, RECORDED AND MONITORED ARE SEPARATE"; "10. ALERT EVERY MATERIAL OUTCOME"; "11. KEEP AN ACCURATE AUDIT TRAIL"; "12. TEST FAILURE SEQUENCES, NOT JUST HAPPY PATHS"; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; Claude assigns none to a finding or a group. Each group's recommendation is quoted below as on the answer sheet;
+  B05 L1947 [no form in the segment]: ChatGPT's briefing, with its explanations, illustrative examples and the full texts of the twelve safeguards, is kept unchanged as working material outside the repository (D-17)
+  B06 L1954 [no form in the segment]: ChatGPT's briefing, with its explanations, illustrative examples and its fifteen consolidated future-system safeguards, is kept unchanged as working material outside the repository (D-17)
+  B06 L1954 [no form in the segment]: by Rama's confirmation of the read-back the fifteen safeguards are not recorded; Claude's recommendations on the sheet are recorded only as shown to Rama, not adopted. No Decision Register entry.
+
+A4. findings table (lines 2134-2347, 208 rows): treatment column wording (context: T1 treatments, Status AGREED; these are treatments, not the accepted considerations)
+    1 x treatment 'A11 batch #, group #, T1 (its ISSUE part): carried forward as a Phase 2 input ("A11 treatment decisions", above)' | status 'AGREED'
+  193 x treatment 'A11 batch #, group #, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)' | status 'AGREED'
+   14 x treatment 'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)' | status 'UNKNOWN / NOT ESTABLISHED (no treatment)'
+
+A5. other header sentences that speak of accepting a recommendation, suggestion or consideration:
+  L1913 [no form in the sentence or its continuation]: ChatGPT's review of 17-Dec-2026 passed the first version with qualifications (the treatment cells of the UNKNOWN / NOT ESTABLISHED entries of this section; a record-ID control field on every answer), and its final review of the same day passed Revision 1) was  [...]
+  L1915 [F2]: Rama accepted ChatGPT's five future-system suggestions for carry-forward, as Phase 2 considerations, carried forward, not approved; in his words, "This is NOT approval of a V2 design, architecture, requirement, implementation, or technical solution." Each is q [...]
+  L1917 [F1]: He chose T1 for the four groups; in his words, "I accept ChatGPT's treatment recommendation for all four treatment groups.", "No finding is split out from its treatment group." and "Meaning of T1: I agree that the findings should be carried forward as Phase 2  [...]
+  L1924 [F1,F5]: He chose T1 for the five groups, following ChatGPT's recommendation in its briefing; in his file's words, "No finding is split out." and "T1 means agree with the finding(s) and carry them forward as Phase 2 input. It does not mean that the findings are confirm [...]
+  L1932 [F1,F5]: He chose T1 for the four groups; in his file's words, "I accept ChatGPT's future-system recommendation for each group. Record all four groups as T1, with no finding split out:" and "T1 means I agree with the findings and accept them for carry-forward as Phase  [...]
+  L1939 [F1,F5]: He chose T1 for the five groups; in his file's words, "I accept ChatGPT's recommendation for all five treatment groups.", "T1 means I agree with the findings and want them carried forward as Phase 2 inputs." and "No findings are split out of their proposed tre [...]
+  L1947 [F1,F5]: He chose T1 for the four groups, following ChatGPT's recommendation in its briefing; in his file's words, "T1 means I agree with the findings and want them carried forward as Phase 2 inputs. No finding is to be split out of its proposed group." He accepted Cha [...]
+  L1947 [no form in the sentence; in its continuation: F1,F5]: The twelve safeguards of the briefing's section 5, accepted by Rama, are recorded for the batch as a whole, by their titles in the briefing: "1. ONE OWNER FOR EACH CLOSE";
+  L1954 [F1,F5]: He chose T1 for the four groups; in his file's words, "I accept ChatGPT's recommended treatment for all four groups.", "No finding is split out. Keep the existing group membership unchanged." and "T1 means the findings are agreed for carry-forward as Phase 2 i [...]
+  L1961 [F1,F5]: In his file's words, "B07 has no intent questions and no contested-reading questions. Therefore, there are no B07 questions to answer or mark OPEN." He chose T1 for the four groups; in his file's words, "I accept ChatGPT's recommendations. Record the following [...]
+  L1968 [F1,F5]: He chose T1 for the five groups, no finding split out; in his file's words, "I accept ChatGPT's recommendations for all five treatment groups." and "T1 means that I agree with the findings and accept them as inputs to be carried forward for Phase 2 considerati [...]
+  L1976 [F1,F5]: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "I accept all thirteen ChatGPT recommendations for carry-forward as Phase 2 considerations only.", recorded exactly as on Revision 1 of the sheet with the label "CARRIED FORWARD - NO [...]
+  L2027 [F1,F5]: He accepted ChatGPT's recommendations for carry-forward; in his file's words, "I accept ChatGPT's recommendations for all twelve treatment groups for carry-forward as future-system considerations.", recorded exactly as on Revision 1 of the sheet with the label [...]
+  L2065 [F1,F5]: Rama answered the seven questions OPEN; in his file's words, "AU6-Q1: OPEN", "AU6-Q2: OPEN", "AU6-Q3: OPEN", "AU6-Q4: OPEN", "AU6-Q5a: OPEN", "AU6-Q5b: OPEN", "AU6-Q5c: OPEN" (Open Issues Register A11-46 to A11-52) and "I am not providing a historical-intent a [...]
+  L2109 [F1,F5]: Rama answered the nine questions OPEN; in his file's words, "AU7-Q1: OPEN", "AU7-Q2: OPEN", "AU7-Q3: OPEN", "AU7-Q4: OPEN", "AU1-Q4: OPEN", "AU7-Q5: OPEN", "AU7-Q6: OPEN", "AU7-Q7: OPEN", "AU7-Q8: OPEN" (Open Issues Register A11-53 to A11-61) and "I am not con [...]
+  sentences: 15
+
+B. OPEN ISSUES REGISTER, A11 SECTION (lines 6572-7923)
+B1. discussion note (line 6576): sentences on accepted recommendations, suggestions or considerations
+  [F2] Rama answered all five OPEN; in his words, "Do not substitute ChatGPT's or Claude's recommendations for my answers. I have considered the recommendations, but I am not making a routing decision on any of these five questions now." The three kinds of statement are kept apart: the routing, OPEN (no topic assigned; no Decision Regi [...]
+  [F2] ChatGPT's recommendation for each group, accepted by Rama for carry-forward, is quoted in the Audit Findings Register, carried forward, not approved, and answers no question here.
+  [F2] ChatGPT's recommendation for each group, and the twelve safeguards of its B05 briefing, accepted by Rama for carry-forward, are recorded in the Audit Findings Register, carried forward, not approved, and answer no question or reading here.
+  [F2] ChatGPT's recommendation for each group, accepted by Rama for carry-forward, is recorded in the Audit Findings Register, carried forward, not approved, and answers no question here.
+  [F2] ChatGPT's recommendation for each group, accepted by Rama for carry-forward, is recorded in the Audit Findings Register, carried forward, not approved, and answers no question or reading here.
+  [F2] ChatGPT's recommendation for each group, accepted by Rama for carry-forward, is recorded in the Audit Findings Register, carried forward, not approved, and answers no question or reading here.
+  [F2] ChatGPT's recommendation for each group, accepted by Rama for carry-forward, is recorded in the Audit Findings Register, carried forward, not approved, and answers no question here.
+  [F2] ChatGPT's recommendation for each group, accepted by Rama for carry-forward, is recorded in the Audit Findings Register, carried forward, not approved, and answers no question here.
+  [F3] ChatGPT's future-system suggestions in its answer guide, accepted by Rama as Phase 2 investigation inputs only, not approved V2 requirements, architecture, design or implementation, are quoted in A11-75, A11-76 and A11-83 and answer no item here.
+B2. summary rows whose status cell speaks of Phase 2:
+  A11-01 L6580 [F2]: ...Phase 2 consideration: carried forward, not approved
+  A11-02 L6581 [F2]: ...Phase 2 consideration: carried forward, not approved
+  A11-03 L6582 [F2]: ...Phase 2 consideration: carried forward, not approved
+  A11-04 L6583 [F2]: ...Phase 2 consideration: carried forward, not approved
+  A11-05 L6584 [F2]: ...Phase 2 consideration: carried forward, not approved
+  A11-75 L6654 [F4]: ...Phase 2 investigation input (not approved)
+  A11-76 L6655 [F4]: ...Phase 2 investigation input (not approved)
+  A11-83 L6662 [F4]: ...Phase 2 investigation input (not approved)
+B3. entries: every field sentence on an accepted recommendation, suggestion or consideration, or a Phase 2 consideration or investigation input
+  P1 Status 'Phase 2 consideration: carried forward, not approved': 5
+    field Status: A11-01 L6677, A11-02 L6692, A11-03 L6707, A11-04 L6722, A11-05 L6737
+  P2 'Phase 2 consideration (... accepted by Rama for carry-forward; carried forward, not approved): "': 5
+    field Resolution: A11-01 L6678, A11-02 L6693, A11-03 L6708, A11-04 L6723, A11-05 L6738
+  P3 '(3) Treatment: ... recorded with ChatGPT's recommendation for the group, accepted by Rama for carry-forward, carried forward, not approved': 48
+    field Resolution: A11-06 L6753, A11-07 L6768, A11-08 L6783, A11-09 L6798, A11-10 L6813, A11-11 L6828, A11-12 L6843, A11-13 L6858, A11-14 L6873, A11-15 L6888, A11-16 L6903, A11-17 L6918, A11-18 L6933, A11-19 L6948, A11-20 L6963, A11-21 L6978, A11-22 L6993, A11-25 L7038, A11-26 L7053, A11-29 L7098, A11-30 L7113, A11-31 L7128, A11-32 L7143, A11-33 L7158, A11-34 L7173, A11-35 L7188, A11-36 L7203, A11-37 L7218, A11-38 L7233, A11-39 L7248, A11-40 L7263, A11-41 L7278, A11-42 L7293, A11-43 L7308, A11-44 L7323, A11-45 L7338, A11-46 L7353, A11-47 L7368, A11-48 L7383, A11-49 L7398, A11-53 L7458, A11-54 L7473, A11-55 L7488, A11-56 L7503, A11-58 L7533, A11-59 L7548, A11-60 L7563, A11-61 L7578
+  P4 'Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation."': 3
+    field Status: A11-75 L7787, A11-76 L7802, A11-83 L7907
+  P5 '(4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; ...)': 3
+    field Resolution: A11-75 L7788, A11-76 L7803, A11-83 L7908
+  other sentences of this kind (each listed with its wording form):
+    A11-01 Raised with Rama L6675 [F6]: ChatGPT's five future-system suggestions accepted for carry-forward, not approved), in a file of his answers given to Claude with ChatGPT's file of proposed answers and Phase 2 considerations;
+    A11-02 Raised with Rama L6690 [F6]: ChatGPT's five future-system suggestions accepted for carry-forward, not approved), in a file of his answers given to Claude with ChatGPT's file of proposed answers and Phase 2 considerations;
+    A11-03 Raised with Rama L6705 [F6]: ChatGPT's five future-system suggestions accepted for carry-forward, not approved), in a file of his answers given to Claude with ChatGPT's file of proposed answers and Phase 2 considerations;
+    A11-04 Raised with Rama L6720 [F6]: ChatGPT's five future-system suggestions accepted for carry-forward, not approved), in a file of his answers given to Claude with ChatGPT's file of proposed answers and Phase 2 considerations;
+    A11-05 Raised with Rama L6735 [F6]: ChatGPT's five future-system suggestions accepted for carry-forward, not approved), in a file of his answers given to Claude with ChatGPT's file of proposed answers and Phase 2 considerations;
+    A11-82 Resolution L7893 [no form in the sentence]: ChatGPT's recommendation (its first-version review of 19-Dec-2026), "Recommend "accept C-19 to C-37 as completed deviations, not compliance", limited strictly to the deviations as reported in the sheet. Important qualification: th [...]
+  other sentences: 6
+B4. the quoted considerations: A11-01 to A11-05 (B00) and the B22 entries' (4)
+  A11-01 Resolution L6678 (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item 1, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, consider validating the selected order type aga [...]
+  A11-02 Resolution L6693 (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item 2, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, consider making pending protection work recover [...]
+  A11-03 Resolution L6708 (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item 3, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, consider having one clearly defined and auditab [...]
+  A11-04 Resolution L6723 (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item 4, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, consider treating shutdown as a controlled trad [...]
+  A11-05 Resolution L6738 (ChatGPT's file of proposed answers and Phase 2 considerations of 17-Dec-2026, item 5, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is designed, consider making exit-fill processing safe again [...]
+  A11-75 Resolution L7788: (4) quotes 4 string(s); first: "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]"
+  A11-76 Resolution L7803: (4) quotes 19 string(s); first: "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]"
+  A11-83 Resolution L7908: (4) quotes 4 string(s); first: "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]"
+
+C. TOPIC COMPLETION REGISTER, A11 ENTRY (lines 198-216): sentences on accepted recommendations, suggestions or considerations
+  L206 [F2]: ChatGPT's recommendation for each group accepted by Rama for carry-forward, carried forward, not approved
+  L206 [F2]: ChatGPT's recommendation for each group, and the twelve safeguards of its B05 briefing, accepted by Rama for carry-forward, carried forward, not approved
+  L206 [F2]: ChatGPT's recommendation for each group accepted by Rama for carry-forward, carried forward, not approved
+  L206 [F2]: ChatGPT's recommendation for each group accepted by Rama for carry-forward, carried forward, not approved
+  L206 [F2]: ChatGPT's recommendation for each group accepted by Rama for carry-forward, carried forward, not approved
+  L206 [F2]: ChatGPT's recommendation for each group accepted by Rama for carry-forward, carried forward, not approved
+  L206 [F2]: ChatGPT's recommendation for each group accepted by Rama for carry-forward, carried forward, not approved
+  L206 [F3]: ChatGPT's future-system suggestions accepted by Rama as Phase 2 investigation inputs only, not approved
+  L210 [F2]: ChatGPT's five future-system suggestions accepted by him as Phase 2 considerations, carried forward, not approved
+  L210 [F2]: ChatGPT's recommendation for each group accepted by him for carry-forward, carried forward, not approved
+  L210 [F2]: ChatGPT's recommendation for each group, and the twelve safeguards of its B05 briefing, accepted by him for carry-forward, carried forward, not approved
+  L210 [F2]: ChatGPT's recommendation for each group accepted by him for carry-forward, carried forward, not approved
+  L210 [F2]: ChatGPT's recommendation for each group accepted by him for carry-forward, carried forward, not approved
+  L210 [F2]: ChatGPT's recommendation for each group accepted by him for carry-forward, carried forward, not approved
+  L210 [F2]: ChatGPT's recommendation for each group accepted by him for carry-forward, carried forward, not approved
+  L210 [F2]: ChatGPT's recommendation for each group accepted by him for carry-forward, carried forward, not approved
+  L210 [F3]: ChatGPT's future-system suggestions accepted by him as Phase 2 investigation inputs only, not approved
+  occurrences: 17
+
+D. REQUIREMENT, DESIGN AND APPROVAL WORDS IN THE REGISTERS' OWN TEXT AROUND THE ACCEPTED ITEMS (quotations removed; a word counts as negated when 'not', 'no', 'neither', 'nor', 'without' or 'never' stands before it in its clause, or its clause ends ', none')
+  texts examined: 255; such words: 555; negated: 555; not negated: 0
+  quoted texts (ChatGPT's words, quoted word for word) holding 'must': 57 of 146; each stands under the label of A2
+
+E. PROVENANCE (pins checked; used only to confirm that the registers carry Rama's acceptance as he gave it)
+  B00 (AFR L1915): files 4 (Rama's: 2)
+    "This is NOT approval of a V2 design, architecture, requirement, implementation, or technical solutio [...]": in Rama's files: 883c10a9-RAMA_REPLY_TO_CLAUDE_A11_B00_AL; in the batch files: A11_STEP8_BATCH_B00_READBACK_FOR_RAMA_20, 883c10a9-RAMA_REPLY_TO_CLAUDE_A11_B00_AL
+  B01 (AFR L1917): files 4 (Rama's: 2)
+    "I accept ChatGPT's future-system recommendations in the B01 briefing.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B01_READBACK_FOR_RAMA_20, 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "CARRIED FORWARD - NOT APPROVED": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B01_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B01_READBACK_FOR_RAMA_20, 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "1. Keep broker order status, local database-recording status and monitoring status separate.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "2. Capture and durably correlate each broker-accepted protective order so that a later application f [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "3. Treat a protective-order timeout or lost connection as an UNKNOWN submission outcome until broker [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "4. Establish one explicit protection-failure policy covering the different protective-order states a [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "5. After a position is closed, identify and safely resolve any remaining protective orders, with bro [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "6. Make emergency handling resilient so that an error inside a clean-up action does not silently pre [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "7. Make shutdown order-aware and account for in-flight orders, open positions and unresolved broker  [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "8. Keep monitoring failure separate from broker-order existence. A monitoring failure must not be tr [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "9. Make alerts and system records factual. They must describe only what is established and must not  [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "10. Record the actual trigger, caller, route, entry method, failure and position/protection state wh [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "11. Include failure-case testing for broker acceptance followed by local failure, timeouts, cancella [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "The legacy system should be repaired, modified or revived.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "Any of these recommendations is already an approved V2 requirement.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "The detailed V2 architecture or execution sequence has been decided.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "The precise order of cancellation, flattening and kill-switch actions has been approved.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "Development or implementation is authorised.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "Any historical intent question has been answered by implication.": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+    "The future system remains a completely new, Live-only system. All detailed design decisions remain s [...]": in Rama's files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7b30b434-A11_B01_RAMA_ANSWERS_FOR_CLAUDE
+  B02 (AFR L1924): files 4 (Rama's: 2)
+    "Rama accepts ChatGPT's future-system suggestions for all five B02 groups for carry-forward as Phase  [...]": in Rama's files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU; in the batch files: A11_STEP8_BATCH_B02_READBACK_FOR_RAMA_20, c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU; in the batch files: A11_STEP8_BATCH_B02_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B02_READBACK_FOR_RAMA_20, c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU
+    "TG1: truthful protection-verification states, evidence sources, actual operation outcomes, confirmed [...]": in Rama's files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU; in the batch files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU
+    "TG2: protective-order input validation and visible reporting when broker band/quote checks cannot ru [...]": in Rama's files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU; in the batch files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU
+    "TG3: one explicit emergency-stop policy coordinating order permissions, in-flight protective submiss [...]": in Rama's files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU; in the batch files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU
+    "TG4: explicit trade-level entry method, product type and intent carried through protection and exit, [...]": in Rama's files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU; in the batch files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU
+    "TG5: configuration and documentation accuracy, truthful protection alerts for actual filled quantity [...]": in Rama's files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU; in the batch files: c147834d-A11_B02_RAMA_ANSWERS_AND_INSTRU
+  B03 (AFR L1932): files 4 (Rama's: 2)
+    "ChatGPT's recommendations for all four groups are accepted for carry-forward as Phase 2 consideratio [...]": in Rama's files: a4157618-A11_B03_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B03_READBACK_FOR_RAMA_20, a4157618-A11_B03_RAMA_ANSWERS_FOR_CLAUDE
+    "This acceptance does not approve any V2 requirement, architecture, design or implementation. It does [...]": in Rama's files: a4157618-A11_B03_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B03_READBACK_FOR_RAMA_20, a4157618-A11_B03_RAMA_ANSWERS_FOR_CLAUDE
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: a4157618-A11_B03_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B03_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B03_READBACK_FOR_RAMA_20, a4157618-A11_B03_RAMA_ANSWERS_FOR_CLAUDE
+  B04 (AFR L1939): files 4 (Rama's: 2)
+    "I accept all five ChatGPT future-system recommendations for carry-forward as Phase 2 considerations  [...]": in Rama's files: a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B04_READBACK_FOR_RAMA_20, a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE
+    "These recommendations are not approved V2 requirements, architecture, design decisions or implementa [...]": in Rama's files: a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B04_READBACK_FOR_RAMA_20, a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE
+    "The T1 treatments do not establish what the legacy system was historically intended to do. D-03 and  [...]": in Rama's files: a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B04_READBACK_FOR_RAMA_20, a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: 42282176-A11_B04_PLAIN_ENGLISH_MARKET_EX, a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B04_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B04_READBACK_FOR_RAMA_20, 42282176-A11_B04_PLAIN_ENGLISH_MARKET_EX, a4afc7ad-A11_B04_RAMA_ANSWERS_FOR_CLAUDE
+  B05 (AFR L1947): files 4 (Rama's: 2)
+    "I accept ChatGPT's future-system suggestions in the B05 plain-English briefing.": in Rama's files: 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B05_READBACK_FOR_RAMA_20, 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE
+    "all four ChatGPT recommendations recorded under B05-TG1 to B05-TG4; and": in Rama's files: 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B05_READBACK_FOR_RAMA_20, 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE
+    "the additional future-system safeguards listed in section 5 of the briefing.": in Rama's files: 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B05_READBACK_FOR_RAMA_20, 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B05_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B05_READBACK_FOR_RAMA_20, 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE
+    "This is acceptance to retain the recommendations for Phase 2 assessment. It is NOT approval of a V2  [...]": in Rama's files: 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: 7ceaf4ed-A11_B05_RAMA_ANSWERS_FOR_CLAUDE
+    "1. ONE OWNER FOR EACH CLOSE": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "2. POSITION SCOPE MUST BE EXPLICIT": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "3. UNKNOWN IS NOT FLAT": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "4. ORDER ACKNOWLEDGEMENT MUST BE TRACKED": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "5. CANCEL REQUEST IS NOT CANCEL CONFIRMATION": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "6. DO NOT REMOVE PROTECTION WITHOUT A SAFE PLAN": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "7. VALIDATE PRICE AND ORDER PARAMETERS": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "8. EMERGENCY ESCALATION MUST SURVIVE AN INTERNAL ERROR": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "9. ACCEPTED, RECORDED AND MONITORED ARE SEPARATE": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "10. ALERT EVERY MATERIAL OUTCOME": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "11. KEEP AN ACCURATE AUDIT TRAIL": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+    "12. TEST FAILURE SEQUENCES, NOT JUST HAPPY PATHS": in Rama's files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX; in the batch files: 43b1290e-A11_B05_PLAIN_ENGLISH_MARKET_EX
+  B06 (AFR L1954): files 4 (Rama's: 2)
+    "I accept ChatGPT's future-system recommendations for all four B06 groups for carry-forward as Phase  [...]": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: A11_STEP8_BATCH_B06_READBACK_FOR_RAMA_20, df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: A11_STEP8_BATCH_B06_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B06_READBACK_FOR_RAMA_20, df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+    "These recommendations are accepted only as future-system considerations. They are not approved V2 re [...]": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+    "accepted recommendation areas": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: A11_STEP8_BATCH_B06_READBACK_FOR_RAMA_20, df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+    "1. TG1 - Establish a clear and testable source of truth for global and per-strategy trailing setting [...]": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+    "2. TG2 - Validate market prices and calculations; confirm favourable movement; check the proposed st [...]": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+    "3. TG3 - Use one authoritative tick-size source and shared validation/rounding policy; define fallba [...]": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+    "4. TG4 - Use the broker-documented modification operation, order variety and correct order/protectiv [...]": in Rama's files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER; in the batch files: df16d08f-A11_STEP8_BATCH_B06_RAMA_ANSWER
+  B07 (AFR L1961): files 4 (Rama's: 2)
+    "ChatGPT's four recommendations in B07 are accepted for carry-forward as Phase 2 considerations only.": in Rama's files: e611a307-A11_B07_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B07_READBACK_FOR_RAMA_20, e611a307-A11_B07_RAMA_ANSWERS_FOR_CLAUDE
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: e611a307-A11_B07_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B07_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B07_READBACK_FOR_RAMA_20, e611a307-A11_B07_RAMA_ANSWERS_FOR_CLAUDE
+    "This acceptance means the recommendations may be retained as inputs for Phase 2 consideration. It do [...]": in Rama's files: e611a307-A11_B07_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_BATCH_B07_READBACK_FOR_RAMA_20, e611a307-A11_B07_RAMA_ANSWERS_FOR_CLAUDE
+  B08 (AFR L1968): files 5 (Rama's: 3)
+    "I accept all five ChatGPT recommendations exactly as presented in the B08 Revision 1 sheet, one unde [...]": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU; in the batch files: A11_STEP8_BATCH_B08_READBACK_FOR_RAMA_20, 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU, 48327f68-A11_B08_READBACK_CONFIRMATION_F, ef4a50bf-A11_B08_PROPOSED_ANSWERS_TREATM; in the batch files: A11_STEP8_BATCH_B08_FOR_RAMA_REV1_2026-1, A11_STEP8_BATCH_B08_READBACK_FOR_RAMA_20, 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU, 48327f68-A11_B08_READBACK_CONFIRMATION_F, ef4a50bf-A11_B08_PROPOSED_ANSWERS_TREATM
+    "These are Phase 2 considerations only. They do not settle Q3a or Q3b and do not approve V2 design, a [...]": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU; in the batch files: A11_STEP8_BATCH_B08_READBACK_FOR_RAMA_20, 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU
+    "1. Explicitly deciding which protective components are required, and ensuring every included compone [...]": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU; in the batch files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU
+    "2. Correct position-specific price data, authoritative broker-side protective order identity/status, [...]": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU; in the batch files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU
+    "3. Broker-confirmed and reconciled protection state, including cover-order protection; durable and i [...]": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU; in the batch files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU
+    "4. Truthful reporting of each emergency-exit stage, exact recording of the order sent and broker ide [...]": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU; in the batch files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU
+    "5. One authoritative position-level coordination mechanism for protective orders and exits, with coo [...]": in Rama's files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU; in the batch files: 126144b2-A11_B08_RAMA_ANSWERS_AND_INSTRU
+  AU4 (AFR L1976): files 4 (Rama's: 2)
+    "I accept all thirteen ChatGPT recommendations for carry-forward as Phase 2 considerations only.": in Rama's files: 887cf7f1-A11_AU4_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_PART_AU4_READBACK_FOR_RAMA_202, 887cf7f1-A11_AU4_RAMA_ANSWERS_FOR_CLAUDE
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: 887cf7f1-A11_AU4_RAMA_ANSWERS_FOR_CLAUDE, d2c4a6b1-A11_AU4_RAMA_PROPOSED_ANSWERS_A; in the batch files: A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_, A11_STEP8_PART_AU4_READBACK_FOR_RAMA_202, 887cf7f1-A11_AU4_RAMA_ANSWERS_FOR_CLAUDE, d2c4a6b1-A11_AU4_RAMA_PROPOSED_ANSWERS_A
+    "This acceptance does NOT approve V2 requirements, architecture, design or implementation. Do not tre [...]": in Rama's files: 887cf7f1-A11_AU4_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_PART_AU4_READBACK_FOR_RAMA_202, 887cf7f1-A11_AU4_RAMA_ANSWERS_FOR_CLAUDE
+  AU5 (AFR L2027): files 4 (Rama's: 2)
+    "I accept ChatGPT's recommendations for all twelve treatment groups for carry-forward as future-syste [...]": in Rama's files: 6a1a4d0e-A11_AU5_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_PART_AU5_READBACK_FOR_RAMA_202, 6a1a4d0e-A11_AU5_RAMA_ANSWERS_FOR_CLAUDE
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: 6a1a4d0e-A11_AU5_RAMA_ANSWERS_FOR_CLAUDE, a6bbb56d-A11_AU5_PLAIN_ENGLISH_MARKET_EX; in the batch files: A11_STEP8_PART_AU5_B13_TO_B15_SHEET_FOR_, A11_STEP8_PART_AU5_READBACK_FOR_RAMA_202, 6a1a4d0e-A11_AU5_RAMA_ANSWERS_FOR_CLAUDE, a6bbb56d-A11_AU5_PLAIN_ENGLISH_MARKET_EX
+    "They are not approved V2 requirements, architecture, implementation instructions or final design dec [...]": in Rama's files: 6a1a4d0e-A11_AU5_RAMA_ANSWERS_FOR_CLAUDE; in the batch files: A11_STEP8_PART_AU5_READBACK_FOR_RAMA_202, 6a1a4d0e-A11_AU5_RAMA_ANSWERS_FOR_CLAUDE
+  AU6 (AFR L2065): files 4 (Rama's: 2)
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: NONE; in the batch files: A11_STEP8_PART_AU6_B16_TO_B19_SHEET_FOR_, A11_STEP8_PART_AU6_READBACK_FOR_RAMA_202
+    "My acceptance of ChatGPT's recommendations means these considerations are to be carried forward for  [...]": in Rama's files: REPLY_TO_CLAUDE_A11_AU6_RAMA_DECISIONS_2; in the batch files: A11_STEP8_PART_AU6_READBACK_FOR_RAMA_202, REPLY_TO_CLAUDE_A11_AU6_RAMA_DECISIONS_2
+    "It does NOT approve a V2 requirement, architecture, implementation or development. It does not decid [...]": in Rama's files: REPLY_TO_CLAUDE_A11_AU6_RAMA_DECISIONS_2; in the batch files: A11_STEP8_PART_AU6_READBACK_FOR_RAMA_202, REPLY_TO_CLAUDE_A11_AU6_RAMA_DECISIONS_2
+  AU7 (AFR L2109): files 4 (Rama's: 2)
+    "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.": in Rama's files: NONE; in the batch files: A11_STEP8_PART_AU7_B20_AND_B21_SHEET_FOR, A11_STEP8_PART_AU7_READBACK_FOR_RAMA_202
+    "My acceptance of ChatGPT's suggestions means that the stated future-system considerations are to be  [...]": in Rama's files: REPLY_TO_CLAUDE_A11_AU7_RAMA_DECISIONS_2; in the batch files: A11_STEP8_PART_AU7_READBACK_FOR_RAMA_202, REPLY_TO_CLAUDE_A11_AU7_RAMA_DECISIONS_2
+    "This does NOT approve any V2 requirement, architecture, design, implementation or development. It do [...]": in Rama's files: REPLY_TO_CLAUDE_A11_AU7_RAMA_DECISIONS_2; in the batch files: A11_STEP8_PART_AU7_READBACK_FOR_RAMA_202, REPLY_TO_CLAUDE_A11_AU7_RAMA_DECISIONS_2
+  B22 A11-75 (4) L7788 "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-75 (4) L7788 "My acceptance does not decide the eventual design or technical mechanism. Do not treat any [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-75 (4) L7788 "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-76 (4) L7803 "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-76 (4) L7803 "My acceptance does not decide the eventual design or technical mechanism. Do not treat any [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-76 (4) L7803 "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-83 (4) L7908 "I accept ChatGPT's future-system suggestions in the answer guide as inputs to be carried f [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-83 (4) L7908 "My acceptance does not decide the eventual design or technical mechanism. Do not treat any [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B22 A11-83 (4) L7908 "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture [...]": in Rama's files: REPLY_TO_CLAUDE_A11_STEP8_B22_RAMA_ANSWE
+  B00 A11-01 L6678 quoted consideration (486 chars): in the batch files: A11_STEP8_BATCH_B00_READBACK_FOR_RAMA_20, cd76991d-A11_B00_PROPOSED_ANSWERS_AND_PH
+  B00 A11-02 L6693 quoted consideration (614 chars): in the batch files: A11_STEP8_BATCH_B00_READBACK_FOR_RAMA_20, cd76991d-A11_B00_PROPOSED_ANSWERS_AND_PH
+  B00 A11-03 L6708 quoted consideration (811 chars): in the batch files: A11_STEP8_BATCH_B00_READBACK_FOR_RAMA_20, cd76991d-A11_B00_PROPOSED_ANSWERS_AND_PH
+  B00 A11-04 L6723 quoted consideration (675 chars): in the batch files: A11_STEP8_BATCH_B00_READBACK_FOR_RAMA_20, cd76991d-A11_B00_PROPOSED_ANSWERS_AND_PH
+  B00 A11-05 L6738 quoted consideration (736 chars): in the batch files: A11_STEP8_BATCH_B00_READBACK_FOR_RAMA_20, cd76991d-A11_B00_PROPOSED_ANSWERS_AND_PH
+  label counts in the batch sheets (Revision 1):
+    B01 A11_STEP8_BATCH_B01_FOR_RAMA_REV1_2026-12-17.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x4; register lines for the batch: 4
+    B02 A11_STEP8_BATCH_B02_FOR_RAMA_REV1_2026-12-18.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x5; register lines for the batch: 5
+    B03 A11_STEP8_BATCH_B03_FOR_RAMA_REV1_2026-12-18.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x4; register lines for the batch: 4
+    B04 A11_STEP8_BATCH_B04_FOR_RAMA_REV1_2026-12-18.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x5; register lines for the batch: 5
+    B05 A11_STEP8_BATCH_B05_FOR_RAMA_REV1_2026-12-18.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x4; register lines for the batch: 4
+    B06 A11_STEP8_BATCH_B06_FOR_RAMA_REV1_2026-12-18.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x4; register lines for the batch: 4
+    B07 A11_STEP8_BATCH_B07_FOR_RAMA_REV1_2026-12-18.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x4; register lines for the batch: 4
+    B08 A11_STEP8_BATCH_B08_FOR_RAMA_REV1_2026-12-18.: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x5; register lines for the batch: 5
+    AU4 A11_STEP8_PART_AU4_B09_TO_B12_SHEET_FOR_RAMA_: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x13; register lines for the batch: 37
+    AU5 A11_STEP8_PART_AU5_B13_TO_B15_SHEET_FOR_RAMA_: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x12; register lines for the batch: 27
+    AU6 A11_STEP8_PART_AU6_B16_TO_B19_SHEET_FOR_RAMA_: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x12; register lines for the batch: 30
+    AU7 A11_STEP8_PART_AU7_B20_AND_B21_SHEET_FOR_RAMA: 'CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only' x8; register lines for the batch: 17
+  provenance files read: 59; pins: all MATCH

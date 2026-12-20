@@ -932,7 +932,51 @@ with my v15_denominator.py's class rule and n.6 parser, imported). Verdicts are 
 
 6. PART E — THE LIMITS
 ----------------------
-STATUS: IN PROGRESS
+STATUS: DONE
+My script and raw file: work/v83_limits.py -> raw/V83_limits.txt (all 192 committed paths at 35a0516 listed, and
+each file's SHA-256 computed, by git ls-tree and git show). Its results section 6 (lines 1181 to 1212), limit by
+limit:
+- Legacy code and documents — a real limit. The cited files are legacy-repository files: OP = orders/order_placer.py
+  (AUDIT line 1357), SYSTEM_MAP = docs/SYSTEM_MAP.md (STUDY line 682); no committed path is either, and the five
+  committed legacy technical records are other files. On the basis it names: D-12 (DR line 170) ignores every
+  repository other than algocore_system and trading-system-prod-snapshot, the legacy system itself, which it does
+  not exclude; for step 9 the common brief (lines 65 to 67) says the legacy repository is not available and is not to
+  be opened, citing D-12 for the other repositories.
+- Uncommitted material — a real limit. 359708a3, 0b762dde and a802f62d (AUDIT 16.2, line 13410) and the nine values
+  of 16.4 (lines 13425 to 13432) equal the SHA-256 of no committed file at 35a0516; the other value of line 13410,
+  7db6a7ab, is "committed at b7a0377" and equals that commit's intent-sources file (git show b7a0377). No committed
+  path is named sec14.py or counts.py (the script AUDIT line 12735 names).
+- The IDs behind 14.2 — a real limit. Of 14.2's KNOWN DEFECT columns only "contested" and "not stated" name IDs (the
+  "latent" and "minor" columns also name IDs, in 7 and 4 rows); the script that made the table is not committed, so
+  which blocks 14.2 put in "considered, not given" and "not considered" can only be derived by applying its rule,
+  which both helpers did, each reproducing every per-part count (C03, C15).
+- Screenshots — a real limit. No image file is among the committed paths, and no line of the OIR's A11 part names a
+  screenshot or 17:06; the read-back is a provenance copy, which the briefs allow only to confirm Rama's answers.
+- Events 4 to 6 and event group 7 — a real limit. No committed line names C-40, C-41 or C-42; of the seven times,
+  only 19:51 (AUDIT line 12949, backup-result lines of another run) and 22:40 (OIR line 7887, C-32 on 18-Dec-2026)
+  occur, in other matters. The briefs are the only source (my C10).
+- ChatGPT's guides — a real limit: no committed path is a guide; three provenance copies are, and the briefs keep
+  provenance copies to confirming Rama's answers. The five contested readings — not a limit of the committed files:
+  both sides are committed. My script finds every quoted legacy text of the five entries in its record's block (17
+  of 17), and none of the 13 "The texts / The outcome / Reading 1 / Reading 2" passages verbatim in the AUDIT, which
+  states each contest in the record's own prose; the passages are the answer sheet's wording, as the OIR entries say
+  ("as Claude's answer sheet gave them"); whether that wording keeps the AUDIT's sense is a reading of the texts.
+- B22 grouping — not a limit of the committed files: the OIR itself records the grouping (A11-75, line 6654: "batch
+  B22, item B7; records: RO-01 ..."; A11-76, line 6655: "items B8 to B20 (one group answer)"), and C09 compares the
+  items with their entries; whether to split the group is a judgement.
+- C13, the 164 corrected STUDY statements — not a limit of the committed files: the count is stated in them (STUDY
+  line 5: "920 draft statements as written, 164 in corrected form, 26 added"; TCR line 207, the same) and the
+  statements with their correction markers are committed; neither helper counted them.
+- C14, clause rules — a limit of method, not of the files; my C14, by other rules (its sections A to H), found no
+  difference beyond Q3b (S9-D04).
+- C15, SB-46 — the committed files settle how 14.2 counted it: 14.2's AU3 row (line 12770: 0, 0, 27, 9, 0 = 36)
+  equals AU3's 34 ISSUE and UNKNOWN blocks (considered, not given 25; not considered 9) plus SB-02 and SB-46, both
+  "considered, not given"; whether a MATCH block belongs in the count is the judgement of S9-P04.
+What the specification asks for and its results do not cover: C4's "the register's quoted wording against the AUDIT,
+word for word" for the five contested readings (A11-16, A11-17, A11-36, A11-44, A11-45), which its question table
+marks "n/a (a reading)" and its LIMITS names; my C04 treated them the same way (they are not AUDIT draft questions);
+the facts are as given above. I found no other element of the DO and OUTPUT lines of C1 to C15, or of sections 1 to
+7 of its form, without a result in its file (part A, check by check).
 
 7. PART F — THE DRAFTING HELPER'S RECORDED DEVIATIONS
 -----------------------------------------------------

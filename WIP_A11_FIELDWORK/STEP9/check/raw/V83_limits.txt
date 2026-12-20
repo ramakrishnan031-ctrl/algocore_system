@@ -1,0 +1,98 @@
+V83 — part E: the drafting helper's limits against the committed files at 35a0516 (step9-checker)
+committed paths at 35a0516: 192
+
+A. Legacy citations (OP, SYSTEM_MAP and the like)
+  AUDIT line 1357: Abbreviations used in this draft (legacy files, as the STUDY uses them): OP = orders/order_placer.py; LIM =
+  STUDY line 682: - FACT (legacy documents, which the index assigns to no topic, index rule 11): `PATHS.md`, `docs/SYSTEM_MAP.md`, the two `docs/audit/` notes, the `docs/incident/` note, `docs/phase_c_cutover_runboo...
+  committed paths ending in SYSTEM_MAP.md or order_placer.py: none
+  committed legacy technical records: 5 (01_SYSTEM_OVERVIEW.md, 02_REPOSITORY_AND_FILE_MAP.md, 03A_CRON_REGISTRY_TABLE.md, 03_STARTUP_RUNTIME_AND_SCHEDULER.md, LEGACY_SYSTEM_MANUAL_INDEX.md)
+  DR line 170 (D-12, Exact decision): | Exact decision | Every repository other than algocore_system (the project's repository) and trading-system-prod-snapshot (the legacy system under investigation, Document 01, section 2) is ignored for this project, trading-system-v2 and trading-system-sbx-snapshot included. They are not opened, cloned, browsed, inventoried, inspected or used; none of their records is used as governing or historical evidence; and no Source Inventory entry is made for them. Besides the legacy repository itself, the five existing ...
+
+B. AUDIT 16.2 and 16.4: listed hash values against every committed file's SHA-256 at 35a0516
+  16.2 (lines 13406 to 13411): ### 16.2 Made with this AUDIT
+    line 13410: ... value 18e8f4b5 -> committed file with this SHA-256: doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+    line 13410: 18e8f4b5f9e40b8c3b83131a3778800771575c2c91a7bdff4441ebe00db1c291 (R...... value 359708a3 -> committed file with this SHA-256: none
+    line 13410: 18e8f4b5f9e40b8c3b83131a3778800771575c2c91a7bdff4441ebe00db1c291 (R...... value 7db6a7ab -> committed file with this SHA-256: none
+    line 13410: 18e8f4b5f9e40b8c3b83131a3778800771575c2c91a7bdff4441ebe00db1c291 (R...... value 0b762dde -> committed file with this SHA-256: none
+    line 13410: 18e8f4b5f9e40b8c3b83131a3778800771575c2c91a7bdff4441ebe00db1c291 (R...... value a802f62d -> committed file with this SHA-256: none
+  16.4 (lines 13419 to 13434): ### 16.4 Working material (not committed; D-17)
+    line 13425: ... value 39c65e0e -> committed file with this SHA-256: none
+    line 13426: ... value f250f4ef -> committed file with this SHA-256: none
+    line 13427: ... value 6eeaf114 -> committed file with this SHA-256: none
+    line 13428: ... value 32285c26 -> committed file with this SHA-256: none
+    line 13429: ... value 16f734c1 -> committed file with this SHA-256: none
+    line 13430: ... value 5638c6bc -> committed file with this SHA-256: none
+    line 13431: ... value b08cd888 -> committed file with this SHA-256: none
+    line 13432: ... value f45756ae -> committed file with this SHA-256: none
+    line 13432: f45756ae9b69a6ea2d0cdb2647d215d7521ea88045457a54cd71c31b8033c9e9 (t...... value 7a1f5492 -> committed file with this SHA-256: none
+  committed paths named sec14.py or counts.py: none
+  AUDIT line 12735 names sec14.py: ...Made by script (ASSEMBLY/tools/sec14.py, with counts.py, over the assembled AUDIT, the oper...
+
+C. AUDIT 14.2: the table's columns and the record IDs each names
+  header (line 12766): Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered ((a) fails) | not stated in the result field | "latent" (records) | "minor" (records)
+  columns whose cells name record IDs (rows naming them): "latent" (records) 7; "minor" (records) 4; contested (none given) 4; not stated in the result field 1
+
+D. Screenshots and read-backs
+  image files among the committed paths: none
+
+E. Events 4 to 6 and event group 7: committed lines naming C-40, C-41, C-42 or the seven times
+  OPEN_ISSUES_REGISTER_2026-11-05.md line 7887 holds 22:40: ...`python3 -I -B - </dev/null 2>/dev/null; true`. Nothing executed. C-32 18-Dec-2026, about 22:40; AU5 register review request, P12 `python3 -...
+  A11_AUDIT_2026-12-16.md line 12949 holds 19:51: ...> - (c) The backup-result lines for 19:51 to 20:01 IST were appended to the progress l...
+  lines naming C-40, C-41 or C-42: 0; lines holding the times: 19:51 1, 21:42 0, 22:06 0, 21:53 0, 22:10 0, 22:28 0, 22:40 1
+
+F. ChatGPT's guides and the five contested readings
+  committed paths whose name holds "guide": none
+  provenance copies (inputs/PROVENANCE_PINS.tsv) whose name holds "guide": 3
+  A11-16 (OIR line 6896, record RQ-06, block lines 3086 to 3120): 9 quoted texts (paired quotation marks, 4 characters or more)
+    "NEVER raises" -> in the record's block
+    "the method NEVER raises, so the caller can schedule another retry" -> in the record's block
+    "NEVER raises and NEVER touches the SL: a broker reject / empty broker_order_id returns" -> in the record's block
+    "NEVER raises" -> in the record's block
+    "NEVER raises" -> in the record's block
+    "counted at dispatch, success or raise" -> in the record's block
+    "NEVER raises" -> in the record's block
+    "the broker rejected the TGT or returned no id" -> in the record's block
+    "contested" -> in the record's block
+    The texts: 211 characters; whole text in the record's block: NO; its first 60 characters in the block: YES; whole text in the AUDIT: NO; lines holding its first 60 characters: 4186
+    Reading 1: 186 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 2: 679 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+  A11-17 (OIR line 6911, record RQ-26, block lines 3725 to 3766): 3 quoted texts (paired quotation marks, 4 characters or more)
+    "The gate-approved (clamped) price actually placed at the broker" -> in the record's block
+    "gate-approved (clamped)" -> in the record's block
+    "actually placed at the broker" -> in the record's block
+    Reading 1: 182 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 2: 284 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+  A11-36 (OIR line 7196, record XF-22, block lines 7041 to 7078): 0 quoted texts (paired quotation marks, 4 characters or more)
+    The outcome: 152 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 1: 199 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 2: 297 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+  A11-44 (OIR line 7316, record GT-13, block lines 8620 to 8664): 3 quoted texts (paired quotation marks, 4 characters or more)
+    "GTT exit" -> in the record's block
+    "GTT_EXIT" -> in the record's block
+    "GTT_EXIT" -> in the record's block
+    The outcome: 214 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 1: 161 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 2: 183 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+  A11-45 (OIR line 7331, record GT-18, block lines 8789 to 8835): 2 quoted texts (paired quotation marks, 4 characters or more)
+    "CRITICAL + needs_review" -> in the record's block
+    "do not leave it silently unprotected" -> in the record's block
+    The outcome: 258 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 1: 103 characters; whole text in the record's block: NO; its first 60 characters in the block: NO; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+    Reading 2: 393 characters; whole text in the record's block: NO; its first 60 characters in the block: YES; whole text in the AUDIT: NO; lines holding its first 60 characters: none
+
+G. B22 grouping: the OIR summary rows of the B22 entries; AUDIT 13.2
+  OIR line 6654 A11-75: Records observation, batch B22, item B7; records: RO-01 (P1-S021, P1-S145; linked A11 record FP-13; A10-38 unchanged) | 19-Dec-2026, batch B22; read-back confirmed
+  OIR line 6655 A11-76: Records observations, batch B22, items B8 to B20 (one group answer); records: B8 to B20 (RO-02, RO-03, CI-03, CI-01, CI-02, AU2 item 5, AU2 I-2, AU3 check item 1, AU4 item 1, AU5 item 1, AU5 check item 2, AU6 I-1, AU6...
+
+H. Counts of corrected STUDY statements stated in the committed files
+  STUDY line 5: ...hey were applied; sections 1.4, 1.5, 1.8, 3.7, 4.13, 5.12, 6.14, 7.14, 8.13, 19 and 20 are updated. 1,110 statements: 920 draft statements as written, 164 in corrected form, 26 added. T...
+  TCR line 207: ...and then independently by Claude (Claude's final check, 13-Dec-2026): 16 helper runs in 10 rounds, 1,110 statements (920 carried as written, 164 in corrected form, 26 added at check)....
+  DR line 758: ...ves an explicit outcome, proved by script and reported apart from the 409; every one of the STUDY's 1,110 statements is read. Earlier topics' items keep their topic, ID, owner, classifi...
+  AUDIT line 12295: ...0. The draft, not the STUDY, is wrong here (section B, CORRECTED). | OP L1775-1780, L2098-2100 | FP-22 corrected |...
+  AUDIT line 13356: ...| 6 | Open point (coverage) | G-98 has no part | 2.8 G-98 | The manifest's total line (1110 statements, STUDY section 20) names no part; carried as "not a part item", the...
+  AUDIT line 13395: ...| A11_STUDY_2026-12-12.md | the A11 STUDY (DRAFT at algocore_system main 5537631; 1110 statements) | the factual baseline of every record (the STUDY classifies nothin...
+
+I. C15: 14.2's AU3 row against the AU3 blocks by 14.2's rule
+  14.2 line 12770: | AU3 | 0 | 0 | 27 | 9 | 0 | 29: SB-01, SB-03, SB-04, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-18, SB-19, SB-22, SB-23, SB-24, SB-25, SB-26, SB-...
+  AU3 ISSUE and UNKNOWN blocks by class: considered, not given 25; not considered 9
+  AU3 MATCH blocks by class: considered, not given 2

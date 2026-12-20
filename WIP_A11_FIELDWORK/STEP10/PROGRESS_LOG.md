@@ -42,3 +42,5 @@
 21-Dec-2026 00:07 IST step10-drafter section 20 written (tables L07_OIR_B22, 22 rows, L15_13_2_PARTS, 8, L15_13_2_RES10, 8, L15_15_4, 18; raw/L07_oir.txt and raw/L15_open.txt); backup next
 21-Dec-2026 00:06 IST step10-drafter backup "step10-drafter section 20": SAVED AND VERIFIED: wip/a11-fieldwork @ 21f45a5ccfe9639d2a42b38dde8f18cf0f227580 (the line before was written at 00:06 IST, not 00:07)
 21-Dec-2026 00:08 IST step10-drafter section 21 written (table L16_U_ITEMS, 18 rows; work/l16_carried.py with raw/L16_carried.txt); backup next
+21-Dec-2026 00:07 IST step10-drafter backup "step10-drafter section 21": SAVED AND VERIFIED: wip/a11-fieldwork @ 484b3f4dde1ad72dfe4a16790a1f4358f9bed0c6
+21-Dec-2026 00:10 IST step10-drafter section 22 written (table L17_DEVIATIONS, 58 rows; work/l17_deviations.py with raw/L17_deviations.txt; C-1 to C-44 each once); backup next

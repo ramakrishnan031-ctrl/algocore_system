@@ -1,0 +1,389 @@
+L02 AUDIT records (A11_AUDIT_2026-12-16.md at 10a51ac, SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29)
+unit: records (blocks and n.4 table rows); convention: AUDIT 14 opening paragraph (line 12735)
+
+A. One line per record: ID | part | place | kind | AUDIT line | result (first word) | heading note
+FP-01 | AU1 | 5.3 | block | 1600 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+FP-02 | AU1 | 5.3 | block | 1659 | ISSUE | ISSUE, latent; depends on P7-S132
+FP-03 | AU1 | 5.3 | block | 1694 | ISSUE | ISSUE
+FP-04 | AU1 | 5.3 | block | 1737 | ISSUE | ISSUE with MATCH parts
+FP-05 | AU1 | 5.3 | block | 1789 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+FP-06 | AU1 | 5.3 | block | 1823 | ISSUE | ISSUE
+FP-07 | AU1 | 5.3 | block | 1859 | ISSUE | ISSUE
+FP-08 | AU1 | 5.3 | block | 1894 | ISSUE | ISSUE with a MATCH part
+FP-09 | AU1 | 5.3 | block | 1927 | ISSUE | ISSUE, latent; KNOWN DEFECT (provisional) not supported: (c) fails
+FP-10 | AU1 | 5.3 | block | 1957 | ISSUE | ISSUE: latent part (i), minor parts (ii) and (iii)
+FP-11 | AU1 | 5.3 | block | 1998 | ISSUE | ISSUE, minor, with a MATCH part
+FP-12 | AU1 | 5.3 | block | 2024 | ISSUE | ISSUE
+FP-13 | AU1 | 5.3 | block | 2060 | ISSUE | ISSUE
+FP-14 | AU1 | 5.3 | block | 2096 | ISSUE | ISSUE, latent
+FP-15 | AU1 | 5.3 | block | 2137 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+FP-16 | AU1 | 5.3 | block | 2172 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+FP-17 | AU1 | 5.3 | block | 2203 | ISSUE | ISSUE, latent, with MATCH parts
+FP-18 | AU1 | 5.3 | block | 2235 | ISSUE | ISSUE
+FP-19 | AU1 | 5.3 | block | 2267 | ISSUE | ISSUE, latent
+FP-36 | AU1 | 5.3 | block | 2300 | ISSUE | ISSUE, with a MATCH part
+FP-40 | AU1 | 5.3 | block | 2316 | ISSUE | ISSUE
+FP-20 | AU1 | 5.4 | row | 2396 | MATCH | 
+FP-21 | AU1 | 5.4 | row | 2397 | MATCH | 
+FP-22 | AU1 | 5.4 | row | 2398 | MATCH | 
+FP-23 | AU1 | 5.4 | row | 2399 | MATCH | 
+FP-24 | AU1 | 5.4 | row | 2400 | MATCH | 
+FP-25 | AU1 | 5.4 | row | 2401 | MATCH | 
+FP-26 | AU1 | 5.4 | row | 2402 | MATCH | 
+FP-27 | AU1 | 5.4 | row | 2403 | MATCH | 
+FP-28 | AU1 | 5.4 | row | 2404 | MATCH | 
+FP-29 | AU1 | 5.4 | row | 2405 | MATCH | 
+FP-30 | AU1 | 5.4 | row | 2406 | MATCH | 
+FP-31 | AU1 | 5.4 | row | 2407 | MATCH | 
+FP-32 | AU1 | 5.4 | row | 2408 | MATCH | 
+FP-33 | AU1 | 5.4 | row | 2409 | MATCH | 
+FP-34 | AU1 | 5.4 | row | 2410 | MATCH | 
+FP-35 | AU1 | 5.4 | row | 2411 | MATCH | 
+FP-37 | AU1 | 5.4 | row | 2412 | MATCH | 
+FP-38 | AU1 | 5.4 | row | 2413 | MATCH | 
+FP-39 | AU1 | 5.4 | row | 2414 | MATCH | 
+RQ-01 | AU2 | 6.3 | block | 2925 | ISSUE | ISSUE
+RQ-02 | AU2 | 6.3 | block | 2957 | ISSUE | ISSUE (latent)
+RQ-03 | AU2 | 6.3 | block | 2992 | ISSUE | ISSUE
+RQ-04 | AU2 | 6.3 | block | 3024 | ISSUE | ISSUE
+RQ-05 | AU2 | 6.3 | block | 3058 | ISSUE | ISSUE (latent), with MATCH parts
+RQ-06 | AU2 | 6.3 | block | 3086 | ISSUE | ISSUE
+RQ-07 | AU2 | 6.3 | block | 3121 | ISSUE | ISSUE (latent)
+RQ-08 | AU2 | 6.3 | block | 3153 | ISSUE | ISSUE (latent)
+RQ-09 | AU2 | 6.3 | block | 3182 | ISSUE | ISSUE (latent)
+RQ-10 | AU2 | 6.3 | block | 3209 | ISSUE | ISSUE (latent)
+RQ-11 | AU2 | 6.3 | block | 3238 | ISSUE | ISSUE
+RQ-12 | AU2 | 6.3 | block | 3271 | ISSUE | ISSUE (minor), with a MATCH part
+RQ-13 | AU2 | 6.3 | block | 3300 | ISSUE | ISSUE
+RQ-14 | AU2 | 6.3 | block | 3332 | ISSUE | ISSUE
+RQ-15 | AU2 | 6.3 | block | 3369 | ISSUE | ISSUE
+RQ-16 | AU2 | 6.3 | block | 3403 | ISSUE | ISSUE
+RQ-17 | AU2 | 6.3 | block | 3436 | ISSUE | ISSUE
+RQ-18 | AU2 | 6.3 | block | 3472 | ISSUE | ISSUE (latent)
+RQ-19 | AU2 | 6.3 | block | 3501 | ISSUE | ISSUE (latent)
+RQ-20 | AU2 | 6.3 | block | 3530 | ISSUE | ISSUE
+RQ-21 | AU2 | 6.3 | block | 3561 | ISSUE | ISSUE
+RQ-22 | AU2 | 6.3 | block | 3590 | ISSUE | ISSUE
+RQ-23 | AU2 | 6.3 | block | 3617 | ISSUE | ISSUE
+RQ-24 | AU2 | 6.3 | block | 3650 | ISSUE | ISSUE (latent)
+RQ-25 | AU2 | 6.3 | block | 3677 | ISSUE | ISSUE, latent
+RQ-26 | AU2 | 6.3 | block | 3725 | ISSUE | ISSUE
+RQ-27 | AU2 | 6.3 | block | 3767 | ISSUE | ISSUE
+RQ-28 | AU2 | 6.3 | block | 3800 | ISSUE | ISSUE, latent
+RQ-29 | AU2 | 6.3 | block | 3842 | ISSUE | ISSUE, latent
+RQ-30 | AU2 | 6.3 | block | 3890 | ISSUE | ISSUE, minor, with a MATCH part
+RQ-31 | AU2 | 6.3 | block | 3911 | ISSUE | ISSUE (latent)
+RQ-50 | AU2 | 6.3 | block | 3942 | ISSUE | ISSUE
+RQ-51 | AU2 | 6.3 | block | 3992 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED, with a MATCH part
+RQ-32 | AU2 | 6.4 | row | 4034 | MATCH | 
+RQ-33 | AU2 | 6.4 | row | 4035 | MATCH | 
+RQ-34 | AU2 | 6.4 | row | 4036 | MATCH | 
+RQ-35 | AU2 | 6.4 | row | 4037 | MATCH | 
+RQ-36 | AU2 | 6.4 | row | 4038 | MATCH | 
+RQ-37 | AU2 | 6.4 | row | 4039 | MATCH | 
+RQ-38 | AU2 | 6.4 | row | 4040 | MATCH | 
+RQ-39 | AU2 | 6.4 | row | 4041 | MATCH | 
+RQ-40 | AU2 | 6.4 | row | 4042 | MATCH | 
+RQ-41 | AU2 | 6.4 | row | 4043 | MATCH | 
+RQ-42 | AU2 | 6.4 | row | 4044 | MATCH | 
+RQ-43 | AU2 | 6.4 | row | 4045 | MATCH | 
+RQ-44 | AU2 | 6.4 | row | 4046 | MATCH | 
+RQ-45 | AU2 | 6.4 | row | 4047 | MATCH | 
+RQ-46 | AU2 | 6.4 | row | 4048 | MATCH | 
+RQ-47 | AU2 | 6.4 | row | 4049 | MATCH | 
+RQ-48 | AU2 | 6.4 | row | 4050 | MATCH | 
+RQ-49 | AU2 | 6.4 | row | 4051 | MATCH | 
+SB-01 | AU3 | 7.3 | block | 4503 | ISSUE | ISSUE
+SB-03 | AU3 | 7.3 | block | 4539 | ISSUE | ISSUE with a MATCH part
+SB-04 | AU3 | 7.3 | block | 4583 | ISSUE | ISSUE
+SB-05 | AU3 | 7.3 | block | 4616 | ISSUE | ISSUE
+SB-06 | AU3 | 7.3 | block | 4655 | ISSUE | ISSUE with a MATCH part
+SB-07 | AU3 | 7.3 | block | 4682 | ISSUE | ISSUE with a MATCH part
+SB-08 | AU3 | 7.3 | block | 4726 | ISSUE | ISSUE
+SB-09 | AU3 | 7.3 | block | 4772 | ISSUE | ISSUE
+SB-10 | AU3 | 7.3 | block | 4804 | ISSUE | ISSUE
+SB-11 | AU3 | 7.3 | block | 4835 | ISSUE | static ISSUE; the broker's answer UNKNOWN / NOT ESTABLISHED
+SB-12 | AU3 | 7.3 | block | 4864 | ISSUE | ISSUE
+SB-13 | AU3 | 7.3 | block | 4894 | ISSUE | ISSUE
+SB-14 | AU3 | 7.3 | block | 4929 | ISSUE | ISSUE with a MATCH part
+SB-15 | AU3 | 7.3 | block | 4959 | ISSUE | ISSUE
+SB-16 | AU3 | 7.3 | block | 4987 | ISSUE | ISSUE
+SB-17 | AU3 | 7.3 | block | 5018 | ISSUE | ISSUE
+SB-18 | AU3 | 7.3 | block | 5043 | ISSUE | ISSUE with MATCH parts
+SB-19 | AU3 | 7.3 | block | 5083 | ISSUE | ISSUE with a MATCH part
+SB-20 | AU3 | 7.3 | block | 5113 | ISSUE | ISSUE with a MATCH part
+SB-21 | AU3 | 7.3 | block | 5138 | ISSUE | ISSUE
+SB-22 | AU3 | 7.3 | block | 5159 | ISSUE | ISSUE
+SB-23 | AU3 | 7.3 | block | 5189 | ISSUE | ISSUE
+SB-24 | AU3 | 7.3 | block | 5220 | ISSUE | ISSUE with a MATCH part
+SB-25 | AU3 | 7.3 | block | 5257 | ISSUE | ISSUE
+SB-26 | AU3 | 7.3 | block | 5299 | ISSUE | ISSUE
+SB-27 | AU3 | 7.3 | block | 5337 | ISSUE | ISSUE with a MATCH part
+SB-28 | AU3 | 7.3 | block | 5371 | ISSUE | ISSUE with a MATCH part
+SB-29 | AU3 | 7.3 | block | 5419 | ISSUE | ISSUE with a MATCH part
+SB-30 | AU3 | 7.3 | block | 5453 | ISSUE | ISSUE with a MATCH part
+SB-31 | AU3 | 7.3 | block | 5503 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+SB-32 | AU3 | 7.3 | block | 5534 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+SB-33 | AU3 | 7.3 | block | 5559 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED; R-07 stays UNKNOWN
+SB-44 | AU3 | 7.3 | block | 5590 | ISSUE | ISSUE; Latent
+SB-45 | AU3 | 7.3 | block | 5643 | ISSUE | ISSUE; Latent
+SB-34 | AU3 | 7.4 | row | 5707 | MATCH | 
+SB-35 | AU3 | 7.4 | row | 5708 | MATCH | 
+SB-36 | AU3 | 7.4 | row | 5709 | MATCH | 
+SB-37 | AU3 | 7.4 | row | 5710 | MATCH | 
+SB-38 | AU3 | 7.4 | row | 5711 | MATCH | 
+SB-39 | AU3 | 7.4 | row | 5712 | MATCH | 
+SB-40 | AU3 | 7.4 | row | 5713 | MATCH | 
+SB-41 | AU3 | 7.4 | row | 5714 | MATCH | 
+SB-42 | AU3 | 7.4 | row | 5715 | MATCH | 
+SB-43 | AU3 | 7.4 | row | 5716 | MATCH | 
+SB-02 | AU3 | 7.4 | block | 5718 | MATCH | MATCH with a recorded conflict
+SB-46 | AU3 | 7.4 | block | 5768 | MATCH | MATCH with a recorded conflict; the alternative reading is ISSUE
+XF-01 | AU4 | 8.3 | block | 6420 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+XF-02 | AU4 | 8.3 | block | 6453 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+XF-03 | AU4 | 8.3 | block | 6484 | ISSUE | ISSUE, with MATCH parts, latent
+XF-04 | AU4 | 8.3 | block | 6520 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+XF-05 | AU4 | 8.3 | block | 6559 | ISSUE | ISSUE, with a MATCH part, latent; KNOWN DEFECT considered, not given
+XF-06 | AU4 | 8.3 | block | 6591 | ISSUE | ISSUE, with MATCH parts, latent
+XF-07 | AU4 | 8.3 | block | 6619 | ISSUE | ISSUE, with MATCH parts, latent; KNOWN DEFECT considered, not given
+XF-08 | AU4 | 8.3 | block | 6649 | ISSUE | ISSUE, with MATCH parts, latent
+XF-09 | AU4 | 8.3 | block | 6674 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+XF-10 | AU4 | 8.3 | block | 6713 | ISSUE | ISSUE, latent
+XF-11 | AU4 | 8.3 | block | 6736 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+XF-12 | AU4 | 8.3 | block | 6769 | ISSUE | ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given
+XF-13 | AU4 | 8.3 | block | 6800 | ISSUE | ISSUE, latent; runtime part UNKNOWN
+XF-14 | AU4 | 8.3 | block | 6831 | ISSUE | ISSUE, with a MATCH part; minor for the map's growth, latent for the "" key
+XF-15 | AU4 | 8.3 | block | 6856 | ISSUE | ISSUE, latent
+XF-16 | AU4 | 8.3 | block | 6884 | ISSUE | ISSUE, with an UNKNOWN part, latent
+XF-17 | AU4 | 8.3 | block | 6926 | ISSUE | ISSUE, with MATCH parts, latent
+XF-18 | AU4 | 8.3 | block | 6952 | ISSUE | ISSUE
+XF-19 | AU4 | 8.3 | block | 6987 | ISSUE | ISSUE, with MATCH parts
+XF-21 | AU4 | 8.3 | block | 7016 | ISSUE | ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given
+XF-22 | AU4 | 8.3 | block | 7041 | ISSUE | ISSUE; KNOWN DEFECT contested; runtime part UNKNOWN
+XF-23 | AU4 | 8.3 | block | 7079 | ISSUE | ISSUE, latent; runtime part UNKNOWN
+XF-24 | AU4 | 8.3 | block | 7104 | ISSUE | ISSUE; KNOWN DEFECT considered, not given
+XF-25 | AU4 | 8.3 | block | 7132 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given; runtime part UNKNOWN
+XF-26 | AU4 | 8.3 | block | 7163 | ISSUE | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given
+XF-27 | AU4 | 8.3 | block | 7191 | ISSUE | ISSUE; runtime part UNKNOWN
+XF-28 | AU4 | 8.3 | block | 7216 | ISSUE | ISSUE, with MATCH parts
+XF-29 | AU4 | 8.3 | block | 7246 | ISSUE | ISSUE, with MATCH parts
+XF-30 | AU4 | 8.3 | block | 7280 | ISSUE | ISSUE
+XF-31 | AU4 | 8.3 | block | 7306 | ISSUE | ISSUE, latent
+XF-32 | AU4 | 8.3 | block | 7339 | ISSUE | ISSUE, with MATCH parts
+XF-33 | AU4 | 8.3 | block | 7365 | ISSUE | ISSUE, minor
+XF-34 | AU4 | 8.3 | block | 7393 | ISSUE | ISSUE, minor
+XF-35 | AU4 | 8.3 | block | 7413 | ISSUE | ISSUE, minor
+XF-36 | AU4 | 8.3 | block | 7433 | ISSUE | ISSUE, minor
+XF-37 | AU4 | 8.3 | block | 7452 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+XF-38 | AU4 | 8.3 | block | 7480 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+XF-60 | AU4 | 8.3 | block | 7510 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+XF-61 | AU4 | 8.3 | block | 7561 | ISSUE | ISSUE; runtime part UNKNOWN; KNOWN DEFECT considered, not given
+XF-39 | AU4 | 8.4 | row | 7606 | MATCH | 
+XF-40 | AU4 | 8.4 | row | 7607 | MATCH | 
+XF-41 | AU4 | 8.4 | row | 7608 | MATCH | 
+XF-42 | AU4 | 8.4 | row | 7609 | MATCH | 
+XF-43 | AU4 | 8.4 | row | 7610 | MATCH | 
+XF-44 | AU4 | 8.4 | row | 7611 | MATCH | 
+XF-45 | AU4 | 8.4 | row | 7612 | MATCH | 
+XF-46 | AU4 | 8.4 | row | 7613 | MATCH | 
+XF-47 | AU4 | 8.4 | row | 7614 | MATCH | 
+XF-48 | AU4 | 8.4 | row | 7615 | MATCH | 
+XF-49 | AU4 | 8.4 | row | 7616 | MATCH | 
+XF-50 | AU4 | 8.4 | row | 7617 | MATCH | 
+XF-51 | AU4 | 8.4 | row | 7618 | MATCH | 
+XF-52 | AU4 | 8.4 | row | 7619 | MATCH | 
+XF-53 | AU4 | 8.4 | row | 7620 | MATCH | 
+XF-54 | AU4 | 8.4 | row | 7621 | MATCH | 
+XF-55 | AU4 | 8.4 | row | 7622 | MATCH | 
+XF-56 | AU4 | 8.4 | row | 7623 | MATCH | 
+XF-57 | AU4 | 8.4 | row | 7624 | MATCH | 
+XF-58 | AU4 | 8.4 | row | 7625 | MATCH | 
+XF-59 | AU4 | 8.4 | row | 7626 | MATCH | 
+XF-20 | AU4 | 8.4 | block | 7628 | MATCH | MATCH (A11 side); the A04 text conflict is A04 MO-16's, cited
+GT-01 | AU5 | 9.3 | block | 8178 | ISSUE | ISSUE, latent
+GT-02 | AU5 | 9.3 | block | 8220 | ISSUE | ISSUE, with MATCH parts
+GT-03 | AU5 | 9.3 | block | 8267 | ISSUE | ISSUE, latent
+GT-04 | AU5 | 9.3 | block | 8299 | ISSUE | ISSUE, latent
+GT-05 | AU5 | 9.3 | block | 8351 | ISSUE | ISSUE, latent
+GT-06 | AU5 | 9.3 | block | 8381 | ISSUE | ISSUE; runtime UNKNOWN / NOT ESTABLISHED
+GT-07 | AU5 | 9.3 | block | 8417 | ISSUE | ISSUE, with MATCH parts
+GT-08 | AU5 | 9.3 | block | 8453 | ISSUE | ISSUE, latent
+GT-09 | AU5 | 9.3 | block | 8487 | ISSUE | ISSUE, latent
+GT-10 | AU5 | 9.3 | block | 8521 | ISSUE | ISSUE, latent
+GT-11 | AU5 | 9.3 | block | 8559 | ISSUE | ISSUE, latent
+GT-12 | AU5 | 9.3 | block | 8591 | ISSUE | ISSUE, with MATCH parts, latent
+GT-13 | AU5 | 9.3 | block | 8620 | ISSUE | ISSUE; KNOWN DEFECT contested
+GT-14 | AU5 | 9.3 | block | 8665 | ISSUE | ISSUE, with MATCH parts, latent
+GT-15 | AU5 | 9.3 | block | 8700 | ISSUE | ISSUE, with MATCH parts, latent
+GT-16 | AU5 | 9.3 | block | 8727 | ISSUE | ISSUE, with MATCH parts
+GT-17 | AU5 | 9.3 | block | 8762 | ISSUE | ISSUE
+GT-18 | AU5 | 9.3 | block | 8789 | ISSUE | ISSUE; KNOWN DEFECT contested
+GT-19 | AU5 | 9.3 | block | 8836 | ISSUE | ISSUE, with MATCH parts, latent
+GT-20 | AU5 | 9.3 | block | 8866 | ISSUE | ISSUE
+GT-21 | AU5 | 9.3 | block | 8893 | ISSUE | ISSUE, with MATCH parts
+GT-22 | AU5 | 9.3 | block | 8923 | ISSUE | ISSUE; runtime UNKNOWN / NOT ESTABLISHED
+GT-23 | AU5 | 9.3 | block | 8950 | ISSUE | ISSUE, with MATCH parts, latent
+GT-24 | AU5 | 9.3 | block | 8989 | ISSUE | ISSUE, latent
+GT-25 | AU5 | 9.3 | block | 9020 | ISSUE | ISSUE, with MATCH parts
+GT-26 | AU5 | 9.3 | block | 9051 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+GT-27 | AU5 | 9.3 | block | 9075 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED, kept
+GT-28 | AU5 | 9.3 | block | 9104 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED, kept; mapped only
+GT-29 | AU5 | 9.3 | block | 9131 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED, kept
+GT-30 | AU5 | 9.3 | block | 9151 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED, kept
+GT-31 | AU5 | 9.3 | block | 9173 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED, kept
+GT-32 | AU5 | 9.3 | block | 9197 | ISSUE | ISSUE, with MATCH parts, latent
+GT-51 | AU5 | 9.3 | block | 9242 | ISSUE | ISSUE, with a MATCH part, latent
+GT-33 | AU5 | 9.4 | row | 9295 | MATCH | 
+GT-34 | AU5 | 9.4 | row | 9296 | MATCH | 
+GT-35 | AU5 | 9.4 | row | 9297 | MATCH | 
+GT-36 | AU5 | 9.4 | row | 9298 | MATCH | 
+GT-37 | AU5 | 9.4 | row | 9299 | MATCH | 
+GT-38 | AU5 | 9.4 | row | 9300 | MATCH | 
+GT-39 | AU5 | 9.4 | row | 9301 | MATCH | 
+GT-40 | AU5 | 9.4 | row | 9302 | MATCH | 
+GT-41 | AU5 | 9.4 | row | 9303 | MATCH | 
+GT-42 | AU5 | 9.4 | row | 9304 | MATCH | 
+GT-43 | AU5 | 9.4 | row | 9305 | MATCH | 
+GT-44 | AU5 | 9.4 | row | 9306 | MATCH | 
+GT-45 | AU5 | 9.4 | row | 9307 | MATCH | 
+GT-46 | AU5 | 9.4 | row | 9308 | MATCH | 
+GT-47 | AU5 | 9.4 | row | 9309 | MATCH | 
+GT-48 | AU5 | 9.4 | row | 9310 | MATCH | 
+GT-49 | AU5 | 9.4 | row | 9311 | MATCH | 
+GT-50 | AU5 | 9.4 | row | 9312 | MATCH | 
+SH-01 | AU6 | 10.3 | block | 9758 | ISSUE | ISSUE, latent
+SH-02 | AU6 | 10.3 | block | 9772 | ISSUE | ISSUE, latent, minor
+SH-03 | AU6 | 10.3 | block | 9786 | ISSUE | ISSUE, latent; KNOWN DEFECT not given
+SH-04 | AU6 | 10.3 | block | 9800 | ISSUE | ISSUE, latent
+SH-05 | AU6 | 10.3 | block | 9814 | ISSUE | ISSUE, latent
+SH-06 | AU6 | 10.3 | block | 9828 | ISSUE | ISSUE, latent
+SH-07 | AU6 | 10.3 | block | 9842 | ISSUE | ISSUE, latent
+SH-08 | AU6 | 10.3 | block | 9856 | ISSUE | ISSUE, latent; static part of L1-027
+SH-09 | AU6 | 10.3 | block | 9870 | ISSUE | ISSUE with MATCH part, latent
+SH-10 | AU6 | 10.3 | block | 9884 | ISSUE | ISSUE, latent
+SH-11 | AU6 | 10.3 | block | 9898 | ISSUE | ISSUE, latent
+SH-12 | AU6 | 10.3 | block | 9912 | ISSUE | ISSUE, minor
+SH-13 | AU6 | 10.3 | block | 9926 | ISSUE | ISSUE, latent
+SH-14 | AU6 | 10.3 | block | 9940 | ISSUE | ISSUE, latent
+SH-15 | AU6 | 10.3 | block | 9954 | ISSUE | ISSUE, latent
+SH-16 | AU6 | 10.3 | block | 9970 | ISSUE | ISSUE with MATCH parts
+SH-17 | AU6 | 10.3 | block | 9984 | ISSUE | ISSUE, latent
+SH-18 | AU6 | 10.3 | block | 9998 | ISSUE | ISSUE
+SH-19 | AU6 | 10.3 | block | 10012 | ISSUE | ISSUE
+SH-20 | AU6 | 10.3 | block | 10026 | ISSUE | ISSUE, minor, with MATCH part
+SH-21 | AU6 | 10.3 | block | 10040 | ISSUE | ISSUE, latent
+SH-22 | AU6 | 10.3 | block | 10054 | ISSUE | ISSUE
+SH-23 | AU6 | 10.3 | block | 10068 | ISSUE | ISSUE with MATCH parts
+SH-24 | AU6 | 10.3 | block | 10082 | ISSUE | ISSUE
+SH-25 | AU6 | 10.3 | block | 10096 | ISSUE | ISSUE with MATCH part
+SH-26 | AU6 | 10.3 | block | 10110 | ISSUE | ISSUE
+SH-27 | AU6 | 10.3 | block | 10124 | ISSUE | ISSUE
+SH-29 | AU6 | 10.3 | block | 10138 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+SH-57 | AU6 | 10.3 | block | 10152 | ISSUE | ISSUE, latent
+SH-58 | AU6 | 10.3 | block | 10200 | ISSUE | ISSUE; runtime effect UNKNOWN / NOT ESTABLISHED
+SH-59 | AU6 | 10.3 | block | 10245 | ISSUE | ISSUE, latent
+SH-30 | AU6 | 10.4 | row | 10291 | MATCH | 
+SH-31 | AU6 | 10.4 | row | 10292 | MATCH | 
+SH-32 | AU6 | 10.4 | row | 10293 | MATCH | 
+SH-33 | AU6 | 10.4 | row | 10294 | MATCH | 
+SH-34 | AU6 | 10.4 | row | 10295 | MATCH | 
+SH-35 | AU6 | 10.4 | row | 10296 | MATCH | 
+SH-36 | AU6 | 10.4 | row | 10297 | MATCH | 
+SH-37 | AU6 | 10.4 | row | 10298 | MATCH | 
+SH-38 | AU6 | 10.4 | row | 10299 | MATCH | 
+SH-39 | AU6 | 10.4 | row | 10300 | MATCH | 
+SH-40 | AU6 | 10.4 | row | 10301 | MATCH | 
+SH-41 | AU6 | 10.4 | row | 10302 | MATCH | 
+SH-42 | AU6 | 10.4 | row | 10303 | MATCH | 
+SH-43 | AU6 | 10.4 | row | 10304 | MATCH | 
+SH-44 | AU6 | 10.4 | row | 10305 | MATCH | 
+SH-45 | AU6 | 10.4 | row | 10306 | MATCH | 
+SH-46 | AU6 | 10.4 | row | 10307 | MATCH | 
+SH-47 | AU6 | 10.4 | row | 10308 | MATCH | 
+SH-48 | AU6 | 10.4 | row | 10309 | MATCH | 
+SH-49 | AU6 | 10.4 | row | 10310 | MATCH | 
+SH-50 | AU6 | 10.4 | row | 10311 | MATCH | 
+SH-51 | AU6 | 10.4 | row | 10312 | MATCH | 
+SH-52 | AU6 | 10.4 | row | 10313 | MATCH | 
+SH-53 | AU6 | 10.4 | row | 10314 | MATCH | 
+SH-54 | AU6 | 10.4 | row | 10315 | MATCH | 
+SH-55 | AU6 | 10.4 | row | 10316 | MATCH | 
+SH-56 | AU6 | 10.4 | row | 10317 | MATCH | 
+SH-28 | AU6 | 10.4 | block | 10319 | MATCH | MATCH (A11 side); A03 Q-22 unchanged
+LC-01 | AU7 | 11.3 | block | 10932 | ISSUE | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given
+LC-02 | AU7 | 11.3 | block | 10985 | ISSUE | ISSUE, with MATCH parts; runtime part UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given
+LC-03 | AU7 | 11.3 | block | 11034 | ISSUE | ISSUE, with a MATCH part on the GTT route; KNOWN DEFECT considered, not given
+LC-04 | AU7 | 11.3 | block | 11074 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+LC-05 | AU7 | 11.3 | block | 11115 | ISSUE | ISSUE; what protects the position UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given
+LC-06 | AU7 | 11.3 | block | 11158 | ISSUE | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given
+LC-07 | AU7 | 11.3 | block | 11194 | ISSUE | ISSUE; occurrence UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given
+LC-08 | AU7 | 11.3 | block | 11239 | ISSUE | ISSUE, with a MATCH part; KNOWN DEFECT not considered: (a) fails (no mechanism)
+LC-09 | AU7 | 11.3 | block | 11279 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+LC-10 | AU7 | 11.3 | block | 11313 | ISSUE | ISSUE, latent; KNOWN DEFECT considered, not given
+LC-11 | AU7 | 11.3 | block | 11346 | ISSUE | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given
+LC-12 | AU7 | 11.3 | block | 11379 | ISSUE | ISSUE, latent, with a MATCH part; KNOWN DEFECT considered, not given
+LC-13 | AU7 | 11.3 | block | 11418 | ISSUE | ISSUE, latent; runtime UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given
+LC-14 | AU7 | 11.3 | block | 11458 | ISSUE | ISSUE, with the unreached modules labelled; KNOWN DEFECT considered, not given
+LC-15 | AU7 | 11.3 | block | 11499 | ISSUE | ISSUE, with a MATCH part; disagreement in production UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given
+LC-16 | AU7 | 11.3 | block | 11542 | ISSUE | ISSUE, latent; a conflict between sources that the code resolves one way; KNOWN DEFECT considered, not given
+LC-25 | AU7 | 11.3 | block | 11592 | ISSUE | ISSUE; reach at the committed configuration NOT ESTABLISHED; KNOWN DEFECT considered, not given
+LC-17 | AU7 | 11.4 | row | 11652 | MATCH | 
+LC-18 | AU7 | 11.4 | row | 11653 | MATCH | 
+LC-19 | AU7 | 11.4 | row | 11654 | MATCH | 
+LC-20 | AU7 | 11.4 | row | 11655 | MATCH | 
+LC-21 | AU7 | 11.4 | row | 11656 | MATCH | 
+LC-22 | AU7 | 11.4 | row | 11657 | MATCH | 
+LC-23 | AU7 | 11.4 | row | 11658 | MATCH | 
+LC-24 | AU7 | 11.4 | row | 11659 | MATCH | 
+
+B. Uniqueness: 333 records, 333 distinct IDs, IDs twice: none
+
+C. Per part: script count (ISSUE / UNKNOWN / MATCH / records) against AUDIT 14.1's table row
+AU1: script 20 / 1 / 19 / 40; 14.1 (AUDIT line 12741) 20 / 1 / 19 / 40; EQUAL; other results: none
+   AU1 IDs against 14.1's list (AUDIT line 12754): 40 listed, 40 found; not found: none; not listed: none
+AU2: script 32 / 1 / 18 / 51; 14.1 (AUDIT line 12742) 32 / 1 / 18 / 51; EQUAL; other results: none
+   AU2 IDs against 14.1's list (AUDIT line 12755): 51 listed, 51 found; not found: none; not listed: none
+AU3: script 31 / 3 / 12 / 46; 14.1 (AUDIT line 12743) 31 / 3 / 12 / 46; EQUAL; other results: none
+   AU3 IDs against 14.1's list (AUDIT line 12756): 46 listed, 46 found; not found: none; not listed: none
+AU4: script 37 / 2 / 22 / 61; 14.1 (AUDIT line 12744) 37 / 2 / 22 / 61; EQUAL; other results: none
+   AU4 IDs against 14.1's list (AUDIT line 12757): 61 listed, 61 found; not found: none; not listed: none
+AU5: script 27 / 6 / 18 / 51; 14.1 (AUDIT line 12745) 27 / 6 / 18 / 51; EQUAL; other results: none
+   AU5 IDs against 14.1's list (AUDIT line 12758): 51 listed, 51 found; not found: none; not listed: none
+AU6: script 30 / 1 / 28 / 59; 14.1 (AUDIT line 12746) 30 / 1 / 28 / 59; EQUAL; other results: none
+   AU6 IDs against 14.1's list (AUDIT line 12759): 59 listed, 59 found; not found: none; not listed: none
+AU7: script 17 / 0 / 8 / 25; 14.1 (AUDIT line 12747) 17 / 0 / 8 / 25; EQUAL; other results: none
+   AU7 IDs against 14.1's list (AUDIT line 12760): 25 listed, 25 found; not found: none; not listed: none
+Total: script 194 / 14 / 125 / 333; 14.1 (AUDIT line 12748) 194 / 14 / 125 / 333
+FP-41 among the records: no (AUDIT 14.1: retired, not counted)
+Completeness and counts against 14.1: ALL EQUAL
+
+D. MATCH records per part (ID | place | kind | AUDIT line)
+AU1 (19): FP-20, FP-21, FP-22, FP-23, FP-24, FP-25, FP-26, FP-27, FP-28, FP-29, FP-30, FP-31, FP-32, FP-33, FP-34, FP-35, FP-37, FP-38, FP-39
+AU2 (18): RQ-32, RQ-33, RQ-34, RQ-35, RQ-36, RQ-37, RQ-38, RQ-39, RQ-40, RQ-41, RQ-42, RQ-43, RQ-44, RQ-45, RQ-46, RQ-47, RQ-48, RQ-49
+AU3 (12): SB-34, SB-35, SB-36, SB-37, SB-38, SB-39, SB-40, SB-41, SB-42, SB-43, SB-02, SB-46
+   of which blocks in 7.4: SB-02 (line 5718), SB-46 (line 5768)
+AU4 (22): XF-39, XF-40, XF-41, XF-42, XF-43, XF-44, XF-45, XF-46, XF-47, XF-48, XF-49, XF-50, XF-51, XF-52, XF-53, XF-54, XF-55, XF-56, XF-57, XF-58, XF-59, XF-20
+   of which blocks in 8.4: XF-20 (line 7628)
+AU5 (18): GT-33, GT-34, GT-35, GT-36, GT-37, GT-38, GT-39, GT-40, GT-41, GT-42, GT-43, GT-44, GT-45, GT-46, GT-47, GT-48, GT-49, GT-50
+AU6 (28): SH-30, SH-31, SH-32, SH-33, SH-34, SH-35, SH-36, SH-37, SH-38, SH-39, SH-40, SH-41, SH-42, SH-43, SH-44, SH-45, SH-46, SH-47, SH-48, SH-49, SH-50, SH-51, SH-52, SH-53, SH-54, SH-55, SH-56, SH-28
+   of which blocks in 10.4: SH-28 (line 10319)
+AU7 (8): LC-17, LC-18, LC-19, LC-20, LC-21, LC-22, LC-23, LC-24
+
+E. Result as the heading's note opens, against the result field (blocks only): differences
+records whose heading note does not contain the result word: 0
+
+F. Record fields found in the blocks (canonical name: blocks with it); blocks missing a field
+Area and flow: 212 of 212 blocks; missing in: none
+Issue category: 212 of 212 blocks; missing in: none
+Intended behaviour: 212 of 212 blocks; missing in: none
+Actual code path: 212 of 212 blocks; missing in: none
+Actual behaviour: 212 of 212 blocks; missing in: none
+Evidence: 209 of 212 blocks; missing in: RQ-13, SB-07, SB-24
+Result and classification: 212 of 212 blocks; missing in: none
+Severity or impact: 212 of 212 blocks; missing in: none
+Owner: 212 of 212 blocks; missing in: none
+Cross-reference: 212 of 212 blocks; missing in: none
+Depends on: 212 of 212 blocks; missing in: none
+Rama: 212 of 212 blocks; missing in: none
+repeated field names: none
+field names as written (count): Actual behaviour and effective value (209); Actual behaviour and effective value (FACT about the file) (1); Actual behaviour and effective value (FACT about the file; Latent: no non-test code constructs SBM, SB-04) (1); Actual behaviour and effective value (FACT about the file; Python float semantics) (1); Actual code path (193); Actual code path (970aabf) (17); Actual code path (static side checked at 970aabf) (2); Area and flow (212); Cross-reference (212); Depends on (212); Evidence and reasoning (209); Intended behaviour and source (212); Issue category (57); Issue category (and categories examined) (155); Owner (212); Rama (212); Result and classification (212); Severity or impact (212)

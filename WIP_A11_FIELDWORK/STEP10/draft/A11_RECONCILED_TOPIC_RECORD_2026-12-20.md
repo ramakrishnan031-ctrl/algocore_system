@@ -319,11 +319,50 @@ The facts of section 4 that cite a statement named in 6.1 (with a refining dispo
 
 ## 7. The existing technical records, as the AUDIT used them
 
-STATUS: IN PROGRESS
+- What was read: the AUDIT read, at algocore_system 5537631, "the five existing legacy technical records" (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/) with the STUDY, the registers, Documents 04, 06 and 08, the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS and the Index (AUDIT 1.4, line 33). They are not among this record's pinned inputs and were not opened for this record.
+- How they were used: as one of the Document 04 section 5.1 intent-source families, "Documents and legacy technical records", which every part searched and every check searched again (AUDIT section 3, lines 1047 and 1054: 7 parts with a search entry; 41 IS numbers named in the checks' additions, as corrected at Claude's independent check, CC-027, line 1062). All legacy intent sources are HISTORICAL, and legacy texts that state runtime facts, including runtime counts, are HISTORICAL accounts (AUDIT 1.6, line 53; 1.9, line 75); for example IS-353, docs/audit/tick_candle_dormancy_25jul2026.md, "its production counts are not used as evidence, SH-29" (AUDIT line 10445). From the technical records themselves the intent-sources file carries IS-172, 02_REPOSITORY_AND_FILE_MAP.md L3515 and L2028 at 5537631 (intent-sources file line 253; AUDIT line 5981).
+- Records observations on them (AUDIT 13.2; observations only, no record changed): RO-04, 02_REPOSITORY_AND_FILE_MAP.md L1896 "Incomplete: it lists OP line 1906 among "Telegram sends via notifier.send" without noting that this call omits the required `severity` argument and so never sends (RO-01)"; "Descriptive record; no intent source taken from" it (AUDIT line 12265); CI-06, the same record's L1659, "Descriptive and incomplete for P1" on the kill switch's "last-mile gate" (AUDIT line 12297); the AU3 draft's notes 3 and 4 on L2028 (the construction of SmartTgtManager is unconditional at 970aabf; only the production half stays UNKNOWN, SB-33) and on L3515 (which agrees with the two dormant files' sizes, SB-41) (AUDIT lines 12361 to 12366); the AU4 check: "Errors in existing technical records or other topics' records: none found" (AUDIT line 12465).
+- Earlier topics' approved records and registers were a family of their own ("Earlier approved records and registers", AUDIT line 1059); A11's side of earlier topics' items is in section 15.
 
 ## 8. What the study could not establish
 
-STATUS: IN PROGRESS
+### 8.1 UNKNOWN / NOT ESTABLISHED items (STUDY section 17)
+
+"No production database, log, broker, VM or runtime evidence was read in A11 (section 1.6). Each item below is UNKNOWN / NOT ESTABLISHED and stays so" (STUDY line 690). STUDY section 17 holds 18 items, A11-U-01 to A11-U-18 (unit: items; l08_unknowns.py), each with the parts' statements it consolidates (the map at STUDY lines 711 to 722):
+
+| Item | Subject (the item's opening words, to its first ":" or " (") | STUDY line |
+|---|---|---|
+| A11-U-01 | the production configuration and whether it equalled the committed one, including the switches of P7-S005 | 692 |
+| A11-U-02 | whether particular A11 paths occurred in production | 693 |
+| A11-U-03 | interleavings | 694 |
+| A11-U-04 | repeated events and crossing actions | 695 |
+| A11-U-05 | which A12 handoffs of P7-S044 occurred | 696 |
+| A11-U-06 | disagreement between the broker, the tables and the fill map | 697 |
+| A11-U-07 | duration | 698 |
+| A11-U-08 | start-up, shutdown and restart | 699 |
+| A11-U-09 | escaping exceptions, payload shapes and log watching | 700 |
+| A11-U-10 | non-finite, zero and missing values | 701 |
+| A11-U-11 | whether the production database carries the trigger and CHECK constraints read from `core/schema.sql` | 702 |
+| A11-U-12 | the broker's behaviour on the smart-target trail | 703 |
+| A11-U-13 | BEM and SBM at run time | 704 |
+| A11-U-14 | broker and SDK answers on the protection and exit paths | 705 |
+| A11-U-15 | the shadow tracker and slippage recorder at run time | 706 |
+| A11-U-16 | exit-leg events and fill reports | 707 |
+| A11-U-17 | row multiplicity | 708 |
+| A11-U-18 | legacy and test material at run time | 709 |
+
+Source: raw/L08_unknowns.txt, table L08_STUDY_U; section 25, row l08_unknowns.py.
+
+Each item was allocated to one AUDIT part (D-54 (1)) and disposed of there (AUDIT 2.3; section 12 of this record); the AUDIT turned none of them into a finding about runtime behaviour, and they are carried forward in section 21.
+
+### 8.2 Scope questions (STUDY section 19)
+
+The parts' scope questions are consolidated as P7-S119 to P7-S132 (STUDY line 965). By STUDY 19 (unit: statements opening a bullet; l08_unknowns.py):
+- OPEN FOR RAMA (19.1), 3: P7-S129 (P5 SQ-2: whether any documented option can make a delivery trade use the cover-order route), P7-S130 (P5 SQ-3, as corrected by the P5 check: a delivery trade queued in the memory-only exit-retry queue at a stop) and P7-S132 (new; SQ1 exits that A12 places, SQ2 the rate-limit route in the shutdown window, SQ3 an exception in the exit-fill handler). "Exactly three statements ... (nothing else in this STUDY is OPEN FOR RAMA)" (STUDY line 969). Rama answered each sub-question OPEN in batch B00 on 17-Dec-2026 (OIR A11-01 to A11-05; section 19).
+- Answered (19.2), 1: P7-S131 (P6 SQ-1), answered from the index (reports/ is A15's; scripts/backup_restore_drill.py is A03's).
+- Allocation notes, not questions for Rama (19.3), 10: P7-S119 to P7-S128; with P4-S191, P4-S193 and P5-S121 they stay allocation notes, carried unchanged (AUDIT 1.3, line 27).
+
+What static evidence cannot establish is consolidated as H34 (STUDY line 130: P7-S116, P7-S117; P1-S158; P2-S206, P2-S207; P3-S112, P3-S115 to P3-S118; P4-S135, P4-S185; P5-S117; P6-S137).
 
 ---
 

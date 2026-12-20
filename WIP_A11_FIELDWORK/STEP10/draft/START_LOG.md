@@ -108,6 +108,13 @@ Provenance copies (working material, not repository files; D-17):
 - D3, 20-Dec-2026 between 23:36 and 23:40 IST, and 21-Dec-2026 00:07 and 00:18 IST: some PROGRESS_LOG.md lines
   carried a time written ahead of or after the actual clock time (minutes only). Each was corrected in the next
   log line, which names the actual time; no line was rewritten.
+- D4, 21-Dec-2026 about 00:24 IST: the self-check script was run once as
+  `time python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l99_selfcheck.py` (the shell keyword `time` put
+  before the required form, to see how long the run takes; `ls` of the file came first in the same command). Python
+  was started in the required form; the only other effect was the timing printed. Not repeated.
+- D5, 21-Dec-2026 00:30 and 00:34 IST: the backups of 00:19 IST ("step10-drafter section 25") and 00:30 IST
+  ("step10-drafter self-check in progress") were logged at 00:30 and 00:34 IST, each line naming the time of the run
+  ("run at ..., logged now"), not straight after the backup.
 - Reading noted (not a deviation, for Claude's check): commit IDs appear in their seven-character form wherever the
   committed files write them so, quoted as written, and in the record's source lists as the pins file gives them;
   the common brief's rule on long hexadecimal strings (section 5) was read as covering longer strings. The backup's

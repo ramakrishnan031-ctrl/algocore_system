@@ -101,6 +101,29 @@ def main():
         iu = [r["id"] for r in blocks if place[r["id"]] == k and lib.record_result(r) != "MATCH"]
         mb = [r["id"] for r in blocks if place[r["id"]] == k and lib.record_result(r) == "MATCH"]
         out.append("%s: ISSUE and UNKNOWN records %d; MATCH blocks %d [%s]" % (k, len(iu), len(mb), ", ".join(mb)))
+    out.append("BEGIN TABLE L03_KD_PRINTED")
+    hdr = [i for i in range(a, b + 1) if L[i - 1].startswith("| Part |")][0]
+    out.append(L[hdr - 1])
+    out.append(L[hdr])
+    for i in range(hdr + 2, b + 1):
+        if L[i - 1].startswith("| AU") or L[i - 1].startswith("| Total"):
+            out.append(L[i - 1])
+    out.append("END TABLE L03_KD_PRINTED")
+    out.append("L03_KD_PRINTED: AUDIT 14.2's table, lines %d to %d, unchanged" % (hdr, b - 1 if not L[b - 1].strip()
+                                                                                   else b))
+    out.append("BEGIN TABLE L03_KD_DERIVED")
+    out.append("| KNOWN DEFECT class (AUDIT 14.2's column) | Record blocks, derived (INTERPRETATION) | of them ISSUE "
+               "and UNKNOWN / NOT ESTABLISHED records | of them MATCH blocks | Record IDs (derived) |")
+    out.append("|---|---|---|---|---|")
+    tb = ti = tm = 0
+    for k in CATS:
+        ids = [r["id"] for r in blocks if place[r["id"]] == k]
+        iu = [r["id"] for r in blocks if place[r["id"]] == k and lib.record_result(r) != "MATCH"]
+        mb = [r["id"] for r in blocks if place[r["id"]] == k and lib.record_result(r) == "MATCH"]
+        tb, ti, tm = tb + len(ids), ti + len(iu), tm + len(mb)
+        out.append("| %s | %d | %d | %d | %s |" % (k, len(ids), len(iu), len(mb), ", ".join(ids) or "-"))
+    out.append("| Total | %d | %d | %d | |" % (tb, ti, tm))
+    out.append("END TABLE L03_KD_DERIVED")
     out += ["", "C. Severity words: 14.2's printed lists (FACT), and two script readings compared ID for ID "
             "(unit: records). Rule 1: only the four negated forms 14.2 names are left out (case ignored). Rule 2: "
             "also further negated forms (NEG2 in this script). Neither reading is 14.2's script, which is not "

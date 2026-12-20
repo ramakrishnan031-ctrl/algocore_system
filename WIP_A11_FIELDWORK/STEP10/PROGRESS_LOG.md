@@ -18,3 +18,5 @@
 20-Dec-2026 23:43 IST step10-drafter sections 7 and 8 written (table L08_STUDY_U put in by l95_insert.py); scripts work/l07_oir.py, l08_unknowns.py with raw/L07, L08; backup next (one backup for sections 7 and 8, saved together)
 20-Dec-2026 23:44 IST step10-drafter backup "step10-drafter sections 7 and 8": SAVED AND VERIFIED: wip/a11-fieldwork @ a512356daec0036dc55a0404ffbe4b8a600435ce
 20-Dec-2026 23:44 IST step10-drafter section 9 written (tables L02_TOTALS, L02_MATCH; l02_records.py extended with the two table blocks and re-run, counts unchanged); backup next
+20-Dec-2026 23:45 IST step10-drafter backup "step10-drafter section 9": SAVED AND VERIFIED: wip/a11-fieldwork @ dae192c3d22be88546be987717a344d5fc1ec7a4
+20-Dec-2026 23:46 IST step10-drafter section 10 written (tables L03_KD_PRINTED, L03_KD_DERIVED; l03_kd_severity.py extended with the two table blocks and re-run, counts unchanged); backup next

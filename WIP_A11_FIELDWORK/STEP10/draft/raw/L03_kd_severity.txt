@@ -55,6 +55,29 @@ contested: ISSUE and UNKNOWN records 5; MATCH blocks 0 []
 considered, not given: ISSUE and UNKNOWN records 117; MATCH blocks 2 [SB-02, SB-46]
 not considered: ISSUE and UNKNOWN records 85; MATCH blocks 2 [XF-20, SH-28]
 not stated: ISSUE and UNKNOWN records 1; MATCH blocks 0 []
+BEGIN TABLE L03_KD_PRINTED
+| Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered ((a) fails) | not stated in the result field | "latent" (records) | "minor" (records) |
+|---|---|---|---|---|---|---|---|
+| AU1 | 0 | 0 | 12 | 8 | 1: FP-16 | 12: FP-01, FP-02, FP-03, FP-05, FP-07, FP-09, FP-10, FP-14, FP-15, FP-17, FP-19, FP-40 | 2: FP-10, FP-11 |
+| AU2 | 0 | RQ-06, RQ-26 | 20 | 11 | 0 | 15: RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31 | 2: RQ-12, RQ-30 |
+| AU3 | 0 | 0 | 27 | 9 | 0 | 29: SB-01, SB-03, SB-04, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-18, SB-19, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45 | 0: - |
+| AU4 | 0 | XF-22 | 14 | 25 | 0 | 23: XF-01, XF-02, XF-03, XF-04, XF-05, XF-06, XF-07, XF-08, XF-09, XF-10, XF-11, XF-12, XF-13, XF-14, XF-15, XF-16, XF-17, XF-21, XF-23, XF-25, XF-31, XF-60, XF-61 | 6: XF-14, XF-29, XF-33, XF-34, XF-35, XF-36 |
+| AU5 | 0 | GT-13, GT-18 | 19 | 12 | 0 | 17: GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32, GT-51 | 0: - |
+| AU6 | 0 | 0 | 11 | 21 | 0 | 20: SH-01, SH-02, SH-03, SH-04, SH-05, SH-06, SH-07, SH-08, SH-09, SH-10, SH-11, SH-13, SH-14, SH-15, SH-17, SH-21, SH-22, SH-23, SH-57, SH-59 | 3: SH-02, SH-12, SH-20 |
+| AU7 | 0 | 0 | 16 | 1 | 0 | 13: LC-01, LC-04, LC-05, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 | 0: - |
+| Total | 0 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 119 | 87 | 1 | 129 | 13 |
+END TABLE L03_KD_PRINTED
+L03_KD_PRINTED: AUDIT 14.2's table, lines 12766 to 12775, unchanged
+BEGIN TABLE L03_KD_DERIVED
+| KNOWN DEFECT class (AUDIT 14.2's column) | Record blocks, derived (INTERPRETATION) | of them ISSUE and UNKNOWN / NOT ESTABLISHED records | of them MATCH blocks | Record IDs (derived) |
+|---|---|---|---|---|
+| given | 0 | 0 | 0 | - |
+| contested | 5 | 5 | 0 | RQ-06, RQ-26, XF-22, GT-13, GT-18 |
+| considered, not given | 119 | 117 | 2 | FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40, RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50, SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45, SB-02, SB-46, XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32, SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58, LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 |
+| not considered | 87 | 85 | 2 | FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36, RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51, SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33, XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-23, XF-27, XF-28, XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38, XF-20, GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51, SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27, SH-29, SH-57, SH-59, SH-28, LC-08 |
+| not stated | 1 | 1 | 0 | FP-16 |
+| Total | 212 | 208 | 4 | |
+END TABLE L03_KD_DERIVED
 
 C. Severity words: 14.2's printed lists (FACT), and two script readings compared ID for ID (unit: records). Rule 1: only the four negated forms 14.2 names are left out (case ignored). Rule 2: also further negated forms (NEG2 in this script). Neither reading is 14.2's script, which is not committed.
 AU1 printed (line 12768): latent 12 [FP-01, FP-02, FP-03, FP-05, FP-07, FP-09, FP-10, FP-14, FP-15, FP-17, FP-19, FP-40]; minor 2 [FP-10, FP-11]

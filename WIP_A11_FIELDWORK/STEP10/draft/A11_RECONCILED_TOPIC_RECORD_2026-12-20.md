@@ -413,7 +413,49 @@ Source: raw/L02_records.txt, table L02_MATCH; section 25, row l02_records.py.
 
 ## 10. KNOWN DEFECTs and severity words
 
-STATUS: IN PROGRESS
+### 10.1 The rule and the position
+
+- The KNOWN DEFECT rule is the A01 AUDIT's, section 1.6, as the A09 and A10 AUDITs applied it (conjunctive): (a) the code implements a mechanism for the case; (b) by language or library semantics that mechanism fails for certain whenever the case occurs; (c) the case is one that the code or an intent source says it handles, and it can arise under the documented set-up; (d) the outcome contradicts every intent source found (AUDIT 1.6, line 54).
+- After the RESOLUTION: "KNOWN DEFECT given 0 in the whole AUDIT; contested (none given) RQ-06, RQ-26, XF-22, GT-13, GT-18 ... No KNOWN DEFECT given means none was established under the rule, not that no defect exists; every count is provisional until the step-8 discussion" (AUDIT 1.6, line 55). The five contested readings were put to Rama as R-1 to R-5 and answered OPEN (OIR A11-16, A11-17, A11-36, A11-44, A11-45; section 19).
+- Severity words are used only with their basis stated in the record: "latent" (the case needs an input, a configuration value, a switch setting, a wiring or a server answer other than the committed or established ones) and "minor" (only where the evidence shows that the case changes no protective order, exit, close, stored status or capital figure at the committed values and has no other material operational or control impact) (AUDIT 1.6, line 56).
+
+### 10.2 AUDIT 14.2 as printed
+
+Units, as AUDIT 14.2 states them (AUDIT line 12764): the KNOWN DEFECT columns count record blocks, the KNOWN DEFECT class of each block's result field (212 blocks: the 208 ISSUE and UNKNOWN / NOT ESTABLISHED records and the 4 MATCH blocks SB-02, SB-46, XF-20 and SH-28); the "latent" and "minor" columns count records whose "Severity or impact" field uses the word for the record (negated uses not counted). The table, unchanged (AUDIT lines 12766 to 12775; l03_kd_severity.py):
+
+| Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered ((a) fails) | not stated in the result field | "latent" (records) | "minor" (records) |
+|---|---|---|---|---|---|---|---|
+| AU1 | 0 | 0 | 12 | 8 | 1: FP-16 | 12: FP-01, FP-02, FP-03, FP-05, FP-07, FP-09, FP-10, FP-14, FP-15, FP-17, FP-19, FP-40 | 2: FP-10, FP-11 |
+| AU2 | 0 | RQ-06, RQ-26 | 20 | 11 | 0 | 15: RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31 | 2: RQ-12, RQ-30 |
+| AU3 | 0 | 0 | 27 | 9 | 0 | 29: SB-01, SB-03, SB-04, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-18, SB-19, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45 | 0: - |
+| AU4 | 0 | XF-22 | 14 | 25 | 0 | 23: XF-01, XF-02, XF-03, XF-04, XF-05, XF-06, XF-07, XF-08, XF-09, XF-10, XF-11, XF-12, XF-13, XF-14, XF-15, XF-16, XF-17, XF-21, XF-23, XF-25, XF-31, XF-60, XF-61 | 6: XF-14, XF-29, XF-33, XF-34, XF-35, XF-36 |
+| AU5 | 0 | GT-13, GT-18 | 19 | 12 | 0 | 17: GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32, GT-51 | 0: - |
+| AU6 | 0 | 0 | 11 | 21 | 0 | 20: SH-01, SH-02, SH-03, SH-04, SH-05, SH-06, SH-07, SH-08, SH-09, SH-10, SH-11, SH-13, SH-14, SH-15, SH-17, SH-21, SH-22, SH-23, SH-57, SH-59 | 3: SH-02, SH-12, SH-20 |
+| AU7 | 0 | 0 | 16 | 1 | 0 | 13: LC-01, LC-04, LC-05, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 | 0: - |
+| Total | 0 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 119 | 87 | 1 | 129 | 13 |
+
+Source: raw/L03_kd_severity.txt, table L03_KD_PRINTED; section 25, row l03_kd_severity.py.
+
+Totals, with their units: KNOWN DEFECT given 0; contested (none given) 5 record blocks, all ISSUE records (RQ-06, RQ-26, XF-22, GT-13, GT-18); considered, not given 119 record blocks; not considered ((a) fails) 87 record blocks; not stated in the result field 1 record block (FP-16); "latent" 129 records; "minor" 13 records (three records, FP-10, XF-14 and SH-02, are in both lists). The record IDs of the "latent" and "minor" columns are as printed above (FACT: 14.2's lists).
+
+### 10.3 Which block stands in which KNOWN DEFECT class (derived)
+
+AUDIT 14.2 prints the counts of the "considered, not given" and "not considered" classes, not their record IDs, and its script is not committed. Applying 14.2's stated rule (AUDIT line 12764) to each block's result field, l03_kd_severity.py places every block and reproduces every printed count, part by part; the placement is INTERPRETATION (derived, not printed; S9-P04, section 23.2). By unit: "considered, not given" is 119 record blocks, that is 117 ISSUE and UNKNOWN / NOT ESTABLISHED records and 2 MATCH blocks (SB-02, SB-46); "not considered" is 87 record blocks, that is 85 records and 2 MATCH blocks (XF-20, SH-28).
+
+| KNOWN DEFECT class (AUDIT 14.2's column) | Record blocks, derived (INTERPRETATION) | of them ISSUE and UNKNOWN / NOT ESTABLISHED records | of them MATCH blocks | Record IDs (derived) |
+|---|---|---|---|---|
+| given | 0 | 0 | 0 | - |
+| contested | 5 | 5 | 0 | RQ-06, RQ-26, XF-22, GT-13, GT-18 |
+| considered, not given | 119 | 117 | 2 | FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40, RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50, SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45, SB-02, SB-46, XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32, SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58, LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 |
+| not considered | 87 | 85 | 2 | FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36, RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51, SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33, XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-23, XF-27, XF-28, XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38, XF-20, GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51, SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27, SH-29, SH-57, SH-59, SH-28, LC-08 |
+| not stated | 1 | 1 | 0 | FP-16 |
+| Total | 212 | 208 | 4 | |
+
+Source: raw/L03_kd_severity.txt, table L03_KD_DERIVED; section 25, row l03_kd_severity.py.
+
+### 10.4 XF-61 and LC-25 (OPEN)
+
+14.2 lists XF-61 among AU4's "latent" records and LC-25 among AU7's (AUDIT lines 12771 and 12774), within the total of 129. XF-61's own field reads: 'no "latent" word (a store read failure is not one of the common brief 5's latent kinds; same basis as XF-18). Not minor: ...' (AUDIT line 7590); LC-25's reads: 'no severity word: the reach is not established, so "latent" is not supported on the evidence; ... (not minor)' (AUDIT line 11630). The matter was put to Rama in batch B22 as items B4 and B5 and stays OPEN: A11-72 and A11-73, "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision" (OIR lines 7731 and 7746; S9-X03, section 23.2). This record changes neither the 129 nor either record.
 
 ## 11. The ISSUEs by part
 

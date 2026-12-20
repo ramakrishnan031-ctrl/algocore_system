@@ -350,6 +350,9 @@ P. Committed files at 35a0516 holding the token RE-22
   committed paths: 192; holding RE-22: 2
     doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/A09_AUDIT_2026-12-06.md
     doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/A09_RECONCILED_TOPIC_RECORD_2026-12-08.md
+  "each with one disposition": committed paths holding it: 0; briefs/BRIEF_STEP9_DRAFTER.md lines: none
+  "each of the 197 points with exactly one disposition": committed paths holding it: 0; briefs/BRIEF_STEP9_DRAFTER.md lines: 106
+  results-file saves where the count of "each with one disposition" changed (git log -S), in branch order: 3109da35 (20-Dec 09:28:09, "step9-drafter C06 done"), f22e38ec (20-Dec 12:07:37, "step9-drafter self-check in progress 3")
 
 Q. draft/ now: hidden names, *.bak, links
   files: 43; hidden: none; *.bak: none; links: none

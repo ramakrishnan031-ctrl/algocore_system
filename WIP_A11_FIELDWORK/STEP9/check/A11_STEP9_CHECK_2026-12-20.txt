@@ -980,7 +980,138 @@ the facts are as given above. I found no other element of the DO and OUTPUT line
 
 7. PART F — THE DRAFTING HELPER'S RECORDED DEVIATIONS
 -----------------------------------------------------
-STATUS: IN PROGRESS
+STATUS: DONE
+My script and raw file: work/v84_deviations.py -> raw/V84_deviations.txt (sections A to T; DWIP at 5e0d9262, its 30
+saves under WIP_A11_FIELDWORK/STEP9/, read by git log, show and diff; its START_LOG.md, PROGRESS_LOG.md lines 1 to 55
+and scripts; REPO at 35a0516). Letters in brackets name the raw file's sections. The backup script scans (lines 68 to
+71 of tools/backup_wip_step9.sh) before it commits (line 88): a run that fails the scan leaves no commit, and a commit
+left unpushed by a refused push goes out with the next run that pushes (line 49). No deviation is classified here.
+
+7.1 The hand-back's "Deviations", items 1 to 11 (inputs/checker/DRAFTER_HANDBACK_2026-12-20.txt lines 137 to 154)
+1. Skeleton backup failed three times (19-Dec 23:18 to 23:21); "C01 to C05 were then written with no backup line in
+   the log"; "Every backup from RESUME 1 on (20-Dec 09:18) printed SAVED AND VERIFIED." Recorded: START_LOG lines 87
+   to 106 and 114 to 115; PROGRESS_LOG lines 3 and 8.
+   - Three attempts, push refused (403): VERIFIED as far as the files go. The branch holds one commit for the
+     skeleton, 61bec321 at 23:18:26 (attempt 1; attempts 2 and 3 found "NOTHING NEW TO SAVE", START_LOG lines 101 and
+     103); the refusal is known only from the logs (START_LOG lines 93 to 97). Attempt 2 at 23:18:53 (line 100) came
+     27 to 53 seconds after attempt 1 began (its commit 23:18:26): shorter than the 2 minutes, as stated.
+   - No backup line for C01 to C05: VERIFIED (PROGRESS_LOG lines 4 to 7; C05 first in line 8). But the backup was run
+     after each of C01 to C04: the branch holds a commit for each, labelled "step9-drafter C01" to "step9-drafter C04"
+     (4cf4024a 23:25:52, c3beba48 23:28:55, e82f1398 23:33:15, 893100b4 23:37:00) [B, I, R]; no file records these
+     runs or their output (START_LOG line 115: "no backup of 19-Dec printed SAVED AND VERIFIED"). C05 first reached the
+     branch in 2ef0402f (20-Dec 09:16:33, labelled "Claude: run 1 saves after refused pushes (C05 partial, not done)");
+     its C05 section there is the 52-line section that stands now [N].
+   - "Every backup from RESUME 1 on ... printed SAVED AND VERIFIED": CONTRADICTED by its own PROGRESS_LOG lines 15
+     (09:55, C10: "FAILED on the identifier scan"), 24 (10:34, C13: "FAILED on the identifier scan") and 25 ("the
+     first rerun (10:35 IST) FAILED once more"); each was followed by a rerun that printed SAVED AND VERIFIED, and
+     items 5 and 7 report these runs. For the saves of C06 to C09 (3109da35 09:28:09, 6822b7e9 09:33:06, d824961b
+     09:35:19, 4ec8c550 09:39:34) no line records the backup's output: NOT VERIFIED (the four commits are on the
+     branch).
+2. PROGRESS_LOG time typos (two lines first "10:04 IST", corrected after the backup). Recorded: PROGRESS_LOG line 18.
+   VERIFIED: in the save 8e3cf365 (10:03:36) lines 16 and 17 begin "20-Dec-2026 10:04 IST"; in the next save,
+   0e0edb9d, "20-Dec-2026 10:03 IST" [C, J]. Two other lines carry a time later than the save that first holds them;
+   it did not record them (7.3).
+3. lib.py extended on resume (two helpers; SHA-256 differs from 162fcd3e; raw outputs unchanged). Recorded:
+   PROGRESS_LOG line 9 ("lib.py: two helpers appended"). VERIFIED: the save of C06 (3109da35, 20-Dec 09:28:09)
+   changed lib.py from 162fcd3e to 098d456a by adding 50 lines at its end, two functions (audit_ids, table_rows),
+   none removed [L]. Raw outputs: no raw file of C00 to C05 changed after its first save [B], and all 19 raw files
+   reproduce byte for byte with the final lib.py (part B). The 19-Dec change: START_LOG lines 153 to 154, in 7.2.
+4. 09:42, byte copy of the AUDIT to draft/work/.tmp_audit_check by shell redirection; deleted at 09:43; never backed
+   up. Recorded: START_LOG lines 158 to 166 (`git -C ... show 35a0516:<A11 folder>/A11_AUDIT_2026-12-16.md >
+   .../draft/work/.tmp_audit_check`, then `rm`), PROGRESS_LOG line 13. VERIFIED as far as the files go: no save ever
+   held .tmp_audit_check or any hidden path (46 paths in 30 saves, none deleted) [A]; no save fell between 4ec8c550
+   (09:39:34) and 8cfd142e (09:55:40), so none while the copy existed [D]; inputs/COMMITTED_PINS.tsv line 3 gives
+   f04343e8 for A11_AUDIT_2026-12-16.md, the value it states [O]; draft/ holds no hidden file now [Q]. The copy is
+   gone, so its bytes cannot be checked.
+5. 09:55, C10 backup failed the identifier scan (windows_path, its own regexes); fixed with "[:]"; raw output
+   identical; rerun saved. Recorded: PROGRESS_LOG line 15 only. VERIFIED: c10_deviations.py as saved in 8cfd142e
+   holds "[:]" on lines 26, 29, 273 and 281 and no letter-colon-backslash text; raw/C10_deviations.txt there is
+   bac1cd35, as line 15 states; neither file is in 4ec8c550 and no save came between [D]. NOT VERIFIED: the "5
+   findings" and "raw output byte-identical": the script and raw file as they stood before the fix never reached the
+   branch.
+6. About 10:01, stray `sed -i.bak 's/x/x/' /dev/null`; sed refused; nothing changed. Recorded: START_LOG lines 168
+   to 173 (`sed -i.bak 's/x/x/' /dev/null 2>/dev/null; grep -n ... draft/work/c11_phase2.py`), PROGRESS_LOG line
+   16. VERIFIED as far as the files go: no *.bak or hidden path in any save [A] or in draft/ now [Q]; what the
+   command did at the time is in no file.
+7. 10:34 to 10:35, C13 backup failed the client_id scan twice (the key, then its own log line); nothing pushed until
+   the fix. Recorded: PROGRESS_LOG lines 23 to 25 only. VERIFIED: no save between fda9202b (10:22:03) and 35a9cc31
+   (10:35:14), and neither c13_table.py nor raw/C13_table.txt is in fda9202b; in 35a9cc31 c13_table.py holds "KD
+   ISSUE+UNKNOWN" and no token of two capitals and three digits, raw/C13_table.txt is 88013a37 (the final file, as
+   line 24 states), and PROGRESS_LOG.md has 24 lines, equal to the final lines 1 to 24, with no such token [D]. NOT
+   VERIFIED: "no value changed" (the table as first written, e28f16fb in line 23, never reached the branch) and the
+   "6 findings".
+8. Read-only git commands outside the listed ones. Recorded: START_LOG lines 184 to 189 and PROGRESS_LOG line 53,
+   for the git grep only. VERIFIED for the scripts: c07_inherited.py uses rev-list and rev-parse and calls lib.exists
+   once (cat-file, in lib.py); c12_evidence_refs.py calls lib.exists twice [F]; the other scripts use show, log and
+   diff, and c00_pins.py rev-parse (HEAD), which the common brief (Revision 3 on the branch, line 35) prescribes for
+   the first pin check. The git grep at about 12:08 (`git -C <REPO> grep -l "RE-22" 35a0516 -- doc`): its stated
+   effect, two committed paths (the A09 AUDIT and the A09 RECONCILED TOPIC RECORD), VERIFIED: 2 of the 192 committed
+   paths hold RE-22, those two [P]. `git ls-tree -r --name-only 35a0516`: no time given, no file records it: NOT
+   VERIFIED. The hand-back's line 154, "All of these are recorded in START_LOG.md and/or PROGRESS_LOG.md.", is
+   CONTRADICTED for this item's script commands and the ls-tree command: no line of either file names rev-list,
+   cat-file, lib.exists or ls-tree, and rev-parse appears only as the pin-check command (START_LOG lines 10, 117) [H].
+9. 11:26, `sha256sum raw/*.txt > /tmp/...` (START_LOG line 177: /tmp/step9_raw_before.sha, run in draft/); deleted
+   at once; the hashes now live in c99_selfcheck.py. Recorded: START_LOG lines 175 to 182, PROGRESS_LOG line 46.
+   VERIFIED for the hashes: c99_selfcheck.py holds 19 raw-file name and SHA-256 pairs, each equal to the raw file now
+   [E]. The /tmp file was outside the saved folder, so the branch cannot show it; no file of that name is in /tmp
+   here now (ls); the deletion is NOT VERIFIED from the files.
+10. S9-P01 had quoted the plan's provenance copy; replaced; "The logs do not show how the plan's words got into the
+   text in an earlier session." Recorded: PROGRESS_LOG line 51. VERIFIED: in the save f22e38ec its results lines 1072
+   to 1073 (the plan's words "each with one disposition") became lines 1072 to 1074 (C6's words "each of the 197
+   points with exactly one disposition", from the drafter brief, line 106); no committed file holds either phrase
+   [P]; the only numbers added are 197 and 3, and the result and status words are unchanged [G]. The branch shows the
+   old phrase first in the save of C06 (3109da35, 20-Dec 09:28:09, during RESUME 1), gone from f22e38ec on [P].
+11. Design notes: c13_table reads its own raw C02, C03 and C04; c15 reuses C03's rule. VERIFIED in the scripts:
+   c13_table.py lines 7 to 8 name raw/C02_treatments.txt, raw/C03_severity.txt and raw/C04_questions.txt as sources;
+   c15_denominator.py lines 10 to 11 and 26 ("the rule of work/c03_severity.py, copied unchanged"). Not in START_LOG.md
+   or PROGRESS_LOG.md lines 1 to 55 [H]: line 154 of the hand-back is CONTRADICTED for this item as well.
+
+7.2 Deviations, failures and corrections in START_LOG.md and PROGRESS_LOG.md lines 1 to 55 not covered by 7.1
+(PROGRESS_LOG lines 3, 8, 13, 15, 16, 18, 23 to 25, 46 and 53 and START_LOG lines 87 to 106 and 158 to 189 are in 7.1)
+- START_LOG lines 153 to 154: lib.py "differs from the hash recorded at the first pin check, 72c50be1: helpers were
+  added to it during C03 on 19-Dec". CONTRADICTED in part: the save of C03 (e82f1398, 23:33:15) added 34 lines
+  (parse_oir_a11), but the save of C01 (4cf4024a, 23:25:52) had already added 144 lines, seven functions (part_of,
+  heading_sections, is_heading, parse_audit_records, split_row, section_range, strip_draft), none removed [L, I].
+- PROGRESS_LOG line 12 (09:39): "C06 text revised: A-015 is already AUDIT 15.4 row 7 (no item), former S9-P02
+  withdrawn before hand-back". VERIFIED: the save 4ec8c550 changed C06 lines 370, 385 and 419 ("POINTS S9-P01,
+  S9-P02" became "POINT S9-P01"; A-015's sentence now cites AUDIT 15.4 row 7, line 13357) and removed S9-P02's 10
+  lines from section 4 [K]. The same save added a section K ("Every AUDIT line that names A-097 or A-015") to
+  c06_study_refined.py (10 lines) and raw/C06_study_refined.txt (11 lines) [M]; line 12 does not mention it.
+- PROGRESS_LOG line 21 (10:21): C11 "his words" changed to "Rama's words" (no content change). VERIFIED: the save
+  fda9202b changed one C11 line (640), that word only [K].
+- PROGRESS_LOG line 30 (10:58): C04 given a cross-reference to S9-D04 (no count changed); C02 "his file" changed to
+  "Rama's file". VERIFIED: the save 885b67ad changed C02 line 67 (that word only) and C04 line 238, whose counts are
+  unchanged and which gained one sentence ending "(C14, DISCREPANCY S9-D04)" [K].
+- PROGRESS_LOG line 47 (11:36): two C03 citations one line off; the C03 method sentence given the field line ranges
+  and four forms in single quotes (results and counts unchanged); all scripts run again at 11:27, every raw SHA-256
+  unchanged. VERIFIED: the save 5ef93dc9 changed C03 lines 209 to 212 only (for SB-46 "line 5805" became "field
+  lines 5805-5810", for LC-14 "line 11490" became "field lines 11490-11491"), result and status words unchanged [G];
+  from 2397883d to the final save no raw file but C99_selfcheck.txt changed [B].
+- PROGRESS_LOG line 51 (12:07): S9-P03 side 2 and S9-P01 corrected (results and counts unchanged). VERIFIED: the save
+  f22e38ec changed S9-P01 (item 10) and S9-P03 side 2 (lines 1083 to 1086), which now quotes line 206's own words "B22
+  items requiring an answer were answered OPEN" and cites line 210 for "Rama answered every item requiring an answer
+  OPEN", the words it had given as line 206's; the one "OPEN" added is that second quotation [G].
+- The self-check corrections as a whole (hand-back lines 120 to 123): between the save before them (2397883d,
+  11:25:07) and the final save (5e0d9262, 12:11:45) the results file changed in 6 places, 14 lines removed and 67
+  added [G]: C03 lines 209 to 212; section 4 lines 1072 to 1073 and 1083 to 1086; header line 3 (the date) and line 7
+  ("STATUS: IN PROGRESS (sections 1 to 6 done; section 7, the self-check, next)" became "STATUS: DONE (sections 1 to
+  7)"); section 7 ("STATUS: IN PROGRESS" became its 52 lines). No result, count, classification or status in
+  sections 2 to 6 changed; the numbers added there are line references (11491, 5810, 210) and the brief's 197 and
+  section 3. "No result, count, classification or status changed." (hand-back line 120): VERIFIED.
+
+7.3 Deviations and changes it did not record
+- The backup runs after C01 to C04 on 19-Dec, and their output (7.1, item 1).
+- No backup line for the saves of C06 to C09 (7.1, item 1).
+- lib.py's change in the save of C01 (7.2, first entry).
+- PROGRESS_LOG times later than the save that first holds them [J, T]: line 11 (C08 done) said "09:37 IST" in
+  d824961b (09:35:19) and was changed to "09:35 IST" in the next save, 4ec8c550, with no record; line 47 says "11:36
+  IST" and was first saved in 5ef93dc9 (11:35:59), unchanged since. Lines 16 and 17 (item 2) are the only others.
+  Only lines 11, 16 and 17 were changed after a save; START_LOG.md was only appended to [J].
+- The C06 script and raw file extended in the save of C09 (7.2, line 12).
+- Time between saves over 15 minutes after RESUME 1 [R]: 4ec8c550 (09:39:34) to 8cfd142e (09:55:40), 16 min 06 s,
+  with the failed C10 run at about 09:55 between (line 15); 5ef93dc9 (11:35:59) to 2cd87980 (11:56:32), 20 min 33 s,
+  with no save or run recorded between (lines 48 to 50). The common brief (Revision 3 on the branch, lines 117 to 119)
+  asks for a save "at least every 15 minutes of work, even mid-check".
 
 8. PART G — QUOTATIONS, IDs AND NUMBERS IN ITS RESULTS FILE
 -----------------------------------------------------------

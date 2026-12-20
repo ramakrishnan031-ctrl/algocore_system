@@ -451,6 +451,21 @@ for p in sorted(x for x in paths if x):
 w("  committed paths: %d; holding RE-22: %d" % (len([x for x in paths if x]), len(hold)))
 for p in hold:
     w("    %s" % p)
+PH = ["each with one disposition", "each of the 197 points with exactly one disposition"]
+for ph in PH:
+    n = 0
+    for p in sorted(x for x in paths if x):
+        t = lib.norm(lib.git("show", "%s:%s" % (lib.COMMIT, p)).decode("utf-8", "replace"))
+        if ph in t:
+            n += 1
+    br = [i for i, t in enumerate(open(os.path.join(lib.F, "briefs", "BRIEF_STEP9_DRAFTER.md"),
+                                       encoding="utf-8").read().split("\n"), 1) if ph in t]
+    w("  \"%s\": committed paths holding it: %d; briefs/BRIEF_STEP9_DRAFTER.md lines: %s" % (
+        ph, n, ", ".join(map(str, br)) or "none"))
+for ph in PH[:1]:
+    hs = [x[:8] for x in dgit("log", "--format=%H", "-S", ph, DC, "--", RES).decode("utf-8").split()]
+    w("  results-file saves where the count of \"%s\" changed (git log -S), in branch order: %s" % (
+        ph, ", ".join(cname(x) for x in sorted(hs, key=pos.index))))
 w("")
 
 # Q -------------------------------------------------------------------------------------------------------------------

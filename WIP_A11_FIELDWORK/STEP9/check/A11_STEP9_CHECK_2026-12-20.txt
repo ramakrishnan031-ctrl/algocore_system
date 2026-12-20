@@ -1,0 +1,111 @@
+A11 — STEP 9 CHECK (Document 04, section 4, step 9) — THE CHECKING HELPER'S REPORT
+====================================================================================
+
+1. HEADER
+---------
+Date and time: 20-Dec-2026 13:00 IST (skeleton); updated at each save.
+Prepared by the read-only checking helper (step9-checker; Claude Opus 5.5, max effort), by script, from the files
+committed at algocore_system main 35a0516495c0ed0992ceed86247fefc7bac04f56 and the drafting helper's output pinned in
+inputs/checker/DRAFTER_OUTPUT_PINS.tsv.
+Inputs (SHA-256, first 8 characters; all verified in START_LOG.md and raw/V00_pins.txt):
+- REPO at 35a0516495c0ed0992ceed86247fefc7bac04f56; DWIP at 5e0d9262f7a4ddace35dc4b15785561f46bf2e26.
+- inputs/COMMITTED_PINS.tsv 681084a4 (21 committed files, every one MATCH): A11_AUDIT_2026-12-16.md f04343e8;
+  A11_STUDY_2026-12-12.md fc61ea51; evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md 18e8f4b5; the nine STUDY evidence
+  files (CNC_GTT_PROTECTION 443a50e5, HANDOFF_RECEIPT_AND_FIRST_PROTECTION 1da6457c, LIFECYCLE_CONCURRENCY_RESTART_AND_
+  BOUNDARY_MAP e4ac2bd1, PRIOR_TOPIC_HANDOFFS 46e9fb80, PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT 89b6dad6,
+  SLIPPAGE_AND_SHADOW_RECORDS baa1a988, SMART_TARGET_BREAKEVEN_AND_SL_BREACH 88c976d2, SOURCE_FILE_INVENTORY 1a90301c,
+  STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE b5e40992); AUDIT_FINDINGS_REGISTER 84a83e49; OPEN_ISSUES_REGISTER
+  240548d4; TOPIC_COMPLETION_REGISTER 65dc8b59; DECISION_REGISTER 3d6096b2; SOURCE_INVENTORY 9f76c4d6; Documents 04
+  07276b8c, 05 366ba445, 07 4f6206a4, 08 08bf9b7c (rules only).
+- inputs/PROVENANCE_PINS.tsv 3539234a (64 provenance copies, every one MATCH).
+- inputs/checker/DRAFTER_OUTPUT_PINS.tsv 2a81c60a (43 draft/ files and PROGRESS_LOG.md lines 1 to 55 dcdc1e57, every
+  one MATCH; draft/A11_STEP9_RESULTS_2026-12-19.txt 4a95a7e1); inputs/checker/DRAFTER_HANDBACK_2026-12-20.txt fdc5034d.
+- briefs/BRIEF_STEP9_COMMON.md c9d44ccb; BRIEF_STEP9_CHECKER.md c863037f; BRIEF_STEP9_DRAFTER.md 1026abb8;
+  tools/backup_wip_step9.sh 550f806d; tools/scan_identifiers.py 67acaae5.
+No legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. Working material,
+not for the repository (D-17).
+STATUS: IN PROGRESS
+
+2. PART A — THE CHECKS C1 TO C15
+--------------------------------
+
+C01. AUDIT records against the Audit Findings Register's A11 section — (verdict pending)
+STATUS: IN PROGRESS
+
+C02. ISSUE treatments — (verdict pending)
+STATUS: IN PROGRESS
+
+C03. KNOWN DEFECT and severity words — (verdict pending)
+STATUS: IN PROGRESS
+
+C04. Questions — (verdict pending)
+STATUS: IN PROGRESS
+
+C05. UNKNOWN / NOT ESTABLISHED — (verdict pending)
+STATUS: IN PROGRESS
+
+C06. STUDY refined by the AUDIT — (verdict pending)
+STATUS: IN PROGRESS
+
+C07. Inherited items and earlier topics — (verdict pending)
+STATUS: IN PROGRESS
+
+C08. Cross-topic handoffs and the boundary map — (verdict pending)
+STATUS: IN PROGRESS
+
+C09. Records observations, B22 and AUDIT 15.4 — (verdict pending)
+STATUS: IN PROGRESS
+
+C10. Process deviations, each group kept distinct — (verdict pending)
+STATUS: IN PROGRESS
+
+C11. Phase 2 inputs — (verdict pending)
+STATUS: IN PROGRESS
+
+C12. Evidence references resolve — (verdict pending)
+STATUS: IN PROGRESS
+
+C13. Counts and the Topic Completion Register entry — (verdict pending)
+STATUS: IN PROGRESS
+
+C14. Consistency across registers — (verdict pending)
+STATUS: IN PROGRESS
+
+C15. The KNOWN DEFECT denominator — (verdict pending)
+STATUS: IN PROGRESS
+
+3. PART B — REPRODUCTION OF THE DRAFTING HELPER'S SCRIPTS
+---------------------------------------------------------
+STATUS: IN PROGRESS
+
+4. PART C — PRESENCE ON THE TEMPORARY BRANCH
+--------------------------------------------
+STATUS: IN PROGRESS
+
+5. PART D — THE DRAFTING HELPER'S ITEMS
+---------------------------------------
+STATUS: IN PROGRESS
+
+6. PART E — THE LIMITS
+----------------------
+STATUS: IN PROGRESS
+
+7. PART F — THE DRAFTING HELPER'S RECORDED DEVIATIONS
+-----------------------------------------------------
+STATUS: IN PROGRESS
+
+8. PART G — QUOTATIONS, IDs AND NUMBERS IN ITS RESULTS FILE
+-----------------------------------------------------------
+STATUS: IN PROGRESS
+
+9. DIFFERENCES
+--------------
+STATUS: IN PROGRESS
+
+10. LIMITS OF THIS CHECK
+------------------------
+STATUS: IN PROGRESS
+
+11. CHECKER'S SELF-CHECK
+------------------------
+STATUS: IN PROGRESS

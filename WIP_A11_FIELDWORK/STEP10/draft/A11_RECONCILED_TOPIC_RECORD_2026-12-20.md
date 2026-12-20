@@ -1162,7 +1162,90 @@ Source: raw/L12_handoffs.txt, table L12_13_1; section 25, row l12_handoffs.py.
 
 ## 16. How the decisions were made
 
-STATUS: IN PROGRESS
+This section reports the step-8 issue discussion (Document 04, section 4, step 8) as the registers record it. The plan itself is not kept (D-17). Rama accepted Claude's issue-discussion plan, Revision 1, on 17-Dec-2026, in his words "Option A" (Audit Findings Register line 1913). As recorded there, the plan set:
+
+- the batches: "batch B00 first, the 194 ISSUE findings in the themed batches B01 to B21 and B22 last (point P-1)";
+- treatment groups inside each batch (G2, point P-2). "each record is shown on its own and named in exactly one treatment answer; Rama answers per group and may split any record out; questions and contested KNOWN DEFECT readings are answered one by one";
+- "one register commit per part (C2, point P-3: B00; AU1; AU2; AU3; AU4; AU5; AU6; AU7; B22), each batch still read back to Rama and confirmed by him".
+
+The Open Issues Register's A11 discussion (OIR line 6576) records the procedure for each batch: "Each batch is proposed by Claude, reviewed by ChatGPT before Rama sees it, and answered by Rama with no answer preselected; the record is read back to him before it is recorded." It also records that "The 14 UNKNOWN / NOT ESTABLISHED records are kept apart and receive no treatment." Rama changed the plan on 18-Dec-2026; the Topic Completion Register records the change (TCR line 206): "By Rama's plan change of 18-Dec-2026, which ChatGPT agreed, each remaining part (AU4 to AU7) is put to Rama on one combined answer sheet, each batch keeping its own findings, treatment groups and order; one register commit per part (C2) and batch B22's separate sheet are unchanged."
+
+### 16.1 The batches and their read-backs (Audit Findings Register, "A11 treatment decisions")
+
+l13_decisions.py reads the paragraphs of the Audit Findings Register's "A11 treatment decisions" (AFR lines 1909 to 2133). Each row of the table below is one paragraph, with its date, the number of ISSUE findings the paragraph states, and its read-back clause as written. The treatment groups and the records named in treatment answers are counted from the list lines that follow each paragraph. For parts AU4 to AU7 the read-back stands in the part's own paragraph, because those parts used one combined answer sheet each. The batch paragraphs B09 to B21 have no read-back clause of their own.
+
+| Paragraph | AFR line | Date, as written | ISSUE findings, as the paragraph states | Treatment groups (counted) | Records named in treatment answers (counted) | Read-back, as written |
+|---|---|---|---|---|---|---|
+| Batch B00 | 1915 | 17-Dec-2026 | - | 0 | 0 | the record was read back to Rama in the Claude chat on 17-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B01 | 1917 | 18-Dec-2026 | 8 | 4 | 8 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B02 | 1924 | 18-Dec-2026 | 12 | 5 | 12 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B03 | 1932 | 18-Dec-2026 | 10 | 4 | 10 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B04 | 1939 | 18-Dec-2026 | 11 | 5 | 11 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B05 | 1947 | 18-Dec-2026 | 11 | 4 | 11 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B06 | 1954 | 18-Dec-2026 | 9 | 4 | 9 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day (in his words, "Option B — Confirmed, four recommendations only.") |
+| Batch B07 | 1961 | 18-Dec-2026 | 10 | 4 | 10 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day (in his words, "Confirmed as written.") |
+| Batch B08 | 1968 | 18-Dec-2026 | 12 | 5 | 12 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day (in the confirmation that ChatGPT prepared on his instruction and he gave to Claude, "CONFIRMED AS WRITTEN.") |
+| Part AU4 | 1976 | - | 37 | 0 | 0 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B09 | 1978 | 18-Dec-2026 | 11 | 4 | 11 | - (no read-back clause in this paragraph) |
+| Batch B10 | 1992 | 18-Dec-2026 | 8 | 3 | 8 | - (no read-back clause in this paragraph) |
+| Batch B11 | 2003 | 18-Dec-2026 | 9 | 3 | 9 | - (no read-back clause in this paragraph) |
+| Batch B12 | 2015 | 18-Dec-2026 | 9 | 3 | 9 | - (no read-back clause in this paragraph) |
+| Part AU5 | 2027 | - | 27 | 0 | 0 | the record was read back to Rama in the Claude chat on 18-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B13 | 2029 | 18-Dec-2026 | 7 | 3 | 7 | - (no read-back clause in this paragraph) |
+| Batch B14 | 2039 | 18-Dec-2026 | 10 | 4 | 10 | - (no read-back clause in this paragraph) |
+| Batch B15 | 2052 | 18-Dec-2026 | 10 | 5 | 10 | - (no read-back clause in this paragraph) |
+| Part AU6 | 2065 | - | 30 | 0 | 0 | the record was read back to Rama in the Claude chat on 19-Dec-2026 and confirmed by him the same day ("Confirmed as Written") |
+| Batch B16 | 2067 | 19-Dec-2026 | 8 | 4 | 8 | - (no read-back clause in this paragraph) |
+| Batch B17 | 2078 | 19-Dec-2026 | 8 | 3 | 8 | - (no read-back clause in this paragraph) |
+| Batch B18 | 2089 | 19-Dec-2026 | 8 | 3 | 8 | - (no read-back clause in this paragraph) |
+| Batch B19 | 2100 | 19-Dec-2026 | 6 | 2 | 6 | - (no read-back clause in this paragraph) |
+| Part AU7 | 2109 | - | 17 | 0 | 0 | the record was read back to Rama in the Claude chat on 19-Dec-2026 and confirmed by him the same day ("Confirmed as written") |
+| Batch B20 | 2111 | 19-Dec-2026 | 8 | 4 | 8 | - (no read-back clause in this paragraph) |
+| Batch B21 | 2122 | 19-Dec-2026 | 9 | 4 | 9 | - (no read-back clause in this paragraph) |
+
+Source: raw/L13_decisions.txt, table L13_BATCHES; section 25, row l13_decisions.py.
+
+Counted by l13_decisions.py:
+
+- 26 paragraphs.
+- 146 treatment answers (unit: list lines). Rama's choice is "T1" in every one.
+- 194 records named in treatment answers (unit: records), all distinct. They are the same 194 records whose treatment cell (cell 14) in the A11 findings table names T1.
+- 80 treatment groups (unit: distinct group IDs "Bnn-TGn").
+- For all 194 records, the group named in the treatment answer is the group named in the findings table.
+- The list lines parsed without exception (0 not parsed).
+
+Batch B00 treated no finding (AFR line 1915).
+
+### 16.2 The register commits (Topic Completion Register, entry A11)
+
+l13_decisions.py splits the step-8 text of the Status row of the Topic Completion Register's A11 entry (TCR line 206) into its nine units: B00, AU1 to AU7 and B22. Each row gives, as written, the date the unit was answered, the read-back wording, the findings and groups, the Open Issues Register entries, the Decision Register position and the commit that ChatGPT verified. The script resolved each commit to its full ID in REPO (git rev-parse) and confirmed it as an ancestor of 10a51ac (git merge-base --is-ancestor). The TCR's own text does not state the read-back for B00; the AFR does (16.1, AFR line 1915).
+
+| Unit | Answered, as written | Read-back, as written | ISSUE findings, treatment and groups, as written | Open Issues Register entries, as written | Decision Register | Commit verified by ChatGPT, as written | Full commit ID (git rev-parse) | Ancestor of 10a51ac |
+|---|---|---|---|---|---|---|---|---|
+| Batch B00 | 17-Dec-2026 | - (no read-back clause in the TCR text) | - (none stated) | A11-01 to A11-05 | "no Decision Register entry" | 1bbf18a (17-Dec-2026) | 1bbf18aacbdec2dd70e055b587b41844bb65412b | yes |
+| Part AU1 | 18-Dec-2026 | recorded after the read-backs he confirmed the same day | 20 T1, nine groups | A11-06 to A11-13 | "no Decision Register entry" | c9065ff (18-Dec-2026) | c9065ff0b3318833bee0e56e4b7e5b8a7fe0867b | yes |
+| Part AU2 | 18-Dec-2026 | recorded after the read-backs he confirmed the same day | 32 T1, thirteen groups | A11-14 to A11-21 | "no Decision Register entry" | 1863dad (18-Dec-2026) | 1863dadad9140c7429efdd23b7d24d540f8135b7 | yes |
+| Part AU3 | 18-Dec-2026 | recorded after the read-backs he confirmed the same day | 31 T1, thirteen groups | A11-22 to A11-30 | "no Decision Register entry" | b1befd7 (18-Dec-2026) | b1befd79e4d89d565e8478e4cc09c5e0ae599764 | yes |
+| Part AU4 | 18-Dec-2026 | recorded after the read-back he confirmed the same day | 37 T1, thirteen groups | A11-31 to A11-36 | "no Decision Register entry" | 7059055 (18-Dec-2026) | 705905533becffe88c2ad9e1e917101c82157fcf | yes |
+| Part AU5 | 18-Dec-2026 | recorded after the read-back he confirmed the same day | 27 T1, twelve groups | A11-37 to A11-45 | "no Decision Register entry" | bd43e29 (19-Dec-2026) | bd43e29d4f33f469dcf776763ef69f5c0a230304 | yes |
+| Part AU6 | 19-Dec-2026 | recorded after the read-back he confirmed the same day | 30 T1, twelve groups | A11-46 to A11-52 | "no Decision Register entry" | 32b5509 (19-Dec-2026) | 32b55091a03bc3ba5ece6aff71f692e00127574d | yes |
+| Part AU7 | 19-Dec-2026 | recorded after the read-back he confirmed the same day | 17 T1, eight groups | A11-53 to A11-61 | "no Decision Register entry" | 8a9c161 (19-Dec-2026) | 8a9c1616d6e7a02de7c41e1312bd1094d0c36596 | yes |
+| Batch B22 | 19-Dec-2026 | recorded after the read-back he confirmed the same day | - (none stated) | A11-62 to A11-83 | "no Decision Register entry" | 4ead07a (19-Dec-2026) | 4ead07af66b184407a0440039fd74cd6f04ade52 | yes |
+
+Source: raw/L13_decisions.txt, table L13_COMMITS; section 25, row l13_decisions.py.
+
+Summed by l13_decisions.py over the TCR units: 194 ISSUE findings given T1 (unit: findings) and 80 treatment groups (unit: groups; the TCR states them in words, read as numbers). These equal the Audit Findings Register counts in 16.1. The TCR records the close of step 8 in these words: "With B22, step 8 of A11 is complete: every A11 ISSUE finding has been raised and treated; every question, reading and B22 item requiring an answer was answered or left OPEN, in nine register commits." It also records that section E (AUDIT 15.4 rows 10 to 15 and 18) "required no new answer and remains under D-55 (3)".
+
+### 16.3 After step 8, as recorded
+
+The same TCR row (line 206) and the Decision Register record the later method decisions. Each is cited here and not restated:
+
+- step 9 (D-56, Decision Register line 779);
+- the effort split of the step-9 helpers (D-57, Decision Register line 793);
+- Rama's acceptance of the step-9 results on 20-Dec-2026, in his words "Option A" (TCR line 206);
+- the method of step 10 (D-58, Decision Register line 807).
+
+Under D-58 this record stays a DRAFT until Rama's decision on the topic package. The five AUDIT correction candidates go to Rama as one decision point with the package (section 23.1).
 
 ## 17. Rama's statements about the legacy system
 

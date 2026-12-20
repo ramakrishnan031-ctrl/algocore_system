@@ -28,5 +28,7 @@ L11_QUESTIONS | L11_questions.txt | data rows 51 | SHA-256 1b0c64e00021ec331a19c
 L12_13_1 | L12_handoffs.txt | data rows 27 | SHA-256 ceed3985f59cf7b44551b035d99e4a79ee74f1aff5efe664dc80155dd031f638 | in record: YES
 L12_INHERITED | L12_handoffs.txt | data rows 169 | SHA-256 e805ac55a38e5ef4e8999482d4514d41bc50a2175d960677d0d01918fb7faf67 | in record: YES
 L12_OIR_ENTRIES | L12_handoffs.txt | data rows 29 | SHA-256 884318caf33ceb18f09ef8ea42cebc45f9ad78839bcbe1e59c7b970733b9a377 | in record: YES
+L13_BATCHES | L13_decisions.txt | data rows 26 | SHA-256 12af36198eaddc6f071d41adaab965a5555f614ae575965c116940b70b8eaec9 | in record: YES
+L13_COMMITS | L13_decisions.txt | data rows 9 | SHA-256 b710feff4c86f499cac3dfb1b83edd66ca7bca22f59bffb8324e9a1408026546 | in record: YES
 
-blocks in raw files: 27; in the record verbatim: 23; placeholders left: 0
+blocks in raw files: 29; in the record verbatim: 25; placeholders left: 0

@@ -30,3 +30,5 @@
 20-Dec-2026 23:50 IST step10-drafter section 14 written (tables L11_QUESTIONS, 51 rows, and L11_OTHER, 10 rows; work/l11_questions.py with raw/L11_questions.txt; l07_oir.py re-run with an added count); backup next
 20-Dec-2026 23:50 IST step10-drafter backup "step10-drafter section 14": SAVED AND VERIFIED: wip/a11-fieldwork @ 5fd14a1e390df8113a6f386c1de53ab2ce96d015 (line written at 23:56 IST)
 20-Dec-2026 23:56 IST step10-drafter section 15 written (tables L12_INHERITED, 169 rows, L12_OIR_ENTRIES, 29 rows, and L12_13_1, 27 rows; work/l12_handoffs.py with raw/L12_handoffs.txt; 13.1 grouping corrected to all 27 headings before use); backup next
+20-Dec-2026 23:56 IST step10-drafter backup "step10-drafter section 15": SAVED AND VERIFIED: wip/a11-fieldwork @ 3c02bf9229cade0be4eecc30f1c36cdf425ee1ec
+21-Dec-2026 00:00 IST step10-drafter section 16 written (tables L13_BATCHES, 26 rows, and L13_COMMITS, 9 rows; work/l13_decisions.py with raw/L13_decisions.txt; cross-checks against the AFR findings table all equal); backup next

@@ -1,0 +1,97 @@
+V84 — part F: the drafting helper's recorded deviations against its files and the branch (step9-checker)
+DWIP at 5e0d9262f7a4ddace35dc4b15785561f46bf2e26; 30 saves under WIP_A11_FIELDWORK/STEP9/
+
+A. Every path any save put under WIP_A11_FIELDWORK/STEP9/
+  distinct paths: 46
+  hidden, *.bak, temporary or outside draft/, briefs/, PROGRESS_LOG.md: none
+  paths deleted by a save: none
+  .tmp_audit_check in any save: NO
+
+B. draft/work/lib.py and every draft/raw/ file: SHA-256 (first 8) at each save where it changed
+  draft/work/lib.py: 72c50be1 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 8e9744b6 4cf4024a (19-Dec 23:25:52, "step9-drafter C01") -> 162fcd3e e82f1398 (19-Dec 23:33:15, "step9-drafter C03") -> 098d456a 3109da35 (20-Dec 09:28:09, "step9-drafter C06 done")
+  draft/raw/C00_pins.txt: fad98244 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton")
+  draft/raw/C01_records.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> a16acf92 4cf4024a (19-Dec 23:25:52, "step9-drafter C01")
+  draft/raw/C02_treatments.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 0f77f0b5 c3beba48 (19-Dec 23:28:55, "step9-drafter C02")
+  draft/raw/C03_explore.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> e65fb69b e82f1398 (19-Dec 23:33:15, "step9-drafter C03")
+  draft/raw/C03_severity.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 39cb36da e82f1398 (19-Dec 23:33:15, "step9-drafter C03")
+  draft/raw/C04_questions.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> eaa644f0 893100b4 (19-Dec 23:37:00, "step9-drafter C04")
+  draft/raw/C05_unknown.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> e7d53e4d 2ef0402f (20-Dec 09:16:33, "Claude: run 1 saves after refused pushes (C05 partial, not done)")
+  draft/raw/C06_study_refined.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 2f596ce9 3109da35 (20-Dec 09:28:09, "step9-drafter C06 done") -> 5394577a 4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done")
+  draft/raw/C07_inherited.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> d2abf5c5 6822b7e9 (20-Dec 09:33:06, "step9-drafter C07 done")
+  draft/raw/C08_handoffs.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 5ee9f07a d824961b (20-Dec 09:35:19, "step9-drafter C08 done")
+  draft/raw/C09_records_b22.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> f46c6b43 4ec8c550 (20-Dec 09:39:34, "step9-drafter C09 done")
+  draft/raw/C10_deviations.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> bac1cd35 8cfd142e (20-Dec 09:55:40, "step9-drafter C10 done (rerun after scan fix)")
+  draft/raw/C11_phase2.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 0ea1b6a1 8e3cf365 (20-Dec 10:03:36, "step9-drafter C11 done")
+  draft/raw/C12_evidence_refs.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 2d49eeb5 0e0edb9d (20-Dec 10:15:33, "step9-drafter C12 in progress") -> 46e7e774 fda9202b (20-Dec 10:22:03, "step9-drafter C12 done")
+  draft/raw/C13_stated.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 5dbcca74 35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done")
+  draft/raw/C13_table.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 88013a37 35a9cc31 (20-Dec 10:35:14, "step9-drafter C13 done")
+  draft/raw/C14_registers.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 97a299b0 4a36053d (20-Dec 10:51:35, "step9-drafter C14 in progress 2") -> b1fbc4e9 885b67ad (20-Dec 10:59:01, "step9-drafter C14 done")
+  draft/raw/C15_denominator.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 7ee323ce 094609fc (20-Dec 11:06:44, "step9-drafter C15 in progress") -> 0077292b f2d1236b (20-Dec 11:19:33, "step9-drafter C15 done")
+  draft/raw/C50_step10.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 29f2a592 f2f1536c (20-Dec 11:23:15, "step9-drafter section 5 done")
+  draft/raw/C99_selfcheck.txt: - 61bec321 (19-Dec 23:18:26, "step9-drafter skeleton") -> 3d95bb94 5ef93dc9 (20-Dec 11:35:59, "step9-drafter self-check in progress") -> 812119ec 2cd87980 (20-Dec 11:56:32, "step9-drafter self-check in progress 2") -> 3b830d06 f22e38ec (20-Dec 12:07:37, "step9-drafter self-check in progress 3") -> 5a95f1fa 5e0d9262 (20-Dec 12:11:45, "step9-drafter final")
+
+C. PROGRESS_LOG.md lines 16 to 18 at the save of 10:03 (8e3cf365) and at the next save (0e0edb9d)
+  8e3cf365 line 16: 20-Dec-2026 10:04 IST step9-drafter DEVIATION at about 10:01 IST: a stray `sed -i.bak 's/x/x/' /dev/null` began one g...
+  8e3cf365 line 17: 20-Dec-2026 10:04 IST step9-drafter C11 done (work/c11_phase2.py, raw/C11_phase2.txt): PASS (146 AFR treatment bullet...
+  8e3cf365 line 18: 
+  0e0edb9d line 16: 20-Dec-2026 10:03 IST step9-drafter DEVIATION at about 10:01 IST: a stray `sed -i.bak 's/x/x/' /dev/null` began one g...
+  0e0edb9d line 17: 20-Dec-2026 10:03 IST step9-drafter C11 done (work/c11_phase2.py, raw/C11_phase2.txt): PASS (146 AFR treatment bullet...
+  0e0edb9d line 18: 20-Dec-2026 10:03 IST step9-drafter backup "step9-drafter C11 done" SAVED AND VERIFIED (wip/a11-fieldwork @ 8e3cf365,...
+
+D. The C10 and C13 fixes
+  c10_deviations.py at 8cfd142e: lines holding "[:]": 26, 29, 273, 281; lines holding a letter, colon and backslash: 0
+  raw/C10_deviations.txt at 8cfd142e: bac1cd35; at 4ec8c550 (save before): absent
+  c13_table.py at 35a9cc31: holds "KD ISSUE+UNKNOWN": YES; a two-capitals-and-three-digits token: NO
+  raw/C13_table.txt at 35a9cc31: 88013a37; final: 88013a37
+  PROGRESS_LOG.md at 35a9cc31: 24 lines; line 24: 20-Dec-2026 10:34 IST step9-drafter backup "step9-drafter C13 done" FAILED on the identifier scan (6 findings "client_id": a counted-value key of two capital letters and three digits, "KD" joined t...
+  saves between fda9202b (20-Dec 10:22:03) and 35a9cc31 (20-Dec 10:35:14), in branch order: none
+
+E. c99_selfcheck.py's kept hashes of the raw files
+  name/hash pairs kept in c99_selfcheck.py: 19; equal to the raw file now: 19
+
+F. Git subcommands in the final scripts (draft/work/)
+  c00_pins.py: log, rev-parse
+  c06_study_refined.py: diff, log
+  c07_inherited.py: diff, log, rev-list, rev-parse; lib.exists calls 1
+  c10_deviations.py: show
+  c12_evidence_refs.py: log, show; lib.exists calls 2
+  c13_table.py: log
+  c99_selfcheck.py: show
+  lib.py: cat-file, show
+
+G. The results file between consecutive saves from 2397883d to 5e0d9262 (git diff -U0)
+  2397883d (20-Dec 11:25:07) -> 5ef93dc9 (20-Dec 11:35:59): 1 hunks, 4 lines removed, 4 added
+    old line 209 (4 lines) -> new line 209 (4 lines); numbers DIFFER: removed []; added ['11491', '5810']; result and status words the same
+      old: conditions without the word "considered" (SB-46, line 5805: "under the ISSUE reading (c) fails ... and (d) holds"); the severity negations were widened to the forms the fields use ("\"Minor\" not given" (AU6 records), "the seve...
+      new: conditions without the word "considered" (SB-46, field lines 5805-5810: "under the ISSUE reading (c) fails ... and (d) holds"); the severity negations were widened to the forms the fields use (in single quotes here: '"Minor" no...
+  5ef93dc9 (20-Dec 11:35:59) -> 2cd87980 (20-Dec 11:56:32): 0 hunks, 0 lines removed, 0 added
+  2cd87980 (20-Dec 11:56:32) -> f22e38ec (20-Dec 12:07:37): 2 hunks, 6 lines removed, 8 added
+    old line 1072 (2 lines) -> new line 1072 (3 lines); numbers DIFFER: removed []; added ['197', '3']; result and status words the same
+      old: Whether a combined disposition meets the plan's "each with one disposition", and which convention the RECONCILED TOPIC RECORD quotes, is Claude's judgement.
+      new: Whether a combined disposition meets C6's "each of the 197 points with exactly one disposition" (drafter brief, section 3, which restates the plan's check), and which convention the RECONCILED TOPIC RECORD quotes, is Claude's j...
+    old line 1083 (4 lines) -> new line 1084 (5 lines); numbers DIFFER: removed []; added ['210']; result and status words DIFFER: removed []; added ['OPEN']
+      old: Side 2: TCR line 206 (Status) records step 8 as done: each part AU1 to AU7 "answered by Rama" and "recorded", B22 "Rama answered every item requiring an answer OPEN", then "Next, step 9 (findings reconciled with the supporting ...
+      new: Side 2: TCR line 206 (Status) records step 8 as done: each part AU1 to AU7 "answered by Rama" and "recorded", "B22 items requiring an answer were answered OPEN", then "Next, step 9 (findings reconciled with the supporting evide...
+  f22e38ec (20-Dec 12:07:37) -> 5e0d9262 (20-Dec 12:11:45): 3 hunks, 4 lines removed, 55 added
+    old line 3 (2 lines) -> new line 3 (2 lines); numbers DIFFER: removed []; added ['1', '10', '10', '12', '12', '6']; result and status words the same
+      old: Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); results written by 20-Dec-2026 11:25 IST (section 7 then added)
+      new: Date: started 19-Dec-2026 23:17 IST; resumed after a stop 20-Dec-2026 09:17 IST (RESUME 1); finished 20-Dec-2026 12:10 IST (sections 1 to 6 by 11:25 IST; section 7 and the corrections it found by 12:10 IST)
+    old line 7 (1 lines) -> new line 7 (1 lines); numbers DIFFER: removed ['6']; added []; result and status words DIFFER: removed ['IN PROGRESS']; added ['DONE']
+      old: STATUS: IN PROGRESS (sections 1 to 6 done; section 7, the self-check, next)
+      new: STATUS: DONE (sections 1 to 7)
+    old line 1215 (1 lines) -> new line 1215 (52 lines); numbers DIFFER: removed []; added ['097', '1', '1', '1', '1', '1', '1', '1', '1', '10', '10', '10', '10', '10', '11', '11', '11', '112', '1149', '12', '120', '127', '129', '14', '149', '157', '157', '157', '16', '16', '19', '19', '19', '19', '1903', '2', '2', '2', '20', '200', '2026', '206', '206', '208', '210', '2142', '22', '223', '223', '243', '252', '256', '256', '27', '27', '2760', '28', '29', '3', '3', '3', '33', '4', '4', '40', '40', '400', '41', '41', '42', '438', '438', '449', '465', '5', '5', '55', '6', '6', '6176', '64', '645', '656', '7', '7', '7', '7', '7893', '8', '8', '8', '80', '81', '81', '82', '84', '84', '84', '99']; result and status words DIFFER: removed ['IN PROGRESS']; added ['DISCREPANCY', 'DONE', 'ISSUE', 'POINT', 'UNKNOWN']
+      old: STATUS: IN PROGRESS
+      new: STATUS: DONE Script and raw file: work/c99_selfcheck.py -> raw/C99_selfcheck.txt (sections A to E), run on this file as it stands, sections 1 to 7. Sources: this file; every committed file at 35a0516 (git show of the tree and o...
+
+H. Where START_LOG.md and PROGRESS_LOG.md lines 1 to 55 record each hand-back item (search words)
+  item 1 skeleton backup 403: START_LOG.md lines 95, 102; PROGRESS_LOG.md lines 3
+  item 2 time typos 10:04: START_LOG.md lines none; PROGRESS_LOG.md lines 18
+  item 3 lib.py helpers: START_LOG.md lines 44, 81, 151, 153; PROGRESS_LOG.md lines 9
+  item 4 .tmp_audit_check: START_LOG.md lines 161; PROGRESS_LOG.md lines 13
+  item 5 C10 windows_path: START_LOG.md lines none; PROGRESS_LOG.md lines 15
+  item 6 sed -i.bak: START_LOG.md lines 170; PROGRESS_LOG.md lines 16
+  item 7 C13 client_id: START_LOG.md lines none; PROGRESS_LOG.md lines 24
+  item 8 rev-list / cat-file / ls-tree / git grep: START_LOG.md lines none; PROGRESS_LOG.md lines 53
+  item 9 /tmp: START_LOG.md lines 177, 178; PROGRESS_LOG.md lines 46
+  item 10 S9-P01 provenance quotation: START_LOG.md lines none; PROGRESS_LOG.md lines 51
+  item 11 c13_table reads raw; c15 reuses C03: START_LOG.md lines none; PROGRESS_LOG.md lines 23, 24

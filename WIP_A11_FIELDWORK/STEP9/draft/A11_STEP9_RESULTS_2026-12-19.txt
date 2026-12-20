@@ -631,8 +631,68 @@ Deviation table (C-number, group, where recorded at 35a0516, status as recorded)
         pending Rama's decision on whether they should be recorded.
 Result: PASS.
 
-C11. Phase 2 inputs
-STATUS: IN PROGRESS
+C11. Phase 2 inputs — PASS
+Scripts and raw files: work/c11_phase2.py -> raw/C11_phase2.txt.
+Sources read: Audit Findings Register (35a0516), A11 section (lines 1901-2354; "A11 treatment decisions", lines
+1909-2133: the batch paragraphs B00 to B08, the part paragraphs AU4 to AU7, 35 group bullets and 111 record bullets;
+the finding rows); Open Issues Register, A11 section (lines 6572-7924; entries A11-01 to A11-84); Topic Completion
+Register entry A11 (lines 198-216). Provenance (relied on; pinned, every SHA-256 MATCH): Rama's answer files of B00,
+B01 to B08, AU4, AU5, AU6, AU7 and B22 (raw section G: each file with his words of acceptance). ChatGPT's guides
+were not compared word for word with the quoted recommendations (LIMITS).
+Label forms counted (raw sections A and H): L1 "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2
+input, not a design decision"; L1s "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only" (the answer sheets'
+form); L1b "CARRIED FORWARD - NOT APPROVED" alone; L2 "carried forward, not approved"; L3 "Phase 2 investigation
+inputs only"; L3s "Phase 2 investigation input". AFR: L1 146, L1s 12, L1b 1, L2 1. OIR: L2 71, L3 7, L3s 10. TCR: L2
+15, L3 2.
+Found (raw/C11_phase2.txt):
+- AFR treatment bullets (section B): 146, that is 35 group bullets (B01 to B08) and 111 record bullets (B09 to B21:
+  AU4 37, AU5 27, AU6 30, AU7 17); each holds exactly one "Future-system consideration accepted by Rama (... word
+  for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision):
+  "..."": 146 phrases, all with L1.
+- AFR batch and part paragraphs (sections A and C): B00 (line 1915) "Rama accepted ChatGPT's five future-system
+  suggestions for carry-forward, as Phase 2 considerations, carried forward, not approved" (L2); B01 (line 1917) "He
+  accepted ChatGPT's future-system recommendations for carry-forward; ... marked "CARRIED FORWARD - NOT APPROVED""
+  (L1b; Rama's B01 file, line 112: "Record the accepted ChatGPT future-system recommendations as "carried forward,
+  not approved" Phase 2 considerations."); B02 to B08 (lines 1924, 1932, 1939, 1947, 1954, 1961, 1968) and AU4 to
+  AU7 (lines 1976, 2027, 2065, 2109): recorded "with the label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration
+  only."" (L1s; B05 also as "recorded as"); B05's twelve safeguards (line 1947): their twelve titles, then
+  "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only;" (L1s).
+- OIR entries (section E): A11-01 to A11-05 (B00): Status "Phase 2 consideration: carried forward, not approved."
+  and Resolution "Phase 2 consideration (ChatGPT's file of proposed answers and Phase 2 considerations of
+  17-Dec-2026, item <n>, accepted by Rama for carry-forward; carried forward, not approved): "When the new system is
+  designed, consider ..."" (L2). 48 entries of A11-06 to A11-61: Resolution "(3) Treatment: <group>, T1, a Phase 2
+  input, recorded with ChatGPT's recommendation for the group, accepted by Rama for carry-forward, carried forward,
+  not approved (Audit Findings Register, "A11 treatment decisions")" (L2). A11-75, A11-76, A11-83 (B22): Status
+  "Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2
+  requirements, architecture, design or implementation." Not a V2 design decision." (L3, L3s; the label as in
+  Rama's B22 file, lines 76-79) and Resolution "(4) Phase 2 investigation inputs (ChatGPT's answer guide of
+  19-Dec-2026, accepted by Rama; ...". The other 28 entries carry no Phase 2 wording and hold no accepted
+  consideration: A11-23, A11-24, A11-27, A11-28 (B06 confirmation questions Q2a, Q2b, Q6a, Q6b on MATCH records),
+  A11-50 to A11-52 and A11-57 (recall questions on the UNKNOWN / NOT ESTABLISHED records SH-29 and FP-16), A11-62
+  to A11-74 (records observations), A11-77 to A11-82 (AUDIT 15.4 rows 1 to 9, 16, 17; C-19 to C-37) and A11-84
+  (5 + 48 + 3 + 28 = 84).
+- TCR entry A11 (section F): Status (line 206), per part AU1 to AU7, "with ChatGPT's recommendation for each group
+  accepted by Rama for carry-forward, carried forward, not approved" (AU2: "with ChatGPT's recommendation for each
+  group, and the twelve safeguards of its B05 briefing, accepted by Rama for carry-forward, carried forward, not
+  approved"), and for B22 "ChatGPT's future-system suggestions accepted by Rama as Phase 2 investigation inputs
+  only, not approved"; Issues raised with Rama (line 210): the same per batch and part, B00 "ChatGPT's five
+  future-system suggestions accepted by him as Phase 2 considerations, carried forward, not approved".
+- Acceptance sentences (section C: an accept word and a consideration word in one sentence): 271; LABEL 241 (a label
+  form in the sentence); LIMIT 14 (Rama's limiting words beside the acceptance, for example A11-01 to A11-05,
+  "ChatGPT's five future-system suggestions accepted for carry-forward, not approved"; A11-12, A11-13 "Acceptance of
+  the future-system recommendations does not answer Q-02 or Q-06."; A11-31 to A11-36 "This acceptance does NOT
+  approve V2 requirements, architecture, design or implementation."); PARAGRAPH 14 (opening or T1 sentences of a
+  batch or part paragraph, the B05 safeguards sentence and the B01-TG1 title, the label later in the same
+  paragraph or bullet); NONE 2, neither an accepted consideration: AFR line 1913 (the step-8 plan "was accepted by
+  Rama") and OIR line 7893 (ChatGPT's recommendation on F1, a deviation answer).
+- Requirement and design words (section D), in the 234 lines that carry a label form: 273 negated (for example "not
+  a design decision", "not approved V2 requirements"); 241 inside quotation marks (the quoted recommendations, the
+  B05 safeguard titles and Rama's quoted words: "must" 113, "design" 63, "designed" 7, "required" 21, "requirement"
+  14, "requirements" 21, "require" 2); 5 other, each about a review or an answer: "one required wording correction"
+  (AFR line 1915), "required one correction" (AFR line 2109), "required no answer" (OIR line 6576), "required no new
+  answer" and "check C15 and the naming of three unnumbered events required" (TCR line 206). No accepted
+  consideration is written as a requirement or a design.
+Result: PASS.
 
 C12. Evidence references resolve
 STATUS: IN PROGRESS

@@ -1158,11 +1158,121 @@ Result: no quotation not found, no ID missing beyond the four tokens C10 searche
 
 9. DIFFERENCES
 --------------
-STATUS: IN PROGRESS
+STATUS: DONE (ten: S9-X01 to S9-X10)
+Side 1 is the drafting helper's file (draft/ unless named, or its hand-back); side 2 is mine. None changes or
+proposes a result, count, classification or status; each is for Claude.
+
+S9-X01 (part A, C01) The count of "AUDIT line N" references in the AFR's six field cells.
+  Side 1: results line 74: "1,245 references, every one equal to the line of that field"; raw/C01_records.txt lists
+    the three cells with "no evidence field" apart (raw lines 386, 390, 392) and leaves their references out.
+  Side 2: raw/V01_records.txt line 51: 1248 references in the field cells of the A11 findings rows (AFR lines 2138
+    to 2345), 1245 equal to the start line of their field; 3 stand in the evidence cells of the three records with no
+    evidence field (RQ-13, SB-07, SB-24; AFR lines 2171, 2197, 2214).
+  What differs: 1,245 against 1,248; the 3 references in the cells it lists apart are not in its count.
+  Handling: FOR CLAUDE.
+
+S9-X02 (part A, C01) Where SB-45's "Actual behaviour and effective value" cell begins.
+  Side 1: results line 77: "1,661 of 1,661 found in the field text"; its field pattern (draft/work/lib.py line 94)
+    ends a field name at the first colon ("Latent:").
+  Side 2: AFR line 2225 (SB-45) begins "no non-test code constructs SBM, SB-04): (1) A pass runs ..."; AUDIT line
+    5665 holds the field "(FACT about the file; Latent: no non-test code constructs SBM, SB-04): (1) A ..." whose
+    text, read from the colon that closes the name and its parenthetical, begins "(1) A pass".
+  What differs: by its reading the cell opening is found in the field text; by mine the cell begins inside the
+    field name's parenthetical.
+  Handling: FOR CLAUDE.
+
+S9-X03 (part A, C03) "latent" for XF-61 and LC-25 (B22 items B4 and B5).
+  Side 1: raw/C03_severity.txt lines 131 and 214 count both "latent"; results lines 243 to 244: "129 / 129, ID for
+    ID equal to the 14.2 lists"; lines 249 to 250: "Not counted, the "latent" records would be 127".
+  Side 2: raw/V03_severity.txt counts neither: 127 (AU4 22 against 14.2's 23, AU7 12 against 13); both sides cite
+    OIR A11-72 (line 7730) and A11-73 (line 7745), each OPEN.
+  What differs: 129 against 127 "latent" records, and whether AU4's and AU7's lists equal 14.2's.
+  Handling: FOR CLAUDE.
+
+S9-X04 (part A, C08) The text of the OIR summary rows of A11-01 to A11-05.
+  Side 1: results lines 519 to 521 give the summary rows and the Status fields one text, ending "not approved. Not a
+    V2 design decision."; raw/C08_handoffs.txt lines 167 to 175 cut the rows at "Phase 2 consideration".
+  Side 2: OIR lines 6580 to 6584 (summary rows) end at "not approved"; the Status fields hold the full text.
+  What differs: the summary rows' wording as stated; the items' status is not in question.
+  Handling: FOR CLAUDE.
+
+S9-X05 (part A, C12) A line range past the end of its file.
+  Side 1: results C12, line 744: "every line within its file"; its 133 evidence-file references hold none to the P6
+    evidence file, and it names no failing reference.
+  Side 2: AUDIT line 9560 (10.1.1) cites "A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in full (L1-1735, 146
+    statements)"; that file has 1734 lines at 35a0516 and at its only version, 5b97a5a; STUDY line 1015 gives 1734.
+  What differs: one evidence-file line reference beyond its file, not reported.
+  Handling: FOR CLAUDE.
+
+S9-X06 (part B) Its self-check raw file cannot be reproduced byte for byte now.
+  Side 1: raw/C99_selfcheck.txt 5a95f1fa (790 lines) names brief:BRIEF_STEP9_DRAFTER.md:37 for "Handling: FOR CLAUDE"
+    (its lines 61, 111, 260, 691) and two briefs near results line 1072 (its line 109).
+  Side 2: my run of its copy (check/repro/raw/C99_selfcheck.txt 123f7a72, 790 lines) names
+    brief:BRIEF_STEP9_CHECKER.md:92 in those lines and adds that brief at line 109: briefs/ changed after its run
+    (CHECKER brief added and COMMON brief c9d44ccb at 12:41 IST; its C99 file 12:11 IST; START_LOG lines 5, 26, 27).
+  What differs: 5 lines placing a quotation among the briefs; no count line. The other 19 raw files are EQUAL.
+  Handling: FOR CLAUDE.
+
+S9-X07 (part F, hand-back item 1) The backups from RESUME 1 on.
+  Side 1: hand-back line 138: "Every backup from RESUME 1 on (20-Dec 09:18) printed SAVED AND VERIFIED."
+  Side 2: its PROGRESS_LOG lines 15, 24 and 25 record three runs that "FAILED on the identifier scan" (09:55 C10;
+    10:34 and 10:35 C13), each followed by a rerun that saved; no line records the output of the saves of C06 to C09
+    (3109da35, 6822b7e9, d824961b, 4ec8c550) (raw/V84_deviations.txt, sections B, J, S).
+  What differs: the sentence against its own log; items 5 and 7 of the same hand-back report the failed runs.
+  Handling: FOR CLAUDE.
+
+S9-X08 (part F, hand-back items 8 and 11) Where the deviations are recorded.
+  Side 1: hand-back line 154: "All of these are recorded in START_LOG.md and/or PROGRESS_LOG.md."
+  Side 2: no line of START_LOG.md or of PROGRESS_LOG.md lines 1 to 55 names rev-list, cat-file, lib.exists or
+    ls-tree (item 8) or item 11's design notes (raw/V84_deviations.txt, section H); the git grep of item 8 is recorded.
+  What differs: items 8 (in part) and 11 are recorded only in the hand-back.
+  Handling: FOR CLAUDE.
+
+S9-X09 (part F, START_LOG lines 153 to 154) When lib.py first changed.
+  Side 1: START_LOG lines 153 to 154: lib.py "differs from the hash recorded at the first pin check, 72c50be1:
+    helpers were added to it during C03 on 19-Dec".
+  Side 2: DWIP: the save of C01 (4cf4024a, 19-Dec 23:25:52) changed lib.py 72c50be1 -> 8e9744b6 (144 lines, seven
+    functions added), the save of C03 (e82f1398, 23:33:15) 8e9744b6 -> 162fcd3e (34 lines) (raw/V84_deviations.txt,
+    sections B, I, L).
+  What differs: the change in the C01 save is not in its record.
+  Handling: FOR CLAUDE.
+
+S9-X10 (part F) Deviations and changes it did not record (report section 7.3).
+  Side 1: its START_LOG.md, PROGRESS_LOG.md lines 1 to 55 and hand-back name none of the following.
+  Side 2 (raw/V84_deviations.txt): (a) backup commits after C01 to C04 on 19-Dec (4cf4024a, c3beba48, e82f1398,
+    893100b4) with no log line; (b) no backup line for the saves of C06 to C09; (c) PROGRESS_LOG line 11 said "09:37
+    IST" in d824961b (09:35:19), changed to "09:35 IST" in 4ec8c550, and line 47 says "11:36 IST" in 5ef93dc9
+    (11:35:59) [J, T]; (d) c06_study_refined.py (10 lines) and raw/C06_study_refined.txt (11 lines) extended in the
+    save of C09, 4ec8c550 [M]; (e) 16 min 06 s (4ec8c550 to 8cfd142e) and 20 min 33 s (5ef93dc9 to 2cd87980) between
+    saves [R], where the common brief (Revision 3, lines 117 to 119) asks for a save at least every 15 minutes.
+  What differs: matters the files show and its records do not; none is classified here.
+  Handling: FOR CLAUDE.
 
 10. LIMITS OF THIS CHECK
 ------------------------
-STATUS: IN PROGRESS
+STATUS: DONE
+- Legacy code and documents: not opened (common brief), so the AUDIT's legacy citations are unchecked by me as by
+  the drafting helper (part E).
+- Provenance copies: used only to confirm that register entries carry Rama's answers as he gave them, in my C02,
+  C04, C09 and C10 (each says so), and through my C09 raw file for the 7 C09 quotations of Rama's B22 answers in part
+  G. Not opened for anything else: ChatGPT's guides, the screenshot behind the B22 read-back, the step-9 plan's
+  provenance copy (S9-P01's earlier quotation), and the read-back's "line 39" (part G).
+- Uncommitted material: the 16.2 and 16.4 hash values of uncommitted copies and the scripts behind 14.2 (sec14.py,
+  counts.py) are not in the repository; which blocks 14.2 placed in each column is derived, not read (part E).
+- Events 4 to 6 and event group 7 are known only from the briefs; no committed file names them (my C10).
+- What happened in the drafting helper's session beyond its files: command outputs (the 403 refusals, the scanner's
+  findings, sed's refusal, the deletion of the /tmp file, the ls-tree command) are in no file, and the C10 and C13
+  files as they stood before the fixes never reached the branch; part F marks these NOT VERIFIED.
+- Part B: its C99_selfcheck.txt cannot be reproduced byte for byte now, because briefs/ changed after its run
+  (S9-X06); the other 19 raw files are reproduced.
+- Part G's method: a quotation counts as found in its cited file when it is found in a file named next to it, in its
+  paragraph or in its section; a number counts as found when the raw file its paragraph or section names holds it
+  as a token (11 settled by hand), not each recomputed (part A recomputes the counts each check states); nested
+  quotations are checked up to the inner marks and, where they close together, as a whole; IDs are checked for
+  presence as tokens, not for meaning.
+- Readings: where the two sides read the same text differently (S9-X02, S9-X03) the files do not decide; Claude's.
+- My own run: the work passed through context summaries (START_LOG.md, deviations) and one server stop (about 16:49
+  IST, resumed 16:50 IST with every file intact); the raw files and the logs are the record of each step.
 
 11. CHECKER'S SELF-CHECK
 ------------------------

@@ -44,3 +44,5 @@
 21-Dec-2026 00:08 IST step10-drafter section 21 written (table L16_U_ITEMS, 18 rows; work/l16_carried.py with raw/L16_carried.txt); backup next
 21-Dec-2026 00:07 IST step10-drafter backup "step10-drafter section 21": SAVED AND VERIFIED: wip/a11-fieldwork @ 484b3f4dde1ad72dfe4a16790a1f4358f9bed0c6
 21-Dec-2026 00:10 IST step10-drafter section 22 written (table L17_DEVIATIONS, 58 rows; work/l17_deviations.py with raw/L17_deviations.txt; C-1 to C-44 each once); backup next
+21-Dec-2026 00:10 IST step10-drafter backup "step10-drafter section 22": SAVED AND VERIFIED: wip/a11-fieldwork @ c8e7aeda8363b877a7e93c00f839d70e69907609
+21-Dec-2026 00:15 IST step10-drafter section 23 written (23.1: table L18_CELLS, 5 rows, work/l18_n_cells.py, and table L20_PLACES, 9 rows, work/l20_places.py; 23.2: step-9 carry-over with counts, P-01 onward none raised, plan figures all reproduced); backup next

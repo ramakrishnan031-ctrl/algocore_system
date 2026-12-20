@@ -1,0 +1,13 @@
+L18 N cells: AUDIT (SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29) at 10a51ac
+AUDIT at 35a0516 byte-identical to the pinned AUDIT at 10a51ac: yes
+step-10 notes (working material): SHA-256 b37409454321d1f54737d2490d47181ac5f4560601d9133ffc544d03d50765a6; pinned b37409454321d1f54737d2490d47181ac5f4560601d9133ffc544d03d50765a6: OK
+
+BEGIN TABLE L18_CELLS
+| Cell | AUDIT line | Under the heading | Column (header row), or the clause | Committed value, as written | Candidate value (Claude's step-10 notes, working material), as written |
+|---|---|---|---|---|---|
+| N1 | 434 | 2.3 The 18 UNKNOWN items and the part-level H34 lists | Table rows in that subsection (row "AU1") | 15 | Candidate: 15 -> 14 (section 5.2.2 has one table of 14 data rows, AUDIT lines 1493-1506). |
+| N2 | 436 | 2.3 The 18 UNKNOWN items and the part-level H34 lists | Table rows in that subsection (row "AU3") | 2 | Candidate: 2 -> 7 (section 7.2.2 has one table of 7 data rows, AUDIT lines 4375-4381; the 2 counts AU3's UNKNOWN items D-U-12 and D-U-13, a different unit from the other parts' cells). |
+| N3 | 305 | 2.2 The 197 points for the AUDIT | Disposition or outcome, as the part states it (row "A-097") | AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker answered | Candidate: "AU4: CONFIRMED (KNOWN DEFECT considered, not given)" (the Disposition at AUDIT line 6176, in the form of A-118's cell at AUDIT line 326). |
+| N4 | 12783 | 14.3 Coverage keys | Part entries by outcome kind (row "A (points for the AUDIT)") | CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; CORRECTED 1 (Claude's independent check, CC-029) | Candidate: CONFIRMED 131 and no "answered" (follows N3; 14.3's own rule then gives 131). The 197 total and the other kinds are unchanged. |
+| N5 | 9560 | 10.1.1 Clone checks, inputs read, code read and searches run | the clause of the line that holds "L1-1735" | the P6 evidence file A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in full (L1-1735, 146 statements) | Candidate: "L1-1735" -> "L1-1734" (the file has 1734 lines at 35a0516 and at its only commit 5b97a5a; STUDY line 1015 gives 1734). |
+END TABLE L18_CELLS

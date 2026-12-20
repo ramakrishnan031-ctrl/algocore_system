@@ -1838,15 +1838,93 @@ This drafting helper's own deviations in step 10 are not committed records. They
 
 ## 23. Points carried forward
 
-STATUS: IN PROGRESS
-
 ### 23.1 Points put to Rama with the package
 
-STATUS: IN PROGRESS
+This subsection holds one decision point: the five AUDIT correction candidates N1 to N5 (D-58 (3)).
+
+**The five cells as committed, and their candidate values.** l18_n_cells.py reads each cell from the AUDIT at 10a51ac and gives its line, the heading above it, its column and its committed value, as written. It takes the candidate value, as written, from Claude's step-10 notes, "A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt". These notes are working material (D-17), not committed evidence, and are used here only for the candidate values. The notes give AUDIT lines at 35a0516; the script confirms that the AUDIT at 35a0516 is byte-identical to the pinned AUDIT at 10a51ac, so the line numbers are the same. Every count in this record uses the committed values (section 1.1).
+
+| Cell | AUDIT line | Under the heading | Column (header row), or the clause | Committed value, as written | Candidate value (Claude's step-10 notes, working material), as written |
+|---|---|---|---|---|---|
+| N1 | 434 | 2.3 The 18 UNKNOWN items and the part-level H34 lists | Table rows in that subsection (row "AU1") | 15 | Candidate: 15 -> 14 (section 5.2.2 has one table of 14 data rows, AUDIT lines 1493-1506). |
+| N2 | 436 | 2.3 The 18 UNKNOWN items and the part-level H34 lists | Table rows in that subsection (row "AU3") | 2 | Candidate: 2 -> 7 (section 7.2.2 has one table of 7 data rows, AUDIT lines 4375-4381; the 2 counts AU3's UNKNOWN items D-U-12 and D-U-13, a different unit from the other parts' cells). |
+| N3 | 305 | 2.2 The 197 points for the AUDIT | Disposition or outcome, as the part states it (row "A-097") | AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker answered | Candidate: "AU4: CONFIRMED (KNOWN DEFECT considered, not given)" (the Disposition at AUDIT line 6176, in the form of A-118's cell at AUDIT line 326). |
+| N4 | 12783 | 14.3 Coverage keys | Part entries by outcome kind (row "A (points for the AUDIT)") | CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; CORRECTED 1 (Claude's independent check, CC-029) | Candidate: CONFIRMED 131 and no "answered" (follows N3; 14.3's own rule then gives 131). The 197 total and the other kinds are unchanged. |
+| N5 | 9560 | 10.1.1 Clone checks, inputs read, code read and searches run | the clause of the line that holds "L1-1735" | the P6 evidence file A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in full (L1-1735, 146 statements) | Candidate: "L1-1735" -> "L1-1734" (the file has 1734 lines at 35a0516 and at its only commit 5b97a5a; STUDY line 1015 gives 1734). |
+
+Source: raw/L18_n_cells.txt, table L18_CELLS; section 25, row l18_n_cells.py.
+
+**What the five change and do not change, as D-58 (3) records it** (Decision Register line 814): "the five AUDIT correction candidates carried from step 9 (AUDIT lines 305, 434, 436, 9560 and 12783; those at lines 434, 436 and 12783 are reported count cells; none changes the number of AUDIT records, the total of 197 points for the AUDIT, the 208 Audit Findings Register entries or any result, classification, severity word, latent label, KNOWN DEFECT position, status, treatment or finding) are put to Rama as one decision point with the topic package; at package approval he chooses whether the AUDIT stays as committed or the five cells are corrected in the AUDIT's approval revision, under the same exact-diff review and approval; nothing in the AUDIT is corrected before or without his express choice, and if the cells are corrected, the record is reconciled with the final AUDIT revision before the approval commit."
+
+**Rama's two options at package approval** (no recommendation is made here):
+
+- (a) The AUDIT is left as committed, and the five are listed as unresolved points.
+- (b) The five cells are corrected in the AUDIT's approval revision, under the same exact-diff review and approval. Under D-58 (3), this record would then be reconciled with the final AUDIT revision before the approval commit.
+
+**Every place in this record that quotes or counts one of the five cells.** l20_places.py scans the record outside this subsection 23.1 for the cells' AUDIT lines, their committed wording, the counts of AUDIT 14.3 row A, A-097, "L1-1735" and the labels N1 to N5. It lists each matching line by its section, with the cells concerned and the words matched. Under option (b), each place listed would be reconciled.
+
+| Section | Cell(s) | Words matched | Excerpt of the line |
+|---|---|---|---|
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3, N4 | A-097; CONFIRMED 130; answered 1; AUDIT line 12783; N4 | …does not decide the kind (AUDIT line 12793), unit: points: CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1 (A-005); answered 1 (A-097); allocation note 1 (A-103… |
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3 | A-097; AUDIT line 305; N3 | …NDED 16; NARROWED 9; CORRECTED 1; none of the four words 1 (A-097, whose 2.2 cell, AUDIT line 305, holds the subject text "Resting-exit cancel's result not read; CANCELLE… |
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3 | A-097 | …"OPEN FOR RAMA" and "allocation note" by 14.3's order) and A-097. |
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3 | A-097 | \| A-097 \| AU4, 8.2.1 \| P4 AP-04 \| answered \| none of the four words \| XF-04 \| 305 \| |
+| 12.3 The part-level H34 lists (AUDIT 2.3) | N1, N2 | AUDIT line 434; AUDIT line 436; N1; N2 | …(AUDIT lines 432 to 440, unchanged). Its AU1 and AU3 cells (AUDIT lines 434 and 436) are two of the five cells of section 23.1 (N1 and N2): this record copies them as com… |
+| 12.3 The part-level H34 lists (AUDIT 2.3) | N1 | 5.2.2 UNKNOWN items allocated to AU1 | \| AU1 \| 5.2.2 UNKNOWN items allocated to AU1 and the part-level H34 list \| 15 \| |
+| 12.3 The part-level H34 lists (AUDIT 2.3) | N2 | 7.2.2 UNKNOWN items allocated to AU3 | \| AU3 \| 7.2.2 UNKNOWN items allocated to AU3 and the part-level H34 list \| 2 \| |
+| 23.2 Other points | N3, N4 | A-097; CONFIRMED 130; answered 1; AUDIT line 12783; N4 | …14.3's order rule (AUDIT line 12779), as printed in row A (AUDIT line 12783, cell N4): CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1 (A-005); answered 1 (A-09… |
+| 23.2 Other points | N3 | A-097 | …16; NARROWED 9; CORRECTED 1; no opening disposition word 1 (A-097). |
+
+Source: raw/L20_places.txt, table L20_PLACES; section 25, row l20_places.py.
 
 ### 23.2 Other points
 
-STATUS: IN PROGRESS
+**The step-9 carry-over.** The committed record of step 9 is the Topic Completion Register's A11 entry (TCR line 206). It records the five correction candidates (section 23.1) and "two readings that the committed text does not decide" (S9-X02 and S9-X03 below). The IDs S9-P01, S9-P04, S9-X02 and S9-X03 are those of Claude's step-9 resolution, Revision 1 (working material, D-17), and are used here only as labels. Every count below is this record's own, by the script named.
+
+- **S9-P01: the 197 points, counted by two conventions** (unit: part entries, one per row of AUDIT 2.2; 197 rows; l05_points.py).
+  - By AUDIT 14.3's order rule (AUDIT line 12779), as printed in row A (AUDIT line 12783, cell N4): CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1 (A-005); answered 1 (A-097); allocation note 1 (A-103); CORRECTED 1 (A-137).
+  - By the opening word of each cell: CONFIRMED 170; EXTENDED 16; NARROWED 9; CORRECTED 1; no opening disposition word 1 (A-097).
+  - 38 cells combine two dispositions; 14.3's order counts 32 of them as EXTENDED and 6 as NARROWED. The two conventions differ on 41 keys (section 6.1).
+- **S9-P04: KNOWN DEFECT classes, two units** (l03_kd_severity.py).
+  - AUDIT 14.2 counts record blocks: 212 blocks, that is 208 ISSUE and UNKNOWN / NOT ESTABLISHED records and 4 MATCH blocks. "considered, not given" 119 blocks; "not considered" 87 blocks.
+  - Over the 208 ISSUE and UNKNOWN / NOT ESTABLISHED records, the derived placement gives 117 records for "considered, not given" (the 119 blocks include SB-02 and SB-46) and 85 records for "not considered" (the 87 blocks include XF-20 and SH-28).
+  - The per-block placement is derived by 14.2's stated rule. It is not printed (INTERPRETATION), and it equals 14.2's per-part counts in every part (section 10.3).
+  - The TCR gives the unit of its 119: "a count of record blocks, as in the AUDIT's section 14.2, whose 212 blocks include four MATCH records" (TCR line 208).
+- **S9-X02: where the actual-behaviour cell of SB-45 begins in the Audit Findings Register.** No action is proposed. Two committed texts are involved:
+  - the AUDIT's field line (AUDIT line 5665), which begins "- Actual behaviour and effective value (FACT about the file; Latent: no non-test code constructs SBM, SB-04): (1) A";
+  - the AFR's cell 9 of SB-45 (AFR line 2225), which begins "no non-test code constructs SBM, SB-04): (1) A pass runs on whichever thread calls `on_tick`".
+
+  The TCR records the question as a reading that stays unresolved (TCR line 206).
+- **S9-X03: whether XF-61 and LC-25 count as "latent" in AUDIT 14.2's scripted count.**
+  - 14.2's printed lists count 129 "latent" records with both (unit: records; l03_kd_severity.py). XF-61 is in the AU4 row (AUDIT line 12771) and LC-25 in the AU7 row (AUDIT line 12774).
+  - Their own severity fields are quoted in section 10.4 (AUDIT lines 7590 and 11630).
+  - The question is OPEN: Open Issues Register A11-72 and A11-73, which Rama answered OPEN on 19-Dec-2026. This record settles neither.
+
+**This record's points, P-01 onward: none raised.** The checks that could raise one, and their outcome:
+
+- Two committed sources that disagree: none found beyond the five cells of section 23.1 and the two readings above. Two differences of wording were checked and do not disagree in fact:
+  - For 20 records, the Open Issues Register summary and the Audit Findings Register name different entries (section 11; l09_issues.py). An entry of batch B22 is not named in the register entry of step 8, or a related entry is named "beside it".
+  - For A11-84 and A11-85, the summary Status cell and the entry's Status row are worded differently and both say OPEN, neither accepted nor rejected (l07_oir.py).
+- A figure in the plan or the drafter brief that the scripts do not reproduce: none. Each figure, with this record's count:
+
+| Figure (plan and brief) | This record's count | Unit | Script |
+|---|---|---|---|
+| 333 records | 333 | records (FP-41 retired, not counted) | l02_records.py |
+| 194 ISSUE | 194 | records | l02_records.py |
+| 14 UNKNOWN | 14 | records | l02_records.py |
+| 125 MATCH | 125 | records | l02_records.py |
+| 197 points | 197 | rows of AUDIT 2.2 | l05_points.py |
+| 169 inherited items | 169 | rows of AUDIT 2.4 | l12_handoffs.py |
+| 29 earlier-topic entries | 29 | rows of AUDIT 2.5 | l12_handoffs.py |
+| 208 Audit Findings Register entries | 208 | rows of the A11 findings table | l04_afr.py |
+| 129 "latent" | 129 | records in 14.2's printed lists | l03_kd_severity.py |
+| 13 "minor" | 13 | records in 14.2's printed lists | l03_kd_severity.py |
+| IC-001 to IC-032 | 32, each once | rows of the intent-sources file, section 3 | l10_ic_rs.py |
+| RS-01 to RS-15 | 15, each once | rows of the intent-sources file, section 4 | l10_ic_rs.py |
+| A11-01 to A11-85 | 85, each once, in order | Open Issues Register entries | l07_oir.py |
+
+- Something that only the legacy code or Rama could settle: nothing new beyond the OPEN entries A11-01 to A11-85 (sections 19, 20 and 22) and the decision point of section 23.1.
+- Candidates for 23.1 (for Claude): none.
 
 ## 24. Closure position
 

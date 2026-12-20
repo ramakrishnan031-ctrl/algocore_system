@@ -1928,7 +1928,119 @@ Source: raw/L20_places.txt, table L20_PLACES; section 25, row l20_places.py.
 
 ## 24. Closure position
 
-STATUS: IN PROGRESS
+A11 is IN PROGRESS (Topic Completion Register, entry A11, TCR line 206). This record is a DRAFT of step 10, and steps 11 to 13 follow, each on its own approval (D-58). The table states where each condition of Document 04, section 11 stands at 10a51ac. It approves nothing and closes nothing.
+
+| Condition (Document 04, section 11) | Position at 10a51ac, as recorded |
+|---|---|
+| Required investigation is complete. | The STUDY (DRAFT, 5b97a5a) and the AUDIT (DRAFT, Revision 1 with SC-1, e00a1e4) are committed and passed by ChatGPT's steps 5 and 7, the AUDIT with qualifications (TCR line 206). Neither is approved by Rama. What cannot be established is UNKNOWN / NOT ESTABLISHED under the runtime-evidence limit (sections 1.2, 8, 12 and 21). |
+| The audit of section 5 is complete for every area and flow of the topic. | 333 records in seven parts: ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125; FP-41 retired and not counted (section 9; l02_records.py). |
+| Every issue found has been raised with Rama, and its agreed treatment or OPEN status is recorded. | Step 8 is complete, as the TCR records it (line 206). The 194 ISSUE findings have treatment T1, AGREED, in 80 groups (section 18). The 61 questions and readings were answered OPEN (A11-01 to A11-61; section 19), and so were the B22 items (A11-62 to A11-83; section 20). The 14 UNKNOWN / NOT ESTABLISHED records receive no treatment (section 18.1). |
+| Study and audit findings are reconciled. | This DRAFT record (Part A with the AUDIT's refinements, section 6; Part B). Step 9's results were accepted by Rama on 20-Dec-2026 (TCR line 206). The five AUDIT correction candidates await Rama's choice at package approval (section 23.1). |
+| Unknowns and open questions are recorded. | Part D (sections 19 to 23). |
+| ChatGPT has reviewed every file of the topic package and reported the result to Rama. | Not yet: step 12. |
+| Rama has approved the topic document and package. | Not yet: step 13. |
+| The approved document is committed, and ChatGPT has verified the commit. | Not yet. |
+| Topic status is updated. | IN PROGRESS (TCR line 206). |
+
+Document 05, section 11.2 (closing with unresolved issues; D-24), as the committed files stand:
+
+- Each unresolved item has been raised with Rama and answered OPEN, as recorded (sections 19, 20 and 22). The process deviations C-38 to C-44 were numbered by Rama's decisions and are neither accepted nor rejected (A11-84, A11-85).
+- Each such item is in the Open Issues Register. l07_oir.py checked all 85 A11 entries: the five fields of Document 05, section 11.2 (question or discrepancy, impact, evidence, owner, next action) and the Status are present and not empty in all 85 (unit: entries), so no field is missing. The table below gives, for each entry, the register line of each field and the opening of its Status.
+- The Topic Completion Register's A11 entry lists the open issues. Counted by l21_closure.py, its "Open issues" row (TCR line 211) names A11-01 to A11-85 (85 entries, ranges expanded), equal to the register's A11 section. It also names the 25 earlier entries whose Owner field names A11, which equal AUDIT 2.5's keys C-01 to C-25, and three entries that mention A11 in other fields (A10-34, A10-37, A10-40). The fourth reference-only entry of AUDIT 2.5, A09-10, is a "false match; not an A11 handoff" (section 15.2) and is not named there.
+- The evidence and required coverage, otherwise: within the runtime-evidence limit (Document 06, section 4.2) and the security restriction (D-07) (section 1).
+- Two items are not Open Issues Register entries. The UNKNOWN / NOT ESTABLISHED items and records are kept in the AUDIT (2.3) and the Audit Findings Register (section 21). The decision point on the five AUDIT cells is held by D-58 (3) and section 23.1.
+
+| Entry | Question or discrepancy (OIR line) | Impact | Evidence | Owner | Next action | Status (the entry's Status row, to its first sentence) |
+|---|---|---|---|---|---|---|
+| A11-01 | present (L6672) | present (L6674) | present (L6673) | present (L6675) | present (L6677) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+| A11-02 | present (L6687) | present (L6689) | present (L6688) | present (L6690) | present (L6692) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+| A11-03 | present (L6702) | present (L6704) | present (L6703) | present (L6705) | present (L6707) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+| A11-04 | present (L6717) | present (L6719) | present (L6718) | present (L6720) | present (L6722) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+| A11-05 | present (L6732) | present (L6734) | present (L6733) | present (L6735) | present (L6737) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+| A11-06 | present (L6747) | present (L6749) | present (L6748) | present (L6750) | present (L6752) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-07 | present (L6762) | present (L6764) | present (L6763) | present (L6765) | present (L6767) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-08 | present (L6777) | present (L6779) | present (L6778) | present (L6780) | present (L6782) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-09 | present (L6792) | present (L6794) | present (L6793) | present (L6795) | present (L6797) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-10 | present (L6807) | present (L6809) | present (L6808) | present (L6810) | present (L6812) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-11 | present (L6822) | present (L6824) | present (L6823) | present (L6825) | present (L6827) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-12 | present (L6837) | present (L6839) | present (L6838) | present (L6840) | present (L6842) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-13 | present (L6852) | present (L6854) | present (L6853) | present (L6855) | present (L6857) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-14 | present (L6867) | present (L6869) | present (L6868) | present (L6870) | present (L6872) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-15 | present (L6882) | present (L6884) | present (L6883) | present (L6885) | present (L6887) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-16 | present (L6897) | present (L6899) | present (L6898) | present (L6900) | present (L6902) | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). |
+| A11-17 | present (L6912) | present (L6914) | present (L6913) | present (L6915) | present (L6917) | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). |
+| A11-18 | present (L6927) | present (L6929) | present (L6928) | present (L6930) | present (L6932) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-19 | present (L6942) | present (L6944) | present (L6943) | present (L6945) | present (L6947) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-20 | present (L6957) | present (L6959) | present (L6958) | present (L6960) | present (L6962) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-21 | present (L6972) | present (L6974) | present (L6973) | present (L6975) | present (L6977) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-22 | present (L6987) | present (L6989) | present (L6988) | present (L6990) | present (L6992) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-23 | present (L7002) | present (L7004) | present (L7003) | present (L7005) | present (L7007) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-24 | present (L7017) | present (L7019) | present (L7018) | present (L7020) | present (L7022) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-25 | present (L7032) | present (L7034) | present (L7033) | present (L7035) | present (L7037) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-26 | present (L7047) | present (L7049) | present (L7048) | present (L7050) | present (L7052) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-27 | present (L7062) | present (L7064) | present (L7063) | present (L7065) | present (L7067) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-28 | present (L7077) | present (L7079) | present (L7078) | present (L7080) | present (L7082) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-29 | present (L7092) | present (L7094) | present (L7093) | present (L7095) | present (L7097) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-30 | present (L7107) | present (L7109) | present (L7108) | present (L7110) | present (L7112) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-31 | present (L7122) | present (L7124) | present (L7123) | present (L7125) | present (L7127) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-32 | present (L7137) | present (L7139) | present (L7138) | present (L7140) | present (L7142) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-33 | present (L7152) | present (L7154) | present (L7153) | present (L7155) | present (L7157) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-34 | present (L7167) | present (L7169) | present (L7168) | present (L7170) | present (L7172) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-35 | present (L7182) | present (L7184) | present (L7183) | present (L7185) | present (L7187) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-36 | present (L7197) | present (L7199) | present (L7198) | present (L7200) | present (L7202) | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). |
+| A11-37 | present (L7212) | present (L7214) | present (L7213) | present (L7215) | present (L7217) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-38 | present (L7227) | present (L7229) | present (L7228) | present (L7230) | present (L7232) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-39 | present (L7242) | present (L7244) | present (L7243) | present (L7245) | present (L7247) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-40 | present (L7257) | present (L7259) | present (L7258) | present (L7260) | present (L7262) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-41 | present (L7272) | present (L7274) | present (L7273) | present (L7275) | present (L7277) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-42 | present (L7287) | present (L7289) | present (L7288) | present (L7290) | present (L7292) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-43 | present (L7302) | present (L7304) | present (L7303) | present (L7305) | present (L7307) | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-44 | present (L7317) | present (L7319) | present (L7318) | present (L7320) | present (L7322) | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). |
+| A11-45 | present (L7332) | present (L7334) | present (L7333) | present (L7335) | present (L7337) | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT records). |
+| A11-46 | present (L7347) | present (L7349) | present (L7348) | present (L7350) | present (L7352) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-47 | present (L7362) | present (L7364) | present (L7363) | present (L7365) | present (L7367) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-48 | present (L7377) | present (L7379) | present (L7378) | present (L7380) | present (L7382) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-49 | present (L7392) | present (L7394) | present (L7393) | present (L7395) | present (L7397) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-50 | present (L7407) | present (L7409) | present (L7408) | present (L7410) | present (L7412) | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; no recollection given). |
+| A11-51 | present (L7422) | present (L7424) | present (L7423) | present (L7425) | present (L7427) | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; no recollection given). |
+| A11-52 | present (L7437) | present (L7439) | present (L7438) | present (L7440) | present (L7442) | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; no recollection given). |
+| A11-53 | present (L7452) | present (L7454) | present (L7453) | present (L7455) | present (L7457) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-54 | present (L7467) | present (L7469) | present (L7468) | present (L7470) | present (L7472) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-55 | present (L7482) | present (L7484) | present (L7483) | present (L7485) | present (L7487) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-56 | present (L7497) | present (L7499) | present (L7498) | present (L7500) | present (L7502) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-57 | present (L7512) | present (L7514) | present (L7513) | present (L7515) | present (L7517) | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; no recollection given). |
+| A11-58 | present (L7527) | present (L7529) | present (L7528) | present (L7530) | present (L7532) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-59 | present (L7542) | present (L7544) | present (L7543) | present (L7545) | present (L7547) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-60 | present (L7557) | present (L7559) | present (L7558) | present (L7560) | present (L7562) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-61 | present (L7572) | present (L7574) | present (L7573) | present (L7575) | present (L7577) | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026; the historical intent stays NOT ESTABLISHED). |
+| A11-62 | present (L7587) | present (L7589) | present (L7588) | present (L7590) | present (L7592) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-63 | present (L7602) | present (L7604) | present (L7603) | present (L7605) | present (L7607) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-64 | present (L7617) | present (L7619) | present (L7618) | present (L7620) | present (L7622) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-65 | present (L7632) | present (L7634) | present (L7633) | present (L7635) | present (L7637) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-66 | present (L7647) | present (L7649) | present (L7648) | present (L7650) | present (L7652) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-67 | present (L7662) | present (L7664) | present (L7663) | present (L7665) | present (L7667) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-68 | present (L7677) | present (L7679) | present (L7678) | present (L7680) | present (L7682) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-69 | present (L7692) | present (L7694) | present (L7693) | present (L7695) | present (L7697) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-70 | present (L7707) | present (L7709) | present (L7708) | present (L7710) | present (L7712) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-71 | present (L7722) | present (L7724) | present (L7723) | present (L7725) | present (L7727) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-72 | present (L7737) | present (L7739) | present (L7738) | present (L7740) | present (L7742) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-73 | present (L7752) | present (L7754) | present (L7753) | present (L7755) | present (L7757) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-74 | present (L7767) | present (L7769) | present (L7768) | present (L7770) | present (L7772) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-75 | present (L7782) | present (L7784) | present (L7783) | present (L7785) | present (L7787) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-76 | present (L7797) | present (L7799) | present (L7798) | present (L7800) | present (L7802) | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. |
+| A11-77 | present (L7812) | present (L7814) | present (L7813) | present (L7815) | present (L7817) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. |
+| A11-78 | present (L7827) | present (L7829) | present (L7828) | present (L7830) | present (L7832) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. |
+| A11-79 | present (L7842) | present (L7844) | present (L7843) | present (L7845) | present (L7847) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. |
+| A11-80 | present (L7857) | present (L7859) | present (L7858) | present (L7860) | present (L7862) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT) keeps its Revision 1 text. |
+| A11-81 | present (L7872) | present (L7874) | present (L7873) | present (L7875) | present (L7877) | OPEN (Rama answered OPEN, 19-Dec-2026): the seven rows stay unresolved method, coverage and count points. |
+| A11-82 | present (L7887) | present (L7889) | present (L7888) | present (L7890) | present (L7892) | OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt. |
+| A11-83 | present (L7902) | present (L7904) | present (L7903) | present (L7905) | present (L7907) | OPEN (Rama answered OPEN, 19-Dec-2026): nothing is prepared, installed, activated or applied. |
+| A11-84 | present (L7917) | present (L7919) | present (L7918) | present (L7920) | present (L7922) | OPEN: numbered by Rama's decision of 19-Dec-2026; neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance. |
+| A11-85 | present (L7932) | present (L7934) | present (L7933) | present (L7935) | present (L7937) | OPEN: numbered by Rama's decisions of 20-Dec-2026; neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance. |
+
+Source: raw/L07_oir.txt, table L07_OIR_CLOSURE; section 25, row l07_oir.py. The TCR check: raw/L21_closure.txt; section 25, row l21_closure.py.
+
+"Closure does not mean resolution: open issues stay visible and are carried forward (section 11.3)." (Document 05, section 11.2.)
 
 ## 25. Evidence index
 

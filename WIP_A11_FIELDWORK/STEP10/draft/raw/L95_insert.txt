@@ -8,7 +8,7 @@ L03_KD_PRINTED | L03_kd_severity.txt | data rows 8 | SHA-256 abd915a11e628c5fd18
 L05_13_2_STUDY | L05_points.txt | data rows 24 | SHA-256 01ef3171cbd0a8ae58f674152ebd46288af34e60e93881dd2540f72d5a5d5183 | in record: YES
 L05_NOT_CONFIRMED | L05_points.txt | data rows 67 | SHA-256 59b02d309fe6c6cb5a90a6f18f5ed8cc44d3e267f85f2d5656ffd2e17291d6c3 | in record: YES
 L07_OIR_B22 | L07_oir.txt | data rows 22 | SHA-256 1fdf571a7593f1b63c16868805851b87e4b0d9c600fbef754cac75b5fa1212ee | in record: YES
-L07_OIR_CLOSURE | L07_oir.txt | data rows 85 | SHA-256 ca6c1366961f6b8a872a7ee9bd9432ba5e0d8017c61512daee7a1aca24380738 | in record: NO
+L07_OIR_CLOSURE | L07_oir.txt | data rows 85 | SHA-256 ca6c1366961f6b8a872a7ee9bd9432ba5e0d8017c61512daee7a1aca24380738 | in record: YES
 L07_OIR_Q | L07_oir.txt | data rows 61 | SHA-256 f8f894ff7e038d4281ce9cb327c33758f964f696c97c6b027a1868ac230efabe | in record: YES
 L08_AUDIT_2_3 | L08_unknowns.txt | data rows 18 | SHA-256 d9e69b56bad8c58b7a9731f9c7c887370dcf03eec588540641198cfacb941938 | in record: YES
 L08_AUDIT_2_3_PARTS | L08_unknowns.txt | data rows 7 | SHA-256 1178f2d8bcbac52331d4c2f8107378eb6d1a1f4f2008811bae586ea2ca942081 | in record: YES
@@ -43,4 +43,4 @@ L17_DEVIATIONS | L17_deviations.txt | data rows 58 | SHA-256 2259f53b8848efcf8a7
 L18_CELLS | L18_n_cells.txt | data rows 5 | SHA-256 d2ce526d943bb3a3d92334d8c396520c7303a5e0adfc9dc96ef337d492f55d32 | in record: YES
 L20_PLACES | L20_places.txt | data rows 9 | SHA-256 d63e515a88920466d0255fe751e0ed000bae8436cfb417c013d1030a7bd599de | in record: YES
 
-blocks in raw files: 41; in the record verbatim: 40; placeholders left: 0
+blocks in raw files: 41; in the record verbatim: 41; placeholders left: 0

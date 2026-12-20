@@ -161,6 +161,12 @@ def main():
         kinds2.get("AUDIT intent question", []) + kinds2.get("AUDIT confirmation question", []))
     out.append("the two kind conventions give the same groups (intent and confirmation questions together): %s" % (
         "yes" if same else "NO"))
+    ao = [e["id"] for e in entries[:61] if "Rama answered OPEN" in [c for _, c in summary
+                                                                       if c[0].strip() == e["id"]][0][3]]
+    out.append("A11-01 to A11-61 whose summary Status cell says \"Rama answered OPEN\": %d of 61" % len(ao))
+    ao2 = [e["id"] for e in entries[61:83] if "Rama answered OPEN" in [c for _, c in summary
+                                                                         if c[0].strip() == e["id"]][0][3]]
+    out.append("A11-62 to A11-83 whose summary Status cell says \"Rama answered OPEN\": %d of 22" % len(ao2))
     out.append("BEGIN TABLE L07_OIR_Q")
     out.append("| Entry | Kind (as the summary row names it) | Batch, label (heading) | Subject (heading) | Records named "
                "in the summary row | Status (summary table) | OIR line of the entry |")

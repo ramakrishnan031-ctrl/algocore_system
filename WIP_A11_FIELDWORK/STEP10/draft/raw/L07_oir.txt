@@ -28,6 +28,8 @@ A11-01 to A11-61 by kind (as the summary row's AUDIT IDs cell opens; unit: entri
   AUDIT recall question: A11-50, A11-51, A11-52, A11-57
   STUDY item: A11-01, A11-02, A11-03, A11-04, A11-05
 the two kind conventions give the same groups (intent and confirmation questions together): yes
+A11-01 to A11-61 whose summary Status cell says "Rama answered OPEN": 61 of 61
+A11-62 to A11-83 whose summary Status cell says "Rama answered OPEN": 22 of 22
 BEGIN TABLE L07_OIR_Q
 | Entry | Kind (as the summary row names it) | Batch, label (heading) | Subject (heading) | Records named in the summary row | Status (summary table) | OIR line of the entry |
 |---|---|---|---|---|---|---|

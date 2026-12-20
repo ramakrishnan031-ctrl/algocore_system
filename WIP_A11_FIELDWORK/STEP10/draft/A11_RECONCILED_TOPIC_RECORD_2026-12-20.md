@@ -819,7 +819,83 @@ No conflict is resolved, and no source is chosen, by this record.
 
 ## 14. The STUDY's and the AUDIT's questions and their Open Issues Register entries
 
-STATUS: IN PROGRESS
+- The STUDY's items OPEN FOR RAMA (STUDY 19.1; AUDIT 12.1, which quotes them unchanged) were asked as five sub-questions in batch B00, and the AUDIT's draft questions about intent (sections 5.8 to 11.8, each headed "Draft questions about intent for Rama (NOT asked)" in the AUDIT) and its five contested KNOWN DEFECT readings were asked in the themed batches B01 to B21 (OIR line 6576). Each became one Open Issues Register entry, A11-01 to A11-61.
+- Draft questions (unit: questions; a question split into lettered parts counts once per part; l11_questions.py): 51, by part AU1 9, AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8. Mapping rule: an OIR summary row names the question when its "AUDIT IDs" cell gives the question's section and label (section 25). Every one of the 51 maps to exactly one entry, and every entry that names a section n.8 maps to one question. Two rows of AUDIT 9.8 are pointers to the STUDY items, not questions (AUDIT lines 9445 and 9446: GT-03; GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47), and are not counted.
+
+| Part (section) | Question, as labelled in the AUDIT | Record(s) named in its row | OIR entry | AUDIT line |
+|---|---|---|---|---|
+| AU1 (5.8) | Q-01a | FP-01, FP-02 | A11-06 | 2542 |
+| AU1 (5.8) | Q-01b | FP-01, FP-02 | A11-07 | 2543 |
+| AU1 (5.8) | Q-02 | FP-03, FP-04, FP-15 | A11-12 | 2544 |
+| AU1 (5.8) | Q-03a | FP-06 | A11-08 | 2545 |
+| AU1 (5.8) | Q-03b | FP-06, FP-07 | A11-09 | 2546 |
+| AU1 (5.8) | Q-04 | FP-16 | A11-57 | 2547 |
+| AU1 (5.8) | Q-05 | FP-19 | A11-10 | 2548 |
+| AU1 (5.8) | Q-06 | FP-36 | A11-13 | 2549 |
+| AU1 (5.8) | Q-07 | FP-40 | A11-11 | 2550 |
+| AU2 (6.8) | D-01 | RQ-01 | A11-14 | 4143 |
+| AU2 (6.8) | D-02 | RQ-02 | A11-15 | 4144 |
+| AU2 (6.8) | D-03 | RQ-13 | A11-18 | 4145 |
+| AU2 (6.8) | D-04 | RQ-16 | A11-20 | 4146 |
+| AU2 (6.8) | D-05 | RQ-27 | A11-19 | 4147 |
+| AU2 (6.8) | D-06 | RQ-21 | A11-21 | 4148 |
+| AU3 (7.8) | Q1 | SB-01 | A11-22 | 5926 |
+| AU3 (7.8) | Q2a | SB-02 | A11-23 | 5929 |
+| AU3 (7.8) | Q2b | SB-02 | A11-24 | 5929 |
+| AU3 (7.8) | Q3a | SB-03, SB-04, SB-32 | A11-29 | 5930 |
+| AU3 (7.8) | Q3b | SB-03, SB-04, SB-32 | A11-30 | 5930 |
+| AU3 (7.8) | Q4 | SB-05, SB-06 | A11-25 | 5931 |
+| AU3 (7.8) | Q5 | SB-19 | A11-26 | 5934 |
+| AU3 (7.8) | Q6a | SB-46 | A11-27 | 5935 |
+| AU3 (7.8) | Q6b | SB-46 | A11-28 | 5935 |
+| AU4 (8.8) | 1 | XF-09 | A11-31 | 7756 |
+| AU4 (8.8) | 2 | XF-16 | A11-32 | 7757 |
+| AU4 (8.8) | 3a | XF-03 | A11-33 | 7758 |
+| AU4 (8.8) | 3b | XF-03 | A11-34 | 7759 |
+| AU4 (8.8) | 3c | XF-03 | A11-35 | 7760 |
+| AU5 (9.8) | Q-1 | GT-01 | A11-37 | 9438 |
+| AU5 (9.8) | Q-2 | GT-02 | A11-38 | 9439 |
+| AU5 (9.8) | Q-3 | GT-04 | A11-39 | 9440 |
+| AU5 (9.8) | Q-4 | GT-10 | A11-40 | 9441 |
+| AU5 (9.8) | Q-5 | GT-13 | A11-41 | 9442 |
+| AU5 (9.8) | Q-6 | GT-18 | A11-42 | 9443 |
+| AU5 (9.8) | Q-7 | GT-20 | A11-43 | 9444 |
+| AU6 (10.8) | 1 | SH-01 | A11-46 | 10399 |
+| AU6 (10.8) | 2 | SH-06 | A11-47 | 10400 |
+| AU6 (10.8) | 3 | SH-05 | A11-48 | 10401 |
+| AU6 (10.8) | 4 | SH-22 | A11-49 | 10402 |
+| AU6 (10.8) | 5a | SH-29 | A11-50 | 10404 |
+| AU6 (10.8) | 5b | SH-29 | A11-51 | 10405 |
+| AU6 (10.8) | 5c | SH-29 | A11-52 | 10406 |
+| AU7 (11.8) | Q-01 | LC-01 | A11-53 | 11751 |
+| AU7 (11.8) | Q-02 | LC-02 | A11-54 | 11752 |
+| AU7 (11.8) | Q-03 | LC-03 | A11-55 | 11753 |
+| AU7 (11.8) | Q-04 | LC-05 | A11-56 | 11754 |
+| AU7 (11.8) | Q-05 | LC-08 | A11-58 | 11755 |
+| AU7 (11.8) | Q-06 | LC-10 | A11-59 | 11756 |
+| AU7 (11.8) | Q-07 | LC-15 | A11-60 | 11757 |
+| AU7 (11.8) | Q-08 | LC-16 | A11-61 | 11758 |
+
+Source: raw/L11_questions.txt, table L11_QUESTIONS; section 25, row l11_questions.py.
+
+- The STUDY items and the contested readings (unit: OIR summary rows; l11_questions.py), 10:
+
+| Item | As the OIR summary row names it | OIR entry |
+|---|---|---|
+| P7-S129 | STUDY item P7-S129 (routing question; batch-B00 item 1) | A11-01 |
+| P7-S130 | STUDY item P7-S130 (routing question; batch-B00 item 2) | A11-02 |
+| P7-S132 SQ1 | STUDY item P7-S132 SQ1 (routing question; batch-B00 item 3) | A11-03 |
+| P7-S132 SQ2 | STUDY item P7-S132 SQ2 (routing question; batch-B00 item 4) | A11-04 |
+| P7-S132 SQ3 | STUDY item P7-S132 SQ3 (routing question; batch-B00 item 5) | A11-05 |
+| R-1 | AUDIT contested KNOWN DEFECT reading R-1 (section 6.6.2; batch B03) | A11-16 |
+| R-2 | AUDIT contested KNOWN DEFECT reading R-2 (section 6.6.2; batch B03) | A11-17 |
+| R-3 | AUDIT contested KNOWN DEFECT reading R-3 (section 8.6; batch B11) | A11-36 |
+| R-4 | AUDIT contested KNOWN DEFECT reading R-4 (section 9.6; batch B15) | A11-44 |
+| R-5 | AUDIT contested KNOWN DEFECT reading R-5 (section 9.6; batch B15) | A11-45 |
+
+Source: raw/L11_questions.txt, table L11_OTHER; section 25, row l11_questions.py.
+
+Every one of these entries was answered OPEN by Rama (sections 16 and 19); the status of each, as recorded, is in section 19.
 
 ## 15. Cross-topic handoffs
 

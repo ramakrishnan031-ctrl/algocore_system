@@ -154,3 +154,13 @@ Script hashes now:
 19-Dec, file time 23:30 IST; c00_pins.py itself is unchanged.)
 
 RESULT: every pin check passed (RESUME 1). Next: the backup "step9-drafter resume 1 start", then C06.
+
+### Deviation noted during RESUME 1 (20-Dec-2026, 09:42 IST)
+At 09:42 IST, before C10, one command wrote a file by shell redirection instead of by the Write or Edit tool or by
+a script's own output (common brief, section 4): `git -C /home/user/a11_step9_ro/algocore_system show
+35a0516:<A11 folder>/A11_AUDIT_2026-12-16.md > /home/user/a11_step9_fieldwork/draft/work/.tmp_audit_check` (meant as
+the cached reading copy that the drafter brief, section 4, allows). Effect: a byte copy of the committed AUDIT,
+2,300,224 bytes, SHA-256 f04343e8 (equal to its line in inputs/COMMITTED_PINS.tsv), written in my own work folder;
+nothing else was written, read from outside REPO or sent anywhere; the REPO mount was only read. At 09:43 IST I
+deleted the copy (`rm` of that one path) and confirmed no hidden file is left in draft/. No backup ran while it
+existed, so it was never pushed. From here every AUDIT passage is read by piping `git show` into sed, as before.

@@ -523,8 +523,113 @@ Found (raw/C09_records_b22.txt):
   18 shown, no answer required, within D-55 (3)", TCR line 210); no A11 entry names them as its records.
 Result: PASS.
 
-C10. Process deviations, each group kept distinct
-STATUS: IN PROGRESS
+C10. Process deviations, each group kept distinct — PASS
+Scripts and raw files: work/c10_deviations.py -> raw/C10_deviations.txt.
+Sources read: AUDIT (35a0516) 1.11 (lines 81-185) and 15.4 (lines 13345-13369; the rows of kind "Deviation
+(process)", 10 to 15 and 18, lines 13360-13365 and 13368); Decision Register D-55 (lines 765-778; clause (3) in its
+Exact decision, line 772; Status, line 777) and D-56 (line 786); Open Issues Register, A11 section (lines 6572-7924):
+source line 6574, discussion note 6576, summary rows 6661 (A11-82) and 6663 (A11-84), A11-82 (lines 7880-7893),
+A11-83 (lines 7895-7908), A11-84 (lines 7910-7923); Topic Completion Register entry A11 (lines 198-216); the
+registers' header lines (OIR and TCR line 5); for the searches, every committed file at 35a0516 (192 files, listed
+with `git show 35a0516:<folder>/`). Provenance (relied on; pinned, cd050112): Rama's decision on the two stray-command
+events (inputs/provenance/step8/b22/tcr142/rama/A11_STEP8_STRAY_COMMAND_EVENTS_RAMA_DECISION_2026-12-19.txt, lines 2,
+4 and 8 to 12). Events 4 to 6 and event group 7: the drafter brief, C10 only (no committed file, no provenance copy).
+Found (raw/C10_deviations.txt):
+- AUDIT tokens (section B): 115 AUDIT lines carry a "C-" number; 90 hold the coverage keys C-01 to C-25 of the Open
+  Issues Register slice (sections 2.5, 4.2, 4.3, 11.2 to 11.6, 13.1, 14.3 and 15.2; rows such as "| C-23 | AU7,
+  11.2.3 |" and "OIR A06-08 (C-23)"), not deviations; 25 are deviation mentions (before section 1, 1.4, 1.10, 1.11,
+  15.4, 15.5, 16.3); none is left unclassified.
+- Descriptions (section C): AUDIT 1.11 describes C-1 to C-20, each once: C-1 (line 104), C-2 and C-3 (105) in Round
+  6; C-4 and C-5 (109), C-6 (110) in Round 7; C-7 (115) in Round 8; C-8 (129) and C-9 (130), Round 9 preparation;
+  C-10 and C-11 (139), Round 9 assembler run; C-12 to C-15 (143-146), Round 10 preparation; C-16 to C-18 (162-164),
+  Claude's independent check, first part; C-19 and C-20 (180, 181), Step-7 follow-up, AUDIT Revision 1. A11-82's
+  Evidence (line 7887) describes C-19 to C-37, each once (date, time, where first reported, typed text, effect);
+  A11-84's Evidence (line 7917) describes C-38 (19-Dec-2026, about 17:18 IST) and C-39 (about 18:23 IST). No other
+  number is described. C-19 and C-20: date, time and typed text equal in AUDIT 1.11 and A11-82 (`python3 -I -B -c
+  "pass"`, 17-Dec-2026, between 12:35 and 12:50; `python3 -I -B - <<'X'`, 17-Dec-2026, about 12:56). C-38 and C-39:
+  time and typed text in A11-84 equal to the provenance copy (lines 8 to 12).
+- Group records (section D): D-55 (3) names "Claude's own (C-1 to C-18)" and records them: "Rama's approval of the
+  commit that records it is his acceptance of the completed deviations, not compliance with the controls." (line
+  772); A11-82, "Record IDs covered by this answer:" C-19 to C-37 (line 7888); A11-84, "Record IDs covered: C-38,
+  C-39." (line 7918). Each of C-1 to C-39 is in exactly one group record, its own: 0 problems.
+- Status (section E): 89 sentences of the A11 register parts, the registers' header lines and the AUDIT's deviation
+  mentions name a deviation number; 81 are CONSISTENT by the script's rule; the 8 marked CHECK, each read:
+  (1) OIR line 6576 (discussion note): C-38 and C-39 "have their own entry (A11-84), neither accepted nor rejected,
+  and A11-82, which records his answer on C-19 to C-37, is unchanged" (the groups named apart);
+  (2), (3) OIR line 6661 (summary row) and line 7892 (A11-82 Status): C-19 to C-37 "neither accepted nor rejected";
+  "no C-38 for the nonexistent-file attempt" names C-38 only to say that the attempt of about 16:37 IST gets none;
+  (4) OIR line 7887 (A11-82 Evidence): "came after D-55, so no decision accepts them yet.";
+  (5), (6) OIR line 7893 (A11-82 Resolution): Rama's words "Do not describe them as compliant behaviour or create
+  C-38 for the nonexistent-file attempt."; Claude's view ("for you to accept or not") and ChatGPT's recommendation
+  ("accept C-19 to C-37 as completed deviations, not compliance") are "recorded only as shown, not adopted";
+  (7) OIR line 7920 (A11-84, Raised with Rama): "listed as Claude's process deviations like C-21, C-22 and C-37";
+  (8) DR line 786 (D-56 (2)): "check C10 keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Register
+  A11-82), C-38 and C-39 (A11-84) and the three events noted but not numbered, which get no deviation ID."
+  No sentence gives a C-number a status other than its group's. A11-82's "no C-38" (Rama's B22 words) predates the
+  numbering of the 17:18 IST event; A11-84's Evidence (line 7917) says "C-38 is not the nonexistent-file attempt of
+  batch B22's Revision 1 (about 16:37 IST, `tools/splice_c15.py`), which Rama asked not to number (A11-82)", and its
+  Impact (line 7918) "A11-82 is unchanged": no item.
+- The three events noted but not numbered (section F): A11-82 Evidence (line 7887): "Noted, not numbered (each named
+  a .py file in tools/, so not a breach of the rule, but a needless run): AU6, about 09:25 IST on 19-Dec,
+  `tools/prewrap_lines.py --help` took "--help" as a file name and wrote nothing; AU7 register REV1,
+  tools/show_changes.py run with empty arguments (/dev/null), read and wrote nothing; B22 Revision 1, about 16:37 IST
+  on 19-Dec, `python3 -I -B tools/splice_c15.py 2>/dev/null` named a file that did not exist: Python could not open
+  it, so nothing ran." (no C-number in it); A11-84 Evidence (line 7917): "that attempt and the two other events that
+  A11-82 notes stay without a number." The three tool names occur in the AUDIT, AFR, OIR, TCR and DR only at OIR
+  lines 7887 and 7917.
+- Events 4 to 6 and event group 7 (section G): in the 192 committed files, no token C-40 to C-99 (C-40, C-41, C-42:
+  0 each); 21:42, 22:06, 21:53, 22:10 and 22:28: 0 each; "19:51" once, AUDIT line 12949 (15.1, Part AU2, the AU2
+  draft's open point (c): "The backup-result lines for 19:51 to 20:01 IST were appended to the progress log together
+  at 20:03 IST"; 1.11 line 88, Round 1: "AU2 backup-result lines appended together"), not event 4; "22:40" once, OIR
+  line 7887, C-32 ("C-32 18-Dec-2026, about 22:40; AU5 register review request, P12"), not event 7d. No committed
+  file gives events 4 to 6 or event group 7 a C-number or a status.
+- Other deviation groups (no C-numbers): the helpers' (Rounds 1 to 8, AUDIT 1.11 lines 85-125, quoting RESOLUTION
+  section 11), the assembler's (Round 9, lines 132-140: A-1 to A-5, the compactions and the backup and log items;
+  15.4 rows 10 to 15 and 18, status "open") and the checker's (D-1 to D-7, Round 10, lines 149-157) are recorded under
+  D-55 (3) (line 772); the registers keep 15.4 rows 10 to 15 and 18 there (OIR line 6576: "its existing treatment
+  under D-55 (3) is preserved"; TCR line 206: "remains under D-55 (3)"; C09).
+Deviation table (C-number, group, where recorded at 35a0516, status as recorded):
+  Status S1: completed deviation, accepted with the AUDIT commit, not compliance (DR D-55 (3), line 772; Status,
+    line 777: "for (3) an acceptance of deviations already completed").
+  Status S2: "OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects
+    stay Claude's own reports, not verified independently by ChatGPT; not described as compliance" (A11-82, line
+    7892).
+  Status S3: "OPEN: numbered by Rama's decision of 19-Dec-2026; neither accepted nor rejected; their effects stay
+    Claude's own reports, not independently verified; not described as compliance." (A11-84, line 7922).
+  C-1   G1  AUDIT 1.11 line 104 (Round 6); DR D-55 (3), line 772                                  S1
+  C-2   G1  AUDIT 1.11 line 105 (Round 6); DR D-55 (3), line 772                                  S1
+  C-3   G1  AUDIT 1.11 line 105 (Round 6; also lines 6, 32, 79, 13376, 13416); DR D-55 (3), l. 772 S1
+  C-4   G1  AUDIT 1.11 line 109 (Round 7); DR D-55 (3), line 772                                  S1
+  C-5   G1  AUDIT 1.11 line 109 (Round 7); DR D-55 (3), line 772                                  S1
+  C-6   G1  AUDIT 1.11 line 110 (Round 7); DR D-55 (3), line 772                                  S1
+  C-7   G1  AUDIT 1.11 line 115 (Round 8); DR D-55 (3), line 772                                  S1
+  C-8   G1  AUDIT 1.11 line 129 (Round 9 preparation); DR D-55 (3), line 772                      S1
+  C-9   G1  AUDIT 1.11 line 130 (Round 9 preparation); DR D-55 (3), line 772                      S1
+  C-10  G1  AUDIT 1.11 line 139 (Round 9 assembler run); DR D-55 (3), line 772                    S1
+  C-11  G1  AUDIT 1.11 line 139 (Round 9 assembler run); DR D-55 (3), line 772                    S1
+  C-12  G1  AUDIT 1.11 line 143 (Round 10 preparation); DR D-55 (3), line 772                     S1
+  C-13  G1  AUDIT 1.11 line 144 (Round 10 preparation); DR D-55 (3), line 772                     S1
+  C-14  G1  AUDIT 1.11 line 145 (Round 10 preparation); DR D-55 (3), line 772                     S1
+  C-15  G1  AUDIT 1.11 line 146 (Round 10 preparation); DR D-55 (3), line 772                     S1
+  C-16  G1  AUDIT 1.11 line 162 (independent check, first part); DR D-55 (3), line 772            S1
+  C-17  G1  AUDIT 1.11 line 163 (independent check, first part); DR D-55 (3), line 772            S1
+  C-18  G1  AUDIT 1.11 line 164 (independent check, first part); DR D-55 (3), line 772            S1
+  C-19  G2  AUDIT 1.11 line 180 (Revision 1); OIR A11-82 Evidence line 7887, Impact line 7888      S2
+  C-20  G2  AUDIT 1.11 line 181 (Revision 1); OIR A11-82 Evidence line 7887, Impact line 7888      S2
+  C-21 to C-37, each:
+        G2  OIR A11-82 Evidence line 7887 (one description each), Impact line 7888                S2
+  C-38  G3  OIR A11-84 Evidence line 7917 (about 17:18 IST, 19-Dec-2026), Impact line 7918         S3
+  C-39  G3  OIR A11-84 Evidence line 7917 (about 18:23 IST, 19-Dec-2026), Impact line 7918         S3
+  The three events noted but not numbered (AU6 about 09:25 IST; AU7 register Revision 1; B22 Revision 1 about 16:37
+        IST): no C-number; OIR A11-82 Evidence line 7887 and A11-84 Evidence line 7917; no status of their own
+        ("stay without a number").
+  Events 4 to 6 (about 19:51, 21:42 and 22:06 IST, 19-Dec-2026): no C-number; in no committed file and no
+        provenance copy (source: the drafter brief, C10); Claude-reported, unnumbered candidates pending Rama's
+        decision.
+  Event group 7, a separate entry (7a about 21:53, 7b about 22:10, 7c about 22:28, 7d about 22:40 IST, 19-Dec-2026):
+        no C-number and no status; in no committed file (source: the drafter brief, C10); Claude-reported events,
+        pending Rama's decision on whether they should be recorded.
+Result: PASS.
 
 C11. Phase 2 inputs
 STATUS: IN PROGRESS

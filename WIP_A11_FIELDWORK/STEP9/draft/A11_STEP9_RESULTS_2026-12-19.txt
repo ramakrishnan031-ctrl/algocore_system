@@ -877,8 +877,10 @@ A11-30: a recall question for SB-32 in the AFR, an intent question in the OIR).
 
 C15. The KNOWN DEFECT denominator
 STATUS: IN PROGRESS, continues at: work/c15_denominator.py first run done (raw/C15_denominator.txt, sections A to
-  H: the 212 blocks by part and class, the per-part table, the four MATCH blocks); next: the parts' own KNOWN DEFECT
-  lists (n.6 Totals) against 14.2, the registers' statements (A11 parts only), then the C15 text.
+  H: the 212 blocks by part and class, the per-part table, the four MATCH blocks); being added: section I (the parts'
+  own KNOWN DEFECT lists, n.6 Totals, against 14.2: seen by hand so far, 7.6.2 line 5866 "(26 records)" against
+  14.2's AU3 27; SB-02, SB-46, XF-20 leave the n.6 lists as MATCH; FP-17 and SB-04 listed in two classes by part)
+  and section J (register texts on it: OIR line 7737, A11-72 Evidence, names the AU4 case); then the C15 text.
 
 ========================================================================================================================
 3. DISCREPANCIES

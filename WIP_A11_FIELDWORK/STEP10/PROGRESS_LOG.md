@@ -20,3 +20,5 @@
 20-Dec-2026 23:44 IST step10-drafter section 9 written (tables L02_TOTALS, L02_MATCH; l02_records.py extended with the two table blocks and re-run, counts unchanged); backup next
 20-Dec-2026 23:45 IST step10-drafter backup "step10-drafter section 9": SAVED AND VERIFIED: wip/a11-fieldwork @ dae192c3d22be88546be987717a344d5fc1ec7a4
 20-Dec-2026 23:46 IST step10-drafter section 10 written (tables L03_KD_PRINTED, L03_KD_DERIVED; l03_kd_severity.py extended with the two table blocks and re-run, counts unchanged); backup next
+20-Dec-2026 23:46 IST step10-drafter backup "step10-drafter section 10": SAVED AND VERIFIED: wip/a11-fieldwork @ bdd7e290faf1db4a5b8c8b72c423a238f31a1571
+20-Dec-2026 23:47 IST step10-drafter section 11 written (seven tables L09_ISSUES_AU1 to AU7, 194 rows; work/l09_issues.py with raw/L09_issues.txt); backup next

@@ -14,5 +14,12 @@ L08_AUDIT_2_3 | L08_unknowns.txt | data rows 18 | SHA-256 d9e69b56bad8c58b7a9731
 L08_AUDIT_2_3_PARTS | L08_unknowns.txt | data rows 7 | SHA-256 1178f2d8bcbac52331d4c2f8107378eb6d1a1f4f2008811bae586ea2ca942081 | in record: NO
 L08_STUDY_U | L08_unknowns.txt | data rows 18 | SHA-256 aee9e8e717cbac4837fb4c6b85add2b0f71c7527b3ee909f15462871d377158f | in record: YES
 L08_UNKNOWN_RECORDS | L08_unknowns.txt | data rows 14 | SHA-256 7aa349599180b0edcdfcdfa650dfff9c590c5bc0466dd2b3d8dfc55eeb8219fe | in record: NO
+L09_ISSUES_AU1 | L09_issues.txt | data rows 20 | SHA-256 a543936d965c22f8c35f201f38952b1727d807768f907f4e4913ef24c29d44e1 | in record: YES
+L09_ISSUES_AU2 | L09_issues.txt | data rows 32 | SHA-256 8a5c1d7d7fa45b47db55bfbffaa3f2b9dfcd2503e6c199ee54ef11b90d850ff8 | in record: YES
+L09_ISSUES_AU3 | L09_issues.txt | data rows 31 | SHA-256 b929b50b98f594feebc0e8cf930f95393dfc0fcbf863a074642e0366bcc56abb | in record: YES
+L09_ISSUES_AU4 | L09_issues.txt | data rows 37 | SHA-256 e6cd841467313f7cd5aa1189486f4b63028466e4f2d0be9b52644ff1c815826d | in record: YES
+L09_ISSUES_AU5 | L09_issues.txt | data rows 27 | SHA-256 8e62d197eb2ddac32b7fc553222a1d40804d0b91e4c11da4139dd08977fca5a7 | in record: YES
+L09_ISSUES_AU6 | L09_issues.txt | data rows 30 | SHA-256 97510a66b9c30d394adf431509b9a04204647c54f55cb0f28fa27b226e6df214 | in record: YES
+L09_ISSUES_AU7 | L09_issues.txt | data rows 17 | SHA-256 042167a4366acbffc4a171f5a7259d2fcec659dcc6e365943ce3f84911bf9009 | in record: YES
 
-blocks in raw files: 13; in the record verbatim: 7; placeholders left: 0
+blocks in raw files: 20; in the record verbatim: 14; placeholders left: 0

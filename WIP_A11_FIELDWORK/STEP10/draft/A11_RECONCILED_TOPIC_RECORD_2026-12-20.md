@@ -459,7 +459,250 @@ Source: raw/L03_kd_severity.txt, table L03_KD_DERIVED; section 25, row l03_kd_se
 
 ## 11. The ISSUEs by part
 
-STATUS: IN PROGRESS
+One row per ISSUE record (unit: records; 194 in all: AU1 20, AU2 32, AU3 31, AU4 37, AU5 27, AU6 30, AU7 17; l09_issues.py, equal to AUDIT 14.1). Columns: the record ID; its result as the AUDIT heads it (the last parenthesised group of its "##### <ID> — " heading); the finding, the record's title as headed (the heading before that group; in 22 headings the assembly markers are left out first: FP-36, FP-40, RQ-07, RQ-08, RQ-09, RQ-10, RQ-24, RQ-31, RQ-50, SB-04, SB-19, SB-44, SB-45, XF-36, XF-60, XF-61, GT-51, SH-13, SH-57, SH-58, SH-59, LC-25); the treatment group and treatment from the record's AFR row (cell 14; section 18); and the OIR entries whose summary row names the record (OIR lines 6580 to 6664). The OIR summary table and the AFR rows' cells 13 to 15 name the same entries for 174 of the 194 records; for the other 20 (listed in raw/L09_issues.txt) the summary table also names a later entry (for example a batch-B22 entry) that the AFR row does not name, or the AFR cell names a related entry beside the record's own (LC-05's cell names A11-57, part AU1's recall question on FP-16, "beside it", AFR line 2333); neither register states a different fact.
+
+### 11.1 Part AU1 (AUDIT section 5.3)
+
+| Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries |
+|---|---|---|---|---|
+| FP-01 | ISSUE, latent; KNOWN DEFECT considered, not given | An exception other than BrokerError from the target call after the SL was accepted: OP treats it as "no protection", runs the emergency exit and the hard kill, and the accepted SL is left working with no orders row, no tracking and no cancel | B01-TG1, T1 | A11-06, A11-07 |
+| FP-02 | ISSUE, latent; depends on P7-S132 | The shutdown-window rate-limit route: a RateLimitAbortedError at the target call after the SL was accepted leaves the SL working and unrecorded before the emergency exit and the hard kill | B01-TG1, T1 | A11-04, A11-06, A11-07, A11-79 |
+| FP-03 | ISSUE | The SL-only route records "TGT unplaced (SL standing; TGT retry queued)" whatever the helper did, and opens with a CRITICAL log whose detail says "NOT escalating" | B02-TG1, T1 | A11-12 |
+| FP-04 | ISSUE with MATCH parts | The first-placement after-check reads only the orders rows just written from the protocol's own values, before the adapter's tick snap, and no broker state; its docstring says the rows "mirror what was sent to the broker"; `tgt_ok` is set and never read; the tolerance is a literal | B02-TG1, T1 | A11-12 |
+| FP-05 | ISSUE, latent; KNOWN DEFECT considered, not given | Resolver None, and product resolution outside the `try`: accepted legs left with no orders row and no cancel | B01-TG1, T1 | - |
+| FP-06 | ISSUE | Tracking failures after the rows persisted: the full and CO routes hard-kill without the cancel the docstring states and leave fill-map rows without tracking; the SL-only route logs CRITICAL only | B01-TG3, T1 | A11-08, A11-09 |
+| FP-07 | ISSUE | The hard-kill helper: a fixed "LIMIT_TRIPLE ... `_place_limit_triple_exits`" reason and source on every call, the four CO calls and the SL-only helper's two included; its docstring says "callers now run _emergency_market_exit BEFORE this", which holds for one of P1's ten calls | B01-TG4, T1 | A11-09 |
+| FP-08 | ISSUE with a MATCH part | `_circuit_limits` fails open with a DEBUG record only (or none), so the placeability gate is off for that placement without an operator-visible record | B02-TG2, T1 | - |
+| FP-09 | ISSUE, latent; KNOWN DEFECT (provisional) not supported: (c) fails | The one-argument cancel at OP L3267 cannot bind: a TypeError replaces the cancel and the hard kill on the CO persist-failure route and leaves the handler | B01-TG1, T1 | - |
+| FP-10 | ISSUE: latent part (i), minor parts (ii) and (iii) | Configuration texts on P1's routes that the code does not apply: `smart_tgt.enabled` stated as a gate on the registration; the "Mirrors order_reconciler" comment on `_TERMINAL_ORDER_STATUSES`; the frozen R:R column "Read at fill by _place_*_exits" | B02-TG5, T1 | - |
+| FP-11 | ISSUE, minor, with a MATCH part | Docstring and class texts against code: CO's "tgt_order_type"; ExitLegsResult's "both legs are present" (not enforced); `_persist_sl_only_protected`'s "Does NOT ... HARD_KILL" beside its two hard kills; `_cancel_broker_orders`' "Never raises" (accurate for the body) | B02-TG5, T1 | - |
+| FP-12 | ISSUE | The TGT-retry flag: written through OrderManager's private store, its row count unread and "flagged" logged regardless; a trade whose status stayed outside OPEN/PARTIAL after a record failure is flagged but never selected by the retry query | B02-TG1, T1 | - |
+| FP-13 | ISSUE | Alert texts against the protective state: the ORDER PLACED body marks the stop and target as done before any protective order exists, and the PARTIAL FILL body says "SL placed" whatever the placement did; the PARTIAL FILL call omits the required `severity`, so it is never sent | B02-TG5, T1 | A11-75 |
+| FP-14 | ISSUE, latent | Absent input checks before the first placement: fill price, stop side and sign, target sign, quantity type, existing exits | B02-TG2, T1 | - |
+| FP-15 | ISSUE, latent; KNOWN DEFECT considered, not given | A 0.0 fill price on a LONG entry gives a target of the stop times the ratio, and the after-check records `exits_verified = 1` ("ok", or a clamp note) | B02-TG1, T1 | A11-12 |
+| FP-17 | ISSUE, latent, with MATCH parts | The exit fill-map rows carry a literal protocol and no intent, against the `_FillEntry` docstring's "populated for symmetry"; the exit side derives product MIS for every first-placement LIMIT_TRIPLE row | B02-TG4, T1 | - |
+| FP-18 | ISSUE | A10 AS-01, A11 side: the strategies' declared CO_PLUS_TGT never reaches the receiving side; every first protection is LIMIT_TRIPLE, and the CO first protection and the CO-gated SmartTgt registration are unreachable on the committed wiring | B02-TG4, T1 | - |
+| FP-19 | ISSUE, latent | The CO route's target failure: a rejection or an empty id raises and OP fires the hard kill (no emergency exit) while the bracket stop protects, against FIX-190's "a missing TGT is an opportunity cost" on the LIMIT_TRIPLE route and, on one reading, OP-LM3's CO scope line | B01-TG3, T1 | A11-10 |
+| FP-36 | ISSUE, with a MATCH part | Placement under the hard kill: after a commit or record failure each handler continues to the protective call and P1's methods read no kill-switch state, so after the kill that `commit_to_used` fires (BL-4) the SL and TGT are placed, although the adjacent comment says "nothing new can be placed" and the kill's texts say it blocks all orders | B02-TG3, T1 | A11-13 |
+| FP-40 | ISSUE | A broker timeout at a protective leg is handled as a rejection: at the target call LIM returns the SL-only result ("TGT rejected"; "TGT retry queued") although the target may be working at the broker with no orders row; at the SL call OP runs the "no protection" route (emergency exit, hard kill) although the SL may be working with no row | B01-TG2, T1 | A11-11 |
+
+Source: raw/L09_issues.txt, table L09_ISSUES_AU1; section 25, row l09_issues.py.
+
+### 11.2 Part AU2 (AUDIT section 6.3)
+
+| Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries |
+|---|---|---|---|---|
+| RQ-01 | ISSUE | The TGT retry skips under SOFT_KILL as well as HARD_KILL | B03-TG1, T1 | A11-14 |
+| RQ-02 | ISSUE (latent) | The TGT retry's market window: module constants, no calendar test | B03-TG1, T1 | A11-15 |
+| RQ-03 | ISSUE | A failed candidate read is a clean cycle and never reaches the crash-loop alert | B03-TG2, T1 | - |
+| RQ-04 | ISSUE | The TGT-retry flag writes have no status predicate and move updated_at | B03-TG4, T1 | - |
+| RQ-05 | ISSUE (latent), with MATCH parts | The TGT retry's wrong-side test runs only when the quote returns a band | B03-TG3, T1 | - |
+| RQ-06 | ISSUE | place_tgt_only "NEVER raises" but catches only BrokerError | B03-TG2, T1 | A11-16 |
+| RQ-07 | ISSUE (latent) | A queued exit retry whose symbol is missing from the instrument cache blocks every queued exit retry | B04-TG1, T1 | - |
+| RQ-08 | ISSUE (latent) | The tick-callback registration is an unlocked check-then-set of a bound method the feed cannot de-duplicate | B04-TG1, T1 | - |
+| RQ-09 | ISSUE (latent) | An exception in one fired exit retry loses the other collected entries | B04-TG1, T1 | - |
+| RQ-10 | ISSUE (latent) | The exit retry's SL-exists branch discards retry_tgt_for_trade's result | B04-TG2, T1 | - |
+| RQ-11 | ISSUE | An SL-only result on the exit retry fails the persist, cancels the live SL and fires the hard kill | B04-TG2, T1 | - |
+| RQ-12 | ISSUE (minor), with a MATCH part | The soft_kill texts against the hard kill in the code | B04-TG5, T1 | - |
+| RQ-13 | ISSUE | The exit retry and the emergency exit make no kill-switch check | B04-TG3, T1 | A11-18 |
+| RQ-14 | ISSUE | The emergency exit's EXITING write: after the order, with no status predicate, and on the "already flat" branch with no order | B05-TG1, T1 | - |
+| RQ-15 | ISSUE | The resting-exit cancel query omits REJECTED | B05-TG1, T1 | - |
+| RQ-16 | ISSUE | The emergency quantity is the symbol's net across products, sent under the trade's intent | B05-TG2, T1 | A11-20 |
+| RQ-17 | ISSUE | A failed positions read gives an unlogged fallback, and some malformed payloads read as flat | B05-TG2, T1 | - |
+| RQ-18 | ISSUE (latent) | The emergency exit's price helper is called outside any try, so an exception skips the caller's hard kill | B05-TG3, T1 | - |
+| RQ-19 | ISSUE (latent) | A SELL emergency exit at an LTP of about one tick prices at 0.0, which the adapter refuses, with no MARKET fallback | B05-TG3, T1 | - |
+| RQ-20 | ISSUE | The emergency exit's MARKET fallback is sent without the protection band | B05-TG3, T1 | - |
+| RQ-21 | ISSUE | The emergency order is recorded with leg "EOD", whose exit reason is "EOD_SQUAREOFF" | B05-TG4, T1 | A11-21 |
+| RQ-22 | ISSUE | A failed emergency order, and an "already flat" skip, send no alert from P2's code | B05-TG4, T1 | - |
+| RQ-23 | ISSUE | _cancel_broker_orders passes a None id through, and no caller learns whether a cancel failed | B05-TG1, T1 | - |
+| RQ-24 | ISSUE (latent) | Two callers of retry_tgt_for_trade on different threads share no guard beyond the orders-table read | B03-TG3, T1 | - |
+| RQ-25 | ISSUE, latent | The TGT-only chain makes no protocol or DELIVERY test, and every retried TGT is registered as "LIMIT_TRIPLE" | B03-TG3, T1 | - |
+| RQ-26 | ISSUE | The stored TGT price is the value before the adapter's tick snap, against "the price actually placed at the broker" | B03-TG4, T1 | A11-17 |
+| RQ-27 | ISSUE | A restart loses the exit-retry queue with no database trace | B04-TG4, T1 | A11-02, A11-19, A11-79 |
+| RQ-28 | ISSUE, latent | resolve() runs outside a try after the broker placement on both retry paths, and the exit retry's no-resolver branch neither cancels nor kills | B04-TG2, T1 | - |
+| RQ-29 | ISSUE, latent | On the exit retry, a non-BrokerError from the TGT leg escalates a position whose SL is live, and leaves that SL unrecorded and outside the resting-exit cancel | B04-TG2, T1 | A11-04, A11-79 |
+| RQ-30 | ISSUE, minor, with a MATCH part | The comment "(DEBUG only)" above the flag clear stands over an INFO log | B03-TG4, T1 | - |
+| RQ-31 | ISSUE (latent) | A hard kill fired by the exit retry is persisted as triggered by "order_placer._place_limit_triple_exits" | B04-TG5, T1 | - |
+| RQ-50 | ISSUE | After an accepted emergency order, a failure in the persist, registration or track step logs ERROR only and leaves the closing order partly or wholly unrecorded while the trade is EXITING | B05-TG4, T1 | - |
+
+Source: raw/L09_issues.txt, table L09_ISSUES_AU2; section 25, row l09_issues.py.
+
+### 11.3 Part AU3 (AUDIT section 7.3)
+
+| Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries |
+|---|---|---|---|---|
+| SB-01 | ISSUE | `smart_tgt.enabled` gates nothing: STM is built with a literal True and OP's gate does not read the key | B06-TG1, T1 | A11-22 |
+| SB-03 | ISSUE with a MATCH part | BreakevenManager: never constructed (MATCH with a recorded conflict), and its registration gate cannot open even if wired | B08-TG1, T1 (its ISSUE part) | A11-29 |
+| SB-04 | ISSUE | SlBreachMonitor: never constructed, its "wired into the tick dispatcher" docstring is stale, and without a token map it would cache no price even if registered | B08-TG1, T1 | A11-30, A11-71 |
+| SB-05 | ISSUE | STM trail: the distance is an absolute value, so an adverse move produces an advancing stop beyond entry (BC-01) | B06-TG2, T1 | A11-25, A11-69 |
+| SB-06 | ISSUE with a MATCH part | STM trail: the new stop lands within one step of the best high or low and can lie beyond the candle's close; the trail path has no test of the side of the current price | B06-TG2, T1 | A11-25, A11-69 |
+| SB-07 | ISSUE with a MATCH part | Reconnect recompute: up to 390 candles of the token, including candles before the registration and synthetic ones, on the feed's thread at the first reconnect attempt, with no recovery from a failure part-way | B07-TG1, T1 | - |
+| SB-08 | ISSUE | STM threads and locks: two modifies of one trade can run at once and the last success handled wins in memory and in `smart_tgt_state`; unlocked `_inflight_futures` and `_enabled`; in-flight modifies after `stop()` | B07-TG2, T1 | - |
+| SB-09 | ISSUE | STM terminal classification: eight reason substrings, including "order rejected" and "invalid order", end the trail silently | B07-TG3, T1 | - |
+| SB-10 | ISSUE | STM takes its own "order" token and the adapter takes a second one for the same modify; the two wait failures are handled differently | B07-TG3, T1 | - |
+| SB-11 | static ISSUE; the broker's answer UNKNOWN / NOT ESTABLISHED | The trail is sent as a "regular" modify of the cover order's entry id | B06-TG4, T1 | - |
+| SB-12 | ISSUE | STM start-up LTP check: it writes and changes nothing, and reads a 0.0 quote as a price (LONG CRITICAL, SHORT "OK") | B07-TG1, T1 | - |
+| SB-13 | ISSUE | STM restore trusts every `smart_tgt_state` row, and the shutdown and start-up windows let an exit fill leave the row of a closed trade | B07-TG1, T1 | - |
+| SB-14 | ISSUE with a MATCH part | STM changes memory before unwrapped store calls at registration and unregistration; a failed trail persist is logged and swallowed by design | B07-TG2, T1 | - |
+| SB-15 | ISSUE | `smart_tgt_state` UPDATE and DELETE carry no from-state predicate or row-count check; eod_cleanup step 3 deletes rows of trades that are not OPEN or PARTIAL, including non-terminal ones | B07-TG2, T1 | - |
+| SB-16 | ISSUE | STM's CRITICAL threshold has no wired callback and STM has no notifier: the "alert" is a log line; the no-CO-row failure never reaches the threshold test | B07-TG3, T1 | - |
+| SB-17 | ISSUE | OP's comment "smart_tgt tolerates 0 (LTP lookup fallback)" against STM, which has no such fallback: a trade registered with token 0 is never trailed | B06-TG1, T1 | A11-70 |
+| SB-18 | ISSUE with MATCH parts | STM rounding: the two docstrings disagree on direction (the code follows L731-L732); STM's own fallback tick is the literal 0.05; the three classes' tick guards differ | B06-TG3, T1 | - |
+| SB-19 | ISSUE with a MATCH part | The per-strategy `smart_tgt_*` fields are read by no code, while the `smart_tgt_state` comments name them as the source and the loader's docstring says per-strategy values are not supported | B06-TG1, T1 | A11-26 |
+| SB-20 | ISSUE with a MATCH part | STM's volume-dependent branch is an empty placeholder and its comments say candle volume is "always 0", while the store sums tick volume | B06-TG3, T1 | - |
+| SB-21 | ISSUE | Unused names: STM's `import math` and `_MAX_CONSECUTIVE_FAILURES`, and OP's `new_trade_id` import | B07-TG4, T1 | - |
+| SB-22 | ISSUE | BEM `on_candle_close` has no instrument filter: every candle moves every tracked trade's best price | B08-TG2, T1 | - |
+| SB-23 | ISSUE | BEM's SL lookup accepts PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT, PENDING and SUBMITTED rows, excludes a 'REJECTED' the CHECK does not allow, and takes `LIMIT 1` with no ORDER BY | B08-TG2, T1 | - |
+| SB-24 | ISSUE with a MATCH part | BEM's stops: breakeven is the entry price exactly (as stated); the thresholds are unordered and unvalidated; BEM never reads the stop's current trigger; nearest-tick rounding can put "breakeven" on the losing side | B08-TG2, T1 | - |
+| SB-25 | ISSUE | BEM's modify: retries sleep on the calling thread, no refusal is classified as terminal, the failure count is never compared, the "no symbol" comments contradict BEM's own call, and pre-loop errors leave the milestone armed | B08-TG2, T1 | - |
+| SB-26 | ISSUE | SBM's exposure query does not test `reconciliation_status`, omits PARTIAL and UNKNOWN_IN_FLIGHT from the live-stop statuses, and treats every CO trade and every LIMIT_TRIPLE trade awaiting its stop row as exposed | B08-TG3, T1 | - |
+| SB-27 | ISSUE with a MATCH part | SBM's emergency exit: the alert says "fired" and "MISSING" at ERROR before anything is placed (docstring: CRITICAL); the marketable LIMIT matches the later FIX-181 text (MATCH with a recorded conflict); the MARKET fallback is unreachable | B08-TG4, T1 | - |
+| SB-28 | ISSUE with a MATCH part | SBM's writes after an emergency exit: exit fields set on a trade that stays OPEN or PARTIAL before any fill, and an orders row that records 'MARKET', 'MIS' and no price although a marketable LIMIT with the position's own product was sent | B08-TG4, T1 | - |
+| SB-29 | ISSUE with a MATCH part | SBM's de-duplication: the "cooldown" is a permanent in-process mark set before the alert and the order, kept after a failed placement and lost at a restart, after which a handled trade can be exposed again | B08-TG3, T1 | - |
+| SB-30 | ISSUE with a MATCH part | The three managers read no other exit path and no other manager; only the BEM and structure-exit pair has a guard, a start-up refusal | B08-TG5, T1 | - |
+| SB-44 | ISSUE; Latent | STM's trail has no guard for a NaN or infinite price | B06-TG2, T1 | - |
+| SB-45 | ISSUE; Latent | SBM's throttled pass would hold the live-feed consumer thread and `_lock` through the query, the alert and the placement, with no handler of its own | B08-TG3, T1 | A11-71 |
+
+Source: raw/L09_issues.txt, table L09_ISSUES_AU3; section 25, row l09_issues.py.
+
+### 11.4 Part AU4 (AUDIT section 8.3)
+
+| Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries |
+|---|---|---|---|---|
+| XF-01 | ISSUE, latent; KNOWN DEFECT considered, not given | A raise after start() inside main.py's wiring try leaves the callback registered and the stop skipped | B09-TG1, T1 | - |
+| XF-02 | ISSUE, latent; KNOWN DEFECT considered, not given | The census line for the structure exit reads "NEVER-CONSTRUCTED [expected]" whether or not it is built | B09-TG1, T1 | - |
+| XF-03 | ISSUE, with MATCH parts, latent | The EXITING mark has no from-state predicate and no re-read, and SEM reads no kill-switch, session or square-off state | B09-TG2, T1 | A11-33, A11-34, A11-35 |
+| XF-04 | ISSUE, latent; KNOWN DEFECT considered, not given | The resting-exit cancel's result is not read, and CANCELLED is written for each row whatever the broker answered | B09-TG2, T1 | - |
+| XF-05 | ISSUE, with a MATCH part, latent; KNOWN DEFECT considered, not given | A None or unexpected positions response is read as flat after the mark and the cancels, and the flatten is skipped | B09-TG3, T1 | - |
+| XF-06 | ISSUE, with MATCH parts, latent | The flatten quantity is the symbol's net MIS quantity at the broker, preferred to the trade's | B09-TG3, T1 | - |
+| XF-07 | ISSUE, with MATCH parts, latent; KNOWN DEFECT considered, not given | The flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emergency_exit_buffer_pct | B09-TG3, T1 | - |
+| XF-08 | ISSUE, with MATCH parts, latent | The flatten order is tracked before its orders row is inserted | B09-TG4, T1 | - |
+| XF-09 | ISSUE, latent; KNOWN DEFECT considered, not given | The flatten's fill closes no trade: the order is not in the placer's fill map, and the trade stays EXITING until A12's stuck-EXITING check | B09-TG4, T1 | A11-31 |
+| XF-10 | ISSUE, latent | The break alert is sent whatever the flatten's outcome, and a failed send leaves no log line | B09-TG4, T1 | - |
+| XF-11 | ISSUE, latent; KNOWN DEFECT considered, not given | The trail compares with the stored stop and writes nothing, so a later, lower zone can lower the broker stop | B10-TG1, T1 | - |
+| XF-12 | ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given | The trail reads the oldest qualifying SL row; EXPIRED is not excluded and superseded_by is not read | B10-TG1, T1 | - |
+| XF-13 | ISSUE, latent; runtime part UNKNOWN | The trail's limit can come out 0.0 and is not checked before the modify | B10-TG1, T1 | - |
+| XF-14 | ISSUE, with a MATCH part; minor for the map's growth, latent for the "" key | The trail's debounce map is never pruned, and candles without a ts share the key "" | B10-TG3, T1 | - |
+| XF-15 | ISSUE, latent | structure_exit.sl_buffer_pct is not tied to sr_detector.sl_buffer_pct, and neither sl_buffer_pct nor break_buffer_pct is range- or sign-checked | B10-TG2, T1 | - |
+| XF-16 | ISSUE, with an UNKNOWN part, latent | Candle inputs are not checked: synthetic candles drive the trail and, with a negative break_buffer_pct, could confirm a break; a NaN close passes the trail's wrong-side guard when the quote fails | B10-TG2, T1 | A11-32 |
+| XF-17 | ISSUE, with MATCH parts, latent | An open trade whose symbol has no zone set is passed over without a log line, after a restart or once the set has outlived its TTL | B10-TG2, T1 | - |
+| XF-18 | ISSUE | A get_trade exception escapes the exit-fill dispatch: no close, no redelivery, and the leg stays watched | B11-TG1, T1 | A11-05, A11-79 |
+| XF-19 | ISSUE, with MATCH parts | The exit-leg branches of the partially-terminated and status handlers remove the entry and log only | B11-TG1, T1 | - |
+| XF-21 | ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given | A Kite REJECTED exit leg reaches OP as FAILED, and a Kite EXPIRED one not at all, although OP's handler lists EXPIRED | B11-TG1, T1 | - |
+| XF-22 | ISSUE; KNOWN DEFECT contested; runtime part UNKNOWN | OM writes an exit leg's orders row with no status predicate, and a COMPLETE row carries qty_filled 0 and avg_fill_price NULL unless a PARTIAL was seen; nothing writes the fill afterwards | B11-TG2, T1 | A11-36 |
+| XF-23 | ISSUE, latent; runtime part UNKNOWN | OrderFilled does not mark a substituted quantity or price, and the exit-fill handler uses the figures as reported | B11-TG2, T1 | - |
+| XF-24 | ISSUE; KNOWN DEFECT considered, not given | The costing call carries no direction, so a SHORT's charges follow the "BUY entry + SELL exit" formula | B11-TG3, T1 | - |
+| XF-25 | ISSUE, latent; KNOWN DEFECT considered, not given; runtime part UNKNOWN | An entry price of NULL or 0 becomes 0.0 and skips close_trade's ceiling | B11-TG3, T1 | - |
+| XF-26 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | One WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a missing trade and the ceiling; the last two leave the trade open | B11-TG1, T1 | - |
+| XF-27 | ISSUE; runtime part UNKNOWN | An exit fill smaller than the trade's quantity closes the whole trade, with one WARNING as the only trace | B11-TG3, T1 | - |
+| XF-28 | ISSUE, with MATCH parts | The trail-count copy uses OM's private `_store`, outside a transaction, with no status predicate, and a failure is logged at DEBUG only | B12-TG1, T1 | - |
+| XF-29 | ISSUE, with MATCH parts | The OCO helper's terminal set lacks EXPIRED, it never cancels EOD legs, and a refused or raised cancel is logged WARNING only | B12-TG1, T1 | - |
+| XF-30 | ISSUE | A fill after the close is logged "already_closed" and recorded nowhere, and an EOD leg in flight is not cancelled when an SL or TGT fill wins | B12-TG1, T1 | - |
+| XF-31 | ISSUE, latent | After a restart a structure-exit flatten row still OPEN is rehydrated and its fill closes the trade as EOD_SQUAREOFF, and a resting row marked CANCELLED while live is not rehydrated | B12-TG2, T1 | - |
+| XF-32 | ISSUE, with MATCH parts | None of the routes that leave a trade open after its exit leg filled alerts the operator | B12-TG2, T1 | A11-05, A11-79 |
+| XF-33 | ISSUE, minor | SEM's "mirror" comments cite stale lines and claim behaviour the code does not copy; two status-set constants are unused | B10-TG3, T1 | - |
+| XF-34 | ISSUE, minor | close_trade's comment points to "order_placer.py:2249" for the ValueError mapping, which is OP L2379 at the baseline | B12-TG3, T1 | - |
+| XF-35 | ISSUE, minor | The schema's comment on EXITING names only the kill switch | B12-TG3, T1 | - |
+| XF-36 | ISSUE, minor | `_FillEntry`'s docstring says the four LIMIT_TRIPLE entry fields are "populated for symmetry" on exit legs, and no exit-leg construction populates them | B12-TG3, T1 | A11-63 |
+| XF-60 | ISSUE, latent; KNOWN DEFECT considered, not given | A raise inside the flatten, after the EXITING mark and the cancels, ends the break exit with no flatten order and no alert; the trade stays EXITING with its resting exits cancelled | B09-TG4, T1 | A11-77 |
+| XF-61 | ISSUE; runtime part UNKNOWN; KNOWN DEFECT considered, not given | A raise in close_trade's read-back after its commit is logged "close_trade_failed" and skips the OCO cancel, release_used and PositionClosed for a trade that is CLOSED | B12-TG1, T1 | A11-72 |
+
+Source: raw/L09_issues.txt, table L09_ISSUES_AU4; section 25, row l09_issues.py.
+
+### 11.5 Part AU5 (AUDIT section 9.3)
+
+| Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries |
+|---|---|---|---|---|
+| GT-01 | ISSUE, latent | The GTT leg prices are sent unchecked, and the placer's docstring omits the helper's ValueError | B13-TG1, T1 | A11-37 |
+| GT-02 | ISSUE, with MATCH parts | The placer's own refusals and the helper's ValueError go to the emergency exit and the hard kill, while broker LTP rejections go to the retry | B13-TG1, T1 | A11-02, A11-38 |
+| GT-03 | ISSUE, latent | The CO_PLUS_TGT exit path does not test `is_gtt`; no trade entered by this process reaches it | B13-TG2, T1 | A11-01, A11-78 |
+| GT-04 | ISSUE, latent | The broker's GTT id is used unchecked; a failed persist is only logged, while `exits_verified = 1` is written and the "reconcile heals" claim does not hold for a failed leg update | B13-TG3, T1 | A11-02, A11-39 |
+| GT-05 | ISSUE, latent | The leg update matches on gtt_id only, while the placer's texts say it updates "the existing ACTIVE row" | B13-TG3, T1 | - |
+| GT-06 | ISSUE; runtime UNKNOWN / NOT ESTABLISHED | No lock is shared by the fill path, the exit retry, the monitor and the adoption prepass; the sweep's "leak" test reads the pass's earlier row set | B14-TG2, T1 | A11-02 |
+| GT-07 | ISSUE, with MATCH parts | FH-34: `_finalize_cnc_gtt` swallows a failed verification write with no log, writes "verified" without regard to the durable row, and keeps a stale "Phase 2" text | B13-TG3, T1 | - |
+| GT-08 | ISSUE, latent | The TGT-only retry route has no DELIVERY gate although FEE's comment calls its gate the single one for all call sites | B13-TG2, T1 | A11-02 |
+| GT-09 | ISSUE, latent | Empty broker answers are used as data, against the Y4 no-data rule; through the ladder they can delete a live GTT or close an open trade | B14-TG1, T1 | - |
+| GT-10 | ISSUE, latent | `held` is the account's quantity of the symbol, not the trade's, and drives the mismatch rung, the re-protect and the recreated quantity | B14-TG1, T1 | A11-40 |
+| GT-11 | ISSUE, latent | Every broker GTT status other than "active" and "triggered" is read as a missing GTT; the CANCELLED and REJECTED statuses the schema names are never written | B14-TG1, T1 | - |
+| GT-12 | ISSUE, with MATCH parts, latent | The ladder compares neither the broker GTT's triggers, leg prices or leg quantities nor the trade's status with the row, yet stamps the row verified | B14-TG1, T1 | - |
+| GT-13 | ISSUE; KNOWN DEFECT contested | An external close with a resting GTT is finalised as "GTT_EXIT", announced as "closed via GTT", after a delete whose outcome is not checked | B15-TG1, T1 | A11-41, A11-44 |
+| GT-14 | ISSUE, with MATCH parts, latent | The GTT close's exit price is the last same-symbol, same-side fill of the day, else the LTP, else the entry price, with no product or order filter, no source label and silent errors | B15-TG2, T1 | - |
+| GT-15 | ISSUE, with MATCH parts, latent | P&L and release use `trades.qty_filled` and one exit price; a re-protect books and releases nothing for the part a GTT sold | B15-TG2, T1 | - |
+| GT-16 | ISSUE, with MATCH parts | The GTT close commits its CLOSED gate first and the release, financials, publication and CLEANED write separately; no path completes a trade left after the gate, and "Capital released." is sent whatever happened | B15-TG2, T1 | - |
+| GT-17 | ISSUE | The GTT route writes neither closure axis although the closure vocabulary names "GTT" as the delivery exit mechanism | B15-TG1, T1 | - |
+| GT-18 | ISSUE; KNOWN DEFECT contested | `_recreate` retires the old row before placing; on failure the `needs_review` latch lands on the retired row and the trade leaves the monitor and the reconciler's exclusion; the F6 re-placement reuses the fired triggers | B15-TG3, T1 | A11-42, A11-45 |
+| GT-19 | ISSUE, with MATCH parts, latent | The pre-open drain re-places with the queued quantity and re-reads neither the GTT list nor the holding | B15-TG3, T1 | - |
+| GT-20 | ISSUE | No code clears `needs_review`, while the store's and CGM's texts describe a clear "until the operator clears it or the state changes" | B15-TG4, T1 | A11-43 |
+| GT-21 | ISSUE, with MATCH parts | A quantity mismatch deletes the GTT, latches the row and keeps it ACTIVE, as designed; the alert says "Wrong-qty GTT cancelled" whether or not a GTT was present or deleted | B15-TG4, T1 | - |
+| GT-22 | ISSUE; runtime UNKNOWN / NOT ESTABLISHED | No gtt_state UPDATE carries a from-state predicate | B14-TG2, T1 | - |
+| GT-23 | ISSUE, with MATCH parts, latent | Adoption binds a broker GTT to a trade by symbol, as designed, but writes no cache entry, so a later placement for the adopted trade places a second GTT; its row is stamped verified without a holding comparison | B14-TG3, T1 | A11-02 |
+| GT-24 | ISSUE, latent | The M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no latch; the M2 trade's rows are never reconciled while the condition lasts | B14-TG4, T1 | - |
+| GT-25 | ISSUE, with MATCH parts | An exception inside a monitor pass abandons the remaining rows and the sweep, with an ERROR log at the reconciler and no alert; two payload shapes raise outside any try | B14-TG4, T1 | - |
+| GT-32 | ISSUE, with MATCH parts, latent | Restart and tracking: the cache is rebuilt at boot, but a failed hydration is only logged, and a DELIVERY trade waiting in the memory-only exit-retry queue at a stop, or dropped from it by its TTL, is found by no A11 code | B15-TG5, T1 | A11-02 |
+| GT-51 | ISSUE, with a MATCH part, latent | The adoption prepass defers on a broker failure with an ERROR log and no alert, and the reconciler discards its result, while the module's Y4 text says a gather failure defers and alerts | B14-TG3, T1 | A11-02 |
+
+Source: raw/L09_issues.txt, table L09_ISSUES_AU5; section 25, row l09_issues.py.
+
+### 11.6 Part AU6 (AUDIT section 10.3)
+
+| Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries |
+|---|---|---|---|---|
+| SH-01 | ISSUE, latent | The innings cap: the schema says "at most 3", the loader and the spec allow 1 to 5, and no constraint enforces either | B16-TG1, T1 | A11-46 |
+| SH-02 | ISSUE, latent, minor | The exit reason "OPEN" is listed by the spec and the schema and never written | B16-TG1, T1 | - |
+| SH-03 | ISSUE, latent; KNOWN DEFECT not given | The innings close has no from-state predicate and no row-count check: two closes of one inning, or a cascade that races the EOD copy, leave memory and table inconsistent | B16-TG2, T1 | - |
+| SH-04 | ISSUE, latent | The tracker's lock is held across the innings UPDATE, against the comment at ST L261, and its synchronous handlers run on the publishers' threads, not on an "event bus thread" | B16-TG2, T1 | - |
+| SH-05 | ISSUE, latent | A failed close keeps the inning "for reconciler recovery", which no code performs, and the EOD clear then drops it with its row still open | B16-TG3, T1 | A11-48 |
+| SH-06 | ISSUE, latent | An inning with no tick closes at EOD at its entry price, with no WARNING, and nothing subscribes the innings' symbols; the `live_feed` argument the docstrings describe is never used | B16-TG3, T1 | A11-47 |
+| SH-07 | ISSUE, latent | `_eod_fired` is never reset, so after midnight in the same process no inning cascades | B16-TG4, T1 | - |
+| SH-08 | ISSUE, latent; static part of L1-027 | Innings left open by an earlier process are neither loaded, closed nor updated by a new process | B16-TG4, T1 | - |
+| SH-09 | ISSUE with MATCH part, latent | The tick close uses the LTP even when the stop was found on the bid or ask, and in LTP mode bid and ask are 0.0 | B17-TG1, T1 | - |
+| SH-10 | ISSUE, latent | An exception in the tracker's tick path ends the dispatcher's batch for the candle store too | B17-TG2, T1 | - |
+| SH-11 | ISSUE, latent | The strategy-derived stop and target are unreachable on the committed wiring; the reachable fallback differs from the spec's rule, inning 1's FIX-013 recalculation never runs, and the docstrings name a `StrategySchema` type | B17-TG1, T1 | - |
+| SH-12 | ISSUE, minor | The effect-telemetry registry entry carries line numbers and a key name that do not match the baseline | B17-TG3, T1 | - |
+| SH-13 | ISSUE, latent | Simulated stops and targets are neither rounded nor snapped to the tick, while the real legs are | B17-TG1, T1 | - |
+| SH-14 | ISSUE, latent | Innings timestamps mix naive and offset forms in one column, and an unparseable trade time becomes "now" without a log | B17-TG3, T1 | - |
+| SH-15 | ISSUE, latent | The inning alert omits the entry price that the spec and the test's docstring require | B17-TG3, T1 | - |
+| SH-16 | ISSUE with MATCH parts | Four silent failure routes in the recorder: enrichment reads, the quote read, the trade read and the three best-effort inserts leave no trace | B18-TG1, T1 | - |
+| SH-17 | ISSUE, latent | A broker 429 on the recorder's post-fill quote read penalizes the "order" category used by protective and exit order calls, against "can NEVER block or fail trade execution" | B18-TG2, T1 | - |
+| SH-18 | ISSUE | A `slippage_pct` of 0.0 is stored as NULL, and zero prices or quantities are read as absent | B19-TG1, T1 | - |
+| SH-19 | ISSUE | Column meanings: `market_execution_context.ltp` holds the fill price, `captured_at` is the insert time, `recent_range_pct` and `exchange_timestamp` are never written, and `leg` takes values the schema comment does not list | B19-TG1, T1 | - |
+| SH-20 | ISSUE, minor, with MATCH part | The enrichment docstring says "all None on any miss" while a failure of the second read keeps the first read's values | B18-TG1, T1 | - |
+| SH-21 | ISSUE, latent | Fill figures substituted by the monitor reach the recorder unmarked and are stored as raw facts | B18-TG1, T1 | - |
+| SH-22 | ISSUE | The roll-up measures target slippage against `tgt_initial`, not the target leg recomputed from the fill, and stop slippage against `sl_initial`, not a stop moved later | B19-TG1, T1 | A11-49 |
+| SH-23 | ISSUE with MATCH parts | Sources of truth that can disagree between the records: exit price, exit reason, price band, ids and times | B19-TG2, T1 | - |
+| SH-24 | ISSUE | The three slippage tables have no FOREIGN KEY and no UNIQUE, `order_id` holds the internal id while `orders` is keyed by the broker id, and a repeated event adds duplicate rows | B19-TG2, T1 | - |
+| SH-25 | ISSUE with MATCH part | `market_execution_context` is written on every Live fill and read by no code | B19-TG2, T1 | - |
+| SH-26 | ISSUE | `publish` submits to the recorder's executors with no try, so a `RuntimeError` from `submit` would come before the synchronous handlers | B18-TG3, T1 | - |
+| SH-27 | ISSUE | Nothing calls `EventBus.shutdown`, whose docstring says "Call at process exit"; events queued in the recorder's executors may be lost at a stop | B18-TG3, T1 | - |
+| SH-57 | ISSUE, latent | The tracker's synchronous close runs on the live feed's single consumer thread, which also runs OP's exit-retry tick callback, so a slow close delays the retry of a failed exit for every symbol | B17-TG2, T1 | - |
+| SH-58 | ISSUE; runtime effect UNKNOWN / NOT ESTABLISHED | The recorder's post-fill quote read draws on the "quote" bucket that exit-path price reads share, with no priority, so the "NEVER blocks or affects trade execution" claim does not cover token competition | B18-TG2, T1 | - |
+| SH-59 | ISSUE, latent | A partially filled order that ends CANCELLED, FAILED or EXPIRED is published as `OrderPartiallyTerminated`, which the recorder does not subscribe, so its fill gets no execution or context row | B18-TG3, T1 | - |
+
+Source: raw/L09_issues.txt, table L09_ISSUES_AU6; section 25, row l09_issues.py.
+
+### 11.7 Part AU7 (AUDIT section 11.3)
+
+| Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries |
+|---|---|---|---|---|
+| LC-01 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | The two raw EXITING writes on A11 paths carry no from-state predicate, against the conditional write that the same fix family states as required in A13's flatten | B20-TG1, T1 | A11-53 |
+| LC-02 | ISSUE, with MATCH parts; runtime part UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | No per-trade lock or in-flight exit marker is shared by the A11 exit paths; the code permits duplicate broker actions within timing windows | B20-TG1, T1 | A11-54 |
+| LC-03 | ISSUE, with a MATCH part on the GTT route; KNOWN DEFECT considered, not given | On every A11 placement the broker call precedes the local record, so a stop or a raise between them leaves a broker order that no A11 structure holds | B20-TG2, T1 | A11-02, A11-55, A11-79 |
+| LC-04 | ISSUE, latent; KNOWN DEFECT considered, not given | A raise in the unguarded smart-target start-up step stops the start-up after the order monitor and the reconciler run, so the TGT retry thread is never started and no shutdown routine runs | B20-TG3, T1 | - |
+| LC-05 | ISSUE; what protects the position UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | After a restart an ENTRY leg still working at the stop is watched again by the order monitor but not by OP, so its fill returns at OP's dispatcher with no first protection and no log line | B20-TG2, T1 | A11-56 |
+| LC-06 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | The shutdown routine stops the A11 managers and the reconciler before the order monitor and the feed, so first placements, exit fills and exit retries still run in the window while their follow-up workers are stopped; SR's queued tasks can run after `store.close()` | B20-TG3, T1 | A11-02 |
+| LC-07 | ISSUE; occurrence UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | The shutdown window's rate-limit route: between the shutdown event and the order monitor's stop, a protective placement that waits for a token is aborted with an exception OP treats as a protection failure, ending in the emergency exit and the hard kill | B20-TG3, T1 | A11-04, A11-79 |
+| LC-08 | ISSUE, with a MATCH part; KNOWN DEFECT not considered: (a) fails (no mechanism) | The final handlers of the A11 escaping-exception routes write log records only; no log line raises an operator alert in-process, while one A12 comment says CRITICAL log lines are relayed | B20-TG4, T1 | A11-58 |
+| LC-09 | ISSUE, latent; KNOWN DEFECT considered, not given | A12's CHECK9 cascade guard counts only MARKET 'EOD' rows, while A11's emergency exit stores its 'EOD' row as LIMIT whenever it has a positive LTP | B21-TG1, T1 | - |
+| LC-10 | ISSUE, latent; KNOWN DEFECT considered, not given | The recovery adopt's TGT flag can be cleared by TRM's first attempt as "skipped_no_sl" before G5b places the SL, leaving the trade SL-only | B21-TG2, T1 | A11-59 |
+| LC-11 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | After A12's CHECK4 partial close the trade is left SL-only (no TGT flag), and exits that A12 places close no trade on the A11 side until CHECK1 marks it CLOSED_MANUAL | B21-TG2, T1 | A11-03, A11-64, A11-79 |
+| LC-12 | ISSUE, latent, with a MATCH part; KNOWN DEFECT considered, not given | The A11 tick sources agree for a finite positive cache tick but differ for an unknown symbol, a NaN tick and an infinite one, and two Decimal rounding implementations coexist | B21-TG3, T1 | - |
+| LC-13 | ISSUE, latent; runtime UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | No A11 exit path tests for a non-finite price: the `> 0` tests drop a NaN but keep +inf, and +inf ends in an escaping InvalidOperation on the emergency exit or in a refused close on the exit-fill path | B21-TG3, T1 | - |
+| LC-14 | ISSUE, with the unreached modules labelled; KNOWN DEFECT considered, not given | Order-status sets written as literals differ between A11 modules and from the stored vocabulary; on the reached path OP's resting-exit set differs from OP's own terminal set | B21-TG1, T1 | - |
+| LC-15 | ISSUE, with a MATCH part; disagreement in production UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | The A11 exit paths size and judge one position from five different quantity sources and two order-state sources, and no A11 path reconciles them | B21-TG4, T1 | A11-60 |
+| LC-16 | ISSUE, latent; a conflict between sources that the code resolves one way; KNOWN DEFECT considered, not given | A DELIVERY trade closed through an OP exit leg is costed as MIS and released as INTRADAY, while the GTT close of the same kind of trade uses CNC and DELIVERY | B21-TG4, T1 | A11-61 |
+| LC-25 | ISSUE; reach at the committed configuration NOT ESTABLISHED; KNOWN DEFECT considered, not given | The GTT close's compare-and-swap excludes EXITING, so a GTT fire on an EXITING delivery trade is treated as a duplicate: the gtt_state row is cleaned and nothing closes, costs or releases the trade on the A11 side | B21-TG1, T1 | A11-73 |
+
+Source: raw/L09_issues.txt, table L09_ISSUES_AU7; section 25, row l09_issues.py.
 
 ## 12. The UNKNOWN / NOT ESTABLISHED items
 

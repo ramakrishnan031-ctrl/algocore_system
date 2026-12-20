@@ -454,8 +454,34 @@ Found (raw/C07_inherited.txt):
   treatment; the AUDIT records A11's side only").
 Result: PASS.
 
-C08. Cross-topic handoffs and the boundary map
-STATUS: IN PROGRESS
+C08. Cross-topic handoffs and the boundary map — PASS
+Scripts and raw files: work/c08_handoffs.py -> raw/C08_handoffs.txt.
+Sources read (35a0516): AUDIT sections 5.5 (lines 2418-2450), 6.5 (4053-4073), 7.5 (5822-5844), 8.5 (7655-7678), 9.5
+(9314-9340), 10.5 (10336-10358), 11.5 (11661-11685); 13.1 (lines 11983-12245; rule line 11985); 12 (opening line
+11827) and 12.1 (lines 11836-11840); 15.2 (lines 13288, 13321); Open Issues Register A11 summary rows (lines
+6580-6584) and entries A11-01 to A11-05 (lines 6665-6737). No other topic's record or entry changed: C07.
+Found (raw/C08_handoffs.txt):
+- n.5 rows: AU1 24, AU2 11, AU3 14, AU4 14, AU5 18, AU6 14, AU7 15 = 110. Each names an owner topic or an A11 part
+  in its first cell: 95 name another topic (19 topics in all: A01 to A10 and A12 to A20); 15 name only A11 or other
+  A11 parts (pointers inside this AUDIT, for example AU1's "AU2 (this AUDIT)" to "AU7 (this AUDIT)", lines
+  2445-2449); none names neither (section A).
+- 13.1 against the n.5 rows (section B): 27 subsections (owner topics A01 to A20, other parts AU1 to AU7); 124 rows,
+  equal in number to the 124 that 13.1's own rule gives from the 110 n.5 rows; 123 identical (subsection, part and
+  place, first cell, rest of the row); one, AU1's "AU2 (this AUDIT)" row (5.5 line 2445; 13.1 line 12203), differs
+  only in its correction marker, "(Claude's independent check, CC-005)" in 5.5 against "(Claude's independent check,
+  CC-005, CF-3)" in 13.1, as AUDIT 15.2 records ("CF-3: the text of AC-005 is repeated in 13.1; corrected there too
+  (CC-005).", line 13321): no item.
+- Handoff rows by owner topic (n.5 rows naming the topic = 13.1 rows under it, section C): A01 7, A02 7, A03 7,
+  A04 7, A05 5, A06 3, A07 3, A08 2, A09 7, A10 18 (AU1 10), A12 7, A13 7, A14 7, A15 7, A16 1, A17 1, A18 2, A19
+  3, A20 1; A11 itself 4 (first cells such as "A03 schema (A11's own reads, writes and predicates)"); other A11
+  parts: AU1 1, AU2 3, AU3 3, AU4 4, AU5 2, AU6 1, AU7 4. A row naming two or more topics counts under each.
+- No other topic's record or register entry changed between 7b83e37 and 35a0516 (C07, sections A to C).
+- The three items OPEN FOR RAMA (section D): AUDIT 12, line 11827: "P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA:
+  nothing here answers, relabels, narrows or closes them"; each 12.1 quotation (lines 11836, 11838, 11840) keeps
+  "OPEN FOR RAMA"; A11-01 (P7-S129), A11-02 (P7-S130), A11-03 to A11-05 (P7-S132 SQ1 to SQ3): summary rows and
+  Status fields (lines 6677, 6692, 6707, 6722, 6737) "OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2
+  consideration: carried forward, not approved. Not a V2 design decision."
+Result: PASS.
 
 C09. Records observations, B22 and AUDIT 15.4
 STATUS: IN PROGRESS

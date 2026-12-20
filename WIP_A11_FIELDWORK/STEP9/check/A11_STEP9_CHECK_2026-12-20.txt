@@ -29,8 +29,46 @@ STATUS: IN PROGRESS
 2. PART A — THE CHECKS C1 TO C15
 --------------------------------
 
-C01. AUDIT records against the Audit Findings Register's A11 section — (verdict pending)
-STATUS: IN PROGRESS
+C01. AUDIT records against the Audit Findings Register's A11 section — AGREE on counts, IDs, classifications,
+status and finding cells (S9-D01, XF-36, found independently); DIFFERENCE S9-X01 (a count of line references) and
+S9-X02 (one cell opening, SB-45)
+STATUS: DONE
+My scripts and raw files: work/v01_records.py (with work/lib.py) -> raw/V01_records.txt.
+Sources read (35a0516): AUDIT record blocks ("##### <ID> — ") and n.4 tables of sections 5 to 11; 14.1 (table and ID
+lists); AFR A11 section: "Entries" line 1905, build note line 1907, findings table lines 2134 to 2346, "A11 counts"
+lines 2347 to 2353. The AUDIT's last commit is e00a1e4 (raw/V00_pins.txt), the commit the AFR's "AUDIT line N" names.
+Fields are read in both of the AUDIT's forms ("- **Name:**" in AU1 and AU7; "- Name:" in AU2 to AU6).
+My counts (raw/V01_records.txt, A to D):
+- 212 record blocks: 208 ISSUE or UNKNOWN in n.3, 4 MATCH blocks in n.4 (SB-02 L5718, SB-46 L5768, XF-20 L7628,
+  SH-28 L10319); 121 MATCH rows in n.4 tables. Per part (ISSUE/UNKNOWN/MATCH): AU1 20/1/19, AU2 32/1/18, AU3 31/3/12,
+  AU4 37/2/22, AU5 27/6/18, AU6 30/1/28, AU7 17/0/8; total 194/14/125 = 333, equal to 14.1 part by part; the found
+  IDs equal the 14.1 ID lists; no duplicated ID; FP-41 neither a block nor a row; no result against its place.
+- AFR: 208 rows of 15 cells = the 208 ISSUE and UNKNOWN blocks one to one, in the AUDIT's order; no MATCH ID entered.
+  "AUDIT record" cell = "<section>, <ID>": 208 of 208. Classification cell's first word = the result field's: 208 of
+  208, and each classification cell (without "(…)" and its line reference) is the opening of its result field: 208.
+- Finding cell against the title: 198 equal; 9 equal once the title's "Draft wording: «...»" is left out and the cell's
+  "(…)" set aside (RQ-07, RQ-08, RQ-09, RQ-10, RQ-24, RQ-31, SB-04, SB-19, SH-13), as AFR line 1907 says; 1 different:
+  XF-36 (AFR line 2260 against AUDIT line 7433): the title's result note "(ISSUE, minor)", which follows its draft
+  wording, is not in the cell.
+- "(AUDIT line N)" references in the six field cells: 1,248; 1,245 equal the start line of their field at 35a0516;
+  the other 3 are the evidence cells of RQ-13 (AFR 2171), SB-07 (2197) and SB-24 (2214), blocks with no evidence field,
+  whose cell says "no separate evidence field in the AUDIT record; its evidence is cited in its other fields" and
+  cites the block's heading line (AUDIT 3300, 4682, 5220).
+- Status: the 194 ISSUE rows "AGREED"; the 14 UNKNOWN rows "UNKNOWN / NOT ESTABLISHED (no treatment)". "Entries"
+  line 1905 (per-part ISSUE and UNKNOWN counts, the 14 UNKNOWN IDs) and "A11 counts" (194, 14, 208): equal.
+Against the drafting helper (results C01, lines 48 to 84; raw/C01_records.txt): every count, list and verdict above
+is the same (212 blocks, 4 MATCH blocks, 121 rows, 333 records; 208 rows one to one; 208 of 208; 198 + 9 + XF-36;
+status 194/14), except:
+- S9-X01: its results line 74 states "1,245 references, every one equal to the line of that field" in the six field
+  cells; I count 1,248 references in those cells; its raw file lists the three no-evidence cells apart ("no evidence
+  field", raw lines 386, 390, 392) and leaves their references out of the 1,245.
+- S9-X02: its results line 77 states "Cell openings ... 1,661 of 1,661 found in the field text" (beyond the C1
+  specification). SB-45's "Actual behaviour and effective value" cell (AFR 2225) begins "no non-test code constructs
+  SBM, SB-04): (1) A pass runs ..."; AUDIT line 5665 reads "- Actual behaviour and effective value (FACT about the
+  file; Latent: no non-test code constructs SBM, SB-04): (1) A ...". Read from the colon that closes the field name
+  and its parenthetical, the field text begins "(1) A pass", and the cell begins inside the parenthetical; the drafting
+  helper's field pattern (draft/work/lib.py line 94) ends the name at the first colon ("Latent:"), which gives the
+  cell's reading.
 
 C02. ISSUE treatments — (verdict pending)
 STATUS: IN PROGRESS

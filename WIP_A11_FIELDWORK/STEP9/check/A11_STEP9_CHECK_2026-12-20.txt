@@ -322,8 +322,45 @@ for the revision-history line counts the old and the new line, as mine does); fo
 the AFR = 38 + 18 (results line 483); 29 entries found and identical. Its quotation of AUDIT 4.3 line 1327 (results
 line 490) is exact. My OIR-entry, field and quotation tests add to its method; none contradicts its result.
 
-C08. Cross-topic handoffs and the boundary map — (verdict pending)
-STATUS: IN PROGRESS
+C08. Cross-topic handoffs and the boundary map — DIFFERENCE S9-X04
+STATUS: DONE
+My scripts and raw files: work/v08_handoffs.py -> raw/V08_handoffs.txt (A: the parts' handoff rows and the owners
+their first cells name; B: 13.1 against those rows; C: section 12 and the entries A11-01 to A11-05).
+Sources read (35a0516): AUDIT 5.5 (lines 2418 to 2450), 6.5 (4053 to 4073), 7.5 (5822 to 5844), 8.5 (7655 to 7678),
+9.5 (9314 to 9340), 10.5 (10336 to 10358), 11.5 (11661 to 11685); 13.1 (lines 11983 to 12245); section 12 (lines
+11825 to 11978; the 12.1 quotations at lines 11836, 11838, 11840); 15.2 (lines 13288, 13321); the Open Issues
+Register's A11 summary rows (lines 6580 to 6584) and entries A11-01 to A11-05 (headings at lines 6665, 6680, 6695,
+6710, 6725). No provenance file read for this check (Rama's B00 answers as my C04 found them).
+My results (raw/V08_handoffs.txt):
+- Handoff rows: AU1 24, AU2 11, AU3 14, AU4 14, AU5 18, AU6 14, AU7 15 = 110. Every first cell names an owner: 95
+  name a topic other than A11 (19 topics: A01 to A10, A12 to A20); 15 name only A11 or parts of this AUDIT (for
+  example AU1's "AU2 (this AUDIT)", line 2445); none names neither. 8 rows name two or more owners (for example AU6
+  line 10347 "A06, A07, A18 (...)", AU7 line 11683 "A16, A17, A19, A20").
+- 13.1: 27 groups (owner topics A01 to A20; other parts AU1 to AU7) and 124 rows = the 124 owners named in the 110
+  first cells. Every 13.1 row carries a part row (part and place, first cell, the other cells joined by " ‖ "): 123
+  identical; one, AU1's "AU2 (this AUDIT)" (5.5 line 2445; 13.1 line 12203), equal once its marker is set aside:
+  "(Claude's independent check, CC-005)" in 5.5, "(Claude's independent check, CC-005, CF-3)" in 13.1, as 15.2
+  records (line 13288, CC-005: "and the same text in 13.1 (CF-3)"; line 13321). Each part row stands under exactly
+  the owners its first cell names.
+- By owner (13.1 rows = part rows naming it; per part in my raw section A2): A01 7, A02 7, A03 7, A04 7, A05 5, A06 3,
+  A07 3, A08 2, A09 7, A10 18 (AU1 10), A11 4, A12 7, A13 7, A14 7, A15 7, A16 1, A17 1, A18 2, A19 3, A20 1; parts
+  of this AUDIT: AU1 1, AU2 3, AU3 3, AU4 4, AU5 2, AU6 1, AU7 4.
+- No other topic's record or register entry changed: my C07.
+- The three items: section 12's lead (line 11827: "P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA: nothing here
+  answers, relabels, narrows or closes them"); each 12.1 quotation (lines 11836, 11838, 11840) holds "OPEN FOR RAMA".
+  A11-01 (P7-S129), A11-02 (P7-S130), A11-03 to A11-05 (P7-S132 SQ1 to SQ3): each title names its item; the Status
+  fields (lines 6677, 6692, 6707, 6722, 6737) read in full "OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2
+  consideration: carried forward, not approved. Not a V2 design decision."; the summary rows (lines 6580 to 6584)
+  read "OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved",
+  without the last sentence. Rama's answer is OPEN for each in the B00 answer file (883c10a9, lines 9 to 13; my C04,
+  where the provenance copy was used only to confirm that the entries carry his answer as he gave it). No other A11
+  entry's Status begins "OPEN FOR RAMA".
+Against the drafting helper (results C08, lines 495 to 522; raw/C08_handoffs.txt): equal on the 110 rows per part,
+95 and 15, the 19 topics, 27 groups, 124 rows, 123 identical and the one marker difference (same lines, same 15.2
+lines), the counts by owner topic and part, and the section 12 and 12.1 lines. One difference, S9-X04: its results
+lines 519 to 521 give the summary rows and the Status fields one text, ending "not approved. Not a V2 design
+decision."; the summary rows (lines 6580 to 6584) end at "not approved" (its raw, lines 167 to 175, cuts them at
+"Phase 2 consideration"). The Status fields hold the full text, as it says. The items' status is not in question.
 
 C09. Records observations, B22 and AUDIT 15.4 — (verdict pending)
 STATUS: IN PROGRESS

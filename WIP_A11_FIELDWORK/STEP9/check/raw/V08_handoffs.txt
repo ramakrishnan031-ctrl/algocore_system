@@ -1,0 +1,126 @@
+V08 cross-topic handoffs and the boundary map (step9-checker, own script work/v08_handoffs.py)
+
+A. THE PARTS' HANDOFF SECTIONS
+A.AU1 section 5.5 lines 2418-2450: heading '### 5.5 Handoffs to other topics'; table headers 1 (line 2424: 4 cells); rows 24
+A.AU2 section 6.5 lines 4053-4073: heading '### 6.5 Handoffs to other topics'; table headers 1 (line 4060: 4 cells); rows 11
+A.AU3 section 7.5 lines 5822-5844: heading '### 7.5 Handoffs to other topics'; table headers 1 (line 5828: 3 cells); rows 14
+A.AU4 section 8.5 lines 7655-7678: heading '### 8.5 Handoffs to other topics'; table headers 1 (line 7662: 4 cells); rows 14
+A.AU5 section 9.5 lines 9314-9340: heading '### 9.5 Handoffs to other topics'; table headers 1 (line 9320: 3 cells); rows 18
+A.AU6 section 10.5 lines 10336-10358: heading '### 10.5 Handoffs to other topics'; table headers 1 (line 10340: 3 cells); rows 14
+A.AU7 section 11.5 lines 11661-11685: heading '### 11.5 Handoffs to other topics'; table headers 1 (line 11668: 3 cells); rows 15
+A. rows: 110 (AU1 24, AU2 11, AU3 14, AU4 14, AU5 18, AU6 14, AU7 15)
+A. rows whose first cell names no topic A01-A20 and no part AU1-AU7: 0
+A. rows naming both a topic and a part of this AUDIT: 3
+  BOTH AU4 line 7677 first cell 'Other A11 parts (each disposition there; AU4 gives only its side)'
+  BOTH AU6 line 10354 first cell 'AU2, AU3, AU4, AU5 (other A11 parts)'
+  BOTH AU6 line 10355 first cell 'AU7 (A11 consolidation)'
+A. rows naming two or more topics or parts: 8
+  MULTI AU3 line 5832 names A03+A11 ; first cell "A03 schema (A11's own reads, writes and predicates)"
+  MULTI AU4 line 7677 names A11+AU4 ; first cell 'Other A11 parts (each disposition there; AU4 gives only its side)'
+  MULTI AU5 line 9326 names A06+A10 ; first cell 'A06 or A10 (DUPLICATE_SYMBOL)'
+  MULTI AU6 line 10347 names A06+A07+A18 ; first cell 'A06, A07, A18 (signal processor guard and resume paths)'
+  MULTI AU6 line 10354 names A11+AU2+AU3+AU4+AU5 ; first cell 'AU2, AU3, AU4, AU5 (other A11 parts)'
+  MULTI AU6 line 10355 names A11+AU7 ; first cell 'AU7 (A11 consolidation)'
+  MULTI AU7 line 11675 names A06+A07 ; first cell 'A06, A07'
+  MULTI AU7 line 11683 names A16+A17+A19+A20 ; first cell 'A16, A17, A19, A20'
+A. rows whose first cell names A11: 4
+  A11 AU3 line 5832 first cell "A03 schema (A11's own reads, writes and predicates)"
+  A11 AU4 line 7677 first cell 'Other A11 parts (each disposition there; AU4 gives only its side)'
+  A11 AU6 line 10354 first cell 'AU2, AU3, AU4, AU5 (other A11 parts)'
+  A11 AU6 line 10355 first cell 'AU7 (A11 consolidation)'
+A. rows whose first cell names their own part: 1
+
+A2. ROWS PER PART AND NAMED OWNER (a row naming two is counted under each)
+  A01   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A02   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A03   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A04   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A05   AU2=1 AU3=1 AU4=1 AU6=1 AU7=1 ; total 5
+  A06   AU5=1 AU6=1 AU7=1 ; total 3
+  A07   AU3=1 AU6=1 AU7=1 ; total 3
+  A08   AU4=1 AU7=1 ; total 2
+  A09   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A10   AU1=10 AU2=1 AU3=1 AU4=2 AU5=2 AU6=1 AU7=1 ; total 18
+  A11   AU3=1 AU4=1 AU6=2 ; total 4
+  A12   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A13   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A14   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A15   AU1=1 AU2=1 AU3=1 AU4=1 AU5=1 AU6=1 AU7=1 ; total 7
+  A16   AU7=1 ; total 1
+  A17   AU7=1 ; total 1
+  A18   AU6=1 AU7=1 ; total 2
+  A19   AU3=1 AU5=1 AU7=1 ; total 3
+  A20   AU7=1 ; total 1
+  AU1   AU5=1 ; total 1
+  AU2   AU1=1 AU5=1 AU6=1 ; total 3
+  AU3   AU1=1 AU5=1 AU6=1 ; total 3
+  AU4   AU1=1 AU4=1 AU5=1 AU6=1 ; total 4
+  AU5   AU1=1 AU6=1 ; total 2
+  AU6   AU5=1 ; total 1
+  AU7   AU1=1 AU3=1 AU5=1 AU6=1 ; total 4
+
+B. SECTION 13.1 (lines 11983-12245)
+B. groups: 27 ; rows: 124
+  group A01  (line 11987): 7 rows
+  group A02  (line 11999): 7 rows
+  group A03  (line 12011): 7 rows
+  group A04  (line 12023): 7 rows
+  group A05  (line 12035): 5 rows
+  group A06  (line 12045): 3 rows
+  group A07  (line 12053): 3 rows
+  group A08  (line 12061): 2 rows
+  group A09  (line 12068): 7 rows
+  group A10  (line 12080): 18 rows
+  group A11  (line 12103): 4 rows
+  group A12  (line 12112): 7 rows
+  group A13  (line 12124): 7 rows
+  group A14  (line 12136): 7 rows
+  group A15  (line 12148): 7 rows
+  group A16  (line 12160): 1 rows
+  group A17  (line 12166): 1 rows
+  group A18  (line 12172): 2 rows
+  group A19  (line 12179): 3 rows
+  group A20  (line 12187): 1 rows
+  group AU1  (line 12193): 1 rows
+  group AU2  (line 12199): 3 rows
+  group AU3  (line 12207): 3 rows
+  group AU4  (line 12215): 4 rows
+  group AU5  (line 12224): 2 rows
+  group AU6  (line 12231): 1 rows
+  group AU7  (line 12237): 4 rows
+B. 13.1 rows whose place is not 'AUn, n.5': 0
+B. 13.1 rows matching no part row (part, first cell, the other cells): 1
+  UNMATCHED line 12203 group AU2 place AU1, 5.5 first 'AU2 (this AUDIT)'; part rows with that first cell: 2445
+    part line 2445: first difference at character 633: part "de's independent check, CC-005); first protection does not; (3) FP-03: TGTRetryM" / 13.1 "de's independent check, CC-005, CF-3); first protection does not; (3) FP-03: TGT"
+    equal once each '(Claude's independent check, ...)' marker is set aside: yes
+  PLACEMENT AU1 line 2445: named AU2, found under AU2(marker) (one copy differing only in the check marker)
+B. part rows found under exactly the topics and parts their first cell names: 109 identical, 1 with a copy differing only in the check marker ; otherwise: 0
+B. part rows naming a topic other than A11: 95 ; naming only A11 or parts of this AUDIT: 15 ; topics named (A11 aside): 19
+B. 13.1 row count = sum over part rows of the names in the first cell: 124 = 124
+
+C. THE THREE ITEMS OPEN FOR RAMA
+C. AUDIT section 12 lines 11825-11978; heading: ## 12. The three items OPEN FOR RAMA and the audit work that depends on them
+C. line 11827: P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA: nothing here answers, relabels, narrows or closes them, names an owner  [...]
+C. P7-S129 named on 6 lines of section 12 (first 11827)
+C. P7-S130 named on 37 lines of section 12 (first 11827)
+C. P7-S131 named on 2 lines of section 12 (first 11915)
+C. P7-S132 named on 25 lines of section 12 (first 11827)
+C. 12.1 line 11836: P7-S129 quotation holds 'OPEN FOR RAMA': yes
+C. 12.1 line 11838: P7-S130 quotation holds 'OPEN FOR RAMA': yes
+C. 12.1 line 11840: P7-S132 quotation holds 'OPEN FOR RAMA': yes
+C. A11-01 (OIR line 6665): title names P7-S129: yes; Status begins 'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)': yes; summary row line 6580 status cell begins the same: yes; summary cell 2 names P7-S129: yes; Resolution names OPEN: yes
+    fields: Evidence, Impact, Issue ID, Next action, Owner, Question or discrepancy, Raised with Rama, Resolution, Status, Topic
+    Status field line 6677; equal to the full text 'OPEN FOR RAMA (... 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V2 design decision.': yes; summary status cell equal to it: NO
+C. A11-02 (OIR line 6680): title names P7-S130: yes; Status begins 'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)': yes; summary row line 6581 status cell begins the same: yes; summary cell 2 names P7-S130: yes; Resolution names OPEN: yes
+    fields: Evidence, Impact, Issue ID, Next action, Owner, Question or discrepancy, Raised with Rama, Resolution, Status, Topic
+    Status field line 6692; equal to the full text 'OPEN FOR RAMA (... 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V2 design decision.': yes; summary status cell equal to it: NO
+C. A11-03 (OIR line 6695): title names P7-S132 SQ1: yes; Status begins 'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)': yes; summary row line 6582 status cell begins the same: yes; summary cell 2 names P7-S132 SQ1: yes; Resolution names OPEN: yes
+    fields: Evidence, Impact, Issue ID, Next action, Owner, Question or discrepancy, Raised with Rama, Resolution, Status, Topic
+    Status field line 6707; equal to the full text 'OPEN FOR RAMA (... 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V2 design decision.': yes; summary status cell equal to it: NO
+C. A11-04 (OIR line 6710): title names P7-S132 SQ2: yes; Status begins 'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)': yes; summary row line 6583 status cell begins the same: yes; summary cell 2 names P7-S132 SQ2: yes; Resolution names OPEN: yes
+    fields: Evidence, Impact, Issue ID, Next action, Owner, Question or discrepancy, Raised with Rama, Resolution, Status, Topic
+    Status field line 6722; equal to the full text 'OPEN FOR RAMA (... 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V2 design decision.': yes; summary status cell equal to it: NO
+C. A11-05 (OIR line 6725): title names P7-S132 SQ3: yes; Status begins 'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)': yes; summary row line 6584 status cell begins the same: yes; summary cell 2 names P7-S132 SQ3: yes; Resolution names OPEN: yes
+    fields: Evidence, Impact, Issue ID, Next action, Owner, Question or discrepancy, Raised with Rama, Resolution, Status, Topic
+    Status field line 6737; equal to the full text 'OPEN FOR RAMA (... 17-Dec-2026); Phase 2 consideration: carried forward, not approved. Not a V2 design decision.': yes; summary status cell equal to it: NO
+C. other A11 entries whose Status begins 'OPEN FOR RAMA': 0 (-)

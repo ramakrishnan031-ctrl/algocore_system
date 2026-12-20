@@ -22,7 +22,7 @@ L09_ISSUES_AU5 | L09_issues.txt | data rows 27 | SHA-256 8e62d197eb2ddac32b7fc55
 L09_ISSUES_AU6 | L09_issues.txt | data rows 30 | SHA-256 97510a66b9c30d394adf431509b9a04204647c54f55cb0f28fa27b226e6df214 | in record: YES
 L09_ISSUES_AU7 | L09_issues.txt | data rows 17 | SHA-256 042167a4366acbffc4a171f5a7259d2fcec659dcc6e365943ce3f84911bf9009 | in record: YES
 L10_IC | L10_ic_rs.txt | data rows 32 | SHA-256 94756721e12c89b4850534485e49b6aa9120223f1e2599e91ad6d2b473f0537b | in record: YES
-L10_RS | L10_ic_rs.txt | data rows 15 | SHA-256 20f874652088d818df08ca13b29c96c6d42cc6e1ec8ae720bf689e974350e564 | in record: NO
+L10_RS | L10_ic_rs.txt | data rows 15 | SHA-256 20f874652088d818df08ca13b29c96c6d42cc6e1ec8ae720bf689e974350e564 | in record: YES
 L11_OTHER | L11_questions.txt | data rows 10 | SHA-256 6b73c8e7013356bbf98000fa23cfbfec038d63b6d20940932df9b17df6eb5cec | in record: YES
 L11_QUESTIONS | L11_questions.txt | data rows 51 | SHA-256 1b0c64e00021ec331a19c855ffd9dac9807a47cbba98a207f26f21466b70e594 | in record: YES
 L12_13_1 | L12_handoffs.txt | data rows 27 | SHA-256 ceed3985f59cf7b44551b035d99e4a79ee74f1aff5efe664dc80155dd031f638 | in record: YES
@@ -31,4 +31,4 @@ L12_OIR_ENTRIES | L12_handoffs.txt | data rows 29 | SHA-256 884318caf33ceb18f09e
 L13_BATCHES | L13_decisions.txt | data rows 26 | SHA-256 12af36198eaddc6f071d41adaab965a5555f614ae575965c116940b70b8eaec9 | in record: YES
 L13_COMMITS | L13_decisions.txt | data rows 9 | SHA-256 b710feff4c86f499cac3dfb1b83edd66ca7bca22f59bffb8324e9a1408026546 | in record: YES
 
-blocks in raw files: 29; in the record verbatim: 25; placeholders left: 0
+blocks in raw files: 29; in the record verbatim: 26; placeholders left: 0

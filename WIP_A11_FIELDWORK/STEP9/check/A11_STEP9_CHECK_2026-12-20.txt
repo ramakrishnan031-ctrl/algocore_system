@@ -362,8 +362,53 @@ lines 519 to 521 give the summary rows and the Status fields one text, ending "n
 decision."; the summary rows (lines 6580 to 6584) end at "not approved" (its raw, lines 167 to 175, cuts them at
 "Phase 2 consideration"). The Status fields hold the full text, as it says. The items' status is not in question.
 
-C09. Records observations, B22 and AUDIT 15.4 — (verdict pending)
-STATUS: IN PROGRESS
+C09. Records observations, B22 and AUDIT 15.4 — AGREE
+STATUS: DONE
+My scripts and raw files: work/v09_records_obs.py -> raw/V09_records_obs.txt (A: the B22 sheet's items and record
+fields; B: Rama's answers, the read-back and its confirmation; C: the entries A11-62 to A11-83 and the B22 item ->
+entry table; D: AUDIT 15.4 and D-55; E: 13.2).
+Sources read: AUDIT (35a0516) 13.2 (lines 12246 to 12732; RESOLUTION section 10 items 1 to 8 at lines 12720 to
+12727) and 15.4 (rows 1 to 18 at lines 13351 to 13368); the Open Issues Register (35a0516): the A11 discussion note
+(line 6576), summary rows (lines 6641 to 6662) and entries A11-62 to A11-83 (lines 7580 to 7909); the Topic
+Completion Register (lines 5, 206, 208, 210); the Decision Register's D-55 (line 765; clauses (1) to (3) at line
+772). Provenance (pins MATCH; used only to confirm that each entry carries Rama's answer as he gave it): the B22 sheet,
+Revision 1 (70a2b402), Rama's answers (87a4d11d), the read-back (f361b893), his confirmation (9a955720).
+My results (raw/V09_records_obs.txt):
+- The sheet: 23 items, A1 to A7, B1 to B7, B8 to B20 (one group; its 13 sub-items B8 to B20 listed), C1 to C4, D, E,
+  F1, F2, each with a "Record IDs covered" field (E: "covered (no answer)", 15.4 rows 10, 11, 12, 13, 14, 15, 18).
+- Rama's answers file: an answer line for all 23: "- A1: OPEN" to "- B7: OPEN" (lines 12 to 25), "- B8 to B20: OPEN
+  as a group; no items split out." (line 26), "- C1: OPEN" to "- C4: OPEN" (lines 40 to 43), D "Please record OPEN."
+  (line 50), E "No answer is required. Preserve its existing treatment under D-55 (3)." (line 58), "- F1: OPEN. ..."
+  and "- F2: OPEN. ..." (lines 62, 63). The read-back's "So, per item (sheet order):" block (line 39, items at lines
+  40 to 48) gives the same, E as no answer within D-55 (3); the confirmation reads "Confirmed as written." (line 6).
+- The 22 answerable items have one entry each, in the sheet's order, A11-62 to A11-83 (table below); no entry for E.
+  For each of the 22: the title names the item; Status and summary status begin "OPEN (Rama answered OPEN,
+  19-Dec-2026)"; Resolution (2) gives Rama's answer OPEN, and every string it quotes as "his file's words" stands in
+  his answers file; "Raised with Rama" names 19-Dec-2026 and batch B22; the summary row's "records:" text equals the
+  sheet's "Record IDs covered" text (22 of 22). After the colon: A1 to B6 "no R1 or R2 decision. ..."; B7 and B8 to
+  B20 add "Phase 2 investigation input, under Rama's label ..."; C1 to C4 "the resolution is neither approved nor
+  rejected; the row stays visible ..."; D "the seven rows stay unresolved method, coverage and count points. ...";
+  F1 and F2 (C10, C11).
+  B22 item -> entry: A1 A11-62, A2 A11-63, A3 A11-64, A4 A11-65, A5 A11-66, A6 A11-67, A7 A11-68; B1 A11-69,
+  B2 A11-70, B3 A11-71, B4 A11-72, B5 A11-73, B6 A11-74, B7 A11-75, B8 to B20 A11-76; C1 A11-77, C2 A11-78, C3
+  A11-79, C4 A11-80; D A11-81; E no entry (no answer required); F1 A11-82; F2 A11-83.
+- 13.2: RESOLUTION section 10 items 1 to 7 are A1 to A7 (each entry's title names its item); item 8 (line 12727,
+  the manifest provenance) is no B22 item: D-55 (2) carries "the seven observations" (items 1 to 7) and D-55 (1)
+  the manifest provenance. The part-level IDs the sheet's B7 and B8 to B20 name stand in their parts' 13.2
+  subsections (RO-01 to RO-04, CI-01, CI-02, CI-03, CI-06 in AU1; O-03, O-04, I-06 in AU7).
+- 15.4: 18 rows; rows 1 to 4 (POINT FOR CLAUDE) have the status "resolution proposed at Revision 1 ...", each holding
+  "not approved by Rama", and are C1 to C4, A11-77 to A11-80 (titles "AUDIT 15.4 row 1" to "row 4"; Status "neither
+  approved nor rejected"); rows 5 to 9, 16, 17 (open points, status "open") are D, A11-81; rows 10 to 15 and 18
+  (seven "Deviation (process)" rows, the assembler's, status "open"; the lead says "every row stays open") are
+  section E: no entry, and no A11 entry or summary row names them; the OIR discussion note (line 6576) and the TCR
+  (lines 5, 206, 208, 210) say they were shown, required no answer and stay under D-55 (3), whose clause (3) covers
+  the deviations "of the assembler (Round 9)".
+Against the drafting helper (results C09, lines 524 to 558; raw/C09_records_b22.txt): equal on the 23 items, the
+answers, the read-back line 39 and the confirmation, the 22 entries and their order, the records 22 of 22, the
+Status and summary status 22 of 22, the item -> entry table, RESOLUTION items 1 to 7 and item 8 with D-55 (1) and
+(2), the 15.4 groups and their statuses, the discussion note line 6576, TCR line 210 and D-55 line 772. Its "Status
+wording" quotations are the leading parts of the fields (A1 to B6 also end "Not a V2 design decision."). My Resolution
+(2) quotation test and the 13.2 ID test add to its method; neither contradicts it.
 
 C10. Process deviations, each group kept distinct — (verdict pending)
 STATUS: IN PROGRESS

@@ -366,8 +366,58 @@ Found (raw/C05_unknown.txt):
   rows D-U-12 and D-U-13 and the five H34 rows P3-S112, P3-S115 to P3-S118): DISCREPANCY S9-D02.
 Result: PASS on A, B and C; DISCREPANCY S9-D02 on two of the seven stated row counts (D).
 
-C06. STUDY refined by the AUDIT
-STATUS: IN PROGRESS
+C06. STUDY refined by the AUDIT — PASS on the 197 points (one row, one disposition entry and at least one record
+each) and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097's 2.2 cell); POINTS S9-P01, S9-P02
+Scripts and raw files: work/c06_study_refined.py (with work/lib.py) -> raw/C06_study_refined.txt.
+Sources read (35a0516): AUDIT section 2.1 (table lines 190-204, column A); section 2.2 (lines 205-406: data rows
+A-001 to A-197; the matrix rule, line 188); each part's n.2.1 table (headings: 5.2.1 line 1464, 6.2.1 2749, 7.2.1
+4337, 8.2.1 6165, 9.2.1 7992, 10.2.1 9610, 11.2.1 10578); section 14.3 (rule line 12779, row A line 12783); the
+parts' own counts (8.2.1 line 6218, 8.6 line 7708, 7.6 line 5881, 11.6 line 11701); section 13.2 (lines
+12246-12732, with the quotation of RESOLUTION section 10, lines 12716-12727); git log and git diff of the STUDY and
+its nine evidence files.
+Method: the reading rules are in the script's docstring (disposition words counted outside parentheses and
+quotations; each 2.2 cell compared with the part's own row after whitespace normalisation; AUDIT 14.3's own kind
+rule applied as 14.3 states it, with its CC-029 correction for "cited only").
+Found (raw/C06_study_refined.txt):
+- 197 data rows in 2.2, keys A-001 to A-197 in order, each once, each with one part entry (no ";;"); per part AU1
+  17, AU2 29, AU3 29, AU4 44, AU5 30, AU6 30, AU7 18 = 197, equal to 2.1 column A (sections A to C).
+- 2.2 disposition cell against the part's own n.2.1 row (section F, summary): EQUAL 178; a prefix ending in "…" 17;
+  A-015 a prefix without "…" (S9-P02); A-097 different (S9-D03).
+- Disposition words on the 2.2 texts (section D): exactly one of the four words 158; two or three words 38
+  (CONFIRMED+EXTENDED 29, CONFIRMED+NARROWED 6, CONFIRMED+EXTENDED+NARROWED 1, CONFIRMED+NARROWED+EXTENDED 2); none 1
+  (A-097). Every part's own row opens with exactly one of the four words (section D3): CONFIRMED 171, CORRECTED 1
+  (A-137), EXTENDED 16, NARROWED 9 = 197; per part this agrees with the parts' own counts where they give them (AU4,
+  8.2.1 line 6218 and 8.6 line 7708: "CONFIRMED 37, EXTENDED 6, NARROWED 0, CORRECTED 1"; AU7, 11.6 line 11701:
+  "CONFIRMED 15 (A-003 with an EXTENDED part, LC-13), NARROWED 3 (A-010, A-013, A-018), CORRECTED 0, EXTENDED alone
+  0"; AU3, 7.6 line 5881: "none CORRECTED"). On combined dispositions and the two counting conventions: S9-P01.
+- AUDIT 14.3's own rule (one kind per entry; section D2), applied to the 2.2 texts, gives exactly 14.3 row A (line
+  12783): CONFIRMED 130; EXTENDED 48; NARROWED 15; CORRECTED 1; OPEN FOR RAMA 1 (A-005); allocation note 1 (A-103);
+  answered 1. Applied to the parts' own rows it gives CONFIRMED 131 and no "answered": the one difference is A-097,
+  whose 2.2 cell carries the words "whatever the broker answered" (S9-D03).
+- Record(s): every 2.2 record cell names at least one record; 203 distinct record IDs, all found among the AUDIT's
+  record blocks and MATCH rows. Against the part's own Record(s) cell: EQUAL 187; in 10 the 2.2 cell adds a record
+  that the part's own disposition cell names, none is lost: A-008 GT-02, A-011 XF-48, A-015 XF-60, A-019 FP-40,
+  A-020 FP-40, A-034 LC-05, A-041 RQ-09, A-086 SB-30, A-140 GT-02, A-180 SH-05 (A-034's 2.2 cell says "(Claude's
+  independent check, CC-013)").
+- STUDY corrections named by the AUDIT (raw sections G to I), listed for the record only; AUDIT 13.2, line 12248:
+  "No record of any topic and no STUDY statement is changed by them":
+  (a) RESOLUTION section 10 as quoted in 13.2, items 1 to 4 (lines 12720-12723): STUDY L448's file name; P4-S077's
+      last clause and STUDY P4 AP-44; STUDY 19.1 P7-S132 SQ1's "only through CHECK1" (holds before a restart only;
+      "SQ1 itself is not reworded."); EV-P7 P7-S117's H34 list omitting P3-S112 and P4-S135. Items 5 to 8 name no
+      STUDY statement. Their B22 items and register entries: C09.
+  (b) The one point whose disposition is CORRECTED: A-137 (P4 AP-44; record XF-36), 2.2 line 345.
+  (c) 36 table rows of 13.2 name a STUDY statement, an EV-P<n> file or the STUDY (raw section G, each with its
+      line), among them: AU1 RO-01 (P1-S021, P1-S145; "Wrong at the baseline on one point", line 12262), RO-02
+      (P1-S080; "Source omission", line 12263; the check's verdict CORRECTED, line 12278), RO-03 (P1-S117;
+      "Incomplete INTERPRETATION", line 12264); AU2 draft row 5 and check I-2 (P2-S208's index, lines 12315 and
+      12337), I-6 (STUDY P7-S132 SQ2, line 12341); AU4 check section F (P4-S077, CORRECTED, line 12470); AU5 check
+      section F row 2 (STUDY L448, line 12555); AU6 check section F (P6-S120 and P6-S140, CORRECTED, line 12633)
+      and I-1, I-2 (lines 12659, 12660); AU7 O-03 (line 12686; the check: CORRECTED, line 12697), I-04, I-05, I-06
+      (lines 12712-12714).
+- The STUDY and its nine evidence files: one commit each, 5b97a5a, and no difference between 5b97a5a and 35a0516
+  for any of the ten (section J): unchanged since their commit.
+Result: PASS on the coverage of the 197 points and on the STUDY being unchanged; DISCREPANCY S9-D03 (A-097); POINTS
+S9-P01 (combined dispositions, two counting conventions) and S9-P02 (A-015).
 
 C07. Inherited items and earlier topics
 STATUS: IN PROGRESS
@@ -428,9 +478,54 @@ S9-D02 (C05) AUDIT 2.3: two of the seven "Table rows in that subsection" counts 
     complete (C05, B and C).
   Handling: FOR CLAUDE.
 
+S9-D03 (C06) AUDIT 2.2, key A-097: the disposition cell quotes the part row's subject, not its disposition; AUDIT
+  14.3 counts that text as "answered".
+  Side 1: AUDIT, section 2.2, line 305, disposition cell: "AU4: Resting-exit cancel's result not read; CANCELLED
+    written whatever the broker answered"; line 188: "The disposition cell quotes, shortened where it ends in "…",
+    the cell of the part's own row that states the disposition or outcome"; section 14.3, row A, line 12783:
+    "CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; CORRECTED 1"
+    (14.3's rule, line 12779, gives this cell the kind "answered": raw/C06_study_refined.txt, section D2).
+  Side 2: AUDIT, section 8.2.1, line 6176: "| A-097 P4 AP-04 | Resting-exit cancel's result not read; CANCELLED
+    written whatever the broker answered | CONFIRMED (KNOWN DEFECT considered, not given) | XF-04 |" (header line
+    6171: "| Item | Subject in brief | Disposition | Record(s) |"): the 2.2 text is the row's "Subject in brief"; its
+    Disposition is "CONFIRMED (KNOWN DEFECT considered, not given)".
+  What differs: 2.2 gives A-097 no disposition word, where the part's own row gives CONFIRMED. On the parts' own
+    rows 14.3's rule gives CONFIRMED 131 and no "answered", against 14.3's "CONFIRMED 130" and "answered 1". The AU4
+    part's own count (8.2.1 line 6218; 8.6 line 7708: "CONFIRMED 37") counts A-097 as CONFIRMED (C06, section D3).
+  Handling: FOR CLAUDE.
+
 ========================================================================================================================
 4. POINTS
 STATUS: IN PROGRESS
+
+S9-P01 (C06) The 197 points: combined dispositions, counted by two stated conventions.
+  Side 1: AUDIT, section 14.3, line 12779: "the kind is the first of these words found in the entry, in this order:"
+    (the order puts CORRECTED, EXTENDED and NARROWED before CONFIRMED); row A, line
+    12783: "CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1;
+    CORRECTED 1": a disposition "CONFIRMED and EXTENDED" counts as EXTENDED.
+  Side 2: the parts count by the opening word: AU4, 8.2.1 line 6218 and 8.6 line 7708 ("CONFIRMED 37, EXTENDED 6,
+    NARROWED 0, CORRECTED 1"); AU7, 11.6 line 11701 ("CONFIRMED 15 (A-003 with an EXTENDED part, LC-13)"); AU4's
+    definition, 8.2.1 line 6167: "Disposition words: CONFIRMED (the point holds at 970aabf as the STUDY states it),
+    EXTENDED (it holds and the record adds a related fact), NARROWED, CORRECTED.": the same disposition counts as
+    CONFIRMED.
+  What needs judgement (no disagreement of fact): 38 of the 197 dispositions name two or three of the four words
+    (raw/C06_study_refined.txt, section D; for example A-019 "CONFIRMED, with an EXTENDED part", A-023 "CONFIRMED;
+    NARROWED for the resolver-None routes", A-066 "CONFIRMED and EXTENDED as to the facts; NARROWED as to the
+    result"). Each point has one disposition entry, and one kind under either convention; each convention is stated
+    where it is used, and each reproduces its own numbers (C06, sections D2 and D3; 14.3 apart from A-097, S9-D03).
+    Whether a combined disposition meets the plan's "each with one disposition", and which convention the
+    RECONCILED TOPIC RECORD quotes, is Claude's judgement.
+  Handling: FOR CLAUDE.
+
+S9-P02 (C06) A-015: an unescaped "|" in a code span splits the part's row; the 2.2 quotation stops there.
+  Side 1: AUDIT, section 11.2.1, line 10596: the Disposition cell contains "`isfinite|isnan|isinf`"; read as a
+    markdown table, the row has 6 cells instead of 4 (raw/C06_study_refined.txt, section F, "part rows with an
+    unescaped '|' inside the disposition text").
+  Side 2: AUDIT, section 2.2, line 223: the disposition cell ends "of `isfinite" (cut at the first "|"), without the
+    "…" that line 188 says marks a shortened quotation; its record cell "LC-13, XF-60" is complete.
+  What needs judgement (no disagreement of substance): formatting only; the disposition word (CONFIRMED) and the
+    records stand; a reader of 2.2 or of the rendered 11.2.1 table loses the rest of the cell.
+  Handling: FOR CLAUDE.
 
 ========================================================================================================================
 5. FOR STEP 10 — WHAT THE RECONCILED TOPIC RECORD MUST CARRY

@@ -268,3 +268,53 @@ def find_line(lines, pattern, start=0, end=None, regex=False):
         if (re.search(pattern, lines[i]) if regex else pattern in lines[i]):
             return i + 1
     return None
+
+
+# ---- added on resume 1 (20-Dec-2026, from C06 on); the functions above are unchanged ----
+
+def audit_ids(lines=None, recs=None):
+    """Every AUDIT record ID: the '##### <ID> — ' blocks (n.3 and n.4) and the MATCH table rows of n.4 whose first
+    cell is a record ID of the part, outside record blocks (the same rule as c01_records.py, section B).
+    Returns {ID: {"result", "line", "kind" ("block" or "row"), "part", "section"}}."""
+    if lines is None:
+        lines = show_lines(AUDIT)
+    if recs is None:
+        recs = parse_audit_records(lines)
+    ids = {}
+    for r in recs:
+        ids[r["id"]] = {"result": r["result"], "line": r["line"], "kind": "block", "part": r["part"],
+                        "section": r["section"]}
+    ranges = [(r["line"] - 1, r["end"]) for r in recs]
+    for part in PARTS:
+        sec = PART_SECTION[part]
+        s, e = section_range(lines, "### %d.4 " % sec)
+        pref = [k for k, v in PREFIX_PART.items() if v == part][0]
+        for i in range(s, e):
+            if any(a <= i < b for a, b in ranges):
+                continue
+            cells = split_row(lines[i])
+            if cells and re.fullmatch(pref + r"-\d{2}", cells[0]) and cells[0] not in ids:
+                ids[cells[0]] = {"result": "MATCH", "line": i + 1, "kind": "row", "part": part,
+                                 "section": "%d.4" % sec}
+    return ids
+
+
+def table_rows(lines, s, e):
+    """Data rows of the markdown tables between 0-based s and e: (1-based line, cells); header rows (the row
+    just above a separator) and separator rows are left out. Lines may carry a '> ' quotation prefix."""
+    out = []
+    for i in range(s, e):
+        ln = lines[i]
+        q = ln[2:] if ln.startswith("> ") else ln
+        c = split_row(q)
+        if not c:
+            continue
+        if all(set(x) <= set("-: ") and x for x in c):
+            continue
+        nxt = lines[i + 1] if i + 1 < len(lines) else ""
+        nq = nxt[2:] if nxt.startswith("> ") else nxt
+        nc = split_row(nq)
+        if nc and all(set(x) <= set("-: ") and x for x in nc):
+            continue
+        out.append((i + 1, c))
+    return out

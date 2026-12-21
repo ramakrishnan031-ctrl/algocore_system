@@ -4,7 +4,7 @@
 
 - The STUDY's handoff ledger (evidence file `A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md`, HO) marks each inherited item A (the A12 side to be examined in this AUDIT), R (carried by its re-reading statements) or C (context; not examined further unless A12 code carries it) (HO-P03). This section gives every item marked A its A12-side disposition: the AUDIT record(s) that examine it and the result on the A12 side. Each item keeps its owner topic's classification and status as recorded; nothing here re-opens, answers or closes a prior topic's item, and an Open Issues Register entry stays as recorded (D-13).
 - Wording of the result column: "ISSUE (record)" — the A12 side is an issue recorded in that record; "MATCH (record)" — the A12 side matches its sources; "no A12-side issue beyond the owner's record" — the A12 code was examined at the statements listed and adds nothing to the owner topic's finding; "UNKNOWN" — runtime not established.
-- Counts (from the HO tables; tool `ho_items.py`, working file, not committed): section 4.2, 6 rows; section 4.4, 80 entries; section 4.5, 33 records; section 4.6, 29 entries; total 148, as HO-P03 states. Items marked R (70 + 18 + 2 + the seventh A11 row) and C (6 + 2 + 3) are carried as recorded (section 4.7).
+- Counts (step A1 of section 1.5, from the HO tables; a working script, not committed): section 4.2, 6 rows; section 4.4, 80 entries; section 4.5, 33 records; section 4.6, 29 entries; total 148, as HO-P03 states. Items marked R (70 + 18 + 2 + the seventh A11 row) and C (6 + 2 + 3) are carried as recorded (section 4.7).
 
 ### 4.2 The six A rows under "Owner topic A12" (A11 AUDIT 13.1; HO section 4)
 
@@ -45,6 +45,13 @@
 | 12 | MIS auto-square-off | part AM (section 5) |
 | 13 | Stale-order sweep | AR-20 |
 | 14 | Closure classification | AR-07; AR-08; AR-38 |
+
+The two UNKNOWN items of the handoff ledger:
+
+| Item | Subject (short) | AUDIT record(s) | Result |
+|---|---|---|---|
+| HO-U01 | which inherited mechanisms acted on which days (A11-U-05 included) | AM-12; EQ-22; AR-24; EJ-13 | UNKNOWN / NOT ESTABLISHED (stays; every runtime part stays as its owner recorded it) |
+| HO-U02 | whether the restart route of HO-S010 occurred | EJ-11; EJ-13 | UNKNOWN / NOT ESTABLISHED (occurrence; the route itself re-proved on the A12 side by static reading, EJ-11) |
 
 ### 4.4 The 80 A entries of the A01 to A10 owner rows (HO section 5)
 
@@ -101,7 +108,7 @@
 | 101 | A04 CG-07 | — | AR-12 | no A12-side issue beyond the owner's record (CHECK1 and CHECK4 call the fail-open helper) |
 | 102 | A04 CG-08 | RC-S038, RC-S039 | AR-12 | ISSUE (AR-12; OIR A04-36) |
 | 103 | A04 CG-12 | EM-S061 | EQ-10 | ISSUE (minor, latent) |
-| 104 | A04 CG-15 | RC-S016 | AR-04 | UNKNOWN as recorded; the price basis is AR-04 |
+| 104 | A04 CG-15 | RC-S016 | AR-04; AR-12 | ISSUE on the A12 side (CHECK1's price basis, AR-04; CHECK4's full round trip per slice, AR-12); the owner's UNKNOWN on the estimated charges stays as recorded |
 | 106 | A05 XC-04 | EM-S051, EM-S061 | EQ-10 | ISSUE (minor, latent) |
 | 107 | A06 EV-04 | RC-S064 | AR-23 | ISSUE (AR-23) |
 | 110 | A06 XA-01 | SN-S023 | EJ-36 | no A12-side issue beyond the owner's record |
@@ -151,7 +158,7 @@
 | 22 | A03 U-17 | SN-S004 | EJ-02 | no A12-side issue beyond the owner's record |
 | 23 | A03 U-18 | SN-S004 | EJ-02 | no A12-side issue beyond the owner's record |
 | 25 | A03 G-23 | SN-S071 | EJ-12 | no A12-side issue beyond the owner's record |
-| 26 | A03 G-29 | SN-S071 | EJ-12 | UNKNOWN as recorded (OIR A03-46) |
+| 26 | A03 G-29 | SN-S071 | EJ-12 | no A12-side issue beyond the owner's record (BF writes one backup beside the database per committed run, BF L134, with no clean-up; A03's UNKNOWN stays as recorded; OIR A03-46) |
 | 29 | A04 CS-03 | RC-S005, RC-S008, RC-S010, EM-S017 | AR-02 | ISSUE (AR-02) |
 | 32 | A04 PR-08 | RC-S036, RC-S050 | AR-11 | ISSUE (latent) |
 | 33 | A04 PR-14 | EM-S053, EM-S054 | EQ-12 | ISSUE (minor, latent) |
@@ -194,7 +201,7 @@ Each entry stays as recorded; its history question is not answered here.
 | 20 | A03-37 (Q-22, P-21) | SN-S056 | EJ-06 | ISSUE (EJ-06) |
 | 21 | A03-39 (H-07, Q-05) | SN-S042, SN-S056 | EJ-01; EJ-06 | ISSUE ("VARIANCE" outside the schema list) |
 | 23 | A03-44 (D-14) | EM-S041 | EQ-40 | no A12-side issue beyond the owner's record |
-| 24 | A03-46 (G-29) | SN-S071 | EJ-12 | UNKNOWN as recorded |
+| 24 | A03-46 (G-29) | SN-S071 | EJ-12 | no A12-side issue beyond the owner's record (as A03 G-29, section 4.4); the entry stays as recorded |
 | 25 | A04-16 (OA-08) | RC-S050, RC-S064 | AR-15; AR-23 | ISSUE (AR-15, AR-23) |
 | 26 | A04-17 (OA-16, OA-15) | EM-S027, EM-S056, SN-S090, SN-S091 | AM-26; EQ-08; AR-16 | MATCH (MIS's protected MARKET, AM-26); ISSUE (EQ-08, AR-16); question Q-03 |
 | 27 | A04-19 (RD-07) | RC-S044, SN-S053 | AR-14; EJ-06 | ISSUE (AR-14, EJ-06) |

@@ -132,7 +132,7 @@ Examined in EJ-11 (section 8.3): which A12 rows are rebuilt into A11's fill map 
 - **Actual code path:** RPL L210-240; EVF L55-98; EBR L108-202 with CFG L477-479.
 - **Actual behaviour and effective value:** FACT: SN-S031, SN-S041, SN-S042, SN-S055. OPEN QUESTION: SN-S096 (whether `realised` is before or after charges; the pages read do not say).
 - **Evidence:** SN-S031, SN-S041, SN-S042, SN-S055, SN-S096; A04 CG-05, CG-15 (inherited).
-- **Result and classification:** ISSUE (intent conflict IC-10); OPEN QUESTION (the basis). FACT; HISTORICAL. KNOWN DEFECT not applicable.
+- **Result and classification:** ISSUE (intent conflict IC-10); OPEN QUESTION (the basis). FACT; HISTORICAL. KNOWN DEFECT not considered.
 - **Severity or impact:** not established: depends on the basis (SN-S096).
 - **Owner:** A12 (RPL, EVF, EBR); A10 and A11 (the local `net_pnl`, boundary).
 - **Cross-reference:** SN-P12; AR-04 (CHECK1's exit price); EJ-06.
@@ -144,8 +144,8 @@ Examined in EJ-11 (section 8.3): which A12 rows are rebuilt into A11's fill map 
 - **Intended behaviour and source:** CFG `circuit_breaker.force_close_time` comment: "force-cancel all pending entries + close all positions at this IST time" (CFG L738-740, IS-059); MAIN's callback comment: the earlier "will close all positions" wording removed; EOD closes intraday at 15:17 (MAIN L688-724, IS-040); M22 EOD5 and LD EOD4: resume only a kill EOD set (IS-071, IS-094); the crash-test report: "Kill switch inactive at EOD (auto_resume)" (IS-140; paper, earlier code, HISTORICAL; outside the live-only scope). HISTORICAL.
 - **Actual code path:** OM L794-867 (cancels tracked entry legs, then the callback); MAIN L688-724 (`soft_kill(reason="circuit_breaker_force_close_15:15")`); EOD L380-392 (no soft kill when one is active), L536-544 (resume only if EOD set it); KS L119-125 (scheduled reasons).
 - **Actual behaviour and effective value:** FACT: SN-S080 to SN-S083. INTERPRETATION: SN-S083 (the kill held for the rest of the day; EOD's resume reached only when the force close had not fired by 15:17); the CFG comment does not match the code (SN-S084).
-- **Evidence:** SN-S080 to SN-S085; EM-S047; A04 MO-17, OIR A04-23 (inherited).
-- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not applicable (the held kill matches LD EOD4's rule; the text does not).
+- **Evidence:** SN-S080 to SN-S085; EM-S003 (the CFG comment); EM-S047; A04 MO-17, OIR A04-23 (inherited).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered (the held kill matches LD EOD4's rule; the text does not).
 - **Severity or impact:** not minor for the operator's reading of the kill state after the close (it is on every evening, IA-P8-05 (a), HISTORICAL); minor for the CFG comment.
 - **Owner:** A12 (the effect on the close); A04 (the force-close mechanics, MO-17); A13 (the kill state).
 - **Cross-reference:** SN-P10, SN-P17; EQ-01, EQ-02; EJ-10.
@@ -157,8 +157,8 @@ Examined in EJ-11 (section 8.3): which A12 rows are rebuilt into A11's fill map 
 - **Intended behaviour and source:** the P1 design: EBR cron `critical: true`, "monitored (writes a cron_heartbeat)"; ISSUES and UNVERIFIED at CRITICAL "once authoritative, INFO in shadow" (IS-119); CRG declares EBR `critical: true` (IS-061); the runbook's EOD table (IS-130). HISTORICAL.
 - **Actual code path:** EVF L209-226, L241; EBR L410-420, L337-430; no HeartbeatTimer in EVF or EBR (SN-S004, SN-S017).
 - **Actual behaviour and effective value:** INTERPRETATION: SN-S101, SN-S103. With `critical: true` declared, the wrapper that would raise a CRITICAL for a failed critical job is not used by EVF and EBR.
-- **Evidence:** SN-S004, SN-S017, SN-S033, SN-S051, SN-S100 to SN-S103.
-- **Result and classification:** ISSUE (with a MATCH part: INFO in shadow is what the design and CFG intend). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not applicable.
+- **Evidence:** SN-S004, SN-S006 (no script reads the in-process close's log row), SN-S017, SN-S033, SN-S051, SN-S100 to SN-S103.
+- **Result and classification:** ISSUE (with a MATCH part: INFO in shadow is what the design and CFG intend). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered.
 - **Severity or impact:** not minor: a failing verification job raises no alert of its own.
 - **Owner:** A12 (EVF, EBR); A16 (the heartbeat wrapper and drift check).
 - **Cross-reference:** SN-P13; EJ-02; EJ-05; EJ-06.
@@ -171,7 +171,7 @@ Examined in EJ-11 (section 8.3): which A12 rows are rebuilt into A11's fill map 
 - **Actual code path:** MAIN L2257-2265 (`clear_stale_state(today)`, `auto_clear_scheduled_kill()`); KS L366-441 (scheduled reason, not HARD_KILL, no OPEN, PARTIAL or PENDING_FILL trade of any product); MAIN L2268-2290 (HALT, exit 4 without `--resume`).
 - **Actual behaviour and effective value:** FACT: SN-S110, SN-S112. INTERPRETATION: SN-S111 (a same-day restart after 15:15 with a carried delivery trade open stops in HALT until a manual resume; with no open trade it clears; the next day's boot clears it). Whether such a restart happened is UNKNOWN / NOT ESTABLISHED (SN-U04).
 - **Evidence:** SN-S110 to SN-S112.
-- **Result and classification:** ISSUE (documentation conflict IC-09). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not applicable.
+- **Result and classification:** ISSUE (documentation conflict IC-09). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered.
 - **Severity or impact:** not minor: an operator following either document can misjudge a restart.
 - **Owner:** A13 (the clears and the HALT); A12 (the effect on the close); the documents' owner (A13 and A16, boundary).
 - **Cross-reference:** SN-P14; SN-U04; EJ-08.
@@ -184,10 +184,10 @@ Examined in EJ-11 (section 8.3): which A12 rows are rebuilt into A11's fill map 
 - **Actual code path:** ORC L340-413 (counters and sets in memory); MAIN L3952 (`order_monitor.rehydrate_from_store`), L3955 (`order_placer.rehydrate_fill_map`); SS L1041-1078 (non-terminal orders of any trade, statuses PENDING, SUBMITTED, OPEN, PARTIAL, TRIGGER_PENDING); OP L816-834 (legs SL, TGT, EOD); OP L415-419, L2299 (leg EOD → exit reason EOD_SQUAREOFF); `orders/order_manager.py` L99-109 (EOD_SQUAREOFF → OWN_EOD, SL_HIT → OWN_SL).
 - **Actual behaviour and effective value:** FACT: SN-S115; after a restart the EOD PASS 2 and promotion rows (status 'OPEN'), CHECK9's emergency row and G5b's SL row (status 'PENDING') are re-tracked and put in the fill map. INTERPRETATION (HO-P02, lead 2's restart route, re-proved on the A12 side by static reading): a fill of such a row after a restart closes the trade through the order placer's exit-fill handler with closure OWN_EOD or OWN_SL; the same fill without a restart leaves the trade OPEN until CHECK1 (AR-07, EQ-17); EOD residual exits and MIS exits have no row and are not rebuilt. Whether the restart route occurred is UNKNOWN / NOT ESTABLISHED (HO-U02).
 - **Evidence:** SN-S113 to SN-S117; HO-S010; RC-S071, RC-S074; A04 MO-09 (inherited).
-- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not applicable. Who follows exits placed by A12 stays OPEN FOR RAMA under OIR A11-03 (carried; not resolved here).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered. Who follows exits placed by A12 stays OPEN FOR RAMA under OIR A11-03 (carried; not resolved here).
 - **Severity or impact:** not minor: the closing path, the capital release and the closure label of one exit depend on whether the process restarted.
 - **Owner:** A12 (ORC, EOD rows); A11 and A10 (the fill map and handler, boundary); A04 (the order monitor).
-- **Cross-reference:** SN-P17; HO-P02; lead 2 and lead 6 (section 4.3); EQ-17; AR-07; AR-15; OIR A11-03, A11-64 (inherited).
+- **Cross-reference:** SN-P17; HO-P02; HO-U02 (occurrence, EJ-13); lead 2 and lead 6 (section 4.3); EQ-17; AR-07; AR-15; OIR A11-03, A11-64 (inherited).
 - **Rama:** not needed (OIR A11-03 carried).
 
 ##### EJ-12 — `backfill_closure_source_w8.py` is fixed to the live database with no `--db` option, its `--revert-file` writes without `--commit`, it leaves `exit_mechanism` NULL, and its figures "against production" are HISTORICAL; it is unscheduled and "NOT RUN" by its own text (ISSUE (minor))
@@ -197,7 +197,7 @@ Examined in EJ-11 (section 8.3): which A12 rows are rebuilt into A11's fill map 
 - **Actual code path:** BF L66, L95-109 (fixed path); L195-196, L299-316 (revert before the commit test); L240-247 (no mechanism).
 - **Actual behaviour and effective value:** FACT: SN-S070 to SN-S074. Whether BF was run is UNKNOWN / NOT ESTABLISHED (SN-U02).
 - **Evidence:** SN-S070 to SN-S075.
-- **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT not applicable.
+- **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT not considered.
 - **Severity or impact:** minor: basis — a one-shot script, unscheduled; `closure_source` is read by the dashboard and the backfill only (RC-S072).
 - **Owner:** A12 (BF).
 - **Cross-reference:** SN-P01, SN-P09; SN-U02; AR-08 (the re-typed literals).
@@ -213,14 +213,14 @@ Examined in EJ-11 (section 8.3): which A12 rows are rebuilt into A11's fill map 
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED.
 - **Severity or impact:** not established.
 - **Owner:** A12.
-- **Cross-reference:** EJ-01, EJ-04, EJ-06, EJ-10, EJ-11, EJ-12; lead 7 (section 4.3).
+- **Cross-reference:** HO-U01; EJ-01, EJ-04, EJ-06, EJ-10, EJ-11, EJ-12; lead 7 (section 4.3).
 - **Rama:** not needed.
 
 ### 8.4 MATCH records
 
 | ID | Area and flow | Intended behaviour and source (HISTORICAL) | Actual code path and behaviour (FACT unless marked) | Evidence | Result; owner; cross-reference |
 |---|---|---|---|---|---|
-| EJ-30 | The four scheduled jobs and their order | CRG (IS-061); the P1 design's cron slot: EBR after RP and after settle, alongside EVF in shadow (IS-119) | RP 15:45, EC 15:50, EVF 15:55, EBR 15:58, market days only | SN-S001, SN-S002 | MATCH (the dependency issues are EJ-09). Owner A16 (declarations); A12 |
+| EJ-30 | The four scheduled jobs and their order | CRG (IS-061); the P1 design's cron slot: EBR after RP and after settle, alongside EVF in shadow (IS-119) | RP 15:45, EC 15:50, EVF 15:55, EBR 15:58, market days only | SN-S001, SN-S002, SN-S005 (the later jobs and the scripts' stated places in the order) | MATCH (the dependency issues are EJ-09). Owner A16 (declarations); A12 |
 | EJ-31 | EBR standalone with its own credentials | The P1 design: standalone, process-independent, `_resolve_credentials` (IS-119); EBR L4-8 (IS-037) | EBR L376-384, L432-438 | SN-S050, SN-S052 | MATCH. Owner A12 |
 | EJ-32 | EBR never VERIFIED on an unread broker dimension | The P1 design: "broker-unreachable ⇒ UNVERIFIED ... never a false VERIFIED" (IS-119) | EBR L108-202: a None broker field makes its dimension UNVERIFIED and the overall UNVERIFIED | SN-S055 | MATCH for positions, orders and P&L (LEDGER and MARGIN are EJ-06). Owner A12 |
 | EJ-33 | EBR consumes RP's rows | The P1 design: any non-OK `position_reconciliation` row stops VERIFIED (IS-119) | EBR L249-282 (`position_recon_issue`); L108-202 | SN-S054, SN-S055 | MATCH (a failed RP leaves no rows, EJ-02). Owner A12 |

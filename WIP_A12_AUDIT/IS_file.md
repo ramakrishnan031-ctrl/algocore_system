@@ -12,7 +12,7 @@
 
 - One IS number per passage or group of adjacent passages of one file with one subject. Line numbers are at `970aabf3`.
 - Every legacy source is HISTORICAL as an intent source (a statement of what someone intended at the time); a code text describes intent, the code itself is the actual behaviour. The broker pages are FACT (web, 21-Dec-2026) for what they say on that date. Attributions to Rama inside legacy files are HISTORICAL legacy attributions, not project decision records (section 4).
-- Short names: as in the AUDIT, section 1 (MIS, MST, MBL, EOD, ORC, CC, CS, RP, EC, EVF, RPL, EBR, BF, MAIN, SCH, KS, OM, OP, ZA, SS, CFG, CRG, M22, M25, LD).
+- Short names: as in the AUDIT, section 1.7 (MIS, MST, MBL, EOD, ORC, CC, CS, RP, EC, EVF, RPL, EBR, BF, MAIN, SCH, KS, OM, OP, ZA, SS, CFG, CRG, M22, M25, LD).
 - No identifier of the legacy broker account and no machine path from the crontab is reproduced (D-07).
 
 ## 2. Sources by family
@@ -218,6 +218,8 @@
 |---|---|---|
 | Code docstrings and comments | IS-001 to IS-048 | AM, EQ, AR, EJ |
 | Configuration and the cron registry | IS-050 to IS-062 | AM, EQ, AR, EJ |
+| Environment variables (by name only) | read in the code: `TRADING_MODE` (EBR L344, EVF L204, RPL L311, RP L352; default "live"; the paper branch is outside the scope), the generic `ZERODHA_API_KEY` and `ZERODHA_ACCESS_TOKEN` (RPL L99-100, RP L131-132) and the per-account variable that the account registry names (RP L109; the registry not opened); their intent texts are IS-033 and IS-119 | EJ (EJ-01, EJ-02) |
+| Function and variable names; log and alert texts | read with the code texts of section 2.1 and the configuration keys of section 2.2 (for example the key name `auto_resume_kill_switch` in IS-054 and the alert and log texts of IS-006, IS-028, IS-030 and IS-033) | AM, EQ, AR, EJ |
 | Module instructions | IS-070 to IS-080 | EQ, AR |
 | Locked decisions | IS-090 to IS-100 | AM, EQ, AR |
 | Design, audit and incident records | IS-110 to IS-126 | AM, EQ, AR, EJ |

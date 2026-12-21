@@ -1,4 +1,4 @@
-## 7. Part AR — The order reconciler: the cycle, CHECK1 to CHECK9, closure classification, stuck EXITING, G5b, the stale-order sweep and the interactions with the square-offs (STUDY sections 3 and 5; evidence file `A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md`)
+## 7. Part AR — The order reconciler: the cycle, CHECK1 to CHECK9, closure classification, stuck EXITING, G5b, the stale-order sweep and the interactions with the square-offs (STUDY sections 5, 6 and 9.4; evidence file `A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md`)
 
 ### 7.1 Scope, method and the intent-source search record
 
@@ -19,7 +19,7 @@
 | RC-P05 | `exit_mechanism` never written; `exit_reason` 'MANUAL' for own exits | AR-05 | ISSUE (minor) |
 | RC-P06 | unknown product closes silently without release | AR-06 | ISSUE |
 | RC-P07 | system exits without rows classified external and alerted CRITICAL | AR-07 | ISSUE |
-| RC-P08 | stuck EXITING: 30-minute minimum and symbol-keyed test | AR-30; AR-01 | MATCH (the symbol key is AR-01's) |
+| RC-P08 | stuck EXITING: 30-minute minimum and symbol-keyed test | AR-30; AR-01 | MATCH for stuck EXITING (AR-30); ISSUE (latent) for the symbol key (AR-01) |
 | RC-P09 | CHECK2 named "ORPHAN_ADOPTION" adopts nothing; the undated "Rama's decision" | AR-10 | ISSUE; OPEN FOR RAMA (Q-01) |
 | RC-P10 | oversell and kill flattens without product check, row or protection | AR-11; AR-16; AR-31 | ISSUE (latent) for the oversell flatten; the protection is AR-16's; the kill path's product rules MATCH |
 | RC-P11 | CHECK4 cancels both legs, leaves at most an SL; round-trip charge per slice; no row financials; repeated alerts | AR-12 | ISSUE |
@@ -86,7 +86,7 @@
 - **Actual code path:** ORC L816-1097 (the cycle, RC-S006); tiers "CRITICAL" at the oversell flatten, the in-flight orphan and the duplicate-exit re-place (RC-S009); CHECK9's `_emergency_market_close` (L3019-3155, RC-S050); G5b checks no kill (RC-S056); the auth counter counts cycles (L717-736, RC-S010); CFG L142 `force_intraday_only: false` (RC-S037).
 - **Actual behaviour and effective value:** FACT: each text above describes behaviour other than the code's (RC-S009, RC-S037, RC-S048, RC-S056).
 - **Evidence:** RC-S006, RC-S009, RC-S010, RC-S037, RC-S048, RC-S056.
-- **Result and classification:** ISSUE (minor). FACT. KNOWN DEFECT not applicable (no behaviour fails).
+- **Result and classification:** ISSUE (minor). FACT. KNOWN DEFECT not considered (no behaviour fails).
 - **Severity or impact:** minor: basis — texts only; no order, exit, close, status, capital or alert changes.
 - **Owner:** A12 (ORC).
 - **Cross-reference:** RC-P03; AR-15; AR-17.
@@ -112,7 +112,7 @@
 - **Actual code path:** SS L1794-1822 (`exit_reason='MANUAL'`); ORC L1339-1343 (`set_trade_closure_axes(trade_id, closure_source)`, no mechanism); EOD's summary (EM-S063).
 - **Actual behaviour and effective value:** FACT: `exit_mechanism` is not written by CHECK1 (NULL for a new value) and `exit_reason` stays 'MANUAL' (RC-S017, RC-S020).
 - **Evidence:** RC-S017, RC-S020; EM-S063.
-- **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT not applicable.
+- **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT not considered.
 - **Severity or impact:** minor: basis — the columns are read by the dashboard and the backfill only (RC-S072); no order, exit, close, status, capital or alert changes.
 - **Owner:** A12 (ORC, CS).
 - **Cross-reference:** RC-P05; EQ-17; AR-08.
@@ -137,7 +137,7 @@
 - **Intended behaviour and source:** the contract's table: `OWN_EOD` "our EOD square-off leg filled", written by `eod_squareoff`; `OWN_KILL` "kill-switch flatten / orphan sweep" (IS-112); its purpose (IS-110). The first principle requires positive evidence before an own verdict (IS-111), which a row-less exit cannot give. HISTORICAL.
 - **Actual code path:** CC L33, L92-162 (only SL, TGT and EOD rows of the trade can be named); MIS exits write no row (EM-S029); EOD residual exits write none (EM-S061); ORC L1949-1952, L2332-2340 (flattens write none).
 - **Actual behaviour and effective value:** INTERPRETATION: each such close is classified EXTERNAL and alerted CRITICAL when the release succeeds (RC-S023). How often this happened is UNKNOWN / NOT ESTABLISHED (RC-U01).
-- **Evidence:** RC-S022, RC-S023; EM-S029, EM-S061; AM-05.
+- **Evidence:** RC-S022, RC-S023; EM-S029, EM-S061; AM-05; RC-S025 (HISTORICAL: the classifier's own measurement of 26-Jul-2026, own closes recorded as CLOSED_MANUAL).
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (d) fails (the first principle intends a CRITICAL where no own row exists). Not given.
 - **Severity or impact:** not minor: own exits raise CRITICAL "RMS/MANUAL CLOSE" alerts.
 - **Owner:** A12 (MIS, EOD, ORC).
@@ -151,7 +151,7 @@
 - **Actual code path:** no write of `closure_source` in `capital/kill_switch.py` or EOD (repository search); `orders/order_manager.py` L99-109, L620-628 (maps SL_HIT, TGT_HIT, EOD_SQUAREOFF; OWN_KILL only when a caller passes it; OP L2370-2378 passes none); BF L92 (`{"SL": "OWN_SL", "TGT": "OWN_TGT", "EOD": "OWN_EOD"}`); CC L31-33 (any 'EOD' row names OWN_EOD).
 - **Actual behaviour and effective value:** FACT: CHECK1 (through the classifier) and `close_trade` are the runtime writers; OWN_KILL is never produced; BF L92 holds a third copy of the literals; by static reading the pin test's scan, which excludes only test and build folders, would list BF L92 (the test was not run). OWN_EOD names EOD's exits, the reconciler's emergency close and A11's emergency exit without distinction (RC-S071).
 - **Evidence:** RC-S021, RC-S024, RC-S071, RC-S072; SN-S070; A11 GT-17 (inherited).
-- **Result and classification:** ISSUE (minor). FACT; HISTORICAL; INTERPRETATION (the test's result). KNOWN DEFECT not applicable.
+- **Result and classification:** ISSUE (minor). FACT; HISTORICAL; INTERPRETATION (the test's result). KNOWN DEFECT not considered.
 - **Severity or impact:** minor: basis — the column is read by the dashboard and the backfill only (RC-S072).
 - **Owner:** A12 (CS, CC, BF); A13 (a kill-switch producer, if any is intended); A11 (`close_trade`'s caller).
 - **Cross-reference:** RC-P25 (the OWN_EOD part); AR-05; AR-07; EJ records on the backfill (section 8).
@@ -173,11 +173,11 @@
 ##### AR-10 — CHECK2's policy for a broker position with no local trade differs in every source: M25 "CRITICAL ... soft_kill ... Do NOT attempt auto-adoption"; LD RC5 "publish CapitalDriftDetected"; the code (FIX-182, "Per Rama's decision") logs once at INFO and leaves it; the 22-Jul note calls that policy "inverted on a system-only account"; MIS squares the same positions (ISSUE; OPEN FOR RAMA)
 - **Area and flow:** `_check2_orphan_adoption` (ORC L1796-1885) and its human-order set; the MIS square-off's selection (EM-S018).
 - **Issue category:** intended against actual (conflicting sources); consistency across components.
-- **Intended behaviour and source:** M25 CHECK 2: "UNRECOVERABLE (halt). Log CRITICAL. Send CRITICAL alert ... Trigger soft_kill (unknown position = uncontrolled risk). Do NOT attempt auto-adoption" (IS-076); LD RC5 (b) ORPHAN_ADOPTION: publish `CapitalDriftDetected` (IS-097); ORC L1800-1809: "Per Rama's decision the system manages only system trades: we do NOT adopt, protect, or flatten it" (IS-022; undated attribution, RC-S032); the 22-Jul orphan-adoption note: the broker account is system-only, so "an untracked position is a system tracking-loss" and the human-order policy "is inverted" (IS-121; HISTORICAL attribution, the account identifier not reproduced); the MIS IDEA record: "Any repair has to choose a policy deliberately" (IS-116). All HISTORICAL; no project record of Rama's intent (section 3, RS).
+- **Intended behaviour and source:** M25 CHECK 2: "UNRECOVERABLE (halt). Log CRITICAL. Send CRITICAL alert ... Trigger soft_kill (unknown position = uncontrolled risk). Do NOT attempt auto-adoption" (IS-076); LD RC5 (b) ORPHAN_ADOPTION: publish `CapitalDriftDetected` (IS-097); ORC L1800-1809: "Per Rama's decision the system manages only system trades: we do NOT adopt, protect, or flatten it" (IS-022; undated attribution, RC-S032); the 22-Jul orphan-adoption note: the broker account is system-only, so "an untracked position is a system tracking-loss" and the human-order policy "is inverted" (IS-121; HISTORICAL attribution, the account identifier not reproduced); the MIS IDEA record: "Any repair has to choose a policy deliberately" (IS-116). All HISTORICAL; no project record of Rama's intent (the intent-sources file, section 4).
 - **Actual code path:** ORC L1796-1885 (no adoption, no soft kill, no `CapitalDriftDetected`; INFO once a day; a WARNING naked alert once; RECOVERABLE); `_detect_system_oversell` and `_flatten_system_oversell` for the system's own oversell (L1892-1984); MIS selects every broker MIS position, with no ownership filter (EM-S018).
 - **Actual behaviour and effective value:** FACT: an untracked position is recorded and left (RC-S031); CHECK2 skips symbols with an EXITING trade (RC-S030).
 - **Evidence:** RC-S030 to RC-S032; EM-S018; A11 LC-03 (inherited).
-- **Result and classification:** ISSUE (intent conflict IC-07). FACT; HISTORICAL. KNOWN DEFECT not applicable (the intent is in conflict). OPEN FOR RAMA.
+- **Result and classification:** ISSUE (intent conflict IC-07). FACT; HISTORICAL. KNOWN DEFECT not considered (the intent is in conflict). OPEN FOR RAMA.
 - **Severity or impact:** not minor: an untracked position gets no protection, kill or adoption from the reconciler, while MIS flattens it at the cutoff.
 - **Owner:** A12 (ORC, MIS).
 - **Cross-reference:** RC-P09; AM-03 (MIS squares human positions); IC-02 and IC-07 (section 3); question Q-01.
@@ -216,7 +216,7 @@
 - **Actual code path:** ORC L2545-2593 (ERROR log and the event under a backoff; POSITION_GREW UNRECOVERABLE each cycle); DH L147-160 (source order_reconciler is non-escalating; A09's).
 - **Actual behaviour and effective value:** FACT: RC-S042, RC-S043. With LD RC5 (e) the event matches; with M25 no soft kill and no alert are made.
 - **Evidence:** RC-S042, RC-S043; A01 M-11 (R) and M-12 (A) (inherited).
-- **Result and classification:** ISSUE (with a MATCH part against LD RC5 (e); intent conflict IC-11). FACT; HISTORICAL. KNOWN DEFECT not applicable (the sources conflict).
+- **Result and classification:** ISSUE (with a MATCH part against LD RC5 (e); intent conflict IC-11). FACT; HISTORICAL. KNOWN DEFECT not considered (the sources conflict).
 - **Severity or impact:** not minor: a position larger than recorded raises no alert or kill.
 - **Owner:** A12 (ORC); A09 and A13 (the event's handling).
 - **Cross-reference:** RC-P12; A01 M-11, M-12.
@@ -346,7 +346,7 @@
 - **Actual code path:** MAIN L3123-3138 (no `order_placer`); ORC L844-845.
 - **Actual behaviour and effective value:** FACT: RC-S001, RC-S064. INTERPRETATION: the A12 consequences are AR-14 (CHECK6 remains the only route) and lead 5 (a) (the recovery's `needs_tgt_retry` flag is not reached).
 - **Evidence:** RC-S001, RC-S046, RC-S064, RC-S065; A10 AS-07, A06 EV-04, A09 FL-06, A03 P-08 (inherited).
-- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not given ((c) is A10's to judge for the recovery's semantics; A10 records it).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (b) fails: the recovery is not wired at the committed set-up (MAIN L3123-3138; the A09 reading of (b) for unwired mechanisms); the recovery's semantics are A10's, which A10 records. Not given.
 - **Severity or impact:** not minor: timed-out and orphaned entries have no correlating recovery.
 - **Owner:** A01 (the wiring); A10 (the semantics); A12 (the code in ORC).
 - **Cross-reference:** RC-P18; AR-14; lead 5 (section 4.3); OIR A03-35 (inherited).
@@ -362,7 +362,7 @@
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED.
 - **Severity or impact:** not established.
 - **Owner:** A12.
-- **Cross-reference:** AR-02, AR-07, AR-12, AR-14, AR-15, AR-17, AR-18, AR-22; lead 7 (section 4.3).
+- **Cross-reference:** HO-U01; AR-02, AR-07, AR-12, AR-14, AR-15, AR-17, AR-18, AR-22; lead 7 (section 4.3).
 - **Rama:** not needed.
 
 ### 7.4 MATCH records
@@ -381,7 +381,7 @@
 | AR-39 | The deferral default and the absent RMS and operator values | The contract §2 and §4 row 4 (IS-112, IS-114) | CFG `check1_mid_fill_defer_sec` 0.0; CS L58-64 | RC-S012, RC-S021 | MATCH. Owner A12 |
 | AR-40 | CHECK9's naked confirmation from the broker | The 03-Sep incident record: CHECK9's broker read was right (IS-117); the 03-Sep design RC-2 (IS-118) | ORC L2963-3017: SL history or a fresh position read; both failing counts as naked | RC-S047 | MATCH (the guard and the PENDING row are AR-15). Owner A12 |
 | AR-41 | CHECK7 publishes per drifting reservation | CHECK7's docstring: one `CapitalDriftDetected` per drifting reservation, source "fund_manager_self_check" (ORC L3994-4004, IS-048) | ORC L3994-4080 | RC-S061 | MATCH (the escalation ladder is A09's and A13's). Owner A12; A09 |
-| AR-42 | G3 runs live only and skips unreliable zero margins | ORC docstring RC8 (IS-020) | ORC L3693-3993: skip when the adapter reports no broker-equivalent margins, on timeout, and on 0.0 outside 09:00-15:45 | RC-S059 | MATCH (the formulas are A09's; A09 LR-02, inherited). Owner A12; A09 |
+| AR-42 | G3 runs live only and skips unreliable zero margins | ORC docstring RC8 (IS-020) | ORC L3693-3993: skip when the adapter reports no broker-equivalent margins, on timeout, and on 0.0 outside 09:00-15:45 | RC-S059; RC-S060 (HISTORICAL: the docstring's measurements and residuals) | MATCH (the formulas are A09's; A09 LR-02, inherited). Owner A12; A09 |
 | AR-43 | The MTM refresh | ORC L3622-3623: "publish it to the FundManager for the pre-trade daily-loss gate" (IS-029) | ORC L3621-3691 publishes; the gate reads it in shadow under CFG L324 (A09's) | RC-S063 | MATCH. Owner A12; A09 (FL-13, inherited) |
 | AR-44 | The CNC overnight check at start | ORC L750 docstring: advisory, no exits, no soft kill | ORC L743-812: WARNING log and alert | RC-S066 | MATCH. Owner A12 |
 | AR-45 | Non-COSMETIC actions persisted | ORC docstring RC10; LD RC10 (IS-020, IS-099) | ORC L1070-1088 | RC-S006 | MATCH for a completed cycle (the lost rows are AR-02). Owner A12 |

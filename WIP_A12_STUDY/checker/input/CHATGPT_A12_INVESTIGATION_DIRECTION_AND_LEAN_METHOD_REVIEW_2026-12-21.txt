@@ -1,0 +1,324 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A12 — CHATGPT INVESTIGATION DIRECTION, LEAN-METHOD REVIEW AND WORKING INSTRUCTIONS
+Date: 21-Dec-2026
+For: Claude
+Prepared by: ChatGPT
+Status: INVESTIGATION DIRECTION ISSUED — Rama remains the decision maker.
+Scope: Phase 1 legacy study and audit only. This is not a V2 design or an instruction to modify the legacy system.
+
+======================================================================
+1. OPENING POSITION AND AUTHORITY
+======================================================================
+
+A01 to A11 are CLOSED. A11 was approved by Rama under D-60 and its closure was PUSH VERIFIED at algocore_system main commit 855499a. A12 is the next topic in the approved Master System Investigation Index order (P5). This direction is the Document 04, section 4, step 1 instruction for A12.
+
+A12 fieldwork may begin only after Rama approves the opening method and the opening register diff. ChatGPT's direction or PASS does not itself approve the method, authorise a commit, or authorise a push.
+
+The fixed legacy study source remains trading-system-prod-snapshot at baseline commit:
+970aabf3c78d777d9d34549e021f7c8e756c7bdb
+
+Use a local read-only clone. Do not write to, repair, tune, execute, import, test, install or revive the legacy system. Do not contact the broker, scanner, webhook or any other live endpoint. Do not inspect credentials or excluded secret files. Phase 1 is fact-finding only; do not design V2 or convert findings into requirements.
+
+======================================================================
+2. A12 PURPOSE AND SCOPE
+======================================================================
+
+A12 — End-of-day, square-off, closure and reconciliation.
+
+Establish what the legacy code actually does across the complete end-of-day lifecycle, including:
+
+1. MIS auto-square-off and its timing/trigger behaviour.
+2. End-of-day square-off orchestration and order handling.
+3. Closure classification and the sources used to decide why/how a trade or position is closed.
+4. Local order, trade, position and P&L reconciliation against broker state.
+5. Residual, unmatched, partially closed, stale or otherwise unresolved positions/orders.
+6. Cleanup, verification and reconciliation scripts.
+7. The handoff from the closing session into the next session, including states or records that remain open, blocked, stale or require follow-up.
+
+The approved index scope and paths are:
+
+- orders/eod_squareoff.py
+- orders/mis_autosquareoff.py
+- orders/order_reconciler.py
+- orders/closure_classifier.py
+- core/mis_squareoff_timing.py
+- core/mis_blocklist.py
+- core/closure_source.py
+- scripts/backfill_closure_source_w8.py
+- scripts/eod_broker_reconcile.py
+- scripts/eod_cleanup.py
+- scripts/eod_verify.py
+- scripts/reconcile_pnl.py
+- scripts/reconcile_positions.py
+
+For the six scripts, investigate their functional logic only. Do not take ownership of scheduler declarations or cron timing: A16 owns schedule declarations; A12 owns what the A12 scripts do when invoked.
+
+Do not expand the topic into a re-audit of the broker protocol, persistence subsystem, per-position protection or kill-switch/recovery subsystem. Trace the necessary interfaces and cite the owner topic:
+- A04 owns broker protocol and broker-state mapping.
+- A03 owns persistence and database mechanisms.
+- A11 owns per-position protection and exit decisions.
+- A13 owns halt, kill-switch and recovery control.
+- A16 owns schedule declarations.
+A12 owns the end-of-day close workflow, square-off orchestration, closure classification and reconciliation decisions/logic.
+
+Where a boundary is unclear, record the evidence and mark it UNKNOWN / NOT ESTABLISHED or raise it for Rama. Do not silently transfer ownership.
+
+======================================================================
+3. INVESTIGATION QUESTIONS — STUDY
+======================================================================
+
+Claude must answer these from the baseline code, with exact path, function, line references and evidence. Do not answer from A11 statements, comments or prior assumptions without re-proving the code.
+
+A. Entry points, triggers and lifecycle
+1. What invokes each A12 component and script? Trace callers, callees, callbacks, event subscriptions and handoffs.
+2. Which operations are periodic, time-triggered, event-triggered, manually invoked or startup/restart-triggered? Separate A12 behaviour from A16 schedule declarations.
+3. What are the actual time sources, time zones, cutoffs, grace periods and timing guards? Show the code path and conditions; do not infer runtime execution from a cron declaration.
+4. What happens when a process starts late, restarts during the close window, runs after the intended window, or runs more than once?
+5. What is the complete normal sequence from the start of the closing workflow through final verification and next-session readiness?
+
+B. MIS auto-square-off
+6. Which positions/orders qualify for MIS auto-square-off? Establish the exact selection filters and exclusions, including product, status, side, symbol/instrument, blocklist and timing conditions where applicable.
+7. How is the required close side and quantity determined? How are partial quantities, already-closed quantities, pending orders and stale local state handled?
+8. What prevents duplicate close orders or repeated processing? Trace idempotency keys, database/state guards, locks, flags, retries and concurrency behaviour.
+9. What happens on broker rejection, timeout, rate limit, exception, partial fill, delayed fill or ambiguous order status?
+10. Does the system distinguish a request to close from a confirmed broker fill and from a locally recorded closure? Show each state transition and its evidence.
+11. What happens to positions that are blocked, excluded, unavailable, partially closed or still open after the intended MIS close window?
+
+C. End-of-day square-off orchestration
+12. How does eod_squareoff.py select and process positions? Trace the full sequence, including preconditions, order creation, broker response, fill handling, local updates and post-close checks.
+13. What order type, product, transaction side, quantity and price behaviour are used in each reachable branch? Do not generalise across branches.
+14. How are retries, duplicate invocations, partial fills, stale orders, rejected orders and uncertain broker outcomes handled?
+15. What is the exact relationship between MIS auto-square-off and the general EOD square-off? Can they process the same position or order? What guards or ordering rules apply?
+16. What happens if one position fails while other positions are being processed? Does processing continue, stop, retry or leave a partial session close?
+
+D. Closure classification and source
+17. What states and events qualify as a closed trade/position? Identify the actual conditions for each closure class.
+18. What does closure_classifier.py classify, and what inputs does it use? Which source has precedence when local and broker evidence disagree?
+19. What is the role of core/closure_source.py? Trace all writers and readers and the lifecycle of each closure-source value.
+20. Are manual, system-generated, MIS, EOD, target, stop-loss, broker-side and other closure routes distinguished? State only distinctions demonstrated by code.
+21. Can a trade be marked closed without a confirmed broker fill? Can a broker position be flat while the local trade remains open, EXITING or otherwise unresolved? Trace each reachable route.
+
+E. Reconciliation
+22. What does order_reconciler.py reconcile, when, and against which broker/local sources? Distinguish order, trade, position and P&L reconciliation.
+23. What are the matching keys and comparison rules? How are symbol/instrument, product, side, quantity, order IDs, trade IDs, timestamps and status treated?
+24. How are missing, extra, duplicate, stale, partially filled, cancelled, rejected, unknown or mismatched broker/local records handled?
+25. Which side is treated as authoritative in each branch? Do not assume the broker is always authoritative or that local state is always correct.
+26. What are the exact outcomes of a mismatch: update, classify, retry, alert, block, leave unresolved, or no action?
+27. What happens when broker data is incomplete, delayed, unavailable or internally inconsistent?
+28. Does reconciliation itself place or modify orders, change trade/position state, update P&L, or only report differences? Establish each operation separately.
+29. What is the sequence and dependency between eod_broker_reconcile.py, reconcile_positions.py, reconcile_pnl.py, eod_verify.py and eod_cleanup.py? Establish callers and actual ordering; do not infer order from filenames.
+30. What does backfill_closure_source_w8.py change, what records does it select, and what guards prevent incorrect or repeated backfill? Treat it as historical/script behaviour, not proof that the backfill ran in production.
+
+F. Residual positions and next-session handoff
+31. What happens when the close workflow finishes with a residual broker position, an unmatched local position, a pending order, an EXITING trade or an unknown closure status?
+32. What state is carried into the next session? What is reset, retained, blocked, retried or rechecked?
+33. How does core/mis_blocklist.py affect selection and later processing? Establish its data source, update/clear conditions and consumers.
+34. Are stale EXITING or otherwise incomplete A11 trade states detected by A12? What exact check, timing and state change occur?
+35. What is the next-session handoff contract: which records/states must be ready, and which may remain unresolved?
+
+G. Cross-cutting technical behaviour
+36. For each workflow, trace inputs, configuration, calculations, validations, outputs, database reads/writes, broker calls, logs/alerts and handoffs.
+37. Identify exception handling, swallowed errors, retries, race conditions, concurrent execution, locking, duplicate processing and failure paths.
+38. Identify every relevant state transition and whether it is atomic, idempotent and recoverable after interruption.
+39. Identify hardcoded values, silent defaults, fallbacks, inconsistent calculations, differing status meanings and duplicated logic.
+40. Establish which behaviour is statically provable and which requires runtime evidence. Runtime facts without surviving evidence remain UNKNOWN / NOT ESTABLISHED.
+
+======================================================================
+4. INHERITED A11 HANDOFFS — LEADS ONLY
+======================================================================
+
+The following are leads from the approved A11 record, not A12 findings or decisions. Re-prove each from the A12 code and record the exact result:
+
+1. A11 XF-09: an A11 flatten fill may leave a trade EXITING until A12's stuck-EXITING check.
+2. A11 LC-11: exits placed by A12 may not close the A11-side trade until A12 CHECK1 marks it CLOSED_MANUAL.
+3. A11 LC-11: CHECK4's partial close may leave the trade with a stop-loss only.
+4. A11 LC-09: CHECK9's cascade guard may count only MARKET 'EOD' rows.
+5. A delivery/CNC trade may reach target-only placement through A12's writers.
+6. OIR A11-03: who follows exits placed by A12 remains OPEN FOR RAMA and is carried forward.
+7. A11-U-05: which A12 handoffs actually occurred remains UNKNOWN / NOT ESTABLISHED.
+
+For each lead, establish:
+- whether the cited path exists at baseline 970aabf;
+- the exact A12 code path and conditions;
+- the actual state/order/position effects;
+- any dependency on A03, A04, A11, A13 or A16;
+- whether the result is FACT, UNKNOWN / NOT ESTABLISHED, INTERPRETATION, HISTORICAL, KNOWN DEFECT (only under the governing rule) or OPEN QUESTION.
+
+Do not inherit an A11 conclusion automatically. Do not resolve A11-03 or A11-U-05 by inference.
+
+======================================================================
+5. AUDIT DIRECTION — ACTUAL AGAINST INTENDED
+======================================================================
+
+After the STUDY has passed ChatGPT review, audit the whole A12 scope, every area and flow, under Document 04 section 5 and Document 08 section 6.
+
+1. Inventory the actual sources of intended behaviour: relevant configuration, legacy manuals/technical records, README/docs, comments/docstrings, names, log/alert text, earlier approved topic records and Rama's stated intent. Keep exact references. Do not treat a comment or old document as proof of actual behaviour.
+2. Compare intended behaviour with actual code behaviour, branch by branch.
+3. Record MATCH, ISSUE or UNKNOWN / NOT ESTABLISHED for each checked item. Matches must be visible; do not report only defects.
+4. Look for at least:
+   - configured versus effective timing and cutoff values;
+   - quantity, side, product and order-type calculation errors;
+   - local/broker status disagreement and competing sources of truth;
+   - premature closure or closure without confirmed fill;
+   - missing, duplicate or inconsistent state transitions;
+   - partial-fill and residual-position handling;
+   - repeated execution, idempotency and concurrency failures;
+   - retry behaviour that can duplicate orders or leave positions exposed;
+   - swallowed exceptions and silent fallbacks;
+   - mismatch between MIS and EOD paths;
+   - incorrect closure-source attribution;
+   - reconciliation that misses or overwrites differences;
+   - cleanup that removes or resets state prematurely;
+   - next-session handoff gaps;
+   - missing guards, validation or failure handling.
+5. Trace cross-topic findings to their owner. Do not re-audit A03/A04/A11/A13/A16 wholesale.
+6. Do not call something a KNOWN DEFECT unless it meets the governing A01 AUDIT section 1.6(a)-(d) rule. Otherwise use ISSUE or UNKNOWN / NOT ESTABLISHED as appropriate.
+7. Do not convert a possible weakness into a defect without evidence.
+
+======================================================================
+6. INDEPENDENT CHECKER AND LEAN METHOD REVIEW
+======================================================================
+
+OVERALL REVIEW: PASS WITH THE REQUIRED CLARIFICATIONS BELOW.
+
+The proposed M1-M5 sequence is a reasonable lean approach. It preserves the mandatory Document 04 gates, independent checking, ChatGPT review, Rama's authority and the required topic package while avoiding the unnecessary helper-run machinery that caused substantial A11 rework.
+
+R3 — HELPER BRIEF REVIEW:
+Rama's explicit GO is sufficient to launch the one independent checker helper. ChatGPT does not need a separate pre-launch review of the helper brief. This is conditional on the following minimum controls:
+
+- Claude prepares one short, self-contained brief identifying the exact document/part to check, the fixed baseline, the exact committed/read-only inputs, the checks required, the expected findings format and the no-write/no-execution boundary.
+- The helper checks evidence and statements independently; it does not become a second fieldworker or prepare a replacement document.
+- Claude provides the brief and the SHA-256 input list to Rama. Rama's GO is required before the helper starts.
+- No new readiness, prelaunch, backup, pinning or helper-launch scripts are created.
+- Claude resolves the helper's findings and remains accountable for the final document.
+- ChatGPT reviews the resulting STUDY or AUDIT at the required Document 04 gate. This does not remove or weaken ChatGPT's review.
+- If the brief reveals a material scope ambiguity, a conflict with an approved rule, or a change to the agreed method, stop and ask Rama; do not use the helper to decide it.
+
+REQUIRED CLARIFICATIONS TO M1-M5:
+
+1. M1 opening: Before any commit, send ChatGPT the exact proposed diff for the A12 Topic Completion Register entry and D-61. ChatGPT reviews it; Rama explicitly approves. Only then may Claude commit the opening records. Do not mark A12 approved or closed.
+2. M2 STUDY: Claude's study must cover all 13 indexed files, including all six scripts, and all relevant cross-file callers/callees. The independent checker must check the complete submitted STUDY/evidence, not just a sample. The ChatGPT review is the step-5 gate; fix material findings before moving to the AUDIT.
+3. M3 AUDIT: Audit the whole A12 scope, not only the issues identified in the STUDY. Include an intent-source evidence file, complete MATCH/ISSUE/UNKNOWN coverage, and one traceable record per checked item. The independent checker checks the assembled AUDIT and evidence. ChatGPT's step-7 review is a gate.
+4. M4 issue discussion: One combined issue sheet is acceptable only if every ISSUE is separately identifiable and every relevant UNKNOWN/OPEN QUESTION requiring Rama's input is included. One line per finding; no aggregation that hides an individual finding. Keep treatment scope explicit: a treatment applies to the ISSUE part only. Preserve any unresolved history question or classification question as OPEN FOR RAMA. ChatGPT reviews the complete sheet once; Rama decides; Claude reads back exactly what Rama decided. Do not infer confirmation.
+5. M5 record/package: The RECONCILED TOPIC RECORD must retain distinct STUDY, AUDIT, Rama decisions/treatments and unresolved items. ChatGPT reviews every package file, not just the main record. Rama's approval is required before the approval commit. ChatGPT verifies the pushed approval commit before the closure commit. Refresh the project Sources after verified closure.
+6. Six commits are acceptable as a target, not a quota. Do not combine or omit a required gate merely to meet the count or deadline. If a correction requires another commit under the approved workflow, explain why and obtain the necessary review/approval; do not hide a material change.
+
+The two-day target is an aim, not permission to reduce coverage or bypass a gate. Claude's estimate of 2–3 days is realistic if a review or same-day answer requires more time.
+
+======================================================================
+7. PRACTICAL WAYS TO FINISH QUICKLY WITHOUT LOSING QUALITY
+======================================================================
+
+1. Use the 13-file index list as the fixed scope checklist. Do not add unrelated files unless a direct caller/callee or evidence dependency is necessary; record any such boundary addition and why.
+2. Build one simple file/function/flow map first. Use it to divide the STUDY into a small number of coherent parts. Avoid separate helper runs for each file.
+3. Follow each end-of-day flow end to end: trigger → selection → decision → broker/order action → fill/status → local state → reconciliation → verification → next-session handoff.
+4. Keep one compact evidence table with statement ID, exact file/function/line, actual behaviour, evidence reference and classification. Reuse the same IDs in the STUDY, AUDIT and RECONCILED TOPIC RECORD.
+5. Maintain one inherited-handoff checklist for the seven A11 leads in section 4. Mark each re-proved, not found, not reachable or unresolved with evidence.
+6. Keep a single cross-topic boundary table: A03, A04, A11, A13 and A16. Record only the A12 side and the handoff; do not reopen their completed topics.
+7. Use one independent checker for the assembled STUDY and one for the assembled AUDIT, as proposed. Do not create additional helper machinery or helper-generated final documents.
+8. Maintain one combined issue sheet and one read-back. Do not split into repeated small batches unless the number or complexity genuinely prevents a clear single sheet.
+9. Run the existing validator and identifier scan at the prescribed points. Do not create a new validator, scanner or wrapper. Counts and status words must be copied from actual tool output and checked for consistency.
+10. Before each submission, run one consistency sweep: filenames/attachments, IDs, counts, dates, status words, section references, statement references, cross-references and hashes. Re-read every changed reference.
+11. Keep minor wording/formatting observations separate from REQUIRED corrections under Document 05 section 10. Do not start another review round over minor points without Rama's direction.
+12. If a point is not established from static evidence, record UNKNOWN / NOT ESTABLISHED rather than spending time trying to prove a runtime fact without authorised runtime evidence.
+
+======================================================================
+8. REQUIRED OUTPUTS AND GATES
+======================================================================
+
+Follow Document 04 and Document 02 in order:
+
+M1 / Step 1 — Opening:
+- A12 investigation direction (this document).
+- Proposed A12 opening method and exact D-61/TCR diff for review.
+- Rama's explicit approval before the opening commit.
+
+M2 / Steps 2–5 — STUDY:
+- A12 STUDY with exact code evidence and required evidence files.
+- One independent checker report/findings, resolved by Claude.
+- ChatGPT review and corrections at step 5.
+- Only after the gate passes, commit the STUDY as DRAFT.
+
+M3 / Steps 6–7 — AUDIT:
+- A12 AUDIT comparing actual and intended behaviour across the whole scope.
+- Intent-source evidence file.
+- Complete MATCH/ISSUE/UNKNOWN coverage and Audit Findings Register proposal.
+- One independent checker report/findings, resolved by Claude.
+- ChatGPT review and corrections at step 7.
+- Only after the gate passes, commit the AUDIT as DRAFT.
+
+M4 / Step 8 — Rama issue discussion:
+- One combined, complete issue sheet.
+- ChatGPT review.
+- Rama's answers/treatments or OPEN decisions.
+- Exact read-back by Claude; Rama confirms.
+- One register commit for all A12 treatments and OPEN items, after exact diff review and Rama's approval.
+
+M5 / Steps 9–13 — Reconciliation and closure:
+- A12 RECONCILED TOPIC RECORD with separate study, audit, Rama-decision and unresolved sections.
+- Complete topic package and evidence folder.
+- ChatGPT review of every file.
+- Rama's explicit approval.
+- Approval commit and push; ChatGPT PUSH VERIFIED.
+- Closure register commit and push; ChatGPT verifies.
+- Refresh Sources.
+
+No phase transition is implied. A12 closes only when every Document 04 section 11 condition is met.
+
+======================================================================
+9. A11 LESSONS AND CHECKLIST
+======================================================================
+
+Apply the A11 lessons note L-01 to L-12. In particular:
+- No unnecessary helper-run machinery.
+- Attach every file relied on, with its SHA-256 list.
+- No stale or contradictory statuses after edits.
+- Counts copied from tool output.
+- Conditions and branches stated precisely.
+- Specification conflicts referred to Rama, never silently resolved.
+- One line per finding in issue/treatment records.
+- Exact and consistent IDs/paths.
+- Verify every cross-reference.
+- Follow the command restrictions in the handover.
+- Avoid unnecessary commits and repeated small issue batches.
+
+Before every send to ChatGPT, use the six-point first-time-right checklist in the A11 lessons note:
+1. Every named file is attached; list every file and SHA-256.
+2. Validator 95 PASS and identifier scan completed.
+3. Consistency sweep, counts and conditions checked.
+4. No premature status words; IDs valid; no machine paths.
+5. Rule conflicts are points for Rama.
+6. One complete package per gate; no partial resend without a change list.
+
+======================================================================
+10. POINTS RESERVED FOR RAMA
+======================================================================
+
+The following are not decided by this direction:
+
+- Approval of the proposed lean method and D-61.
+- Any historical-intent question that the code and approved records do not answer.
+- Any disputed interpretation, scope boundary or ownership question.
+- Every A12 issue treatment and every new-system consideration.
+- Any decision to accept or reject a proposed treatment.
+
+Do not infer Rama's approval from this document. Do not write D-61 or change the Topic Completion Register until Rama has approved the exact opening diff.
+
+======================================================================
+11. REVIEWED SOURCE MATERIAL
+======================================================================
+
+The direction is based on:
+1. Documents 01–10 (approved foundation; Document 04 Revision 6 and Document 10 Revision 6).
+2. Master System Investigation Index, A12 entry and Appendix A.
+3. Decision Register at A11 closure, including D-60.
+4. Topic Completion Register at 855499a.
+5. Open Issues Register and Audit Findings Register at 855499a.
+6. Approved A01–A11 RECONCILED TOPIC RECORDS combined copy.
+7. A11 STUDY and A11 AUDIT/intent-source material at 855499a.
+8. CHATGPT_NEW_CHAT_HANDOVER_8_A11_CLOSED_A12_OPENING_2026-12-21.txt.
+9. A12_OPENING_LEAN_PLAN_AND_REQUEST_FOR_CHATGPT_DIRECTION_2026-12-21.txt.
+10. A11_LESSONS_FOR_A12_NO_REPEAT_REWORK_2026-12-21.txt.
+11. The two screenshots shared by Rama in the preceding conversation, treated as one continuous conversation in filename order 1–2.
+
+END OF INSTRUCTION

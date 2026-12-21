@@ -1,0 +1,206 @@
+== orders/eod_squareoff.py
+78:class EodFireResult:
+96:class EodSquareoff:
+111:    def __init__
+182:    def post_wire_init
+191:    def set_retest_monitor
+195:    def set_stale_order_sweep
+202:    def check_and_fire
+238:    def fire_now
+290:    def start_polling
+300:        def _poll_loop
+314:    def is_alive
+326:    def _fire
+585:    def _summary_net_pnl
+596:    def _disp_dir
+616:    def _exit_tag
+623:    def _summary_entry_px
+630:    def _human_order_symbols_for_date
+646:    def _send_daily_summary
+711:    def _format_summary_body
+779:        def _split
+799:        def _strat_dir
+813:        def _money
+864:    def _cancel_pending_entries
+947:    def _cancel_pending_exit_legs
+1027:    def _exit_open_positions
+1427:    def _sweep_residual_broker_positions
+1516:    def _place_marketable_limit_exit
+1592:    def _promote_limits_to_market
+1724:    def _mark_exit_failed
+1736:    def _check_restart_recovery
+== orders/mis_autosquareoff.py
+134:def _row_get
+152:class MisState:
+212:class SymbolOutcome:
+232:class PassResult:
+248:class MisAutoSquareoff:
+258:    def __init__
+317:    def _at
+320:    def check_and_fire
+389:    def start_polling
+401:        def _poll_loop
+422:    def is_alive
+431:    def _run_pass
+515:    def _product_of
+533:    def _qty_of
+543:    def _symbol_of
+549:    def _find_open_mis_positions_for_auto_squareoff
+592:    def _pass_1_order_id_for
+608:    def _read_open_order_ids
+640:    def _resolve_pass_1_residual
+672:    def _fresh_qty_after_residual
+702:    def _execute_mis_auto_squareoff
+917:    def _restore_protection
+945:    def _restore_protection_inner
+1133:    def _verify_restored
+1177:    def _verify_cancelled
+1216:    def _verify_mis_positions_closed
+1258:    def _retry_remaining_mis_positions
+1265:    def effective_grace_sec
+1287:    def _store_result
+1291:    def result
+1295:    def _emit
+== orders/order_reconciler.py
+138:class OrphanLegOutcome:
+155:def _cancel_reason_already_gone
+161:def _cancel_reason_being_processed
+178:class ReconciliationAction:
+217:def correlate_entry_by_tag
+264:class OrderReconciler:
+288:    def __init__
+423:    def start
+457:    def stop
+465:    def is_alive
+472:    def sweep_stale_orders
+538:    def _should_alert_for_discrepancy
+591:    def _should_alert_capital_drift
+616:    def _mark_discrepancy_resolved
+633:    def reconcile_once
+660:    def _poll_loop
+669:    def _maybe_run_cnc_monitor
+691:    def _run_gtt_adoption_prepass
+709:    def _note_auth_error
+717:    def _finalise_auth_counter
+738:    def _now_ist
+743:    def _check_cnc_overnight_positions
+816:    def _reconcile
+1101:    def _check1_defer_bound_sec
+1118:    def _check1_deferral_gate
+1194:    def _check1_manual_close
+1500:    def _check_stuck_exiting
+1553:    def _resume_exiting_to_open
+1610:    def _resolve_exit_price
+1671:    def _cancel_orphaned_orders_for_trade
+1765:    def _mark_order_cancelled_local
+1788:    def _reset_human_orders_if_new_day
+1796:    def _check2_orphan_adoption
+1892:    def _detect_system_oversell
+1939:    def _flatten_system_oversell
+1986:    def _position_is_naked
+2008:    def _check2_inflight_orphan
+2243:    def _flatten_broker_position
+2351:    def _check4_partial_close
+2545:    def _check5_position_grew
+2597:    def _check6_orphan_orders
+2744:    def _classify_broker_error
+2774:    def _check9_missing_exits
+2963:    def _confirm_genuinely_naked
+3019:    def _emergency_market_close
+3159:    def _g5b_crash_recovery_sl
+3408:    def _entry_fill_age_seconds
+3425:    def _already_has_live_sl
+3472:    def _check_duplicate_exits
+3509:    def _dedupe_exit_leg
+3621:    def _refresh_unrealized_mtm
+3693:    def _g3_capital_drift
+3994:    def _check7_capital_accounting_drift
+4081:    def _check8_co_sl_drift
+4169:    def _recover_in_flight_entries
+4254:    def _forget_recovery_trade
+4266:    def _adopt_or_fail
+4307:    def _recovery_absent
+4351:    def _recovery_fail_dead
+4379:    def _recovery_defer_resting
+4406:    def _recovery_adopt_filled
+4482:    def _recovery_flatten_under_kill
+4528:    def _recovery_ambiguous
+4566:    def _backfill_entry_order_row
+4600:    def _alert_recovery_adopted
+== orders/closure_classifier.py
+37:class OurLeg:
+46:class Evidence:
+65:class Verdict:
+74:    def is_ours
+81:def _external
+92:def classify
+== core/mis_squareoff_timing.py
+36:class MisSquareoffConfigError
+40:def _parse_hhmm
+59:def _parse_offset_minutes
+79:class MisSquareoffTiming:
+103:    def build
+== core/mis_blocklist.py
+38:def is_mis_block_rejection
+58:class MisLearnedBlocklist:
+65:    def __init__
+85:    def record_block
+102:    def is_blocked
+116:    def info
+126:    def _days_since
+133:    def _load
+147:    def _persist_locked
+== core/closure_source.py
+== scripts/backfill_closure_source_w8.py
+95:def _parse_args
+111:def _classify
+125:def _take_backup
+156:def _write_receipt
+173:def _require_v45
+186:def main
+299:def _revert
+== scripts/eod_broker_reconcile.py
+72:class BrokerState:
+80:class LocalState:
+91:class Verdict:
+108:def compute_verdict
+205:def margin_reliable_now
+216:def gather_broker
+249:def gather_local
+288:def persist
+315:def _summary
+328:def _parse_args
+337:def main
+432:def _primary_account
+441:def _local_capital_snapshot
+461:def _cron_main
+== scripts/eod_cleanup.py
+35:def _parse_args
+52:def _resolve_signal_retention_days
+70:def run_eod_cleanup
+105:def _cleanup_stale_signals
+130:def _cleanup_stale_orders
+172:def _cleanup_orphaned_smart_tgt
+211:def _cleanup_old_fingerprints
+274:def main
+307:def _cron_main
+== scripts/eod_verify.py
+65:def _evaluate_pnl
+101:def run_eod_verification
+184:def _parse_args
+193:def main
+244:def _cron_main
+== scripts/reconcile_pnl.py
+55:def _parse_args
+87:def _fetch_broker_day_pnl
+134:def run_reconciliation
+305:def main
+== scripts/reconcile_positions.py
+46:def _parse_args
+80:def _resolve_credentials
+141:def _fetch_broker_positions
+176:def _get_system_positions
+201:def run_position_reconciliation
+327:def _insert_position_reconciliation
+348:def main
+437:def _cron_main

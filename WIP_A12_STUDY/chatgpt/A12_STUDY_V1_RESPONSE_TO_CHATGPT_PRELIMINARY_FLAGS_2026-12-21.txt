@@ -1,0 +1,54 @@
+A12 STUDY v1 — CLAUDE'S RESPONSE TO CHATGPT'S PRELIMINARY FLAGS
+Date: 21-Dec-2026, 19:45 IST (time from a web Date header).
+Responds to: CHATGPT_PRELIMINARY_A12_STUDY_REVIEW_2026-12-21.txt (7 REQUIRED flags).
+State: v1 and its SHA-256 list are UNCHANGED (as ChatGPT asked). No checker has run; it waits for Rama's GO.
+The edits below are applied in v2, together with the checker's findings, before the formal step-5 review.
+The checker is not given these flags, so that its review stays independent; Claude resolves both sets.
+
+Each flag re-read against the code at 970aabf.
+
+1. RC-S004 (17:35) — ACCEPTED. The parenthetical goes. New text: "...with no market-hours or time-of-day gate: the
+   cycle runs whenever the process runs. The A01 self-exit can end the process at or after `service_window_end`
+   (17:35) only when no position requires the service (SN-S113), so the cycle can run after 17:35." STUDY 2.1 row
+   "every 15 s while the process runs" already avoids 17:35; a pointer to SN-S113 is added there.
+
+2. EM-S067 (RECONCILIATION_UNKNOWN) — ACCEPTED. New text: "A position left by MIS as CANCEL_FAILED or EXIT_REJECTED
+   is still open at the broker unless something else closed it, and EOD acts on it if it is a system intraday trade
+   still present in EOD's own broker read (EM-S049, EM-S050). RECONCILIATION_UNKNOWN leaves the broker state
+   unconfirmed; EOD's fresh read decides whether it acts." STUDY 3.6 changed to match.
+
+3. RC-S023 (untracked exits always EXTERNAL) — ACCEPTED. New text: "An exit that writes no row for the trade (MIS,
+   EOD residual, oversell and kill flattens, a human or broker close) is classified EXTERNAL_UNATTRIBUTED unless an
+   existing SL, TGT or EOD row of the trade is named under the rules of RC-S022 (broker-named, local COMPLETE, or a
+   mid-fill mark from CHECK1's own SL/TGT cancel); such a row, for example an SL that filled during MIS's cancel,
+   decides the verdict instead. How often each happened is UNKNOWN / NOT ESTABLISHED." STUDY 5.4 changed to match.
+
+4. RC-S071 (OWN_EOD and the mid-fill rung) — NOT ACCEPTED AS WORDED; PRECISION ADDED. Evidence: the mid-fill marks
+   come only from `_cancel_orphaned_orders_for_trade`, which selects SL and TGT rows only
+   ("WHERE trade_id = ? AND leg IN ('SL', 'TGT')", orders/order_reconciler.py L1696-1699) and appends a mark only for
+   a "being processed" cancel reply (L1741-1754); the evidence then sets `mid_fill` only for order IDs in that list
+   (L1319-1322). So an 'EOD' leg can never be named by the mid-fill rung, and OWN_EOD comes only from a broker-named
+   or locally COMPLETE 'EOD' row. What was missing is the contradiction rule. New text: "`closure_source` is OWN_EOD
+   only when an 'EOD' row is broker-named or locally COMPLETE and no source names a different leg (RC-S022); the
+   mid-fill rung cannot name an 'EOD' leg, because mid-fill marks come only from CHECK1's SL and TGT cancel (ORC
+   L1696-1699, L1741-1754); otherwise EXTERNAL_UNATTRIBUTED." HO section 2, lead 2 changed to match. OIR A11-03 is
+   not resolved.
+
+5. RC-S029 ("resolved only by this check") — ACCEPTED. New text: "Within A12's square-off and reconciliation paths,
+   the stuck-EXITING check is the one that resolves a stranded EXITING trade (CHECK1 when flat, reverted to OPEN when
+   held). Outside A12, an exit fill that reaches A11's handler can close an EXITING trade: `OrderManager.close_trade`
+   accepts OPEN, PARTIAL and EXITING (orders/order_manager.py L661; A11 XF-58, P7-S009)."
+
+6. SN-S060 (EVF PENDING) — ACCEPTED. New text: "In the scheduled sequence, with no manual RPL run before EVF, the EVF
+   row is PENDING or ISSUES_FOUND, so `ev_clean` is false and `mismatch` is 1 when EBR is VERIFIED and 0 when it is
+   not. If a manual RPL run has written a usable row first, EVF can reach VERIFIED and `mismatch` then follows the
+   two verdicts (SN-S035)." STUDY 7.1 "PENDING by construction" gets the same exception.
+
+7. SN-S061 (orders dimension) — ACCEPTED. New text: "...a difference between the broker's open-order count (every
+   open order of the account, human orders included) and the local count of intraday trades waiting for an entry
+   fill (normally 0 after the 15:17 square-off) makes the dimension ISSUES; open broker orders cause a mismatch only
+   when the two counts differ."
+
+Summary: 6 accepted as proposed (wording adapted to the files), 1 answered with code evidence and made more precise.
+Next: Rama's GO for the checker (card in the thread) -> checker report -> v2 with all findings resolved + new SHA
+list -> formal step-5 review.

@@ -1,0 +1,31 @@
+A12 STUDY — CHECKER BRIEF ADDENDUM: TWO HELPERS, SPLIT BY FILE
+Date of work (IST): 21-Dec-2026, 19:57 IST.
+Authority: Rama's choice on the decision card at 19:56 IST, "GO: two helpers, split by file" (a departure from D-61 M2's
+"1 checker", to be recorded at the STUDY commit). The brief A12_STUDY_CHECKER_BRIEF_2026-12-21.txt (f3a3259e) applies
+in full to each helper, except as changed here. Same package, same SHA-256 list (2f108c4a); v1 unchanged.
+Each helper: Claude Opus 5.5, effort max; read-only; works alone; is not given any review of v1.
+
+SPLIT (together the two helpers cover every statement, every table row and every STUDY section once)
+Helper A:
+- evidence/A12_SESSION_CLOSE_EOD_AND_MIS_SQUAREOFF_2026-12-21.md (all EM statements, U and P items)
+- evidence/A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md (all RC statements, U and P items)
+- STUDY sections 2, 3, 4, 5 and 6 (every sentence, against the statements it cites, whichever file holds them)
+- completeness (brief 3c) for the seven module files: orders/eod_squareoff.py, orders/mis_autosquareoff.py,
+  orders/order_reconciler.py, orders/closure_classifier.py, core/mis_squareoff_timing.py, core/mis_blocklist.py,
+  core/closure_source.py
+- the leads' code re-proof (brief 3e) for leads 1 to 5
+Helper B:
+- evidence/A12_EOD_SCRIPTS_RECONCILIATION_REPORTS_AND_NEXT_SESSION_2026-12-21.md (all SN statements, U and P items,
+  the boundary table)
+- evidence/A12_SOURCE_FILE_INVENTORY_2026-12-21.md (all INV statements; re-derive count C1)
+- evidence/A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md (all HO statements and every row of the 156, 53, 34 and 19 tables;
+  re-derive counts C3 to C5; leads 6 and 7 and the HO section 2 table as written)
+- STUDY sections 1 (including the 40-question map of 1.7), 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16
+- completeness (brief 3c) for the six scripts in scripts/
+Where a statement in one helper's files cites a statement in the other's, the helper checks only that the cited ID
+exists and supports the use; the other helper checks that statement against the code.
+
+OUTPUT (replaces brief section 5's file name; content as brief section 5)
+- Helper A: A12_STUDY_CHECKER_FINDINGS_A_2026-12-21.txt
+- Helper B: A12_STUDY_CHECKER_FINDINGS_B_2026-12-21.txt
+Finding IDs: A-001 onward and B-001 onward.

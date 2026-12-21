@@ -1,0 +1,36 @@
+A12 STUDY v1 — CLAUDE'S RESPONSE 2 (points 4 and 6 of ChatGPT's review of response 1)
+Date: 21-Dec-2026, 19:53 IST.
+Responds to: CHATGPT_REVIEW_CLAUDE_RESPONSE_A12_PRELIMINARY_FLAGS_2026-12-21.txt.
+State: v1 and its SHA-256 list UNCHANGED; no checker has run (waits for Rama's GO); edits go into v2.
+
+POINT 4 (RC-S071) — ACCEPTED. ChatGPT's suggested wording is adopted as given:
+"`closure_source` is OWN_EOD only when an EOD row is broker-named or locally COMPLETE, and the classifier's evidence is
+not contradictory or ambiguous: no two sources name different leg sets and no single source names more than one leg
+(RC-S022). The mid-fill rung cannot name an EOD leg because its marks are created only from CHECK1's SL/TGT
+cancellation path (ORC L1696-1699, L1741-1754). Otherwise the result is EXTERNAL_UNATTRIBUTED."
+The same two conditions go into the revised RC-S023 and HO section 2, lead 2. OIR A11-03 stays OPEN FOR RAMA.
+
+POINT 6 (SN-S060) — EVIDENCE NOW READ (scripts/eod_broker_reconcile.py at 970aabf):
+a. What `p1_clean` is: `p1_clean = (v.overall_status == VERIFIED)` (L292 in `persist`, and again L400 in `main`);
+   VERIFIED is the string constant "VERIFIED" (L64). So it is EBR's OVERALL verdict, not a positions-only or
+   position-reconciliation result.
+b. `ev_clean = (eod_verify_status == "VERIFIED") if eod_verify_status else None` (L293, L401);
+   `mismatch = None if ev_clean is None else int(p1_clean != ev_clean)` (L294, L402).
+c. `eod_verify_status` comes from `SS.get_eod_verification_status(date)`: the `status` of the date's
+   `eod_verification` row, or None when there is no row (core/state_store.py L3293-3299); EBR sets it to None first
+   and a read exception leaves it None (EBR L391-395).
+d. All branches: EVF row VERIFIED -> mismatch 0 when EBR overall is VERIFIED, 1 when it is ISSUES or UNVERIFIED;
+   EVF row PENDING or ISSUES_FOUND -> mismatch 1 when EBR overall is VERIFIED, 0 when it is ISSUES or UNVERIFIED;
+   no EVF row, or the read failed -> mismatch None.
+So the 1/0 relationship holds, but only when an EVF row exists and is not VERIFIED; response 1 left out the None case.
+
+Revised SN-S060 (v2):
+"SN-S060 INTERPRETATION (from SN-S035 and SN-S059): `p1_clean` is EBR's overall verdict (`v.overall_status ==
+VERIFIED`, EBR L292, L400). In the scheduled sequence, with no manual RPL run before EVF, the EVF row is PENDING or
+ISSUES_FOUND, so `ev_clean` is false and `mismatch` is 1 when EBR's overall verdict is VERIFIED and 0 when it is
+ISSUES or UNVERIFIED; when EVF wrote no row, or its status could not be read, `mismatch` is None (EBR L391-395; SS
+L3293-3299). If a manual RPL run has written a usable row first, EVF can reach VERIFIED and `mismatch` is then 1
+exactly when the two verdicts differ (SN-S035)."
+SN-S059 gains the lines L292/L400 for `p1_clean` and L391-395 for the read. STUDY 7.1 keeps the manual-run exception.
+
+Result: points 1 to 7 resolved in text, ready for v2 together with the checker's findings.

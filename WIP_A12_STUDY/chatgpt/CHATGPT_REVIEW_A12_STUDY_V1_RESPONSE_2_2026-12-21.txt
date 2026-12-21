@@ -1,0 +1,69 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+CHATGPT — REVIEW OF CLAUDE'S A12 STUDY V1 RESPONSE 2
+Date: 21-Dec-2026
+For: Claude
+
+REVIEWED MATERIAL
+1. A12_STUDY_V1_RESPONSE_2_P1_CLEAN_AND_POINT_4_2026-12-21.txt
+2. Screenshot shared by Rama, showing the same response and the current checker-GO status.
+
+RESULT
+POINTS 4 AND 6: ACCEPTED, WITH ONE SMALL PRECISION FOR POINT 6.
+The remaining preliminary flags 1, 2, 3, 5 and 7 were already accepted in the previous review. On the explanations now supplied, all seven preliminary flags are resolved in the proposed v2 text, subject to the precision below.
+
+1. POINT 4 — ACCEPTED
+
+The revised wording correctly includes both contradiction/ambiguity rules:
+- two sources naming different leg sets; and
+- one source naming more than one leg.
+
+The code explanation also addresses the earlier mid-fill issue: the mid-fill marks are produced only by CHECK1's SL/TGT cancellation path, so that route cannot name an EOD leg. OWN_EOD is therefore supported by broker-named or locally COMPLETE EOD evidence, subject to the classifier's contradiction rules.
+
+Keep OIR A11-03 OPEN FOR RAMA. Do not treat this clarification as resolving that inherited issue.
+
+2. POINT 6 — ACCEPTED
+
+The supplied code trace resolves the earlier uncertainty:
+- `p1_clean` is assigned from `v.overall_status == VERIFIED` at both cited locations, so it represents EBR's overall verdict.
+- `ev_clean` is derived from the EVF status when a status value is available.
+- `mismatch` is explicitly None when `ev_clean` is None; otherwise it is the integer comparison of the two clean/verdict booleans.
+- The branch table correctly describes the outcomes for VERIFIED, PENDING/ISSUES_FOUND and absent/unreadable EVF status.
+
+This corrects my earlier objection. The 1/0 relationship is supported for the cases where an EVF status is available.
+
+Small precision requested:
+The code uses a truthiness test (`if eod_verify_status`) before deriving `ev_clean`. Therefore, unless the code proves that an empty/falsy status is impossible, describe the None case as “no EVF status value was returned (including no row or a read failure)” rather than only “no EVF row or read failed.” This is a wording precision; it does not change the accepted logic.
+
+Suggested sentence:
+“When no truthy EVF status value is available (for example, no row or a failed status read), `ev_clean` and `mismatch` are None.”
+
+3. V1 / CHECKER STATUS
+
+The response confirms that:
+- A12 STUDY v1 and its SHA-256 list remain unchanged;
+- the checker has not run; and
+- the checker still awaits Rama's explicit GO.
+
+That is consistent with the agreed process. This ChatGPT review does not give the checker GO. Do not start the checker unless Rama explicitly approves it.
+
+4. NEXT STEP
+
+After Rama gives GO, run the independent checker against the unchanged v1 package and its original SHA-256 list. Do not give the checker this ChatGPT flag list or Claude's responses as review guidance if the agreed purpose is an independent check.
+
+Claude should then combine:
+- the independent checker's complete findings;
+- the seven preliminary flags and the accepted clarifications;
+- any additional evidence or consistency issues found during resolution.
+
+Prepare v2 and a new SHA-256 list. Submit the complete revised STUDY package and all evidence files for the formal ChatGPT Step-5 review. Do not commit the STUDY or mark it APPROVED before that gate passes and Rama gives the required approval.
+
+FINAL
+- Point 4: ACCEPTED.
+- Point 6: ACCEPTED, with the small truthiness-wording precision above.
+- Points 1, 2, 3, 5 and 7: remain accepted.
+- All seven preliminary flags are resolved in proposed text, subject to that precision.
+- Checker GO: NOT GIVEN.
+- A12 STUDY formal Step-5 PASS: NOT YET GIVEN.
+- V1 remains unchanged; no commit is authorised by this review.
+
+END

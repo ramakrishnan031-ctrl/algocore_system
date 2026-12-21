@@ -1,0 +1,64 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+CHATGPT — PRELIMINARY PACKAGE REVIEW OF A12 STUDY v1
+Date: 21-Dec-2026
+
+STATUS
+PRELIMINARY REVIEW ONLY — NOT A FORMAL STEP-5 PASS, NOT APPROVED.
+
+I reviewed all six A12 STUDY files, the independent-checker brief and the SHA-256 list. I verified the SHA-256 values of all six study files against the supplied list. All six match exactly.
+
+PACKAGE / INTERNAL-CONSISTENCY CHECKS
+- The STUDY maps all 40 investigation questions (Q1-Q40).
+- The source inventory identifies the 13 in-scope legacy files.
+- Every EM, RC, SN, INV and HO statement ID referenced by the STUDY resolves to an ID in the corresponding evidence file.
+- The inventory totals add correctly: 13 files, 10,660 lines, 499,529 bytes, 175 definitions and 18 classes.
+- The handoff totals add correctly: 156 owner-row items (70 R / 79 A / 7 C); 53 Owner-text items (17 R / 33 A / 3 C); 34 OIR owner items (2 R / 29 A / 3 C); and 19 mention-only/context entries.
+- The 19-versus-20 OIR mention discrepancy is transparently identified in HO-S006 / HO-P01 and in STUDY section 12.3. It must remain an OPEN FOR RAMA records matter; do not silently edit D-61 or a register.
+
+PRELIMINARY REQUIRED FLAGS
+These are clear package-level consistency issues. They are not a substitute for the independent checker’s source-by-source review.
+
+1. RC-S004 | REQUIRED
+   The phrase “to the 17:35 service-window end” makes 17:35 sound like a hard end to reconciliation. SN-S113 says the A01 self-exit occurs at/after that time only when no position requires the service; an intraday survivor or unresolved identity can keep the service running. Since RC-S004 says the reconciler runs whenever the process runs, the 17:35 parenthetical is inconsistent.
+   Proposed wording: “...with no market-hours or time-of-day gate: the cycle runs whenever the process runs. The A01 self-exit may end the process at or after the 17:35 service-window threshold only when no position requires service; reconciliation can therefore continue beyond 17:35 while the service remains up.”
+   Related: STUDY 2.1 and SN-S113.
+
+2. EM-S067 | REQUIRED
+   The statement groups RECONCILIATION_UNKNOWN with CANCEL_FAILED and EXIT_REJECTED and says the position “is still open at 15:17”. RECONCILIATION_UNKNOWN means the verification read did not establish whether the exit filled; it does not establish that the position is still open. EOD takes a fresh broker-position read and its filter determines whether the position is still present.
+   Proposed wording: “A position with CANCEL_FAILED or EXIT_REJECTED remains eligible for EOD if it is still present in EOD’s broker-position read. RECONCILIATION_UNKNOWN leaves the broker state unconfirmed; EOD’s fresh read determines whether it acts on the position.”
+   Update the repeated summary in STUDY 3.6 (line 165).
+
+3. RC-S023 | REQUIRED
+   The interpretation says all exits that place no order row for the trade, including human/broker closes, are classified EXTERNAL_UNATTRIBUTED. But RC-S022 says the classifier can still identify a leg from an existing local COMPLETE or eligible mid-fill row, even if the actual close path did not create a row for that close. The outcome is therefore conditional, not guaranteed solely by the close path having no row.
+   Proposed wording: “An untracked exit is classified EXTERNAL_UNATTRIBUTED when no SL, TGT or EOD leg for that trade independently satisfies the classifier’s broker, local-complete or eligible mid-fill evidence rules. An existing leg row can still affect the verdict; the actual attribution is determined by RC-S022.”
+   Update STUDY 5.4 and any downstream summary that states this as unconditional. Keep runtime frequency UNKNOWN.
+
+4. RC-S071 | REQUIRED
+   The statement says OWN_EOD applies only to a COMPLETE or broker-named EOD row. RC-S022 also includes eligible, unexpired mid-fill evidence in the classifier precedence. The OWN_EOD condition is incomplete.
+   Proposed wording: “The classifier can return OWN_EOD when an EOD leg is broker-named, locally COMPLETE, or qualifies under the eligible mid-fill rung, subject to the contradiction and expiry rules in RC-S022; otherwise it may return EXTERNAL_UNATTRIBUTED.”
+   Update the matching lead-2 row in HO section 2. Do not resolve OIR A11-03.
+
+5. RC-S029 | REQUIRED
+   “An EXITING trade is resolved only by this check” is too broad. The approved A11 audit (XF-58; OrderManager close compare-and-set accepts OPEN, PARTIAL and EXITING) records that an A11 exit-fill handler can close an EXITING trade when its fill reaches that handler. The A12 stuck-EXITING check handles stranded EXITING trades that remain unresolved; it is not the only possible resolver across the whole process.
+   Proposed wording: “Within A12’s square-off and reconciliation paths, the stuck-EXITING check is the path that resolves a stranded EXITING trade: it runs after the timeout, then invokes CHECK1 when the broker is flat or reverts the trade to OPEN when the symbol remains held. An A11 exit-fill handler may close an EXITING trade if its own fill reaches that handler.”
+   Keep ownership boundaries clear and retain the A11 interface citation.
+
+6. SN-S060 | REQUIRED
+   SN-S035 correctly states the exception: a manual RPL run may write the day’s P&L row before EVF runs. SN-S060 drops that exception and says the scheduled EVF row is always PENDING or ISSUES_FOUND and the EBR mismatch is always 1 when EBR is VERIFIED.
+   Proposed wording: “In the normal scheduled sequence, absent a manual RPL run before EVF, the EVF row is PENDING or ISSUES_FOUND. If RPL has already written a usable row, EVF can instead reach VERIFIED when its other checks pass. The resulting EBR mismatch therefore depends on the EVF status; it is not unconditional.”
+   Update STUDY 7.1, which also says “PENDING by construction”, to retain the manual-run exception.
+
+7. SN-S061 | REQUIRED
+   The orders dimension compares counts. The conclusion “any open order at the broker ... makes the dimension ISSUES” is not logically guaranteed: if the broker open-order count happens to equal the local pending-entry count, the count comparison can pass even though broker orders exist. The local count is normally zero, not necessarily always zero.
+   Proposed wording: “A difference between the broker open-order count and the local pending-entry count makes the dimension ISSUES. Broker open orders, including human orders, can cause a mismatch; their mere presence does not guarantee one if the counts happen to match.”
+
+INDEPENDENT CHECKER / NEXT GATE
+The checker brief says the independent helper starts only on Rama’s explicit GO. No GO is inferred from this ChatGPT review request. Do not start the helper unless Rama explicitly gives that approval.
+
+To preserve D-61 M2 sequence, please keep this v1 submission and its six-file SHA list unchanged until the independent checker has checked these exact hashes, if Rama gives GO. The checker should be allowed to find and report its full set of findings. Claude should then resolve every checker finding and the above preliminary flags, issue a revised package and SHA list, and send that package to ChatGPT for the formal step-5 review. Do not commit the STUDY package or mark it APPROVED before those gates.
+
+LIMITATION
+This review checked the complete supplied package for coverage, cross-reference integrity, internal consistency and arithmetic of the displayed totals. It did not independently re-read every cited line in all 13 legacy source files or re-derive the source-register counts from the GitHub records. Those remain within the independent checker’s specified source-by-source work and subsequent formal review.
+
+FINAL
+The six-file package is structurally complete and its supplied hashes match. It is NOT ready for a ChatGPT PASS: the seven REQUIRED flags above need to be included in the checker’s review and resolved before formal step 5. No MINOR-only issues are being raised at this preliminary stage.

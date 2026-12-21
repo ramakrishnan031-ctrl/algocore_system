@@ -1,0 +1,44 @@
+# Lessons to follow for topics A12 to A20 (temporary WIP branch)
+
+This branch is a temporary working copy, kept at Rama's request of 21-Dec-2026 (17:53 IST). It is never merged into
+main and is not a project record (Decision Register, D-17). The project's governing rules stay in the ten foundation
+documents on main.
+
+**Use:** read both files before opening each topic from A12 to A20. Apply the six-point first-time-right checklist
+before every submission to ChatGPT.
+
+## Files
+
+1. `A11_LESSONS_FOR_A12_NO_REPEAT_REWORK_2026-12-21.txt`
+   - Claude's note on why A11 needed so many ChatGPT revisions (from the 192 saved A11 review files), with a control
+     for each cause (L-01 to L-12) and the checklist.
+   - It is byte-identical to the copy ChatGPT reviewed on 21-Dec-2026 (SHA-256
+     d35b00770ee42de8491ae34a5a641b895747425a9b6a66adb9ab38751c503162).
+2. This README. It holds ChatGPT's practical tips, given below word for word.
+   - Source: section 7 of ChatGPT's A12 investigation direction of 21-Dec-2026,
+     CHATGPT_A12_INVESTIGATION_DIRECTION_AND_LEAN_METHOD_REVIEW_2026-12-21.txt (SHA-256
+     efe4ed8f345757ef9ff03f474cae1a1377fdb2f64ce43beb00af683cd9fdd978).
+   - ChatGPT wrote them for A12. Rama asked for them to be followed for A12 to A20.
+
+## ChatGPT's practical tips (word for word)
+
+```
+1. Use the 13-file index list as the fixed scope checklist. Do not add unrelated files unless a direct caller/callee or evidence dependency is necessary; record any such boundary addition and why.
+2. Build one simple file/function/flow map first. Use it to divide the STUDY into a small number of coherent parts. Avoid separate helper runs for each file.
+3. Follow each end-of-day flow end to end: trigger → selection → decision → broker/order action → fill/status → local state → reconciliation → verification → next-session handoff.
+4. Keep one compact evidence table with statement ID, exact file/function/line, actual behaviour, evidence reference and classification. Reuse the same IDs in the STUDY, AUDIT and RECONCILED TOPIC RECORD.
+5. Maintain one inherited-handoff checklist for the seven A11 leads in section 4. Mark each re-proved, not found, not reachable or unresolved with evidence.
+6. Keep a single cross-topic boundary table: A03, A04, A11, A13 and A16. Record only the A12 side and the handoff; do not reopen their completed topics.
+7. Use one independent checker for the assembled STUDY and one for the assembled AUDIT, as proposed. Do not create additional helper machinery or helper-generated final documents.
+8. Maintain one combined issue sheet and one read-back. Do not split into repeated small batches unless the number or complexity genuinely prevents a clear single sheet.
+9. Run the existing validator and identifier scan at the prescribed points. Do not create a new validator, scanner or wrapper. Counts and status words must be copied from actual tool output and checked for consistency.
+10. Before each submission, run one consistency sweep: filenames/attachments, IDs, counts, dates, status words, section references, statement references, cross-references and hashes. Re-read every changed reference.
+11. Keep minor wording/formatting observations separate from REQUIRED corrections under Document 05 section 10. Do not start another review round over minor points without Rama's direction.
+12. If a point is not established from static evidence, record UNKNOWN / NOT ESTABLISHED rather than spending time trying to prove a runtime fact without authorised runtime evidence.
+```
+
+For later topics, adapt the A12-specific words in tips 1, 3, 5 and 6:
+- the "13-file index list" becomes the topic's own index paths;
+- the "end-of-day flow" becomes the topic's own flows;
+- the "seven A11 leads" becomes the topic's inherited leads;
+- the boundary topics become those that the index names for the topic.

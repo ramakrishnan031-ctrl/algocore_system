@@ -1,0 +1,101 @@
+A11 LESSONS FOR A12: WHY A11 NEEDED SO MANY REVISIONS, AND THE CONTROL FOR EACH
+Prepared by Claude, 21-Dec-2026, 17:31 IST. Working note (not for the repository, D-17). Kept in the project folder
+(a12/opening/) and in Claude's project memory, so that every A12 thread reads it before sending anything to ChatGPT.
+
+SOURCE OF THESE LESSONS
+The 192 ChatGPT review files saved for A11 (a11/**/chatgpt/), read on 21-Dec-2026. More than 50 of them were not a clean
+PASS (NOT PASS, CONDITIONAL PASS, HOLD, or PASS WITH a required correction). A11 took 10 days (opened 11-Dec 11:43,
+closed 21-Dec 17:04 IST). A10 took 2 days (opened 09-Dec 09:38, closed 11-Dec 09:11 IST). A10's flow is the
+pattern for A12's time; A11's checks are the pattern for its quality.
+
+THE CAUSES, LARGEST FIRST
+
+L-01  Helper-run machinery (the largest single cause of NOT PASS results).
+      What happened: every helper run (16 study runs, 10 audit rounds, step-9 and step-10 drafter and checker runs)
+      needed its own readiness package: briefs, prompts with hash pins, prelaunch scripts, backup scripts, identifier
+      scanner. ChatGPT reviewed these scripts like safety software and returned them repeatedly: pin counts not
+      enforced, expected hashes derived from the files checked, python run from standard input, recursive searches,
+      scripts not fail-closed, symlinks and nested .git not rejected, file replaced during a scan, log not writable.
+      Examples: A11_ROUND1_READINESS_REVIEW_NOT_PASS, ..._REV1_NOT_PASS, fc7b52cd, ec2e82fa, A11_ROUND4_READINESS_REV1
+      _NOT_PASS, 7e388ce5 (REV4), e1e5b1d4, 6abd0161, a1b6e3c1, c5c1f1da.
+      Control for A12: no new launch, backup or prelaunch scripts. Claude does the study and audit fieldwork itself.
+      At most one independent checker helper per document (STUDY, AUDIT), given one short brief and the committed
+      inputs; no hash-pin machinery beyond one SHA-256 list. The identifier scan reuses the existing reviewed
+      scanner (scan_identifiers_step9_REV3.py, 67acaae5) unchanged.
+
+L-02  Files named in a request but not attached, or not openable by ChatGPT.
+      What happened: ChatGPT could not see the scanner source, the briefs, a scan output, three Round 9 files, and the
+      2,143-line record (9fe14d66, 60e55b0e, 8162c91f, f6276b5e). Each cost a full round.
+      Control for A12: every request ends with a numbered list of every file it relies on, each with its SHA-256,
+      and that exact list is what is attached (at most 6 cards a message; split into messages, never drop a file).
+      Large files are sent as plain .md/.txt, never only as a link.
+
+L-03  Stale or contradictory status words after a change.
+      What happened: "PROPOSED, for ChatGPT's review" left after approval (147b868e); an Impact field saying the
+      record does not change when it did (71463d4d, 12b24f89); a stale opening paragraph and a stale range
+      A11-01..A11-85 (71463d4d); "Section E answered OPEN" when it needed no answer (B22 register review);
+      "approved" written before approval (early A11 rule).
+      Control for A12: after every edit, a consistency sweep: grep every file of the package for each changed ID,
+      count, status word and date, and re-read each hit. Registers never say "approved" before the approval exists.
+      Each status sentence names the point in time it describes ("At <commit> ...").
+
+L-04  Counts typed by hand, or tool output that could be misread.
+      What happened: 46 vs 47 searches (e702865e); "7 lines changed" vs 8 (5ad69c41); C3 counts not reconciled
+      (step-9 plan); LC-15 source count; numstat printed above its own PASS line and read as the wrong check
+      (d6b4959f); a combined output's last line read as the run's total (AU5 HOLD, lifted).
+      Control for A12: every count in a request or record is copied from a tool output, never typed. Every tool
+      output line starts with its step label (for example "D4 numstat: ..."), printed after the step header; each
+      combined output ends with one labelled summary line per check.
+
+L-05  Over-strong or unconditional statements.
+      What happened: P3-S033 and P4-S145 stated without their conditions (A11_ROUND3_PACKAGE_REVIEW_NOT_PASS);
+      "all searches used the exclusions" (e702865e); B00 item 3 stated without its time condition (4a946631);
+      B01 titles wider than the facts (497bdc92); E02 overstated a resolution (c70f304c); S9-X10(e) (a1c06e21).
+      Control for A12: every statement names its branch, side (LONG/SHORT), time window and product (MIS/CNC)
+      where these matter. No "all", "never", "always", "only" unless the search that proves it is cited.
+      Runtime outcomes stay UNKNOWN / NOT ESTABLISHED unless surviving evidence exists (Doc 06, 4.2).
+
+L-06  Specification conflicts decided silently.
+      What happened: the step-10 plan's per-record rule conflicted with the Part B layout (S10-X01); Claude picked a
+      reading, and ChatGPT returned it twice (d28882f3, c70f304c) until it became P-01 for Rama.
+      Control for A12: when two rules conflict, stop and write it as a POINT FOR RAMA with both readings; never pick.
+
+L-07  Treatment recording format.
+      What happened: AU4 treatments recorded one line per group instead of one line per finding, and without the
+      issue-only scope (e254a4ec); B06/B08 sheet revisions (f35cf295, 6781f949).
+      Control for A12: the issue sheet and the registers carry one line per finding, the group's treatment repeated
+      word for word, ChatGPT's recommendations word for word with their label, and the statement that a treatment
+      covers the ISSUE part only.
+
+L-08  Identifier and path wording.
+      What happened: 7-character commit IDs not accepted (28df426c: full 40/64 hex or first 8); "repository-
+      relative path" wording argued over two rounds (b7588b5f); machine paths in the record failed validator S3.
+      Control for A12: IDs in full or 8 characters; no machine paths in any committed file (run the validator with
+      the file in its topic folder before every request); describe a path once, exactly, and reuse that wording.
+
+L-09  Wrong cross-references.
+      What happened: brief said "section 9" for section 13 (A11_ROUND10_..._NOT_PASS); P3-S018 cited S026 for S025.
+      Control for A12: a small check lists every "section N" / statement reference in a file and confirms its target.
+
+L-10  Stray commands (events C-38 to C-49, recorded in the OIR).
+      What happened: commands that started with python3, or used -c, here-documents or a stray prefix.
+      Control for A12: run Python only as "python3 -I -B <file>.py" inside a command that starts with cd; no -c, no
+      here-documents; read each command before running it.
+
+L-11  Too many separate commits and register versions.
+      What happened: A11 made 20 commits; each needed a diff review, Rama's card, a push and PUSH VERIFIED.
+      Control for A12 (A10 pattern): opening; STUDY; AUDIT; issue-discussion recording (one commit, all batches);
+      approval; closure. Six commits, each reviewed once.
+
+L-12  Many small issue batches.
+      What happened: A11 step 8 ran B00 to B22 (23 batches), each with its own sheet, review and register commit.
+      Control for A12: one combined issue sheet (A10 used 8 batches in one day), sent to ChatGPT once, then to Rama
+      once; Rama's answers read back once ("CONFIRMED AS WRITTEN"), recorded in one register commit.
+
+FIRST-TIME-RIGHT CHECKLIST (run before every send to ChatGPT)
+1. Every file named is attached; the list with SHA-256 values is at the end of the request.
+2. Validator 95 PASS with the files in place; identifier scan 0 findings (or only the benign noreply address).
+3. Consistency sweep done (L-03); counts copied from tool output (L-04); conditions stated (L-05).
+4. No status word ahead of its event; IDs full or 8 characters; no machine paths.
+5. Any rule conflict written as a POINT FOR RAMA, not decided.
+6. One package per gate; no partial resend without a change list.

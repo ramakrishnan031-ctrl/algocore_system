@@ -1,0 +1,116 @@
+finding	severity	where	changed_in_v2	unchanged_in_v2	note
+A-001	REQUIRED	EM-S008	EM-S008		
+A-002	MINOR	EM-S009	EM-S009		
+A-003	REQUIRED	EM-S011	EM-S011		
+A-004	REQUIRED	EM-S012	EM-S012		
+A-005	MINOR	EM-S014	EM-S014		
+A-006	REQUIRED	EM-S014, EM-S021, STUDY 3.3 (completeness, Q8)	EM-S014 STUDY 3.3	EM-S021	
+A-007	MINOR	EM-S018, STUDY 3.1	EM-S018 STUDY 3.1		
+A-008	REQUIRED	EM-S020	EM-S020		
+A-009	MINOR	EM-S024	EM-S024		
+A-010	REQUIRED	EM-S026	EM-S026		
+A-011	REQUIRED	EM-S030 (also EM-S026, EM-S074, EM-P05, STUDY 3.4)	EM-P05 EM-S026 EM-S030 EM-S074 STUDY 3.4		
+A-012	REQUIRED	EM-S036	EM-S036		
+A-013	REQUIRED	EM-S039 (completeness, Q8 and Q37)	EM-S039		
+A-014	REQUIRED	EM-S039, STUDY 2.2 EOD bullet (completeness, Q1 and Q37)	EM-S039 STUDY 2.2		
+A-015	MINOR	EM-S040 (also EM-S039)	EM-S039 EM-S040		
+A-016	MINOR	EM-S041; RC-S067; STUDY 2.2 reconciler bullet	EM-S041 RC-S067 STUDY 2.2		
+A-017	REQUIRED	EM-S041, STUDY 4.5 (completeness, Q14 and Q16)	EM-S041 STUDY 4.5		
+A-018	REQUIRED	EM-S044	EM-S044		
+A-019	MINOR	EM-S055	EM-S055		
+A-020	MINOR	EM-S059	EM-S059		
+A-021	MINOR	EM-S063	EM-S063		
+A-022	MINOR	EM-S064, STUDY 2.4 EOD bullet	EM-S064 STUDY 2.4		
+A-023	REQUIRED	RC-S001	RC-S001		
+A-024	MINOR	RC-S004	RC-S004		
+A-025	REQUIRED	RC-S008	RC-S008		
+A-026	REQUIRED	RC-S011	RC-S011		
+A-027	REQUIRED	RC-S013	RC-S013		
+A-028	REQUIRED	RC-S015	RC-S015		
+A-029	REQUIRED	RC-S018 (also RC-S023, STUDY 5.4, STUDY 6.3 CHECK1 row)	RC-S018 RC-S023 STUDY 5.4 STUDY 6.3		
+A-030	REQUIRED	RC-S018, RC-S019 (completeness)	RC-S018 RC-S019		
+A-031	MINOR	RC-S037	RC-S037		
+A-032	REQUIRED	RC-S040 (lead 3; also HO section 2 row 3 and STUDY 12.2 row 3, helper B's files)	RC-S040 STUDY 12.2		
+A-033	REQUIRED	RC-S053	RC-S053		
+A-034	MINOR	RC-S057	RC-S057		
+A-035	REQUIRED	RC-S059	RC-S059		
+A-036	MINOR	RC-S062	RC-S062		
+A-037	REQUIRED	RC-S063	RC-S063		
+A-038	MINOR	RC-S065 (lead 5)	RC-S065		
+A-039	REQUIRED	RC-S071 (lead 2; also HO section 2 row 2, helper B's file)	RC-S071		
+A-040	MINOR	RC-S070, STUDY 4.4	RC-S070 STUDY 4.4		
+A-041	MINOR	RC-P11	RC-P11		
+A-042	MINOR	EM file and RC file, Source line (L7) and Conventions (L12)			file-level or table location (checked by hand)
+A-043	REQUIRED	STUDY 2.1 row 15:17 (also EM-S047)	EM-S047 STUDY 2.1		
+A-044	REQUIRED	STUDY 2.2 classifier bullet	STUDY 2.2		
+A-045	REQUIRED	STUDY 2.2 scripts bullet	STUDY 2.2		
+A-046	REQUIRED	STUDY 2.3 bullet 1	STUDY 2.3		
+A-047	MINOR	STUDY 2.3 bullet 3	STUDY 2.3		
+A-048	MINOR	STUDY 2.3 bullet 4	STUDY 2.3		
+A-049	REQUIRED	STUDY 2.4 EOD bullet (Q4)	STUDY 2.4		
+A-050	MINOR	STUDY 2.4 reconciler bullet	STUDY 2.4		
+A-051	REQUIRED	STUDY 3.3 (Q8; also STUDY 4.4)	STUDY 3.3 STUDY 4.4		
+A-052	REQUIRED	STUDY 3.4 "Critical states go to a sink that calls the Telegram notifier's send with a keyword its signature does not have"	STUDY 3.4		
+A-053	REQUIRED	STUDY 3.4 "a refused or raising exit gives EXIT_REJECTED with the restore" (also EM-S026; Q9)	EM-S026 STUDY 3.4		
+A-054	MINOR	STUDY 3.5 "EOD writes an 'EOD' orders row and tracks it (EM-S056)"	STUDY 3.5	EM-S056	
+A-055	MINOR	STUDY 4.1	STUDY 4.1		
+A-056	REQUIRED	STUDY 4.2 rows "EOD residual sweep" and "Reconciler flatten (exit kill)" (Q13)	STUDY 4.2		
+A-057	REQUIRED	STUDY 4.2 rows "Reconciler oversell cover" and "EOD promotion after 120 s" (Q13)	STUDY 4.2		
+A-058	REQUIRED	STUDY 4.2 row "EOD PASS 2, LTP known" price cell; EM-S055; EM-P10	EM-P10 EM-S055 STUDY 4.2		
+A-059	REQUIRED	STUDY 4.3 "no retry of a failed exit within a fire beyond the promotion and the residual sweep"	STUDY 4.3		
+A-060	REQUIRED	STUDY 4.5 "stops that call. The session close is then partial: the log row records the counts."	STUDY 4.5		
+A-061	REQUIRED	STUDY 5.2 "a failed read gives EXTERNAL (RC-S022)"	STUDY 5.2	RC-S022	
+A-062	REQUIRED	STUDY 5.3 (Q19 readers)	STUDY 5.3		
+A-063	MINOR	STUDY 5.4	STUDY 5.4		
+A-064	MINOR	STUDY 5.5 "with an exit price from the day's same-side fills, the entry price or the LTP"	STUDY 5.5		
+A-065	REQUIRED	STUDY 5.5 (Q21: two routes missing)	STUDY 5.5		
+A-066	MINOR	STUDY 6.1	STUDY 6.1		
+A-067	MINOR	STUDY 6.2 "symbol only, no product or side, in ... EOD (EM-S049)"	STUDY 6.2	EM-S049	
+A-068	MINOR	STUDY 6.3 rows "Broker quantity above local" (CHECK5) and "Capital or margin difference" (G3, CHECK7); STUDY 6.4 "CHECK5 (alert only, RC-S042)"	STUDY 6.3 STUDY 6.4	RC-S042	
+A-069	MINOR	STUDY 6.5 "a position-read timeout skips checks 1 to 5"	STUDY 6.5		
+A-070	REQUIRED	STUDY 6.6 (Q28)	STUDY 6.6		
+B-001	MINOR	SN-S001	SN-S001		
+B-002	REQUIRED	SN-S004, last sentence (STUDY 2.3 L130 inherits it; see section 6)	SN-S004 STUDY 2.3		
+B-003	MINOR	SN-S004	SN-S004		
+B-004	REQUIRED	SN-S005 (and SN section 12 row "Daily report and later EOD jobs")	SN-S005		
+B-005	REQUIRED	SN-S015 and SN-P03 (STUDY 6.5 L258 inherits it; see section 6)	SN-P03 SN-S015 STUDY 6.5		
+B-006	REQUIRED	SN-S014, SN-S017, SN-S103, SN-P02 and STUDY 10.1 row RP ("ERROR notice")	SN-P02 SN-S017 SN-S103 STUDY 10.1	SN-S014	
+B-007	REQUIRED	SN-S032, last sentence	SN-S032		
+B-008	REQUIRED	SN-S033	SN-S033		
+B-009	REQUIRED	SN-S034 (label)	SN-S034		
+B-010	REQUIRED	SN-S042 and SN-S043 (completeness, RPL)	SN-S043	SN-S042	
+B-011	MINOR	SN-S052 and STUDY 1.8 (completeness, EBR)	SN-S052 STUDY 1.8		
+B-012	MINOR	SN-S054 (and HO section 5 row 142, A09 LR-07, pointer "—")	SN-S054		
+B-013	MINOR	SN-S057	SN-S057		
+B-014	MINOR	SN-S090	SN-S090		
+B-015	MINOR	SN-S092	SN-S092		
+B-016	REQUIRED	SN-S100 table, row 15:17 (EOD)		SN-S100	
+B-017	REQUIRED	SN-S100 table, row 15:50 (EC) (and STUDY 10.1 row EC, "fingerprints", MINOR there)	STUDY 10.1	SN-S100	
+B-018	REQUIRED	SN-S113 (completeness) and STUDY 9.1, EXITING bullet (Q31)	SN-S113 STUDY 9.1		
+B-019	REQUIRED	SN-S115 (and STUDY 9.2, Q32; STUDY 10.3 "in memory only")	SN-S115 STUDY 9.2 STUDY 10.3		
+B-020	REQUIRED	SN-S117 (and STUDY 9.1 "Pending order", 9.2 "earlier-day orders", 9.5 "earlier-day live orders")	SN-S117 STUDY 9.1		
+B-021	REQUIRED	SN section 12, row "Store queries and schema, migrations, host time zone for `localtime`" (owner A03)			file-level or table location (checked by hand)
+B-022	MINOR	SN section 12, row "Token watcher restart contract			file-level or table location (checked by hand)
+B-023	REQUIRED	INV-S010 table, row `main.py` (owner "A01")	INV-S010		
+B-024	REQUIRED	INV header (Related documents, "section 11"), INV-S010 text ("section 11 of the index") and docs row ("index section 11"), STUDY header L8 ("section 11")	INV-S010 STUDY header		
+B-025	REQUIRED	INV-S015 last clause, STUDY 1.5 ("No runtime record survives in the baseline"), HO section 2 lead 7 row ("no runtime database, log or report survives"), HO-U01 ("no runtime evidence survives")	HO-U01 INV-S015 STUDY 1.5		
+B-026	REQUIRED	STUDY 1.3, second sentence	STUDY 1.3		
+B-027	MINOR	INV-S022	INV-S022		
+B-028	REQUIRED	HO section 5, the 20 rows whose item has no AFR row (rows 12, 44, 45, 48, 49, 50, 65, 68, 81, 82, 87, 109, 113, 115, 116, 118, 123, 127, 128, 137)			file-level or table location (checked by hand)
+B-029	REQUIRED	HO section 5, row 68 (A04 CL-29; disposition C; "—")			file-level or table location (checked by hand)
+B-030	MINOR	HO section 5, rows 99 (A04 CG-05) and 100 (A04 CG-06)			file-level or table location (checked by hand)
+B-031	MINOR	HO section 3, row 14			file-level or table location (checked by hand)
+B-032	MINOR	HO section 4, row 4			file-level or table location (checked by hand)
+B-033	MINOR	HO section 6, row 38 (A09 "8.1 Scope and method"; disposition C)			file-level or table location (checked by hand)
+B-034	MINOR	HO section 7, second table, rows 7, 8, 18 and 19 (A11-02, A11-03, A11-64, A11-68)			file-level or table location (checked by hand)
+B-035	MINOR	HO section 2, lead 4 row, "A12 path and conditions" (as written)			file-level or table location (checked by hand)
+B-036	REQUIRED	STUDY 1.2, third bullet (owner)	STUDY 1.2		
+B-037	MINOR	STUDY 1.2, third bullet, last sentence	STUDY 1.2		
+B-038	MINOR	STUDY 1.4, third bullet	STUDY 1.4		
+B-039	REQUIRED	STUDY header, Source line (L7) (count)	STUDY header		
+B-040	REQUIRED	STUDY 7.1, second sentence (and SN-P06 "PENDING by construction")	SN-P06 STUDY 7.1		
+B-041	REQUIRED	STUDY 7.1, last clause	STUDY 7.1		
+B-042	MINOR	STUDY 7.1, first sentence	STUDY 7.1		
+B-043	MINOR	STUDY 10.1, row EC, Inputs	STUDY 10.1		
+B-044	MINOR	STUDY 13 and INV-S020	INV-S020 STUDY 13		
+B-045	MINOR	STUDY 15, last bullet	STUDY 15		

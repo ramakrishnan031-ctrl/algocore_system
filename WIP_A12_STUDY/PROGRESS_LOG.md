@@ -31,3 +31,12 @@ Nothing here is a project record; main holds the records.
   C -> R (B-033); recount script tools/v2/recount_ho.py gives section 5 R 70 A 80 C 6, section 6 R 18 A 33 C 2
   (v1 recount gives the original R 70 A 79 C 7 and R 17 A 33 C 3, so the script agrees with the generator).
 - Next: STUDY v2 edits (A-042 to A-070, B-036 to B-045, flags), global 8-character commit IDs, checks.
+
+## Checkpoint 4 (21-Dec-2026, about 21:28 IST): v2 complete, ready for ChatGPT's step-5 review
+- draft_v2/: STUDY v2 (cf19df63) and five evidence files (EM 4dd39fbf, RC 6cda6d7f, SN 016cb521, INV eeb78637,
+  HO 6d9d0718). All 115 findings and the 7 ChatGPT flags applied (re-verified); 7 new statements; section 14 copies
+  the 25 UNKNOWN items verbatim; 8-character commit IDs.
+- Checks: validator 95 PASS (v2 in the algocore_system topic folder, untracked); identifier scan 0; check_refs
+  352 defined, 0 undefined, 0 duplicates.
+- v2_package/: resolution file (1db76134) and SHA list (3a25c14b).
+- Next: Rama shares the package with ChatGPT (step 5) -> Rama's approval -> STUDY commit (TCR 150th).

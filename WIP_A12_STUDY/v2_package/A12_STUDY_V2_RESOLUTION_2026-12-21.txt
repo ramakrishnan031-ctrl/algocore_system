@@ -1,0 +1,203 @@
+A12 STUDY — REVISION 1 (v2): RESOLUTION OF THE INDEPENDENT CHECK AND OF CHATGPT'S PRELIMINARY FLAGS
+Date: 21-Dec-2026, about 21:25 IST (time from a web Date header).
+Prepared by: Claude (lead). For: ChatGPT's formal step-5 review (Document 04, section 4; D-61 M2), then Rama.
+This is a working record for review; it is not a repository file (D-17).
+
+1. INPUTS (SHA-256, first 8 characters)
+- v1 (frozen, unchanged): STUDY 9dedfda4; EM df903c5f; RC 545839c7; SN ff4e3650; INV b79233c3; HO 4f4491ab.
+- Checker kit: brief f3a3259e; SHA list 2f108c4a; two-helper addendum 279a2fc9 (Rama's GO, 21-Dec-2026 19:56 IST,
+  "GO: two helpers, split by file").
+- Findings: helper A 03dd4df9 (70: 41 REQUIRED, 29 MINOR; EM, RC, STUDY sections 2 to 6, leads 1 to 5);
+  helper B 224cc136 (45: 24 REQUIRED, 21 MINOR; SN, INV, HO, STUDY sections 1 and 7 to 16, counts, leads 6 and 7).
+- ChatGPT preliminary review of v1 (7 REQUIRED flags) and the agreed texts: Claude's response d63e3e52, ChatGPT 01adf699,
+  Claude's response 2 baf79c5e, ChatGPT c9959cd5 (all 7 resolved; None-case wording adopted).
+
+2. OUTPUTS: v2 (SHA-256, full)
+- cf19df639225939ffab497f25a8b9641b9fd51d1d86fa9bc75621420bac93637  A12_STUDY_2026-12-21.md
+- 016cb5215fa0c2dd62be78ad15fbca062c7b4af3fc396b236eb12b8bc7a65eb9  evidence/A12_EOD_SCRIPTS_RECONCILIATION_REPORTS_AND_NEXT_SESSION_2026-12-21.md
+- 6d9d071876d8e8ff2abf1e41493853719f88cb27f1f1fe603794d0bfef765595  evidence/A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md
+- 6cda6d7fe16b8809f394a6962a233c53200abef9d46c67aab135733f5b05d8dc  evidence/A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md
+- 4dd39fbf4d2bc25e016de1ac2fe479809fa9a3fc4dc9a69ad342b17a877a0a31  evidence/A12_SESSION_CLOSE_EOD_AND_MIS_SQUAREOFF_2026-12-21.md
+- eeb7863781dbd36fb28aeb027a2dc823b113904371a9984e438cd1b2c2488931  evidence/A12_SOURCE_FILE_INVENTORY_2026-12-21.md
+Folder: A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION/ (STUDY) and its evidence/ (five files), 1,368 lines.
+
+3. METHOD
+- Every finding was re-read against the code at 970aabf3 (read-only clone, HEAD verified) or against the records at
+  0d819dce before it was applied; nothing was applied on the helper's word alone.
+- Edits were applied with exact-match replacement scripts (each old text must occur exactly once, else nothing is
+  written); a read-only comparison of v1 and v2 at every statement and STUDY section each finding names
+  (tools/v2/resolution_check.py) found every named location changed, except where the named statement was already
+  right or was cited only as support (A-006 EM-S021; A-054 EM-S056; A-061 RC-S022; A-067 EM-S049; A-068 RC-S042;
+  B-006 SN-S014; B-010 SN-S042, the change is in SN-S043; B-016 and B-017, the change is in the SN-S100 table, which
+  the comparison does not reach and which was checked by hand). Eleven findings name a table row or a file-level
+  location (A-042, B-021, B-022, B-028 to B-035); each was checked by hand.
+
+4. SUMMARY
+- 115 findings: 115 APPLIED, 0 not applied. 3 applied with an extension found on re-verification (A-059, A-065,
+  B-032); 1 with a changed wording (B-028, row 147). REQUIRED 65, MINOR 50.
+- 7 ChatGPT flags: all 7 applied as agreed (section 6).
+- New statements: EM-S075 to EM-S077, RC-S072 to RC-S074, SN-S085. New UNKNOWN items: EM-U06 to EM-U09, RC-U06 to
+  RC-U08, SN-U06. New AUDIT points: EM-P21 to EM-P26, RC-P22 to RC-P25, SN-P15 to SN-P17. Reworded points: EM-P05,
+  EM-P10, RC-P11, SN-P02, SN-P03, SN-P06.
+- Totals (tools check_refs.py): FILES 6; DEFINED 352; CITED DISTINCT 352; DUPLICATE DEFS 0; UNDEFINED 0
+  (v1: 324 defined). EM 77 statements, 9 UNKNOWN, 26 points; RC 74, 8, 25; SN 76, 6, 17; INV 11; HO 17, 2, 4.
+- Disposition changes in the hand-off ledger (recount, tools/v2/recount_ho.py; the same script on v1 gives the
+  original R 70 A 79 C 7 and R 17 A 33 C 3): section 5 "SECTION 5 ROWS 156; R 70 A 80 C 6; OTHER 0"; section 6
+  "SECTION 6 ROWS 53; R 18 A 33 C 2; OTHER 0"; sections 4 and 7 unchanged (R 1 A 6; R 2 A 29 C 3; 19 mention rows).
+- Lead marks unchanged: 1 to 4 re-proved; 5 (a) not reachable at the committed wiring, (b) re-proved as a path,
+  occurrence UNKNOWN; 6 OPEN FOR RAMA (OIR A11-03, carried); 7 UNKNOWN / NOT ESTABLISHED (A11-U-05). Lead 3 now
+  reads "at most an SL; G5b can re-place it in the same cycle" (A-032).
+
+5. FINDINGS, ONE LINE EACH (finding | severity | where, shortened | disposition)
+A-001 | REQUIRED | EM-S008 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S008
+A-002 | MINOR | EM-S009 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S009
+A-003 | REQUIRED | EM-S011 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S011
+A-004 | REQUIRED | EM-S012 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S012
+A-005 | MINOR | EM-S014 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S014
+A-006 | REQUIRED | EM-S014, EM-S021, STUDY 3.3 (completeness, Q8) | APPLIED as new EM-S075 (with EM-U06, EM-P21); STUDY 3.3
+A-007 | MINOR | EM-S018, STUDY 3.1 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S018 STUDY 3.1
+A-008 | REQUIRED | EM-S020 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S020
+A-009 | MINOR | EM-S024 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S024
+A-010 | REQUIRED | EM-S026 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S026
+A-011 | REQUIRED | EM-S030 (also EM-S026, EM-S074, EM-P05, STUDY 3.4) | APPLIED: EM-S030 rewritten (the SL restore fails as wired); EM-S026, EM-S074, EM-P05, STUDY 3.4
+A-012 | REQUIRED | EM-S036 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S036
+A-013 | REQUIRED | EM-S039 (completeness, Q8 and Q37) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S039
+A-014 | REQUIRED | EM-S039, STUDY 2.2 EOD bullet (completeness, Q1 and Q37) | APPLIED in EM-S039 (with EM-P22); STUDY 2.2 and 10.2
+A-015 | MINOR | EM-S040 (also EM-S039) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S039 EM-S040
+A-016 | MINOR | EM-S041; RC-S067; STUDY 2.2 reconciler bullet | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S041 RC-S067 STUDY 2.2
+A-017 | REQUIRED | EM-S041, STUDY 4.5 (completeness, Q14 and Q16) | APPLIED as new EM-S077 (with EM-P23); STUDY 4.3 and 4.5
+A-018 | REQUIRED | EM-S044 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S044
+A-019 | MINOR | EM-S055 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S055
+A-020 | MINOR | EM-S059 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S059
+A-021 | MINOR | EM-S063 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S063
+A-022 | MINOR | EM-S064, STUDY 2.4 EOD bullet | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S064 STUDY 2.4
+A-023 | REQUIRED | RC-S001 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S001
+A-024 | MINOR | RC-S004 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S004
+A-025 | REQUIRED | RC-S008 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S008
+A-026 | REQUIRED | RC-S011 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S011
+A-027 | REQUIRED | RC-S013 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S013
+A-028 | REQUIRED | RC-S015 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S015
+A-029 | REQUIRED | RC-S018 (also RC-S023, STUDY 5.4, STUDY 6.3 CHECK1 row) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S018 RC-S023 STUDY 5.4 STUDY 6.3
+A-030 | REQUIRED | RC-S018, RC-S019 (completeness) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S018 RC-S019
+A-031 | MINOR | RC-S037 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S037
+A-032 | REQUIRED | RC-S040 (lead 3; also HO section 2 row 3 and STUDY 12.2 row 3, helper B's files) | APPLIED in RC-S040 (with RC-U08); HO lead 3 row; STUDY 12.2 row 3
+A-033 | REQUIRED | RC-S053 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S053
+A-034 | MINOR | RC-S057 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S057
+A-035 | REQUIRED | RC-S059 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S059
+A-036 | MINOR | RC-S062 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S062
+A-037 | REQUIRED | RC-S063 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S063
+A-038 | MINOR | RC-S065 (lead 5) | APPLIED in RC-S065; HO lead 5 row
+A-039 | REQUIRED | RC-S071 (lead 2; also HO section 2 row 2, helper B's file) | APPLIED in RC-S071; the reconciler's own untracked exits as new RC-S074 (with RC-U07, RC-P25); HO lead 2 and lead 4 rows; STUDY 6.3, 12.2
+A-040 | MINOR | RC-S070, STUDY 4.4 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-S070 STUDY 4.4
+A-041 | MINOR | RC-P11 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: RC-P11
+A-042 | MINOR | EM file and RC file, Source line (L7) and Conventions (L12) | APPLIED: commit IDs written with 8 characters in all six files (tools/v2/ids8.py; 0 seven-character IDs left)
+A-043 | REQUIRED | STUDY 2.1 row 15:17 (also EM-S047) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: EM-S047 STUDY 2.1
+A-044 | REQUIRED | STUDY 2.2 classifier bullet | APPLIED; the statement asked for is new RC-S072 (importers and readers); STUDY 2.2
+A-045 | REQUIRED | STUDY 2.2 scripts bullet | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 2.2
+A-046 | REQUIRED | STUDY 2.3 bullet 1 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 2.3
+A-047 | MINOR | STUDY 2.3 bullet 3 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 2.3
+A-048 | MINOR | STUDY 2.3 bullet 4 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 2.3
+A-049 | REQUIRED | STUDY 2.4 EOD bullet (Q4) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 2.4
+A-050 | MINOR | STUDY 2.4 reconciler bullet | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 2.4
+A-051 | REQUIRED | STUDY 3.3 (Q8; also STUDY 4.4) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 3.3 STUDY 4.4
+A-052 | REQUIRED | STUDY 3.4 "Critical states go to a sink that calls the Telegram notifier's send with a keyword its signature d | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 3.4
+A-053 | REQUIRED | STUDY 3.4 "a refused or raising exit gives EXIT_REJECTED with the restore" (also EM-S026; Q9) | APPLIED as new EM-S076 (with EM-P21); STUDY 3.4
+A-054 | MINOR | STUDY 3.5 "EOD writes an 'EOD' orders row and tracks it (EM-S056)" | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 3.5
+A-055 | MINOR | STUDY 4.1 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 4.1
+A-056 | REQUIRED | STUDY 4.2 rows "EOD residual sweep" and "Reconciler flatten (exit kill)" (Q13) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 4.2
+A-057 | REQUIRED | STUDY 4.2 rows "Reconciler oversell cover" and "EOD promotion after 120 s" (Q13) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 4.2
+A-058 | REQUIRED | STUDY 4.2 row "EOD PASS 2, LTP known" price cell; EM-S055; EM-P10 | APPLIED in EM-S055; EM-P10 reworded, not dropped; STUDY 4.2 and 10.4
+A-059 | REQUIRED | STUDY 4.3 "no retry of a failed exit within a fire beyond the promotion and the residual sweep" | APPLIED in STUDY 4.3; EM-S060 now states the handled set (failed PASS 2 exits included; EOD L1104-1107, L1418-1420, L1456-1462, re-read)
+A-060 | REQUIRED | STUDY 4.5 "stops that call. The session close is then partial: the log row records the counts." | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 4.5
+A-061 | REQUIRED | STUDY 5.2 "a failed read gives EXTERNAL (RC-S022)" | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 5.2
+A-062 | REQUIRED | STUDY 5.3 (Q19 readers) | APPLIED via new RC-S072; STUDY 5.3
+A-063 | MINOR | STUDY 5.4 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 5.4
+A-064 | MINOR | STUDY 5.5 "with an exit price from the day's same-side fills, the entry price or the LTP" | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 5.5
+A-065 | REQUIRED | STUDY 5.5 (Q21: two routes missing) | APPLIED: (a) STUDY 5.5 with EM-S044; (b) new RC-S073 (with RC-U06, RC-P24), EXTENDED on re-verification: a failed get_active_gtt_states read leaves the exclusion set empty for that cycle (ORC L865-868); STUDY 5.5 and 6.3
+A-066 | MINOR | STUDY 6.1 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 6.1
+A-067 | MINOR | STUDY 6.2 "symbol only, no product or side, in ... EOD (EM-S049)" | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 6.2
+A-068 | MINOR | STUDY 6.3 rows "Broker quantity above local" (CHECK5) and "Capital or margin difference" (G3, CHECK7); STUDY 6 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 6.3 STUDY 6.4
+A-069 | MINOR | STUDY 6.5 "a position-read timeout skips checks 1 to 5" | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 6.5
+A-070 | REQUIRED | STUDY 6.6 (Q28) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 6.6
+B-001 | MINOR | SN-S001 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S001
+B-002 | REQUIRED | SN-S004, last sentence (STUDY 2.3 L130 inherits it; see section 6) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S004 STUDY 2.3
+B-003 | MINOR | SN-S004 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S004
+B-004 | REQUIRED | SN-S005 (and SN section 12 row "Daily report and later EOD jobs") | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S005
+B-005 | REQUIRED | SN-S015 and SN-P03 (STUDY 6.5 L258 inherits it; see section 6) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-P03 SN-S015 STUDY 6.5
+B-006 | REQUIRED | SN-S014, SN-S017, SN-S103, SN-P02 and STUDY 10.1 row RP ("ERROR notice") | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-P02 SN-S017 SN-S103 STUDY 10.1
+B-007 | REQUIRED | SN-S032, last sentence | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S032
+B-008 | REQUIRED | SN-S033 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S033
+B-009 | REQUIRED | SN-S034 (label) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S034
+B-010 | REQUIRED | SN-S042 and SN-S043 (completeness, RPL) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S043
+B-011 | MINOR | SN-S052 and STUDY 1.8 (completeness, EBR) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S052 STUDY 1.8
+B-012 | MINOR | SN-S054 (and HO section 5 row 142, A09 LR-07, pointer "—") | APPLIED in SN-S054 (with SN-U06, SN-P16); HO section 5 row 142 pointer SN-S054
+B-013 | MINOR | SN-S057 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S057
+B-014 | MINOR | SN-S090 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S090
+B-015 | MINOR | SN-S092 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S092
+B-016 | REQUIRED | SN-S100 table, row 15:17 (EOD) | APPLIED (re-verified against the code or the records; wording adapted to the file)
+B-017 | REQUIRED | SN-S100 table, row 15:50 (EC) (and STUDY 10.1 row EC, "fingerprints", MINOR there) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 10.1
+B-018 | REQUIRED | SN-S113 (completeness) and STUDY 9.1, EXITING bullet (Q31) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S113 STUDY 9.1
+B-019 | REQUIRED | SN-S115 (and STUDY 9.2, Q32; STUDY 10.3 "in memory only") | APPLIED in SN-S115 (with SN-P17); STUDY 2.4, 9.2 and 10.3
+B-020 | REQUIRED | SN-S117 (and STUDY 9.1 "Pending order", 9.2 "earlier-day orders", 9.5 "earlier-day live orders") | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-S117 STUDY 9.1
+B-021 | REQUIRED | SN section 12, row "Store queries and schema, migrations, host time zone for `localtime`" (owner A03) | APPLIED in SN section 12 (store row split; new row Host time zone, A01 and A17); STUDY 11 owner list adds A17
+B-022 | MINOR | SN section 12, row "Token watcher restart contract | APPLIED in SN section 12 (token-watcher row)
+B-023 | REQUIRED | INV-S010 table, row `main.py` (owner "A01") | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: INV-S010
+B-024 | REQUIRED | INV header (Related documents, "section 11"), INV-S010 text ("section 11 of the index") and docs row ("index s | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: INV-S010 STUDY header
+B-025 | REQUIRED | INV-S015 last clause, STUDY 1.5 ("No runtime record survives in the baseline"), HO section 2 lead 7 row ("no r | APPLIED: the crash-test reports recorded as new SN-S085 (HISTORICAL) and in INV-S015, STUDY 1.2, 1.3, 1.5, 8, 13, HO lead 7 row, HO-U01; marks unchanged
+B-026 | REQUIRED | STUDY 1.3, second sentence | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 1.3
+B-027 | MINOR | INV-S022 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: INV-S022
+B-028 | REQUIRED | HO section 5, the 20 rows whose item has no AFR row (rows 12, 44, 45, 48, 49, 50, 65, 68, 81, 82, 87, 109, 113 | APPLIED: 19 rows carry their AUDIT classification + "(AUDIT row; no AFR finding)"; row 68 as B-029; row 147 worded "pointer to FL-10 (A09 AUDIT 9.3); no classification of its own; no AFR finding"; section 0 convention reworded
+B-029 | REQUIRED | HO section 5, row 68 (A04 CL-29; disposition C; "—") | APPLIED: row 68 pointer SN-S010, SN-S040, SN-S052, disposition C -> A; recount (tools/v2/recount_ho.py, step C3d): SECTION 5 ROWS 156; R 70 A 80 C 6; OTHER 0; HO-S002, HO-P03, STUDY 12.1
+B-030 | MINOR | HO section 5, rows 99 (A04 CG-05) and 100 (A04 CG-06) | APPLIED: row 99 RC-S018, RC-S038; row 100 RC-S015, RC-S018
+B-031 | MINOR | HO section 3, row 14 | APPLIED (HO section 3 row 14)
+B-032 | MINOR | HO section 4, row 4 | APPLIED, EXTENDED with the other A12 parts of the same A11 row (XF-18, XF-19, XF-32, XF-03, XF-60, XF-61, the restart split), read at A11 AUDIT L12119
+B-033 | MINOR | HO section 6, row 38 (A09 "8.1 Scope and method"; disposition C) | APPLIED: section 6 row 38 C -> R; recount (step C4b): SECTION 6 ROWS 53; R 18 A 33 C 2; OTHER 0; HO-S004, STUDY 12.1
+B-034 | MINOR | HO section 7, second table, rows 7, 8, 18 and 19 (A11-02, A11-03, A11-64, A11-68) | APPLIED (HO section 7, second table, rows 7, 8, 18, 19)
+B-035 | MINOR | HO section 2, lead 4 row, "A12 path and conditions" (as written) | APPLIED (HO lead 4 row; CHECK9 block list ORC L2899-2913 re-read); RC-S074 added to the row
+B-036 | REQUIRED | STUDY 1.2, third bullet (owner) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 1.2
+B-037 | MINOR | STUDY 1.2, third bullet, last sentence | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 1.2
+B-038 | MINOR | STUDY 1.4, third bullet | APPLIED in STUDY 1.4; the departure from D-61 M2 is also listed in STUDY 15 for the STUDY commit
+B-039 | REQUIRED | STUDY header, Source line (L7) (count) | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY header
+B-040 | REQUIRED | STUDY 7.1, second sentence (and SN-P06 "PENDING by construction") | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: SN-P06 STUDY 7.1
+B-041 | REQUIRED | STUDY 7.1, last clause | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 7.1
+B-042 | MINOR | STUDY 7.1, first sentence | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 7.1
+B-043 | MINOR | STUDY 10.1, row EC, Inputs | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 10.1
+B-044 | MINOR | STUDY 13 and INV-S020 | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: INV-S020 STUDY 13
+B-045 | MINOR | STUDY 15, last bullet | APPLIED (re-verified against the code or the records; wording adapted to the file); changed: STUDY 15
+
+6. CHATGPT'S SEVEN PRELIMINARY FLAGS (texts as agreed in the exchange of section 1)
+1 | RC-S004: no 17:35 gate; the self-exit ends the process only when no position requires it | APPLIED: RC-S004; STUDY 2.1 reconciler row cites SN-S113.
+2 | EM-S067: CANCEL_FAILED / EXIT_REJECTED / RECONCILIATION_UNKNOWN; EOD's fresh read decides | APPLIED: EM-S067 (with A-051's both-fill case); STUDY 3.6.
+3 | RC-S023: unrowed exits EXTERNAL unless an existing SL, TGT or EOD row is named | APPLIED: RC-S023; STUDY 5.4.
+4 | RC-S071: OWN_EOD only for a broker-named or COMPLETE 'EOD' row with no contradiction or multiple legs; mid-fill cannot name EOD | APPLIED: RC-S071; HO lead 2 row; STUDY 5.4.
+5 | RC-S029: within A12 only this check resolves stranded EXITING; close_trade accepts EXITING (OMgr L661) | APPLIED: RC-S029; STUDY 5.1.
+6 | SN-S060: scheduled EVF PENDING or ISSUES_FOUND; manual-RPL exception; None when no truthy EVF status value | APPLIED: SN-S059, SN-S060, SN-P06; STUDY 7.1.
+7 | SN-S061: orders dimension compares two different counts; ISSUES only when they differ | APPLIED: SN-S061; STUDY 7.1.
+
+7. CHANGES BEYOND THE FINDINGS (Claude, found while re-verifying)
+- RC-S073: a failed GTT read empties the delivery exclusion for that cycle (ORC L865-868), so every carried delivery
+  trade reaches CHECK1 in that cycle (with A-065).
+- EM-S060: the residual sweep's handled set includes failed PASS 2 exits (with A-059).
+- HO section 4 row 4: all A12 parts of the A11 row (with B-032).
+- STUDY: section 14 now copies the 25 UNKNOWN items verbatim from the evidence files (tools/v2/sync_unknowns.py:
+  "EVIDENCE U ITEMS 25; STUDY SECTION 14 LINES 25; IDENTICAL 25"); section 11 adds A17 to the owner list; section 1.7
+  cites the new statements; the ID-order note (new EM and RC statements stand beside the ones they complete).
+- STUDY 15 lists, for the STUDY commit, the two-helper check in place of D-61 M2's one checker (records point).
+
+8. CHECKS ON v2 (21-Dec-2026)
+- Validator (v2 copied into the algocore_system topic folder, untracked; main clean at 0d819dce): CHECKS RUN: 95;
+  RESULT: PASS (0 failed).
+- Identifier scan (scan_identifiers_step9_REV3.py) on the six files: SCANNED 6 files; FINDINGS 0; no machine path,
+  e-mail address or IP address in the files (grep).
+- check_refs.py: 0 duplicate definitions, 0 undefined citations (section 4).
+- Seven-character commit IDs left: 0.
+
+9. POINTS FOR RAMA (unchanged in substance; decided at the STUDY commit)
+- HO-P01 (records): D-61 D4 (b) says 20 mention entries; the count is 19. Suggestion: a one-line records note in the
+  Decision Register.
+- The independent check ran as two helpers split by file (Rama's choice, 19:56 IST) instead of D-61 M2's one checker.
+  Suggestion: record it in the same Decision Register note.
+
+10. NEXT
+ChatGPT's formal step-5 review of v2 (the six files, this resolution and the SHA list) -> Rama's approval -> STUDY
+commit as DRAFT (TCR 150th; DR note for the two points of section 9, if Rama agrees) -> AUDIT (M3).

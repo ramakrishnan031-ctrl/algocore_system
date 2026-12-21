@@ -59,7 +59,7 @@
 - **Intended behaviour and source:** M25 CHECK 3: "Broker position matches local trade (symbol, qty, direction)" (IS-076); M25 RC19: positions carry "symbol, qty, avg_price, product, side"; the reconciler maps the product "to system taxonomy (INTRADAY vs DELIVERY)" (IS-079). ORC's own comment discloses the collapse of a same-symbol row ("ledger #2", ORC L2059-2067, IS-023). HISTORICAL.
 - **Actual code path:** ORC L877 (`{p.symbol: p for p in raw_positions}`); L889-918 (`abs(bp.qty)` against `qty_filled`); L1553-1608 (stuck EXITING reads the same map).
 - **Actual behaviour and effective value:** FACT: of two position rows for one symbol the last wins; product and side are not compared; each of several local trades on one symbol is compared with the whole broker quantity (RC-S007). A LONG local trade and a broker SHORT of the same size read as HEALTHY.
-- **Evidence:** RC-S007, RC-S027, RC-S035.
+- **Evidence:** RC-S007, RC-S015, RC-S027, RC-S035; the product maps through the literal `PRODUCT_TO_INTENT` (CON L5-10), not `product_resolver.intent_for` as M25 RC19 names (A04 PR-05, OIR A04-37; inherited).
 - **Result and classification:** ISSUE (latent: two position rows or two open trades in one symbol are needed; whether the admission rules allow that is A07's, A09's and A10's, EM-U04). FACT; HISTORICAL. KNOWN DEFECT considered: (c) not established. Not given.
 - **Severity or impact:** latent: basis — needs two rows or two open trades in one symbol, or a side reversal, not established under the committed set-up.
 - **Owner:** A12 (ORC).
@@ -73,7 +73,7 @@
 - **Actual code path:** ORC L849-856 (position read: only timeout and auth caught); L858, L978-981, L887-918, L934-946, L955, L958-966, L1000-1005, L1019-1021, L1067 (unguarded); L1070-1088 (the log write at the end of the cycle); L633-656 (the catch-all that returns []).
 - **Actual behaviour and effective value:** FACT: guarded steps are the GTT read, CHECK9, duplicate exits, CHECK7, CHECK8 and the MTM refresh; an exception elsewhere ends the cycle in `reconcile_once`, which logs ERROR and returns [] (RC-S005, RC-S008). INTERPRETATION: state changes made earlier in the cycle stay (a CLOSED_MANUAL claim, a cancelled leg, a placed G5b order) while their `reconciliation_log` rows are lost; a persistent exception repeats every 15 s and blocks every later check, CHECK9 included when the failing step precedes it. Whether a cycle ended this way is UNKNOWN / NOT ESTABLISHED (RC-U05).
 - **Evidence:** RC-S005, RC-S006, RC-S008; A04 RD-04 and CS-03, A11 GT-25 (inherited).
-- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (d) fails (M25 RC12's "abort current reconciliation cycle" matches the ending of the cycle). Not given.
+- **Result and classification:** ISSUE (the error policies differ: intent conflict IC-13). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (d) fails (M25 RC12's "abort current reconciliation cycle" matches the ending of the cycle). Not given.
 - **Severity or impact:** not minor: later checks (CHECK9 and G5b among them) do not run in a cycle that fails earlier, and actions go unrecorded.
 - **Owner:** A12 (ORC); A04 (the adapter's raw exceptions, RD-04, as recorded).
 - **Cross-reference:** RC-P02; RC-U05; A04 RD-04, CS-03; A11 GT-25.
@@ -216,7 +216,7 @@
 - **Actual code path:** ORC L2545-2593 (ERROR log and the event under a backoff; POSITION_GREW UNRECOVERABLE each cycle); DH L147-160 (source order_reconciler is non-escalating; A09's).
 - **Actual behaviour and effective value:** FACT: RC-S042, RC-S043. With LD RC5 (e) the event matches; with M25 no soft kill and no alert are made.
 - **Evidence:** RC-S042, RC-S043; A01 M-11 (R) and M-12 (A) (inherited).
-- **Result and classification:** ISSUE (with a MATCH part against LD RC5 (e)). FACT; HISTORICAL. KNOWN DEFECT not applicable (the sources conflict).
+- **Result and classification:** ISSUE (with a MATCH part against LD RC5 (e); intent conflict IC-11). FACT; HISTORICAL. KNOWN DEFECT not applicable (the sources conflict).
 - **Severity or impact:** not minor: a position larger than recorded raises no alert or kill.
 - **Owner:** A12 (ORC); A09 and A13 (the event's handling).
 - **Cross-reference:** RC-P12; A01 M-11, M-12.
@@ -229,7 +229,7 @@
 - **Actual code path:** ORC L2597-2708 (counter in memory; at 3: `UPDATE trades SET status='FAILED' WHERE trade_id=?`, release, RECOVERABLE `success=True`); no code cancels broker orders unknown locally (repository search of ORC).
 - **Actual behaviour and effective value:** FACT: RC-S044, RC-S045. INTERPRETATION: an entry that filled but whose fill was not recorded within about 45 s becomes FAILED with released capital while the position is live; CHECK2 then treats it as human and the sweep cancels its ENTRY row (RC-S035, RC-S067). Whether this occurred is UNKNOWN / NOT ESTABLISHED (RC-U02).
 - **Evidence:** RC-S035, RC-S044 to RC-S046; A03 R-02, A04 RD-07, A10 AL-02 (inherited).
-- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (c) not established (an unrecorded fill for three cycles under the committed set-up). Not given.
+- **Result and classification:** ISSUE (M25 and LD define different checks: intent conflict IC-12). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (c) not established (an unrecorded fill for three cycles under the committed set-up). Not given.
 - **Severity or impact:** not minor: a live position can lose its trade, its reservation and its protection.
 - **Owner:** A12 (ORC); A10 (the entry fill path, as recorded); A03 (R-02).
 - **Cross-reference:** RC-P13; RC-U02; AR-10; AR-20; AR-23; OIR A03-30, A04-19 (inherited).

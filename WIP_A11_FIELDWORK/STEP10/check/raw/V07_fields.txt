@@ -1,0 +1,25 @@
+V07 DOCUMENT 05 SECTION 11.2 - check R7 (step10-checker, own scripts); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+Document 05 section 11.2 (line 152): the rule names the five fields: yes
+
+A. OIR A11 ENTRIES (lines 6572 to 7940): 85 entries (A11-01 to A11-85); duplicates: []
+A entries with all five fields and the Status present and not empty: 85 of 85; missing or empty: []
+A the entries are A11-01 to A11-85, each once: yes
+
+B. THE RECORD'S CLOSURE TABLE (header 'Entry | Question or discrepancy (OIR line) | ...') against A
+B table at record lines 1951 to 2037; header: Entry | Question or discrepancy (OIR line) | Impact | Evidence | Owner | Next action | Status (the entry's Status row, to its first sentence); rows 85
+B rows name A11-01 to A11-85, each once: yes
+B cells compared (5 field lines and the Status opening per row): 510; differing: 0
+
+C. PART D: THE A11 ENTRIES IT NAMES, AND ITS ITEMS WITHOUT AN ENTRY
+C A11 entries named in Part D: 85; all in the OIR: True; OIR A11 entries not named in Part D: []
+C-noentry	1753	- Claude's four shell here-document writes of 19-Dec-2026, which the Topic Completion Register's A11 entry records "as unnumbered events, Claude-reported and not independently verified, with no C-number, no status of their own and
+C-noentry	1821	| unnumbered | Claude's four shell here-document writes of 19-Dec-2026 (TCR, entry A11) | 19-Dec-2026, about 21:53 IST | one of the four writes recorded together: two plain lists of file names for zip files, an empty file deleted 
+C-noentry	1822	| unnumbered | Claude's four shell here-document writes of 19-Dec-2026 (TCR, entry A11) | 19-Dec-2026, about 22:10 IST | one of the four writes recorded together: two plain lists of file names for zip files, an empty file deleted 
+C-noentry	1823	| unnumbered | Claude's four shell here-document writes of 19-Dec-2026 (TCR, entry A11) | 19-Dec-2026, about 22:28 IST | one of the four writes recorded together: two plain lists of file names for zip files, an empty file deleted 
+C-noentry	1824	| unnumbered | Claude's four shell here-document writes of 19-Dec-2026 (TCR, entry A11) | 19-Dec-2026, about 22:40 IST | one of the four writes recorded together: two plain lists of file names for zip files, an empty file deleted 
+C-noentry	1949	- Two items are not Open Issues Register entries. The UNKNOWN / NOT ESTABLISHED items and records are kept in the AUDIT (2.3) and the Audit Findings Register (section 21). The decision point on the five AUDIT cells is held by D-58
+
+D. MISSING FIELDS AND POINTS
+D	32	Labels: the six classifications of Document 04, section 6 (FACT, UNKNOWN / NOT ESTABLISHED, INTERPRETATION, HISTORICAL, KNOWN DEFECT, OPEN QUESTION), as the STUDY (section 1.7, line 68) and the AUDIT (section 1.6, line 53) apply t
+D	1901	**This record's points, P-01 onward: none raised.** The checks that could raise one, and their outcome:
+D	1946	- Each such item is in the Open Issues Register. l07_oir.py checked all 85 A11 entries: the five fields of Document 05, section 11.2 (question or discrepancy, impact, evidence, owner, next action) and the Status are present and no

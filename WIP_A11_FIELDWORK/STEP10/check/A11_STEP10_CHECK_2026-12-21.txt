@@ -328,8 +328,20 @@ the record in full. My R05 results for the labels given to STUDY statements and 
   requirements, architecture, design or implementation", Rama's label). "AGREED": 82 places, the AFR's treatment
   status (R02, R03); "AGREED in part": none.
 
-R07. Document 05, section 11.2: each OPEN item and the five fields of its entry
-STATUS: IN PROGRESS
+R07. Document 05, section 11.2: each OPEN item and the five fields of its entry — AGREE
+Script and raw file: work/v07_fields.py -> raw/V07_fields.txt (own code; my R2 parser of the OIR). Sources read:
+Document 05 section 11.2 (line 152 on: "with its question, impact, evidence, owner and next action"), the OIR's A11
+section (lines 6572 to 7940), the record's Part D and its closure table (section 24, lines 1951 to 2037).
+- The OIR holds 85 A11 entries, A11-01 to A11-85, each once; in all 85 the five fields ("Question or discrepancy",
+  "Impact", "Evidence", "Owner", "Next action") and the Status are present and not empty. No field is missing, so no
+  point is needed; the record says the same (line 1946) and raises no point (line 1901).
+- The closure table: 85 rows, A11-01 to A11-85 in order; the register line given for each of the five fields and the
+  Status opening equal my parse in all 510 cells.
+- Part D names all 85 entries, each found in the OIR. Items of Part D without an entry are named as such: the
+  UNKNOWN / NOT ESTABLISHED items and records (kept in AUDIT 2.3 and the AFR) and the decision point of 23.1 (held by
+  D-58 (3)), line 1949; and the four unnumbered here-document writes of 19-Dec-2026, which the TCR records "as
+  unnumbered events, ... with no C-number, no status of their own" (lines 1753, 1821 to 1824); none is presented as
+  an entry. Section 21 gives, for each UNKNOWN record, the OIR entries that name it (L16_U_ITEMS; R03, R04).
 
 R08. Step-9 carry-over and the deviation pointers
 STATUS: IN PROGRESS

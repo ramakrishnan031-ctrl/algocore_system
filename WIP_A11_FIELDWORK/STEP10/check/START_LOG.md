@@ -47,7 +47,7 @@ the Write tool. Raw output check/raw/V00_pins.txt (151 lines, SHA-256
 c073eb415adc352ce4d252be1762bff352037ed3a0d5c071316433f198ea22eb). Exit code 0.
 
 Summary of the full output below: part A, 2 heads and 9 file hashes against the prompt, all PASS; part B, the 33
-entries of inputs/COMMITTED_PINS.tsv (SHA-256 and bytes of `git show 10a51ac:<path>`, and the path's last commit),
+entries of inputs/COMMITTED_PINS.tsv (SHA-256 and bytes of `git show 10a51ac6:<path>`, and the path's last commit),
 all PASS; part C, the 3 entries of inputs/PROVENANCE_PINS.tsv, all PASS; part D, the 86 entries of
 inputs/checker/DRAFTER_OUTPUT_PINS.tsv (85 draft/ files and PROGRESS_LOG.md lines 1 to 58), all PASS; 85 files
 present under draft/, none missing, none extra, no link or special file. RESULT: ALL PASS (failures: 0).
@@ -73,7 +73,7 @@ PASS	sha256	faf3db4f1d2beb151eeed6883a2a0926735b52121eaeb2091ead20ed074db944	exp
 PASS	sha256	7786fb2df67e4b63c7883072ec63a65c9653b4b7be65656c85c555ba75d95e87	expected 7786fb2df67e4b63c7883072ec63a65c9653b4b7be65656c85c555ba75d95e87	inputs/checker/DRAFTER_OUTPUT_PINS.tsv
 PASS	sha256	2ecdc4c236b544820be56db0aba4b2170bed9a054fc0d15febc735838e3ce94b	expected 2ecdc4c236b544820be56db0aba4b2170bed9a054fc0d15febc735838e3ce94b	inputs/checker/DRAFTER_HANDBACK_2026-12-21.txt
 
-B. inputs/COMMITTED_PINS.tsv (sha256 and bytes of git show 10a51ac:<path>; last commit of the path)
+B. inputs/COMMITTED_PINS.tsv (sha256 and bytes of git show 10a51ac6:<path>; last commit of the path)
 PASS	line 3	sha256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29 (=)	bytes 2300224 (=)	last e00a1e47 (=)	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md
 PASS	line 4	sha256 fc61ea519f8a12e940900a04d0942d2252052ef4658b63b104251932ff0e7026 (=)	bytes 174681 (=)	last 5b97a5ae (=)	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_STUDY_2026-12-12.md
 PASS	line 5	sha256 18e8f4b5f9e40b8c3b83131a3778800771575c2c91a7bdff4441ebe00db1c291 (=)	bytes 327012 (=)	last 84749ee2 (=)	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md

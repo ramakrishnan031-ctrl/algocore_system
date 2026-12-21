@@ -101,7 +101,7 @@ n.2.2 subsections, 5.8 to 11.8, 13.1 (lines 11983 to 12245), 13.2 (lines 12246 t
 19.1, 20 and lines 204, 280, 352, 436, 507, 574; evidence file 9 (A11_PRIOR_TOPIC_HANDOFFS, its "- A11 parts:"
 lines); the intent-sources file, sections 3 and 4; OIR A11 section; AFR A11 section (line 1905, the treatment
 decisions, the findings table); TCR lines 206 and 211; Document 04 section 6; Document 05 section 11.2; git ls-tree
-of the topic's evidence/ at 10a51ac; draft/raw/L00_pins.txt (for the one count of line 56 that is the drafting
+of the topic's evidence/ at 10a51ac6; draft/raw/L00_pins.txt (for the one count of line 56 that is the drafting
 helper's own).
 Result: 249 count statements checked, each with its unit; 248 AGREE. The other, line 2091 ("one row per script in
 draft/work/": 25 .py files, 24 rows), names its exception in the same paragraph (l19_evidence.py, described there);
@@ -205,7 +205,8 @@ committed files from check/work/cache, SHA-256 checked; commits by read-only git
   and 111 as the record does; 1399: AFR lines 1919 to 1921; 1537: the OIR summary table from line 6580); 12 found in
   no committed file, each the record's own form or name (34: six forms such as "AUDIT line n"; 906: its own columns
   "Ledger ID" and "Existing ID"; 1211 "Bnn-TGn"; 1843: the file name of Claude's step-10 notes, working material;
-  2049 "git show 10a51ac:path"; 2091: its own command line). No quotation of committed text differs from that text.
+  2049: its own command form, git show with the commit and a path; 2091: its own command line). No quotation of
+  committed text differs from that text.
 - B. Quoted table cells against the line the row gives: 17 tables, 1099 cells, all found at that line
   (L05_NOT_CONFIRMED 67, L08_STUDY_U 18, L08_AUDIT_2_3 36, L08_UNKNOWN_RECORDS 14, L10_IC 64, L10_RS 90,
   L12_INHERITED 332, L12_OIR_ENTRIES 87, L13_BATCHES 35, L14_RECOMMENDATIONS 160, L14_BATCH_NOTES 8, L14_B22 3,
@@ -224,9 +225,10 @@ committed files from check/work/cache, SHA-256 checked; commits by read-only git
   and STUDY UNKNOWN item (18) found in its committed file; of 306 keys of the forms A-, B-, C- and D-U-, 287 are rows
   of AUDIT 2.2 to 2.5 and 19, C-26 to C-44, are Claude's process deviation IDs, each found in the OIR's A11 section
   (lines 6572 to 7940); R08 reads them.
-- F. Hexadecimal tokens: 118 distinct: 36 commits, each an ancestor of 10a51ac; 80 SHA-256 prefixes of pinned or
-  listed files; 2 neither, 970aabf and its 40-character form, the legacy baseline the record names as such (D-21;
-  STUDY and AUDIT), which is not in REPO and was not opened. Token lengths: R09.
+- F. Hexadecimal tokens: 118 distinct: 36 commits, each an ancestor of 10a51ac6; 80 SHA-256 prefixes of pinned or
+  listed files; 2 neither: the legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb, written in full and as its
+  first 7 characters, which the record names as such (D-21; STUDY and AUDIT); it is not in REPO and was not opened.
+  Token lengths: R09.
 - G. The header's sources (record lines 1 to 20): 33 SHA-256 prefixes, each next to its file's name and, where a
   commit is given, with that file's pinned last commit.
 The record's tables against the drafting helper's raw files: R10.
@@ -238,8 +240,58 @@ Difference:
   eight treatment groups". The numbers and number words are equal; the cells shorten the wording under a column that
   says "as written".
 
-R05. Distinct parts
-STATUS: IN PROGRESS
+R05. Distinct parts — DIFFERENCE S10-X07
+Script and raw file: work/v05_parts.py -> raw/V05_parts.txt (own code; my R1 and R2 parsers for the AUDIT results and
+the OIR statuses). Sources read: the record in full; STUDY sections 3 to 14 (each subsection's text); the nine
+evidence files' statement lines (1065 statements with a label: FACT 815, INTERPRETATION 214, UNKNOWN / NOT ESTABLISHED
+22, OPEN QUESTION 8, HISTORICAL 5, "FACT; INTERPRETATION" 1); every AUDIT record block; the OIR's A11 section; the A10
+RECONCILED TOPIC RECORD's headings (its structure, D-58 (1)); Document 07, line 120.
+- A. The parts: Part A lines 61 to 366, sections 3 to 8; Part B 367 to 1158, sections 9 to 15; Part C 1159 to 1514,
+  sections 16 to 18; Part D 1515 to 2141, sections 19 to 25: equal to the record's section 1.1 and to the A10
+  record's part structure (its Part A also holds "Refinements that the AUDIT made to the STUDY" and the existing
+  technical records as sections 6 and 7, as D-58 (1) asks: "takes the structure of the A10 record").
+- B. What each part holds (V05 part B): Part A names AUDIT material outside "[refined: ...]" marks on 103 lines: 82 in
+  section 6 and 5 in section 7 (the AUDIT's refinements and its use of the existing technical records, each with its
+  AUDIT reference, as in the A10 record), 16 in sections 3, 4, 5 and 8 (pointers such as "the AUDIT's results in Part
+  B", the scope lines of AUDIT 1.3, the AUDIT 2.3 allocation of the STUDY's items); Part A gives no AUDIT result (its
+  only "ISSUE" and "MATCH", line 76, say the STUDY classifies nothing) and names OIR entries once (line 359, A11-01
+  to A11-05, where the STUDY's 19.1 statements were asked). Part B names treatments and OIR entries on 195 lines (194
+  are the L09 rows of section 11, which give each ISSUE's treatment and entries from the AFR and OIR as pointers to
+  Parts C and D; equal field by field under R02). Rama's statements (RS) and decisions stand in Part C, the OIR
+  entries and their statuses in Part D.
+- C. No status changed in a summary, where the record gives one next to an item:
+  - every record ID written with a result word next to it, anywhere (440 places), has the AUDIT's result; table cells
+    under a "result" header in rows that begin with a record ID: 208, equal (L09_ISSUES_AU3's SB-11 cell gives the
+    heading's full group, "static ISSUE; the broker's answer UNKNOWN / NOT ESTABLISHED", AUDIT line 4835);
+  - every table row that gives an A11 OIR entry with a status (168 cells) equals the OIR's summary row or the entry's
+    Status field;
+  - section 21: the 58 records named there keep their own results (14 UNKNOWN / NOT ESTABLISHED, 37 ISSUE, 7 MATCH);
+    the 18 STUDY items A11-U-01 to A11-U-18 stay UNKNOWN / NOT ESTABLISHED;
+  - STUDY statements written with a label next to them: 6 places; 5 equal the evidence files; the sixth, line 108,
+    "P2-S206 and P2-S207 (UNKNOWN / NOT ESTABLISHED)", repeats the STUDY's own section 4.12 ("P2-S206, P2-S207
+    (UNKNOWN / NOT ESTABLISHED)"); the P2 evidence file heads P2-S207 "[HISTORICAL]" (its line 1793). The record
+    follows the STUDY's words; not counted as a difference of the record;
+  - Part A's 79 entries (one per STUDY subsection, "with its label"): 44 give exactly the labels that the evidence
+    files give the statements they cite. Of the other 35: 6 are pointer entries (lines 94, 108, 121, 136, 152, 166:
+    "3.11 and 3.12", "4.11 to 4.13" and the like) that label only the statements they name; 6 (4.4, 4.5, 4.8, 6.7,
+    7.10, 8.8; lines 101, 102, 105, 131, 150, 163) give the labels the STUDY subsection itself writes, the evidence
+    files labelling some cited statements otherwise (the record follows the STUDY); 23 are S10-X07. Three entries
+    (4.6, 4.7, 5.9) name a label with its statement IDs that the STUDY subsection writes in another form; the evidence
+    files give those statements that label.
+Difference:
+- S10-X07: 23 Part A entries give a narrower label than the STUDY subsection they summarise writes, and cite under it
+  statements that the evidence files label otherwise (V05 part C3c): 3.4 (line 87; the STUDY also writes
+  INTERPRETATION and HISTORICAL; P1-S100 INTERPRETATION, P1-S101 HISTORICAL), 4.1 (98), 4.2 (99; P2-S062 and P2-S070
+  INTERPRETATION, inside the cited "P2-S047 to P2-S075"), 4.3 (100; also HISTORICAL), 5.1 (112), 5.2 (113), 6.3 (127),
+  6.4 (128), 6.5 (129), 7.2 (142), 7.3 (143), 7.4 (144) and 8.3 (158), each "(FACT)" where the STUDY also writes
+  INTERPRETATION; 9.1 (170), 9.5 (174), 9.6 (175), 10 (177), 12 (179) and 13 (180), "(FACT)" where the STUDY also
+  writes INTERPRETATION and UNKNOWN / NOT ESTABLISHED (for 10: P7-S066 and P7-S070 INTERPRETATION, P7-S071 UNKNOWN /
+  NOT ESTABLISHED); 11 (178), "(FACT)", also INTERPRETATION (P7-S078); 9.3 (172), 9.4 (173) and 9.7 (176), "(FACT
+  and INTERPRETATION)" where the STUDY also writes UNKNOWN / NOT ESTABLISHED (P7-S033, P7-S041, P7-S104). For 16 of
+  the 23 (4.1, 5.1, 5.2, 6.3 to 6.5, 7.2 to 7.4, 8.3, 9.5, 9.6, 10 to 13) the drafting helper's own raw/L06_study.txt
+  lists "FACT and INTERPRETATION" (and for 10, 12 and 13 more) among the subsection's labels; for 3.4, 4.2, 4.3 and 9.1
+  it lists FACT only, the STUDY writing the other label inside a bullet that opens with FACT. The entries' text
+  summarises the FACT statements; no statement is quoted with a changed label.
 
 R06. Labels, the runtime-evidence limit, the Phase 2 wording and approval words
 STATUS: IN PROGRESS

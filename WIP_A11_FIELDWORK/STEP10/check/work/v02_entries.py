@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V02 (check R2): the Open Issues Register's A11 entries and the Audit Findings Register's A11 entries at 10a51ac,
+"""V02 (check R2): the Open Issues Register's A11 entries and the Audit Findings Register's A11 entries at 10a51ac6,
 independently, against the record's Part B, C and D tables. Raw output: check/raw/V02_entries.txt.
 
 OIR: section '## A11 - ' (summary table rows '| A11-nn |' and the detail entries '### A11-nn - ' with their field

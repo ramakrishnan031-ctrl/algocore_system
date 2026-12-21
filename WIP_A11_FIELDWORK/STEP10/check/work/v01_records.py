@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V01 (check R1): the 333 AUDIT records, independently from the AUDIT at 10a51ac, against the record's Part B rows
+"""V01 (check R1): the 333 AUDIT records, independently from the AUDIT at 10a51ac6, against the record's Part B rows
 and lists. Raw output: check/raw/V01_records.txt. Deterministic; no timestamps.
 
 AUDIT side (own parse; AUDIT section 14's stated convention, AUDIT line 12735): each '##### <ID> - ' block in the

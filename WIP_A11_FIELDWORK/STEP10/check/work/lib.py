@@ -14,7 +14,7 @@ CACHE = os.path.join(CHECK, "work", "cache")
 DRAFT = os.path.join(ROOT, "draft")
 REPO = "/home/user/a11_step10_ro/algocore_system"
 DWIP = "/home/user/a11_step10_ro/wip_drafter"
-COMMIT = "10a51ac"
+COMMIT = "10a51ac6"
 COMMIT_FULL = "10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1"
 RECORD = os.path.join(DRAFT, "A11_RECONCILED_TOPIC_RECORD_2026-12-20.md")
 RECORD_SHA = "289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810"
@@ -83,7 +83,7 @@ _text_cache = {}
 
 
 def load_bytes(name):
-    """bytes of `git show 10a51ac:<path>` for a short name; cached in work/cache/, SHA-256 checked against the pins"""
+    """bytes of `git show 10a51ac6:<path>` for a short name; cached in work/cache/, SHA-256 checked against the pins"""
     if name in _text_cache:
         return _text_cache[name]
     nm = name_map()

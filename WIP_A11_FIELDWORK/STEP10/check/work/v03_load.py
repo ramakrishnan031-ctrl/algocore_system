@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V03 helper: put every pinned committed file in work/cache/ (git show 10a51ac:<path>, SHA-256 and size checked
+"""V03 helper: put every pinned committed file in work/cache/ (git show 10a51ac6:<path>, SHA-256 and size checked
 against inputs/COMMITTED_PINS.tsv by lib.load_bytes). Prints one line per file; writes nothing else."""
 import os
 import sys

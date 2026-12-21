@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""V03 (check R3, counts): my own counts of the committed files at 10a51ac, and every count the record states
+"""V03 (check R3, counts): my own counts of the committed files at 10a51ac6, and every count the record states
 against them, with its unit and counting convention.
 
 Own code (independent of the drafting helper's scripts and raw files, which are not read here except
 draft/raw/L00_pins.txt for the one count the record makes of its own pin checks). Inputs: the pinned committed files
-(lib.load: git show 10a51ac:<path>, SHA-256 checked), the record (SHA-256 checked) and my R1/R2 parsers
+(lib.load: git show 10a51ac6:<path>, SHA-256 checked), the record (SHA-256 checked) and my R1/R2 parsers
 (v01_records.py, v02_entries.py). Output: check/raw/V03_counts.txt.
 Sections: A my counts; B the record's count statements, line by line, against mine; C tables of the record with
 count or kind columns, row by row; D the count phrases of raw/V03_inventory.txt that no claim of B covers.
@@ -119,7 +119,7 @@ def main():
     ev = lib.git("ls-tree", "--name-only", lib.COMMIT, topic).decode().split("\n")
     ev = [os.path.basename(x) for x in ev if x.strip()]
     ev_study = [x for x in ev if x.endswith("_2026-12-12.md")]
-    out("A1 files in the topic's evidence/ at 10a51ac (git ls-tree): %d; of them dated 2026-12-12 (the STUDY's): %d;"
+    out("A1 files in the topic's evidence/ at 10a51ac6 (git ls-tree): %d; of them dated 2026-12-12 (the STUDY's): %d;"
         " other: %s" % (len(ev), len(ev_study), ", ".join(x for x in ev if x not in ev_study)))
     st20, en20 = lib.find_section(S, "20")
     s20 = "\n".join(S[st20 - 1:en20])

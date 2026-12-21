@@ -3,7 +3,7 @@
 
 Checks, writing the full result to check/raw/V00_pins.txt:
   A. REPO and DWIP heads, and the SHA-256 of the tools, briefs and input lists, against the values in the prompt.
-  B. every line of inputs/COMMITTED_PINS.tsv: SHA-256 and bytes of `git show 10a51ac:<path>`; last commit of the path.
+  B. every line of inputs/COMMITTED_PINS.tsv: SHA-256 and bytes of `git show 10a51ac6:<path>`; last commit of the path.
   C. every line of inputs/PROVENANCE_PINS.tsv: SHA-256 and bytes of inputs/<copied path>.
   D. every line of inputs/checker/DRAFTER_OUTPUT_PINS.tsv: each draft/ file (no file missing, none extra), and the
      first 58 lines of PROGRESS_LOG.md.
@@ -17,7 +17,7 @@ import sys
 ROOT = "/home/user/a11_step10_fieldwork"
 REPO = "/home/user/a11_step10_ro/algocore_system"
 DWIP = "/home/user/a11_step10_ro/wip_drafter"
-COMMIT = "10a51ac"
+COMMIT = "10a51ac6"
 OUT = os.path.join(ROOT, "check", "raw", "V00_pins.txt")
 
 EXPECTED_HEADS = [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """V04 (check R4, citations and quotations): every quotation of the record found word for word in the file and at
-the place the record cites, and every citation (line, section, ID, commit) resolving at 10a51ac.
+the place the record cites, and every citation (line, section, ID, commit) resolving at 10a51ac6.
 
 Own code. Inputs: the pinned committed files (lib.load, SHA-256 checked), the record (SHA-256 checked), REPO for
 commits (git rev-parse, git merge-base --is-ancestor: read-only). Output: check/raw/V04_citations.txt.
@@ -541,7 +541,7 @@ def main():
                 names.append("Investigation Index (")
             if re.match(r"A\d\d_RECONCILED", base):
                 names.append(base[:3] + " RECONCILED TOPIC RECORD (")
-                names.append(base[:3] + " ")  # the list form "(A01 2bdf4c80, b25c7e1; A02 ..."
+                names.append(base[:3] + " ")  # the list form "(A01 <SHA-256 prefix>, <commit>; A02 ..."
             last = max((before.rfind(nm) for nm in names), default=-1)
             others = [os.path.basename(q) for q in P if os.path.basename(q) != base and os.path.basename(q) in
                       before[last + 1:] ] if last >= 0 else []
@@ -665,7 +665,7 @@ def main():
 
     # ------------------------------------------------------------------------------------------------------------
     out("")
-    out("F. HEXADECIMAL TOKENS OF 7 TO 64 CHARACTERS (commit: resolves and is an ancestor of 10a51ac; else a SHA-256 "
+    out("F. HEXADECIMAL TOKENS OF 7 TO 64 CHARACTERS (commit: resolves and is an ancestor of 10a51ac6; else a SHA-256 "
         "prefix of a pinned or listed file)")
     shas = {}
     for p, (sha, _, _) in lib.pins().items():
@@ -717,7 +717,7 @@ def main():
         else:
             n_unres += 1
             unres.append((tok, lines_[:6]))
-    out("F distinct tokens: %d; commits %d (not an ancestor of 10a51ac: %d %s); SHA-256 prefixes of pinned or listed "
+    out("F distinct tokens: %d; commits %d (not an ancestor of 10a51ac6: %d %s); SHA-256 prefixes of pinned or listed "
         "files %d; neither %d" % (len(toks), n_commit, len(notanc), notanc, n_file, n_unres))
     for x in unres:
         out("F-\t%s\tlines %s" % x)

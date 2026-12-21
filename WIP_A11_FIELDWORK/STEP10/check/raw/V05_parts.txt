@@ -1,0 +1,531 @@
+V05 DISTINCT PARTS - check R5 (step10-checker, own scripts); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+
+A. PARTS AND SECTIONS (the headings '# PART X' and '## n.' against the record's section 1.1)
+A	Part A	lines 61 to 366	STUDY FINDINGS (RECONCILED)	sections [3, 4, 5, 6, 7, 8]
+A	Part B	lines 367 to 1158	AUDIT CONCLUSIONS	sections [9, 10, 11, 12, 13, 14, 15]
+A	Part C	lines 1159 to 1514	RAMA'S DECISIONS	sections [16, 17, 18]
+A	Part D	lines 1515 to 2141	UNRESOLVED OPEN ITEMS	sections [19, 20, 21, 22, 23, 24, 25]
+A	Part A: section 1.1 states sections [3, 4, 5, 6, 7, 8]; the headings give [3, 4, 5, 6, 7, 8]: EQUAL
+A	Part B: section 1.1 states sections [9, 10, 11, 12, 13, 14, 15]; the headings give [9, 10, 11, 12, 13, 14, 15]: EQUAL
+A	Part C: section 1.1 states sections [16, 17, 18]; the headings give [16, 17, 18]: EQUAL
+A	Part D: section 1.1 states sections [19, 20, 21, 22, 23, 24, 25]; the headings give [19, 20, 21, 22, 23, 24, 25]: EQUAL
+
+B. ID FAMILIES BY PART (occurrences; prose lines and table rows)
+B	STUDY statement	Part A 464  Part B 28  Part C 4  Part D 20
+B	AUDIT record	Part A 89  Part B 1323  Part C 215  Part D 280
+B	2.2 point	Part A 89  Part B 0  Part C 0  Part D 22
+B	OIR entry (A11)	Part A 2  Part B 169  Part C 30  Part D 317
+B	AFR treatment 'T1'	Part A 0  Part B 194  Part C 96  Part D 49
+B	decision	Part A 7  Part B 8  Part C 19  Part D 89
+B	IS/IC/RS	Part A 2  Part B 168  Part C 35  Part D 4
+B	result word	Part A 2  Part B 705  Part C 11  Part D 72
+B	'Rama answered'	Part A 1  Part B 1  Part C 2  Part D 192
+B Part A lines naming an AUDIT record, a 2.2 point or 'AUDIT' outside their '[refined: ...]' marks:
+B-A	65	AUDIT	As the STUDY's section 2 (STUDY lines 138 to 146) states it, with its labels and statement IDs; the detail is in section 4 and the AUDIT's results in Part B.
+B-A	76	AUDIT	The STUDY classifies nothing (no ISSUE or MATCH) and labels no statement KNOWN DEFECT (provisional) (STUDY 1.7, line 68); the AUDIT's results on these facts are
+B-A	80	AUDIT	One entry per STUDY subsection of sections 3 to 14 (parts P1 to P7 and P7's cross-part sections), in the STUDY's words, shortened, with its label and the statem
+B-A	94	AUDIT	- 3.11 and 3.12: P1-S158 (UNKNOWN / NOT ESTABLISHED) and P1-S159 (points for the AUDIT) are carried in STUDY sections 17 and 18; P1-S160 to P1-S164 (boundary po
+B-A	108	AUDIT	- 4.11 to 4.13: P2 answers eleven primary L1 and L2 items, adds its side of five more, six M1 records and the M2 pointer A04 OA-07 (P2-S205); P2-S206 and P2-S20
+B-A	121	AUDIT	- 5.10 to 5.12: P3-S113 (L1-009) and P3-S114 (R-15); P3 answers 21 primary L1 items, adds its side of two, eleven M1 records first and R-09's added side, and th
+B-A	136	AUDIT	- 6.12 to 6.14: P4-S183 and P4-S184; P4 answers 27 primary items, adds its side of five, eight M1 records first and five added sides, and the M2 pointers A05 HA
+B-A	152	AUDIT	- 7.12 to 7.14: P5 answers 20 primary L1 items and the added side of L1-040, ten M1 records and the M2 pointer A04 CL-10; P5-S117 (UNKNOWN / NOT ESTABLISHED) an
+B-A	166	AUDIT	- 8.11 to 8.13: P6-S134 to P6-S136; P6 answers 12 primary L1 items, adds two, and six M1 records first; P6-S137 (UNKNOWN / NOT ESTABLISHED) and P6-S138, P6-S139
+B-A	185	AUDIT	- The A10 line (D-52 D1; D-49 Q1 (b); STUDY 1.2, line 22; AUDIT 1.3, line 24): inside A10's files orders/order_placer.py (OP), orders/order_protocol_limit.py (L
+B-A	186	AUDIT	- The A12 line (Index entry A11, line 150; STUDY 1.2; AUDIT 1.3, line 25): A11 owns per-position protection and exit decisions; A12 owns the session close, squa
+B-A	187	AUDIT	- The other boundaries (STUDY 1.2 and 14; AUDIT 1.3, line 25): A01 (`main.py`, wiring and call sites only); A02 (configuration definitions; A11's reads, default
+B-A	190	AUDIT	- Live only (STUDY 1.2; AUDIT 1.3, line 26): where the code branches on paper or live mode, the Live branch is studied and audited.
+B-A	191	AUDIT	- The AUDIT's cross-topic handoffs, by owner topic, are in section 15; a potentially material path outside the allocation is a scope note for Claude with file:l
+B-A	193	AUDIT	## 6. Refinements the AUDIT made to the STUDY
+B-A	195	A-137, AUDIT	The STUDY classifies nothing; its points for the AUDIT (STUDY section 18) are leads, not pre-decided outcomes (AUDIT 1.5, line 38). The AUDIT disposed of each o
+B-A	197	AUDIT	### 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed
+B-A	199	A-001, A-197, AUDIT	- Rows: AUDIT 2.2 (lines 207 to 405) has 197 rows with a key A-nnn, 197 distinct, A-001 to A-197 all present (unit: rows of 2.2, one per point; "every key is in
+B-A	201	A-005, A-011, A-097, A-103, A-130, A-137, AUDIT	  - AUDIT 14.3's order (AUDIT line 12779: "the kind is the first of these words found in the entry, in this order: ... allocation note, OPEN FOR RAMA, CORRECTED
+B-A	202	A-097, AUDIT	  - Opening word (the first of CONFIRMED, EXTENDED, NARROWED and CORRECTED in the cell after its "AU<k>:" prefix, markers and kept draft wordings removed), unit
+B-A	203	A-005, A-097, A-103	  - The conventions differ on 41 points: 38 cells that name two or more of the four words (all open with CONFIRMED; 32 count as EXTENDED and 6 as NARROWED by 14
+B-A	204	A-137, AUDIT, XF-36	- A-137, CORRECTED (AUDIT line 345; record XF-36): "AU4: CORRECTED: the docstring's "not consulted" concerns the four LIMIT_TRIPLE entry fields, which the handl
+B-A	205	AUDIT	- The 67 points whose kind by 14.3's order or whose opening word is other than CONFIRMED, with the STUDY point each answers (the manifest line to its first " / 
+B-A	207	AUDIT	| Key | Part and place | STUDY point (manifest line, to its first " / ") | Kind, AUDIT 14.3 order | Opening word | Record(s) | AUDIT line |
+B-A	209	A-003, LC-13, RQ-18	| A-003 | AU7, 11.2.1 | P7-S118 point 3 | EXTENDED | CONFIRMED | RQ-18, LC-13 | 211 |
+B-A	210	A-005, FP-02, LC-07, RQ-29	| A-005 | AU7, 11.2.1 | P7-S118 point 5 | OPEN FOR RAMA | CONFIRMED | FP-02, RQ-29, LC-07 | 213 |
+B-A	211	A-010, LC-10	| A-010 | AU7, 11.2.1 | P7-S118 point 10 | NARROWED | NARROWED | LC-10 | 218 |
+B-A	212	A-013, LC-01, RQ-14, XF-03	| A-013 | AU7, 11.2.1 | P7-S118 point 13 | NARROWED | NARROWED | RQ-14, XF-03, LC-01 | 221 |
+B-A	213	A-018, LC-03	| A-018 | AU7, 11.2.1 | P7-S118 point 18 | NARROWED | NARROWED | LC-03 | 226 |
+B-A	214	A-019, FP-01, FP-20, FP-40	| A-019 | AU1, 5.2.1 | P1-S159 (a) | EXTENDED | CONFIRMED | FP-40, FP-01, FP-20 | 227 |
+B-A	215	A-020, FP-01, FP-02, FP-40	| A-020 | AU1, 5.2.1 | P1-S159 (b) | EXTENDED | CONFIRMED | FP-40, FP-01, FP-02 | 228 |
+B-A	216	A-023, FP-05, FP-06	| A-023 | AU1, 5.2.1 | P1-S159 (e) | NARROWED | CONFIRMED | FP-05, FP-06 | 231 |
+B-A	217	A-031, FP-13	| A-031 | AU1, 5.2.1 | P1-S159 (m) | EXTENDED | CONFIRMED | FP-13 | 239 |
+B-A	218	A-034, FP-16, LC-05	| A-034 | AU1, 5.2.1 | P1-S159 (p) | EXTENDED | CONFIRMED | LC-05, FP-16 (Claude's independent check, CC-013) | 242 |
+B-A	219	A-035, FP-17	| A-035 | AU1, 5.2.1 | P1-S159 (q) | NARROWED | CONFIRMED | FP-17 | 243 |
+B-A	220	A-036, RQ-01	| A-036 | AU2, 6.2.1 | P2-S208 point 1 | EXTENDED | CONFIRMED | RQ-01 | 244 |
+B-A	221	A-037, RQ-02	| A-037 | AU2, 6.2.1 | P2-S208 point 2 | EXTENDED | CONFIRMED | RQ-02 | 245 |
+B-A	222	A-040, RQ-05	| A-040 | AU2, 6.2.1 | P2-S208 point 5 | NARROWED | NARROWED | RQ-05 | 248 |
+B-A	223	A-041, RQ-06, RQ-09	| A-041 | AU2, 6.2.1 | P2-S208 point 6 | EXTENDED | CONFIRMED | RQ-09, RQ-06 | 249 |
+B-A	224	A-045, RQ-09	| A-045 | AU2, 6.2.1 | P2-S208 point 10 | EXTENDED | CONFIRMED | RQ-09 | 253 |
+B-A	225	A-050, RQ-14	| A-050 | AU2, 6.2.1 | P2-S208 point 15 | EXTENDED | CONFIRMED | RQ-14 | 258 |
+B-A	226	A-051, RQ-15	| A-051 | AU2, 6.2.1 | P2-S208 point 16 | EXTENDED | CONFIRMED | RQ-15 | 259 |
+B-A	227	A-061, RQ-25	| A-061 | AU2, 6.2.1 | P2-S208 point 26 | EXTENDED | CONFIRMED | RQ-25 | 269 |
+B-A	228	A-064, RQ-28	| A-064 | AU2, 6.2.1 | P2-S208 point 29 | EXTENDED | CONFIRMED | RQ-28 | 272 |
+B-A	229	A-066, SB-02	| A-066 | AU3, 7.2.1 | P3-AP02 | EXTENDED | CONFIRMED | SB-02 | 274 |
+B-A	230	A-068, SB-06	| A-068 | AU3, 7.2.1 | P3-AP04 | EXTENDED | CONFIRMED | SB-06 | 276 |
+B-A	231	A-069, SB-07	| A-069 | AU3, 7.2.1 | P3-AP05 | EXTENDED | CONFIRMED | SB-07 | 277 |
+B-A	232	A-070, SB-08	| A-070 | AU3, 7.2.1 | P3-AP06 | EXTENDED | CONFIRMED | SB-08 | 278 |
+B-A	233	A-076, SB-13, SB-14	| A-076 | AU3, 7.2.1 | P3-AP12 | EXTENDED | CONFIRMED | SB-14, SB-13 | 284 |
+B-A	234	A-078, SB-16	| A-078 | AU3, 7.2.1 | P3-AP14 | EXTENDED | CONFIRMED | SB-16 | 286 |
+B-A	235	A-082, SB-24	| A-082 | AU3, 7.2.1 | P3-AP18 | EXTENDED | CONFIRMED | SB-24 | 290 |
+B-A	236	A-086, SB-30, SB-35	| A-086 | AU3, 7.2.1 | P3-AP22 | NARROWED | NARROWED | SB-30, SB-35 | 294 |
+B-A	237	A-088, SB-27	| A-088 | AU3, 7.2.1 | P3-AP24 | NARROWED | CONFIRMED | SB-27 | 296 |
+B-A	238	A-090, SB-29	| A-090 | AU3, 7.2.1 | P3-AP26 | EXTENDED | CONFIRMED | SB-29 | 298 |
+B-A	239	A-092, SB-19	| A-092 | AU3, 7.2.1 | P3-AP28 | NARROWED | CONFIRMED | SB-19 | 300 |
+B-A	240	A-097, XF-04	| A-097 | AU4, 8.2.1 | P4 AP-04 | answered | none of the four words | XF-04 | 305 |
+B-A	241	A-099, XF-06	| A-099 | AU4, 8.2.1 | P4 AP-06 | EXTENDED | EXTENDED | XF-06 | 307 |
+B-A	242	A-103, XF-09	| A-103 | AU4, 8.2.1 | P4 AP-10 | allocation note | CONFIRMED | XF-09 | 311 |
+B-A	243	A-105, XF-11	| A-105 | AU4, 8.2.1 | P4 AP-12 | EXTENDED | EXTENDED | XF-11 | 313 |
+B-A	244	A-110, XF-16	| A-110 | AU4, 8.2.1 | P4 AP-17 | EXTENDED | EXTENDED | XF-16 | 318 |
+B-A	245	A-114, XF-20	| A-114 | AU4, 8.2.1 | P4 AP-21 | EXTENDED | EXTENDED | XF-20 | 322 |
+B-A	246	A-115, XF-21	| A-115 | AU4, 8.2.1 | P4 AP-22 | EXTENDED | EXTENDED | XF-21 | 323 |
+B-A	247	A-134, XF-33	| A-134 | AU4, 8.2.1 | P4 AP-41 | EXTENDED | EXTENDED | XF-33 | 342 |
+B-A	248	A-137, XF-36	| A-137 | AU4, 8.2.1 | P4 AP-44 | CORRECTED | CORRECTED | XF-36 | 345 |
+B-A	249	A-140, GT-01, GT-02	| A-140 | AU5, 9.2.1 | P5 AP-03 | EXTENDED | CONFIRMED | GT-02, GT-01 | 348 |
+B-A	250	A-142, GT-02	| A-142 | AU5, 9.2.1 | P5 AP-05 | EXTENDED | CONFIRMED | GT-02 | 350 |
+B-A	251	A-143, GT-03	| A-143 | AU5, 9.2.1 | P5 AP-06 | NARROWED | CONFIRMED | GT-03 | 351 |
+B-A	252	A-144, GT-04	| A-144 | AU5, 9.2.1 | P5 AP-07 | EXTENDED | CONFIRMED | GT-04 | 352 |
+B-A	253	A-148, GT-08	| A-148 | AU5, 9.2.1 | P5 AP-11 | EXTENDED | CONFIRMED | GT-08 | 356 |
+B-A	254	A-149, GT-09	| A-149 | AU5, 9.2.1 | P5 AP-12 | EXTENDED | CONFIRMED | GT-09 | 357 |
+B-A	255	A-150, GT-10	| A-150 | AU5, 9.2.1 | P5 AP-13 | EXTENDED | CONFIRMED | GT-10 | 358 |
+B-A	256	A-153, GT-13	| A-153 | AU5, 9.2.1 | P5 AP-16 | EXTENDED | CONFIRMED | GT-13 | 361 |
+B-A	257	A-154, GT-14	| A-154 | AU5, 9.2.1 | P5 AP-17 | EXTENDED | CONFIRMED | GT-14 | 362 |
+B-A	258	A-158, GT-18	| A-158 | AU5, 9.2.1 | P5 AP-21 | EXTENDED | CONFIRMED | GT-18 | 366 |
+B-A	259	A-161, GT-21	| A-161 | AU5, 9.2.1 | P5 AP-24 | NARROWED | CONFIRMED | GT-21 | 369 |
+B-A	260	A-163, GT-23	| A-163 | AU5, 9.2.1 | P5 AP-26 | EXTENDED | CONFIRMED | GT-23 | 371 |
+B-A	261	A-165, GT-25	| A-165 | AU5, 9.2.1 | P5 AP-28 | EXTENDED | CONFIRMED | GT-25 | 373 |
+B-A	262	A-168, SH-30	| A-168 | AU6, 10.2.1 | P6 AP-01 | NARROWED | NARROWED | SH-30 | 376 |
+B-A	263	A-171, SH-03	| A-171 | AU6, 10.2.1 | P6 AP-04 | EXTENDED | EXTENDED | SH-03 | 379 |
+B-A	264	A-172, SH-04	| A-172 | AU6, 10.2.1 | P6 AP-05 | EXTENDED | EXTENDED | SH-04 | 380 |
+B-A	265	A-174, SH-06	| A-174 | AU6, 10.2.1 | P6 AP-07 | EXTENDED | EXTENDED | SH-06 | 382 |
+B-A	266	A-176, SH-31	| A-176 | AU6, 10.2.1 | P6 AP-09 | NARROWED | NARROWED | SH-31 | 384 |
+B-A	267	A-180, SH-05, SH-32	| A-180 | AU6, 10.2.1 | P6 AP-13 | NARROWED | NARROWED | SH-05, SH-32 | 388 |
+B-A	268	A-181, SH-11	| A-181 | AU6, 10.2.1 | P6 AP-14 | EXTENDED | EXTENDED | SH-11 | 389 |
+B-A	269	A-182, SH-12	| A-182 | AU6, 10.2.1 | P6 AP-15 | EXTENDED | EXTENDED | SH-12 | 390 |
+B-A	270	A-184, SH-16	| A-184 | AU6, 10.2.1 | P6 AP-17 | EXTENDED | EXTENDED | SH-16 | 392 |
+B-A	271	A-187, SH-19	| A-187 | AU6, 10.2.1 | P6 AP-20 | EXTENDED | EXTENDED | SH-19 | 395 |
+B-A	272	A-190, SH-22, SH-43	| A-190 | AU6, 10.2.1 | P6 AP-23 | EXTENDED | EXTENDED | SH-22, SH-43 | 398 |
+B-A	273	A-191, SH-23	| A-191 | AU6, 10.2.1 | P6 AP-24 | EXTENDED | EXTENDED | SH-23 | 399 |
+B-A	274	A-192, SH-24	| A-192 | AU6, 10.2.1 | P6 AP-25 | EXTENDED | EXTENDED | SH-24 | 400 |
+B-A	275	A-197, SH-28	| A-197 | AU6, 10.2.1 | P6 AP-30 | NARROWED | NARROWED | SH-28 | 405 |
+B-A	279	AUDIT	### 6.2 Records observations that name a STUDY statement (AUDIT 13.2)
+B-A	281	AUDIT	AUDIT 13.2 quotes each part's draft section 11, its check's rows on it and the check's section I, and RESOLUTION section 10; "No record of any topic and no STUD
+B-A	283	AUDIT	| AUDIT line | Part (13.2 heading) | Row (first cell) | STUDY statement IDs as written (a range gives its two ends) |
+B-A	312	AUDIT	Among them (in the rows' own words): RO-01, "Wrong at the baseline on one point" on P1-S021 and P1-S145 (AUDIT line 12262, CONFIRMED by the AU1 check, line 1227
+B-A	316	AUDIT	The facts of section 4 that cite a statement named in 6.1 (with a refining disposition) or in 6.2 carry a "" mark with the AUDIT reference. No STUDY statement, 
+B-A	318	AUDIT	## 7. The existing technical records, as the AUDIT used them
+B-A	320	AUDIT	- What was read: the AUDIT read, at algocore_system 5537631, "the five existing legacy technical records" (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGA
+B-A	321	AUDIT, SH-29	- How they were used: as one of the Document 04 section 5.1 intent-source families, "Documents and legacy technical records", which every part searched and ever
+B-A	322	AUDIT, SB-33, SB-41	- Records observations on them (AUDIT 13.2; observations only, no record changed): RO-04, 02_REPOSITORY_AND_FILE_MAP.md L1896 "Incomplete: it lists OP line 1906
+B-A	323	AUDIT	- The intent-source family "Earlier approved records and registers" was searched as a family of its own (AUDIT section 3, line 1059: 7 parts with a search entry
+B-A	354	AUDIT	Each item was allocated to one AUDIT part (D-54 (1)) and disposed of there (AUDIT 2.3; section 12 of this record); the AUDIT turned none of them into a finding 
+B-A	361	AUDIT	- Allocation notes, not questions for Rama (19.3), 10: P7-S119 to P7-S128; with P4-S191, P4-S193 and P5-S121 they stay allocation notes, carried unchanged (AUDI
+B Part A lines with such a reference: 103
+B Part B lines naming an OIR entry status word or a treatment (pointers to Parts C and D):
+B-B	456	14.2 lists XF-61 among AU4's "latent" records and LC-25 among AU7's (AUDIT lines 12771 and 12774), within the total of 129. XF-61's own field reads: 'no "latent
+B-B	466	| FP-01 | ISSUE, latent; KNOWN DEFECT considered, not given | An exception other than BrokerError from the target call after the SL was accepted: OP treats it a
+B-B	467	| FP-02 | ISSUE, latent; depends on P7-S132 | The shutdown-window rate-limit route: a RateLimitAbortedError at the target call after the SL was accepted leaves 
+B-B	468	| FP-03 | ISSUE | The SL-only route records "TGT unplaced (SL standing; TGT retry queued)" whatever the helper did, and opens with a CRITICAL log whose detail s
+B-B	469	| FP-04 | ISSUE with MATCH parts | The first-placement after-check reads only the orders rows just written from the protocol's own values, before the adapter's 
+B-B	470	| FP-05 | ISSUE, latent; KNOWN DEFECT considered, not given | Resolver None, and product resolution outside the `try`: accepted legs left with no orders row and
+B-B	471	| FP-06 | ISSUE | Tracking failures after the rows persisted: the full and CO routes hard-kill without the cancel the docstring states and leave fill-map rows w
+B-B	472	| FP-07 | ISSUE | The hard-kill helper: a fixed "LIMIT_TRIPLE ... `_place_limit_triple_exits`" reason and source on every call, the four CO calls and the SL-onl
+B-B	473	| FP-08 | ISSUE with a MATCH part | `_circuit_limits` fails open with a DEBUG record only (or none), so the placeability gate is off for that placement without 
+B-B	474	| FP-09 | ISSUE, latent; KNOWN DEFECT (provisional) not supported: (c) fails | The one-argument cancel at OP L3267 cannot bind: a TypeError replaces the cancel 
+B-B	475	| FP-10 | ISSUE: latent part (i), minor parts (ii) and (iii) | Configuration texts on P1's routes that the code does not apply: `smart_tgt.enabled` stated as a 
+B-B	476	| FP-11 | ISSUE, minor, with a MATCH part | Docstring and class texts against code: CO's "tgt_order_type"; ExitLegsResult's "both legs are present" (not enforce
+B-B	477	| FP-12 | ISSUE | The TGT-retry flag: written through OrderManager's private store, its row count unread and "flagged" logged regardless; a trade whose status s
+B-B	478	| FP-13 | ISSUE | Alert texts against the protective state: the ORDER PLACED body marks the stop and target as done before any protective order exists, and the 
+B-B	479	| FP-14 | ISSUE, latent | Absent input checks before the first placement: fill price, stop side and sign, target sign, quantity type, existing exits | B02-TG2, 
+B-B	480	| FP-15 | ISSUE, latent; KNOWN DEFECT considered, not given | A 0.0 fill price on a LONG entry gives a target of the stop times the ratio, and the after-check r
+B-B	481	| FP-17 | ISSUE, latent, with MATCH parts | The exit fill-map rows carry a literal protocol and no intent, against the `_FillEntry` docstring's "populated for s
+B-B	482	| FP-18 | ISSUE | A10 AS-01, A11 side: the strategies' declared CO_PLUS_TGT never reaches the receiving side; every first protection is LIMIT_TRIPLE, and the CO
+B-B	483	| FP-19 | ISSUE, latent | The CO route's target failure: a rejection or an empty id raises and OP fires the hard kill (no emergency exit) while the bracket stop
+B-B	484	| FP-36 | ISSUE, with a MATCH part | Placement under the hard kill: after a commit or record failure each handler continues to the protective call and P1's meth
+B-B	485	| FP-40 | ISSUE | A broker timeout at a protective leg is handled as a rejection: at the target call LIM returns the SL-only result ("TGT rejected"; "TGT retry 
+B-B	493	| RQ-01 | ISSUE | The TGT retry skips under SOFT_KILL as well as HARD_KILL | B03-TG1, T1 | A11-14 |
+B-B	494	| RQ-02 | ISSUE (latent) | The TGT retry's market window: module constants, no calendar test | B03-TG1, T1 | A11-15 |
+B-B	495	| RQ-03 | ISSUE | A failed candidate read is a clean cycle and never reaches the crash-loop alert | B03-TG2, T1 | - |
+B-B	496	| RQ-04 | ISSUE | The TGT-retry flag writes have no status predicate and move updated_at | B03-TG4, T1 | - |
+B-B	497	| RQ-05 | ISSUE (latent), with MATCH parts | The TGT retry's wrong-side test runs only when the quote returns a band | B03-TG3, T1 | - |
+B-B	498	| RQ-06 | ISSUE | place_tgt_only "NEVER raises" but catches only BrokerError | B03-TG2, T1 | A11-16 |
+B-B	499	| RQ-07 | ISSUE (latent) | A queued exit retry whose symbol is missing from the instrument cache blocks every queued exit retry | B04-TG1, T1 | - |
+B-B	500	| RQ-08 | ISSUE (latent) | The tick-callback registration is an unlocked check-then-set of a bound method the feed cannot de-duplicate | B04-TG1, T1 | - |
+B-B	501	| RQ-09 | ISSUE (latent) | An exception in one fired exit retry loses the other collected entries | B04-TG1, T1 | - |
+B-B	502	| RQ-10 | ISSUE (latent) | The exit retry's SL-exists branch discards retry_tgt_for_trade's result | B04-TG2, T1 | - |
+B-B	503	| RQ-11 | ISSUE | An SL-only result on the exit retry fails the persist, cancels the live SL and fires the hard kill | B04-TG2, T1 | - |
+B-B	504	| RQ-12 | ISSUE (minor), with a MATCH part | The soft_kill texts against the hard kill in the code | B04-TG5, T1 | - |
+B-B	505	| RQ-13 | ISSUE | The exit retry and the emergency exit make no kill-switch check | B04-TG3, T1 | A11-18 |
+B-B	506	| RQ-14 | ISSUE | The emergency exit's EXITING write: after the order, with no status predicate, and on the "already flat" branch with no order | B05-TG1, T1 | 
+B-B	507	| RQ-15 | ISSUE | The resting-exit cancel query omits REJECTED | B05-TG1, T1 | - |
+B-B	508	| RQ-16 | ISSUE | The emergency quantity is the symbol's net across products, sent under the trade's intent | B05-TG2, T1 | A11-20 |
+B-B	509	| RQ-17 | ISSUE | A failed positions read gives an unlogged fallback, and some malformed payloads read as flat | B05-TG2, T1 | - |
+B-B	510	| RQ-18 | ISSUE (latent) | The emergency exit's price helper is called outside any try, so an exception skips the caller's hard kill | B05-TG3, T1 | - |
+B-B	511	| RQ-19 | ISSUE (latent) | A SELL emergency exit at an LTP of about one tick prices at 0.0, which the adapter refuses, with no MARKET fallback | B05-TG3, T1 | -
+B-B	512	| RQ-20 | ISSUE | The emergency exit's MARKET fallback is sent without the protection band | B05-TG3, T1 | - |
+B-B	513	| RQ-21 | ISSUE | The emergency order is recorded with leg "EOD", whose exit reason is "EOD_SQUAREOFF" | B05-TG4, T1 | A11-21 |
+B-B	514	| RQ-22 | ISSUE | A failed emergency order, and an "already flat" skip, send no alert from P2's code | B05-TG4, T1 | - |
+B-B	515	| RQ-23 | ISSUE | _cancel_broker_orders passes a None id through, and no caller learns whether a cancel failed | B05-TG1, T1 | - |
+B-B	516	| RQ-24 | ISSUE (latent) | Two callers of retry_tgt_for_trade on different threads share no guard beyond the orders-table read | B03-TG3, T1 | - |
+B-B	517	| RQ-25 | ISSUE, latent | The TGT-only chain makes no protocol or DELIVERY test, and every retried TGT is registered as "LIMIT_TRIPLE" | B03-TG3, T1 | - |
+B-B	518	| RQ-26 | ISSUE | The stored TGT price is the value before the adapter's tick snap, against "the price actually placed at the broker" | B03-TG4, T1 | A11-17 |
+B-B	519	| RQ-27 | ISSUE | A restart loses the exit-retry queue with no database trace | B04-TG4, T1 | A11-02, A11-19, A11-79 |
+B-B	520	| RQ-28 | ISSUE, latent | resolve() runs outside a try after the broker placement on both retry paths, and the exit retry's no-resolver branch neither cancels n
+B-B	521	| RQ-29 | ISSUE, latent | On the exit retry, a non-BrokerError from the TGT leg escalates a position whose SL is live, and leaves that SL unrecorded and outside
+B-B	522	| RQ-30 | ISSUE, minor, with a MATCH part | The comment "(DEBUG only)" above the flag clear stands over an INFO log | B03-TG4, T1 | - |
+B-B	523	| RQ-31 | ISSUE (latent) | A hard kill fired by the exit retry is persisted as triggered by "order_placer._place_limit_triple_exits" | B04-TG5, T1 | - |
+B-B	524	| RQ-50 | ISSUE | After an accepted emergency order, a failure in the persist, registration or track step logs ERROR only and leaves the closing order partly or
+B-B	532	| SB-01 | ISSUE | `smart_tgt.enabled` gates nothing: STM is built with a literal True and OP's gate does not read the key | B06-TG1, T1 | A11-22 |
+B-B	533	| SB-03 | ISSUE with a MATCH part | BreakevenManager: never constructed (MATCH with a recorded conflict), and its registration gate cannot open even if wired | 
+B-B	534	| SB-04 | ISSUE | SlBreachMonitor: never constructed, its "wired into the tick dispatcher" docstring is stale, and without a token map it would cache no price e
+B-B	535	| SB-05 | ISSUE | STM trail: the distance is an absolute value, so an adverse move produces an advancing stop beyond entry (BC-01) | B06-TG2, T1 | A11-25, A11-6
+B-B	536	| SB-06 | ISSUE with a MATCH part | STM trail: the new stop lands within one step of the best high or low and can lie beyond the candle's close; the trail path 
+B-B	537	| SB-07 | ISSUE with a MATCH part | Reconnect recompute: up to 390 candles of the token, including candles before the registration and synthetic ones, on the fe
+B-B	538	| SB-08 | ISSUE | STM threads and locks: two modifies of one trade can run at once and the last success handled wins in memory and in `smart_tgt_state`; unlocke
+B-B	539	| SB-09 | ISSUE | STM terminal classification: eight reason substrings, including "order rejected" and "invalid order", end the trail silently | B07-TG3, T1 | -
+B-B	540	| SB-10 | ISSUE | STM takes its own "order" token and the adapter takes a second one for the same modify; the two wait failures are handled differently | B07-TG
+B-B	541	| SB-11 | static ISSUE; the broker's answer UNKNOWN / NOT ESTABLISHED | The trail is sent as a "regular" modify of the cover order's entry id | B06-TG4, T1 | - 
+B-B	542	| SB-12 | ISSUE | STM start-up LTP check: it writes and changes nothing, and reads a 0.0 quote as a price (LONG CRITICAL, SHORT "OK") | B07-TG1, T1 | - |
+B-B	543	| SB-13 | ISSUE | STM restore trusts every `smart_tgt_state` row, and the shutdown and start-up windows let an exit fill leave the row of a closed trade | B07-T
+B-B	544	| SB-14 | ISSUE with a MATCH part | STM changes memory before unwrapped store calls at registration and unregistration; a failed trail persist is logged and swa
+B-B	545	| SB-15 | ISSUE | `smart_tgt_state` UPDATE and DELETE carry no from-state predicate or row-count check; eod_cleanup step 3 deletes rows of trades that are not O
+B-B	546	| SB-16 | ISSUE | STM's CRITICAL threshold has no wired callback and STM has no notifier: the "alert" is a log line; the no-CO-row failure never reaches the thr
+B-B	547	| SB-17 | ISSUE | OP's comment "smart_tgt tolerates 0 (LTP lookup fallback)" against STM, which has no such fallback: a trade registered with token 0 is never t
+B-B	548	| SB-18 | ISSUE with MATCH parts | STM rounding: the two docstrings disagree on direction (the code follows L731-L732); STM's own fallback tick is the literal 0
+B-B	549	| SB-19 | ISSUE with a MATCH part | The per-strategy `smart_tgt_*` fields are read by no code, while the `smart_tgt_state` comments name them as the source and 
+B-B	550	| SB-20 | ISSUE with a MATCH part | STM's volume-dependent branch is an empty placeholder and its comments say candle volume is "always 0", while the store sums
+B-B	551	| SB-21 | ISSUE | Unused names: STM's `import math` and `_MAX_CONSECUTIVE_FAILURES`, and OP's `new_trade_id` import | B07-TG4, T1 | - |
+B-B	552	| SB-22 | ISSUE | BEM `on_candle_close` has no instrument filter: every candle moves every tracked trade's best price | B08-TG2, T1 | - |
+B-B	553	| SB-23 | ISSUE | BEM's SL lookup accepts PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT, PENDING and SUBMITTED rows, excludes a 'REJECTED' the CHECK does not allow, and t
+B-B	554	| SB-24 | ISSUE with a MATCH part | BEM's stops: breakeven is the entry price exactly (as stated); the thresholds are unordered and unvalidated; BEM never reads
+B-B	555	| SB-25 | ISSUE | BEM's modify: retries sleep on the calling thread, no refusal is classified as terminal, the failure count is never compared, the "no symbol" 
+B-B	556	| SB-26 | ISSUE | SBM's exposure query does not test `reconciliation_status`, omits PARTIAL and UNKNOWN_IN_FLIGHT from the live-stop statuses, and treats every 
+B-B	557	| SB-27 | ISSUE with a MATCH part | SBM's emergency exit: the alert says "fired" and "MISSING" at ERROR before anything is placed (docstring: CRITICAL); the mar
+B-B	558	| SB-28 | ISSUE with a MATCH part | SBM's writes after an emergency exit: exit fields set on a trade that stays OPEN or PARTIAL before any fill, and an orders r
+B-B	559	| SB-29 | ISSUE with a MATCH part | SBM's de-duplication: the "cooldown" is a permanent in-process mark set before the alert and the order, kept after a failed 
+B-B	560	| SB-30 | ISSUE with a MATCH part | The three managers read no other exit path and no other manager; only the BEM and structure-exit pair has a guard, a start-u
+B-B	561	| SB-44 | ISSUE; Latent | STM's trail has no guard for a NaN or infinite price | B06-TG2, T1 | - |
+B-B	562	| SB-45 | ISSUE; Latent | SBM's throttled pass would hold the live-feed consumer thread and `_lock` through the query, the alert and the placement, with no hand
+B-B	570	| XF-01 | ISSUE, latent; KNOWN DEFECT considered, not given | A raise after start() inside main.py's wiring try leaves the callback registered and the stop skip
+B-B	571	| XF-02 | ISSUE, latent; KNOWN DEFECT considered, not given | The census line for the structure exit reads "NEVER-CONSTRUCTED [expected]" whether or not it is b
+B-B	572	| XF-03 | ISSUE, with MATCH parts, latent | The EXITING mark has no from-state predicate and no re-read, and SEM reads no kill-switch, session or square-off sta
+B-B	573	| XF-04 | ISSUE, latent; KNOWN DEFECT considered, not given | The resting-exit cancel's result is not read, and CANCELLED is written for each row whatever the b
+B-B	574	| XF-05 | ISSUE, with a MATCH part, latent; KNOWN DEFECT considered, not given | A None or unexpected positions response is read as flat after the mark and the 
+B-B	575	| XF-06 | ISSUE, with MATCH parts, latent | The flatten quantity is the symbol's net MIS quantity at the broker, preferred to the trade's | B09-TG3, T1 | - |
+B-B	576	| XF-07 | ISSUE, with MATCH parts, latent; KNOWN DEFECT considered, not given | The flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emerg
+B-B	577	| XF-08 | ISSUE, with MATCH parts, latent | The flatten order is tracked before its orders row is inserted | B09-TG4, T1 | - |
+B-B	578	| XF-09 | ISSUE, latent; KNOWN DEFECT considered, not given | The flatten's fill closes no trade: the order is not in the placer's fill map, and the trade stays
+B-B	579	| XF-10 | ISSUE, latent | The break alert is sent whatever the flatten's outcome, and a failed send leaves no log line | B09-TG4, T1 | - |
+B-B	580	| XF-11 | ISSUE, latent; KNOWN DEFECT considered, not given | The trail compares with the stored stop and writes nothing, so a later, lower zone can lower the b
+B-B	581	| XF-12 | ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given | The trail reads the oldest qualifying SL row; EXPIRED is not excluded and su
+B-B	582	| XF-13 | ISSUE, latent; runtime part UNKNOWN | The trail's limit can come out 0.0 and is not checked before the modify | B10-TG1, T1 | - |
+B-B	583	| XF-14 | ISSUE, with a MATCH part; minor for the map's growth, latent for the "" key | The trail's debounce map is never pruned, and candles without a ts share
+B-B	584	| XF-15 | ISSUE, latent | structure_exit.sl_buffer_pct is not tied to sr_detector.sl_buffer_pct, and neither sl_buffer_pct nor break_buffer_pct is range- or sig
+B-B	585	| XF-16 | ISSUE, with an UNKNOWN part, latent | Candle inputs are not checked: synthetic candles drive the trail and, with a negative break_buffer_pct, could co
+B-B	586	| XF-17 | ISSUE, with MATCH parts, latent | An open trade whose symbol has no zone set is passed over without a log line, after a restart or once the set has ou
+B-B	587	| XF-18 | ISSUE | A get_trade exception escapes the exit-fill dispatch: no close, no redelivery, and the leg stays watched | B11-TG1, T1 | A11-05, A11-79 |
+B-B	588	| XF-19 | ISSUE, with MATCH parts | The exit-leg branches of the partially-terminated and status handlers remove the entry and log only | B11-TG1, T1 | - |
+B-B	589	| XF-21 | ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given | A Kite REJECTED exit leg reaches OP as FAILED, and a Kite EXPIRED one not at
+B-B	590	| XF-22 | ISSUE; KNOWN DEFECT contested; runtime part UNKNOWN | OM writes an exit leg's orders row with no status predicate, and a COMPLETE row carries qty_fill
+B-B	591	| XF-23 | ISSUE, latent; runtime part UNKNOWN | OrderFilled does not mark a substituted quantity or price, and the exit-fill handler uses the figures as reporte
+B-B	592	| XF-24 | ISSUE; KNOWN DEFECT considered, not given | The costing call carries no direction, so a SHORT's charges follow the "BUY entry + SELL exit" formula | B
+B-B	593	| XF-25 | ISSUE, latent; KNOWN DEFECT considered, not given; runtime part UNKNOWN | An entry price of NULL or 0 becomes 0.0 and skips close_trade's ceiling | B1
+B-B	594	| XF-26 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | One WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a m
+B-B	595	| XF-27 | ISSUE; runtime part UNKNOWN | An exit fill smaller than the trade's quantity closes the whole trade, with one WARNING as the only trace | B11-TG3, T1 
+B-B	596	| XF-28 | ISSUE, with MATCH parts | The trail-count copy uses OM's private `_store`, outside a transaction, with no status predicate, and a failure is logged at
+B-B	597	| XF-29 | ISSUE, with MATCH parts | The OCO helper's terminal set lacks EXPIRED, it never cancels EOD legs, and a refused or raised cancel is logged WARNING onl
+B-B	598	| XF-30 | ISSUE | A fill after the close is logged "already_closed" and recorded nowhere, and an EOD leg in flight is not cancelled when an SL or TGT fill wins 
+B-B	599	| XF-31 | ISSUE, latent | After a restart a structure-exit flatten row still OPEN is rehydrated and its fill closes the trade as EOD_SQUAREOFF, and a resting ro
+B-B	600	| XF-32 | ISSUE, with MATCH parts | None of the routes that leave a trade open after its exit leg filled alerts the operator | B12-TG2, T1 | A11-05, A11-79 |
+B-B	601	| XF-33 | ISSUE, minor | SEM's "mirror" comments cite stale lines and claim behaviour the code does not copy; two status-set constants are unused | B10-TG3, T1 
+B-B	602	| XF-34 | ISSUE, minor | close_trade's comment points to "order_placer.py:2249" for the ValueError mapping, which is OP L2379 at the baseline | B12-TG3, T1 | - 
+B-B	603	| XF-35 | ISSUE, minor | The schema's comment on EXITING names only the kill switch | B12-TG3, T1 | - |
+B-B	604	| XF-36 | ISSUE, minor | `_FillEntry`'s docstring says the four LIMIT_TRIPLE entry fields are "populated for symmetry" on exit legs, and no exit-leg constructio
+B-B	605	| XF-60 | ISSUE, latent; KNOWN DEFECT considered, not given | A raise inside the flatten, after the EXITING mark and the cancels, ends the break exit with no fl
+B-B	606	| XF-61 | ISSUE; runtime part UNKNOWN; KNOWN DEFECT considered, not given | A raise in close_trade's read-back after its commit is logged "close_trade_failed" a
+B-B	614	| GT-01 | ISSUE, latent | The GTT leg prices are sent unchecked, and the placer's docstring omits the helper's ValueError | B13-TG1, T1 | A11-37 |
+B-B	615	| GT-02 | ISSUE, with MATCH parts | The placer's own refusals and the helper's ValueError go to the emergency exit and the hard kill, while broker LTP rejection
+B-B	616	| GT-03 | ISSUE, latent | The CO_PLUS_TGT exit path does not test `is_gtt`; no trade entered by this process reaches it | B13-TG2, T1 | A11-01, A11-78 |
+B-B	617	| GT-04 | ISSUE, latent | The broker's GTT id is used unchecked; a failed persist is only logged, while `exits_verified = 1` is written and the "reconcile heals
+B-B	618	| GT-05 | ISSUE, latent | The leg update matches on gtt_id only, while the placer's texts say it updates "the existing ACTIVE row" | B13-TG3, T1 | - |
+B-B	619	| GT-06 | ISSUE; runtime UNKNOWN / NOT ESTABLISHED | No lock is shared by the fill path, the exit retry, the monitor and the adoption prepass; the sweep's "leak
+B-B	620	| GT-07 | ISSUE, with MATCH parts | FH-34: `_finalize_cnc_gtt` swallows a failed verification write with no log, writes "verified" without regard to the durable
+B-B	621	| GT-08 | ISSUE, latent | The TGT-only retry route has no DELIVERY gate although FEE's comment calls its gate the single one for all call sites | B13-TG2, T1 | 
+B-B	622	| GT-09 | ISSUE, latent | Empty broker answers are used as data, against the Y4 no-data rule; through the ladder they can delete a live GTT or close an open tra
+B-B	623	| GT-10 | ISSUE, latent | `held` is the account's quantity of the symbol, not the trade's, and drives the mismatch rung, the re-protect and the recreated quanti
+B-B	624	| GT-11 | ISSUE, latent | Every broker GTT status other than "active" and "triggered" is read as a missing GTT; the CANCELLED and REJECTED statuses the schema n
+B-B	625	| GT-12 | ISSUE, with MATCH parts, latent | The ladder compares neither the broker GTT's triggers, leg prices or leg quantities nor the trade's status with the 
+B-B	626	| GT-13 | ISSUE; KNOWN DEFECT contested | An external close with a resting GTT is finalised as "GTT_EXIT", announced as "closed via GTT", after a delete whose o
+B-B	627	| GT-14 | ISSUE, with MATCH parts, latent | The GTT close's exit price is the last same-symbol, same-side fill of the day, else the LTP, else the entry price, w
+B-B	628	| GT-15 | ISSUE, with MATCH parts, latent | P&L and release use `trades.qty_filled` and one exit price; a re-protect books and releases nothing for the part a G
+B-B	629	| GT-16 | ISSUE, with MATCH parts | The GTT close commits its CLOSED gate first and the release, financials, publication and CLEANED write separately; no path c
+B-B	630	| GT-17 | ISSUE | The GTT route writes neither closure axis although the closure vocabulary names "GTT" as the delivery exit mechanism | B15-TG1, T1 | - |
+B-B	631	| GT-18 | ISSUE; KNOWN DEFECT contested | `_recreate` retires the old row before placing; on failure the `needs_review` latch lands on the retired row and the t
+B-B	632	| GT-19 | ISSUE, with MATCH parts, latent | The pre-open drain re-places with the queued quantity and re-reads neither the GTT list nor the holding | B15-TG3, T
+B-B	633	| GT-20 | ISSUE | No code clears `needs_review`, while the store's and CGM's texts describe a clear "until the operator clears it or the state changes" | B15-TG
+B-B	634	| GT-21 | ISSUE, with MATCH parts | A quantity mismatch deletes the GTT, latches the row and keeps it ACTIVE, as designed; the alert says "Wrong-qty GTT cancell
+B-B	635	| GT-22 | ISSUE; runtime UNKNOWN / NOT ESTABLISHED | No gtt_state UPDATE carries a from-state predicate | B14-TG2, T1 | - |
+B-B	636	| GT-23 | ISSUE, with MATCH parts, latent | Adoption binds a broker GTT to a trade by symbol, as designed, but writes no cache entry, so a later placement for t
+B-B	637	| GT-24 | ISSUE, latent | The M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no latch; the M2 trade's rows are
+B-B	638	| GT-25 | ISSUE, with MATCH parts | An exception inside a monitor pass abandons the remaining rows and the sweep, with an ERROR log at the reconciler and no ale
+B-B	639	| GT-32 | ISSUE, with MATCH parts, latent | Restart and tracking: the cache is rebuilt at boot, but a failed hydration is only logged, and a DELIVERY trade wait
+B-B	640	| GT-51 | ISSUE, with a MATCH part, latent | The adoption prepass defers on a broker failure with an ERROR log and no alert, and the reconciler discards its res
+B-B	648	| SH-01 | ISSUE, latent | The innings cap: the schema says "at most 3", the loader and the spec allow 1 to 5, and no constraint enforces either | B16-TG1, T1 | 
+B-B	649	| SH-02 | ISSUE, latent, minor | The exit reason "OPEN" is listed by the spec and the schema and never written | B16-TG1, T1 | - |
+B-B	650	| SH-03 | ISSUE, latent; KNOWN DEFECT not given | The innings close has no from-state predicate and no row-count check: two closes of one inning, or a cascade t
+B-B	651	| SH-04 | ISSUE, latent | The tracker's lock is held across the innings UPDATE, against the comment at ST L261, and its synchronous handlers run on the publishe
+B-B	652	| SH-05 | ISSUE, latent | A failed close keeps the inning "for reconciler recovery", which no code performs, and the EOD clear then drops it with its row still 
+B-B	653	| SH-06 | ISSUE, latent | An inning with no tick closes at EOD at its entry price, with no WARNING, and nothing subscribes the innings' symbols; the `live_feed`
+B-B	654	| SH-07 | ISSUE, latent | `_eod_fired` is never reset, so after midnight in the same process no inning cascades | B16-TG4, T1 | - |
+B-B	655	| SH-08 | ISSUE, latent; static part of L1-027 | Innings left open by an earlier process are neither loaded, closed nor updated by a new process | B16-TG4, T1 |
+B-B	656	| SH-09 | ISSUE with MATCH part, latent | The tick close uses the LTP even when the stop was found on the bid or ask, and in LTP mode bid and ask are 0.0 | B17-
+B-B	657	| SH-10 | ISSUE, latent | An exception in the tracker's tick path ends the dispatcher's batch for the candle store too | B17-TG2, T1 | - |
+B-B	658	| SH-11 | ISSUE, latent | The strategy-derived stop and target are unreachable on the committed wiring; the reachable fallback differs from the spec's rule, inn
+B-B	659	| SH-12 | ISSUE, minor | The effect-telemetry registry entry carries line numbers and a key name that do not match the baseline | B17-TG3, T1 | - |
+B-B	660	| SH-13 | ISSUE, latent | Simulated stops and targets are neither rounded nor snapped to the tick, while the real legs are | B17-TG1, T1 | - |
+B-B	661	| SH-14 | ISSUE, latent | Innings timestamps mix naive and offset forms in one column, and an unparseable trade time becomes "now" without a log | B17-TG3, T1 |
+B-B	662	| SH-15 | ISSUE, latent | The inning alert omits the entry price that the spec and the test's docstring require | B17-TG3, T1 | - |
+B-B	663	| SH-16 | ISSUE with MATCH parts | Four silent failure routes in the recorder: enrichment reads, the quote read, the trade read and the three best-effort insert
+B-B	664	| SH-17 | ISSUE, latent | A broker 429 on the recorder's post-fill quote read penalizes the "order" category used by protective and exit order calls, against "c
+B-B	665	| SH-18 | ISSUE | A `slippage_pct` of 0.0 is stored as NULL, and zero prices or quantities are read as absent | B19-TG1, T1 | - |
+B-B	666	| SH-19 | ISSUE | Column meanings: `market_execution_context.ltp` holds the fill price, `captured_at` is the insert time, `recent_range_pct` and `exchange_times
+B-B	667	| SH-20 | ISSUE, minor, with MATCH part | The enrichment docstring says "all None on any miss" while a failure of the second read keeps the first read's values 
+B-B	668	| SH-21 | ISSUE, latent | Fill figures substituted by the monitor reach the recorder unmarked and are stored as raw facts | B18-TG1, T1 | - |
+B-B	669	| SH-22 | ISSUE | The roll-up measures target slippage against `tgt_initial`, not the target leg recomputed from the fill, and stop slippage against `sl_initial
+B-B	670	| SH-23 | ISSUE with MATCH parts | Sources of truth that can disagree between the records: exit price, exit reason, price band, ids and times | B19-TG2, T1 | - 
+B-B	671	| SH-24 | ISSUE | The three slippage tables have no FOREIGN KEY and no UNIQUE, `order_id` holds the internal id while `orders` is keyed by the broker id, and a 
+B-B	672	| SH-25 | ISSUE with MATCH part | `market_execution_context` is written on every Live fill and read by no code | B19-TG2, T1 | - |
+B-B	673	| SH-26 | ISSUE | `publish` submits to the recorder's executors with no try, so a `RuntimeError` from `submit` would come before the synchronous handlers | B18-
+B-B	674	| SH-27 | ISSUE | Nothing calls `EventBus.shutdown`, whose docstring says "Call at process exit"; events queued in the recorder's executors may be lost at a sto
+B-B	675	| SH-57 | ISSUE, latent | The tracker's synchronous close runs on the live feed's single consumer thread, which also runs OP's exit-retry tick callback, so a sl
+B-B	676	| SH-58 | ISSUE; runtime effect UNKNOWN / NOT ESTABLISHED | The recorder's post-fill quote read draws on the "quote" bucket that exit-path price reads share, wi
+B-B	677	| SH-59 | ISSUE, latent | A partially filled order that ends CANCELLED, FAILED or EXPIRED is published as `OrderPartiallyTerminated`, which the recorder does no
+B-B	685	| LC-01 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | The two raw EXITING writes on A11 paths carry no from-state predicate, against the cond
+B-B	686	| LC-02 | ISSUE, with MATCH parts; runtime part UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | No per-trade lock or in-flight exit marker is sh
+B-B	687	| LC-03 | ISSUE, with a MATCH part on the GTT route; KNOWN DEFECT considered, not given | On every A11 placement the broker call precedes the local record, so a
+B-B	688	| LC-04 | ISSUE, latent; KNOWN DEFECT considered, not given | A raise in the unguarded smart-target start-up step stops the start-up after the order monitor and
+B-B	689	| LC-05 | ISSUE; what protects the position UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | After a restart an ENTRY leg still working at the st
+B-B	690	| LC-06 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | The shutdown routine stops the A11 managers and the reconciler before the order monitor
+B-B	691	| LC-07 | ISSUE; occurrence UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | The shutdown window's rate-limit route: between the shutdown event a
+B-B	692	| LC-08 | ISSUE, with a MATCH part; KNOWN DEFECT not considered: (a) fails (no mechanism) | The final handlers of the A11 escaping-exception routes write log re
+B-B	693	| LC-09 | ISSUE, latent; KNOWN DEFECT considered, not given | A12's CHECK9 cascade guard counts only MARKET 'EOD' rows, while A11's emergency exit stores its 'E
+B-B	694	| LC-10 | ISSUE, latent; KNOWN DEFECT considered, not given | The recovery adopt's TGT flag can be cleared by TRM's first attempt as "skipped_no_sl" before G5b 
+B-B	695	| LC-11 | ISSUE, with a MATCH part; KNOWN DEFECT considered, not given | After A12's CHECK4 partial close the trade is left SL-only (no TGT flag), and exits tha
+B-B	696	| LC-12 | ISSUE, latent, with a MATCH part; KNOWN DEFECT considered, not given | The A11 tick sources agree for a finite positive cache tick but differ for an u
+B-B	697	| LC-13 | ISSUE, latent; runtime UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | No A11 exit path tests for a non-finite price: the `> 0` tests 
+B-B	698	| LC-14 | ISSUE, with the unreached modules labelled; KNOWN DEFECT considered, not given | Order-status sets written as literals differ between A11 modules and 
+B-B	699	| LC-15 | ISSUE, with a MATCH part; disagreement in production UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given | The A11 exit paths size and judge
+B-B	700	| LC-16 | ISSUE, latent; a conflict between sources that the code resolves one way; KNOWN DEFECT considered, not given | A DELIVERY trade closed through an OP e
+B-B	701	| LC-25 | ISSUE; reach at the committed configuration NOT ESTABLISHED; KNOWN DEFECT considered, not given | The GTT close's compare-and-swap excludes EXITING, s
+B Part B lines with such a word: 195
+
+C1. RECORD IDs WITH A RESULT WORD NEXT TO THEM (anywhere in the record) against the AUDIT
+C1 occurrences: 440; equal to the AUDIT's result: 440; other: 0
+C1-table	541	L09_ISSUES_AU3	SB-11	cell "static ISSUE; the broker's answer UNKNOWN / NOT ESTABLISHED" (AUDIT: ISSUE)
+C1 table cells under a 'result' header with a record ID in the row's first cell: 208; other: 1
+
+C2. TABLE ROWS GIVING AN OIR ENTRY WITH A STATUS (header with 'Status') against the OIR (summary row or the entry's Status field)
+C2 status cells read: 168; not equal to (or not a part of) the OIR's status: 0
+
+C3. PART A ENTRIES (sections 4.1 to 4.8, '- n.n ...' lines): the labels each gives against the evidence files' labels for the statements it cites (ranges expanded; '[refined: ...]' marks left out)
+C3 statements with a label in the evidence files: 1065 (FACT 815, FACT; INTERPRETATION 1, HISTORICAL 5, INTERPRETATION 214, OPEN QUESTION 8, UNKNOWN / NOT ESTABLISHED 22)
+C3 entries: 79; labels given = the labels of the statements cited (and every explicit attribution equal): 44; other: 35
+C3-	line 87	3.4	gives ['FACT']	statements cited 19 (0 without a label line): {'FACT': 17, 'INTERPRETATION': 1, 'HISTORICAL': 1}	labels not given: ['HISTORICAL', 'INTERPRETATION'] {'HISTORICAL': ['P1-S101'], 'INTERPRETATION': ['P1-S100']}	given, not on a statement: []	attributions differing: []
+C3-	line 94	3.11 and 3.12	gives ['UNKNOWN / NOT ESTABLISHED']	statements cited 7 (0 without a label line): {'UNKNOWN / NOT ESTABLISHED': 1, 'OPEN QUESTION': 2, 'FACT': 4}	labels not given: ['FACT', 'OPEN QUESTION'] {'FACT': ['P1-S160', 'P1-S161', 'P1-S162', 'P1-S164'], 'OPEN QUESTION': ['P1-S159', 'P1-S163']}	given, not on a statement: []	attributions differing: []
+C3-	line 98	4.1	gives ['FACT']	statements cited 46 (0 without a label line): {'FACT': 39, 'INTERPRETATION': 7}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P2-S009', 'P2-S013', 'P2-S019', 'P2-S037', 'P2-S039', 'P2-S041']}	given, not on a statement: []	attributions differing: []
+C3-	line 99	4.2	gives ['FACT']	statements cited 29 (0 without a label line): {'FACT': 27, 'INTERPRETATION': 2}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P2-S062', 'P2-S070']}	given, not on a statement: []	attributions differing: []
+C3-	line 100	4.3	gives ['FACT']	statements cited 43 (0 without a label line): {'FACT': 34, 'INTERPRETATION': 7, 'HISTORICAL': 2}	labels not given: ['HISTORICAL', 'INTERPRETATION'] {'HISTORICAL': ['P2-S108', 'P2-S118'], 'INTERPRETATION': ['P2-S082', 'P2-S087', 'P2-S092', 'P2-S093', 'P2-S098', 'P2-S102']}	given, not on a statement: []	attributions differing: []
+C3-	line 101	4.4	gives ['FACT']	statements cited 15 (0 without a label line): {'FACT': 12, 'INTERPRETATION': 3}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P2-S124', 'P2-S126', 'P2-S130']}	given, not on a statement: []	attributions differing: []
+C3-	line 102	4.5	gives ['FACT']	statements cited 25 (0 without a label line): {'FACT': 21, 'INTERPRETATION': 4}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P2-S139', 'P2-S141', 'P2-S149', 'P2-S151']}	given, not on a statement: []	attributions differing: []
+C3-	line 105	4.8	gives ['FACT']	statements cited 10 (0 without a label line): {'FACT': 8, 'INTERPRETATION': 1, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED'] {'INTERPRETATION': ['P2-S181'], 'UNKNOWN / NOT ESTABLISHED': ['P2-S185']}	given, not on a statement: []	attributions differing: []
+C3-	line 108	4.11 to 4.13	gives ['UNKNOWN / NOT ESTABLISHED']	statements cited 8 (0 without a label line): {'FACT': 6, 'UNKNOWN / NOT ESTABLISHED': 1, 'HISTORICAL': 1}	labels not given: ['FACT', 'HISTORICAL'] {'FACT': ['P2-S205', 'P2-S208', 'P2-S209', 'P2-S210', 'P7-S119', 'P7-S120'], 'HISTORICAL': ['P2-S207']}	given, not on a statement: []	attributions differing: [('P2-S207', 'UNKNOWN / NOT ESTABLISHED', 'HISTORICAL')]
+C3-	line 112	5.1	gives ['FACT']	statements cited 15 (0 without a label line): {'FACT': 12, 'INTERPRETATION': 3}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P3-S010', 'P3-S012', 'P3-S014']}	given, not on a statement: []	attributions differing: []
+C3-	line 113	5.2	gives ['FACT']	statements cited 38 (0 without a label line): {'INTERPRETATION': 13, 'FACT': 25}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P3-S012', 'P3-S023', 'P3-S025', 'P3-S027', 'P3-S032', 'P3-S033']}	given, not on a statement: []	attributions differing: []
+C3-	line 121	5.10 to 5.12	gives ['UNKNOWN / NOT ESTABLISHED']	statements cited 11 (0 without a label line): {'FACT': 7, 'UNKNOWN / NOT ESTABLISHED': 4}	labels not given: ['FACT'] {'FACT': ['P3-S113', 'P3-S114', 'P7-S121', 'P7-S122', 'P7-S123', 'P7-S124']}	given, not on a statement: []	attributions differing: []
+C3-	line 127	6.3	gives ['FACT']	statements cited 21 (0 without a label line): {'FACT': 13, 'INTERPRETATION': 8}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P4-S056', 'P4-S060', 'P4-S063', 'P4-S065', 'P4-S069', 'P4-S071']}	given, not on a statement: []	attributions differing: []
+C3-	line 128	6.4	gives ['FACT']	statements cited 17 (0 without a label line): {'FACT': 11, 'INTERPRETATION': 6}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P4-S079', 'P4-S080', 'P4-S084', 'P4-S087', 'P4-S088', 'P4-S089']}	given, not on a statement: []	attributions differing: []
+C3-	line 129	6.5	gives ['FACT']	statements cited 26 (0 without a label line): {'FACT': 15, 'INTERPRETATION': 11}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P4-S095', 'P4-S097', 'P4-S099', 'P4-S101', 'P4-S105', 'P4-S107']}	given, not on a statement: []	attributions differing: []
+C3-	line 131	6.7	gives ['FACT', 'INTERPRETATION']	statements cited 9 (0 without a label line): {'INTERPRETATION': 7, 'FACT': 1, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['UNKNOWN / NOT ESTABLISHED'] {'UNKNOWN / NOT ESTABLISHED': ['P4-S135']}	given, not on a statement: []	attributions differing: []
+C3-	line 136	6.12 to 6.14	gives ['UNKNOWN / NOT ESTABLISHED']	statements cited 14 (0 without a label line): {'FACT': 13, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['FACT'] {'FACT': ['P4-S183', 'P4-S184', 'P4-S186', 'P4-S187', 'P4-S188', 'P4-S189']}	given, not on a statement: []	attributions differing: []
+C3-	line 142	7.2	gives ['FACT']	statements cited 16 (0 without a label line): {'FACT': 15, 'INTERPRETATION': 1}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P5-S023']}	given, not on a statement: []	attributions differing: []
+C3-	line 143	7.3	gives ['FACT']	statements cited 11 (0 without a label line): {'FACT': 10, 'INTERPRETATION': 1}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P5-S042']}	given, not on a statement: []	attributions differing: []
+C3-	line 144	7.4	gives ['FACT']	statements cited 19 (0 without a label line): {'FACT': 16, 'INTERPRETATION': 3}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P5-S049', 'P5-S051', 'P5-S060']}	given, not on a statement: []	attributions differing: []
+C3-	line 150	7.10	gives ['FACT']	statements cited 9 (0 without a label line): {'FACT': 8, 'INTERPRETATION': 1}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P5-S110']}	given, not on a statement: []	attributions differing: []
+C3-	line 152	7.12 to 7.14	gives ['UNKNOWN / NOT ESTABLISHED']	statements cited 10 (0 without a label line): {'UNKNOWN / NOT ESTABLISHED': 1, 'FACT': 5, 'OPEN QUESTION': 4}	labels not given: ['FACT', 'OPEN QUESTION'] {'FACT': ['P5-S118', 'P5-S119', 'P5-S120', 'P5-S121', 'P7-S119'], 'OPEN QUESTION': ['P5-S122', 'P5-S123', 'P7-S129', 'P7-S130']}	given, not on a statement: []	attributions differing: []
+C3-	line 158	8.3	gives ['FACT']	statements cited 33 (0 without a label line): {'FACT': 26, 'INTERPRETATION': 8}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P6-S048', 'P6-S051', 'P6-S052', 'P6-S058', 'P6-S060', 'P6-S062']}	given, not on a statement: []	attributions differing: []
+C3-	line 163	8.8	gives ['FACT']	statements cited 11 (0 without a label line): {'FACT': 9, 'INTERPRETATION': 2}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P6-S112', 'P6-S114']}	given, not on a statement: []	attributions differing: []
+C3-	line 166	8.11 to 8.13	gives ['UNKNOWN / NOT ESTABLISHED']	statements cited 11 (0 without a label line): {'FACT': 9, 'INTERPRETATION': 1, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['FACT', 'INTERPRETATION'] {'FACT': ['P6-S134', 'P6-S136', 'P6-S138', 'P6-S139', 'P6-S140', 'P6-S141'], 'INTERPRETATION': ['P6-S135']}	given, not on a statement: []	attributions differing: []
+C3-	line 170	9.1	gives ['FACT']	statements cited 8 (1 without a label line): {'FACT': 5, 'INTERPRETATION': 1, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED'] {'INTERPRETATION': ['P7-S007'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S008']}	given, not on a statement: []	attributions differing: []
+C3-	line 172	9.3	gives ['FACT', 'INTERPRETATION']	statements cited 12 (1 without a label line): {'FACT': 6, 'INTERPRETATION': 4, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['UNKNOWN / NOT ESTABLISHED'] {'UNKNOWN / NOT ESTABLISHED': ['P7-S033']}	given, not on a statement: []	attributions differing: []
+C3-	line 173	9.4	gives ['FACT', 'INTERPRETATION']	statements cited 11 (1 without a label line): {'INTERPRETATION': 4, 'FACT': 5, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['UNKNOWN / NOT ESTABLISHED'] {'UNKNOWN / NOT ESTABLISHED': ['P7-S041']}	given, not on a statement: []	attributions differing: []
+C3-	line 174	9.5	gives ['FACT']	statements cited 11 (2 without a label line): {'FACT': 4, 'INTERPRETATION': 4, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED'] {'INTERPRETATION': ['P7-S046', 'P7-S047', 'P7-S048', 'P7-S049'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S052']}	given, not on a statement: []	attributions differing: []
+C3-	line 175	9.6	gives ['FACT']	statements cited 10 (2 without a label line): {'INTERPRETATION': 2, 'FACT': 5, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED'] {'INTERPRETATION': ['P7-S056', 'P7-S060'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S062']}	given, not on a statement: []	attributions differing: []
+C3-	line 176	9.7	gives ['FACT', 'INTERPRETATION']	statements cited 9 (2 without a label line): {'FACT': 4, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['UNKNOWN / NOT ESTABLISHED'] {'UNKNOWN / NOT ESTABLISHED': ['P7-S104']}	given, not on a statement: []	attributions differing: []
+C3-	line 177	10	gives ['FACT']	statements cited 9 (2 without a label line): {'FACT': 4, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED'] {'INTERPRETATION': ['P7-S066', 'P7-S070'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S071']}	given, not on a statement: []	attributions differing: []
+C3-	line 178	11	gives ['FACT']	statements cited 8 (1 without a label line): {'FACT': 6, 'INTERPRETATION': 1}	labels not given: ['INTERPRETATION'] {'INTERPRETATION': ['P7-S078']}	given, not on a statement: []	attributions differing: []
+C3-	line 179	12	gives ['FACT']	statements cited 10 (2 without a label line): {'FACT': 5, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED'] {'INTERPRETATION': ['P7-S084', 'P7-S086'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S089']}	given, not on a statement: []	attributions differing: []
+C3-	line 180	13	gives ['FACT']	statements cited 8 (2 without a label line): {'FACT': 3, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}	labels not given: ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED'] {'INTERPRETATION': ['P7-S092', 'P7-S094'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S096']}	given, not on a statement: []	attributions differing: []
+C3=	line 84	3.1	gives ['FACT']	statements {'FACT': 24}
+C3=	line 85	3.2	gives ['FACT']	statements {'FACT': 8}
+C3=	line 86	3.3	gives ['FACT']	statements {'FACT': 55}
+C3=	line 88	3.5	gives ['FACT']	statements {'FACT': 8}
+C3=	line 89	3.6	gives ['FACT']	statements {'FACT': 7}
+C3=	line 90	3.7	gives ['FACT']	statements {'FACT': 9}
+C3=	line 91	3.8	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 12, 'INTERPRETATION': 1}
+C3=	line 92	3.9	gives ['FACT']	statements {'FACT': 9}
+C3=	line 93	3.10	gives ['FACT']	statements {'FACT': 14}
+C3=	line 103	4.6	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 6, 'FACT': 8}
+C3=	line 104	4.7	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 7, 'FACT': 5}
+C3=	line 106	4.9	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 5, 'FACT': 11}
+C3=	line 107	4.10	gives ['FACT']	statements {'FACT': 3}
+C3=	line 114	5.3	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 7, 'FACT': 11}
+C3=	line 115	5.4	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 8, 'INTERPRETATION': 6}
+C3=	line 116	5.5	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 2, 'FACT': 4}
+C3=	line 117	5.6	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 4, 'INTERPRETATION': 1}
+C3=	line 118	5.7	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 2, 'FACT': 3}
+C3=	line 119	5.8	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 8, 'INTERPRETATION': 3}
+C3=	line 120	5.9	gives ['FACT', 'UNKNOWN / NOT ESTABLISHED']	statements {'UNKNOWN / NOT ESTABLISHED': 2, 'FACT': 3}
+C3=	line 125	6.1	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 14, 'INTERPRETATION': 5}
+C3=	line 126	6.2	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 21, 'INTERPRETATION': 13}
+C3=	line 130	6.6	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 6, 'INTERPRETATION': 3}
+C3=	line 132	6.8	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 7, 'FACT': 6}
+C3=	line 133	6.9	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 4, 'INTERPRETATION': 4}
+C3=	line 134	6.10	gives ['FACT']	statements {'FACT': 14}
+C3=	line 135	6.11	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 7, 'INTERPRETATION': 7}
+C3=	line 141	7.1	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 13, 'INTERPRETATION': 2}
+C3=	line 145	7.5	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 9, 'INTERPRETATION': 1}
+C3=	line 146	7.6	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 14, 'INTERPRETATION': 4}
+C3=	line 147	7.7	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 5, 'INTERPRETATION': 1}
+C3=	line 148	7.8	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 5, 'INTERPRETATION': 1}
+C3=	line 149	7.9	gives ['FACT']	statements {'FACT': 3}
+C3=	line 151	7.11	gives ['FACT', 'HISTORICAL']	statements {'HISTORICAL': 2, 'FACT': 2}
+C3=	line 156	8.1	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 4, 'FACT': 11}
+C3=	line 157	8.2	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 19, 'INTERPRETATION': 6}
+C3=	line 159	8.4	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 7, 'INTERPRETATION': 1}
+C3=	line 160	8.5	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 5, 'INTERPRETATION': 3}
+C3=	line 161	8.6	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 6, 'INTERPRETATION': 2}
+C3=	line 162	8.7	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 5, 'INTERPRETATION': 3}
+C3=	line 164	8.9	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 10, 'INTERPRETATION': 4}
+C3=	line 165	8.10	gives ['FACT', 'INTERPRETATION']	statements {'FACT': 3, 'INTERPRETATION': 1}
+C3=	line 171	9.2	gives ['FACT', 'INTERPRETATION']	statements {'INTERPRETATION': 5, 'FACT': 4}
+C3=	line 181	14	gives ['FACT']	statements {'FACT': 3}
+
+C3b. THE SAME ENTRIES AGAINST THE LABELS THE STUDY SUBSECTION ITSELF WRITES (label markers 'LABEL:' or 'LABEL (...):' at a bullet's start or after '. ' or '; ')
+C3b	line 84	3.1	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 85	3.2	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 86	3.3	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 87	3.4	entry ['FACT']	STUDY ['FACT', 'HISTORICAL', 'INTERPRETATION']	the STUDY subsection also writes ['HISTORICAL', 'INTERPRETATION']
+C3b	line 88	3.5	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 89	3.6	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 90	3.7	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 91	3.8	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 92	3.9	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 93	3.10	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 94	3.11 and 3.12	entry ['UNKNOWN / NOT ESTABLISHED']	STUDY ['UNKNOWN / NOT ESTABLISHED']	EQUAL
+C3b	line 98	4.1	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 99	4.2	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 100	4.3	entry ['FACT']	STUDY ['FACT', 'HISTORICAL', 'INTERPRETATION']	the STUDY subsection also writes ['HISTORICAL', 'INTERPRETATION']
+C3b	line 101	4.4	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 102	4.5	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 103	4.6	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT']	the entry gives ['INTERPRETATION'], which the STUDY subsection does not write as a label (it writes ['FACT'])
+C3b	line 104	4.7	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT']	the entry gives ['INTERPRETATION'], which the STUDY subsection does not write as a label (it writes ['FACT'])
+C3b	line 105	4.8	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 106	4.9	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 107	4.10	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 108	4.11 to 4.13	entry ['UNKNOWN / NOT ESTABLISHED']	STUDY ['FACT', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['FACT']
+C3b	line 112	5.1	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 113	5.2	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 114	5.3	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 115	5.4	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 116	5.5	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 117	5.6	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 118	5.7	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 119	5.8	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 120	5.9	entry ['FACT', 'UNKNOWN / NOT ESTABLISHED']	STUDY ['FACT']	the entry gives ['UNKNOWN / NOT ESTABLISHED'], which the STUDY subsection does not write as a label (it writes ['FACT'])
+C3b	line 121	5.10 to 5.12	entry ['UNKNOWN / NOT ESTABLISHED']	STUDY ['FACT', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['FACT']
+C3b	line 125	6.1	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 126	6.2	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 127	6.3	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 128	6.4	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 129	6.5	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 130	6.6	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 131	6.7	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 132	6.8	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 133	6.9	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 134	6.10	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 135	6.11	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 136	6.12 to 6.14	entry ['UNKNOWN / NOT ESTABLISHED']	STUDY ['FACT', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['FACT']
+C3b	line 141	7.1	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 142	7.2	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 143	7.3	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 144	7.4	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 145	7.5	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 146	7.6	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 147	7.7	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 148	7.8	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 149	7.9	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 150	7.10	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 151	7.11	entry ['FACT', 'HISTORICAL']	STUDY ['FACT', 'HISTORICAL']	EQUAL
+C3b	line 152	7.12 to 7.14	entry ['UNKNOWN / NOT ESTABLISHED']	STUDY ['FACT', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['FACT']
+C3b	line 156	8.1	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 157	8.2	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 158	8.3	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 159	8.4	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 160	8.5	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 161	8.6	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 162	8.7	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 163	8.8	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b	line 164	8.9	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 165	8.10	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 166	8.11 to 8.13	entry ['UNKNOWN / NOT ESTABLISHED']	STUDY ['FACT', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['FACT']
+C3b	line 170	9.1	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']
+C3b	line 171	9.2	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION']	EQUAL
+C3b	line 172	9.3	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['UNKNOWN / NOT ESTABLISHED']
+C3b	line 173	9.4	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['UNKNOWN / NOT ESTABLISHED']
+C3b	line 174	9.5	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']
+C3b	line 175	9.6	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']
+C3b	line 176	9.7	entry ['FACT', 'INTERPRETATION']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['UNKNOWN / NOT ESTABLISHED']
+C3b	line 177	10	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']
+C3b	line 178	11	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION']	the STUDY subsection also writes ['INTERPRETATION']
+C3b	line 179	12	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']
+C3b	line 180	13	entry ['FACT']	STUDY ['FACT', 'INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	the STUDY subsection also writes ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']
+C3b	line 181	14	entry ['FACT']	STUDY ['FACT']	EQUAL
+C3b entries: 79; equal to the STUDY subsection's labels: 47; the subsection writes more: 29; other: 3
+
+C3c. ENTRIES (one STUDY subsection each) THAT LEAVE OUT A LABEL WHICH THE STUDY SUBSECTION WRITES AND WHICH THE EVIDENCE FILES GIVE TO STATEMENTS THE ENTRY CITES
+C3c	line 87	3.4	gives ['FACT']	leaves out ['HISTORICAL', 'INTERPRETATION']	statements so labelled (first 6): {'HISTORICAL': ['P1-S101'], 'INTERPRETATION': ['P1-S100']}	all cited: {'FACT': 17, 'INTERPRETATION': 1, 'HISTORICAL': 1}
+C3c	line 98	4.1	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P2-S009', 'P2-S013', 'P2-S019', 'P2-S037', 'P2-S039', 'P2-S041']}	all cited: {'FACT': 39, 'INTERPRETATION': 7}
+C3c	line 99	4.2	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P2-S062', 'P2-S070']}	all cited: {'FACT': 27, 'INTERPRETATION': 2}
+C3c	line 100	4.3	gives ['FACT']	leaves out ['HISTORICAL', 'INTERPRETATION']	statements so labelled (first 6): {'HISTORICAL': ['P2-S108', 'P2-S118'], 'INTERPRETATION': ['P2-S082', 'P2-S087', 'P2-S092', 'P2-S093', 'P2-S098', 'P2-S102']}	all cited: {'FACT': 34, 'INTERPRETATION': 7, 'HISTORICAL': 2}
+C3c	line 112	5.1	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P3-S010', 'P3-S012', 'P3-S014']}	all cited: {'FACT': 12, 'INTERPRETATION': 3}
+C3c	line 113	5.2	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P3-S012', 'P3-S023', 'P3-S025', 'P3-S027', 'P3-S032', 'P3-S033']}	all cited: {'INTERPRETATION': 13, 'FACT': 25}
+C3c	line 127	6.3	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P4-S056', 'P4-S060', 'P4-S063', 'P4-S065', 'P4-S069', 'P4-S071']}	all cited: {'FACT': 13, 'INTERPRETATION': 8}
+C3c	line 128	6.4	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P4-S079', 'P4-S080', 'P4-S084', 'P4-S087', 'P4-S088', 'P4-S089']}	all cited: {'FACT': 11, 'INTERPRETATION': 6}
+C3c	line 129	6.5	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P4-S095', 'P4-S097', 'P4-S099', 'P4-S101', 'P4-S105', 'P4-S107']}	all cited: {'FACT': 15, 'INTERPRETATION': 11}
+C3c	line 142	7.2	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P5-S023']}	all cited: {'FACT': 15, 'INTERPRETATION': 1}
+C3c	line 143	7.3	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P5-S042']}	all cited: {'FACT': 10, 'INTERPRETATION': 1}
+C3c	line 144	7.4	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P5-S049', 'P5-S051', 'P5-S060']}	all cited: {'FACT': 16, 'INTERPRETATION': 3}
+C3c	line 158	8.3	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P6-S048', 'P6-S051', 'P6-S052', 'P6-S058', 'P6-S060', 'P6-S062']}	all cited: {'FACT': 26, 'INTERPRETATION': 8}
+C3c	line 170	9.1	gives ['FACT']	leaves out ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'INTERPRETATION': ['P7-S007'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S008']}	all cited: {'FACT': 5, 'INTERPRETATION': 1, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 172	9.3	gives ['FACT', 'INTERPRETATION']	leaves out ['UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'UNKNOWN / NOT ESTABLISHED': ['P7-S033']}	all cited: {'FACT': 6, 'INTERPRETATION': 4, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 173	9.4	gives ['FACT', 'INTERPRETATION']	leaves out ['UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'UNKNOWN / NOT ESTABLISHED': ['P7-S041']}	all cited: {'INTERPRETATION': 4, 'FACT': 5, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 174	9.5	gives ['FACT']	leaves out ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'INTERPRETATION': ['P7-S046', 'P7-S047', 'P7-S048', 'P7-S049'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S052']}	all cited: {'FACT': 4, 'INTERPRETATION': 4, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 175	9.6	gives ['FACT']	leaves out ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'INTERPRETATION': ['P7-S056', 'P7-S060'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S062']}	all cited: {'INTERPRETATION': 2, 'FACT': 5, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 176	9.7	gives ['FACT', 'INTERPRETATION']	leaves out ['UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'UNKNOWN / NOT ESTABLISHED': ['P7-S104']}	all cited: {'FACT': 4, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 177	10	gives ['FACT']	leaves out ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'INTERPRETATION': ['P7-S066', 'P7-S070'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S071']}	all cited: {'FACT': 4, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 178	11	gives ['FACT']	leaves out ['INTERPRETATION']	statements so labelled (first 6): {'INTERPRETATION': ['P7-S078']}	all cited: {'FACT': 6, 'INTERPRETATION': 1}
+C3c	line 179	12	gives ['FACT']	leaves out ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'INTERPRETATION': ['P7-S084', 'P7-S086'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S089']}	all cited: {'FACT': 5, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c	line 180	13	gives ['FACT']	leaves out ['INTERPRETATION', 'UNKNOWN / NOT ESTABLISHED']	statements so labelled (first 6): {'INTERPRETATION': ['P7-S092', 'P7-S094'], 'UNKNOWN / NOT ESTABLISHED': ['P7-S096']}	all cited: {'FACT': 3, 'INTERPRETATION': 2, 'UNKNOWN / NOT ESTABLISHED': 1}
+C3c entries: 23
+
+C4. STUDY STATEMENTS WRITTEN WITH A LABEL NEXT TO THEM, anywhere ('P1-S158 (UNKNOWN / NOT ESTABLISHED)', 'P7-S129 [...]'), against the evidence files
+C4-	108	P2-S207 UNKNOWN / NOT ESTABLISHED (evidence: HISTORICAL)	and the M2 pointer A04 OA-07 (P2-S205); P2-S206 and P2-S207 (UNKNOWN / NOT ESTABLISHED) and P2-S208 (points for the AUDIT)
+C4 occurrences: 6; differing from the evidence file: 1
+
+C5. SECTION 21 (UNKNOWN items carried forward): record IDs named there and their AUDIT result; STUDY items
+C5 record IDs in section 21 (lines 1708 to 1741): 58; by AUDIT result: {'UNKNOWN': (14, ''), 'ISSUE': (37, ['GT-09', 'GT-25', 'LC-01', 'LC-02', 'LC-03', 'LC-04', 'LC-05', 'LC-06', 'LC-07', 'LC-08', 'LC-09', 'LC-10', 'LC-11', 'LC-12', 'LC-13', 'LC-15', 'LC-16', 'RQ-20', 'RQ-23', 'RQ-27', 'SB-01', 'SB-03', 'SB-04', 'SB-05', 'SB-06', 'SB-08', 'SB-09', 'SB-11', 'SB-22', 'SB-29', 'SH-06', 'SH-09', 'XF-13', 'XF-19', 'XF-21', 'XF-22', 'XF-23']), 'MATCH': (7, ['LC-18', 'LC-19', 'LC-20', 'LC-21', 'LC-22', 'LC-24', 'XF-20'])}
+C5 STUDY items A11-U-nn named in section 21: 18 (A11-U-01 to A11-U-18)

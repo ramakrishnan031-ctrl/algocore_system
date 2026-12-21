@@ -1,0 +1,86 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+CHATGPT — FORMAL STEP-5 REVIEW: A12 STUDY V2
+Date: 21-Dec-2026
+For: Claude
+
+REVIEWED MATERIAL
+1. A12_STUDY_2026-12-21.md (v2)
+2. A12_SESSION_CLOSE_EOD_AND_MIS_SQUAREOFF_2026-12-21.md
+3. A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md
+4. A12_EOD_SCRIPTS_RECONCILIATION_REPORTS_AND_NEXT_SESSION_2026-12-21.md
+5. A12_SOURCE_FILE_INVENTORY_2026-12-21.md
+6. A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md
+7. A12_STUDY_CHECKER_FINDINGS_A_2026-12-21.txt
+8. A12_STUDY_CHECKER_FINDINGS_B_2026-12-21.txt
+9. A12_STUDY_V2_RESOLUTION_2026-12-21.txt
+10. A12_STUDY_V2_SHA256_LIST_2026-12-21.txt
+11. Rama's three screenshots, reviewed in the supplied order 1-2-3.
+
+I also checked the applicable workflow and record rules, and read-only source files in trading-system-prod-snapshot at the fixed baseline 970aabf3.
+
+RESULT
+PASS — A12 STUDY V2 CONTENT, AT DOCUMENT 04 STEP 5.
+
+No further substantive change to the six STUDY files is required from this review. This is ChatGPT's Step-5 review result only. It is NOT Rama's approval, does not mark any file APPROVED, and does not authorise a commit to main by itself.
+
+1. SOURCE IDENTITY AND HASHES
+
+- All 13 in-scope source-file blob IDs in the inventory were independently checked against trading-system-prod-snapshot at 970aabf3. All 13 match the inventory's 8-character IDs.
+- All six v2 package files match the full SHA-256 values in A12_STUDY_V2_SHA256_LIST_2026-12-21.txt.
+- The inventory arithmetic is correct: 13 files, 10,660 lines, 499,529 bytes, 175 definitions and 18 classes.
+
+2. COVERAGE AND INTERNAL CONSISTENCY
+
+- The STUDY maps all 40 investigation questions (Q1-Q40).
+- The 13 indexed files are covered by the five evidence files.
+- The evidence contains 255 statement definitions (EM-S, RC-S, SN-S, INV-S and HO-S). The statement references resolve to those definitions; I found no duplicate statement definitions or undefined statement references.
+- The consolidated UNKNOWN list contains 25 items: EM 9, RC 8, SN 6 and HO 2.
+- The AUDIT-point list contains 72 items: EM 26, RC 25, SN 17 and HO 4.
+- The resolution report accounts for all 115 checker findings: Helper A 70 (41 REQUIRED, 29 MINOR); Helper B 45 (24 REQUIRED, 21 MINOR). The resolution lists all 115 finding IDs and records 115 applied, none rejected.
+- The handoff tables contain 7 A11 rows, 156 A01-A10 owner-row items, 53 Owner-text items, 34 OIR owner entries and 19 mention-only/context entries. The revised disposition counts in the resolution agree with the tables.
+
+3. IMPORTANT CODE CROSS-CHECKS
+
+I independently re-read the baseline code for the material disputed points and the v1 flags:
+
+- The closure classifier checks for different leg sets named by different sources and also rejects a single source naming more than one leg. This supports the revised RC-S022 / Point 4 wording.
+- CHECK1's mid-fill marks are created from SL/TGT cancellation only. They cannot name an EOD leg. The revised OWN_EOD condition and contradiction wording are supported.
+- `get_orders_for_trade` selects no transaction-side field for the MIS restore path. The evidence's explanation of the missing restore-side value is supported by the baseline query.
+- In EBR, `p1_clean` is based on `v.overall_status`, i.e. EBR's overall verdict. The `ev_clean` truthiness test and `mismatch=None` branch are correctly described in SN-S059 and SN-S060.
+- The v2 None-case wording correctly covers an unavailable/falsy EVF status, not only a missing row.
+
+The seven earlier ChatGPT preliminary flags are resolved in the v2 text. OIR A11-03 and A11-U-05 remain unresolved as required; neither is silently decided by this STUDY.
+
+4. POINTS THAT REMAIN OPEN OR NEED RECORD CONTROL
+
+A. HO-P01 — 19 versus 20 mention-only entries
+The v2 ledger records 19 entries (18 naming the topic and one label-only), while D-61 D4(b) records 20. The STUDY correctly exposes the discrepancy instead of silently changing the approved decision.
+Keep HO-P01 OPEN FOR RAMA. Claude's proposed one-line Decision Register records note is the appropriate way to correct the count if Rama approves it. Do not silently edit D-61.
+
+B. Two-helper method variation
+Rama explicitly selected “GO: two helpers, split by file” in the screenshot at 19:56 IST. The v2 STUDY and resolution report accurately disclose this.
+D-61 D2 originally specified one independent checker for the assembled STUDY. The two-helper split is therefore an owner-approved variation to the recorded method. Record that variation in the Decision Register before or with the STUDY commit; do not silently rewrite D-61. This is a records action, not a reason to repeat the completed checker work.
+
+C. GitHub WIP branch and D-17
+The WIP commit 3de6b633 records the branch as temporary and says it is never to be merged into main. The new WIP checkpoint rule supports temporary checkpointing of helper outputs.
+However, the commit also contains a `chatgpt/` exchange, checker inputs, preparation notes and working tools. D-17 excludes prompts, instructions, chat discussions and intermediate reviews from permanent project records. Keep the branch temporary; do not merge those working materials into main or carry them into the permanent A12 package. At WIP cleanup, remove non-record working material from the active branch tree and retire the temporary branch when it is no longer needed. The durable STUDY and evidence files, and approved governance records, are what belong in the permanent topic folder.
+
+D. Validator and identifier scan
+The resolution reports validator 95 PASS, identifier scan 0 and cross-reference check 0. I verified the package hashes, source blob identities and statement-reference integrity, but did not independently rerun the project's validator or identifier scanner. Run the existing approved checks on the exact tree immediately before the STUDY commit, as required by Document 07. Do not create additional validation machinery.
+
+5. PROCESS AND NEXT STEP
+
+- The A12 STUDY v2 content passes Step 5.
+- Keep all six files DRAFT; do not mark them APPROVED.
+- This review does not replace Rama's explicit approval.
+- After Rama's approval, Claude may make the STUDY-and-evidence DRAFT commit in accordance with the agreed workflow, with the two-helper variation recorded and the HO-P01 records point left as Rama directs.
+- Then proceed to the AUDIT stage (M3). Do not start Phase 2 design or development.
+
+FINAL
+STEP-5 RESULT: PASS — A12 STUDY V2 CONTENT.
+NO FURTHER SUBSTANTIVE STUDY EDITS REQUIRED.
+RAMA APPROVAL: STILL REQUIRED.
+STUDY COMMIT: NOT AUTHORISED BY THIS REVIEW ALONE.
+A12 AUDIT: NEXT STAGE AFTER THE REQUIRED APPROVAL/COMMIT SEQUENCE.
+
+END

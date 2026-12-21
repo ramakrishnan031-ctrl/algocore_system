@@ -1,0 +1,18 @@
+EDITS = [
+    ("# commit_and_push_opening.sh REPO REVIEWED_DIFF EXPECTED_DIFF_SHA256 EXPECTED_BASE EXPECTED_TREE MESSAGE_FILE OUTDIR\n# (commit_and_push_closure.sh of the A11 closure commit with the two files of the A12 opening and the labels changed)\n# Commits the reviewed exact diff of the A12 opening (Topic Completion Register 149th version, Decision Register D-61)\n# unchanged and pushes it to main, on Rama's approval on a decision card. Same procedure: fetch; apply --check; apply;\n# git add of exactly the two files;",
+     "# commit_and_push_study.sh REPO REVIEWED_DIFF EXPECTED_DIFF_SHA256 EXPECTED_BASE EXPECTED_TREE MESSAGE_FILE OUTDIR\n# (commit_and_push_opening.sh of the A12 opening commit with the eight files of the A12 STUDY commit and the labels changed)\n# Commits the reviewed exact diff of the A12 STUDY commit (the STUDY and its five evidence files, new; Topic Completion\n# Register 150th version; Decision Register D-62) unchanged and pushes it to main, on Rama's approval on a decision card\n# and ChatGPT's PASS of the exact diff. Same procedure: fetch; apply --check; apply;\n# git add of exactly the eight files;"),
+    ("    echo \"usage: commit_and_push_opening.sh REPO",
+     "    echo \"usage: commit_and_push_study.sh REPO"),
+    ("NEWFILE=\"(none)\"\nFILES=\"$REG/DECISION_REGISTER_2026-11-04.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md\"\nNF=2",
+     "NEWFILES=\"$TOP/A12_STUDY_2026-12-21.md $TOP/evidence/A12_EOD_SCRIPTS_RECONCILIATION_REPORTS_AND_NEXT_SESSION_2026-12-21.md $TOP/evidence/A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md $TOP/evidence/A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md $TOP/evidence/A12_SESSION_CLOSE_EOD_AND_MIS_SQUAREOFF_2026-12-21.md $TOP/evidence/A12_SOURCE_FILE_INVENTORY_2026-12-21.md\"\nFILES=\"$REG/DECISION_REGISTER_2026-11-04.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md $NEWFILES\"\nNF=8"),
+    ("EXPSTATUS=$(echo \"$SORTED\" | while read -r p; do if [ \"$p\" = \"$NEWFILE\" ]; then echo \"A  $p\"; else echo \"M  $p\"; fi; done)",
+     "EXPSTATUS=$(echo \"$SORTED\" | while read -r p; do case \" $NEWFILES \" in *\" $p \"*) echo \"A  $p\" ;; *) echo \"M  $p\" ;; esac; done)"),
+    ("&& echo \"CLEANUP OK: the registers unstaged and restored to HEAD (reverse apply)\"",
+     "&& echo \"CLEANUP OK: the eight files unstaged and restored to HEAD (reverse apply; the six new files removed)\""),
+    ("echo \"CLEANUP FAIL: the registers' diff against HEAD is not exactly the reviewed diff; left untouched\"",
+     "echo \"CLEANUP FAIL: the eight files' diff against HEAD is not exactly the reviewed diff; left untouched\""),
+    ("[ \"$S\" = \"$EXPSTATUS\" ] || stop K3 \"status is not exactly the $NF staged files (M): $S\"",
+     "[ \"$S\" = \"$EXPSTATUS\" ] || stop K3 \"status is not exactly the $NF staged files (2 M, 6 A): $S\""),
+    ("exactly $NF files staged (modified); nothing unstaged or untracked\"",
+     "exactly $NF files staged (2 modified, 6 added); nothing unstaged or untracked\""),
+]

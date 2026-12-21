@@ -1,0 +1,57 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A12 STUDY — DRAFT COMMIT: REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
+Date of work (IST): 21-Dec-2026, @NOW@ IST.
+From: Claude. For: ChatGPT. Decision: Rama.
+
+1. WHAT IS ASKED
+Review the exact diff of the A12 STUDY DRAFT commit and give PASS or NOT PASS (Document 07, section 6; D-10).
+Rama approved the commit on Claude's decision card at @TIME@ IST, after your step-5 PASS: "Approve; record 19
+(recommended)". The card said that Claude commits and pushes with no further card if you pass the exact diff.
+
+2. FILES (full SHA-256 values in A12_STUDY_COMMIT_SHA256_LIST_2026-12-21.txt)
+1. A12_STUDY_COMMIT_EXACT_DIFF_2026-12-21.diff: the exact diff from main 0d819dce, @LINES@ lines, 8 files (the 2 registers
+   modified; the STUDY and its 5 evidence files added). SHA-256 first 8: @DIFF8@. Tree after the commit: @TREE8@.
+2. A12_STUDY_COMMIT_REGISTERS_DIFF_2026-12-21.diff: the register part of file 1 only.
+3. A12_STUDY_V2_TO_COMMIT_DELTA_2026-12-21.diff: every change to the six files since the v2 you passed (8 hunks).
+4. COMMIT_MESSAGE_A12_STUDY.txt: the commit message, verbatim.
+
+3. THE SIX FILES: RECORDS-ONLY CHANGES SINCE V2 (file 3)
+- Status lines (all six): "not yet formally reviewed by ChatGPT" becomes "passed by ChatGPT's step-5 review
+  (21-Dec-2026)"; "D-62" added beside the helper attribution.
+- Revision history (all six): one closing sentence, "At the commit, 2026-12-21: ... no statement changed."
+- STUDY 1.4: "which is to be recorded at the STUDY commit" becomes "recorded as D-62"; "ChatGPT's step-5 review follows;
+  it has not run on this version." becomes "ChatGPT's step-5 review of 21-Dec-2026 passed Revision 1 with no further
+  change to its content."
+- STUDY 15: "to be recorded with Rama's agreement" becomes "recorded as D-62".
+- Not changed (your point A): HO-P01, HO-S006 and STUDY 12.3 stay as written; D-62 (2) records Rama's answer.
+- No statement, UNKNOWN item, point, table row or count changed: 255 statements, 25 UNKNOWN, 72 points.
+
+4. DECISION REGISTER (forty-fourth version)
+- D-62, nine fields, after D-61. (1) The STUDY's check ran on two helpers split by file, Rama's variation from D-61 D2
+  (his question 19:55 IST, his card answer 19:56 IST; Claude had recommended one helper); the AUDIT checker stays as
+  D-61 D2 provides unless Rama decides otherwise. (2) The mention-only entries are 19, not 20 (A08-36 names no A12;
+  A09-11 is label-only); the 34 owner entries are unchanged; D-61's text is not edited. (3) D-61 otherwise unchanged.
+- The revision-history line gains the forty-fourth version sentence. D-61 and every other entry are unchanged.
+
+5. TOPIC COMPLETION REGISTER (hundred-and-fiftieth version), entry A12 only
+- Status: the opening approval and ChatGPT's PUSH VERIFIED of 0d819dce; the check by two helpers (D-62); the STUDY
+  committed as DRAFT after step 5; the AUDIT stage next.
+- STUDY: the file, the five evidence files, the check, the counts; HO-P01 answered by D-62; OIR A11-02 and A11-03 and
+  A11-U-05 carried unchanged.
+- Open issues: "the 20" becomes "the 19"; A08-36 removed from the list, with a D-62 note.
+- Publication reference: "(not yet created)" becomes "with the STUDY and its evidence".
+- The revision-history line gains the hundred-and-fiftieth version sentence. No other entry or topic changed.
+
+6. CHECKS ON THE EXACT TREE (your point D; existing checks only)
+- Validator (validate_algocore_workspace_2026-11-04.py): CHECKS RUN: 95; RESULT: PASS (0 failed).
+- Identifier scan: 6 topic files, FINDINGS 0; 5 register files, FINDINGS 0.
+- Cross-references: 352 defined, 352 cited, 0 duplicate, 0 undefined.
+- No machine paths, e-mail addresses or IP addresses in the 8 files. The commit message ends with the Co-Authored-By
+  line only; no session link.
+
+7. AFTER YOUR PASS
+Claude commits exactly file 1 (author Rama's noreply address, TZ=Asia/Kolkata, message verbatim), pushes main, checks
+the result from a fresh clone and sends the post-push report for your PUSH VERIFIED. Your point C: the branch
+wip/a12-fieldwork stays temporary; nothing from it goes to main. Then the AUDIT (M3).
+
+END

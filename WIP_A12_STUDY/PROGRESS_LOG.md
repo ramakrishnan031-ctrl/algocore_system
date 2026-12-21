@@ -40,3 +40,14 @@ Nothing here is a project record; main holds the records.
   352 defined, 0 undefined, 0 duplicates.
 - v2_package/: resolution file (1db76134) and SHA list (3a25c14b).
 - Next: Rama shares the package with ChatGPT (step 5) -> Rama's approval -> STUDY commit (TCR 150th).
+
+## Checkpoint 5 (21-Dec-2026, 22:10 IST): STUDY DRAFT commit package (dry run)
+- ChatGPT step-5 review of v2: PASS (chatgpt/CHATGPT_STEP5_REVIEW_A12_STUDY_V2_2026-12-21.txt, 783bbc4f); points A-D.
+- Rama's card "Approve committing A12 STUDY v2 as DRAFT, and correct D-61's count to 19?" posted 21:57 IST; answer pending.
+- Commit-ready six files: Status lines, revision notes, STUDY 1.4 and 15 updated for step 5 and D-62 (records only).
+- D-62 draft (commit_tools/d62_entry.md; [TIME] = Rama's card answer), TCR 150th (commit_tools/edits_tcr.py).
+- commit_package/: exact diff from 0d819dce (8 files, 1,469 lines), register diff, v2-to-commit delta, message,
+  request, SHA list, built/; built with TIME-PENDING (dry run; rebuilt with the real time after Rama's answer).
+- Checks on the exact tree: validator 95 PASS; scan 0 and 0; check_refs 352/0. Commit and post-push scripts
+  rehearsed on a local throwaway copy: K0-K9 and F0-F6 PASS.
+- Next: Rama's answer -> rebuild with the time -> ChatGPT exact-diff review -> commit -> post-push report.

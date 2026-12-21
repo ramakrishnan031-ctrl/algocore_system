@@ -93,6 +93,8 @@ A15 evidence file 9, '- A11 parts:' lines, P6: L1 primary 12; L1 added side 2; M
 A15 evidence file 9, '- A11 parts:' lines, P7: L1 primary 11; L1 added side 1; M1 primary 16; M1 added side 1; M2 primary 2
 
 B. THE RECORD'S COUNT STATEMENTS AGAINST MY COUNTS (record line | what | record | mine | verdict | note)
+A10b OIR headings A11-01 to A11-61 by label: {'item': 5, 'question': 47, 'reading': 5, 'recall': 4}
+A10b openings of the Status rows of A11-01 to A11-61 (to the first ';' or ':'): {'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)': 5, 'History': 47, 'Reading': 5, 'Recollection': 4}
 B	12	STUDY evidence files (git ls-tree; STUDY 20 names 9)	nine	9	AGREE	
 B	18	STUDY evidence files	nine	9	AGREE	
 B	32	Document 04 section 6 labels	six	6	AGREE	
@@ -163,6 +165,8 @@ B	321	family Documents: IS numbers (AUDIT line 1054)	41	41	AGREE
 B	323	family Earlier records: parts	7	7	AGREE	
 B	323	family Earlier records: IS numbers (AUDIT line 1059)	3	3	AGREE	
 B	359	STUDY 19.1 statements	3	3	AGREE	
+B	360	STUDY 19.2 statements opening a bullet (P7-S131 to P7-S131)	1	1	AGREE	
+B	361	STUDY 19.3 statements opening a bullet (P7-S119 to P7-S128)	10	10	AGREE	
 B	373	as AUDIT line 38 states	eight	8	AGREE	
 B	374	AUDIT parts	Seven	7	AGREE	
 B	375	headings with an '(added at check' marker; AUDIT line 47	13	13	AGREE	
@@ -249,12 +253,18 @@ B	1274	recall entries	A11-50, A11-51, A11-52, A11-57	A11-50, A11-51, A11-52, A11
 B	1284	groups	80	80	AGREE	
 B	1284	records	194	194	AGREE	
 B	1286	cell 14 in the standard form	193	193	AGREE	
+B	1287	AFR findings rows whose cell 15 opens AGREED	194	194	AGREE	
 B	1376	UNKNOWN entries in the findings table	14	14	AGREE	
 B	1399	groups with one quotation on every line	80	80	AGREE	
 B	1503	entries with part (4)	three	3	AGREE	
 B	1503	the entries	A11-75, A11-76, A11-83	A11-75, A11-76, A11-83	AGREE	
 B	1519	entries A11-01 to A11-61	61	61	AGREE	
 B	1535	'Rama answered OPEN' in the summary Status cell	61	61	AGREE	
+B	1531	headings labelled as a question ({'item': 5, 'question': 47, 'reading': 5, 'recall': 4})	47	47	AGREE	
+B	1537	Status rows opening 'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)'	5	5	AGREE	
+B	1538	Status rows opening 'History'	47	47	AGREE	
+B	1539	Status rows opening 'Reading'	5	5	AGREE	
+B	1540	Status rows opening 'Recollection'	4	4	AGREE	
 B	1542	STUDY 19.1 statements	three	3	AGREE	
 B	1616	entries A11-62 to A11-83	22	22	AGREE	
 B	1616	'Rama answered OPEN' (A11-62 to A11-83)	22	22	AGREE	
@@ -334,7 +344,7 @@ B	1526	section 19 kinds table: AUDIT intent question	42	42	AGREE	IDs as listed: 
 B	1527	section 19 kinds table: AUDIT confirmation question	5	5	AGREE	IDs as listed: True
 B	1528	section 19 kinds table: AUDIT contested KNOWN DEFECT reading	5	5	AGREE	IDs as listed: True
 B	1529	section 19 kinds table: AUDIT recall question	4	4	AGREE	IDs as listed: True
-claims checked: 241; AGREE 240; other 1
+claims checked: 249; AGREE 248; other 1
 
 C. TABLES OF THE RECORD WITH COUNT OR KIND COLUMNS, ROW BY ROW
 C1 L05_NOT_CONFIRMED: 67 rows; same key set as mine (67): True; in 2.2 order: True; rows whose kind, opening word or AUDIT line differ from mine: 1

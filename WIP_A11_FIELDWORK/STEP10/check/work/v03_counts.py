@@ -721,6 +721,13 @@ def main():
     claim(323, r"(7) parts with a search entry; 3", int(i_ear[1].split(" ")[0]), "family Earlier records: parts")
     claim(323, r"(3) IS numbers named", int(i_ear[2]), "family Earlier records: IS numbers (AUDIT line %d)" % i_ear[0])
     claim(359, r"OPEN FOR RAMA \(19\.1\), (3):", len(ofr), "STUDY 19.1 statements")
+    for sub, rl in (("19.2", 360), ("19.3", 361)):
+        s_, e_ = lib.find_section(S, sub)
+        b_ = [re.match(r"^- (P\d-S\d{3})", x).group(1) for x in S[s_ - 1:e_] if re.match(r"^- P\d-S\d{3}", x)]
+        claim(rl, r"\(%s\), (\d+):" % re.escape(sub), len(b_), "STUDY %s statements opening a bullet (%s to %s)" %
+              (sub, b_[0], b_[-1]))
+    claim(1287, r"AGREED (194) \(unit: records\)", sum(1 for r, v in frows.items() if v["cells"][14] == "AGREED"),
+          "AFR cell 15 AGREED") if False else None
     claim(373, r"The (eight) steps of D-54 \(1\)", 8 if "The eight steps of D-54 (1)" in A[37] else None,
           "as AUDIT line 38 states")
     claim(374, r"(Seven) parts, AU1 to AU7", len(aparts), "AUDIT parts")
@@ -822,6 +829,8 @@ def main():
     claim(1284, r"name (194) records", len(member), "records")
     std = sum(1 for r, v in frows.items() if v["cells"][13] and re.match(V2.STD_RX, v["cells"][13]))
     claim(1286, r"(193) records have the standard form", std, "cell 14 in the standard form")
+    claim(1287, r"AGREED (194) \(unit: records\)", sum(1 for r, v in frows.items() if v["cells"][14].startswith("AGREED")),
+          "AFR findings rows whose cell 15 opens AGREED")
     claim(1376, r"The (14) UNKNOWN", sum(1 for r in frows if recs.get(r, {}).get("result") == "UNKNOWN"),
           "UNKNOWN entries in the findings table")
     claim(1399, r"(80) of 80 groups do", same, "groups with one quotation on every line")
@@ -831,6 +840,34 @@ def main():
     claim(1519, r": (61) entries", 61 if all("A11-%02d" % n in summ for n in range(1, 62)) else None,
           "entries A11-01 to A11-61")
     claim(1535, r"\((61) of 61\)", len(rao), "'Rama answered OPEN' in the summary Status cell")
+    # heading labels (section 19, line 1531) and the openings of the entries' own Status rows (lines 1537 to 1540)
+    hk = {}
+    for k in ["A11-%02d" % n for n in range(1, 62)]:
+        hd = det[k]["heading"]
+        lab = re.match(r"^Batch B\d\d, ([^:]*):", hd)
+        lab = lab.group(1) if lab else hd
+        if lab.startswith("item"):
+            g = "item"
+        elif re.match(r"R-\d", lab):
+            g = "reading"
+        elif "recall" in hd.lower():
+            g = "recall"
+        else:
+            g = "question"
+        hk[g] = hk.get(g, 0) + 1
+    out("A10b OIR headings A11-01 to A11-61 by label: %s" % hk)
+    claim(1531, r"taken together \((47)\)", hk.get("question", 0), "headings labelled as a question (%s)" % hk)
+    so = {}
+    for k in ["A11-%02d" % n for n in range(1, 62)]:
+        st_ = det[k]["fields"]["Status"][1]
+        op = re.split(r"[;:]", st_)[0].strip()
+        so[op] = so.get(op, 0) + 1
+    out("A10b openings of the Status rows of A11-01 to A11-61 (to the first ';' or ':'): %s" % so)
+    claim(1537, r"\": (5) \(A11-01 to A11-05\)", so.get("OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)", 0),
+          "Status rows opening 'OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)'")
+    claim(1538, r"\"History\": (47)", so.get("History", 0), "Status rows opening 'History'")
+    claim(1539, r"\"Reading\": (5)", so.get("Reading", 0), "Status rows opening 'Reading'")
+    claim(1540, r"\"Recollection\": (4)", so.get("Recollection", 0), "Status rows opening 'Recollection'")
     claim(1542, r"The (three) STUDY items", len(ofr), "STUDY 19.1 statements")
     claim(1616, r"l07_oir\.py: (22) entries", 22 if all("A11-%02d" % n in summ for n in range(62, 84)) else None,
           "entries A11-62 to A11-83")

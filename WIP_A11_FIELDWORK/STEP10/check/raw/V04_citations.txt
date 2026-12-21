@@ -1,0 +1,502 @@
+V04 CITATIONS AND QUOTATIONS - check R4 (step10-checker, own scripts); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+
+A. PROSE QUOTATIONS (record line | kind | verdict | cited place | quotation, first 90 characters)
+A	27	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	[refined: ...]
+A	32	double	NO LINE CITED; found in AUDIT [47, 48, 49]; STUDY [62, 63, 64]; AFR [248, 249, 250]; OIR [1343, 1344, 1345]; DR [556, 557, 558]	-	KNOWN DEFECT (provisional)
+A	32	double	AT PLACE	AUDIT 52-56	latent
+A	32	double	AT PLACE	AUDIT 52-56	minor
+A	32	double	NOT AT PLACE; in AUDIT at line(s) [21, 22, 23, 24]	AUDIT 52-56	OPEN FOR RAMA
+A	32	double	NO LINE CITED; found in AFR [1, 2, 3]; OIR [1, 2, 3]; TCR [1, 2, 3]	-	carried forward, not approved
+A	32	double	NO LINE CITED; found in OIR [1, 2, 3]; TCR [1, 2, 3]	-	Phase 2 investigation inputs only
+A	34	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	AUDIT line n
+A	34	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	STUDY line n
+A	34	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	AFR line n
+A	34	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	OIR line n
+A	34	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	TCR line n
+A	34	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	DR line n
+A	34	double	NO LINE CITED; found in OIR [6645, 6646, 6647]	-	AUDIT 14.2
+A	34	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	STUDY 3
+A	36	double	NO LINE CITED; found in AUDIT [13372, 13373, 13374]	-	(working material)
+A	46	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	Rama
+A	50	double	NO LINE CITED; found in STUDY [1, 2, 3]	-	the open-position lifecycle, stop-loss and target management, breakeven, stop-loss breach 
+A	54	double	NOT AT PLACE; in AFR at line(s) [1, 2, 3, 4]	AFR 1913	A11 treatment decisions
+A	80	double	NOT IN THE FILE CITED; in no committed file read	AUDIT 12248	[refined: ...]
+A	80	double	AT PLACE	AUDIT 12248	No record of any topic and no STUDY statement is changed by them
+A	84	double	AT PLACE	AUDIT 12262	PARTIAL FILL
+A	84	double	AT PLACE	AUDIT 12262	SL placed
+A	84	double	AT PLACE	AUDIT 12262	Wrong at the baseline on one point
+A	87	double	NO LINE CITED; found in STUDY [169, 170, 171]	-	TGT unplaced (SL stands)
+A	88	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	regular
+A	89	double	AT PLACE	AUDIT 12264	Incomplete INTERPRETATION
+A	99	double	NOT AT PLACE; in AUDIT at line(s) [223, 224, 225, 226]	AUDIT 248	SL standing
+A	102	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	EOD
+A	103	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	regular
+A	129	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	MIS
+A	140	double	AT PLACE	AUDIT 12555	The file is orders/cnc_gtt.py (CG L2); the telemetry handle 
+A	140	double	AT PLACE	AUDIT 12555	 is at CG L73
+A	152	double	AT PLACE	AUDIT 12558	Agrees with GT-03
+A	166	double	AT PLACE	STUDY 582	is answered by the approved index
+A	174	double	AT PLACE	AUDIT 12713	holds before a restart only
+A	188	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	out
+A	199	double	AT PLACE	AUDIT 188	every key is in exactly one row
+A	201	double	NOT AT PLACE; in AUDIT at line(s) [12773, 12774, 12775, 12776]	AUDIT 12793	the kind is the first of these words found in the entry, in this order: ... allocation not
+A	201	double	AT PLACE	AUDIT 12793	FH-37 cited only
+A	202	double	NOT IN THE FILE CITED; in no committed file read	AUDIT 305	AU<k>:
+A	202	double	AT PLACE	AUDIT 6176	Resting-exit cancel's result not read; CANCELLED written whatever the broker answered
+A	202	double	AT PLACE	AUDIT 6176	CONFIRMED (KNOWN DEFECT considered, not given)
+A	203	double	NO LINE CITED; found in AUDIT [21, 22, 23]; STUDY [49, 50, 51]; AFR [1, 2, 3]; OIR [1, 2, 3]; TCR [1, 2, 3]; DR [1, 2, 3]; ISRC [739, 740, 741]	-	OPEN FOR RAMA
+A	203	double	NO LINE CITED; found in AUDIT [21, 22, 23]; STUDY [45, 46, 47]; AFR [2228, 2229, 2230]; TCR [201, 202, 203]; ISRC [717, 718, 719]	-	allocation note
+A	204	double	AT PLACE	AUDIT 345	AU4: CORRECTED: the docstring's 
+A	204	double	AT PLACE	AUDIT 345	 concerns the four LIMIT_TRIPLE entry fields, which the handler indeed does not read; what
+A	204	double	AT PLACE	AUDIT 345	 (no exit-leg construction populates them)
+A	204	guillemet	AT PLACE	AUDIT 345	CONFIRMED
+A	281	double	AT PLACE	AUDIT 12248	No record of any topic and no STUDY statement is changed by them
+A	312	double	AT PLACE	AUDIT 12262	Wrong at the baseline on one point
+A	312	double	AT PLACE	AUDIT 12264	Incomplete INTERPRETATION
+A	312	double	AT PLACE	AUDIT 12470	CORRECTED
+A	312	double	AT PLACE	AUDIT 12555	STUDY L448 `orders/cnc_gtt_placer.py`
+A	312	double	AT PLACE	AUDIT 12555	The file is orders/cnc_gtt.py (CG L2)
+A	312	double	AT PLACE	AUDIT 12633,12659,12660	CORRECTED
+A	312	double	AT PLACE	AUDIT 12686	no fact changed
+A	312	double	AT PLACE	AUDIT 12713	holds before a restart only
+A	316	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	[refined: ...]
+A	320	double	AT PLACE	AUDIT 33	the five existing legacy technical records
+A	320	double	AT PLACE	AUDIT 33	the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS
+A	321	double	AT PLACE	AUDIT 1047,1054	Documents and legacy technical records
+A	321	double	AT PLACE	AUDIT 10445	its production counts are not used as evidence, SH-29
+A	322	double	AT PLACE	AUDIT 12265	Incomplete: it lists OP line 1906 among 
+A	322	double	AT PLACE	AUDIT 12265	 without noting that this call omits the required `severity` argument and so never sends (
+A	322	double	AT PLACE	AUDIT 12265	Descriptive record; no intent source taken from
+A	322	double	AT PLACE	AUDIT 12297	Descriptive and incomplete for P1
+A	322	double	AT PLACE	AUDIT 12297	last-mile gate
+A	322	double	AT PLACE	AUDIT 12465	Errors in existing technical records or other topics' records: none found
+A	323	double	AT PLACE	AUDIT 1059	Earlier approved records and registers
+A	329	double	AT PLACE	STUDY 690	No production database, log, broker, VM or runtime evidence was read in A11 (section 1.6).
+A	359	double	AT PLACE	STUDY 969	Exactly three statements ... (nothing else in this STUDY is OPEN FOR RAMA)
+A	373	double	AT PLACE	AUDIT 38	code is never an intent source for itself
+A	375	double	AT PLACE	AUDIT 47	Nothing is dropped, merged or renumbered; one finding, one count
+A	377	double	AT PLACE	AUDIT 52	A lack of intent evidence alone is not an ISSUE.
+A	381	double	AT PLACE	AUDIT 12735	##### <ID> — 
+A	381	double	AT PLACE	AUDIT 12735	Result and classification
+A	381	double	AT PLACE	AUDIT 12750	retired; its finding is counted once, in LC-05
+A	417	double	AT PLACE	AUDIT 55	KNOWN DEFECT given 0 in the whole AUDIT; contested (none given) RQ-06, RQ-26, XF-22, GT-13
+A	418	double	AT PLACE	AUDIT 56	latent
+A	418	double	AT PLACE	AUDIT 56	minor
+A	422	double	AT PLACE	AUDIT 12764	latent
+A	422	double	AT PLACE	AUDIT 12764	minor
+A	422	double	AT PLACE	AUDIT 12764	Severity or impact
+A	437	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	latent
+A	437	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	minor
+A	437	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	latent
+A	437	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	minor
+A	441	double	NO LINE CITED; found in AUDIT [63, 64, 65]; AFR [1883, 1884, 1885]; OIR [6667, 6668, 6669]; ISRC [731, 732, 733]	-	considered, not given
+A	441	double	NO LINE CITED; found in AUDIT [48, 49, 50]; AFR [1706, 1707, 1708]; OIR [1938, 1939, 1940]	-	not considered
+A	441	double	NO LINE CITED; found in AUDIT [63, 64, 65]; AFR [1883, 1884, 1885]; OIR [6667, 6668, 6669]; ISRC [731, 732, 733]	-	considered, not given
+A	441	double	NO LINE CITED; found in AUDIT [48, 49, 50]; AFR [1706, 1707, 1708]; OIR [1938, 1939, 1940]	-	not considered
+A	456	double	NOT AT PLACE; in AUDIT at line(s) [50, 51, 52, 53]	AUDIT 12771,12774	latent
+A	456	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	latent
+A	456	double	AT PLACE	AUDIT 11630	latent
+A	456	double	NOT AT PLACE; in OIR at line(s) [6635, 6636, 6637, 6638]	OIR 7731,7746	OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+A	456	single	AT PLACE	AUDIT 11630	no severity word: the reach is not established, so "latent" is not supported on the eviden
+A	460	double	NOT IN THE FILE CITED; found in {'AUDIT': [55, 56, 57]}	OIR 6580-6664	##### <ID> — 
+A	460	double	AT PLACE	AFR 2333	beside it
+A	709	double	NO LINE CITED; found in AFR [2147, 2148, 2149]	-	Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)
+A	732	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	(…)
+A	777	double	AT PLACE	ISRC 704	Side by side; none chosen here
+A	777	double	NO LINE CITED; found in AUDIT [46, 47, 48]; AFR [1721, 1722, 1723]; OIR [1, 2, 3]; ISRC [698, 699, 700]	-	MATCH with a recorded conflict
+A	777	double	NOT IN THE FILE CITED; in no committed file read	AUDIT 741	(…)
+A	820	double	NOT IN THE FILE CITED; found in {'AUDIT': [2528, 2529, 2530]}	OIR 6576	Draft questions about intent for Rama (NOT asked)
+A	821	double	NO LINE CITED; found in OIR [20, 21, 22]	-	AUDIT IDs
+A	900	double	AT PLACE	AUDIT 1327	Every inherited item and every register entry keeps its original topic, ID, owner, classif
+A	906	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	Ledger ID
+A	906	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	Existing ID
+A	906	double	NO LINE CITED; found in AUDIT [201, 202, 203]	-	Manifest line (shortened)
+A	907	double	NO LINE CITED; found in AUDIT [1, 2, 3]; STUDY [497, 498, 499]; AFR [1899, 1900, 1901]	-	A11's side
+A	1085	double	NO LINE CITED; found in AUDIT [612, 613, 614]; AFR [1610, 1611, 1612]; OIR [1759, 1760, 1761]	-	stays as recorded
+A	1085	double	NO LINE CITED; found in AUDIT [1, 2, 3]; OIR [674, 675, 676]	-	reference only
+A	1085	double	NO LINE CITED; found in AUDIT [641, 642, 643]	-	A09-10 (false match; not an A11 handoff)
+A	1123	double	AT PLACE	AUDIT 11985	a row naming two topics is listed under each
+A	1123	double	NO LINE CITED; found in AUDIT [11981, 11982, 11983]	-	Owner topic A01
+A	1123	double	NO LINE CITED; found in AUDIT [12181, 12182, 12183]	-	Owner topic A20
+A	1123	double	NO LINE CITED; found in AUDIT [12187, 12188, 12189]	-	Other part of this AUDIT: AU1
+A	1123	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	AU7
+A	1123	double	NOT AT PLACE; in AUDIT at line(s) [12097, 12098, 12099, 12100]	AUDIT 12107-12110	Owner topic A11
+A	1123	double	NOT AT PLACE; in AUDIT at line(s) [12181, 12182, 12183, 12184]	AUDIT 12191	Owner topic A20
+A	1123	double	AT PLACE	AUDIT 12191	none ‖ No crossing relied on (section 11.2.6 — Table 5)
+A	1163	double	AT PLACE	AFR 1913	Option A
+A	1165	double	NO LINE CITED; found in AFR [1907, 1908, 1909]	-	batch B00 first, the 194 ISSUE findings in the themed batches B01 to B21 and B22 last (poi
+A	1166	double	NO LINE CITED; found in AFR [1907, 1908, 1909]	-	each record is shown on its own and named in exactly one treatment answer; Rama answers pe
+A	1167	double	NO LINE CITED; found in AFR [1907, 1908, 1909]	-	one register commit per part (C2, point P-3: B00; AU1; AU2; AU3; AU4; AU5; AU6; AU7; B22),
+A	1169	double	NOT IN THE FILE CITED; found in {'OIR': [6570, 6571, 6572]}	TCR 206	Each batch is proposed by Claude, reviewed by ChatGPT before Rama sees it, and answered by
+A	1169	double	NOT IN THE FILE CITED; found in {'OIR': [6570, 6571, 6572]}	TCR 206	The 14 UNKNOWN / NOT ESTABLISHED records are kept apart and receive no treatment.
+A	1169	double	AT PLACE	TCR 206	By Rama's plan change of 18-Dec-2026, which ChatGPT agreed, each remaining part (AU4 to AU
+A	1171	double	NO LINE CITED; found in AFR [1, 2, 3]; OIR [6570, 6571, 6572]	-	A11 treatment decisions
+A	1173	double	AT PLACE	AFR 1909-2133	A11 treatment decisions
+A	1211	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	Bnn-TGn
+A	1235	double	NO LINE CITED; found in TCR [200, 201, 202]	-	With B22, step 8 of A11 is complete: every A11 ISSUE finding has been raised and treated; 
+A	1235	double	NO LINE CITED; found in TCR [200, 201, 202]	-	required no new answer and remains under D-55 (3)
+A	1243	double	AT PLACE	TCR 206	Option A
+A	1250	double	AT PLACE	ISRC 743-766	Rama's recorded intent
+A	1250	double	AT PLACE	ISRC 745	Legacy attributions are HISTORICAL accounts of a decision; project records are quoted as r
+A	1250	double	NO LINE CITED; found in ISRC [739, 740, 741]	-	, which establish no intent) that each part's section 1.3 names. P7-S129, P7-S130 and P7-S
+A	1252	double	NO LINE CITED; found in AUDIT [13299, 13300, 13301]; ISRC [74, 75, 76]	-	project record (as recorded; unchanged)
+A	1274	double	AT PLACE	OIR 6576	the recall answers are his statements, not runtime evidence
+A	1278	double	AT PLACE	AFR 1911	T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree with the fin
+A	1282	double	NO LINE CITED; found in AFR [1, 2, 3]; OIR [6570, 6571, 6572]	-	A11 treatment decisions
+A	1285	double	NO LINE CITED; found in AFR [1459, 1460, 1461]	-	T1, carry forward as a Phase 2 input
+A	1285	double	NO LINE CITED; found in AFR [1974, 1975, 1976]	-	T1, carry forward as a Phase 2 input; not split out
+A	1286	double	NO LINE CITED; found in AFR [1, 2, 3]; OIR [6570, 6571, 6572]	-	A11 treatment decisions
+A	1286	double	AT PLACE	AFR 2193	A11 treatment decisions
+A	1286	single	NO LINE CITED; found in no committed file	-	A11 batch <B>, group <G>, T1: carried forward as a Phase 2 input ("A11 treatment decisions
+A	1286	single	AT PLACE	AFR 2193	A11 batch B08, group B08-TG1, T1 (its ISSUE part): carried forward as a Phase 2 input ("A1
+A	1399	double	NO LINE CITED; found in AFR [1913, 1914, 1915]	-	CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design 
+A	1503	double	AT PLACE	OIR 6576	as Phase 2 investigation inputs only, not approved V2 requirements, architecture, design o
+A	1503	double	AT PLACE	OIR 6576	Phase 2 investigation inputs
+A	1521	double	NO LINE CITED; found in OIR [20, 21, 22]	-	AUDIT IDs
+A	1535	double	NO LINE CITED; found in AUDIT [1289, 1290, 1291]; AFR [1, 2, 3]; OIR [1, 2, 3]; TCR [33, 34, 35]; ISRC [739, 740, 741]	-	Rama answered OPEN
+A	1537	double	NO LINE CITED; found in OIR [6574, 6575, 6576]	-	OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)
+A	1538	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	History
+A	1539	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	Reading
+A	1540	double	NO LINE CITED; found in OIR [6623, 6624, 6625]	-	Recollection
+A	1542	double	AT PLACE	OIR 6576	leaves the AUDIT's KNOWN DEFECT position as it is (contested, none given)
+A	1612	double	AT PLACE	OIR 6576	asked about the project's own records and process, not about the legacy system's intent
+A	1612	double	AT PLACE	OIR 6576	all B22 items requiring an answer were answered OPEN (no R1 or R2 decision; no resolution 
+A	1616	double	NO LINE CITED; found in AUDIT [1289, 1290, 1291]; AFR [1, 2, 3]; OIR [1, 2, 3]; TCR [33, 34, 35]; ISRC [739, 740, 741]	-	Rama answered OPEN
+A	1647	double	NO LINE CITED; found in AUDIT [77, 78, 79]	-	quoted unchanged
+A	1647	double	AT PLACE	AUDIT 12248	No record of any topic and no STUDY statement is changed by them
+A	1647	double	AT PLACE	TCR 206	the allocation manifest's provenance, the records observations carried for Rama and the pr
+A	1680	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	open
+A	1683	double	AT PLACE	OIR 6576	section E (AUDIT 15.4 rows 10 to 15 and 18) was shown but required no answer, and its exis
+A	1710	double	AT PLACE	STUDY 690	No production database, log, broker, VM or runtime evidence was read in A11 (section 1.6).
+A	1713	double	NO LINE CITED; found in AFR [2147, 2148, 2149]	-	Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)
+A	1713	double	NO LINE CITED; found in AUDIT [455, 456, 457]; AFR [362, 363, 364]; OIR [5458, 5459, 5460]	-	UNKNOWN / NOT ESTABLISHED (no treatment)
+A	1713	double	AT PLACE	OIR 6576	The 14 UNKNOWN / NOT ESTABLISHED records are kept apart and receive no treatment
+A	1744	double	NO LINE CITED; found in STUDY [45, 46, 47]; OIR [6570, 6571, 6572]; TCR [1, 2, 3]; DR [781, 782, 783]	-	unnumbered
+A	1748	double	AT PLACE	DR 772	Rama's approval of the commit that records it is his acceptance of the completed deviation
+A	1752	double	NO LINE CITED; found in OIR [7882, 7883, 7884]	-	Noted, not numbered
+A	1753	double	AT PLACE	TCR 206	as unnumbered events, Claude-reported and not independently verified, with no C-number, no
+A	1754	double	AT PLACE	OIR 6576	shown but required no answer
+A	1754	double	AT PLACE	OIR 6576	its existing treatment under D-55 (3)
+A	1770	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	(…)
+A	1843	double	NO LINE CITED; found in no committed file	-	A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt
+A	1855	double	AT PLACE	DR 814	the five AUDIT correction candidates carried from step 9 (AUDIT lines 305, 434, 436, 9560 
+A	1862	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	L1-1735
+A	1880	double	NO LINE CITED; found in TCR [200, 201, 202]	-	two readings that the committed text does not decide
+A	1887	double	NO LINE CITED; found in AUDIT [63, 64, 65]; AFR [1883, 1884, 1885]; OIR [6667, 6668, 6669]; ISRC [731, 732, 733]	-	considered, not given
+A	1887	double	NO LINE CITED; found in AUDIT [48, 49, 50]; AFR [1706, 1707, 1708]; OIR [1938, 1939, 1940]	-	not considered
+A	1888	double	NO LINE CITED; found in AUDIT [63, 64, 65]; AFR [1883, 1884, 1885]; OIR [6667, 6668, 6669]; ISRC [731, 732, 733]	-	considered, not given
+A	1888	double	NO LINE CITED; found in AUDIT [48, 49, 50]; AFR [1706, 1707, 1708]; OIR [1938, 1939, 1940]	-	not considered
+A	1890	double	AT PLACE	TCR 208	a count of record blocks, as in the AUDIT's section 14.2, whose 212 blocks include four MA
+A	1892	double	AT PLACE	AUDIT 5665	- Actual behaviour and effective value (FACT about the file; Latent: no non-test code cons
+A	1893	double	AT PLACE	AFR 2225	no non-test code constructs SBM, SB-04): (1) A pass runs on whichever thread calls `on_tic
+A	1896	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	latent
+A	1897	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	latent
+A	1904	double	NO LINE CITED; found in AUDIT [1080, 1081, 1082]; STUDY [684, 685, 686]; AFR [495, 496, 497]; OIR [1433, 1434, 1435]	-	beside it
+A	1918	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	latent
+A	1919	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	minor
+A	1947	double	AT PLACE	TCR 211	Open issues
+A	1947	double	NO LINE CITED; found in AUDIT [641, 642, 643]	-	false match; not an A11 handoff
+A	2041	double	NO LINE CITED; found in no committed file	-	Closure does not mean resolution: open issues stay visible and are carried forward (sectio
+A	2045	double	NO LINE CITED; found in AUDIT [26, 27, 28]; AFR [105, 106, 107]; ISRC [608, 609, 610]	-	git show
+A	2049	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	git show 10a51ac:path
+A	2091	double	NO LINE CITED; found in AUDIT [97, 98, 99]; OIR [7882, 7883, 7884]	-	python3 -I -B
+A	2091	double	NO LINE CITED; found in no committed file	-	python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l19_evidence.py
+A	2140	double	NO LINE CITED; a term or the record's own wording (not found as a quotation)	-	Source:
+prose quotations: 201; AT PLACE 90; NO LINE CITED 96; NOT AT PLACE 8; NOT IN THE FILE CITED 7; lines with an odd number of double quotation marks: []
+
+B. QUOTED TABLE CELLS AGAINST THE LINE THE ROW GIVES (table | rows | cells found at the line | not found)
+B	L05_NOT_CONFIRMED	67 rows	found 67	not found 0	(AUDIT, line column 6)
+B	L08_STUDY_U	18 rows	found 18	not found 0	(STUDY, line column 2)
+B	L08_AUDIT_2_3	18 rows	found 36	not found 0	(AUDIT, line column 5)
+B	L08_UNKNOWN_RECORDS	14 rows	found 14	not found 0	(AUDIT, line column 6)
+B	L10_IC	32 rows	found 64	not found 0	(ISRC, line column -1)
+B	L10_RS	15 rows	found 90	not found 0	(ISRC, line column -1)
+B	L12_INHERITED	169 rows	found 497	not found 173	(AUDIT, line column -1)
+B	L12_OIR_ENTRIES	29 rows	found 34	not found 24	(AUDIT, line column -1)
+B	L13_BATCHES	26 rows	found 35	not found 0	(AFR, line column 1)
+B	L14_RECOMMENDATIONS	80 rows	found 160	not found 0	(AFR, line column 3)
+B	L14_BATCH_NOTES	8 rows	found 8	not found 0	(AFR, line column 1)
+B	L14_B22	3 rows	found 3	not found 0	(OIR, line column 2)
+B	L14_UNKNOWN	14 rows	found 28	not found 0	(AFR, line column 1)
+B	L15_13_2_RES10	8 rows	found 8	not found 0	(AUDIT, line column 2)
+B	L15_15_4	18 rows	found 54	not found 0	(AUDIT, line column 4)
+B	L18_CELLS	5 rows	found 3	not found 12	(AUDIT, line column 1)
+B	L11_QUESTIONS	51 rows	found 36	not found 15	(AUDIT, line column 4)
+B	L07_OIR_B22	22 rows	found 22	not found 22	(OIR, line column -1)
+B-	L12_INHERITED	911	col 6 (A11's side: record(s) named, w): RQ-02 ISSUE, RQ-01 ISSUE
+B-	L12_INHERITED	912	col 6 (A11's side: record(s) named, w): LC-04 ISSUE
+B-	L12_INHERITED	913	col 6 (A11's side: record(s) named, w): LC-04 ISSUE, SB-13 ISSUE
+B-	L12_INHERITED	914	col 6 (A11's side: record(s) named, w): SB-01 ISSUE, SB-02 MATCH
+B-	L12_INHERITED	915	col 6 (A11's side: record(s) named, w): SB-07 ISSUE
+B-	L12_INHERITED	916	col 6 (A11's side: record(s) named, w): RQ-43 MATCH
+B-	L12_INHERITED	917	col 6 (A11's side: record(s) named, w): XF-53 MATCH
+B-	L12_INHERITED	918	col 6 (A11's side: record(s) named, w): XF-33 ISSUE, XF-57 MATCH
+B-	L12_INHERITED	919	col 6 (A11's side: record(s) named, w): SB-42 MATCH, SB-04 ISSUE
+B-	L12_INHERITED	920	col 6 (A11's side: record(s) named, w): SB-19 ISSUE, SB-03 ISSUE, SB-24 ISSUE, SH-11 ISSUE
+B-	L12_INHERITED	921	col 6 (A11's side: record(s) named, w): XF-07 ISSUE, XF-47 MATCH, RQ-41 MATCH
+B-	L12_INHERITED	922	col 6 (A11's side: record(s) named, w): SB-40 MATCH, XF-15 ISSUE, LC-20 MATCH
+B-	L12_INHERITED	923	col 6 (A11's side: record(s) named, w): LC-21 MATCH
+B-	L12_INHERITED	924	col 6 (A11's side: record(s) named, w): XF-15 ISSUE
+B-	L12_INHERITED	925	col 6 (A11's side: record(s) named, w): SB-01 ISSUE
+B-	L12_INHERITED	926	col 6 (A11's side: record(s) named, w): GT-27 UNKNOWN / NOT ESTABLISHED, GT-06 ISSUE, GT-23 ISSUE, GT-24 ISSUE
+B-	L12_INHERITED	927	col 6 (A11's side: record(s) named, w): SH-01 ISSUE, SH-02 ISSUE, SH-06 ISSUE, SH-12 ISSUE, SH-30 MATCH
+B-	L12_INHERITED	928	col 6 (A11's side: record(s) named, w): SH-25 ISSUE
+B-	L12_INHERITED	929	col 6 (A11's side: record(s) named, w): SH-34 MATCH, SH-31 MATCH
+B-	L12_INHERITED	930	col 6 (A11's side: record(s) named, w): RQ-04 ISSUE
+B-	L12_INHERITED	931	col 6 (A11's side: record(s) named, w): SH-16 ISSUE
+B-	L12_INHERITED	932	col 6 (A11's side: record(s) named, w): GT-16 ISSUE, GT-17 ISSUE
+B-	L12_INHERITED	933	col 6 (A11's side: record(s) named, w): GT-18 ISSUE
+B-	L12_INHERITED	934	col 6 (A11's side: record(s) named, w): GT-20 ISSUE
+B-	L12_INHERITED	935	col 6 (A11's side: record(s) named, w): GT-22 ISSUE, GT-05 ISSUE, SB-15 ISSUE, SB-28 ISSUE, SH-03 ISSUE
+B-	L12_INHERITED	936	col 6 (A11's side: record(s) named, w): SB-14 ISSUE, SB-13 ISSUE
+B-	L12_INHERITED	937	col 6 (A11's side: record(s) named, w): SH-08 ISSUE, SH-29 UNKNOWN / NOT ESTABLISHED
+B-	L12_INHERITED	938	col 6 (A11's side: record(s) named, w): XF-03 ISSUE, XF-50 MATCH, LC-01 ISSUE, LC-19 MATCH
+B-	L12_INHERITED	939	col 6 (A11's side: record(s) named, w): XF-04 ISSUE, XF-22 ISSUE, XF-29 ISSUE
+B-	L12_INHERITED	940	col 6 (A11's side: record(s) named, w): SB-41 MATCH
+B-	L12_INHERITED	941	col 6 (A11's side: record(s) named, w): SB-15 ISSUE, SB-13 ISSUE
+B-	L12_INHERITED	942	col 6 (A11's side: record(s) named, w): GT-28 UNKNOWN / NOT ESTABLISHED
+B-	L12_INHERITED	943	col 6 (A11's side: record(s) named, w): XF-45 MATCH, XF-13 ISSUE
+B-	L12_INHERITED	944	col 6 (A11's side: record(s) named, w): GT-04 ISSUE, GT-09 ISSUE
+B-	L12_INHERITED	945	col 6 (A11's side: record(s) named, w): SB-11 ISSUE, SB-31 UNKNOWN / NOT ESTABLISHED
+B-	L12_INHERITED	946	col 6 (A11's side: record(s) named, w): GT-38 MATCH, GT-04 ISSUE, GT-23 ISSUE, GT-43 MATCH
+B-	L12_INHERITED	947	col 6 (A11's side: record(s) named, w): GT-46 MATCH, GT-35 MATCH, GT-01 ISSUE
+B-	L12_INHERITED	948	col 6 (A11's side: record(s) named, w): SH-17 ISSUE, SH-41 MATCH
+B-	L12_INHERITED	949	col 6 (A11's side: record(s) named, w): GT-29 UNKNOWN / NOT ESTABLISHED, GT-14 ISSUE
+B-	L12_INHERITED	950	col 6 (A11's side: record(s) named, w): SB-12 ISSUE, GT-49 MATCH
+B-	L12_INHERITED	951	col 6 (A11's side: record(s) named, w): GT-30 UNKNOWN / NOT ESTABLISHED, GT-10 ISSUE
+B-	L12_INHERITED	952	col 6 (A11's side: record(s) named, w): GT-10 ISSUE
+B-	L12_INHERITED	953	col 6 (A11's side: record(s) named, w): XF-04 ISSUE
+B-	L12_INHERITED	954	col 6 (A11's side: record(s) named, w): SB-09 ISSUE, SB-25 ISSUE
+B-	L12_INHERITED	955	col 6 (A11's side: record(s) named, w): XF-07 ISSUE, XF-46 MATCH, XF-59 MATCH, RQ-41 MATCH, RQ-26 ISSUE
+B-	L12_INHERITED	956	col 6 (A11's side: record(s) named, w): GT-12 ISSUE, GT-25 ISSUE, GT-23 ISSUE
+B-	L12_INHERITED	957	col 6 (A11's side: record(s) named, w): SB-10 ISSUE
+B-	L12_INHERITED	958	col 6 (A11's side: record(s) named, w): SH-21 ISSUE, XF-23 ISSUE
+B-	L12_INHERITED	959	col 6 (A11's side: record(s) named, w): XF-20 MATCH
+B-	L12_INHERITED	960	col 6 (A11's side: record(s) named, w): GT-38 MATCH, GT-42 MATCH
+B-	L12_INHERITED	961	col 6 (A11's side: record(s) named, w): GT-10 ISSUE
+B-	L12_INHERITED	962	col 6 (A11's side: record(s) named, w): GT-42 MATCH, GT-14 ISSUE, XF-53 MATCH
+B-	L12_INHERITED	963	col 6 (A11's side: record(s) named, w): SB-18 ISSUE
+B-	L12_INHERITED	964	col 6 (A11's side: record(s) named, w): LC-12 ISSUE
+B-	L12_INHERITED	965	col 6 (A11's side: record(s) named, w): GT-31 UNKNOWN / NOT ESTABLISHED, GT-14 ISSUE
+B-	L12_INHERITED	966	col 6 (A11's side: record(s) named, w): SH-35 MATCH
+B-	L12_INHERITED	967	col 6 (A11's side: record(s) named, w): SH-09 ISSUE, SH-45 MATCH
+B-	L12_INHERITED	968	col 6 (A11's side: record(s) named, w): SB-20 ISSUE
+B-	L12_INHERITED	969	col 6 (A11's side: record(s) named, w): SB-07 ISSUE, XF-16 ISSUE
+B-	L12_INHERITED	970	col 6 (A11's side: record(s) named, w): SB-07 ISSUE
+B-	L12_INHERITED	971	col 6 (A11's side: record(s) named, w): XF-43 MATCH
+B-	L12_INHERITED	972	col 6 (A11's side: record(s) named, w): SB-18 ISSUE
+B-	L12_INHERITED	973	col 6 (A11's side: record(s) named, w): LC-23 MATCH
+B-	L12_INHERITED	974	col 6 (A11's side: record(s) named, w): LC-23 MATCH
+B-	L12_INHERITED	975	col 6 (A11's side: record(s) named, w): LC-23 MATCH
+B-	L12_INHERITED	976	col 6 (A11's side: record(s) named, w): LC-23 MATCH
+B-	L12_INHERITED	977	col 6 (A11's side: record(s) named, w): LC-12 ISSUE
+B-	L12_INHERITED	978	col 6 (A11's side: record(s) named, w): SB-04 ISSUE, SB-03 ISSUE
+B-	L12_INHERITED	979	col 6 (A11's side: record(s) named, w): SH-36 MATCH
+B-	L12_INHERITED	980	col 6 (A11's side: record(s) named, w): SH-37 MATCH
+B-	L12_INHERITED	981	col 6 (A11's side: record(s) named, w): XF-43 MATCH
+B-	L12_INHERITED	982	col 6 (A11's side: record(s) named, w): XF-43 MATCH
+B-	L12_INHERITED	983	col 6 (A11's side: record(s) named, w): XF-43 MATCH, XF-17 ISSUE
+B-	L12_INHERITED	984	col 6 (A11's side: record(s) named, w): XF-43 MATCH
+B-	L12_INHERITED	985	col 6 (A11's side: record(s) named, w): XF-17 ISSUE
+B-	L12_INHERITED	986	col 6 (A11's side: record(s) named, w): XF-15 ISSUE, XF-45 MATCH
+B-	L12_INHERITED	987	col 6 (A11's side: record(s) named, w): XF-44 MATCH
+B-	L12_INHERITED	988	col 6 (A11's side: record(s) named, w): XF-15 ISSUE
+B-	L12_INHERITED	989	col 6 (A11's side: record(s) named, w): XF-02 ISSUE
+B-	L12_INHERITED	990	col 6 (A11's side: record(s) named, w): XF-39 MATCH
+B-	L12_INHERITED	991	col 6 (A11's side: record(s) named, w): XF-44 MATCH, XF-43 MATCH
+B-	L12_INHERITED	992	col 6 (A11's side: record(s) named, w): SH-11 ISSUE, SH-13 ISSUE
+B-	L12_INHERITED	993	col 6 (A11's side: record(s) named, w): SB-18 ISSUE
+B-	L12_INHERITED	994	col 6 (A11's side: record(s) named, w): GT-01 ISSUE, GT-02 ISSUE, RQ-19 ISSUE, RQ-18 ISSUE
+B-	L12_INHERITED	995	col 6 (A11's side: record(s) named, w): LC-13 ISSUE
+B-	L12_INHERITED	996	col 6 (A11's side: record(s) named, w): XF-07 ISSUE, XF-47 MATCH
+B-	L12_INHERITED	997	col 6 (A11's side: record(s) named, w): SB-03 ISSUE, SB-04 ISSUE, SB-41 MATCH
+B-	L12_INHERITED	998	col 6 (A11's side: record(s) named, w): GT-36 MATCH
+B-	L12_INHERITED	999	col 6 (A11's side: record(s) named, w): GT-15 ISSUE, GT-16 ISSUE, GT-41 MATCH, XF-25 ISSUE, XF-49 MATCH
+B-	L12_INHERITED	1000	col 6 (A11's side: record(s) named, w): RQ-04 ISSUE, RQ-14 ISSUE
+B-	L12_INHERITED	1001	col 6 (A11's side: record(s) named, w): FP-18 ISSUE, FP-35 MATCH, FP-10 ISSUE, FP-09 ISSUE, FP-19 ISSUE, SB-02 MATCH, SB-05 ISSUE, SB-17 ISSUE
+B-	L12_INHERITED	1002	col 6 (A11's side: record(s) named, w): FP-34 MATCH, FP-09 ISSUE, XF-54 MATCH
+B-	L12_INHERITED	1003	col 6 (A11's side: record(s) named, w): FP-13 ISSUE, FP-18 ISSUE
+B-	L12_INHERITED	1004	col 6 (A11's side: record(s) named, w): SB-03 ISSUE, SB-02 MATCH, SB-17 ISSUE, SB-24 ISSUE
+B-	L12_INHERITED	1005	col 6 (A11's side: record(s) named, w): FP-15 ISSUE, FP-14 ISSUE, FP-01 ISSUE
+B-	L12_INHERITED	1006	col 6 (A11's side: record(s) named, w): RQ-12 ISSUE, RQ-38 MATCH
+B-	L12_INHERITED	1007	col 6 (A11's side: record(s) named, w): FP-36 ISSUE, FP-12 ISSUE, RQ-01 ISSUE, RQ-13 ISSUE
+B-	L12_INHERITED	1008	col 6 (A11's side: record(s) named, w): FP-21 MATCH, FP-05 ISSUE, FP-09 ISSUE, FP-14 ISSUE
+B-	L12_INHERITED	1009	col 6 (A11's side: record(s) named, w): FP-27 MATCH, RQ-05 ISSUE, RQ-26 ISSUE
+B-	L12_INHERITED	1010	col 6 (A11's side: record(s) named, w): RQ-45 MATCH, RQ-08 ISSUE
+B-	L12_INHERITED	1011	col 6 (A11's side: record(s) named, w): RQ-07 ISSUE
+B-	L12_INHERITED	1012	col 6 (A11's side: record(s) named, w): RQ-16 ISSUE
+B-	L12_INHERITED	1013	col 6 (A11's side: record(s) named, w): RQ-17 ISSUE
+B-	L12_INHERITED	1014	col 6 (A11's side: record(s) named, w): XF-25 ISSUE
+B-	L12_INHERITED	1015	col 6 (A11's side: record(s) named, w): XF-24 ISSUE
+B-	L12_INHERITED	1016	col 6 (A11's side: record(s) named, w): XF-52 MATCH
+B-	L12_INHERITED	1017	col 6 (A11's side: record(s) named, w): XF-49 MATCH
+B-	L12_INHERITED	1018	col 6 (A11's side: record(s) named, w): RQ-08 ISSUE
+B-	L12_INHERITED	1019	col 6 (A11's side: record(s) named, w): RQ-44 MATCH
+B-	L12_INHERITED	1020	col 6 (A11's side: record(s) named, w): LC-21 MATCH
+B-	L12_INHERITED	1021	col 6 (A11's side: record(s) named, w): SH-24 ISSUE
+B-	L12_INHERITED	1022	col 6 (A11's side: record(s) named, w): LC-19 MATCH, LC-01 ISSUE
+B-	L12_INHERITED	1023	col 6 (A11's side: record(s) named, w): SH-28 MATCH
+B-	L12_INHERITED	1024	col 6 (A11's side: record(s) named, w): LC-01 ISSUE, LC-19 MATCH, LC-14 ISSUE
+B-	L12_INHERITED	1025	col 6 (A11's side: record(s) named, w): LC-14 ISSUE
+B-	L12_INHERITED	1026	col 6 (A11's side: record(s) named, w): SB-33 UNKNOWN / NOT ESTABLISHED, SB-23 ISSUE, SB-26 ISSUE, XF-12 ISSUE
+B-	L12_INHERITED	1027	col 6 (A11's side: record(s) named, w): LC-22 MATCH
+B-	L12_INHERITED	1028	col 6 (A11's side: record(s) named, w): RQ-20 ISSUE, SB-27 ISSUE, XF-46 MATCH
+B-	L12_INHERITED	1029	col 6 (A11's side: record(s) named, w): XF-05 ISSUE, GT-09 ISSUE
+B-	L12_INHERITED	1030	col 6 (A11's side: record(s) named, w): LC-17 MATCH
+B-	L12_INHERITED	1031	col 6 (A11's side: record(s) named, w): LC-14 ISSUE
+B-	L12_INHERITED	1032	col 6 (A11's side: record(s) named, w): SB-20 ISSUE
+B-	L12_INHERITED	1033	col 6 (A11's side: record(s) named, w): LC-12 ISSUE, RQ-07 ISSUE
+B-	L12_INHERITED	1034	col 6 (A11's side: record(s) named, w): SB-25 ISSUE, FP-14 ISSUE, XF-13 ISSUE
+B-	L12_INHERITED	1035	col 6 (A11's side: record(s) named, w): XF-37 UNKNOWN / NOT ESTABLISHED
+B-	L12_INHERITED	1036	col 6 (A11's side: record(s) named, w): LC-18 MATCH
+B-	L12_INHERITED	1037	col 6 (A11's side: record(s) named, w): LC-18 MATCH
+B-	L12_INHERITED	1038	col 6 (A11's side: record(s) named, w): GT-33 MATCH
+B-	L12_INHERITED	1039	col 6 (A11's side: record(s) named, w): LC-20 MATCH, LC-21 MATCH, FP-25 MATCH, GT-34 MATCH, GT-48 MATCH, RQ-41 MATCH
+B-	L12_INHERITED	1040	col 6 (A11's side: record(s) named, w): RQ-32 MATCH
+B-	L12_INHERITED	1041	col 6 (A11's side: record(s) named, w): SH-01 ISSUE, SH-38 MATCH
+B-	L12_INHERITED	1042	col 6 (A11's side: record(s) named, w): XF-39 MATCH, XF-43 MATCH, XF-44 MATCH, XF-45 MATCH, XF-15 ISSUE
+B-	L12_INHERITED	1043	col 6 (A11's side: record(s) named, w): SB-40 MATCH, SB-01 ISSUE
+B-	L12_INHERITED	1044	col 6 (A11's side: record(s) named, w): SH-39 MATCH, SH-44 MATCH
+B-	L12_INHERITED	1045	col 6 (A11's side: record(s) named, w): LC-19 MATCH
+B-	L12_INHERITED	1046	col 6 (A11's side: record(s) named, w): GT-11 ISSUE, GT-44 MATCH
+B-	L12_INHERITED	1047	col 6 (A11's side: record(s) named, w): RQ-34 MATCH, RQ-09 ISSUE, RQ-15 ISSUE
+B-	L12_INHERITED	1048	col 6 (A11's side: record(s) named, w): RQ-35 MATCH, RQ-04 ISSUE
+B-	L12_INHERITED	1049	col 6 (A11's side: record(s) named, w): SB-37 MATCH, SB-13 ISSUE, SB-14 ISSUE
+B-	L12_INHERITED	1050	col 6 (A11's side: record(s) named, w): GT-44 MATCH
+B-	L12_INHERITED	1051	col 6 (A11's side: record(s) named, w): GT-41 MATCH, GT-16 ISSUE
+B-	L12_INHERITED	1052	col 6 (A11's side: record(s) named, w): GT-16 ISSUE, GT-42 MATCH
+B-	L12_INHERITED	1053	col 6 (A11's side: record(s) named, w): SH-40 MATCH
+B-	L12_INHERITED	1054	col 6 (A11's side: record(s) named, w): LC-19 MATCH, LC-01 ISSUE
+B-	L12_INHERITED	1055	col 6 (A11's side: record(s) named, w): GT-16 ISSUE, SH-20 ISSUE, LC-15 ISSUE
+B-	L12_INHERITED	1056	col 6 (A11's side: record(s) named, w): GT-14 ISSUE, GT-45 MATCH
+B-	L12_INHERITED	1057	col 6 (A11's side: record(s) named, w): SH-41 MATCH, RQ-41 MATCH
+B-	L12_INHERITED	1058	col 6 (A11's side: record(s) named, w): LC-22 MATCH
+B-	L12_INHERITED	1059	col 6 (A11's side: record(s) named, w): SB-41 MATCH
+B-	L12_INHERITED	1060	col 6 (A11's side: record(s) named, w): GT-42 MATCH, XF-52 MATCH, XF-24 ISSUE
+B-	L12_INHERITED	1061	col 6 (A11's side: record(s) named, w): SB-18 ISSUE
+B-	L12_INHERITED	1062	col 6 (A11's side: record(s) named, w): SB-38 MATCH, SB-07 ISSUE, XF-16 ISSUE, XF-41 MATCH
+B-	L12_INHERITED	1063	col 6 (A11's side: record(s) named, w): SB-02 MATCH, SB-11 ISSUE
+B-	L12_INHERITED	1064	col 6 (A11's side: record(s) named, w): XF-43 MATCH, XF-17 ISSUE
+B-	L12_INHERITED	1065	col 6 (A11's side: record(s) named, w): XF-44 MATCH, XF-45 MATCH, XF-47 MATCH
+B-	L12_INHERITED	1066	col 6 (A11's side: record(s) named, w): XF-39 MATCH, XF-40 MATCH
+B-	L12_INHERITED	1067	col 6 (A11's side: record(s) named, w): XF-43 MATCH, XF-44 MATCH
+B-	L12_INHERITED	1068	col 6 (A11's side: record(s) named, w): GT-01 ISSUE, GT-46 MATCH, FP-15 ISSUE, FP-04 ISSUE, RQ-05 ISSUE, RQ-29 ISSUE
+B-	L12_INHERITED	1069	col 6 (A11's side: record(s) named, w): GT-33 MATCH
+B-	L12_INHERITED	1070	col 6 (A11's side: record(s) named, w): XF-53 MATCH
+B-	L12_INHERITED	1071	col 6 (A11's side: record(s) named, w): SB-40 MATCH, SB-36 MATCH, FP-35 MATCH
+B-	L12_INHERITED	1072	col 6 (A11's side: record(s) named, w): SB-03 ISSUE, FP-35 MATCH
+B-	L12_INHERITED	1073	col 6 (A11's side: record(s) named, w): LC-05 ISSUE
+B-	L12_INHERITED	1074	col 3 (Existing ID (topic and ID, as ): A04 CL-10
+B-	L12_INHERITED	1074	col 6 (A11's side: record(s) named, w): GT-36 MATCH
+B-	L12_INHERITED	1075	col 3 (Existing ID (topic and ID, as ): A04 OA-07
+B-	L12_INHERITED	1075	col 6 (A11's side: record(s) named, w): RQ-06 ISSUE, RQ-11 ISSUE, RQ-22 ISSUE, RQ-29 ISSUE
+B-	L12_INHERITED	1076	col 6 (A11's side: record(s) named, w): LC-06 ISSUE
+B-	L12_INHERITED	1077	col 3 (Existing ID (topic and ID, as ): A05 HA-03
+B-	L12_INHERITED	1077	col 6 (A11's side: record(s) named, w): SB-38 MATCH, SB-07 ISSUE, SB-22 ISSUE, XF-16 ISSUE, XF-43 MATCH
+B-	L12_INHERITED	1078	col 3 (Existing ID (topic and ID, as ): A08 FC-16
+B-	L12_INHERITED	1078	col 6 (A11's side: record(s) named, w): XF-43 MATCH
+B-	L12_INHERITED	1079	col 6 (A11's side: record(s) named, w): LC-12 ISSUE
+B-	L12_OIR_ENTRIES	1089	col 4 (A11's side: record(s) named, w): GT-27 UNKNOWN / NOT ESTABLISHED, GT-06 ISSUE, GT-22 ISSUE
+B-	L12_OIR_ENTRIES	1090	col 4 (A11's side: record(s) named, w): LC-14 ISSUE, XF-35 ISSUE
+B-	L12_OIR_ENTRIES	1091	col 4 (A11's side: record(s) named, w): SH-34 MATCH, SH-31 MATCH
+B-	L12_OIR_ENTRIES	1092	col 4 (A11's side: record(s) named, w): LC-01 ISSUE, RQ-14 ISSUE, XF-03 ISSUE
+B-	L12_OIR_ENTRIES	1093	col 4 (A11's side: record(s) named, w): XF-04 ISSUE
+B-	L12_OIR_ENTRIES	1094	col 4 (A11's side: record(s) named, w): RQ-34 MATCH, RQ-15 ISSUE
+B-	L12_OIR_ENTRIES	1095	col 4 (A11's side: record(s) named, w): LC-14 ISSUE, RQ-15 ISSUE
+B-	L12_OIR_ENTRIES	1096	col 4 (A11's side: record(s) named, w): SH-28 MATCH
+B-	L12_OIR_ENTRIES	1097	col 4 (A11's side: record(s) named, w): SH-28 MATCH
+B-	L12_OIR_ENTRIES	1098	col 4 (A11's side: record(s) named, w): SH-16 ISSUE, LC-08 ISSUE
+B-	L12_OIR_ENTRIES	1099	col 4 (A11's side: record(s) named, w): RQ-20 ISSUE
+B-	L12_OIR_ENTRIES	1100	col 4 (A11's side: record(s) named, w): LC-17 MATCH
+B-	L12_OIR_ENTRIES	1101	col 4 (A11's side: record(s) named, w): GT-09 ISSUE, GT-25 ISSUE, LC-13 ISSUE
+B-	L12_OIR_ENTRIES	1102	col 4 (A11's side: record(s) named, w): SB-11 ISSUE, SB-02 MATCH
+B-	L12_OIR_ENTRIES	1103	col 4 (A11's side: record(s) named, w): LC-12 ISSUE, RQ-07 ISSUE
+B-	L12_OIR_ENTRIES	1104	col 4 (A11's side: record(s) named, w): SH-09 ISSUE
+B-	L12_OIR_ENTRIES	1105	col 4 (A11's side: record(s) named, w): SH-09 ISSUE
+B-	L12_OIR_ENTRIES	1106	col 4 (A11's side: record(s) named, w): SB-20 ISSUE, SH-09 ISSUE
+B-	L12_OIR_ENTRIES	1107	col 4 (A11's side: record(s) named, w): SB-20 ISSUE
+B-	L12_OIR_ENTRIES	1108	col 4 (A11's side: record(s) named, w): SB-07 ISSUE, XF-16 ISSUE
+B-	L12_OIR_ENTRIES	1109	col 4 (A11's side: record(s) named, w): SB-07 ISSUE
+B-	L12_OIR_ENTRIES	1110	col 4 (A11's side: record(s) named, w): LC-18 MATCH, SB-03 ISSUE, SB-04 ISSUE
+B-	L12_OIR_ENTRIES	1112	col 4 (A11's side: record(s) named, w): XF-44 MATCH
+B-	L12_OIR_ENTRIES	1113	col 4 (A11's side: record(s) named, w): XF-17 ISSUE
+B-	L18_CELLS	1847	col 2 (Under the heading): 2.3 The 18 UNKNOWN items and the part-level H34 lists
+B-	L18_CELLS	1847	col 3 (Column (header row), or the cl): Table rows in that subsection (row "AU1")
+B-	L18_CELLS	1847	col 4 (Committed value, as written): 15
+B-	L18_CELLS	1848	col 2 (Under the heading): 2.3 The 18 UNKNOWN items and the part-level H34 lists
+B-	L18_CELLS	1848	col 3 (Column (header row), or the cl): Table rows in that subsection (row "AU3")
+B-	L18_CELLS	1848	col 4 (Committed value, as written): 2
+B-	L18_CELLS	1849	col 2 (Under the heading): 2.2 The 197 points for the AUDIT
+B-	L18_CELLS	1849	col 3 (Column (header row), or the cl): Disposition or outcome, as the part states it (row "A-097")
+B-	L18_CELLS	1850	col 2 (Under the heading): 14.3 Coverage keys
+B-	L18_CELLS	1850	col 3 (Column (header row), or the cl): Part entries by outcome kind (row "A (points for the AUDIT)")
+B-	L18_CELLS	1851	col 2 (Under the heading): 10.1.1 Clone checks, inputs read, code read and searches run
+B-	L18_CELLS	1851	col 3 (Column (header row), or the cl): the clause of the line that holds "L1-1735"
+B-	L11_QUESTIONS	840	col 1 (Question, as labelled in the A): Q1
+B-	L11_QUESTIONS	845	col 1 (Question, as labelled in the A): Q4
+B-	L11_QUESTIONS	846	col 1 (Question, as labelled in the A): Q5
+B-	L11_QUESTIONS	849	col 1 (Question, as labelled in the A): 1
+B-	L11_QUESTIONS	850	col 1 (Question, as labelled in the A): 2
+B-	L11_QUESTIONS	851	col 1 (Question, as labelled in the A): 3a
+B-	L11_QUESTIONS	852	col 1 (Question, as labelled in the A): 3b
+B-	L11_QUESTIONS	853	col 1 (Question, as labelled in the A): 3c
+B-	L11_QUESTIONS	861	col 1 (Question, as labelled in the A): 1
+B-	L11_QUESTIONS	862	col 1 (Question, as labelled in the A): 2
+B-	L11_QUESTIONS	863	col 1 (Question, as labelled in the A): 3
+B-	L11_QUESTIONS	864	col 1 (Question, as labelled in the A): 4
+B-	L11_QUESTIONS	865	col 1 (Question, as labelled in the A): 5a
+B-	L11_QUESTIONS	866	col 1 (Question, as labelled in the A): 5b
+B-	L11_QUESTIONS	867	col 1 (Question, as labelled in the A): 5c
+B-	L07_OIR_B22	1620	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1621	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1622	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1623	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1624	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1625	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1626	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1627	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1628	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1629	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1630	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1631	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1632	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision.
+B-	L07_OIR_B22	1633	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation input
+B-	L07_OIR_B22	1634	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation input
+B-	L07_OIR_B22	1635	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (D
+B-	L07_OIR_B22	1636	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (D
+B-	L07_OIR_B22	1637	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (D
+B-	L07_OIR_B22	1638	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (D
+B-	L07_OIR_B22	1639	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): the seven rows stay unresolved method, coverage and count points. Not a V2 design decision.
+B-	L07_OIR_B22	1640	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independ
+B-	L07_OIR_B22	1641	col 3 (Status (the entry's Status row): OPEN (Rama answered OPEN, 19-Dec-2026): nothing is prepared, installed, activated or applied. Phase 2 investigation input, under Rama's label "Accepte
+B	L13_COMMITS	9 rows; cells not found in TCR line 206: 7
+B-	L13_COMMITS	1224	col 3: 20 T1, nine groups
+B-	L13_COMMITS	1225	col 3: 32 T1, thirteen groups
+B-	L13_COMMITS	1226	col 3: 31 T1, thirteen groups
+B-	L13_COMMITS	1227	col 3: 37 T1, thirteen groups
+B-	L13_COMMITS	1228	col 3: 27 T1, twelve groups
+B-	L13_COMMITS	1229	col 3: 30 T1, twelve groups
+B-	L13_COMMITS	1230	col 3: 17 T1, eight groups
+
+C. LINE CITATIONS (each resolved within its file; for a single line, an ID of the clause stands at the line)
+C line citations: 373; outside their file: 0; single-line citations with IDs in their clause: 49, of them an ID at the line (or the next two) 48, none 1; without an ID in the clause: 290
+C-noid	136	AUDIT 12695	IDs of the clause: P4-S191, P4-S193, P7-S126, P7-S128	allocation notes, as P7-S126 to P7-S128 [refined: records observation O-01, AUDIT lines 12684 and 12695].
+
+D. SECTION CITATIONS (AUDIT n.n, STUDY n.n, Document 0n section n.n): each heading exists
+D section citations read: 270; with no heading of that number: 0
+
+E. IDs (each found in its committed file)
+E record ID: 334 distinct in the record; not found: 0 []
+E OIR entry: 119 distinct in the record; not found: 0 []
+E decision: 20 distinct in the record; not found: 0 []
+E IS number: 124 distinct in the record; not found: 0 []
+E IC number: 32 distinct in the record; not found: 0 []
+E RS number: 15 distinct in the record; not found: 0 []
+E STUDY statement: 295 distinct in the record; not found: 0 []
+E STUDY UNKNOWN item: 18 distinct in the record; not found: 0 []
+E 2.2 to 2.5 key: 306 distinct in the record; not found: 19 ['C-26', 'C-27', 'C-28', 'C-29', 'C-30', 'C-31', 'C-32', 'C-33', 'C-34', 'C-35', 'C-36', 'C-37', 'C-38', 'C-39', 'C-40', 'C-41', 'C-42', 'C-43', 'C-44']
+
+F. HEXADECIMAL TOKENS OF 7 TO 64 CHARACTERS (commit: resolves and is an ancestor of 10a51ac; else a SHA-256 prefix of a pinned or listed file)
+F distinct tokens: 118; commits 36 (not an ancestor of 10a51ac: 0 []); SHA-256 prefixes of pinned or listed files 80; neither 2
+F-	970aabf	lines [15, 38, 40, 42, 322]
+F-	970aabf3c78d777d9d34549e021f7c8e756c7bdb	lines [15, 40]

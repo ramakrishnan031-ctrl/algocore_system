@@ -236,3 +236,13 @@ All pin checks passed (a, b, c by command and by script; d by script). Work cont
   scan: 20 long_token findings, all in my raw/V03_scan.txt, where context excerpts had cut the record's 40-character
   commit IDs; nothing pushed). Fixed in my own code (lib.safe and lib.excerpt; scripts rerun); the rerun at 09:35
   IST printed SAVED AND VERIFIED (967dd205). The common brief's section 6 provides for this case.
+- E5, 21-Dec-2026 between about 09:50 and 09:53 IST (the run's output, raw/V04_citations.txt, carries 09:53 IST):
+  the first run of my script work/v04_citations.py was started with the shell keyword `time` in front
+  (`time python3 -I -B /home/user/a11_step10_fieldwork/check/work/v04_citations.py`), against the common brief's
+  section 4 form, which names only `python3 -I -B <check/work/name.py>`. `time` only reports the run's duration;
+  it runs no other program, writes nothing and changes nothing; the script and its output are the same as without
+  it (the drafting helper's deviation D4 is of the same kind). Not repeated; every later run uses the bare form.
+- Note to the R03 lines of PROGRESS_LOG.md: after the 09:48 IST backup, work/v03_counts.py gained 8 count
+  statements (Status openings and lines 360, 361, 1287, 1531, 1537 to 1540) and was rerun at 09:55 IST: 249 count
+  statements, 248 AGREE, the other with its exception named in place (the 09:47 IST line says 241 and 240). The
+  report's R03 text was brought to the rerun at 09:55 IST. Recorded in the next log line; no line rewritten.

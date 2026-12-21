@@ -1,0 +1,310 @@
+V03 INVENTORY - tables and count phrases of the record (pinned SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810)
+
+A. TABLES (start line | name | data rows | header)
+A	207	L05_NOT_CONFIRMED	67	Key | Part and place | STUDY point (manifest line, to its first " / ") | Kind, AUDIT 14.3 order | Opening word | Record(s) | AUDIT line
+A	283	L05_13_2_STUDY	24	AUDIT line | Part (13.2 heading) | Row (first cell) | STUDY statement IDs as written (a range gives its two ends)
+A	331	L08_STUDY_U	18	Item | Subject (the item's opening words, to its first ":" or " (") | STUDY line
+A	383	L02_TOTALS	8	Part | ISSUE | UNKNOWN / NOT ESTABLISHED | MATCH | Records
+A	400	L02_MATCH	7	Part | MATCH records | IDs, rows of the n.4 tables | IDs, blocks in n.4 whose result field begins with MATCH
+A	424	L03_KD_PRINTED	8	Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered ((a) fails) | not stated in the result field | "latent" (r
+A	443	L03_KD_DERIVED	6	KNOWN DEFECT class (AUDIT 14.2's column) | Record blocks, derived (INTERPRETATION) | of them ISSUE and UNKNOWN / NOT ESTABLISHED records | of them MAT
+A	464	L09_ISSUES_AU1	20	Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries
+A	491	L09_ISSUES_AU2	32	Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries
+A	530	L09_ISSUES_AU3	31	Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries
+A	568	L09_ISSUES_AU4	37	Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries
+A	612	L09_ISSUES_AU5	27	Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries
+A	646	L09_ISSUES_AU6	30	Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries
+A	683	L09_ISSUES_AU7	17	Record | Result, as headed in the AUDIT | Finding (the record's title, as headed) | Treatment group (AFR) | OIR entries
+A	711	L08_UNKNOWN_RECORDS	14	Record | Part | Result, as headed in the AUDIT | Subject (the heading) | AFR status (cell 15) | OIR entries naming the record (summary table) | AUDIT 
+A	734	L08_AUDIT_2_3	18	Key | Part and place | STUDY item | Disposition or outcome, as the part states it (shortened where marked "(…)") | Record(s) | AUDIT line
+A	761	L08_AUDIT_2_3_PARTS	7	Part | Place of the part's UNKNOWN items and H34 list | Table rows in that subsection
+A	779	L10_IC	32	IC | Record (part) | Result of the record | What conflicts (quoted from the record; shortened where marked "(…)") | IS numbers | Line of the intent-so
+A	823	L11_QUESTIONS	51	Part (section) | Question, as labelled in the AUDIT | Record(s) named in its row | OIR entry | AUDIT line
+A	881	L11_OTHER	10	Item | As the OIR summary row names it | OIR entry
+A	909	L12_INHERITED	169	Key | Kind | Ledger ID | Existing ID (topic and ID, as written) | Part and place | Also | A11's side: record(s) named, with result | AUDIT line
+A	1087	L12_OIR_ENTRIES	29	Key | Register entry | Part and place | Treatment, as the part states it (to its first "(" or ";") | A11's side: record(s) named, with result | AUDIT 
+A	1125	L12_13_1	27	13.1 heading, as written | Rows | Parts and places of the rows (rows each) | AUDIT lines
+A	1175	L13_BATCHES	26	Paragraph | AFR line | Date, as written | ISSUE findings, as the paragraph states | Treatment groups (counted) | Records named in treatment answers (c
+A	1221	L13_COMMITS	9	Unit | Answered, as written | Read-back, as written | ISSUE findings, treatment and groups, as written | Open Issues Register entries, as written | De
+A	1254	L10_RS	15	RS | IS | Kind | Source | Date | What it records (quoted; shortened where marked "(…)") | Label | Cited by (parts) | Line of the intent-sources file
+A	1291	L14_GROUPS	80	Group | Group title, as written | Records, in the order named | Rama's choice, as written | Treatment cell (AFR cell 14) | Status (AFR cell 15)
+A	1378	L14_UNKNOWN	14	Entry | AFR line | Treatment cell (cell 14), as written | Status (cell 15), as written
+A	1401	L14_RECOMMENDATIONS	80	Group | Label, as written (the group's first list line) | Recommendation, word for word | AFR line(s)
+A	1488	L14_BATCH_NOTES	8	Paragraph | AFR line | Recorded for the batch, beyond the group recommendations, as written
+A	1505	L14_B22	3	Entry | Resolution, part (4), as written | OIR line
+A	1523	-	5	Kind | Entries
+A	1544	L07_OIR_Q	61	Entry | Kind (as the summary row names it) | Batch, label (heading) | Subject (heading) | Records named in the summary row | Status (summary table) | 
+A	1618	L07_OIR_B22	22	Entry | Heading | Records named in the summary row | Status (the entry's Status row) | OIR line
+A	1649	L15_13_2_PARTS	8	13.2 heading, as written | AUDIT lines
+A	1662	L15_13_2_RES10	8	Item | As 13.2 quotes it | AUDIT line | Open Issues Register entry
+A	1685	L15_15_4	18	# | Kind | Subject | Status, as written | AUDIT line | Open Issues Register entry
+A	1717	L16_U_ITEMS	18	STUDY item | AUDIT 2.3 key | Part and place | Records the part names, with result | UNKNOWN / NOT ESTABLISHED records among them: AFR line and status 
+A	1760	-	7	Group | Rows
+A	1772	L17_DEVIATIONS	58	ID | Group, as recorded | Date and time, as recorded | Short label, as written | Status, as recorded | Where the committed files keep the detail
+A	1845	L18_CELLS	5	Cell | AUDIT line | Under the heading | Column (header row), or the clause | Committed value, as written | Candidate value (Claude's step-10 notes, wo
+A	1864	L20_PLACES	9	Section | Cell(s) | Words matched | Excerpt of the line
+A	1908	-	13	Figure (plan and brief) | This record's count | Unit | Script
+A	1931	-	9	Condition (Document 04, section 11) | Position at 10a51ac, as recorded
+A	1951	L07_OIR_CLOSURE	85	Entry | Question or discrepancy (OIR line) | Impact | Evidence | Owner | Next action | Status (the entry's Status row, to its first sentence)
+A	2051	L19_FILES	33	Committed file (path under the repository) | SHA-256, first 8 | Last commit (as pinned)
+A	2093	L19_SCRIPTS	24	Script | SHA-256 | Exact command | Input commit | Inputs (pinned SHA-256, first 8) | Raw output file (SHA-256) | Output count
+A	2130	L19_WORKING	3	Working material (not committed; D-17) | SHA-256, first 8
+tables: 48 (script-made, with a Source line: 44)
+
+B. COUNT PHRASES OUTSIDE THE TABLES (line | kind | number | phrase)
+B	7	label	5	helper of D-58 (2) (method M1; Claude Opus 5.5 at
+B	9	phrase	two	two committed sources
+B	11	phrase	8	8 characters)
+B	12	phrase	nine	nine evidence files
+B	18	phrase	nine	nine evidence files;
+B	26	phrase	four	four parts
+B	30	phrase	one	one decision
+B	32	phrase	six	six classifications of Document
+B	34	phrase	five	five cells
+B	40	label	11	REFERENCE ONLY. The STUDY read it statically on 11 and 12-Dec-2026
+B	42	label	1	HISTORICAL accounts (AUDIT 1.9, line 75; STUDY 1.6, line
+B	42	label	1	production-effective values are UNKNOWN throughout (STUDY 1.6; P7-S064
+B	46	label	1	AUDIT's security statements are theirs (STUDY 1.9, line
+B	51	phrase	seven	seven parts
+B	51	phrase	three	three statements
+B	51	phrase	five	five AUDIT correction candidates,
+B	52	phrase	seven	seven parts
+B	52	phrase	nine	nine evidence files:
+B	53	phrase	seven	seven parts
+B	54	phrase	three	three STUDY items
+B	54	phrase	194	194 ISSUE
+B	56	phrase	33	33 files
+B	68	phrase	180	180 s drop runs
+B	70	label	6	writes are at P4-S136 to P4-S146 (STUDY 6.8), the
+B	70	label	9	A12 handoff at P7-S044 to P7-S053 (STUDY 9.5).
+B	76	label	1	statement KNOWN DEFECT (provisional) (STUDY 1.7, line
+B	80	phrase	One	One entry
+B	80	phrase	nine	nine evidence files
+B	84	phrase	six	six calls ignore the value;
+B	84	phrase	one	one point",
+B	87	label	0	the SL leg, and the caller records verdict 0, "TGT
+B	93	phrase	seven	seven L1 items
+B	93	phrase	four	four M1 records
+B	98	phrase	one	one class,
+B	108	phrase	six	six M1 records
+B	121	phrase	21	21 primary L1 items,
+B	121	phrase	eleven	eleven M1 records
+B	136	phrase	27	27 primary items,
+B	136	phrase	eight	eight M1 records
+B	152	phrase	20	20 primary L1 items
+B	152	phrase	ten	ten M1 records
+B	152	label	19	consolidated in P7-S129 and P7-S130 (STUDY 19.1) [refined:
+B	165	phrase	four	four tables
+B	166	phrase	12	12 primary L1 items,
+B	166	phrase	six	six M1 records
+B	166	label	19	words, STUDY line 582), as P7-S131 (STUDY 19.2).
+B	177	phrase	one	one row
+B	185	label	1	The A10 line (D-52 D1; D-49 Q1 (b); STUDY 1.2, line
+B	186	label	1	A12 line (Index entry A11, line 150; STUDY 1.2; AUDIT
+B	186	label	9	GTT to A12, is tabulated at P7-S044 (STUDY 9.5; P7-S044
+B	186	label	19	P7-S130 and P7-S132 is OPEN FOR RAMA (STUDY 19.1) and
+B	187	label	1	- The other boundaries (STUDY 1.2 and
+B	187	label	7	(`scripts/t2_cnc_gtt_realtest.py`, mapped only), boundary only (STUDY 7.11, 8.10
+B	188	label	14	- The boundary map (STUDY 14, FACT):
+B	189	label	14	- A lead outside A11 (STUDY 14, pointer
+B	190	label	1	- Live only (STUDY 1.2; AUDIT
+B	191	label	1	classification, status or treatment is changed (STUDY 1.2).
+B	197	phrase	197	197 points
+B	199	phrase	197	197 rows
+B	199	phrase	one	one per point;
+B	199	phrase	one	one row",
+B	200	phrase	two	two conventions,
+B	201	phrase	one	one of the five cells
+B	202	phrase	four	four words
+B	202	phrase	one	one of the five cells
+B	203	phrase	41	41 points:
+B	203	phrase	38	38 cells
+B	203	phrase	four	four words
+B	203	phrase	32	32 count
+B	203	label	14	32 count as EXTENDED and 6 as NARROWED by 14.3's order),
+B	203	label	14	"OPEN FOR RAMA" and "allocation note" by 14.3's order)
+B	204	phrase	four	four LIMIT_TRIPLE entry
+B	205	phrase	67	67 points
+B	205	phrase	130	130 points
+B	312	phrase	one	one point"
+B	320	phrase	five	five existing legacy technical records"
+B	321	phrase	one	one of the Document
+B	321	phrase	7	7 parts
+B	321	phrase	41	41 IS numbers
+B	322	phrase	two	two dormant files'
+B	323	phrase	7	7 parts
+B	323	phrase	3	3 IS numbers
+B	354	phrase	one	one AUDIT part
+B	359	phrase	three	three statements
+B	373	phrase	eight	eight steps
+B	374	phrase	Seven	Seven parts,
+B	375	phrase	13	13 adopted proposals
+B	375	phrase	one	one finding,
+B	375	phrase	one	one count"
+B	398	phrase	121	121 MATCH records
+B	417	phrase	five	five contested readings
+B	422	phrase	212	(212 blocks:
+B	422	phrase	208	208 ISSUE
+B	422	phrase	4	4 MATCH blocks
+B	437	phrase	5	5 record
+B	437	phrase	119	119 record
+B	437	phrase	87	87 record
+B	437	phrase	1	1 record
+B	437	phrase	129	129 records;
+B	437	phrase	13	13 records
+B	437	phrase	three	(three records,
+B	437	label	0	Totals, with their units: KNOWN DEFECT given 0; contested
+B	441	phrase	119	119 record
+B	441	phrase	117	117 ISSUE
+B	441	phrase	87	87 record
+B	441	phrase	85	85 records
+B	441	label	14	and its script is not committed. Applying 14.2's stated
+B	456	phrase	129	129 nor either record.
+B	460	phrase	One	One row
+B	460	phrase	22	22 headings
+B	460	phrase	13	13 to 15 name
+B	460	phrase	174	174 of the 194 records;
+B	709	phrase	14	14 records
+B	730	phrase	18	18 UNKNOWN items
+B	732	phrase	one	one part
+B	732	phrase	one	one per item;
+B	759	phrase	two	two of the five cells
+B	777	phrase	32	32 rows,
+B	777	label	26	of the record named (unit: rows): ISSUE 26, MATCH
+B	777	label	6	record named (unit: rows): ISSUE 26, MATCH 6. The
+B	820	phrase	five	five sub-questions in batch
+B	820	phrase	five	five contested KNOWN DEFECT readings
+B	820	phrase	one	one Open Issues
+B	820	label	19	- The STUDY's items OPEN FOR RAMA (STUDY 19.1; AUDIT
+B	821	phrase	one	one entry,
+B	821	phrase	one	one question.
+B	821	phrase	Two	Two rows
+B	896	phrase	one	one of these entries
+B	904	phrase	169	169 rows
+B	904	phrase	one	one per inherited item
+B	904	phrase	one	one per key
+B	904	phrase	169	(169 inherited items)
+B	1085	phrase	29	29 rows
+B	1085	phrase	one	one per key
+B	1085	phrase	29	(29 earlier-topic entries)
+B	1085	phrase	one	one of these entries
+B	1085	label	25	(C-b1 to C-b4). The AUDIT states the same 25 and 4
+B	1123	phrase	two	two topics
+B	1123	phrase	27	27 headings.
+B	1123	phrase	Twenty	Twenty are "Owner topic
+B	1123	phrase	106	106 rows.
+B	1123	phrase	Seven	Seven are "Other part
+B	1123	phrase	18	18 rows;
+B	1123	phrase	124	124 rows
+B	1123	phrase	four	four rows
+B	1123	label	5	crossing relied on (section 11.2.6 — Table 5)". The
+B	1165	phrase	194	194 ISSUE
+B	1166	phrase	one	one treatment
+B	1167	phrase	one	"one register
+B	1169	phrase	one	one combined answer
+B	1169	phrase	one	one register
+B	1173	phrase	one	one combined answer
+B	1209	phrase	146	146 treatment
+B	1210	phrase	194	194 records
+B	1210	phrase	194	194 records
+B	1211	phrase	80	80 treatment
+B	1212	phrase	194	194 records,
+B	1219	phrase	nine	nine units:
+B	1235	phrase	194	194 ISSUE
+B	1235	phrase	nine	nine register
+B	1235	label	16	equal the Audit Findings Register counts in 16.1. The
+B	1246	phrase	five	five AUDIT correction candidates
+B	1246	phrase	one	one decision
+B	1252	phrase	15	15 RS rows
+B	1252	phrase	one	one per RS number),
+B	1252	label	14	once. By label, as recorded: HISTORICAL 14; "project
+B	1274	phrase	8	8 added no statement
+B	1278	phrase	2	2 proposal
+B	1284	phrase	80	80 groups
+B	1284	phrase	194	194 records
+B	1286	phrase	193	193 records
+B	1286	phrase	One	One has other wording,
+B	1376	phrase	14	14 entries).
+B	1399	phrase	one	one line
+B	1399	phrase	80	80 of 80 groups
+B	1486	phrase	8	8 passages).
+B	1503	phrase	three	three entries
+B	1503	phrase	3	(3 entries).
+B	1519	phrase	61	61 entries
+B	1535	phrase	61	61 entries
+B	1535	of	61/61	Status cell of all 61 entries (61 of 61) says "Rama answered
+B	1542	phrase	three	three STUDY items
+B	1612	phrase	one	one entry
+B	1616	phrase	22	22 entries
+B	1616	of	22/22	summary Status cell of every one (22 of 22) says "Rama answered
+B	1647	phrase	8	8 headings
+B	1647	phrase	8	8 items
+B	1647	phrase	seven	seven records
+B	1647	phrase	one	one answer
+B	1647	label	6	(B8 to B20, one answer for all). Section 6.2 lists
+B	1677	phrase	18	18 rows
+B	1679	label	3	- By kind, as written: POINT FOR CLAUDE 3; POINT
+B	1679	label	1	(coverage) 1; Open point (counts) 1; Open point 1; Deviation
+B	1681	phrase	seven	seven cells,
+B	1683	phrase	seven	seven rows
+B	1710	phrase	Two	Two sets
+B	1712	phrase	18	18 UNKNOWN items,
+B	1715	phrase	two	two sets.
+B	1715	phrase	18	18 rows
+B	1715	phrase	one	one per STUDY item).
+B	1715	label	7	records), 7 are named in some 2.3 row. The other 7, FP-16,
+B	1752	phrase	three	three events that A11-82 records
+B	1758	phrase	58	58 rows
+B	1770	phrase	200	200 characters
+B	1841	phrase	one	one decision
+B	1841	phrase	five	five AUDIT correction candidates
+B	1843	phrase	five	five cells
+B	1855	phrase	five	five change
+B	1855	phrase	five	five AUDIT correction candidates
+B	1855	phrase	197	197 points
+B	1855	phrase	208	208 Audit Findings
+B	1855	phrase	one	one decision
+B	1855	phrase	five	five cells
+B	1860	phrase	five	five cells
+B	1862	phrase	one	one of the five cells.**
+B	1880	phrase	five	five correction candidates
+B	1880	phrase	two	"two readings
+B	1882	phrase	197	197 points,
+B	1882	phrase	two	two conventions**
+B	1882	phrase	one	one per row
+B	1882	phrase	197	197 rows;
+B	1885	phrase	38	38 cells
+B	1885	phrase	two	two dispositions;
+B	1885	phrase	two	two conventions
+B	1885	phrase	41	41 keys
+B	1886	phrase	two	two units**
+B	1887	phrase	212	212 blocks,
+B	1887	phrase	208	208 ISSUE
+B	1887	phrase	119	119 blocks;
+B	1887	phrase	87	87 blocks.
+B	1888	phrase	208	208 ISSUE
+B	1888	phrase	117	117 records
+B	1888	phrase	119	119 blocks
+B	1888	phrase	87	87 blocks
+B	1889	label	14	- The per-block placement is derived by 14.2's stated
+B	1890	phrase	212	212 blocks
+B	1890	phrase	four	four MATCH records"
+B	1891	phrase	Two	Two committed texts
+B	1897	phrase	129	129 "latent" records
+B	1903	phrase	Two	Two committed sources
+B	1903	phrase	five	five cells
+B	1903	phrase	two	two readings
+B	1903	phrase	Two	Two differences of wording
+B	1904	phrase	20	20 records,
+B	1925	label	23	- Candidates for 23.1 (for
+B	1946	phrase	85	85 A11 entries:
+B	1946	phrase	five	five fields of Document
+B	1947	phrase	85	(85 entries,
+B	1947	phrase	25	25 earlier entries
+B	1947	phrase	three	three entries
+B	1949	phrase	Two	Two items
+B	1949	phrase	five	five AUDIT cells
+B	2049	phrase	33	33 committed files
+B	2049	phrase	8	8 characters)
+B	2091	phrase	one	one row
+count phrases: 255

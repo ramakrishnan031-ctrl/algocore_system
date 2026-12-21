@@ -197,6 +197,27 @@ def table_name(t):
     return m.group(1) if m else ""
 
 
+LONG_RX = re.compile(r"[A-Za-z0-9]{32,}")
+HEX_FULL = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+
+
+def safe(s):
+    """a run of 32 or more letters and digits that is not a full commit ID or SHA-256 value is cut to its first 8
+    characters and marked (so that no output of mine holds a long token; common brief, section 5)"""
+    return LONG_RX.sub(lambda m: m.group(0) if HEX_FULL.match(m.group(0)) else m.group(0)[:8] + "(cut)", s)
+
+
+def excerpt(line, start, end):
+    """line[start:end], widened to whitespace so that no token is cut, then made safe"""
+    start = max(0, start)
+    end = min(len(line), end)
+    while start > 0 and not line[start - 1].isspace():
+        start -= 1
+    while end < len(line) and not line[end].isspace():
+        end += 1
+    return safe(line[start:end])
+
+
 def write_raw(name, out_lines):
     os.makedirs(RAW, exist_ok=True)
     p = os.path.join(RAW, name)

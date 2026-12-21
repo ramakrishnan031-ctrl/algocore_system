@@ -1,0 +1,166 @@
+V09 SECURITY AND THE IDENTIFIER RULES - check R9 (step10-checker, own scripts)
+
+A. IDENTIFIER PATTERNS IN EVERY FILE UNDER draft/ (pattern, file, line, token cut to 8 characters)
+A files read: 85; findings outside work/cache/: 0; findings inside work/cache/ (copies of committed files, not the drafting helper's text): 0
+
+B. COMMIT IDs AND SHA-256 VALUES WRITTEN WITH A LENGTH OTHER THAN 8, 40 OR 64
+B record: 119 places (28 distinct tokens: 10a51ac x43, 5b97a5a x15, 08b3bcb x8, e00a1e4 x5, 970aabf x5, 35a0516 x5, dcdc0c5 x4, 84749ee x3, b931af7 x2, 6574d4c x2, 8da2d19 x2, b25c7e1 x2, b41006e x2, 6bc2dd2 x2, 946468c x2, b243758 x2, cdb0ee5 x2, 95abcca x2, 3d46edb x2, 1bbf18a x1, c9065ff x1, 1863dad x1, b1befd7 x1, 7059055 x1, bd43e29 x1, 32b5509 x1, 8a9c161 x1, 4ead07a x1); inside quoted or 'as written' text: 13; in the file's own words: 106
+B-	record	3	10a51ac	7 characters	commit	no
+B-	record	11	10a51ac	7 characters	commit	no
+B-	record	12	5b97a5a	7 characters	commit	no
+B-	record	12	5b97a5a	7 characters	commit	no
+B-	record	12	e00a1e4	7 characters	commit	no
+B-	record	12	84749ee	7 characters	commit	no
+B-	record	13	b931af7	7 characters	commit	no
+B-	record	13	10a51ac	7 characters	commit	no
+B-	record	13	10a51ac	7 characters	commit	no
+B-	record	13	10a51ac	7 characters	commit	no
+B-	record	13	dcdc0c5	7 characters	commit	no
+B-	record	14	08b3bcb	7 characters	commit	no
+B-	record	14	08b3bcb	7 characters	commit	no
+B-	record	14	6574d4c	7 characters	commit	no
+B-	record	14	08b3bcb	7 characters	commit	no
+B-	record	14	08b3bcb	7 characters	commit	no
+B-	record	14	dcdc0c5	7 characters	commit	no
+B-	record	14	8da2d19	7 characters	commit	no
+B-	record	14	b25c7e1	7 characters	commit	no
+B-	record	14	b41006e	7 characters	commit	no
+B-	record	14	6bc2dd2	7 characters	commit	no
+B-	record	14	946468c	7 characters	commit	no
+B-	record	14	b243758	7 characters	commit	no
+B-	record	14	cdb0ee5	7 characters	commit	no
+B-	record	14	95abcca	7 characters	commit	no
+B-	record	14	3d46edb	7 characters	commit	no
+B-	record	15	970aabf	7 characters	commit (the legacy baseline, not in REPO)	no
+B-	record	34	e00a1e4	7 characters	commit	no
+B-	record	34	10a51ac	7 characters	commit	no
+B-	record	38	970aabf	7 characters	commit (the legacy baseline, not in REPO)	no
+B-	record	40	970aabf	7 characters	commit (the legacy baseline, not in REPO)	no
+B-	record	42	970aabf	7 characters	commit (the legacy baseline, not in REPO)	no
+B-	record	52	5b97a5a	7 characters	commit	no
+B-	record	53	e00a1e4	7 characters	commit	no
+B-	record	53	84749ee	7 characters	commit	no
+B-	record	56	10a51ac	7 characters	commit	no
+B-	record	322	970aabf	7 characters	commit (the legacy baseline, not in REPO)	no
+B-	record	1219	10a51ac	7 characters	commit	no
+B-	record	1221	10a51ac	7 characters	commit	no
+B-	record	1223	1bbf18a	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1224	c9065ff	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1225	1863dad	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1226	b1befd7	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1227	7059055	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1228	bd43e29	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1229	32b5509	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1230	8a9c161	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1231	4ead07a	7 characters	commit	in a cell headed 'Commit verified by ChatGPT, as written', its text not found in a committed file
+B-	record	1813	35a0516	7 characters	commit	in a cell headed 'Short label, as written', its text found in OIR
+B-	record	1843	10a51ac	7 characters	commit	no
+B-	record	1843	35a0516	7 characters	commit	no
+B-	record	1843	35a0516	7 characters	commit	no
+B-	record	1843	10a51ac	7 characters	commit	no
+B-	record	1851	35a0516	7 characters	commit	in a cell headed "Candidate value (Claude's step-10 notes, working m": working material, not a committed file
+B-	record	1851	5b97a5a	7 characters	commit	in a cell headed "Candidate value (Claude's step-10 notes, working m": working material, not a committed file
+B-	record	1929	10a51ac	7 characters	commit	no
+B-	record	1931	10a51ac	7 characters	commit	no
+B-	record	1933	5b97a5a	7 characters	commit	no
+B-	record	1933	e00a1e4	7 characters	commit	no
+B-	record	2045	10a51ac	7 characters	commit	no
+B-	record	2049	10a51ac	7 characters	commit	inside a quotation not found in a committed file
+B-	record	2053	e00a1e4	7 characters	commit	no
+B-	record	2054	5b97a5a	7 characters	commit	no
+B-	record	2055	84749ee	7 characters	commit	no
+B-	record	2056	5b97a5a	7 characters	commit	no
+B-	record	2057	5b97a5a	7 characters	commit	no
+B-	record	2058	5b97a5a	7 characters	commit	no
+B-	record	2059	5b97a5a	7 characters	commit	no
+B-	record	2060	5b97a5a	7 characters	commit	no
+B-	record	2061	5b97a5a	7 characters	commit	no
+B-	record	2062	5b97a5a	7 characters	commit	no
+B-	record	2063	5b97a5a	7 characters	commit	no
+B-	record	2064	5b97a5a	7 characters	commit	no
+B-	record	2065	b931af7	7 characters	commit	no
+B-	record	2066	10a51ac	7 characters	commit	no
+B-	record	2067	10a51ac	7 characters	commit	no
+B-	record	2068	10a51ac	7 characters	commit	no
+B-	record	2069	dcdc0c5	7 characters	commit	no
+B-	record	2070	08b3bcb	7 characters	commit	no
+B-	record	2071	08b3bcb	7 characters	commit	no
+B-	record	2072	6574d4c	7 characters	commit	no
+B-	record	2073	08b3bcb	7 characters	commit	no
+B-	record	2074	08b3bcb	7 characters	commit	no
+B-	record	2075	dcdc0c5	7 characters	commit	no
+B-	record	2076	b25c7e1	7 characters	commit	no
+B-	record	2077	b41006e	7 characters	commit	no
+B-	record	2078	6bc2dd2	7 characters	commit	no
+B-	record	2079	946468c	7 characters	commit	no
+B-	record	2081	b243758	7 characters	commit	no
+B-	record	2082	cdb0ee5	7 characters	commit	no
+B-	record	2083	95abcca	7 characters	commit	no
+B-	record	2084	3d46edb	7 characters	commit	no
+B-	record	2085	8da2d19	7 characters	commit	no
+B-	record	2091	10a51ac	7 characters	commit	no
+B-	record	2095	10a51ac	7 characters	commit	no
+B-	record	2096	10a51ac	7 characters	commit	no
+B-	record	2097	10a51ac	7 characters	commit	no
+B-	record	2098	10a51ac	7 characters	commit	no
+B-	record	2099	10a51ac	7 characters	commit	no
+B-	record	2100	10a51ac	7 characters	commit	no
+B-	record	2101	10a51ac	7 characters	commit	no
+B-	record	2102	10a51ac	7 characters	commit	no
+B-	record	2103	10a51ac	7 characters	commit	no
+B-	record	2104	10a51ac	7 characters	commit	no
+B-	record	2105	10a51ac	7 characters	commit	no
+B-	record	2106	10a51ac	7 characters	commit	no
+B-	record	2107	10a51ac	7 characters	commit	no
+B-	record	2108	10a51ac	7 characters	commit	no
+B-	record	2109	10a51ac	7 characters	commit	no
+B-	record	2110	10a51ac	7 characters	commit	no
+B-	record	2111	10a51ac	7 characters	commit	no
+B-	record	2112	10a51ac	7 characters	commit	no
+B-	record	2113	10a51ac	7 characters	commit	no
+B-	record	2113	35a0516	7 characters	commit	no
+B-	record	2114	10a51ac	7 characters	commit	no
+B-	record	2115	10a51ac	7 characters	commit	no
+B-	record	2116	10a51ac	7 characters	commit	no
+B-	record	2117	10a51ac	7 characters	commit	no
+B-	record	2118	10a51ac	7 characters	commit	no
+B draft/START_LOG.md: 33 places (17 distinct tokens: 5b97a5a x10, 10a51ac x4, 08b3bcb x4, dcdc0c5 x2, e00a1e4 x1, 84749ee x1, b931af7 x1, 6574d4c x1, b25c7e1 x1, b41006e x1, 6bc2dd2 x1, 946468c x1, b243758 x1, cdb0ee5 x1, 95abcca x1, 3d46edb x1, 8da2d19 x1); inside quoted or 'as written' text: 0; in the file's own words: 33
+B-	draft/START_LOG.md	53	10a51ac	7 characters	commit	no
+B-	draft/START_LOG.md	55	e00a1e4	7 characters	commit	no
+B-	draft/START_LOG.md	56	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	57	84749ee	7 characters	commit	no
+B-	draft/START_LOG.md	58	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	59	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	60	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	61	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	62	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	63	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	64	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	65	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	66	5b97a5a	7 characters	commit	no
+B-	draft/START_LOG.md	67	b931af7	7 characters	commit	no
+B-	draft/START_LOG.md	68	10a51ac	7 characters	commit	no
+B-	draft/START_LOG.md	69	10a51ac	7 characters	commit	no
+B-	draft/START_LOG.md	70	10a51ac	7 characters	commit	no
+B-	draft/START_LOG.md	71	dcdc0c5	7 characters	commit	no
+B-	draft/START_LOG.md	72	08b3bcb	7 characters	commit	no
+B-	draft/START_LOG.md	73	08b3bcb	7 characters	commit	no
+B-	draft/START_LOG.md	74	6574d4c	7 characters	commit	no
+B-	draft/START_LOG.md	75	08b3bcb	7 characters	commit	no
+B-	draft/START_LOG.md	76	08b3bcb	7 characters	commit	no
+B-	draft/START_LOG.md	77	dcdc0c5	7 characters	commit	no
+B-	draft/START_LOG.md	78	b25c7e1	7 characters	commit	no
+B-	draft/START_LOG.md	79	b41006e	7 characters	commit	no
+B-	draft/START_LOG.md	80	6bc2dd2	7 characters	commit	no
+B-	draft/START_LOG.md	81	946468c	7 characters	commit	no
+B-	draft/START_LOG.md	83	b243758	7 characters	commit	no
+B-	draft/START_LOG.md	84	cdb0ee5	7 characters	commit	no
+B-	draft/START_LOG.md	85	95abcca	7 characters	commit	no
+B-	draft/START_LOG.md	86	3d46edb	7 characters	commit	no
+B-	draft/START_LOG.md	87	8da2d19	7 characters	commit	no
+B draft/DRAFTER_SELF_CHECK_2026-12-20.txt: 5 places (2 distinct tokens: 10a51ac x4, e00a1e4 x1); inside quoted or 'as written' text: 0; in the file's own words: 5
+B-	draft/DRAFTER_SELF_CHECK_2026-12-20.txt	3	10a51ac	7 characters	commit	no
+B-	draft/DRAFTER_SELF_CHECK_2026-12-20.txt	44	e00a1e4	7 characters	commit	no
+B-	draft/DRAFTER_SELF_CHECK_2026-12-20.txt	47	10a51ac	7 characters	commit	no
+B-	draft/DRAFTER_SELF_CHECK_2026-12-20.txt	49	10a51ac	7 characters	commit	no
+B-	draft/DRAFTER_SELF_CHECK_2026-12-20.txt	54	10a51ac	7 characters	commit	no

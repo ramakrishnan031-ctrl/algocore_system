@@ -370,8 +370,42 @@ step-10 notes (A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt, work
   as a reference ("Both are of the kind of C-19 to C-37"), and A11-83's names C-27 and C-36 as examples of a pattern
   check; neither records them as its own.
 
-R09. Security and the identifier scan
-STATUS: IN PROGRESS
+R09. Security and the identifier scan — DIFFERENCE S10-X08, S10-X09, S10-X10
+Script and raw file: work/v09_security.py -> raw/V09_security.txt (own code; patterns written from the common
+brief's section 5; the tools' scanner is neither run by me nor copied; read-only git rev-parse in REPO).
+- Identifier scan: my patterns (e-mail, IPv4, account-like IDs of 2 or 3 capitals and 3 or 4 digits, key
+  fingerprints, absolute machine paths, secret assignments, long tokens other than 40 or 64 lower-case hex) over all
+  85 files under draft/: 0 findings (0 also inside work/cache/, the copies of committed files). Each backup of mine
+  today copied draft/ with my folder and its scan printed FINDINGS 0 (for example "SCANNED 148 files; FINDINGS 0" at
+  10:24 IST). Personal names cannot be found by a pattern; in the parts of the record read for R1 to R8 the only
+  personal name is Rama's (section 9).
+- The rule on commit IDs and SHA-256 values (written in full, 40 or 64 lower-case hex, or as the first 8 characters):
+  every place where one is written with another length is listed below by token and line; all are commit IDs of 7
+  characters (no SHA-256 value has another length). A token counts when it resolves as a commit in REPO, is the
+  legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb, or begins a pinned or listed SHA-256 value; an all-digit
+  token counts where its full form or the word "commit" stands on the line (7059055, line 1227). Whether a place
+  stands inside text quoted from a committed file is given for each group.
+Differences:
+- S10-X08: the record, 119 places (28 commit IDs of 7 characters): 10a51ac at lines 3, 11, 13 (three times), 34, 56,
+  1219, 1221, 1843 (twice), 1929, 1931, 2045, 2049, 2066 to 2068, 2091 and 2095 to 2118 (one per line); 5b97a5a at
+  12 (twice), 52, 1851, 1933, 2054 and 2056 to 2064; 08b3bcb at 14 (four times), 2070, 2071, 2073, 2074; e00a1e4 at
+  12, 34, 53, 1933, 2053; 970aabf at 15, 38, 40, 42, 322; 35a0516 at 1813, 1843 (twice), 1851, 2113; dcdc0c5 at 13,
+  14, 2069, 2075; 84749ee at 12, 53, 2055; b931af7 at 13, 2065; cdb0ee5 at 14, 2082; b41006e at 14, 2077; b25c7e1 at
+  14, 2076; b243758 at 14, 2081; 95abcca at 14, 2083; 946468c at 14, 2079; 8da2d19 at 14, 2085; 6bc2dd2 at 14, 2078;
+  6574d4c at 14, 2072; 3d46edb at 14, 2084; and, one place each, 1bbf18a (1223), 1863dad (1225), b1befd7 (1226),
+  7059055 (1227), bd43e29 (1228), 32b5509 (1229), 8a9c161 (1230), 4ead07a (1231), c9065ff (1224). Inside text quoted
+  from a committed file: the nine commits of L13_COMMITS' column "Commit verified by ChatGPT, as written" (lines 1223
+  to 1231), each written so in TCR line 206 (the cell adds the date in brackets; the full 40-character ID stands in
+  the next column), and 35a0516 at line 1813 (a label quoted from the OIR). At line 1851 two tokens stand in a cell
+  quoted from Claude's step-10 notes (working material, not committed). The other 107 places are the record's own
+  words (the header's sources, section 1, the evidence index of section 25, the closure table, line 2049's command
+  form).
+- S10-X09: draft/START_LOG.md, 33 places, all in its own words: 5b97a5a at lines 56 and 58 to 66; 10a51ac at 53, 68,
+  69, 70; 08b3bcb at 72, 73, 75, 76; dcdc0c5 at 71, 77; e00a1e4 at 55; 84749ee at 57; b931af7 at 67; 6574d4c at 74;
+  b25c7e1 at 78; b41006e at 79; 6bc2dd2 at 80; 946468c at 81; b243758 at 83; cdb0ee5 at 84; 95abcca at 85; 3d46edb at
+  86; 8da2d19 at 87.
+- S10-X10: draft/DRAFTER_SELF_CHECK_2026-12-20.txt, 5 places, all in its own words: 10a51ac at lines 3, 47, 49, 54;
+  e00a1e4 at line 44.
 
 R10. Reproducibility
 STATUS: IN PROGRESS

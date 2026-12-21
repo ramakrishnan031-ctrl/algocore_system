@@ -1,0 +1,270 @@
+V84 RECORDED DEVIATIONS AGAINST DWIP'S HISTORY - part F (step10-checker, own script)
+saves: 29, from a0426964 to 3b75837b
+
+A PROGRESS_LOG lines (n | stamped | first save holding it: time, message | window | note)
+A	2	23:13	23:13:17 step10-drafter skeleton	(-, 23:13:17]	
+A	3	23:13	23:18:43 step10-drafter cache and start log	(23:13:17, 23:18:43]	
+A	4	23:18	23:18:43 step10-drafter cache and start log	(23:13:17, 23:18:43]	
+A	5	23:18	23:23:52 step10-drafter scripts L02 to L04	(23:18:43, 23:23:52]	
+A	6	23:23	23:23:52 step10-drafter scripts L02 to L04	(23:18:43, 23:23:52]	
+A	7	23:23	23:31:52 step10-drafter header and sections 1-2	(23:23:52, 23:31:52]	; the line says (logged at 23:31 IST)
+A	8	23:31	23:31:52 step10-drafter header and sections 1-2	(23:23:52, 23:31:52]	
+A	9	23:31	23:35:00 step10-drafter section 3	(23:31:52, 23:35:00]	
+A	10	23:36	23:35:00 step10-drafter section 3	(23:31:52, 23:35:00]	STAMPED AFTER THE SAVE THAT FIRST HOLDS IT
+A	11	23:35	23:37:55 step10-drafter section 4	(23:35:00, 23:37:55]	; the line says (the line above was written just before it, with 23:36 for 23:35)
+A	12	23:37	23:37:55 step10-drafter section 4	(23:35:00, 23:37:55]	
+A	13	23:38	23:38:31 step10-drafter section 5	(23:37:55, 23:38:31]	
+A	14	23:40	23:38:31 step10-drafter section 5	(23:37:55, 23:38:31]	STAMPED AFTER THE SAVE THAT FIRST HOLDS IT
+A	15	23:38	23:40:03 step10-drafter section 6	(23:38:31, 23:40:03]	; the line says (the line above carries 23:40 for 23:38)
+A	16	23:39	23:40:03 step10-drafter section 6	(23:38:31, 23:40:03]	
+A	17	23:40	23:43:55 step10-drafter sections 7 and 8	(23:40:03, 23:43:55]	
+A	18	23:43	23:43:55 step10-drafter sections 7 and 8	(23:40:03, 23:43:55]	
+A	19	23:44	23:45:01 step10-drafter section 9	(23:43:55, 23:45:01]	
+A	20	23:44	23:45:01 step10-drafter section 9	(23:43:55, 23:45:01]	
+A	21	23:45	23:46:14 step10-drafter section 10	(23:45:01, 23:46:14]	
+A	22	23:46	23:46:14 step10-drafter section 10	(23:45:01, 23:46:14]	
+A	23	23:46	23:47:24 step10-drafter section 11	(23:46:14, 23:47:24]	
+A	24	23:47	23:47:24 step10-drafter section 11	(23:46:14, 23:47:24]	
+A	25	23:47	23:47:49 step10-drafter section 12	(23:47:24, 23:47:49]	
+A	26	23:47	23:47:49 step10-drafter section 12	(23:47:24, 23:47:49]	
+A	27	23:47	23:48:46 step10-drafter section 13	(23:47:49, 23:48:46]	
+A	28	23:48	23:48:46 step10-drafter section 13	(23:47:49, 23:48:46]	
+A	29	23:48	23:50:49 step10-drafter section 14	(23:48:46, 23:50:49]	
+A	30	23:50	23:50:49 step10-drafter section 14	(23:48:46, 23:50:49]	
+A	31	23:50	23:56:27 step10-drafter section 15	(23:50:49, 23:56:27]	; the line says (line written at 23:56 IST)
+A	32	23:56	23:56:27 step10-drafter section 15	(23:50:49, 23:56:27]	
+A	33	23:56	00:00:37 step10-drafter section 16	(23:56:27, 00:00:37]	
+A	34	00:00	00:00:37 step10-drafter section 16	(23:56:27, 00:00:37]	
+A	35	00:00	00:01:24 step10-drafter section 17	(00:00:37, 00:01:24]	
+A	36	00:01	00:01:24 step10-drafter section 17	(00:00:37, 00:01:24]	
+A	37	00:01	00:04:10 step10-drafter section 18	(00:01:24, 00:04:10]	
+A	38	00:04	00:04:10 step10-drafter section 18	(00:01:24, 00:04:10]	
+A	39	00:04	00:06:02 step10-drafter section 19	(00:04:10, 00:06:02]	
+A	40	00:05	00:06:02 step10-drafter section 19	(00:04:10, 00:06:02]	
+A	41	00:06	00:06:38 step10-drafter section 20	(00:06:02, 00:06:38]	
+A	42	00:07	00:06:38 step10-drafter section 20	(00:06:02, 00:06:38]	STAMPED AFTER THE SAVE THAT FIRST HOLDS IT
+A	43	00:06	00:07:53 step10-drafter section 21	(00:06:38, 00:07:53]	; the line says (the line before was written at 00:06 IST, not 00:07)
+A	44	00:08	00:07:53 step10-drafter section 21	(00:06:38, 00:07:53]	STAMPED AFTER THE SAVE THAT FIRST HOLDS IT
+A	45	00:07	00:10:22 step10-drafter section 22	(00:07:53, 00:10:22]	
+A	46	00:10	00:10:22 step10-drafter section 22	(00:07:53, 00:10:22]	
+A	47	00:10	00:15:43 step10-drafter section 23	(00:10:22, 00:15:43]	
+A	48	00:15	00:15:43 step10-drafter section 23	(00:10:22, 00:15:43]	
+A	49	00:15	00:17:24 step10-drafter section 24	(00:15:43, 00:17:24]	
+A	50	00:18	00:17:24 step10-drafter section 24	(00:15:43, 00:17:24]	STAMPED AFTER THE SAVE THAT FIRST HOLDS IT
+A	51	00:17	00:19:10 step10-drafter section 25	(00:17:24, 00:19:10]	; the line says (the line before was written at 00:17 IST, not 00:18)
+A	52	00:19	00:19:10 step10-drafter section 25	(00:17:24, 00:19:10]	
+A	53	00:30	00:30:15 step10-drafter self-check in progress	(00:19:10, 00:30:15]	
+A	54	00:30	00:30:15 step10-drafter self-check in progress	(00:19:10, 00:30:15]	
+A	55	00:34	00:34:53 step10-drafter self-check	(00:30:15, 00:34:53]	
+A	56	00:34	00:34:53 step10-drafter self-check	(00:30:15, 00:34:53]	
+A	57	00:35	00:36:01 step10-drafter final	(00:34:53, 00:36:01]	; the line says (run at 00:34 IST)
+A	58	00:35	00:36:01 step10-drafter final	(00:34:53, 00:36:01]	
+A lines flagged: [10, 14, 42, 44, 50]
+
+B save | message | record lines | sections with a STATUS: IN PROGRESS line | sections finished in this save
+B	23:13:17	a0426964	step10-drafter skeleton	153	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[]
+B	23:18:43	27f2f654	step10-drafter cache and start log	153	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[]
+B	23:23:52	d995b94e	step10-drafter scripts L02 to L04	153	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[]
+B	23:31:52	db7c4000	step10-drafter header and sections 1-2	175	[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[1, 2]
+B	23:35:00	64f189ec	step10-drafter section 3	186	[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[3]
+B	23:37:55	5d6c9318	step10-drafter section 4	287	[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[4]
+B	23:38:31	d7766dcc	step10-drafter section 5	293	[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[5]
+B	23:40:03	cfd1f6af	step10-drafter section 6	414	[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[6]
+B	23:43:55	a512356d	step10-drafter sections 7 and 8	453	[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[7, 8]
+B	23:45:01	dae192c3	step10-drafter section 9	492	[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[9]
+B	23:46:14	bdd7e290	step10-drafter section 10	534	[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[10]
+B	23:47:24	a4e39848	step10-drafter section 11	777	[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[11]
+B	23:47:49	d630eecd	step10-drafter section 12	843	[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[12]
+B	23:48:46	9f22e2b9	step10-drafter section 13	882	[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[13]
+B	23:50:49	5fd14a1e	step10-drafter section 14	958	[15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[14]
+B	23:56:27	3c02bf92	step10-drafter section 15	1213	[16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[15]
+B	00:00:37	bc86febc	step10-drafter section 16	1296	[17, 18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[16]
+B	00:01:24	934e3393	step10-drafter section 17	1320	[18, 19, 20, 21, 22, 23, 24, 25, 'header or part']	[17]
+B	00:04:10	4ab6b293	step10-drafter section 18	1553	[19, 20, 21, 22, 23, 24, 25, 'header or part']	[18]
+B	00:06:02	8161b6ca	step10-drafter section 19	1642	[20, 21, 22, 23, 24, 25, 'header or part']	[19]
+B	00:06:38	21f45a5c	step10-drafter section 20	1736	[21, 22, 23, 24, 25, 'header or part']	[20]
+B	00:07:53	484b3f4d	step10-drafter section 21	1766	[22, 23, 24, 25, 'header or part']	[21]
+B	00:10:22	c8e7aeda	step10-drafter section 22	1857	[23, 24, 25, 'header or part']	[22]
+B	00:15:43	36cb99cf	step10-drafter section 23	1935	[24, 25, 'header or part']	[23]
+B	00:17:24	ba67e0d6	step10-drafter section 24	2047	[25, 'header or part']	[24]
+B	00:19:10	8197a79a	step10-drafter section 25	2141	['header or part']	[25]
+B	00:30:15	8de40bf9	step10-drafter self-check in progress	2140	[]	['header or part']
+B	00:34:53	1d8cb0fc	step10-drafter self-check	2140	[]	[]
+B	00:36:01	3b75837b	step10-drafter final	2140	[]	[]
+
+C files that differ between a0426964 (23:13:17) and 27f2f654 (23:18:43): 37
+C	changed	PROGRESS_LOG.md
+C	changed	draft/START_LOG.md
+C	added	draft/raw/L01_cache.txt
+C	added	draft/work/cache/04_TOPIC_INVESTIGATION_WORKFLOW_AND_AI_CONTINUITY_PROTOCOL_2026-11-03.md
+C	added	draft/work/cache/05_PROJECT_GOVERNANCE_AND_DECISION_CONTROL_2026-11-03.md
+C	added	draft/work/cache/06_TECHNICAL_ENVIRONMENT_TOOLS_AND_RESEARCH_SOURCES_2026-11-03.md
+C	added	draft/work/cache/07_REPOSITORY_DOCUMENTATION_AND_RECORD_MANAGEMENT_2026-11-03.md
+C	added	draft/work/cache/08_LEGACY_STUDY_AND_AUDIT_METHODOLOGY_2026-11-03.md
+C	added	draft/work/cache/A01_RECONCILED_TOPIC_RECORD_2026-11-06.md
+C	added	draft/work/cache/A02_RECONCILED_TOPIC_RECORD_2026-11-09.md
+C	added	draft/work/cache/A03_RECONCILED_TOPIC_RECORD_2026-11-11.md
+C	added	draft/work/cache/A04_RECONCILED_TOPIC_RECORD_2026-11-14.md
+C	added	draft/work/cache/A05_RECONCILED_TOPIC_RECORD_2026-11-17.md
+C	added	draft/work/cache/A06_RECONCILED_TOPIC_RECORD_2026-11-20.md
+C	added	draft/work/cache/A07_RECONCILED_TOPIC_RECORD_2026-11-25.md
+C	added	draft/work/cache/A08_RECONCILED_TOPIC_RECORD_2026-11-30.md
+C	added	draft/work/cache/A09_RECONCILED_TOPIC_RECORD_2026-12-08.md
+C	added	draft/work/cache/A10_RECONCILED_TOPIC_RECORD_2026-12-10.md
+C	added	draft/work/cache/A11_AUDIT_2026-12-16.md
+C	added	draft/work/cache/A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+C	added	draft/work/cache/A11_CNC_GTT_PROTECTION_2026-12-12.md
+C	added	draft/work/cache/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md
+C	added	draft/work/cache/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md
+C	added	draft/work/cache/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md
+C	added	draft/work/cache/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md
+C	added	draft/work/cache/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md
+C	added	draft/work/cache/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md
+C	added	draft/work/cache/A11_SOURCE_FILE_INVENTORY_2026-12-12.md
+C	added	draft/work/cache/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md
+C	added	draft/work/cache/A11_STUDY_2026-12-12.md
+C	added	draft/work/cache/AUDIT_FINDINGS_REGISTER_2026-11-06.md
+C	added	draft/work/cache/DECISION_REGISTER_2026-11-04.md
+C	added	draft/work/cache/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md
+C	added	draft/work/cache/OPEN_ISSUES_REGISTER_2026-11-05.md
+C	added	draft/work/cache/SOURCE_INVENTORY_2026-11-04.md
+C	added	draft/work/cache/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+C	added	draft/work/l01_cache.py
+
+D record 8197a79a (step10-drafter section 25) -> 8de40bf9 (step10-drafter self-check in progress): 2141 -> 2140 lines
+D-	delete lines 2-3 -> 2-1	numbers equal: True; IDs equal: True; status words equal: False
+D-	  status words before: ['IN PROGRESS']; after: []
+D-	  before 2: 
+D-	  before 3: STATUS: IN PROGRESS
+D-	replace lines 7-7 -> 5-5	numbers equal: False; IDs equal: True; status words equal: False
+D-	  numbers only before: []; only after: ['20', '2026', '21']
+D-	  status words before: ['IN PROGRESS']; after: ['DRAFT']
+D-	  before 7: **Date:** STATUS: IN PROGRESS
+D-	  after  5: **Date:** 21-Dec-2026 (IST; first complete version of this DRAFT; drafting started on 20-Dec-2026)
+D-	replace lines 168-168 -> 166-166	numbers equal: False; IDs equal: True; status words equal: True
+D-	  numbers only before: []; only after: ['582']
+D-	  before 168: - 8.11 to 8.13: P6-S134 to P6-S136; P6 answers 12 primary L1 items, adds two, and six M1 records first; P6-S137 (UNKNOWN / NOT ESTABLISHED) and P6-S138, P6-S139 (points for the AUDIT) are carried in STUDY
+D-	  after  166: - 8.11 to 8.13: P6-S134 to P6-S136; P6 answers 12 primary L1 items, adds two, and six M1 records first; P6-S137 (UNKNOWN / NOT ESTABLISHED) and P6-S138, P6-S139 (points for the AUDIT) are carried in STUDY
+D-	replace lines 322-322 -> 320-320	numbers equal: True; IDs equal: True; status words equal: True
+D-	  before 322: - What was read: the AUDIT read, at algocore_system 5537631, "the five existing legacy technical records" (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/) with the STUDY, the
+D-	  after  320: - What was read: the AUDIT read, at algocore_system 5537631, "the five existing legacy technical records" (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/) with the STUDY, the
+D-	replace lines 325-325 -> 323-323	numbers equal: False; IDs equal: True; status words equal: False
+D-	  numbers only before: []; only after: ['3', '7']
+D-	  status words before: ['approved', 'approved']; after: ['approved']
+D-	  before 325: - Earlier topics' approved records and registers were a family of their own ("Earlier approved records and registers", AUDIT line 1059); A11's side of earlier topics' items is in section 15.
+D-	  after  323: - The intent-source family "Earlier approved records and registers" was searched as a family of its own (AUDIT section 3, line 1059: 7 parts with a search entry; 3 IS numbers named in the checks' additions);
+D-	replace lines 2093-2093 -> 2091-2091	numbers equal: False; IDs equal: True; status words equal: True
+D-	  numbers only before: []; only after: ['12', '20', '2026']
+D-	  before 2093: There is one row per script in draft/work/. The command is the exact one used: every script was run as "python3 -I -B" with its full path. The input commit is 10a51ac. Inputs are taken from the script's
+D-	  after  2091: There is one row per script in draft/work/. The command is the exact one used: every script was run as "python3 -I -B" with its full path. The input commit is 10a51ac. Inputs are taken from the script's
+D-	insert lines 2119-2118 -> 2117-2117	numbers equal: True; IDs equal: True; status words equal: True
+D-	  after  2117: | l99_selfcheck.py | 7900602af5dabebca976c0de4e0c6be709b61f9794b2e72dd99da2c6bd7ebb84 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l99_selfcheck.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8);
+D record 8de40bf9 (step10-drafter self-check in progress) -> 1d8cb0fc (step10-drafter self-check): 2140 -> 2140 lines
+D-	replace lines 2117-2117 -> 2117-2117	numbers equal: True; IDs equal: True; status words equal: True
+D-	  before 2117: | l99_selfcheck.py | 7900602af5dabebca976c0de4e0c6be709b61f9794b2e72dd99da2c6bd7ebb84 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l99_selfcheck.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8);
+D-	  after  2117: | l99_selfcheck.py | 71b821c9a224217fdc297e1cc9d32eab9c0b348791f40c8a1ee6e645a22ab227 | python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l99_selfcheck.py | 10a51ac | AFR (6a59a5a0); AUDIT (f04343e8);
+D record 1d8cb0fc (step10-drafter self-check) -> 3b75837b (step10-drafter final): 2140 -> 2140 lines
+D draft/work/l99_selfcheck.py over the last saves:
+D	00:19:10 8197a79a: absent
+D	00:30:15 8de40bf9 (step10-drafter self-check in progress): 325 lines
+D	00:34:53 1d8cb0fc (step10-drafter self-check): 368 lines; changed blocks 1 (lines taken out 0, put in 43)
+D	00:36:01 3b75837b (step10-drafter final): 368 lines; changed blocks 0 (lines taken out 0, put in 0)
+D draft/START_LOG.md over the last saves:
+D	00:19:10 8197a79a (step10-drafter section 25): 110 lines
+D	00:30:15 8de40bf9 (step10-drafter self-check in progress): 120 lines; changed blocks 1 (lines taken out 0, put in 10)
+D	  put in 105: - D2, 20-Dec-2026 23:44 IST: sections 7 and 8 were saved, logged and backed up together, in one backup ("sections 7
+D	  put in 106:   and 8", a512356daec0036dc55a0404ffbe4b8a600435ce), not after each section as the drafter brief's section 5 asks.
+D	  put in 107:   No content was lost; the interval between backups stayed under 15 minutes.
+D	  put in 108: - D3, 20-Dec-2026 between 23:36 and 23:40 IST, and 21-Dec-2026 00:07 and 00:18 IST: some PROGRESS_LOG.md lines
+D	  put in 109:   carried a time written ahead of or after the actual clock time (minutes only). Each was corrected in the next
+D	  put in 110:   log line, which names the actual time; no line was rewritten.
+D	  put in 111: - Reading noted (not a deviation, for Claude's check): commit IDs appear in their seven-character form wherever the
+D	  put in 112:   committed files write them so, quoted as written, and in the record's source lists as the pins file gives them;
+D	  put in 113:   the common brief's rule on long hexadecimal strings (section 5) was read as covering longer strings. The backup's
+D	  put in 114:   identifier scan reported 0 findings on every save. Full IDs are given where this helper resolved them (section 16).
+D	00:34:53 1d8cb0fc (step10-drafter self-check): 120 lines; changed blocks 0 (lines taken out 0, put in 0)
+D	00:36:01 3b75837b (step10-drafter final): 127 lines; changed blocks 1 (lines taken out 0, put in 7)
+D	  put in 111: - D4, 21-Dec-2026 about 00:24 IST: the self-check script was run once as
+D	  put in 112:   `time python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l99_selfcheck.py` (the shell keyword `time` put
+D	  put in 113:   before the required form, to see how long the run takes; `ls` of the file came first in the same command). Python
+D	  put in 114:   was started in the required form; the only other effect was the timing printed. Not repeated.
+D	  put in 115: - D5, 21-Dec-2026 00:30 and 00:34 IST: the backups of 00:19 IST ("step10-drafter section 25") and 00:30 IST
+D	  put in 116:   ("step10-drafter self-check in progress") were logged at 00:30 and 00:34 IST, each line naming the time of the run
+D	  put in 117:   ("run at ..., logged now"), not straight after the backup.
+D draft/raw/L99_selfcheck.txt over the last saves:
+D	00:19:10 8197a79a: absent
+D	00:30:15 8de40bf9 (step10-drafter self-check in progress): 59 lines
+D	00:34:53 1d8cb0fc (step10-drafter self-check): 62 lines; changed blocks 3 (lines taken out 3, put in 6)
+D	00:36:01 3b75837b (step10-drafter final): 62 lines; changed blocks 0 (lines taken out 0, put in 0)
+D first saved L99_selfcheck.txt, its R4 lines: ['R4 quoted passages checked (quotation marks paired in order along each prose line and each table row not made by a script, 38 such rows; inner text of', "R4 file names and commands in quotation marks (not quotations, not checked): 3 [(1843, 'A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt'),", 'R4 quotations with a quoted word inside, joined and checked as one passage: 4, record lines [140, 204, 322]', "R4 line citations checked: 252; beyond the file's length: 0 "]
+
+E draft/raw/L02_records.txt: d995b94e (389 lines) -> dae192c3 (413 lines); change blocks [('insert', 359, 358, 359, 370), ('insert', 371, 370, 383, 394)]
+E	  put in 359: BEGIN TABLE L02_TOTALS
+E	  put in 360: | Part | ISSUE | UNKNOWN / NOT ESTABLISHED | MATCH | Records |
+E	  put in 361: |---|---|---|---|---|
+E	  put in 383: BEGIN TABLE L02_MATCH
+E	  put in 384: | Part | MATCH records | IDs, rows of the n.4 tables | IDs, blocks in n.4 whose result field begins with MATCH |
+E	  put in 385: |---|---|---|---|
+E draft/raw/L03_kd_severity.txt: d995b94e (87 lines) -> bdd7e290 (110 lines); change blocks [('insert', 58, 57, 58, 80)]
+E	  put in 58: BEGIN TABLE L03_KD_PRINTED
+E	  put in 59: | Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered ((a) fails) | not stated in the result field | "latent" (records) |
+E	  put in 60: |---|---|---|---|---|---|---|---|
+E draft/raw/L07_oir.txt: a512356d (296 lines) -> 5fd14a1e (298 lines); change blocks [('insert', 31, 30, 31, 32)]
+E	  put in 31: A11-01 to A11-61 whose summary Status cell says "Rama answered OPEN": 61 of 61
+E	  put in 32: A11-62 to A11-83 whose summary Status cell says "Rama answered OPEN": 22 of 22
+E first save holding raw/L12_handoffs.txt: 3c02bf92; its table L12_13_1 has 27 data rows
+
+G hexadecimal commit IDs and SHA-256 values of another length than 8, 40 or 64 in draft/raw/ and draft/work/ (outside R09's three files): file | kind | length | places | first place (line, token)
+G	draft/raw/L00_pins.txt	commit ID	7	34	line 14: 10a51ac
+G	draft/raw/L02_records.txt	commit ID	7	3	line 1: 10a51ac
+G	draft/raw/L03_kd_severity.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L04_afr.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L05_points.txt	commit ID	7	1	line 2: 10a51ac
+G	draft/raw/L06_study.txt	commit ID	7	1	line 2: 10a51ac
+G	draft/raw/L07_oir.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L08_unknowns.txt	commit ID	7	1	line 2: 10a51ac
+G	draft/raw/L09_issues.txt	commit ID	7	1	line 2: 10a51ac
+G	draft/raw/L10_ic_rs.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L11_questions.txt	commit ID	7	1	line 2: 10a51ac
+G	draft/raw/L12_handoffs.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L13_decisions.txt	commit ID	7	11	line 1: 10a51ac
+G	draft/raw/L14_treatments.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L15_open.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L16_carried.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L17_deviations.txt	commit ID	7	2	line 1: 10a51ac
+G	draft/raw/L18_n_cells.txt	commit ID	7	5	line 1: 10a51ac
+G	draft/raw/L19_evidence.txt	commit ID	7	58	line 6: e00a1e4
+G	draft/raw/L21_closure.txt	commit ID	7	1	line 1: 10a51ac
+G	draft/raw/L99_selfcheck.txt	SHA-256 prefix	16	69	line 39: 260fb08f61df40f2
+G	draft/raw/L99_selfcheck.txt	commit ID	7	1	line 26: 10a51ac
+G	draft/work/l00_pins.py	commit ID	7	1	line 9: 10a51ac
+G	draft/work/l02_records.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l03_kd_severity.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l04_afr.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l05_points.py	commit ID	7	2	line 4: 10a51ac
+G	draft/work/l06_study.py	commit ID	7	2	line 4: 10a51ac
+G	draft/work/l07_oir.py	commit ID	7	2	line 4: 10a51ac
+G	draft/work/l08_unknowns.py	commit ID	7	2	line 5: 10a51ac
+G	draft/work/l09_issues.py	commit ID	7	2	line 4: 10a51ac
+G	draft/work/l10_ic_rs.py	commit ID	7	2	line 4: 10a51ac
+G	draft/work/l11_questions.py	commit ID	7	2	line 5: 10a51ac
+G	draft/work/l12_handoffs.py	commit ID	7	2	line 4: 10a51ac
+G	draft/work/l13_decisions.py	commit ID	7	3	line 4: 10a51ac
+G	draft/work/l14_treatments.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l15_open.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l16_carried.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l17_deviations.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l18_n_cells.py	commit ID	7	6	line 4: 10a51ac
+G	draft/work/l19_evidence.py	commit ID	7	3	line 7: 10a51ac
+G	draft/work/l21_closure.py	commit ID	7	1	line 4: 10a51ac
+G	draft/work/l99_selfcheck.py	commit ID	7	1	line 5: 10a51ac
+G totals: {('SHA-256 prefix', 16): 69, ('commit ID', 7): 166}
+G draft/raw/L99_selfcheck.txt, R10 lines: each 16-character token is the start of its raw file's SHA-256: 23 lines yes, 0 no
+
+H START_LOG heading: ## Deviations and events during the run (recorded as they happen)
+H	- D1,	first in the save of 23:18:43 (27f2f654)
+H	- D2,	first in the save of 00:30:15 (8de40bf9)
+H	- D3,	first in the save of 00:30:15 (8de40bf9)
+H	- D4,	first in the save of 00:36:01 (3b75837b)
+H	- D5,	first in the save of 00:36:01 (3b75837b)
+H	- Reading noted	first in the save of 00:30:15 (8de40bf9)

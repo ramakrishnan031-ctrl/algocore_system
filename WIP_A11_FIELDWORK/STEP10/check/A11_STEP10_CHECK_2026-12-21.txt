@@ -598,7 +598,74 @@ By reading, with the evidence of my raw files (no new script). Sources: DRAFTER_
   verified under R07 (record lines 1753, 1821 to 1824, 1949).
 
 7. PART F — THE DRAFTING HELPER'S RECORDED DEVIATIONS
-STATUS: IN PROGRESS
+Script and raw file: work/v84_deviations.py -> raw/V84_deviations.txt (own code; read-only git in DWIP: log with hash,
+time and subject only, ls-tree, show <commit>:<path>; read-only rev-parse in REPO). "Save" means a commit of part C's
+list, with its time in IST; a line "stands first in" the first save whose copy of the file holds it.
+- D1 (START_LOG lines 99 to 104; hand-back section 6; PROGRESS_LOG line 4). Done: about 23:15 to 23:17 IST on 20-Dec,
+  a read-only display pipeline (sed -n of one AFR line through rev and cut) hung, was moved to the background at its
+  120 s timeout and was stopped by its process IDs at 23:17. Stated effect: nothing written in draft/. NOT VERIFIED
+  for the event (no file but the drafting helper's own records it). Its effect agrees with the branch: no save falls
+  between 23:13:17 and 23:18:43, and between those two saves only PROGRESS_LOG.md and START_LOG.md change, and
+  l01_cache.py, raw/L01_cache.txt and the 33 cached files are added. D1 stands first in START_LOG in the save of
+  23:18:43.
+- D2 (START_LOG lines 105 to 107; hand-back; PROGRESS_LOG lines 18 and 19). Done: sections 7 and 8 saved and backed up
+  together at 23:44 (a512356d). Stated effect: nothing lost; under 15 minutes between backups. VERIFIED: at the save
+  of 23:40:03 both sections still hold "STATUS: IN PROGRESS"; at a512356d (23:43:55) both are written; 3 min 52 s
+  between the saves. D2 stands first in START_LOG in the save of 00:30:15.
+- D3 (START_LOG lines 108 to 110; hand-back). Stated: some PROGRESS_LOG lines carried a time ahead of or after the
+  clock, "between 23:36 and 23:40 IST, and 21-Dec-2026 00:07 and 00:18 IST"; "Each was corrected in the next log
+  line". CONTRADICTED IN PART. Lines 10, 14, 42 and 50 stand first in saves made before their stamped minute (23:35:00,
+  23:38:31, 00:06:38, 00:17:24), and lines 11, 15, 43 and 51 correct each: VERIFIED for these four. Line 44 ("00:08
+  ... section 21 written") stands first in the save of 00:07:53, so it too was written before its stamped minute;
+  line 45 does not correct it, and D3 does not name it (S10-X13). D3 stands first in START_LOG in the save of 00:30:15.
+- D4 (START_LOG lines 111 to 114; hand-back). Done: about 00:24, one run typed as "time python3 -I -B
+  .../l99_selfcheck.py" after an ls. Stated effect: only the timing printed. NOT VERIFIED: a shell command leaves no
+  trace in the saved files, and no save falls between 00:19:10 and 00:30:15. D4 stands first in the final save.
+- D5 (START_LOG lines 115 to 117; hand-back; PROGRESS_LOG lines 53 and 55). VERIFIED: the saves of 00:19:10 (8197a79a)
+  and 00:30:15 (8de40bf9); line 53 ("run at 00:19 IST, logged now") stands first in the save of 00:30:15 and line 55
+  ("run at 00:30 IST, logged now") in that of 00:34:53. D5 stands first in the final save.
+- Late logging noted in PROGRESS_LOG only: line 7 (the backup of 23:23, "logged at 23:31 IST") stands first in the save
+  of 23:31:52, and line 31 (the backup of 23:50, "line written at 23:56 IST") in that of 23:56:27: VERIFIED as each
+  line says. START_LOG's D5 names only the backups of 00:19 and 00:30.
+- Reruns logged in PROGRESS_LOG: line 20 (l02_records.py extended and re-run, "counts unchanged"): raw/L02_records.txt
+  goes from 389 lines (d995b94e) to 413 (dae192c3), two table blocks put in, no line taken out or changed: VERIFIED.
+  Line 22 (l03_kd_severity.py): 87 to 110 lines, one table block put in, nothing else: VERIFIED. Line 30 (l07_oir.py
+  "re-run with an added count"): 296 to 298 lines, two count lines put in ("... 61 of 61", "... 22 of 22"), nothing
+  else: VERIFIED. Line 32 ("13.1 grouping corrected to all 27 headings before use"): the first saved
+  raw/L12_handoffs.txt (3c02bf92) has 27 rows in L12_13_1: VERIFIED for the result; the earlier state was not saved.
+- The self-check's changes (hand-back section 3; PROGRESS_LOG lines 54 and 56; self-check lines 109 to 116). The
+  record's lines that change between the save before the self-check (8197a79a, 00:19:10) and the final save: all in
+  the save of 00:30:15, except the l99 row's hash (00:34:53); none after.
+  - The header: its "STATUS: IN PROGRESS" line is removed, and "**Date:** STATUS: IN PROGRESS" becomes "**Date:**
+    21-Dec-2026 (IST; first complete version of this DRAFT; drafting started on 20-Dec-2026)". Neither the hand-back
+    nor PROGRESS_LOG lists it among the changes (line 8 had logged "Date pending").
+  - Line 166: "is answered by the approved index" put in quotation marks with "(the STUDY's words, STUDY line 582)";
+    line 320: "the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS" put in quotation marks: as stated.
+  - Line 323: rewritten, not only quoted: "Earlier topics' approved records and registers were a family of their own
+    ("Earlier approved records and registers", AUDIT line 1059)" became "The intent-source family "Earlier approved
+    records and registers" was searched as a family of its own (AUDIT section 3, line 1059: 7 parts with a search
+    entry; 3 IS numbers named in the checks' additions)". Two counts were added; they equal AUDIT line 1059 (R03)
+    (S10-X15).
+  - Line 2091 gains one sentence naming the self-check file (self-check line 115); L19_SCRIPTS gains the l99 row at
+    00:30:15 (hash 7900602a), brought up to the final script's hash at 00:34:53 (71b821c9): as stated.
+  - By script, in these lines no number, ID or status word of the record is changed: those before are all there
+    after; the only status words gone are the header's "IN PROGRESS" and one unquoted "approved" (line 323).
+  - "l99's quotation check was corrected. Its first version gave 33 false "not found" results": NOT VERIFIED; the
+    first saved l99 (00:30:15) and its output already pair the quotation marks in order; the first version was not
+    saved.
+  - "R1 gained the field-mapping checks": VERIFIED; l99_selfcheck.py goes from 325 to 368 lines between 00:30:15 and
+    00:34:53, one block of 43 lines put in, none taken out, and its output from 59 to 62 lines. "Two code lines were
+    wrapped" (self-check line 112): NOT VERIFIED; no line of the version of 00:30:15 was taken out or changed.
+- Not recorded by the drafting helper:
+  - Line 44's time (above; S10-X13).
+  - Token lengths in its other files (S10-X14): raw/L99_selfcheck.txt writes SHA-256 values as their first 16
+    characters in 69 places (its 23 R10 lines; each token is the start of its raw file's SHA-256); 21 raw files and
+    21 scripts write commit IDs of 7 characters in 166 places (128 in the raw files, among them L19_evidence.txt 58,
+    L00_pins.txt 34 and L13_decisions.txt 11; 38 in the scripts, mostly in their docstrings). The common brief,
+    section 5: written in full or as the first 8 characters. Its noted reading (START_LOG line 118) covers commit IDs
+    quoted from committed files and the record's source lists; R09 lists the three files that the checker brief names.
+  - START_LOG's heading says "(recorded as they happen)"; D2 and D3 stand first in the save of 00:30:15 (events of
+    23:36 to 00:18), D4 and D5 in the final save of 00:36:01 (events of 00:24 to 00:34) (S10-X16).
 
 8. DIFFERENCES
 STATUS: IN PROGRESS

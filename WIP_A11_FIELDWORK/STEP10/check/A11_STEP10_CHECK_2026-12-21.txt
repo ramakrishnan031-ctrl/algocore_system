@@ -441,9 +441,47 @@ Difference:
   L19_evidence.txt and L99_selfcheck.txt (row 2117, "(hashed in the hand-back)"). The same line goes on: "Both, with
   raw/L99_selfcheck.txt, are hashed in the drafting helper's hand-back"; all three are, and equal the files. No hash,
   count of lines or result differs; the record's count of outputs without a hash does.
+The re-run (part B): the outputs of all 23 list scripts reproduce byte for byte; L99_selfcheck.txt differs in one
+line (S10-X12).
 
-3. PART B — REPRODUCTION OF THE DRAFTING HELPER'S SCRIPTS (R10)
-STATUS: IN PROGRESS
+3. PART B — REPRODUCTION OF THE DRAFTING HELPER'S SCRIPTS (R10) — EQUAL 57, DIFFERENT 1 (S10-X12)
+Scripts and raw files: work/v80_repro.py -> raw/V80_repro_changes.txt (the copies and the exact changes);
+work/v80_compare.py -> raw/V80_repro_compare.txt (the comparison); raw/V80_repro_runs.txt (the 24 runs: time,
+command, exit code and what each printed, written by hand from the terminal).
+- Copies: the 25 files of draft/work/ (not work/cache/) in check/repro/work/, and the record copied to check/repro/
+  (l95_insert.py can change the record in place; its copy works on this copy). 27 changes, each on a whole line,
+  nothing else: in the 21 scripts that import lib, the folder put first on sys.path (draft/work -> check/repro/work;
+  without it a copy imports draft/work/lib.py, whose RAW is draft/raw); lib.py's RAW; l00_pins.py's OUT;
+  l01_cache.py's CACHE and OUT; l95_insert.py's D (its RAW and REC follow from it); l99_selfcheck.py's WORK (the
+  folder whose scripts it runs again; its CACHE follows). Each copy equals its original once the listed changes are
+  undone (25 of 25).
+- Read before any run: the copies run git only as rev-parse, show, log -1 and merge-base --is-ancestor, in REPO; the
+  only other process is l99's own re-run of the copies, each as python3 -I -B with the copy's full path; every write
+  goes to check/repro/ (raw/, work/cache/, the record copy); the draft/ paths left are reads (l19_evidence.py reads
+  the original scripts in draft/work/; l20_places.py and l99_selfcheck.py read the record in draft/). lib.RAW serves
+  both writing and reading, so the copies read the raw files that the copies wrote.
+- Runs: 24 copies, one after the other in the drafting helper's order (l00 to l18, l20, l21, then l19, l95 and l99;
+  self-check line 104), each as python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/<name>.py, from
+  10:39 to 10:40 IST; every run ended with exit 0. l95's copy printed "replaced this run: none" and "blocks in raw
+  files: 44; in the record verbatim: 44; placeholders left: 0". l99's copy ran the 23 list scripts' copies twice more
+  each: "R10 all list scripts re-run twice with the same bytes: yes".
+- Byte for byte, 58 files: the 24 raw files, the 33 cached copies of committed files and the record: 57 EQUAL, 1
+  DIFFERENT. The outputs of all 23 list scripts are EQUAL; so is the record after l95's copy (it changed nothing);
+  so are the 33 cached files.
+- Section 25 against the copies: for the 21 rows with a hash and a count, and for l19_evidence.py, the original's
+  SHA-256 equals the row (l19_evidence.py: the hand-back); the command I ran is the row's with draft/work/ read as
+  check/repro/work/; the copies' lib.py reads at 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1; each copy's raw file has
+  the lines, tables and data rows that the row states. l95_insert.py, l99_selfcheck.py and l19_evidence.py: lines as
+  in the hand-back (49, 62 and 78). lib.py is not run (as its row states).
+- draft/ after the runs: 85 files, each equal to DRAFTER_OUTPUT_PINS.tsv in SHA-256 and bytes; nothing was written
+  there.
+Difference:
+- S10-X12: raw/L99_selfcheck.txt, line 38: draft "R9 PROGRESS_LOG backup lines of step10-drafter: 26; with SAVED AND
+  VERIFIED: 26"; the copy "R9 PROGRESS_LOG backup lines of step10-drafter: 28; with SAVED AND VERIFIED: 28". The
+  other 61 lines are equal. l99 counts lines of PROGRESS_LOG.md, which is not a pinned input; the drafting helper's
+  lines 55 and 57 (00:34 and 00:35 IST) were written after its last l99 run, as its self-check says (line 100:
+  "PROGRESS_LOG holds 26 such lines at the last l99 run"). l99_selfcheck.py is the self-check's script, not a list
+  script (self-check line 106).
 
 4. PART C — PRESENCE ON THE TEMPORARY BRANCH
 STATUS: IN PROGRESS

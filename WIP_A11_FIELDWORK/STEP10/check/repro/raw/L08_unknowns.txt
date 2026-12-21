@@ -1,0 +1,90 @@
+L08 unknowns: STUDY 17 and 19; AUDIT 2.3; the AUDIT's UNKNOWN / NOT ESTABLISHED records
+Inputs (10a51ac): STUDY fc61ea519f8a12e940900a04d0942d2252052ef4658b63b104251932ff0e7026; AUDIT f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29; AFR 6a59a5a0c555c3c5fe803763241be6d84be9aa8e6311967f4e63a0ceceb4638a; OIR 77eaca0f39c7d3eaed13dd80ff9adfd9a307c0714bf0982d1338860d7e2a74a0
+
+STUDY section 17 (STUDY lines 688 to 723): A11-U items 18; distinct 18; A11-U-01..A11-U-18 in order: yes
+BEGIN TABLE L08_STUDY_U
+| Item | Subject (the item's opening words, to its first ":" or " (") | STUDY line |
+|---|---|---|
+| A11-U-01 | the production configuration and whether it equalled the committed one, including the switches of P7-S005 | 692 |
+| A11-U-02 | whether particular A11 paths occurred in production | 693 |
+| A11-U-03 | interleavings | 694 |
+| A11-U-04 | repeated events and crossing actions | 695 |
+| A11-U-05 | which A12 handoffs of P7-S044 occurred | 696 |
+| A11-U-06 | disagreement between the broker, the tables and the fill map | 697 |
+| A11-U-07 | duration | 698 |
+| A11-U-08 | start-up, shutdown and restart | 699 |
+| A11-U-09 | escaping exceptions, payload shapes and log watching | 700 |
+| A11-U-10 | non-finite, zero and missing values | 701 |
+| A11-U-11 | whether the production database carries the trigger and CHECK constraints read from `core/schema.sql` | 702 |
+| A11-U-12 | the broker's behaviour on the smart-target trail | 703 |
+| A11-U-13 | BEM and SBM at run time | 704 |
+| A11-U-14 | broker and SDK answers on the protection and exit paths | 705 |
+| A11-U-15 | the shadow tracker and slippage recorder at run time | 706 |
+| A11-U-16 | exit-leg events and fill reports | 707 |
+| A11-U-17 | row multiplicity | 708 |
+| A11-U-18 | legacy and test material at run time | 709 |
+END TABLE L08_STUDY_U
+
+STUDY 19.1 (lines 967 to 977): statements opening a bullet: 3: P7-S129, P7-S130, P7-S132
+STUDY 19.2 (lines 978 to 981): statements opening a bullet: 1: P7-S131
+STUDY 19.3 (lines 982 to 1003): statements opening a bullet: 10: P7-S119, P7-S120, P7-S121, P7-S122, P7-S123, P7-S124, P7-S125, P7-S126, P7-S127, P7-S128
+
+AUDIT 2.3 (lines 407 to 441): rows D-U-nn 18; distinct 18; D-U-01..D-U-18 in order: yes
+field mapping: cell 1 Key; 2 Part and place; 3 Manifest line (shortened); 4 Disposition or outcome, as the part states it; 5 Record(s)
+BEGIN TABLE L08_AUDIT_2_3
+| Key | Part and place | STUDY item | Disposition or outcome, as the part states it (shortened where marked "(…)") | Record(s) | AUDIT line |
+|---|---|---|---|---|---|
+| D-U-01 | AU7, 11.2.2 | A11-U-01 | AU7: UNKNOWN / NOT ESTABLISHED (production configuration) | LC-18, LC-20, LC-21, SB-01 | 411 |
+| D-U-02 | AU7, 11.2.2 | A11-U-02 | AU7: UNKNOWN / NOT ESTABLISHED (occurrence of any DELIVERY entry, LTP-validation error, exit retry, emergency exit or hard kill; rows at any start) | LC-16, LC-04 | 412 |
+| D-U-03 | AU7, 11.2.2 | A11-U-03 | AU7: UNKNOWN / NOT ESTABLISHED (interleavings) | LC-02, LC-10 | 413 |
+| D-U-04 | AU7, 11.2.2 | A11-U-04 | AU7: UNKNOWN / NOT ESTABLISHED (republished events; the broker's handling of repeated or crossing actions) | LC-24, LC-02 | 414 |
+| D-U-05 | AU7, 11.2.2 | A11-U-05 | AU7: UNKNOWN / NOT ESTABLISHED (which handoffs occurred) | LC-09, LC-10, LC-11 | 415 |
+| D-U-06 | AU7, 11.2.2 | A11-U-06 | AU7: UNKNOWN / NOT ESTABLISHED (disagreement for any trade) | LC-15, LC-03, LC-05 | 416 |
+| D-U-07 | AU7, 11.2.2 | A11-U-07 | AU7: The synchronous A11 work on the order monitor's poll thread (exit-fill close, first placement with its broker calls; section 11.2.6 — Table 2) and the limiter's wait and abort (broker/rate_limiter.py L236-244); R-16 (…) | LC-07 | 417 |
+| D-U-08 | AU7, 11.2.2 | A11-U-08 | AU7: UNKNOWN / NOT ESTABLISHED (whether a start-up stopped part-way, what a stop left, an entry fill in the window) | LC-03, LC-05, LC-06, RQ-27, LC-07, LC-04 | 418 |
+| D-U-09 | AU7, 11.2.2 | A11-U-09 | AU7: UNKNOWN / NOT ESTABLISHED (occurrence; other payload shapes; whether logs were watched) | GT-25, LC-08, LC-07 | 419 |
+| D-U-10 | AU7, 11.2.2 | A11-U-10 | AU7: UNKNOWN / NOT ESTABLISHED (whether such a value reached an A11 path) | LC-12, LC-13 | 420 |
+| D-U-11 | AU7, 11.2.2 | A11-U-11 | AU7: UNKNOWN / NOT ESTABLISHED (whether the production database carried them) | LC-19, LC-01 | 421 |
+| D-U-12 | AU3, 7.2.2 | A11-U-12 | AU3: UNKNOWN / NOT ESTABLISHED (SB-31): no broker evidence is among the inputs or in the code read | SB-05, SB-06, SB-08, SB-31, SB-11, SB-09 | 422 |
+| D-U-13 | AU3, 7.2.2 | A11-U-13 | AU3: UNKNOWN / NOT ESTABLISHED (SB-32) | SB-32, SB-03, SB-04, SB-22, SB-29 | 423 |
+| D-U-14 | AU7, 11.2.2 | A11-U-14 | AU7: The adapter methods A11 calls exist on the passed adapter (LC-22); the A11 code does not read the broker's answer after `place_order` beyond the returned id (lead P1-S079; LC-03); part records for each answer: RQ-23 (…) | LC-22, LC-03, RQ-23, RQ-20, GT-09, XF-13, GT-29, GT-30 | 424 |
+| D-U-15 | AU6, 10.2.2 | A11-U-15 | AU6: UNKNOWN / NOT ESTABLISHED (no new admissible evidence) | SH-29, SH-06, SH-09 | 425 |
+| D-U-16 | AU4, 8.2.2 | A11-U-16 | AU4: UNKNOWN / NOT ESTABLISHED (no new admissible evidence; a HISTORICAL legacy count noted, IS-263) | XF-19, XF-20, XF-21, XF-22, XF-23, XF-37 | 426 |
+| D-U-17 | AU7, 11.2.2 | A11-U-17 | AU7: The orders table's only key is `order_id` (core/schema.sql L315-316) with plain indexes on `trade_id`, `status` and `leg` (L370-377): no constraint limits a trade to one ENTRY or one accepted SL row; R-07 stays UNKN (…) | no A11 record ID in the part's row (outcome in the disposition cell) | 427 |
+| D-U-18 | AU7, 11.2.2 | A11-U-18 | AU7: No test, script run or legacy runtime claim is used as evidence in this part; the legacy texts cited are HISTORICAL; L1-032 stays UNKNOWN (GT-28, AU5) | GT-28 | 428 |
+END TABLE L08_AUDIT_2_3
+
+AUDIT 2.3 part-level table rows, as committed (unchanged lines):
+BEGIN TABLE L08_AUDIT_2_3_PARTS
+| Part | Place of the part's UNKNOWN items and H34 list | Table rows in that subsection |
+|---|---|---|
+| AU1 | 5.2.2 UNKNOWN items allocated to AU1 and the part-level H34 list | 15 |
+| AU2 | 6.2.2 UNKNOWN items allocated (none) and the part-level H34 list (STUDY section 17 map) | 12 |
+| AU3 | 7.2.2 UNKNOWN items allocated to AU3 and the part-level H34 list | 2 |
+| AU4 | 8.2.2 UNKNOWN items allocated to AU4, and the part-level H34 list (STUDY section 17 map) | 15 |
+| AU5 | 9.2.2 UNKNOWN items allocated to AU5, and the part-level H34 list | 13 |
+| AU6 | 10.2.2 UNKNOWN items (1 of 1) and the part-level H34 list (P6-S137 (a) to (m)) | 15 |
+| AU7 | 11.2.2 UNKNOWN items allocated to AU7 (slice section D) and the part-level H34 list | 16 |
+END TABLE L08_AUDIT_2_3_PARTS
+part-level rows: 7 (AUDIT lines 434 to 440)
+
+UNKNOWN / NOT ESTABLISHED records (blocks whose result field's first words are UNKNOWN / NOT ESTABLISHED): 14: FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, SH-29
+BEGIN TABLE L08_UNKNOWN_RECORDS
+| Record | Part | Result, as headed in the AUDIT | Subject (the heading) | AFR status (cell 15) | OIR entries naming the record (summary table) | AUDIT line |
+|---|---|---|---|---|---|---|
+| FP-16 | AU1 | UNKNOWN / NOT ESTABLISHED | After a restart an entry that fills reaches OP and gets no first protection from P1's code: ENTRY rows are re-tracked by the monitor but not rebuilt in the fill map | UNKNOWN / NOT ESTABLISHED (no treatment) | A11-57, A11-74 | 2172 |
+| RQ-51 | AU2 | UNKNOWN / NOT ESTABLISHED, with a MATCH part | The FIX-061 classifier's "error code 16418" test reads kite_status_code, which A04 records as the HTTP status; only the message-text test is shown to work | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 3992 |
+| SB-31 | AU3 | UNKNOWN / NOT ESTABLISHED | The broker's answer to the smart-target trail: whether a "regular" trigger change to the cover order's entry id moves its stop, the stop's own id, the refusal texts, a trigger beyond the last price and two close modifies | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 5503 |
+| SB-32 | AU3 | UNKNOWN / NOT ESTABLISHED | BEM and SBM at run time: no run-time behaviour of either class is established, including the broker's answer to BEM's non-positive limit and to SBM's emergency LIMIT | UNKNOWN / NOT ESTABLISHED (no treatment) | A11-30, A11-71 | 5534 |
+| SB-33 | AU3 | UNKNOWN / NOT ESTABLISHED; R-07 stays UNKNOWN | Production state and data shapes: `smart_tgt_state` rows and configuration values in production, NaN or infinite ticks, 0.0 quotes, and more than one CO ENTRY or accepted SL row for a trade | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 5559 |
+| XF-37 | AU4 | UNKNOWN / NOT ESTABLISHED | Exit-leg events and fill reports in production (A11-U-16) | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 7452 |
+| XF-38 | AU4 | UNKNOWN / NOT ESTABLISHED | Runtime facts of the structure-exit and exit-fill paths that static reading cannot establish (P4-S185 items other than A11-U-16's) | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 7480 |
+| GT-26 | AU5 | UNKNOWN / NOT ESTABLISHED | The placer's hot cache keeps the entry of a trade closed by any route other than the monitor's GTT exit | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 9051 |
+| GT-27 | AU5 | UNKNOWN / NOT ESTABLISHED, kept | L1-016 (A03 H-05): whether more than one ACTIVE gtt_state row can exist for an open trade | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 9075 |
+| GT-28 | AU5 | UNKNOWN / NOT ESTABLISHED, kept; mapped only | L1-032 (A03 U-28) and the A19 boundary: what scripts/t2_cnc_gtt_realtest.py constructs and calls in A11 code | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 9104 |
+| GT-29 | AU5 | UNKNOWN / NOT ESTABLISHED, kept | L1-039 (A04 RD-08): the order of the broker's trades list, on which the GTT close's exit price rests | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 9131 |
+| GT-30 | AU5 | UNKNOWN / NOT ESTABLISHED, kept | L1-041 (A04 RD-16): holdings rows with a negative total, a non-CNC product or a repeated symbol, as the GTT monitor uses them | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 9151 |
+| GT-31 | AU5 | UNKNOWN / NOT ESTABLISHED, kept | L1-055 (A04 CG-15): the GTT close's exit-price source and estimated charges | UNKNOWN / NOT ESTABLISHED (no treatment) | - | 9173 |
+| SH-29 | AU6 | UNKNOWN / NOT ESTABLISHED | The shadow tracker and slippage recorder at run time: production values, ticks, open innings, process span and stop, payloads and failures | UNKNOWN / NOT ESTABLISHED (no treatment) | A11-50, A11-51, A11-52 | 10138 |
+END TABLE L08_UNKNOWN_RECORDS
+rows in L08_UNKNOWN_RECORDS: 14

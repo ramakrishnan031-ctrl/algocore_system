@@ -1,0 +1,49 @@
+L95 insert: script-made tables in the record (verbatim and contiguous)
+record: draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md
+
+L02_MATCH | L02_records.txt | data rows 7 | SHA-256 ca7c917fc265a657878f7f2b1e4e98511c58b0180134551d02d2bd3ba988376a | in record: YES
+L02_TOTALS | L02_records.txt | data rows 8 | SHA-256 6afc0d03f40a489c25f4513d6c3afd4ea6607ab702a597bfb87b32f18aa1b3b6 | in record: YES
+L03_KD_DERIVED | L03_kd_severity.txt | data rows 6 | SHA-256 e01b801bd7c89ee4267dc08dca3b165a7598dcc15fb4b085ceedcdc12bdbb9b1 | in record: YES
+L03_KD_PRINTED | L03_kd_severity.txt | data rows 8 | SHA-256 abd915a11e628c5fd187eb81c2d29d1186828da2b441ef4745c378a0bdcd9305 | in record: YES
+L05_13_2_STUDY | L05_points.txt | data rows 24 | SHA-256 01ef3171cbd0a8ae58f674152ebd46288af34e60e93881dd2540f72d5a5d5183 | in record: YES
+L05_NOT_CONFIRMED | L05_points.txt | data rows 67 | SHA-256 59b02d309fe6c6cb5a90a6f18f5ed8cc44d3e267f85f2d5656ffd2e17291d6c3 | in record: YES
+L07_OIR_B22 | L07_oir.txt | data rows 22 | SHA-256 1fdf571a7593f1b63c16868805851b87e4b0d9c600fbef754cac75b5fa1212ee | in record: YES
+L07_OIR_CLOSURE | L07_oir.txt | data rows 85 | SHA-256 ca6c1366961f6b8a872a7ee9bd9432ba5e0d8017c61512daee7a1aca24380738 | in record: YES
+L07_OIR_Q | L07_oir.txt | data rows 61 | SHA-256 f8f894ff7e038d4281ce9cb327c33758f964f696c97c6b027a1868ac230efabe | in record: YES
+L08_AUDIT_2_3 | L08_unknowns.txt | data rows 18 | SHA-256 d9e69b56bad8c58b7a9731f9c7c887370dcf03eec588540641198cfacb941938 | in record: YES
+L08_AUDIT_2_3_PARTS | L08_unknowns.txt | data rows 7 | SHA-256 1178f2d8bcbac52331d4c2f8107378eb6d1a1f4f2008811bae586ea2ca942081 | in record: YES
+L08_STUDY_U | L08_unknowns.txt | data rows 18 | SHA-256 aee9e8e717cbac4837fb4c6b85add2b0f71c7527b3ee909f15462871d377158f | in record: YES
+L08_UNKNOWN_RECORDS | L08_unknowns.txt | data rows 14 | SHA-256 7aa349599180b0edcdfcdfa650dfff9c590c5bc0466dd2b3d8dfc55eeb8219fe | in record: YES
+L09_ISSUES_AU1 | L09_issues.txt | data rows 20 | SHA-256 a543936d965c22f8c35f201f38952b1727d807768f907f4e4913ef24c29d44e1 | in record: YES
+L09_ISSUES_AU2 | L09_issues.txt | data rows 32 | SHA-256 8a5c1d7d7fa45b47db55bfbffaa3f2b9dfcd2503e6c199ee54ef11b90d850ff8 | in record: YES
+L09_ISSUES_AU3 | L09_issues.txt | data rows 31 | SHA-256 b929b50b98f594feebc0e8cf930f95393dfc0fcbf863a074642e0366bcc56abb | in record: YES
+L09_ISSUES_AU4 | L09_issues.txt | data rows 37 | SHA-256 e6cd841467313f7cd5aa1189486f4b63028466e4f2d0be9b52644ff1c815826d | in record: YES
+L09_ISSUES_AU5 | L09_issues.txt | data rows 27 | SHA-256 8e62d197eb2ddac32b7fc553222a1d40804d0b91e4c11da4139dd08977fca5a7 | in record: YES
+L09_ISSUES_AU6 | L09_issues.txt | data rows 30 | SHA-256 97510a66b9c30d394adf431509b9a04204647c54f55cb0f28fa27b226e6df214 | in record: YES
+L09_ISSUES_AU7 | L09_issues.txt | data rows 17 | SHA-256 042167a4366acbffc4a171f5a7259d2fcec659dcc6e365943ce3f84911bf9009 | in record: YES
+L10_IC | L10_ic_rs.txt | data rows 32 | SHA-256 94756721e12c89b4850534485e49b6aa9120223f1e2599e91ad6d2b473f0537b | in record: YES
+L10_RS | L10_ic_rs.txt | data rows 15 | SHA-256 20f874652088d818df08ca13b29c96c6d42cc6e1ec8ae720bf689e974350e564 | in record: YES
+L11_OTHER | L11_questions.txt | data rows 10 | SHA-256 6b73c8e7013356bbf98000fa23cfbfec038d63b6d20940932df9b17df6eb5cec | in record: YES
+L11_QUESTIONS | L11_questions.txt | data rows 51 | SHA-256 1b0c64e00021ec331a19c855ffd9dac9807a47cbba98a207f26f21466b70e594 | in record: YES
+L12_13_1 | L12_handoffs.txt | data rows 27 | SHA-256 ceed3985f59cf7b44551b035d99e4a79ee74f1aff5efe664dc80155dd031f638 | in record: YES
+L12_INHERITED | L12_handoffs.txt | data rows 169 | SHA-256 e805ac55a38e5ef4e8999482d4514d41bc50a2175d960677d0d01918fb7faf67 | in record: YES
+L12_OIR_ENTRIES | L12_handoffs.txt | data rows 29 | SHA-256 884318caf33ceb18f09ef8ea42cebc45f9ad78839bcbe1e59c7b970733b9a377 | in record: YES
+L13_BATCHES | L13_decisions.txt | data rows 26 | SHA-256 12af36198eaddc6f071d41adaab965a5555f614ae575965c116940b70b8eaec9 | in record: YES
+L13_COMMITS | L13_decisions.txt | data rows 9 | SHA-256 b710feff4c86f499cac3dfb1b83edd66ca7bca22f59bffb8324e9a1408026546 | in record: YES
+L14_B22 | L14_treatments.txt | data rows 3 | SHA-256 be15aa9948b52b2c568bcbfdc8cdfc531c3cfaf4410a8e6298be8816e8b43277 | in record: YES
+L14_BATCH_NOTES | L14_treatments.txt | data rows 8 | SHA-256 791d839b06672172ce9f24212a0e47a6f64ac38f8cde1c6056a0682c8b6e10b3 | in record: YES
+L14_GROUPS | L14_treatments.txt | data rows 80 | SHA-256 d09ef6fd94213b574b7fe9df0eb827500977ee42c41cc8e46822ebe6e4a8da20 | in record: YES
+L14_RECOMMENDATIONS | L14_treatments.txt | data rows 80 | SHA-256 fc8b5e6509cff37748e30418b5e109c260c3a34bb91576151d3dfd10ec2ff200 | in record: YES
+L14_UNKNOWN | L14_treatments.txt | data rows 14 | SHA-256 ae77e6390ed389dbe608aaecfb7f4f58ab85461aab103c2eae0647e4931c8c6e | in record: YES
+L15_13_2_PARTS | L15_open.txt | data rows 8 | SHA-256 74087673f5204ab31cf9d523e2c7e7a90722f0cccd587074070a0b0cdbff2bb6 | in record: YES
+L15_13_2_RES10 | L15_open.txt | data rows 8 | SHA-256 ed8c49b960fc66f67758783ac2be15a7f864c5e9585d20fb5fad0b15294ecddf | in record: YES
+L15_15_4 | L15_open.txt | data rows 18 | SHA-256 861f320b755e45f422628f6d25755871a19136fdb033ce3f45019c51447d745a | in record: YES
+L16_U_ITEMS | L16_carried.txt | data rows 18 | SHA-256 fc814d8d08c179b54cfc36b6108a0fac253a9fd0a5e7bf47b5112410b49449f4 | in record: YES
+L17_DEVIATIONS | L17_deviations.txt | data rows 58 | SHA-256 2259f53b8848efcf8a717496a399f4cccd799158580ed6c667acb196641315bd | in record: YES
+L18_CELLS | L18_n_cells.txt | data rows 5 | SHA-256 d2ce526d943bb3a3d92334d8c396520c7303a5e0adfc9dc96ef337d492f55d32 | in record: YES
+L19_FILES | L19_evidence.txt | data rows 33 | SHA-256 722ecae9e83da8ca5c409ff31cf0b1fa13ff157e0f893080110da9baffb874ee | in record: YES
+L19_SCRIPTS | L19_evidence.txt | data rows 24 | SHA-256 17130f657c6feb520dd010c7f3c4a75ce674bb2a4b93deb74a6808ad4819bbaf | in record: YES
+L19_WORKING | L19_evidence.txt | data rows 3 | SHA-256 4660212746d3ce54b18667ab4013ceb4054b2081485db3e1f6513f2de0635096 | in record: YES
+L20_PLACES | L20_places.txt | data rows 9 | SHA-256 d63e515a88920466d0255fe751e0ed000bae8436cfb417c013d1030a7bd599de | in record: YES
+
+blocks in raw files: 44; in the record verbatim: 44; placeholders left: 0

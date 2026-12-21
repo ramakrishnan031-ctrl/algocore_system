@@ -1,0 +1,8 @@
+L21 closure: TCR (SHA-256 18e3dde94d07a801ace4322d8fe21aabb8a009fc4ec7385fcbc08f58d88a66f2), OIR (SHA-256 77eaca0f39c7d3eaed13dd80ff9adfd9a307c0714bf0982d1338860d7e2a74a0), AUDIT (SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29) at 10a51ac
+
+TCR entry A11, "Open issues" row at TCR line 211: A11 entries named (ranges expanded): 85
+equal to the Open Issues Register's A11 entries (85): yes
+earlier entries the TCR row names as "Owner field names A11": 25; equal to AUDIT 2.5 keys C-01 to C-25 (25): yes
+earlier entries the TCR row names as mentioning A11 in other fields: 3 (A10-34, A10-37, A10-40)
+AUDIT 2.5 reference-only keys: C-b1 A09-10; C-b2 A10-34; C-b3 A10-37; C-b4 A10-40
+reference-only entries not named in the TCR row: ['A09-10']

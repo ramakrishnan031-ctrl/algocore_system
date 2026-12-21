@@ -1,0 +1,110 @@
+L03 KNOWN DEFECT classes and severity words (AUDIT at 10a51ac, SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29)
+
+A. AUDIT 14.2 as printed (unit: record blocks; 212 blocks = 208 ISSUE and UNKNOWN records + 4 MATCH blocks)
+line 12768: AU1 | 0 | 0 | 12 | 8 | 1: FP-16 | 12: FP-01, FP-02, FP-03, FP-05, FP-07, FP-09, FP-10, FP-14, FP-15, FP-17, FP-19, FP-40 | 2: FP-10, FP-11
+line 12769: AU2 | 0 | RQ-06, RQ-26 | 20 | 11 | 0 | 15: RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31 | 2: RQ-12, RQ-30
+line 12770: AU3 | 0 | 0 | 27 | 9 | 0 | 29: SB-01, SB-03, SB-04, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-18, SB-19, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45 | 0: -
+line 12771: AU4 | 0 | XF-22 | 14 | 25 | 0 | 23: XF-01, XF-02, XF-03, XF-04, XF-05, XF-06, XF-07, XF-08, XF-09, XF-10, XF-11, XF-12, XF-13, XF-14, XF-15, XF-16, XF-17, XF-21, XF-23, XF-25, XF-31, XF-60, XF-61 | 6: XF-14, XF-29, XF-33, XF-34, XF-35, XF-36
+line 12772: AU5 | 0 | GT-13, GT-18 | 19 | 12 | 0 | 17: GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32, GT-51 | 0: -
+line 12773: AU6 | 0 | 0 | 11 | 21 | 0 | 20: SH-01, SH-02, SH-03, SH-04, SH-05, SH-06, SH-07, SH-08, SH-09, SH-10, SH-11, SH-13, SH-14, SH-15, SH-17, SH-21, SH-22, SH-23, SH-57, SH-59 | 3: SH-02, SH-12, SH-20
+line 12774: AU7 | 0 | 0 | 16 | 1 | 0 | 13: LC-01, LC-04, LC-05, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 | 0: -
+line 12775: Total | 0 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 119 | 87 | 1 | 129 | 13
+
+B. Derived placement by 14.2's stated rule (INTERPRETATION): per part, counts and IDs
+AU1 given: derived 0 []; 14.2 printed 0 -> EQUAL
+AU1 contested: derived 0 []; 14.2 printed 0 -> EQUAL
+AU1 considered, not given: derived 12 [FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40]; 14.2 printed 12 -> EQUAL
+AU1 not considered: derived 8 [FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36]; 14.2 printed 8 -> EQUAL
+AU1 not stated: derived 1 [FP-16]; 14.2 printed 1: FP-16 -> EQUAL
+AU2 given: derived 0 []; 14.2 printed 0 -> EQUAL
+AU2 contested: derived 2 [RQ-06, RQ-26]; 14.2 printed RQ-06, RQ-26 -> EQUAL
+AU2 considered, not given: derived 20 [RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50]; 14.2 printed 20 -> EQUAL
+AU2 not considered: derived 11 [RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51]; 14.2 printed 11 -> EQUAL
+AU2 not stated: derived 0 []; 14.2 printed 0 -> EQUAL
+AU3 given: derived 0 []; 14.2 printed 0 -> EQUAL
+AU3 contested: derived 0 []; 14.2 printed 0 -> EQUAL
+AU3 considered, not given: derived 27 [SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45, SB-02, SB-46]; 14.2 printed 27 -> EQUAL
+AU3 not considered: derived 9 [SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33]; 14.2 printed 9 -> EQUAL
+AU3 not stated: derived 0 []; 14.2 printed 0 -> EQUAL
+AU4 given: derived 0 []; 14.2 printed 0 -> EQUAL
+AU4 contested: derived 1 [XF-22]; 14.2 printed XF-22 -> EQUAL
+AU4 considered, not given: derived 14 [XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61]; 14.2 printed 14 -> EQUAL
+AU4 not considered: derived 25 [XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-23, XF-27, XF-28, XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38, XF-20]; 14.2 printed 25 -> EQUAL
+AU4 not stated: derived 0 []; 14.2 printed 0 -> EQUAL
+AU5 given: derived 0 []; 14.2 printed 0 -> EQUAL
+AU5 contested: derived 2 [GT-13, GT-18]; 14.2 printed GT-13, GT-18 -> EQUAL
+AU5 considered, not given: derived 19 [GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32]; 14.2 printed 19 -> EQUAL
+AU5 not considered: derived 12 [GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51]; 14.2 printed 12 -> EQUAL
+AU5 not stated: derived 0 []; 14.2 printed 0 -> EQUAL
+AU6 given: derived 0 []; 14.2 printed 0 -> EQUAL
+AU6 contested: derived 0 []; 14.2 printed 0 -> EQUAL
+AU6 considered, not given: derived 11 [SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58]; 14.2 printed 11 -> EQUAL
+AU6 not considered: derived 21 [SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27, SH-29, SH-57, SH-59, SH-28]; 14.2 printed 21 -> EQUAL
+AU6 not stated: derived 0 []; 14.2 printed 0 -> EQUAL
+AU7 given: derived 0 []; 14.2 printed 0 -> EQUAL
+AU7 contested: derived 0 []; 14.2 printed 0 -> EQUAL
+AU7 considered, not given: derived 16 [LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25]; 14.2 printed 16 -> EQUAL
+AU7 not considered: derived 1 [LC-08]; 14.2 printed 1 -> EQUAL
+AU7 not stated: derived 0 []; 14.2 printed 0 -> EQUAL
+Totals derived: given 0; contested 5; considered, not given 119; not considered 87; not stated 1
+Totals printed (line 12775): 0 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 119 | 87 | 1
+
+B2. The derived placement split by unit
+given: ISSUE and UNKNOWN records 0; MATCH blocks 0 []
+contested: ISSUE and UNKNOWN records 5; MATCH blocks 0 []
+considered, not given: ISSUE and UNKNOWN records 117; MATCH blocks 2 [SB-02, SB-46]
+not considered: ISSUE and UNKNOWN records 85; MATCH blocks 2 [XF-20, SH-28]
+not stated: ISSUE and UNKNOWN records 1; MATCH blocks 0 []
+BEGIN TABLE L03_KD_PRINTED
+| Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered ((a) fails) | not stated in the result field | "latent" (records) | "minor" (records) |
+|---|---|---|---|---|---|---|---|
+| AU1 | 0 | 0 | 12 | 8 | 1: FP-16 | 12: FP-01, FP-02, FP-03, FP-05, FP-07, FP-09, FP-10, FP-14, FP-15, FP-17, FP-19, FP-40 | 2: FP-10, FP-11 |
+| AU2 | 0 | RQ-06, RQ-26 | 20 | 11 | 0 | 15: RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31 | 2: RQ-12, RQ-30 |
+| AU3 | 0 | 0 | 27 | 9 | 0 | 29: SB-01, SB-03, SB-04, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-18, SB-19, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45 | 0: - |
+| AU4 | 0 | XF-22 | 14 | 25 | 0 | 23: XF-01, XF-02, XF-03, XF-04, XF-05, XF-06, XF-07, XF-08, XF-09, XF-10, XF-11, XF-12, XF-13, XF-14, XF-15, XF-16, XF-17, XF-21, XF-23, XF-25, XF-31, XF-60, XF-61 | 6: XF-14, XF-29, XF-33, XF-34, XF-35, XF-36 |
+| AU5 | 0 | GT-13, GT-18 | 19 | 12 | 0 | 17: GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32, GT-51 | 0: - |
+| AU6 | 0 | 0 | 11 | 21 | 0 | 20: SH-01, SH-02, SH-03, SH-04, SH-05, SH-06, SH-07, SH-08, SH-09, SH-10, SH-11, SH-13, SH-14, SH-15, SH-17, SH-21, SH-22, SH-23, SH-57, SH-59 | 3: SH-02, SH-12, SH-20 |
+| AU7 | 0 | 0 | 16 | 1 | 0 | 13: LC-01, LC-04, LC-05, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 | 0: - |
+| Total | 0 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 119 | 87 | 1 | 129 | 13 |
+END TABLE L03_KD_PRINTED
+L03_KD_PRINTED: AUDIT 14.2's table, lines 12766 to 12775, unchanged
+BEGIN TABLE L03_KD_DERIVED
+| KNOWN DEFECT class (AUDIT 14.2's column) | Record blocks, derived (INTERPRETATION) | of them ISSUE and UNKNOWN / NOT ESTABLISHED records | of them MATCH blocks | Record IDs (derived) |
+|---|---|---|---|---|
+| given | 0 | 0 | 0 | - |
+| contested | 5 | 5 | 0 | RQ-06, RQ-26, XF-22, GT-13, GT-18 |
+| considered, not given | 119 | 117 | 2 | FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40, RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50, SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45, SB-02, SB-46, XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32, SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58, LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 |
+| not considered | 87 | 85 | 2 | FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36, RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51, SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33, XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-23, XF-27, XF-28, XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38, XF-20, GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51, SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27, SH-29, SH-57, SH-59, SH-28, LC-08 |
+| not stated | 1 | 1 | 0 | FP-16 |
+| Total | 212 | 208 | 4 | |
+END TABLE L03_KD_DERIVED
+
+C. Severity words: 14.2's printed lists (FACT), and two script readings compared ID for ID (unit: records). Rule 1: only the four negated forms 14.2 names are left out (case ignored). Rule 2: also further negated forms (NEG2 in this script). Neither reading is 14.2's script, which is not committed.
+AU1 printed (line 12768): latent 12 [FP-01, FP-02, FP-03, FP-05, FP-07, FP-09, FP-10, FP-14, FP-15, FP-17, FP-19, FP-40]; minor 2 [FP-10, FP-11]
+   rule 1: latent 15, DIFF (only derived: FP-06, FP-18, FP-36; only printed: none); minor 2, EQUAL (only derived: none; only printed: none)
+   rule 2: latent 12, EQUAL (only derived: none; only printed: none); minor 2, EQUAL (only derived: none; only printed: none)
+AU2 printed (line 12769): latent 15 [RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31]; minor 2 [RQ-12, RQ-30]
+   rule 1: latent 15, EQUAL (only derived: none; only printed: none); minor 2, EQUAL (only derived: none; only printed: none)
+   rule 2: latent 15, EQUAL (only derived: none; only printed: none); minor 2, EQUAL (only derived: none; only printed: none)
+AU3 printed (line 12770): latent 29 [SB-01, SB-03, SB-04, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-18, SB-19, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45]; minor 0 []
+   rule 1: latent 29, EQUAL (only derived: none; only printed: none); minor 0, EQUAL (only derived: none; only printed: none)
+   rule 2: latent 29, EQUAL (only derived: none; only printed: none); minor 0, EQUAL (only derived: none; only printed: none)
+AU4 printed (line 12771): latent 23 [XF-01, XF-02, XF-03, XF-04, XF-05, XF-06, XF-07, XF-08, XF-09, XF-10, XF-11, XF-12, XF-13, XF-14, XF-15, XF-16, XF-17, XF-21, XF-23, XF-25, XF-31, XF-60, XF-61]; minor 6 [XF-14, XF-29, XF-33, XF-34, XF-35, XF-36]
+   rule 1: latent 23, EQUAL (only derived: none; only printed: none); minor 6, EQUAL (only derived: none; only printed: none)
+   rule 2: latent 23, EQUAL (only derived: none; only printed: none); minor 6, EQUAL (only derived: none; only printed: none)
+AU5 printed (line 12772): latent 17 [GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32, GT-51]; minor 0 []
+   rule 1: latent 17, EQUAL (only derived: none; only printed: none); minor 0, EQUAL (only derived: none; only printed: none)
+   rule 2: latent 17, EQUAL (only derived: none; only printed: none); minor 0, EQUAL (only derived: none; only printed: none)
+AU6 printed (line 12773): latent 20 [SH-01, SH-02, SH-03, SH-04, SH-05, SH-06, SH-07, SH-08, SH-09, SH-10, SH-11, SH-13, SH-14, SH-15, SH-17, SH-21, SH-22, SH-23, SH-57, SH-59]; minor 3 [SH-02, SH-12, SH-20]
+   rule 1: latent 20, EQUAL (only derived: none; only printed: none); minor 16, DIFF (only derived: SH-03, SH-13, SH-14, SH-15, SH-16, SH-18, SH-19, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27; only printed: none)
+   rule 2: latent 20, EQUAL (only derived: none; only printed: none); minor 4, DIFF (only derived: SH-03; only printed: none)
+AU7 printed (line 12774): latent 13 [LC-01, LC-04, LC-05, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25]; minor 0 []
+   rule 1: latent 13, EQUAL (only derived: none; only printed: none); minor 1, DIFF (only derived: LC-14; only printed: none)
+   rule 2: latent 12, DIFF (only derived: none; only printed: LC-25); minor 0, EQUAL (only derived: none; only printed: none)
+Printed totals: latent 129 records; minor 13 records; distinct IDs 129 and 13
+Rule 1 equal to the printed lists in every part: False; rule 2: False
+Records in both printed lists (latent and minor): FP-10, XF-14, SH-02
+
+D. S9-X03: the severity fields of XF-61 and LC-25 (markers left out), with their lines
+XF-61 (AUDIT line 7590): no "latent" word (a store read failure is not one of the common brief 5's latent kinds; same basis as XF-18). Not minor: it bears on a protective sibling, a capital release and audit-trail integrity.
+LC-25 (AUDIT line 11630): no severity word: the reach is not established, so "latent" is not supported on the evidence; where the case occurs it concerns the capital release, the costs and the closure record of a closed position (not minor).

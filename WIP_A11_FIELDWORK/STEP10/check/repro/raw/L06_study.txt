@@ -1,0 +1,610 @@
+L06 study: STUDY sections 2 to 14 by subsection, with AUDIT refinement flags
+Inputs: STUDY SHA-256 fc61ea519f8a12e940900a04d0942d2252052ef4658b63b104251932ff0e7026; AUDIT SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29 (both at 10a51ac)
+
+== ## 2. A11 in brief (STUDY lines 136 to 147)
+labels: FACT and INTERPRETATION, FACT, UNKNOWN / NOT ESTABLISHED
+IDs (137): P1-S001 to P1-S013, P1-S080, P1-S084 to P1-S102, P1-S124, P2-S006 to P2-S013, P2-S025 to P2-S033, P2-S099, P2-S105, P2-S107, P2-S138 to P2-S139, P2-S177 to P2-S178, P2-S188, P3-S001, P3-S007 to P3-S008, P3-S010 to P3-S012, P3-S097, P4-S009 to P4-S010, P4-S136 to P4-S146, P5-S003, P5-S009 to P5-S015, P5-S043 to P5-S061, P5-S105 to P5-S107, P6-S004, P6-S013, P7-S004 to P7-S007, P7-S009, P7-S021, P7-S029 to P7-S031, P7-S040, P7-S044 to P7-S053, P7-S058, P7-S068, P7-S078, P7-S088, P7-S093, P7-S116
+REFINED P1-S004: 13.2 Part AU1 row CI-03 (AUDIT line 12294)
+REFINED P1-S080: 13.2 Part AU1 row RO-02 (AUDIT line 12263)
+REFINED P2-S031: 13.2 Part AU2 row 5 (AUDIT line 12315); 13.2 Part AU2 row 5 (AUDIT line 12326); 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+REFINED P7-S009: A-013 NARROWED (AUDIT line 221)
+REFINED P7-S021: A-013 NARROWED (AUDIT line 221)
+REFINED P7-S046: 13.2 Part AU7 row I-05 (AUDIT line 12713)
+first: FACT and INTERPRETATION (reachability): main.py builds the one OrderPlacer without `default_order_protocol` or `breakeven_manager`, so every new trade carries LIMIT_TRIPLE; on the committed wiring the live A11 paths are those of P7-S006 rows 1 and 3 to 11, 16 and 18, with SmartTgtManager running but holding only recovered rows (
+
+== ## 3. Handoff receipt and first protection (P1) (STUDY lines 148 to 151)
+labels: -
+IDs (0): -
+first: Part P1 studies the receipt of the entry fill in A10's three handlers (call side, cited at the six protective calls), the manager registrations, the first protective placement in `orders/order_placer.py`, `orders/full_entry_engine.py`, `orders/order_protocol_co.py` and `orders/order_protocol_limit.py` (rows FH-05 to FH-17 of led
+
+== ### 3.1 The handoff receipt (A1, A2) (STUDY lines 152 to 159)
+labels: FACT
+IDs (24): P1-S001 to P1-S024
+REFINED P1-S004: 13.2 Part AU1 row CI-03 (AUDIT line 12294)
+REFINED P1-S018: 13.2 Part AU1 row CI-04 (AUDIT line 12295)
+REFINED P1-S021: 13.2 Part AU1 row RO-01 (AUDIT line 12262); 13.2 Part AU1 row RO-01 (AUDIT line 12277)
+first: FACT: OrderPlacer subscribes three handlers at construction (OrderFilled, OrderPartiallyTerminated, OrderStatusChanged); in Live the three events are published by A04's order monitor on its polling thread, OrderStatusChanged also on the main thread at shutdown through `cancel_all_entry_orders` (P1-S001, P1-S002, P1-M01). The val
+
+== ### 3.2 The manager registrations (call side; FH-05) (STUDY lines 160 to 163)
+labels: FACT
+IDs (8): P1-S012, P1-S025 to P1-S030, P1-S121
+first: FACT: both registrations are made only on route (a), after the protective call: BreakevenManager first, then SmartTgtManager (P1-S025). The BreakevenManager gate needs LIMIT_TRIPLE, a manager, and a `strategy_obj` that `_FillEntry`'s slots cannot hold, so it cannot be met; main.py passes no manager (P1-S026, P1-S027, P1-S121). T
+
+== ### 3.3 The first protective placement (FH-06 to FH-12) (STUDY lines 164 to 172)
+labels: FACT
+IDs (54): P1-S012, P1-S031 to P1-S083
+REFINED P1-S080: 13.2 Part AU1 row RO-02 (AUDIT line 12263)
+first: FACT (`_place_limit_triple_exits`, FH-06): a zero quantity is logged and returns; the target is recalculated from the fill (FH-36, cited) before the `try`; `place_deferred_exits` is called inside `try`, and `except Exception` sends every failure, wherever it arose, to the generic route (LTP-validation test, then the exit retry, 
+
+== ### 3.4 Proof of protection: persistence and verification (B8) (STUDY lines 173 to 178)
+labels: FACT
+IDs (19): P1-S084 to P1-S102
+first: FACT (`_persist_sl_only_protected`, FH-13): logs CRITICAL without an alert, inserts the SL row, sets `needs_tgt_retry` through OrderManager's private store, tracks the SL leg; the caller then records verdict 0, "TGT unplaced (SL stands)" (P1-S084 to P1-S091).
+
+== ### 3.5 Cancels at the first protection (FH-17, P1 side) (STUDY lines 179 to 182)
+labels: FACT
+IDs (8): P1-S103 to P1-S110
+first: FACT: `_cancel_broker_orders` takes the adapter from the engine's private attributes, calls `cancel_order(bid)` with the default variety "regular", reports no outcome and writes nothing (P1-S103 to P1-S107). P1's three calls and the routes with no cancel are at P1-S108 and P1-S109; the other calls are P2's and A10's (P1-S110).
+
+== ### 3.6 Tracking after the first protection (A3, receipt side) (STUDY lines 183 to 186)
+labels: FACT
+IDs (7): P1-S111 to P1-S117
+REFINED P1-S117: 13.2 Part AU1 row RO-03 (AUDIT line 12264); 13.2 Part AU1 row RO-03 (AUDIT line 12279); 13.2 Part AU1 row CI-03 (AUDIT line 12294)
+first: FACT: the in-memory association is `_fill_map` (internal order id to `_FillEntry`) and the monitor's `track` registration of each leg; the durable association is the orders rows; the recalculated target is not written to the trades row (P1-S111 to P1-S114). No manager registration is reached and no exit-retry entry is made on su
+
+== ### 3.7 FH-35 as used, and the configuration keys read (H29) (STUDY lines 187 to 190)
+labels: FACT
+IDs (8): P1-S118 to P1-S125
+first: FACT: `_TERMINAL_ORDER_STATUSES` is read only by the after-check; the leg and product maps are not read by P1's code; the manager references and `emergency_exit_buffer_pct` are at P1-S118 to P1-S122. The keys read on P1's routes, with committed values only, are at P1-S123; production values are UNKNOWN / NOT ESTABLISHED. The com
+
+== ### 3.8 Locks, threads, restart, errors and precision (H30 to H32; C11) (STUDY lines 191 to 197)
+labels: FACT and INTERPRETATION, FACT
+IDs (13): P1-S126 to P1-S137, P1-S157
+first: FACT and INTERPRETATION: P1's code runs on the publisher's thread, takes only `_fill_map_lock`, and makes one quote read and up to two order placements on the monitor's thread (P1-S126 to P1-S128); other subscribers of the same events are at P1-S157.
+
+== ### 3.9 Cited-only rows FH-36 and FH-38 (STUDY lines 198 to 201)
+labels: FACT
+IDs (5): P1-S138 to P1-S142
+first: FACT: P1's FH-36 calls are listed as pointers (P1-S138); the FH-38 facts relied on (the entry protocols return empty SL and TGT ids, the CO bracket, the ENTRY row) are proved at P1-S139 to P1-S142.
+
+== ### 3.10 Inherited items and M1 records (P1 side) (STUDY lines 202 to 205)
+labels: FACT
+IDs (14): P1-S143 to P1-S156
+REFINED P1-S145: 13.2 Part AU1 row RO-01 (AUDIT line 12262); 13.2 Part AU1 row RO-01 (AUDIT line 12277)
+REFINED P1-S147: 13.2 Part AU1 row "Statements without  (AUDIT line 12281); 13.2 Part AU1 row CI-01 (AUDIT line 12292)
+first: FACT: P1 answers seven L1 items (L1-091 to L1-093, L1-095, L1-097 to L1-099) and adds its side of four M1 records (R-15, R-49, R-52, R-53) at P1-S143 to P1-S155; the direction questions are indexed at P1-S156. The full map is in the handoffs file (section 15).
+
+== ### 3.11 UNKNOWNs and points for the AUDIT (STUDY lines 206 to 209)
+labels: -
+IDs (2): P1-S158 to P1-S159
+REFINED P1-S158: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+REFINED P1-S159: A-019 EXTENDED (AUDIT line 227); A-020 EXTENDED (AUDIT line 228); A-023 NARROWED (AUDIT line 231); A-031 EXTENDED (AUDIT line 239); A-034 EXTENDED (AUDIT line 242); A-035 NARROWED (AUDIT line 243); 13.2 Part AU1 row RO-01 (AUDIT line 12262); 13.2 Part AU1 row RO-02 (AUDIT line 12263); 13.2 Part AU1 row RO-03 (AUDIT line 12264)
+first: P1-S158 (UNKNOWN / NOT ESTABLISHED) and P1-S159 (points for the AUDIT) are carried in sections 17 and 18.
+
+== ### 3.12 Boundary pointers and scope questions (STUDY lines 210 to 213)
+labels: -
+IDs (5): P1-S160 to P1-S164
+first: P1-S160 to P1-S162 (boundary pointers), P1-S163 (scope questions) and P1-S164 (open points for Claude) are carried in sections 14 and 19.
+
+== ## 4. Protection failure, retries and the emergency exit (P2) (STUDY lines 214 to 217)
+labels: -
+IDs (0): -
+first: Part P2 studies the TGT-retry manager (`orders/tgt_retry_manager.py`), the TGT-only re-placement chain, the exit-retry mechanism, the hard-kill helper, the EXITING mark, the cancel of resting exits and the emergency market exit in A10's files (rows FH-17 to FH-29 of ledger table L3, P2 side), with FH-36 cited only (evidence file
+
+== ### 4.1 The TGT-retry manager (construction, thread, guards, selection, retry, outcomes, errors) (STUDY lines 218 to 225)
+labels: FACT, FACT and INTERPRETATION
+IDs (46): P2-S001 to P2-S046
+REFINED P2-S031: 13.2 Part AU2 row 5 (AUDIT line 12315); 13.2 Part AU2 row 5 (AUDIT line 12326); 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+first: FACT: one class, TGTRetryManager, built once in `main.py` from `system.tgt_retry`, started at main.py L3977 after the signal processor, the entry gate and the smart target (P2-S001 to P2-S005). Its daemon thread runs `run_once` every poll interval; `stop()` joins for at most 5 s; `run_once` skips a cycle while another holds `_cy
+
+== ### 4.2 The TGT-only re-placement chain (FH-18 to FH-20) (STUDY lines 226 to 233)
+labels: FACT
+IDs (29): P2-S047 to P2-S075
+REFINED P2-S061: A-040 NARROWED (AUDIT line 248)
+REFINED P2-S074: A-061 EXTENDED (AUDIT line 269)
+first: FACT: `retry_tgt_for_trade(trade_id) -> str` is called by the TGT-retry manager and by the exit-retry path; it re-reads the trade and returns "skipped_closed", "skipped_no_sl" or "skipped_has_tgt" by its guards; "SL standing" is read from the local orders table only; it makes no kill-switch, market-hours or protocol check and ho
+
+== ### 4.3 The exit-retry mechanism (FH-21 to FH-25) (STUDY lines 234 to 241)
+labels: FACT
+IDs (43): P2-S076 to P2-S118
+REFINED P2-S080: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+REFINED P2-S081: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+REFINED P2-S082: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+REFINED P2-S085: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+REFINED P2-S086: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+REFINED P2-S087: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+REFINED P2-S097: A-045 EXTENDED (AUDIT line 253)
+first: FACT: the exit-retry state is an in-memory dict per OrderPlacer with a 180 s TTL constant (P2-S076 to P2-S079). Only LTP-validation errors (by message text and one code) enter it; SLUnplaceableError does not (P2-S080 to P2-S082).
+
+== ### 4.4 The hard kill, the EXITING mark and the resting-exit cancel (FH-26 to FH-28) (STUDY lines 242 to 247)
+labels: FACT
+IDs (15): P2-S119 to P2-S133
+REFINED P2-S119: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+REFINED P2-S120: 13.2 Part AU2 row 5 (AUDIT line 12315); 13.2 Part AU2 row 5 (AUDIT line 12326); 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+REFINED P2-S132: A-051 EXTENDED (AUDIT line 259)
+first: FACT: `_fire_hard_kill_for_unprotected_position` calls A13's `hard_kill`, or logs CRITICAL when no kill switch is wired; its 13 callers are all in OP; the kill switch's flatten acts on OPEN, PARTIAL and PENDING_FILL trades (P2-S119 to P2-S122). It is fired after the emergency exit returns, whatever it returned (P2-S123); P2's ex
+
+== ### 4.5 The emergency market exit (STUDY lines 248 to 255)
+labels: FACT
+IDs (25): P2-S134 to P2-S158
+REFINED P2-S154: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+first: FACT: `_emergency_market_exit` cancels resting exits, reads the broker position, prices and places one order, marks EXITING, persists and tracks an "EOD" leg and alerts; it makes no kill-switch call, no trade re-read and keeps no in-flight marker (P2-S134 to P2-S136).
+
+== ### 4.6 Cancels in the failure and retry paths (FH-17, P2 side) (STUDY lines 256 to 259)
+labels: FACT
+IDs (11): P2-S159 to P2-S169
+first: FACT: the helper reaches the engine's adapter (one shared adapter on the committed wiring), cancels with variety "regular" and reports nothing; P2's four calls, the ids passed and the consequences are at P2-S159 to P2-S169 (INTERPRETATION at P2-S164, P2-S166, P2-S167).
+
+== ### 4.7 Duplicate-action and ordering guards (E20) (STUDY lines 260 to 263)
+labels: FACT
+IDs (9): P2-S170 to P2-S178
+first: FACT: where P2's code runs (P2-S170); the guards present (P2-S171); the guards absent, with the duplicate-TGT, duplicate-SL and emergency-exit windows they leave (P2-S172 to P2-S175, INTERPRETATION at P2-S173 to P2-S175); the broker action comes before the local record in each P2 path (P2-S176). What survives a restart, and the 
+
+== ### 4.8 FH-35 as used, and the configuration keys read (H29) (STUDY lines 264 to 267)
+labels: FACT
+IDs (8): P2-S179 to P2-S186
+REFINED P2-S181: A-061 EXTENDED (AUDIT line 269)
+REFINED P2-S185: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+first: FACT: `_TERMINAL_ORDER_STATUSES` is read once in P2's code; the leg and product maps and the manager references are not used (P2-S179 to P2-S182). The `tgt_retry` keys, their readers, code defaults and committed values are at P2-S183, P2-S184; production values are UNKNOWN / NOT ESTABLISHED (P2-S185). The emergency exit takes th
+
+== ### 4.9 Threads, locks, restart, errors and precision (H30 to H32; C11) (STUDY lines 268 to 273)
+labels: FACT
+IDs (15): P2-S187 to P2-S201
+first: FACT: the manager's thread, the feed's consumer thread and the callback registration (P2-S187 to P2-S189); INTERPRETATION: the exit retry has no timer and fires only on a tick (P2-S188). The locks taken; no lock spans a whole action on a trade (P2-S190, P2-S191). Restart: P2-S192.
+
+== ### 4.10 The cited-only row FH-36 (STUDY lines 274 to 277)
+labels: FACT
+IDs (3): P2-S202 to P2-S204
+first: FACT: P2's carve-out calls and the facts relied on (P2-S202 to P2-S204, P2-S203 as corrected).
+
+== ### 4.11 Inherited items, M1 records and the M2 pointer (P2 side) (STUDY lines 278 to 281)
+labels: FACT
+IDs (1): P2-S205
+first: FACT: P2 answers eleven primary L1 and L2 items and adds its side of five more, six M1 records and the M2 pointer A04 OA-07, whose one added fact is P2-S205 (section 15; handoffs file).
+
+== ### 4.12 UNKNOWNs and points for the AUDIT (STUDY lines 282 to 285)
+labels: -
+IDs (3): P2-S206 to P2-S208
+REFINED P2-S206: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU7 row I-04 (AUDIT line 12712)
+REFINED P2-S207: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU7 row I-04 (AUDIT line 12712)
+REFINED P2-S208: A-036 EXTENDED (AUDIT line 244); A-037 EXTENDED (AUDIT line 245); A-040 NARROWED (AUDIT line 248); A-041 EXTENDED (AUDIT line 249); A-045 EXTENDED (AUDIT line 253); A-050 EXTENDED (AUDIT line 258); A-051 EXTENDED (AUDIT line 259); A-061 EXTENDED (AUDIT line 269); A-064 EXTENDED (AUDIT line 272); 13.2 Part AU2 row 5 (AUDIT line 12315); 13.2 Part AU2 row 5 (AUDIT line 12326); 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+first: P2-S206, P2-S207 (UNKNOWN / NOT ESTABLISHED) and P2-S208 (points for the AUDIT) are carried in sections 17 and 18.
+
+== ### 4.13 Boundary pointers and scope questions (STUDY lines 286 to 289)
+labels: -
+IDs (4): P2-S209 to P2-S210, P7-S119 to P7-S120
+first: P2-S209 and P2-S210 are carried in section 14; the part's scope questions (EV-P2 section 13.2) are allocation notes, consolidated as P7-S119 and P7-S120 (section 19.3; F-17).
+
+== ## 5. Smart target, breakeven and SL breach (P3) (STUDY lines 290 to 293)
+labels: -
+IDs (0): -
+first: Part P3 studies `orders/smart_tgt_manager.py` (STM), `orders/breakeven_manager.py` (BEM) and `orders/sl_breach_monitor.py` (SBM), with row FH-38 (the CO entry's bracket) cited only (evidence file `evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md`, EV-P3).
+
+== ### 5.1 Construction, wiring and reachability (STUDY lines 294 to 299)
+labels: FACT, FACT and INTERPRETATION
+IDs (15): P3-S001 to P3-S015
+first: FACT: `main()` constructs SmartTgtManager unconditionally, with `enabled=True` whatever `smart_tgt.enabled` says; main.py wires its reconnect chain, passes it to OrderPlacer, starts it at L3976 and stops it in `_shutdown` (P3-S001 to P3-S006).
+
+== ### 5.2 SmartTgtManager: state, recovery, registration, trailing, the CO stop modification, reconnect, asynchronous modify, database accesses (STUDY lines 300 to 320)
+labels: FACT, FACT and INTERPRETATION, INTERPRETATION
+IDs (38): P3-S012, P3-S016 to P3-S052
+first: FACT: state held in `_tracked`; `start()` re-registers every `smart_tgt_state` row without checking the trade's status, the CO order or the direction (P3-S016 to P3-S018). The start-up LTP check writes nothing and keeps the trade in every outcome; a 0.0 price from `get_quote` is at P3-S021 (P3-S019 to P3-S021; ledger L1-040).
+
+== ### 5.3 BreakevenManager (dormant) (STUDY lines 321 to 325)
+labels: FACT, FACT and INTERPRETATION
+IDs (17): P3-S053 to P3-S069
+first: FACT: constructor and state (P3-S053); registration and its only caller, OP's entry-fill side, whose gate cannot be met (P3-S054, P3-S055, P3-S057); INTERPRETATION on a missing target (P3-S056).
+
+== ### 5.4 SlBreachMonitor (dormant) (STUDY lines 326 to 329)
+labels: FACT and INTERPRETATION
+IDs (14): P3-S070 to P3-S083
+REFINED P3-S075: A-086 NARROWED (AUDIT line 294)
+first: FACT and INTERPRETATION: its tick price source would stay empty on the committed code (P3-S070 to P3-S072); exposed trades and the breach test (P3-S073 to P3-S076); the emergency LIMIT order, its unreachable MARKET branch and wording (P3-S077 to P3-S079); the writes leave the trade OPEN or PARTIAL with exit fields (P3-S080, P3-S
+
+== ### 5.5 Guards against pending, rejected, cancelled, partial or executing protection (D15, D16) (STUDY lines 330 to 333)
+labels: FACT
+IDs (5): P3-S084 to P3-S088
+first: FACT: STM's guards before a modify and the other exit paths that end its tracking (P3-S084, P3-S085); BEM's and SBM's guards (P3-S086, P3-S087); INTERPRETATION: the five protection conditions by manager (P3-S088).
+
+== ### 5.6 Tracking and restore (A3, P3 side) (STUDY lines 334 to 337)
+labels: FACT and INTERPRETATION
+IDs (5): P3-S089 to P3-S093
+first: FACT and INTERPRETATION: what ties a trade to STM, its restore, and BEM's and SBM's in-memory state (P3-S089 to P3-S093).
+
+== ### 5.7 Configuration keys read (H29) (STUDY lines 338 to 341)
+labels: FACT
+IDs (4): P3-S094 to P3-S097
+first: FACT: the `system.smart_tgt.*` keys, the strategy fields and the literals with no key (P3-S094 to P3-S096); INTERPRETATION: `smart_tgt.enabled` does not gate STM (P3-S097).
+
+== ### 5.8 Threads, locks, callbacks, restart, errors and precision (H30 to H32; C11) (STUDY lines 342 to 345)
+labels: FACT and INTERPRETATION
+IDs (11): P3-S098 to P3-S108
+first: FACT and INTERPRETATION: which thread runs what, the locks, the races for P7 and the dormant classes' threads (P3-S098 to P3-S102); `_enabled` is read without the lock that ST9 says guards it (P3-M04). Callback order: P3-S103. Restart: P3-S104; `stop()` leaves `_enabled` True and the shutdown and start-up windows leave rows (P3-
+
+== ### 5.9 Cited-only row FH-38 (STUDY lines 346 to 349)
+labels: FACT
+IDs (4): P3-S109 to P3-S112
+REFINED P3-S112: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+first: FACT: the CO entry's single placement with `trigger_price=sl_price` and the facts relied on (P3-S109 to P3-S111); the broker side is UNKNOWN / NOT ESTABLISHED (P3-S112).
+
+== ### 5.10 Inherited items, M1 records and the M2 pointer (P3 side) (STUDY lines 350 to 353)
+labels: FACT
+IDs (2): P3-S113 to P3-S114
+first: FACT: P3-S113 (L1-009) and P3-S114 (R-15) record facts for the items; P3 answers 21 primary L1 items and adds its side of two, eleven M1 records first and R-09's added side, and the M2 pointer A05 HA-03 (section 15; handoffs file).
+
+== ### 5.11 UNKNOWNs and points for the AUDIT (STUDY lines 354 to 357)
+labels: -
+IDs (4): P3-S115 to P3-S118
+REFINED P3-S115: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+REFINED P3-S116: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+REFINED P3-S117: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+REFINED P3-S118: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+first: P3-S115 to P3-S118 (UNKNOWN / NOT ESTABLISHED) and the points for the AUDIT of EV-P3 section 11.2 are carried in sections 17 and 18.
+
+== ### 5.12 Boundary pointers and scope questions (STUDY lines 358 to 361)
+labels: -
+IDs (5): P7-S121 to P7-S125
+first: EV-P3 section 12 (pointers) and P3-M03 (added at check) are carried in section 14; the part's scope questions (EV-P3 section 12.3) are allocation notes, consolidated as P7-S121 to P7-S125 (section 19.3; F-17).
+
+== ## 6. Structure exits, exit-leg events, exit fills and position close (P4) (STUDY lines 362 to 365)
+labels: -
+IDs (0): -
+first: Part P4 studies `orders/structure_exit_manager.py` (SEM), the exit-fill dispatch and the exit-leg branches of A10's handlers (FH-02 to FH-04), the exit-fill handler, the close and the OCO sibling cancel (FH-30 to FH-33), and the later exit-leg events, with the handoff to A12 at the point of handoff (evidence file `evidence/A11_S
+
+== ### 6.1 The structure-exit manager: construction, wiring, reachability (STUDY lines 366 to 371)
+labels: FACT, FACT and INTERPRETATION
+IDs (19): P4-S001 to P4-S019
+first: FACT: main.py reads the S&R and structure-exit switches once at start-up, re-runs the config auditor's group A when the structure exit is on, builds the zone infrastructure only when V2 or the structure exit is on, and builds and starts SEM only `if _struct_exit_on` (P4-S001 to P4-S005, P4-S007); INTERPRETATION: the manager can 
+
+== ### 6.2 The break decision and the structure exit (E17) (STUDY lines 372 to 378)
+labels: FACT and INTERPRETATION, FACT
+IDs (34): P4-S020 to P4-S053
+first: FACT and INTERPRETATION: `on_1m_close` acts on the open LIMIT_TRIPLE intraday trade of the symbol, in OPEN or PARTIAL with a filled quantity, and ignores the rest (P4-S020 to P4-S023).
+
+== ### 6.3 The structure trail of the stop-loss (C10) (STUDY lines 379 to 384)
+labels: FACT, FACT and INTERPRETATION
+IDs (21): P4-S054 to P4-S074
+first: FACT: `_trail_sl` runs from `_process_close` with a debounce per candle; the new stop is the zone band plus the structure buffer, rounded to the tick; nothing ties the structure buffer to the S&R buffer (P4-S054 to P4-S058; ledger L1-014, L1-076).
+
+== ### 6.4 The exit-fill dispatcher and the exit-leg branches (FH-02 to FH-04) (STUDY lines 385 to 391)
+labels: FACT, FACT and INTERPRETATION
+IDs (17): P4-S075 to P4-S091
+REFINED P4-S077: 13.2 Part AU4 row 11 Records observati (AUDIT line 12470)
+first: FACT: the order events are constructed only by the order monitor; their subscribers; an exit leg reaches OP's handlers only through `_fill_map` (P4-S075 to P4-S077, P4-M03).
+
+== ### 6.5 The exit-fill handler and the close (FH-30, FH-31, FH-33) (STUDY lines 392 to 398)
+labels: FACT, FACT and INTERPRETATION
+IDs (26): P4-S092 to P4-S117
+first: FACT: `_handle_exit_fill` removes the entry, maps the leg to the exit reason, reads the trade, and derives product and intent from `_PROTOCOL_TO_PRODUCT` (only "CO" or "MIS") (P4-S092 to P4-S095; ledger L1-007, L1-052, R-51).
+
+== ### 6.6 The OCO sibling cancel (FH-32) (STUDY lines 399 to 402)
+labels: FACT and INTERPRETATION
+IDs (9): P4-S118 to P4-S126
+first: FACT and INTERPRETATION: `_cancel_oco_siblings` runs after the close and the alert, reads the trade's orders rows, reaches the adapter through private attributes, cancels the non-terminal SL and TGT rows (EXPIRED is not terminal here) with each row's variety, and reads the CancelResult (P4-S118 to P4-S126; ledger L1-092, L1-029,
+
+== ### 6.7 Later exit-leg events: partial, cancelled, rejected, failed, expired (B7) (STUDY lines 403 to 406)
+labels: INTERPRETATION
+IDs (9): P4-S127 to P4-S135
+REFINED P4-S135: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+first: INTERPRETATION and FACT: what each later event does to the leg and the trade, and what stays unrecorded (P4-S127 to P4-S134, P4-S127 as corrected); how often any occurred is UNKNOWN / NOT ESTABLISHED (P4-S135; R-16).
+
+== ### 6.8 Partial versus full exit, the close and the handoff to A12 (G27); status writes (A4 input) (STUDY lines 407 to 420)
+labels: FACT and INTERPRETATION, FACT
+IDs (13): P4-S039, P4-S123, P4-S136 to P4-S146
+first: FACT and INTERPRETATION: the only non-test caller of `close_trade` is OP L2370; a full exit leaves the trade CLOSED with its figures; a partial exit has no representation on the trade (P4-S136 to P4-S138).
+
+== ### 6.9 Sequencing and guards against the other exit paths (E18, its own side) (STUDY lines 421 to 424)
+labels: FACT and INTERPRETATION
+IDs (8): P4-S147 to P4-S154
+first: FACT and INTERPRETATION: the structure exit's guards and what is absent from SEM (no kill-switch, session or EOD read), and what that leaves open (P4-S147 to P4-S150, P4-S150 as corrected); the exit-fill handler's guards, the first fill closing the trade with its leg's reason, the threads, and the trail's lack of a check on a le
+
+== ### 6.10 FH-35 as used, and the configuration keys read (H29) (STUDY lines 425 to 429)
+labels: FACT
+IDs (14): P4-S155 to P4-S168
+first: FACT: `_LEG_TO_EXIT_REASON`, `_PROTOCOL_TO_PRODUCT` and FH-35's other settings where this code uses them; `_TERMINAL_ORDER_STATUSES` is not used; no import in SEM is unused (P4-S155 to P4-S159, P4-S159 as corrected; ledger L1-007, L1-008).
+
+== ### 6.11 Threads, restart, errors and precision (H30 to H32; C11) (STUDY lines 430 to 433)
+labels: FACT and INTERPRETATION
+IDs (14): P4-S169 to P4-S182
+first: FACT and INTERPRETATION: threads, locks and blocking (P4-S169 to P4-S171); restart: the debounce map is memory only, and after a restart `rehydrate_fill_map` (FH-37, cited) puts every SL, TGT and EOD row into the fill map (P4-S172 to P4-S176; ledger L1-075); errors and the ones that leave a trade open after its exit leg filled (
+
+== ### 6.12 Inherited items, M1 records and the M2 pointers (P4 side) (STUDY lines 434 to 437)
+labels: FACT
+IDs (2): P4-S183 to P4-S184
+first: FACT: P4-S183 and P4-S184 record facts for the items; P4 answers 27 primary items and adds its side of five, eight M1 records first and five added sides, and the M2 pointers A05 HA-03 and A08 FC-16 (section 15; handoffs file).
+
+== ### 6.13 UNKNOWNs and points for the AUDIT (STUDY lines 438 to 441)
+labels: -
+IDs (4): P4-S185 to P4-S188
+REFINED P4-S185: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+first: P4-S185 (UNKNOWN / NOT ESTABLISHED) and P4-S186 to P4-S188 (points for the AUDIT, P4-S188 as corrected) are carried in sections 17 and 18.
+
+== ### 6.14 Boundary pointers and scope questions (STUDY lines 442 to 445)
+labels: -
+IDs (8): P4-S189 to P4-S193, P7-S126 to P7-S128
+REFINED P4-S191: 13.2 Part AU7 row O-01 (AUDIT line 12684)
+REFINED P7-S126: 13.2 Part AU7 row O-01 (AUDIT line 12684)
+first: P4-S189 and P4-S190 are carried in section 14; the scope questions P4-S191 to P4-S193 are allocation notes since the final check, as P7-S126 to P7-S128 (section 19.3; F-14, F-17).
+
+== ## 7. CNC GTT protection (P5) (STUDY lines 446 to 449)
+labels: -
+IDs (0): -
+first: Part P5 studies `orders/cnc_gtt_placer.py` (CG) and `orders/cnc_gtt_monitor.py` (CGM), FH-08's DELIVERY branch and FH-34 at their callers, and the A19 boundary (evidence file `evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md`, EV-P5).
+
+== ### 7.1 Construction, wiring, reachability and selection of the GTT route (F22) (STUDY lines 450 to 455)
+labels: FACT
+IDs (15): P5-S001 to P5-S015
+first: FACT: main.py builds the placer once with no enclosing condition and hydrates its cache from the store right after; the placer's own `delivery_enabled` is read nowhere (P5-S001 to P5-S004). The monitor is built with a market-hours function and is called only by A12's reconciler, on its poll cycle (P5-S005 to P5-S007); INTERPRETA
+
+== ### 7.2 The placer: prices, validation, broker calls, result, cache and durable state (STUDY lines 456 to 462)
+labels: FACT, FACT and INTERPRETATION
+IDs (16): P5-S016 to P5-S031
+first: FACT: `place_for_fill` takes the tick from `_safe_tick`, rounds triggers to the nearest tick and computes limits with A09's `calc_gtt_limit_price`; it checks none of the computed prices (P5-S016 to P5-S020).
+
+== ### 7.3 The hand-back to A10's code: FH-08's DELIVERY branch and FH-34 (STUDY lines 463 to 468)
+labels: FACT, FACT and INTERPRETATION
+IDs (11): P5-S032 to P5-S042
+first: FACT: FEE's DELIVERY branch calls `place_for_fill` and returns an `is_gtt` result; FEE has no try; its callers are OP's fill path, the CO path and the exit retry (P5-S032 to P5-S035).
+
+== ### 7.4 The monitor: each reconcile pass (F21, F23, F24) (STUDY lines 469 to 475)
+labels: FACT, FACT and INTERPRETATION
+IDs (19): P5-S043 to P5-S061
+first: FACT: one pass, in execution order, with no try around its steps or per row (P5-S043 to P5-S045).
+
+== ### 7.5 The GTT exit finalization (STUDY lines 476 to 479)
+labels: FACT and INTERPRETATION
+IDs (10): P5-S062 to P5-S071
+first: FACT and INTERPRETATION: `_finalize_gtt_exit` closes the trade first with a status gate, reads back inputs, resolves the exit price from the broker's trades by symbol (ignoring order id, quantity and time), computes costs only with a positive entry and quantity, releases capital, writes the financials, publishes PositionClosed, 
+
+== ### 7.6 Recreate, re-protect, pre-open queue, adoption, sweep and cap, soft kill (STUDY lines 480 to 484)
+labels: FACT and INTERPRETATION
+IDs (18): P5-S072 to P5-S089
+first: FACT and INTERPRETATION: re-protect alerts; `_recreate` writes the old row's status before the new GTT is placed (ledger L1-023); the quantity recreated is the account's (P5-S072 to P5-S075). The pre-open queue is memory only (P5-S076, P5-S077).
+
+== ### 7.7 Guards and status writes (A4 input) (STUDY lines 485 to 488)
+labels: FACT and INTERPRETATION
+IDs (6): P5-S090 to P5-S095
+first: FACT and INTERPRETATION: every `gtt_state` write by A11 code with its predicate (P5-S090); the trades writes on the GTT route, with predicates (P5-S091, as corrected at E4: Round 6 record, section 4, H5-4); a late or repeated call can overwrite (P5-S092; ledger L1-025); the `needs_review` latch has no clearing caller (P5-S093; l
+
+== ### 7.8 Tracking and restart (A3, H31, P5 side) (STUDY lines 489 to 492)
+labels: FACT and INTERPRETATION
+IDs (6): P5-S096 to P5-S101
+first: FACT and INTERPRETATION: what associates a trade with its GTT (P5-S096); boot hydration and the start-up order (P5-S097, P5-S098); what a restart loses and the restart cases (P5-S099, P5-S100); what the restart path does not re-verify (P5-S101); the start-up reconcile runs synchronously on the main thread (P5-M04).
+
+== ### 7.9 Configuration keys read (H29) (STUDY lines 493 to 496)
+labels: FACT
+IDs (3): P5-S102 to P5-S104
+first: FACT: the keys that reach P5 code at their readers, with production values UNKNOWN / NOT ESTABLISHED; no other configuration reads; fixed values in code (P5-S102 to P5-S104).
+
+== ### 7.10 Threads, locks, errors and precision (H30, H32, C11) (STUDY lines 497 to 500)
+labels: FACT
+IDs (9): P5-S105 to P5-S113
+first: FACT: the threads that run P5 code, the locks and the blocking calls (P5-S105 to P5-S107, P5-M05); every except clause and unguarded call, and what is lost (P5-S108 to P5-S110); rounding, invalid values and float comparisons (P5-S111 to P5-S113).
+
+== ### 7.11 The A19 boundary (F25) (STUDY lines 501 to 504)
+labels: FACT
+IDs (3): P5-S114 to P5-S116
+first: FACT: what `scripts/t2_cnc_gtt_realtest.py` (an A19 file, index L371) constructs and calls in A11 code, mapped only and not run; the store use from A11's side (P5-S114, P5-S115; ledger L1-032). HISTORICAL: the script's own framing (P5-S116).
+
+== ### 7.12 Inherited items, M1 records and the M2 pointer (P5 side) (STUDY lines 505 to 508)
+labels: FACT
+IDs (0): -
+first: FACT: P5 answers 20 primary L1 items and the added side of L1-040, ten M1 records and the M2 pointer A04 CL-10; the L1-046 answer is completed at check (section 15; handoffs file).
+
+== ### 7.13 UNKNOWNs and points for the AUDIT (STUDY lines 509 to 512)
+labels: -
+IDs (2): P5-S117 to P5-S118
+REFINED P5-S117: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+first: P5-S117 (UNKNOWN / NOT ESTABLISHED) and P5-S118 (points for the AUDIT) are carried in sections 17 and 18.
+
+== ### 7.14 Boundary pointers and scope questions (STUDY lines 513 to 516)
+labels: -
+IDs (8): P5-S119 to P5-S123, P7-S119, P7-S129 to P7-S130
+REFINED P7-S129: 13.2 Part AU5 row 5 P7-S129's KNOWN DE (AUDIT line 12558)
+first: P5-S119 and P5-S120 are carried in section 14 (P5-S119 (l) as corrected at the final check, F-15); P5-S121 (as corrected at E4: Round 6 record, section 2) is an allocation note since the final check, as P7-S119 (F-17); P5-S122 and P5-S123 are consolidated in P7-S129 and P7-S130 (section 19.1).
+
+== ## 8. Slippage and shadow records (P6) (STUDY lines 517 to 520)
+labels: -
+IDs (0): -
+first: Part P6 studies `orders/slippage_recorder.py` (SR) and `orders/shadow_tracker.py` (ST): their construction, events, decisions influenced, writes, restart, configuration, threads, errors and the A15 boundary (evidence file `evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md`, EV-P6).
+
+== ### 8.1 Construction, wiring and reachability (STUDY lines 521 to 526)
+labels: FACT, FACT and INTERPRETATION
+IDs (14): P6-S001 to P6-S014
+first: FACT: the two files and their functions (P6-S001, P6-S002). main.py builds the tracker on the main thread with no try, gives it the instrument cache and calls it from the tick dispatcher, which has no try (P6-S003 to P6-S006; INTERPRETATION P6-S007); the tracker stores `bus` and `live_feed` and never reads them (P6-M01).
+
+== ### 8.2 The slippage recorder (STUDY lines 527 to 534)
+labels: FACT and INTERPRETATION, FACT
+IDs (25): P6-S015 to P6-S039
+first: FACT and INTERPRETATION: the recorder is the only asynchronous subscriber; its work runs on its own executor threads (P6-S015, P6-S016).
+
+== ### 8.3 The shadow tracker (STUDY lines 535 to 543)
+labels: FACT, FACT and INTERPRETATION
+IDs (33): P6-S040 to P6-S072
+first: FACT: both handlers are synchronous; `enabled` false makes every entry point return (P6-S040, P6-S041).
+
+== ### 8.4 Events: publishers, thread and dispatch mode (G26) (STUDY lines 544 to 547)
+labels: FACT and INTERPRETATION
+IDs (8): P6-S073 to P6-S080
+first: FACT and INTERPRETATION: OrderFilled has one Live publisher (the order monitor) and a paper-only one; PositionClosed has three publishers (OP's exit-fill handler, the reconciler's manual close and the CNC GTT monitor); EodSquareoffComplete has one; the dispatch summary and one ordering consequence are at P6-S079, P6-S080 (P6-S07
+
+== ### 8.5 Decisions influenced (G26) (STUDY lines 548 to 551)
+labels: FACT and INTERPRETATION
+IDs (8): P6-S081 to P6-S088
+first: FACT and INTERPRETATION: `is_tracking` at the signal processor returns False at the committed `enabled: false` (P6-S081 to P6-S083; ledger L1-069, L1-070); `get_price_band` at the order placer influences no fraction at the committed values (P6-S084, P6-S085); the other readers are reporting and dashboard modules, so the four rec
+
+== ### 8.6 Writes, status setters and sources of written figures (G28 and A4 input) (STUDY lines 552 to 555)
+labels: FACT
+IDs (8): P6-S089 to P6-S096
+first: FACT: six writes, all through A03's store, five plain INSERTs with no predicate and best-effort failures (P6-S089 to P6-S091). FACT and INTERPRETATION (ledger L1-025): innings have no status column, and the close setter has neither a from-state predicate nor a match check (P6-S092, P6-S093, P6-S093 as corrected). Sources of each
+
+== ### 8.7 Tracking and restart (A3, H31) (STUDY lines 556 to 559)
+labels: FACT
+IDs (8): P6-S097 to P6-S104
+first: FACT: in-memory and durable state (P6-S097, P6-S098); start-up restores only `_eod_fired`; innings left open by an earlier process stay open (P6-S099, P6-S100; ledger L1-027); how the tracker learns the EOD completed (P6-S101, P6-S102, P6-S102 as corrected; ledger L1-019). INTERPRETATION: the bus has no durable queue, so events 
+
+== ### 8.8 Configuration keys read (H29) (STUDY lines 560 to 563)
+labels: FACT
+IDs (11): P6-S105 to P6-S115
+first: FACT: neither file reads configuration itself; the `shadow_tracker.*` keys and `slippage_bands` reach them through main.py, with committed values; production values are UNKNOWN / NOT ESTABLISHED (P6-S105 to P6-S110). They read no `entry_gate` or `slippage_control` key (P6-S111, P6-S112; ledger L1-056). The schema comment on the 
+
+== ### 8.9 Threads, locks, errors and precision (H30, H32, C11) (STUDY lines 564 to 567)
+labels: FACT and INTERPRETATION
+IDs (14): P6-S116 to P6-S129
+REFINED P6-S120: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-1 (AUDIT line 12659)
+REFINED P6-S123: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-2 (AUDIT line 12660)
+first: FACT and INTERPRETATION: the threads per path and the tracker's synchronous delay of its publishers (P6-S116, P6-S117, P6-M03); SR has no lock, ST one RLock (P6-S118 to P6-S120); exceptions and their final handlers (P6-S121 to P6-S124, P6-S122 with its E4 precision); precision (P6-S125, P6-S126); invalid and missing values (P6-S
+
+== ### 8.10 The A15 boundary (STUDY lines 568 to 571)
+labels: FACT and INTERPRETATION
+IDs (4): P6-S130 to P6-S133
+first: FACT and INTERPRETATION: the excursion script, the other readers of the four tables and the effect-telemetry handle, none feeding a trading decision (P6-S130 to P6-S133).
+
+== ### 8.11 Inherited items and M1 records (P6 side) (STUDY lines 572 to 575)
+labels: FACT
+IDs (3): P6-S134 to P6-S136
+first: FACT: P6-S134 to P6-S136 record facts for the items; P6 answers 12 primary L1 items, adds two, and six M1 records first; the L1-019 and L1-025 answers follow the corrections (section 15; handoffs file).
+
+== ### 8.12 UNKNOWNs and points for the AUDIT (STUDY lines 576 to 579)
+labels: -
+IDs (3): P6-S137 to P6-S139
+REFINED P6-S137: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+first: P6-S137 (UNKNOWN / NOT ESTABLISHED) and P6-S138, P6-S139 (points for the AUDIT) are carried in sections 17 and 18.
+
+== ### 8.13 Boundary pointers and scope questions (STUDY lines 580 to 583)
+labels: -
+IDs (5): P6-S140 to P6-S143, P7-S131
+REFINED P6-S140: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-1 (AUDIT line 12659)
+first: P6-S140, P6-S141 and P6-S143 are carried in section 14; P6-S142 is answered by the approved index (Round 6 record, section 4, H5-1; label FACT since the final check, F-04), as P7-S131 (section 19.2).
+
+== ## 9. The cross-part synthesis (P7): reachability, states, races, idempotency, the A12 handoff, sources of truth, precision (STUDY lines 584 to 587)
+labels: -
+IDs (0): -
+first: Part P7 consolidates across P1 to P6 from their drafts, checks and the ledger, re-proving at the code every fact it relies on (evidence file `evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md`, EV-P7). Its sections 1 to 6 and 11 are summarised here (A4, D16, E18, E20, G27, G28, C11); its sections 7 to 10 
+
+== ### 9.1 Inputs and reachability at the committed configuration (STUDY lines 588 to 592)
+labels: FACT
+IDs (8): P7-S001 to P7-S008
+first: FACT: P7's inputs, the baselines proved again and the cross-part corrections it carries (P7-S001 to P7-S003).
+
+== ### 9.2 States and transitions (A3, A4) (STUDY lines 593 to 601)
+labels: FACT, FACT and INTERPRETATION, INTERPRETATION
+IDs (13): P7-S009 to P7-S021
+REFINED P7-S009: A-013 NARROWED (AUDIT line 221)
+REFINED P7-S021: A-013 NARROWED (AUDIT line 221)
+first: FACT: every `trades.status` write on an A11 path is tabulated at P7-S009, with the other topics' writers of the same rows as pointers (P7-S010); INTERPRETATION: the code-defined transitions after the entry fill (P7-S011).
+
+== ### 9.3 Races, duplicate actions and sequencing between the paths (D16, E18) (STUDY lines 602 to 607)
+labels: FACT, FACT and INTERPRETATION
+IDs (12): P7-S022 to P7-S033
+first: FACT: the only cross-path guards in the code and the path-local re-reads before a broker action (P7-S022, P7-S023).
+
+== ### 9.4 Idempotency across paths (E20) (STUDY lines 608 to 612)
+labels: FACT, FACT and INTERPRETATION
+IDs (10): P7-S034 to P7-S043
+first: FACT: what deduplicates each repeated event, retry or callback (P7-S034); no A11 broker call carries an idempotency key that the A11 code checks (P7-S035); INTERPRETATION: the writes idempotent by value (P7-S036).
+
+== ### 9.5 The consolidated handoff to A12 (G27) (STUDY lines 613 to 617)
+labels: FACT, FACT and INTERPRETATION
+IDs (10): P7-S044 to P7-S053
+REFINED P7-S046: 13.2 Part AU7 row I-05 (AUDIT line 12713)
+first: FACT: every point where A12 code acts on A11 state, or A11 code hands a trade, an order or a GTT to A12, is tabulated at P7-S044 (pointers; the decisions are A12's).
+
+== ### 9.6 Sources of truth and divergent updates (G28) (STUDY lines 618 to 622)
+labels: FACT, FACT and INTERPRETATION
+IDs (10): P7-S054 to P7-S063
+first: FACT: what each A11 decision reads (P7-S054); state updated by more than one path, from different sources (P7-S055).
+
+== ### 9.7 Precision, tick sources, quote keys and non-finite values (C11; L1-054, L1-067, L1-085) (STUDY lines 623 to 629)
+labels: FACT and INTERPRETATION, FACT, INTERPRETATION
+IDs (9): P7-S097 to P7-S105
+first: FACT and INTERPRETATION (L1-054): every tick function on an A11 path, the rounding helpers (M2 A09 PD-03) and where the tick sources differ (P7-S097 to P7-S099).
+
+== ## 10. Configuration consumed (H29) (STUDY lines 630 to 638)
+labels: FACT, FACT and INTERPRETATION, UNKNOWN / NOT ESTABLISHED
+IDs (33): P1-S123 to P1-S124, P2-S183 to P2-S184, P3-S094 to P3-S096, P4-S160 to P4-S168, P5-S102 to P5-S104, P6-S105 to P6-S110, P7-S064 to P7-S071
+first: FACT: one row per configuration key that reaches A11 code, with its reader, the unit the consumer applies, the code default or fallback and the committed value, is P7-S064; the parts' own key lists are P1-S123, P2-S183 and P2-S184, P3-S094 to P3-S096, P4-S160 to P4-S168, P5-S102 to P5-S104 and P6-S105 to P6-S110.
+
+== ## 11. Locks, threads, callbacks, schedulers and event ordering (H30) (STUDY lines 639 to 644)
+labels: FACT, FACT and INTERPRETATION
+IDs (34): P1-S126 to P1-S128, P1-S157, P2-S187 to P2-S191, P3-S098 to P3-S103, P4-S169 to P4-S171, P5-S105 to P5-S107, P6-S116 to P6-S120, P7-S072 to P7-S079
+REFINED P6-S120: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-1 (AUDIT line 12659)
+first: FACT: the threads that run A11 code in a Live process, the A11 work each runs and the locks each takes (P7-S072).
+
+== ## 12. Restart, recovery, start-up and shutdown order (H31; L1-002, L1-003) (STUDY lines 645 to 651)
+labels: FACT, FACT and INTERPRETATION
+IDs (35): P1-S129 to P1-S130, P2-S177 to P2-S178, P2-S192, P3-S104, P4-S172 to P4-S176, P5-S096 to P5-S101, P6-S097 to P6-S104, P7-S080 to P7-S089
+REFINED P7-S083: 13.2 Part AU7 row O-03 (AUDIT line 12686)
+first: FACT: the main.py start-up steps in order, all on the main thread, with the try around each call site (P7-S080).
+
+== ## 13. Errors: escaping exceptions and their final handlers (H32) (STUDY lines 652 to 658)
+labels: FACT, INTERPRETATION
+IDs (23): P1-S131, P1-S137, P2-S193 to P2-S194, P3-S105 to P3-S106, P4-S177 to P4-S179, P5-S108 to P5-S110, P6-S121 to P6-S124, P7-S090 to P7-S096
+REFINED P6-S123: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-2 (AUDIT line 12660)
+REFINED P7-S091: 13.2 Part AU7 row O-03 (AUDIT line 12686)
+first: FACT: every final handler is an `except Exception` clause, with the exceptions named at P7-S090; each place where an exception leaves an A11 step, its final handler, thread and what is lost is tabulated at P7-S091.
+
+== ## 14. The boundary map (H33) (STUDY lines 659 to 664)
+labels: FACT
+IDs (17): P1-S085, P1-S160 to P1-S162, P2-S209 to P2-S210, P3-S020, P4-S189 to P4-S190, P5-S119 to P5-S120, P6-S140 to P6-S141, P7-S093, P7-S106 to P7-S108
+REFINED P6-S140: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-1 (AUDIT line 12659)
+first: FACT: every call, datum, state or decision that crosses between A11 code and another topic's code on the paths of the synthesis is tabulated at P7-S106 ("in": the other topic acts on A11; "out": A11 acts on the other topic); the inbound importers of A11 modules are at P7-S107; every file met has an owner in the index's Paths lin
+
+subsections listed: 98
+distinct STUDY statement IDs named in sections 2 to 14: 1073
+of them with a refinement flag: 50: P1-S004, P1-S018, P1-S021, P1-S080, P1-S117, P1-S145, P1-S147, P1-S158 to P1-S159, P2-S031, P2-S061, P2-S074, P2-S080 to P2-S082, P2-S085 to P2-S087, P2-S097, P2-S119 to P2-S120, P2-S132, P2-S154, P2-S181, P2-S185, P2-S206 to P2-S208, P3-S075, P3-S112, P3-S115 to P3-S118, P4-S077, P4-S135, P4-S185, P4-S191, P5-S117, P6-S120, P6-S123, P6-S137, P6-S140, P7-S009, P7-S021, P7-S046, P7-S083, P7-S091, P7-S126, P7-S129
+all IDs with a refinement flag (any STUDY section): 54
+  P1-S004: 13.2 Part AU1 row CI-03 (AUDIT line 12294)
+  P1-S018: 13.2 Part AU1 row CI-04 (AUDIT line 12295)
+  P1-S021: 13.2 Part AU1 row RO-01 (AUDIT line 12262); 13.2 Part AU1 row RO-01 (AUDIT line 12277)
+  P1-S080: 13.2 Part AU1 row RO-02 (AUDIT line 12263)
+  P1-S117: 13.2 Part AU1 row RO-03 (AUDIT line 12264); 13.2 Part AU1 row RO-03 (AUDIT line 12279); 13.2 Part AU1 row CI-03 (AUDIT line 12294)
+  P1-S145: 13.2 Part AU1 row RO-01 (AUDIT line 12262); 13.2 Part AU1 row RO-01 (AUDIT line 12277)
+  P1-S147: 13.2 Part AU1 row "Statements without  (AUDIT line 12281); 13.2 Part AU1 row CI-01 (AUDIT line 12292)
+  P1-S158: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P1-S159: A-019 EXTENDED (AUDIT line 227); A-020 EXTENDED (AUDIT line 228); A-023 NARROWED (AUDIT line 231); A-031 EXTENDED (AUDIT line 239); A-034 EXTENDED (AUDIT line 242); A-035 NARROWED (AUDIT line 243); 13.2 Part AU1 row RO-01 (AUDIT line 12262); 13.2 Part AU1 row RO-02 (AUDIT line 12263); 13.2 Part AU1 row RO-03 (AUDIT line 12264)
+  P2-S031: 13.2 Part AU2 row 5 (AUDIT line 12315); 13.2 Part AU2 row 5 (AUDIT line 12326); 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+  P2-S061: A-040 NARROWED (AUDIT line 248)
+  P2-S074: A-061 EXTENDED (AUDIT line 269)
+  P2-S080: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+  P2-S081: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+  P2-S082: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+  P2-S085: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+  P2-S086: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+  P2-S087: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+  P2-S097: A-045 EXTENDED (AUDIT line 253)
+  P2-S119: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+  P2-S120: 13.2 Part AU2 row 5 (AUDIT line 12315); 13.2 Part AU2 row 5 (AUDIT line 12326); 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+  P2-S132: A-051 EXTENDED (AUDIT line 259)
+  P2-S154: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+  P2-S181: A-061 EXTENDED (AUDIT line 269)
+  P2-S185: 13.2 Part AU2 row I-1 (AUDIT line 12336)
+  P2-S206: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P2-S207: 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P2-S208: A-036 EXTENDED (AUDIT line 244); A-037 EXTENDED (AUDIT line 245); A-040 NARROWED (AUDIT line 248); A-041 EXTENDED (AUDIT line 249); A-045 EXTENDED (AUDIT line 253); A-050 EXTENDED (AUDIT line 258); A-051 EXTENDED (AUDIT line 259); A-061 EXTENDED (AUDIT line 269); A-064 EXTENDED (AUDIT line 272); 13.2 Part AU2 row 5 (AUDIT line 12315); 13.2 Part AU2 row 5 (AUDIT line 12326); 13.2 Part AU2 row I-1 (AUDIT line 12336); 13.2 Part AU2 row I-2 (AUDIT line 12337)
+  P3-S075: A-086 NARROWED (AUDIT line 294)
+  P3-S112: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P3-S115: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P3-S116: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P3-S117: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P3-S118: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P4-S077: 13.2 Part AU4 row 11 Records observati (AUDIT line 12470)
+  P4-S135: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P4-S185: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P4-S191: 13.2 Part AU7 row O-01 (AUDIT line 12684)
+  P5-S117: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P6-S120: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-1 (AUDIT line 12659)
+  P6-S123: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-2 (AUDIT line 12660)
+  P6-S137: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P6-S140: 13.2 Part AU6 row "No P6 statement was (AUDIT line 12633); 13.2 Part AU6 row I-1 (AUDIT line 12659)
+  P7-S009: A-013 NARROWED (AUDIT line 221)
+  P7-S021: A-013 NARROWED (AUDIT line 221)
+  P7-S046: 13.2 Part AU7 row I-05 (AUDIT line 12713)
+  P7-S083: 13.2 Part AU7 row O-03 (AUDIT line 12686)
+  P7-S091: 13.2 Part AU7 row O-03 (AUDIT line 12686)
+  P7-S117: 13.2 Part AU7 row I-04 (AUDIT line 12712)
+  P7-S118: A-003 EXTENDED (AUDIT line 211); A-010 NARROWED (AUDIT line 218); A-013 NARROWED (AUDIT line 221); A-018 NARROWED (AUDIT line 226)
+  P7-S126: 13.2 Part AU7 row O-01 (AUDIT line 12684)
+  P7-S129: 13.2 Part AU5 row 5 P7-S129's KNOWN DE (AUDIT line 12558)
+  P7-S132: 13.2 Part AU2 row I-6 (AUDIT line 12341); 13.2 Part AU7 row O-01 (AUDIT line 12684); 13.2 Part AU7 row O-01 (AUDIT line 12695); 13.2 Part AU7 row I-05 (AUDIT line 12713)
+  P7-S133: 13.2 Part AU7 row O-03 (AUDIT line 12686)

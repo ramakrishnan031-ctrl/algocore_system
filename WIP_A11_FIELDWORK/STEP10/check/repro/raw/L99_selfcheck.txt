@@ -1,0 +1,62 @@
+L99 self-check (scripted parts), record A11_RECONCILED_TOPIC_RECORD_2026-12-20.md
+
+R1 ISSUE rows 194 (distinct 194); UNKNOWN rows 14; MATCH IDs 125; union 333, equal to the AUDIT's records with matching results: yes; lines naming FP-41 as retired: 4
+R1 rows of L09_ISSUES_AU1..7 and L08_UNKNOWN_RECORDS: 208; result as headed and title equal to the record's AUDIT heading (markers removed): 208; not equal: none
+R1 headings naming a KNOWN DEFECT position: 37; equal to the record's class in L03_KD_DERIVED: 37; not equal: none
+R1 severity words in the headings' result notes (latent, minor; case ignored): 98; the record in 14.2's printed list for that word: 98; not in it: none
+R2 OIR entries in L07_OIR_CLOSURE: 85, equal to the register's in order: yes; L07_OIR_Q + L07_OIR_B22 = A11-01..A11-83 in order: yes; AFR entries in L14_GROUPS + L14_UNKNOWN: 208 distinct, equal to the register's 208 with equal status/treatment cells: yes 
+R3 L02_records.txt: raw "Total: script 194 / 14 / 125 / 333" found; record "| 333 records | 333 |" found
+R3 L05_points.txt: raw "rows with a key A-nnn: 197; distinct keys: 197" found; record "| 197 points | 197 |" found
+R3 L12_handoffs.txt: raw "rows 169; distinct 169" found; record "| 169 inherited items | 169 |" found
+R3 L12_handoffs.txt: raw "rows 29; distinct 29" found; record "| 29 earlier-topic entries | 29 |" found
+R3 L04_afr.txt: raw "208 rows; distinct 208" found; record "| 208 Audit Findings Register entries | 208 |" found
+R3 L03_kd_severity.txt: raw "Printed totals: latent 129 records; minor 13 records" found; record "| 129 "latent" | 129 |" found
+R3 L10_ic_rs.txt: raw "IC rows 32; distinct 32" found; record "| IC-001 to IC-032 | 32, each once |" found
+R3 L10_ic_rs.txt: raw "RS rows 15; distinct 15" found; record "| RS-01 to RS-15 | 15, each once |" found
+R3 L07_oir.txt: raw "entries (### headings): 85; distinct: 85" found; record "| A11-01 to A11-85 | 85, each once, in order |" found
+R3 L13_decisions.txt: raw "records named in treatment answers: 194; distinct 194" found; record "194 records named in treatment" found
+R3 L13_decisions.txt: raw "treatment groups (distinct Bnn-TGn): 80" found; record "80 treatment groups" found
+R3 L14_treatments.txt: raw "treatment cells in the standard form: 193; other wording: 1" found; record "193 records have the" found
+R3 L15_open.txt: raw "rows 18; numbered 1 to 18 in order: yes" found; record "18 rows (unit: rows of AUDIT 15.4)" found
+R3 L16_carried.txt: raw "named in some 2.3 row: 7 of 14" found; record "7 are named in some 2.3 row" found
+R3 L17_deviations.txt: raw "rows: 58" found; record "58 rows (unit: deviation and event rows)" found
+R3 L21_closure.txt: raw "(ranges expanded): 85" found; record "(85 entries, ranges expanded)" found
+R3 checks passed: 16 of 16
+R4 quoted passages checked (quotation marks paired in order along each prose line and each table row not made by a script, 38 such rows; inner text of 20 characters or more): 101; not found word for word: 0
+R4 file names and commands in quotation marks (not quotations, not checked): 3 [(1843, 'A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt'), (2049, 'git show 10a51ac:path'), (2091, 'python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l19_evidence.py')]
+R4 quotations with a quoted word inside, joined and checked as one passage: 4, record lines [140, 204, 322]
+R4 line citations checked: 252; beyond the file's length: 0 
+R5 part headings: PART A — STUDY FINDINGS (RECONCILED); PART B — AUDIT CONCLUSIONS; PART C — RAMA'S DECISIONS; PART D — UNRESOLVED OPEN ITEMS; numbered sections in order 1 to 25: yes
+R5 Part A before 3, Part B between 8 and 9, Part C between 15 and 16, Part D between 18 and 19: yes
+R6 prose lines with "AGREED in part": 0 []
+R6 prose lines with "approved": 10 [3, 7, 32, 166, 320, 323, 376, 1397, 1503, 1612]
+R6 prose lines with "requirement": 3 [1278, 1399, 1503]
+R6 lines opening "STATUS:": 0
+R7 L07_OIR_CLOSURE rows 85; five fields present in every row: yes
+R8 labels in 23.2: S9-P01 yes; S9-P04 yes; S9-X02 yes; S9-X03 yes
+R8 deviation rows 58; pointers resolving to a line that names the row: 58; not resolved: none
+R9 PROGRESS_LOG backup lines of step10-drafter: 28; with SAVED AND VERIFIED: 28
+R10 l00_pins.py -> raw/L00_pins.txt: before 260fb08f61df40f2; run 1 260fb08f61df40f2 (exit 0); run 2 260fb08f61df40f2 (exit 0): same bytes
+R10 l01_cache.py -> raw/L01_cache.txt: before df7d79aeb3a0524c; run 1 df7d79aeb3a0524c (exit 0); run 2 df7d79aeb3a0524c (exit 0): same bytes
+R10 l02_records.py -> raw/L02_records.txt: before 4f478792d1a7e2bb; run 1 4f478792d1a7e2bb (exit 0); run 2 4f478792d1a7e2bb (exit 0): same bytes
+R10 l03_kd_severity.py -> raw/L03_kd_severity.txt: before bb868962d7c47a2e; run 1 bb868962d7c47a2e (exit 0); run 2 bb868962d7c47a2e (exit 0): same bytes
+R10 l04_afr.py -> raw/L04_afr.txt: before 711c5bf3eacc1aa0; run 1 711c5bf3eacc1aa0 (exit 0); run 2 711c5bf3eacc1aa0 (exit 0): same bytes
+R10 l05_points.py -> raw/L05_points.txt: before 73168f1ff1820dfe; run 1 73168f1ff1820dfe (exit 0); run 2 73168f1ff1820dfe (exit 0): same bytes
+R10 l06_study.py -> raw/L06_study.txt: before ff5ca53bbe65a74b; run 1 ff5ca53bbe65a74b (exit 0); run 2 ff5ca53bbe65a74b (exit 0): same bytes
+R10 l07_oir.py -> raw/L07_oir.txt: before c6c4520e1c57a2dd; run 1 c6c4520e1c57a2dd (exit 0); run 2 c6c4520e1c57a2dd (exit 0): same bytes
+R10 l08_unknowns.py -> raw/L08_unknowns.txt: before 865078c1cf0ef30f; run 1 865078c1cf0ef30f (exit 0); run 2 865078c1cf0ef30f (exit 0): same bytes
+R10 l09_issues.py -> raw/L09_issues.txt: before ddb186f3fc4b567e; run 1 ddb186f3fc4b567e (exit 0); run 2 ddb186f3fc4b567e (exit 0): same bytes
+R10 l10_ic_rs.py -> raw/L10_ic_rs.txt: before cc1d54b983cbba37; run 1 cc1d54b983cbba37 (exit 0); run 2 cc1d54b983cbba37 (exit 0): same bytes
+R10 l11_questions.py -> raw/L11_questions.txt: before 9c2ab241c5c5d9a4; run 1 9c2ab241c5c5d9a4 (exit 0); run 2 9c2ab241c5c5d9a4 (exit 0): same bytes
+R10 l12_handoffs.py -> raw/L12_handoffs.txt: before e8e4adb6223b0111; run 1 e8e4adb6223b0111 (exit 0); run 2 e8e4adb6223b0111 (exit 0): same bytes
+R10 l13_decisions.py -> raw/L13_decisions.txt: before a5b54cb534a4099b; run 1 a5b54cb534a4099b (exit 0); run 2 a5b54cb534a4099b (exit 0): same bytes
+R10 l14_treatments.py -> raw/L14_treatments.txt: before 14b42f44ac516ce4; run 1 14b42f44ac516ce4 (exit 0); run 2 14b42f44ac516ce4 (exit 0): same bytes
+R10 l15_open.py -> raw/L15_open.txt: before 8d947e239c8908f8; run 1 8d947e239c8908f8 (exit 0); run 2 8d947e239c8908f8 (exit 0): same bytes
+R10 l16_carried.py -> raw/L16_carried.txt: before b357a7da18df41ae; run 1 b357a7da18df41ae (exit 0); run 2 b357a7da18df41ae (exit 0): same bytes
+R10 l17_deviations.py -> raw/L17_deviations.txt: before 782eedd1f440403e; run 1 782eedd1f440403e (exit 0); run 2 782eedd1f440403e (exit 0): same bytes
+R10 l18_n_cells.py -> raw/L18_n_cells.txt: before e81357c51daab738; run 1 e81357c51daab738 (exit 0); run 2 e81357c51daab738 (exit 0): same bytes
+R10 l20_places.py -> raw/L20_places.txt: before 7ee53d2125bc9dc3; run 1 7ee53d2125bc9dc3 (exit 0); run 2 7ee53d2125bc9dc3 (exit 0): same bytes
+R10 l21_closure.py -> raw/L21_closure.txt: before 31d5b26e0b5fdbce; run 1 31d5b26e0b5fdbce (exit 0); run 2 31d5b26e0b5fdbce (exit 0): same bytes
+R10 l19_evidence.py -> raw/L19_evidence.txt: before 9fb44941b9983e84; run 1 9fb44941b9983e84 (exit 0); run 2 9fb44941b9983e84 (exit 0): same bytes
+R10 l95_insert.py -> raw/L95_insert.txt: before d3e3a488edb8b514; run 1 d3e3a488edb8b514 (exit 0); run 2 d3e3a488edb8b514 (exit 0): same bytes
+R10 all list scripts re-run twice with the same bytes: yes

@@ -1,0 +1,17 @@
+L20 places: the record A11_RECONCILED_TOPIC_RECORD_2026-12-20.md, subsection 23.1 left out
+
+BEGIN TABLE L20_PLACES
+| Section | Cell(s) | Words matched | Excerpt of the line |
+|---|---|---|---|
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3, N4 | A-097; CONFIRMED 130; answered 1; AUDIT line 12783; N4 | …does not decide the kind (AUDIT line 12793), unit: points: CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1 (A-005); answered 1 (A-097); allocation note 1 (A-103… |
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3 | A-097; AUDIT line 305; N3 | …NDED 16; NARROWED 9; CORRECTED 1; none of the four words 1 (A-097, whose 2.2 cell, AUDIT line 305, holds the subject text "Resting-exit cancel's result not read; CANCELLE… |
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3 | A-097 | …"OPEN FOR RAMA" and "allocation note" by 14.3's order) and A-097. |
+| 6.1 The 197 points for the AUDIT (AUDIT 2.2) as disposed | N3 | A-097 | \| A-097 \| AU4, 8.2.1 \| P4 AP-04 \| answered \| none of the four words \| XF-04 \| 305 \| |
+| 12.3 The part-level H34 lists (AUDIT 2.3) | N1, N2 | AUDIT line 434; AUDIT line 436; N1; N2 | …(AUDIT lines 432 to 440, unchanged). Its AU1 and AU3 cells (AUDIT lines 434 and 436) are two of the five cells of section 23.1 (N1 and N2): this record copies them as com… |
+| 12.3 The part-level H34 lists (AUDIT 2.3) | N1 | 5.2.2 UNKNOWN items allocated to AU1 | \| AU1 \| 5.2.2 UNKNOWN items allocated to AU1 and the part-level H34 list \| 15 \| |
+| 12.3 The part-level H34 lists (AUDIT 2.3) | N2 | 7.2.2 UNKNOWN items allocated to AU3 | \| AU3 \| 7.2.2 UNKNOWN items allocated to AU3 and the part-level H34 list \| 2 \| |
+| 23.2 Other points | N3, N4 | A-097; CONFIRMED 130; answered 1; AUDIT line 12783; N4 | …14.3's order rule (AUDIT line 12779), as printed in row A (AUDIT line 12783, cell N4): CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1 (A-005); answered 1 (A-09… |
+| 23.2 Other points | N3 | A-097 | …16; NARROWED 9; CORRECTED 1; no opening disposition word 1 (A-097). |
+END TABLE L20_PLACES
+matching lines outside 23.1: 9
+lines per cell (a line can match several cells): N1 2; N2 2; N3 6; N4 2; N5 0

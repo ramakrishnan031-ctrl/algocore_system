@@ -1,0 +1,389 @@
+L04 Audit Findings Register, A11 findings table (AFR at 10a51ac, SHA-256 6a59a5a0c555c3c5fe803763241be6d84be9aa8e6311967f4e63a0ceceb4638a; AUDIT SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29)
+section heading at AFR line 2134; header row at AFR line 2136 with 15 cells: Finding ID | Component | Area and flow | Finding | Issue category | AUDIT record | Intended behaviour and its source | Code path | Actual behaviour and effective value | Evidence | Classification | Severity or impact | Raised with Rama | Agreed treatment (Phase 2 input), or OPEN | Status
+
+A. One line per entry: ID | AFR line | cells | AUDIT record (cell 6) | batch | group | treatment (cell 14) | status (cell 15) | OIR entries named in cells 13-15
+FP-01 | 2138 | 15 | 5.3, FP-01 | B01 | B01-TG1 | A11 batch B01, group B01-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-06, A11-07
+FP-02 | 2139 | 15 | 5.3, FP-02 | B01 | B01-TG1 | A11 batch B01, group B01-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-04, A11-06, A11-07
+FP-03 | 2140 | 15 | 5.3, FP-03 | B02 | B02-TG1 | A11 batch B02, group B02-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-12
+FP-04 | 2141 | 15 | 5.3, FP-04 | B02 | B02-TG1 | A11 batch B02, group B02-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-12
+FP-05 | 2142 | 15 | 5.3, FP-05 | B01 | B01-TG1 | A11 batch B01, group B01-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-06 | 2143 | 15 | 5.3, FP-06 | B01 | B01-TG3 | A11 batch B01, group B01-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-08, A11-09
+FP-07 | 2144 | 15 | 5.3, FP-07 | B01 | B01-TG4 | A11 batch B01, group B01-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-09
+FP-08 | 2145 | 15 | 5.3, FP-08 | B02 | B02-TG2 | A11 batch B02, group B02-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-09 | 2146 | 15 | 5.3, FP-09 | B01 | B01-TG1 | A11 batch B01, group B01-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-10 | 2147 | 15 | 5.3, FP-10 | B02 | B02-TG5 | A11 batch B02, group B02-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-11 | 2148 | 15 | 5.3, FP-11 | B02 | B02-TG5 | A11 batch B02, group B02-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-12 | 2149 | 15 | 5.3, FP-12 | B02 | B02-TG1 | A11 batch B02, group B02-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-13 | 2150 | 15 | 5.3, FP-13 | B02 | B02-TG5 | A11 batch B02, group B02-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-14 | 2151 | 15 | 5.3, FP-14 | B02 | B02-TG2 | A11 batch B02, group B02-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-15 | 2152 | 15 | 5.3, FP-15 | B02 | B02-TG1 | A11 batch B02, group B02-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-12
+FP-16 | 2153 | 15 | 5.3, FP-16 | B20 | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | A11-57
+FP-17 | 2154 | 15 | 5.3, FP-17 | B02 | B02-TG4 | A11 batch B02, group B02-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-18 | 2155 | 15 | 5.3, FP-18 | B02 | B02-TG4 | A11 batch B02, group B02-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+FP-19 | 2156 | 15 | 5.3, FP-19 | B01 | B01-TG3 | A11 batch B01, group B01-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-10
+FP-36 | 2157 | 15 | 5.3, FP-36 | B02 | B02-TG3 | A11 batch B02, group B02-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-13
+FP-40 | 2158 | 15 | 5.3, FP-40 | B01 | B01-TG2 | A11 batch B01, group B01-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-11
+RQ-01 | 2159 | 15 | 6.3, RQ-01 | B03 | B03-TG1 | A11 batch B03, group B03-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-14
+RQ-02 | 2160 | 15 | 6.3, RQ-02 | B03 | B03-TG1 | A11 batch B03, group B03-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-15
+RQ-03 | 2161 | 15 | 6.3, RQ-03 | B03 | B03-TG2 | A11 batch B03, group B03-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-04 | 2162 | 15 | 6.3, RQ-04 | B03 | B03-TG4 | A11 batch B03, group B03-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-05 | 2163 | 15 | 6.3, RQ-05 | B03 | B03-TG3 | A11 batch B03, group B03-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-06 | 2164 | 15 | 6.3, RQ-06 | B03 | B03-TG2 | A11 batch B03, group B03-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-16
+RQ-07 | 2165 | 15 | 6.3, RQ-07 | B04 | B04-TG1 | A11 batch B04, group B04-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-08 | 2166 | 15 | 6.3, RQ-08 | B04 | B04-TG1 | A11 batch B04, group B04-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-09 | 2167 | 15 | 6.3, RQ-09 | B04 | B04-TG1 | A11 batch B04, group B04-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-10 | 2168 | 15 | 6.3, RQ-10 | B04 | B04-TG2 | A11 batch B04, group B04-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-11 | 2169 | 15 | 6.3, RQ-11 | B04 | B04-TG2 | A11 batch B04, group B04-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-12 | 2170 | 15 | 6.3, RQ-12 | B04 | B04-TG5 | A11 batch B04, group B04-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-13 | 2171 | 15 | 6.3, RQ-13 | B04 | B04-TG3 | A11 batch B04, group B04-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-18
+RQ-14 | 2172 | 15 | 6.3, RQ-14 | B05 | B05-TG1 | A11 batch B05, group B05-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-15 | 2173 | 15 | 6.3, RQ-15 | B05 | B05-TG1 | A11 batch B05, group B05-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-16 | 2174 | 15 | 6.3, RQ-16 | B05 | B05-TG2 | A11 batch B05, group B05-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-20
+RQ-17 | 2175 | 15 | 6.3, RQ-17 | B05 | B05-TG2 | A11 batch B05, group B05-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-18 | 2176 | 15 | 6.3, RQ-18 | B05 | B05-TG3 | A11 batch B05, group B05-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-19 | 2177 | 15 | 6.3, RQ-19 | B05 | B05-TG3 | A11 batch B05, group B05-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-20 | 2178 | 15 | 6.3, RQ-20 | B05 | B05-TG3 | A11 batch B05, group B05-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-21 | 2179 | 15 | 6.3, RQ-21 | B05 | B05-TG4 | A11 batch B05, group B05-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-21
+RQ-22 | 2180 | 15 | 6.3, RQ-22 | B05 | B05-TG4 | A11 batch B05, group B05-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-23 | 2181 | 15 | 6.3, RQ-23 | B05 | B05-TG1 | A11 batch B05, group B05-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-24 | 2182 | 15 | 6.3, RQ-24 | B03 | B03-TG3 | A11 batch B03, group B03-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-25 | 2183 | 15 | 6.3, RQ-25 | B03 | B03-TG3 | A11 batch B03, group B03-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-26 | 2184 | 15 | 6.3, RQ-26 | B03 | B03-TG4 | A11 batch B03, group B03-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-17
+RQ-27 | 2185 | 15 | 6.3, RQ-27 | B04 | B04-TG4 | A11 batch B04, group B04-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02, A11-19
+RQ-28 | 2186 | 15 | 6.3, RQ-28 | B04 | B04-TG2 | A11 batch B04, group B04-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-29 | 2187 | 15 | 6.3, RQ-29 | B04 | B04-TG2 | A11 batch B04, group B04-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-04
+RQ-30 | 2188 | 15 | 6.3, RQ-30 | B03 | B03-TG4 | A11 batch B03, group B03-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-31 | 2189 | 15 | 6.3, RQ-31 | B04 | B04-TG5 | A11 batch B04, group B04-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-50 | 2190 | 15 | 6.3, RQ-50 | B05 | B05-TG4 | A11 batch B05, group B05-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+RQ-51 | 2191 | 15 | 6.3, RQ-51 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+SB-01 | 2192 | 15 | 7.3, SB-01 | B06 | B06-TG1 | A11 batch B06, group B06-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-22
+SB-03 | 2193 | 15 | 7.3, SB-03 | B08 | B08-TG1 | A11 batch B08, group B08-TG1, T1 (its ISSUE part): carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-29
+SB-04 | 2194 | 15 | 7.3, SB-04 | B08 | B08-TG1 | A11 batch B08, group B08-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-30
+SB-05 | 2195 | 15 | 7.3, SB-05 | B06 | B06-TG2 | A11 batch B06, group B06-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-25
+SB-06 | 2196 | 15 | 7.3, SB-06 | B06 | B06-TG2 | A11 batch B06, group B06-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-25
+SB-07 | 2197 | 15 | 7.3, SB-07 | B07 | B07-TG1 | A11 batch B07, group B07-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-08 | 2198 | 15 | 7.3, SB-08 | B07 | B07-TG2 | A11 batch B07, group B07-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-09 | 2199 | 15 | 7.3, SB-09 | B07 | B07-TG3 | A11 batch B07, group B07-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-10 | 2200 | 15 | 7.3, SB-10 | B07 | B07-TG3 | A11 batch B07, group B07-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-11 | 2201 | 15 | 7.3, SB-11 | B06 | B06-TG4 | A11 batch B06, group B06-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-12 | 2202 | 15 | 7.3, SB-12 | B07 | B07-TG1 | A11 batch B07, group B07-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-13 | 2203 | 15 | 7.3, SB-13 | B07 | B07-TG1 | A11 batch B07, group B07-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-14 | 2204 | 15 | 7.3, SB-14 | B07 | B07-TG2 | A11 batch B07, group B07-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-15 | 2205 | 15 | 7.3, SB-15 | B07 | B07-TG2 | A11 batch B07, group B07-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-16 | 2206 | 15 | 7.3, SB-16 | B07 | B07-TG3 | A11 batch B07, group B07-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-17 | 2207 | 15 | 7.3, SB-17 | B06 | B06-TG1 | A11 batch B06, group B06-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-18 | 2208 | 15 | 7.3, SB-18 | B06 | B06-TG3 | A11 batch B06, group B06-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-19 | 2209 | 15 | 7.3, SB-19 | B06 | B06-TG1 | A11 batch B06, group B06-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-26
+SB-20 | 2210 | 15 | 7.3, SB-20 | B06 | B06-TG3 | A11 batch B06, group B06-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-21 | 2211 | 15 | 7.3, SB-21 | B07 | B07-TG4 | A11 batch B07, group B07-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-22 | 2212 | 15 | 7.3, SB-22 | B08 | B08-TG2 | A11 batch B08, group B08-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-23 | 2213 | 15 | 7.3, SB-23 | B08 | B08-TG2 | A11 batch B08, group B08-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-24 | 2214 | 15 | 7.3, SB-24 | B08 | B08-TG2 | A11 batch B08, group B08-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-25 | 2215 | 15 | 7.3, SB-25 | B08 | B08-TG2 | A11 batch B08, group B08-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-26 | 2216 | 15 | 7.3, SB-26 | B08 | B08-TG3 | A11 batch B08, group B08-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-27 | 2217 | 15 | 7.3, SB-27 | B08 | B08-TG4 | A11 batch B08, group B08-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-28 | 2218 | 15 | 7.3, SB-28 | B08 | B08-TG4 | A11 batch B08, group B08-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-29 | 2219 | 15 | 7.3, SB-29 | B08 | B08-TG3 | A11 batch B08, group B08-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-30 | 2220 | 15 | 7.3, SB-30 | B08 | B08-TG5 | A11 batch B08, group B08-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-31 | 2221 | 15 | 7.3, SB-31 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+SB-32 | 2222 | 15 | 7.3, SB-32 | B08 | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | A11-30
+SB-33 | 2223 | 15 | 7.3, SB-33 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+SB-44 | 2224 | 15 | 7.3, SB-44 | B06 | B06-TG2 | A11 batch B06, group B06-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SB-45 | 2225 | 15 | 7.3, SB-45 | B08 | B08-TG3 | A11 batch B08, group B08-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-01 | 2226 | 15 | 8.3, XF-01 | B09 | B09-TG1 | A11 batch B09, group B09-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-02 | 2227 | 15 | 8.3, XF-02 | B09 | B09-TG1 | A11 batch B09, group B09-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-03 | 2228 | 15 | 8.3, XF-03 | B09 | B09-TG2 | A11 batch B09, group B09-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-33, A11-34, A11-35
+XF-04 | 2229 | 15 | 8.3, XF-04 | B09 | B09-TG2 | A11 batch B09, group B09-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-05 | 2230 | 15 | 8.3, XF-05 | B09 | B09-TG3 | A11 batch B09, group B09-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-06 | 2231 | 15 | 8.3, XF-06 | B09 | B09-TG3 | A11 batch B09, group B09-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-07 | 2232 | 15 | 8.3, XF-07 | B09 | B09-TG3 | A11 batch B09, group B09-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-08 | 2233 | 15 | 8.3, XF-08 | B09 | B09-TG4 | A11 batch B09, group B09-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-09 | 2234 | 15 | 8.3, XF-09 | B09 | B09-TG4 | A11 batch B09, group B09-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-31
+XF-10 | 2235 | 15 | 8.3, XF-10 | B09 | B09-TG4 | A11 batch B09, group B09-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-11 | 2236 | 15 | 8.3, XF-11 | B10 | B10-TG1 | A11 batch B10, group B10-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-12 | 2237 | 15 | 8.3, XF-12 | B10 | B10-TG1 | A11 batch B10, group B10-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-13 | 2238 | 15 | 8.3, XF-13 | B10 | B10-TG1 | A11 batch B10, group B10-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-14 | 2239 | 15 | 8.3, XF-14 | B10 | B10-TG3 | A11 batch B10, group B10-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-15 | 2240 | 15 | 8.3, XF-15 | B10 | B10-TG2 | A11 batch B10, group B10-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-16 | 2241 | 15 | 8.3, XF-16 | B10 | B10-TG2 | A11 batch B10, group B10-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-32
+XF-17 | 2242 | 15 | 8.3, XF-17 | B10 | B10-TG2 | A11 batch B10, group B10-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-18 | 2243 | 15 | 8.3, XF-18 | B11 | B11-TG1 | A11 batch B11, group B11-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-05
+XF-19 | 2244 | 15 | 8.3, XF-19 | B11 | B11-TG1 | A11 batch B11, group B11-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-21 | 2245 | 15 | 8.3, XF-21 | B11 | B11-TG1 | A11 batch B11, group B11-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-22 | 2246 | 15 | 8.3, XF-22 | B11 | B11-TG2 | A11 batch B11, group B11-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-36
+XF-23 | 2247 | 15 | 8.3, XF-23 | B11 | B11-TG2 | A11 batch B11, group B11-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-24 | 2248 | 15 | 8.3, XF-24 | B11 | B11-TG3 | A11 batch B11, group B11-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-25 | 2249 | 15 | 8.3, XF-25 | B11 | B11-TG3 | A11 batch B11, group B11-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-26 | 2250 | 15 | 8.3, XF-26 | B11 | B11-TG1 | A11 batch B11, group B11-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-27 | 2251 | 15 | 8.3, XF-27 | B11 | B11-TG3 | A11 batch B11, group B11-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-28 | 2252 | 15 | 8.3, XF-28 | B12 | B12-TG1 | A11 batch B12, group B12-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-29 | 2253 | 15 | 8.3, XF-29 | B12 | B12-TG1 | A11 batch B12, group B12-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-30 | 2254 | 15 | 8.3, XF-30 | B12 | B12-TG1 | A11 batch B12, group B12-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-31 | 2255 | 15 | 8.3, XF-31 | B12 | B12-TG2 | A11 batch B12, group B12-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-32 | 2256 | 15 | 8.3, XF-32 | B12 | B12-TG2 | A11 batch B12, group B12-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-05
+XF-33 | 2257 | 15 | 8.3, XF-33 | B10 | B10-TG3 | A11 batch B10, group B10-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-34 | 2258 | 15 | 8.3, XF-34 | B12 | B12-TG3 | A11 batch B12, group B12-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-35 | 2259 | 15 | 8.3, XF-35 | B12 | B12-TG3 | A11 batch B12, group B12-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-36 | 2260 | 15 | 8.3, XF-36 | B12 | B12-TG3 | A11 batch B12, group B12-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-37 | 2261 | 15 | 8.3, XF-37 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+XF-38 | 2262 | 15 | 8.3, XF-38 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+XF-60 | 2263 | 15 | 8.3, XF-60 | B09 | B09-TG4 | A11 batch B09, group B09-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+XF-61 | 2264 | 15 | 8.3, XF-61 | B12 | B12-TG1 | A11 batch B12, group B12-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-01 | 2265 | 15 | 9.3, GT-01 | B13 | B13-TG1 | A11 batch B13, group B13-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-37
+GT-02 | 2266 | 15 | 9.3, GT-02 | B13 | B13-TG1 | A11 batch B13, group B13-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02, A11-38
+GT-03 | 2267 | 15 | 9.3, GT-03 | B13 | B13-TG2 | A11 batch B13, group B13-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-01
+GT-04 | 2268 | 15 | 9.3, GT-04 | B13 | B13-TG3 | A11 batch B13, group B13-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02, A11-39
+GT-05 | 2269 | 15 | 9.3, GT-05 | B13 | B13-TG3 | A11 batch B13, group B13-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-06 | 2270 | 15 | 9.3, GT-06 | B14 | B14-TG2 | A11 batch B14, group B14-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02
+GT-07 | 2271 | 15 | 9.3, GT-07 | B13 | B13-TG3 | A11 batch B13, group B13-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-08 | 2272 | 15 | 9.3, GT-08 | B13 | B13-TG2 | A11 batch B13, group B13-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02
+GT-09 | 2273 | 15 | 9.3, GT-09 | B14 | B14-TG1 | A11 batch B14, group B14-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-10 | 2274 | 15 | 9.3, GT-10 | B14 | B14-TG1 | A11 batch B14, group B14-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-40
+GT-11 | 2275 | 15 | 9.3, GT-11 | B14 | B14-TG1 | A11 batch B14, group B14-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-12 | 2276 | 15 | 9.3, GT-12 | B14 | B14-TG1 | A11 batch B14, group B14-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-13 | 2277 | 15 | 9.3, GT-13 | B15 | B15-TG1 | A11 batch B15, group B15-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-41, A11-44
+GT-14 | 2278 | 15 | 9.3, GT-14 | B15 | B15-TG2 | A11 batch B15, group B15-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-15 | 2279 | 15 | 9.3, GT-15 | B15 | B15-TG2 | A11 batch B15, group B15-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-16 | 2280 | 15 | 9.3, GT-16 | B15 | B15-TG2 | A11 batch B15, group B15-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-17 | 2281 | 15 | 9.3, GT-17 | B15 | B15-TG1 | A11 batch B15, group B15-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-18 | 2282 | 15 | 9.3, GT-18 | B15 | B15-TG3 | A11 batch B15, group B15-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-42, A11-45
+GT-19 | 2283 | 15 | 9.3, GT-19 | B15 | B15-TG3 | A11 batch B15, group B15-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-20 | 2284 | 15 | 9.3, GT-20 | B15 | B15-TG4 | A11 batch B15, group B15-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-43
+GT-21 | 2285 | 15 | 9.3, GT-21 | B15 | B15-TG4 | A11 batch B15, group B15-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-22 | 2286 | 15 | 9.3, GT-22 | B14 | B14-TG2 | A11 batch B14, group B14-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-23 | 2287 | 15 | 9.3, GT-23 | B14 | B14-TG3 | A11 batch B14, group B14-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02
+GT-24 | 2288 | 15 | 9.3, GT-24 | B14 | B14-TG4 | A11 batch B14, group B14-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-25 | 2289 | 15 | 9.3, GT-25 | B14 | B14-TG4 | A11 batch B14, group B14-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+GT-26 | 2290 | 15 | 9.3, GT-26 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+GT-27 | 2291 | 15 | 9.3, GT-27 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+GT-28 | 2292 | 15 | 9.3, GT-28 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+GT-29 | 2293 | 15 | 9.3, GT-29 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+GT-30 | 2294 | 15 | 9.3, GT-30 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+GT-31 | 2295 | 15 | 9.3, GT-31 | - | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | -
+GT-32 | 2296 | 15 | 9.3, GT-32 | B15 | B15-TG5 | A11 batch B15, group B15-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02
+GT-51 | 2297 | 15 | 9.3, GT-51 | B14 | B14-TG3 | A11 batch B14, group B14-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02
+SH-01 | 2298 | 15 | 10.3, SH-01 | B16 | B16-TG1 | A11 batch B16, group B16-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-46
+SH-02 | 2299 | 15 | 10.3, SH-02 | B16 | B16-TG1 | A11 batch B16, group B16-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-03 | 2300 | 15 | 10.3, SH-03 | B16 | B16-TG2 | A11 batch B16, group B16-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-04 | 2301 | 15 | 10.3, SH-04 | B16 | B16-TG2 | A11 batch B16, group B16-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-05 | 2302 | 15 | 10.3, SH-05 | B16 | B16-TG3 | A11 batch B16, group B16-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-48
+SH-06 | 2303 | 15 | 10.3, SH-06 | B16 | B16-TG3 | A11 batch B16, group B16-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-47
+SH-07 | 2304 | 15 | 10.3, SH-07 | B16 | B16-TG4 | A11 batch B16, group B16-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-08 | 2305 | 15 | 10.3, SH-08 | B16 | B16-TG4 | A11 batch B16, group B16-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-09 | 2306 | 15 | 10.3, SH-09 | B17 | B17-TG1 | A11 batch B17, group B17-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-10 | 2307 | 15 | 10.3, SH-10 | B17 | B17-TG2 | A11 batch B17, group B17-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-11 | 2308 | 15 | 10.3, SH-11 | B17 | B17-TG1 | A11 batch B17, group B17-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-12 | 2309 | 15 | 10.3, SH-12 | B17 | B17-TG3 | A11 batch B17, group B17-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-13 | 2310 | 15 | 10.3, SH-13 | B17 | B17-TG1 | A11 batch B17, group B17-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-14 | 2311 | 15 | 10.3, SH-14 | B17 | B17-TG3 | A11 batch B17, group B17-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-15 | 2312 | 15 | 10.3, SH-15 | B17 | B17-TG3 | A11 batch B17, group B17-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-16 | 2313 | 15 | 10.3, SH-16 | B18 | B18-TG1 | A11 batch B18, group B18-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-17 | 2314 | 15 | 10.3, SH-17 | B18 | B18-TG2 | A11 batch B18, group B18-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-18 | 2315 | 15 | 10.3, SH-18 | B19 | B19-TG1 | A11 batch B19, group B19-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-19 | 2316 | 15 | 10.3, SH-19 | B19 | B19-TG1 | A11 batch B19, group B19-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-20 | 2317 | 15 | 10.3, SH-20 | B18 | B18-TG1 | A11 batch B18, group B18-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-21 | 2318 | 15 | 10.3, SH-21 | B18 | B18-TG1 | A11 batch B18, group B18-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-22 | 2319 | 15 | 10.3, SH-22 | B19 | B19-TG1 | A11 batch B19, group B19-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-49
+SH-23 | 2320 | 15 | 10.3, SH-23 | B19 | B19-TG2 | A11 batch B19, group B19-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-24 | 2321 | 15 | 10.3, SH-24 | B19 | B19-TG2 | A11 batch B19, group B19-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-25 | 2322 | 15 | 10.3, SH-25 | B19 | B19-TG2 | A11 batch B19, group B19-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-26 | 2323 | 15 | 10.3, SH-26 | B18 | B18-TG3 | A11 batch B18, group B18-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-27 | 2324 | 15 | 10.3, SH-27 | B18 | B18-TG3 | A11 batch B18, group B18-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-29 | 2325 | 15 | 10.3, SH-29 | B16 | - | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | A11-50, A11-51, A11-52
+SH-57 | 2326 | 15 | 10.3, SH-57 | B17 | B17-TG2 | A11 batch B17, group B17-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-58 | 2327 | 15 | 10.3, SH-58 | B18 | B18-TG2 | A11 batch B18, group B18-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+SH-59 | 2328 | 15 | 10.3, SH-59 | B18 | B18-TG3 | A11 batch B18, group B18-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+LC-01 | 2329 | 15 | 11.3, LC-01 | B20 | B20-TG1 | A11 batch B20, group B20-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-53
+LC-02 | 2330 | 15 | 11.3, LC-02 | B20 | B20-TG1 | A11 batch B20, group B20-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-54
+LC-03 | 2331 | 15 | 11.3, LC-03 | B20 | B20-TG2 | A11 batch B20, group B20-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02, A11-55
+LC-04 | 2332 | 15 | 11.3, LC-04 | B20 | B20-TG3 | A11 batch B20, group B20-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+LC-05 | 2333 | 15 | 11.3, LC-05 | B20 | B20-TG2 | A11 batch B20, group B20-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-56, A11-57
+LC-06 | 2334 | 15 | 11.3, LC-06 | B20 | B20-TG3 | A11 batch B20, group B20-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-02
+LC-07 | 2335 | 15 | 11.3, LC-07 | B20 | B20-TG3 | A11 batch B20, group B20-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-04
+LC-08 | 2336 | 15 | 11.3, LC-08 | B20 | B20-TG4 | A11 batch B20, group B20-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-58
+LC-09 | 2337 | 15 | 11.3, LC-09 | B21 | B21-TG1 | A11 batch B21, group B21-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+LC-10 | 2338 | 15 | 11.3, LC-10 | B21 | B21-TG2 | A11 batch B21, group B21-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-59
+LC-11 | 2339 | 15 | 11.3, LC-11 | B21 | B21-TG2 | A11 batch B21, group B21-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-03
+LC-12 | 2340 | 15 | 11.3, LC-12 | B21 | B21-TG3 | A11 batch B21, group B21-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+LC-13 | 2341 | 15 | 11.3, LC-13 | B21 | B21-TG3 | A11 batch B21, group B21-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+LC-14 | 2342 | 15 | 11.3, LC-14 | B21 | B21-TG1 | A11 batch B21, group B21-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+LC-15 | 2343 | 15 | 11.3, LC-15 | B21 | B21-TG4 | A11 batch B21, group B21-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-60
+LC-16 | 2344 | 15 | 11.3, LC-16 | B21 | B21-TG4 | A11 batch B21, group B21-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | A11-61
+LC-25 | 2345 | 15 | 11.3, LC-25 | B21 | B21-TG1 | A11 batch B21, group B21-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above) | AGREED | -
+
+B. Uniqueness and completeness: 208 rows; distinct 208; IDs twice: none
+AUDIT ISSUE and UNKNOWN records: 208; rows not in that set: none; records with no row: none
+rows whose cell count differs from the header (15): none
+source order of rows equals the AUDIT's order of the 208 records: True
+
+C. Treatment cell values (cell 14), counted (unit: entries)
+4 | A11 batch B01, group B01-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B01, group B01-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B01, group B01-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B01, group B01-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+4 | A11 batch B02, group B02-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B02, group B02-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B02, group B02-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B02, group B02-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B02, group B02-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B03, group B03-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B03, group B03-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B03, group B03-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B03, group B03-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B04, group B04-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+4 | A11 batch B04, group B04-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B04, group B04-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B04, group B04-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B04, group B04-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B05, group B05-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B05, group B05-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B05, group B05-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B05, group B05-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B06, group B06-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B06, group B06-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B06, group B06-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B06, group B06-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B07, group B07-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B07, group B07-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B07, group B07-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B07, group B07-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B08, group B08-TG1, T1 (its ISSUE part): carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B08, group B08-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+4 | A11 batch B08, group B08-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B08, group B08-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B08, group B08-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B08, group B08-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B09, group B09-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B09, group B09-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B09, group B09-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+4 | A11 batch B09, group B09-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B10, group B10-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B10, group B10-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B10, group B10-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+4 | A11 batch B11, group B11-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B11, group B11-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B11, group B11-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+4 | A11 batch B12, group B12-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B12, group B12-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B12, group B12-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B13, group B13-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B13, group B13-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B13, group B13-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+4 | A11 batch B14, group B14-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B14, group B14-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B14, group B14-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B14, group B14-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B15, group B15-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B15, group B15-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B15, group B15-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B15, group B15-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B15, group B15-TG5, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B16, group B16-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B16, group B16-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B16, group B16-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B16, group B16-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B17, group B17-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B17, group B17-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B17, group B17-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B18, group B18-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B18, group B18-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B18, group B18-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B19, group B19-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B19, group B19-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B20, group B20-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B20, group B20-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B20, group B20-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+1 | A11 batch B20, group B20-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+3 | A11 batch B21, group B21-TG1, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B21, group B21-TG2, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B21, group B21-TG3, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+2 | A11 batch B21, group B21-TG4, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)
+14 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)
+
+D. Status cell values (cell 15), counted (unit: entries)
+194 | AGREED
+14 | UNKNOWN / NOT ESTABLISHED (no treatment)
+
+E. Treatment groups (from cell 13 or 14) with their entries, in source order
+- (14): FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, SH-29 [results: UNKNOWN / NOT ESTABLISHED]
+B01-TG1 (4): FP-01, FP-02, FP-05, FP-09 [results: ISSUE]
+B01-TG2 (1): FP-40 [results: ISSUE]
+B01-TG3 (2): FP-06, FP-19 [results: ISSUE]
+B01-TG4 (1): FP-07 [results: ISSUE]
+B02-TG1 (4): FP-03, FP-04, FP-12, FP-15 [results: ISSUE]
+B02-TG2 (2): FP-08, FP-14 [results: ISSUE]
+B02-TG3 (1): FP-36 [results: ISSUE]
+B02-TG4 (2): FP-17, FP-18 [results: ISSUE]
+B02-TG5 (3): FP-10, FP-11, FP-13 [results: ISSUE]
+B03-TG1 (2): RQ-01, RQ-02 [results: ISSUE]
+B03-TG2 (2): RQ-03, RQ-06 [results: ISSUE]
+B03-TG3 (3): RQ-05, RQ-24, RQ-25 [results: ISSUE]
+B03-TG4 (3): RQ-04, RQ-26, RQ-30 [results: ISSUE]
+B04-TG1 (3): RQ-07, RQ-08, RQ-09 [results: ISSUE]
+B04-TG2 (4): RQ-10, RQ-11, RQ-28, RQ-29 [results: ISSUE]
+B04-TG3 (1): RQ-13 [results: ISSUE]
+B04-TG4 (1): RQ-27 [results: ISSUE]
+B04-TG5 (2): RQ-12, RQ-31 [results: ISSUE]
+B05-TG1 (3): RQ-14, RQ-15, RQ-23 [results: ISSUE]
+B05-TG2 (2): RQ-16, RQ-17 [results: ISSUE]
+B05-TG3 (3): RQ-18, RQ-19, RQ-20 [results: ISSUE]
+B05-TG4 (3): RQ-21, RQ-22, RQ-50 [results: ISSUE]
+B06-TG1 (3): SB-01, SB-17, SB-19 [results: ISSUE]
+B06-TG2 (3): SB-05, SB-06, SB-44 [results: ISSUE]
+B06-TG3 (2): SB-18, SB-20 [results: ISSUE]
+B06-TG4 (1): SB-11 [results: ISSUE]
+B07-TG1 (3): SB-07, SB-12, SB-13 [results: ISSUE]
+B07-TG2 (3): SB-08, SB-14, SB-15 [results: ISSUE]
+B07-TG3 (3): SB-09, SB-10, SB-16 [results: ISSUE]
+B07-TG4 (1): SB-21 [results: ISSUE]
+B08-TG1 (2): SB-03, SB-04 [results: ISSUE]
+B08-TG2 (4): SB-22, SB-23, SB-24, SB-25 [results: ISSUE]
+B08-TG3 (3): SB-26, SB-29, SB-45 [results: ISSUE]
+B08-TG4 (2): SB-27, SB-28 [results: ISSUE]
+B08-TG5 (1): SB-30 [results: ISSUE]
+B09-TG1 (2): XF-01, XF-02 [results: ISSUE]
+B09-TG2 (2): XF-03, XF-04 [results: ISSUE]
+B09-TG3 (3): XF-05, XF-06, XF-07 [results: ISSUE]
+B09-TG4 (4): XF-08, XF-09, XF-10, XF-60 [results: ISSUE]
+B10-TG1 (3): XF-11, XF-12, XF-13 [results: ISSUE]
+B10-TG2 (3): XF-15, XF-16, XF-17 [results: ISSUE]
+B10-TG3 (2): XF-14, XF-33 [results: ISSUE]
+B11-TG1 (4): XF-18, XF-19, XF-21, XF-26 [results: ISSUE]
+B11-TG2 (2): XF-22, XF-23 [results: ISSUE]
+B11-TG3 (3): XF-24, XF-25, XF-27 [results: ISSUE]
+B12-TG1 (4): XF-28, XF-29, XF-30, XF-61 [results: ISSUE]
+B12-TG2 (2): XF-31, XF-32 [results: ISSUE]
+B12-TG3 (3): XF-34, XF-35, XF-36 [results: ISSUE]
+B13-TG1 (2): GT-01, GT-02 [results: ISSUE]
+B13-TG2 (2): GT-03, GT-08 [results: ISSUE]
+B13-TG3 (3): GT-04, GT-05, GT-07 [results: ISSUE]
+B14-TG1 (4): GT-09, GT-10, GT-11, GT-12 [results: ISSUE]
+B14-TG2 (2): GT-06, GT-22 [results: ISSUE]
+B14-TG3 (2): GT-23, GT-51 [results: ISSUE]
+B14-TG4 (2): GT-24, GT-25 [results: ISSUE]
+B15-TG1 (2): GT-13, GT-17 [results: ISSUE]
+B15-TG2 (3): GT-14, GT-15, GT-16 [results: ISSUE]
+B15-TG3 (2): GT-18, GT-19 [results: ISSUE]
+B15-TG4 (2): GT-20, GT-21 [results: ISSUE]
+B15-TG5 (1): GT-32 [results: ISSUE]
+B16-TG1 (2): SH-01, SH-02 [results: ISSUE]
+B16-TG2 (2): SH-03, SH-04 [results: ISSUE]
+B16-TG3 (2): SH-05, SH-06 [results: ISSUE]
+B16-TG4 (2): SH-07, SH-08 [results: ISSUE]
+B17-TG1 (3): SH-09, SH-11, SH-13 [results: ISSUE]
+B17-TG2 (2): SH-10, SH-57 [results: ISSUE]
+B17-TG3 (3): SH-12, SH-14, SH-15 [results: ISSUE]
+B18-TG1 (3): SH-16, SH-20, SH-21 [results: ISSUE]
+B18-TG2 (2): SH-17, SH-58 [results: ISSUE]
+B18-TG3 (3): SH-26, SH-27, SH-59 [results: ISSUE]
+B19-TG1 (3): SH-18, SH-19, SH-22 [results: ISSUE]
+B19-TG2 (3): SH-23, SH-24, SH-25 [results: ISSUE]
+B20-TG1 (2): LC-01, LC-02 [results: ISSUE]
+B20-TG2 (2): LC-03, LC-05 [results: ISSUE]
+B20-TG3 (3): LC-04, LC-06, LC-07 [results: ISSUE]
+B20-TG4 (1): LC-08 [results: ISSUE]
+B21-TG1 (3): LC-09, LC-14, LC-25 [results: ISSUE]
+B21-TG2 (2): LC-10, LC-11 [results: ISSUE]
+B21-TG3 (2): LC-12, LC-13 [results: ISSUE]
+B21-TG4 (2): LC-15, LC-16 [results: ISSUE]
+groups: 80 (plus '-' for rows naming no group: 14 rows)

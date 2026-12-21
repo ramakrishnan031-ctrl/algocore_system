@@ -262,3 +262,10 @@ All pin checks passed (a, b, c by command and by script; d by script). Work cont
   held the literal forms that the scanner looks for (the fingerprint prefix and two machine-path prefixes). Fixed in
   my own file the same minute (the patterns assembled from parts; the script rerun gives the same raw file, SHA-256
   47e980d5); the backup is rerun.
+- E8, 21-Dec-2026 between about 10:30 and 10:37 IST: four commands held a redirection of the error stream, which
+  common brief section 4 forbids ("do not use one anywhere"): a read-only listing of the fieldwork folders (ls with
+  "2>&1", and find with the error stream sent to /dev/null), a read-only grep of my raw files (error stream sent to
+  /dev/null), the backup "step10-checker R10" at 10:34 IST (run with "2>&1" and its output piped to tail, to show
+  the last lines), and a read-only listing of check/ (ls with "2>&1"). Effect: none on any file; the error stream
+  was only joined to the output shown or dropped (the backup printed SAVED AND VERIFIED, 01010899). From 10:38 IST
+  no command holds a redirection.

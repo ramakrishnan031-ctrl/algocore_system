@@ -1,0 +1,32 @@
+V80 RUNS OF THE COPIES - part B (step10-checker). Written by hand from the terminal output of the runs; each copy was
+run by me in the foreground, one after the other, in the drafting helper's order (its self-check, line 104: l00 to
+l18, l20 and l21, then l19 and l95; then l99). Exit code as printed by "echo" right after each run.
+
+time (IST)  | command                                                                          | exit | printed
+10:39:01    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l00_pins.py         | 0    | "COMMITTED_PINS rows: 33; PROVENANCE_PINS rows: 3"; "RESULT: 43 checks, 43 OK, 0 FAIL"; "ALL PINS MATCH"
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l01_cache.py        | 0    | its raw output (33 rows "CACHED", pattern matches "none"); "files: 33; cached and verified: 33; not cached (pattern matches): 0; SHA mismatch: 0"
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l02_records.py      | 0    | "records 333; distinct 333; totals [194, 14, 125, 333]; ALL EQUAL"
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l03_kd_severity.py  | 0    | "derived totals: {'given': 0, 'contested': 5, 'considered, not given': 119, 'not considered': 87, 'not stated': 1} ; severity rule1/rule2 equal: False False"
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l04_afr.py          | 0    | "rows 208 distinct 208 groups 80 no-group 14"
+10:39:10    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l05_points.py       | 0    | nothing
+10:39:16    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l06_study.py        | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l07_oir.py          | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l08_unknowns.py     | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l09_issues.py       | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l10_ic_rs.py        | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l11_questions.py    | 0    | nothing
+10:39:19    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l12_handoffs.py     | 0    | nothing
+10:39:25    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l13_decisions.py    | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l14_treatments.py   | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l15_open.py         | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l16_carried.py      | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l17_deviations.py   | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l18_n_cells.py      | 0    | nothing
+10:39       | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l20_places.py       | 0    | nothing
+10:39:29    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l21_closure.py      | 0    | nothing
+10:39:35    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l19_evidence.py     | 0    | nothing
+10:39:35    | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l95_insert.py       | 0    | "replaced this run: none"; "blocks in raw files: 44; in the record verbatim: 44; placeholders left: 0"
+10:39:39 to | python3 -I -B /home/user/a11_step10_fieldwork/check/repro/work/l99_selfcheck.py    | 0    | nothing (it ran each of the 23 list scripts' copies twice more, as its R10 part does; its raw output holds the results)
+10:40:13    |                                                                                  |      |
+
+24 copies run; 24 ended with exit 0; none failed. lib.py is not run (a module, imported by the copies).

@@ -1,0 +1,87 @@
+V80 COPIES OF THE DRAFTING HELPER'S SCRIPTS - part B (step10-checker, own script)
+source: draft/work/ (not work/cache/); copies: check/repro/work/; record copy: check/repro/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md
+
+files in draft/work/: 25 (l00_pins.py, l01_cache.py, l02_records.py, l03_kd_severity.py, l04_afr.py, l05_points.py, l06_study.py, l07_oir.py, l08_unknowns.py, l09_issues.py, l10_ic_rs.py, l11_questions.py, l12_handoffs.py, l13_decisions.py, l14_treatments.py, l15_open.py, l16_carried.py, l17_deviations.py, l18_n_cells.py, l19_evidence.py, l20_places.py, l21_closure.py, l95_insert.py, l99_selfcheck.py, lib.py); folders not copied: ['cache']
+record copied: A11_RECONCILED_TOPIC_RECORD_2026-12-20.md (404309 bytes, SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810)
+
+CHANGES (file | line | before | after): 27
+l00_pins.py | 20 | OUT = os.path.join(F, "draft", "raw", "L00_pins.txt") | OUT = os.path.join(F, "check", "repro", "raw", "L00_pins.txt")
+l01_cache.py | 21 | CACHE = os.path.join(F, "draft", "work", "cache") | CACHE = os.path.join(F, "check", "repro", "work", "cache")
+l01_cache.py | 22 | OUT = os.path.join(F, "draft", "raw", "L01_cache.txt") | OUT = os.path.join(F, "check", "repro", "raw", "L01_cache.txt")
+l02_records.py | 17 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l03_kd_severity.py | 17 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l04_afr.py | 16 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l05_points.py | 18 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l06_study.py | 15 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l07_oir.py | 15 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l08_unknowns.py | 12 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l09_issues.py | 14 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l10_ic_rs.py | 11 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l11_questions.py | 14 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l12_handoffs.py | 13 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l13_decisions.py | 27 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l14_treatments.py | 27 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l15_open.py | 19 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l16_carried.py | 17 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l17_deviations.py | 27 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l18_n_cells.py | 20 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l19_evidence.py | 24 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l20_places.py | 21 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l21_closure.py | 15 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+l95_insert.py | 15 | D = "/home/user/a11_step10_fieldwork/draft" | D = "/home/user/a11_step10_fieldwork/check/repro"
+l99_selfcheck.py | 41 | WORK = os.path.join(DRAFT, "work") | WORK = os.path.join(lib.F, "check", "repro", "work")
+l99_selfcheck.py | 35 | sys.path.insert(0, "/home/user/a11_step10_fieldwork/draft/work") | sys.path.insert(0, "/home/user/a11_step10_fieldwork/check/repro/work")
+lib.py | 14 | RAW = os.path.join(F, "draft", "raw") | RAW = os.path.join(F, "check", "repro", "raw")
+
+COPIES (file | SHA-256 of the original | SHA-256 of the copy | lines changed)
+l00_pins.py | 8d8eebe9cb958809e7c3ab45b6aac14ec8facb6013731fbf3029dce513bfdb94 | 7d4829d7ba7cf2a3ed8e7a5911f8073080690bc76d4e43e3e85e4dcdd32aeed6 | 1
+l01_cache.py | 75e6737196c8eeac53a294d218387d4cc310fa19bd0d95a334cf15194a1978e0 | 10158ba57379c45f08de9bd5defa6c46478f30a8bc24da2f79ea623ac3d6a72f | 2
+l02_records.py | 762698a7a79123729b23f697d0ca8564b2127b0a227996dfa20a95899c72449e | ad9af48cccf9cd1f5348243ad729dbaca4e79bdebf2bf6293001fa18ae436b4a | 1
+l03_kd_severity.py | 06a8b01a2ad13ed5de7948d23fab9ed2c5e479209f94c2f974270d109ff85c32 | 863791c26f57adb21724306dc38e86e918ae12325b3124cc8d5958fa6e3f8556 | 1
+l04_afr.py | d23bdbf9d713d7ae2b88d8636079ace4af20a5a234886de1c36f51cd597cae4f | de54033e412a62161f1d9de8deb6ad771a6b2125fc9f63505351fa78ad542085 | 1
+l05_points.py | faf7740ae7d4bc5b00d105ba7799d955a29edd75e2ac3b809ff90e2a56059c58 | 5105f6b6759436e0a45e5e2a4806fe5100b0dbc12876b51ca4b95fc2c9adba2c | 1
+l06_study.py | 5e49a0ba79f1f10ba52bb7c704ac024ad08289bfe26b3cff970f762e9040e078 | b8c3c6818c1bba305ea7ff64964c9925049e08551dbf8b7ca1a975d266a7e1f6 | 1
+l07_oir.py | 4eac150045056d76df9d5adecae27b7d13849d982e2e77fb4f7a7b52769cdb3e | c5b79d9cf1461f0aee2999c82e5e5d10dc7983942d09369a401d00404ef6e66b | 1
+l08_unknowns.py | 278a9a1efc0e8d6bee48f042c24a76857b6021e9022514a1ecd06829a9f6912b | 4431fee57a639ade0e0aa074a2c9de2dc41714c079a85aa1f747a7e426dade7c | 1
+l09_issues.py | c51ab8a829402da51b18c21d07f4ac68d45eb9d7eb669143422f4a59d234be83 | 265591a073d0bec4a6729e1e8a49b6ffae0ae1bcd9668dcc0ce84c6794f46371 | 1
+l10_ic_rs.py | b3218a40051c9bf23d50b815cf8cce7ded95f8234b258cf08db5505c8a7de7fa | aaab8929495b21387bac6b812a4f7b2d5b019a4708e57af48bbbde456ba37b67 | 1
+l11_questions.py | 90ae787111478a619a4f1bec900575052f71ac56db092a3105374ce11ef996f5 | b6eb5045824309a3272f0f572d4689bc28241227a5ef2c9fe8cc3fa7b67dd534 | 1
+l12_handoffs.py | 47e7bd0ac7cab661feb64c3feaaf7fad55a4d9d995880d462094371b9a1fd805 | 434795ed2fa2aa52738658f631a8731ac4489d6d481835cabd337b283a443a95 | 1
+l13_decisions.py | 1e17c8469dd1e3f92d3207a520399a9547161ac49fabbc5229965c00b3470b6e | 862c1c629d3f596781761bf965626ad6ae1a73136d3ee71da94451be45065fb7 | 1
+l14_treatments.py | 8e5fad7fb3e43164a7ba7523bd58b9bc467b49792341a782260cf74e34d705d6 | 99d9e8fca7bacbd9771e39db050e4422632dbfbec3f1957ff5fdd967aaa3c3ab | 1
+l15_open.py | 5b27d09f8c5f9aca9016becb98c4801d663a8efbc2a9eb280ab53dcceef3b372 | 55a8d0009615533a53e3a00e896064a5afae8b47b828863794b928ef1cab3aa4 | 1
+l16_carried.py | 977be0357c9c8f97557bfd0da3fe1c6f1acdae23bb01b73669e9d52158ecd643 | dfff3b69d0c22f41c776f028551efe796a507714dc8798aafc6c0014f086e39d | 1
+l17_deviations.py | e586739f87c90b24060ddc46d60e6d44b23c3fd90c4ce1b7c06c24fbca4c2dcc | a06a7c9eb321457aabfd7de4ee0792b57fa03cf93b74ef42c365445097b88d81 | 1
+l18_n_cells.py | cc5bf670c28da418df232bb28089200f5830df7ce4110fa88ebecda2f7bfe919 | 4f918c9cb63770adb2c477d62cb30de307d3be7afe455235c8987e14e9eaf742 | 1
+l19_evidence.py | cb871e3bb57ae6ce76361d206f301bdc4b5e0a08c6ba64eec255112bd4260f7b | dd1fb77272061d07ea06b716d0f39e6ae8c93ea0659b3e615b5b7a2eecce11d8 | 1
+l20_places.py | a5622f26a881a51608999bc80ee0fe3340fae275a3eb0a3b2d8c2cf4cbeb1a29 | 829df51e54fe589d1884143df008ac04c99cd052b130d8924605f91cb85e5614 | 1
+l21_closure.py | 41b5f6b85518a7a88cdb1c0280974a99255d0417250ff11745c0ac3aa635bc6d | 1bb9d6d92acf799c8521691f5f15754cb9157ea816b1afb112185f7938b25a91 | 1
+l95_insert.py | 675cf76b6f5d1dbbc3427936c53ee13562a92c3a329a0dfd4417f322c8faaaff | bed75ae245d9bf260eee10f0f9d51d50888e8dd89f02144029bb3ca23290681d | 1
+l99_selfcheck.py | 71b821c9a224217fdc297e1cc9d32eab9c0b348791f40c8a1ee6e645a22ab227 | da30b04cc255399a8f0def8b565d5595190a525793b575c6640ccf12b7cbb7d9 | 2
+lib.py | 7555a26f684954f8a8d3adf8477c38d49cc676b704ec9e6ece0114bb86fcca74 | 2436afb6df3dfc26a641a3b4eec3e4a8610cfa75f25b2dfad9c57feeb332e574 | 1
+
+LINES OF THE COPIES THAT RUN A PROCESS, WRITE, MAKE A FOLDER OR NAME draft/ (file | line | text)
+l00_pins.py | 33 | return subprocess.run(["git", "-C", REPO] + list(args), check=True, capture_output=True).stdout
+l00_pins.py | 61 | head = git("rev-parse", "HEAD").decode().strip()
+l00_pins.py | 81 | act, n = sha_bytes(git("show", "%s:%s" % (COMMIT, path)))
+l00_pins.py | 82 | last = git("log", "-1", "--format=%H", COMMIT, "--", path).decode().strip()
+l00_pins.py | 102 | os.makedirs(os.path.dirname(OUT), exist_ok=True)
+l00_pins.py | 103 | with open(OUT, "w", encoding="utf-8") as fh:
+l01_cache.py | 58 | os.makedirs(CACHE, exist_ok=True)
+l01_cache.py | 65 | data = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (COMMIT, path)], check=True,
+l01_cache.py | 85 | with open(dest, "wb") as fh:
+l01_cache.py | 95 | os.makedirs(os.path.dirname(OUT), exist_ok=True)
+l01_cache.py | 96 | with open(OUT, "w", encoding="utf-8") as fh:
+l13_decisions.py | 38 | return subprocess.run(["git", "-C", lib.REPO] + list(args), capture_output=True, text=True)
+l13_decisions.py | 154 | r = git("rev-parse", "--verify", "--quiet", c.group(1) + "^{commit}")
+l13_decisions.py | 157 | anc = "yes" if git("merge-base", "--is-ancestor", full, lib.COMMIT).returncode == 0 else "NO"
+l18_n_cells.py | 50 | r = subprocess.run(["git", "-C", lib.REPO, "show", "35a0516:" + lib.P["AUDIT"]], capture_output=True)
+l19_evidence.py | 27 | WORK = os.path.join(lib.F, "draft", "work")
+l20_places.py | 24 | REC = os.path.join(lib.F, "draft", "A11_RECONCILED_TOPIC_RECORD_2026-12-20.md")
+l95_insert.py | 61 | with open(REC, "w", encoding="utf-8") as fh:
+l95_insert.py | 80 | with open(os.path.join(RAW, "L95_insert.txt"), "w", encoding="utf-8") as fh:
+l99_selfcheck.py | 40 | DRAFT = os.path.join(lib.F, "draft")
+l99_selfcheck.py | 356 | r = subprocess.run([sys.executable, "-I", "-B", os.path.join(WORK, n)], capture_output=True, text=True)
+lib.py | 47 | data = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (COMMIT, path)], check=True,
+lib.py | 290 | os.makedirs(RAW, exist_ok=True)
+lib.py | 292 | with open(path, "w", encoding="utf-8") as fh:

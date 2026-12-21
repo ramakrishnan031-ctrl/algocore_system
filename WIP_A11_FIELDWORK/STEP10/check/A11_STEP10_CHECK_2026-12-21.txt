@@ -562,7 +562,40 @@ handling is proposed.
     POINT"; 23.2 does not carry it (R09: S10-X08 to S10-X10).
 
 6. PART E — THE SELF-CHECK'S STATED LIMITS
-STATUS: IN PROGRESS
+By reading, with the evidence of my raw files (no new script). Sources: DRAFTER_SELF_CHECK_2026-12-20.txt (cited as
+"self-check line n") and the hand-back's section 3, which repeats the first three limits below.
+- Classification text not restated (self-check lines 24 to 26; hand-back section 3): not a limit of the committed
+  files; they settle it. Every AUDIT record block has a "Result and classification" field, and 167 of the 212 name
+  FACT, HISTORICAL or INTERPRETATION there (R01); the 121 MATCH rows stand in n.4 tables whose columns carry the
+  label (for example line 2394: "Intended behaviour and source (HISTORICAL)", "Actual code path and behaviour (FACT
+  unless marked)"). The plan's R1 asks for it (S10-X01; part D).
+- R4's script finds each quotation in some committed file, not only the one cited (self-check line 55; hand-back):
+  not a limit of the files; the place cited settles it. My R04 part A: of 201 quotations, 120 found word for word at
+  a place cited and 6 in the section cited; the 17 not at a place cited by line and the 58 with no line cited are
+  each accounted for there; no quotation of committed text differs from it.
+- Quoted terms of under 20 characters checked by reading (self-check lines 55 and 56; hand-back): settleable by
+  script; my R04 part A took quotations of every length (for example "latent", line 1897; "AUDIT IDs", line 821),
+  and part B 1099 table cells, all found.
+- The content of the cited lines read when each passage was written (self-check lines 56 and 57): settleable by
+  script in part. My R04 part C: 373 line citations, none outside its file; the 49 single-line citations whose clause
+  names an ID all have it there (line 136's O-01 at AUDIT line 12695, 13.2, part AU7; the other 48 at the line or the
+  next two). Whether each of the other 290 lines bears on its sentence needs reading, line by line: not done by me
+  either (section 9).
+- Seven-character commit IDs kept as quoted (self-check line 58): not a limit of the files: each of the 36 commits
+  the record names resolves at 10a51ac6 to its full ID and is an ancestor of it (R04 part F). R09 lists the places
+  (S10-X08 to S10-X10).
+- Counts other than the 16 key counts checked by reading (self-check lines 42 to 44): settleable by script; my R03
+  checked 249 count statements of the record (248 equal; the other names its exception). One count cannot be
+  settled from the files: "8 passages" (record line 1486), as no rule for what counts as a passage is stated
+  (section 9).
+- The self-check backup and the final backup follow the self-check (self-check lines 100 and 101): a limit of the
+  self-check's time, not of the files; the branch settles it: 29 saves (part C), and the backup script commits and
+  pushes only after the identifier scan has passed (tools/backup_wip_step10.sh: the scan, line 73 "identifier scan;
+  nothing pushed"; the commit, line 90; the push, line 104).
+- raw/L99_selfcheck.txt hashed in the hand-back (self-check lines 106 and 107): settled; hand-back line 71 equals the
+  file (R10); the re-run gives the same file but for one line (S10-X12).
+- The items without an entry (self-check lines 86 to 90) are not a limit but the committed files' own statement:
+  verified under R07 (record lines 1753, 1821 to 1824, 1949).
 
 7. PART F — THE DRAFTING HELPER'S RECORDED DEVIATIONS
 STATUS: IN PROGRESS

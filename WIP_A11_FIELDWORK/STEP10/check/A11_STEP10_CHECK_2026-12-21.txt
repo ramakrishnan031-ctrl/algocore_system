@@ -5,8 +5,51 @@ STATUS: IN PROGRESS
 
 2. PART A — THE CHECKS R1 TO R10 (plan section 4)
 
-R01. Records
-STATUS: IN PROGRESS
+R01. Records — DIFFERENCE S10-X01
+Script and raw file: work/v01_records.py (with work/lib.py) -> raw/V01_records.txt (hashes in section 10).
+Sources read (by script): AUDIT (f04343e8) sections 5.3 to 11.4 (every record block and n.4 table), section 14
+(line 12735, the counting convention), 14.1 (lines 12741 to 12760), 14.2 (lines 12764 to 12775); the record,
+sections 9.2, 9.3, 10.2, 10.3, 11.1 to 11.7 and 12.1; raw/L02_records.txt and raw/L03_kd_severity.txt (compared
+after my own run).
+AUDIT side, my own parse (AUDIT line 12735's convention): 212 "##### <ID> — " blocks in the n.3 and n.4 sections
+(174 with the plain field label "- Result and classification:", 38 with the bold label) and 121 n.4 table rows:
+ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125, 333 records; per part equal to 14.1's table and to its seven ID
+lists (AUDIT lines 12741 to 12748 and 12754 to 12760); no ID twice; no result against its place; FP-41 stands in 33
+AUDIT lines and is never a block heading or an n.4 row (14.1, line 12750: retired, not counted).
+The record against the AUDIT, row by row (V01 parts E to H):
+- 9.2, L02_TOTALS (record lines 383 to 392): 8 of 8 rows equal.
+- 9.3, L02_MATCH (record lines 400 to 408): 7 of 7 rows equal: the 121 row IDs in AUDIT order and the 4 block IDs
+  with their AUDIT lines (SB-02 5718, SB-46 5768, XF-20 7628, SH-28 10319).
+- 11, L09_ISSUES_AU1 to AU7 (record lines 462 to 703): 194 rows; per part the same IDs in the same order as the
+  AUDIT's ISSUE blocks (20, 32, 31, 37, 27, 30, 17); in all 194 rows the result cell equals the heading's last
+  parenthesised group and the finding equals the heading's title, after the correction markers and kept draft
+  wordings are left out; the 22 ISSUE headings that carry them are the 22 the record names (record line 460).
+- 12.1, L08_UNKNOWN_RECORDS (record lines 711 to 726): 14 rows; part, result as headed, subject and AUDIT line equal
+  in every row.
+- Uniqueness and completeness over the Part B rows and lists (9.3, 11, 12.1): 333 IDs placed, each once, none missing,
+  none added, each under the AUDIT's result.
+- 10.2, L03_KD_PRINTED: header and 8 rows equal to AUDIT lines 12766 to 12775, cell by cell.
+- 10.3, L03_KD_DERIVED: my own placement by 14.2's stated rule (AUDIT line 12764; INTERPRETATION, as the record
+  says) gives, part by part, 14.2's printed counts and contested IDs, and the same five ID sets as the record (given 0;
+  contested 5; considered, not given 119; not considered 87; not stated 1: FP-16; 212 blocks). Method note: my first
+  run placed 14 blocks differently (it took "(d) contested" without testing the other conditions and missed the
+  capitalised "Not considered:"); the rule was then applied as 14.2 states it, against the result fields' words, and
+  the final run agrees with 14.2 and with the record in every block.
+- Severity words: the record copies 14.2's printed "latent" and "minor" lists unchanged (10.2). My own reading of the
+  "Severity or impact" fields (negated uses left out; INTERPRETATION) gives the printed lists except XF-61 and LC-25,
+  which 14.2 prints as "latent" while their fields say 'no "latent" word' (AUDIT line 7590) and 'no severity word'
+  (AUDIT line 11630): the matter the record shows as OPEN in 10.4 (A11-72, A11-73; S9-X03). No other record differs.
+- Against the drafting helper's raw files: raw/L02_records.txt section A, 333 lines, 0 differ from mine (ID, part,
+  place, kind, AUDIT line, result, heading note); raw/L03_kd_severity.txt section B, 35 part-and-class lines, 0 differ.
+Difference: the plan's R1 asks that each record appear "with result, classification, severity word, latent label and
+KNOWN DEFECT position exactly as in the AUDIT". The record gives the result as headed (with whatever severity word and
+KNOWN DEFECT words the heading carries), 14.2's severity lists and the derived KNOWN DEFECT classes, but not the
+classification labels that each record's "Result and classification" field gives beside the result (FACT,
+HISTORICAL, INTERPRETATION): by script, 0 of the 194 ISSUE rows and 0 of the 14 UNKNOWN rows carry one, and the 125
+MATCH records are listed by ID only, while 167 of the AUDIT's 212 blocks name at least one of the three in that field
+(ISSUE 157, UNKNOWN 8, MATCH blocks 2). The drafter brief's row form (section 2, section 11) has no classification
+column; the plan governs (checker brief, section 1). The drafting helper states this as a limit (its self-check,
+R1). S10-X01.
 
 R02. Entries
 STATUS: IN PROGRESS

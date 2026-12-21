@@ -1,0 +1,686 @@
+V01 RECORDS (check R1) - step10-checker
+AUDIT: git show 10a51ac:doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_AUDIT_2026-12-16.md (SHA-256 checked against inputs/COMMITTED_PINS.tsv)
+Record: draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md (SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810)
+
+A. AUDIT SIDE (own parse)
+AU1: ISSUE 20, UNKNOWN 1, MATCH 19, records 40 (blocks in 5.3: 21; blocks in 5.4: 0; rows in 5.4: 19)
+AU2: ISSUE 32, UNKNOWN 1, MATCH 18, records 51 (blocks in 6.3: 33; blocks in 6.4: 0; rows in 6.4: 18)
+AU3: ISSUE 31, UNKNOWN 3, MATCH 12, records 46 (blocks in 7.3: 34; blocks in 7.4: 2; rows in 7.4: 10)
+AU4: ISSUE 37, UNKNOWN 2, MATCH 22, records 61 (blocks in 8.3: 39; blocks in 8.4: 1; rows in 8.4: 21)
+AU5: ISSUE 27, UNKNOWN 6, MATCH 18, records 51 (blocks in 9.3: 33; blocks in 9.4: 0; rows in 9.4: 18)
+AU6: ISSUE 30, UNKNOWN 1, MATCH 28, records 59 (blocks in 10.3: 31; blocks in 10.4: 1; rows in 10.4: 27)
+AU7: ISSUE 17, UNKNOWN 0, MATCH 8, records 25 (blocks in 11.3: 17; blocks in 11.4: 0; rows in 11.4: 8)
+Total: ISSUE 194, UNKNOWN 14, MATCH 125, records 333
+duplicated IDs in the AUDIT parse: none
+anomalies (result against place): none
+
+A1. every record (ID, part, place, kind, AUDIT line, result first word)
+FP-01	AU1	5.3	block	line 1600	ISSUE
+FP-02	AU1	5.3	block	line 1659	ISSUE
+FP-03	AU1	5.3	block	line 1694	ISSUE
+FP-04	AU1	5.3	block	line 1737	ISSUE
+FP-05	AU1	5.3	block	line 1789	ISSUE
+FP-06	AU1	5.3	block	line 1823	ISSUE
+FP-07	AU1	5.3	block	line 1859	ISSUE
+FP-08	AU1	5.3	block	line 1894	ISSUE
+FP-09	AU1	5.3	block	line 1927	ISSUE
+FP-10	AU1	5.3	block	line 1957	ISSUE
+FP-11	AU1	5.3	block	line 1998	ISSUE
+FP-12	AU1	5.3	block	line 2024	ISSUE
+FP-13	AU1	5.3	block	line 2060	ISSUE
+FP-14	AU1	5.3	block	line 2096	ISSUE
+FP-15	AU1	5.3	block	line 2137	ISSUE
+FP-16	AU1	5.3	block	line 2172	UNKNOWN
+FP-17	AU1	5.3	block	line 2203	ISSUE
+FP-18	AU1	5.3	block	line 2235	ISSUE
+FP-19	AU1	5.3	block	line 2267	ISSUE
+FP-36	AU1	5.3	block	line 2300	ISSUE
+FP-40	AU1	5.3	block	line 2316	ISSUE
+FP-20	AU1	5.4	row	line 2396	MATCH
+FP-21	AU1	5.4	row	line 2397	MATCH
+FP-22	AU1	5.4	row	line 2398	MATCH
+FP-23	AU1	5.4	row	line 2399	MATCH
+FP-24	AU1	5.4	row	line 2400	MATCH
+FP-25	AU1	5.4	row	line 2401	MATCH
+FP-26	AU1	5.4	row	line 2402	MATCH
+FP-27	AU1	5.4	row	line 2403	MATCH
+FP-28	AU1	5.4	row	line 2404	MATCH
+FP-29	AU1	5.4	row	line 2405	MATCH
+FP-30	AU1	5.4	row	line 2406	MATCH
+FP-31	AU1	5.4	row	line 2407	MATCH
+FP-32	AU1	5.4	row	line 2408	MATCH
+FP-33	AU1	5.4	row	line 2409	MATCH
+FP-34	AU1	5.4	row	line 2410	MATCH
+FP-35	AU1	5.4	row	line 2411	MATCH
+FP-37	AU1	5.4	row	line 2412	MATCH
+FP-38	AU1	5.4	row	line 2413	MATCH
+FP-39	AU1	5.4	row	line 2414	MATCH
+RQ-01	AU2	6.3	block	line 2925	ISSUE
+RQ-02	AU2	6.3	block	line 2957	ISSUE
+RQ-03	AU2	6.3	block	line 2992	ISSUE
+RQ-04	AU2	6.3	block	line 3024	ISSUE
+RQ-05	AU2	6.3	block	line 3058	ISSUE
+RQ-06	AU2	6.3	block	line 3086	ISSUE
+RQ-07	AU2	6.3	block	line 3121	ISSUE
+RQ-08	AU2	6.3	block	line 3153	ISSUE
+RQ-09	AU2	6.3	block	line 3182	ISSUE
+RQ-10	AU2	6.3	block	line 3209	ISSUE
+RQ-11	AU2	6.3	block	line 3238	ISSUE
+RQ-12	AU2	6.3	block	line 3271	ISSUE
+RQ-13	AU2	6.3	block	line 3300	ISSUE
+RQ-14	AU2	6.3	block	line 3332	ISSUE
+RQ-15	AU2	6.3	block	line 3369	ISSUE
+RQ-16	AU2	6.3	block	line 3403	ISSUE
+RQ-17	AU2	6.3	block	line 3436	ISSUE
+RQ-18	AU2	6.3	block	line 3472	ISSUE
+RQ-19	AU2	6.3	block	line 3501	ISSUE
+RQ-20	AU2	6.3	block	line 3530	ISSUE
+RQ-21	AU2	6.3	block	line 3561	ISSUE
+RQ-22	AU2	6.3	block	line 3590	ISSUE
+RQ-23	AU2	6.3	block	line 3617	ISSUE
+RQ-24	AU2	6.3	block	line 3650	ISSUE
+RQ-25	AU2	6.3	block	line 3677	ISSUE
+RQ-26	AU2	6.3	block	line 3725	ISSUE
+RQ-27	AU2	6.3	block	line 3767	ISSUE
+RQ-28	AU2	6.3	block	line 3800	ISSUE
+RQ-29	AU2	6.3	block	line 3842	ISSUE
+RQ-30	AU2	6.3	block	line 3890	ISSUE
+RQ-31	AU2	6.3	block	line 3911	ISSUE
+RQ-50	AU2	6.3	block	line 3942	ISSUE
+RQ-51	AU2	6.3	block	line 3992	UNKNOWN
+RQ-32	AU2	6.4	row	line 4034	MATCH
+RQ-33	AU2	6.4	row	line 4035	MATCH
+RQ-34	AU2	6.4	row	line 4036	MATCH
+RQ-35	AU2	6.4	row	line 4037	MATCH
+RQ-36	AU2	6.4	row	line 4038	MATCH
+RQ-37	AU2	6.4	row	line 4039	MATCH
+RQ-38	AU2	6.4	row	line 4040	MATCH
+RQ-39	AU2	6.4	row	line 4041	MATCH
+RQ-40	AU2	6.4	row	line 4042	MATCH
+RQ-41	AU2	6.4	row	line 4043	MATCH
+RQ-42	AU2	6.4	row	line 4044	MATCH
+RQ-43	AU2	6.4	row	line 4045	MATCH
+RQ-44	AU2	6.4	row	line 4046	MATCH
+RQ-45	AU2	6.4	row	line 4047	MATCH
+RQ-46	AU2	6.4	row	line 4048	MATCH
+RQ-47	AU2	6.4	row	line 4049	MATCH
+RQ-48	AU2	6.4	row	line 4050	MATCH
+RQ-49	AU2	6.4	row	line 4051	MATCH
+SB-01	AU3	7.3	block	line 4503	ISSUE
+SB-03	AU3	7.3	block	line 4539	ISSUE
+SB-04	AU3	7.3	block	line 4583	ISSUE
+SB-05	AU3	7.3	block	line 4616	ISSUE
+SB-06	AU3	7.3	block	line 4655	ISSUE
+SB-07	AU3	7.3	block	line 4682	ISSUE
+SB-08	AU3	7.3	block	line 4726	ISSUE
+SB-09	AU3	7.3	block	line 4772	ISSUE
+SB-10	AU3	7.3	block	line 4804	ISSUE
+SB-11	AU3	7.3	block	line 4835	ISSUE
+SB-12	AU3	7.3	block	line 4864	ISSUE
+SB-13	AU3	7.3	block	line 4894	ISSUE
+SB-14	AU3	7.3	block	line 4929	ISSUE
+SB-15	AU3	7.3	block	line 4959	ISSUE
+SB-16	AU3	7.3	block	line 4987	ISSUE
+SB-17	AU3	7.3	block	line 5018	ISSUE
+SB-18	AU3	7.3	block	line 5043	ISSUE
+SB-19	AU3	7.3	block	line 5083	ISSUE
+SB-20	AU3	7.3	block	line 5113	ISSUE
+SB-21	AU3	7.3	block	line 5138	ISSUE
+SB-22	AU3	7.3	block	line 5159	ISSUE
+SB-23	AU3	7.3	block	line 5189	ISSUE
+SB-24	AU3	7.3	block	line 5220	ISSUE
+SB-25	AU3	7.3	block	line 5257	ISSUE
+SB-26	AU3	7.3	block	line 5299	ISSUE
+SB-27	AU3	7.3	block	line 5337	ISSUE
+SB-28	AU3	7.3	block	line 5371	ISSUE
+SB-29	AU3	7.3	block	line 5419	ISSUE
+SB-30	AU3	7.3	block	line 5453	ISSUE
+SB-31	AU3	7.3	block	line 5503	UNKNOWN
+SB-32	AU3	7.3	block	line 5534	UNKNOWN
+SB-33	AU3	7.3	block	line 5559	UNKNOWN
+SB-44	AU3	7.3	block	line 5590	ISSUE
+SB-45	AU3	7.3	block	line 5643	ISSUE
+SB-34	AU3	7.4	row	line 5707	MATCH
+SB-35	AU3	7.4	row	line 5708	MATCH
+SB-36	AU3	7.4	row	line 5709	MATCH
+SB-37	AU3	7.4	row	line 5710	MATCH
+SB-38	AU3	7.4	row	line 5711	MATCH
+SB-39	AU3	7.4	row	line 5712	MATCH
+SB-40	AU3	7.4	row	line 5713	MATCH
+SB-41	AU3	7.4	row	line 5714	MATCH
+SB-42	AU3	7.4	row	line 5715	MATCH
+SB-43	AU3	7.4	row	line 5716	MATCH
+SB-02	AU3	7.4	block	line 5718	MATCH
+SB-46	AU3	7.4	block	line 5768	MATCH
+XF-01	AU4	8.3	block	line 6420	ISSUE
+XF-02	AU4	8.3	block	line 6453	ISSUE
+XF-03	AU4	8.3	block	line 6484	ISSUE
+XF-04	AU4	8.3	block	line 6520	ISSUE
+XF-05	AU4	8.3	block	line 6559	ISSUE
+XF-06	AU4	8.3	block	line 6591	ISSUE
+XF-07	AU4	8.3	block	line 6619	ISSUE
+XF-08	AU4	8.3	block	line 6649	ISSUE
+XF-09	AU4	8.3	block	line 6674	ISSUE
+XF-10	AU4	8.3	block	line 6713	ISSUE
+XF-11	AU4	8.3	block	line 6736	ISSUE
+XF-12	AU4	8.3	block	line 6769	ISSUE
+XF-13	AU4	8.3	block	line 6800	ISSUE
+XF-14	AU4	8.3	block	line 6831	ISSUE
+XF-15	AU4	8.3	block	line 6856	ISSUE
+XF-16	AU4	8.3	block	line 6884	ISSUE
+XF-17	AU4	8.3	block	line 6926	ISSUE
+XF-18	AU4	8.3	block	line 6952	ISSUE
+XF-19	AU4	8.3	block	line 6987	ISSUE
+XF-21	AU4	8.3	block	line 7016	ISSUE
+XF-22	AU4	8.3	block	line 7041	ISSUE
+XF-23	AU4	8.3	block	line 7079	ISSUE
+XF-24	AU4	8.3	block	line 7104	ISSUE
+XF-25	AU4	8.3	block	line 7132	ISSUE
+XF-26	AU4	8.3	block	line 7163	ISSUE
+XF-27	AU4	8.3	block	line 7191	ISSUE
+XF-28	AU4	8.3	block	line 7216	ISSUE
+XF-29	AU4	8.3	block	line 7246	ISSUE
+XF-30	AU4	8.3	block	line 7280	ISSUE
+XF-31	AU4	8.3	block	line 7306	ISSUE
+XF-32	AU4	8.3	block	line 7339	ISSUE
+XF-33	AU4	8.3	block	line 7365	ISSUE
+XF-34	AU4	8.3	block	line 7393	ISSUE
+XF-35	AU4	8.3	block	line 7413	ISSUE
+XF-36	AU4	8.3	block	line 7433	ISSUE
+XF-37	AU4	8.3	block	line 7452	UNKNOWN
+XF-38	AU4	8.3	block	line 7480	UNKNOWN
+XF-60	AU4	8.3	block	line 7510	ISSUE
+XF-61	AU4	8.3	block	line 7561	ISSUE
+XF-39	AU4	8.4	row	line 7606	MATCH
+XF-40	AU4	8.4	row	line 7607	MATCH
+XF-41	AU4	8.4	row	line 7608	MATCH
+XF-42	AU4	8.4	row	line 7609	MATCH
+XF-43	AU4	8.4	row	line 7610	MATCH
+XF-44	AU4	8.4	row	line 7611	MATCH
+XF-45	AU4	8.4	row	line 7612	MATCH
+XF-46	AU4	8.4	row	line 7613	MATCH
+XF-47	AU4	8.4	row	line 7614	MATCH
+XF-48	AU4	8.4	row	line 7615	MATCH
+XF-49	AU4	8.4	row	line 7616	MATCH
+XF-50	AU4	8.4	row	line 7617	MATCH
+XF-51	AU4	8.4	row	line 7618	MATCH
+XF-52	AU4	8.4	row	line 7619	MATCH
+XF-53	AU4	8.4	row	line 7620	MATCH
+XF-54	AU4	8.4	row	line 7621	MATCH
+XF-55	AU4	8.4	row	line 7622	MATCH
+XF-56	AU4	8.4	row	line 7623	MATCH
+XF-57	AU4	8.4	row	line 7624	MATCH
+XF-58	AU4	8.4	row	line 7625	MATCH
+XF-59	AU4	8.4	row	line 7626	MATCH
+XF-20	AU4	8.4	block	line 7628	MATCH
+GT-01	AU5	9.3	block	line 8178	ISSUE
+GT-02	AU5	9.3	block	line 8220	ISSUE
+GT-03	AU5	9.3	block	line 8267	ISSUE
+GT-04	AU5	9.3	block	line 8299	ISSUE
+GT-05	AU5	9.3	block	line 8351	ISSUE
+GT-06	AU5	9.3	block	line 8381	ISSUE
+GT-07	AU5	9.3	block	line 8417	ISSUE
+GT-08	AU5	9.3	block	line 8453	ISSUE
+GT-09	AU5	9.3	block	line 8487	ISSUE
+GT-10	AU5	9.3	block	line 8521	ISSUE
+GT-11	AU5	9.3	block	line 8559	ISSUE
+GT-12	AU5	9.3	block	line 8591	ISSUE
+GT-13	AU5	9.3	block	line 8620	ISSUE
+GT-14	AU5	9.3	block	line 8665	ISSUE
+GT-15	AU5	9.3	block	line 8700	ISSUE
+GT-16	AU5	9.3	block	line 8727	ISSUE
+GT-17	AU5	9.3	block	line 8762	ISSUE
+GT-18	AU5	9.3	block	line 8789	ISSUE
+GT-19	AU5	9.3	block	line 8836	ISSUE
+GT-20	AU5	9.3	block	line 8866	ISSUE
+GT-21	AU5	9.3	block	line 8893	ISSUE
+GT-22	AU5	9.3	block	line 8923	ISSUE
+GT-23	AU5	9.3	block	line 8950	ISSUE
+GT-24	AU5	9.3	block	line 8989	ISSUE
+GT-25	AU5	9.3	block	line 9020	ISSUE
+GT-26	AU5	9.3	block	line 9051	UNKNOWN
+GT-27	AU5	9.3	block	line 9075	UNKNOWN
+GT-28	AU5	9.3	block	line 9104	UNKNOWN
+GT-29	AU5	9.3	block	line 9131	UNKNOWN
+GT-30	AU5	9.3	block	line 9151	UNKNOWN
+GT-31	AU5	9.3	block	line 9173	UNKNOWN
+GT-32	AU5	9.3	block	line 9197	ISSUE
+GT-51	AU5	9.3	block	line 9242	ISSUE
+GT-33	AU5	9.4	row	line 9295	MATCH
+GT-34	AU5	9.4	row	line 9296	MATCH
+GT-35	AU5	9.4	row	line 9297	MATCH
+GT-36	AU5	9.4	row	line 9298	MATCH
+GT-37	AU5	9.4	row	line 9299	MATCH
+GT-38	AU5	9.4	row	line 9300	MATCH
+GT-39	AU5	9.4	row	line 9301	MATCH
+GT-40	AU5	9.4	row	line 9302	MATCH
+GT-41	AU5	9.4	row	line 9303	MATCH
+GT-42	AU5	9.4	row	line 9304	MATCH
+GT-43	AU5	9.4	row	line 9305	MATCH
+GT-44	AU5	9.4	row	line 9306	MATCH
+GT-45	AU5	9.4	row	line 9307	MATCH
+GT-46	AU5	9.4	row	line 9308	MATCH
+GT-47	AU5	9.4	row	line 9309	MATCH
+GT-48	AU5	9.4	row	line 9310	MATCH
+GT-49	AU5	9.4	row	line 9311	MATCH
+GT-50	AU5	9.4	row	line 9312	MATCH
+SH-01	AU6	10.3	block	line 9758	ISSUE
+SH-02	AU6	10.3	block	line 9772	ISSUE
+SH-03	AU6	10.3	block	line 9786	ISSUE
+SH-04	AU6	10.3	block	line 9800	ISSUE
+SH-05	AU6	10.3	block	line 9814	ISSUE
+SH-06	AU6	10.3	block	line 9828	ISSUE
+SH-07	AU6	10.3	block	line 9842	ISSUE
+SH-08	AU6	10.3	block	line 9856	ISSUE
+SH-09	AU6	10.3	block	line 9870	ISSUE
+SH-10	AU6	10.3	block	line 9884	ISSUE
+SH-11	AU6	10.3	block	line 9898	ISSUE
+SH-12	AU6	10.3	block	line 9912	ISSUE
+SH-13	AU6	10.3	block	line 9926	ISSUE
+SH-14	AU6	10.3	block	line 9940	ISSUE
+SH-15	AU6	10.3	block	line 9954	ISSUE
+SH-16	AU6	10.3	block	line 9970	ISSUE
+SH-17	AU6	10.3	block	line 9984	ISSUE
+SH-18	AU6	10.3	block	line 9998	ISSUE
+SH-19	AU6	10.3	block	line 10012	ISSUE
+SH-20	AU6	10.3	block	line 10026	ISSUE
+SH-21	AU6	10.3	block	line 10040	ISSUE
+SH-22	AU6	10.3	block	line 10054	ISSUE
+SH-23	AU6	10.3	block	line 10068	ISSUE
+SH-24	AU6	10.3	block	line 10082	ISSUE
+SH-25	AU6	10.3	block	line 10096	ISSUE
+SH-26	AU6	10.3	block	line 10110	ISSUE
+SH-27	AU6	10.3	block	line 10124	ISSUE
+SH-29	AU6	10.3	block	line 10138	UNKNOWN
+SH-57	AU6	10.3	block	line 10152	ISSUE
+SH-58	AU6	10.3	block	line 10200	ISSUE
+SH-59	AU6	10.3	block	line 10245	ISSUE
+SH-30	AU6	10.4	row	line 10291	MATCH
+SH-31	AU6	10.4	row	line 10292	MATCH
+SH-32	AU6	10.4	row	line 10293	MATCH
+SH-33	AU6	10.4	row	line 10294	MATCH
+SH-34	AU6	10.4	row	line 10295	MATCH
+SH-35	AU6	10.4	row	line 10296	MATCH
+SH-36	AU6	10.4	row	line 10297	MATCH
+SH-37	AU6	10.4	row	line 10298	MATCH
+SH-38	AU6	10.4	row	line 10299	MATCH
+SH-39	AU6	10.4	row	line 10300	MATCH
+SH-40	AU6	10.4	row	line 10301	MATCH
+SH-41	AU6	10.4	row	line 10302	MATCH
+SH-42	AU6	10.4	row	line 10303	MATCH
+SH-43	AU6	10.4	row	line 10304	MATCH
+SH-44	AU6	10.4	row	line 10305	MATCH
+SH-45	AU6	10.4	row	line 10306	MATCH
+SH-46	AU6	10.4	row	line 10307	MATCH
+SH-47	AU6	10.4	row	line 10308	MATCH
+SH-48	AU6	10.4	row	line 10309	MATCH
+SH-49	AU6	10.4	row	line 10310	MATCH
+SH-50	AU6	10.4	row	line 10311	MATCH
+SH-51	AU6	10.4	row	line 10312	MATCH
+SH-52	AU6	10.4	row	line 10313	MATCH
+SH-53	AU6	10.4	row	line 10314	MATCH
+SH-54	AU6	10.4	row	line 10315	MATCH
+SH-55	AU6	10.4	row	line 10316	MATCH
+SH-56	AU6	10.4	row	line 10317	MATCH
+SH-28	AU6	10.4	block	line 10319	MATCH
+LC-01	AU7	11.3	block	line 10932	ISSUE
+LC-02	AU7	11.3	block	line 10985	ISSUE
+LC-03	AU7	11.3	block	line 11034	ISSUE
+LC-04	AU7	11.3	block	line 11074	ISSUE
+LC-05	AU7	11.3	block	line 11115	ISSUE
+LC-06	AU7	11.3	block	line 11158	ISSUE
+LC-07	AU7	11.3	block	line 11194	ISSUE
+LC-08	AU7	11.3	block	line 11239	ISSUE
+LC-09	AU7	11.3	block	line 11279	ISSUE
+LC-10	AU7	11.3	block	line 11313	ISSUE
+LC-11	AU7	11.3	block	line 11346	ISSUE
+LC-12	AU7	11.3	block	line 11379	ISSUE
+LC-13	AU7	11.3	block	line 11418	ISSUE
+LC-14	AU7	11.3	block	line 11458	ISSUE
+LC-15	AU7	11.3	block	line 11499	ISSUE
+LC-16	AU7	11.3	block	line 11542	ISSUE
+LC-25	AU7	11.3	block	line 11592	ISSUE
+LC-17	AU7	11.4	row	line 11652	MATCH
+LC-18	AU7	11.4	row	line 11653	MATCH
+LC-19	AU7	11.4	row	line 11654	MATCH
+LC-20	AU7	11.4	row	line 11655	MATCH
+LC-21	AU7	11.4	row	line 11656	MATCH
+LC-22	AU7	11.4	row	line 11657	MATCH
+LC-23	AU7	11.4	row	line 11658	MATCH
+LC-24	AU7	11.4	row	line 11659	MATCH
+
+B. AGAINST AUDIT 14.1 (table and ID lists)
+AU1	printed 20/1/19/40 (AUDIT line 12741)	mine 20/1/19/40	EQUAL	ID list (AUDIT line 12754) EQUAL
+AU2	printed 32/1/18/51 (AUDIT line 12742)	mine 32/1/18/51	EQUAL	ID list (AUDIT line 12755) EQUAL
+AU3	printed 31/3/12/46 (AUDIT line 12743)	mine 31/3/12/46	EQUAL	ID list (AUDIT line 12756) EQUAL
+AU4	printed 37/2/22/61 (AUDIT line 12744)	mine 37/2/22/61	EQUAL	ID list (AUDIT line 12757) EQUAL
+AU5	printed 27/6/18/51 (AUDIT line 12745)	mine 27/6/18/51	EQUAL	ID list (AUDIT line 12758) EQUAL
+AU6	printed 30/1/28/59 (AUDIT line 12746)	mine 30/1/28/59	EQUAL	ID list (AUDIT line 12759) EQUAL
+AU7	printed 17/0/8/25 (AUDIT line 12747)	mine 17/0/8/25	EQUAL	ID list (AUDIT line 12760) EQUAL
+Total	printed 194/14/125/333 (AUDIT line 12748)	mine 194/14/125/333	EQUAL
+RESULT B: ALL EQUAL
+FP-41 in the AUDIT: 33 lines (47, 60, 803, 846, 853, 1483, 1542, 1583, 1590, 2194, 2199, 2437, 2439, 2449, 2454, 2616, 10851, 11141, 11151, 12027, 12116, 12241, 12279, 12294, 12750, 12885, 12902, 13246, 13262, 13272, 13296, 13302, 13326); as a '##### ' heading: no; as an n.4 row: no
+
+C. KNOWN DEFECT CLASS PER BLOCK (14.2's stated rule applied by this script; INTERPRETATION)
+AU1	mine: given 0; contested 0 (); considered, not given 12; not considered 8; not stated 1 (FP-16); other 0 []
+AU1	printed (AUDIT line 12768): given 0; contested 0; considered, not given 12; not considered 8; not stated 1: FP-16
+AU2	mine: given 0; contested 2 (RQ-06, RQ-26); considered, not given 20; not considered 11; not stated 0 (); other 0 []
+AU2	printed (AUDIT line 12769): given 0; contested RQ-06, RQ-26; considered, not given 20; not considered 11; not stated 0
+AU3	mine: given 0; contested 0 (); considered, not given 27; not considered 9; not stated 0 (); other 0 []
+AU3	printed (AUDIT line 12770): given 0; contested 0; considered, not given 27; not considered 9; not stated 0
+AU4	mine: given 0; contested 1 (XF-22); considered, not given 14; not considered 25; not stated 0 (); other 0 []
+AU4	printed (AUDIT line 12771): given 0; contested XF-22; considered, not given 14; not considered 25; not stated 0
+AU5	mine: given 0; contested 2 (GT-13, GT-18); considered, not given 19; not considered 12; not stated 0 (); other 0 []
+AU5	printed (AUDIT line 12772): given 0; contested GT-13, GT-18; considered, not given 19; not considered 12; not stated 0
+AU6	mine: given 0; contested 0 (); considered, not given 11; not considered 21; not stated 0 (); other 0 []
+AU6	printed (AUDIT line 12773): given 0; contested 0; considered, not given 11; not considered 21; not stated 0
+AU7	mine: given 0; contested 0 (); considered, not given 16; not considered 1; not stated 0 (); other 0 []
+AU7	printed (AUDIT line 12774): given 0; contested 0; considered, not given 16; not considered 1; not stated 0
+
+C1. per block: ID, class (mine), the result field's KNOWN DEFECT words (first 200 characters from the first 'KNOWN DEFECT')
+FP-01	considered, not given	KNOWN DEFECT considered: (a) holds (the Bug E cancel and the kill's resting-exit cancel are the mechanisms for orphan exits before a flatten); (b) holds for the case (a select on the orders table cann
+FP-02	considered, not given	KNOWN DEFECT considered: (a) holds; (b) holds (as FP-01); (c) not established (whether the case arises in the documented shutdown sequence depends on P7-S132, OPEN FOR RAMA); (d) holds. Not given.
+FP-03	considered, not given	KNOWN DEFECT considered: (a) holds (the verdict write); (b) holds on routes (i) and (ii) (the write is unconditional, so the text is wrong for certain there); (c) fails for route (i) (the resolver is 
+FP-04	considered, not given	KNOWN DEFECT considered: (a) holds (the check); (b) fails (the mechanism works as its docstring defines it, the rows being its stated ground truth; a broker-side difference is not a function it states
+FP-05	considered, not given	KNOWN DEFECT considered: (a) holds; (b) holds for the resolver-None route (no cancel is coded, so the legs stay for certain); (c) fails (the documented set-up always wires a resolver, and an intent th
+FP-06	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (each route does what its nearest text says; no outcome is certain to contradict every source). Not given.
+FP-07	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism: neither an emergency-exit step nor a per-caller label is coded at those calls).
+FP-08	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (the mechanism works as its docstring states). Not given.
+FP-09	considered, not given	KNOWN DEFECT considered: (a) holds (cancel then kill); (b) holds (a call missing a required positional argument raises TypeError, certain by language semantics); (c) fails (the documented set-up produ
+FP-10	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism: the stated gate is not coded; (ii) and (iii) are wording).
+FP-11	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism; wording).
+FP-12	considered, not given	KNOWN DEFECT considered: (a) holds (flag and scheduler); (b) holds for the record-failure case (the query's predicate excludes the row, certain); (c) not established (whether a record failure precedes
+FP-13	not considered	KNOWN DEFECT: for the texts, not considered: (a) fails (no mechanism); for the delivery, A10 AL-04's consideration stands (a prior topic's KNOWN DEFECT consideration keeps that topic's record).
+FP-14	not considered	KNOWN DEFECT: not considered for the absent checks: (a) fails (no mechanism); the consequences are considered in FP-01 and FP-15.
+FP-15	considered, not given	KNOWN DEFECT considered: (a) holds; (b) holds (with 0.0 the target and the verdict follow by arithmetic, certain); (c) not established (a 0.0 average on a fill event is a server answer whose form is n
+FP-16	not stated	-
+FP-17	not considered	KNOWN DEFECT: not considered for the docstring part: (a) fails (no mechanism); for the derivation, considered: (a) holds; (b) holds for the case (a literal protocol yields MIS whatever the intent); (c
+FP-18	not considered	KNOWN DEFECT: not considered: (a) fails (no protocol-selection mechanism exists).
+FP-19	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (the code does what its nearest texts state). Not given.
+FP-36	not considered	KNOWN DEFECT: not considered: (a) fails (no kill-state check at P1's placement).
+FP-40	considered, not given	KNOWN DEFECT considered: (a) holds for the SL sub-case (the Bug E cancels are the mechanism against orphan exits) and fails for the target sub-case (no mechanism treats an unknown-state target differe
+RQ-01	considered, not given	KNOWN DEFECT considered: (a) holds (the guard); (b) holds (the default argument selects SOFT_KILL for certain); (c) holds (SOFT_KILL is a documented kill state, KS L510-517); (d) fails (SYSTEM_MAP L18
+RQ-02	considered, not given	KNOWN DEFECT considered: (a) fails for the calendar case (TRM has no mechanism for holidays, weekends or special sessions); not given.
+RQ-03	considered, not given	KNOWN DEFECT considered: (a) holds (the crash-loop detector is the mechanism for a persistent cycle failure); (b) holds (the handler at TRM L294-299 returns normally, so the detector cannot count the 
+RQ-04	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism guards the write's status; the absence is the finding).
+RQ-05	considered, not given	KNOWN DEFECT considered: (a) holds (the gate); (b) fails (with a band it works as its sources state; without one it is deliberately skipped); not given.
+RQ-06	contested	KNOWN DEFECT considered: (a) holds (the except clause is the never-raise mechanism); (b) holds for an exception outside BrokerError; (c) holds for the shutdown abort under FIX-060's documented shutdow
+RQ-07	considered, not given	KNOWN DEFECT considered: (a) holds (the `is not None` test is the code's mechanism for a symbol with no row, L3402, L3452); (b) holds (get_by_symbol raises InstrumentNotFoundError for a missing symbol
+RQ-08	considered, not given	KNOWN DEFECT considered: (a) holds (the flag); (b) fails (the duplicate needs two registrations inside one race window, not certain); not given.
+RQ-09	not considered	KNOWN DEFECT: not considered: (a) fails (no handler for the case on the path; the omission is the finding).
+RQ-10	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism handles a non-"placed" result on this branch).
+RQ-11	considered, not given	KNOWN DEFECT considered: (a) fails (the exit retry has no mechanism for an SL-only result; the persist-failure handler is a mechanism for a different case, an omission as EV-P2's check records); not g
+RQ-12	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism; wording).
+RQ-13	not considered	KNOWN DEFECT: not considered: (a) fails (no kill-switch mechanism on these paths).
+RQ-14	considered, not given	KNOWN DEFECT considered: (a) holds (the EXITING mark is the double-sell guard); (b) fails (each outcome above needs a concurrent actor, an unfilled order or a misleading payload, not certain); not giv
+RQ-15	considered, not given	KNOWN DEFECT considered: (a) holds (the exclusion list); (b) holds (a REJECTED row would be selected for certain); (c) fails (no Live writer of a REJECTED SL or TGT row exists, so the case cannot aris
+RQ-16	considered, not given	KNOWN DEFECT considered: (a) holds (the net read as the close quantity); (b) holds (a second product row is summed for certain); (c) not established (the documented set-up trades MIS and CNC, SYS L155
+RQ-17	considered, not given	KNOWN DEFECT considered: (a) holds (the fallback and the flat test); (b) fails for the flat reading (it needs a malformed payload, not certain) and holds for the missing log (certain); (c) not establi
+RQ-18	not considered	KNOWN DEFECT: not considered: (a) fails (no handler for the case on the path).
+RQ-19	considered, not given	KNOWN DEFECT considered: (a) fails (OP has no check for a computed price of zero; the adapter's refusal is a working check), as EV-P2's check records; not given.
+RQ-20	considered, not given	KNOWN DEFECT considered: (a) holds (the MARKET fallback); (b) fails (the outcome depends on the broker's answer, not on language or library semantics); (c) not established (the broker's handling is a 
+RQ-21	considered, not given	KNOWN DEFECT considered: (a) holds (the leg label drives the exit reason); (b) holds (the mapping is certain); (c) holds (an accepted emergency order that fills is the documented FIX-148 case); (d) fa
+RQ-22	not considered	KNOWN DEFECT: not considered: (a) fails (no alert mechanism on these branches).
+RQ-23	considered, not given	KNOWN DEFECT considered: (a) holds (the cancel helper); (b) fails (a failed cancel is a broker answer, not certain; the None id's outcome depends on the SDK and broker); not given.
+RQ-24	considered, not given	KNOWN DEFECT considered: (a) holds (Guard 2); (b) fails (the duplicate needs overlapping calls, not certain); not given.
+RQ-25	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism: the route has no protocol test or gate that misbehaves; the restriction is omitted).
+RQ-26	contested	KNOWN DEFECT considered: (a) holds (the DB row is meant to carry the placed price, OP L2746-2748); (b) holds (LIM returns its own value whenever the adapter snaps); (c) holds (an off-tick computed TGT
+RQ-27	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism: nothing is meant to persist the queue).
+RQ-28	considered, not given	KNOWN DEFECT considered: (a) holds (the persistence step is the mechanism that records placed legs); (b) holds (a raise or a missing resolver always leaves the legs unrecorded); (c) fails (not reachab
+RQ-29	considered, not given	KNOWN DEFECT considered for the resting cancel: (a) holds (it is the mechanism for resting legs before an emergency flatten, OP L3877-3878); (b) holds (an SL with no orders row is never selected); (c)
+RQ-30	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism: the text describes a log level).
+RQ-31	considered, not given	KNOWN DEFECT considered: (a) not established (no source states what triggered_by must hold); not given.
+RQ-50	considered, not given	KNOWN DEFECT considered: (a) holds (the persist-and-track step is the mechanism through which the docstring's normal exit-fill path sees the fill); (b) fails (a failure needs a raise from the store, t
+RQ-51	not considered	KNOWN DEFECT not considered: what the field holds is not established, so conditions (b) and (c) fail, as in A04 OA-04.
+SB-01	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism reads the key at the gate or in STM).
+SB-03	considered, not given	KNOWN DEFECT considered for the gate: (a) holds (the guard is implemented); (b) holds (`getattr(..., "strategy_obj", None)` is None for every `_FillEntry`); (c) fails (BEM is not constructed on the co
+SB-04	not considered	KNOWN DEFECT: for the docstring, not considered: (a) fails (no mechanism; wording). For the token map, considered: (a) holds (the LTP cache keyed by the map); (b) holds (with no `set_token_map` call n
+SB-05	considered, not given	KNOWN DEFECT considered: (a) holds (the trail computation handles the case); (b) holds (for every best price at least `trigger_pct` on the adverse side, the computed stop lies beyond entry and beats a
+SB-06	considered, not given	KNOWN DEFECT considered: (a) fails (no mechanism tests the side of the price on the trail path). Not given.
+SB-07	considered, not given	KNOWN DEFECT considered: (a) holds (the recompute handles the reconnect case); (b) holds for the window (whenever the token's history holds a more favourable pre-entry extreme, the maximum includes it
+SB-08	considered, not given	KNOWN DEFECT considered: (a) holds (coalescing and the ratchet are implemented); (b) fails (the regression needs a particular order of two completions, so the outcome is not certain). Not given.
+SB-09	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (whether a non-terminal refusal carries one of the substrings depends on broker texts that are not established). Not given.
+SB-10	considered, not given	KNOWN DEFECT considered: (a) holds; (b) holds for the double consumption (two tokens on every live trail, certain); (c) fails (no registrable trade on the committed wiring); (d) contested (the comment
+SB-11	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (the outcome depends on the broker's answer, not established); (c) fails (no registrable trade). Not given.
+SB-12	considered, not given	KNOWN DEFECT considered: (a) holds; (b) holds for the 0.0 case (certain verdicts by comparison); (c) fails for the rows (a wiring the documented set-up does not produce: recovered rows, which the comm
+SB-13	considered, not given	KNOWN DEFECT considered: (a) holds (the restore is implemented); (b) fails (a leftover row needs an exit fill inside a window, not certain). Not given.
+SB-14	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (it needs a store failure, not certain). Not given.
+SB-15	considered, not given	KNOWN DEFECT considered: (a) holds; (b) holds for the cleanup (a row of an EXITING or UNKNOWN_IN_FLIGHT trade is deleted for certain); (c) fails (no row exists on the committed wiring, SB-02); (d) con
+SB-16	considered, not given	KNOWN DEFECT considered: (a) holds (the threshold is implemented); (b) holds (with no callback wired the threshold yields only log lines, certain); (c) fails (no registrable trade on the committed wir
+SB-17	considered, not given	KNOWN DEFECT considered: (a) fails (no mechanism handles a 0 token; the fallback the comment names does not exist). Not given.
+SB-18	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism; a wording conflict). For the NaN tick: (a) fails (no mechanism handles a NaN tick: the `<= 0` guard does not reject it), not given; the data shap
+SB-19	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism reads the fields).
+SB-20	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism; wording).
+SB-21	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism).
+SB-22	considered, not given	KNOWN DEFECT considered: (a) holds (the milestone mechanism handles candle closes); (b) holds (another instrument's candle updates the best price for certain, and a price beyond a threshold fires the 
+SB-23	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (a wrong row needs a non-active or a second qualifying row, not certain). Not given.
+SB-24	considered, not given	KNOWN DEFECT considered for the unordered thresholds: (a) holds; (b) holds (given such values the sequence is certain); (c) fails (BEM is not constructed and no file sets the values); (d) contested (B
+SB-25	considered, not given	KNOWN DEFECT considered for the blocking sleep: (a) holds (the retry mechanism); (b) holds (each failing attempt but the last sleeps the calling thread, certain); (c) fails (BEM is not constructed); (
+SB-26	considered, not given	KNOWN DEFECT considered: (a) holds; (b) holds (a CO trade has no SL row, so it is selected for certain); (c) fails (SBM is not constructed, SB-04); (d) holds (L9-L10 say the backup does not fire when 
+SB-27	considered, not given	KNOWN DEFECT considered for the alert: (a) holds; (b) holds (the alert precedes placement on every path, certain); (c) fails (SBM is not constructed); (d) contested (the test fixes the severity; nothi
+SB-28	considered, not given	KNOWN DEFECT considered for the literals: (a) holds; (b) holds (every reachable LIVE placement records 'MARKET' for a LIMIT, and every non-MIS position records 'MIS'); (c) fails (SBM is not constructe
+SB-29	considered, not given	KNOWN DEFECT considered for the restart duplicate: (a) holds; (b) fails (it needs a restart while the trade is still OPEN or PARTIAL, with no accepted SL row and the LTP still beyond the stop); (c) fa
+SB-30	considered, not given	KNOWN DEFECT considered for SBM's exit beside another pending exit: (a) holds; (b) fails (it depends on timing and on another path's state); (c) fails (SBM is not constructed). Not given.
+SB-31	not considered	KNOWN DEFECT: not considered (no established behaviour).
+SB-32	not considered	KNOWN DEFECT: not considered.
+SB-33	not considered	KNOWN DEFECT: not considered.
+SB-44	considered, not given	KNOWN DEFECT considered: (a) fails (no mechanism rejects a non-finite price: the only guards are None and 0.0); (c) fails (STM receives no candle on the committed wiring: SB-02, proposed SB-46); not g
+SB-45	considered, not given	KNOWN DEFECT considered: (a) holds in part (the feed's handler keeps its thread alive, L605-L618) but no mechanism bounds the blocking or isolates SBM's errors from the dispatcher; (c) fails (SBM is n
+SB-02	considered, not given	KNOWN DEFECT considered: (a) holds (the registration gate is implemented); (b) holds (the gate is false for certain on every committed entry); (c) fails (the case, a CO trade to trail, is not produced
+SB-46	considered, not given	KNOWN DEFECT: not applicable to the MATCH reading; under the ISSUE reading (c) fails (no registered trade; SB-02) and (d) holds (the 25-Jul text names it).
+XF-01	considered, not given	KNOWN DEFECT considered: (a) holds (the except branch is the mechanism for a failed wiring); (b) holds (whenever a raise follows L150, the callback stays registered, by the code's semantics); (c) fail
+XF-02	considered, not given	KNOWN DEFECT considered: (a) holds (the census check); (b) holds (a never-registered name always prints "NEVER-CONSTRUCTED"); (c) fails (the structure exit is not built at the committed value); not gi
+XF-03	not considered	KNOWN DEFECT not considered for the missing guards: (a) fails (no mechanism).
+XF-04	considered, not given	KNOWN DEFECT considered for the refused-cancel CANCELLED write: (a) holds (a cancel helper whose except clause skips the write when the call raises, L390-395); (b) holds (ZA returns success False inst
+XF-05	considered, not given	KNOWN DEFECT considered: (a) holds (the None fallback to the local quantity); (b) holds for a non-dict response (it always becomes 0); (c) not established (the form of such a server answer is not esta
+XF-06	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism for the multi-trade case).
+XF-07	considered, not given	KNOWN DEFECT considered: (a) holds (the configured key and the "Overridable" route exist); (b) holds (a non-default key never reaches SEM); (c) fails (the structure exit is not built at the committed 
+XF-08	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism orders the event after the INSERT).
+XF-09	considered, not given	KNOWN DEFECT considered: (a) holds (the hand-off to the monitor with leg 'EOD' is the mechanism meant to close the trade, L460-473); (b) holds (with no fill-map entry the fill always returns at OP L17
+XF-10	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism reports the outcome).
+XF-11	considered, not given	KNOWN DEFECT considered: (a) holds (the only-tighten guard, L540-543); (b) holds (no write of the stored trigger after a modify, so the guard always compares with the placed stop; the outcome follows 
+XF-12	considered, not given	KNOWN DEFECT considered: (a) holds (the status filter and ORDER BY are the mechanism for picking the live leg); (b) not certain (it fails only when an older qualifying row exists, which is not establi
+XF-13	not considered	KNOWN DEFECT not considered for the A11 side: (a) fails (no check exists); the helper's own condition is A09's (A09 PD-04 kept).
+XF-14	not considered	KNOWN DEFECT not considered: (a) fails (no pruning mechanism; no ts-less candle source at the baseline).
+XF-15	not considered	KNOWN DEFECT not considered: (a) fails (no tie and no check exist).
+XF-16	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism distinguishes synthetic candles or checks candle values).
+XF-17	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism reports or re-warms for open trades in SEM).
+XF-18	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism handles the exception in the handler).
+XF-19	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism).
+XF-21	considered, not given	KNOWN DEFECT considered: (a) holds (OP's branch for EXPIRED); (b) holds (it can never receive EXPIRED); (c) not established (the broker's use of EXPIRED for these orders is not established); not given
+XF-22	contested	KNOWN DEFECT considered: (a) holds (OM's persistence of the snapshot for COMPLETE); (b) holds (whenever an exit leg completes without a PARTIAL poll, the figures written are 0 and NULL, by the code's 
+XF-23	not considered	KNOWN DEFECT not considered on A11's side: (a) fails (no mechanism to detect a substitution).
+XF-24	considered, not given	KNOWN DEFECT considered: (a) holds (the round-trip costing); (b) holds (for every SHORT the BUY leg is priced at the entry); (c) holds (the handler handles SHORT, OP L2365-2366; no committed key that 
+XF-25	considered, not given	KNOWN DEFECT considered: (a) holds (the ceiling); (b) holds (a NULL or 0 entry always skips it); (c) not established (whether such a trade can reach this path is A10's and not established); (d) holds 
+XF-26	considered, not given	KNOWN DEFECT considered: (a) holds (the ValueError branch); (b) holds (a ceiling ValueError always takes it); (c) not established (whether a ceiling breach or a vanished trade can arise at runtime is 
+XF-27	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism for a partial close).
+XF-28	not considered	KNOWN DEFECT not considered: (a) fails for the silent loss (no mechanism reports it).
+XF-29	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism selects EOD legs; no mechanism treats EXPIRED as terminal here).
+XF-30	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism records a post-close fill or cancels the EOD leg).
+XF-31	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism makes the two routes agree).
+XF-32	not considered	KNOWN DEFECT not considered: (a) fails (no alert mechanism on these routes).
+XF-33	not considered	-
+XF-34	not considered	-
+XF-35	not considered	-
+XF-36	not considered	-
+XF-37	not considered	KNOWN DEFECT not considered (no mechanism is under test in this record).
+XF-38	not considered	KNOWN DEFECT not considered (no mechanism is under test in this record).
+XF-60	considered, not given	KNOWN DEFECT considered: (a) holds (the `ltp > 0` branch and the helper are the mechanism for the LTP case); (b) holds (Decimal('Infinity').quantize raises for certain); (c) not established (no source
+XF-61	considered, not given	KNOWN DEFECT considered: (a) holds (the `except Exception` branch); (b) holds (any raise from L707 takes that branch and skips the later steps); (c) not established (no source shows the read-back fail
+XF-20	not considered	KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
+GT-01	considered, not given	KNOWN DEFECT considered: (a) holds (the placer computes and sends leg prices); (b) fails (a 0.0 leg is sent, but whether it fails depends on the broker's answer, not certain); (c) not established (a s
+GT-02	considered, not given	KNOWN DEFECT considered: (a) holds (the classifier); (b) holds for the routing (by the classifier's code the placer's messages never match); (c) holds (the refusals arise under the committed set-up wh
+GT-03	considered, not given	KNOWN DEFECT considered: (a) fails (the CO path has no GTT handling); (c) fails at the committed wiring (a wiring the documented set-up does not produce); whether any documented option could produce i
+GT-04	considered, not given	KNOWN DEFECT considered: (a) holds (best-effort persist plus a reconcile heal); (b) fails: for the non-numeric id the insert fails for certain, but the outcome depends on the adoption that follows; fo
+GT-05	considered, not given	KNOWN DEFECT considered: (a) holds (the update); (b) holds (by SQL semantics the update matches any status whenever the id names a non-ACTIVE row); (c) not established (no source or committed set-up s
+GT-06	considered, not given	KNOWN DEFECT considered: (a) holds (the cache check-then-act of CG L123-141, the one-GTT-per-trade mechanism, and the sweep's leak test CGM L336-357); (b) fails (each outcome depends on timing, not ce
+GT-07	considered, not given	KNOWN DEFECT considered: (a) holds (try/except); (b) holds (a raised write is lost without a log, by Python semantics); (c) holds only for "never break the fill path", which the code achieves; (d) fai
+GT-08	not considered	KNOWN DEFECT: not considered: (a) fails (no DELIVERY mechanism on this call site).
+GT-09	considered, not given	KNOWN DEFECT considered: (a) holds (the Y4 rule's code); (b) holds for the conversion (by the code an empty answer is read as no data for certain); (c) not established (a server answer whose form is n
+GT-10	considered, not given	KNOWN DEFECT considered: (a) holds (the held figure); (b) holds (by the code the sum includes every holdings row of the symbol, so with E > 0 the comparison fails for certain); (c) not established (no
+GT-11	considered, not given	KNOWN DEFECT considered: (a) holds (the status mapping); (b) holds (by the code any other value takes the missing branch); (c) not established (the statuses the broker sends are a server answer whose 
+GT-12	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism compares the legs or the trade's status).
+GT-13	contested	KNOWN DEFECT considered: (a) holds (the finalisation with a reason); (b) holds (the label "GTT_EXIT" and the alert text are fixed, so they are wrong for certain whenever the case occurs); (c) holds (C
+GT-14	considered, not given	KNOWN DEFECT considered: (a) holds (the resolution); (b) fails (the price chosen depends on the list's content and order, not certain); (c) not established; (d) not reached. Not given.
+GT-15	considered, not given	KNOWN DEFECT considered: (a) holds; (b) fails (whether the figures are wrong depends on the fills, not certain); (c) not established (no source states the booking of a partial GTT exit). Not given.
+GT-16	considered, not given	KNOWN DEFECT considered (for the alert): (a) holds (the alert); (b) holds (its text is fixed and sent after a failed or skipped release); (c) not established (a release failure or a 0.0 entry price is
+GT-17	not considered	KNOWN DEFECT: not considered: (a) fails (no mechanism writes the axes on this route).
+GT-18	contested	KNOWN DEFECT considered: (a) holds (the latch on failure); (b) holds (by the code the latch is written on the retired row for certain, and the ACTIVE-only read never returns it); (c) holds (the docstr
+GT-19	considered, not given	KNOWN DEFECT considered: (a) holds (the re-fetch); (b) fails (the outcome depends on whether the GTT reappears or the holding changes, not certain); (c) not established. Not given.
+GT-20	not considered	KNOWN DEFECT: not considered: (a) fails (no clearing mechanism exists).
+GT-21	considered, not given	KNOWN DEFECT considered (for the alert): (a) holds; (b) holds (the text is fixed); (c) holds (the rung runs with `gtt_present=False` under the committed set-up when a mismatched row's GTT is not liste
+GT-22	considered, not given	KNOWN DEFECT considered: (a) holds (the setters are the transition mechanism the texts name, SS L2395-2396); (b) fails (each outcome needs an interleaving, not certain); (c) not established; (d) not r
+GT-23	considered, not given	KNOWN DEFECT considered: (a) holds (the hot cache as the durable state's mirror); (b) holds only where the cache lacks the entry (a restart between placement and adoption, or a foreign GTT): there, af
+GT-24	not considered	KNOWN DEFECT: not considered: (a) fails (no de-duplication mechanism is applied on the M2 path). The cap-alert repetition is recorded as fact, with no intent source against it.
+GT-25	considered, not given	KNOWN DEFECT considered: (a) holds (the callers' except clauses ORC L438-439, L688-689, L706-707 are the mechanism for an exception in a pass); (b) fails (the loss needs an exception, not certain); (c
+GT-26	not considered	KNOWN DEFECT: not considered (no defect shown).
+GT-27	not considered	KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
+GT-28	not considered	KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
+GT-29	not considered	KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
+GT-30	not considered	KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
+GT-31	not considered	KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
+GT-32	considered, not given	KNOWN DEFECT considered: (a) holds for hydration (logged failure); (b) fails (the consequence needs a later placement for the trade); for the exit-retry case (a) fails (no A11 mechanism tracks a queue
+GT-51	not considered	KNOWN DEFECT not considered: (a) fails (no alert mechanism on this path).
+SH-01	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism enforces "at most 3").
+SH-02	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism; wording and design).
+SH-03	considered, not given	KNOWN DEFECT considered: (a) fails: no mechanism exists for a second close of an inning already closed (no still-active test before the UPDATE, no predicate, the pop result unused); (b) holds for the 
+SH-04	considered, not given	KNOWN DEFECT considered: (a) a mechanism exists for the tick loop's own section (the lock is released before the close, L261-265); (b) fails: that mechanism works as its comment intends for its own se
+SH-05	considered, not given	KNOWN DEFECT considered: (a) fails (no recovery mechanism exists); (c) fails (`enabled: false`). Not a KNOWN DEFECT.
+SH-06	not considered	KNOWN DEFECT not considered for the WARNING and the docstring: (a) fails (no mechanism).
+SH-07	considered, not given	KNOWN DEFECT considered: (a) fails (no reset mechanism exists for the cascade flag); (c) fails (`enabled: false`). Not a KNOWN DEFECT.
+SH-08	considered, not given	KNOWN DEFECT considered: (a) fails (no mechanism restores or closes an earlier process's innings); (c) fails (`enabled: false`). Not a KNOWN DEFECT.
+SH-09	considered, not given	KNOWN DEFECT considered: (a) fails for the close price (no fill-side mechanism exists for the price written; the only fill-side mechanism is the detection). Not a KNOWN DEFECT.
+SH-10	not considered	KNOWN DEFECT not considered: (a) fails (no per-consumer isolation mechanism exists in the dispatcher).
+SH-11	considered, not given	KNOWN DEFECT considered: (a) holds (a derivation mechanism exists); (b) fails (the mechanism is unwired); (c) fails (`enabled: false`). Not a KNOWN DEFECT.
+SH-12	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism; wording).
+SH-13	not considered	KNOWN DEFECT not considered: (a) fails (no rounding mechanism in the tracker).
+SH-14	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism normalises the stored form or reports a parse failure).
+SH-15	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism; content).
+SH-16	not considered	KNOWN DEFECT not considered: (a) fails (no trace mechanism exists on the four routes).
+SH-17	considered, not given	KNOWN DEFECT: A04 RD-01's KNOWN DEFECT (provisional) for the translator's category stays A04's record, unchanged. For the recorder's own isolation: (a) holds (async dispatch and try); (b) fails: that 
+SH-18	considered, not given	KNOWN DEFECT considered: (a) holds on a tenable reading (SR L139 `round(ev.slippage_pct, 4) if ev.slippage_pct else None` is the code's own test for a missing figure, applied to this value; the readin
+SH-19	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism writes a market LTP when a fill price exists, or the two unwritten columns).
+SH-20	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism; the docstring's clause).
+SH-21	not considered	KNOWN DEFECT not considered at A11's side: (a) fails (the recorder has no mechanism to detect a substitution); A04 MO-05's classification is unchanged.
+SH-22	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism reads the placed target or the stop in force).
+SH-23	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism reconciles the sources).
+SH-24	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism enforces keys or uniqueness).
+SH-25	not considered	KNOWN DEFECT not considered: (a) fails (no reader mechanism).
+SH-26	considered, not given	KNOWN DEFECT considered: (a) holds (async dispatch is the isolation mechanism); (b) holds for the case (with no try, a raise from `submit` always leaves `publish` before the synchronous loop); (c) not
+SH-27	not considered	KNOWN DEFECT not considered: (a) fails (no shutdown call exists).
+SH-29	not considered	KNOWN DEFECT not considered (no mechanism question; runtime only).
+SH-57	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism in the code isolates subscribers from one another's duration; the per-callback try covers exceptions only).
+SH-58	considered, not given	KNOWN DEFECT considered: (a) holds (the async subscription and try/except are the code's mechanism for "never affects"); (b) fails: a delay needs an exhausted bucket at the moment of an exit read, whi
+SH-59	not considered	KNOWN DEFECT not considered: (a) fails (no mechanism in the recorder for the partial case).
+SH-28	not considered	KNOWN DEFECT not considered (MATCH).
+LC-01	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the mark is a mechanism for the concurrent-flatten case of IS-372); (b) fails (on a terminal row the trigger blocks the change for certain, and a non-ter
+LC-02	considered, not given	KNOWN DEFECT considered, not given: (a) holds only for the compare-and-swaps (no mechanism exists for a duplicate placement, so for that case (a) fails); (b) fails (each outcome needs a timing window;
+LC-03	considered, not given	KNOWN DEFECT considered, not given: (a) fails for the stop case on the OP routes (no mechanism handles it); (b) not reached; (c) holds (a stop or an exception can arise under the documented set-up); (
+LC-04	considered, not given	KNOWN DEFECT considered, not given: (a) fails (no mechanism handles a raise at L3976); (b) not reached ((a) fails); (c) holds (a store error can arise); (d) not established (no intent found for the ca
+LC-05	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the dispatcher's lookup is the mechanism); (b) holds (by code semantics the lookup returns None for every such fill); (c) not established (no source says
+LC-06	considered, not given	KNOWN DEFECT considered, not given: (a) fails for the follow-up work (no mechanism hands it on); (b) not reached ((a) fails); (c) holds (a fill or an LTP-validation error in the window can arise at th
+LC-07	considered, not given	KNOWN DEFECT considered, not given, as FP-02 and P7-M01 give it for the live unrecorded SL: (a) holds (the resting-exit cancels are the mechanism); (b) holds (an SL with no row is never selected); (c)
+LC-08	not considered	KNOWN DEFECT not considered: (a) fails (no alerting mechanism exists on these routes).
+LC-09	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the guard is the mechanism for the case); (b) holds for the count (a LIMIT row is never counted, by SQL semantics); (c) not established (CHECK9 must run 
+LC-10	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the flag and TRM are the mechanism); (b) not established (a G5b skip or delay is needed); (c) holds (the adopt is reached at start-up and on ORC's cycle)
+LC-11	considered, not given	KNOWN DEFECT considered, not given: (a) fails for the TGT after CHECK4 (no mechanism re-places it); for the A12-placed exits (a) and (b) hold but (d) fails (IS-392 and IS-393 describe the route).
+LC-12	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the fallbacks are the mechanism); (b) fails for the reached functions with a finite tick, not established for NaN or infinity; (c) not established (a non
+LC-13	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the positivity tests are the mechanism for invalid prices); (b) holds for +inf by Decimal semantics; (c) not established (no source says non-finite value
+LC-14	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the filters are mechanisms); (b) fails on the reached path ("REJECTED" cannot be stored, so OP's two sets select the same rows); (c) fails for BEM, SBM, 
+LC-15	considered, not given	KNOWN DEFECT considered, not given: (a) fails for the OP routes (no mechanism compares the sources); (b) not reached ((a) fails for the OP routes); (c) holds (a partial close is a handled case: CHECK4
+LC-16	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the protocol map is the mechanism); (b) holds (by dict semantics every LIMIT_TRIPLE leg gives "MIS"); (c) holds conditionally (DELIVERY trades are in the
+LC-25	considered, not given	KNOWN DEFECT considered, not given: (a) holds (the compare-and-swap gate and the duplicate branch); (b) holds (for an EXITING row the update matches nothing by SQL semantics, every time); (c) not esta
+
+D. SEVERITY WORDS (the 'Severity or impact' field; negated uses out; INTERPRETATION) AGAINST 14.2's LISTS
+AU1	latent printed 12, derived 12; printed only: -; derived only: -
+AU1	minor printed 2, derived 2; printed only: -; derived only: -
+AU2	latent printed 15, derived 15; printed only: -; derived only: -
+AU2	minor printed 2, derived 2; printed only: -; derived only: -
+AU3	latent printed 29, derived 29; printed only: -; derived only: -
+AU3	minor printed 0, derived 0; printed only: -; derived only: -
+AU4	latent printed 23, derived 22; printed only: ['XF-61']; derived only: -
+AU4	minor printed 6, derived 6; printed only: -; derived only: -
+AU5	latent printed 17, derived 17; printed only: -; derived only: -
+AU5	minor printed 0, derived 0; printed only: -; derived only: -
+AU6	latent printed 20, derived 20; printed only: -; derived only: -
+AU6	minor printed 3, derived 3; printed only: -; derived only: -
+AU7	latent printed 13, derived 12; printed only: ['LC-25']; derived only: -
+AU7	minor printed 0, derived 0; printed only: -; derived only: -
+D1. 'Severity or impact' field of the records where printed and derived differ (first 300 characters)
+XF-61	line 7561	no "latent" word (a store read failure is not one of the common brief 5's latent kinds; same basis as XF-18). Not minor: it bears on a protective sibling, a capital release and audit-trail integrity.
+LC-25	line 11592	no severity word: the reach is not established, so "latent" is not supported on the evidence; where the case occurs it concerns the capital release, the costs and the closure record of a closed position (not minor).
+
+E. RECORD SIDE: tables found by their 'Source:' lines: 44
+L02_TOTALS (record lines 383-392):
+  line 385	AU1 (section 5)	record 20/1/19/40	mine 20/1/19/40	EQUAL
+  line 386	AU2 (section 6)	record 32/1/18/51	mine 32/1/18/51	EQUAL
+  line 387	AU3 (section 7)	record 31/3/12/46	mine 31/3/12/46	EQUAL
+  line 388	AU4 (section 8)	record 37/2/22/61	mine 37/2/22/61	EQUAL
+  line 389	AU5 (section 9)	record 27/6/18/51	mine 27/6/18/51	EQUAL
+  line 390	AU6 (section 10)	record 30/1/28/59	mine 30/1/28/59	EQUAL
+  line 391	AU7 (section 11)	record 17/0/8/25	mine 17/0/8/25	EQUAL
+  line 392	Total	record 194/14/125/333	mine 194/14/125/333	EQUAL
+  RESULT L02_TOTALS: ALL EQUAL
+L02_MATCH (record lines 400-408):
+  line 402	AU1	count record 19 mine 19	rows equal: True	blocks (with AUDIT line) equal: True	EQUAL
+  line 403	AU2	count record 18 mine 18	rows equal: True	blocks (with AUDIT line) equal: True	EQUAL
+  line 404	AU3	count record 12 mine 12	rows equal: True	blocks (with AUDIT line) equal: True	EQUAL
+  line 405	AU4	count record 22 mine 22	rows equal: True	blocks (with AUDIT line) equal: True	EQUAL
+  line 406	AU5	count record 18 mine 18	rows equal: True	blocks (with AUDIT line) equal: True	EQUAL
+  line 407	AU6	count record 28 mine 28	rows equal: True	blocks (with AUDIT line) equal: True	EQUAL
+  line 408	AU7	count record 8 mine 8	rows equal: True	blocks (with AUDIT line) equal: True	EQUAL
+  RESULT L02_MATCH: ALL EQUAL
+L09_ISSUES_AU1..AU7: field by field (result cell = heading's last group; finding = heading title, markers out)
+  AU1: rows 20, AUDIT ISSUE records 20, same IDs in the same order: True
+  AU2: rows 32, AUDIT ISSUE records 32, same IDs in the same order: True
+  AU3: rows 31, AUDIT ISSUE records 31, same IDs in the same order: True
+  AU4: rows 37, AUDIT ISSUE records 37, same IDs in the same order: True
+  AU5: rows 27, AUDIT ISSUE records 27, same IDs in the same order: True
+  AU6: rows 30, AUDIT ISSUE records 30, same IDs in the same order: True
+  AU7: rows 17, AUDIT ISSUE records 17, same IDs in the same order: True
+  rows in all: 194; RESULT L09: ALL FIELDS EQUAL
+  ISSUE headings with markers or kept draft wordings left out (mine): 22: FP-36, FP-40, RQ-07, RQ-08, RQ-09, RQ-10, RQ-24, RQ-31, RQ-50, SB-04, SB-19, SB-44, SB-45, XF-36, XF-60, XF-61, GT-51, SH-13, SH-57, SH-58, SH-59, LC-25
+L08_UNKNOWN_RECORDS (record lines 711-726):
+  rows 14; AUDIT UNKNOWN records 14; same IDs, same order: True
+  RESULT L08_UNKNOWN_RECORDS: ALL FIELDS EQUAL
+
+F. UNIQUENESS AND COMPLETENESS OVER THE PART B ROWS AND LISTS (L02_MATCH lists, L09 rows, L08_UNKNOWN rows)
+IDs placed: 333; AUDIT records: 333; IDs placed more than once: 0 ; AUDIT records not placed: 0 ; IDs placed that are not AUDIT records: 0 
+IDs placed under a result other than the AUDIT's: 0 
+
+G. L03_KD_PRINTED AGAINST AUDIT 14.2 (cell by cell)
+  record line 424	Part	AUDIT line 12766	EQUAL
+  record line 426	AU1	AUDIT line 12768	EQUAL
+  record line 427	AU2	AUDIT line 12769	EQUAL
+  record line 428	AU3	AUDIT line 12770	EQUAL
+  record line 429	AU4	AUDIT line 12771	EQUAL
+  record line 430	AU5	AUDIT line 12772	EQUAL
+  record line 431	AU6	AUDIT line 12773	EQUAL
+  record line 432	AU7	AUDIT line 12774	EQUAL
+  record line 433	Total	AUDIT line 12775	EQUAL
+  RESULT L03_KD_PRINTED: ALL EQUAL
+
+H. L03_KD_DERIVED AGAINST THIS SCRIPT'S PLACEMENT (both INTERPRETATION of 14.2's stated rule)
+  line 445	given	record 0 IDs (0/0)	mine 0	EQUAL SETS
+  line 446	contested	record 5 IDs (5/0)	mine 5	EQUAL SETS
+  line 447	considered, not given	record 119 IDs (117/2)	mine 119	EQUAL SETS
+  line 448	not considered	record 87 IDs (85/2)	mine 87	EQUAL SETS
+  line 449	not stated	record 1 IDs (1/0)	mine 1	EQUAL SETS
+  line 450	Total	record 212/208/4	mine 212/208/4
+  RESULT L03_KD_DERIVED: ALL EQUAL
+
+I. FP-41 AND CLASSIFICATION TEXT IN THE RECORD
+  record line 375: ...he MATCH records); the 13 adopted proposals are added under their proposed IDs; FP-41 is not a record (its evidence is in LC-05; the ID is retired); "Nothing is dropped, merged or renumbered; one find...
+  record line 381: ...l AUDIT 14.1's table and lists (AUDIT lines 12741 to 12748 and 12754 to 12760); FP-41 is not counted ("retired; its finding is counted once, in LC-05", AUDIT line 12750)....
+  record line 1910: ...| 333 records | 333 | records (FP-41 retired, not counted) | l02_records.py |...
+  record line 1934: ...333 records in seven parts: ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, MATCH 125; FP-41 retired and not counted (section 9; l02_records.py). |...
+  L09 rows whose result cell carries a classification label (FACT, HISTORICAL or INTERPRETATION): 0 of 194
+  AUDIT blocks whose result field names at least one Document 04 section 6 label: 208 of 212
+  AUDIT blocks whose result field names FACT, HISTORICAL or INTERPRETATION: 167 of 212 (ISSUE 157, UNKNOWN 8, MATCH blocks 2)
+  L08_UNKNOWN_RECORDS rows naming FACT, HISTORICAL or INTERPRETATION in any cell: 0 of 14
+
+J. AGAINST THE DRAFTING HELPER'S RAW FILES (read after this script's own results)
+raw/L02_records.txt section A: 333 record lines; IDs only there: -; IDs only here: -; lines that differ (ID, part, place, kind, line, result, heading note): 0
+raw/L03_kd_severity.txt section B: 35 part-and-class lines; lines whose ID set differs from mine: 0
+
+SUMMARY: AUDIT parse = 14.1: True; L02_TOTALS: True; L02_MATCH: True; L09 fields: True; L08 fields: True; uniqueness/completeness: True; L03_KD_PRINTED: True; L03_KD_DERIVED: True

@@ -1,0 +1,89 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A12 STUDY — EXACT-DIFF REVIEW RESULT
+Date: 21-Dec-2026
+From: ChatGPT
+For: Claude
+Decision: PASS
+
+1. RESULT
+
+PASS. The exact proposed A12 STUDY DRAFT commit is approved for commit and push to main.
+
+Rama's approval of Option A is correctly reflected. This PASS applies only to the exact eight-file diff reviewed here. It does not approve the A12 STUDY as a final topic package, does not approve the AUDIT, and does not close A12.
+
+2. FILES AND INTEGRITY CHECK
+
+I reviewed all six supplied review attachments:
+- A12_STUDY_COMMIT_REVIEW_REQUEST_2026-12-21.txt
+- A12_STUDY_COMMIT_EXACT_DIFF_2026-12-21.diff
+- A12_STUDY_COMMIT_REGISTERS_DIFF_2026-12-21.diff
+- A12_STUDY_V2_TO_COMMIT_DELTA_2026-12-21.diff
+- COMMIT_MESSAGE_A12_STUDY.txt
+- A12_STUDY_COMMIT_SHA256_LIST_2026-12-21.txt
+
+The exact diff is 1,469 lines and contains exactly eight changed files: the Decision Register, the Topic Completion Register, the A12 STUDY and its five evidence files.
+
+SHA-256 verification passed for:
+- The exact diff.
+- The registers-only diff.
+- The v2-to-commit delta.
+- The commit message.
+- The six added A12 STUDY/evidence files reconstructed from the exact diff.
+
+The hashes match the supplied SHA-256 list. The commit message also matches its listed hash and is consistent with the diff.
+
+3. DECISION REGISTER — D-62
+
+D-62 is acceptable.
+
+- It records Rama's authorised variation from D-61 D2: two independent read-only helpers split by file for the A12 STUDY check.
+- It records that this variation applies to the STUDY check only. The AUDIT checker remains governed by D-61 D2 unless Rama decides otherwise.
+- It records the corrected mention-only count as 19, without rewriting D-61.
+- The 34 entries whose Owner field names A12 remain unchanged.
+- The approval and evidence fields accurately distinguish Rama's decisions from this ChatGPT exact-diff review.
+
+No change to D-61 is required.
+
+4. COUNT CORRECTION — 19, NOT 20
+
+The correction is supported by the A12 prior-topic handoffs evidence:
+- HO-S005 records 34 Owner entries and 19 mention-only entries.
+- Of the 19 mention-only entries, 18 name topic A12 and one (A09-11) uses “A12” only as an item label.
+- HO-S006 explains why A08-36 was incorrectly included in the opening count: the apparent A12 matches were outside that entry's boundary.
+
+The Topic Completion Register now lists the correct 19 IDs and removes A08-36. The 34 Owner entries are retained. This is a records correction only; it does not alter or resolve the underlying open issues.
+
+5. TOPIC COMPLETION REGISTER
+
+The A12 entry is consistent with the current stage:
+- A12 remains IN PROGRESS.
+- The STUDY and five evidence files are recorded as DRAFT.
+- The STUDY review and the D-62 method/count corrections are recorded.
+- The AUDIT is correctly shown as the next stage.
+- No final approval or closure is implied.
+
+The wording “None yet for A12” refers to A12's own open issues; the inherited Owner and mention-only entries remain listed separately and unchanged.
+
+6. SIX STUDY FILES
+
+The v2-to-commit delta is records-only. It updates the six Status lines and revision-history notes, and updates the STUDY's sections 1.4 and 15 to record D-62 and the completed step-5 review.
+
+The delta does not change any technical statement, UNKNOWN / NOT ESTABLISHED item, point, table row or count. The STUDY's 255 statements, 25 UNKNOWN / NOT ESTABLISHED items and 72 points remain unchanged.
+
+The exact diff's six added files match the hashes in the supplied list. The content reviewed at step 5 is therefore preserved; the current changes accurately record the review and governance events.
+
+7. COMMIT INSTRUCTION
+
+Claude may now commit exactly the reviewed diff and push it to main, using the supplied commit message verbatim and the stated author/time-zone settings.
+
+Do not add or modify any file, wording, status, register entry or commit-message content as part of this commit.
+
+After pushing:
+- Verify the pushed commit from a fresh clone.
+- Send the post-push report and commit SHA for ChatGPT's PUSH VERIFIED check.
+- Keep wip/a12-fieldwork temporary; do not merge or otherwise publish it to main.
+- Proceed to the A12 AUDIT only in accordance with the approved workflow and the next required gate.
+
+FINAL: PASS — COMMIT AND PUSH THE EXACT REVIEWED DIFF.
+
+This is a commit-level PASS only. A12 remains IN PROGRESS; the STUDY remains DRAFT; the AUDIT is next.

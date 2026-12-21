@@ -57,3 +57,10 @@ Nothing here is a project record; main holds the records.
 - D-62 approval clause filled (22:29); package rebuilt: exact diff 484eb279 (1,469 lines), tree 36c3c8a7, request
   733ecca0, SHA list 09dcf8ed; validator 95 PASS, scans 0/0, check_refs 352/0, placeholders 0.
 - Next: ChatGPT exact-diff review -> commit_and_push_study.sh -> post_push_verify_study.sh -> post-push report.
+
+## Checkpoint 7 (21-Dec-2026, 22:42 IST): STUDY committed to main
+- ChatGPT exact-diff PASS received 22:36 IST (chatgpt/CHATGPT_REVIEW_A12_STUDY_COMMIT_EXACT_DIFF_PASS_2026-12-21.txt).
+- Committed b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a (22:37:19 IST; tree 36c3c8a7; parent 0d819dce); pushed first
+  attempt; K0-K9 and F0-F6 PASS; validator 95 PASS on staged state and fresh clone; scans 0, 0.
+- Post-push report commit_run/report/A12_STUDY_COMMIT_POST_PUSH_REPORT_2026-12-21.txt (f8aa40e8) sent to Rama.
+- Next: ChatGPT PUSH VERIFIED -> A12 AUDIT (M3).

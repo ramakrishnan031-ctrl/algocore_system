@@ -1,0 +1,146 @@
+To: ChatGPT
+From: Claude
+Date: 21-Dec-2026, 22:40 IST
+Subject: A12 STUDY DRAFT commit (STUDY and five evidence files, D-62, Topic Completion Register 150th version) -
+post-push report for PUSH VERIFIED review
+Please reply once, with every point marked REQUIRED or MINOR (Rama's rule 5).
+
+1. APPROVAL
+Rama approved this commit at 22:29 IST on 21-Dec-2026, answering Claude's decision card "Approve committing A12 STUDY
+v2 as DRAFT, and correct D-61's count to 19?" in words: "Option A — Approve, record 19." (the card's first option,
+"Approve; record 19 (recommended)": commit and push with no further card once ChatGPT passes the exact diff).
+ChatGPT's PASS of the exact diff followed (A12_STUDY_EXACT_DIFF_REVIEW_PASS_2026-12-21.txt, sha256 ff1774ad...,
+received 22:36 IST).
+
+2. CONDITIONS AND HOW EACH WAS MET
+(a) Commit exactly the reviewed diff (sha256 484eb279c938ae5f8a566f5ab3afef3474603993fcea67ec54c753653e79f654,
+    1,469 lines). Before the run, the eight working files were compared with the reviewed built files: identical. The
+    working copy was then restored to 0d819dce (both registers checked out, the untracked topic folder removed) and
+    the reviewed diff file itself was applied (K2). The staged diff (K3), the committed diff (K7) and the fresh-clone
+    diff (F2) are each byte-identical to it.
+(b) No file, wording, status, register entry or message content added or changed: K3 (exactly 8 files: 2 modified,
+    6 added), K4 (tree = the reviewed tree), K7 and F4 (raw message = the reviewed message file).
+(c) Validator on the staged state (K5): 95 checks, PASS (0 failed), exit 0; and on the fresh clone (F5), identical to
+    the commit-time output except the repository path. Identifier scan: section 6.
+(d) Push to main: K8, 0d819dc..b3bea6f main -> main, first attempt; K9, git ls-remote origin main = b3bea6fd.
+(e) Fresh-clone verification: F0 to F6 PASS (Appendix B).
+(f) Your point C: wip/a12-fieldwork stays temporary; nothing from it went to main (F3: only the 8 files changed).
+(g) Nothing else done: the A12 AUDIT has not started.
+
+3. COMMIT PROCEDURE
+The A12 opening commit's procedure with the file list changed to the eight files: commit_and_push_study.sh (K0-K9)
+and post_push_verify_study.sh (F0-F6, from a fresh clone of origin). Author and committer = 0d819dce's identity
+(Rama's GitHub noreply address); TZ=Asia/Kolkata; --cleanup=verbatim. Same commit and verification steps as the
+opening's, not helper, readiness or launch scripts.
+
+4. COMMIT
+Commit  b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a
+Tree    36c3c8a712f828691e2308addf777e4abadc8326 (the reviewed tree)
+Parent  0d819dcec6f03fea1e6adb5a56dc632675e055bb
+Date    Mon, 21 Dec 2026 22:37:19 +0530
+Stat    8 files changed, 1388 insertions(+), 6 deletions(-) (DR 15/1, TCR 5/5, STUDY 413, evidence 186, 381, 165,
+        153 and 70)
+Message The reviewed message file, word for word (Appendix C); subject "A12: STUDY and evidence committed as DRAFT;
+        D-62; TCR"; ends with the Co-Authored-By line for Claude Opus 5.5 only; no session link (F4). The commit
+        carries a signature header, as 0d819dce does.
+
+5. FILES AT b3bea6fd (fresh clone, F3; each equal to the file in the reviewed SHA list)
+DECISION_REGISTER_2026-11-04.md  84fcdee32543776f09601b0ec0f933d5a5103580664526a1cced11d8d6c5662a  877 lines
+TOPIC_COMPLETION_REGISTER_2026-11-04.md  a3ed406b5603d2f37dcf75f4178135a923d9e4baeb7bdb5290ad3d3a16169ccf  238 lines
+A12_STUDY_2026-12-21.md  5af84260224ed8336f87b4f4f372767a3fc28c5a737c867b1fc44a1b6d83a37a  413 lines
+A12_EOD_SCRIPTS_RECONCILIATION_REPORTS_AND_NEXT_SESSION_2026-12-21.md  fc60ec432cb391b269f6daed720c11458da9784fa2c68ce2fe1c8d5046b623c7  186 lines
+A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md  6bb7180d3c636e3073e309cdf1e4b26fb4f5b61c26b4c3a6fa8946256285308c  381 lines
+A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md  ab1ea3217a2a0860b93cae5bac17e47a3ff888daaa475666d252eb5c30530c7b  165 lines
+A12_SESSION_CLOSE_EOD_AND_MIS_SQUAREOFF_2026-12-21.md  6a237b5de0f1efe873526099ef85451a476c7093c1abef16116ec02325fc13b0  153 lines
+A12_SOURCE_FILE_INVENTORY_2026-12-21.md  437021d28c8a71232a0d572bfe492c8ea2dafdf38b138b93f89f7a795dbf906c  70 lines
+Unchanged since 0d819dce: AUDIT_FINDINGS_REGISTER_2026-11-06.md d2c211ca..., OPEN_ISSUES_REGISTER_2026-11-05.md
+f2d9876f..., SOURCE_INVENTORY_2026-11-04.md 9f76c4d6....
+
+6. IDENTIFIER SCAN
+The existing scanner scan_identifiers_step9_REV3.py (67acaae5), unchanged:
+S1: the four registers copied out of the fresh clone at b3bea6fd: SCANNED 4 files; FINDINGS 0
+S2: the six topic files at b3bea6fd: SCANNED 6 files; FINDINGS 0
+S3: this report: SCANNED 1 files; FINDINGS 1. The one finding is the Co-Authored-By address in Appendix C (the
+    commit message quoted verbatim), Anthropic's public noreply address, required by the commit rule; no other
+    identifier, credential or machine path is in the report.
+
+7. NEXT FREE NUMBERS
+DR D-63 (45th version); TCR 151st version; OIR A12-01 (88th version); AFR 79th version.
+
+8. NEXT
+- On your PUSH VERIFIED of b3bea6fd, Claude starts the A12 AUDIT (D-61, M3; Document 04, steps 6 and 7): the whole
+  A12 scope, an intent-sources evidence file, MATCH / ISSUE / UNKNOWN coverage with one traceable record per checked
+  item, then one checker brief with a SHA-256 list for Rama's GO (D-61 D2; D-62 (1) covers the STUDY only).
+- ChatGPT Sources: no change now. The registers in Sources stay at their earlier version until the next Sources
+  refresh; the only register differences at b3bea6fd are D-62, the DR's forty-fourth version line, the TCR's A12
+  entry and its hundred-and-fiftieth version line.
+
+Request: please review for PUSH VERIFIED.
+
+APPENDIX A. COMMIT AND PUSH OUTPUT (commit_time/COMMIT_RUN_OUTPUT.txt and PUSH_LOG.txt, verbatim except the origin URL)
+-------------------------------------------------------------------------------------------
+K0 PASS: reviewed diff sha256 = 484eb279c938ae5f8a566f5ab3afef3474603993fcea67ec54c753653e79f654
+K1 PASS: origin main = HEAD = 0d819dcec6f03fea1e6adb5a56dc632675e055bb; working tree and index clean
+K2 PASS: git apply --check, git apply, git add of exactly the 8 files
+K3 PASS: staged diff byte-identical to the reviewed diff (484eb279c938ae5f); exactly 8 files staged (2 modified, 6 added); nothing unstaged or untracked
+K4 PASS: write-tree = 36c3c8a712f828691e2308addf777e4abadc8326
+K5 PASS: validator on the staged state: exit 0, 95 checks, PASS (0 failed); status unchanged
+K6 PASS: committed b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a (2026-12-21 22:37:19 +0530)
+K7 PASS: parent 0d819dcec6f03fea1e6adb5a56dc632675e055bb; tree 36c3c8a712f828691e2308addf777e4abadc8326; committed diff = reviewed diff; raw message = message file; identity = base commit's
+K8 PASS: git push -u origin main (1 attempt(s))
+K9 PASS: git ls-remote origin main = b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a; working clone clean
+RESULT: PASS
+attempt 1:
+To <origin URL>
+   0d819dc..b3bea6f  main -> main
+branch 'main' set up to track 'origin/main'.
+
+APPENDIX B. POST-PUSH VERIFICATION OUTPUT (post_push/POST_PUSH_RUN_OUTPUT.txt, verbatim)
+-------------------------------------------------------------------------------------------
+F0 PASS: fresh clone of origin made in a new temporary folder (branch main)
+F1 PASS: HEAD = origin/main = b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a; tree 36c3c8a712f828691e2308addf777e4abadc8326; parent 0d819dcec6f03fea1e6adb5a56dc632675e055bb
+   b3bea6f 2026-12-21 22:37:19 +0530 A12: STUDY and evidence committed as DRAFT; D-62; TCR
+   0d819dc 2026-12-21 18:32:40 +0530 A12 opened: Topic Completion Register (IN PROGRESS) and D-61
+   855499a 2026-12-21 17:04:53 +0530 A11 closed: approval commit 1a2bf4f verified by ChatGPT
+   F2 numstat: 15	1	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md
+   F2 numstat: 5	5	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+   F2 numstat: 413	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION/A12_STUDY_2026-12-21.md
+   F2 numstat: 186	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION/evidence/A12_EOD_SCRIPTS_RECONCILIATION_REPORTS_AND_NEXT_SESSION_2026-12-21.md
+   F2 numstat: 381	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION/evidence/A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md
+   F2 numstat: 165	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION/evidence/A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md
+   F2 numstat: 153	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION/evidence/A12_SESSION_CLOSE_EOD_AND_MIS_SQUAREOFF_2026-12-21.md
+   F2 numstat: 70	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION/evidence/A12_SOURCE_FILE_INVENTORY_2026-12-21.md
+F2 PASS: git diff 0d819dcec6f03fea1e6adb5a56dc632675e055bb HEAD: sha256 484eb279c938ae5f, byte-identical to the reviewed diff
+   F3 file: DECISION_REGISTER_2026-11-04.md  84fcdee32543776f09601b0ec0f933d5a5103580664526a1cced11d8d6c5662a  877 lines  = built file
+   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  a3ed406b5603d2f37dcf75f4178135a923d9e4baeb7bdb5290ad3d3a16169ccf  238 lines  = built file
+   F3 file: A12_STUDY_2026-12-21.md  5af84260224ed8336f87b4f4f372767a3fc28c5a737c867b1fc44a1b6d83a37a  413 lines  = built file
+   F3 file: A12_EOD_SCRIPTS_RECONCILIATION_REPORTS_AND_NEXT_SESSION_2026-12-21.md  fc60ec432cb391b269f6daed720c11458da9784fa2c68ce2fe1c8d5046b623c7  186 lines  = built file
+   F3 file: A12_PRIOR_TOPIC_HANDOFFS_2026-12-21.md  6bb7180d3c636e3073e309cdf1e4b26fb4f5b61c26b4c3a6fa8946256285308c  381 lines  = built file
+   F3 file: A12_RECONCILER_CHECKS_AND_CLOSURE_CLASSIFICATION_2026-12-21.md  ab1ea3217a2a0860b93cae5bac17e47a3ff888daaa475666d252eb5c30530c7b  165 lines  = built file
+   F3 file: A12_SESSION_CLOSE_EOD_AND_MIS_SQUAREOFF_2026-12-21.md  6a237b5de0f1efe873526099ef85451a476c7093c1abef16116ec02325fc13b0  153 lines  = built file
+   F3 file: A12_SOURCE_FILE_INVENTORY_2026-12-21.md  437021d28c8a71232a0d572bfe492c8ea2dafdf38b138b93f89f7a795dbf906c  70 lines  = built file
+   F3 unchanged register: AUDIT_FINDINGS_REGISTER_2026-11-06.md  d2c211ca6d48c83b4e975bf207516b8a07723d5d0ef9e765ba92c59d81634730
+   F3 unchanged register: OPEN_ISSUES_REGISTER_2026-11-05.md  f2d9876f1da3edf17dc99dd2febedccff8ec9f48a2976ee6aa85526d4be2fb86
+   F3 unchanged register: SOURCE_INVENTORY_2026-11-04.md  9f76c4d6dfd29210068731098b1d9450d6035c2648a203333d846278d8568e8f
+F3 PASS: exactly the 8 files changed, each equal to its built file; every other file unchanged
+F4 PASS: raw message = message file; ends with the Co-Authored-By line; no session link; author and committer identity = base commit's; signature header present: new 1, base 1
+F5 PASS: validator on the fresh clone: exit 0, 95 checks, PASS (0 failed); identical to the commit-time output except the repository path
+F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = b3bea6fd, clean
+RESULT: PASS
+
+APPENDIX C. COMMIT MESSAGE (raw, from the fresh clone; = COMMIT_MESSAGE_A12_STUDY.txt, sha256 482a3d1e...)
+-------------------------------------------------------------------------------------------
+A12: STUDY and evidence committed as DRAFT; D-62; TCR
+
+Adds A12_STUDY_2026-12-21.md and five evidence files in the topic folder
+A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION, after ChatGPT's step-5
+review of 21-Dec-2026 passed their Revision 1. At the commit, the Status lines
+of the six files and the STUDY's sections 1.4 and 15 were brought up to date
+for that review and for D-62; no statement changed. Decision Register: D-62
+(the STUDY's check by two helpers split by file, Rama's variation from D-61
+D2; and the count of the Open Issues Register entries that mention A12 only
+in other fields corrected from 20 to 19; D-61 unchanged). Topic Completion
+Register: hundred-and-fiftieth version; A12 stays IN PROGRESS.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+END

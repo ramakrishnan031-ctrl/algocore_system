@@ -42,14 +42,16 @@ The record against the AUDIT, row by row (V01 parts E to H):
 - Against the drafting helper's raw files: raw/L02_records.txt section A, 333 lines, 0 differ from mine (ID, part,
   place, kind, AUDIT line, result, heading note); raw/L03_kd_severity.txt section B, 35 part-and-class lines, 0 differ.
 Difference: the plan's R1 asks that each record appear "with result, classification, severity word, latent label and
-KNOWN DEFECT position exactly as in the AUDIT". The record gives the result as headed (with whatever severity word and
+KNOWN DEFECT position exactly as in the AUDIT" (plan lines 142 and 143; the drafter brief's R1, line 123, the same
+words with "as in" for "exactly as in"). The record gives the result as headed (with whatever severity word and
 KNOWN DEFECT words the heading carries), 14.2's severity lists and the derived KNOWN DEFECT classes, but not the
 classification labels that each record's "Result and classification" field gives beside the result (FACT,
 HISTORICAL, INTERPRETATION): by script, 0 of the 194 ISSUE rows and 0 of the 14 UNKNOWN rows carry one, and the 125
 MATCH records are listed by ID only, while 167 of the AUDIT's 212 blocks name at least one of the three in that field
-(ISSUE 157, UNKNOWN 8, MATCH blocks 2). The drafter brief's row form (section 2, section 11) has no classification
-column; the plan governs (checker brief, section 1). The drafting helper states this as a limit (its self-check,
-R1). S10-X01.
+(ISSUE 157, UNKNOWN 8, MATCH blocks 2). The row form for section 11 has no classification column, in the plan
+(section 3, lines 101 and 102) as in the drafter brief (section 2, lines 56 and 57). The drafting helper's self-check
+restates R1 without the word "classification" (its line 11), gives R1 PASS and states the omission by reading (lines
+24 to 26). S10-X01.
 
 R02. Entries — DIFFERENCE S10-X02, S10-X03
 Script and raw file: work/v02_entries.py -> raw/V02_entries.txt.
@@ -80,13 +82,15 @@ for all 194; the 14 UNKNOWN rows' cells 14 and 15 as the record quotes them.
 - The record's statement at line 460 (174 records whose OIR summary rows and AFR cells 13 to 15 name the same entries,
   20 that differ): my count is 174 and 20, the same 20 records as raw/L09_issues.txt (V02 part H).
 Differences:
-- S10-X02: two table columns give a summary made from the source, not the source cell's text (drafter brief, section
-  3: "each cell's text is the source's text"). (a) L07_OIR_Q, "Records named in the summary row": the cell's IDs
-  sorted, its words left out; in 5 of 61 rows this drops the summary cell's qualifiers or order: A11-02 and A11-03
-  ("MATCH, no batch: GT-43, GT-47" and "MATCH, no batch: XF-48", OIR lines 6581 and 6582: the MATCH records stand in
-  one list with the ISSUE records), A11-04 (order), A11-12 ("FP-04 (also FP-15, FP-03)"), A11-25 ("SB-06, with
-  SB-05"). (b) L14_GROUPS, "Treatment cell (AFR cell 14)": "standard form, all N" for 79 groups; the form itself is
-  quoted in the prose above the table (record line 1286) and every member's cell has it (V02 part F).
+- S10-X02: two table columns named after a source cell give a summary of it, not its text. (a) L07_OIR_Q, "Records
+  named in the summary row": the cell's IDs sorted, its words left out; in 5 of 61 rows this drops the summary cell's
+  qualifiers or order: A11-02 and A11-03 ("MATCH, no batch: GT-43, GT-47" and "MATCH, no batch: XF-48", OIR lines
+  6581 and 6582: the MATCH records stand in one list with the ISSUE records), A11-04 (order), A11-12 ("FP-04 (also
+  FP-15, FP-03)"), A11-25 ("SB-06, with SB-05"). (b) L14_GROUPS, "Treatment cell (AFR cell 14)": "standard form, all
+  N" for 79 groups; the form itself is given in the prose above the table (record line 1286) and every member's cell
+  has it (V02 part F). No ID, treatment, group or status differs. The drafter brief, section 3 (lines 110 and 111),
+  says "each cell's text is the source's text", which can be read of the raw file (the record's cells equal it, R10)
+  or of the committed source; the plan's writing rules open "Summarise and cite" (line 119).
 - S10-X03: L14_GROUPS row B08-TG1 (record line 1323) says "standard form 1 of 2 (other wording listed below the
   table)"; SB-03's other wording is given above the table (record line 1286), and nothing below the table lists it.
 
@@ -549,17 +553,19 @@ handling is proposed.
   R2 decision" (lines 7743 and 7758), and the same in both summary rows.
 - "This record's points, P-01 onward: none raised" (line 1901) — CONTRADICTED IN PART, from the files:
   - It holds for the kinds 23.2 lists: two committed sources that disagree, none beyond the five cells and the two
-    readings (every other difference I found is between the record and a committed file: S10-X01 to S10-X07); a figure
+    readings (P2-S207's labels need reading: section 9; every other difference I found is between the record and a
+    committed file: S10-X01 to S10-X07); a figure
     of the plan or the brief not reproduced, none (13 of 13, R03); something only the legacy code or Rama could
     settle, nothing beyond the OPEN entries and 23.1; a field missing from an OPEN item's entry, none (R07).
-  - Not covered as a POINT: (1) the plan's R1 asks for each record "with result, classification, severity word,
-    latent label and KNOWN DEFECT position exactly as in the AUDIT" (plan line 142), and the drafter brief's row form
-    for section 11 has no classification; the common brief (section 2) says "where the role brief and the plan
-    differ, the plan governs and you record a POINT"; the drafting helper names this as a limit (its self-check,
-    line 25; the hand-back, section 3), not as a POINT (S10-X01). (2) The drafting helper's reading of the rule on long
-    hexadecimal strings is noted "for Claude's check" (its START_LOG, line 118) and put "For Claude to confirm" (the
-    hand-back, section 5); the common brief says "Where something needs Claude's or Rama's judgement, record a
-    POINT"; 23.2 does not carry it (R09: S10-X08 to S10-X10).
+  - Not covered as a POINT ("anything the specification asks for that the record does not cover", checker brief,
+    section 3, item 5): (1) R1 asks for each record "with result, classification, severity word, latent label and
+    KNOWN DEFECT position exactly as in the AUDIT" (plan lines 142 and 143; the drafter brief's R1, line 123); the
+    row form for section 11 has no classification, in the plan (section 3, lines 101 and 102) as in the drafter brief
+    (section 2, lines 56 and 57), and the record gives none (R01); the drafting helper names this as a limit (its
+    self-check, lines 24 to 26; the hand-back, section 3), not as a POINT (S10-X01). (2) The drafting helper's reading
+    of the rule on long hexadecimal strings is noted "for Claude's check" (its START_LOG, line 118) and put "For
+    Claude to confirm" (the hand-back, section 5); the common brief says "Where something needs Claude's or Rama's
+    judgement, record a POINT" (lines 94 and 95); 23.2 does not carry it (R09: S10-X08 to S10-X10).
 
 6. PART E — THE SELF-CHECK'S STATED LIMITS
 By reading, with the evidence of my raw files (no new script). Sources: DRAFTER_SELF_CHECK_2026-12-20.txt (cited as
@@ -616,8 +622,9 @@ list, with its time in IST; a line "stands first in" the first save whose copy o
   clock, "between 23:36 and 23:40 IST, and 21-Dec-2026 00:07 and 00:18 IST"; "Each was corrected in the next log
   line". CONTRADICTED IN PART. Lines 10, 14, 42 and 50 stand first in saves made before their stamped minute (23:35:00,
   23:38:31, 00:06:38, 00:17:24), and lines 11, 15, 43 and 51 correct each: VERIFIED for these four. Line 44 ("00:08
-  ... section 21 written") stands first in the save of 00:07:53, so it too was written before its stamped minute;
-  line 45 does not correct it, and D3 does not name it (S10-X13). D3 stands first in START_LOG in the save of 00:30:15.
+  ... section 21 written") stands first in the save of 00:07:53, so it too was written before its stamped minute
+  (inside D3's second window); line 45 does not correct it, as lines 11, 15, 43 and 51 do for the line above them
+  (S10-X13). D3 stands first in START_LOG in the save of 00:30:15.
 - D4 (START_LOG lines 111 to 114; hand-back). Done: about 00:24, one run typed as "time python3 -I -B
   .../l99_selfcheck.py" after an ls. Stated effect: only the timing printed. NOT VERIFIED: a shell command leaves no
   trace in the saved files, and no save falls between 00:19:10 and 00:30:15. D4 stands first in the final save.
@@ -668,10 +675,204 @@ list, with its time in IST; a line "stands first in" the first save whose copy o
     23:36 to 00:18), D4 and D5 in the final save of 00:36:01 (events of 00:24 to 00:34) (S10-X16).
 
 8. DIFFERENCES
-STATUS: IN PROGRESS
+Each entry: the part and check; side 1, the drafting helper's files ("record line n": a line of the record in draft/);
+side 2, mine, with the committed file; what differs, saying whether a result, classification, severity word, latent
+label, KNOWN DEFECT position, treatment, status, count or ID of the record differs (the kinds that the plan's section
+4 names for the check's output, lines 162 and 163); the handling. No correction is proposed.
+
+S10-X01 — Part A, R01 (records)
+- Side 1: record sections 9.3 (L02_MATCH, lines 400 to 408), 11 (L09_ISSUES_AU1 to AU7, lines 462 to 703) and 12.1
+  (L08_UNKNOWN_RECORDS, lines 711 to 726): no classification label in the 194 ISSUE rows or the 14 UNKNOWN rows;
+  the 125 MATCH records by ID only. DRAFTER_SELF_CHECK_2026-12-20.txt, line 11: R1 PASS, restated without the word
+  "classification"; lines 24 to 26 state the omission by reading.
+- Side 2: plan section 4, R1 (lines 142 and 143): "with result, classification, severity word, latent label and
+  KNOWN DEFECT position exactly as in the AUDIT" (the drafter brief's R1, line 123, with "as in"). The AUDIT's
+  record blocks (sections 5.3 to 11.4): 167 of 212 name FACT, HISTORICAL or INTERPRETATION in their "Result and
+  classification" field (ISSUE 157, UNKNOWN 8, MATCH blocks 2); the n.4 tables carry the label in their column
+  headers (for example AUDIT line 2394). raw/V01_records.txt.
+- What differs: the classification is given for no record. No result, severity word, latent label, KNOWN DEFECT
+  position, count or ID differs. The row form for section 11 in the plan (section 3, lines 101 and 102) and in the
+  drafter brief (section 2, lines 56 and 57) has no classification column.
+- Handling: FOR CLAUDE.
+
+S10-X02 — Part A, R02 (entries)
+- Side 1: record section 19, L07_OIR_Q (lines 1546 to 1606), column "Records named in the summary row": the IDs of
+  the summary cell, sorted, without its words. Section 18.1, L14_GROUPS, column "Treatment cell (AFR cell 14)":
+  "standard form, all N" in 79 of 80 rows; the form is given in the prose above the table (record line 1286).
+- Side 2: OIR, the A11 summary table (lines 6580 to 6664), column "AUDIT IDs": in 5 of 61 rows the cell's words or
+  order say more: A11-02 and A11-03 (lines 6581 and 6582: "MATCH, no batch: GT-43, GT-47"; "MATCH, no batch:
+  XF-48"), A11-04 (order), A11-12 ("FP-04 (also FP-15, FP-03)"), A11-25 ("SB-06, with SB-05"). AFR, cell 14 of the
+  194 ISSUE rows (lines 2134 to 2354): 193 in the standard form, SB-03 the other wording (line 2193).
+  raw/V02_entries.txt.
+- What differs: the cell text of two columns named after a source cell. No ID, treatment, group or status differs.
+  The drafter brief, section 3 (lines 110 and 111): "each cell's text is the source's text" (of the raw file or of
+  the committed file; the record's cells equal the raw files', R10); the plan's writing rules open "Summarise and
+  cite" (line 119).
+- Handling: FOR CLAUDE.
+
+S10-X03 — Part A, R02 (entries)
+- Side 1: record line 1323 (L14_GROUPS, row B08-TG1): "standard form 1 of 2 (other wording listed below the
+  table)".
+- Side 2: SB-03's other wording (AFR line 2193, cell 14) is given above the table, at record line 1286; nothing below
+  the table lists it. raw/V02_entries.txt.
+- What differs: where the row points for the other wording. No ID, treatment, group or status differs.
+- Handling: FOR CLAUDE.
+
+S10-X04 — Part A, R03 (counts)
+- Side 1: record section 16.1, L13_BATCHES, column "Date, as written": "-" in the rows Part AU4 to Part AU7 (record
+  lines 1186, 1191, 1195 and 1200).
+- Side 2: AFR, "A11 treatment decisions", the four part paragraphs: each writes its date after its opening
+  parenthesis, as the batch paragraphs do: 18-Dec-2026 (lines 1976 and 2027), 19-Dec-2026 (lines 2065 and 2109); for
+  example "), 18-Dec-2026. By Rama's plan change" (line 1976). raw/V03_counts.txt, part C.
+- What differs: a date cell. The rows' other cells (37, 27, 30 and 17 findings; 0 groups; 0 records) equal mine; no
+  count, ID, status or treatment differs.
+- Handling: FOR CLAUDE.
+
+S10-X05 — Part A, R03 (counts), and part D (S9-P01)
+- Side 1: record line 201, "This equals AUDIT 14.3's row A as committed", and line 1883, "as printed in row A (AUDIT
+  line 12783, cell N4)", each with the list "OPEN FOR RAMA 1 (A-005); answered 1 (A-097); allocation note 1 (A-103);
+  CORRECTED 1 (A-137)".
+- Side 2: AUDIT 14.3, row A (line 12783): "OPEN FOR RAMA, preserved 1" and "CORRECTED 1 (Claude's independent check,
+  CC-029)"; no key is named. raw/V03_counts.txt; raw/V82_open.txt.
+- What differs: the row's wording as the record gives it. Every count equals row A, and the keys equal my placement
+  by 14.3's order rule (line 12779); no count, ID or status differs.
+- Handling: FOR CLAUDE.
+
+S10-X06 — Part A, R04 (quotations)
+- Side 1: record section 16.2, L13_COMMITS, column "ISSUE findings, treatment and groups, as written", rows Part AU1
+  to Part AU7 (record lines 1224 to 1230): "20 T1, nine groups" to "17 T1, eight groups".
+- Side 2: TCR line 206: "the 20 AU1 ISSUE findings given T1 in nine treatment groups" to "the 17 AU7 ISSUE findings
+  given T1 in eight treatment groups". raw/V04_citations.txt, part B.
+- What differs: the wording under a column headed "as written"; the numbers and number words are equal. No count,
+  treatment or group differs.
+- Handling: FOR CLAUDE.
+
+S10-X07 — Part A, R05 (no status changed in a summary: the labels of Part A's entries)
+- Side 1: record Part A, 23 entries, one per STUDY subsection or section: "(FACT)" at lines 87 (3.4), 98 (4.1), 99
+  (4.2), 100 (4.3), 112 (5.1), 113 (5.2), 127 (6.3), 128 (6.4), 129 (6.5), 142 (7.2), 143 (7.3), 144 (7.4), 158
+  (8.3), 170 (9.1), 174 (9.5), 175 (9.6), 177 (10), 178 (11), 179 (12) and 180 (13); "(FACT and INTERPRETATION)" at
+  lines 172 (9.3), 173 (9.4) and 176 (9.7).
+- Side 2: the STUDY subsection also writes INTERPRETATION (the twenty "(FACT)" entries), HISTORICAL (3.4, 4.3) and
+  UNKNOWN / NOT ESTABLISHED (9.1, 9.3 to 9.7, 10, 12, 13), and the evidence files give that label to statements the
+  entry cites (for example P1-S100 INTERPRETATION and P1-S101 HISTORICAL under 3.4; P7-S033, P7-S041 and P7-S104
+  UNKNOWN / NOT ESTABLISHED under 9.3, 9.4 and 9.7). raw/V05_parts.txt, part C3c (one line per entry).
+- What differs: the label written for the subsection. No statement is quoted with a changed label; the entries' text
+  summarises the FACT statements. For 16 of the 23 the drafting helper's raw/L06_study.txt lists "FACT and
+  INTERPRETATION" among the subsection's labels.
+- Handling: FOR CLAUDE.
+
+S10-X08 — Part A, R09 (the rule on commit IDs and SHA-256 values)
+- Side 1: the record writes 28 commit IDs as their first 7 characters, in 119 places (listed by token and line under
+  R09): 10 inside text quoted from a committed file (lines 1223 to 1231, as TCR line 206 writes them; line 1813, a
+  label quoted from the OIR), 2 in a cell quoted from Claude's step-10 notes (line 1851), 107 in its own words.
+- Side 2: the common brief, section 5 (lines 119 and 120): "write commit IDs and SHA-256 values in full (40 or 64
+  lower-case hex) or as their first 8 characters"; the checker brief, section 3, R9: "Each such place is a
+  DIFFERENCE." 27 of the tokens resolve in REPO to commits that are ancestors of 10a51ac6; the 28th is the legacy
+  baseline 970aabf3, not in REPO, which the record names as such. raw/V09_security.txt; raw/V04_citations.txt.
+- What differs: the length of the IDs as written. No ID names another commit.
+- Handling: FOR CLAUDE (the drafting helper puts its reading to Claude: hand-back, section 5).
+
+S10-X09 — Part A, R09
+- Side 1: draft/START_LOG.md writes commit IDs as their first 7 characters in 33 places, all in its own words: lines
+  53, 55 to 81 and 83 to 87, one place each (listed under R09).
+- Side 2: as S10-X08 (the common brief, section 5; the checker brief, R9). raw/V09_security.txt.
+- What differs: the length of the IDs as written.
+- Handling: FOR CLAUDE.
+
+S10-X10 — Part A, R09
+- Side 1: draft/DRAFTER_SELF_CHECK_2026-12-20.txt writes commit IDs as their first 7 characters in 5 places, all in
+  its own words: lines 3, 44, 47, 49 and 54.
+- Side 2: as S10-X08. raw/V09_security.txt.
+- What differs: the length of the IDs as written.
+- Handling: FOR CLAUDE.
+
+S10-X11 — Part A, R10 (reproducibility: the record's section 25)
+- Side 1: record line 2091: "Two outputs carry no hash here: raw/L95_insert.txt changes when this index is inserted,
+  and raw/L19_evidence.txt holds this table."
+- Side 2: section 25 gives no SHA-256 for three raw outputs: those two and raw/L99_selfcheck.txt (record line 2117,
+  "(hashed in the hand-back)"); the hand-back hashes all three (its lines 67, 70 and 71), equal to the files.
+  raw/V10_repro.txt.
+- What differs: the count of outputs without a hash, two against three. No hash, line count or result differs.
+- Handling: FOR CLAUDE.
+
+S10-X12 — Part B (the re-run of the drafting helper's scripts)
+- Side 1: draft/raw/L99_selfcheck.txt, line 38: "R9 PROGRESS_LOG backup lines of step10-drafter: 26; with SAVED AND
+  VERIFIED: 26".
+- Side 2: check/repro/raw/L99_selfcheck.txt, line 38 (the copy of l99_selfcheck.py, run between 10:39 and 10:40
+  IST): "R9 PROGRESS_LOG backup lines of step10-drafter: 28; with SAVED AND VERIFIED: 28". PROGRESS_LOG.md is not a
+  pinned input; its lines 55 and 57 were written after the drafting helper's last l99 run (self-check line 100).
+  raw/V80_repro_compare.txt.
+- What differs: one line of the self-check's output, 26 against 28 log lines; its other 61 lines and the outputs of
+  all 23 list scripts are equal. No count, ID or status of the record differs.
+- Handling: FOR CLAUDE.
+
+S10-X13 — Part F (D3)
+- Side 1: draft/START_LOG.md, D3 (lines 108 to 110): "Each was corrected in the next log line, which names the actual
+  time; no line was rewritten."
+- Side 2: PROGRESS_LOG.md line 44 ("21-Dec-2026 00:08 IST step10-drafter section 21 written") stands first in the
+  save 484b3f4d of 00:07:53 IST (DWIP); line 45, which names that save at 00:07, does not correct line 44, as lines
+  11, 15, 43 and 51 do for the line above them. raw/V84_deviations.txt, part A.
+- What differs: one line stamped ahead of the clock is not corrected in the next line. No line was rewritten.
+- Handling: FOR CLAUDE.
+
+S10-X14 — Part F (not recorded: token lengths in the raw files and scripts)
+- Side 1: draft/raw/L99_selfcheck.txt writes SHA-256 values as their first 16 characters in 69 places (its 23 R10
+  lines; each the start of its raw file's SHA-256); 21 raw files and 21 scripts in draft/ write commit IDs as their
+  first 7 characters in 166 places (128 in the raw files, among them L19_evidence.txt 58, L00_pins.txt 34 and
+  L13_decisions.txt 11; 38 in the scripts). START_LOG line 118 notes a reading for commit IDs quoted from committed
+  files and for the record's source lists only.
+- Side 2: the common brief, section 5 (lines 119 and 120), as S10-X08. The checker brief's R9 names only the record,
+  START_LOG.md and the self-check file. raw/V84_deviations.txt, part G.
+- What differs: the length of the tokens as written, in files that R9's list does not name; neither START_LOG.md nor
+  the hand-back records it.
+- Handling: FOR CLAUDE.
+
+S10-X15 — Part F (the self-check's changes to the record)
+- Side 1: the hand-back, section 3 (line 91), and PROGRESS_LOG.md line 54: record lines 166, 320 and 323 now put the
+  committed wording that holds the word approved in quotation marks, with its citation; neither names the header.
+- Side 2: DWIP, the record at 8197a79a (00:19:10 IST) and at 8de40bf9 (00:30:15 IST): line 323 is reworded, not only
+  quoted, and gains two counts (7 parts with a search entry; 3 IS numbers; equal to AUDIT line 1059, R03); in the
+  same save the header's Date line is filled and its "STATUS: IN PROGRESS" line removed. raw/V84_deviations.txt.
+- What differs: the changes, against their description. No count of the record changed and two were added; the only
+  status words gone are the header's "IN PROGRESS" and one unquoted "approved".
+- Handling: FOR CLAUDE.
+
+S10-X16 — Part F (when START_LOG's deviations were entered)
+- Side 1: draft/START_LOG.md line 97: "## Deviations and events during the run (recorded as they happen)".
+- Side 2: DWIP: D1 stands first in START_LOG in the save of 23:18:43 IST (27f2f654); D2, D3 and "Reading noted" in
+  the save of 00:30:15 (8de40bf9; events of 23:36 to 00:18); D4 and D5 in the final save of 00:36:01 (3b75837b;
+  events of 00:24 to 00:34). raw/V84_deviations.txt, part H.
+- What differs: when the entries were written, against the heading. No count, ID or status of the record differs.
+- Handling: FOR CLAUDE.
 
 9. LIMITS OF THIS CHECK
-STATUS: IN PROGRESS
+- Needs reading, not settled by script: whether each of the 290 line citations whose clause names no ID bears on
+  its sentence (R04 part C: each line exists; not read one by one); what counts as one of the "8 passages" of record
+  line 1486 (no rule is stated, so the 8 rows of L14_BATCH_NOTES cannot be tested for completeness).
+- Results that rest on my reading of script output: R03 part D's 131 phrases outside the claims; R04 part A's 17
+  quotations not at a place cited by line and 58 with no line cited; R06's 9 runtime sentences without a qualifier
+  and its approval words; R01's KNOWN DEFECT placement and severity reading by 14.2's stated rule (INTERPRETATION).
+- Coverage: R03 checks the 249 count statements that my inventory found (part D lists the other phrases); a count
+  in a form that my patterns do not catch could be missed (one form, '"History": 47', was caught only through R04).
+  Part A's prose restates the STUDY in its own words: its quotations, citations, counts and labels are checked (R03
+  to R05), not each restatement sentence by sentence. No legacy file was opened, so nothing the record restates
+  about the legacy code is tested against the code.
+- P2-S207: record line 108 repeats STUDY section 4.12 (line 284: "P2-S206, P2-S207 (UNKNOWN / NOT ESTABLISHED)");
+  the P2 evidence file heads the statement "[HISTORICAL]" (its line 1793), STUDY line 718 gives "HISTORICAL legacy
+  texts: U-18" and AUDIT line 2797 "HISTORICAL; runtime UNKNOWN / NOT ESTABLISHED". Whether the labels disagree, or
+  name the text and its runtime truth, needs reading; I count no difference of the record (R05).
+- Personal names: no pattern finds them; in the parts of the record read for R1 to R8 the only one is Rama's (R09).
+- Not verifiable from the files (part F): D1's event and D4 (a shell command leaves no trace in the saved files); the
+  first version of l99's quotation check and the two wrapped code lines (the earlier versions were not saved); the
+  state of raw/L12_handoffs.txt before its correction (not saved).
+- R09 lists places in the three files that the checker brief names; for the raw files and scripts, part F gives the
+  counts by file (S10-X14), not each place.
+- Part B: lib.RAW serves both reading and writing, so the copies read the copies' raw files, not draft/raw/; l99's
+  copy re-ran the 23 list scripts' copies itself. check/repro/ holds copies of the drafting helper's files with its
+  tokens (commit IDs of 7 characters, SHA-256 prefixes of 16): its text, not mine.
+- Nothing here settles 23.1 or 23.2: the facts of N1 to N5 and of the four step-9 items are re-read (part D); which
+  value stands is for Claude and Rama (D-58 (3)).
+- Times are from the container clock with TZ=Asia/Kolkata; the times of DWIP's saves are their commit times.
 
 10. CHECKER'S SELF-CHECK
 STATUS: IN PROGRESS

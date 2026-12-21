@@ -343,8 +343,32 @@ section (lines 6572 to 7940), the record's Part D and its closure table (section
   unnumbered events, ... with no C-number, no status of their own" (lines 1753, 1821 to 1824); none is presented as
   an entry. Section 21 gives, for each UNKNOWN record, the OIR entries that name it (L16_U_ITEMS; R03, R04).
 
-R08. Step-9 carry-over and the deviation pointers
-STATUS: IN PROGRESS
+R08. Step-9 carry-over and the deviation pointers — AGREE
+Script and raw file: work/v08_carry.py -> raw/V08_carry.txt (own code; the plan and Claude's step-10 notes read from
+inputs/provenance with their SHA-256 checked against PROVENANCE_PINS.tsv; my R2 parser of the OIR). Sources read:
+AUDIT lines 305, 434, 436, 9560 and 12783, AUDIT 1.11 (lines 81 to 185) and 15.4; the plan's section 6; Claude's
+step-10 notes (A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt, working material); TCR line 206; DR line
+772; the OIR's A11 section; the record's 23.1, 23.2 and section 22.
+- N1 to N5 (L18_CELLS): each at the line the plan's section 6 gives (434, 436, 305, 12783, 9560); each committed
+  value stands at that AUDIT line (and equals it cell for cell, R04 part B3); each candidate cell holds the plan's
+  section 6 value ("15 -> 14"; "2 -> 7"; "AU4: CONFIRMED (KNOWN DEFECT considered, not given)"; "CONFIRMED 131" and no
+  "answered"; "L1-1735" -> "L1-1734") and is found word for word in Claude's step-10 notes, its stated source.
+- 23.1's list of places: my own scan of the record outside 23.1 (the cells' AUDIT lines and wording, A-097, row A's
+  counts, "L1-1735", the labels N1 to N5, and the H34 rows of AU1 and AU3) finds 9 lines, 201, 202, 203, 240, 759,
+  763, 765, 1883 and 1884, with the same cells as L20_PLACES's 9 rows; none more, none fewer.
+- No recommendation: the only recommendation word in 23.1 is line 1857, "(no recommendation is made here)"; the two
+  options are given as D-58 (3) states them (quoted from DR line 814; R04).
+- S9-P01, S9-P04, S9-X02 and S9-X03 stand in 23.2 (lines 1882, 1886, 1891, 1896) and in the record's index lines;
+  TCR line 206 records the five correction candidates and "two readings that the committed text does not decide".
+  Both conventions of S9-P01 and S9-P04: R03. Their facts: part D.
+- The deviation table (L17_DEVIATIONS): 58 rows; C-1 to C-44 each once; 7 "unnumbered" (3 "noted, not numbered" of
+  A11-82, 4 here-document writes of the TCR) and 7 AUDIT 15.4 rows; groups 18, 19, 2, 5, 3, 4 and 7 as the group table
+  states. For all 58 rows the date and time, the short label (shortened only where marked "(…)") and the status are
+  found at the place the row gives (AUDIT 1.11 and DR line 772 for C-1 to C-18; the Evidence and Status lines of
+  A11-82, A11-84 and A11-85; TCR line 206; AUDIT 15.4 and OIR line 6576). Each pointer names one entry. Each of C-19
+  to C-44 is numbered in the entry of its group (A11-82, A11-84, A11-85); A11-84's evidence also names C-19 to C-37
+  as a reference ("Both are of the kind of C-19 to C-37"), and A11-83's names C-27 and C-36 as examples of a pattern
+  check; neither records them as its own.
 
 R09. Security and the identifier scan
 STATUS: IN PROGRESS

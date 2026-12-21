@@ -1,0 +1,59 @@
+V08 STEP-9 CARRY-OVER AND DEVIATION POINTERS - check R8 (step10-checker, own scripts); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+
+A. N1 TO N5
+A	N1	line 434 (plan section 6: yes)	committed value present at AUDIT line 434	plan's candidate ['15 -> 14']: in the plan yes, in the record's cell yes	record's candidate cell found in Claude's step-10 notes: yes
+A	N2	line 436 (plan section 6: yes)	committed value present at AUDIT line 436	plan's candidate ['2 -> 7']: in the plan yes, in the record's cell yes	record's candidate cell found in Claude's step-10 notes: yes
+A	N3	line 305 (plan section 6: yes)	committed value present at AUDIT line 305	plan's candidate ['AU4: CONFIRMED (KNOWN DEFECT considered, not given)']: in the plan yes, in the record's cell yes	record's candidate cell found in Claude's step-10 notes: yes
+A	N4	line 12783 (plan section 6: yes)	committed value present at AUDIT line 12783	plan's candidate ['CONFIRMED 131', 'no "answered"']: in the plan yes, in the record's cell yes	record's candidate cell found in Claude's step-10 notes: yes
+A	N5	line 9560 (plan section 6: yes)	committed value present at AUDIT line 9560	plan's candidate ['"L1-1735" -> "L1-1734"']: in the plan yes, in the record's cell yes	record's candidate cell found in Claude's step-10 notes: yes
+
+B. PLACES OUTSIDE 23.1 THAT QUOTE OR COUNT ONE OF THE FIVE CELLS (my scan) against L20_PLACES
+B my scan: 9 lines: {201: ['N3', 'N4'], 202: ['N3'], 203: ['N3'], 240: ['N3'], 759: ['N1', 'N2'], 763: ['N1'], 765: ['N2'], 1883: ['N3', 'N4'], 1884: ['N3']}
+B L20_PLACES: 9 rows, at record lines {201: ['N3', 'N4'], 202: ['N3'], 203: ['N3'], 240: ['N3'], 759: ['N1', 'N2'], 763: ['N1'], 765: ['N2'], 1883: ['N3', 'N4'], 1884: ['N3']}
+B lines in my scan and not in L20_PLACES: []
+B lines in L20_PLACES and not in my scan: []
+
+C. RECOMMENDATION WORDS IN 23.1 (lines 1839 to 1877)
+C	1857	recommendation	**Rama's two options at package approval** (no recommendation is made here):
+
+D. S9-P01, S9-P04, S9-X02, S9-X03
+D	S9-P01	record lines [34, 55, 200, 1880, 1882, 2127]	in 23.2: True
+D	S9-P04	record lines [34, 55, 441, 1880, 1886, 2127]	in 23.2: True
+D	S9-X02	record lines [55, 1880, 1891, 2127]	in 23.2: True
+D	S9-X03	record lines [55, 456, 1880, 1896, 2127]	in 23.2: True
+D TCR line 206 holds 'two readings that the committed text does not decide': True
+D TCR line 206 holds 'five': True
+D TCR line 206 holds 'correction candidates': True
+
+E. THE DEVIATION TABLE (L17_DEVIATIONS)
+E rows 58; C-n IDs 44, each once: True; C-1 to C-44 all present: True; 'unnumbered' 7; AUDIT 15.4 rows 7
+E groups as written: {'C-1 to C-18 (D-55 (3))': 18, 'C-19 to C-37 (A11-82)': 19, 'C-38 and C-39 (A11-84)': 2, 'C-40 to C-44 (A11-85)': 5, 'noted, not numbered (A11-82)': 3, "Claude's four shell here-document writes of 19-Dec-2026 (TCR, entry A11)": 4, 'AUDIT 15.4 rows 10 to 15 and 18 (section E)': 7}
+E rows whose date, label and status are found at the place the row gives: 58 of 58
+E the OIR A11 entries whose question or evidence field names each of C-19 to C-44 (ranges expanded):
+E-owner	C-19	['A11-82', 'A11-84']
+E-owner	C-20	['A11-82', 'A11-84']
+E-owner	C-21	['A11-82', 'A11-84']
+E-owner	C-22	['A11-82', 'A11-84']
+E-owner	C-23	['A11-82', 'A11-84']
+E-owner	C-24	['A11-82', 'A11-84']
+E-owner	C-25	['A11-82', 'A11-84']
+E-owner	C-26	['A11-82', 'A11-84']
+E-owner	C-27	['A11-82', 'A11-83', 'A11-84']
+E-owner	C-28	['A11-82', 'A11-84']
+E-owner	C-29	['A11-82', 'A11-84']
+E-owner	C-30	['A11-82', 'A11-84']
+E-owner	C-31	['A11-82', 'A11-84']
+E-owner	C-32	['A11-82', 'A11-84']
+E-owner	C-33	['A11-82', 'A11-84']
+E-owner	C-34	['A11-82', 'A11-84']
+E-owner	C-35	['A11-82', 'A11-84']
+E-owner	C-36	['A11-82', 'A11-83', 'A11-84']
+E-owner	C-37	['A11-82', 'A11-84']
+E-owner	C-38	['A11-84']
+E-owner	C-39	['A11-84']
+E-owner	C-40	['A11-85']
+E-owner	C-41	['A11-85']
+E-owner	C-42	['A11-85']
+E-owner	C-43	['A11-85']
+E-owner	C-44	['A11-85']
+E named in exactly the entry of its group: 7 of 26; others: {'C-19': ['A11-82', 'A11-84'], 'C-20': ['A11-82', 'A11-84'], 'C-21': ['A11-82', 'A11-84'], 'C-22': ['A11-82', 'A11-84'], 'C-23': ['A11-82', 'A11-84'], 'C-24': ['A11-82', 'A11-84'], 'C-25': ['A11-82', 'A11-84'], 'C-26': ['A11-82', 'A11-84'], 'C-27': ['A11-82', 'A11-83', 'A11-84'], 'C-28': ['A11-82', 'A11-84'], 'C-29': ['A11-82', 'A11-84'], 'C-30': ['A11-82', 'A11-84'], 'C-31': ['A11-82', 'A11-84'], 'C-32': ['A11-82', 'A11-84'], 'C-33': ['A11-82', 'A11-84'], 'C-34': ['A11-82', 'A11-84'], 'C-35': ['A11-82', 'A11-84'], 'C-36': ['A11-82', 'A11-83', 'A11-84'], 'C-37': ['A11-82', 'A11-84']}

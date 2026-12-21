@@ -1,0 +1,283 @@
+V06 LABELS, RUNTIME LIMIT, PHASE 2 WORDING, APPROVAL WORDS - check R6 (step10-checker, own scripts); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+Document 04 section 6 (lines 101 to 140, non-empty): 31 lines; the six classifications named there: ['FACT', 'UNKNOWN / NOT ESTABLISHED', 'INTERPRETATION', 'HISTORICAL', 'KNOWN DEFECT', 'OPEN QUESTION']
+
+A. LABELS
+A	FACT	89 occurrences
+A	UNKNOWN / NOT ESTABLISHED	165 occurrences
+A	INTERPRETATION	43 occurrences
+A	HISTORICAL	26 occurrences
+A	KNOWN DEFECT	81 occurrences
+A	OPEN QUESTION	113 occurrences
+A KNOWN DEFECT, by the word that follows (first lines):
+A-KD	35	KNOWN DEFECT considered,	lines [202, 466, 470, 480, 570, 571, 573, 574, 576, 578, 580, 581]
+A-KD	11	KNOWN DEFECT reading	lines [888, 889, 890, 891, 892, 1528, 1561, 1562, 1581, 1589, 1590]
+A-KD	5	KNOWN DEFECT contested,	lines [1968, 1969, 1988, 1996, 1997]
+A-KD	4	KNOWN DEFECT given	lines [417, 417, 424, 437]
+A-KD	3	KNOWN DEFECT class	lines [422, 439, 443]
+A-KD	2	KNOWN DEFECT rule	lines [32, 416]
+A-KD	2	KNOWN DEFECT (provisional)	lines [76, 474]
+A-KD	2	KNOWN DEFECT statement	lines [152, 300]
+A-KD	2	KNOWN DEFECT contested	lines [626, 631]
+A-KD	2	KNOWN DEFECT not	lines [650, 692]
+A-KD	2	KNOWN DEFECT readings	lines [820, 1166]
+A-KD	1	KNOWN DEFECT positions,	lines [9]
+A-KD	1	KNOWN DEFECT positions	lines [28]
+A-KD	1	KNOWN DEFECT ,	lines [32]
+A-KD	1	KNOWN DEFECT written	lines [32]
+A-KD	1	KNOWN DEFECT and	lines [412]
+A-KD	1	KNOWN DEFECT columns	lines [422]
+A-KD	1	KNOWN DEFECT contested;	lines [590]
+A-KD	1	KNOWN DEFECT disposition,	lines [1278]
+A-KD	1	KNOWN DEFECT position	lines [1542]
+A-KD	1	KNOWN DEFECT position,	lines [1855]
+A-KD	1	KNOWN DEFECT classes,	lines [1886]
+A capitalised words in a label's place ('(WORD)' or '- WORD: '), other than the six (word, count, lines):
+A-other	DRAFT	9	[12, 1635, 1636, 1637, 1638, 2029, 2030, 2031, 2032]
+A-other	RECONCILED	1	[61]
+A-other	MATCH	1	[381]
+
+B. RUNTIME OR PRODUCTION BEHAVIOUR (sentences with runtime words) and the qualifier found in the sentence
+B sentences with a runtime word: 69; with a qualifier in the sentence or its line: 60; others, listed for reading: 9
+B-	84	OrderPlacer subscribes three handlers at construction (OrderFilled, OrderPartiallyTerminated, OrderStatusChanged); in Live the three events are published by A04's order monitor on its polling thread; three routes reach six protect
+B-	178	- 11 Locks, threads, callbacks, schedulers and event ordering (FACT): the threads that run A11 code in a Live process, the A11 work each runs and the locks each takes (P7-S072 to P7-S079, with the parts' statements).
+B-	337	which A12 handoffs of P7-S044 occurred
+B-	345	BEM and SBM at run time
+B-	347	the shadow tracker and slippage recorder at run time
+B-	350	legacy and test material at run time
+B-	354	Each item was allocated to one AUDIT part (D-54 (1)) and disposed of there (AUDIT 2.3; section 12 of this record); the AUDIT turned none of them into a finding about runtime behaviour, and they are carried forward in section 21.
+B-	629	The GTT close commits its CLOSED gate first and the release, financials, publication and CLEANED write separately; no path completes a trade left after the gate, and "Capital released." is sent whatever happened
+B-	1482	Costs and capital release should follow the trade’s recorded product and intent, not whichever exit path happened to close it.
+
+C. 'PHASE 2' (each place and the wording around it)
+C occurrences of 'Phase 2': 311
+C	CARRIED FORWARD - NOT APPROVED	163	lines [1399, 1399, 1403, 1403, 1404, 1404, 1405, 1405, 1406, 1406, 1407, 1407, 1408, 1408, 1409, 1409, 1410, 1410, 1411, 1411, 1412, 1412, 1413, 1413, 1414, 1414, 1415, 1415, 1416, 1416, 1417, 1417, 1418, 1418, 1419, 1419, 1420, 1420, 1421, 1421]
+C	Phase 2 input	85	lines [1278, 1285, 1285, 1286, 1286, 1293, 1294, 1295, 1296, 1297, 1298, 1299, 1300, 1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1310, 1311, 1312, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1322, 1323, 1324, 1325, 1326, 1327]
+C	(no such wording within 120 characters)	28	lines [620, 1278, 1407, 1408, 1409, 1410, 1412, 1414, 1416, 1417, 1418, 1419, 1433, 1464, 1475, 1476, 1477, 1479, 1481, 1482, 1508, 1508, 1508, 1508, 1508, 1508, 1508, 1508]
+C	Phase 2 investigation	17	lines [1503, 1507, 1507, 1507, 1508, 1508, 1508, 1508, 1509, 1509, 1509, 1633, 1633, 1634, 1634, 1641, 1641]
+C	carried forward, not approved	10	lines [1546, 1547, 1548, 1549, 1550, 1953, 1954, 1955, 1956, 1957]
+C	Phase 2 investigation inputs only	6	lines [1501, 1503, 1507, 1507, 1508, 1509]
+C	Phase 2 material	2	lines [32, 32]
+C-	620	failed verification write with no log, writes "verified" without regard to the durable row, and keeps a stale "Phase 2" text | B13-TG3, T1 | - |
+C-	1278	the Audit Findings Register records them (AFR line 1911): "T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree with the finding but do not carry it forward; T3, leave the treatment OPEN. T1 records an input
+C-	1407	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider maintaining an
+C-	1408	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider validating all
+C-	1409	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider one explicit emergenc
+C-	1410	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider carrying the actual
+C-	1412	sheet, batch B03, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider using one authoritati
+C-	1414	sheet, batch B03, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider enforcing a single,
+C-	1416	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider isolating each
+C-	1417	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider one consistent,
+C-	1418	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider one authoritative
+C-	1419	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider durably recording
+C-	1433	sheet, batch B08, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Before any protective component is included in a
+C-	1464	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future system should consider making each record
+C-	1475	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future system should have one consistent, conditional
+C-	1476	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future system should be able to recover every
+C-	1477	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future system should treat start-up and shutdown
+C-	1479	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future system should define shared, authoritative
+C-	1481	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future system should validate prices and instrument
+C-	1482	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future system should define authoritative, trade-spec
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+C-	1508	| A11-76 | (4) Phase 2 investigation inputs (ChatGPT's answer guide of 19-Dec-2026, accepted by Rama; in his words, "I accept ChatGPT's
+
+D. APPROVAL WORDS, 'requirement', 'AGREED', 'APPROVED' (each place, for reading)
+D approv: 174 places; forms {'approved': 52, 'approval': 38, 'APPROVED': 82, 'approvals': 1, 'approves': 1}
+D-approv	3	approved	drafting helper from the files committed at algocore_system main 10a51ac only; not yet checked; not approved; A11 is not closed.
+D-approv	7	approved	helper's checks R1 to R10 and Claude's check of both (D-58 (2)) are to come; not reviewed by ChatGPT; not approved by Rama.
+D-approv	32	approved	label for P7-S129, P7-S130 and P7-S132 (STUDY section 19.1). Phase 2 material is "carried forward, not approved"; B22 suggestions are "Phase 2 investigation inputs only" (section 18). A POINT
+D-approv	56	approval	helper's checks R1 to R10 and Claude's check are to come (D-58 (2)); steps 11 to 13 follow, each on its own approval (D-58 (5)).
+D-approv	166	approved	[refined: records observation on P6-S140, AUDIT lines 12633 and 12659]; P6-S142 "is answered by the approved index" (the STUDY's words, STUDY line 582), as P7-S131 (STUDY 19.2).
+D-approv	320	approved	(doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/) with the STUDY, the registers, Documents 04, 06 and 08, "the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS" and t
+D-approv	323	approved	- The intent-source family "Earlier approved records and registers" was searched as a family of its own (AUDIT section 3, line
+D-approv	376	approved	and its section 15.5 status brought up to date by SC-1 (AUDIT line 3; line 13383); it is DRAFT, not approved by Rama.
+D-approv	1265	approval	L204-L206 | 01-Aug-2026 (file name) | L6 "Status: <PENDING — Phase A contract FROZEN; GATE awaiting Rama's approval>"; L7 "NO CODE EXISTS YET."; C6 set: BEM "0 references in main.py ...; exits thread
+D-approv	1268	approval	L108-111, L185-190 | 06-Aug-2026 | "06-Aug-2026 ... ⛔ DESIGN ONLY — NO CODE WRITTEN"; "Gate (2) — Rama's approval to BUILD — HAS NOT ARRIVED"; "RC-2 · A single release path, gated on a live quantity,
+D-approv	1397	approved	### 18.2 ChatGPT's recommendations accepted for carry-forward (carried forward, not approved)
+D-approv	1399	APPROVED	the group carries the same quotation: 80 of 80 groups do. Each consideration is "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision", in the wording
+D-approv	1399	approval	input, not a design decision", in the wording recorded. None is a requirement, a design decision or an approval for V2. None establishes legacy intent or answers a question.
+D-approv	1403	APPROVED	sheet, batch B01, Revision 1, from ChatGPT's review of 17-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1404	APPROVED	sheet, batch B01, Revision 1, from ChatGPT's review of 17-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1405	APPROVED	sheet, batch B01, Revision 1, from ChatGPT's review of 17-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1406	APPROVED	sheet, batch B01, Revision 1, from ChatGPT's review of 17-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1407	APPROVED	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1408	APPROVED	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1409	APPROVED	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1410	APPROVED	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1411	APPROVED	sheet, batch B02, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1412	APPROVED	sheet, batch B03, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1413	APPROVED	sheet, batch B03, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1414	APPROVED	sheet, batch B03, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1415	APPROVED	sheet, batch B03, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1416	APPROVED	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1417	APPROVED	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1418	APPROVED	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1419	APPROVED	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1420	APPROVED	sheet, batch B04, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1420	approved	caller and reason rather than a fixed or misleading label; comments and documentation should match the approved behaviour, including retry count, timing and escalation type; and historical attribution
+D-approv	1421	APPROVED	sheet, batch B05, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1422	APPROVED	sheet, batch B05, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1423	APPROVED	sheet, batch B05, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1424	APPROVED	sheet, batch B05, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1425	APPROVED	sheet, batch B06, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Define one
+D-approv	1426	APPROVED	sheet, batch B06, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Validate
+D-approv	1426	approved	stop. Check the proposed stop against a current, appropriately sourced market price and enforce the approved protective-side rule before sending it. Use precision-safe step calculations and
+D-approv	1427	APPROVED	sheet, batch B06, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Use one authori
+D-approv	1428	APPROVED	sheet, batch B06, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Use the broker-
+D-approv	1429	APPROVED	sheet, batch B07, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1430	APPROVED	sheet, batch B07, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1431	APPROVED	sheet, batch B07, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1432	APPROVED	sheet, batch B07, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1433	APPROVED	sheet, batch B08, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Before any
+D-approv	1433	approved	path, verified access to its required data, and an observable health state. A component that is not approved for use must not be represented as active or wired. Test the complete registration
+D-approv	1434	APPROVED	sheet, batch B08, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Any future
+D-approv	1435	APPROVED	sheet, batch B08, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Any future
+D-approv	1436	APPROVED	sheet, batch B08, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Any future
+D-approv	1437	APPROVED	sheet, batch B08, Revision 1, from ChatGPT's review of 18-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "Any future
+D-approv	1438	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "component
+D-approv	1439	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "safe exit
+D-approv	1440	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "flatten-order
+D-approv	1441	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "durable exit
+D-approv	1442	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "stop-order
+D-approv	1443	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "configuration,
+D-approv	1444	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "bounded housek
+D-approv	1445	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "terminal/parti
+D-approv	1446	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "broker-reporte
+D-approv	1447	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "direction-corr
+D-approv	1448	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "post-close
+D-approv	1449	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "restart recove
+D-approv	1450	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "accurate
+D-approv	1451	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1452	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1452	approved	protection for a delivery position. Each route should explicitly establish whether it is reachable under the approved configuration, and tests should cover both normal wiring and any supported restore
+D-approv	1453	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1454	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1455	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1456	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1457	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1458	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1459	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1460	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1461	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1462	APPROVED	ChatGPT's review of 18-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1463	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1464	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1465	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1466	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1467	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "If a future
+D-approv	1468	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1469	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1470	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1471	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1472	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1473	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1474	APPROVED	ChatGPT's review of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "The future
+D-approv	1475	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1476	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1477	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1478	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1479	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1480	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1481	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1481	approved	being silently accepted or replaced by an unexplained generic tick. All relevant paths should use one approved tick-rounding implementation. The handling of invalid data and the fallback policy
+D-approv	1482	APPROVED	recommendations of 19-Dec-2026, word for word, the same on each line of the group; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | "A future
+D-approv	1490	APPROVED	AN ACCURATE AUDIT TRAIL"; "12. TEST FAILURE SEQUENCES, NOT JUST HAPPY PATHS"; CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; Claude assigns none to a finding or a group. |
+D-approv	1491	approved	calculations; confirm favourable movement; check the proposed stop against current market price and the approved protective-side rule; use precision-safe calculations; isolate failures; and preserve
+D-approv	1491	approved	behaviour; reject invalid tick sizes; and either implement volume-dependent logic properly in a future approved design or keep it explicitly inactive with accurate documentation."; "4. TG4 - Use
+D-approv	1503	approved	suggestions in its B22 answer guide were accepted by Rama "as Phase 2 investigation inputs only, not approved V2 requirements, architecture, design or implementation", and are quoted in A11-75,
+D-approv	1507	approval	for V2. Those matters remain subject to the authorised Phase 2 process, design review and my explicit approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not
+D-approv	1507	approved	explicit approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation."): B7, "When Phase 2 begins,
+D-approv	1507	approved	alert is surfaced. Logging alone should not be assumed to equal operator notification. This is not an approved V2 requirement or design." It is not a requirement, a design decision or an approval
+D-approv	1507	approval	This is not an approved V2 requirement or design." It is not a requirement, a design decision or an approval for V2; it establishes no legacy intent, changes no finding, and authorises no legacy-syste
+D-approv	1508	approval	for V2. Those matters remain subject to the authorised Phase 2 process, design review and my explicit approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not
+D-approv	1508	approved	explicit approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation."): the guide's section
+D-approv	1508	approved	between verified facts, interpretation and unknowns. These are investigation topics only. They are not approved requirements, architecture, design or implementation instructions. The Phase 2 process
+D-approv	1508	approved	explicitly examine the difference between blocking new risk and managing existing risk. No design is approved now."; B11: "Suggestion: Phase 2 should investigate timeout ambiguity, broker-side
+D-approv	1508	approvals	choices just because a legacy document describes them." They are not requirements, design decisions or approvals for V2; they establish no legacy intent, change no finding, and authorise no legacy-sys
+D-approv	1509	approval	for V2. Those matters remain subject to the authorised Phase 2 process, design review and my explicit approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not
+D-approv	1509	approved	explicit approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation."): F2, "A preventive control
+D-approv	1509	approval	governance/process consideration, not a V2 trading-system feature." It is not a requirement, a design decision or an approval for V2; it establishes no legacy intent, changes no finding, and authorise
+D-approv	1546	approved	GT-03 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6666 |
+D-approv	1547	approved	RQ-27 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6681 |
+D-approv	1548	approved	XF-48 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6696 |
+D-approv	1549	approved	RQ-29 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6711 |
+D-approv	1550	approved	XF-32 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6726 |
+D-approv	1612	approved	also states: "all B22 items requiring an answer were answered OPEN (no R1 or R2 decision; no resolution approved or rejected; C-19 to C-37 neither accepted nor rejected, their effects Claude's
+D-approv	1624	approved	| A11-66 | Batch B22, item A5: A cell of the approved A02 AUDIT reads differently from the A11 ledger (RESOLUTION 10, item 5) | Records
+D-approv	1633	approved	Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision.
+D-approv	1634	approved	Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision.
+D-approv	1635	approved	C1); records: 15.4 row 1 (XF-60) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D-approv	1636	approved	C2); records: 15.4 row 2 (GT-03) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D-approv	1637	approved	XF-32, XF-48, LC-03, LC-07, LC-11) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D-approv	1638	approved	4 (AUDIT 11.2.6, Tables 1 to 5) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D-approv	1641	approved	Phase 2 investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision.
+D-approv	1687	approved	unestablished trigger condition; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13351 | A11-77 |
+D-approv	1688	approved	OPEN FOR RAMA, unanswered; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13352 | A11-78 |
+D-approv	1689	approved	OPEN FOR RAMA, unanswered; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13353 | A11-79 |
+D-approv	1690	approved	which keep the draft's numbers; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13354 | A11-80 |
+D-approv	1748	approval	C-18: Claude's deviations of the AUDIT fieldwork, recorded in AUDIT 1.11. D-55 (3) records them; "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1774	approval	RESOLUTION section 11 as quoted; no clock time recorded) | empty python heredoc | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1775	approval	RESOLUTION section 11 as quoted; no clock time recorded) | misplaced option, git refused | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1776	approval	file; no excluded-file content exposure established; rerun at once with the (…) | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1777	approval	RESOLUTION section 11 as quoted; no clock time recorded) | empty python heredoc | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1778	approval	recorded) | own log wording tripped the identifier scan; L2 stopped and retried | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1779	approval	1.11, RESOLUTION section 11 as quoted; no clock time recorded) | stray empty python | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1780	approval	clock time recorded) | empty python heredoc, no code ran; a rule breach all the same | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1781	approval	assembler run)") | Claude ran an empty `python3 -` (python from standard input). | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1782	approval	command; three of those scripts were placed under /tmp, not in a tools/ folder. | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1783	approval	tripped the identifier scan in the pins stage; reworded; not a secret exposure. | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1784	approval	here-document (no code ran); it breaches controls (a) and (b) of RESOLUTION section 11. | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1785	approval	head and grep reads; it ran the constant, printed nothing and read or wrote no (…) | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1786	approval	and stat cache) of algocore_system (14:04:10) and of the legacy clone (14:05:37). | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1787	approval	one command began with an empty `python3 - <<'EOF'` here-document (no code ran). | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1788	approval	the same command, ran `python3 -I -B tools/make_prompts_r10.py` (a file by path). | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1789	approval	(it printed the end of one operation's "old" text; nothing else read or written). | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1790	approval	command contained `python3 -I -B - <<'EOF'` with an empty here-document; no code ran. | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1791	approval	the same command, ran that file with `python3 -I -B <path>.py` (control (a) met). | D-55 (3): "Rama's approval of the commit that records it is his acceptance of the completed deviations, not
+D-approv	1855	approval	status, treatment or finding) are put to Rama as one decision point with the topic package; at package approval he chooses whether the AUDIT stays as committed or the five cells are corrected
+D-approv	1855	approval	approval he chooses whether the AUDIT stays as committed or the five cells are corrected in the AUDIT's approval revision, under the same exact-diff review and approval; nothing in the AUDIT is
+D-approv	1855	approval	the five cells are corrected in the AUDIT's approval revision, under the same exact-diff review and approval; nothing in the AUDIT is corrected before or without his express choice, and if
+D-approv	1855	approval	choice, and if the cells are corrected, the record is reconciled with the final AUDIT revision before the approval commit."
+D-approv	1857	approval	**Rama's two options at package approval** (no recommendation is made here):
+D-approv	1860	approval	- (b) The five cells are corrected in the AUDIT's approval revision, under the same exact-diff review and approval. Under D-58 (3), this record
+D-approv	1860	approval	The five cells are corrected in the AUDIT's approval revision, under the same exact-diff review and approval. Under D-58 (3), this record would then be reconciled with the final AUDIT revision
+D-approv	1860	approval	approval. Under D-58 (3), this record would then be reconciled with the final AUDIT revision before the approval commit.
+D-approv	1929	approval	entry A11, TCR line 206). This record is a DRAFT of step 10, and steps 11 to 13 follow, each on its own approval (D-58). The table states where each condition of Document 04, section 11 stands
+D-approv	1929	approves	approval (D-58). The table states where each condition of Document 04, section 11 stands at 10a51ac. It approves nothing and closes nothing.
+D-approv	1933	approved	committed and passed by ChatGPT's steps 5 and 7, the AUDIT with qualifications (TCR line 206). Neither is approved by Rama. What cannot be established is UNKNOWN / NOT ESTABLISHED under the runtime-ev
+D-approv	1936	approval	Rama on 20-Dec-2026 (TCR line 206). The five AUDIT correction candidates await Rama's choice at package approval (section 23.1). |
+D-approv	1939	approved	| Rama has approved the topic document and package. | Not yet: step 13. |
+D-approv	1940	approved	| The approved document is committed, and ChatGPT has verified the commit. | Not yet. |
+D-approv	1953	approved	(L6677) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+D-approv	1954	approved	(L6692) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+D-approv	1955	approved	(L6707) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+D-approv	1956	approved	(L6722) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+D-approv	1957	approved	(L6737) | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved. |
+D-approv	2029	approved	present (L7815) | present (L7817) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D-approv	2030	approved	present (L7830) | present (L7832) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D-approv	2031	approved	present (L7845) | present (L7847) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D-approv	2032	approved	present (L7860) | present (L7862) | OPEN (Rama answered OPEN, 19-Dec-2026): the resolution is neither approved nor rejected; the row stays visible (AUDIT 15.4 and 15.5), and the AUDIT (DRAFT)
+D requirement: 16 places; forms {'requirement': 6, 'requirements': 10}
+D-requirement	1278	requirement	not a V2 design decision, it changes no legacy finding, and no legacy behaviour becomes a new-system requirement automatically. T3 is not an agreed treatment: the treatment stays OPEN and is kept
+D-requirement	1399	requirement	Phase 2 consideration only; a Phase 2 input, not a design decision", in the wording recorded. None is a requirement, a design decision or an approval for V2. None establishes legacy intent or answers
+D-requirement	1423	requirement	raise an actionable alert and invoke the defined kill/escalation process. Any MARKET-order protection requirement or fallback behaviour must be established from authoritative broker documentation
+D-requirement	1503	requirements	in its B22 answer guide were accepted by Rama "as Phase 2 investigation inputs only, not approved V2 requirements, architecture, design or implementation", and are quoted in A11-75, A11-76 and A11-83
+D-requirement	1507	requirements	approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation."): B7, "When Phase 2 begins, consider defin
+D-requirement	1507	requirement	surfaced. Logging alone should not be assumed to equal operator notification. This is not an approved V2 requirement or design." It is not a requirement, a design decision or an approval for V2; it
+D-requirement	1507	requirement	assumed to equal operator notification. This is not an approved V2 requirement or design." It is not a requirement, a design decision or an approval for V2; it establishes no legacy intent, changes
+D-requirement	1508	requirements	approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation."): the guide's section 8, "Potential Phase
+D-requirement	1508	requirements	verified facts, interpretation and unknowns. These are investigation topics only. They are not approved requirements, architecture, design or implementation instructions. The Phase 2 process must asse
+D-requirement	1508	requirements	tick-size validation and explicit invalid-market-data handling. Do not reuse legacy code without fresh requirements and evidence."; B14: "Suggestion: use exact quotations for decision-critical handoff
+D-requirement	1508	requirements	not copy legacy implementation choices just because a legacy document describes them." They are not requirements, design decisions or approvals for V2; they establish no legacy intent, change no
+D-requirement	1509	requirements	approval."; recorded under his label, "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation."): F2, "A preventive control should have
+D-requirement	1509	requirement	environment. This is a governance/process consideration, not a V2 trading-system feature." It is not a requirement, a design decision or an approval for V2; it establishes no legacy intent, changes
+D-requirement	1633	requirements	investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision. | 7776 |
+D-requirement	1634	requirements	investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision. | 7791 |
+D-requirement	1641	requirements	investigation input, under Rama's label "Accepted as Phase 2 investigation inputs only - not approved V2 requirements, architecture, design or implementation." Not a V2 design decision. | 7896 |
+D AGREED: 82 places; forms {'AGREED': 82}
+D-AGREED lines (82): [1287, 1293, 1294, 1295, 1296, 1297, 1298, 1299, 1300, 1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1310, 1311, 1312, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1322, 1323, 1324, 1325, 1326, 1327, 1328, 1329, 1330, 1331, 1332, 1333, 1334, 1335, 1336, 1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1351, 1352, 1353, 1354, 1355, 1356, 1357, 1358, 1359, 1360, 1361, 1362, 1363, 1364, 1365, 1366, 1367, 1368, 1369, 1370, 1371]

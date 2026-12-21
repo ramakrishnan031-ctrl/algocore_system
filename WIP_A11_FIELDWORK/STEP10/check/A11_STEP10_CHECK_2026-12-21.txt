@@ -293,8 +293,40 @@ Difference:
   it lists FACT only, the STUDY writing the other label inside a bullet that opens with FACT. The entries' text
   summarises the FACT statements; no statement is quoted with a changed label.
 
-R06. Labels, the runtime-evidence limit, the Phase 2 wording and approval words
-STATUS: IN PROGRESS
+R06. Labels, the runtime-evidence limit, the Phase 2 wording and approval words — AGREE
+Script and raw file: work/v06_labels.py -> raw/V06_labels.txt (own code; every place listed with its line). Sources
+read: Document 04 section 6 (lines 102 to 112: the six classifications), Document 06 section 4.2, the plan's
+section 3 rule (labels as Document 04 section 6; runtime behaviour UNKNOWN / NOT ESTABLISHED; legacy intent sources
+HISTORICAL; Phase 2 material "carried forward, not approved"; nothing called "approved" that Rama has not approved),
+the record in full. My R05 results for the labels given to STUDY statements and subsections.
+- Labels: only the six classifications are used as labels (FACT 89 places, UNKNOWN / NOT ESTABLISHED 165,
+  INTERPRETATION 43, HISTORICAL 26, KNOWN DEFECT 81, OPEN QUESTION 113); the capitalised words found in a label's
+  place otherwise are DRAFT (a status, 9 places), RECONCILED (the Part A heading) and MATCH (line 381, a result).
+  "KNOWN DEFECT (provisional)" is the form where the label is meant (lines 32, 76, 474); the other places name the
+  KNOWN DEFECT rule, positions, classes, dispositions and readings ("considered, not given" 35, "reading(s)" 13,
+  "contested" 8, "given" 4 with the count 0, and so on), none of them a label on a record or statement. Which label a
+  STUDY subsection carries: R05 (S10-X07).
+- Runtime-evidence limit: section 1.2 (lines 38 to 42) states it as Document 06 section 4.2, AUDIT 1.9 (line 75) and
+  STUDY 1.6 (line 64) do. 69 sentences use a runtime word ("runtime", "production", "in Live", "occurred", ...); 60
+  carry a qualifier (UNKNOWN / NOT ESTABLISHED, HISTORICAL, "not read", "whether", "static" and the like); the other
+  9, read one by one, are statements about the code's Live branch (lines 84, 178), titles of the STUDY's UNKNOWN items
+  (337, 345, 347, 350), line 354 ("the AUDIT turned none of them into a finding about runtime behaviour"), an ISSUE
+  title about what the code sends (629) and a quotation of ChatGPT's recommendation (1482). None states a runtime fact.
+- Phase 2 wording: 311 places of "Phase 2"; each stands with "CARRIED FORWARD - NOT APPROVED" (163, the AFR's status
+  of ChatGPT's recommendations, quoted), "Phase 2 input" (85), "Phase 2 investigation inputs only" or "Phase 2
+  investigation" (23), "carried forward, not approved" (10) or "Phase 2 material" (2, line 32's rule), or is a
+  further place in a line or quoted cell that holds that wording (28, among them line 620, an ISSUE title quoting a
+  stale "Phase 2" text, and line 1278, the AFR's definition of T1 to T3).
+- Approval words: 174 places ("APPROVED" 82, "approved" 52, "approval" 38, "approvals" 1, "approves" 1). Each is a
+  negation ("NOT APPROVED", "not approved", "neither approved nor rejected", "Neither is approved by Rama", "It
+  approves nothing"), a future step (package approval, steps 11 to 13, the approval commit; lines 56, 1855 to 1860,
+  1929 to 1940), the quoted words of a committed file or of ChatGPT's quoted recommendations ("approved behaviour",
+  "approved design", D-55 (3)'s "Rama's approval of the commit ...", the 2026 legacy gate texts of RS rows, lines 1265
+  and 1268), or an earlier topic's approval as committed ("the approved A01 to A10 AUDITs and RECONCILED TOPIC
+  RECORDS", AUDIT's words, line 320; "the approved A02 AUDIT", A11-66's title; "the approved index", STUDY line 582).
+  Nothing of A11 is called approved. "requirement(s)": 16 places, each a negation or a quotation ("not approved V2
+  requirements, architecture, design or implementation", Rama's label). "AGREED": 82 places, the AFR's treatment
+  status (R02, R03); "AGREED in part": none.
 
 R07. Document 05, section 11.2: each OPEN item and the five fields of its entry
 STATUS: IN PROGRESS

@@ -407,8 +407,40 @@ Differences:
 - S10-X10: draft/DRAFTER_SELF_CHECK_2026-12-20.txt, 5 places, all in its own words: 10a51ac at lines 3, 47, 49, 54;
   e00a1e4 at line 44.
 
-R10. Reproducibility
-STATUS: IN PROGRESS
+R10. Reproducibility — DIFFERENCE S10-X11
+Script and raw file: work/v10_repro.py -> raw/V10_repro.txt (own code; the record's section 25 and its script-made
+tables against draft/work/, draft/raw/, the two pin lists, and the drafting helper's hand-back and output pins in
+inputs/checker/, all read only and hashed). The re-run of the drafting helper's scripts from the pinned inputs, byte
+for byte, is part B; this section checks what the record states about the scripts and their outputs.
+- L19_FILES (25.1): 33 rows, one per pinned committed file; each SHA-256 (first 8) and last commit equal to
+  COMMITTED_PINS.tsv; none missing, none added.
+- L19_SCRIPTS (25.2): 24 rows for the 25 .py files of draft/work/. The file without a row is l19_evidence.py, which
+  line 2091 describes: command in the full-path form, output raw/L19_evidence.txt (its source names that file); its
+  SHA-256 cb871e3b equals the hand-back's line 40. For 21 rows every column checked equals the files: the script's
+  SHA-256 (64 hex); the exact command ("python3 -I -B" with the full path); the input commit (the drafting helper's
+  lib.py reads every committed file at 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1; the cell's 7-character form is in
+  S10-X08); the inputs (each pinned SHA-256, first 8, equal to the pins; the committed files the cell names are the
+  ones the script's own source names, and its lNN imports are the ones the cell names); the raw output file and its
+  SHA-256; and the output count (lines; tables; data rows per table).
+- The other three rows are stated exceptions, each as stated. l95_insert.py (line 2116) and l99_selfcheck.py (2117)
+  give "raw/<file> (hashed in the hand-back)" and the count "see the hand-back": the hand-back's lines 70 and 71 give
+  49 lines and d3e3a488, and 62 lines and ef2c3e03, equal to the files. lib.py (2118) is "python3 -I -B (imported,
+  not run)", "none (a module)", "-": it has no main block and no raw file, and 21 of the other 24 scripts import it
+  (l00_pins.py, l01_cache.py and l95_insert.py do not); its inputs cell names COMMITTED_PINS.tsv, which it reads, and
+  its source holds the paths of the eight committed files that the scripts read through it.
+- The hand-back's lists of the 25 scripts and the 24 raw outputs (lines and SHA-256) equal the files, including
+  L19_evidence.txt (line 67: 78 lines, 9fb44941).
+- L19_WORKING (25.3): 3 rows, equal to PROVENANCE_PINS.tsv.
+- The 44 script-made tables (each with a line "Source: raw/<file>, table <name>") equal their raw blocks ("BEGIN
+  TABLE" to "END TABLE") line by line. The four tables without such a line (lines 1523, 1760, 1908 and 1931) are
+  written by hand: their figures were checked under R03 (1523, 1908) and R08 (1760); table 1931's citations and
+  approval words under R04 and R06.
+Difference:
+- S10-X11: line 2091 says "Two outputs carry no hash here: raw/L95_insert.txt changes when this index is inserted,
+  and raw/L19_evidence.txt holds this table." Section 25 gives no SHA-256 for three raw outputs: L95_insert.txt,
+  L19_evidence.txt and L99_selfcheck.txt (row 2117, "(hashed in the hand-back)"). The same line goes on: "Both, with
+  raw/L99_selfcheck.txt, are hashed in the drafting helper's hand-back"; all three are, and equal the files. No hash,
+  count of lines or result differs; the record's count of outputs without a hash does.
 
 3. PART B — REPRODUCTION OF THE DRAFTING HELPER'S SCRIPTS (R10)
 STATUS: IN PROGRESS

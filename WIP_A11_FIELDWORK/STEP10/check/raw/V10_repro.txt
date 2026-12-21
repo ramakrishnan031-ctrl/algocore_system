@@ -1,0 +1,29 @@
+V10 SECTION 25 AGAINST THE FILES - check R10 (step10-checker, own scripts); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+
+A L19_FILES: 33 rows; pinned files 33; rows differing: 0 []
+
+B L19_SCRIPTS: 24 rows; .py files in draft/work/: 25; files without a row: ['l19_evidence.py']; rows without a file: []
+B-	2116	l95_insert.py	differing: ['raw file SHA-256', 'output count']	(count cell 'see the hand-back')
+B-	2117	l99_selfcheck.py	differing: ['raw file SHA-256', 'output count']	(count cell 'see the hand-back')
+B-	2118	lib.py	differing: ['command', 'raw file SHA-256', 'output count']	(count cell '-')
+B rows equal to the files in every column checked: 21 of 24
+B inputs cell against the script's own source (committed files named as string literals; lNN imports): rows where they differ: 1
+B-src	2118	lib.py	cell []; source ['AFR', 'AUDIT', 'DR', 'ISF', 'OIR', 'SI', 'STUDY', 'TCR']; imports in cell []; imports in source []
+B the record's line 2091 on the script without a row: There is one row per script in draft/work/. The command is the exact one used: every script was run as "python3 -I -B" with its full path. The input commit is 10a51ac. Inputs are taken from the script's own source by l19
+
+E raw files in draft/raw/: 24; with a SHA-256 in L19_SCRIPTS: 21; rows naming a raw file without a hash: 2 [(2116, 'l95_insert.py', 'raw/L95_insert.txt (hashed in the hand-back)', 'see the hand-back'), (2117, 'l99_selfcheck.py', 'raw/L99_selfcheck.txt (hashed in the hand-back)', 'see the hand-back')]; raw files named in no row: ['L19_evidence.txt']
+E so the raw outputs that carry no SHA-256 in section 25: 3 (L95_insert.txt, L99_selfcheck.txt, L19_evidence.txt)
+E the record's line 2091 says: 'Two outputs carry no hash here: raw/L95_insert.txt changes when this index is inserted, and raw/L19_evidence.txt holds this table. Both, with raw/L99_selfcheck.txt, are hashed in the drafting helper\'s hand-back. l19_evidence.py itself is described here: it is run as "python3 -I -B /home/user/a11_step10_fieldwork/draft/work/l19_evidence.py"'
+E hand-back's list of raw outputs: 24 entries; raw files: 24; entries differing from the files (lines, SHA-256): 0 []
+E-hash	L95_insert.txt	hand-back line 70: lines 49, SHA-256 d3e3a488edb8b514265f18d4cacf7c8a5bd165e1f1621e6dae455af7a7130e33	file: lines 49, SHA-256 d3e3a488edb8b514265f18d4cacf7c8a5bd165e1f1621e6dae455af7a7130e33	EQUAL
+E-hash	L99_selfcheck.txt	hand-back line 71: lines 62, SHA-256 ef2c3e03b7494aea3c3e033366ef08170439bc538fdf1147c92ecc419edbaedc	file: lines 62, SHA-256 ef2c3e03b7494aea3c3e033366ef08170439bc538fdf1147c92ecc419edbaedc	EQUAL
+E-hash	L19_evidence.txt	hand-back line 67: lines 78, SHA-256 9fb44941b9983e84f7d6c672a69dc6af19d95b26d3d4591a85beceae24fa3471	file: lines 78, SHA-256 9fb44941b9983e84f7d6c672a69dc6af19d95b26d3d4591a85beceae24fa3471	EQUAL
+E hand-back's list of scripts: 25 entries; .py files: 25; entries differing from the files (lines, SHA-256): 0 []
+E l19_evidence.py (no row; line 2091): SHA-256 cb871e3bb57ae6ce76361d206f301bdc4b5e0a08c6ba64eec255112bd4260f7b; hand-back line 40 gives cb871e3bb57ae6ce76361d206f301bdc4b5e0a08c6ba64eec255112bd4260f7b; its source names L19_evidence.txt as output: True; the command stated at line 2091 is the full-path form: True
+E lib.py (row 2118: 'imported, not run'; raw 'none (a module)'; count '-'): imported by 21 of 24 scripts; has a __main__ block: False; raw file named after it: []
+E the drafting helper's lib.py reads every committed file at COMMIT = 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1; equal to the pinned commit 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1: True; the record's 'Input commit' cell in all 24 rows: ['10a51ac']
+
+C L19_WORKING: 3 rows; differing from PROVENANCE_PINS.tsv: []
+
+D script-made tables (with a 'Source: raw/...' line): 44; equal to their raw block line by line: 44
+D tables without such a line: 4 (line 1523, line 1760, line 1908, line 1931)

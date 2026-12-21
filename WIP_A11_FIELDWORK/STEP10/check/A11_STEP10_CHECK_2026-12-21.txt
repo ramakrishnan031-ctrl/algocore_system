@@ -116,8 +116,9 @@ Differences:
   qualifiers or order: A11-02 and A11-03 ("MATCH, no batch: GT-43, GT-47" and "MATCH, no batch: XF-48", OIR lines
   6581 and 6582: the MATCH records stand in one list with the ISSUE records), A11-04 (order), A11-12 ("FP-04 (also
   FP-15, FP-03)"), A11-25 ("SB-06, with SB-05"). (b) L14_GROUPS, "Treatment cell (AFR cell 14)": "standard form, all
-  N" for 79 groups; the form itself is given in the prose above the table (record line 1286) and every member's cell
-  has it (V02 part F). No ID, treatment, group or status differs. The drafter brief, section 3 (lines 110 and 111),
+  N" (N from 1 to 4) for 79 groups; the form itself is given in the prose above the table (record line 1286) and
+  every member's cell has it (V02 part F). No ID, treatment, group or status differs. The drafter brief, section 3
+  (lines 110 and 111),
   says "each cell's text is the source's text", which can be read of the raw file (the record's cells equal it, R10)
   or of the committed source; the plan's writing rules open "Summarise and cite" (line 119).
 - S10-X03: L14_GROUPS row B08-TG1 (record line 1323) says "standard form 1 of 2 (other wording listed below the
@@ -320,8 +321,9 @@ Difference:
   6.4 (128), 6.5 (129), 7.2 (142), 7.3 (143), 7.4 (144) and 8.3 (158), each "(FACT)" where the STUDY also writes
   INTERPRETATION; 9.1 (170), 9.5 (174), 9.6 (175), 10 (177), 12 (179) and 13 (180), "(FACT)" where the STUDY also
   writes INTERPRETATION and UNKNOWN / NOT ESTABLISHED (for 10: P7-S066 and P7-S070 INTERPRETATION, P7-S071 UNKNOWN /
-  NOT ESTABLISHED); 11 (178), "(FACT)", also INTERPRETATION (P7-S078); 9.3 (172), 9.4 (173) and 9.7 (176), "(FACT
-  and INTERPRETATION)" where the STUDY also writes UNKNOWN / NOT ESTABLISHED (P7-S033, P7-S041, P7-S104). For 16 of
+  NOT ESTABLISHED); 11 (178), "(FACT)", also INTERPRETATION (P7-S078); 9.3 (172, "(FACT and INTERPRETATION)"), 9.4
+  (173, "(FACT; INTERPRETATION at P7-S036)") and 9.7 (176, "(FACT and INTERPRETATION; L1-054, L1-067, L1-085)"), FACT
+  and INTERPRETATION where the STUDY also writes UNKNOWN / NOT ESTABLISHED (P7-S033, P7-S041, P7-S104). For 16 of
   the 23 (4.1, 5.1, 5.2, 6.3 to 6.5, 7.2 to 7.4, 8.3, 9.5, 9.6, 10 to 13) the drafting helper's own raw/L06_study.txt
   lists "FACT and INTERPRETATION" (and for 10, 12 and 13 more) among the subsection's labels; for 3.4, 4.2, 4.3 and 9.1
   it lists FACT only, the STUDY writing the other label inside a bullet that opens with FACT. The entries' text
@@ -364,8 +366,9 @@ the record in full. My R05 results for the labels given to STUDY statements and 
 
 R07. Document 05, section 11.2: each OPEN item and the five fields of its entry — AGREE
 Script and raw file: work/v07_fields.py -> raw/V07_fields.txt (own code; my R2 parser of the OIR). Sources read:
-Document 05 section 11.2 (line 152 on: "with its question, impact, evidence, owner and next action"), the OIR's A11
-section (lines 6572 to 7940), the record's Part D and its closure table (section 24, lines 1951 to 2037).
+Document 05 section 11.2 (from line 152; line 157: "with its question, impact, evidence, owner and next action"),
+the OIR's A11 section (lines 6572 to 7940), the record's Part D and its closure table (section 24, lines 1951 to
+2037).
 - The OIR holds 85 A11 entries, A11-01 to A11-85, each once; in all 85 the five fields ("Question or discrepancy",
   "Impact", "Evidence", "Owner", "Next action") and the Status are present and not empty. No field is missing, so no
   point is needed; the record says the same (line 1946) and raises no point (line 1901).
@@ -427,13 +430,13 @@ Differences:
   14, 2069, 2075; 84749ee at 12, 53, 2055; b931af7 at 13, 2065; cdb0ee5 at 14, 2082; b41006e at 14, 2077; b25c7e1 at
   14, 2076; b243758 at 14, 2081; 95abcca at 14, 2083; 946468c at 14, 2079; 8da2d19 at 14, 2085; 6bc2dd2 at 14, 2078;
   6574d4c at 14, 2072; 3d46edb at 14, 2084; and, one place each, 1bbf18a (1223), 1863dad (1225), b1befd7 (1226),
-  7059055 (1227), bd43e29 (1228), 32b5509 (1229), 8a9c161 (1230), 4ead07a (1231), c9065ff (1224). Inside text quoted
-  from a committed file: the nine commits of L13_COMMITS' column "Commit verified by ChatGPT, as written" (lines 1223
-  to 1231), each written so in TCR line 206 (the cell adds the date in brackets; the full 40-character ID stands in
-  the next column), and 35a0516 at line 1813 (a label quoted from the OIR). At line 1851 two tokens stand in a cell
-  quoted from Claude's step-10 notes (working material, not committed). The other 107 places are the record's own
-  words (the header's sources, section 1, the evidence index of section 25, the closure table, line 2049's command
-  form).
+  7059055 (1227), bd43e29 (1228), 32b5509 (1229), 8a9c161 (1230), 4ead07a (1231), c9065ff (1224). Inside quoted or
+  "as written" text, 13 places: the nine commits of L13_COMMITS' column "Commit verified by ChatGPT, as written"
+  (lines 1223 to 1231), each written so in TCR line 206 (the cell adds the date in brackets; the full 40-character ID
+  stands in the next column); 35a0516 at line 1813 (a label quoted from the OIR); two tokens at line 1851, in a cell
+  quoted from Claude's step-10 notes (working material, not committed); 10a51ac at line 2049, inside the record's own
+  quoted command form. The other 106 places are the record's own words (the header's sources, section 1, the
+  evidence index of section 25, the closure table).
 - S10-X09: draft/START_LOG.md, 33 places, all in its own words: 5b97a5a at lines 56 and 58 to 66; 10a51ac at 53, 68,
   69, 70; 08b3bcb at 72, 73, 75, 76; dcdc0c5 at 71, 77; e00a1e4 at 55; 84749ee at 57; b931af7 at 67; 6574d4c at 74;
   b25c7e1 at 78; b41006e at 79; 6bc2dd2 at 80; 946468c at 81; b243758 at 83; cdb0ee5 at 84; 95abcca at 85; 3d46edb at
@@ -728,7 +731,8 @@ S10-X01 — Part A, R01 (records)
 S10-X02 — Part A, R02 (entries)
 - Side 1: record section 19, L07_OIR_Q (lines 1546 to 1606), column "Records named in the summary row": the IDs of
   the summary cell, sorted, without its words. Section 18.1, L14_GROUPS, column "Treatment cell (AFR cell 14)":
-  "standard form, all N" in 79 of 80 rows; the form is given in the prose above the table (record line 1286).
+  "standard form, all N" (N from 1 to 4) in 79 of 80 rows; the form is given in the prose above the table (record
+  line 1286).
 - Side 2: OIR, the A11 summary table (lines 6580 to 6664), column "AUDIT IDs": in 5 of 61 rows the cell's words or
   order say more: A11-02 and A11-03 (lines 6581 and 6582: "MATCH, no batch: GT-43, GT-47"; "MATCH, no batch:
   XF-48"), A11-04 (order), A11-12 ("FP-04 (also FP-15, FP-03)"), A11-25 ("SB-06, with SB-05"). AFR, cell 14 of the
@@ -780,8 +784,9 @@ S10-X06 — Part A, R04 (quotations)
 S10-X07 — Part A, R05 (no status changed in a summary: the labels of Part A's entries)
 - Side 1: record Part A, 23 entries, one per STUDY subsection or section: "(FACT)" at lines 87 (3.4), 98 (4.1), 99
   (4.2), 100 (4.3), 112 (5.1), 113 (5.2), 127 (6.3), 128 (6.4), 129 (6.5), 142 (7.2), 143 (7.3), 144 (7.4), 158
-  (8.3), 170 (9.1), 174 (9.5), 175 (9.6), 177 (10), 178 (11), 179 (12) and 180 (13); "(FACT and INTERPRETATION)" at
-  lines 172 (9.3), 173 (9.4) and 176 (9.7).
+  (8.3), 170 (9.1), 174 (9.5), 175 (9.6), 177 (10), 178 (11), 179 (12) and 180 (13); FACT and INTERPRETATION at
+  lines 172 (9.3, "(FACT and INTERPRETATION)"), 173 (9.4, "(FACT; INTERPRETATION at P7-S036)") and 176 (9.7, "(FACT
+  and INTERPRETATION; L1-054, L1-067, L1-085)").
 - Side 2: the STUDY subsection also writes INTERPRETATION (the twenty "(FACT)" entries), HISTORICAL (3.4, 4.3) and
   UNKNOWN / NOT ESTABLISHED (9.1, 9.3 to 9.7, 10, 12, 13), and the evidence files give that label to statements the
   entry cites (for example P1-S100 INTERPRETATION and P1-S101 HISTORICAL under 3.4; P7-S033, P7-S041 and P7-S104
@@ -793,8 +798,9 @@ S10-X07 — Part A, R05 (no status changed in a summary: the labels of Part A's 
 
 S10-X08 — Part A, R09 (the rule on commit IDs and SHA-256 values)
 - Side 1: the record writes 28 commit IDs as their first 7 characters, in 119 places (listed by token and line under
-  R09): 10 inside text quoted from a committed file (lines 1223 to 1231, as TCR line 206 writes them; line 1813, a
-  label quoted from the OIR), 2 in a cell quoted from Claude's step-10 notes (line 1851), 107 in its own words.
+  R09): 13 inside quoted or "as written" text (lines 1223 to 1231, the nine commits as TCR line 206 writes them; line
+  1813, a label quoted from the OIR; line 1851, two in a cell quoted from Claude's step-10 notes; line 2049, the
+  record's own quoted command form), 106 in its own words.
 - Side 2: the common brief, section 5 (lines 119 and 120): "write commit IDs and SHA-256 values in full (40 or 64
   lower-case hex) or as their first 8 characters"; the checker brief, section 3, R9: "Each such place is a
   DIFFERENCE." 27 of the tokens resolve in REPO to commits that are ancestors of 10a51ac6; the 28th is the legacy

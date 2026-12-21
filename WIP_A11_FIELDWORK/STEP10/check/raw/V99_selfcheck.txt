@@ -1,0 +1,738 @@
+V99 SELF-CHECK OF THE CHECKING HELPER'S REPORT (step10-checker, own script)
+report: check/A11_STEP10_CHECK_2026-12-21.txt, 910 lines, SHA-256 78032666a11604ed69b87960acd3184a1c010757c3f5a38bc0c55ce8c3508f60 (at this run)
+inputs read, SHA-256 checked where a pin exists:
+  PASS draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md (lib.record_bytes)
+  PASS the 33 committed files (lib.load: SHA-256 against inputs/COMMITTED_PINS.tsv)
+  PASS inputs/provenance/step10/plan/A11_STEP10_PLAN_REV1_FOR_CHATGPT_REVIEW_2026-12-20.txt
+  PASS inputs/provenance/step9/resolution/A11_STEP9_RESOLUTION_REV1_2026-12-20.txt
+  PASS inputs/provenance/step9/commit2/A11_STEP10_NOTES_AUDIT_CORRECTION_CANDIDATES_2026-12-20.txt
+  PASS briefs/BRIEF_STEP10_COMMON.md
+  PASS briefs/BRIEF_STEP10_CHECKER.md
+  PASS briefs/BRIEF_STEP10_DRAFTER.md
+  PASS inputs/checker/DRAFTER_HANDBACK_2026-12-21.txt
+  PASS tools/backup_wip_step10.sh
+  PASS draft/START_LOG.md
+  PASS draft/DRAFTER_SELF_CHECK_2026-12-20.txt
+  PASS draft/raw/L00_pins.txt
+  PASS draft/raw/L01_cache.txt
+  PASS draft/raw/L02_records.txt
+  PASS draft/raw/L03_kd_severity.txt
+  PASS draft/raw/L04_afr.txt
+  PASS draft/raw/L05_points.txt
+  PASS draft/raw/L06_study.txt
+  PASS draft/raw/L07_oir.txt
+  PASS draft/raw/L08_unknowns.txt
+  PASS draft/raw/L09_issues.txt
+  PASS draft/raw/L10_ic_rs.txt
+  PASS draft/raw/L11_questions.txt
+  PASS draft/raw/L12_handoffs.txt
+  PASS draft/raw/L13_decisions.txt
+  PASS draft/raw/L14_treatments.txt
+  PASS draft/raw/L15_open.txt
+  PASS draft/raw/L16_carried.txt
+  PASS draft/raw/L17_deviations.txt
+  PASS draft/raw/L18_n_cells.txt
+  PASS draft/raw/L19_evidence.txt
+  PASS draft/raw/L20_places.txt
+  PASS draft/raw/L21_closure.txt
+  PASS draft/raw/L95_insert.txt
+  PASS draft/raw/L99_selfcheck.txt
+  PASS draft/work/l00_pins.py
+  PASS draft/work/l01_cache.py
+  PASS draft/work/l02_records.py
+  PASS draft/work/l03_kd_severity.py
+  PASS draft/work/l04_afr.py
+  PASS draft/work/l05_points.py
+  PASS draft/work/l06_study.py
+  PASS draft/work/l07_oir.py
+  PASS draft/work/l08_unknowns.py
+  PASS draft/work/l09_issues.py
+  PASS draft/work/l10_ic_rs.py
+  PASS draft/work/l11_questions.py
+  PASS draft/work/l12_handoffs.py
+  PASS draft/work/l13_decisions.py
+  PASS draft/work/l14_treatments.py
+  PASS draft/work/l15_open.py
+  PASS draft/work/l16_carried.py
+  PASS draft/work/l17_deviations.py
+  PASS draft/work/l18_n_cells.py
+  PASS draft/work/l19_evidence.py
+  PASS draft/work/l20_places.py
+  PASS draft/work/l21_closure.py
+  PASS draft/work/l95_insert.py
+  PASS draft/work/l99_selfcheck.py
+  PASS draft/work/lib.py
+DWIP save before the self-check: 8197a79ac911b02011bef6ce8e56b1eb9fb23240 (record read with git show)
+
+A. QUOTATIONS IN THE REPORT (report lines | kind | verdict | where found | quotation, first 100 characters)
+A	20-21	double	OPEN	record 1163,1169,1906; A11_CNC_GTT_PROTECTION_2026-12-12.md 2089; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 652,2062,2086,2110; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 2025,2028; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 39,74,151,1688; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 343,1700,1723,1730,1732; A11_SOURCE_FILE_INVENTORY_2026-12-12.md 47; A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md 2024	the plan
+A	22-33	double	OPEN	record 1901; handback 96; dSELF 8; PLOG 48,81; dwip:8197a79a:record 1903; my:V07_fields.txt 24	none raised
+A	22-33	double	OPEN	step9res 321; checker 99; PLOG 85	Handling: FOR CLAUDE
+A	37-48	double	TOO SHORT TO TEST	-	##### <ID> —
+A	37-48	double	OPEN	record 786,787,796,801,804; AUDIT 2946,2980,3013,3047,3077; ISRC 713,714,723,728,731; d:raw/L10_ic_rs.txt 14,15,24,29,32; dwip:8197a79a:record 788,789,798,803,806; my:V03_scan.txt 425,426,427	- Result and classification:
+A	61-66	double	OPEN	AUDIT 3111,3755,4646,4718,4827; OIR 7033; d:work/l03_kd_severity.py 31; my:V01_records.txt 443,457,460	(d) contested
+A	61-66	double	OPEN	AFR 2257,2258,2259,2260; AUDIT 7385,7404,7425,7444; A05 303	Not considered:
+A	67-70	double	AT A PLACE CITED	AUDIT 7590; AUDIT 7590; AUDIT 11630; OIR 7589	latent
+A	67-70	double	AT A PLACE CITED	AUDIT 7591; AUDIT 11632	minor
+A	67-70	double	AT A PLACE CITED	AUDIT 7590; AUDIT 11630	Severity or impact
+A	67-70	double	AT A PLACE CITED	AUDIT 7590; AUDIT 7590; AUDIT 11630; OIR 7589	latent
+A	67-70	double	AT A PLACE CITED	AUDIT 7590; AUDIT 7590; AUDIT 11630; OIR 7589	latent
+A	67-70	single	AT A PLACE CITED	AUDIT 7590	no "latent" word
+A	67-70	single	AT A PLACE CITED	AUDIT 11630	no severity word
+A	71-83	double	AT A PLACE CITED	plan 142-143	with result, classification, severity word, latent label and KNOWN DEFECT position exactly as in the
+A	71-83	double	AT A PLACE CITED	A01 29; A02 25; A06 101; A06 103	as in
+A	71-83	double	AT A PLACE CITED	plan 143	exactly as in
+A	71-83	double	AT A PLACE CITED	dSELF 25; d:raw/L10_ic_rs.txt 14; d:raw/L10_ic_rs.txt 24; d:raw/L10_ic_rs.txt 29	Result and classification
+A	71-83	double	AT A PLACE CITED	record 9; A11_CNC_GTT_PROTECTION_2026-12-12.md 24; A11_CNC_GTT_PROTECTION_2026-12-12.md 27; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 22	classification
+A	93-95	double	OPEN	record 821,1521; OIR 26,433,682,1507,2108; step9res 289; d:raw/L07_oir.txt 6,24,217,222; d:work/l07_oir.py 76,154,203,209; d:work/l09_issues.py 8; d:work/l11_questions.py 7; d:work/l15_open.py 11	AUDIT IDs
+A	96-97	double	OPEN	record 456,1250,1274,1519,1535; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 2400,2408,2416,2424,2432; AFR 5,1255,1265,1804,2115; AUDIT 1295,1296,1297,1298,1299; ISRC 745,782,782; OIR 5,5,5,5,5; TCR 39,58,58,58,58; step9res 57,273,277,290	Rama answered OPEN
+A	109-110	double	OPEN	record 533,1286; AFR 2193; d:raw/L04_afr.txt 60,250; d:raw/L09_issues.txt 73; d:raw/L14_treatments.txt 93; dwip:8197a79a:record 535,1288; my:V02_entries.txt 30; my:V03_scan.txt 1036	(its ISSUE part)
+A	114-122	double	OPEN	record 1544,1618; d:raw/L07_oir.txt 34,100; d:work/l07_oir.py 178; dwip:8197a79a:record 1546,1620; my:V03_inventory.txt 36,37	Records named in the summary row
+A	114-122	double	AT A PLACE CITED	OIR 6581	MATCH, no batch: GT-43, GT-47
+A	114-122	double	AT A PLACE CITED	OIR 6582	MATCH, no batch: XF-48
+A	114-122	double	OPEN	AUDIT 2544; OIR 6591,6839; my:V02_entries.txt 15	FP-04 (also FP-15, FP-03)
+A	114-122	double	OPEN	AFR 1957; AUDIT 5931; OIR 6604,7034,7693; my:V02_entries.txt 16	SB-06, with SB-05
+A	114-122	double	OPEN	record 1291; d:raw/L14_treatments.txt 9; dwip:8197a79a:record 1293; my:V03_inventory.txt 30; my:V03_scan.txt 1039,1040	Treatment cell (AFR cell 14)
+A	114-122	double	OPEN	NOT FOUND	standard form, all N
+A	114-122	double	AT A PLACE CITED	drafter 110-111	each cell's text is the source's text
+A	114-122	double	AT A PLACE CITED	plan 119	Summarise and cite
+A	123-124	double	AT A PLACE CITED	record 1323; dwip:8197a79a:record 1325	standard form 1 of 2 (other wording listed below the table)
+A	126-142	double	AT A PLACE CITED	A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 214; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 227; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 240; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 253	- A11 parts:
+A	126-142	double	AT A PLACE CITED	record 2091; dwip:8197a79a:record 2093	one row per script in draft/work/
+A	126-142	double	AT A PLACE CITED	record 2091; dwip:8197a79a:record 2093	Two outputs carry no hash here
+A	147-151	double	AT A PLACE CITED	A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 279; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 506; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 577; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 632	- A11 parts:
+A	160-161	double	AT A PLACE CITED	AUDIT 1054	Documents and legacy technical records
+A	160-161	double	AT A PLACE CITED	AUDIT 1059	Earlier approved records and registers
+A	162-167	double	AT A PLACE CITED	A10 442; AFR 1890; my:V03_scan.txt 425; my:V03_scan.txt 439	(added at check
+A	162-167	double	AT A PLACE CITED	record 418; record 422; record 424; record 437	latent
+A	162-167	double	AT A PLACE CITED	record 418; record 422; record 424; record 437	minor
+A	175-177	double	AT A PLACE CITED	record 1085; record 1085; A09 620; AUDIT 618	stays as recorded
+A	175-177	double	AT A PLACE CITED	record 1085; AUDIT 618; AUDIT 1327; dwip:8197a79a:record 1087	reference only
+A	184-208	double	AT A PLACE CITED	record 1538; record 1551; record 1552; record 1553	History
+A	184-208	double	AT A PLACE CITED	record 1519; record 1535; record 1537; record 1546	Rama answered OPEN
+A	184-208	double	AT A PLACE CITED	A08 70; A09 66; A09 70; my:V03_inventory.txt 65	STUDY 1.6
+A	184-208	double	OPEN	record 7,7,46,56,56; common 11,24; dwip:8197a79a:record 9,9,48,58,58; my:V03_counts.txt 374; my:V03_inventory.txt 55; my:V03_scan.txt 2,3,4,29,41; my:V06_labels.txt 92,94	D-58 (2)
+A	184-208	double	OPEN	record 201,201,201,203,203; step9res 114,119,162,168,176; notes 30,42; d:raw/L18_n_cells.txt 11; d:raw/L20_places.txt 8,13; d:work/l05_points.py 6,9; d:work/l06_study.py 9; dwip:8197a79a:record 203,203,203,205,205	14.3's
+A	184-208	double	AT A PLACE CITED	record 68; dwip:8197a79a:record 70	180 s
+A	184-208	double	OPEN	record 11,2049; step9res 18; common 119; checker 48,61,103; drafter 33; d:work/l19_evidence.py 8; dwip:8197a79a:record 13,2051; my:V03_counts.txt 376,503	8 characters
+A	184-208	double	OPEN	record 1770; d:work/l17_deviations.py 6; dwip:8197a79a:record 1772; my:V01_records.txt 380; my:V03_counts.txt 473; my:V03_inventory.txt 258; my:V03_scan.txt 1792	200 characters
+A	184-208	double	AT A PLACE CITED	A10 757	four parts
+A	184-208	double	OPEN	record 30,1246,1841,1855; DR 5,814; TCR 5,206; plan 270; drafter 85; dwip:8197a79a:record 32,1248,1843,1857; my:V03_counts.txt 378,456,474,479; my:V03_inventory.txt 61,217,259,266	one decision
+A	184-208	double	OPEN	record 200,1882,1885; dwip:8197a79a:record 202,1884,1887; my:V03_counts.txt 21,411,485,488; my:V03_inventory.txt 116,273,278; my:V03_scan.txt 1974,1989,1990,1991; my:V82_open.txt 77,80	two conventions
+A	184-208	double	OPEN	record 1882; A11_CNC_GTT_PROTECTION_2026-12-12.md 656; dwip:8197a79a:record 1884; my:V03_counts.txt 486; my:V03_inventory.txt 274; my:V03_scan.txt 1975; my:V82_open.txt 77	one per row
+A	184-208	double	AT A PLACE CITED	record 759; record 1903; checker 67; my:V03_counts.txt 434	five cells
+A	184-208	double	OPEN	record 320; AFR 1437,1438; AUDIT 33,1355,1387,1422,10501; dwip:8197a79a:record 322; my:V03_counts.txt 420; my:V03_inventory.txt 130; my:V04_citations.txt 63; my:V05_parts.txt 121	five existing legacy technical records
+A	184-208	double	OPEN	record 375; AUDIT 47; dwip:8197a79a:record 377; my:V03_scan.txt 218; my:V04_citations.txt 77	one finding, one count
+A	184-208	double	OPEN	record 1235; TCR 206; plan 106; dwip:8197a79a:record 1237	nine register commits
+A	184-208	double	OPEN	record 204,604; AFR 2260; AUDIT 345,6216,7433; d:raw/L05_points.txt 155; d:raw/L09_issues.txt 143; dwip:8197a79a:record 206,606; my:V04_citations.txt 50; my:V05_parts.txt 45,247	four LIMIT_TRIPLE entry fields
+A	184-208	double	AT A PLACE CITED	my:V03_counts.txt 431	174 of the 194
+A	184-208	double	AT A PLACE CITED	record 1486; dwip:8197a79a:record 1488	8 passages
+A	184-208	single	AT A PLACE CITED	record 1538; my:V03_scan.txt 1554; dwip:8197a79a:record 1540	"History": 47
+A	209-213	double	OPEN	record 1175; d:raw/L13_decisions.txt 5; d:work/l13_decisions.py 94; dwip:8197a79a:record 1177; my:V03_inventory.txt 27	Date, as written
+A	209-213	double	TOO SHORT TO TEST	-	-
+A	209-213	double	AT A PLACE CITED	AFR 1976	), 18-Dec-2026. By Rama's plan change
+A	209-213	double	AT A PLACE CITED	AFR 2027	), 18-Dec-2026, on one combined answer sheet
+A	214-217	double	AT A PLACE CITED	record 201; dwip:8197a79a:record 203	This equals AUDIT 14.3's row A as committed
+A	214-217	double	AT A PLACE CITED	record 1883; dwip:8197a79a:record 1885	as printed in row A
+A	214-217	double	AT A PLACE CITED	record 201; record 1883; dwip:8197a79a:record 203; dwip:8197a79a:record 1885	OPEN FOR RAMA 1 (A-005)
+A	214-217	double	AT A PLACE CITED	record 1850; AUDIT 12783; dwip:8197a79a:record 1852	OPEN FOR RAMA, preserved 1
+A	214-217	double	AT A PLACE CITED	record 1850; AUDIT 12783; dwip:8197a79a:record 1852	CORRECTED 1 (Claude's independent check, CC-029)
+A	223-243	double	AT A PLACE CITED	record 80; record 140; record 152; A03 82	[refined: ...]
+A	223-243	double	AT A PLACE CITED	dwip:8197a79a:record 204	AU<k>:
+A	223-243	double	TOO SHORT TO TEST	-	##### <ID> —
+A	223-243	double	TOO SHORT TO TEST	-	(…)
+A	223-243	double	AT A PLACE CITED	record 1918; A07 144; A07 210; A08 205	latent
+A	223-243	double	AT A PLACE CITED	OIR 2108; OIR 6578; d:work/l07_oir.py 203; d:work/l07_oir.py 209	AUDIT IDs
+A	223-243	double	AT A PLACE CITED	A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 1950; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 1963; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 1971; A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md 1973	A11's side
+A	223-243	double	AT A PLACE CITED	record 1953; record 1954; record 1955; record 1956	carried forward, not approved
+A	223-243	double	AT A PLACE CITED	OIR 7788; OIR 7789; TCR 206; TCR 210	Phase 2 investigation inputs only
+A	223-243	double	AT A PLACE CITED	A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 1952; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 1997; A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 358; AFR 2140	SL standing
+A	223-243	double	OPEN	record 50; dwip:8197a79a:record 52; my:V03_scan.txt 30	lines 143 to 150
+A	223-243	double	AT A PLACE CITED	AUDIT 207; AUDIT 409; AUDIT 444	Manifest line (shortened)
+A	223-243	double	OPEN	record 34; step9res 398; dwip:8197a79a:record 36; my:V04_citations.txt 11	AUDIT line n
+A	223-243	double	OPEN	record 906,909; d:raw/L12_handoffs.txt 7; d:work/l12_handoffs.py 64; dwip:8197a79a:record 908,911; my:V03_inventory.txt 24; my:V04_citations.txt 111	Ledger ID
+A	223-243	double	OPEN	record 906,909; d:raw/L12_handoffs.txt 7; d:work/l12_handoffs.py 7,64; dwip:8197a79a:record 908,911; my:V03_inventory.txt 24; my:V04_citations.txt 112	Existing ID
+A	223-243	double	OPEN	record 1211; dSELF 34; d:raw/L13_decisions.txt 37; d:raw/L99_selfcheck.txt 18; d:work/l04_afr.py 8; d:work/l13_decisions.py 11,12,20,108; d:work/l99_selfcheck.py 180; repro:raw/L99_selfcheck.txt 18	Bnn-TGn
+A	223-243	single	AT A PLACE CITED	my:V04_citations.txt 150	A11 batch <B>, group <G>, T1: ...
+A	244-252	double	AT A PLACE CITED	A05 209; A07 204; A07 205; A11_SOURCE_FILE_INVENTORY_2026-12-12.md 203	also
+A	244-252	double	OPEN	record 323,900,900,907,909; A11_CNC_GTT_PROTECTION_2026-12-12.md 1488,1495,1584; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 1375,1384; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 1950,1963,1971; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 6,317,430,955,971; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 1375,1398,1430; A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md 1359,1368,1790; A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md 1973	A11's side
+A	244-252	double	OPEN	record 323,900,900,907,909; A11_CNC_GTT_PROTECTION_2026-12-12.md 1488,1495,1584; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 1375,1384; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 1950,1963,1971; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 6,317,430,955,971; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 1375,1398,1430; A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md 1359,1368,1790; A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md 1973	A11's side
+A	244-252	double	OPEN	record 1221; d:raw/L13_decisions.txt 46; d:work/l13_decisions.py 137; dwip:8197a79a:record 1223; my:V03_inventory.txt 28	ISSUE findings, treatment and groups, as written
+A	270-275	double	AT A PLACE CITED	record 1221; dwip:8197a79a:record 1223	ISSUE findings, treatment and groups, as written
+A	270-275	double	AT A PLACE CITED	record 1224; dwip:8197a79a:record 1226	20 T1, nine groups
+A	270-275	double	AT A PLACE CITED	record 1225; dwip:8197a79a:record 1227	32 T1, thirteen groups
+A	270-275	double	AT A PLACE CITED	record 1226; dwip:8197a79a:record 1228	31 T1, thirteen groups
+A	270-275	double	AT A PLACE CITED	record 1227; dwip:8197a79a:record 1229	37 T1, thirteen groups
+A	270-275	double	AT A PLACE CITED	record 1228; dwip:8197a79a:record 1230	27 T1, twelve groups
+A	270-275	double	AT A PLACE CITED	record 1229; dwip:8197a79a:record 1231	30 T1, twelve groups
+A	270-275	double	AT A PLACE CITED	record 1230; dwip:8197a79a:record 1232	17 T1, eight groups
+A	270-275	double	AT A PLACE CITED	TCR 206	the 20 AU1 ISSUE findings given T1 in nine treatment groups
+A	270-275	double	AT A PLACE CITED	TCR 206	the 17 AU7 ISSUE findings given T1 in eight treatment groups
+A	270-275	double	AT A PLACE CITED	record 1221; record 1221; record 1221; record 1221	as written
+A	277-282	double	AT A PLACE CITED	record 118; dwip:8197a79a:record 118; dwip:8197a79a:record 120	FACT; INTERPRETATION
+A	283-286	double	AT A PLACE CITED	A02 138; A03 149; A04 146; A05 207	Refinements that the AUDIT made to the STUDY
+A	283-286	double	OPEN	record 9; DR 814; dwip:8197a79a:record 11; my:V03_scan.txt 5	takes the structure of the A10 record
+A	287-295	double	AT A PLACE CITED	A04 78; A06 76; A07 74; A07 76	[refined: ...]
+A	287-295	double	OPEN	record 65; dwip:8197a79a:record 67; my:V05_parts.txt 24	the AUDIT's results in Part B
+A	287-295	double	AT A PLACE CITED	record 76; A06 362; A06 362; A07 357	ISSUE
+A	287-295	double	AT A PLACE CITED	record 76; A06 79; A06 358; A07 361	MATCH
+A	297-299	double	OPEN	record 9,32,55,65,67; A11_CNC_GTT_PROTECTION_2026-12-12.md 279,381,502,531,559; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 114,128,261,445,486; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 401,439,455,471,1166; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 472,475,479,773,1185; A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 400,417,426,490,490; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 267,317,336,865,889; A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md 489,509,513,538,548	result
+A	297-299	double	AT A PLACE CITED	AUDIT 4835	static ISSUE; the broker's answer UNKNOWN / NOT ESTABLISHED
+A	304-307	double	AT A PLACE CITED	record 108; dwip:8197a79a:record 110	P2-S206 and P2-S207 (UNKNOWN / NOT ESTABLISHED)
+A	304-307	double	OPEN	STUDY 284; d:raw/L06_study.txt 171	P2-S206, P2-S207 (UNKNOWN / NOT ESTABLISHED)
+A	304-307	double	AT A PLACE CITED	A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 1793	[HISTORICAL]
+A	308-315	double	OPEN	record 65,80; dwip:8197a79a:record 67,82; my:V03_scan.txt 48; my:V05_parts.txt 24,26	with its label
+A	308-315	double	AT A PLACE CITED	record 94; dwip:8197a79a:record 96	3.11 and 3.12
+A	308-315	double	AT A PLACE CITED	record 108; dwip:8197a79a:record 110	4.11 to 4.13
+A	316-328	double	OPEN	record 99; A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 335; d:raw/L06_study.txt 102; dwip:8197a79a:record 101	P2-S047 to P2-S075
+A	316-328	double	AT A PLACE CITED	record 84; record 85; record 86; record 87	(FACT)
+A	316-328	double	AT A PLACE CITED	record 84; record 85; record 86; record 87	(FACT)
+A	316-328	double	AT A PLACE CITED	record 84; record 85; record 86; record 87	(FACT)
+A	316-328	double	OPEN	record 66,72,91,115,117; AFR 982,1008,1044,1045; dwip:8197a79a:record 68,74,93,117,119	(FACT and INTERPRETATION)
+A	316-328	double	AT A PLACE CITED	A05 89; A06 87; A06 88; A06 89	FACT and INTERPRETATION
+A	330-335	double	AT A PLACE CITED	plan 108; my:V06_labels.txt 101	carried forward, not approved
+A	330-335	double	AT A PLACE CITED	TCR 100; TCR 100; TCR 112; TCR 113	approved
+A	336-342	double	AT A PLACE CITED	record 32; record 76; record 474; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 472-473	KNOWN DEFECT (provisional)
+A	336-342	double	AT A PLACE CITED	d:raw/L03_kd_severity.txt 31; d:raw/L03_kd_severity.txt 76; my:V01_records.txt 378; my:V01_records.txt 381	considered, not given
+A	336-342	double	OPEN	NOT FOUND	reading(s)
+A	336-342	double	AT A PLACE CITED	d:raw/L03_kd_severity.txt 30; d:raw/L03_kd_severity.txt 35; d:raw/L03_kd_severity.txt 75; d:raw/L07_oir.txt 79	contested
+A	336-342	double	AT A PLACE CITED	A04 75; A05 35; A08 33; A09 76	given
+A	343-348	double	AT A PLACE CITED	record 38; record 42; record 42; record 74	runtime
+A	343-348	double	AT A PLACE CITED	record 42; record 42; record 42; record 74	production
+A	343-348	double	AT A PLACE CITED	record 84; A04 353; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 81; A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md 353-354	in Live
+A	343-348	double	AT A PLACE CITED	A02 179; A04 42; A07 352; A07 352	occurred
+A	343-348	double	AT A PLACE CITED	A05 35; A05 178; A06 36; A09 44	not read
+A	343-348	double	AT A PLACE CITED	record 74; A01 81; A02 179; A02 179	whether
+A	343-348	double	AT A PLACE CITED	record 40; record 40; A09 86; d:raw/L08_unknowns.txt 81	static
+A	343-348	double	AT A PLACE CITED	record 354; dwip:8197a79a:record 356	the AUDIT turned none of them into a finding about runtime behaviour
+A	349-353	double	AT A PLACE CITED	record 32; record 32; record 620; record 1278	Phase 2
+A	349-353	double	AT A PLACE CITED	my:V03_scan.txt 1276; my:V03_scan.txt 1280	CARRIED FORWARD - NOT APPROVED
+A	349-353	double	AT A PLACE CITED	record 1278; A04 622; A09 619; d:raw/L04_afr.txt 29	Phase 2 input
+A	349-353	double	AT A PLACE CITED	record 32; dwip:8197a79a:record 34	Phase 2 investigation inputs only
+A	349-353	double	AT A PLACE CITED	record 32; dwip:8197a79a:record 34	Phase 2 investigation
+A	349-353	double	AT A PLACE CITED	record 32; dwip:8197a79a:record 34	carried forward, not approved
+A	349-353	double	AT A PLACE CITED	record 32; dwip:8197a79a:record 34	Phase 2 material
+A	349-353	double	AT A PLACE CITED	record 32; record 32; record 620; record 1278	Phase 2
+A	354-363	double	AT A PLACE CITED	A10 579; A10 580; A10 581; A10 582	APPROVED
+A	354-363	double	AT A PLACE CITED	record 320; record 323; record 1933; record 1939	approved
+A	354-363	double	AT A PLACE CITED	record 56; record 1265; record 1268; record 1855	approval
+A	354-363	double	OPEN	record 1508; AFR 1209,1423; DR 269; OIR 3178,3193,3208,7804; d:raw/L14_treatments.txt 219; dwip:8197a79a:record 1510; my:V06_labels.txt 90,201,201,276; A06 292,358,450	approvals
+A	354-363	double	AT A PLACE CITED	record 1929; D04 54; dwip:8197a79a:record 1931	approves
+A	354-363	double	AT A PLACE CITED	A10 579; A10 580; A10 581; A10 582	NOT APPROVED
+A	354-363	double	AT A PLACE CITED	A10 579; A10 580; A10 581; A10 582	not approved
+A	354-363	double	OPEN	record 1635,1636,1637,1638,2029; OIR 6656,6657,6658,6659,7818; TCR 206; d:raw/L07_oir.txt 117,118,119,120,206; dwip:8197a79a:record 1637,1638,1639,1640,2031; my:V06_labels.txt 214,215,216,217,261	neither approved nor rejected
+A	354-363	double	AT A PLACE CITED	record 1933; dwip:8197a79a:record 1935	Neither is approved by Rama
+A	354-363	double	AT A PLACE CITED	record 1929; dwip:8197a79a:record 1931	It approves nothing
+A	354-363	double	OPEN	record 1420; AFR 45,949,1476,1644,1945; OIR 5830; d:raw/L14_treatments.txt 116; dwip:8197a79a:record 1422; my:V06_labels.txt 122,191; A01 389; A05 607	approved behaviour
+A	354-363	double	OPEN	record 1491; AFR 676,1947,1954; OIR 4930; d:raw/L14_treatments.txt 185; dwip:8197a79a:record 1493; my:V06_labels.txt 191	approved design
+A	354-363	double	AT A PLACE CITED	d:work/l17_deviations.py 54; my:V03_scan.txt 1854	Rama's approval of the commit ...
+A	354-363	double	AT A PLACE CITED	record 320; dwip:8197a79a:record 322	the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS
+A	354-363	double	OPEN	record 1624; OIR 7641,7647,7648,7654; d:raw/L07_oir.txt 106; dwip:8197a79a:record 1626; my:V06_labels.txt 211	the approved A02 AUDIT
+A	354-363	double	AT A PLACE CITED	STUDY 57; STUDY 582	the approved index
+A	354-363	double	OPEN	NOT FOUND	requirement(s)
+A	354-363	double	OPEN	record 1503,1507,1508,1509,1633; OIR 6576,7788,7789,7803,7804; common 79; d:raw/L07_oir.txt 115,116,123; d:raw/L14_treatments.txt 218,219,220; dwip:8197a79a:record 1505,1509,1510,1511,1635; my:V06_labels.txt 192,194,198,203,212	not approved V2 requirements, architecture, design or implementation
+A	354-363	double	AT A PLACE CITED	record 1935; A06 584; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 582; AFR 53	AGREED
+A	354-363	double	AT A PLACE CITED	A06 584; AFR 1934; AFR 1941; OIR 583	AGREED in part
+A	365-368	double	OPEN	DR 338; plan 58; A01 469; A08 793; A09 882,947; A10 726,769; D05 157	with its question, impact, evidence, owner and next action
+A	369-371	double	AT A PLACE CITED	OIR 1898; OIR 1943	Question or discrepancy
+A	369-371	double	AT A PLACE CITED	OIR 1900; OIR 1945	Impact
+A	369-371	double	AT A PLACE CITED	AUDIT 1945; OIR 1899; OIR 1944	Evidence
+A	369-371	double	AT A PLACE CITED	record 1947; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 1902; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 1946; OIR 1901	Owner
+A	369-371	double	AT A PLACE CITED	OIR 1903; OIR 1948	Next action
+A	374-378	double	AT A PLACE CITED	record 1753; dwip:8197a79a:record 1755	as unnumbered events, ... with no C-number, no status of their own
+A	386-389	double	OPEN	record 1847; plan 203; notes 14; d:raw/L18_n_cells.txt 8; dwip:8197a79a:record 1849; my:V03_scan.txt 1907,1908,1909,1910; my:V08_carry.txt 4	15 -> 14
+A	386-389	double	TOO SHORT TO TEST	-	2 -> 7
+A	386-389	double	OPEN	record 1849; AUDIT 326; plan 205; step9res 120; notes 25; d:raw/L18_n_cells.txt 10; dwip:8197a79a:record 1851; my:V08_carry.txt 6	AU4: CONFIRMED (KNOWN DEFECT considered, not given)
+A	386-389	double	OPEN	record 1850; plan 207; step9res 116,122,551,584; notes 30; d:raw/L18_n_cells.txt 11; dwip:8197a79a:record 1852; my:V03_scan.txt 1927; my:V08_carry.txt 7	CONFIRMED 131
+A	386-389	double	OPEN	record 166,186,201,201,202; A11_CNC_GTT_PROTECTION_2026-12-12.md 1828; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 5,2045,2046,2066; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 5,52,217,230,243; A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 1674,1765; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 5,63,1711,1712; A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md 1760,1796,1975,1995,1999; AFR 5,5,5,5,5	answered
+A	386-389	double	OPEN	record 1851,1851,1851,1862; AUDIT 9560; plan 209; step9res 298,301,304,310,588; notes 34,35; handback 101; d:raw/L18_n_cells.txt 12,12,12; d:work/l18_n_cells.py 9,97,99	L1-1735
+A	386-389	double	OPEN	record 1851; plan 209; step9res 309,311,563,588; notes 35; d:raw/L18_n_cells.txt 12; dwip:8197a79a:record 1853; my:V03_scan.txt 1931,1932; my:V08_carry.txt 8	L1-1734
+A	390-392	double	OPEN	record 1851,1851,1851,1862; AUDIT 9560; plan 209; step9res 298,301,304,310,588; notes 34,35; handback 101; d:raw/L18_n_cells.txt 12,12,12; d:work/l18_n_cells.py 9,97,99	L1-1735
+A	393-394	double	AT A PLACE CITED	record 1857; dwip:8197a79a:record 1859	(no recommendation is made here)
+A	395-397	double	AT A PLACE CITED	record 1880; TCR 206; dwip:8197a79a:record 1882	two readings that the committed text does not decide
+A	398-405	double	AT A PLACE CITED	OIR 6576; TCR 206; TCR 206	unnumbered
+A	398-405	double	OPEN	record 1766,1818,1819,1820; d:raw/L17_deviations.txt 50,51,52,67,68; d:work/l17_deviations.py 12,122,185; dwip:8197a79a:record 1768,1820,1821,1822; my:V03_scan.txt 1787; my:V08_carry.txt 30	noted, not numbered
+A	398-405	double	TOO SHORT TO TEST	-	(…)
+A	398-405	double	OPEN	OIR 7918	Both are of the kind of C-19 to C-37
+A	410-415	double	OPEN	NOT FOUND	SCANNED 148 files; FINDINGS 0
+A	416-422	double	AT A PLACE CITED	A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 1228; A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 1226; AFR 1225; AUDIT 1226	commit
+A	423-436	double	AT A PLACE CITED	record 1221; record 1221; record 1221; record 1221	as written
+A	423-436	double	AT A PLACE CITED	record 1221; dwip:8197a79a:record 1223	Commit verified by ChatGPT, as written
+A	451-458	double	AT A PLACE CITED	record 2091; record 2091; dSTART 37; d:raw/L17_deviations.txt 38	python3 -I -B
+A	459-464	double	OPEN	NOT FOUND	raw/<file> (hashed in the hand-back)
+A	459-464	double	AT A PLACE CITED	record 2116; record 2117; d:raw/L19_evidence.txt 67; dwip:8197a79a:record 2118	see the hand-back
+A	459-464	double	AT A PLACE CITED	record 2118; d:raw/L19_evidence.txt 68; dwip:8197a79a:record 2119	python3 -I -B (imported, not run)
+A	459-464	double	AT A PLACE CITED	record 2118; d:raw/L19_evidence.txt 68; dwip:8197a79a:record 2119	none (a module)
+A	459-464	double	TOO SHORT TO TEST	-	-
+A	468-472	double	OPEN	NOT FOUND	Source: raw/<file>, table <name>
+A	468-472	double	OPEN	d:raw/L02_records.txt 359,383; d:raw/L03_kd_severity.txt 58,71; d:raw/L05_points.txt 16,158; d:raw/L07_oir.txt 33,99,127; d:raw/L08_unknowns.txt 5,34,58,72; d:raw/L09_issues.txt 5,31,69,106,149; d:raw/L10_ic_rs.txt 6,45; d:raw/L11_questions.txt 10,66	BEGIN TABLE
+A	468-472	double	OPEN	d:raw/L02_records.txt 370,393; d:raw/L03_kd_severity.txt 69,80; d:raw/L05_points.txt 86,185; d:raw/L07_oir.txt 97,124,215; d:raw/L08_unknowns.txt 26,55,68,89; d:raw/L09_issues.txt 28,66,103,146,179; d:raw/L10_ic_rs.txt 41,63; d:raw/L11_questions.txt 64,79	END TABLE
+A	473-479	double	AT A PLACE CITED	record 2091; dwip:8197a79a:record 2093	Two outputs carry no hash here: raw/L95_insert.txt changes when this index is inserted, and raw/L19_
+A	473-479	double	OPEN	record 2116,2117; d:raw/L19_evidence.txt 66,67; d:work/l19_evidence.py 118; dwip:8197a79a:record 2118; my:V10_repro.txt 14,14	(hashed in the hand-back)
+A	473-479	double	AT A PLACE CITED	record 2091; dwip:8197a79a:record 2093	Both, with raw/L99_selfcheck.txt, are hashed in the drafting helper's hand-back
+A	497-501	double	OPEN	my:V80_repro_runs.txt 28	replaced this run: none
+A	497-501	double	OPEN	d:raw/L95_insert.txt 49; my:V80_repro_runs.txt 28	blocks in raw files: 44; in the record verbatim: 44; placeholders left: 0
+A	497-501	double	OPEN	d:raw/L99_selfcheck.txt 62; repro:raw/L99_selfcheck.txt 62	R10 all list scripts re-run twice with the same bytes: yes
+A	513-518	double	AT A PLACE CITED	d:raw/L99_selfcheck.txt 38	R9 PROGRESS_LOG backup lines of step10-drafter: 26; with SAVED AND VERIFIED: 26
+A	513-518	double	AT A PLACE CITED	repro:raw/L99_selfcheck.txt 38	R9 PROGRESS_LOG backup lines of step10-drafter: 28; with SAVED AND VERIFIED: 28
+A	513-518	double	AT A PLACE CITED	dSELF 100	PROGRESS_LOG holds 26 such lines at the last l99 run
+A	529-535	double	AT A PLACE CITED	PLOG 3; my:V81_branch.txt 16; my:V84_deviations.txt 5	step10-drafter skeleton
+A	529-535	double	AT A PLACE CITED	PLOG 58; my:V81_branch.txt 44; my:V84_deviations.txt 60; my:V84_deviations.txt 61	step10-drafter final
+A	529-535	double	AT A PLACE CITED	handback 8; my:V81_branch.txt 48	There were 29 backups in all
+A	529-535	double	AT A PLACE CITED	AUDIT 32; PLOG 53; PLOG 55; PLOG 57	run at
+A	529-535	double	AT A PLACE CITED	handback 9	PROGRESS_LOG logs 28 of them
+A	543-545	double	AT A PLACE CITED	AUDIT 432	Table rows in that subsection
+A	543-545	double	TOO SHORT TO TEST	-	15
+A	546-548	double	TOO SHORT TO TEST	-	2
+A	549-553	double	AT A PLACE CITED	AUDIT 207	Disposition or outcome, as the part states it
+A	549-553	double	AT A PLACE CITED	AUDIT 305	AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker answered
+A	549-553	double	AT A PLACE CITED	AUDIT 305; AUDIT 6176; dwip:8197a79a:record 204	Resting-exit cancel's result not read; CANCELLED written whatever the broker answered
+A	549-553	double	AT A PLACE CITED	AUDIT 326; AUDIT 6176; plan 205-206; dwip:8197a79a:record 204	CONFIRMED (KNOWN DEFECT considered, not given)
+A	549-553	double	AT A PLACE CITED	AUDIT 326; plan 205-206	AU4: CONFIRMED (KNOWN DEFECT considered, not given)
+A	554-558	double	AT A PLACE CITED	AUDIT 12783	CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; 
+A	554-558	double	AT A PLACE CITED	AUDIT 12779; AUDIT 12783	answered
+A	554-558	double	AT A PLACE CITED	AUDIT 12779; AUDIT 12783	answered
+A	559-563	double	AT A PLACE CITED	AUDIT 9560	the P6 evidence file A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in full (L1-1735, 146 statements)
+A	559-563	double	AT A PLACE CITED	STUDY 1015	P6-S001 to P6-S143 (143) + P6-M01, P6-M02, P6-M03 (3) = 146
+A	559-563	double	OPEN	my:V82_open.txt 37	- P6-Snnn
+A	559-563	double	OPEN	my:V82_open.txt 38	- P6-Mnn
+A	564-570	double	AT A PLACE CITED	record 1883; dwip:8197a79a:record 1885	as printed in row A (AUDIT line 12783, cell N4)
+A	564-570	double	AT A PLACE CITED	AUDIT 12783	OPEN FOR RAMA, preserved 1
+A	564-570	double	AT A PLACE CITED	AUDIT 12783	CORRECTED 1 (Claude's independent check, CC-029)
+A	575-578	double	AT A PLACE CITED	AFR 2136; AUDIT 5665	Actual behaviour and effective value
+A	575-578	double	AT A PLACE CITED	TCR 206	two readings that the committed text does not decide stay unresolved (where the actual-behaviour cel
+A	579-583	double	AT A PLACE CITED	AUDIT 7590; AUDIT 7590; AUDIT 11630; OIR 7589	latent
+A	579-583	double	AT A PLACE CITED	AUDIT 7590; AUDIT 7590; AUDIT 11630; OIR 7589	latent
+A	579-583	double	AT A PLACE CITED	AUDIT 7590; AUDIT 7590; AUDIT 11630; OIR 7589	latent
+A	579-583	double	AT A PLACE CITED	OIR 7593; OIR 7728; OIR 7743; OIR 7758	OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision
+A	579-583	single	AT A PLACE CITED	AUDIT 7590	no "latent" word
+A	579-583	single	AT A PLACE CITED	AUDIT 11630-11631	no severity word: the reach is not established, so "latent" is not supported on the evidence
+A	584-584	double	AT A PLACE CITED	record 1901; dwip:8197a79a:record 1903	This record's points, P-01 onward: none raised
+A	590-598	double	OPEN	checker 87	anything the specification asks for that the record does not cover
+A	590-598	double	AT A PLACE CITED	plan 142-143	with result, classification, severity word, latent label and KNOWN DEFECT position exactly as in the
+A	590-598	double	AT A PLACE CITED	dSTART 118	for Claude's check
+A	590-598	double	OPEN	handback 107	For Claude to confirm
+A	590-598	double	AT A PLACE CITED	common 94-95	Where something needs Claude's or Rama's judgement, record a POINT
+A	600-602	double	OPEN	NOT FOUND	self-check line n
+A	603-607	double	AT A PLACE CITED	dSELF 25; d:raw/L10_ic_rs.txt 24; d:raw/L10_ic_rs.txt 29	Result and classification
+A	603-607	double	AT A PLACE CITED	AUDIT 2394	Intended behaviour and source (HISTORICAL)
+A	603-607	double	AT A PLACE CITED	AUDIT 2394	Actual code path and behaviour (FACT unless marked)
+A	612-614	double	AT A PLACE CITED	record 1896; record 1897; A09 822; AFR 57	latent
+A	612-614	double	AT A PLACE CITED	record 821; dwip:8197a79a:record 823	AUDIT IDs
+A	623-626	double	AT A PLACE CITED	record 1486; dwip:8197a79a:record 1488	8 passages
+A	627-630	double	AT A PLACE CITED	backup 73	identifier scan; nothing pushed
+A	636-639	double	OPEN	AFR 1045; step9res 401; drafter 139	Save
+A	636-639	double	OPEN	NOT FOUND	stands first in
+A	647-650	double	OPEN	step9res 442; common 133; drafter 101,135; handback 80; PLOG 2,59,86; dwip:8197a79a:record 3,7; my:V84_deviations.txt 64,138,142	STATUS: IN PROGRESS
+A	651-657	double	AT A PLACE CITED	dSTART 108	between 23:36 and 23:40 IST, and 21-Dec-2026 00:07 and 00:18 IST
+A	651-657	double	AT A PLACE CITED	handback 112; dSTART 109-110	Each was corrected in the next log line
+A	651-657	double	AT A PLACE CITED	PLOG 44	00:08 ... section 21 written
+A	658-660	double	AT A PLACE CITED	handback 113; dSTART 112	time python3 -I -B .../l99_selfcheck.py
+A	661-663	double	AT A PLACE CITED	PLOG 53	run at 00:19 IST, logged now
+A	661-663	double	AT A PLACE CITED	PLOG 55	run at 00:30 IST, logged now
+A	664-666	double	AT A PLACE CITED	PLOG 7; my:V84_deviations.txt 10	logged at 23:31 IST
+A	664-666	double	AT A PLACE CITED	PLOG 31; my:V84_deviations.txt 34	line written at 23:56 IST
+A	667-672	double	AT A PLACE CITED	PLOG 20; PLOG 22	counts unchanged
+A	667-672	double	AT A PLACE CITED	PLOG 30	re-run with an added count
+A	667-672	double	AT A PLACE CITED	d:raw/L07_oir.txt 31	... 61 of 61
+A	667-672	double	AT A PLACE CITED	d:raw/L07_oir.txt 32; my:V02_entries.txt 21	... 22 of 22
+A	667-672	double	AT A PLACE CITED	PLOG 32	13.1 grouping corrected to all 27 headings before use
+A	676-678	double	AT A PLACE CITED	dwip:8197a79a:record 7	STATUS: IN PROGRESS
+A	676-678	double	AT A PLACE CITED	dwip:8197a79a:record 7	**Date:** STATUS: IN PROGRESS
+A	676-678	double	AT A PLACE CITED	record 5	**Date:** 21-Dec-2026 (IST; first complete version of this DRAFT; drafting started on 20-Dec-2026)
+A	676-678	double	AT A PLACE CITED	PLOG 8	Date pending
+A	679-680	double	AT A PLACE CITED	record 166; STUDY 582; dwip:8197a79a:record 168	is answered by the approved index
+A	679-680	double	AT A PLACE CITED	record 166	(the STUDY's words, STUDY line 582)
+A	679-680	double	AT A PLACE CITED	record 320; dwip:8197a79a:record 322	the approved A01 to A10 AUDITs and RECONCILED TOPIC RECORDS
+A	681-685	double	AT A PLACE CITED	dwip:8197a79a:record 325	Earlier topics' approved records and registers were a family of their own (
+A	681-685	double	AT A PLACE CITED	dwip:8197a79a:record 325	, AUDIT line 1059)
+A	681-685	double	AT A PLACE CITED	record 323	The intent-source family
+A	681-685	double	AT A PLACE CITED	record 323	was searched as a family of its own (AUDIT section 3, line 1059: 7 parts with a search entry; 3 IS n
+A	688-689	double	AT A PLACE CITED	A09 323	IN PROGRESS
+A	688-689	double	AT A PLACE CITED	record 320; record 323; DR 324; DR 324	approved
+A	690-692	double	OPEN	handback 93	l99's quotation check was corrected. Its first version gave 33 false
+A	690-692	double	OPEN	record 9,32,55,65,76; A11_CNC_GTT_PROTECTION_2026-12-12.md 1798; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 871,1844; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 401; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 1185,1532; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 865,1426,1473,1529,1606; A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md 1597; AFR 5,105,358,393,415	results
+A	693-695	double	AT A PLACE CITED	dSELF 112	R1 gained the field-mapping checks
+A	693-695	double	AT A PLACE CITED	dSELF 112	Two code lines were wrapped
+A	704-705	double	OPEN	dSTART 97; my:V84_deviations.txt 264	(recorded as they happen)
+A	707-711	double	OPEN	d:work/l14_treatments.py 8	record line n
+A	714-717	double	AT A PLACE CITED	record 9; record 539; A02 470; A02 470	classification
+A	718-722	double	AT A PLACE CITED	plan 142-143	with result, classification, severity word, latent label and KNOWN DEFECT position exactly as in the
+A	718-722	double	AT A PLACE CITED	D08 145; OIR 142; plan 143; drafter 123	as in
+A	718-722	double	OPEN	record 381,786,787,796,801; AUDIT 61,1638,1682,1722,1776; ISRC 713,714,723,728,731; dSELF 25; d:raw/L02_records.txt 406,413; d:raw/L10_ic_rs.txt 14,15,24,29,32; d:work/l02_records.py 6,10; d:work/l03_kd_severity.py 7,82	Result and classification
+A	729-731	double	AT A PLACE CITED	record 1544; dwip:8197a79a:record 1546	Records named in the summary row
+A	729-731	double	OPEN	record 1291; d:raw/L14_treatments.txt 9; dwip:8197a79a:record 1293; my:V03_inventory.txt 30; my:V03_scan.txt 1039,1040	Treatment cell (AFR cell 14)
+A	729-731	double	OPEN	NOT FOUND	standard form, all N
+A	732-736	double	AT A PLACE CITED	OIR 6578	AUDIT IDs
+A	732-736	double	AT A PLACE CITED	OIR 6581	MATCH, no batch: GT-43, GT-47
+A	732-736	double	AT A PLACE CITED	OIR 6582	MATCH, no batch: XF-48
+A	732-736	double	AT A PLACE CITED	OIR 6591	FP-04 (also FP-15, FP-03)
+A	732-736	double	AT A PLACE CITED	OIR 6604	SB-06, with SB-05
+A	737-740	double	AT A PLACE CITED	drafter 110-111	each cell's text is the source's text
+A	737-740	double	AT A PLACE CITED	plan 119	Summarise and cite
+A	744-745	double	AT A PLACE CITED	record 1323; dwip:8197a79a:record 1325	standard form 1 of 2 (other wording listed below the table)
+A	752-753	double	OPEN	record 1175; d:raw/L13_decisions.txt 5; d:work/l13_decisions.py 94; dwip:8197a79a:record 1177; my:V03_inventory.txt 27	Date, as written
+A	752-753	double	TOO SHORT TO TEST	-	-
+A	754-756	double	OPEN	record 54,1171,1173,1282,1286; AFR 5,5,5,5,5; OIR 6576,6576,6576,6576,6576; dSELF 34; d:raw/L04_afr.txt 5,6,7,8,9; d:raw/L13_decisions.txt 3; d:raw/L14_treatments.txt 93; d:work/l13_decisions.py 4,8,46,56	A11 treatment decisions
+A	754-756	double	AT A PLACE CITED	AFR 1976	), 18-Dec-2026. By Rama's plan change
+A	762-764	double	AT A PLACE CITED	record 201; dwip:8197a79a:record 203	This equals AUDIT 14.3's row A as committed
+A	762-764	double	AT A PLACE CITED	record 1883; dwip:8197a79a:record 1885	as printed in row A (AUDIT line 12783, cell N4)
+A	762-764	double	AT A PLACE CITED	record 201; record 1883; dwip:8197a79a:record 203; dwip:8197a79a:record 1885	OPEN FOR RAMA 1 (A-005); answered 1 (A-097); allocation note 1 (A-103); CORRECTED 1 (A-137)
+A	765-766	double	AT A PLACE CITED	AUDIT 12783	OPEN FOR RAMA, preserved 1
+A	765-766	double	AT A PLACE CITED	AUDIT 12783	CORRECTED 1 (Claude's independent check, CC-029)
+A	772-773	double	AT A PLACE CITED	record 1221; dwip:8197a79a:record 1223	ISSUE findings, treatment and groups, as written
+A	772-773	double	AT A PLACE CITED	record 1224; dwip:8197a79a:record 1226	20 T1, nine groups
+A	772-773	double	AT A PLACE CITED	record 1230; dwip:8197a79a:record 1232	17 T1, eight groups
+A	774-775	double	AT A PLACE CITED	TCR 206	the 20 AU1 ISSUE findings given T1 in nine treatment groups
+A	774-775	double	AT A PLACE CITED	TCR 206	the 17 AU7 ISSUE findings given T1 in eight treatment groups
+A	776-777	double	OPEN	record 283,906,909,1085,1123; A11_CNC_GTT_PROTECTION_2026-12-12.md 5,5,5,7; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 5,5,7,327,348; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 5,5,5,7,229; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 42; A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 5,5,5,7,613; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 5,5,7,943; A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md 5,5,7	as written
+A	781-784	double	AT A PLACE CITED	record 84; record 85; record 86; record 87	(FACT)
+A	781-784	double	AT A PLACE CITED	record 172; dwip:8197a79a:record 174	(FACT and INTERPRETATION)
+A	785-788	double	OPEN	record 67,68,69,70,71; A11_CNC_GTT_PROTECTION_2026-12-12.md 117,1179,1238,1346,1924; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 405,1688; A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md 115,234,626,1356,1361; AFR 164,421,963,967,967; AUDIT 1770,2044,2945; step9res 565,567; d:raw/L03_kd_severity.txt 82	(FACT)
+A	789-791	double	OPEN	record 66,72,91,115,117; A11_CNC_GTT_PROTECTION_2026-12-12.md 246,340,349,460,476; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 460,475,590,806,825; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 229,240,292; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 894,897,900; A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md 252,262,286,355,1369; AFR 767,829,831,870,981; AUDIT 3166,3349,3486,3632,3662	FACT and INTERPRETATION
+A	795-798	double	AT A PLACE CITED	record 1221; record 1221; record 1221; record 1221	as written
+A	799-802	double	AT A PLACE CITED	common 119-120	write commit IDs and SHA-256 values in full (40 or 64 lower-case hex) or as their first 8 characters
+A	799-802	double	OPEN	checker 64	Each such place is a DIFFERENCE.
+A	821-822	double	AT A PLACE CITED	record 2091; dwip:8197a79a:record 2093	Two outputs carry no hash here: raw/L95_insert.txt changes when this index is inserted, and raw/L19_
+A	823-825	double	AT A PLACE CITED	record 2116; record 2117; d:raw/L19_evidence.txt 66; d:raw/L19_evidence.txt 67	(hashed in the hand-back)
+A	830-831	double	AT A PLACE CITED	d:raw/L99_selfcheck.txt 38	R9 PROGRESS_LOG backup lines of step10-drafter: 26; with SAVED AND VERIFIED: 26
+A	832-835	double	AT A PLACE CITED	repro:raw/L99_selfcheck.txt 38	R9 PROGRESS_LOG backup lines of step10-drafter: 28; with SAVED AND VERIFIED: 28
+A	841-842	double	AT A PLACE CITED	dSTART 109-110	Each was corrected in the next log line, which names the actual time; no line was rewritten.
+A	843-845	double	AT A PLACE CITED	PLOG 44	21-Dec-2026 00:08 IST step10-drafter section 21 written
+A	864-866	double	OPEN	step9res 442; common 133; drafter 101,135; handback 80; PLOG 2,59,86; dwip:8197a79a:record 3,7; my:V84_deviations.txt 64,138,142	STATUS: IN PROGRESS
+A	867-868	double	OPEN	record 1929,1941; AUDIT 178,13030; DR 493; OIR 4502; TCR 5,5,5,5,5; step9res 442; common 133,135; drafter 101,135	IN PROGRESS
+A	867-868	double	OPEN	record 3,7,32,166,320; A11_CNC_GTT_PROTECTION_2026-12-12.md 3,8; A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md 3,8; A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md 3,5,8,1503,2040; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 3,8,17,1556,1679; A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 3,8; A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md 3,5,8,1707,1712; A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md 3,8	approved
+A	872-872	double	AT A PLACE CITED	dSTART 97	## Deviations and events during the run (recorded as they happen)
+A	873-875	double	OPEN	dSTART 118; my:V84_deviations.txt 181,270	Reading noted
+A	880-882	double	AT A PLACE CITED	record 1486; dwip:8197a79a:record 1488	8 passages
+A	886-891	double	OPEN	record 1538,1551,1552,1553,1554; A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md 2400,2408,2416,2424,2432; AFR 799,800,837,1093,1097; AUDIT 1295,1296,1297,1298,1299; ISRC 782,782; OIR 5,16,28,29,30; TCR 21,40; step9res 132	History
+A	886-891	double	AT A PLACE CITED	record 2091; dwip:8197a79a:record 2093	Two outputs
+A	886-891	single	OPEN	record 1538; dwip:8197a79a:record 1540; my:V03_scan.txt 1554	"History": 47
+A	892-895	double	AT A PLACE CITED	STUDY 284	P2-S206, P2-S207 (UNKNOWN / NOT ESTABLISHED)
+A	892-895	double	AT A PLACE CITED	A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md 1793	[HISTORICAL]
+A	892-895	double	AT A PLACE CITED	STUDY 718	HISTORICAL legacy texts: U-18
+A	892-895	double	AT A PLACE CITED	AUDIT 2797	HISTORICAL; runtime UNKNOWN / NOT ESTABLISHED
+A quotations: 347; AT A PLACE CITED 242; BY READING (listed) 0; TOO SHORT TO TEST 10; OPEN 95
+A items with an odd number of double quotation marks: 0 []
+
+B. IDs NAMED IN THE REPORT (family | distinct | found | not found)
+B	record ID	28	28	not found: []
+B	OIR entry	20	20	not found: []
+B	STUDY UNKNOWN item	3	3	not found: []
+B	AUDIT 2.2 to 2.5 key	13	13	not found: []
+B	C-number	10	10	not found: []
+B	decision	4	4	not found: []
+B	step-9 item	4	4	not found: []
+B	STUDY statement	24	24	not found: []
+B	IC row	0	0	not found: []
+B	RS row	1	1	not found: []
+B	CC number	1	1	not found: []
+B	records observation	1	1	not found: []
+B	batch or group	3	3	not found: []
+B	candidate cell	5	5	not found: []
+B	point	1	1	not found: []
+B	H34	1	1	not found: []
+B	U-item	1	1	not found: []
+B	drafter deviation	5	5	not found: []
+B	treatment	2	2	not found: []
+B	check	6	6	not found: []
+B	my START_LOG events (E-numbers)	0	0	not found: []
+B	my differences (S10-X)	16	16	not defined in section 8: []; defined but not named elsewhere: []
+B	hexadecimal tokens of 8, 40 or 64 characters	48	SHA-256 of a pinned or listed file 26; commit in REPO 4; commit in DWIP 11; my backup (backup script's output) 0; in my raw files or the hand-back 7; NOT FOUND 0	not found: []
+
+C1. LISTED CLAIMS (report place | raw file | pattern | result)
+C1	R01	V01_records.txt	^Total: ISSUE 194, UNKNOWN 14, MATCH 125, records 333$	MATCHES
+C1	R01, S10-X01	V01_records.txt	FACT, HISTORICAL or INTERPRETATION: 167 of 212 \(ISSUE 157, UNKNOWN 8, MATCH blocks 2\)$	MATCHES
+C1	R01, S10-X01	V01_records.txt	classification label \(FACT, HISTORICAL or INTERPRETATION\): 0 of 194$	MATCHES
+C1	R01, S10-X01	V01_records.txt	^  L08_UNKNOWN_RECORDS rows naming FACT, HISTORICAL or INTERPRETATION in any cell: 0 of 14$	MATCHES
+C1	R01	V01_records.txt	record 212/208/4\tmine 212/208/4	MATCHES
+C1	R01	V01_records.txt	section A: 333 record lines; .*: 0$	MATCHES
+C1	R01	V01_records.txt	section B: 35 part-and-class lines; lines whose ID set differs from mine: 0$	MATCHES
+C1	R02	V02_entries.txt	rows 61; equal to A11-01\.\.A11-61 once each, in order: True	MATCHES
+C1	R02, S10-X02	V02_entries.txt	rows whose source order differs from sorted order: 4 of 61; .*: 2$	MATCHES
+C1	R02, S10-X02	V02_entries.txt	: 193; other wording: 1 \[\('SB-03', 2193	MATCHES
+C1	R02	V02_entries.txt	rows 80; AFR groups 80; same groups in the same order: True	MATCHES
+C1	R02	V02_entries.txt	rows 22; equal to A11-62\.\.A11-83 once each, in order: True	MATCHES
+C1	R02	V02_entries.txt	rows 14; equal to the 14 UNKNOWN records in AUDIT order: True	MATCHES
+C1	R02	V02_entries.txt	: 174 of 194; the others \(20\)	MATCHES
+C1	R02	V02_entries.txt	L09 rows checked: 194; treatment and OIR columns: ALL EQUAL	MATCHES
+C1	R03	V03_counts.txt	^claims checked: 249; AGREE 248; other 1$	MATCHES
+C1	R03	V03_counts.txt	^phrases outside the claims: 131$	MATCHES
+C1	R03, S10-X04	V03_counts.txt	L13_BATCHES: 26 rows \(mine 26\); .*: 22 of 26$	MATCHES
+C1	R03, S10-X04	V03_counts.txt	record \('Part AU4', '1976', '-', '37', '0', '0'\); mine \('Part AU4', '1976', '18-Dec-2026'	MATCHES
+C1	R03, S10-X04	V03_counts.txt	record \('Part AU5', '2027', '-', '27', '0', '0'\); mine \('Part AU5', '2027', '18-Dec-2026'	MATCHES
+C1	R03, S10-X04	V03_counts.txt	record \('Part AU6', '2065', '-', '30', '0', '0'\); mine \('Part AU6', '2065', '19-Dec-2026'	MATCHES
+C1	R03, S10-X04	V03_counts.txt	record \('Part AU7', '2109', '-', '17', '0', '0'\); mine \('Part AU7', '2109', '19-Dec-2026'	MATCHES
+C1	R03	V03_inventory.txt	^A\t207\tL05_NOT_CONFIRMED\t67\t	MATCHES
+C1	R04	V04_citations.txt	^prose quotations: 201; AT PLACE 91; AT PLACE \(a citation of the same line\) 26; AT PLACE \(the citation of t	MATCHES
+C1	R04	V04_citations.txt	^C line citations: 373; outside their file: 0; .*: 49, of them an ID at the line \(or the next two\) 48, none 	MATCHES
+C1	R04	V04_citations.txt	^D section citations read: 270; with no heading of that number: 0$	MATCHES
+C1	R04	V04_citations.txt	^E record ID: 334 distinct in the record; not found: 0	MATCHES
+C1	R04	V04_citations.txt	^E 2\.2 to 2\.5 key: 306 distinct in the record; not found: 19 	MATCHES
+C1	R04	V04_citations.txt	^F distinct tokens: 118; commits 36 \(not an ancestor of 10a51ac6: 0 \[\]\); SHA-256 prefixes of pinned or lis	MATCHES
+C1	R04	V04_citations.txt	^G header SHA-256 prefixes checked: 33; name and commit agree: 33; other: 0$	MATCHES
+C1	R04, S10-X06	V04_citations.txt	^B\tL13_COMMITS\t9 rows; cells not found in TCR line 206: 7$	MATCHES
+C1	R05	V05_parts.txt	^C3 statements with a label in the evidence files: 1065 \(FACT 815, FACT; INTERPRETATION 1, HISTORICAL 5, INTE	MATCHES
+C1	R05	V05_parts.txt	^C3 entries: 79; .*: 44; other: 35$	MATCHES
+C1	R05, S10-X07	V05_parts.txt	^C3c entries: 23$	MATCHES
+C1	R09	V09_security.txt	^A files read: 85; findings outside work/cache/: 0; findings inside work/cache/ .*: 0$	MATCHES
+C1	R09, S10-X08	V09_security.txt	^B record: 119 places \(28 distinct tokens: .*inside quoted or 'as written' text: 13; in the file's own words:	MATCHES
+C1	R09, S10-X09	V09_security.txt	^B draft/START_LOG\.md: 33 places \(17 distinct tokens	MATCHES
+C1	R09, S10-X10	V09_security.txt	^B draft/DRAFTER_SELF_CHECK_2026-12-20\.txt: 5 places \(2 distinct tokens: [0-9a-f]{7} x4, [0-9a-f]{7} x1\); i	MATCHES
+C1	part F, S10-X13	V84_deviations.txt	^A\t44\t00:08\t00:07:53 step10-drafter section 21\t.*STAMPED AFTER THE SAVE THAT FIRST HOLDS IT$	MATCHES
+C1	part F, S10-X13	V84_deviations.txt	^A lines flagged: \[10, 14, 42, 44, 50\]$	MATCHES
+C1	part F, S10-X16	V84_deviations.txt	^H\t- D1,\tfirst in the save of 23:18:43 \(27f2f654\)$	MATCHES
+C1	part F, S10-X16	V84_deviations.txt	^H\t- D4,\tfirst in the save of 00:36:01 \(3b75837b\)$	MATCHES
+C1	part F, S10-X16	V84_deviations.txt	^H\t- Reading noted\tfirst in the save of 00:30:15 \(8de40bf9\)$	MATCHES
+C1 claims: 43; matched: 43; not matched: 0
+
+C2. OTHER NUMBERS OF THE REPORT (report lines | section | number | where present)
+C2	3-9	S1	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	3-9	S1	8	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	11-14	S1	85	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	15-19	S1	33	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	22-33	S1	57	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_scan.txt,V05_par
+C2	22-33	S1	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	35-35	S2	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	37-48	R01	174	another raw file of mine: V02_entries.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,
+C2	37-48	R01	121	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	50-51	R01	121	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	98-99	R02	24	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V05_p
+C2	223-243	R04	120	another raw file of mine: V03_scan.txt,V05_parts.txt,V06_labels.txt,V84_deviations.txt
+C2	244-252	R04	1099	another raw file of mine: V03_scan.txt
+C2	258-261	R04	287	another raw file of mine: V84_deviations.txt
+C2	287-295	R05	82	another raw file of mine: V00_pins.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	410-415	R09	148	another raw file of mine: V01_records.txt,V03_counts.txt,V03_scan.txt,V05_parts.txt
+C2	473-479	R10	23	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	600-602	S6	6	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	603-607	S6	167	another raw file of mine: V00_pins.txt,V01_records.txt,V03_scan.txt
+C2	603-607	S6	212	another raw file of mine: V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,
+C2	603-607	S6	121	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	608-611	S6	201	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V0
+C2	608-611	S6	120	another raw file of mine: V03_scan.txt,V05_parts.txt,V06_labels.txt,V84_deviations.txt
+C2	608-611	S6	6	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	608-611	S6	17	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	608-611	S6	58	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	612-614	S6	20	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	612-614	S6	1099	another raw file of mine: V03_scan.txt
+C2	615-619	S6	373	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	615-619	S6	49	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	615-619	S6	48	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	615-619	S6	290	another raw file of mine: V00_pins.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V80_rep
+C2	620-622	S6	36	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_scan.txt,V04_cit
+C2	623-626	S6	16	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	623-626	S6	249	another raw file of mine: V03_counts.txt,V03_scan.txt,V05_parts.txt
+C2	623-626	S6	248	another raw file of mine: V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	623-626	S6	8	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	627-630	S6	29	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	698-703	S7	128	another raw file of mine: V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	707-711	S8	8	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	707-711	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	707-711	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	714-717	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	714-717	S8	11	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	714-717	S8	194	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	714-717	S8	14	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	714-717	S8	125	another raw file of mine: V01_records.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V80_
+C2	718-722	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	718-722	S8	167	another raw file of mine: V00_pins.txt,V01_records.txt,V03_scan.txt
+C2	718-722	S8	212	another raw file of mine: V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,
+C2	718-722	S8	157	another raw file of mine: V01_records.txt,V05_parts.txt,V80_repro_changes.txt
+C2	718-722	S8	8	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	718-722	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	729-731	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	729-731	S8	79	another raw file of mine: V00_pins.txt,V02_entries.txt,V03_scan.txt,V05_parts.txt,V06_labels.txt,V09_secur
+C2	729-731	S8	80	another raw file of mine: V00_pins.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	732-736	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	732-736	S8	5	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	732-736	S8	61	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	732-736	S8	194	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	732-736	S8	193	another raw file of mine: V02_entries.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,
+C2	744-745	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	744-745	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	744-745	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	746-747	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	752-753	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	754-756	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	757-758	S8	37	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	757-758	S8	27	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	757-758	S8	30	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	757-758	S8	17	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	757-758	S8	0	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	757-758	S8	0	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	762-764	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	762-764	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	762-764	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	762-764	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	762-764	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	765-766	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	765-766	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	765-766	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	772-773	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	772-773	S8	20	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	772-773	S8	17	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	774-775	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	774-775	S8	20	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	774-775	S8	17	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	781-784	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	781-784	S8	23	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	781-784	S8	98	another raw file of mine: V00_pins.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V05_parts.txt,V80_rep
+C2	781-784	S8	99	another raw file of mine: V00_pins.txt,V04_citations.txt,V05_parts.txt,V10_repro.txt,V80_repro_changes.txt
+C2	781-784	S8	100	another raw file of mine: V03_counts.txt,V03_scan.txt,V05_parts.txt
+C2	781-784	S8	112	another raw file of mine: V03_scan.txt,V04_citations.txt,V05_parts.txt,V84_deviations.txt
+C2	781-784	S8	113	another raw file of mine: V03_scan.txt,V05_parts.txt,V06_labels.txt,V84_deviations.txt
+C2	781-784	S8	127	another raw file of mine: V03_scan.txt,V05_parts.txt,V81_branch.txt,V84_deviations.txt
+C2	781-784	S8	128	another raw file of mine: V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	781-784	S8	129	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V0
+C2	781-784	S8	142	another raw file of mine: V03_scan.txt,V05_parts.txt,V06_labels.txt
+C2	781-784	S8	143	another raw file of mine: V03_scan.txt,V05_parts.txt,V82_open.txt
+C2	781-784	S8	144	another raw file of mine: V00_pins.txt,V03_scan.txt,V05_parts.txt
+C2	781-784	S8	158	another raw file of mine: V03_counts.txt,V03_scan.txt,V05_parts.txt
+C2	781-784	S8	170	another raw file of mine: V00_pins.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V81_bra
+C2	781-784	S8	174	another raw file of mine: V02_entries.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,
+C2	781-784	S8	175	another raw file of mine: V04_citations.txt,V05_parts.txt,V84_deviations.txt
+C2	781-784	S8	177	another raw file of mine: V00_pins.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V05_parts.txt,V80_rep
+C2	781-784	S8	10	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	781-784	S8	178	another raw file of mine: V03_scan.txt,V05_parts.txt,V06_labels.txt
+C2	781-784	S8	11	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	781-784	S8	179	another raw file of mine: V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	781-784	S8	12	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	781-784	S8	180	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V05_parts.txt,V81_branch.txt
+C2	781-784	S8	13	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	781-784	S8	173	another raw file of mine: V03_scan.txt,V05_parts.txt
+C2	781-784	S8	176	another raw file of mine: V03_scan.txt,V05_parts.txt
+C2	785-788	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	785-788	S8	10	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	785-788	S8	12	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	785-788	S8	13	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	789-791	S8	16	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	789-791	S8	23	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	795-798	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	795-798	S8	28	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_p
+C2	795-798	S8	7	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	795-798	S8	119	another raw file of mine: V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,
+C2	795-798	S8	13	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	795-798	S8	106	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V0
+C2	799-802	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	799-802	S8	40	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	799-802	S8	64	another raw file of mine: V00_pins.txt,V02_entries.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V09_s
+C2	799-802	S8	8	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	799-802	S8	27	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	807-808	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	807-808	S8	7	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	807-808	S8	33	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	809-809	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	814-815	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	814-815	S8	7	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	814-815	S8	5	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	816-816	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	821-822	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	823-825	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	830-831	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	830-831	S8	26	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	830-831	S8	26	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	832-835	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	832-835	S8	28	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_p
+C2	832-835	S8	28	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_p
+C2	836-837	S8	26	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	836-837	S8	28	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_p
+C2	836-837	S8	61	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	836-837	S8	23	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	841-842	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	843-845	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	850-854	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	850-854	S8	16	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	850-854	S8	69	another raw file of mine: V00_pins.txt,V02_entries.txt,V03_counts.txt,V03_scan.txt,V06_labels.txt,V09_secu
+C2	850-854	S8	23	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	850-854	S8	21	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	850-854	S8	21	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	850-854	S8	7	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	850-854	S8	166	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V0
+C2	850-854	S8	128	another raw file of mine: V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt
+C2	850-854	S8	58	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	850-854	S8	34	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	850-854	S8	11	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	850-854	S8	38	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	855-856	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	862-863	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	864-866	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	864-866	S8	7	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	864-866	S8	3	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	872-872	S8	1	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	873-875	S8	2	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	879-879	S9	9	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	880-882	S9	290	another raw file of mine: V00_pins.txt,V03_counts.txt,V03_scan.txt,V04_citations.txt,V05_parts.txt,V80_rep
+C2	880-882	S9	8	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	880-882	S9	8	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	883-885	S9	131	another raw file of mine: V03_counts.txt,V03_inventory.txt,V03_scan.txt,V05_parts.txt,V06_labels.txt,V08_c
+C2	883-885	S9	17	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	883-885	S9	58	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	883-885	S9	9	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2	886-891	S9	249	another raw file of mine: V03_counts.txt,V03_scan.txt,V05_parts.txt
+C2	886-891	S9	47	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_scan.txt,V04_cit
+C2	902-904	S9	23	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	902-904	S9	7	another raw file of mine: V00_pins.txt,V01_records.txt,V02_entries.txt,V03_counts.txt,V03_inventory.txt,V0
+C2	902-904	S9	16	another raw file of mine: V00_pins.txt,V01_records.txt,V03_counts.txt,V03_inventory.txt,V03_scan.txt,V04_c
+C2 numbers: 1051; in the section's raw files: 865; in another raw file of mine: 186; by reading: 0; open: 0
+
+D. COMMIT IDs AND SHA-256 VALUES IN MY OWN FILES (lengths other than 8, 40 and 64)
+D	check/A11_STEP10_CHECK_2026-12-21.txt	quoted from the drafting helper's files 50; quoted from a committed file 0; MY OWN 0
+D	check/raw/V03_inventory.txt	quoted from the drafting helper's files 1; quoted from a committed file 0; MY OWN 0
+D	check/raw/V03_scan.txt	quoted from the drafting helper's files 29; quoted from a committed file 0; MY OWN 0
+D	check/raw/V04_citations.txt	quoted from the drafting helper's files 2; quoted from a committed file 0; MY OWN 0
+D	check/raw/V05_parts.txt	quoted from the drafting helper's files 1; quoted from a committed file 0; MY OWN 0
+D	check/raw/V06_labels.txt	quoted from the drafting helper's files 2; quoted from a committed file 0; MY OWN 0
+D	check/raw/V09_security.txt	quoted from the drafting helper's files 204; quoted from a committed file 0; MY OWN 0
+D	check/raw/V10_repro.txt	quoted from the drafting helper's files 2; quoted from a committed file 0; MY OWN 0
+D	check/raw/V80_repro_changes.txt	quoted from the drafting helper's files 1; quoted from a committed file 0; MY OWN 0
+D	check/raw/V84_deviations.txt	quoted from the drafting helper's files 50; quoted from a committed file 0; MY OWN 0
+D tokens of another length in my own words: 0 []
+D check/repro/ (copies of the drafting helper's files and their outputs) and check/work/cache/ (copies of committed files) are not my own words and are not counted here.
+
+E. MY FILES (path | lines | SHA-256)
+E	check/A11_STEP10_CHECK_2026-12-21.txt	910	78032666a11604ed69b87960acd3184a1c010757c3f5a38bc0c55ce8c3508f60
+E	check/START_LOG.md	282	4f34e4c41f677f7ba3fd6e3e7f58679b8a4c81d3f68de3f5947bafb3822a3131
+E	check/work/lib.py	285	d60f8c57a883568da5db32c6fb29569663c417a55fcaa9053824485b0fcaab26
+E	check/work/v00_pins.py	178	62f4eb37660a847daac2e8628d4b567d1288fca24d56ff54da46ce98aa5c4deb
+E	check/work/v01_records.py	549	ac9375004331d1a66b117010c514b3a56d884716323bf0c12898416e470bc27f
+E	check/work/v02_entries.py	438	dea9e309bfe8518092bbcd9a7241fad4e2a85d351b4b13ca3ef8e7d89ce2bd67
+E	check/work/v03_counts.py	1128	559af610077394c3e215c721ef8829386716ca75b477e628fd2c3a4488dbe2c1
+E	check/work/v03_inventory.py	83	898a1fbed8f2095697600d07df62aea62d7dc3d83771c7783f8bb7136dc4890b
+E	check/work/v03_load.py	20	b3703225086a219fc5eb8cd54350e54da2cffeae32a9ec308889c20dbdf4ea9f
+E	check/work/v03_scan.py	44	6c6cc586d31f36cf0fa5a3fd3381d43ef1017292c22a842e2b361f136f32d654
+E	check/work/v04_citations.py	729	f93d1846cdbe8193e32c1c1045ed2b11a10f9a22bc75aa5dda67a8e8d87eccc1
+E	check/work/v05_parts.py	386	f6972dd9521b103292fe0e2078c6cbbfc54a658c2f4bc3a245871299f3ed7c16
+E	check/work/v06_labels.py	149	048d46638983ddf0e5588e2b9b2961b96bc22224690fbddc8d3501dd190c8f5b
+E	check/work/v07_fields.py	118	4f0266f7ba27d86d60076889b396148fe2cbdd6b795620bbfd85850c6a04926c
+E	check/work/v08_carry.py	238	c8acb0f87c011160adfcd0825bd053db581ada917eb5d9cdff8d8a34e81b58b3
+E	check/work/v09_security.py	182	a221b6cf50d87de0ab823173d602a1d0db912b72c80a30e5dfa7736f59da568e
+E	check/work/v10_repro.py	281	cfbd363c1d52bbb71a71c17c12aa56cc2eeebaaf5e3e769553666d6b5366001e
+E	check/work/v80_compare.py	210	f4b53e6bd99515f80277a00dcf8dbce25837028b257840636273c5e2032fc391
+E	check/work/v80_repro.py	129	be691603da2fe11900b209c35b66c8679b09fd7b467920901ed776abc25541ac
+E	check/work/v81_branch.py	161	930c6a7149c33526a80f5bb36736e1f8d16dd893d14d53d1c1e41058a2d29501
+E	check/work/v82_open.py	244	a01e51ed2648266db874a531ec2ff1ce2c041b2f1d6d383d0d23f33076f0472d
+E	check/work/v84_deviations.py	320	37c8a6736623c5dfe3309828645a2003cda3a3f9e42cf1e6c981fb10da639349
+E	check/work/v99_data.py	63	c7a0013adc7b6cb92c661072ffa2ade4f09dd205d55e47e6543e1f6d5058a77d
+E	check/work/v99_selfcheck.py	491	d58d5319f788208de9c641e78309a8a0d0ecfe3867ea0a2ab06610b0bca8b5d7
+E	check/raw/V00_pins.txt	151	9c614efe98ddc713526dc13361af4cf56f320a645fe3dc23831f9ad129e8362f
+E	check/raw/V01_records.txt	686	1df707bab33eaf283c2055dff535ff94cf3a761960928e0c25bf22671cbdec29
+E	check/raw/V02_entries.txt	76	802e673547e9620610601b493fb9ed0bdafc4e77993037ec25720d54e0a3b00a
+E	check/raw/V03_counts.txt	505	41fe3919d7791cbc469473d1b1396e6bd2245838abd24e188894fe609cda64d2
+E	check/raw/V03_inventory.txt	310	94fa0f23f8b6245740a07fefe0f354cdd9c996c556f888bd7f09fe54aeda5fd5
+E	check/raw/V03_scan.txt	2130	fe7ae16936ce11087975595db8cd0544af01713479de4bb0aabe5801da20161b
+E	check/raw/V04_citations.txt	276	c397b20d2f5e2f05fe349d9040481720acaeab8feb44f6007f4610b0e00f8dc4
+E	check/raw/V05_parts.txt	531	c952bea3d81c14ae99f259cd7bde84177392643756324a17d368485bd1d2696a
+E	check/raw/V06_labels.txt	283	701cc7cf2f8545e36dc5a34ebeb2645edde023077a9e69022ee005ee38a5327d
+E	check/raw/V07_fields.txt	25	448a454889f80398683ed3d674dc5aecc05eb17be318c520d11bfc08bcf3d1e5
+E	check/raw/V08_carry.txt	59	c10d84f8d9b2ad945d905d540d1e111519616d8a4ffd0093c9424862c60f1a01
+E	check/raw/V09_security.txt	166	47e980d5db639e7e5c28ebb0fa12435e227093f9198748209acbd83b7656704f
+E	check/raw/V10_repro.txt	29	ccf825263651bca9dca4ac2d1cc91a9d225f0dc2604a569064f0dd6c78811c59
+E	check/raw/V80_repro_changes.txt	87	bb3ca1533fd3e995d935717b4bb38a1583edb8e9dd1205681cc9469c7396e5d2
+E	check/raw/V80_repro_compare.txt	99	83a9104846b1a9a845ac345ab91f6ad65f4390a012a9037de22eb528bed9c298
+E	check/raw/V80_repro_runs.txt	32	bde62948483d7982618efe76b11ae2b359a527f49d3a64997cde39b1dd1b4dc1
+E	check/raw/V81_branch.txt	54	88e7678dd9495325ff5926c9e014b7fb18e89bf7f4865938f86f437f87c7f9ae
+E	check/raw/V82_open.txt	92	3f00cd5d33cbdd041e1565f3069a8d2dc06bf608eb34f03509b3fbbe6f0044ec
+E	check/raw/V84_deviations.txt	270	1bc6c344de05a01f69bec44213cb9dd749a45e4c994df8c385cc2bee8888959b
+E V99_selfcheck.txt (this file) and the final report: hashed in the hand-back.
+
+SUMMARY: quotations 347 (open 95); IDs and tokens not found: 0; claims not matched: 0; numbers open: 0; tokens of another length in my own words: 0

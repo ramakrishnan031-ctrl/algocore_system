@@ -3,7 +3,7 @@
 23.2 (S9-P01, S9-P04, S9-X02, S9-X03); and the kinds of POINT behind the record's "none raised".
 
 Own code (my lib and my v01 parser of the AUDIT's records). Inputs: the committed files from check/work/cache
-(SHA-256 checked against the pins); read-only git in REPO (rev-parse, show, log) for the AUDIT at 35a0516 and the
+(SHA-256 checked against the pins); read-only git in REPO (rev-parse, show, log) for the AUDIT at 35a05164 and the
 history of the P6 evidence file; the record. Output: check/raw/V82_open.txt. Facts only: no handling is proposed.
 """
 import hashlib
@@ -77,9 +77,9 @@ def main():
     R = lib.record_lines()
     out("V82 OPEN AND CARRIED ITEMS - part D (step10-checker, own script); record SHA-256 %s" % lib.RECORD_SHA)
     out("")
-    # ---- the AUDIT at 35a0516 --------------------------------------------------------------------------------------
+    # ---- the AUDIT at 35a05164 -------------------------------------------------------------------------------------
     nm = lib.name_map()
-    full = lib.git("rev-parse", "--verify", "35a0516^{commit}").decode().strip()
+    full = lib.git("rev-parse", "--verify", "35a05164^{commit}").decode().strip()
     b35 = lib.run(["git", "-C", lib.REPO, "show", "%s:%s" % (full, nm["AUDIT"])])
     pin = lib.pins()[nm["AUDIT"]][0]
     out("AUDIT at %s (the notes' line numbers): SHA-256 %s; equal to the pinned AUDIT at %s: %s" % (

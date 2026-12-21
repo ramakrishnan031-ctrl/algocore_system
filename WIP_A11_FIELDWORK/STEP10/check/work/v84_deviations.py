@@ -275,7 +275,7 @@ def main():
                             continue
                         if any(k.startswith(tok) for k in known):
                             kind = "SHA-256 prefix"
-                        elif tok == "970aabf" or is_commit(tok):
+                        elif tok == "970aabf3c78d777d9d34549e021f7c8e756c7bdb"[:len(tok)] or is_commit(tok):
                             kind = "commit ID"
                         else:
                             continue

@@ -3,7 +3,7 @@ Committed files read at 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1 (SHA-256 checke
 
 A. MY COUNTS OF THE COMMITTED FILES
 A1 pinned committed files (inputs/COMMITTED_PINS.tsv): 33
-A1 files in the topic's evidence/ at 10a51ac (git ls-tree): 10; of them dated 2026-12-12 (the STUDY's): 9; other: A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+A1 files in the topic's evidence/ at 10a51ac6 (git ls-tree): 10; of them dated 2026-12-12 (the STUDY's): 9; other: A11_AUDIT_INTENT_SOURCES_2026-12-16.md
 A1 STUDY section 20 (lines 1004 to 1021): evidence files named: 9; first line of the section: The nine evidence files, in `evidence/` beside this STUDY. S
 A1 Document 04 section 6 (line 102): classifications listed: 6 (FACT; UNKNOWN / NOT ESTABLISHED; INTERPRETATION; HISTORICAL; KNOWN DEFECT; OPEN QUESTION)
 A1 STUDY sections 3 to 9 headed with a part P1 to P7: 7 (lines 148, 214, 290, 362, 446, 517, 584)

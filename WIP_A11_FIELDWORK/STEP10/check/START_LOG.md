@@ -269,3 +269,14 @@ All pin checks passed (a, b, c by command and by script; d by script). Work cont
   the last lines), and a read-only listing of check/ (ls with "2>&1"). Effect: none on any file; the error stream
   was only joined to the output shown or dropped (the backup printed SAVED AND VERIFIED, 01010899). From 10:38 IST
   no command holds a redirection.
+- Pin checks re-run, 21-Dec-2026 11:12 IST, before the self-check (work/v00_pins.py, exit 0): RESULT: ALL PASS
+  (failures: 0). Its raw file now equals the copy of the output above byte for byte (SHA-256
+  9c614efe98ddc713526dc13361af4cf56f320a645fe3dc23831f9ad129e8362f); the hash c073eb41 given in part d is that of the
+  09:06 IST run, which wrote the commit in part B's heading with 7 characters. v01, v02, the four v03 scripts and v04
+  were re-run at 11:12 to 11:13 IST for the same reason: each raw file keeps its line count, and with 10a51ac and
+  10a51ac6 read alike each is byte for byte as before (only the commit's form changed). work/v10_repro.py no longer
+  holds the commit as a 7-character literal (it compares the record's cell with the first 7 characters of the full
+  ID); rerun 11:13 IST, raw file unchanged (ccf82526).
+- E9, 21-Dec-2026 11:12 to 11:13 IST: two read-only commands counted lines with an input redirection ("wc -l" reading
+  a raw file through "<"), for the line counts compared before and after the re-runs above. Nothing was written; it is
+  recorded because common brief section 4 names shell redirections without excepting input. Not repeated.

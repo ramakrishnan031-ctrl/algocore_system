@@ -1,5 +1,5 @@
 V02 ENTRIES (check R2) - step10-checker
-OIR, AFR: git show 10a51ac (SHA-256 checked against inputs/COMMITTED_PINS.tsv); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+OIR, AFR: git show 10a51ac6 (SHA-256 checked against inputs/COMMITTED_PINS.tsv); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
 
 A. OIR A11 SECTION (OIR lines 6572 to 7940)
 summary rows: 85 (lines 6580 to 6664); duplicates: none; equal to A11-01..A11-85: True

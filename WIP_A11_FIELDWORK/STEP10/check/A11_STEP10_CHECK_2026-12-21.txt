@@ -1,7 +1,36 @@
 A11 — STEP 10 CHECK (Document 04, section 4, step 10) — THE CHECKING HELPER'S REPORT
 
 1. HEADER
-STATUS: IN PROGRESS
+Date: 21-Dec-2026 (IST). Check run from 09:06 IST (pin checks); this version written at 11:15 IST.
+Prepared by the read-only checking helper (step10-checker; Claude Opus 5.5, max effort), by script, from the files
+committed at algocore_system main 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1 and the drafting helper's output pinned in
+inputs/checker/DRAFTER_OUTPUT_PINS.tsv.
+Inputs, with SHA-256 (first 8 characters), from START_LOG.md (pin checks a to d: ALL PASS at 09:06 IST and again at
+11:12 IST):
+- Heads: REPO 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1; DWIP 3b75837bdf5e507e2ea2b518ceb8dbdc03a3f6f5.
+- The drafting helper's output (DRAFTER_OUTPUT_PINS.tsv, 7786fb2d; 85 files and PROGRESS_LOG.md lines 1 to 58): the
+  record, draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md, 289fe611; draft/START_LOG.md f4d170d1;
+  draft/DRAFTER_SELF_CHECK_2026-12-20.txt a70d974e; PROGRESS_LOG.md lines 1 to 58 f9fb40e7; the hand-back,
+  inputs/checker/DRAFTER_HANDBACK_2026-12-21.txt, 2ecdc4c2.
+- The committed files (inputs/COMMITTED_PINS.tsv, 18617bab; 33 files, each with its last commit in START_LOG.md part
+  d): the AUDIT f04343e8; the STUDY fc61ea51; the intent-sources file 18e8f4b5; the nine evidence files; the Audit
+  Findings Register (AFR) 6a59a5a0; the Open Issues Register (OIR) 77eaca0f; the Topic Completion Register (TCR)
+  18e3dde9; the Decision Register (DR) e3b2541b; the Source Inventory 9f76c4d6; Documents 04 to 08; the Master
+  System Investigation Index a022fb38; the A01 to A10 RECONCILED TOPIC RECORDS.
+- Working material (inputs/PROVENANCE_PINS.tsv, faf3db4f): the step-10 plan, Revision 1, 3e77717f ("the plan");
+  Claude's step-9 resolution, Revision 1, 9edc5249; Claude's step-10 notes b3740945.
+- Briefs: common 0330b369; checker 61eea79e; drafter 5d9a4570. Tools, run as the briefs say: the backup script
+  bed2bcf4 (with the scanner 67acaae5).
+No legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. Working material,
+not for the repository (D-17).
+Verdicts: R01 DIFFERENCE S10-X01; R02 DIFFERENCE S10-X02, S10-X03; R03 DIFFERENCE S10-X04, S10-X05; R04 DIFFERENCE
+S10-X06; R05 DIFFERENCE S10-X07; R06 AGREE; R07 AGREE; R08 AGREE; R09 DIFFERENCE S10-X08, S10-X09, S10-X10; R10
+DIFFERENCE S10-X11. Part B: EQUAL 57, DIFFERENT 1 (S10-X12). Part C: AGREE. Part D: N1 to N5 AS STATED; S9-P01 AS
+STATED WITH A CORRECTION (S10-X05); S9-P04, S9-X02 and S9-X03 AS STATED; "none raised" contradicted in part. Part
+E: the files settle each stated limit, except two matters that need reading (section 9). Part F: D2 and D5
+VERIFIED; D1 and D4 NOT VERIFIED; D3 CONTRADICTED IN PART; S10-X13 to S10-X16. Each difference is "Handling: FOR
+CLAUDE" (section 8).
+STATUS: IN PROGRESS (the self-check, section 10, follows)
 
 2. PART A — THE CHECKS R1 TO R10 (plan section 4)
 
@@ -109,7 +138,8 @@ of the topic's evidence/ at 10a51ac6; draft/raw/L00_pins.txt (for the one count 
 helper's own).
 Result: 249 count statements checked, each with its unit; 248 AGREE. The other, line 2091 ("one row per script in
 draft/work/": 25 .py files, 24 rows), names its exception in the same paragraph (l19_evidence.py, described there);
-not a difference. Counts by area (record lines; the record's count equals mine unless stated):
+not a difference. A count that my inventory did not catch, line 2091's "Two outputs carry no hash here", is checked
+under R10 (S10-X11). Counts by area (record lines; the record's count equals mine unless stated):
 - Header: nine STUDY evidence files (lines 12, 18, 52, 80; git ls-tree: 10 files in evidence/, 9 dated 2026-12-12,
   the tenth the intent-sources file; STUDY 20 names 9); six classifications in Document 04 section 6 (line 32); seven
   parts P1 to P7 and AU1 to AU7 (lines 51 to 53, 374); three STUDY 19.1 statements (lines 51, 54, 359, 1542; STUDY
@@ -853,7 +883,8 @@ S10-X16 — Part F (when START_LOG's deviations were entered)
   quotations not at a place cited by line and 58 with no line cited; R06's 9 runtime sentences without a qualifier
   and its approval words; R01's KNOWN DEFECT placement and severity reading by 14.2's stated rule (INTERPRETATION).
 - Coverage: R03 checks the 249 count statements that my inventory found (part D lists the other phrases); a count
-  in a form that my patterns do not catch could be missed (one form, '"History": 47', was caught only through R04).
+  in a form that my patterns do not catch could be missed (two were caught only by other checks: '"History": 47',
+  through R04; line 2091's "Two outputs", under R10).
   Part A's prose restates the STUDY in its own words: its quotations, citations, counts and labels are checked (R03
   to R05), not each restatement sentence by sentence. No legacy file was opened, so nothing the record restates
   about the legacy code is tested against the code.

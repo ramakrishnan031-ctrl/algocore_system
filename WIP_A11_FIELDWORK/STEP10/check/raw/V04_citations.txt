@@ -270,7 +270,7 @@ E STUDY statement: 295 distinct in the record; not found: 0 []
 E STUDY UNKNOWN item: 18 distinct in the record; not found: 0 []
 E 2.2 to 2.5 key: 306 distinct in the record; not found: 19 ['C-26', 'C-27', 'C-28', 'C-29', 'C-30', 'C-31', 'C-32', 'C-33', 'C-34', 'C-35', 'C-36', 'C-37', 'C-38', 'C-39', 'C-40', 'C-41', 'C-42', 'C-43', 'C-44']
 
-F. HEXADECIMAL TOKENS OF 7 TO 64 CHARACTERS (commit: resolves and is an ancestor of 10a51ac; else a SHA-256 prefix of a pinned or listed file)
-F distinct tokens: 118; commits 36 (not an ancestor of 10a51ac: 0 []); SHA-256 prefixes of pinned or listed files 80; neither 2
+F. HEXADECIMAL TOKENS OF 7 TO 64 CHARACTERS (commit: resolves and is an ancestor of 10a51ac6; else a SHA-256 prefix of a pinned or listed file)
+F distinct tokens: 118; commits 36 (not an ancestor of 10a51ac6: 0 []); SHA-256 prefixes of pinned or listed files 80; neither 2
 F-	970aabf	lines [15, 38, 40, 42, 322]
 F-	970aabf3c78d777d9d34549e021f7c8e756c7bdb	lines [15, 40]

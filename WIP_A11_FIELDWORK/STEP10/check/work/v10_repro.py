@@ -101,7 +101,7 @@ def main():
         res = {}
         res["script SHA-256"] = os.path.exists(p) and sha(p) == s256
         res["command"] = cmd == "python3 -I -B /home/user/a11_step10_fieldwork/draft/work/%s" % script
-        res["input commit"] = commit == "10a51ac"
+        res["input commit"] = commit == lib.COMMIT_FULL[:7]  # the record's cell, as it writes the pinned commit
         ib = []
         for m in re.finditer(r"([A-Za-z0-9_.\-]+) \(([0-9a-f]{8})\)", inputs):
             nm, h8 = m.group(1), m.group(2)

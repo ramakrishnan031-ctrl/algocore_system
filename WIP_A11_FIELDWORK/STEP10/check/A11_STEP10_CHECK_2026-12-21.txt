@@ -324,10 +324,13 @@ Difference:
   NOT ESTABLISHED); 11 (178), "(FACT)", also INTERPRETATION (P7-S078); 9.3 (172, "(FACT and INTERPRETATION)"), 9.4
   (173, "(FACT; INTERPRETATION at P7-S036)") and 9.7 (176, "(FACT and INTERPRETATION; L1-054, L1-067, L1-085)"), FACT
   and INTERPRETATION where the STUDY also writes UNKNOWN / NOT ESTABLISHED (P7-S033, P7-S041, P7-S104). For 16 of
-  the 23 (4.1, 5.1, 5.2, 6.3 to 6.5, 7.2 to 7.4, 8.3, 9.5, 9.6, 10 to 13) the drafting helper's own raw/L06_study.txt
-  lists "FACT and INTERPRETATION" (and for 10, 12 and 13 more) among the subsection's labels; for 3.4, 4.2, 4.3 and 9.1
-  it lists FACT only, the STUDY writing the other label inside a bullet that opens with FACT. The entries' text
-  summarises the FACT statements; no statement is quoted with a changed label.
+  the twenty "(FACT)" entries (4.1, 5.1, 5.2, 6.3 to 6.5, 7.2 to 7.4, 8.3, 9.5, 9.6, 10 to 13) the drafting helper's
+  own raw/L06_study.txt lists INTERPRETATION among the subsection's labels: "FACT and INTERPRETATION" for all but 13,
+  INTERPRETATION alone for 13 (and for 5.2 besides), UNKNOWN / NOT ESTABLISHED besides for 10; for 3.4, 4.2, 4.3 and
+  9.1 it lists FACT only, the STUDY writing the other label inside a bullet that opens with FACT; for 9.3, 9.4 and 9.7
+  it lists FACT and "FACT and INTERPRETATION" (9.7 INTERPRETATION besides), not UNKNOWN / NOT ESTABLISHED
+  (raw/V99_selfcheck.txt, part C3). The entries' text summarises the FACT statements; no statement is quoted with a
+  changed label.
 
 R06. Labels, the runtime-evidence limit, the Phase 2 wording and approval words — AGREE
 Script and raw file: work/v06_labels.py -> raw/V06_labels.txt (own code; every place listed with its line). Sources
@@ -413,9 +416,9 @@ brief's section 5; the tools' scanner is neither run by me nor copied; read-only
 - Identifier scan: my patterns (e-mail, IPv4, account-like IDs of 2 or 3 capitals and 3 or 4 digits, key
   fingerprints, absolute machine paths, secret assignments, long tokens other than 40 or 64 lower-case hex) over all
   85 files under draft/: 0 findings (0 also inside work/cache/, the copies of committed files). Each backup of mine
-  today copied draft/ with my folder and its scan printed FINDINGS 0 (for example "SCANNED 148 files; FINDINGS 0" at
-  10:24 IST). Personal names cannot be found by a pattern; in the parts of the record read for R1 to R8 the only
-  personal name is Rama's (section 9).
+  today copied draft/ with my folder, and its scan reported 0 findings (at 10:24 IST, for example, over 148 files; the
+  backup's printed output, kept in no file). Personal names cannot be found by a pattern; in the parts of the record
+  read for R1 to R8 the only personal name is Rama's (section 9).
 - The rule on commit IDs and SHA-256 values (written in full, 40 or 64 lower-case hex, or as the first 8 characters):
   every place where one is written with another length is listed below by token and line; all are commit IDs of 7
   characters (no SHA-256 value has another length). A token counts when it resolves as a commit in REPO, is the
@@ -701,7 +704,7 @@ list, with its time in IST; a line "stands first in" the first save whose copy o
   - Token lengths in its other files (S10-X14): raw/L99_selfcheck.txt writes SHA-256 values as their first 16
     characters in 69 places (its 23 R10 lines; each token is the start of its raw file's SHA-256); 21 raw files and
     21 scripts write commit IDs of 7 characters in 166 places (128 in the raw files, among them L19_evidence.txt 58,
-    L00_pins.txt 34 and L13_decisions.txt 11; 38 in the scripts, mostly in their docstrings). The common brief,
+    L00_pins.txt 34 and L13_decisions.txt 11; 38 in the scripts, 24 of them in their docstrings). The common brief,
     section 5: written in full or as the first 8 characters. Its noted reading (START_LOG line 118) covers commit IDs
     quoted from committed files and the record's source lists; R09 lists the three files that the checker brief names.
   - START_LOG's heading says "(recorded as they happen)"; D2 and D3 stand first in the save of 00:30:15 (events of
@@ -792,8 +795,10 @@ S10-X07 — Part A, R05 (no status changed in a summary: the labels of Part A's 
   entry cites (for example P1-S100 INTERPRETATION and P1-S101 HISTORICAL under 3.4; P7-S033, P7-S041 and P7-S104
   UNKNOWN / NOT ESTABLISHED under 9.3, 9.4 and 9.7). raw/V05_parts.txt, part C3c (one line per entry).
 - What differs: the label written for the subsection. No statement is quoted with a changed label; the entries' text
-  summarises the FACT statements. For 16 of the 23 the drafting helper's raw/L06_study.txt lists "FACT and
-  INTERPRETATION" among the subsection's labels.
+  summarises the FACT statements. For 16 of the twenty "(FACT)" entries the drafting helper's raw/L06_study.txt
+  lists INTERPRETATION among the subsection's labels ("FACT and INTERPRETATION" for 15; INTERPRETATION alone for 13);
+  for the other seven of the 23 it lists FACT only (3.4, 4.2, 4.3, 9.1) or FACT and "FACT and INTERPRETATION" (9.3,
+  9.4, 9.7; for 9.7 INTERPRETATION besides).
 - Handling: FOR CLAUDE.
 
 S10-X08 — Part A, R09 (the rule on commit IDs and SHA-256 values)

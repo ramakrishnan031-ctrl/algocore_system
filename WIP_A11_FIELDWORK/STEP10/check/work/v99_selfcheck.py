@@ -5,8 +5,8 @@ Run: python3 -I -B /home/user/a11_step10_fieldwork/check/work/v99_selfcheck.py
 Output: check/raw/V99_selfcheck.txt
 
 A. Quotations in the report (text in double quotation marks; text in single marks): each found word for word in a
-   file at a line that the same item of the report cites (automatic), or settled by reading and listed in MANUAL_Q
-   with the place.
+   file at a line that the same item of the report cites (automatic), or listed in MANUAL_Q with its place, which
+   this script then tests (the text must stand in every range listed), or marked there as my own notation or term.
 B. IDs named in the report: each found in the files of its family.
 C. Counts: (1) listed claims, each matched in my raw file; (2) every other number of the report that is not a line,
    section, date, time, ID or the like: present in the raw files of its section, or settled in MANUAL_N.
@@ -226,7 +226,8 @@ for s in PIN_NOTES:
 say("DWIP save before the self-check: %s (record read with git show)" % DWIP_PRE)
 say()
 say("A. QUOTATIONS IN THE REPORT (report lines | kind | verdict | where found | quotation, first 100 characters)")
-qa = {"AT A PLACE CITED": 0, "BY READING (listed)": 0, "TOO SHORT TO TEST": 0, "OPEN": 0}
+qa = {"AT A PLACE CITED": 0, "AT THE PLACE LISTED": 0, "MY OWN NOTATION OR TERM": 0, "TOO SHORT TO TEST": 0,
+      "OPEN": 0}
 open_q = []
 unpaired = []
 for first, last, text, sect in ITEMS:
@@ -242,7 +243,20 @@ for first, last, text, sect in ITEMS:
                 continue
             core = re.sub(r"\s*(?:\.\.\.|\u2026)\s*", "", qn)
             if qn in MANUAL_Q:
-                verdict, where = "BY READING (listed)", MANUAL_Q[qn]
+                place, checks = MANUAL_Q[qn]
+                if not checks:
+                    verdict, where = "MY OWN NOTATION OR TERM", place
+                else:
+                    bad = []
+                    for key, lo, hi in checks:
+                        got = TX[key].find(qn) if key in TX else []
+                        if not any(a <= hi and b >= lo for a, b in got):
+                            bad.append("%s %d-%d" % (key, lo, hi))
+                    if bad:
+                        verdict, where = "OPEN", "not at the place listed: " + "; ".join(bad)
+                        open_q.append((first, qn))
+                    else:
+                        verdict, where = "AT THE PLACE LISTED", place
             elif len(re.sub(r"[^A-Za-z0-9]", "", core)) < 3:
                 verdict, where = "TOO SHORT TO TEST", "-"
             else:
@@ -426,6 +440,87 @@ for first, last, text, sect in ITEMS:
             say("C2\t%d-%d\t%s\t%s\t%s" % (first, last, sect, num, where))
 say("C2 numbers: %d; in the section's raw files: %d; in another raw file of mine: %d; by reading: %d; open: %d" % (
     n_tot, n_sect, n_any, n_man, len(open_n)))
+say()
+
+# ---- C3 to C5: counts that rest on the drafting helper's files -------------------------------------------------
+say("C3. THE 23 PART A ENTRIES OF S10-X07: THE LABELS THAT draft/raw/L06_study.txt LISTS FOR EACH SUBSECTION")
+l06 = TX["d:raw/L06_study.txt"].lines
+L06_LAB = {}
+for i, ln in enumerate(l06):
+    m = re.match(r"^== #+ (\d+(?:\.\d+)?)\.? ", ln)
+    if m:
+        for ln2 in l06[i + 1:i + 4]:
+            if ln2.startswith("labels: "):
+                L06_LAB[m.group(1)] = (i + 2, [x.strip() for x in ln2[len("labels: "):].split(",")])
+                break
+FACT_ONLY_ENTRIES = ["3.4", "4.1", "4.2", "4.3", "5.1", "5.2", "6.3", "6.4", "6.5", "7.2", "7.3", "7.4", "8.3", "9.1",
+                     "9.5", "9.6", "10", "11", "12", "13"]   # record: "(FACT)" (S10-X07, side 1)
+FI_ENTRIES = ["9.3", "9.4", "9.7"]                           # record: FACT and INTERPRETATION (S10-X07, side 1)
+c3 = {"INTERPRETATION in any form": [], "FACT and INTERPRETATION": [], "INTERPRETATION alone": [],
+      "UNKNOWN / NOT ESTABLISHED": [], "FACT only": []}
+for e in FACT_ONLY_ENTRIES + FI_ENTRIES:
+    ln_no, labs = L06_LAB.get(e, (0, ["MISSING"]))
+    say("C3\t%s\t%s\tL06 line %d\tlabels: %s" % (e, "(FACT)" if e in FACT_ONLY_ENTRIES else "FACT and INTERPRETATION",
+                                               ln_no, ", ".join(labs)))
+    if e in FACT_ONLY_ENTRIES:
+        if any("INTERPRETATION" in x for x in labs):
+            c3["INTERPRETATION in any form"].append(e)
+        if "FACT and INTERPRETATION" in labs:
+            c3["FACT and INTERPRETATION"].append(e)
+        if "INTERPRETATION" in labs:
+            c3["INTERPRETATION alone"].append(e)
+        if "UNKNOWN / NOT ESTABLISHED" in labs:
+            c3["UNKNOWN / NOT ESTABLISHED"].append(e)
+        if labs == ["FACT"]:
+            c3["FACT only"].append(e)
+say("C3 the twenty \"(FACT)\" entries: " + "; ".join("%s %d %s" % (k, len(v), v) for k, v in c3.items()))
+say("C3 the three FACT and INTERPRETATION entries: " + "; ".join(
+    "%s: %s" % (e, ", ".join(L06_LAB.get(e, (0, ["MISSING"]))[1])) for e in FI_ENTRIES))
+say()
+
+say("C4. PART F AND S10-X14: THE SUM OF raw/V84_deviations.txt PART G (kind | files | places)")
+c4 = {}
+for ln in RAWT["V84_deviations.txt"].split("\n"):
+    c = ln.split("\t")
+    if len(c) == 6 and c[0] == "G" and c[1].startswith("draft/"):
+        k = ("raw files" if c[1].startswith("draft/raw/") else "scripts", c[2], c[3])
+        c4.setdefault(k, [0, 0, []])
+        c4[k][0] += 1
+        c4[k][1] += int(c[4])
+        if int(c[4]) >= 10:
+            c4[k][2].append("%s %s" % (os.path.basename(c[1]), c[4]))
+for k in sorted(c4):
+    say("C4\t%s, %s of %s characters\t%d files\t%d places\tof them 10 or more: %s" % (k[0], k[1], k[2], c4[k][0],
+                                                                                    c4[k][1], c4[k][2]))
+doc_in = doc_out = 0
+for p in sorted(glob.glob(os.path.join(lib.DRAFT, "work", "*.py"))):
+    src = TX["d:work/" + os.path.basename(p)].lines
+    text = "\n".join(src)
+    m = re.match(r'(?:#[^\n]*\n|\s)*("""|\'\'\')', text)
+    dend = -1
+    if m:
+        e = text.find(m.group(1), m.end())
+        dend = text[:e].count("\n") + 1 if e >= 0 else -1
+    for i, ln in enumerate(src, 1):
+        for t in re.findall(r"(?<![0-9A-Za-z])[0-9a-f]{7}(?![0-9A-Za-z])", ln):
+            if re.search(r"[a-f]", t) and re.search(r"\d", t):
+                if i <= dend:
+                    doc_in += 1
+                else:
+                    doc_out += 1
+say("C4 7-character tokens in the drafting helper's scripts: inside the module docstring %d; elsewhere %d" % (
+    doc_in, doc_out))
+say()
+
+say("C5. PART B AND S10-X12: draft/raw/L99_selfcheck.txt AGAINST check/repro/raw/L99_selfcheck.txt")
+a5 = TX["d:raw/L99_selfcheck.txt"].lines
+b5 = TX["repro:raw/L99_selfcheck.txt"].lines
+diff5 = [i + 1 for i in range(max(len(a5), len(b5))) if (a5[i] if i < len(a5) else None) != (b5[i] if i < len(b5) else None)]
+say("C5 lines (newline-ended): draft %d, copy %d; equal %d; differing %d %s" % (
+    len(a5) - 1, len(b5) - 1, max(len(a5), len(b5)) - 1 - len(diff5), len(diff5), diff5))
+for i in diff5:
+    say("C5\tline %d\tdraft: %s" % (i, a5[i - 1] if i <= len(a5) else "-"))
+    say("C5\tline %d\tcopy:  %s" % (i, b5[i - 1] if i <= len(b5) else "-"))
 say()
 
 # ---- D. token lengths in my own files --------------------------------------------------------------------------

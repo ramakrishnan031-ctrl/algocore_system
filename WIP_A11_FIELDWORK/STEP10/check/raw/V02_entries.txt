@@ -1,0 +1,76 @@
+V02 ENTRIES (check R2) - step10-checker
+OIR, AFR: git show 10a51ac (SHA-256 checked against inputs/COMMITTED_PINS.tsv); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+
+A. OIR A11 SECTION (OIR lines 6572 to 7940)
+summary rows: 85 (lines 6580 to 6664); duplicates: none; equal to A11-01..A11-85: True
+detail entries: 85; duplicates: none; equal to A11-01..A11-85: True
+entries lacking a non-empty field among the five of Document 05 section 11.2 and Status: none
+
+B. RECORD L07_OIR_Q (A11-01 to A11-61) AGAINST THE OIR
+  rows 61; equal to A11-01..A11-61 once each, in order: True; RESULT: ALL FIELDS EQUAL
+  reordered: record line 1547 A11-02: summary cell (OIR line 6581): STUDY item P7-S130 (routing question; batch-B00 item 2); records: GT-02, GT-08, GT-32, RQ-27, GT-04, GT-06, GT-23, GT-51, LC-03, LC-06; MATCH, no batch: GT-43, GT-47
+  qualifier: record line 1547 A11-02: record cell: GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47, GT-51, LC-03, LC-06, RQ-27
+  qualifier: record line 1548 A11-03: record cell: LC-11, XF-48
+  reordered: record line 1549 A11-04: summary cell (OIR line 6583): STUDY item P7-S132 SQ2 (routing question; batch-B00 item 4); records: FP-02, RQ-29, LC-07
+  reordered: record line 1557 A11-12: summary cell (OIR line 6591): AUDIT intent question Q-02 (section 5.8; batch B02); records: FP-04 (also FP-15, FP-03)
+  reordered: record line 1570 A11-25: summary cell (OIR line 6604): AUDIT intent question Q4 (section 7.8; batch B06); records: SB-06, with SB-05
+  records column: the OIR summary cell's IDs, sorted and without the cell's words: rows whose source order differs from sorted order: 4 of 61; summary cells carrying qualifying words beside IDs (for example 'MATCH, no batch'): 2
+
+C. RECORD L07_OIR_B22 (A11-62 to A11-83) AGAINST THE OIR
+  rows 22; equal to A11-62..A11-83 once each, in order: True; RESULT: ALL FIELDS EQUAL
+  summary Status cells of A11-62..A11-83 containing 'Rama answered OPEN': 22 of 22
+
+D. RECORD L07_OIR_CLOSURE (all 85) AGAINST THE OIR (field lines; Status to its first sentence)
+  rows 85; equal to A11-01..A11-85 once each, in order: True; RESULT: ALL FIELDS EQUAL
+
+E. AFR A11 SECTION (AFR lines 1901 to 2354; treatment decisions 1909 to 2133; findings from 2134)
+findings rows: 208; duplicates: none
+AUDIT ISSUE blocks 194, UNKNOWN blocks 14; AFR rows = ISSUE + UNKNOWN, each once: True; AFR only: -; AUDIT only: -
+cells per findings row: {15: 208}
+ISSUE rows whose cell 14 has the standard form 'A11 batch <B>, group <G>, <T>: carried forward as a Phase 2 input ("A11 treatment decisions", above)': 193; other wording: 1 [('SB-03', 2193, 'A11 batch B08, group B08-TG1, T1 (its ISSUE part): carried forward as a Phase 2 input ("A11 treatment decisions", above)')]
+cell 15 of the ISSUE rows: {'AGREED': 194}
+cells 14 and 15 of the UNKNOWN rows: {'Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)': 14}; {'UNKNOWN / NOT ESTABLISHED (no treatment)': 14}
+treatment groups: 80; records named: 194 (distinct 194); duplicates: none; ISSUE records in no group: none; group members that are not ISSUE records: none
+Rama's choice clauses (list lines): {'T1, carry forward as a Phase 2 input': 35, 'T1, carry forward as a Phase 2 input; not split out': 111}
+ISSUE rows whose cell-14 batch and group differ from the treatment answer naming them: 0 
+
+F. RECORD L14_GROUPS AGAINST THE AFR
+  rows 80; AFR groups 80; same groups in the same order: True; RESULT: ALL FIELDS EQUAL
+
+G. RECORD L14_UNKNOWN AGAINST THE AFR
+  rows 14; equal to the 14 UNKNOWN records in AUDIT order: True; RESULT: ALL FIELDS EQUAL
+
+H. RECORD L09 TREATMENT AND OIR COLUMNS, L08 AFR STATUS AND OIR COLUMNS
+  L09 rows checked: 194; treatment and OIR columns: ALL EQUAL
+  ISSUE records whose AFR cells 13 to 15 name the same A11 entries as the OIR summary rows naming them: 174 of 194; the others (20): 
+    FP-02	AFR cells 13-15: ['A11-04', 'A11-06', 'A11-07']	OIR summary: ['A11-04', 'A11-06', 'A11-07', 'A11-79']
+    FP-13	AFR cells 13-15: []	OIR summary: ['A11-75']
+    RQ-27	AFR cells 13-15: ['A11-02', 'A11-19']	OIR summary: ['A11-02', 'A11-19', 'A11-79']
+    RQ-29	AFR cells 13-15: ['A11-04']	OIR summary: ['A11-04', 'A11-79']
+    SB-04	AFR cells 13-15: ['A11-30']	OIR summary: ['A11-30', 'A11-71']
+    SB-05	AFR cells 13-15: ['A11-25']	OIR summary: ['A11-25', 'A11-69']
+    SB-06	AFR cells 13-15: ['A11-25']	OIR summary: ['A11-25', 'A11-69']
+    SB-17	AFR cells 13-15: []	OIR summary: ['A11-70']
+    SB-45	AFR cells 13-15: []	OIR summary: ['A11-71']
+    XF-18	AFR cells 13-15: ['A11-05']	OIR summary: ['A11-05', 'A11-79']
+    XF-32	AFR cells 13-15: ['A11-05']	OIR summary: ['A11-05', 'A11-79']
+    XF-36	AFR cells 13-15: []	OIR summary: ['A11-63']
+    XF-60	AFR cells 13-15: []	OIR summary: ['A11-77']
+    XF-61	AFR cells 13-15: []	OIR summary: ['A11-72']
+    GT-03	AFR cells 13-15: ['A11-01']	OIR summary: ['A11-01', 'A11-78']
+    LC-03	AFR cells 13-15: ['A11-02', 'A11-55']	OIR summary: ['A11-02', 'A11-55', 'A11-79']
+    LC-05	AFR cells 13-15: ['A11-56', 'A11-57']	OIR summary: ['A11-56']
+    LC-07	AFR cells 13-15: ['A11-04']	OIR summary: ['A11-04', 'A11-79']
+    LC-11	AFR cells 13-15: ['A11-03']	OIR summary: ['A11-03', 'A11-64', 'A11-79']
+    LC-25	AFR cells 13-15: []	OIR summary: ['A11-73']
+  L08 rows: AFR status and OIR columns: ALL EQUAL
+
+I. A11-84 AND A11-85 (section 22) - statuses as recorded (compared in V08 with the deviations table)
+  A11-82 summary status (OIR line 6661): OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt
+  A11-82 Status row (OIR line 7893): OPEN (Rama answered OPEN, 19-Dec-2026): C-19 to C-37 are neither accepted nor rejected; their effects stay Claude's own reports, not verified independently by ChatGPT; not described as compliance; no C-38 for the nonexistent-file attempt. Not a V2 design decision.
+  A11-84 summary status (OIR line 6663): OPEN: numbered as Rama decided; C-38 and C-39 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance
+  A11-84 Status row (OIR line 7923): OPEN: numbered by Rama's decision of 19-Dec-2026; neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance. Not a V2 design decision.
+  A11-85 summary status (OIR line 6664): OPEN: numbered as Rama decided; C-40 to C-44 are neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance
+  A11-85 Status row (OIR line 7938): OPEN: numbered by Rama's decisions of 20-Dec-2026; neither accepted nor rejected; their effects stay Claude's own reports, not independently verified; not described as compliance. Not a V2 design decision.
+
+SUMMARY: OIR 85 entries each once: True; L07_OIR_Q: True; L07_OIR_B22: True; L07_OIR_CLOSURE: True; AFR 208 rows = AUDIT ISSUE+UNKNOWN: True; L14_GROUPS: True; L14_UNKNOWN: True; L09 columns: True; L08 columns: True

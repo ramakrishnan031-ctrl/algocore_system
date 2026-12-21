@@ -51,8 +51,44 @@ MATCH records are listed by ID only, while 167 of the AUDIT's 212 blocks name at
 column; the plan governs (checker brief, section 1). The drafting helper states this as a limit (its self-check,
 R1). S10-X01.
 
-R02. Entries
-STATUS: IN PROGRESS
+R02. Entries — DIFFERENCE S10-X02, S10-X03
+Script and raw file: work/v02_entries.py -> raw/V02_entries.txt.
+Sources read (by script): OIR (77eaca0f) section A11, lines 6572 to 7940 (summary table, lines 6580 to 6664; the 85
+detail entries with their field tables); AFR (6a59a5a0) section A11, lines 1901 to 2354 (treatment decisions, lines
+1909 to 2133; findings table from line 2134); the AUDIT's record blocks for the ISSUE and UNKNOWN sets; the record's
+tables L07_OIR_Q, L07_OIR_B22, L07_OIR_CLOSURE, L14_GROUPS, L14_UNKNOWN and the register columns of L09 and L08.
+OIR side: 85 summary rows and 85 detail entries, A11-01 to A11-85, each once, none missing; every entry has the five
+fields of Document 05, section 11.2 and a Status, none empty.
+- 19, L07_OIR_Q (record lines 1546 to 1606): 61 rows, A11-01 to A11-61 once each in order; in every row the status
+  equals the summary table's Status cell, the OIR line equals the entry's heading line, the kind is the opening of the
+  summary row's "AUDIT IDs" cell, batch, label and subject are the heading's, and the records are the IDs of that cell.
+- 20.1, L07_OIR_B22: 22 rows, A11-62 to A11-83 once each in order; heading, summary cell, the entry's Status row and
+  OIR line equal in every row; the summary Status cell of all 22 says "Rama answered OPEN".
+- 24, L07_OIR_CLOSURE: 85 rows, A11-01 to A11-85 once each in order; each of the five field lines equals the line of
+  that field in the entry; each Status cell is the opening of the entry's Status row, cut at a sentence end.
+- A11-82, A11-84 and A11-85 in section 22: checked with the deviations table under R08.
+AFR side: 208 findings rows of 15 cells each, equal to the AUDIT's 194 ISSUE and 14 UNKNOWN blocks, each once; 80
+treatment groups (35 group lines and 111 per-record lines, Rama's choice clauses as the record counts them) naming
+the 194 ISSUE records, each once; the cell-14 batch and group of every ISSUE row equal the treatment answer that
+names it; cell 14 in the standard form for 193 rows, SB-03 the one other wording (AFR line 2193); cell 15 AGREED
+for all 194; the 14 UNKNOWN rows' cells 14 and 15 as the record quotes them.
+- 18.1, L14_GROUPS: 80 rows, the 80 groups in AFR order; title, records in the order named, Rama's choice and cell 15
+  equal for every group, and the cell-14 summary consistent with every member's cell.
+- 18.1, L14_UNKNOWN: 14 rows; AFR line and cells 14 and 15 equal.
+- 11, L09 columns: treatment group (cell 14's group and treatment, SB-03 with its "(its ISSUE part)") and OIR entries
+  (the summary rows naming the record) equal in 194 of 194 rows; 12.1, L08: AFR status and OIR entries, 14 of 14.
+- The record's statement at line 460 (174 records whose OIR summary rows and AFR cells 13 to 15 name the same entries,
+  20 that differ): my count is 174 and 20, the same 20 records as raw/L09_issues.txt (V02 part H).
+Differences:
+- S10-X02: two table columns give a summary made from the source, not the source cell's text (drafter brief, section
+  3: "each cell's text is the source's text"). (a) L07_OIR_Q, "Records named in the summary row": the cell's IDs
+  sorted, its words left out; in 5 of 61 rows this drops the summary cell's qualifiers or order: A11-02 and A11-03
+  ("MATCH, no batch: GT-43, GT-47" and "MATCH, no batch: XF-48", OIR lines 6581 and 6582: the MATCH records stand in
+  one list with the ISSUE records), A11-04 (order), A11-12 ("FP-04 (also FP-15, FP-03)"), A11-25 ("SB-06, with
+  SB-05"). (b) L14_GROUPS, "Treatment cell (AFR cell 14)": "standard form, all N" for 79 groups; the form itself is
+  quoted in the prose above the table (record line 1286) and every member's cell has it (V02 part F).
+- S10-X03: L14_GROUPS row B08-TG1 (record line 1323) says "standard form 1 of 2 (other wording listed below the
+  table)"; SB-03's other wording is given above the table (record line 1286), and nothing below the table lists it.
 
 R03. Counts
 STATUS: IN PROGRESS

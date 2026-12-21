@@ -67,7 +67,7 @@
 - **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT test: (a) holds: the code implements the conditional resume for this case (the `_we_set_soft_kill` guard exists to avoid overriding another kill); (b) holds: `resume` sets INACTIVE from HARD_KILL or SOFT_KILL for certain, so whenever another kill is active at the resume the guard fails to protect it; (c) holds: the case is one the sources say EOD handles (LD EOD4, M22 EOD5 and its test) and it can arise under the documented set-up (the committed wiring has HARD_KILL callers on other threads, for example A11's emergency path and A13's callbacks, and the fire lasts at least 2 s and up to the 120 s grace); (d) holds: the outcome contradicts every source found (IS-043, IS-071, IS-075, IS-094). Given (provisional), for ChatGPT's review. On a normal day the force-close soft kill is already active at 15:17, EOD sets none and does not resume (SN-S083); the case is reached on a day the force close had not fired before 15:17 or on a `fire_now`.
 - **Severity or impact:** not minor: a HARD_KILL can be cleared without an operator. Occurrence: UNKNOWN / NOT ESTABLISHED.
 - **Owner:** A12 (EOD's resume); A13 (the kill states and `resume`, unchanged).
-- **Cross-reference:** EM-P25; EQ-01; EJ-05 (the force-close kill held after EOD).
+- **Cross-reference:** EM-P25; EQ-01; EJ-08 (the force-close kill held after EOD).
 - **Rama:** not needed to classify.
 
 ##### EQ-03 — The IN_PROGRESS restart recovery fires with no time bound and before the startup reconcile, on the boot thread, and an exception from the due-branch recovery fire ends the start-up (ISSUE)
@@ -145,7 +145,7 @@
 - **Result and classification:** ISSUE, with a MATCH part (the LIMIT first phase). FACT; FACT (web); HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds; (c) not established: the broker's answer is established only from a published page and legacy HISTORICAL records, not from the documented set-up (the A09 reading). Not given.
 - **Severity or impact:** not minor: an unfilled EOD LIMIT is promoted to an order the broker rejects, leaving the intraday position to the broker's own square-off.
 - **Owner:** A12 (EOD); A04 (the adapter field, unchanged).
-- **Cross-reference:** EM-P11; SN-P11 (EJ-14); RC-P15 (AR-16).
+- **Cross-reference:** EM-P11; SN-P11 (disposed of in section 8.2.1 to this record and AR-16); RC-P15 (AR-16).
 - **Rama:** question Q-03 (whether EOD's MARKET fallback should exist at all, with protection, or be replaced by an escalation).
 
 ##### EQ-09 — EOD keys broker quantities by symbol and drops the sign; the promotion re-reads positions with no product filter; two OPEN intraday trades in one symbol would each take the whole broker quantity; a direction other than "LONG" exits with BUY (ISSUE (latent))

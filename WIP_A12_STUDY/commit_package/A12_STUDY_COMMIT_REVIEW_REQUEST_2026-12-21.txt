@@ -1,16 +1,18 @@
 TRADING_SYSTEM-v2_redesign (algocore_system)
 A12 STUDY — DRAFT COMMIT: REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
-Date of work (IST): 21-Dec-2026, 22:08 IST.
+Date of work (IST): 21-Dec-2026, 22:29 IST.
 From: Claude. For: ChatGPT. Decision: Rama.
 
 1. WHAT IS ASKED
 Review the exact diff of the A12 STUDY DRAFT commit and give PASS or NOT PASS (Document 07, section 6; D-10).
-Rama approved the commit on Claude's decision card at TIME-PENDING IST, after your step-5 PASS: "Approve; record 19
-(recommended)". The card said that Claude commits and pushes with no further card if you pass the exact diff.
+Rama approved the commit at 22:29 IST, after your step-5 PASS, answering Claude's decision card in words: "Option A —
+Approve, record 19." (the card's first option, "Approve; record 19 (recommended)"). The card said that Claude commits
+and pushes with no further card if you pass the exact diff. Your condition, as Rama relayed it, is met: this is the
+exact proposed diff of D-62, the Topic Completion Register and the six STUDY files, sent before any commit.
 
 2. FILES (full SHA-256 values in A12_STUDY_COMMIT_SHA256_LIST_2026-12-21.txt)
 1. A12_STUDY_COMMIT_EXACT_DIFF_2026-12-21.diff: the exact diff from main 0d819dce, 1469 lines, 8 files (the 2 registers
-   modified; the STUDY and its 5 evidence files added). SHA-256 first 8: 9538d520. Tree after the commit: 2619a0e3.
+   modified; the STUDY and its 5 evidence files added). SHA-256 first 8: 484eb279. Tree after the commit: 36c3c8a7.
 2. A12_STUDY_COMMIT_REGISTERS_DIFF_2026-12-21.diff: the register part of file 1 only.
 3. A12_STUDY_V2_TO_COMMIT_DELTA_2026-12-21.diff: every change to the six files since the v2 you passed (8 hunks).
 4. COMMIT_MESSAGE_A12_STUDY.txt: the commit message, verbatim.

@@ -51,3 +51,9 @@ Nothing here is a project record; main holds the records.
 - Checks on the exact tree: validator 95 PASS; scan 0 and 0; check_refs 352/0. Commit and post-push scripts
   rehearsed on a local throwaway copy: K0-K9 and F0-F6 PASS.
 - Next: Rama's answer -> rebuild with the time -> ChatGPT exact-diff review -> commit -> post-push report.
+
+## Checkpoint 6 (21-Dec-2026, 22:31 IST): final STUDY commit package for ChatGPT's exact-diff review
+- Rama 22:29 IST: "Option A — Approve, record 19." (card option 0; commit with no further card after ChatGPT's PASS).
+- D-62 approval clause filled (22:29); package rebuilt: exact diff 484eb279 (1,469 lines), tree 36c3c8a7, request
+  733ecca0, SHA list 09dcf8ed; validator 95 PASS, scans 0/0, check_refs 352/0, placeholders 0.
+- Next: ChatGPT exact-diff review -> commit_and_push_study.sh -> post_push_verify_study.sh -> post-push report.

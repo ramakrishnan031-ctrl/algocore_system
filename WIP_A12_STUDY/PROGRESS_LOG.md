@@ -20,3 +20,6 @@ Nothing here is a project record; main holds the records.
 ## Next
 - Resolve all 115 findings and the 7 agreed flag texts into STUDY v2 (re-verify each against the code at 970aabf).
 - Checkpoint v2 sections here as they are done; then ChatGPT step-5 review; then the STUDY commit to main.
+
+## Checkpoint 2 (21-Dec-2026, v2 in progress)
+- draft_v2/evidence/: EM file revised (helper A findings re-verified and applied; EM-S075 to EM-S077 added).

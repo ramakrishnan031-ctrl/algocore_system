@@ -1,0 +1,29 @@
+A12 AUDIT — CHECKER BRIEF ADDENDUM: TWO HELPERS, SPLIT BY SECTION (applies only if Rama chooses two helpers)
+Date of work (IST): 21-Dec-2026, prepared 23:45 IST.
+Authority: only Rama's GO for two helpers on the decision card; that choice departs from D-61 M3's "one checker" and is
+recorded at the AUDIT commit (as D-62 recorded the STUDY's). The brief A12_AUDIT_CHECKER_BRIEF_2026-12-21.txt applies in
+full to each helper, except as changed here. Same package, same SHA-256 list.
+Each helper: Claude Opus 5.5, effort max; read-only; works alone; is given no review of the AUDIT.
+
+SPLIT (together the two helpers cover every record, every row and every section once)
+Helper A:
+- AUDIT sections 1 to 6: method, coverage matrix and intent summary (1 to 3); the inherited items, every table (4); part AM (5)
+  and part EQ (6), every record, MATCH row and disposition row
+- intent-sources file sections 1 and 2.1 to 2.4 (IS-001 to IS-100), every row
+- completeness (brief 3e) for orders/mis_autosquareoff.py, core/mis_squareoff_timing.py, core/mis_blocklist.py and
+  orders/eod_squareoff.py; re-derive steps A1 and A2
+Helper B:
+- AUDIT sections 7 to 16: part AR (7) and part EJ (8), every record, MATCH row and disposition row; sections 9 to 16,
+  including every row of the register proposal (12) and the totals (14)
+- intent-sources file sections 2.5 to 2.11, 3, 4 and 5 (IS-110 to IS-180, IC-01 to IC-13, Rama's recorded intent, coverage)
+- completeness (brief 3e) for orders/order_reconciler.py, orders/closure_classifier.py, core/closure_source.py and the six
+  scripts in scripts/; re-derive step A6 and the section 14 totals
+Where a record in one helper's sections cites an IS row, a record or a statement in the other's, the helper checks only
+that the cited ID exists and supports the use; the other helper checks that row or record itself.
+
+OUTPUT AND WIP (replace brief sections 5 and 6's names; content as the brief)
+- Helper A: A12_AUDIT_CHECKER_FINDINGS_A_2026-12-21.txt; finding IDs CA-001 onward; worktree /home/user/wip_a12_audit_check_a,
+  branch wip/a12-audit-check-a
+- Helper B: A12_AUDIT_CHECKER_FINDINGS_B_2026-12-21.txt; finding IDs CB-001 onward; worktree /home/user/wip_a12_audit_check_b,
+  branch wip/a12-audit-check-b
+Both run at the same time (Rama's limit: at most two helpers at once).

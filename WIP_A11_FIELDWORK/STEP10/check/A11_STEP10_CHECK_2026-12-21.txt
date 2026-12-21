@@ -1,7 +1,7 @@
 A11 — STEP 10 CHECK (Document 04, section 4, step 10) — THE CHECKING HELPER'S REPORT
 
 1. HEADER
-Date: 21-Dec-2026 (IST). Check run from 09:06 IST (pin checks); this version written at 11:15 IST.
+Date: 21-Dec-2026 (IST). Check run from 09:06 IST (pin checks); this version completed at 11:42 IST.
 Prepared by the read-only checking helper (step10-checker; Claude Opus 5.5, max effort), by script, from the files
 committed at algocore_system main 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1 and the drafting helper's output pinned in
 inputs/checker/DRAFTER_OUTPUT_PINS.tsv.
@@ -30,7 +30,7 @@ STATED WITH A CORRECTION (S10-X05); S9-P04, S9-X02 and S9-X03 AS STATED; "none r
 E: the files settle each stated limit, except two matters that need reading (section 9). Part F: D2 and D5
 VERIFIED; D1 and D4 NOT VERIFIED; D3 CONTRADICTED IN PART; S10-X13 to S10-X16. Each difference is "Handling: FOR
 CLAUDE" (section 8).
-STATUS: IN PROGRESS (the self-check, section 10, follows)
+STATUS: COMPLETE (the self-check, section 10, is done)
 
 2. PART A — THE CHECKS R1 TO R10 (plan section 4)
 
@@ -917,4 +917,46 @@ S10-X16 — Part F (when START_LOG's deviations were entered)
 - Times are from the container clock with TZ=Asia/Kolkata; the times of DWIP's saves are their commit times.
 
 10. CHECKER'S SELF-CHECK
-STATUS: IN PROGRESS
+Script and raw file: work/v99_selfcheck.py, with its data module work/v99_data.py (the listed claims, and the
+quotations whose place is listed) -> raw/V99_selfcheck.txt (own code; the inputs SHA-256 checked as in R01 to R10;
+the record at DWIP save 8197a79a read with git show). Run on this report as it stands; the last run is the one
+hashed in the hand-back.
+- Quotations: 354 (text in double quotation marks, and in single marks), each tested word for word, with whitespace
+  joined. 177 stand in a file that the item names, at a line it cites (3 lines either side; where an item names no
+  file, a line of part A, parts D and F or section 8 is read as a record line, in part D also as an AUDIT line). 13
+  stand in a file that the item names, which cites no line for them (words counted in the whole record, R06, and
+  the like; each read). 140 are listed with their place in work/v99_data.py, and the script finds each in every
+  range listed. 14 are my own notation or terms (placeholders and short forms), listed there as such. 10 are too
+  short to test (fewer than three letters or digits). None is open; no item has an odd number of double marks.
+- IDs: the script looks for 20 kinds of ID; the report names 134 distinct IDs of 19 of them (record IDs 28, STUDY
+  statements 25, OIR entries 20, AUDIT keys of 2.2 to 2.5 13, C-numbers 10, and so on), each found in the files of
+  its kind; S10-X01 to S10-X16 are each defined in section 8 and named elsewhere. The 48 hexadecimal tokens of 8, 40
+  or 64 characters: 26 begin the SHA-256 of a pinned or listed file, 4 are commits in REPO, 11 commits in DWIP, 7
+  stand in my raw files or the hand-back; none is unknown.
+- Counts: 57 counts that the report states are listed with the raw file of mine that holds each and a pattern for
+  its line; all 57 match. Every other number of the report (1056, leaving out lines, sections, dates, times, IDs and
+  the like, and this section) stands in a raw file of mine: 866 in the raw files of its own section, 190 in another.
+  This is a test of presence, not of sense.
+- Counts that rest on the drafting helper's files: the labels that draft/raw/L06_study.txt lists for the 23 entries
+  of S10-X07 (part C3); the sum of my part F table of token lengths, 21 raw files with 128 places and 21 scripts with
+  38, 24 of them in the scripts' docstrings, and 69 places of 16 characters in raw/L99_selfcheck.txt (part C4); the
+  two raw/L99_selfcheck.txt files, 62 lines each, 61 equal, line 38 differing (part C5).
+- Token lengths: in my own words no commit ID or SHA-256 value has a length other than 8, 40 or 64. The tokens of
+  other lengths in my files (7 characters; one of 16 in raw/V84_deviations.txt) are quoted from the drafting
+  helper's files: lines of the record, its raw files and its scripts that my scripts print, and the subjects of R09,
+  S10-X08 to S10-X10 and S10-X14 (this report 50 places; raw/V09_security.txt 204, raw/V84_deviations.txt 50,
+  raw/V03_scan.txt 29, six other raw files 1 or 2 each). check/repro/ and check/work/cache/ hold copies, not my own
+  words.
+- Hashes: the SHA-256 and line count of each of my scripts and raw files are in raw/V99_selfcheck.txt, part E
+  (taken at the run); this report's and that file's own are in the hand-back.
+- Corrections made to this report because of the self-check (no verdict changed; no difference added, removed or
+  renumbered): R09 and S10-X08 give my raw file's split of the record's 119 places (13 and 106; they gave 12 and 107);
+  R05 and S10-X07 quote lines 173 and 176 as written, and give the labels that draft/raw/L06_study.txt lists as part
+  C3 reads them (they named 12 and 13 wrongly); R07 cites Document 05 line 157 for its quotation; R09 no longer quotes
+  the backup script's printed output, which no file I can cite holds; part F gives 24 of the scripts' 38 places as
+  in their docstrings (it said most); my own files no longer write the commit as 7 characters (START_LOG.md's re-run
+  note; work/v10_repro.py, work/v82_open.py and work/v84_deviations.py, whose outputs are unchanged).
+- Limits of the self-check: it re-reads the report against the files; it does not re-derive the results of R01 to
+  R10 or of parts B to F. A quotation that stands in many places is found where it stands, not shown to be the one
+  meant.
+STATUS: COMPLETE

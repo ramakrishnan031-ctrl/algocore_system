@@ -4,9 +4,11 @@
 Run: python3 -I -B /home/user/a11_step10_fieldwork/check/work/v99_selfcheck.py
 Output: check/raw/V99_selfcheck.txt
 
-A. Quotations in the report (text in double quotation marks; text in single marks): each found word for word in a
-   file at a line that the same item of the report cites (automatic), or listed in MANUAL_Q with its place, which
-   this script then tests (the text must stand in every range listed), or marked there as my own notation or term.
+A. Quotations in the report (text in double quotation marks; text in single marks): each found word for word
+   (whitespace joined) in a file that the same item of the report names, at a line that the item cites (3 lines
+   either side; the record is named by default in part A, parts D and F and section 8, the AUDIT also in part D), or
+   failing that anywhere in a file the item names; or listed in MANUAL_Q with its place, which this script then tests
+   (the text must stand in every range listed), or marked there as my own notation or term.
 B. IDs named in the report: each found in the files of its family.
 C. Counts: (1) listed claims, each matched in my raw file; (2) every other number of the report that is not a line,
    section, date, time, ID or the like: present in the raw files of its section, or settled in MANUAL_N.
@@ -226,10 +228,45 @@ for s in PIN_NOTES:
 say("DWIP save before the self-check: %s (record read with git show)" % DWIP_PRE)
 say()
 say("A. QUOTATIONS IN THE REPORT (report lines | kind | verdict | where found | quotation, first 100 characters)")
-qa = {"AT A PLACE CITED": 0, "AT THE PLACE LISTED": 0, "MY OWN NOTATION OR TERM": 0, "TOO SHORT TO TEST": 0,
-      "OPEN": 0}
+qa = {"AT A PLACE CITED": 0, "IN A FILE NAMED (no line cited for it)": 0, "AT THE PLACE LISTED": 0,
+      "MY OWN NOTATION OR TERM": 0, "TOO SHORT TO TEST": 0, "OPEN": 0}
 open_q = []
 unpaired = []
+unnamed = []
+EVID_WORDS = {"HANDOFF_RECEIPT": "P1", "PROTECTION_FAILURE": "P2", "SMART_TARGET": "P3", "STRUCTURE_EXITS": "P4",
+              "CNC_GTT": "P5", "SLIPPAGE": "P6", "LIFECYCLE": "P7"}
+
+
+def key_names(k):
+    """the words by which my report names the file held under key k"""
+    m = {"record": r"\brecord\b", "AUDIT": r"\bAUDIT\b", "OIR": r"\bOIR\b|Open Issues Register",
+         "PLOG": r"PROGRESS_LOG", "plan": r"\bplan\b", "TCR": r"\bTCR\b|Topic Completion Register",
+         "handback": r"hand-back", "dSTART": r"START_LOG", "AFR": r"\bAFR\b|Audit Findings Register",
+         "dSELF": r"self-check", "STUDY": r"\bSTUDY\b", "drafter": r"drafter brief", "common": r"common brief",
+         "checker": r"checker brief", "backup": r"backup script", "DR": r"\bDR\b|Decision Register",
+         "ISRC": r"intent-sources", "SI": r"Source Inventory", "INDEX": r"Investigation Index",
+         "notes": r"step-10 notes", "step9res": r"step-9 resolution"}
+    if k in m:
+        return m[k]
+    if k.startswith("dwip:"):
+        return r"8197a79a|DWIP"
+    if k.startswith(("d:", "repro:", "my:")):
+        base = os.path.basename(k.split(":", 1)[1])
+        return re.escape(base.split("_")[0]) + r"\b|" + re.escape(base)
+    if re.match(r"^A\d\d$", k):
+        return r"\b" + k + r"\b"
+    if re.match(r"^D0\d$", k):
+        return r"\bDocuments? 0?" + k[2] + r"\b|\b" + k + r"\b"
+    for w, p in EVID_WORDS.items():
+        if w in k:
+            return r"\b" + p + r"\b|\b" + p + r"-[SM]\d|evidence file"
+    if "PRIOR_TOPIC_HANDOFFS" in k:
+        return r"prior-topic|handoffs file|PRIOR_TOPIC|evidence file"
+    if "SOURCE_FILE_INVENTORY" in k:
+        return r"source file inventory|SOURCE_FILE_INVENTORY|evidence file"
+    return re.escape(k)
+
+
 for first, last, text, sect in ITEMS:
     dq, sq = quotes(text)
     if dq is None:
@@ -264,11 +301,24 @@ for first, last, text, sect in ITEMS:
                 for key, ix in TX.items():
                     for a, b in ix.find(qn):
                         found.append((key, a, b))
-                hit = [(k, a, b) for (k, a, b) in found
-                       if any(lo - 3 <= a <= hi + 3 or lo - 3 <= b <= hi + 3 for lo, hi in cites)]
+                named = set(k for k in TX if re.search(key_names(k), text))
+                if re.match(r"^R\d\d$", sect) or sect in ("S5", "S7", "S8"):
+                    named.add("record")   # the record is the subject of part A, parts D and F and section 8
+                if sect == "S5":
+                    named.add("AUDIT")    # part D: a line with no file named is a record or an AUDIT line
+                hit_any = [(k, a, b) for (k, a, b) in found
+                           if any(lo - 3 <= a <= hi + 3 or lo - 3 <= b <= hi + 3 for lo, hi in cites)]
+                hit = [(k, a, b) for (k, a, b) in hit_any if k in named]
+                in_named = [(k, a, b) for (k, a, b) in found if k in named]
                 if hit:
                     verdict = "AT A PLACE CITED"
                     where = "; ".join("%s %d" % (k, a) if a == b else "%s %d-%d" % (k, a, b) for k, a, b in hit[:4])
+                elif in_named:
+                    verdict = "IN A FILE NAMED (no line cited for it)"
+                    where = "; ".join("%s %d" % (k, a) if a == b else "%s %d-%d" % (k, a, b)
+                                      for k, a, b in in_named[:4])
+                    if hit_any:
+                        unnamed.append((first, last, where, qn))
                 else:
                     verdict = "OPEN"
                     keys = {}
@@ -283,6 +333,10 @@ for first, last, text, sect in ITEMS:
             say("A\t%d-%d\t%s\t%s\t%s\t%s" % (first, last, kind, verdict, where, qn[:100]))
 say("A quotations: %d; %s" % (sum(qa.values()), "; ".join("%s %d" % kv for kv in qa.items())))
 say("A items with an odd number of double quotation marks: %d %s" % (len(unpaired), unpaired))
+say("A in a file named, and also at a line cited in a file not named (a line number shared by chance): %d" % len(
+    unnamed))
+for u in unnamed:
+    say("A-chance\t%d-%d\t%s\t%s" % (u[0], u[1], u[2], u[3][:100]))
 say()
 
 # ---- B. IDs ----------------------------------------------------------------------------------------------------

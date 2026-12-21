@@ -70,7 +70,7 @@
 - **Result and classification:** ISSUE (consistency across components), with the intent OPEN FOR RAMA: no project record states whether the broker account carries his own positions, or whether the close should flatten positions the system did not open. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered: (d) cannot be assessed while the sources conflict (IC-02).
 - **Severity or impact:** not minor: an exit order on a position the reconciler treats as the operator's; the alerts on it read as system-trade failures (IS-116).
 - **Owner:** A12 (MIS selection, CHECK2's A12 side, the sweep).
-- **Cross-reference:** EM-P03; RC-P09 (AR-07); EQ-18 (the sweep).
+- **Cross-reference:** EM-P03; RC-P09 (AR-10); EQ-18 (the sweep).
 - **Rama:** question Q-01 (section 11).
 
 ##### AM-04 — PASS_2 has no upper time bound and the pass flags are in memory: a process started on a trading day at any time after 15:06 runs PASS_2 at its first poll, after the 15:09 cutoff and after market close included (ISSUE)
@@ -96,7 +96,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered: (a) fails (no persistence mechanism exists).
 - **Severity or impact:** not minor: closure attribution and alerts of the system's own exits; a duplicate exit can follow (cross-reference). Occurrence: UNKNOWN / NOT ESTABLISHED (RC-U01, RC-U04).
 - **Owner:** A12.
-- **Cross-reference:** EM-P05 (parts i and iii); RC-P07 (AR-05); EQ-20; lead 2 (section 4.3).
+- **Cross-reference:** EM-P05 (parts i and iii); RC-P07 (AR-07); EQ-20; lead 2 (section 4.3).
 - **Rama:** not needed to classify; the broader question of who follows A12's exits stays OPEN FOR RAMA under OIR A11-03 (carried, section 4.3).
 
 ##### AM-06 — The F1 restore cannot re-place the stop-loss on any failure path: it reads the SL row through a query that does not return the side, so it calls the adapter with an empty side, which raises before any broker call; its docstring says it re-places the SL "on EVERY failure path" (ISSUE; KNOWN DEFECT (provisional))
@@ -162,7 +162,7 @@
 - **Severity or impact:** not established.
 - **Owner:** A12 (the schedule's use); A02 (the keys, unchanged).
 - **Cross-reference:** EM-P20; EM-U01; A02 V-09 (inherited, section 4).
-- **Rama:** question Q-02 (whether the 15:03 and 15:06 passes remain his intent against the broker's current time).
+- **Rama:** question Q-02 (whether the 15:03 and 15:06 passes remain Rama's intent against the broker's current time).
 
 ##### AM-11 — The MIS blocklist: its docstring says a successful trade self-corrects the entry, which no code does; its count rises when the persist failed; entries leave only by TTL (ISSUE (minor))
 - **Area and flow:** `MisLearnedBlocklist` (MBL L58-160), written on a MIS-block rejection (A10's call site) and read in shadow by the screener (A07's call site).
@@ -225,5 +225,5 @@ AM records: ISSUE 10 (AM-01 to AM-09 and AM-11), UNKNOWN / NOT ESTABLISHED 2 (AM
 
 ### 5.8 Draft questions about intent for Rama (plain wording; not asked here)
 
-- Q-01: Does the broker account the system uses also hold your own (manual) positions? At the close, should the system square off a position it did not open, or leave it alone?
+- Q-01: Does the broker account the system uses also hold your own (manual) positions? For a position the system did not open, what should happen: at the close, square it off or leave it alone; during the day, only note it, alert you, or stop new trades (the reconciler's choice, AR-10)?
 - Q-02: The broker's current page gives 3:25 PM for the MIS auto-square-off. Is the 15:03 / 15:06 / 15:09 schedule still what you intend, or should the passes be placed relative to the broker's time?

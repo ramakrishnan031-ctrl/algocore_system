@@ -145,7 +145,7 @@
 - **Result and classification:** ISSUE, with a MATCH part (the LIMIT first phase). FACT; FACT (web); HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds; (c) not established: the broker's answer is established only from a published page and legacy HISTORICAL records, not from the documented set-up (the A09 reading). Not given.
 - **Severity or impact:** not minor: an unfilled EOD LIMIT is promoted to an order the broker rejects, leaving the intraday position to the broker's own square-off.
 - **Owner:** A12 (EOD); A04 (the adapter field, unchanged).
-- **Cross-reference:** EM-P11; SN-P11 (EJ-14); RC-P15 (AR-14).
+- **Cross-reference:** EM-P11; SN-P11 (EJ-14); RC-P15 (AR-16).
 - **Rama:** question Q-03 (whether EOD's MARKET fallback should exist at all, with protection, or be replaced by an escalation).
 
 ##### EQ-09 — EOD keys broker quantities by symbol and drops the sign; the promotion re-reads positions with no product filter; two OPEN intraday trades in one symbol would each take the whole broker quantity; a direction other than "LONG" exits with BUY (ISSUE (latent))
@@ -223,7 +223,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (b) fails (a racing fill is not certain). Not given. Occurrence: UNKNOWN / NOT ESTABLISHED (EM-U07).
 - **Severity or impact:** not minor: stored status and capital can disagree with the broker.
 - **Owner:** A12.
-- **Cross-reference:** EM-P24; EM-U07; AR-12 (CHECK6's similar blind write).
+- **Cross-reference:** EM-P24; EM-U07; AR-14 (CHECK6's similar blind write).
 - **Rama:** not needed.
 
 ##### EQ-15 — The daily summary counts EXITING trades as closed (ISSUE)
@@ -236,7 +236,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT not considered: (a) fails (no mechanism for EXITING in the summary).
 - **Severity or impact:** not minor: the operator's daily summary can report a trade as closed that is still open (operator awareness).
 - **Owner:** A12.
-- **Cross-reference:** EM-P18; AR-08 (stuck EXITING).
+- **Cross-reference:** EM-P18; AR-30 (stuck EXITING).
 - **Rama:** not needed.
 
 ##### EQ-16 — Texts of the EOD module that the code does not follow: the unused state machine and its "Register exit order with state_machine"; the docstring's fire order and the duplicated "Step 8" labels (ISSUE (minor))
@@ -262,7 +262,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered: (a) fails for the stated route (no fill-flow close mechanism exists for EOD exits). Who should follow A12's exits stays OPEN FOR RAMA under OIR A11-03 (carried; not resolved here).
 - **Severity or impact:** not minor: stored exit reason and closure attribution of the system's own exits; capital release waits for the reconciler.
 - **Owner:** A12 (EOD and CHECK1); A11 (the fill handler; records unchanged).
-- **Cross-reference:** AR-04, AR-05; lead 2 and lead 6 (section 4.3); OIR A11-03.
+- **Cross-reference:** AR-05, AR-07, AR-08; lead 2 and lead 6 (section 4.3); OIR A11-03.
 - **Rama:** carried question under OIR A11-03 (section 11).
 
 ##### EQ-18 — The residual sweep counts a symbol whose PASS 2 exit failed as handled, so it is not retried, against FIX-182's "that we did not already exit"; its exits write no row and no trade link (ISSUE, with MATCH parts)
@@ -275,7 +275,7 @@
 - **Result and classification:** ISSUE, with MATCH parts. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails for the failed-exit retry (no mechanism retries it). Not given.
 - **Severity or impact:** not minor: a system position whose EOD exit failed is left open at the broker after the sweep.
 - **Owner:** A12.
-- **Cross-reference:** AM-03 (the policy question); AR-05 (no row: external classification).
+- **Cross-reference:** AM-03 (the policy question); AR-07 (no row: external classification).
 - **Rama:** Q-01 covers the policy part.
 
 ##### EQ-19 — The promotion's MARKET quantity is the one read before the LIMIT's cancel, so a LIMIT that fills between that read and its cancel is followed by a MARKET for the full quantity; a failed cancel is followed by the MARKET "anyway" (ISSUE)
@@ -338,7 +338,7 @@
 | EQ-31 | The soft kill at the start of the fire | LD EOD4 first sentence; M22 EOD5 "SOFT_KILL reason EOD_SQUAREOFF" (IS-094, IS-071) | EOD L380-392: `soft_kill` only when no kill is active; `_we_set_soft_kill` tracked | EM-S047 | MATCH (the resume is EQ-01, EQ-02). Owner A12; A13 |
 | EQ-32 | Cancelling pending intraday entries | M22 EOD5; LD EOD5 step 1, EOD10 (IS-071, IS-095) | EOD L864-945: PENDING_FILL trades with an MIS or CO ENTRY; cancel; CANCELLED; release "EOD_CANCEL"; CRITICAL and a failed count on a rejection | EM-S044 | MATCH (the missing predicate is EQ-14; PARTIAL remainders EQ-13). Owner A12 |
 | EQ-33 | Cancelling the exit legs before the exits | M22 EOD5 (legs before exits, IS-071); the 2 s settle comment (IS-016) | EOD L947-1025: SL and TGT legs of OPEN or PARTIAL intraday trades cancelled; rows set CANCELLED; then `time.sleep(2)` | EM-S041, EM-S043, EM-S046 | MATCH (the order monitor's role in the pause is A04's). Owner A12 |
-| EQ-34 | Selection of positions; delivery not touched | EOD6 (docstring L23-24; M22 EOD6; IS-013, IS-072); the operator alert texts (IS-133) | SS L1207-1249 via EOD L1063: OPEN or PARTIAL, `qty_filled > 0`, MIS or CO ENTRY; EXITING not selected | EM-S048 | MATCH (EXITING is AR-08's). Owner A12 |
+| EQ-34 | Selection of positions; delivery not touched | EOD6 (docstring L23-24; M22 EOD6; IS-013, IS-072); the operator alert texts (IS-133) | SS L1207-1249 via EOD L1063: OPEN or PARTIAL, `qty_filled > 0`, MIS or CO ENTRY; EXITING not selected | EM-S048 | MATCH (EXITING is AR-30's). Owner A12 |
 | EQ-35 | The E.5 broker filter and broker-sized exits | M-O5: "the E.5 broker-position filter re-queries broker truth so a retry cannot double-square" (IS-123) | EOD L1104-1120: rows absent at the broker dropped (WARNING); L1257-1260: broker quantity used when read; a failed read falls back to `qty_filled` | EM-S050, EM-S055, EM-S067 | MATCH (its limits are EQ-09, EQ-20). Owner A12 |
 | EQ-36 | LIMIT first, then promotion after the grace | CFG L363-365 (`LIMIT_THEN_MARKET`, 1 %, 120 s; "Audit 3.3", IS-054); the 03-Sep records: the LIMIT exits work (IS-117) | EOD L1134-1150, L1275-1285 (LIMIT at LTP ∓ 1 %); L1386-1407 (one 120 s sleep, then promotion) | EM-S051, EM-S055, EM-S058 | MATCH (the MARKET parts are EQ-08; the quantity basis EQ-19). Owner A12 |
 | EQ-37 | Order fields, tracking and the 'EOD' row | LD EOD5, EOD6 (side from direction; tag EOD_SQUAREOFF; tracking; INSERT OR IGNORE leg 'EOD', IS-095) | EOD L1169, L1300-1350: side, tag, `track(leg="EOD")`, row leg 'EOD' status 'OPEN' | EM-S052, EM-S056 | MATCH (the insert inside the placement `try` is EQ-11; product 'MIS' fixed for the row). Owner A12 |

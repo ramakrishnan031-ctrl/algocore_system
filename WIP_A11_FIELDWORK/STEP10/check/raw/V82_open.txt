@@ -1,0 +1,92 @@
+V82 OPEN AND CARRIED ITEMS - part D (step10-checker, own script); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+
+AUDIT at 35a0516495c0ed0992ceed86247fefc7bac04f56 (the notes' line numbers): SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29; equal to the pinned AUDIT at 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1: True
+
+N1, N2: AUDIT 2.3's table of the part-level H34 lists (header line 432) and each part's n.2.2 subsection
+  header: | Part | Place of the part's UNKNOWN items and H34 list | Table rows in that subsection |
+  AU1 line 434: committed 15 | 5.2.2 at lines 1486 to 1507: 1 table(s), data rows [14], lines ['1493-1506']
+  AU2 line 435: committed 12 | 6.2.2 at lines 2782 to 2798: 1 table(s), data rows [12], lines ['2786-2797']
+  AU3 line 436: committed 2 | 7.2.2 at lines 4371 to 4382: 1 table(s), data rows [7], lines ['4375-4381']
+  AU4 line 437: committed 15 | 8.2.2 at lines 6220 to 6248: 2 table(s), data rows [1, 14], lines ['6226-6226', '6232-6245']
+  AU5 line 438: committed 13 | 9.2.2 at lines 8026 to 8049: 1 table(s), data rows [13], lines ['8036-8048']
+  AU6 line 439: committed 15 | 10.2.2 at lines 9645 to 9664: 1 table(s), data rows [15], lines ['9649-9663']
+  AU7 line 440: committed 16 | 11.2.2 at lines 10601 to 10630: 2 table(s), data rows [14, 2], lines ['10609-10622', '10628-10629']
+  2.3 rows (lines 411 to 428) whose place is AU3: ['D-U-12', 'D-U-13'] (2)
+  2.3 rows by the part of their place: AU3 2; AU4 1; AU6 1; AU7 14
+
+N3: AUDIT 2.2 row A-097 (line 305), the disposition column of AU4's 8.2.1 table (line 6176), A-118 (line 326)
+  2.2 header (line 207): | Key | Part and place | Manifest line (shortened) | Disposition or outcome, as the part states it | Record(s) |
+  line 305, cells 1, 2 and 4: A-097 | AU4, 8.2.1 | AU4: Resting-exit cancel's result not read; CANCELLED written whatever the broker answered
+  8.2.1 table header (line 6171): | Item | Subject in brief | Disposition | Record(s) |
+  line 6176: | A-097 P4 AP-04 | Resting-exit cancel's result not read; CANCELLED written whatever the broker answered | CONFIRMED (KNOWN DEFECT considered, not given) | XF-04 |
+  line 326, cells 1 and 4: A-118 | AU4: CONFIRMED (KNOWN DEFECT considered, not given)
+
+N4 / S9-P01: AUDIT 2.2 rows: 197 (lines 209 to 405)
+  14.3's rule (line 12779): Keys per manifest section with exactly one row in section 2, and the outcome kinds of the parts' entries (one entry per part named by the key; the kind is the first of these words found in the entry, in this order: disposition in AU<k>, cited only, not applicable, reference only, stays as recorded, allocation note, OPEN FOR RAMA, CORRECTED, EXTENDED, NARROWED, CONFIRMED, pointer, read in full, answered,
+  row A (line 12783): | A (points for the AUDIT) | 197 | 197 | CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; CORRECTED 1 (Claude's independent check, CC-029) |
+  by 14.3's order rule: CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1; answered 1; allocation note 1; CORRECTED 1
+  the kinds of one point: OPEN FOR RAMA: ['A-005']; answered: ['A-097']; allocation note: ['A-103']; CORRECTED: ['A-137']
+  by the opening word: CONFIRMED 170; EXTENDED 16; NARROWED 9; none 1; CORRECTED 1; none: ['A-097']
+  cells naming two or more of the four words: 38; their kind by 14.3's order: {'EXTENDED': 32, 'NARROWED': 6}; conventions differ on: 41
+  with A-097's cell read as the candidate 'AU4: CONFIRMED (KNOWN DEFECT considered, not given)': CONFIRMED 131; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1; allocation note 1; CORRECTED 1
+
+N5: AUDIT line 9560 (heading above: #### 10.1.1 Clone checks, inputs read, code read and searches run), around 'L1-1735': to 19.3 and 20 as they bear on P6); the P6 evidence file A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in full (L1-1735, 146 statements); the prior-topic
+  the P6 evidence file at 10a51ac6: 192775 bytes; newline characters 1734; ends with a newline: True; lines 1734
+  commits that touch it up to 10a51ac6: ['5b97a5ae52bf6c86372fcd2a1f0c85c49aae4b4c']
+  at 5b97a5ae52bf6c86372fcd2a1f0c85c49aae4b4c: SHA-256 baa1a988ebda4578672437cf2a03fc04ad80ebdf607a1a5a56dace8caf81049f, newline characters 1734
+  statement lines '- P6-Snnn' in it: 143, distinct 143, from P6-S001 to P6-S143
+  statement lines '- P6-Mnn' in it: ['P6-M01', 'P6-M02', 'P6-M03'] (3); S and M together: 146
+  STUDY line 1015: | `A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md` | P6: slippage and shadow records (section 8) | P6-S001 to P6-S143 (143) + P6-M01, P6-M02, P6-M03 (3) = 146 | 1734 | baa1a988ebda4578672437cf2a03fc04ad80ebdf607a1a5a56dace8caf81049f |
+
+S9-P04: AUDIT record blocks: 212 (results: {'ISSUE': 194, 'UNKNOWN': 14, 'MATCH': 4})
+  given: blocks 0; of them records (ISSUE or UNKNOWN) 0; MATCH blocks []
+  contested: blocks 5; of them records (ISSUE or UNKNOWN) 5; MATCH blocks []
+  considered, not given: blocks 119; of them records (ISSUE or UNKNOWN) 117; MATCH blocks ['SB-02', 'SB-46']
+  not considered: blocks 87; of them records (ISSUE or UNKNOWN) 85; MATCH blocks ['XF-20', 'SH-28']
+  not stated: blocks 1; of them records (ISSUE or UNKNOWN) 1; MATCH blocks []
+  14.2's printed table (lines 12766 to 12775):
+    12766: | Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered ((a) fails) | not stated in the result field | "latent" (records) | "minor" (records) |
+    12767: |---|---|---|---|---|---|---|---|
+    12768: | AU1 | 0 | 0 | 12 | 8 | 1: FP-16 | 12: FP-01, FP-02, FP-03, FP-05, FP-07, FP-09, FP-10, FP-14, FP-15, FP-17, FP-19, FP-40 | 2: FP-10, FP-11 |
+    12769: | AU2 | 0 | RQ-06, RQ-26 | 20 | 11 | 0 | 15: RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31 | 2: RQ-12, RQ-30 |
+    12770: | AU3 | 0 | 0 | 27 | 9 | 0 | 29: SB-01, SB-03, SB-04, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-18, SB-19, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27,
+    12771: | AU4 | 0 | XF-22 | 14 | 25 | 0 | 23: XF-01, XF-02, XF-03, XF-04, XF-05, XF-06, XF-07, XF-08, XF-09, XF-10, XF-11, XF-12, XF-13, XF-14, XF-15, XF-16, XF-17, XF-21, XF-23, XF-25, XF-31, XF-60, XF-61 | 6:
+    12772: | AU5 | 0 | GT-13, GT-18 | 19 | 12 | 0 | 17: GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32, GT-51 | 0: - |
+    12773: | AU6 | 0 | 0 | 11 | 21 | 0 | 20: SH-01, SH-02, SH-03, SH-04, SH-05, SH-06, SH-07, SH-08, SH-09, SH-10, SH-11, SH-13, SH-14, SH-15, SH-17, SH-21, SH-22, SH-23, SH-57, SH-59 | 3: SH-02, SH-12, SH-20 |
+    12774: | AU7 | 0 | 0 | 16 | 1 | 0 | 13: LC-01, LC-04, LC-05, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25 | 0: - |
+    12775: | Total | 0 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 119 | 87 | 1 | 129 | 13 |
+  TCR line 208 holds 'a count of record blocks, as in the AUDI...': True
+
+S9-X02: AFR line 2225, cell 1 SB-45; cell 9 is 'Actual behaviour and effective value'; it begins: no non-test code constructs SBM, SB-04): (1) A pass runs on whichever thread calls `on_tick`; wired as L13 says, that is
+  AUDIT line 5665 (in the block headed at line 5643, SB-45): - Actual behaviour and effective value (FACT about the file; Latent: no non-test code constructs SBM, SB-04): (1) A
+  the record's two openings (line 1893, 1894) found at the start of the AUDIT line: True; of AFR cell 9: True
+  TCR line 206: RECORD, and two readings that the committed text does not decide stay unresolved (where the actual-behaviour cell of SB-45 begins in the Audit Findings Register; whether XF-61 and LC-25 count as "latent" in the AUDIT's scripted count, Open Issues Register A11-72 and A11-73, OPEN). Next, step 10 (the RECONCILED TOPIC RECORD), only on its own
+
+S9-X03: 14.2 lines 12771 and 12774 name XF-61 / LC-25: True / True
+  XF-61 (block at line 7561): Severity or impact: no "latent" word (a store read failure is not one of the common brief 5's latent kinds; same basis as XF-18). Not minor: it bears on a protective sibling, a capital release and audit-trail integrity.
+  LC-25 (block at line 11592): Severity or impact: no severity word: the reach is not established, so "latent" is not supported on the evidence; where the case occurs it concerns the capital release, the costs and the closure record of a closed position (not minor).
+  AUDIT line 7590: - Severity or impact: no "latent" word (a store read failure is not one of the common brief 5's latent kinds; same
+  AUDIT line 11630: - **Severity or impact:** no severity word: the reach is not established, so "latent" is not supported on the
+  A11-72: heading line [7731]: ### A11-72 — Batch B22, item B4: XF-61 is "latent" in the scripted count but not in its own record (part AU4)
+  A11-72: summary row: | A11-72 | Records observation, batch B22, item B4; records: XF-61 (AUDIT 14.2 AU4 row; annex label) | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision |
+  A11-72: Status (line 7743): | Status | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. |
+  A11-73: heading line [7746]: ### A11-73 — Batch B22, item B5: LC-25 is "latent" in the scripted count but carries no severity word (part AU7)
+  A11-73: summary row: | A11-73 | Records observation, batch B22, item B5; records: LC-25 (AUDIT 14.2 AU7 row; annex label) | 19-Dec-2026, batch B22; read-back confirmed | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision |
+  A11-73: Status (line 7758): | Status | OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or R2 decision. Not a V2 design decision. |
+
+record line 1882: - **S9-P01: the 197 points, counted by two conventions** (unit: part entries, one per row of AUDIT 2.2; 197 rows; l05_points.py).
+record line 1883:   - By AUDIT 14.3's order rule (AUDIT line 12779), as printed in row A (AUDIT line 12783, cell N4): CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1 (A-005); answered 1 (A-097); allocation note 1 (A-103); CORRECTED 1 (A-137).
+record line 1884:   - By the opening word of each cell: CONFIRMED 170; EXTENDED 16; NARROWED 9; CORRECTED 1; no opening disposition word 1 (A-097).
+record line 1885:   - 38 cells combine two dispositions; 14.3's order counts 32 of them as EXTENDED and 6 as NARROWED. The two conventions differ on 41 keys (section 6.1).
+record line 1887:   - AUDIT 14.2 counts record blocks: 212 blocks, that is 208 ISSUE and UNKNOWN / NOT ESTABLISHED records and 4 MATCH blocks. "considered, not given" 119 blocks; "not considered" 87 blocks.
+record line 1888:   - Over the 208 ISSUE and UNKNOWN / NOT ESTABLISHED records, the derived placement gives 117 records for "considered, not given" (the 119 blocks include SB-02 and SB-46) and 85 records for "not considered" (the 87 blocks include XF-20 and SH-28).
+record line 1889:   - The per-block placement is derived by 14.2's stated rule. It is not printed (INTERPRETATION), and it equals 14.2's per-part counts in every part (section 10.3).
+record line 1890:   - The TCR gives the unit of its 119: "a count of record blocks, as in the AUDIT's section 14.2, whose 212 blocks include four MATCH records" (TCR line 208).
+record line 1891: - **S9-X02: where the actual-behaviour cell of SB-45 begins in the Audit Findings Register.** No action is proposed. Two committed texts are involved:
+record line 1892:   - the AUDIT's field line (AUDIT line 5665), which begins "- Actual behaviour and effective value (FACT about the file; Latent: no non-test code constructs SBM, SB-04): (1) A";
+record line 1893:   - the AFR's cell 9 of SB-45 (AFR line 2225), which begins "no non-test code constructs SBM, SB-04): (1) A pass runs on whichever thread calls `on_tick`".
+record line 1894: 
+record line 1896: - **S9-X03: whether XF-61 and LC-25 count as "latent" in AUDIT 14.2's scripted count.**
+record line 1897:   - 14.2's printed lists count 129 "latent" records with both (unit: records; l03_kd_severity.py). XF-61 is in the AU4 row (AUDIT line 12771) and LC-25 in the AU7 row (AUDIT line 12774).
+record line 1898:   - Their own severity fields are quoted in section 10.4 (AUDIT lines 7590 and 11630).
+record line 1899:   - The question is OPEN: Open Issues Register A11-72 and A11-73, which Rama answered OPEN on 19-Dec-2026. This record settles neither.

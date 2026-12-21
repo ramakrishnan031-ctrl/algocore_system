@@ -501,7 +501,65 @@ ls-tree, cat-file -p and log with hash, time and subject only).
   line 9: "PROGRESS_LOG logs 28 of them"); the last logged save is 1d8cb0fc (00:34:53 IST), as its line 10 says.
 
 5. PART D — THE RECORD'S OPEN AND CARRIED ITEMS
-STATUS: IN PROGRESS
+Script and raw file: work/v82_open.py -> raw/V82_open.txt (own code, with my v01 parser of the record blocks; the
+committed files from my cache, SHA-256 checked; read-only git in REPO: rev-parse, show and log). Facts only; no
+handling is proposed.
+- The notes' line numbers: the AUDIT at 35a0516495c0ed0992ceed86247fefc7bac04f56 has SHA-256 f04343e8, that of the
+  pinned AUDIT, so its lines are the lines at 10a51ac6.
+- N1 — AS STATED. AUDIT line 434 (2.3, the table of H34 lists, column "Table rows in that subsection", line 432), row
+  AU1: "15". Section 5.2.2 (lines 1486 to 1507) holds one table with 14 data rows, lines 1493 to 1506. (No row of
+  2.3's table of the 18 UNKNOWN items is placed in AU1.)
+- N2 — AS STATED. Line 436, row AU3: "2". Section 7.2.2 (lines 4371 to 4382) holds one table with 7 data rows, lines
+  4375 to 4381. The rows of 2.3 placed in AU3 are D-U-12 and D-U-13, two. The other five cells equal the data rows of
+  their n.2.2 subsections (AU2 12; AU4 1 + 14 = 15; AU5 13; AU6 15; AU7 14 + 2 = 16).
+- N3 — AS STATED. Line 305 (2.2, row A-097; column "Disposition or outcome, as the part states it", line 207): "AU4:
+  Resting-exit cancel's result not read; CANCELLED written whatever the broker answered". AU4's 8.2.1 table (header
+  line 6171: Item, Subject in brief, Disposition, Record(s)), line 6176: subject "Resting-exit cancel's result not
+  read; CANCELLED written whatever the broker answered", Disposition "CONFIRMED (KNOWN DEFECT considered, not given)".
+  Line 326 (A-118): "AU4: CONFIRMED (KNOWN DEFECT considered, not given)".
+- N4 — AS STATED. Line 12783 (14.3, row A): "CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1;
+  answered 1; allocation note 1; CORRECTED 1 (Claude's independent check, CC-029)". My count by 14.3's order rule
+  (line 12779) gives these counts; the one "answered" is A-097, whose cell holds that word and none earlier in the
+  rule's order. With A-097's cell read as N3's candidate, the rule gives CONFIRMED 131 and no "answered"; the 197 and
+  the other kinds are unchanged.
+- N5 — AS STATED. Line 9560 (10.1.1) holds "the P6 evidence file A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in
+  full (L1-1735, 146 statements)". The file has 1734 lines (1734 newline characters, the last line ending with one)
+  at 10a51ac6 and at 5b97a5ae52bf6c86372fcd2a1f0c85c49aae4b4c, the only commit that touches it; STUDY line 1015 gives
+  1734 and "P6-S001 to P6-S143 (143) + P6-M01, P6-M02, P6-M03 (3) = 146"; the file holds 143 statement lines
+  "- P6-Snnn" and 3 "- P6-Mnn" (146).
+- S9-P01 — AS STATED WITH A CORRECTION. Every count is as stated: by 14.3's order rule CONFIRMED 130, EXTENDED 48,
+  NARROWED 15, and one each OPEN FOR RAMA (A-005), answered (A-097), allocation note (A-103), CORRECTED (A-137); by the
+  opening word CONFIRMED 170, EXTENDED 16, NARROWED 9, CORRECTED 1, none 1 (A-097); 38 cells name two or more of the
+  four words, 32 of them EXTENDED and 6 NARROWED by 14.3's order; the two conventions differ on 41 keys. The part that
+  differs: line 1883 gives the first list "as printed in row A (AUDIT line 12783, cell N4)"; row A writes "OPEN FOR
+  RAMA, preserved 1" and "CORRECTED 1 (Claude's independent check, CC-029)" and names no record; the record IDs are
+  the record's own (S10-X05).
+- S9-P04 — AS STATED. My parse: 212 record blocks (ISSUE 194, UNKNOWN 14, MATCH 4). By 14.2's stated rule:
+  considered, not given 119 blocks (117 records, and SB-02 and SB-46); not considered 87 blocks (85 records, and XF-20
+  and SH-28); 14.2's Total row (line 12775): 119 and 87; equal part by part (R01). TCR line 208 holds the quoted unit
+  word for word.
+- S9-X02 — AS STATED. AUDIT line 5665, in SB-45's block (heading line 5643), begins with the words the record quotes;
+  AFR line 2225 is SB-45's row, and its cell 9 (header line 2136: "Actual behaviour and effective value") begins with
+  the words the record quotes. TCR line 206: "two readings that the committed text does not decide stay unresolved
+  (where the actual-behaviour cell of SB-45 begins in the Audit Findings Register; ...".
+- S9-X03 — AS STATED. 14.2's AU4 row (line 12771) lists XF-61 among its 23 "latent" records and the AU7 row (line
+  12774) lists LC-25 among its 13; the Total is 129 (line 12775). XF-61's field (line 7590): 'no "latent" word';
+  LC-25's (line 11630): 'no severity word: the reach is not established, so "latent" is not supported on the
+  evidence'. OIR A11-72 (line 7731) and A11-73 (line 7746): Status "OPEN (Rama answered OPEN, 19-Dec-2026): no R1 or
+  R2 decision" (lines 7743 and 7758), and the same in both summary rows.
+- "This record's points, P-01 onward: none raised" (line 1901) — CONTRADICTED IN PART, from the files:
+  - It holds for the kinds 23.2 lists: two committed sources that disagree, none beyond the five cells and the two
+    readings (every other difference I found is between the record and a committed file: S10-X01 to S10-X07); a figure
+    of the plan or the brief not reproduced, none (13 of 13, R03); something only the legacy code or Rama could
+    settle, nothing beyond the OPEN entries and 23.1; a field missing from an OPEN item's entry, none (R07).
+  - Not covered as a POINT: (1) the plan's R1 asks for each record "with result, classification, severity word,
+    latent label and KNOWN DEFECT position exactly as in the AUDIT" (plan line 142), and the drafter brief's row form
+    for section 11 has no classification; the common brief (section 2) says "where the role brief and the plan
+    differ, the plan governs and you record a POINT"; the drafting helper names this as a limit (its self-check,
+    line 25; the hand-back, section 3), not as a POINT (S10-X01). (2) The drafting helper's reading of the rule on long
+    hexadecimal strings is noted "for Claude's check" (its START_LOG, line 118) and put "For Claude to confirm" (the
+    hand-back, section 5); the common brief says "Where something needs Claude's or Rama's judgement, record a
+    POINT"; 23.2 does not carry it (R09: S10-X08 to S10-X10).
 
 6. PART E — THE SELF-CHECK'S STATED LIMITS
 STATUS: IN PROGRESS

@@ -23,3 +23,11 @@ Nothing here is a project record; main holds the records.
 
 ## Checkpoint 2 (21-Dec-2026, v2 in progress)
 - draft_v2/evidence/: EM file revised (helper A findings re-verified and applied; EM-S075 to EM-S077 added).
+
+## Checkpoint 3 (21-Dec-2026, about 21:17 IST)
+- draft_v2/evidence/: RC, SN, INV and HO files revised (each finding re-verified against the code or the records
+  before it was applied). RC adds RC-S072 to RC-S074; SN adds SN-S085 (paper-mode crash-test reports, HISTORICAL).
+- HO: 20 MATCH rows now carry their AUDIT classification; row 68 (A04 CL-29) C -> A (B-029); row 38 of section 6
+  C -> R (B-033); recount script tools/v2/recount_ho.py gives section 5 R 70 A 80 C 6, section 6 R 18 A 33 C 2
+  (v1 recount gives the original R 70 A 79 C 7 and R 17 A 33 C 3, so the script agrees with the generator).
+- Next: STUDY v2 edits (A-042 to A-070, B-036 to B-045, flags), global 8-character commit IDs, checks.

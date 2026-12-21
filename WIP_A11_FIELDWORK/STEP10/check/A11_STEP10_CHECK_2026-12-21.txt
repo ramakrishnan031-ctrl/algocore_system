@@ -90,8 +90,93 @@ Differences:
 - S10-X03: L14_GROUPS row B08-TG1 (record line 1323) says "standard form 1 of 2 (other wording listed below the
   table)"; SB-03's other wording is given above the table (record line 1286), and nothing below the table lists it.
 
-R03. Counts
-STATUS: IN PROGRESS
+R03. Counts — DIFFERENCE S10-X04, S10-X05
+Scripts and raw files: work/v03_scan.py -> raw/V03_scan.txt (candidate numbers); work/v03_inventory.py ->
+raw/V03_inventory.txt (48 tables, 255 count phrases outside them); work/v03_load.py (the 33 pinned files cached,
+SHA-256 checked); work/v03_counts.py -> raw/V03_counts.txt (part A my counts; part B 241 count statements of the
+record, each at its line; part C 17 tables row by row; part D the phrases that no claim of part B covers).
+Sources read (by script): AUDIT 2.1 to 2.5 (lines 196 to 650), section 3 (lines 1036 to 1062), line 1327 (4.3), the
+n.2.2 subsections, 5.8 to 11.8, 13.1 (lines 11983 to 12245), 13.2 (lines 12246 to 12732), 14.2, 14.3 (lines 12777 to
+12793), 15.4 (lines 13351 to 13368), lines 38, 47 and 60 and every record block; STUDY section headings 3 to 9, 17,
+19.1, 20 and lines 204, 280, 352, 436, 507, 574; evidence file 9 (A11_PRIOR_TOPIC_HANDOFFS, its "- A11 parts:"
+lines); the intent-sources file, sections 3 and 4; OIR A11 section; AFR A11 section (line 1905, the treatment
+decisions, the findings table); TCR lines 206 and 211; Document 04 section 6; Document 05 section 11.2; git ls-tree
+of the topic's evidence/ at 10a51ac; draft/raw/L00_pins.txt (for the one count of line 56 that is the drafting
+helper's own).
+Result: 241 count statements checked, each with its unit; 240 AGREE. The other, line 2091 ("one row per script in
+draft/work/": 25 .py files, 24 rows), names its exception in the same paragraph (l19_evidence.py, described there);
+not a difference. Counts by area (record lines; the record's count equals mine unless stated):
+- Header: nine STUDY evidence files (lines 12, 18, 52, 80; git ls-tree: 10 files in evidence/, 9 dated 2026-12-12,
+  the tenth the intent-sources file; STUDY 20 names 9); six classifications in Document 04 section 6 (line 32); seven
+  parts P1 to P7 and AU1 to AU7 (lines 51 to 53, 374); three STUDY 19.1 statements (lines 51, 54, 359, 1542; STUDY
+  line 969); 33 pinned files (lines 56, 2049); 43 pin checks (line 56; the drafting helper's run, raw/L00_pins.txt).
+- Part A: the STUDY's own counts of inherited items (lines 93, 108, 121, 136, 152, 166) stand word for word at STUDY
+  lines 204, 280, 352, 436, 507 and 574, and evidence file 9's "- A11 parts:" lines give the same numbers (P1 7 L1
+  primary and 4 M1 added sides; P2 11 L1 and L2 primary, 5 added, 6 M1; P3 21, 2, 11, 1; P4 27, 5, 8, 5; P5 20, 1,
+  10; P6 12, 2, 6); line 93's ID lists hold 7 and 4 IDs; the count words of lines 84, 98, 165 and 177 stand in the
+  STUDY (lines 155, 158, 220, 570, 632).
+- 6.1 and S9-P01, both ways (lines 199 to 205, 1882 to 1885): AUDIT 2.2 has 197 rows, A-001 to A-197 once each in
+  order; by part 17, 29, 29, 44, 30, 30, 18 (= 2.1 column A); by 14.3's order rule CONFIRMED 130, EXTENDED 48,
+  NARROWED 15, OPEN FOR RAMA 1 (A-005), answered 1 (A-097), allocation note 1 (A-103), CORRECTED 1 (A-137); by the
+  opening word CONFIRMED 170, EXTENDED 16, NARROWED 9, CORRECTED 1, none 1 (A-097); 38 cells name two or more of the
+  four words (all open with CONFIRMED; by 14.3's order 32 EXTENDED, 6 NARROWED); the conventions differ on 41 points
+  (the 38, A-005, A-097, A-103); 67 points other than CONFIRMED under one convention, 130 CONFIRMED under both.
+- 6.2: 24 table rows of 13.2 name a STUDY statement ID, at the 24 AUDIT lines of L05_13_2_STUDY (line 12470 is a
+  lone quoted row with no header above it, which my first parse missed).
+- 7: AUDIT section 3's families table: "Documents and legacy technical records" 7 parts and 41 IS numbers (line 1054);
+  "Earlier approved records and registers" 7 and 3 (line 1059).
+- 9, 10 and S9-P04, both ways (lines 375, 398, 417, 422, 437, 441, 456, 460, 1887 to 1890, 1897): 13 adopted
+  proposals (13 headings with "(added at check", the 13 IDs of AUDIT line 60); 121 MATCH rows and 4 MATCH blocks,
+  125; 212 blocks: 208 records and 4 MATCH blocks; KNOWN DEFECT classes, unit record blocks: given 0, contested 5,
+  considered, not given 119 (117 records and SB-02, SB-46), not considered 87 (85 records and XF-20, SH-28), not
+  stated 1; 14.2's printed lists: "latent" 129, "minor" 13, both 3 (FP-10, SH-02, XF-14); ISSUE 194, by part 20, 32,
+  31, 37, 27, 30, 17; 22 ISSUE headings with assembly markers.
+- 12 and 13 (lines 709 to 777, 1712, 1715): 14 UNKNOWN records (AFR line 1905 states 14); 2.3 has 18 rows, lines 411
+  to 428, A11-U-01 to A11-U-18 once each; 7 of the 14 UNKNOWN records are named in a 2.3 row and 7 in none (FP-16,
+  GT-26, GT-27, GT-31, RQ-51, SB-33, XF-38); D-U-17 (A11-U-17) names no record; 32 IC rows, ISSUE 26 and MATCH 6
+  (by the file's column and by the AUDIT result of the record named alike).
+- 14 (lines 820, 821): 51 draft questions (AU1 9, AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8; a lettered part counted
+  once), each mapped to exactly one OIR entry and every entry naming a section n.8 to one question; the two pointer
+  rows of 9.8 (lines 9445, 9446) not counted; 5 B00 entries; 5 contested readings.
+- 15 (lines 904, 1085, 1123): 2.4 169 rows (L1 100, L2 9, M1 54, M2 6); 2.5 29 rows ("stays as recorded" 25, C-01 to
+  C-25; "reference only" 4, C-b1 to C-b4; AUDIT lines 618 and 1327 state 25 and 4); 13.1 27 headings (20 owner topics,
+  106 rows; 7 other parts, 18 rows; 124 rows), A11's 4 rows at lines 12107 to 12110, A20's one row at line 12191.
+- 16 to 18 (lines 1209 to 1235, 1252, 1274 to 1286, 1376, 1399, 1503): 146 treatment answers, all T1; 194 records;
+  80 groups; 26 paragraphs; nine TCR units, 194 findings and 80 groups summed from the TCR's words (nine, thirteen,
+  thirteen, thirteen, twelve, twelve, eight); 15 RS rows (HISTORICAL 14; project record 1, RS-02); 4 recall entries
+  on 2 records; 193 cells in the standard form; 14 UNKNOWN entries; 80 of 80 groups with one quotation on every line;
+  3 B22 entries with part (4) (A11-75, A11-76, A11-83).
+- 19 to 24 (lines 1519 to 1683, 1904, 1946, 1947): 61 entries, by kind 5, 42, 5, 5, 4 (table at line 1523, with the
+  IDs as listed); "Rama answered OPEN" in 61 of 61 and 22 of 22 summary Status cells; 13.2 has 8 headings and 8
+  RESOLUTION items, items 1 to 7 named by A11-62 to A11-68, item 8 by no entry; 15.4 has 18 rows, kinds 3, 1, 4, 1,
+  1, 1, 7, row 7 with seven cells; 85 entries with the five fields of Document 05 section 11.2; TCR line 211 names 85
+  A11 entries, the 25 earlier entries (= the register IDs of 2.5's C-01 to C-25) and the three (= C-b2 to C-b4;
+  A09-10 not named). The figure table of 23.2: 13 of 13 rows equal. The 58 deviation rows of section 22: under R08.
+Tables row by row (V03 part C): L05_NOT_CONFIRMED (the same 67 keys in 2.2 order; kind, opening word and AUDIT line
+67 of 67), L05_13_2_STUDY, L08_STUDY_U, L08_AUDIT_2_3, L08_AUDIT_2_3_PARTS (= AUDIT lines 434 to 440), L10_IC, L10_RS,
+L11_QUESTIONS (51 of 51), L11_OTHER, L12_INHERITED (169 of 169), L12_OIR_ENTRIES (29 of 29), L12_13_1 (27 of 27),
+L15_15_4, L15_13_2_PARTS, L15_13_2_RES10 and L16_U_ITEMS equal to my parse in every compared column; L13_BATCHES equal
+in 22 of 26 rows (S10-X04).
+Both ways for 23.1 (for R08 and part D): my count of table rows in each n.2.2 subsection gives AU1 14 and AU3 7, where
+2.3's committed cells (N1, N2; AUDIT lines 434, 436) give 15 and 2; the other five parts are equal. The record copies
+the committed cells (line 759) and does not recount them.
+Phrases outside the claims (V03 part D, 131): citations that the pattern caught (for example "STUDY 1.6", "D-58 (2)",
+"14.3's"); values, not counts ("180 s", "8 characters", "200 characters"); words about the record or its method
+("four parts", "one decision", "two conventions", "one per row", the "five cells" of 23.1); counts inside quotations
+("five existing legacy technical records", "one finding, one count", "nine register commits", "four LIMIT_TRIPLE
+entry fields"; R04); repeats of counts above ("174 of the 194", R02). One count is not settled from the committed
+files: "8 passages" (line 1486): L14_BATCH_NOTES has 8 rows, but no rule for what counts as a passage is stated, so
+its completeness cannot be counted (section 9).
+Differences:
+- S10-X04: L13_BATCHES, column "Date, as written", gives "-" for the four part paragraphs (record lines 1186, 1191,
+  1195 and 1200: Part AU4 to Part AU7); each paragraph writes its date right after its opening parenthesis, as the
+  batch paragraphs do: "), 18-Dec-2026. By Rama's plan change" (AFR line 1976), "), 18-Dec-2026, on one combined
+  answer sheet" (AFR line 2027), and 19-Dec-2026 (AFR lines 2065 and 2109). The other cells of the four rows (37, 27,
+  30 and 17 findings stated; 0 groups and 0 records counted) equal mine.
+- S10-X05: lines 201 and 1883 give AUDIT 14.3 row A's counts as "This equals AUDIT 14.3's row A as committed" and
+  "as printed in row A", writing "OPEN FOR RAMA 1 (A-005)" and a record ID after each kind; row A (AUDIT line 12783)
+  writes "OPEN FOR RAMA, preserved 1" and "CORRECTED 1 (Claude's independent check, CC-029)" and names no record.
+  Every count is equal; the cell is quoted word for word in 23.1 (L18_CELLS, record line 1850).
 
 R04. Citations and quotations
 STATUS: IN PROGRESS

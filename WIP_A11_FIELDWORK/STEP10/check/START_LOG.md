@@ -226,3 +226,13 @@ All pin checks passed (a, b, c by command and by script; d by script). Work cont
   Neither is repeated.
 - E2, 21-Dec-2026 09:24 IST: the PROGRESS_LOG.md line for R02 carries 09:24 IST; the backup it announces ran at
   09:23 IST (the line was written without a fresh clock reading). Corrected in the next log line; no line rewritten.
+- E3, 21-Dec-2026 about 09:44 IST: one read-only listing command held a redirection to the standard output device
+  (`ls draft/work/*.py | xargs -n1 basename | sort > /dev/stdout | head -0; ls draft/work/ | ...; sed -n ...`),
+  against the same section 4 rule (E1 said it would not be repeated; it was, in another form). The redirection
+  pointed at the command's own output stream; no file was created or changed, nothing was written in check/ or
+  elsewhere, and no backup was running. From here on every command is checked for the character ">" before it is
+  run (outside quoted text and Python files written with the Write tool).
+- E4, 21-Dec-2026 09:34 IST: the backup "step10-checker R03 in progress" printed FAIL on its first run (identifier
+  scan: 20 long_token findings, all in my raw/V03_scan.txt, where context excerpts had cut the record's 40-character
+  commit IDs; nothing pushed). Fixed in my own code (lib.safe and lib.excerpt; scripts rerun); the rerun at 09:35
+  IST printed SAVED AND VERIFIED (967dd205). The common brief's section 6 provides for this case.

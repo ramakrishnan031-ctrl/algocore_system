@@ -1,0 +1,495 @@
+V03 COUNTS - check R3 of step 10 (step10-checker, own scripts); record SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+Committed files read at 10a51ac602cec8a4e7c77c12e1e47b9972aa4bd1 (SHA-256 checked against inputs/COMMITTED_PINS.tsv).
+
+A. MY COUNTS OF THE COMMITTED FILES
+A1 pinned committed files (inputs/COMMITTED_PINS.tsv): 33
+A1 files in the topic's evidence/ at 10a51ac (git ls-tree): 10; of them dated 2026-12-12 (the STUDY's): 9; other: A11_AUDIT_INTENT_SOURCES_2026-12-16.md
+A1 STUDY section 20 (lines 1004 to 1021): evidence files named: 9; first line of the section: The nine evidence files, in `evidence/` beside this STUDY. S
+A1 Document 04 section 6 (line 102): classifications listed: 6 (FACT; UNKNOWN / NOT ESTABLISHED; INTERPRETATION; HISTORICAL; KNOWN DEFECT; OPEN QUESTION)
+A1 STUDY sections 3 to 9 headed with a part P1 to P7: 7 (lines 148, 214, 290, 362, 446, 517, 584)
+A1 AUDIT sections 5 to 11 headed 'Part AU1' to 'Part AU7': 7 (lines 1329, 2618, 4229, 5997, 7863, 9531, 10471)
+A1 STUDY 19.1 (lines 967 to 977): statements listed: 3 (P7-S129, P7-S130, P7-S132); 'Exactly three statements' at line(s) [969]
+A1 STUDY 17 (lines 688 to 723): items A11-U-nn: 18 (A11-U-01 to A11-U-18), each once: True
+A1 AUDIT record headings with an '(added at check' marker: 13 (FP-40, RQ-50, RQ-51, SB-44, SB-45, SB-46, XF-60, XF-61, GT-51, SH-57, SH-58, SH-59, LC-25); AUDIT line 60 lists: 13, same set: True
+A2 AUDIT 2.1 column A (lines 196 to 203): AU1 17, AU2 29, AU3 29, AU4 44, AU5 30, AU6 30, AU7 18
+A2 AUDIT 2.2 (lines 209 to 405): rows 197, distinct keys 197, A-001 to A-197 all present: True, in order: True
+A2 2.2 rows by the part named (unit: points): AU1 17, AU2 29, AU3 29, AU4 44, AU5 30, AU6 30, AU7 18; equal to 2.1 column A: True
+A2 2.2 by AUDIT 14.3's order rule (AUDIT line 12779; 'cited only' of another item skipped, line 12793): CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA 1; answered 1; allocation note 1; CORRECTED 1
+A2   the kinds with fewer than 3 points: OPEN FOR RAMA: A-005; answered: A-097; allocation note: A-103; CORRECTED: A-137
+A2 2.2 by the opening word (first of CONFIRMED, EXTENDED, NARROWED, CORRECTED after 'AU<k>:'; markers and kept draft wordings removed): CONFIRMED 170; EXTENDED 16; NARROWED 9; none 1; CORRECTED 1; none: A-097
+A2 cells naming two or more of the four words: 38; their opening word: {'CONFIRMED'}; their 14.3 kind: {'EXTENDED': 32, 'NARROWED': 6}
+A2 points where the two conventions differ: 41 (the 38 combined cells and A-005, A-097, A-103)
+A2 points whose 14.3 kind or opening word is other than CONFIRMED: 67; CONFIRMED under both: 130
+A3 13.2 table rows found by line (quoted or not; headers left out): 83; of them outside a headed table: 1 (lines [12470])
+A3 AUDIT 13.2 (lines 12246 to 12732): table rows (quoted rows included) 82; rows naming a STUDY statement ID: 24; '####' headings: 8; RESOLUTION section 10 items quoted: 8 (lines 12720 to 12727)
+A4 AUDIT section 3, family 'Documents and legacy technical records' (line 1054): parts with a search entry '7'; IS numbers named in the checks' additions 41
+A4 AUDIT section 3, family 'Earlier approved records and registers' (line 1059): parts with a search entry '7'; IS numbers named in the checks' additions 3
+A5 KNOWN DEFECT class 'considered, not given': 119 record blocks; of them ISSUE and UNKNOWN records 117, MATCH blocks 2 (SB-02, SB-46)
+A5 KNOWN DEFECT class 'contested': 5 record blocks; of them ISSUE and UNKNOWN records 5, MATCH blocks 0 ()
+A5 KNOWN DEFECT class 'not considered': 87 record blocks; of them ISSUE and UNKNOWN records 85, MATCH blocks 2 (XF-20, SH-28)
+A5 KNOWN DEFECT class 'not stated': 1 record blocks; of them ISSUE and UNKNOWN records 1, MATCH blocks 0 ()
+A5 record blocks: 212 (ISSUE 194, UNKNOWN 14, MATCH 4)
+A5 AUDIT 14.2 printed lists: 'latent' 129 IDs (129 distinct); 'minor' 13 IDs (13 distinct); in both: 3 (FP-10, SH-02, XF-14)
+A6 AUDIT 2.3 (lines 411 to 428): rows 18 (D-U-01 to D-U-18); STUDY items A11-U-01 to A11-U-18, each once: True
+A6 UNKNOWN / NOT ESTABLISHED records named in some 2.3 row: 7 (SB-31, SB-32, XF-37, GT-28, GT-29, GT-30, SH-29); in none: 7 (FP-16, GT-26, GT-27, GT-31, RQ-51, SB-33, XF-38)
+A6 2.3 rows naming no record: 1 (D-U-17 A11-U-17)
+A6 results of the records named in D-U-01 to D-U-11 (record mentions): {'MATCH': 5, 'ISSUE': 25}
+A6 AUDIT 2.3 part-level table (lines 434 to 440): AU1 15; AU2 12; AU3 2; AU4 15; AU5 13; AU6 15; AU7 16
+A6 my count of table rows in each part's n.2.2 subsection (both ways, for 23.1; the record copies the AUDIT's cells and does not recount): AU1 14 (lines 1486 to 1507); AU2 12 (lines 2782 to 2798); AU3 7 (lines 4371 to 4382); AU4 15 (lines 6220 to 6248); AU5 13 (lines 8026 to 8049); AU6 15 (lines 9645 to 9664); AU7 16 (lines 10601 to 10630)
+A7 AUDIT 2.4 (lines 446 to 614): rows 169, distinct 169, B-001 to B-169 in order: True; by kind (the manifest line's first field): L1 100; L2 9; M1 54; M2 6
+A7 AUDIT 2.5 (lines 622 to 650): rows 29, distinct 29; by treatment (cell to its first '(' or ';'): 'stays as recorded' 25 (C-01 to C-25); 'reference only' 4 (C-b1 to C-b4)
+A7 AUDIT line 618 (2.5): Treatment as the manifest states it (section C heading and lines): "stays as recorded" 25 rows; "reference only" 4 rows 
+A7 AUDIT line 1327 (4.3): states '"stays as recorded" 25 entries': True; '"reference only" 4 entries': True
+A8 AUDIT 13.1 (lines 11983 to 12245): '####' headings 27: 'Owner topic' 20 (Owner topic A01 to Owner topic A20) with 106 rows; 'Other part of this AUDIT' 7 with 18 rows; rows in all 124
+A8 'Owner topic A11': 4 rows (lines [12107, 12108, 12109, 12110]); 'Owner topic A20': 1 row(s) (lines [12191])
+A9 intent-sources file section 3 (lines 708 to 739): IC rows 32, IC-001 to IC-032 each once in order: True; by the file's result column: {'ISSUE': 26, 'MATCH': 6}; by the AUDIT result of the record named: {'ISSUE': 26, 'MATCH': 6}
+A9 intent-sources file section 4 (lines 749 to 763): RS rows 15, RS-01 to RS-15 each once in order: True; header: RS | IS | kind | source | date | what it records (quoted, cut at about 300 characters) | label | cited by (parts); by label: 'HISTORICAL' 14 (...); 'project record (as recorded; unchanged)' 1 (RS-02)
+A10 OIR summary rows A11-01 to A11-61 by the opening of the 'AUDIT IDs' cell: STUDY item 5 (A11-01, A11-02, A11-03, A11-04, A11-05); AUDIT intent question 42 (A11-06 to A11-61); AUDIT contested KNOWN DEFECT reading 5 (A11-16, A11-17, A11-36, A11-44, A11-45); AUDIT confirmation question 5 (A11-23, A11-24, A11-27, A11-28, A11-29); AUDIT recall question 4 (A11-50, A11-51, A11-52, A11-57)
+A10 summary Status cell saying 'Rama answered OPEN': A11-01 to A11-61 61 of 61; A11-62 to A11-83 22 of 22; rows naming batch-B00: 5 (A11-01, A11-02, A11-03, A11-04, A11-05)
+A10 OIR entries with the five fields and Status present and not empty: 85 of 85
+A10 A11-62 to A11-83 whose Resolution holds 'Phase 2 investigation inputs': 3 (A11-75, A11-76, A11-83)
+A10 RESOLUTION section 10 items named by summary rows: 1 A11-62, 2 A11-63, 3 A11-64, 4 A11-65, 5 A11-66, 6 A11-67, 7 A11-68; item 8 named: False
+A10 batch-B22 'B' items named by summary rows: A11-69 B1, A11-70 B2, A11-71 B3, A11-72 B4, A11-73 B5, A11-74 B6, A11-75 B7, A11-76 B8 to B20
+A11 draft questions in sections 5.8 to 11.8 (a lettered part counts once): 51; by part: AU1 9, AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8; pointer rows not counted: AU5 line 9445 (pointer); AU5 line 9446 (pointer)
+A11 questions mapped to exactly one OIR entry: 51 of 51; entries naming a section n.8 that map to no question: none
+A12 AFR treatment answers (list lines): 146; records named 194 (distinct 194); groups 80; choices: {'T1, carry forward as a Phase 2 input': 35, 'T1, carry forward as a Phase 2 input; not split out': 111}
+A12 AFR paragraphs 'Batch Bnn' or 'Part AUn of A11's issue discussion': 26
+A12   Batch B00 | AFR line 1915 | date after the opening parenthesis: 17-Dec-2026 | ISSUE findings stated: - | groups counted 0 | records counted 0
+A12   Batch B01 | AFR line 1917 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 8 | groups counted 4 | records counted 8
+A12   Batch B02 | AFR line 1924 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 12 | groups counted 5 | records counted 12
+A12   Batch B03 | AFR line 1932 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 10 | groups counted 4 | records counted 10
+A12   Batch B04 | AFR line 1939 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 11 | groups counted 5 | records counted 11
+A12   Batch B05 | AFR line 1947 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 11 | groups counted 4 | records counted 11
+A12   Batch B06 | AFR line 1954 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 9 | groups counted 4 | records counted 9
+A12   Batch B07 | AFR line 1961 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 10 | groups counted 4 | records counted 10
+A12   Batch B08 | AFR line 1968 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 12 | groups counted 5 | records counted 12
+A12   Part AU4 | AFR line 1976 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 37 | groups counted 0 | records counted 0
+A12   Batch B09 | AFR line 1978 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 11 | groups counted 4 | records counted 11
+A12   Batch B10 | AFR line 1992 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 8 | groups counted 3 | records counted 8
+A12   Batch B11 | AFR line 2003 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 9 | groups counted 3 | records counted 9
+A12   Batch B12 | AFR line 2015 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 9 | groups counted 3 | records counted 9
+A12   Part AU5 | AFR line 2027 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 27 | groups counted 0 | records counted 0
+A12   Batch B13 | AFR line 2029 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 7 | groups counted 3 | records counted 7
+A12   Batch B14 | AFR line 2039 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 10 | groups counted 4 | records counted 10
+A12   Batch B15 | AFR line 2052 | date after the opening parenthesis: 18-Dec-2026 | ISSUE findings stated: 10 | groups counted 5 | records counted 10
+A12   Part AU6 | AFR line 2065 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 30 | groups counted 0 | records counted 0
+A12   Batch B16 | AFR line 2067 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 8 | groups counted 4 | records counted 8
+A12   Batch B17 | AFR line 2078 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 8 | groups counted 3 | records counted 8
+A12   Batch B18 | AFR line 2089 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 8 | groups counted 3 | records counted 8
+A12   Batch B19 | AFR line 2100 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 6 | groups counted 2 | records counted 6
+A12   Part AU7 | AFR line 2109 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 17 | groups counted 0 | records counted 0
+A12   Batch B20 | AFR line 2111 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 8 | groups counted 4 | records counted 8
+A12   Batch B21 | AFR line 2122 | date after the opening parenthesis: 19-Dec-2026 | ISSUE findings stated: 9 | groups counted 4 | records counted 9
+A12 groups whose list lines all carry one and the same quotation after 'not a design decision): ': 80 of 80
+A13 TCR line 206, step-8 text: unit openings found 9 (Batch B00, Part AU1, Part AU2, Part AU3, Part AU4, Part AU5, Part AU6, Part AU7, Batch B22); per part 'the N AUk ISSUE findings given T1 in M treatment groups': [(20, 'nine'), (32, 'thirteen'), (31, 'thirteen'), (37, 'thirteen'), (27, 'twelve'), (30, 'twelve'), (17, 'eight')]; sum of findings 194; sum of groups 80
+A13 TCR line 211 ('Open issues'): A11 entries 85 (distinct 85, A11-01 to A11-85: True); earlier entries whose Owner field names A11: 25, equal to the register IDs of AUDIT 2.5's C-01 to C-25: True; 'the three': A10-34, A10-37, A10-40, equal to C-b2 to C-b4: True; C-b1's entry A09-10 named on the line: False
+A14 AUDIT 15.4 (lines 13351 to 13368): rows 18, numbered 1 to 18 in order: True; by kind: POINT FOR CLAUDE 3; POINT FOR CLAUDE (method) 1; Open point (method) 4; Open point (coverage) 1; Open point 1; Deviation (process) 7; Open point (counts) 1; row 7 cells: 7
+A15 evidence file 9, '- A11 parts:' lines, P1: L1 primary 7; M1 added side 4
+A15 evidence file 9, '- A11 parts:' lines, P2: L1 primary 6; L1 added side 5; L2 primary 5; M1 primary 4; M1 added side 2; M2 primary 1
+A15 evidence file 9, '- A11 parts:' lines, P3: L1 primary 21; L1 added side 2; M1 primary 11; M1 added side 1; M2 primary 1
+A15 evidence file 9, '- A11 parts:' lines, P4: L1 primary 23; L1 added side 5; L2 primary 4; M1 primary 8; M1 added side 5; M2 primary 1; M2 added side 1
+A15 evidence file 9, '- A11 parts:' lines, P5: L1 primary 20; L1 added side 1; M1 primary 9; M1 added side 1; M2 primary 1
+A15 evidence file 9, '- A11 parts:' lines, P6: L1 primary 12; L1 added side 2; M1 primary 6
+A15 evidence file 9, '- A11 parts:' lines, P7: L1 primary 11; L1 added side 1; M1 primary 16; M1 added side 1; M2 primary 2
+
+B. THE RECORD'S COUNT STATEMENTS AGAINST MY COUNTS (record line | what | record | mine | verdict | note)
+B	12	STUDY evidence files (git ls-tree; STUDY 20 names 9)	nine	9	AGREE	
+B	18	STUDY evidence files	nine	9	AGREE	
+B	32	Document 04 section 6 labels	six	6	AGREE	
+B	51	AUDIT parts	seven	7	AGREE	
+B	51	STUDY 19.1 statements	three	3	AGREE	
+B	52	STUDY parts (sections 3 to 9)	seven	7	AGREE	
+B	52	STUDY evidence files	nine	9	AGREE	
+B	53	AUDIT parts (sections 5 to 11)	seven	7	AGREE	
+B	54	STUDY 19.1 statements	three	3	AGREE	
+B	54	ISSUE records	194	194	AGREE	
+B	56	pinned committed files	33	33	AGREE	
+B	56	the drafter's pin checks (its raw/L00_pins.txt, lines with OK)	43	43	AGREE	a count of the drafting helper's own run, not of the committed files
+B	80	STUDY section 20 evidence files	nine	9	AGREE	
+B	93	STUDY's own count 'seven L1 items'	seven	7	AGREE	STUDY line 204 states it: True; evidence file 9's '- A11 parts:' lines give P1 L1 primary: 7
+B	93	STUDY's own count 'four M1 records'	four	4	AGREE	STUDY line 204 states it: True
+B	108	STUDY's own count 'eleven primary L1 and L2 items'	eleven	11	AGREE	STUDY line 280 states it: True; evidence file 9's '- A11 parts:' lines give P2 L1+L2 primary: 11
+B	108	STUDY's own count 'five more'	five	5	AGREE	STUDY line 280 states it: True
+B	108	STUDY's own count 'six M1 records'	six	6	AGREE	STUDY line 280 states it: True; evidence file 9's '- A11 parts:' lines give P2 M1 primary+added side: 6
+B	121	STUDY's own count '21 primary L1 items'	21	21	AGREE	STUDY line 352 states it: True; evidence file 9's '- A11 parts:' lines give P3 L1 primary: 21
+B	121	STUDY's own count 'its side of two'	two	2	AGREE	STUDY line 352 states it: True
+B	121	STUDY's own count 'eleven M1 records first'	eleven	11	AGREE	STUDY line 352 states it: True; evidence file 9's '- A11 parts:' lines give P3 M1 primary: 11
+B	136	STUDY's own count '27 primary items'	27	27	AGREE	STUDY line 436 states it: True; evidence file 9's '- A11 parts:' lines give P4 L1+L2 primary: 27
+B	136	STUDY's own count 'its side of five'	five	5	AGREE	STUDY line 436 states it: True
+B	136	STUDY's own count 'eight M1 records first'	eight	8	AGREE	STUDY line 436 states it: True; evidence file 9's '- A11 parts:' lines give P4 M1 primary: 8
+B	152	STUDY's own count '20 primary L1 items'	20	20	AGREE	STUDY line 507 states it: True; evidence file 9's '- A11 parts:' lines give P5 L1 primary: 20
+B	152	STUDY's own count 'ten M1 records'	ten	10	AGREE	STUDY line 507 states it: True; evidence file 9's '- A11 parts:' lines give P5 M1 primary+added side: 10
+B	166	STUDY's own count '12 primary L1 items'	12	12	AGREE	STUDY line 574 states it: True; evidence file 9's '- A11 parts:' lines give P6 L1 primary: 12
+B	166	STUDY's own count 'adds two'	two	2	AGREE	STUDY line 574 states it: True
+B	166	STUDY's own count 'six M1 records first'	six	6	AGREE	STUDY line 574 states it: True; evidence file 9's '- A11 parts:' lines give P6 M1 primary: 6
+B	93	the L1 IDs the line lists (L1-091 to L1-093, L1-095, L1-097 to L1-099)	seven	7	AGREE	
+B	93	the M1 IDs the line lists (R-15, R-49, R-52, R-53)	four	4	AGREE	
+B	84	STUDY wording 'three routes reach six protective calls'	stated	stated	AGREE	STUDY line(s) [155]
+B	84	STUDY wording 'the six calls ignore the value'	stated	stated	AGREE	STUDY line(s) [158]
+B	98	STUDY wording 'one class, TGTRetryManager'	stated	stated	AGREE	STUDY line(s) [220]
+B	165	STUDY wording 'the four tables'	stated	stated	AGREE	STUDY line(s) [570]
+B	177	STUDY wording 'one row per configuration key'	stated	stated	AGREE	STUDY line(s) [632]
+B	199	AUDIT 2.2 rows	197	197	AGREE	
+B	199	distinct keys	197	197	AGREE	
+B	199	2.2 points of AU1	17	17	AGREE	
+B	199	2.2 points of AU2	29	29	AGREE	
+B	199	2.2 points of AU3	29	29	AGREE	
+B	199	2.2 points of AU4	44	44	AGREE	
+B	199	2.2 points of AU5	30	30	AGREE	
+B	199	2.2 points of AU6	30	30	AGREE	
+B	199	2.2 points of AU7	18	18	AGREE	
+B	201	14.3 order: CONFIRMED	130	130	AGREE	
+B	201	14.3 order: EXTENDED	48	48	AGREE	
+B	201	14.3 order: NARROWED	15	15	AGREE	
+B	201	14.3 order: OPEN FOR RAMA	1	1	AGREE	
+B	201	14.3 order: answered	1	1	AGREE	
+B	201	14.3 order: allocation note	1	1	AGREE	
+B	201	14.3 order: CORRECTED	1	1	AGREE	
+B	202	opening word: CONFIRMED	170	170	AGREE	
+B	202	opening word: EXTENDED	16	16	AGREE	
+B	202	opening word: NARROWED	9	9	AGREE	
+B	202	opening word: CORRECTED	1	1	AGREE	
+B	202	opening word: none	1	1	AGREE	
+B	203	points where the conventions differ	41	41	AGREE	
+B	203	combined cells	38	38	AGREE	
+B	203	combined cells counted EXTENDED by 14.3	32	32	AGREE	
+B	203	combined cells counted NARROWED by 14.3	6	6	AGREE	
+B	203	opening of combined cells	CONFIRMED	CONFIRMED	AGREE	
+B	205	points not CONFIRMED under one convention	67	67	AGREE	
+B	205	CONFIRMED under both	130	130	AGREE	
+B	281	13.2 table rows naming a STUDY statement ID	24	24	AGREE	
+B	321	family Documents: parts	7	7	AGREE	
+B	321	family Documents: IS numbers (AUDIT line 1054)	41	41	AGREE	
+B	323	family Earlier records: parts	7	7	AGREE	
+B	323	family Earlier records: IS numbers (AUDIT line 1059)	3	3	AGREE	
+B	359	STUDY 19.1 statements	3	3	AGREE	
+B	373	as AUDIT line 38 states	eight	8	AGREE	
+B	374	AUDIT parts	Seven	7	AGREE	
+B	375	headings with an '(added at check' marker; AUDIT line 47	13	13	AGREE	
+B	398	n.4 MATCH rows	121	121	AGREE	
+B	398	MATCH blocks	4	4	AGREE	
+B	398	MATCH records	125	125	AGREE	
+B	417	contested blocks	five	5	AGREE	
+B	422	record blocks	212	212	AGREE	
+B	422	ISSUE and UNKNOWN	208	208	AGREE	
+B	422	MATCH blocks	4	4	AGREE	
+B	437	contested	5	5	AGREE	
+B	437	considered	119	119	AGREE	
+B	437	not considered	87	87	AGREE	
+B	437	not stated	1	1	AGREE	
+B	437	14.2 printed 'latent' IDs	129	129	AGREE	
+B	437	14.2 printed 'minor' IDs	13	13	AGREE	
+B	437	in both lists: FP-10, SH-02, XF-14	three	3	AGREE	
+B	441	considered, not given: blocks	119	119	AGREE	
+B	441	considered: records	117	117	AGREE	
+B	441	not considered: blocks	87	87	AGREE	
+B	441	not considered: records	85	85	AGREE	
+B	441	MATCH blocks considered, not given	SB-02, SB-46	SB-02, SB-46	AGREE	
+B	441	MATCH blocks not considered	XF-20, SH-28	XF-20, SH-28	AGREE	
+B	456	14.2 'latent' total	129	129	AGREE	
+B	460	ISSUE records	194	194	AGREE	
+B	460	ISSUE records of AU1	20	20	AGREE	
+B	460	ISSUE records of AU2	32	32	AGREE	
+B	460	ISSUE records of AU3	31	31	AGREE	
+B	460	ISSUE records of AU4	37	37	AGREE	
+B	460	ISSUE records of AU5	27	27	AGREE	
+B	460	ISSUE records of AU6	30	30	AGREE	
+B	460	ISSUE records of AU7	17	17	AGREE	
+B	460	ISSUE headings with assembly markers	22	22	AGREE	
+B	709	UNKNOWN records	14	14	AGREE	
+B	709	AFR line 1905 states '14 UNKNOWN / NOT ESTABLISHED items'	14	14	AGREE	
+B	730	AUDIT 2.3 rows	18	18	AGREE	
+B	732	lines of the 2.3 rows	(411, 428)	(411, 428)	AGREE	
+B	777	IC rows	32	32	AGREE	
+B	777	IC rows, ISSUE (file column; AUDIT results {'ISSUE': 26, 'MATCH': 6})	26	26	AGREE	
+B	777	IC rows, MATCH	6	6	AGREE	
+B	820	B00 entries	five	5	AGREE	
+B	820	contested readings asked	five	5	AGREE	
+B	821	draft questions	51	51	AGREE	
+B	821	draft questions of AU1	9	9	AGREE	
+B	821	draft questions of AU2	6	6	AGREE	
+B	821	draft questions of AU3	9	9	AGREE	
+B	821	draft questions of AU4	5	5	AGREE	
+B	821	draft questions of AU5	7	7	AGREE	
+B	821	draft questions of AU6	7	7	AGREE	
+B	821	draft questions of AU7	8	8	AGREE	
+B	821	questions mapped to exactly one entry	51	51	AGREE	
+B	821	pointer rows (9445, 9446)	Two	2	AGREE	
+B	904	2.4 rows	169	169	AGREE	
+B	904	2.4 distinct keys	169	169	AGREE	
+B	904	2.4 kind L1	100	100	AGREE	
+B	904	2.4 kind L2	9	9	AGREE	
+B	904	2.4 kind M1	54	54	AGREE	
+B	904	2.4 kind M2	6	6	AGREE	
+B	1085	2.5 rows	29	29	AGREE	
+B	1085	2.5 distinct keys	29	29	AGREE	
+B	1085	stays as recorded	25	25	AGREE	
+B	1085	reference only	4	4	AGREE	
+B	1123	13.1 headings	27	27	AGREE	
+B	1123	Owner topic headings	Twenty	20	AGREE	
+B	1123	Owner topic rows	106	106	AGREE	
+B	1123	Other part headings	Seven	7	AGREE	
+B	1123	Other part rows	18	18	AGREE	
+B	1123	13.1 rows	124	124	AGREE	
+B	1123	Owner topic A11 rows	four	4	AGREE	
+B	1123	lines of the A11 rows	(12107, 12110)	(12107, 12110)	AGREE	
+B	1123	the A20 row: count and line	(1, 12191)	(1, 12191)	AGREE	
+B	1209	AFR treatment answers (list lines)	146	146	AGREE	
+B	1209	choices	T1 only	T1 only	AGREE	
+B	1210	records named in treatment answers	194	194	AGREE	
+B	1211	groups	80	80	AGREE	
+B	1219	TCR 206 step-8 units	nine	9	AGREE	
+B	1235	TCR findings given T1, summed	194	194	AGREE	
+B	1235	TCR groups, summed (words read as numbers)	80	80	AGREE	
+B	1252	RS rows	15	15	AGREE	
+B	1252	RS label HISTORICAL	14	14	AGREE	
+B	1252	RS label project record (RS-02)	1	1	AGREE	
+B	1274	records of the recall entries	two	2	AGREE	
+B	1274	recall entries	A11-50, A11-51, A11-52, A11-57	A11-50, A11-51, A11-52, A11-57	AGREE	
+B	1284	groups	80	80	AGREE	
+B	1284	records	194	194	AGREE	
+B	1286	cell 14 in the standard form	193	193	AGREE	
+B	1376	UNKNOWN entries in the findings table	14	14	AGREE	
+B	1399	groups with one quotation on every line	80	80	AGREE	
+B	1503	entries with part (4)	three	3	AGREE	
+B	1503	the entries	A11-75, A11-76, A11-83	A11-75, A11-76, A11-83	AGREE	
+B	1519	entries A11-01 to A11-61	61	61	AGREE	
+B	1535	'Rama answered OPEN' in the summary Status cell	61	61	AGREE	
+B	1542	STUDY 19.1 statements	three	3	AGREE	
+B	1616	entries A11-62 to A11-83	22	22	AGREE	
+B	1616	'Rama answered OPEN' (A11-62 to A11-83)	22	22	AGREE	
+B	1647	13.2 headings	8	8	AGREE	
+B	1647	RESOLUTION section 10 items	8	8	AGREE	
+B	1647	entries of items 1 to 7	['A11-62', 'A11-63', 'A11-64', 'A11-65', 'A11-66', 'A11-67', 'A11-68']	['A11-62', 'A11-63', 'A11-64', 'A11-65', 'A11-66', 'A11-67', 'A11-68']	AGREE	
+B	1647	an entry naming item 8	False	False	AGREE	
+B	1677	15.4 rows	18	18	AGREE	
+B	1679	15.4 kind 'POINT FOR CLAUDE'	3	3	AGREE	
+B	1679	15.4 kind 'POINT FOR CLAUDE (method)'	1	1	AGREE	
+B	1679	15.4 kind 'Open point (method)'	4	4	AGREE	
+B	1679	15.4 kind 'Open point (coverage)'	1	1	AGREE	
+B	1679	15.4 kind 'Open point (counts)'	1	1	AGREE	
+B	1679	15.4 kind 'Open point'	1	1	AGREE	
+B	1679	15.4 kind 'Deviation (process)'	7	7	AGREE	
+B	1681	cells of 15.4 row 7	seven	7	AGREE	
+B	1683	rows 10 to 15 and 18	seven	7	AGREE	
+B	1712	STUDY 17 items	18	18	AGREE	
+B	1715	2.3 rows	18	18	AGREE	
+B	1715	UNKNOWN records	14	14	AGREE	
+B	1715	UNKNOWN records named in 2.3	7	7	AGREE	
+B	1715	UNKNOWN records named in no 2.3 row	7	7	AGREE	
+B	1715	the seven	['FP-16', 'GT-26', 'GT-27', 'GT-31', 'RQ-51', 'SB-33', 'XF-38']	['FP-16', 'GT-26', 'GT-27', 'GT-31', 'RQ-51', 'SB-33', 'XF-38']	AGREE	
+B	1715	2.3 rows naming no record	['A11-U-17']	['A11-U-17']	AGREE	
+B	1855	2.2 points (quoted from DR line 814)	197	197	AGREE	
+B	1855	AFR findings rows (quoted from DR)	208	208	AGREE	
+B	1882	2.2 rows	197	197	AGREE	
+B	1883	S9-P01, 14.3 order: CONFIRMED	130	130	AGREE	
+B	1883	S9-P01, 14.3 order: EXTENDED	48	48	AGREE	
+B	1883	S9-P01, 14.3 order: NARROWED	15	15	AGREE	
+B	1883	S9-P01, 14.3 order: OPEN FOR RAMA	1	1	AGREE	
+B	1883	S9-P01, 14.3 order: answered	1	1	AGREE	
+B	1883	S9-P01, 14.3 order: allocation note	1	1	AGREE	
+B	1883	S9-P01, 14.3 order: CORRECTED	1	1	AGREE	
+B	1884	S9-P01, opening: CONFIRMED	170	170	AGREE	
+B	1884	S9-P01, opening: EXTENDED	16	16	AGREE	
+B	1884	S9-P01, opening: NARROWED	9	9	AGREE	
+B	1884	S9-P01, opening: CORRECTED	1	1	AGREE	
+B	1884	S9-P01, opening: none	1	1	AGREE	
+B	1885	S9-P01 combined cells	38	38	AGREE	
+B	1885	S9-P01 combined EXTENDED	32	32	AGREE	
+B	1885	S9-P01 combined NARROWED	6	6	AGREE	
+B	1885	S9-P01 differing keys	41	41	AGREE	
+B	1887	S9-P04 blocks	212	212	AGREE	
+B	1887	S9-P04 records	208	208	AGREE	
+B	1887	S9-P04 MATCH blocks	4	4	AGREE	
+B	1887	S9-P04 considered: blocks	119	119	AGREE	
+B	1887	S9-P04 not considered: blocks	87	87	AGREE	
+B	1888	S9-P04 considered: records	117	117	AGREE	
+B	1888	S9-P04 not considered: rec.	85	85	AGREE	
+B	1890	TCR line 208's 212 (quoted)	212	212	AGREE	
+B	1890	TCR's four	four	4	AGREE	
+B	1897	S9-X03 latent	129	129	AGREE	
+B	1904	records whose two registers name different entries (V02 part H: 20)	20	20	AGREE	
+B	1946	OIR A11 entries	85	85	AGREE	
+B	1946	entries with the five fields and Status	85	85	AGREE	
+B	1947	TCR line 211 A11 entries	85	85	AGREE	
+B	1947	TCR line 211 earlier entries	25	25	AGREE	
+B	1947	TCR line 211 other three	three	3	AGREE	
+B	2049	pinned committed files	33	33	AGREE	
+B	2091	scripts in draft/work/ (25) against L19_SCRIPTS rows	25	24	DIFFERENCE	
+B	1910	23.2 figure table: 333 records	333	333	AGREE	unit: records (FP-41 retired, not counted)
+B	1911	23.2 figure table: 194 ISSUE	194	194	AGREE	unit: records
+B	1912	23.2 figure table: 14 UNKNOWN	14	14	AGREE	unit: records
+B	1913	23.2 figure table: 125 MATCH	125	125	AGREE	unit: records
+B	1914	23.2 figure table: 197 points	197	197	AGREE	unit: rows of AUDIT 2.2
+B	1915	23.2 figure table: 169 inherited items	169	169	AGREE	unit: rows of AUDIT 2.4
+B	1916	23.2 figure table: 29 earlier-topic entries	29	29	AGREE	unit: rows of AUDIT 2.5
+B	1917	23.2 figure table: 208 Audit Findings Register entries	208	208	AGREE	unit: rows of the A11 findings table
+B	1918	23.2 figure table: 129 "latent"	129	129	AGREE	unit: records in 14.2's printed lists
+B	1919	23.2 figure table: 13 "minor"	13	13	AGREE	unit: records in 14.2's printed lists
+B	1920	23.2 figure table: IC-001 to IC-032	32	32	AGREE	unit: rows of the intent-sources file, section 3
+B	1921	23.2 figure table: RS-01 to RS-15	15	15	AGREE	unit: rows of the intent-sources file, section 4
+B	1922	23.2 figure table: A11-01 to A11-85	85	85	AGREE	unit: Open Issues Register entries
+B	1525	section 19 kinds table: STUDY item	5	5	AGREE	IDs as listed: True
+B	1526	section 19 kinds table: AUDIT intent question	42	42	AGREE	IDs as listed: True
+B	1527	section 19 kinds table: AUDIT confirmation question	5	5	AGREE	IDs as listed: True
+B	1528	section 19 kinds table: AUDIT contested KNOWN DEFECT reading	5	5	AGREE	IDs as listed: True
+B	1529	section 19 kinds table: AUDIT recall question	4	4	AGREE	IDs as listed: True
+claims checked: 241; AGREE 240; other 1
+
+C. TABLES OF THE RECORD WITH COUNT OR KIND COLUMNS, ROW BY ROW
+C1 L05_NOT_CONFIRMED: 67 rows; same key set as mine (67): True; in 2.2 order: True; rows whose kind, opening word or AUDIT line differ from mine: 1
+C1   240 A-097: record: answered / none of the four words / 305; mine: answered / none / 305
+C2 L05_13_2_STUDY: 24 rows; AUDIT lines equal to my rows naming a STUDY statement ID: True; in the record only: []; mine only: []
+C3 L08_STUDY_U: 18 rows; items and STUDY lines equal to STUDY 17: True
+C4 L08_AUDIT_2_3_PARTS: 7 rows; cells equal to AUDIT lines 434 to 440: True
+C5 L08_AUDIT_2_3: 18 rows; key, part and place, STUDY item and AUDIT line equal to AUDIT 2.3: True
+C6 L10_IC: 32 rows; IC IDs in order: True; result cell equal to the file's: 32 of 32
+C7 L10_RS: 15 rows; label cell equal to the file's: 15 of 15
+C8 L11_QUESTIONS: 51 rows; part, label, OIR entry and AUDIT line equal to mine, row by row: 51 of 51
+C9 L11_OTHER: 10 rows; entries: the 5 STUDY-item and 5 contested-reading entries: True
+C10 L12_INHERITED: 169 rows; keys in order: True; kind and AUDIT line equal to 2.4: 169 of 169
+C11 L12_OIR_ENTRIES: 29 rows; keys equal to 2.5's in order: True; register entry equal: True; treatment equal: 29 of 29
+C12 L12_13_1: 27 rows; heading, rows and AUDIT lines equal to mine, row by row: 27 of 27
+C13 L13_BATCHES: 26 rows (mine 26); paragraph, AFR line, date, stated ISSUE findings, groups and records equal: 22 of 26
+C13   record ('Part AU4', '1976', '-', '37', '0', '0'); mine ('Part AU4', '1976', '18-Dec-2026', '37', '0', '0')
+C13   record ('Part AU5', '2027', '-', '27', '0', '0'); mine ('Part AU5', '2027', '18-Dec-2026', '27', '0', '0')
+C13   record ('Part AU6', '2065', '-', '30', '0', '0'); mine ('Part AU6', '2065', '19-Dec-2026', '30', '0', '0')
+C13   record ('Part AU7', '2109', '-', '17', '0', '0'); mine ('Part AU7', '2109', '19-Dec-2026', '17', '0', '0')
+C14 L15_15_4: 18 rows; kind equal to 15.4's: 18 of 18
+C15 L15_13_2_PARTS: 8 rows; headings equal to 13.2's '####' headings: True
+C16 L15_13_2_RES10: 8 rows; AUDIT lines equal to the quoted items' lines: True; entries: ['A11-62', 'A11-63', 'A11-64', 'A11-65', 'A11-66', 'A11-67', 'A11-68', 'no entry']
+C17 L16_U_ITEMS: 18 rows; STUDY items and 2.3 keys in order: True
+
+D. COUNT PHRASES OF raw/V03_inventory.txt OUTSIDE THE CLAIMS OF PART B (line | number | phrase)
+D	7	label	5	helper of D-58 (2) (method M1; Claude Opus 5.5 at
+D	9	phrase	two	two committed sources
+D	11	phrase	8	8 characters)
+D	26	phrase	four	four parts
+D	30	phrase	one	one decision
+D	34	phrase	five	five cells
+D	40	label	11	REFERENCE ONLY. The STUDY read it statically on 11 and 12-Dec-2026
+D	42	label	1	HISTORICAL accounts (AUDIT 1.9, line 75; STUDY 1.6, line
+D	42	label	1	production-effective values are UNKNOWN throughout (STUDY 1.6; P7-S064
+D	46	label	1	AUDIT's security statements are theirs (STUDY 1.9, line
+D	51	phrase	five	five AUDIT correction candidates,
+D	68	phrase	180	180 s drop runs
+D	70	label	6	writes are at P4-S136 to P4-S146 (STUDY 6.8), the
+D	70	label	9	A12 handoff at P7-S044 to P7-S053 (STUDY 9.5).
+D	76	label	1	statement KNOWN DEFECT (provisional) (STUDY 1.7, line
+D	80	phrase	One	One entry
+D	84	phrase	six	six calls ignore the value;
+D	84	phrase	one	one point",
+D	87	label	0	the SL leg, and the caller records verdict 0, "TGT
+D	98	phrase	one	one class,
+D	152	label	19	consolidated in P7-S129 and P7-S130 (STUDY 19.1) [refined:
+D	165	phrase	four	four tables
+D	166	label	19	words, STUDY line 582), as P7-S131 (STUDY 19.2).
+D	177	phrase	one	one row
+D	185	label	1	The A10 line (D-52 D1; D-49 Q1 (b); STUDY 1.2, line
+D	186	label	1	A12 line (Index entry A11, line 150; STUDY 1.2; AUDIT
+D	186	label	9	GTT to A12, is tabulated at P7-S044 (STUDY 9.5; P7-S044
+D	186	label	19	P7-S130 and P7-S132 is OPEN FOR RAMA (STUDY 19.1) and
+D	187	label	1	- The other boundaries (STUDY 1.2 and
+D	187	label	7	(`scripts/t2_cnc_gtt_realtest.py`, mapped only), boundary only (STUDY 7.11, 8.10
+D	188	label	14	- The boundary map (STUDY 14, FACT):
+D	189	label	14	- A lead outside A11 (STUDY 14, pointer
+D	190	label	1	- Live only (STUDY 1.2; AUDIT
+D	191	label	1	classification, status or treatment is changed (STUDY 1.2).
+D	197	phrase	197	197 points
+D	199	phrase	one	one per point;
+D	199	phrase	one	one row",
+D	200	phrase	two	two conventions,
+D	201	phrase	one	one of the five cells
+D	202	phrase	four	four words
+D	202	phrase	one	one of the five cells
+D	203	phrase	four	four words
+D	203	label	14	32 count as EXTENDED and 6 as NARROWED by 14.3's order),
+D	203	label	14	"OPEN FOR RAMA" and "allocation note" by 14.3's order)
+D	204	phrase	four	four LIMIT_TRIPLE entry
+D	312	phrase	one	one point"
+D	320	phrase	five	five existing legacy technical records"
+D	321	phrase	one	one of the Document
+D	322	phrase	two	two dormant files'
+D	354	phrase	one	one AUDIT part
+D	359	phrase	three	three statements
+D	375	phrase	one	one finding,
+D	375	phrase	one	one count"
+D	437	label	0	Totals, with their units: KNOWN DEFECT given 0; contested
+D	441	label	14	and its script is not committed. Applying 14.2's stated
+D	460	phrase	One	One row
+D	460	phrase	13	13 to 15 name
+D	460	phrase	174	174 of the 194 records;
+D	732	phrase	one	one part
+D	732	phrase	one	one per item;
+D	759	phrase	two	two of the five cells
+D	820	phrase	one	one Open Issues
+D	820	label	19	- The STUDY's items OPEN FOR RAMA (STUDY 19.1; AUDIT
+D	821	phrase	one	one entry,
+D	821	phrase	one	one question.
+D	896	phrase	one	one of these entries
+D	904	phrase	one	one per inherited item
+D	904	phrase	one	one per key
+D	1085	phrase	one	one per key
+D	1085	phrase	one	one of these entries
+D	1123	phrase	two	two topics
+D	1123	label	5	crossing relied on (section 11.2.6 — Table 5)". The
+D	1165	phrase	194	194 ISSUE
+D	1166	phrase	one	one treatment
+D	1167	phrase	one	"one register
+D	1169	phrase	one	one combined answer
+D	1169	phrase	one	one register
+D	1173	phrase	one	one combined answer
+D	1212	phrase	194	194 records,
+D	1235	phrase	nine	nine register
+D	1235	label	16	equal the Audit Findings Register counts in 16.1. The
+D	1246	phrase	five	five AUDIT correction candidates
+D	1246	phrase	one	one decision
+D	1252	phrase	one	one per RS number),
+D	1274	phrase	8	8 added no statement
+D	1278	phrase	2	2 proposal
+D	1286	phrase	One	One has other wording,
+D	1399	phrase	one	one line
+D	1486	phrase	8	8 passages).
+D	1503	phrase	3	(3 entries).
+D	1612	phrase	one	one entry
+D	1647	phrase	seven	seven records
+D	1647	phrase	one	one answer
+D	1647	label	6	(B8 to B20, one answer for all). Section 6.2 lists
+D	1710	phrase	Two	Two sets
+D	1715	phrase	two	two sets.
+D	1715	phrase	one	one per STUDY item).
+D	1752	phrase	three	three events that A11-82 records
+D	1758	phrase	58	58 rows
+D	1770	phrase	200	200 characters
+D	1841	phrase	one	one decision
+D	1841	phrase	five	five AUDIT correction candidates
+D	1843	phrase	five	five cells
+D	1855	phrase	five	five change
+D	1855	phrase	five	five AUDIT correction candidates
+D	1855	phrase	one	one decision
+D	1855	phrase	five	five cells
+D	1860	phrase	five	five cells
+D	1862	phrase	one	one of the five cells.**
+D	1880	phrase	five	five correction candidates
+D	1880	phrase	two	"two readings
+D	1882	phrase	two	two conventions**
+D	1882	phrase	one	one per row
+D	1885	phrase	two	two dispositions;
+D	1885	phrase	two	two conventions
+D	1886	phrase	two	two units**
+D	1888	phrase	208	208 ISSUE
+D	1888	phrase	119	119 blocks
+D	1888	phrase	87	87 blocks
+D	1889	label	14	- The per-block placement is derived by 14.2's stated
+D	1891	phrase	Two	Two committed texts
+D	1903	phrase	Two	Two committed sources
+D	1903	phrase	five	five cells
+D	1903	phrase	two	two readings
+D	1903	phrase	Two	Two differences of wording
+D	1925	label	23	- Candidates for 23.1 (for
+D	1946	phrase	five	five fields of Document
+D	1949	phrase	Two	Two items
+D	1949	phrase	five	five AUDIT cells
+D	2049	phrase	8	8 characters)
+D	2091	phrase	one	one row
+phrases outside the claims: 131

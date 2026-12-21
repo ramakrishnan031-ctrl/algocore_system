@@ -32,10 +32,13 @@ for _t in TABLES:
 FILEWORD = [("Audit Findings Register", "AFR"), ("Open Issues Register", "OIR"), ("Topic Completion Register", "TCR"),
             ("Decision Register", "DR"), ("intent-sources file", "ISRC"), ("AUDIT", "AUDIT"), ("STUDY", "STUDY"),
             ("AFR", "AFR"), ("OIR", "OIR"), ("TCR", "TCR"), ("DR", "DR")]
+FILEWORD += [("Master System Investigation Index", "INDEX"), ("Source Inventory", "SI")]
 CIT_RX = re.compile(r"\b(Audit Findings Register|Open Issues Register|Topic Completion Register|Decision Register|"
-                    r"intent-sources file|AUDIT|STUDY|AFR|OIR|TCR|DR)(?: (?:section )?\d+(?:\.\d+)*,)? lines? "
+                    r"intent-sources file|Master System Investigation Index|Source Inventory|AUDIT|STUDY|AFR|OIR|TCR|"
+                    r"DR)(?: \([^()]{0,40}\))?(?:,? (?:section |entry )?[\dA-Z]+(?:\.\d+)*,)? lines? "
                     r"(\d+)((?:(?:, | and | to |-)\d+)*)")
 BARE_RX = re.compile(r"(?<![\w-])lines? (\d+)((?:(?:, | and | to )\d+)*)")
+SECT_RX = re.compile(r"\b(AUDIT|STUDY)(?: section)? (\d+(?:\.\d+)+)\b|\bDocument (0[4-8]),? section (\d+(?:\.\d+)*)")
 SHORT = dict(FILEWORD)
 TEXT = {}
 
@@ -182,6 +185,79 @@ def citations_in(line_text):
     return sorted(cits)
 
 
+def section_cits(text):
+    res = []
+    for m in SECT_RX.finditer(text):
+        if m.group(1):
+            res.append((m.start(), m.end(), m.group(1), m.group(2)))
+        else:
+            res.append((m.start(), m.end(), "D" + m.group(3), m.group(4)))
+    return res
+
+
+SPAN = {}
+
+
+def section_span(short, sec):
+    """(first, last) line of the section numbered sec (its heading to the next heading of its level or higher)"""
+    if (short, sec) in SPAN:
+        return SPAN[(short, sec)]
+    L = flines(short)
+    res = None
+    for k, x in enumerate(L, 1):
+        m = re.match(r"^(#{1,6}) (\d+(?:\.\d+)*)\.? ", x)
+        if m and m.group(2) == sec:
+            lvl = len(m.group(1))
+            end = len(L)
+            for j in range(k + 1, len(L) + 1):
+                mm = re.match(r"^(#{1,6}) ", L[j - 1])
+                if mm and len(mm.group(1)) <= lvl:
+                    end = j - 1
+                    break
+            res = (k, end)
+            break
+    SPAN[(short, sec)] = res
+    return res
+
+
+def intro_line(i):
+    """the nearest line above record line i (within 8 lines, no heading crossed) that ends with ':'"""
+    for j in range(i - 1, max(0, i - 9), -1):
+        t = R[j - 1].rstrip()
+        if t.startswith("#"):
+            return None
+        if t.endswith(":") or t.endswith(":**"):
+            return j
+    return None
+
+
+def at_place(q, short, ranges):
+    for a, b in ranges:
+        t = target(short, a, b)
+        if t and (found(q, t) or found(q, t, norm2)):
+            return True
+    return False
+
+
+def in_section(q, short, sec):
+    sp = section_span(short, sec)
+    if not sp:
+        return False
+    L = flines(short)
+    t = " ".join(x[2:] if x.startswith("> ") else x for x in L[sp[0] - 1:sp[1]])
+    return found(q, t) or found(q, t, norm2)
+
+
+ALLF = None
+
+
+def all_files():
+    global ALLF
+    if ALLF is None:
+        ALLF = sorted(lib.name_map().keys())
+    return ALLF
+
+
 def quotes_in(line_text):
     """(start, end, text, kind) of the quotations of a line"""
     qs = []
@@ -210,6 +286,10 @@ def main():
         if o:
             odd.append(i)
         cits = citations_in(ln)
+        scits = section_cits(ln)
+        il = intro_line(i)
+        icits = citations_in(R[il - 1]) if il else []
+        iscits = section_cits(R[il - 1]) if il else []
         for s, e, q, kind in qs:
             if len(q.strip()) < 3:
                 continue
@@ -217,42 +297,50 @@ def main():
             after = [c for c in cits if c[0] >= e and not re.search(r"\.\s+[A-Z]", ln[e:c[0]])]
             before = [c for c in cits if c[1] <= s and not re.search(r"\.\s+[A-Z]", ln[c[1]:s])]
             cit = after[0] if after else (before[-1] if before else None)
-            if cit is None:
-                hits = {}
-                for short in ("AUDIT", "STUDY", "AFR", "OIR", "TCR", "DR", "ISRC"):
-                    h = where_in(short, q) if len(q) >= 8 else []
-                    if h:
-                        hits[short] = h
-                verdict = "NO LINE CITED; found in %s" % ("; ".join("%s %s" % (k, v[:3]) for k, v in hits.items())
-                                                         if hits else "no committed file")
-                if not hits and len(q) < 25:
-                    verdict = "NO LINE CITED; a term or the record's own wording (not found as a quotation)"
-                place = "-"
-            else:
-                short, ranges = cit[2], cit[3]
-                ok = False
-                for a, b in ranges:
-                    t = target(short, a, b)
-                    if t and (found(q, t) or found(q, t, norm2)):
-                        ok = True
-                        break
-                place = "%s %s" % (short, ",".join("%d" % a if a == b else "%d-%d" % (a, b) for a, b in ranges))
-                if ok:
+            fmt = (lambda c: "%s %s" % (c[2], ",".join("%d" % a if a == b else "%d-%d" % (a, b) for a, b in c[3])))
+            verdict = None
+            place = "-"
+            if cit is not None:
+                place = fmt(cit)
+                if at_place(q, cit[2], cit[3]):
                     verdict = "AT PLACE"
-                else:
+            if verdict is None:
+                for c in cits:
+                    if at_place(q, c[2], c[3]):
+                        verdict, place = "AT PLACE (a citation of the same line)", fmt(c)
+                        break
+            if verdict is None:
+                for c in icits:
+                    if at_place(q, c[2], c[3]):
+                        verdict, place = "AT PLACE (the citation of the paragraph's lead line %d)" % il, fmt(c)
+                        break
+            if verdict is None:
+                for c in scits + iscits:
+                    if in_section(q, c[2], c[3]):
+                        verdict, place = "IN THE SECTION CITED", "%s section %s" % (c[2], c[3])
+                        break
+            if verdict is None:
+                hits = {}
+                for short in all_files():
                     h = where_in(short, q)
                     if h:
-                        verdict = "NOT AT PLACE; in %s at line(s) %s" % (short, h[:4])
-                    else:
-                        other = {}
-                        for s2 in ("AUDIT", "STUDY", "AFR", "OIR", "TCR", "DR", "ISRC"):
-                            if s2 != short:
-                                h2 = where_in(s2, q)
-                                if h2:
-                                    other[s2] = h2[:3]
-                        verdict = "NOT IN THE FILE CITED; %s" % (("found in %s" % other) if other else
-                                                                 "in no committed file read")
+                        hits[short] = h[:3]
+                where = "; ".join("%s %s" % (lib.SHORT.get(k, k), v) for k, v in list(hits.items())[:4])
+                if cit is not None or cits or icits:
+                    verdict = "NOT AT A PLACE CITED; %s" % (("found in " + where) if hits else
+                                                             "in no committed file")
+                elif hits:
+                    verdict = ("NO LINE CITED; a term, found in " if len(q) < 25 else
+                               "NO LINE CITED; a quotation found in ") + where
+                else:
+                    verdict = "NO LINE CITED; not found in any committed file (the record's own wording, a name or a form)"
             key = verdict.split(";")[0]
+            if key.startswith("NO LINE CITED") and "term" in verdict:
+                key = "NO LINE CITED - a term found in a committed file"
+            elif key.startswith("NO LINE CITED") and "quotation found" in verdict:
+                key = "NO LINE CITED - a quotation found in a committed file"
+            elif key.startswith("NO LINE CITED"):
+                key = "NO LINE CITED - not found in a committed file"
             stats[key] = stats.get(key, 0) + 1
             rows_a.append((i, kind, verdict, place, q))
     for r in rows_a:
@@ -270,8 +358,8 @@ def main():
         ("L08_UNKNOWN_RECORDS", "AUDIT", 6, [3]),
         ("L10_IC", "ISRC", -1, [3, 4]),
         ("L10_RS", "ISRC", -1, [1, 2, 3, 4, 5, 6]),
-        ("L12_INHERITED", "AUDIT", -1, [2, 3, 4, 6]),
-        ("L12_OIR_ENTRIES", "AUDIT", -1, [3, 4]),
+        ("L12_INHERITED", "AUDIT", -1, [2, 4]),  # columns 1, 3, 5 and 6 are composed: part B2
+        ("L12_OIR_ENTRIES", "AUDIT", -1, [1, 2, 3]),  # column 4 is composed: part B2
         ("L13_BATCHES", "AFR", 1, [2, 6]),
         ("L14_RECOMMENDATIONS", "AFR", 3, [1, 2]),
         ("L14_BATCH_NOTES", "AFR", 1, [2]),
@@ -279,7 +367,6 @@ def main():
         ("L14_UNKNOWN", "AFR", 1, [2, 3]),
         ("L15_13_2_RES10", "AUDIT", 2, [1]),
         ("L15_15_4", "AUDIT", 4, [1, 2, 3]),
-        ("L18_CELLS", "AUDIT", 1, [2, 3, 4]),
         ("L11_QUESTIONS", "AUDIT", 4, [1]),
         ("L07_OIR_B22", "OIR", -1, [1, 3]),
     ]
@@ -337,6 +424,140 @@ def main():
     out("B\tL13_COMMITS\t%d rows; cells not found in TCR line 206: %d" % (len(t["rows"]), len(bad)))
     for x in bad:
         out("B-\tL13_COMMITS\t%d\tcol %d: %s" % x)
+    for ln, qc, q in bad:
+        m = re.match(r"^(\d+) T1, (\w+) groups$", q)
+        unit = [c for l2, c in t["rows"] if l2 == ln][0][0]
+        if m:
+            long_ = "the %s %s ISSUE findings given T1 in %s treatment groups" % (m.group(1), unit.replace("Part ", ""),
+                                                                                m.group(2))
+            out("B-\tL13_COMMITS\t%d\tTCR line 206 writes %r: %s" % (ln, long_, "present" if long_ in t206 else
+                                                                  "NOT present"))
+
+    # ------------------------------------------------------------------------------------------------------------
+    out("")
+    out("B2. COMPOSED CELLS OF L12_INHERITED AND L12_OIR_ENTRIES, rebuilt from the AUDIT row the table gives (2.4, 2.5) "
+        "and my own record results (v01_records.parse_audit)")
+    import v01_records as V1
+    _, RECS, _, _ = V1.parse_audit()
+    RESW = {"MATCH": "MATCH", "ISSUE": "ISSUE", "UNKNOWN": "UNKNOWN / NOT ESTABLISHED"}
+    A_ = flines("AUDIT")
+
+    def side(cell):
+        ids = re.findall(r"\b(?:FP|RQ|SB|XF|GT|SH|LC)-\d\d\b", cell)
+        if not ids:
+            return cell
+        return ", ".join("%s %s" % (x, RESW.get(RECS[x]["result"], "?") if x in RECS else "(no record)") for x in ids)
+
+    t = [x for x in TABLES if lib.table_name(x) == "L12_INHERITED"][0]
+    nb = {"key": 0, "kind": 0, "ledger": 0, "existing": 0, "part": 0, "also": 0, "side": 0}
+    diffs = []
+    for ln, c in t["rows"]:
+        a = lib.split_row(A_[int(c[7]) - 1])
+        f = [x.strip() for x in a[2].split(" / ", 4)]
+        kind = f[0]
+        exp = {"key": a[0], "kind": kind, "ledger": "-" if kind == "M2" else f[1],
+               "existing": (f[1] + " " + f[4].split()[0]) if kind == "M2" else " ".join(f[4].split()[:2]),
+               "part": a[1], "also": f[3][len("also: "):] if f[3].startswith("also: ") else "?", "side": side(a[4])}
+        got = {"key": c[0], "kind": c[1], "ledger": c[2], "existing": c[3], "part": c[4], "also": c[5], "side": c[6]}
+        for k in nb:
+            if exp[k] == got[k]:
+                nb[k] += 1
+            else:
+                diffs.append(("L12_INHERITED", ln, k, got[k][:80], exp[k][:80]))
+    out("B2\tL12_INHERITED\t%d rows\tequal: %s" % (len(t["rows"]), nb))
+    t = [x for x in TABLES if lib.table_name(x) == "L12_OIR_ENTRIES"][0]
+    nb2 = {"key": 0, "entry": 0, "part": 0, "treatment": 0, "side": 0}
+    for ln, c in t["rows"]:
+        a = lib.split_row(A_[int(c[5]) - 1])
+        f = [x.strip() for x in a[2].split(" / ")]
+        treat = "reference only" if a[3].startswith("AU7: reference only") else (
+            "stays as recorded" if a[3].startswith("AU7: stays as recorded") else "?")
+        exp = {"key": a[0], "entry": f[0], "part": a[1], "treatment": treat, "side": side(a[4])}
+        got = {"key": c[0], "entry": c[1], "part": c[2], "treatment": c[3], "side": c[4]}
+        for k in nb2:
+            if exp[k] == got[k]:
+                nb2[k] += 1
+            else:
+                diffs.append(("L12_OIR_ENTRIES", ln, k, got[k][:80], exp[k][:80]))
+    out("B2\tL12_OIR_ENTRIES\t%d rows\tequal: %s" % (len(t["rows"]), nb2))
+    for x in diffs:
+        out("B2-\t%s\t%d\t%s\trecord: %s\tmine: %s" % x)
+
+    # ------------------------------------------------------------------------------------------------------------
+    out("")
+    out("B3. L18_CELLS: line, the heading above it, the column (header row and row label) and the committed value")
+    t = [x for x in TABLES if lib.table_name(x) == "L18_CELLS"][0]
+    for ln, c in t["rows"]:
+        n = int(c[1])
+        x = A_[n - 1]
+        head = ""
+        for j in range(n - 1, 0, -1):
+            m = re.match(r"^#{2,6} (.*)$", A_[j - 1])
+            if m:
+                head = m.group(1).strip()
+                break
+        ok_head = head == c[2]
+        mcol = re.match(r'^(.*) \(row "(.*)"\)$', c[3])
+        if mcol and x.startswith("| "):
+            j = n  # the header row is the table's first line (1-based j)
+            while j > 1 and A_[j - 2].startswith("|"):  # the |---| line too
+                j -= 1
+            hdr = lib.split_row(A_[j - 1])
+            row = lib.split_row(x)
+            col = hdr.index(mcol.group(1)) if mcol.group(1) in hdr else -1
+            ok_col = col >= 0 and row[0] == mcol.group(2)
+            ok_val = col >= 0 and col < len(row) and row[col] == c[4]
+            how = "table cell (header %r, row %r)" % (mcol.group(1)[:30], mcol.group(2)[:30])
+            if not (ok_col and ok_val):
+                how += " [header row line %d: %s; row label %r; cell %r]" % (
+                    j, " | ".join(hdr)[:120], row[0][:40], (row[col] if 0 <= col < len(row) else "-")[:60])
+        else:
+            ok_col = "L1-1735" in x and "L1-1735" in c[3]
+            ok_val = c[4] in x
+            how = "clause in the line"
+        out("B3\t%s\tline %d\theading %s\tcolumn %s\tvalue %s\t%s" % (
+            c[0], n, "EQUAL" if ok_head else "DIFFERENT (%s)" % head[:60], "EQUAL" if ok_col else "DIFFERENT",
+            "EQUAL" if ok_val else "DIFFERENT", how))
+
+    # ------------------------------------------------------------------------------------------------------------
+    out("")
+    out("G. THE HEADER'S SOURCES (record lines 1 to 20): each SHA-256 prefix names the file next to it, and each "
+        "commit is that file's pinned last commit")
+    P = lib.pins()
+    by8 = {}
+    for p, (sha, _, lc) in P.items():
+        by8.setdefault(sha[:8], []).append((p, lc))
+    g_ok = g_bad = 0
+    for i in range(1, 21):
+        ln = R[i - 1]
+        for m in re.finditer(r"(?<![0-9a-f])([0-9a-f]{8})(?:, ([0-9a-f]{7}))?(?![0-9a-f])", ln):
+            if m.group(1) not in by8:
+                continue
+            (p, lc), = by8[m.group(1)]
+            base = os.path.basename(p)
+            before = ln[max(0, m.start() - 200):m.start()]
+            names = [base, base[:2] + " (", lib.SHORT.get(base, "~"), "(" + lib.SHORT.get(base, "~") + ")"]
+            if base.startswith("MASTER_SYSTEM"):
+                names.append("Investigation Index (")
+            if re.match(r"A\d\d_RECONCILED", base):
+                names.append(base[:3] + " RECONCILED TOPIC RECORD (")
+                names.append(base[:3] + " ")  # the list form "(A01 2bdf4c80, b25c7e1; A02 ..."
+            last = max((before.rfind(nm) for nm in names), default=-1)
+            others = [os.path.basename(q) for q in P if os.path.basename(q) != base and os.path.basename(q) in
+                      before[last + 1:] ] if last >= 0 else []
+            ok_name = last >= 0 and not others
+            commit = m.group(2)
+            if commit is None:
+                mm = re.search(r"last changed at ([0-9a-f]{7})", ln[:m.start()])
+                commit = mm.group(1) if mm else None
+            ok_c = commit is None or commit == lc[:7]
+            if ok_name and ok_c:
+                g_ok += 1
+            else:
+                g_bad += 1
+                out("G-\tline %d\t%s\t%s\tname next to it: %s\tcommit %s (pinned %s)" % (
+                    i, m.group(1), base, "yes" if ok_name else "NO", commit, lc[:7]))
+    out("G header SHA-256 prefixes checked: %d; name and commit agree: %d; other: %d" % (g_ok + g_bad, g_ok, g_bad))
 
     # ------------------------------------------------------------------------------------------------------------
     out("")

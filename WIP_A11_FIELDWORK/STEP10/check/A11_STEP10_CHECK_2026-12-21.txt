@@ -182,8 +182,61 @@ Differences:
   writes "OPEN FOR RAMA, preserved 1" and "CORRECTED 1 (Claude's independent check, CC-029)" and names no record.
   Every count is equal; the cell is quoted word for word in 23.1 (L18_CELLS, record line 1850).
 
-R04. Citations and quotations
-STATUS: IN PROGRESS
+R04. Citations and quotations — DIFFERENCE S10-X06
+Script and raw file: work/v04_citations.py -> raw/V04_citations.txt (own code; the record's SHA-256 checked; the
+committed files from check/work/cache, SHA-256 checked; commits by read-only git rev-parse and git merge-base
+--is-ancestor in REPO). Parts A to G of the raw file:
+- A. Prose quotations (text in double quotation marks, in single marks around a text with double marks, or in
+  guillemets; outside the 44 script-made tables, which part B reads): 201. Found word for word at a place the record
+  cites: 120 (91 at the citation of the same sentence, 26 at another citation of the same line, 3 at the citation of
+  the paragraph's lead line 1163, AFR line 1913); in the section cited: 6. Not at a place cited by line: 17, each read
+  by hand: the record's own notation, not a quotation (line 80 "[refined: ...]", 202 "AU<k>:", 460 "##### <ID> — ",
+  732 and 777 "(…)", 1286 the schematic form 'A11 batch <B>, group <G>, T1: ...', where my count of the A11 rows'
+  cell 14 gives 193 in that form and SB-03 as the record quotes it, AFR line 2193); terms (1897 "latent", AUDIT
+  14.2's column; 821 "AUDIT IDs", the column of the OIR's summary tables; 907 "A11's side", the record's own column);
+  quotations found word for word at a place the record names in another way (32: "carried forward, not approved" and
+  "Phase 2 investigation inputs only", register wording, OIR line 7788 and TCR line 206, the record pointing to its
+  section 18; 99: "SL standing", P2-S050, inside the cited P2-S047 to P2-S075, line 358 of the P2 evidence file; 709
+  and 1713: the AFR cell 14 and status of the UNKNOWN rows, 14 such rows in AFR lines 2134 to 2354; 820: the headings
+  of AUDIT 5.8 to 11.8, lines 2534, 4136, 5920, 7748, 9430, 10397 and 11743; 1171: AFR lines 1907 and 1909).
+  No line cited: 58: 37 terms found in committed files; 9 quotations found word for word (50: INDEX line 146, inside
+  the record's "lines 143 to 150"; 906: the AUDIT's column "Manifest line (shortened)", lines 207, 409, 444; 1235: two
+  at TCR line 206; 1252: ISRC line 750; 1285: the two choice clauses, AFR lines 1909 to 2133, where my count gives 35
+  and 111 as the record does; 1399: AFR lines 1919 to 1921; 1537: the OIR summary table from line 6580); 12 found in
+  no committed file, each the record's own form or name (34: six forms such as "AUDIT line n"; 906: its own columns
+  "Ledger ID" and "Existing ID"; 1211 "Bnn-TGn"; 1843: the file name of Claude's step-10 notes, working material;
+  2049 "git show 10a51ac:path"; 2091: its own command line). No quotation of committed text differs from that text.
+- B. Quoted table cells against the line the row gives: 17 tables, 1099 cells, all found at that line
+  (L05_NOT_CONFIRMED 67, L08_STUDY_U 18, L08_AUDIT_2_3 36, L08_UNKNOWN_RECORDS 14, L10_IC 64, L10_RS 90,
+  L12_INHERITED 332, L12_OIR_ENTRIES 87, L13_BATCHES 35, L14_RECOMMENDATIONS 160, L14_BATCH_NOTES 8, L14_B22 3,
+  L14_UNKNOWN 28, L15_13_2_RES10 8, L15_15_4 54, L11_QUESTIONS 51, L07_OIR_B22 44). Composed cells, rebuilt from the
+  AUDIT row the table gives and my own record results: L12_INHERITED, 169 rows, key, kind, ledger ID, existing ID,
+  part, "also" and "A11's side" all equal; L12_OIR_ENTRIES, 29 rows, key, entry, part, treatment and "A11's side"
+  all equal. L18_CELLS: for N1 to N5 the line, the heading above it, the column (header row and row label, or the
+  clause) and the committed value equal the AUDIT. L13_COMMITS (9 rows) against TCR line 206: every cell found,
+  except the column "ISSUE findings, treatment and groups, as written" in the rows AU1 to AU7: S10-X06.
+- C. Line citations: 373, none outside its file. Of the 49 single-line citations whose clause names an ID, 48 have
+  the ID at the line or the next two; the other, line 136 (AUDIT line 12695), names records observation O-01, which
+  stands at that line (13.2, Part AU7). The 290 line citations whose clause names no ID resolve (the line exists) but
+  are not read one by one for relevance outside parts A and B (section 9).
+- D. Section citations: 270, each heading present in the file named.
+- E. IDs: every record ID (334), OIR entry (119), decision (20), IS (124), IC (32), RS (15), STUDY statement (295)
+  and STUDY UNKNOWN item (18) found in its committed file; of 306 keys of the forms A-, B-, C- and D-U-, 287 are rows
+  of AUDIT 2.2 to 2.5 and 19, C-26 to C-44, are Claude's process deviation IDs, each found in the OIR's A11 section
+  (lines 6572 to 7940); R08 reads them.
+- F. Hexadecimal tokens: 118 distinct: 36 commits, each an ancestor of 10a51ac; 80 SHA-256 prefixes of pinned or
+  listed files; 2 neither, 970aabf and its 40-character form, the legacy baseline the record names as such (D-21;
+  STUDY and AUDIT), which is not in REPO and was not opened. Token lengths: R09.
+- G. The header's sources (record lines 1 to 20): 33 SHA-256 prefixes, each next to its file's name and, where a
+  commit is given, with that file's pinned last commit.
+The record's tables against the drafting helper's raw files: R10.
+Difference:
+- S10-X06: L13_COMMITS, column "ISSUE findings, treatment and groups, as written", rows Part AU1 to Part AU7 (record
+  lines 1224 to 1230), gives "20 T1, nine groups", "32 T1, thirteen groups", "31 T1, thirteen groups", "37 T1,
+  thirteen groups", "27 T1, twelve groups", "30 T1, twelve groups" and "17 T1, eight groups"; TCR line 206 writes
+  "the 20 AU1 ISSUE findings given T1 in nine treatment groups" and so on to "the 17 AU7 ISSUE findings given T1 in
+  eight treatment groups". The numbers and number words are equal; the cells shorten the wording under a column that
+  says "as written".
 
 R05. Distinct parts
 STATUS: IN PROGRESS

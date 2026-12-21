@@ -483,8 +483,22 @@ Difference:
   "PROGRESS_LOG holds 26 such lines at the last l99 run"). l99_selfcheck.py is the self-check's script, not a list
   script (self-check line 106).
 
-4. PART C — PRESENCE ON THE TEMPORARY BRANCH
-STATUS: IN PROGRESS
+4. PART C — PRESENCE ON THE TEMPORARY BRANCH — AGREE
+Script and raw file: work/v81_branch.py -> raw/V81_branch.txt (own code; read-only git in DWIP at the pinned commit:
+ls-tree, cat-file -p and log with hash, time and subject only).
+- DWIP's HEAD is 3b75837bdf5e507e2ea2b518ceb8dbdc03a3f6f5. draft/ (85 files) equals WIP_A11_FIELDWORK/STEP10/draft/
+  there file by file (85 of 85 by SHA-256, all ordinary files, mode 100644; none on one side only). The record,
+  START_LOG.md and the self-check file there have the SHA-256 the hand-back gives (289fe611, f4d170d1, a70d974e). The
+  two briefs saved there equal briefs/BRIEF_STEP10_COMMON.md and BRIEF_STEP10_DRAFTER.md.
+- PROGRESS_LOG.md: DWIP's copy has 58 lines and SHA-256 f9fb40e7, as the hand-back says; lines 1 to 58 of the
+  fieldwork folder's PROGRESS_LOG.md equal it line by line.
+- Saves: 29 commits on the branch touch WIP_A11_FIELDWORK/STEP10 up to 3b75837b, from 20-Dec 23:13:17 IST
+  ("step10-drafter skeleton") to 21-Dec 00:36:01 IST ("step10-drafter final"), as the hand-back says ("There were
+  29 backups in all"). 28 of them are named by full commit ID in PROGRESS_LOG lines 1 to 58, each with the same
+  message; the time each line gives (or its "run at" time, lines 53, 55 and 57) is the save's minute or the next one
+  (lines 13 and 19: saves at 23:37:55 and 23:43:55, lines at 23:38 and 23:44). PROGRESS_LOG names no commit that is
+  not a save. The 29th, the final save 3b75837b, is the last on the branch and is named only in the hand-back (line 7;
+  line 9: "PROGRESS_LOG logs 28 of them"); the last logged save is 1d8cb0fc (00:34:53 IST), as its line 10 says.
 
 5. PART D — THE RECORD'S OPEN AND CARRIED ITEMS
 STATUS: IN PROGRESS

@@ -1,0 +1,54 @@
+V81 PRESENCE ON THE TEMPORARY BRANCH - part C (step10-checker, own script); DWIP at 3b75837bdf5e507e2ea2b518ceb8dbdc03a3f6f5
+DWIP HEAD: 3b75837bdf5e507e2ea2b518ceb8dbdc03a3f6f5 (equal to the pinned commit: True)
+
+A draft/: 85 files; DWIP WIP_A11_FIELDWORK/STEP10/draft/: 85 files (modes ['100644']); equal by SHA-256: 85; differing: []; only in draft/: []; only in DWIP: []
+A-main	draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md	DWIP blob SHA-256 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+A-main	draft/START_LOG.md	DWIP blob SHA-256 f4d170d1db785fe524db8bda2028d06f3afa65c292c8cb479c99bf7810ae22eb
+A-main	draft/DRAFTER_SELF_CHECK_2026-12-20.txt	DWIP blob SHA-256 a70d974eb7b917496a6d85855ff8c671bd88c91848b2164dd21e41013e27a80c
+A-briefs	BRIEF_STEP10_COMMON.md	DWIP 0330b369	fieldwork briefs/ 0330b369	EQUAL
+A-briefs	BRIEF_STEP10_DRAFTER.md	DWIP 5d9a4570	fieldwork briefs/ 5d9a4570	EQUAL
+
+B DWIP's PROGRESS_LOG.md: 58 lines, SHA-256 f9fb40e79e5f58dce88f09ed111d83ce2e8035f32469335303dc81f9e605a65e; the hand-back says: - PROGRESS_LOG.md (I only appended to it): 58 lines, f9fb40e79e5f58dce88f09ed111d83ce2e8035f32469335303dc81f9e605a65e
+B PROGRESS_LOG.md now: 79 lines; lines 1 to 58 equal to DWIP's copy: True; lines differing: []
+
+C saves on the branch touching WIP_A11_FIELDWORK/STEP10, up to 3b75837b: 29
+C n | time (IST) | commit | message | PROGRESS_LOG line naming the commit: its time and quoted message | agreement
+C	1	20-Dec 23:13:17	a04269644a81162b39cdfce87db7a4d1d9ce0a29	step10-drafter skeleton	line 3 (20-Dec-2026 23:13 IST)	message equal; logged time 23:13 (line time) vs save 23:13: +0 min
+C	2	20-Dec 23:18:43	27f2f6548f4d22beabcab223733cf50e70506bf7	step10-drafter cache and start log	line 5 (20-Dec-2026 23:18 IST)	message equal; logged time 23:18 (line time) vs save 23:18: +0 min
+C	3	20-Dec 23:23:52	d995b94e8ad9254b63c90b573dc0b3be180eee16	step10-drafter scripts L02 to L04	line 7 (20-Dec-2026 23:23 IST)	message equal; logged time 23:23 (line time) vs save 23:23: +0 min
+C	4	20-Dec 23:31:52	db7c40004c44c4b23ca2184453dadcf8378a92a1	step10-drafter header and sections 1-2	line 9 (20-Dec-2026 23:31 IST)	message equal; logged time 23:31 (line time) vs save 23:31: +0 min
+C	5	20-Dec 23:35:00	64f189ec788bb8bc27fe729a41e48632555c7852	step10-drafter section 3	line 11 (20-Dec-2026 23:35 IST)	message equal; logged time 23:35 (line time) vs save 23:35: +0 min
+C	6	20-Dec 23:37:55	5d6c931848d4e786c06039b091d3c56f02a26cba	step10-drafter section 4	line 13 (20-Dec-2026 23:38 IST)	message equal; logged time 23:38 (line time) vs save 23:37: +1 min
+C	7	20-Dec 23:38:31	d7766dcca2aedabd290266f8d0ef404d95ae92b2	step10-drafter section 5	line 15 (20-Dec-2026 23:38 IST)	message equal; logged time 23:38 (line time) vs save 23:38: +0 min
+C	8	20-Dec 23:40:03	cfd1f6af39f3048b010aaa2a365adaef9345c119	step10-drafter section 6	line 17 (20-Dec-2026 23:40 IST)	message equal; logged time 23:40 (line time) vs save 23:40: +0 min
+C	9	20-Dec 23:43:55	a512356daec0036dc55a0404ffbe4b8a600435ce	step10-drafter sections 7 and 8	line 19 (20-Dec-2026 23:44 IST)	message equal; logged time 23:44 (line time) vs save 23:43: +1 min
+C	10	20-Dec 23:45:01	dae192c3d22be88546be987717a344d5fc1ec7a4	step10-drafter section 9	line 21 (20-Dec-2026 23:45 IST)	message equal; logged time 23:45 (line time) vs save 23:45: +0 min
+C	11	20-Dec 23:46:14	bdd7e290faf1db4a5b8c8b72c423a238f31a1571	step10-drafter section 10	line 23 (20-Dec-2026 23:46 IST)	message equal; logged time 23:46 (line time) vs save 23:46: +0 min
+C	12	20-Dec 23:47:24	a4e398480234c8fcfbf74d3e20848c836f220591	step10-drafter section 11	line 25 (20-Dec-2026 23:47 IST)	message equal; logged time 23:47 (line time) vs save 23:47: +0 min
+C	13	20-Dec 23:47:49	d630eecdb5eb44ca3e6a4f3af6a208a4c5374ca1	step10-drafter section 12	line 27 (20-Dec-2026 23:47 IST)	message equal; logged time 23:47 (line time) vs save 23:47: +0 min
+C	14	20-Dec 23:48:46	9f22e2b9f55ee2a55fa9d306ce35162dcb28c359	step10-drafter section 13	line 29 (20-Dec-2026 23:48 IST)	message equal; logged time 23:48 (line time) vs save 23:48: +0 min
+C	15	20-Dec 23:50:49	5fd14a1e390df8113a6f386c1de53ab2ce96d015	step10-drafter section 14	line 31 (20-Dec-2026 23:50 IST)	message equal; logged time 23:50 (line time) vs save 23:50: +0 min
+C	16	20-Dec 23:56:27	3c02bf9229cade0be4eecc30f1c36cdf425ee1ec	step10-drafter section 15	line 33 (20-Dec-2026 23:56 IST)	message equal; logged time 23:56 (line time) vs save 23:56: +0 min
+C	17	21-Dec 00:00:37	bc86febcf20cb6cf7b7e118daad053f980d1b349	step10-drafter section 16	line 35 (21-Dec-2026 00:00 IST)	message equal; logged time 00:00 (line time) vs save 00:00: +0 min
+C	18	21-Dec 00:01:24	934e3393e3555b97c066ff6b67e7dcc4a0c219a5	step10-drafter section 17	line 37 (21-Dec-2026 00:01 IST)	message equal; logged time 00:01 (line time) vs save 00:01: +0 min
+C	19	21-Dec 00:04:10	4ab6b2932abde51598d856f7457ba2e44adc6f1d	step10-drafter section 18	line 39 (21-Dec-2026 00:04 IST)	message equal; logged time 00:04 (line time) vs save 00:04: +0 min
+C	20	21-Dec 00:06:02	8161b6cab4f3f29220d70eb2ee7604f40b6648fd	step10-drafter section 19	line 41 (21-Dec-2026 00:06 IST)	message equal; logged time 00:06 (line time) vs save 00:06: +0 min
+C	21	21-Dec 00:06:38	21f45a5ccfe9639d2a42b38dde8f18cf0f227580	step10-drafter section 20	line 43 (21-Dec-2026 00:06 IST)	message equal; logged time 00:06 (line time) vs save 00:06: +0 min
+C	22	21-Dec 00:07:53	484b3f4dde1ad72dfe4a16790a1f4358f9bed0c6	step10-drafter section 21	line 45 (21-Dec-2026 00:07 IST)	message equal; logged time 00:07 (line time) vs save 00:07: +0 min
+C	23	21-Dec 00:10:22	c8e7aeda8363b877a7e93c00f839d70e69907609	step10-drafter section 22	line 47 (21-Dec-2026 00:10 IST)	message equal; logged time 00:10 (line time) vs save 00:10: +0 min
+C	24	21-Dec 00:15:43	36cb99cf90973c7db79ebb868061e62ef4089a79	step10-drafter section 23	line 49 (21-Dec-2026 00:15 IST)	message equal; logged time 00:15 (line time) vs save 00:15: +0 min
+C	25	21-Dec 00:17:24	ba67e0d62e72754258dbc751e86b6a598c675d01	step10-drafter section 24	line 51 (21-Dec-2026 00:17 IST)	message equal; logged time 00:17 (line time) vs save 00:17: +0 min
+C	26	21-Dec 00:19:10	8197a79ac911b02011bef6ce8e56b1eb9fb23240	step10-drafter section 25	line 53 (21-Dec-2026 00:30 IST)	message equal; logged time 00:19 (run at) vs save 00:19: +0 min
+C	27	21-Dec 00:30:15	8de40bf93667f2603ca72ed3c2e8e823a4049c26	step10-drafter self-check in progress	line 55 (21-Dec-2026 00:34 IST)	message equal; logged time 00:30 (run at) vs save 00:30: +0 min
+C	28	21-Dec 00:34:53	1d8cb0fc397011aae89dc5b102689b7b0f25e68c	step10-drafter self-check	line 57 (21-Dec-2026 00:35 IST)	message equal; logged time 00:34 (run at) vs save 00:34: +0 min
+C	29	21-Dec 00:36:01	3b75837bdf5e507e2ea2b518ceb8dbdc03a3f6f5	step10-drafter final	not named in PROGRESS_LOG lines 1 to 58
+C saves named in PROGRESS_LOG lines 1 to 58: 28 of 29; commits named there that are not saves on the branch: []
+C hand-back line 3: The A11 RECONCILED TOPIC RECORD is drafted. All 25 sections are written, the self-check is written, and the final backup printed SAVED AND VERIFIED. The record is a DRAFT. It is not checked or approved,
+C hand-back line 7: SAVED AND VERIFIED: wip/a11-fieldwork @ 3b75837bdf5e507e2ea2b518ceb8dbdc03a3f6f5 (21-Dec-2026 00:36 IST)
+C hand-back line 8: - There were 29 backups in all, each with FINDINGS 0 and SAVED AND VERIFIED.
+C hand-back line 10: - The last logged backup is the self-check backup, 1d8cb0fc397011aae89dc5b102689b7b0f25e68c (00:34 IST).
+C hand-back line 15: - draft/A11_RECONCILED_TOPIC_RECORD_2026-12-20.md: 2140 lines, 289fe6116375f5d252328426dc376b4d648c977a5a589e62b234df16246c0810
+C hand-back line 16: - draft/START_LOG.md: 127 lines, f4d170d1db785fe524db8bda2028d06f3afa65c292c8cb479c99bf7810ae22eb
+C hand-back line 17: - draft/DRAFTER_SELF_CHECK_2026-12-20.txt: 116 lines, a70d974eb7b917496a6d85855ff8c671bd88c91848b2164dd21e41013e27a80c
+C hand-back line 18: - PROGRESS_LOG.md (I only appended to it): 58 lines, f9fb40e79e5f58dce88f09ed111d83ce2e8035f32469335303dc81f9e605a65e
+C the final save 3b75837b is the last on the branch: True; time 00:36:01 IST

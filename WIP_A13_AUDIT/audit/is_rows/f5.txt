@@ -43,3 +43,5 @@ IS-199 | `docs/audit/ledger10_deployed_tree_check_03aug2026.md` L58-60 | the eve
 IS-236 | `docs/campaign_practices.md` L622-626 | the same: "can trip tomorrow's SOFT_KILL"
 IS-237 | `docs/CONFIG_GUIDE.md` L537-540 | the same: "can trip tomorrow's SOFT_KILL on a real violation"
 IS-238 | `docs/SYSTEM_MAP.md` L2038-2039 | the same: "Trips tomorrow's SOFT_KILL only on a real violation"
+IS-241 | `docs/audit/check1_w8_design_26jul2026.md` L56-65 | the closure sources: `OWN_KILL`, "kill-switch flatten / sweep", written by `kill_switch`
+IS-242 | `docs/audit/check1_w8_build_order_26jul2026.md` L75-80 | one central finalizer; a manual close "needs the caller to disambiguate `OWN_KILL`"

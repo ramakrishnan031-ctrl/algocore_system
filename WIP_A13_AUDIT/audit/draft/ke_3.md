@@ -40,7 +40,7 @@
 ##### KE-17 — The ways in which a kill ends leave unequal traces: the automatic clears publish no event and send no message, and `resume` leaves no record of what it cleared (ISSUE)
 - **Area and flow:** `clear_stale_state`, `auto_clear_scheduled_kill` (KS L315-429), `_record_cleared_kill` (KS L443-478) and `resume` (KS L756-789).
 - **Issue category:** consistency across components; weakness (an incomplete trace); intended against actual.
-- **Intended behaviour and source:** KS8: the event "on every state change including resume()" (IS-005; M18 L100-120, IS-075); the clear of an earlier day's kill rests on "the EOD report's analysis of what was cleared", for which the row in `system_events` "gives that report its data" (IS-013); `resume` asks for a name "required for audit trail" (IS-015); the design asks for a message for each kind of resume (DS L614-638, IS-099). HISTORICAL.
+- **Intended behaviour and source:** KS8: the event "on every state change including resume()" (IS-005; M18 L100-120, IS-075); the clear of an earlier day's kill rests on "the EOD report's analysis of what was cleared", for which the row in `system_events` is to give that report its data (IS-013); `resume` asks for a name "required for audit trail" (IS-015); the design asks for a message for each kind of resume (DS L614-638, IS-099). HISTORICAL.
 - **Actual code path:** KS L343-363, L410-428 (row and log line, no event, no message); KS L778-789 (row overwritten, event and INFO line without the former reason).
 - **Actual behaviour and effective value:** FACT: an automatic clear is kept in `system_events` with the former state, reason, actor and time. FACT: a clear by `resume` is not; the former reason is overwritten in the only row and stands in neither the event nor the log line (KW-S067). FACT: no route sends a message to the operator; the clear script prints to the console. FACT: no code of the baseline reads the `KILL_AUTO_CLEARED` rows (RR-S102).
 - **Evidence:** KW-S003, KW-S066, KW-S067, KW-S080; RR-S095 to RR-S097, RR-S102.
@@ -79,12 +79,12 @@
 ##### KE-20 — The flatten writes no order row and no closure source, although two texts name it as the writer of `OWN_KILL`; its closes are later booked as somebody else's (ISSUE (minor))
 - **Area and flow:** the trace of the flatten's exits (KS L1521-1552, L1855-1909, L1985-2011) and the closure vocabulary (`core/closure_source.py` L46).
 - **Issue category:** intended against actual (documented behaviour that the code does not implement); consistency across components.
-- **Intended behaviour and source:** `OWN_KILL`: "kill-switch flatten / orphan sweep", written by `kill_switch` (IS-235). HISTORICAL.
+- **Intended behaviour and source:** `OWN_KILL`: "kill-switch flatten / orphan sweep", written by `kill_switch` (IS-235, IS-241); the build order leaves it to the caller of `close_trade` to say so (IS-242). HISTORICAL. This answers A12's question whether a writer was intended: the texts name one.
 - **Actual code path:** KS writes `EXITING` on the trade and CANCELLED on the resting legs only; no line of KS names `closure_source` or inserts an order.
-- **Actual behaviour and effective value:** FACT: the trade that the flatten closes is found flat by the reconciler and booked there as CLOSED_MANUAL with the source EXTERNAL and the message for a close by the broker or by hand (A12 AR-07, AR-08). FACT: a swept position has no row at all. INTERPRETATION: after a HARD_KILL the records and messages point to an operator or the broker, not to the kill.
+- **Actual behaviour and effective value:** FACT: the trade that the flatten closes is found flat by the reconciler and booked there as CLOSED_MANUAL with the source EXTERNAL_UNATTRIBUTED and the message for a close by the broker or by hand (A12 AR-07, AR-08). FACT: a swept position has no row at all. INTERPRETATION: after a HARD_KILL the records and messages point to an operator or the broker, not to the kill.
 - **Evidence:** KW-S054, KW-S057, KW-S089; A12 EQ-26, AR-07, AR-08, AR-26.
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) fails (no code writes the value). Not given.
-- **Severity or impact:** minor: basis, no order or exit changes; the source and the message of the close are wrong as to its cause.
+- **Severity or impact:** minor for A13's part, the missing value: basis, no order or exit changes and the column is read by the dashboard and the backfill only (A12 AR-08); the CRITICAL message with the wrong cause is A12 AR-07.
 - **Owner:** A13 (the writer that the texts name); A12 (AR-08, the vocabulary and the booking, unchanged).
 - **Cross-reference:** A12 AR-07, AR-08 (which hand the question to A13), EQ-26; A11-68 (the same text, context).
 - **Rama:** not needed.

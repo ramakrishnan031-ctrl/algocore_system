@@ -35,7 +35,7 @@ IS-033 | KS L1762-1772, L1938-1968 | a cover order is closed only by the cancel 
 IS-034 | KS L1860-1866, L2081-2094 | FIX-190 (Bug A) and H-4: side and quantity come from the broker's position at every try; on a read error the intended exit is sent
 IS-035 | RSH L4-14, L25-36 | the script: stop, clear, start under the service manager; "Use this instead of a standalone `main.py --resume`"; plain for a SOFT_KILL, `--force` "also clears HARD_KILL (emergency)"; "fix the root cause FIRST ... otherwise it re-trips"; a refused clear: "NOT starting the service"
 IS-036 | CKS L5-21, L65-72, L78-79 | the clear without the trading loop; `--dry-run`: "report current state, do NOT clear"; `--force`: "confirm root cause first"; the next step it prints is a start of the service "or use deploy/resume.sh"
-# 2.1b The callbacks and the halt, start and stop steps (MAIN `main.py`, SC `utils/startup_checks.py`)
+# 2.1b The callbacks and the halt, start and stop steps (MAIN `main.py`, SU `utils/startup_checks.py`)
 IS-037 | MAIN L11-20, L184-191 | exit codes: 1 "TradingSystemError", 4 "HALT scenario without --resume"; the default mode is paper; `--resume`: "Clear HARD_KILL/SOFT_KILL and allow startup from HALT scenario"
 IS-038 | MAIN L167-172, L657-672 | FIX-062: an authentication failure marks the token for invalidation "at shutdown"; the failure callback raises a soft kill and a message
 IS-039 | MAIN L688-701 | the 15:15 callback: "soft_kill, EOD squareoff handles positions"
@@ -48,4 +48,4 @@ IS-045 | MAIN L2283-2292 | HALT: "kill switch active; use --resume to clear"; wi
 IS-046 | MAIN L3848-3852 | the drift handler: "Only fund_manager-sourced events trigger kill_switch escalation"
 IS-047 | MAIN L3869-3880, L3895-3900 | the first reconciliation must run before any signal; "Kill switch active after startup reconciliation -- aborting", exit 1
 IS-048 | MAIN L4007-4028, L4122-4128 | the rule of 27-Jul-2026: "Halting does not prevent the bad outcome; it ENLARGES it"; "fail-fast when the failing condition can only arise from a DELIBERATE ACT; degrade-and-alarm when the ENVIRONMENT can cause it"; a start with `--resume` "is never auto-stopped"
-IS-049 | SC L217-219, L242, L262 | "HARD_KILL -> always HALT"; "SOFT_KILL -- check if condition has cleared"; no session row: COLD
+IS-049 | SU L217-219, L242, L262 | "HARD_KILL -> always HALT"; "SOFT_KILL -- check if condition has cleared"; no session row: COLD

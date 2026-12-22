@@ -25,3 +25,5 @@ IS-232 | `ops_dashboard/backend/services/controls.py` L4-6, L306-312 | the opera
 IS-233 | `ops_dashboard/frontend/templates/controls.html` L254-268, L534-539, L651-661 | "exits are always permitted unless a HARD kill is set"; "No runtime owner exists for an active flatten. Reported, not offered."; recovery by `resume.sh`
 IS-234 | `utils/startup_checks.py` L1017-1030 | a live start refuses a risk engine without a kill switch
 IS-235 | `core/closure_source.py` L46, `docs/closure_source_contract.md` L48 | `OWN_KILL`: "kill-switch flatten / orphan sweep", written by `kill_switch`
+IS-239 | `reports/daily_report.py` L254-272 | the row of an automatic clear is "routine" and leaves the count of critical events; "A genuine future KILL/CRITICAL" event would count
+IS-240 | `orders/eod_squareoff.py` L358-363 | M-3: a recovery run that also fails "stays IN_PROGRESS and alerts the operator"; "(no auto-retry loop)"

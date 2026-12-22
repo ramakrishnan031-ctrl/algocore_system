@@ -104,6 +104,31 @@ for n in sorted(glob.glob(AU+'/audit/is_rows/f*.txt'),key=lambda x:int(re.search
 G['N_IS']=str(len(isr)); G['N_FAM']=str(len(secs))
 ic=rows('audit/ic/ic.txt'); G['N_IC']=str(len(ic))
 tpl=rd('audit/tpl/audit_tpl.md')
+# earlier findings and open items named by each part
+TW=os.path.dirname(TP); known={}
+for d in sorted(glob.glob(TW+'/A[01][0-9]_*')):
+    k=os.path.basename(d)[:3]
+    if k=='A13': continue
+    s=open(sorted(glob.glob(d+'/'+k+'_AUDIT*.md'))[0],encoding='utf-8').read()
+    known[k]=set(re.findall(r'\b([A-Z]{1,3}-?\d+[a-z]?)\b',s))
+oir=open(glob.glob(NEW+'/doc/00_PROJECT_CONTROL/*OPEN_ISSUES*.md')[0] if glob.glob(NEW+'/doc/00_PROJECT_CONTROL/*OPEN_ISSUES*.md') else glob.glob(NEW+'/doc/**/*OPEN_ISSUES*.md',recursive=True)[0],encoding='utf-8').read()
+oids=set(re.findall(r'\bA(?:0\d|1[0-2])-\d\d\b',oir))
+def earlier(p):
+    s=' '.join(rec[r]['body']+' ' for r in order if r[:2]==p)+' '.join(' '.join(c) for m,c in mat.items() if m[:2]==p)
+    s=re.sub(r'`[^`]*`',' ',s)
+    cur=None; out={}; op=set()
+    for m in re.finditer(r'\b(A(?:0\d|1[0-2])-\d\d)\b|\b(A(?:0\d|1[0-2]))(?= )|\b((?:KE|BK|RV|KW|TB|RR|IV|IH|KD|IA|BL|M)-[A-Z]?[A-Z0-9-]*\d+)\b|\b(IS|IC|SN|D|L|OP|FIX|P)-?\d+|\b([A-Z]{1,3}-?\d+[a-z]?)\b|([.;]) |\bassumption (A\d\d)',s):
+        if m.group(1): (op.add(m.group(1)) if m.group(1) in oids else print('BAD OIR',m.group(1),p)); cur=m.group(1)[:3] if False else cur
+        elif m.group(2): cur=m.group(2)
+        elif m.group(3):
+            if m.group(3).startswith('M-') and cur=='A01': out.setdefault(cur,set()).add(m.group(3))
+            elif not m.group(3).startswith(('M-','IA','BL')): cur=None if re.match(r'(KE|BK|RV)-',m.group(3)) else cur
+        elif m.group(6)=='.': cur=None
+        elif m.group(5) and cur:
+            c=m.group(5)
+            if c in known[cur] and re.match(r'[A-Z]{2}-\d\d$|[CSBWM]-?\d+[a-z]?$|EQ-|R1[89]$',c): out.setdefault(cur,set()).add(c)
+    return ', '.join('%s %s'%(k,', '.join(sorted(out[k],key=lambda x:(re.sub(r'\d.*','',x),int(re.search(r'\d+',x).group()),x)))) for k in sorted(out)).replace(', A','; A')+'; and of the Open Issues Register '+', '.join(sorted(op))
+for p in ['KE','BK','RV']: G[p+'_EARLIER']=earlier(p)
 def fill(t,g):
     return re.sub(r'\{\{(\w+)\}\}',lambda m:g[m.group(1)] if m.group(1) in g else V.get(m.group(1),m.group(0)),t)
 # statements

@@ -1,5 +1,5 @@
 A02 K-06 | KE-39 to KE-41; KE-15 | MATCH with an ISSUE (latent) part: the flatten upper-cases the product and compares it with the constants' set; NRML is KE-15
-A02 K-07 | KE-45, BK-33 | no new result: KS receives `emergency_exit_buffer_pct` from the configuration (KW-S052); the constants beside the key are A02's
+A02 K-07 | KE-10, KE-16 | no new result: KS receives `emergency_exit_buffer_pct` from the configuration (KW-S052); the constants beside the key are A02's
 A04 AU-13 | KE-46 | MATCH for A13's side: the class is not counted and the alert goes out once an hour; the premise is A04-04's question, not asked again
 A04 TT-24 | RV-30, BK-41 | no A13 finding: after a token kill the same day needs an operator; the token procedure is A04's
 A04 RD-07 | BK-38 | MATCH for the kill; the list on which the orphan test rests is A04's

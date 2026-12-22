@@ -47,5 +47,5 @@ IS-044 | MAIN L2257-2265 | the two clears at the start: "if the trigger was legi
 IS-045 | MAIN L2283-2292 | HALT: "kill switch active; use --resume to clear"; with the flag a clear and a CRITICAL line
 IS-046 | MAIN L3848-3852 | the drift handler: "Only fund_manager-sourced events trigger kill_switch escalation"
 IS-047 | MAIN L3869-3880, L3895-3900 | the first reconciliation must run before any signal; "Kill switch active after startup reconciliation -- aborting", exit 1
-IS-048 | MAIN L4007-4028, L4122-4126 | the rule of 27-Jul-2026: "Halting does not prevent the bad outcome; it ENLARGES it"; "fail-fast when the failing condition can only arise from a DELIBERATE ACT; degrade-and-alarm when the ENVIRONMENT can cause it"; a start with `--resume` "is never auto-stopped"
-IS-049 | SC L215-217, L244, L262-266 | "HARD_KILL -> always HALT"; "SOFT_KILL -- check if condition has cleared"; no session row: COLD
+IS-048 | MAIN L4007-4028, L4122-4128 | the rule of 27-Jul-2026: "Halting does not prevent the bad outcome; it ENLARGES it"; "fail-fast when the failing condition can only arise from a DELIBERATE ACT; degrade-and-alarm when the ENVIRONMENT can cause it"; a start with `--resume` "is never auto-stopped"
+IS-049 | SC L217-219, L242, L262 | "HARD_KILL -> always HALT"; "SOFT_KILL -- check if condition has cleared"; no session row: COLD

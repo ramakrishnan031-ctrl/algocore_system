@@ -29,3 +29,12 @@ IS-136 | `docs/audit/integrity_audit_2026.md` L3228-3245 | IA-P10-03: an emergen
 IS-137 | `docs/audit/audit_05jul2026.md` L573, L576, L583, L597, L610 | the clear of a HARD_KILL over the night is a decision of the operator with a proposal for an exception; after a daily-loss kill a clear and a restart "grants a fresh 3% budget the same day"; "No remote/API kill trigger"
 IS-138 | `docs/audit/system_security_audit_02jul2026.md` L123-127 | the two clears are sound, "but has no reason-allowlist"; "else document that manual overnight halts do not survive the morning boot"
 IS-139 | `docs/audit/full_system_audit_04july2026.md` L178 | an unreadable time "makes a prior-day kill immortal (silent no-trade day)"; the scheduled clear "ignores EXITING trades"
+IS-140 | `docs/audit/ledger2e_design_03aug2026.md` L3-8, L15-20, L47-58, L64-75 | Rama, 03-Aug-2026: the oversell on a symbol held in two products does not hold the push but "IS a HARD GATE on the CARRY PILOT"; "NOT IMPLEMENTED, NOT AUTHORISED"; a careless filter would reopen the double sale of 19-Jun
+IS-141 | `docs/SYSTEM_MAP.md` L195 | 16-Jul-2026: a planned pause by a SOFT_KILL of the operator with the service halted, "the designed halt-on-active-kill"
+IS-142 | `docs/SYSTEM_MAP.md` L304 | locked, Rama, 02-Jul-2026: the dashboard gets "safe controls", among them "emergency halt" and "manual square-off"
+IS-143 | `docs/SYSTEM_MAP.md` L865, L878-885 | "no live halt/flatten API": a stop during the day needs stop, set the kill, start, HALT; "broker-truth before every manual intervention"
+IS-144 | `docs/SYSTEM_MAP.md` L895-902 | why the watcher and systemd do not restart after exit 4; "Resume cleanly with `deploy/resume.sh`"
+IS-145 | `docs/MASTER_PENDING_01-Aug-2026.md` L604-614 | on an evening with an open delivery position a restart gives a HALT that only a clear by hand ends; without a start "clear_stale_state never runs"
+IS-146 | `docs/MASTER_PENDING_01-Aug-2026.md` L879-905 | two steps of a start can raise a kill after the clears and before trading: the rebuild of the capital (hard kill, exit 3) and the reconciler's missing-stop check (soft kill)
+IS-147 | `UNPUSHED_LEDGER.md` L2914-2930 | 01-Sep-2026: the control plane was "DESIGNED ON 17-Aug AND NEVER BUILT ON THE TRADING SIDE"; building it "is a separate decision"
+IS-148 | `docs/MASTER_PENDING_01-Aug-2026.md` L1999 | "F2 operator soft-kill -> DROPPED (Rama)": "a separate process writing the DB row HALTS NOTHING"

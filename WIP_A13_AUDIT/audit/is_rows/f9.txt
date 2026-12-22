@@ -1,0 +1,11 @@
+# 2.9 Test names that state an expected behaviour (`tests/unit/`, `tests/integration/`; the tests were read by name, none was run)
+IS-200 | `tests/unit/test_kill_switch.py` L203-242, L280-301, L357, L795 | what each state blocks; a repeated soft kill does nothing; a second hard kill runs the cancel again (legacy path); a failed write changes no state
+IS-201 | `tests/unit/test_kill_switch.py` L453, L542, L574, L682 | the automatic kill at the threshold; authentication errors and refused orders are not counted; a success sets the counter back
+IS-202 | `tests/unit/test_kill_switch.py` L847-929, L949, L1001, L1018, L1047, L1110 | the clears at a start: an earlier day always, HARD_KILL included ("test_clear_stale_state_hard_kill_also_cleared"); a scheduled kill of the day only without open positions; an emergency kill and a kill of the same day stay
+IS-203 | `tests/unit/test_clear_kill_switch.py` L46, L53, L60 | a HARD_KILL needs `--force`; "test_dry_run_does_not_clear"
+IS-204 | `tests/unit/test_mc8_async_hardkill.py` L169, L197, L238, L279, L414, L516, L546, L698, L715 | the flatten beside the caller; one worker; a new flatten after the end of one; the drain; the self-exit; a crash still reaches COMPLETE
+IS-205 | `tests/unit/test_kill_switch_product_filter.py` L65-179, `tests/unit/test_h5_killswitch_sweep_product.py` L73-108 | intraday and unknown closed, delivery spared, no reverse order for a cover order; `determine_close_direction` is replaced by a stub in the first file (L40-41)
+IS-206 | `tests/unit/test_fix128_circuit_breaker.py` L137-201, L294-330 | three broker errors in a row fire the failure callback; time-outs do not count; the 15:15 event once a day, without the exit legs
+IS-207 | `tests/unit/test_drift_handler.py` L111-253, L364, L390 | the four steps; the sources that escalate; the count of cycles
+IS-208 | `tests/unit/test_startup_checks.py` L238-350, L1142, `tests/unit/test_main.py` L404, L650, L659, L881 | the four scenarios; exit 4 without the flag; `resume` with it; exit 1 for a kill after the first reconciliation
+IS-209 | `tests/integration/test_q9_post_restart_capital_wired.py` L397, L432, L463 | "test_a_same_day_kill_is_still_armed_after_a_restart"; an earlier day's kill is cleared; the restored kill still blocks an entry

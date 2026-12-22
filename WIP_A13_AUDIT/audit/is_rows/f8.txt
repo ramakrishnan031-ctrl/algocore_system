@@ -1,6 +1,6 @@
 # 2.8 Texts in the code of other topics that speak about a kill, a stop or a restart
 IS-210 | `deploy/token_watcher.sh` L4-16 | the exit-code contract: 4 today "do NOT restart (manual --resume needed); alert once/day", of an earlier day "one clean start attempt"; 3 the same; 1 and 2 "restart with backoff (max 3/hour)"
-IS-211 | `deploy/token_watcher.sh` L43-51, L146-150 | the window 08:00 to 16:00 "Mirrors the main.py guard"; the alert text "Fix root cause, then: main.py --resume"
+IS-211 | `deploy/token_watcher.sh` L41-51, L146-150 | the window 08:00 to 16:00 "Mirrors the main.py guard"; the alert text "Fix root cause, then: main.py --resume"
 IS-212 | `deploy/systemd/trading-system.service` L22-35 | exit 4: "kill switch active, manual --resume required -- no restart"; 1 and 2: "restart so system can recover mid-day"
 IS-213 | `scripts/liveness_probe.py` L32-48, L184-187 | silent under an active kill: "a deliberate, recorded halt"; "an active kill makes main() halt by design"; "a missed real death costs a trading session"
 IS-214 | `scripts/system_manager.py` L10-22, L950-951 | the end-of-day report trips "SOFT_KILL for tomorrow on a genuine safety violation", also when a HARD_KILL has fired today
@@ -14,12 +14,12 @@ IS-221 | `orders/order_placer.py` L1802-1804 | a partial entry whose exits fail 
 IS-222 | `orders/order_reconciler.py` L45-47, L2785-2786 | RC12: the third authentication error in a row: soft kill; a stop missing at the broker: "CRITICAL log + soft_kill()", the new stop "is G5b's job on the next cycle once soft_kill clears"
 IS-223 | `orders/order_reconciler.py` L1504-1517 | a trade that stays in EXITING: closed when flat, else back to OPEN, so that the stop, the target, the end of day "or an active kill switch's own flatten loop then closes it"
 IS-224 | `orders/order_reconciler.py` L2014-2021, L2036-2041, L2114-2121, L4409-4411, L4486 | an entry filled during or after a HARD_KILL: "FLATTEN immediately"; delivery spared; a cover order refused with a CRITICAL each cycle; in the recovery "FLATTEN, never resume"
-IS-225 | `orders/order_reconciler.py` L602-603, L3748-3755 | what the reconciler measures against the broker's margin "is informational here"; it "cannot change kill escalation in either direction"
+IS-225 | `orders/order_reconciler.py` L600-603, L3748-3755 | what the reconciler measures against the broker's margin "is informational here"; it "cannot change kill escalation in either direction"
 IS-226 | `capital/drift_handler.py` L16-26, L31-43, L62-66 | DH1 to DH4: the sources that escalate ("Today that's {"fund_manager"}" in the header, three in the code), the four steps, the count of three cycles
 IS-227 | `capital/fund_manager.py` L51-67 | FM19, FM20: a broken capital sum "cancels open orders immediately rather than just blocking new ones"; a failed commit is a hard kill as well
-IS-228 | `capital/strategy_governor.py` L5-12, L145-159 | the strategy pause "for the rest of the trading day", "in-memory only"; the ruling of 04-Aug-2026 that it should persist
-IS-229 | `signals/signal_processor.py` L1384-1387, `orders/tgt_retry_manager.py` L29 | the second kill check before the placement; no target retry "while the kill switch is active"
-IS-230 | `orders/eod_squareoff.py` L21-23, L30, L536 | the end of day raises its own soft kill and clears it "ONLY if WE set it"; `fire_now` "for emergency/manual fire"
+IS-228 | `capital/strategy_governor.py` L4-12, L145-159 | the strategy pause "for the rest of the trading day", "in-memory only"; the ruling of 04-Aug-2026 that it should persist
+IS-229 | `signals/signal_processor.py` L1384-1387, `orders/tgt_retry_manager.py` L29 | the second kill check before the placement; no target retry while the kill is active
+IS-230 | `orders/eod_squareoff.py` L21-23, L29, L536 | the end of day raises its own soft kill and clears it "ONLY if WE set it"; `fire_now` "for emergency/manual fire"
 IS-231 | `core/time_authority.py` L28-40 | a wrong clock only calls the callback: "Does not halt the system"
 IS-232 | `ops_dashboard/backend/services/controls.py` L4-6, L306-312 | the operator's screen of 17-Aug-2026: a pause of entries that "clears on restart" and a "Full Trading Stop" that "uses the persisted kill switch"
 IS-233 | `ops_dashboard/frontend/templates/controls.html` L254-268, L534-539, L651-661 | "exits are always permitted unless a HARD kill is set"; "No runtime owner exists for an active flatten. Reported, not offered."; recovery by `resume.sh`

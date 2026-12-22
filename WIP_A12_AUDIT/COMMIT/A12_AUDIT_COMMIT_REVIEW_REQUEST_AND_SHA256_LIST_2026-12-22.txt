@@ -1,0 +1,82 @@
+A12 AUDIT, DRAFT COMMIT - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND THE SHA-256 LIST
+Date: 22-Dec-2026, 14:07 IST. From: Claude. For: ChatGPT (through Rama).
+Follows CHATGPT_A12_AUDIT_REV2_FINAL_STEP7_PASS_2026-12-22.txt, section 7. Nothing is committed or pushed; algocore_system
+main stands at b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a.
+
+1. FILES (six with this one; SHA-256)
+2cd9143e0acd98e6f0ace1e1723bea66a8d628e90621040ea300e07420880b1a  A12_AUDIT_COMMIT_EXACT_DIFF_2026-12-22.diff
+    the complete exact diff from main b3bea6fd, 2731 lines, 4 files (2 registers modified, 2 AUDIT files added)
+84fcdee32543776f09601b0ec0f933d5a5103580664526a1cced11d8d6c5662a  DECISION_REGISTER_BEFORE_b3bea6fd.md
+9a9df0651f9dca47f330f2481da75c443fcbc8c05dc6f680a212e4838901919d  DECISION_REGISTER_AFTER_A12_AUDIT_COMMIT.md
+a3ed406b5603d2f37dcf75f4178135a923d9e4baeb7bdb5290ad3d3a16169ccf  TOPIC_COMPLETION_REGISTER_BEFORE_b3bea6fd.md
+5a7aa5033bd88f126eadd8527abd7dcd13151d2ca0ffbf937ee67414606c80d8  TOPIC_COMPLETION_REGISTER_AFTER_A12_AUDIT_COMMIT.md
+In the repository the two registers keep their own names (DECISION_REGISTER_2026-11-04.md and
+TOPIC_COMPLETION_REGISTER_2026-11-04.md); BEFORE and AFTER are in the names of these copies only.
+The two AUDIT files as committed (whole text in the diff):
+7c04c6a7a63d8e562fc23bbc764d6f379ca3fc534779c054da874df4a39aaaec  A12_AUDIT_2026-12-21.md
+43234c8a2e935d8ff644c3612e859fbaf0fc6891165b387a4b14b4db17ad7a42  evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md
+Git tree after the commit: 01eef295fa9064a5fdad5986c6247b04d62bd69f
+
+2. ONE POINT TO NOTE: THE HEADERS OF THE TWO AUDIT FILES
+The files that passed step 7 were 28395479... (AUDIT, Revision 2) and b540734b... (intent-sources file, Revision 1). Their
+own headers still said that ChatGPT's review was pending or not done, which is no longer true. So the commit brings these
+lines, and only these, up to date. Every change, word for word:
+- AUDIT, Status: "(section 15.4); its confirmation of Revision 2 is pending;" becomes "(section 15.4; D-63); passed by
+  ChatGPT's confirming step-7 review (22-Dec-2026);".
+- AUDIT, Revision history, added at the end: "At the commit, 2026-12-22, after ChatGPT's confirming step-7 review passed
+  Revision 2: the Status lines of this AUDIT and its evidence file, this AUDIT's Related documents line and sections 15.2
+  and 15.4 brought up to date for that review and for D-63; no record, result, label or count changed."
+- AUDIT, Related documents: "and D-62 (the STUDY's check and the count of 19);" becomes "D-62 (the STUDY's check and the
+  count of 19) and D-63 (this AUDIT's check: its models and helpers);".
+- AUDIT, section 15.2: "The Decision Register is to record them, with the unfinished closing part, at the AUDIT's commit
+  (proposed D-63)." becomes "The Decision Register records them, with the unfinished closing part, as D-63."
+- AUDIT, section 15.4: "in the proposed D-63" becomes "in D-63"; "and the draft of D-63." becomes "and D-63; its confirming
+  review of the same day passed Revision 2 and the draft of D-63."
+- Intent-sources file, Status: "(Revision 1); not yet reviewed by ChatGPT at step 7;" becomes "(Revision 1; D-63); passed
+  by ChatGPT's step-7 review (22-Dec-2026);".
+- Intent-sources file, Revision history, added at the end: "At the commit, 2026-12-22, after ChatGPT's step-7 review passed
+  this file: the Status line brought up to date; no row changed."
+No record, row, result, label or count changed.
+
+3. DECISION REGISTER (forty-fifth version)
+- D-63 added after D-62, in the text ChatGPT found acceptable, with one closing sentence in its Status field: "Its entry in
+  this register was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit."
+- One sentence added to the revision history. D-61, D-62 and every other entry are unchanged.
+
+4. TOPIC COMPLETION REGISTER (hundred-and-fifty-first version), entry A12 only
+- Status: PUSH VERIFIED of the STUDY commit b3bea6fd; the AUDIT stage, its check (D-63) and this DRAFT commit; the one
+  combined issue sheet next.
+- AUDIT: "Not started (step 6)." replaced by the file, the check, the step-7 reviews and the results.
+- Publication reference: "with the STUDY and its evidence" becomes "with the STUDY, the AUDIT and their evidence".
+- One sentence added to the revision history. No other entry or topic changed.
+The Audit Findings Register and the Open Issues Register are not changed in this commit (your P4).
+
+5. COMMIT MESSAGE (verbatim, between the lines; SHA-256 a745bf41d3c86db27e963b23fcff21af09fef29c80c3678005b88a2f16124810)
+----------------------------------------------------------------------
+A12: AUDIT and intent sources committed as DRAFT; D-63; TCR
+
+Adds A12_AUDIT_2026-12-21.md (Revision 2) and its evidence file
+A12_AUDIT_INTENT_SOURCES_2026-12-21.md in the topic folder
+A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION, after ChatGPT's step-7
+review. Results: ISSUE 92, UNKNOWN / NOT ESTABLISHED 5, MATCH 54. At the
+commit, the header lines of both files and the AUDIT's sections 15.2 and 15.4
+were brought up to date for that review and for D-63; no record changed.
+Decision Register: D-63 (the AUDIT's check: Claude Opus 5.6; and the added
+verification of the one checker's findings by two helpers at the same time,
+on Rama's instruction; D-61 and D-62 unchanged). Topic Completion Register:
+hundred-and-fifty-first version; A12 stays IN PROGRESS.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+----------------------------------------------------------------------
+
+6. CHECKS ON THE EXACT TREE
+- Project validator: 95 checks, PASS, 0 failed. Identifier scan: 8 topic files and 5 register files, 0 findings.
+- The commit and the post-push checks were rehearsed on a throwaway local copy: all steps PASS. The real repository was not
+  touched.
+
+7. ANSWER ASKED FOR
+PASS or NOT PASS for this exact diff and commit message, with any REQUIRED point.
+After PASS and Rama's separate approval, Claude commits exactly this diff (author: Rama's GitHub noreply address), pushes
+main, checks it from a fresh clone and sends the post-push report. Then the one combined issue sheet (D-61, M4).
+
+END

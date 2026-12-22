@@ -1,0 +1,12 @@
+import sys; sys.path.insert(0, "/home/user/a12_work/audit/tools")
+from r1lib import Part
+F = Part("IS_file.md")
+F.rsub("IS-182", "an inconclusive pass \"stays retryable\"", "an inconclusive pass must stay retryable")
+F.gsub("lines or subjects of 26 rows corrected", "lines or subjects of 25 rows corrected")
+F.save()
+Q = Part("part_EQ.md")
+Q.rsub("EQ-42", "(IS-096, IS-075)", "(IS-096, IS-075); M22 EOD9 also says \"Do NOT auto-fire on restart even if past 15:17\" (IC-24)")
+Q.save()
+S = Part("part_S4.md")
+S.gsub("XF-31, XF-58, IS-465", "XF-31, XF-58, A11's IS-465")
+S.save()

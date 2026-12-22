@@ -43,7 +43,7 @@ The A11 item IDs that these rows name, each with its A12 side (A11 AUDIT, sectio
 | 4 | XF-20, XF-27 | a partly filled exit leg; the remainder after a partial exit fill | AR-12; AR-10 | ISSUE: while the trade is open, CHECK4 reduces it and cancels both legs (AR-12); after the close the remainder is filed as the operator's (AR-10) |
 | 4 | XF-24 | a SHORT's charges | AR-04; EJ-07 | ISSUE, as A04 CG-05, inherited |
 | 4 | XF-30 | a reversed position left by a fill after the close | AR-11; AR-10; AR-47 | ISSUE: covered once a day by the over-sell cover, otherwise filed as the operator's |
-| 4 | XF-31, XF-58, IS-465 | the closure value of a rehydrated flatten row; OWN_KILL; the writer columns of the contract | AR-08; EJ-11 | ISSUE (minor) |
+| 4 | XF-31, XF-58, A11's IS-465 | the closure value of a rehydrated flatten row; OWN_KILL; the writer columns of the contract | AR-08; EJ-11 | ISSUE (minor) |
 | 4 | XF-60 | re-protection after a raise inside a flatten | AR-30; AR-17 | MATCH (AR-30: back to OPEN after 30 minutes); the stop that G5b then places is AR-17 |
 | 5 | GT-04, GT-18, GT-32 | a delivery trade without an ACTIVE `gtt_state` row; the start-up check | AR-22; AR-17; AR-44 | ISSUE: such a trade enters CHECK1, CHECK9 and G5b |
 | 5 | GT-13, GT-45 | the monitor's external close and its "mirrors CHECK1" price | AR-04 | no A12-side issue beyond AR-04: CHECK1 does not select a trade that the monitor has closed |

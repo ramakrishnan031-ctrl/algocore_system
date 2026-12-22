@@ -55,6 +55,7 @@ print('IDS NAMED BUT NOT THERE',sorted(gone)); print('BAD',bad)
 if len(sys.argv)>5 and not bad:
     # line numbers of the compared version are taken out of the places: they no longer hold after the last edits
     def clean(p):
+        p=p.replace('his two requests',"Rama's two requests")
         p=re.sub(r' ?\((?:IS file )?L\d+[^()]*\)','',p); p=re.sub(r'IS file','intent-sources file',p); return re.sub(r'\s+',' ',p).strip()
     g=lambda l:'; '.join(f'{name(p)}: "{w}"' for p,w in l)
     n={'FULL':0,'PART':0,'MISSING':0}

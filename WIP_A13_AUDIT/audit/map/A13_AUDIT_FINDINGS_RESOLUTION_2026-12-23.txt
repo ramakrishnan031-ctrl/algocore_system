@@ -51,7 +51,7 @@ A-036 | in full | BK-02: title, Actual (2) and (3), Result, Severity | -
 A-037 | in full | KE-10: Intended (IA-P7-03, IS-134); KE-11: Intended (way (c)) and Actual (two selected trades of one symbol, KW-S088); BK-39: Result (LF-01, A05-10) | -
 A-038 | in full | KE-19: Intended; BK-10: Intended; BK-34: Result; RV-04: Severity (10-Aug-2026 in each of the four) | -
 A-039 | in full | RV-05: title (four routes), Area and flow (MAIN L2814-2825), Actual (route (b), exit 3, RR-S023) | -
-A-040 | in full | BK-04: Intended (his two requests, IS-245 and IS-244); KE-19: Intended (the clear of 21-Jul-2026); RV-16: Intended (both HALTs with their times); question Q-03, first sentence; rows IS-244 and IS-245 | -
+A-040 | in full | BK-04: Intended (Rama's two requests, IS-245 and IS-244); KE-19: Intended (the clear of 21-Jul-2026); RV-16: Intended (both HALTs with their times); question Q-03, first sentence; rows IS-244 and IS-245 | -
 A-041 | in full | BK-33: Result (the note of 03-Aug-2026; the reconciler's own comparison, A12 AR-42; check 7, TB-S050); new row IS-251 | -
 A-042 | in full | BK-10: Intended; BK-37: Result (10-Sep-2026, a position without a local trade); RV-01: Severity (both clears); section 8, second note (IV-S036) | -
 A-043 | in full | section 4.1, row A02 K-07 (KE-10, KE-16; result as proposed); KE-10, Cross-reference (A02 K-07) | -

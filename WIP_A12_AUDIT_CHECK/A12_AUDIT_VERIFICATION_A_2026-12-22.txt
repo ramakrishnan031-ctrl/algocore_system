@@ -1,16 +1,16 @@
 A12 AUDIT - VERIFICATION OF THE CHECKER'S FINDINGS, HELPER A
 ============================================================
-Status: IN PROGRESS: 12 of 64 findings done (to C-012); later checkpoints add the rest.
+Status: IN PROGRESS: 24 of 64 findings done (to C-024); later checkpoints add the rest.
 Share: C-001 to C-058, C-131, C-132, C-133, C-136, C-143, C-146 (64 findings: parts AM and EQ; MIS, MST, MBL and EOD).
 Model: claude-opus-5-6 (Claude Opus 5.6, effort max).
-Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 11:55 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
+Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 11:56 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
 Input files, SHA-256 as seen:
 - A12_AUDIT_2026-12-21.md  b9b34c82101b9dd14d298333ae54e503d5262645cfa64c8f32b8b591a58919f6
 - evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md  b1100826f3ac34b4c093e0b5df67dbaa795b8b99259f8398c1d21a2f5d3055df
 - A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt  ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
 Baselines: legacy repository at 970aabf3 (read only); algocore_system at b3bea6fd.
 Short names of files as in AUDIT section 1.7. "Text" gives the words proposed for the AUDIT; IS-nnn, IC-nn, AM-nn and EQ-nn with letters stand for a new row or record whose number the lead gives.
-Verdicts so far: CONFIRMED 9, CONFIRMED WITH CORRECTION 3, NOT CONFIRMED 0. Grades: REQUIRED 9, MINOR 3.
+Verdicts so far: CONFIRMED 20, CONFIRMED WITH CORRECTION 4, NOT CONFIRMED 0. Grades: REQUIRED 15, MINOR 9.
 
 VERDICTS
 --------
@@ -65,3 +65,52 @@ Text: "FACT: the restore has two modes and neither can re-place a stop. (1) An o
 C-012 | CONFIRMED | REQUIRED
 Checked: orders/mis_autosquareoff.py:995-1019: `already` needs transaction_type == exit_side, and exit_side is "" (C-011); the adapter returns the broker's own side for each open order (broker/zerodha_adapter.py:1909-1923), so the test can never match. L824-835: the cancel loop stops at the first refusal and the SL comes first (core/state_store.py:1202 ORDER BY o.leg). L846-857 then calls the restore and sends CANCEL_FAILED with its text. L1064-1066: "The operator rule is "RESTORE FAILED -> flatten by hand"".
 Text: Add to AM-06, actual behaviour: "FACT: the restore's test for a stop that already rests compares each broker order's side with the empty side and can never match (MIS L995-1004). When the broker refuses the cancel of the SL itself (it is cancelled first, SS L1202), the stop can still rest while the CRITICAL says "RESTORE FAILED (...) -- POSITION UNPROTECTED" (MIS L1047-1052). INTERPRETATION: with the operator rule quoted in the code, "RESTORE FAILED -> flatten by hand" (MIS L1064-1065), that text can lead to a manual exit beside a working stop." Severity: add "or, when the cancel of the SL is refused, is reported as unprotected while its stop may still rest".
+
+C-013 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:54: the words stand in the module docstring; the restore's own docstring (L918-935) does not have them.
+Text: Title: "... ; the module docstring says it re-places the SL leg "on EVERY failure path" ...".
+
+C-014 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:337-357 is the PASS_2 block (flag set at L341, reset only when the pass raises, L351-356); PASS_1 is L359-385 (attempt count L364-368, inconclusive result L376-382); the bound of 3 is the default at L269, and main.py:3359-3379 passes no other value.
+Text: "Area and flow": "`check_and_fire`'s PASS_1 retry (MIS L359-385), ...". "Actual code path": "MIS L359-385 (PASS_1: attempt count, up to 3; an inconclusive result leaves the flag unset); MIS L337-357 (PASS_2: the flag is set before the pass and reset only when the pass raises); ...".
+
+C-015 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:573-590: "Without this gate PASS_2 would place ON TOP of a live remainder and both could fill" is L583-584 and "Quantity and residual are separate problems." is L590; L700 is the last line of _fresh_qty_after_residual and L706-716 the per-symbol docstring (its quotes at L707-712).
+Text: AM-07: "(MIS L583-584, IS-008)"; AM-08: "(MIS L707-712)" for the per-symbol docstring and "(MIS L590, IS-008)" for "Quantity and residual are separate problems"; AM-25, source cell: "MIS L573-590: PASS_2 must not place on top of a live remainder (IS-008)". IS-008: "MIS L573-590, L706-716 | PASS_2's gate on a working PASS_1 order; cancel, verify, only then exit".
+
+C-016 | CONFIRMED | REQUIRED
+Checked: docs/design/2026-09-03_exit_path_design.md:225-226 (section 4E: "no blind retry after an ambiguous submission. Today's 8 blind retries are the anti-pattern"); RC-3 is L48-50 and L104-106; IS-118 lists L74-102, L237-259 and L312-319 only.
+Text: "the 03-Sep design, section 4E: "no blind retry after an ambiguous submission ... Today's 8 blind retries are the anti-pattern" (L225-226), and RC-3, classify broker errors (L48-50, L104-106) (IS-118)". IS-118: add L48-50, L104-106 and L222-233.
+
+C-017 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:184-187: "A pass that could not READ broker truth has not completed -- it must stay retryable (bounded by max_pass_1_attempts) rather than be latched as done. Latching it would silently convert "we never found out" into "we finished""; L376-382 follow this for PASS_1; PASS_2 (L341, L349-357) ignores the result of the pass and keeps its flag.
+Text: Source: add "MIS L184-187 (IS-nnn): "A pass that could not READ broker truth has not completed -- it must stay retryable"". Result: "KNOWN DEFECT, by part: (i) considered: (a) holds (the retry); (b) fails: a duplicate fills only if the earlier exit still works when the retry reads positions. (ii) not considered: no mechanism exists for a late rejection. (iii) not considered: the re-arm on an inconclusive result exists for PASS_1 only. Not given."
+
+C-018 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:349-356 (flag reset, exception raised again), L401-408 (the loop logs CRITICAL and polls again after 5 s, no count), L592-606 and L723-733 (the gate reads PASS_1's order IDs only). Reachability after a placement is low: position reads, store reads, cancels, exits and the verification each catch their own errors.
+Text: Add to AM-07: "FACT: a PASS_2 that raises is re-armed with no bound, and the repeated pass checks only PASS_1's orders, not those the raised pass had placed (MIS L349-356, L592-606, L723-733). FACT: such a raise is logged CRITICAL only; neither the sink nor the notifier is called (MIS L354-355, L406-407). No route that raises after a placement is established."
+
+C-019 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:664-667: "COMPLETE counts as terminal, and that is correct ... the caller re-reads the position afterwards"; L677-683: "REQUIRED, not ceremonial ... Sizing PASS_2 from the stale read would oversell by exactly the fill". The leg cancel uses the same _verify_cancelled (L841-844), and no re-read follows before the exit (L869-872).
+Text: Add to AM-08's sources: "the unit's own 10-Sep comments: COMPLETE may count as terminal only because "the caller re-reads the position afterwards" (MIS L664-667), and that re-read is "REQUIRED, not ceremonial ... Sizing PASS_2 from the stale read would oversell by exactly the fill" (MIS L677-683, IS-nnn); after the cancel of the protective legs no such re-read exists."
+
+C-020 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/mis_autosquareoff.py:1199-1205: only the status of the last history entry is read; the entry also carries filled_qty (broker/zerodha_adapter.py:1202-1212).
+Correction: the exit is oversized only by a part that fills after the pass has read the position (MIS L446; for PASS_2 after a PASS_1 order, L784). A part filled before that read is already in the broker quantity.
+Text: "FACT: a leg that fills during the cancel, wholly (COMPLETE) or in part (CANCELLED with a filled quantity, which the history carries and the check does not read, MIS L1203-1205; ZA L1206), is treated as cancelled (EM-S024, EM-S025); the exit is sized from the earlier read (EM-S020, EM-S022). INTERPRETATION: what filled between that read and the cancel is sold (or bought) twice: a whole fill gives a reverse position of the same size, a partial fill one of the filled part."
+
+C-021 | CONFIRMED | MINOR
+Checked: docs/design/2026-09-03_exit_path_design.md:63-66: "CONSTRAINT (non-negotiable): every exit attempt must re-read the broker's position for that symbol immediately before submitting, and abort if flat or if quantity differs."; outside IS-118's lines.
+Text: Add to AM-08, EQ-19 and AR-15: "the 03-Sep design, section 2: "every exit attempt must re-read the broker's position for that symbol immediately before submitting, and abort if flat or if quantity differs" (L63-66, IS-118)"; IS-118: add L54-69.
+
+C-022 | CONFIRMED | MINOR
+Checked: core/mis_squareoff_timing.py:92 and config/system_config.yaml:97-98 ("[15:10:00, 15:10:05]", the old CHECK 2); config/system_config.yaml:52 and orders/mis_autosquareoff.py:11-13 ("15:07-15:17", "eighteen minutes after the proposed reset", the old CHECK 1). In the 13 files, main.py and the configuration I found no other stale use; alerts/mis_squareoff_notifier.py (L31-35, L217, L378; A14's file) has the old times too.
+Text: "MST L87 and L92; MAIN L3326-3327; CFG L52 and L97-98; MIS L11-13 (the window 15:07-15:17)."
+
+C-023 | CONFIRMED | REQUIRED
+Checked: core/mis_blocklist.py:14-15, the whole sentence: "After the TTL expires the symbol is allowed through to re-test; a fresh 400 refreshes the date (re-blocks), a successful trade self-corrects (stays unblocked)."; L102-114: is_blocked is true only while days < ttl_days, and only record_block writes. After the TTL a successful trade writes nothing and the symbol stays unblocked, as the sentence says. The docstring promises nothing for a trade inside the TTL.
+Text: Title: "The MIS blocklist's effect count rises although the persist failed, against the comment "counted after the persist succeeded" (ISSUE (minor), with a MATCH part)". Actual behaviour: "FACT: after the TTL an entry no longer blocks; a fresh rejection re-blocks it, and a successful trade writes nothing, so the symbol stays unblocked (MATCH with MBL L14-15). FACT: an entry is never removed from the store; it only stops blocking. FACT: `_persist_locked` catches a write error and returns, so the count rises although nothing was written (MBL L91-95, L147-160; EM-S072)." Result: "ISSUE (minor), with a MATCH part. FACT; HISTORICAL. KNOWN DEFECT not considered: (a) fails (nothing tests the result of the persist)." Also: IS-012 "MBL L14-15 | what happens after the TTL"; AM-30's note "(the docstring's self-correction is AM-11)" becomes "(the TTL rule of MBL L14-15 is AM-11's MATCH part)"; EM-P19's row and section 12 follow the new title. EM-S071 stays true as a fact (no code records a successful trade), but no text asks for it.
+
+C-024 | CONFIRMED | REQUIRED
+Checked: core/mis_blocklist.py:94: "effect-telemetry (frozen A2.2): counted after the persist succeeded."; not in the IS file. Once C-023 is accepted this comment is the only stated intent of the ISSUE part, so it is a needed source, not only support.
+Text: "Intended behaviour and source": "MBL L94: "counted after the persist succeeded" (IS-nnn); MBL L14-15 on the time after the TTL (IS-012); CFG `mis_filter` (enabled, shadow, `ttl_days` 1; IS-060). HISTORICAL."

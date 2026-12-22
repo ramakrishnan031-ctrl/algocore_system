@@ -1,0 +1,8 @@
+# 2.5 Decision records, dated investigation notes and the legacy audits (HISTORICAL)
+IS-110 | `docs/decisions/11_absolute_kill_ladder.md` L26-45 | Rama, 28-Jul-2026: "I'll stick with existing amounts -- Rs 1,000 (soft kill) and Rs 2,500 (hard kill). Point 3 CLOSED." No change of code
+IS-111 | `docs/decisions/11_absolute_kill_ladder.md` L56-75 | what each step does: SOFT "blocks new ENTRIES, ALLOWS EXITS"; HARD "blocks ALL orders and dispatches an async FLATTEN that cancels resting orders and exits OPEN/PARTIAL/PENDING_FILL trades"
+IS-112 | `docs/decisions/11_absolute_kill_ladder.md` L77-91 | same-day restart after an emergency kill: exit 4, "no exit management and no 15:15 / EOD squareoff"; every kill of an earlier day clears "regardless of type", "Rama's own earlier decision"
+IS-113 | `docs/decisions/11_absolute_kill_ladder.md` L93-107 | the three cycles are not a gate: "A single >= Rs 1,000 sample soft-kills; a single >= Rs 2,500 sample hard-kills"; the opening sync alone can never reach three
+IS-114 | `docs/decisions/11_absolute_kill_ladder.md` L174-181 | the order of the steps is enforced when the configuration is loaded; "Only three sources can escalate at all"
+IS-115 | `docs/decisions/ACTIONS_not_decisions.md` L63-119 | K1: "EMERGENCY KILL + SAME-DAY RESTART => THE SERVICE DOES NOT COME BACK"; the class, not one cause; the behaviour stays open "after 4-Aug"
+IS-116 | `docs/decisions/ACTIONS_not_decisions.md` L121-143 | K2 the two drift events of Rs 10,000 that the ladder ignored; K3 a drift below Rs 250 is not visible

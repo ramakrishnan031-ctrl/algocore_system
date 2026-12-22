@@ -7,3 +7,7 @@ IS-094 | LD EV6 L590-607 | the event `KillSwitchActivated`: kind and reason
 IS-095 | LD OP-LM1 L626-646 | the last kill check before the entry order: trade FAILED, reservation released, no broker call
 IS-096 | LD EOD4 L1442-1456 | the end-of-day kill only when none is active; `resume` only when the setting is on and the routine set the kill itself; "Conditional resume avoids overriding an operator's deliberate kill"
 IS-097 | LD RC12 L2318-2327 | the reconciler: a soft kill after 3 cycles in a row with an authentication error
+IS-098 | DS L593-612 | the choice of the scenario: "HALT takes precedence -- never auto-start from a hard kill"
+IS-099 | DS L614-638 | after a halt: HARD_KILL needs `--resume`, else the reason is printed and the exit code is 1; SOFT_KILL "Auto-resume IF triggering condition has cleared", with a condition per cause (API reachable; a new day for the daily loss and the losing streak; the capital check only by hand); a Telegram message for each kind; "always treat manual resume as crash recovery"
+IS-100 | DS L700, L766-770, L823-829 | HARD_KILL when the capital check fails or the drift is above 0.5 percent
+IS-101 | DS L704-705, L861-865 | the kill state is read at the start; the main loop ends under a HARD_KILL, goes on under a SOFT_KILL

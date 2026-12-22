@@ -1,0 +1,126 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A12 STEP 8 (D-61, M4): READ-BACK OF RAMA'S ANSWERS TO THE COMBINED ISSUE SHEET, FOR RAMA'S CONFIRMATION
+Date: 22-Dec-2026, 14:40 IST (checked)
+Prepared by: Claude
+Status: working material (D-17: not committed). Nothing is recorded in a register yet.
+The sheet you answered: A12_COMBINED_ISSUE_SHEET_FOR_RAMA_REV1_2026-12-22.txt (SHA-256 6051db76...), Revision 1,
+ChatGPT's review PASS.
+
+================================================================================================================
+1. YOUR WORDS (literal)
+================================================================================================================
+
+  14:35 IST, 22-Dec-2026: "Option A", sent with a screenshot of ChatGPT's advice on the sheet, whose "Option A"
+    is T1 for TG1 to TG13 and T2 for TG14. It answers Claude's card on the treatments, whose first option is the
+    same.
+  14:38 IST, 22-Dec-2026: "Agreed", sent with a screenshot of ChatGPT's advice "to select Option A on both
+    cards". It answers Claude's two cards on the questions and the labels: "Leave all five OPEN" and "Agree with
+    the four; nine OPEN".
+
+================================================================================================================
+2. THE FIVE QUESTIONS: ALL OPEN
+================================================================================================================
+
+  Q-01: OPEN, every part. A position the system did not open: (a) whether the account also holds your own
+        positions, (b) what to do at the close, (c) what to do during the day. Records: AM-03, AR-10; the
+        sweep's side in EQ-18. New Open Issues Register entry A12-01.
+  Q-02: OPEN, every part. Whether the 15:03 / 15:06 / 15:09 schedule is still what you intend. Records: AM-10.
+        New Open Issues Register entry A12-02.
+  Q-03: OPEN, every part. An exit left without a working limit order: (i) no usable price, (ii) the limit order
+        not filled in time. Records: EQ-08, AR-16. New Open Issues Register entry A12-03.
+  Q-04: OPEN, every part. A trade found without a stop-loss: (a) the level of the new stop, (b) the order of the
+        steps. Records: AR-17. New Open Issues Register entry A12-04.
+  Q-05: OPEN, every part. Stop new trades or only alert: (a) more shares at the broker than recorded, (b) a
+        capital difference above the allowed amount. Records: AR-13, AR-42. New Open Issues Register entry
+        A12-05.
+
+  No choice, wish or legacy intent of yours is recorded or inferred for any of them.
+
+================================================================================================================
+3. THE LABEL "KNOWN DEFECT"
+================================================================================================================
+
+  KD-0: agreed. AM-02, AM-06, EQ-13 and EQ-21 keep the label that the AUDIT gives.
+  KD-1 to KD-9: OPEN. Neither reading is chosen; the nine stay contested, with no label given:
+        KD-1 AM-08 (A12-06)   KD-2 EQ-02 (A12-07)   KD-3 EQ-19 (A12-08)
+        KD-4 EQ-09 (A12-09)   KD-5 AR-28 (A12-10)   KD-6 AR-29 (A12-11)
+        KD-7 AR-44 (A12-12)   KD-8 EQ-28 (A12-13)   KD-9 AR-46 (A12-14)
+
+  The number in brackets is the new Open Issues Register entry. All 13 stay findings.
+
+================================================================================================================
+4. THE TREATMENTS OF THE 92 FINDINGS
+================================================================================================================
+
+  T1 (agree, and carry forward as an input to Phase 2) for TG1 to TG13: 87 findings.
+  T2 (agree, but do not carry forward) for TG14: 5 findings.
+  No finding is treated differently from its group, and none is left T3.
+
+  TG1   T1  Positions the system did not open, and own positions it no longer recognises (4)
+            AM-03, AR-10, EQ-18, AR-28
+  TG2   T1  Which position is which: symbol, side, intraday or delivery (7)
+            AR-01, EQ-09, AR-11, AR-22, AR-29, AR-44, AR-46
+  TG3   T1  Two exits for one position: no shared rule between the parts that can close it (8)
+            AM-07, EQ-06, EQ-20, EQ-26, AR-18, AR-25, AR-26, AR-27
+  TG4   T1  Cancelling a protective or other order: confirmed by the broker, or only assumed (10)
+            AM-08, AM-15, EQ-12, EQ-19, EQ-27, AR-19, AR-20, AR-47, AR-49, EJ-04
+  TG5   T1  Entry orders still working or unresolved at the close (4)
+            EQ-13, EQ-14, AR-14, AR-23
+  TG6   T1  Keeping, or putting back, the stop-loss (4)
+            AM-06, AR-12, AR-15, AR-17
+  TG7   T1  The order type and price of last-resort exits (3)
+            EQ-08, EQ-10, AR-16
+  TG8   T1  Failed, empty or late answers, and a step that fails half-way (8)
+            AM-16, EQ-04, EQ-11, EQ-28, EQ-29, AR-02, AR-09, AR-48
+  TG9   T1  Times of the day, and a restart on the same day (8)
+            AM-04, EQ-03, EQ-05, EQ-07, EQ-21, EQ-23, EQ-24, EJ-11
+  TG10  T1  The kill switch at the close, and reactions to a capital or quantity difference (6)
+            EQ-01, EQ-02, AR-13, AR-42, EJ-08, EJ-10
+  TG11  T1  How a close is recorded: price, reason, capital and label (9)
+            AM-05, EQ-15, EQ-17, AR-04, AR-05, AR-06, AR-07, AR-08, AR-50
+  TG12  T1  Alerts and watching over the closing parts (6)
+            AM-02, AM-13, AM-14, EQ-25, AR-21, AR-51
+  TG13  T1  The jobs and reports after the close (10)
+            EJ-01, EJ-02, EJ-03, EJ-05, EJ-06, EJ-07, EJ-09, EJ-12, EJ-14, EJ-15
+  TG14  T2  Out-of-date texts, unused code and a counter (5)
+            AM-01, AM-09, AM-11, EQ-16, AR-03
+
+  Checked by script: the 14 groups hold 92 findings, each once, and they are exactly the AUDIT's 92 ISSUE
+  records.
+
+================================================================================================================
+5. THE FIVE ITEMS THAT CANNOT BE ESTABLISHED
+================================================================================================================
+
+  AM-10, AM-12, EQ-22, AR-24 and EJ-13 stay UNKNOWN / NOT ESTABLISHED, with no treatment. You gave no
+  recollection and none is recorded.
+
+================================================================================================================
+6. HOW IT WILL BE RECORDED (please confirm or correct)
+================================================================================================================
+
+  (a) Audit Findings Register: a new A12 section with 97 lines. 87 findings T1 and 5 findings T2, status AGREED;
+      5 lines UNKNOWN / NOT ESTABLISHED, no treatment. Where a question or a reading of a finding stays OPEN,
+      its line names the Open Issues Register entry.
+  (b) With each T1 group, ChatGPT's recommendation from the sheet is recorded word for word, marked "CARRIED
+      FORWARD - NOT APPROVED; Phase 2 consideration only", as for A11. Claude's own recommendations on the sheet
+      are not recorded as yours. For TG14 (T2) nothing is carried forward.
+  (c) Open Issues Register: 15 new entries. A12-01 to A12-05 are the five questions and A12-06 to A12-14 the
+      nine readings, all OPEN. A12-15 is one that you were not asked: whether the broker's "realised" figure is
+      before or after charges (EJ-07). The AUDIT leaves it an OPEN QUESTION for the broker's documentation, and
+      the entry keeps it visible.
+  (d) KD-0: the AUDIT calls the four labels provisional until this discussion. The register adds your agreement;
+      the word "provisional" itself is settled in the reconciled topic record.
+  (e) Not changed: every AUDIT result, label, count and owner; Open Issues Register A11-03, which stays OPEN;
+      all earlier topics' records; the STUDY and the AUDIT files. No Decision Register entry is needed, because
+      no open item is closed.
+  (f) T1 is not a design decision, and nothing here approves a requirement or a design for the new system.
+
+================================================================================================================
+7. WHAT HAPPENS NEXT
+================================================================================================================
+
+  After you confirm, Claude sends the exact register change to ChatGPT for review. Nothing is committed until
+  ChatGPT has passed it and you have separately approved the commit. Main is unchanged at b5fb9a17.
+
+END

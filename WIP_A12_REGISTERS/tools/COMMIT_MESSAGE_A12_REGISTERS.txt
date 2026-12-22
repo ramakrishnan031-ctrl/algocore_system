@@ -1,0 +1,14 @@
+A12: issue discussion (step 8) recorded; 97 findings; A12-01 to A12-15
+
+Audit Findings Register, seventy-ninth version: new A12 section with the 92
+ISSUE findings and the 5 UNKNOWN / NOT ESTABLISHED items of the A12 AUDIT
+(b5fb9a17), with Rama's treatments of 22-Dec-2026: T1 for groups TG1 to TG13
+(87 findings, carried forward as Phase 2 inputs, not approved) and T2 for TG14
+(5 findings, agreed, not carried forward). Rama agreed with the four KNOWN
+DEFECT labels given, which stay provisional as the AUDIT records them.
+Open Issues Register, eighty-eighth version: A12-01 to A12-14, the five
+questions and the nine contested KNOWN DEFECT readings, answered OPEN by Rama;
+A12-15, an OPEN QUESTION of the AUDIT for the broker's documentation, not
+asked. No AUDIT result, label or count and no earlier topic's entry changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

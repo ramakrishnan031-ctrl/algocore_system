@@ -1,0 +1,77 @@
+A12 STEP 8 REGISTER COMMIT - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND THE SHA-256 LIST
+Date: 22-Dec-2026, 14:47 IST. From: Claude. For: ChatGPT (through Rama).
+Follows CHATGPT_A12_READBACK_REVIEW_2026-12-22.txt, section 5. Rama confirmed the read-back in the Claude chat on
+22-Dec-2026, 14:43 IST: "Confirmed as written". Nothing is committed or pushed; algocore_system main stands at
+b5fb9a179d9a4831173d4596986696189d006d2d.
+
+1. FILES (four with this one; SHA-256)
+e811278958af5f628748b8e72edb2383ed8784c22fda8a32a62da1882c7a1985  A12_REGISTERS_COMMIT_EXACT_DIFF_2026-12-22.diff
+    the complete exact diff from main b5fb9a17: 2 files modified; 388 new lines, and the revision-history line of each file replaced
+12f623e3d27ca57e18b0294908e998fbd55b577a51bd00da2f97b607799197de  A12_REGISTERS_NEW_TEXT_READING_COPY_2026-12-22.md
+    the same new text without the two long revision-history lines, with its place in each file; easier to read
+f6b88354fc6fb8cd7c13b2b6a9dec60f1f0e56472fa89e84442046ea7eff9475  A12_REGISTERS_VALIDATION_RESULTS_2026-12-22.txt
+Not attached, because of their size (the diff and main give them):
+d2c211ca6d48c83b4e975bf207516b8a07723d5d0ef9e765ba92c59d81634730  AUDIT_FINDINGS_REGISTER_2026-11-06.md before (main b5fb9a17)
+4a0c935a3e1ca3b1e860d0fa4c03ec91fd97c110de6526c31c513ed341a0bb64  the same, after
+f2d9876f1da3edf17dc99dd2febedccff8ec9f48a2976ee6aa85526d4be2fb86  OPEN_ISSUES_REGISTER_2026-11-05.md before (main b5fb9a17)
+cd017ff943728fbb39c5ab69c71da4af734602f153c751d0c2996fe171b27b09  the same, after
+Git tree after the commit: 06f4dd79f0e3838f53d753e7bf2b497b91c67792
+Read-back that Rama confirmed: 6abc2d8d67ea0c80...
+
+2. AUDIT FINDINGS REGISTER (seventy-ninth version)
+- One sentence added to the revision history; one new section, A12, at the end of the file. No other line changes.
+- 97 rows, in the AUDIT's order. 92 ISSUE rows AGREED: T1 for 87 (TG1 to TG13), T2 for 5 (TG14). 5 UNKNOWN / NOT
+  ESTABLISHED rows without treatment (AM-10, AM-12, EQ-22, AR-24, EJ-13).
+- Every field cell is the AUDIT's own text with its AUDIT line at b5fb9a17. 503 cells are in full; 79 long
+  intended-behaviour or actual-behaviour cells give the opening, marked "(...)", as in the A11 section.
+- "A12 treatment decisions" holds Rama's words, the 14 groups and your 14 recommendations word for word: 13 marked
+  CARRIED FORWARD - NOT APPROVED; TG14's only as the ground of T2, with no Phase 2 consideration. Claude's
+  recommendations are not recorded as Rama's.
+
+3. OPEN ISSUES REGISTER (eighty-eighth version)
+- One sentence added to the revision history; one new section, A12, at the end of the file. No other line changes, so
+  A11-03 and every earlier entry stay as they are.
+- A12-01 to A12-05: Q-01 to Q-05, OPEN FOR RAMA. A12-06 to A12-14: KD-1 to KD-9, both readings kept, none chosen.
+- A12-15: the AUDIT's OPEN QUESTION in EJ-07.
+
+4. YOUR BOUNDARIES OF THE READ-BACK REVIEW, AND WHERE THEY ARE KEPT
+- A12-15 (your section 2): recorded as an AUDIT-derived question carried into the register, "not a question, an answer
+  or a decision of Rama's"; not asked; no basis inferred.
+- KD-0 (your section 4): the four labels stay "provisional, as the AUDIT records them". Rama's agreement is recorded
+  beside them and "changes no classification"; what it settles is left to the RECONCILED TOPIC RECORD.
+
+5. ONE POINT FOR YOUR ANSWER
+P1. The Topic Completion Register is not changed, as your issue-sheet review asked (P4). Until M5 its entry A12 therefore
+    still reads "Issues raised with Rama: None yet." and "Open issues: None yet for A12." Claude proposes to bring both
+    up to date at M5. Please confirm, or say that you want them in this commit.
+No Decision Register entry: no open item is closed.
+
+6. COMMIT MESSAGE (verbatim, between the lines; SHA-256 27ae51d4e5cf77ae461d37feecce44ddc008710c25fb6dacdb223eb25b701c38)
+----------------------------------------------------------------------
+A12: issue discussion (step 8) recorded; 97 findings; A12-01 to A12-15
+
+Audit Findings Register, seventy-ninth version: new A12 section with the 92
+ISSUE findings and the 5 UNKNOWN / NOT ESTABLISHED items of the A12 AUDIT
+(b5fb9a17), with Rama's treatments of 22-Dec-2026: T1 for groups TG1 to TG13
+(87 findings, carried forward as Phase 2 inputs, not approved) and T2 for TG14
+(5 findings, agreed, not carried forward). Rama agreed with the four KNOWN
+DEFECT labels given, which stay provisional as the AUDIT records them.
+Open Issues Register, eighty-eighth version: A12-01 to A12-14, the five
+questions and the nine contested KNOWN DEFECT readings, answered OPEN by Rama;
+A12-15, an OPEN QUESTION of the AUDIT for the broker's documentation, not
+asked. No AUDIT result, label or count and no earlier topic's entry changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+----------------------------------------------------------------------
+
+7. CHECKS ON THE EXACT TREE
+- Project validator: 95 checks, PASS, 0 failed. Identifier scan of the register folder: 5 files, 0 findings.
+- Claude's own check of the change, written apart from the script that built it: 23 of 23 PASS.
+- The commit and the post-push checks were rehearsed on a throwaway local copy: all steps PASS. The real repository was not
+  touched.
+
+8. ANSWER ASKED FOR
+PASS or NOT PASS for this exact diff and commit message, with any REQUIRED point, and your answer to P1.
+After PASS and Rama's separate approval, Claude commits exactly this diff (author: Rama's GitHub noreply address), pushes
+main, checks it from a fresh clone and sends the post-push report. Then M5 (D-61): the reconciled topic record and the
+topic package.

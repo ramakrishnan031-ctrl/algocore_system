@@ -13,7 +13,7 @@ IS-011 | KS L144-168, L645-683 | the alert body: "Intraday positions: managed to
 IS-012 | KS L286, L301-310 | the memory is "authoritative after construction"; the flatten's own lock must not delay `is_active()`
 IS-013 | KS L315-329 | `clear_stale_state`: "HEADLESS GUARANTEE (Rama's 2026-06-20 decision)": every kill of an earlier day is cleared, HARD_KILL included; "the safety net shifts from "block startup" to the EOD report's analysis of what was cleared"; the event row gives that report its data; a kill of the same day stays
 IS-014 | KS L693-720, L738-742 | `hard_kill`: the state is set before it returns; the flatten is asynchronous; one worker; "the running loop already re-derives from broker truth on every retry, so it covers late-appearing positions"; the WARNING "re-running cancellation"
-IS-015 | KS L756-766 | `resume`: "Manual operator action only"; a name is "required for audit trail"
+IS-015 | KS L756-767 | `resume`: "Manual operator action only"; a name is "required for audit trail"
 IS-016 | KS L798-824, L828-843 | FIX-185 and FIX-191: only connectivity errors count; an authentication error or a business refusal must not trip this breaker
 IS-017 | KS L852-879 | M-C4: count and decide inside the lock, trip outside it, so that no network call holds up the last order check
 IS-018 | KS L887-897 | the IP alert: one an hour, "an alert, not a halt"; entries recover by themselves once the address is allowed
@@ -21,7 +21,7 @@ IS-019 | KS L941-960 | the time of the kill's write is measured; the write stays
 IS-020 | KS L1075-1108 | `_run_cancel`: "failed trades are retried infinitely"; "during HARD_KILL the system MUST NOT give up on flattening"; MARKET orders
 IS-021 | KS L1152-1161, L1189-1192, L1203-1222, L1230-1236 | the self-exit must ask whether a flatten runs; the worker is not a daemon; without a thread the flatten runs on the caller's thread, because "an unflattened book is far worse than a blocked caller"; the state always ends in COMPLETE
 IS-022 | KS L1169-1186 | one worker at a time, because the running one "already picks up anything that appeared after it started"
-IS-023 | KS L1239-1256 | the closing lines: "N UNEXITED trade(s) ... MANUAL INTERVENTION REQUIRED", "all N attempted position(s) flat", "worker CRASHED"
+IS-023 | KS L1239-1256 | the closing lines: "UNEXITED trade(s) ... MANUAL INTERVENTION REQUIRED", "attempted position(s) flat", "worker CRASHED"
 IS-024 | KS L1260-1273 | `drain_flatten`: "Called by main._shutdown before tearing anything down"; an outside stop gets a limited time only
 IS-025 | KS L1308-1332 | "the kill switch must always err toward flattening, never toward leaving a position open"; an exit on a flat position would open a new one
 IS-026 | KS L278-281, L1369-1376 | FIX-181: exits are LIMIT orders at the last price less or plus the buffer, "so they fill but cap worst-case slippage", else MARKET

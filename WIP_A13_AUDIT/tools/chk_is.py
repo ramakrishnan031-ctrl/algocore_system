@@ -1,0 +1,36 @@
+# chk_is.py ROWSDIR LEGACY [NEWREPO]: every quoted text of an IS row must stand in the cited lines of its file
+import re,sys,glob,os
+rows,leg=sys.argv[1],sys.argv[2]; new=sys.argv[3] if len(sys.argv)>3 else None
+AB={'KS':'capital/kill_switch.py','RSH':'deploy/resume.sh','CKS':'scripts/clear_kill_switch.py','CFG':'config/system_config.yaml','MAIN':'main.py','SC':'utils/startup_checks.py','TWS':'deploy/token_watcher.sh','LD':'docs/locked_decisions.yaml','DS':'docs/v2_design_spec.md','M18':'docs/web_claude/01_module_instructions/module_18_kill_switch.txt','UF':'deploy/systemd/trading-system.service','SG':'strategies/strategy_governor.py','OP':'orders/order_placer.py','OM':'orders/order_monitor.py','OR':'orders/order_reconciler.py','FM':'capital/fund_manager.py','DH':'capital/drift_handler.py','RE':'capital/risk_engine.py','LF':'data/live_feed.py','SP':'signals/signal_processor.py','LP':'scripts/liveness_probe.py','SM':'scripts/system_manager.py','EV':'core/events.py','MSP':'docs/SYSTEM_MAP.md'}
+def norm(s):
+    s=s.replace('₹','Rs ').replace('\u2014','--').replace('\u2013','-').replace('≥','>=').replace('⇒','=>').replace('→','->').replace('…','...').replace('\u201c','"').replace('\u201d','"').replace('\u2019',"'").replace('·','-').replace('Rs.','Rs ')
+    s=re.sub(r'^\s*(#+|//|>|\*|\|)\s?','',s,flags=re.M); s=re.sub(r'[*`_"\'\\|#>~]','',s); s=re.sub(r'\s+',' ',s); s=re.sub(r'\s*--\s*',' -- ',s); s=re.sub(r'[⚠️⭐⛔✅❌🔴🔓]','',s); return re.sub(r'\s+','',s).lower()
+ids=[];bad=0;q=0
+for f in sorted(glob.glob(os.path.join(rows,'f*.txt'))):
+    for ln in open(f,encoding='utf-8'):
+        ln=ln.rstrip('\n')
+        if not ln or ln.startswith('#'): continue
+        p=ln.split(' | ',2)
+        if len(p)!=3: print('SHAPE',ln[:80]); bad+=1; continue
+        i,src,txt=p; ids.append(i)
+        m=re.match(r'`([^`]+)`',src); key=src.split()[0]
+        path=m.group(1) if m else AB.get(key)
+        base=leg
+        if path and path.startswith('NEW:'): path=path[4:]; base=new
+        if not path: print('NOFILE',i,src); bad+=1; continue
+        fp=os.path.join(base,path)
+        if not os.path.exists(fp): print('MISSING',i,path); bad+=1; continue
+        L=open(fp,encoding='utf-8',errors='replace').read().split('\n')
+        rg=[(int(a),int(b or a)) for a,b in re.findall(r'L(\d+)(?:-(\d+))?',src)]
+        for a,b in rg:
+            if b>len(L) or a>b: print('RANGE',i,a,b,len(L)); bad+=1
+        t=norm('\n'.join('\n'.join(L[a-1:b]) for a,b in rg))
+        for s in re.findall(r'"([^"]+)"',txt):
+            q+=1
+            parts=[x for x in re.split(r'\s*\.\.\.\s*',s) if x.strip()]
+            for x in parts:
+                if norm(x) not in t:
+                    w=norm(x); hit=[k+1 for k in range(len(L)) if w[:24] in norm('\n'.join(L[k:k+3]))]
+                    print('NOT IN LINES',i,'|',x[:70],'| near',hit[:4]); bad+=1
+d=[x for x in ids if ids.count(x)>1]
+print('ROWS',len(ids),'QUOTES',q,'DUPLICATES',sorted(set(d)),'PROBLEMS',bad)

@@ -66,3 +66,33 @@ B-057 | CARRIED | KW-S023, KW-S027, IH section 3 row 1, IH section 2 row 89 | - 
 B-058 | CARRIED | RR-S044, IH section 3 row 7, IH section 6, STUDY 6.1 | - | -
 B-059 | CARRIED | TB-S071, IH section 2 row 63 | - | -
 B-060 | CARRIED | IH section 2 row 59 | - | -
+B-061 | CARRIED | IH section 2 rows 4 and 5, IV-S038 (a), IV-S041, STUDY 10 | - | -
+B-062 | CARRIED | RR-S017, IH section 2 row 13 | - | -
+B-063 | CARRIED | RR-S044, IH section 2 row 45 | - | -
+B-064 | CARRIED | KW-S082, IH section 2 row 18 | - (the line in the text, KS L29-31, is right; the finding's L33-35 is not) | -
+B-065 | CARRIED | IH section 8 row 26, RR-S081, RR-S082 | - | -
+B-066 | CARRIED | IH section 8 row 12, TB-S013 | - | -
+B-067 | PARTLY | KW-S047, IH section 8 row 13 | small: KW-S047 has the missing read-back, but not that it is UNKNOWN what the broker then does (A04 PR-14); this stands only as the title of the A04 record in IH section 8, row 13 | KW-S047: "... marks the trade EXITING without a read-back (KS L1813-1819, L2063-2069); what the broker then does is UNKNOWN (A04 PR-14); a failed one is retried as a cancel (KS L2058-2079)."
+B-068 | PARTLY | KW-S043, IH section 8 row 5 | small: KW-S043 gives the source of the product; that the order ID and the variety of the bracket also come from the first ENTRY or CO row, read without an order, stands nowhere (KS L1577-1580) | KW-S047, first sentence: "a trade whose stored product is `CO` is closed by cancelling its bracket, which is taken from the first ENTRY or CO order row, read without an order (KS L1577-1580); ..."
+B-069 | CARRIED | RR-S067, IH section 8 rows 6 and 8, STUDY 6.6 | - | -
+B-070 | CARRIED | TB-S064, IH section 4 row 4 | - | -
+B-071 | CARRIED | IH section 2 rows 11, 16, 24, 54 and 82 | - (row 82 repeats the finding's words "fund-manager sources", which are not exact: see Q2, line 9) | -
+B-072 | CARRIED | IH section 2 row 8 | - | -
+B-073 | CARRIED | IH section 2 rows 75 to 80, 82, 85, 87 and 88, IH section 8 row 16 | - | -
+B-074 | CARRIED | IH section 8 | - | -
+B-075 | CARRIED | STUDY 9, 12, IH sections 5, 6 and 6.1 | - | -
+B-076 | PARTLY | IV-S037 (b), IV-S038 (b), IV-S039, STUDY 10, 12 | IV-S038 (a) names neither the design specification nor the difference between its exit 1 and the code's exit 4; only IV-S039 has the exit 1 | IV-S038 (a), after "(module 18, L29-30)": "and, with exit 1 when the flag is missing, the design specification (IV-S039; the code ends with exit 4, RR-S001)"
+B-077 | PARTLY | IV-S034, IV-S036 (k), IV-S040, KW-U01, RR-U02, RR-U04, STUDY 10 | small: IV-S040 cites `phase_h_chaos_tests.txt` L64-134 and leaves out scenario CX12 (L150-162), the one on a restart: a start without a stop marker finds a broker order that has no local record, and cancels it or takes it over, with a CRITICAL line and an alert | IV-S040: "`docs/web_claude/02_phase_instructions/phase_h_chaos_tests.txt` L64-134, L150-162 (expected outcomes, among them a kill after three time-outs in a row and, after a restart without a stop marker, a broker order without a local record that is cancelled or taken over, with a CRITICAL line and an alert)"
+B-078 | CARRIED | IV-S041, STUDY 10 | - | -
+B-079 | PARTLY | IV-S043, STUDY header ("Related documents"), 10 | small: the finding asks for all five records; IV-S043 names three and says nothing about the other two | IV-S043, after the line ranges: "The folder's other two files, `03A_CRON_REGISTRY_TABLE.md` and `LEGACY_SYSTEM_MANUAL_INDEX.md`, name no kill, halt or resume."
+B-080 | CARRIED | STUDY 8 | - | -
+B-081 | CARRIED | RR section 11, IV-S010 | - | -
+B-082 | CARRIED | STUDY 9, 12, IH section 7 | - | -
+B-083 | PARTLY | RR-S052 table, RR-S060, RR-S063, STUDY 5.4 | STUDY 6.6 has no sentence on a start with the machine itself, which has none of the watcher's conditions (token of today, hour); only RR-S060 has it | STUDY 6.6, new bullet: "The unit is also enabled for the start of the machine; such a start has none of the watcher's conditions (RR-S060)."
+B-084 | CARRIED | RR-S062, IH section 2 rows 2 and 31, STUDY 6.5, 6.6 | - | -
+B-085 | CARRIED | RR-S058, TB-S002, IH section 8 row 9, STUDY 5.1 | - | -
+B-086 | PARTLY | RR-S078, IV-S033, STUDY 6.3, 6.4 | small: RR-S078 does not say which kill the 01:00 copy holds as a rule, nor that the next start clears that one | RR-S078: "... brings back the kill row of the copy, as a rule the 15:15 SOFT_KILL of the day before, which the next start clears, and a new empty database holds no kill (...)"
+B-087 | CARRIED | RR-S095, KW-S080, STUDY 7.4 | - | -
+B-088 | CARRIED | RR-S096, RR-S097, IV-S010 (rows of scripts/preflight), STUDY 7.4 | - | -
+B-089 | PARTLY | TB-S002, TB-P10, IV-S036 (c), (e), (f), (h) and (l), RR-U02, RR-U04, STUDY 10 to 12 | claim (f) stands in no file: the legacy comparison of the two operator routes, "NOT the same lever"; with it the same paper's warning that a green check at 09:14 does not show that a new start happened | IV-S036, new item (m): "A comparison of the two operator routes, "NOT the same lever": the script stops the service, clears and starts it; the flag clears both kinds of kill, touches no position, capital, order or trigger, and passes the window guard (`docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` L256-275; by its own words read from the source, not observed, L250). The same paper warns that the check of the service at 09:14 also passes when the process of the day before still runs (L42-48)."
+B-090 | PARTLY | RR-S020, STUDY 5.1, 6.5 | STUDY 5.1, row "kill active after the start's first reconciliation", gives the exception without its condition "with no open trade"; with an open trade the next start ends with 4 (RR-S014). RR-S062, last sentence, still says "becomes exit 4" without the exception, only with the pointer to RR-S020 | STUDY 5.1, that row: "Exception: the scheduled kill of a failed end-of-day recovery run; with no open trade the next start clears it and repeats the run (RR-S020)". RR-S062, last sentence: "Exit 1 after RR-S019 is therefore restarted by the service manager and becomes exit 4, except after a failed end-of-day recovery run without an open trade (RR-S020)."

@@ -26,12 +26,12 @@ The six findings of TG10 have treatment T1, "Accepted as Phase 2 investigation i
 
 | # | A12 item | What A13's code shows | A13 statements | Disp. |
 |---|---|---|---|---|
-| 1 | EQ-01: `auto_resume_kill_switch` is not read | the kill switch has no setting for an automatic resume; end of day calls `resume` directly | HR-S028, HR-S048, KL-S029 | R |
-| 2 | EQ-02: end of day clears whatever kill is active at its end, a HARD_KILL included (its KNOWN DEFECT reading stays contested: A12-07) | `resume` takes any state from any caller and compares nothing; its docstring says "Manual operator action only" | KL-S028, KL-S029, HR-S028 | R |
+| 1 | EQ-01: `auto_resume_kill_switch` is not read | the kill switch has no setting for an automatic resume; end of day calls `resume` directly | HR-S029, HR-S050, KL-S029 | R |
+| 2 | EQ-02: end of day clears whatever kill is active at its end, a HARD_KILL included (its KNOWN DEFECT reading stays contested: A12-07) | `resume` takes any state from any caller and compares nothing; its docstring says "Manual operator action only" | KL-S028, KL-S029, HR-S029 | R |
 | 3 | AR-13: CHECK5 neither kills nor alerts (A12-05 stays OPEN) | the event's source is one that the drift handler does not escalate | BR-S043 | R |
 | 4 | AR-42: G3 alerts and does not kill (A12-05 stays OPEN) | the same source rule | BR-S043 | R |
 | 5 | EJ-08: on a normal day the 15:15 force close's kill is the one active at end of day | the first reason wins, and only a kill that end of day set itself is resumed | BR-S010, KL-S014, KL-S015, KL-S030 | R |
-| 6 | EJ-10: the runbooks and the code disagree on which restart gives exit 4 | the two clears at the start, by date and by scheduled reason, and the gate after them | HR-S001 to HR-S004, HR-S010, HR-S015, HR-S046 | R |
+| 6 | EJ-10: the runbooks and the code disagree on which restart gives exit 4 | the two clears at the start, by date and by scheduled reason, and the gate after them | HR-S001 to HR-S004, HR-S011, HR-S016, HR-S048 | R |
 | 7 | AR-08: whether a producer of the closure source `OWN_KILL` is intended | the flatten stores no closure source; no caller in production code passes `OWN_KILL` (search of the clone's Python files, 22-Dec-2026; tests excluded) | KL-S049 | A |
 | 8 | EQ-26, AR-26: the flatten writes no order row that end of day, the MIS square-off or the reconciler could see | confirmed on A13's side: the exit's order ID is only logged | KL-S049, KL-S050, BR-S041 | R |
 | 9 | AUDIT 4.4, row 8: the daily-loss alert "Closing all positions" | the alert is sent before `fire_now`, which leaves delivery positions alone | BR-S012 | R |
@@ -56,40 +56,40 @@ The six findings of TG10 have treatment T1, "Accepted as Phase 2 investigation i
 | # | Item | Finding (short) | Original classification; status | Disp. | A13 statements |
 |---|---|---|---|---|---|
 | 1 | A01 C3 | KNOWN DEFECT: the token-invalidation guard (FIX-062) can never fire. | ISSUE; AGREED | R | BR-S015 |
-| 2 | A01 C4 | The exit-code list: exit 6 restarted, exit 9 undocumented, wrong descriptions of 0, 1, 5 and 7, an old "3 4" left in comments, the April start limit … | ISSUE; AGREED | R | HR-S007, HR-S029 |
+| 2 | A01 C4 | The exit-code list: exit 6 restarted, exit 9 undocumented, wrong descriptions of 0, 1, 5 and 7, an old "3 4" left in comments, the April start limit … | ISSUE; AGREED | R | HR-S008, HR-S030 |
 | 3 | A01 C5 | --status and --dry-run are not read-only. | ISSUE; AGREED | R | HR-S001, HR-S002 |
 | 4 | A01 C7b | With no session record, the start is "fresh" before the kill state is read; a same-day kill without a record gives exit 3, not 4. | ISSUE; AGREED | R | HR-S003 |
 | 5 | A01 S-05 | The kill state is auto-cleared before the start-up scenario is detected | AUDIT row | R | HR-S001, HR-S004 |
-| 6 | A01 C17 | The stop signal is set before the close-out finishes. | ISSUE; AGREED | R | KL-S042, HR-S026 |
+| 6 | A01 C17 | The stop signal is set before the close-out finishes. | ISSUE; AGREED | R | KL-S042, HR-S027 |
 | 7 | A01 C22 | The 09:15 re-sync and the drift kill ladder: a deposit can trip it | AUDIT row | R | BR-S011 |
 | 8 | A01 C23 (e) and (g) | Fixed 14:45 and 09:15 times; the warning lists delivery positions and omits part-filled trades. | ISSUE; AGREED | R | BR-S007, BR-S010, BR-S025 |
 | 9 | A01 C27 | Failure handling in the callbacks: an unwrapped `soft_kill` skips the alert; the lock scope | AUDIT row | R | BR-S012, BR-S022, BR-S024 |
 | 10 | A01 C29 | An event-delivery failure is not reported to the sender; one log line is lost at start-up; two descriptions do not match the code. | ISSUE; AGREED | R | BR-S040, KL-S033 |
 | 11 | A01 C30 | The clock-skew warning tiers are not wired; a status flag misreports; the NTP check is hard-coded. | ISSUE; AGREED in part; OPEN QUESTION in part (A01-15: the NTP … | R | BR-S013 |
-| 12 | A01 C41 | No kill check after the second reconciliation. | ISSUE; AGREED | R | HR-S013 |
+| 12 | A01 C41 | No kill check after the second reconciliation. | ISSUE; AGREED | R | HR-S014 |
 | 13 | A01 B-05 | The --resume help text leaves out two of its effects. | ISSUE; AGREED | R | HR-S005 |
-| 14 | A01 B-19 | The token watcher claims to mirror main.py's check; it has not since 25-Jul-2026. | ISSUE; AGREED | R | HR-S027, HR-S030 |
-| 15 | A01 B-28 | The instance lock is released slightly before the process ends, against "held for the whole life". | ISSUE; AGREED | R | HR-S009 |
+| 14 | A01 B-19 | The token watcher claims to mirror main.py's check; it has not since 25-Jul-2026. | ISSUE; AGREED | R | HR-S028, HR-S031 |
+| 15 | A01 B-28 | The instance lock is released slightly before the process ends, against "held for the whole life". | ISSUE; AGREED | R | HR-S010 |
 | 16 | A01 B-03 | The invalidation helper's intended exit 6 is not what the next start gives (exit 2, via C2). | ISSUE; AGREED | R | BR-S015 |
 | 17 | A01 B-40 | Whether the declared service unit was installed on the VM, and how it behaved. | UNKNOWN / NOT ESTABLISHED; UNKNOWN / NOT ESTABLISHED | A | HR-U05 |
 | 18 | A01 M-12 | Several event descriptions do not match the code that sends them. | ISSUE; AGREED | R | KL-S033, BR-S040 |
 | 19 | A01 M-28 | Unknown product types fall back to "INTRADAY", "" or nothing, depending on the place. | ISSUE; AGREED | R | KL-S046 |
 | 20 | A01 M-30 | NRML is mapped to DELIVERY while a comment calls it unrecognised (the exit behaviour is A13's). | ISSUE; AGREED | R | KL-S046 |
-| 21 | A01 IS-9.14 | Intent source: the April operations documents on what a soft and a hard kill do (positions managed; "cancel everything"; `/health` read after each kill) | intent source (no finding) | R | BR-S036, KL-S045, HR-S007 |
+| 21 | A01 IS-9.14 | Intent source: the April operations documents on what a soft and a hard kill do (positions managed; "cancel everything"; `/health` read after each kill) | intent source (no finding) | R | BR-S036, KL-S045, HR-S008 |
 | 22 | A02 K-06 | Broker product codes compared as literals beside `product_map` | ISSUE; AGREED | R | KL-S046 |
-| 23 | A02 K-14 | `eod_squareoff.auto_resume_kill_switch` has no consumer | ISSUE; AGREED | R | HR-S028, HR-S048 |
+| 23 | A02 K-14 | `eod_squareoff.auto_resume_kill_switch` has no consumer | ISSUE; AGREED | R | HR-S029, HR-S050 |
 | 24 | A03 N-08 | `--status` and `--dry-run` write to the database, and can migrate it, against A01-05's agreed treatment | ISSUE; AGREED | R | HR-S001 |
-| 25 | A03 Q-03 | `system_events` vocabulary: two required types are never written, two written types are undocumented, and nothing enforces a set | ISSUE; AGREED | R | HR-S042, HR-S043 |
-| 26 | A04 AU-09 | The expiry latch is set before the soft-kill callback runs, so a soft kill that fails is not attempted again while the token stays rejected | ISSUE; AGREED | R | BR-S021, HR-S039 |
+| 25 | A03 Q-03 | `system_events` vocabulary: two required types are never written, two written types are undocumented, and nothing enforces a set | ISSUE; AGREED | R | HR-S044, HR-S045 |
+| 26 | A04 AU-09 | The expiry latch is set before the soft-kill callback runs, so a soft kill that fails is not attempted again while the token stays rejected | ISSUE; AGREED | R | BR-S021, HR-S041 |
 | 27 | A04 AU-10 | The token monitor's alert says the order monitor keeps managing stop-loss and target orders, while the order monitor stops itself and hard-kills … | ISSUE; AGREED | R | BR-S009 |
-| 28 | A04 AU-11 | No in-session recovery: the running process never re-reads the token file or gives the client a new token, while the incident procedure expects the … | ISSUE; AGREED | R | BR-S009, HR-S018 |
+| 28 | A04 AU-11 | No in-session recovery: the running process never re-reads the token file or gives the client a new token, while the incident procedure expects the … | ISSUE; AGREED | R | BR-S009, HR-S019 |
 | 29 | A04 AU-13 | The auth classifier tells a token failure from an IP-allowlist refusal by message text alone, and classes every "permission denied" as the IP case | ISSUE; AGREED | R | KL-S036 |
-| 30 | A04 TT-14 | UNKNOWN: the inactive branch starts the unit for every non-running, non-failed state other than "status 0 dated today" (a signal-ended stop, a unit … | UNKNOWN / NOT ESTABLISHED; UNKNOWN / NOT ESTABLISHED (no treatment) | A | HR-S030 |
-| 31 | A04 TT-15 | The crash branch's alert always says "restart backoff limit reached", also when no restart was attempted because the token was missing or stale or … | ISSUE; AGREED | C | HR-S031 |
-| 32 | A04 TT-17 | The watcher keeps its alert flags and its restart count in a folder under the host's `/tmp` that it creates only at start; if the folder disappears … | ISSUE; AGREED | C | HR-S030 |
-| 33 | A04 TT-19 | The watcher's HALT alert and log line tell the operator to run `main.py --resume`, while `deploy/resume.sh` and the later runbooks direct the … | ISSUE; AGREED | R | HR-S032 |
-| 34 | A04 TT-24 | The incident procedure for a token that fails mid-session runs the morning script first, whose date-only test treats a PC token dated today as … | ISSUE; AGREED | A | HR-S050 |
-| 35 | A04 TT-39 | The watcher's exit-4 and exit-3 branches / Header L9 to L12; FIX-188 commit: "exit 4 (HALT) / exit 3 (startup-fail) TODAY -> do NOT restart; ONE … | AUDIT row | R | HR-S030, HR-S033 |
+| 30 | A04 TT-14 | UNKNOWN: the inactive branch starts the unit for every non-running, non-failed state other than "status 0 dated today" (a signal-ended stop, a unit … | UNKNOWN / NOT ESTABLISHED; UNKNOWN / NOT ESTABLISHED (no treatment) | A | HR-S031 |
+| 31 | A04 TT-15 | The crash branch's alert always says "restart backoff limit reached", also when no restart was attempted because the token was missing or stale or … | ISSUE; AGREED | C | HR-S032 |
+| 32 | A04 TT-17 | The watcher keeps its alert flags and its restart count in a folder under the host's `/tmp` that it creates only at start; if the folder disappears … | ISSUE; AGREED | C | HR-S031 |
+| 33 | A04 TT-19 | The watcher's HALT alert and log line tell the operator to run `main.py --resume`, while `deploy/resume.sh` and the later runbooks direct the … | ISSUE; AGREED | R | HR-S033 |
+| 34 | A04 TT-24 | The incident procedure for a token that fails mid-session runs the morning script first, whose date-only test treats a PC token dated today as … | ISSUE; AGREED | A | HR-S052 |
+| 35 | A04 TT-39 | The watcher's exit-4 and exit-3 branches / Header L9 to L12; FIX-188 commit: "exit 4 (HALT) / exit 3 (startup-fail) TODAY -> do NOT restart; ONE … | AUDIT row | R | HR-S031, HR-S034 |
 | 36 | A04 OA-16 | The protection band is opt-in at the chokepoint: only the MIS auto-square-off sends one, and every other MARKET request leaves the adapter without … | ISSUE; AGREED | R | KL-S049 |
 | 37 | A04 RD-01 | `get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `quote` bucket the call took | ISSUE; AGREED | C | BR-S038 |
 | 38 | A04 RD-05 | `get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, into `[]`, the same value as "no positions" or "no … | ISSUE; AGREED | R | KL-S053 |
@@ -97,12 +97,12 @@ The six findings of TG10 have treatment T1, "Accepted as Phase 2 investigation i
 | 40 | A04 CS-01 | Two cancel helpers mark resting exits CANCELLED without reading the `CancelResult` | ISSUE; AGREED | R | KL-S054 |
 | 41 | A04 CS-03 | The callers answer the same adapter exception classes in different ways: an authentication failure, a timeout, a broker 429 and a client-side limit … | ISSUE; AGREED | R | BR-S001, BR-S009, BR-S037 |
 | 42 | A04 CS-10 | The marketable-exit price is built in two ways for one gesture: the kill switch leaves the rounding to the adapter's nearest-tick snap, the other … | ISSUE; AGREED | R | KL-S049 |
-| 43 | A04 RL-01 | No escalation of sustained broker 429s to a soft kill anywhere in the code: G7's 1 s / 5 s / 30 s / soft-kill ladder and `backoff_sequence_sec` are … | ISSUE; AGREED | R | BR-S005, HR-S048 |
+| 43 | A04 RL-01 | No escalation of sustained broker 429s to a soft kill anywhere in the code: G7's 1 s / 5 s / 30 s / soft-kill ladder and `backoff_sequence_sec` are … | ISSUE; AGREED | R | BR-S005, HR-S050 |
 | 44 | A04 RL-02 | The limiter's outcomes at the two failure breakers: a client-side bucket timeout counts toward the kill switch's soft kill and the order monitor's … | ISSUE; AGREED | R | KL-S036, BR-S038 |
 | 45 | A04 RL-03 | During a stop, the order monitor counts shutdown aborts as broker API failures, so three aborted history polls fire a hard kill | ISSUE; AGREED | R | BR-S038 |
 | 46 | A04 MO-07 | The two failure counters count failed polls across all orders, not cycles: the threshold can be reached in one cycle and the critical callback … | ISSUE; AGREED | R | BR-S006, BR-S007 |
 | 47 | A04 MO-13 | A failed or timed-out cancel is handled six different ways; on the two PARTIAL paths the order is dropped from polling with no transition and no … | ISSUE; AGREED | A | BR-S020, BR-S035 |
-| 48 | A04 MO-17 | The force close's "once per calendar day" lives only in memory and fires again after a restart past the configured time; three texts still promise … | ISSUE; AGREED | R | BR-S010, HR-S027 |
+| 48 | A04 MO-17 | The force close's "once per calendar day" lives only in memory and fires again after a restart past the configured time; three texts still promise … | ISSUE; AGREED | R | BR-S010, HR-S028 |
 | 49 | A04 MO-19 | The orphan callback as wired: the monitor passes `(internal id, broker id)` to a callback that takes `(order_id, reason)`, gives no cause, and calls … | ISSUE; AGREED | R | BR-S020 |
 | 50 | A04 PR-07 | While `force_intraday_only` is on, `place_order` coerces every intent other than the exact string "INTRADAY" to INTRADAY before the resolver runs … | ISSUE; AGREED | A | KL-S047 |
 | 51 | A04 PR-09 | Variety and product are never checked against each other: a Cover Order entry is resolved to "MIS" or "CNC" with variety "co", while a stored "CO" … | ISSUE; AGREED | R | KL-S046 |
@@ -134,7 +134,7 @@ The six findings of TG10 have treatment T1, "Accepted as Phase 2 investigation i
 | 77 | A09 FL-10 | The post-trade daily-loss check runs its callback inside the capital lock: FIX-128's sequence (the alert, the whole EOD square-off through … | ISSUE; OPEN QUESTION | R | BR-S012 |
 | 78 | A09 LR-02 | The seed and the 09:15 sync accept any broker figure: no guard for a zero (reported, or defaulted by the adapter), a negative or a non-finite value … | ISSUE; OPEN QUESTION | A | BR-S011 |
 | 79 | A09 LR-04 | The intraday bucket at a mid-day restart: the carry is forced to 0.0, so under the premise that FIX 1's own constructor comment states and the later … | ISSUE; OPEN QUESTION | A | BR-S011 |
-| 80 | A09 LR-08 | A trade that the replay skips (no signal ID, no RESERVE row, no chain rows, or no product and no RESERVE row) or excludes (a trade in EXITING at the … | ISSUE; OPEN QUESTION | A | HR-S035, HR-S036 |
+| 80 | A09 LR-08 | A trade that the replay skips (no signal ID, no RESERVE row, no chain rows, or no product and no RESERVE row) or excludes (a trade in EXITING at the … | ISSUE; OPEN QUESTION | A | HR-S037, HR-S038 |
 | 81 | A09 LR-11 | The invariant's mechanics: the per-bucket equality is never reached and the global guards act on the summed partitions, as the M-C3 comment and the … | ISSUE in part; OPEN QUESTION | R | BR-S018, BR-S026 |
 | 82 | A09 LR-14 | The DH4 counter counts LOG_ONLY events, not cycles, across three sources: three drifting records escalate within one 15-second cycle, while a … | ISSUE; OPEN QUESTION | R | BR-S011 |
 | 83 | A09 LR-15 | The event's payload and the handler's use of it: the three escalating sources all carry rupees and the handler tiers on `abs(delta)`, so units and … | ISSUE (minor); OPEN QUESTION | R | BR-S011 |
@@ -152,15 +152,15 @@ The six findings of TG10 have treatment T1, "Accepted as Phase 2 investigation i
 
 | # | Record | Heading (short) | Disp. | A13 statements |
 |---|---|---|---|---|
-| 1 | A01 W-04 | Flow 8: every path that sets the shutdown event, and every kill or worker path that … | R | KL-S040, HR-S007, BR-S036 |
+| 1 | A01 W-04 | Flow 8: every path that sets the shutdown event, and every kill or worker path that … | R | KL-S040, HR-S008, BR-S036 |
 | 2 | A01 AUDIT section 12 (coverage gaps) | 12. Coverage gaps | A | whole STUDY (A13 internals not audited in A01) |
 | 3 | A02 K-07 | `emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants | R | KL-S049 |
 | 4 | A03 R-01 | OrderManager is documented as the owner of all `trades` and `orders` INSERT and … | R | KL-S049, KL-S054 |
 | 5 | A03 R-09 | Order and trade status sets are copied as literals in the runtime raw SQL and … | R | KL-S031, KL-S043 |
 | 6 | A03 R-14 | UNKNOWN: `LIMIT 1` and single-row reads of a trade's ENTRY or SL order without … | A | KL-S043 |
-| 7 | A03 E-47 | Token file (path only): a `.tmp` left by a failed FIX-040 copy stops the token … | C | HR-S030 |
+| 7 | A03 E-47 | Token file (path only): a `.tmp` left by a failed FIX-040 copy stops the token … | C | HR-S031 |
 | 8 | A04 CL-17 | No broker-adapter interface: the design's abstract `BrokerBase` was never built … | C | KL-S024 |
-| 9 | A04 TT-18 | The `.tmp` hold is silent: FIX-040 logged a line at every skipped poll, and FIX-188 … | C | HR-S030 |
+| 9 | A04 TT-18 | The `.tmp` hold is silent: FIX-040 logged a line at every skipped poll, and FIX-188 … | C | HR-S031 |
 | 10 | A04 TT-26 | The operator card's control "stop the watcher and nothing calls `start_service`" … | R | BR-S023 |
 | 11 | A04 MO-24 | EXPIRED: OM1 says the monitor handles it, and the state machine and the consumers' … | A | KL-S045 |
 | 12 | A04 MO-25 | Status vocabularies and sets across files: three vocabularies, four "broker open" … | A | KL-S045 |
@@ -178,7 +178,7 @@ The six findings of TG10 have treatment T1, "Accepted as Phase 2 investigation i
 | 24 | A11 LC-02 | No per-trade lock or in-flight exit marker is shared by the A11 exit paths; the … | R | KL-S048, KL-S052 |
 | 25 | A12 EQ-04 | Unguarded steps of the fire leave the log row IN_PROGRESS with zero counts and, on … | R | KL-S016 |
 | 26 | A12 EQ-07 | A mid-day `fire_now` resets the daily P&L mid-day and, when it succeeds, blocks the … | R | BR-S012 |
-| 27 | A12 EQ-23 | After a crash with an intraday trade open, the kill of the same day stops the … | R | HR-S008 |
+| 27 | A12 EQ-23 | After a crash with an intraday trade open, the kill of the same day stops the … | R | HR-S009 |
 | 28 | A12 AR-13 | CHECK5 neither soft-kills nor alerts, publishes share quantities in a capital event … | R | section 2 |
 | 29 | A12 AR-15 | CHECK9's cascade guard counts only MARKET 'EOD' rows; its emergency-close rows stay … | R | BR-S019, KL-S013 |
 | 30 | A12 AR-42 | G3 alerts on capital drift but does not kill, against M25's "DO soft_kill"; its … | R | section 2 |
@@ -190,13 +190,13 @@ The six findings of TG10 have treatment T1, "Accepted as Phase 2 investigation i
 
 | # | Entry | Item (short) | Classification | Status as recorded | A13 statements |
 |---|---|---|---|---|---|
-| 1 | A01-04 | C4 (R4, narrowed) | ISSUE | history: ANSWERED BY RAMA; treatment: AGREED | HR-S029 |
+| 1 | A01-04 | C4 (R4, narrowed) | ISSUE | history: ANSWERED BY RAMA; treatment: AGREED | HR-S030 |
 | 2 | A01-05 | C5 (R5 part 3) | ISSUE | history: OPEN QUESTION; treatment: AGREED | HR-S001 |
 | 3 | A01-11 | C17 (R15, second half) | ISSUE | history: OPEN QUESTION; treatment: AGREED | KL-S042 |
 | 4 | A01-12 | C22 (R16; handed off to A09) | no finding in the register | history: OPEN QUESTION; treatment: AGREED | BR-S011 |
 | 5 | A01-13 | C23 (R17, remaining part) | ISSUE | history: OPEN QUESTION; treatment: AGREED | BR-S010 |
-| 6 | A01-14 | C25, W-04 (R13, narrowed) | ISSUE | history: OPEN QUESTION; treatment: AGREED in part, OPEN QUESTION in part | HR-S007, BR-S036 |
-| 7 | A01-19 | C41 (R24) | ISSUE | history: OPEN QUESTION; treatment: AGREED | HR-S013 |
+| 6 | A01-14 | C25, W-04 (R13, narrowed) | ISSUE | history: OPEN QUESTION; treatment: AGREED in part, OPEN QUESTION in part | HR-S008, BR-S036 |
+| 7 | A01-19 | C41 (R24) | ISSUE | history: OPEN QUESTION; treatment: AGREED | HR-S014 |
 | 8 | A03-34 | P-06, R-09, P-36 (STUDY question 16(e)): Which order statuses count as finished … | P-06: ISSUE; R-09: ISSUE; P-36: no finding in the register | history: OPEN QUESTION; treatment: AGREED in part, OPEN QUESTION in part | KL-S031, KL-S043 |
 | 9 | A04-04 | AU-13, UNKNOWN component, intent part (STUDY question 7): Who the "IP not … | ISSUE | history: OPEN QUESTION; treatment: AGREED in part, OPEN QUESTION in part | KL-S036 |
 | 10 | A04-09 | AU-10, CS-03, MO-07 (STUDY question 8): One response when the broker rejects the … | ISSUE | history: OPEN QUESTION; treatment: AGREED in part, OPEN QUESTION in part | BR-S009 |

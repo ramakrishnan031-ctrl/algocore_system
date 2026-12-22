@@ -68,3 +68,33 @@ A-057 | CARRIED | TB-S027, TB-S028, STUDY 4.4 (one word there is too general: li
 A-058 | PARTLY | KW-S052, STUDY 3.3 step 4, STUDY 4.3 (row "no price") | The last point of the text for KW-S052: that the question what should happen to an exit without a usable price is open as A12-03. No A13 file names A12-03. My first text was not exact enough: A12-03 asks it for the exits of the end of the day and for the reconciler's emergency exit (Open Issues Register L7983; A12 record L573), not for the kill switch's own flatten. | KW-S052, after "whether one was refused is UNKNOWN": "What should happen to an exit that has no usable price is OPEN for the exits of the end of the day and of the reconciler (A12-03); that question does not name the flatten of the kill switch."
 A-059 | CARRIED | KW-S053 | - | -
 A-060 | CARRIED | KW-S049 | - | -
+A-061 | CARRIED | KW-S047 | - | -
+A-062 | PARTLY | KW-S062 (in part), TB-S071 (in part) | Two points. (a) TB-S071 names for row 8 only "the caller's own handler", not that the run ends before any cancel or exit and is tried again at the next poll. (b) Small: KW-S062 says that the mark is set without a look at what the call did, but not what follows from it: a kill that came from elsewhere in that moment is cleared at the end too. The sentence before it ("it does not check that the kill it now clears is still its own") covers the effect, not this way to it. | TB-S071, after the first sentence: "In row 8 the run ends before any cancel or exit; the scheduled run is tried again at the next 5-second poll (EOD L229-235, L300-306, L382-387), and after a daily loss the callback goes on to its own kill (MAIN L796-814)." KW-S062, last sentence: "The mark for "raised by me" is one field: it is set without a look at what the call did, so a kill that came from elsewhere in that moment is cleared at the end too (EOD L382-387, L537-544), and an overlapping second run resets it, after which the first run does not clear its kill (EOD L381-392, L537; A12 EQ-06)."
+A-063 | CARRIED | KW-S021 | - | -
+A-064 | CARRIED | TB-S002 | - | -
+A-065 | CARRIED | TB-S034, STUDY 4.1 row 9 | - | -
+A-066 | CARRIED | TB-S054, STUDY 4.1 row 14 | - | -
+A-067 | CARRIED | TB-S055, STUDY 3.5 | - | -
+A-068 | CARRIED | TB-S062 | - | -
+A-069 | CARRIED | TB-S070, TB-P07 | - | -
+A-070 | CARRIED | STUDY 2 (point on a kill of the same day; life table) | - | -
+A-071 | CARRIED | STUDY 4.3 (FACT below the table), TB-S011 | - | -
+A-072 | CARRIED | TB-S030, STUDY 4.1 row 8 | - | -
+A-073 | CARRIED | KW-S050 | - | -
+A-074 | CARRIED | TB-S050, STUDY 4.1 row 10, STUDY 5.3 | - | -
+A-075 | CARRIED | TB-S051 | - | -
+A-076 | CARRIED | TB-S032 | - | -
+A-077 | PARTLY | TB-S083, STUDY 4.1 (the four settings), STUDY 4.2, STUDY 4.4, STUDY 5.1 | The learned blocklist for symbols that the broker refuses as MIS is named nowhere in the STUDY, although the finding's text for STUDY 4.1 names it; only TB-S083 has it. The emergency breaker and the strategy switches are carried. | STUDY 4.1, end of the FACT on row 19: "A learned blocklist for symbols that the broker refuses as MIS is built too; at the committed settings it only logs (TB-S083)."
+A-078 | CARRIED | STUDY 4.1 row 6 | - | -
+A-079 | CARRIED | RR section 3 (row "timed-out entries that wait for recovery"), RR-S034, STUDY 6.1 | - | -
+A-080 | CARRIED | TB section 10, TB-S032, TB-S081, STUDY 4.1 rows 9 and 19 | - | -
+A-081 | CARRIED | TB-S051, TB section 1 row 22, TB section 10, STUDY 4.1 row 12, STUDY 4.2 (a leftover of the condition in IH row 75: line Q2-12) | - | -
+A-082 | CARRIED | TB-S050, STUDY 4.3 | - | -
+A-083 | CARRIED | KW-S025, TB-S082 | - | -
+A-084 | PARTLY | KW-S047, KW-S025, TB-S053, STUDY 3.3 (FACT, cover orders), IH section 2 row 51 | TB-S054, which the finding names with this text, does not say that the cover-order sites are not reached at the committed wiring. One of its four routes on which the placed legs are cancelled first (OP L3267-3268) is such a site, and "then the flatten is the only close" would not hold for it, because the stop of the bracket stays. Small: TB-S082 does not say that the smart target gets no new trade (KW-S025 says it). | TB-S054: "On four routes the placed legs are cancelled first (OP L2608-2611, L3038-3042, L3267-3268, L3698-3702); the one at OP L3267-3268 is a cover-order site and is not reached at the committed wiring (TB-S053); on the other three the flatten is then the only close." TB-S082: "the smart target's failed changes per trade (3, CFG L646; its callback is not wired, MAIN L2973-2988, and it gets no new trade at the committed wiring, A11 SB-02)".
+A-085 | CARRIED | TB section 10, TB-S036, TB-S053, STUDY 4.1 rows 14 and 15, STUDY 4.2 | - | -
+A-086 | CARRIED | STUDY 7.4 (four rows), RR-S103 (one of them holds for one of two recovery runs only: line Q2-5) | - | -
+A-087 | CARRIED | TB section 1 row 18 | - | -
+A-088 | CARRIED | KW-S007, STUDY 3.1, STUDY 3.4 | - | -
+A-089 | CARRIED | KW-S015, RR-S013, RR-S071 | - | -
+A-090 | CARRIED | KW-S042, STUDY 3.3 (last FACT) | - | -

@@ -1,16 +1,16 @@
 A12 AUDIT - VERIFICATION OF THE CHECKER'S FINDINGS, HELPER A
 ============================================================
-Status: IN PROGRESS: 24 of 64 findings done (to C-024); later checkpoints add the rest.
+Status: IN PROGRESS: 36 of 64 findings done (to C-036); later checkpoints add the rest.
 Share: C-001 to C-058, C-131, C-132, C-133, C-136, C-143, C-146 (64 findings: parts AM and EQ; MIS, MST, MBL and EOD).
 Model: claude-opus-5-6 (Claude Opus 5.6, effort max).
-Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 11:56 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
+Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 12:06 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
 Input files, SHA-256 as seen:
 - A12_AUDIT_2026-12-21.md  b9b34c82101b9dd14d298333ae54e503d5262645cfa64c8f32b8b591a58919f6
 - evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md  b1100826f3ac34b4c093e0b5df67dbaa795b8b99259f8398c1d21a2f5d3055df
 - A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt  ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
 Baselines: legacy repository at 970aabf3 (read only); algocore_system at b3bea6fd.
 Short names of files as in AUDIT section 1.7. "Text" gives the words proposed for the AUDIT; IS-nnn, IC-nn, AM-nn and EQ-nn with letters stand for a new row or record whose number the lead gives.
-Verdicts so far: CONFIRMED 20, CONFIRMED WITH CORRECTION 4, NOT CONFIRMED 0. Grades: REQUIRED 15, MINOR 9.
+Verdicts so far: CONFIRMED 27, CONFIRMED WITH CORRECTION 9, NOT CONFIRMED 0. Grades: REQUIRED 24, MINOR 12.
 
 VERDICTS
 --------
@@ -114,3 +114,99 @@ Text: Title: "The MIS blocklist's effect count rises although the persist failed
 C-024 | CONFIRMED | REQUIRED
 Checked: core/mis_blocklist.py:94: "effect-telemetry (frozen A2.2): counted after the persist succeeded."; not in the IS file. Once C-023 is accepted this comment is the only stated intent of the ISSUE part, so it is a needed source, not only support.
 Text: "Intended behaviour and source": "MBL L94: "counted after the persist succeeded" (IS-nnn); MBL L14-15 on the time after the TTL (IS-012); CFG `mis_filter` (enabled, shadow, `ttl_days` 1; IS-060). HISTORICAL."
+
+C-025 | CONFIRMED | MINOR
+Checked: core/mis_blocklist.py:85-114, L147-160: an entry is added or re-dated (L92) and ignored once expired; no code removes one.
+Text: covered by the title and facts given under C-023 ("an entry is never removed from the store; it only stops blocking").
+
+C-026 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:558-569 tests a symbol, the product "MIS" and a quantity other than 0, nothing else; broker/zerodha_adapter.py:180-186 (Position has no exchange), L1276-1288 (every "net" row is taken, no segment filter), L641 (every order goes to NSE).
+Text: AM-23, result: "MATCH for the product test (MIS only; CNC, CO, NRML and an absent product are refused). The segment is not tested, so "equity-MIS only" (MIS L84-85) is not enforced (AM-03)." AM-03, add: "FACT: the position object carries no exchange (ZA L180-186) and every order goes to NSE (ZA L641); an MIS position in another segment is therefore a candidate, and its exit is sent to NSE under that symbol. The broker's answer is not established."
+
+C-027 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:745-751: "FRESH BROKER POSITION QUANTITY IS THE REMAINING QUANTITY. Never trades.qty_filled ..."; IS-007 is L581-583 ("this unit writes no orders row at all").
+Text: New IS row: "MIS L745-751 | the exit quantity is the fresh broker quantity, never trades.qty_filled". AM-24, source: "MIS L745-751 (IS-nnn): "FRESH BROKER POSITION QUANTITY IS THE REMAINING QUANTITY. Never trades.qty_filled"".
+
+C-028 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:592-606 with L1287-1289 (one stored result per date and pass, replaced by each attempt); L651-652 (an ID not in the open list is "already terminal at broker"); broker/zerodha_adapter.py:1908-1922 (the list holds OPEN and TRIGGER PENDING only); MIS L124 names three more states that are still live. The unit's own rule is stricter: "Resolved means: PROVEN not live" (L645).
+Text: AM-25, result, add: "Limits: only the last PASS_1 attempt's order IDs are kept (AM-07); an order in a transient state ("PUT ORDER REQ RECEIVED", "VALIDATION PENDING", "OPEN PENDING") is not in the open-order list and counts as terminal (MIS L645-652, L119-127)."
+
+C-029 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:912-915 (the pause ends the loop body); the `continue` at L781, L796, L809, L822 and L857 skips it. After a refused exit (L900-910) the pause still runs.
+Text: AM-27: "500 ms after each symbol whose exit was sent or refused, except the last; none after a symbol that got no exit (gate, re-read, flat, lookup or cancel failure)".
+
+C-030 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:330-331 is the holiday return; L320-328 is the head and docstring of check_and_fire.
+Text: AM-29, source: "MIS L330-331 (holiday return)".
+
+C-031 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/mis_autosquareoff.py:422-427 (docstring as quoted); main.py:4060-4071 (four names, no MIS entry); the only caller of the method is tests/unit/test_mis_autosquareoff.py:706.
+Correction: The gap in `/health` itself is already on record: A01 C25 lists "the MIS pollers" among the workers not covered (owner A01, and A15 for `/health`, not A14). New is the unit's own statement and its unused method. No route by which the thread ends while the process runs is established (the loop catches every `Exception` and logs it CRITICAL, L401-408).
+Text: a new record, or a part of AM-04 (the lead's choice):
+- Title: The MIS unit says that a dead MIS scheduler "must be visible to /health like the EOD one", but nothing calls its `is_alive` and `/health` has no MIS entry (ISSUE)
+- Area and flow: the MIS poll thread and `is_alive` (MIS L389-427); the liveness set of `/health` (MAIN L4056-4082).
+- Issue category: intended against actual; weakness (monitoring) (examined: failure handling, consistency across components).
+- Intended behaviour and source: MIS L423-424: "a dead MIS scheduler means positions ride to the broker cutoff, so it must be visible to /health like the EOD one" (IS-nnn). HISTORICAL.
+- Actual code path: MIS L401-408, L422-427; MAIN L3343-3380 (start), L4066-4071 (order_monitor, order_reconciler, eod_scheduler, live_feed).
+- Actual behaviour and effective value: FACT: `is_alive` has no caller outside the tests (repository search), and `/health` says nothing about the MIS thread.
+- Evidence: the lines above; A01 C25.
+- Result and classification: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) holds (the method exists for the case); (b) fails (unwired, the A09 reading). Not given.
+- Severity or impact: not established: if the thread ended, no MIS pass would run and nothing would say so; no route to that is established.
+- Owner: A12 (the method and its text); A01 and A15 (the liveness set, as A01 C25).
+- Cross-reference: A01 C25; AM-04; section 13 (STUDY addition).
+- Rama: not needed.
+
+C-032 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/mis_autosquareoff.py:102-105 (the schedule comment as quoted); L320-387 (two passes, nothing else); L501-502 and L1216-1256 (one position read directly after the last placement, no wait, no repeat).
+Correction: "15:08" stands only in this comment; no configuration value, design or test names the step (repository search). After a false alarm of PASS_1, PASS_2 logs "FLAT (0 MIS positions)" at INFO (L478-482), so "nothing later says it closed" holds for the alert channels, and fully only for PASS_2. The lag of about one second was measured for cancelled orders in the order history (L95-98), not for positions. EM-S031 already records that the read does not wait.
+Text: a new record, or an extension of AM-07 part (ii):
+- Title: The unit's schedule comment names a "verify/restore 15:08" step that does not exist; its only verification is one position read made at once after the last exit, so an exit not yet shown as filled is reported CRITICAL as still open, and nothing looks again after PASS_2 (ISSUE)
+- Area and flow: the end of each MIS pass (MIS L501-502, L1216-1256).
+- Issue category: intended against actual; failure handling and alerting (examined: flow and state).
+- Intended behaviour and source: MIS L103-104: "PASS_1 15:03, PASS_2 15:06, verify/restore 15:08, internal cutoff 15:09" (IS-nnn); MIS L1220: "'Order accepted' is not 'position closed'". HISTORICAL.
+- Actual code path: MIS L320-387; L501-502; L1216-1256.
+- Actual behaviour and effective value: FACT: no code runs at 15:08. FACT: a position still shown at the immediate read gives MIS_REMAINS or DEADLINE_BREACH, both CRITICAL. INTERPRETATION: an exit that fills just after the read has been reported as still open; an exit of PASS_2 that is refused or stays open after the read is not seen by this unit again (EOD reads positions afresh at 15:17).
+- Evidence: EM-S031, EM-S076; the lines above.
+- Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT, by part: the 15:08 step: not considered, (a) fails (no mechanism); the early read: considered, (b) fails (the read may already show the closed position). Not given.
+- Severity or impact: not minor: a false CRITICAL is possible, and a late failure of a PASS_2 exit is reported by nobody before EOD or the reconciler. Occurrence: UNKNOWN / NOT ESTABLISHED.
+- Owner: A12.
+- Cross-reference: AM-02 (the channels); AM-07; EQ-20; section 13 (STUDY addition).
+- Rama: not needed.
+
+C-033 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: AUDIT L696 (EQ-02), L534, L748, L852, L917, L930; A03_AUDIT_2026-11-10.md:2512, A10_AUDIT_2026-12-09.md:2069 and A11_AUDIT_2026-12-16.md:8942 all say that (b) fails where an interleaving is needed; A09_AUDIT_2026-12-06.md:76 and A10_AUDIT_2026-12-09.md:63 show the practice for contested readings.
+Correction: The list is not complete: AM-07 (i), AM-11, EQ-04 and EQ-13 use the same wide form. And passing (b) alone gives no KNOWN DEFECT: on the narrow reading only AM-08 and EQ-19 (the late fill) join EQ-02 with all four conditions.
+Text: Section 1.6, add: "Condition (b) and races. The approved A03 (R-08), A10 (AX-02) and A11 (GT-22) records say that (b) fails when the outcome needs an interleaving of threads or of a fill with a step. On that reading EQ-02, AM-08 and EQ-19 (the late fill) are not KNOWN DEFECTs. If the case is taken as "the interleaving has happened", all three meet the four conditions. This is a contested reading: both outcomes are stated in the three records, none is given, and the count is a range (section 14; section 15.3)."
+Per record on the narrow reading: AM-08 (a) to (d) hold; EQ-19, late fill, (a) to (d) hold, its failed-cancel part fails (d) (the comment "proceeding with MARKET anyway"); AM-07 (i), EQ-06, EQ-14, EQ-20: (a) fails (a missing guard is not a failing mechanism); AM-11: (a) fails (C-023); EQ-04: (d) fails (the comment at EOD L224-226 wants the retry); EQ-13: see C-045 and C-046.
+Count for these records: AM-02 (C-004), AM-06 and EQ-21 given; EQ-02, AM-08 and EQ-19 contested: 3 to 6, before C-045 and the other shares.
+
+C-034 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: module_22_eod_squareoff.txt:159-161 and L248-249, docs/locked_decisions.yaml:1444-1450 and capital/kill_switch.py:756-762 read as the finding quotes them; capital/kill_switch.py:573-577 (soft_kill on SOFT_KILL returns without storing anything); the six callers of hard_kill are main.py:736, orders/order_placer.py:1545 and L3803, capital/fund_manager.py:1025 and L2495, capital/drift_handler.py:243. No operator command raises a HARD_KILL (the dashboard's full stop calls /control/full-stop, which no code of the trading process serves).
+Correction: Point (3): the present (c) already rests on system callers; only the title's "an operator's kill" and the list need the change. For (d), one more source text: LD EOD4 makes the stored flag the only condition of the resume ("if ... _we_set_soft_kill is True, call kill_switch.resume()"), and the code does exactly that; the text does not speak of a kill raised during the fire.
+Text: Title: "... clears whatever kill state is active at the end of the fire, a HARD_KILL raised by another component during the fire included, although the sources want no other kill overridden".
+Sources: M22 L159-161: "Set kill_switch back to INACTIVE via resume() ONLY IF it was set to SOFT_KILL by THIS module (check stored flag). Don't auto-resume if operator had triggered hard_kill."; M22 L248-249: "kill_switch NOT auto-resumed if operator already had it in HARD_KILL (or different reason)".
+Actual behaviour: "... even if, during the fire, another component escalated to HARD_KILL. FACT: a soft kill asked for by another component during the fire is a no-op while EOD's is active (KS L573-577), so it is not stored, and after the resume nothing holds it."
+Test: "(c) holds: HARD_KILL is raised by system components only (MAIN L736; OP L1545, L3803; FM L1025, L2495; DH L243), on other threads. (d) holds: the outcome contradicts M22 EOD5 step 7, the rationale of LD EOD4 and the `resume` docstring; LD EOD4's decision text (the stored flag as the only condition) and M22's test speak only of an earlier kill, which the code respects (EOD L382)." For (b) see C-033.
+
+C-035 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: main.py:2157-2176 (start window), L2260-2290 (clears, then HALT and `return 4`), L3866; capital/kill_switch.py:376-404 and L431-441; utils/startup_checks.py:242-286; docs/locked_decisions.yaml:1499-1505.
+Correction: "that is with no OPEN, PARTIAL or PENDING_FILL trade or with --resume" is not the whole condition. A HARD_KILL or a kill of that day with any other reason (for example "daily_loss_limit_breached") stops the start even with no trade open, and a crash before any kill was stored does not stop it even with trades open.
+Text: Title: drop "with no time bound", put "at any time of the day that the start gates let through". Actual behaviour: "FACT: when the day's row is IN_PROGRESS, a start between 08:00 and 18:15 (or with a bypass) runs a full fire, before the startup reconcile and sweep, if the HALT gate lets it through. The gate stops every start while a kill of that day is stored; it first clears a scheduled kill (the 15:15 one or EOD's own) when no OPEN, PARTIAL or PENDING_FILL trade exists (KS L388-404, L431-441). So without --resume the recovery meets an open trade only if no kill had been stored before the crash; see C-036's record." Sources: add LD EOD8: "INSERT OR REPLACE so recovery fire on same date overwrites the partial row" (IS-096).
+Severity: "not minor: exit orders can go out after the close, with --resume at any hour (it also bypasses the start window) and up to 18:15 when no kill was stored; otherwise PASS 2 has no row and only the residual sweep can place an order; an exception in the due branch ends the start-up."
+
+C-036 | CONFIRMED | REQUIRED
+Checked: main.py:698-701 (the 15:15 kill is stored), L2265-2290 (`return 4`), L3343-3380 and L3866 (MIS unit and recovery come later); capital/kill_switch.py:397-404; deploy/systemd/trading-system.service:33-35 (restart after a crash, none after exit 4); deploy/token_watcher.sh:146-150. No prior-topic record holds it: A01 C7b records when HALT occurs, EJ-10 the documents and a carried delivery trade.
+Two facts to add. The repository's own action list records the same outcome for other kills and leaves it open (docs/decisions/ACTIONS_not_decisions.md:63-68, K1: "In that window there is no exit management and no 15:15 / EOD squareoff"). And scripts/liveness_probe.py:184-187 treats any stored kill as "parked by operator" and stays silent, so the only alert is the watcher's one WARNING message of the day.
+Text: a new record:
+- Title: After a crash with an intraday trade open, the kill of the same day stops the restart before EOD's recovery can run, so the recovery cannot act in the case it was written for (ISSUE)
+- Area and flow: the start gate (MAIN L2257-2292), EOD's restart recovery (MAIN L3866; EOD L1736-1887) and the MIS unit's start (MAIN L3343-3380).
+- Issue category: intended against actual (a conflict between sources that the code resolves one way); failure handling (restart recovery); flow and state.
+- Intended behaviour and source: for the recovery: M-3, "prior fire crashed; recover (fire again)" (EOD L1740-1744, IS-016); EOD9, LD EOD3 and EOD9 (IS-013, IS-094, IS-096); M22 L265: "Restart at 15:18 with no log row for today -> recovery fire" (IS-075); V3_STEP9 gap map L20: never "a position left open past intended flat" (IS-nnn). For the stop: FIX-154, "as long as no open positions" (MAIN L2262-2264; KS L366-372); the unit file, L30-31; the daily runbook, L190-195 (IS-131); K1 (IS-nnn). HISTORICAL. Conflict: new IC row.
+- Actual code path: OM L794-867 and MAIN L698-701; MAIN L2260-2290; KS L397-404, L431-441; `utils/startup_checks.py` L262-286; unit file L33-35; TW L146-150.
+- Actual behaviour and effective value: FACT: with a kill of that day stored and an OPEN, PARTIAL or PENDING_FILL trade of any product, a start without --resume returns 4 before the MIS unit, the recovery and the reconciler are started; neither systemd nor the watcher starts it again that day. INTERPRETATION: the open intraday positions then get no exit from this system until an operator clears the kill; before 15:30 (or with an IN_PROGRESS row at any time) the recovery then fires.
+- Evidence: SN-S083, SN-S110 to SN-S112; EM-S047, EM-S064; the lines above.
+- Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the recovery); (b) holds (the start returns for certain); (c) holds (M-3 names the crash; the unit file restarts a crash); (d) fails (FIX-154 and the runbook support the stop). Not given.
+- Severity or impact: not minor: intraday positions stay open past the square-off, with one WARNING message as the only alert. Occurrence: UNKNOWN / NOT ESTABLISHED (SN-U04, EM-U05).
+- Owner: A12 (the recovery); A01 and A13 (the gate and the clears, unchanged).
+- Cross-reference: EQ-03, EQ-21, EQ-42; EJ-08, EJ-10; A01 C7b; section 13 (STUDY addition).
+- Rama: not needed to classify.

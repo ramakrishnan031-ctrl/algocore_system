@@ -1,7 +1,7 @@
 20-Jun-2026 | every kill of an earlier day clears at the next start, whatever its kind; the analysis of the cleared kills is a later task | IS-149 | RV-01, BK-03, RV-15
 02-Jul-2026 | the dashboard gets "safe controls", an emergency halt among them | IS-142 | BK-04
 16-Jul-2026 | asked during a session for "Soft-kill + flatten ACI"; answered by "no live halt/flatten API" | IS-245 | BK-04, RV-14
-21-Jul-2026 | asked for a soft kill for the whole day; asked to choose, kept the service running | IS-244 | BK-04, RV-07
+21-Jul-2026 | asked for a soft kill for the whole day; asked to choose, kept the evening's checks, so the service ran on | IS-244 | BK-04, RV-07
 22-Jul-2026 (Decision 7) | the halt of the day after an exit that cannot be placed stays | IS-127 | BK-36
 25-Jul-2026 | F2, the operator's kill of the running system: first the choice of a trigger inside the process (its day is not stated), then, on 25-Jul-2026, the drop | IS-246, IS-123, IS-148 | BK-04, RV-14
 28-Jul-2026 | the drift steps stay at Rs 1,000 (soft) and Rs 2,500 (hard) | IS-110 | BK-33

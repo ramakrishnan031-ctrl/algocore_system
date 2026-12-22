@@ -23,3 +23,27 @@ B-012 | FULL | RV-04, behaviour (b) and (d) (L942), evidence RR-S103 (L943) | - 
 B-013 | FULL | RV-04, title (L937); section 11 (L1229) | - | -
 B-014 | FULL | RV-13, behaviour (L1059), code path (L1058) | - (the three leftovers and their results are there; the end of the second state is not exact in the finding's own text and was carried with it: R-B01) | -
 B-015 | FULL | RV-13, title (L1054) and last FACT (L1059); section 11 (L1238) | - | -
+B-016 | FULL | IC-04, sources (IS file L338) | - (KS L14-16 is KS3, read again) | -
+B-017 | FULL | IC-11, sources (IS file L345) | - (MAIN L16 names exit code 4, L190 is the help text of `--resume`) | -
+B-018 | FULL | IC-07, sources (IS file L341) | - | -
+B-019 | FULL | IS-003 (IS file L26) | - (KS2 and KS3 are KS L12-16) | -
+B-020 | FULL | RV-13, intended behaviour (L1057); IS-099 (IS file L136) holds the quotation too | - (DS L625 reads so) | -
+B-021 | FULL | RV-15, title (L1080) and intended behaviour (L1083); section 11 (L1240); IS-239 (IS file L283) | - (DR L254-272, SM L592-601 and L618-619 read again) | -
+B-022 | FULL | RV-10, result (L1022); KD-3 (L1180); IS-131 (IS file L165) | - (table, comment of LP L184 and design note L70-79 are all three named for the reading "intended") | -
+B-023 | FULL | IS-131 (IS file L165); RV-10 names it (L1018) | - (the title is L1 of the design note) | -
+B-024 | FULL | RV-14, last sentence of the behaviour (L1072) | - | -
+B-025 | FULL | RV-06, behaviour, FACT and INTERPRETATION (L968) | - (KS L1895-1902, KW-S089 (a) and (b), ORC L3159-3404 read again) | -
+B-026 | FULL | RV-33, first column (L1113) | - (KS L333-337, L389-404) | -
+B-027 | FULL | RV-46, intended behaviour (L1126); IS-196, "Cited by" (IS file L326: "context; no record") | - | -
+B-028 | FULL | IS file section 4, row 25-Aug-2026 (L381) | - (the "Cited by" cell of IS-043, L71, agrees) | -
+B-029 | FULL | Section 10.1, Q-01 (L1172) | - (ACTIONS_not_decisions.md L56-62 and L111-112 read again) | -
+B-030 | PART | Section 1.6 (L47); RV-02 (L918), RV-13 (L1061), RV-11 (L1035), KE-06 (L451), KE-08 (L477), KE-18 (L607), BK-08 (L816) carried; KE-12 (L529) only in half | Section 1.6 goes beyond the proposal: "(c) is not established" also for a failure of the database or of a call that is not shown to arise under the documented set-up. That is right as "the A12 AUDIT used them" (A12 AUDIT L905, L1260, L1312, L1888), so KE-06, KE-08, BK-08 and RV-11 fit the rule. KE-12, second half: "for a position of another origin neither the code nor a source names the case" stands under "(c) not established"; by section 1.6 this ground makes (c) fail | KE-12, Result: "KNOWN DEFECT considered: for the position of such an entry (c) is not established: it needs a failed write of PENDING, which is not shown to arise under the documented set-up; for a position of another origin (c) fails: neither the code nor a source names the case. Not given."
+B-031 | FULL | RV-03, behaviour (L929) | - (KS L1043-1047, CKS L41-82 and core/logger.py L266-274 read again: no handler is set up by the script) | -
+B-032 | FULL | RV-02, behaviour (L916) | - (KS L431-441) | -
+B-033 | FULL | RV-08, behaviour (b) to (d) (L994) and severity (L997) | - (RSH L24-41, CKS L61-72, SU L263-286 and UNIT L33-35 read again) | -
+B-034 | FULL | RV-04, intended behaviour (L940) | - | -
+B-035 | FULL | RV-11, code path (L1032) | - | -
+B-036 | FULL | Section 3 (L189-190) | - (the delivery point stands in the second bullet with IC-10; the three conditions are there) | -
+B-037 | FULL | RV-12, title (L1041), intended behaviour (L1044), code path (L1045), cross-reference (L1051); section 11 (L1237); IS-261 (IS file L225) | - (one new row for the three passages instead of three; the lines of the four texts read again) | -
+B-038 | FULL | IS-262 (IS file L226); RV-14, intended behaviour (L1070) | - | -
+B-039 | FULL | Section 7.4 (L1130) | - (all 40 IDs of the proposal are in the list) | -

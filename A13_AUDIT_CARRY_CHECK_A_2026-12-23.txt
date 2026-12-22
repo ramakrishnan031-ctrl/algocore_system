@@ -35,6 +35,17 @@ A-025 | FULL | KE-11: Severity (the case of 19-Jun-2026 before FIX-190, as HISTO
 A-026 | FULL | BK-10: Intended (the July count, the false kill of 23-Jun-2026, 03-Sep-2026, the last sentence on the counter) and Evidence (KS L838-842) | - (count checked in `docs/audit/integrity_audit_2026.md` L2318-2345) | -
 A-027 | FULL | KE-14: title (ten texts), Intended (7) to (10), Actual code path | - (the line range "KS L225-231" for the note of M-C4, which the finding itself gave, is wrong; see remark R-A01) | -
 A-028 | FULL | new record BK-11; BK-39, Result (pointer at the end); row IS-254; sections 2, 6.5, 9 (row A05), 11 and 12 | - (the wording "no part of the system uses the feed" is examined in remark R-A03) | -
+A-029 | FULL | BK-05: Area and flow (KS L87, L102; MAIN L1075, L1624), Actual (first FACT) | - | -
+A-030 | FULL | BK-07: Intended (modules 15 and 34, FM19), Actual code path (FM L2509-2517, MAIN L2718-2736), Actual, Result; BK-34, Result; row IS-079 (module 34 L109-114 added) | - (the added clause on the two arguments of the callback is right: MAIN L662, FM L2511) | -
+A-031 | FULL | BK-44: Intended (module 17, check 6 and RE10; the older design specification, IS-099) and Result ("with the later sources"); rows IS-099 (BK-44 added) and IS-080 (the losing streak added) | - | -
+A-032 | FULL | BK-33: Result (the older rule in percent of the capital, IS-100, closed by decision 11); row IS-100 (BK-33 added) | - | -
+A-033 | FULL | sections 5.4 and 6.4 | - (compared by script: every earlier finding and register item that a record or row of section 5 or 6 names stands in the list of its section, and the lists hold no other ID; all IDs of the proposal are there except A04-33 and A07 RP-11, which no record of the two sections names any more) | -
+A-034 | FULL | new record KE-23; row KE-47 taken out; section 4.2, row A09 RE-18 (KE-23); section 8, first note (KW-S028); sections 2, 11 and 12 | - (checked at SU L1017-1064, MAIN L2243-2251, L2884-2926, RE L216-220, L516) | -
+A-035 | FULL | KE-07: Intended (OP L1324-1325, IS-218); BK-36, lines (OP L2554-2577, L2850-2988, L3780-3815) | - (checked at the source) | -
+A-036 | FULL | BK-02: title, Actual (2) and (3), Result, Severity | - (checked at OP L3795-3809, MAIN L744-749, OM L649-650) | -
+A-037 | FULL | KE-10: Intended (IA-P7-03, IS-134); KE-11: Intended (way (c)) and Actual (two selected trades of one symbol, KW-S088); BK-39: Result (LF-01, A05-10) | - | -
+A-038 | FULL | KE-19: Intended; BK-10: Intended; BK-34: Result; RV-04: Severity (10-Aug-2026 in each of the four) | - | -
+A-039 | FULL | RV-05: title (four routes), Area and flow (MAIN L2814-2825), Actual (route (b), exit 3, RR-S023) | - (the last sentence differs from the proposal: it lets the worker run on in all four routes; right, because the unit stops the service with SIGINT (UNIT L24), which the entry point does not catch as an `Exception` (MAIN L4285-4293), and the worker is no daemon thread) | -
 
 2. NEW OR CHANGED TEXT OF SECTIONS 5 AND 6 THAT NO FINDING ASKED FOR
 One line per remark: ID | REQUIRED or MINOR | place | what is wrong | evidence (file:line) | proposed text.

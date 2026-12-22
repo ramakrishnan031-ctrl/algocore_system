@@ -39,4 +39,7 @@ IS-146 | `docs/MASTER_PENDING_01-Aug-2026.md` L879-905 | two steps of a start ca
 IS-147 | `UNPUSHED_LEDGER.md` L2914-2930 | 01-Sep-2026: the control plane was "DESIGNED ON 17-Aug AND NEVER BUILT ON THE TRADING SIDE"; building it "is a separate decision"
 IS-148 | `docs/MASTER_PENDING_01-Aug-2026.md` L1999 | "F2 operator soft-kill -> DROPPED (Rama)": "a separate process writing the DB row HALTS NOTHING"
 IS-149 | `docs/SYSTEM_MAP.md` L1746-1763 | Rama, 20-Jun-2026: "EVERY prior-day kill auto-clears at next-day startup regardless of type (scheduled, emergency, HARD_KILL, loss-limit, System Manager EOD)"; the evening kill "is dated its RUN time ... so it clears as prior-day"; the analysis in the end-of-day report is "Task B, later"
-IS-199 | `docs/audit/ledger10_deployed_tree_check_03aug2026.md` L58-60, `docs/campaign_practices.md` L622-626, `docs/CONFIG_GUIDE.md` L537-540, `docs/SYSTEM_MAP.md` L2038-2039 | the evening script "can trip tomorrow's SOFT_KILL" on a real violation
+IS-199 | `docs/audit/ledger10_deployed_tree_check_03aug2026.md` L58-60 | the evening script "can trip tomorrow's SOFT_KILL"
+IS-236 | `docs/campaign_practices.md` L622-626 | the same: "can trip tomorrow's SOFT_KILL"
+IS-237 | `docs/CONFIG_GUIDE.md` L537-540 | the same: "can trip tomorrow's SOFT_KILL on a real violation"
+IS-238 | `docs/SYSTEM_MAP.md` L2038-2039 | the same: "Trips tomorrow's SOFT_KILL only on a real violation"

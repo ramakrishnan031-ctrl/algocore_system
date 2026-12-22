@@ -11,4 +11,4 @@ IS-058 | CFG L743-744 | `live_feed.max_reconnect_attempts` 10: "after this many 
 IS-059 | `config/broker_limits.yaml` L5, L25-29 | "On 429 from broker, apply backoff_sequence_sec then soft_kill (G7)"; "4th step is soft_kill -- handled in code, not here"
 IS-060 | `config/expected_managers.yaml` L31-37, L275-295 | the 15:15 kill gives at least one kill per trading day; the hard routes for a failed commit and for drift are expected to stay silent
 IS-061 | `docs/foundation_engineering_rules.md` L31-38, L66-69 | "Zero Hardcoding": no settings in the code; "System behavior must be fully controlled via configuration"
-IS-062 | `docs/foundation_engineering_rules.md` L43-51 | logs: "No silent failures."
+IS-062 | `docs/foundation_engineering_rules.md` L43-53 | logs: "No silent failures."

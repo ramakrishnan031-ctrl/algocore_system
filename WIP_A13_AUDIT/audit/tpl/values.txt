@@ -3,4 +3,4 @@ REVHIST=First version, 22-Dec-2026, written by Claude.
 STATUS_IS=DRAFT — first version, before the independent check
 REVHIST_IS=First version, 22-Dec-2026, written by Claude with the AUDIT.
 CHECK=Two read-only helpers check this version (D-65). Their findings and what was done with them are entered here after they have finished.
-STMT_COUNT={{STMT_ROWS}}
+STMT_COUNT={{STMT_ROWS}}\n\nA statement that is not cited describes the method or the baseline (IV, IH) or the structure of the code without a source of intent to compare it with.

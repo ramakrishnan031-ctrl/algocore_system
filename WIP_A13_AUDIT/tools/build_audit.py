@@ -30,7 +30,7 @@ def kd(r):
     if rec[r]['res'].startswith('UNKNOWN'): return 'n/a'
     if 'KNOWN DEFECT contested' in b: return 'contested'
     if 'KNOWN DEFECT considered' in b: return 'considered'
-    if 'KNOWN DEFECT not considered' in b: return 'none'
+    if 'KNOWN DEFECT: not considered' in b: return 'none'
     return 'MISSING'
 for r in order:
     if kd(r)=='MISSING': print('KD NOTE MISSING',r)
@@ -109,19 +109,20 @@ def fill(t,g):
 sts={}
 for k,t in ev.items():
     for x in re.findall(r'\b%s-S\d{3}\b'%k,t): sts.setdefault(k,set()).add(x)
-defs={k:set(re.findall(r'^\| (?:\*\*)?(%s-S\d{3})\b|^- (?:\*\*)?(%s-S\d{3})\b'%(k,k),t,re.M)) for k,t in ev.items()}
+defs={k:set(re.findall(r'^- (%s-S\d{3})\b'%k,t,re.M)) for k,t in ev.items()}
+print('STATEMENTS',{k:len(v) for k,v in defs.items()},sum(len(v) for v in defs.values()))
 def expand(t):
     out=set()
     for m in re.finditer(r'\b(KW|TB|RR|IV|IH)-S(\d{3}) to (?:\1-)?S?(\d{3})\b',t):
-        for i in range(int(m.group(2)),int(m.group(3))+1): out.add('%s-S%03d'%(m.group(1),i))
+        for i in range(int(m.group(2)),int(m.group(3))+1):
+            if '%s-S%03d'%(m.group(1),i) in defs[m.group(1)]: out.add('%s-S%03d'%(m.group(1),i))
     out|=set(re.findall(r'\b(?:KW|TB|RR|IV|IH)-S\d{3}\b',t)); return out
-MAXS=dict(KW=89,TB=83,RR=103,IV=43,IH=10)
 body=''.join(G[p+'_REC']+G[p+'_MATCH'] for p in ['KE','BK','RV'])
-cited=expand(body+G['T_INHA'])
+cited=expand(body+G['T_INHA']+tpl)
 for x in sorted(cited):
-    if int(x[-3:])>MAXS[x[:2]]: print('BAD STATEMENT',x)
-unc={k:['%s-S%03d'%(k,i) for i in range(1,MAXS[k]+1) if '%s-S%03d'%(k,i) not in cited] for k in MAXS}
-G['STMT_ROWS']=tab(['File','Statements','Cited in a record','Not cited'],[[k,MAXS[k],MAXS[k]-len(unc[k]),len(unc[k])] for k in ['KW','TB','RR','IV','IH']],['---','---:','---:','---:'])
+    if x not in defs[x[:2]]: print('BAD STATEMENT',x)
+unc={k:sorted(defs[k]-cited) for k in ['KW','TB','RR','IV','IH']}
+G['STMT_ROWS']=tab(['File','Statements','Cited in this AUDIT','Not cited','Which'],[[k,len(defs[k]),len(defs[k])-len(unc[k]),len(unc[k]),', '.join(unc[k]) or 'none'] for k in ['KW','TB','RR','IV','IH']],['---','---:','---:','---:','---'])
 open(OUT+'/uncited.txt','w').write('\n'.join(k+': '+', '.join(v) for k,v in unc.items())+'\n')
 G['STMT_COUNT']=fill(V.get('STMT_COUNT','{{STMT_ROWS}}').replace('\\n','\n'),G)
 G['KD_CONTESTED']=', '.join(r for r in order if kd(r)=='contested')

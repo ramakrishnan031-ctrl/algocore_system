@@ -36,7 +36,7 @@ All lines are at `970aabf3`. Which commit production ran is UNKNOWN / NOT ESTABL
 
 - The seven steps of Document 08, section 6: from the STUDY's statements to the sources of the intent in every family of Document 04, section 5.1; every route of a flow; defaults, limits and constants; every kind of Document 04, section 5.3; then a result with every field of section 5.4.
 - Claude did the fieldwork and wrote this file and the intent-sources file. No helper drafted any part. Every record was saved to the temporary branch `wip/a13-audit` when it was written; that branch is never merged (D-17).
-- The code lines that a record cites were read again at the baseline for the AUDIT. Read-only scripts checked the 222 rows of the intent-sources file against the lines they name and every quotation in the records against the text of the source files, and made the counts, the "Cited by" column and the tables of sections 2, 4, 11 and 12.
+- The code lines that a record cites were read again at the baseline for the AUDIT. Read-only scripts checked the {{N_IS}} rows of the intent-sources file against the lines they name and every quotation in the records against the text of the source files, and made the counts, the "Cited by" column and the tables of sections 2, 4, 11 and 12.
 - Independent check: section 13.2.
 
 ### 1.6 Results, labels and the KNOWN DEFECT rule
@@ -51,7 +51,7 @@ All lines are at `970aabf3`. Which commit production ran is UNKNOWN / NOT ESTABL
 ### 1.7 Record fields and short names
 
 - Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A12 AUDIT used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between are not used.
-- Short names are those of the STUDY's evidence files: KS `capital/kill_switch.py`; RSH `deploy/resume.sh`; CKS `scripts/clear_kill_switch.py`; MAIN `main.py`; SU `utils/startup_checks.py`; OM `broker/order_monitor.py`; TM `broker/token_monitor.py`; ZA `broker/zerodha_adapter.py`; PH the position helpers; OP `orders/order_placer.py`; OMGR `orders/order_manager.py`; ORC `orders/order_reconciler.py`; EOD `orders/eod_squareoff.py`; MIS `orders/mis_autosquareoff.py`; TRM `orders/tgt_retry_manager.py`; CGM `orders/cnc_gtt_monitor.py`; WHR the webhook receiver; SP `signals/signal_processor.py`; RE `capital/risk_engine.py`; FM `capital/fund_manager.py`; DH `capital/drift_handler.py`; SG `capital/strategy_governor.py`; LF `data/live_feed.py`; TA `core/time_authority.py`; CON `core/constants.py`; HS `scripts/health_server.py`; LP `scripts/liveness_probe.py`; SM `scripts/system_manager.py`; DR `reports/daily_report.py`; PFS and PFA the morning checks; TW `deploy/token_watcher.sh`; UNIT `deploy/systemd/trading-system.service`; CFG `config/system_config.yaml`; SCH `core/schema.sql`; LD `docs/locked_decisions.yaml`; DS `docs/v2_design_spec.md`; Mnn the module instructions.
+- Short names are those of the STUDY's evidence files (KW, TB and RR files, section 0): KS `capital/kill_switch.py`; RSH `deploy/resume.sh`; CKS `scripts/clear_kill_switch.py`; MAIN `main.py`; SU `utils/startup_checks.py`; SS `core/state_store.py`; SCH `core/schema.sql`; CON `core/constants.py`; TA `core/time_authority.py`; FXT `core/effect_telemetry.py`; PH `broker/position_helpers.py`; ZA `broker/zerodha_adapter.py`; OM `broker/order_monitor.py`; TM `broker/token_monitor.py`; OP `orders/order_placer.py`; OMGR `orders/order_manager.py`; ORC `orders/order_reconciler.py`; EOD `orders/eod_squareoff.py`; MIS `orders/mis_autosquareoff.py` (the STUDY's MSQ); TRM `orders/tgt_retry_manager.py`; CGM `orders/cnc_gtt_monitor.py`; WHR `signals/webhook_receiver.py`; SP `signals/signal_processor.py`; RE `capital/risk_engine.py`; FM `capital/fund_manager.py`; DH `capital/drift_handler.py`; SG `capital/strategy_governor.py`; LF `data/live_feed.py`; HS `scripts/healthcheck_server.py`; LP `scripts/liveness_probe.py`; SM `scripts/system_manager.py`; DR `reports/daily_report.py`; PFS `scripts/preflight/checks/state.py`; PFA `scripts/preflight/autofix.py`; TW `deploy/token_watcher.sh`; UNIT `deploy/systemd/trading-system.service`; CFG `config/system_config.yaml`; LD `docs/locked_decisions.yaml`; DS `docs/v2_design_spec.md`; M18, M20, M22 and M33 the module instructions with these numbers. KS1 to KS13 are the rules of module 18.
 
 ### 1.8 Security
 
@@ -85,7 +85,7 @@ The STUDY answers them as facts. This table shows where the AUDIT compares the a
 
 ## 3. Sources of the intent (summary)
 
-- The intent-sources file holds {{N_IS}} rows in ten families, {{N_IC}} conflicts and Rama's recorded intent. IS-250 to IS-999 are not used.
+- The intent-sources file holds {{N_IS}} rows in {{N_FAM}} groups, {{N_IC}} conflicts and Rama's recorded intent. Numbers between the groups are not used.
 - **What the sources agree on:** a kill blocks new entries and survives a restart; exits go on under a SOFT_KILL; a HARD_KILL closes the intraday book; delivery is spared (Rama, 30-Jul-2026); one failure of connection does not kill, three do; an operator fixes the cause before a clear.
 - **Where they differ, and the code follows one side:** which orders a HARD_KILL blocks (IC-02); how a kill ends (IC-01, IC-04, IC-14, IC-19); the kind of kill for a rejected session (A01 IC-43); a halt or a managed start after an emergency (IC-15); a control for the operator (IC-09); how a HALT is noticed (IC-12).
 - **Where no source was found:** what should happen to a second cause (KE-03), to a flatten that a restart cut off (RV-06), to a kill that could not be stored (BK-08), and to an entry that works while a HALT lasts (RV-07).
@@ -140,7 +140,7 @@ A15: the health page and the metrics show the stored row, which can differ from 
 
 ### 6.1 Scope and search
 
-The TB evidence file; the 23 raise calls and the seven callbacks; the breakers and limits beside the kill switch at the interface. Families as in section 5.1, and the texts of the modules that hold a trigger.
+The TB evidence file; the 23 raise calls and the seven callbacks (TB-S001, TB-S010); the breakers and limits beside the kill switch at the interface. Families as in section 5.1, and the texts of the modules that hold a trigger. The raise call of `scripts/reconcile_pnl.py`, which gets no kill switch (TB-S062), is A12 EJ-01.
 
 ### 6.2 ISSUE and UNKNOWN records
 
@@ -152,7 +152,7 @@ The TB evidence file; the 23 raise calls and the seven callbacks; the breakers a
 
 ### 6.4 Earlier findings that A13 leaves where they are
 
-A01 C3, C23, C30; A02 K-14, K-30; A04 AU-09, AU-10, AU-11, CS-03, MO-07, MO-13, MO-17, MO-19, MO-46, RL-01, RL-02, RL-03; A05 LF-01, LF-02, LF-05, LF-16; A07 RP-01; A09 FL-06, FL-07, FL-10, LR-02, LR-03, LR-11, LR-14, GA-01; A10 AL-02, AL-03, AL-15; A11 FP-27, FP-36, RQ-11, LC-07; A12 EQ-07, EJ-01, EJ-08.
+A01 C3, C23, C30; A02 K-14, K-30; A04 AU-09, AU-10, AU-11, CS-03, MO-07, MO-13, MO-17, MO-19, MO-46, RL-01, RL-02, RL-03; A05 LF-01, LF-02, LF-05, LF-16; A07 RP-01; A09 FL-06, FL-07, FL-10, LR-02, LR-03, LR-11, LR-14, GA-01; A10 AL-02, AL-03, AL-09, AL-15; A11 FP-27, FP-36, RQ-11, RQ-12, SB-16, LC-07; A12 EQ-07, EJ-01, EJ-08.
 
 ### 6.5 Hand-offs
 
@@ -174,11 +174,11 @@ The RR evidence file; `resume.sh`, the clear script; the kill steps of the start
 
 ### 7.4 Earlier findings that A13 leaves where they are
 
-A01 C4, C5, C7b, C14, C17, C41, B-05, B-19, B-28; A03 N-08, Q-03, E-47; A04 TT-13, TT-14, TT-17, TT-18, TT-19, TT-42, TT-43; A09 LR-08; A12 EQ-03, EQ-04, EQ-23, EJ-10.
+A01 C4, C5, C7b, C14, C17, C25, C41, B-05, B-19, B-28; A03 N-08, Q-03, E-47; A04 TT-13, TT-14, TT-17, TT-18, TT-19, TT-42, TT-43; A09 LR-08; A12 EQ-03, EQ-04, EQ-23, EJ-10.
 
 ### 7.5 Hand-offs
 
-A15: the liveness check and the readers of the row (RV-10, RV-11). A16: the reports (RV-15). A17: the unit and the deployment script (RV-04, RV-08). A03 and A20: the recovery guide (RV-12).
+A15: the liveness check and the readers of the row (RV-10, RV-11); the permitted repair that no code carries out (RV-01). A16: the reports (RV-15). A17: the unit and the deployment script (RV-04, RV-08). A03 and A20: the recovery guide (RV-12).
 
 ## 8. Notes on the STUDY
 

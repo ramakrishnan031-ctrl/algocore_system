@@ -21,7 +21,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: for the orphan's arguments A04 MO-19 holds the finding; for the others (a) fails or, for (6), (d) fails (the callback's own docstring says "all positions"). Not given.
 - **Severity or impact:** not minor: after an orphan or a protection kill the operator has to search the logs for the cause before a clear; (4) is minor at the committed time.
 - **Owner:** A13; A04 (MO-19, unchanged); A14 (the message texts).
-- **Cross-reference:** TB-P04, TB-P05 (the text); A01 C23 (e), (g) and IC-50; KE-03, KE-17.
+- **Cross-reference:** TB-P04, TB-P05 (the text); A01 C23 (e), (g) and A01 IC-50; KE-03, KE-17.
 - **Rama:** not needed to classify.
 
 ##### BK-03 — The evening script's SOFT_KILL "for tomorrow" is cleared by the next start, so a violation found in the evening stops nothing on the next day, while its report says that a kill was triggered and must be cleared by hand (ISSUE)
@@ -105,13 +105,13 @@
 ##### BK-09 — The operator documents describe triggers and effects of the kills that the code does not have (ISSUE)
 - **Area and flow:** the incident guide, the daily runbook, the runbook, the crash-test table and the comments of the configuration, for triggers and effects; the texts on a restart are RV-09.
 - **Issue category:** intended against actual (documented behaviour that the code does not implement); consistency across components.
-- **Intended behaviour and source:** (1) HARD_KILL: "All positions being closed" (IS-150), "All open positions are being force-closed" (IS-155), against Rama's rule that delivery survives (IC-10). (2) "Daily loss limit exceeded (5% of capital)" (IS-153) against 3 percent (IC-18). (3) "Manual trigger" (IS-155; BK-04). (4) A wrong clock: "Automatic when skew drops" (IS-170) against an emergency kill that needs an operator on the same day (IC-08). (5) A 429 "then soft_kill" (IS-059, IS-093, IS-163; A04 RL-01). (6) "after this many consecutive failures, trigger SOFT_KILL" at a key that nothing reads (IS-058; A02 K-30). (7) The end-of-day resume as a setting (IS-054; A02 K-14). HISTORICAL.
+- **Intended behaviour and source:** (1) HARD_KILL: "All positions being closed" (IS-150), "All open positions are being force-closed" and "System halts completely after closure" (IS-155), against Rama's rule that delivery survives (IC-10) and a process that stays up (IC-17; A01 IC-48). (2) "Daily loss limit exceeded (5% of capital)" (IS-153) against 3 percent (IC-18). (3) "Manual trigger" (IS-155; BK-04). (4) A wrong clock: "Automatic when skew drops" (IS-170) against an emergency kill that needs an operator on the same day (IC-08). (5) A 429 "then soft_kill" (IS-059, IS-093, IS-163; A04 RL-01). (6) "after this many consecutive failures, trigger SOFT_KILL" at a key that nothing reads (IS-058; A02 K-30). (7) The end-of-day resume as a setting (IS-054, IS-135; A02 K-14). (8) A stuck order monitor or reconciler: "SOFT_KILL" (IS-176). HISTORICAL.
 - **Actual code path:** KS L1748-1760; CFG L316, L362, L744; TB-S027, TB-S040, TB-S046.
-- **Actual behaviour and effective value:** FACT: the code follows the decision or the committed value in each case; the document differs.
-- **Evidence:** the statements above; KW-S046, KW-S062; TB-S002, TB-S032.
+- **Actual behaviour and effective value:** FACT: the code follows the decision or the committed value in each case; the document differs. FACT for (8): none of the 23 raise calls looks at whether a component still works (TB-S001); that nothing outside the process does either is A01 C25.
+- **Evidence:** the statements above; KW-S046, KW-S062; TB-S001, TB-S002, TB-S032.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT: not considered (texts).
-- **Severity or impact:** (1) is not minor: an operator who relies on the incident guide would take open delivery positions for closed; the others are minor.
-- **Owner:** A13 ((1) to (4)); A04 ((5)), A02 and A05 ((6)), A02 and A12 ((7)), all unchanged; A20 (the documents).
+- **Severity or impact:** (1) is not minor: an operator who relies on the incident guide would take open delivery positions for closed; (8) is not minor either: a component that stands still raises no kill; the others are minor.
+- **Owner:** A13 ((1) to (4), (8)); A04 ((5)), A02 and A05 ((6)), A02 and A12 ((7)), all unchanged; A20 (the documents).
 - **Cross-reference:** IC-08, IC-09, IC-10, IC-18; A12 EJ-08 (the comment "close all positions"), EJ-10.
 - **Rama:** not needed.
 

@@ -1,14 +1,14 @@
 ##### RV-01 — Every kill of an earlier day ends at the next start without an operator, a HARD_KILL included; the premises on which this rests hold only in part (ISSUE)
 - **Area and flow:** `clear_stale_state` at a start (KS L315-364; MAIN L2255-2260).
 - **Issue category:** intended against actual (sources that differ: IC-01, A01 IC-27); weakness (a safety net that was not built).
-- **Intended behaviour and source:** LD G5c: "hard_kill ALWAYS requires manual --resume flag"; a soft kill ends "IF the original triggering condition has cleared" (IS-092; IS-088, IS-098, IS-099, IS-049). Against it Rama's decision of 20-Jun-2026: every kill of an earlier day clears at the next start, whatever its type (IS-149, IS-013, IS-112, IS-151), with two premises: "the safety net shifts from "block startup" to the EOD report's analysis of what was cleared", and "if the trigger was legitimate, startup reconciliation will re-trigger it within seconds" (IS-044). HISTORICAL; the later decision is the one the code follows.
+- **Intended behaviour and source:** LD G5c: "hard_kill ALWAYS requires manual --resume flag"; a soft kill ends "IF the original triggering condition has cleared" (IS-092; IS-088, IS-098, IS-099, IS-049). Against it Rama's decision of 20-Jun-2026: every kill of an earlier day clears at the next start, whatever its type (IS-149, IS-013, IS-112, IS-151; its test, IS-202), with two premises: "the safety net shifts from "block startup" to the EOD report's analysis of what was cleared", and "if the trigger was legitimate, startup reconciliation will re-trigger it within seconds" (IS-044). HISTORICAL; the later decision is the one the code follows.
 - **Actual code path:** KS L331-363; MAIN L2257-2260; the test is the date only.
-- **Actual behaviour and effective value:** FACT: neither the cause, the positions nor the broker is looked at. First premise: FACT: no code evaluates a cleared kill (RR-S102; RV-15). Second premise: FACT: a broken capital sum, a wrong clock, a missing stop, a rejected token come back by their own trigger; a failed commit, a failed write of an entry, a failed protection and three failed polls are past events and do not (RR-S081). FACT: "earlier" is judged by the machine's own date before the clock is checked (RR-S072); a machine date that is ahead ends a kill of the same day.
-- **Evidence:** KW-S064, KW-S066; RR-S011 to RR-S014, RR-S064, RR-S072, RR-S081, RR-S102.
+- **Actual behaviour and effective value:** FACT: neither the cause, the positions nor the broker is looked at. First premise: FACT: no code evaluates a cleared kill (RR-S102; RV-15). Second premise: FACT: a broken capital sum, a wrong clock, a missing stop, a rejected token come back by their own trigger; a failed commit, a failed write of an entry, a failed protection and three failed polls are past events and do not (RR-S081). FACT: "earlier" is judged by the machine's own date before the clock is checked (RR-S072); a machine date that is ahead ends a kill of the same day. FACT: the morning check's list of permitted repairs names a clear of earlier kills ("kill_switch_prior_day_clear") that no code carries out (RR-S100); only the start clears.
+- **Evidence:** KW-S064, KW-S066; RR-S011 to RR-S014, RR-S064, RR-S072, RR-S081, RR-S100, RR-S102.
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION (the premises). KNOWN DEFECT considered: (d) fails: the decision of 20-Jun-2026 wants the clear. Not given.
 - **Severity or impact:** not minor: after a HARD_KILL the next day trades although nobody has looked at its cause.
-- **Owner:** A13 (A01 handed IC-27 over: "A13's to raise").
-- **Cross-reference:** RR-P01; A01 S-05, C7b, IC-27; A12 EJ-10 (the operator documents; group TG10, unchanged); BK-03, KE-17.
+- **Owner:** A13 (A01 IC-27, handed over: "A13's to raise"); A15 (the morning check's list).
+- **Cross-reference:** RR-P01; A01 S-05, C7b, A01 IC-27; A12 EJ-10 (the operator documents; group TG10, unchanged); BK-03, KE-17.
 - **Rama:** his decision is on record and is not asked again; whether the analysis was a condition of it is question Q-02 (section 10.1).
 
 ##### RV-02 — The same-day clear of a scheduled kill looks at the first stored cause and at three trade statuses only (ISSUE)
@@ -112,13 +112,13 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT: not considered (texts).
 - **Severity or impact:** not minor: after a HARD_KILL the operator's document leads to a service that does not come up, or to a process that does not trade live.
 - **Owner:** A13; A20 (the documents); A04 (TT-19, unchanged).
-- **Cross-reference:** RR-P09; IC-11, IC-13, IC-14; A12 EJ-10 (the daily runbook on exit 4; group TG10); A01 R19, IC-65 (answered by evidence, not asked again); BK-09.
+- **Cross-reference:** RR-P09; IC-11, IC-13, IC-14; A12 EJ-10 (the daily runbook on exit 4; group TG10); A01 R19 and A01 IC-65 (answered by evidence, not asked again); BK-09.
 - **Rama:** not needed.
 
 ##### RV-10 — The liveness check reads any stored kill as "parked by operator" and stays silent, so it gives no alarm after an emergency HALT, and none when the service does not start in the morning while the kill of the day before is still stored (ISSUE; KNOWN DEFECT contested)
 - **Area and flow:** `classify_liveness` and `read_kill_state` (LP L138-190) with the row that the 15:15 kill leaves each day.
 - **Issue category:** logic and calculation; failure handling (alarms); consistency across components.
-- **Intended behaviour and source:** the check exists so that the service "can no longer die silently"; from 09:00 it must be up; "ALARM anything else"; silent only when "operator SOFT_KILL / HARD_KILL parked it -- a deliberate, recorded halt"; "a missed real death costs a trading session" (IS-213, IS-131). The incident guide and ACTIONS K1 promise "ONE CRITICAL" within about 5 minutes after an emergency HALT (IS-154, IS-115); expected_alarms expects a strong message at 09:00 (IS-161) (IC-12). HISTORICAL.
+- **Intended behaviour and source:** the check exists so that the service "can no longer die silently"; from 09:00 it must be up; "ALARM anything else"; silent only when "operator SOFT_KILL / HARD_KILL parked it -- a deliberate, recorded halt"; "a missed real death costs a trading session" (IS-213, IS-131). The incident guide and ACTIONS K1 promise "ONE CRITICAL" within about 5 minutes after an emergency HALT (IS-154, IS-115); the integrity audit notes that after 16:00 such a HALT has no CRITICAL until 09:00 (IS-136); expected_alarms expects a strong message at 09:00 (IS-161) (IC-12). HISTORICAL.
 - **Actual code path:** LP L149 (the state only; no date, no actor), L184-187.
 - **Actual behaviour and effective value:** FACT: every wired kill is automatic (TB-S001, TB-S002), and the check names each of them an operator's halt. FACT: on an ordinary day the 15:15 kill stays in the row until the next start clears it, so a service that never starts on the next trading day is silent for this check on the whole day. FACT: other messages remain: the watcher's WARNING for exit 3 and 4 and the second pre-flight at 09:14, whose failing check on the health server is always sent (RR-S096, RR-S097).
 - **Evidence:** RR-S063, RR-S096, RR-S097, RR-S099; TB-S031.
@@ -170,7 +170,7 @@
 ##### RV-14 — The only halt that an operator has is the stop of the service: it ends the management of open positions, stores no halt, and the next start trades without a question (ISSUE)
 - **Area and flow:** `systemctl stop` as an emergency measure; MAIN L4249-4278; UNIT L33; TW L181-187.
 - **Issue category:** weakness (a missing control); consistency across components; intended against actual (examined).
-- **Intended behaviour and source:** stopping the service is "THE ONLY HALT THAT WORKS TODAY", and what is lost with it (IS-123); the runbook's emergency steps: "SOFT" = stop the service, "HARD" = kill the process, "NUCLEAR" = the same and cancel all orders by hand (IS-156): words that mean something else than SOFT_KILL and HARD_KILL. HISTORICAL.
+- **Intended behaviour and source:** stopping the service is "THE ONLY HALT THAT WORKS TODAY", and what is lost with it (IS-123); the runbook's emergency steps: "SOFT" = stop the service, "HARD" = kill the process, "NUCLEAR" = the same and cancel all orders by hand (IS-156): words that mean something else than SOFT_KILL and HARD_KILL; a stop during the day through the kill switch needs four steps, stop, set the kill, start, HALT (IS-143), and does not outlast the morning start (IS-138). HISTORICAL.
 - **Actual code path:** the lines above.
 - **Actual behaviour and effective value:** FACT: entries, exit management, the 15:15 and the 15:17 steps end; nothing is stored about a halt; no part starts the service again that day after an orderly stop, and the next start asks nothing. FACT: "HARD" and "NUCLEAR" of the runbook close no position. INTERPRETATION: after a forced end the watcher can start the service again (A04 TT-14). The liveness check reports such a stop like a death.
 - **Evidence:** RR-S058; TB-S002; IV-S036.
@@ -199,7 +199,7 @@
 - **Intended behaviour and source:** not applicable. The legacy texts name single cases (IS-141, IS-149, IS-154). HISTORICAL.
 - **Actual code path:** not applicable.
 - **Actual behaviour and effective value:** UNKNOWN / NOT ESTABLISHED: no database, log or machine state is in the baseline.
-- **Evidence:** RR-U01 to RR-U04; RR-S066; A01 B-40; A04 TT-14.
+- **Evidence:** RR-U01 to RR-U04; RR-S066, RR-S101; A01 B-40; A04 TT-14.
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED.
 - **Severity or impact:** none claimed.
 - **Owner:** A13; A17 (the installation).

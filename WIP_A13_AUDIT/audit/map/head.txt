@@ -1,0 +1,11 @@
+A13 AUDIT, Revision 1: where the content of each finding of the independent check stands in the final text
+Date of work (IST): 23-Dec-2026. Working record for the review; not for main (D-17).
+
+HOW IT WAS MADE
+- Two independent read-only helpers checked the first version of the AUDIT: helper A 63 findings (45 REQUIRED, 18 MINOR), helper B 77 (63 REQUIRED, 14 MINOR). The two findings files are in the package.
+- Claude opened the source of every finding, applied it, and followed the source where it showed something else than the proposed text.
+- Then the two helpers compared the whole content of each of the 140 findings with the corrected text by reading, not by a script (the lesson of your review of the STUDY): 134 in full, 5 in part, 1 missing. They added 44 remarks on the corrected text.
+- The 6 and the 44 were checked at the source and applied after that comparison. For each of them a script looked up the quoted words at the named place of the final text; all are there.
+- Eight remarks correct a point that a finding of the check had itself given wrongly; the final text follows the remark, not the finding: A-009 (R-A22), A-027 (R-A01), A-028 (R-A03), A-055 (R-A17), B-014 (R-B01), B-054 (R-B03), B-057 (R-B05), B-066 (R-B04: the row is no longer cited in KE-07).
+- The places in part 1 are the helpers' own words. A script checked that every record, row and conflict named there still exists; the only one that does not is KE-47 in A-034, which was withdrawn on purpose (section 1.7).
+- KE, BK, RV = records of the AUDIT; IS, IC = rows of the intent-sources file; "section" = section of the AUDIT.

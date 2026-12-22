@@ -2,7 +2,7 @@ A12 AUDIT CHECK: VERIFICATION OF THE FIRST CHECKER'S FINDINGS, HELPER B
 Date: 22-Dec-2026 (IST)
 Model: claude-opus-5-6, effort max
 Start: 22-Dec-2026 11:43 IST (web Date header 06:13:55 GMT)
-End: in progress (checkpoint 1: C-129, C-059 to C-076)
+End: in progress (checkpoint 2: C-129 and part AR, C-059 to C-083)
 Share: C-129 (first), C-059 to C-099, C-130, C-134, C-135, C-137 to C-142, C-144, C-145, C-147, C-148, C-149 (56 findings; parts AR and EJ and the missed issues in them)
 Input files (SHA-256 as I saw them at the start):
 - A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt: ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
@@ -95,6 +95,98 @@ Checked: A timed-out entry gets UNKNOWN_IN_FLIGHT (OP L1433-1465); a crashed one
 Correction to the finding's sources (small): A04 CS-08 asked A10 and A12 to re-examine the four conditions; A10 did so in AX-01, which AR-23 does not cite. AR-23's own "(b) fails (unwired)" agrees with AX-01.
 Text: Title: "The in-flight entry recovery in ORC never runs at the committed wiring, because `order_placer` is not passed; the path it replaced is gone and CHECK6 reads PENDING_FILL only, so nothing resolves a timed-out (UNKNOWN_IN_FLIGHT) or crashed (PENDING) entry (ISSUE)". Behaviour: "INTERPRETATION: such a trade keeps its status, and its reservation for the life of the process, until an operator acts; if the order filled, the position has no managed trade: CHECK2 gives a PENDING trade a WARNING only and files an UNKNOWN_IN_FLIGHT one as a human order (ORC L938-946)." Sources: "the comment at the call site (ORC L835-843)" in place of "docstring"; add `docs/design/a1_e1_orphan_fix_design_02jul2026.md` L82, L99 and SYSTEM_MAP L1378 (new IS rows). Cross-reference: add "A04 CS-08; A10 AX-01 (part (iv)), which this record answers for A12: the test's result is the same". AR-14's cross-reference and lead 5 (a): delete "CHECK6 remains the only route".
 
+C-077 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: CHECK9 reads the open-order list once (ORC L2792) and then each trade's SL row (L2802). The list keeps OPEN and TRIGGER PENDING only (ZA L1908-1922). `_confirm_genuinely_naked` (L2963-3017) answers "not naked" only for a last status COMPLETE (L2990-2994) or a flat position (L3006-3009); every other status, "TRIGGER PENDING" included, ends in `return True` (L3017). `_emergency_market_close` (L3046-3086) checks the position, but it neither looks for a live stop nor cancels one, so both orders can fill. The legacy itself knows the dropped statuses: EBR L237 counts "MODIFY PENDING" and "PUT ORDER REQ RECEIVED" as open.
+Correction: KNOWN DEFECT condition (d) does not hold without question. The docstring's return rule (L2975-2977: naked if "the SL did NOT fill AND the broker still shows an open position") is exactly what the code does; only its purpose (L2966-2968: the stop "genuinely VANISHED (cancelled/rejected ...)") is missed.
+Text (AR-40): "MATCH for a COMPLETE stop, a flat position and both reads failing (source: the method's docstring, L2963-2983; new IS row); a live stop that the list does not show is AR-nn."
+Text (new record, or an addition to AR-15):
+  Title: CHECK9 takes a live stop for a missing one when the stop was not in the list it read before, and sends an emergency MARKET exit beside it (ISSUE)
+  - Area and flow: `_check9_missing_exits` and `_confirm_genuinely_naked` (ORC L2774-3017), `_emergency_market_close` (L3019-3155).
+  - Issue category: failure handling; order placement (examined: concurrency, consistency across components).
+  - Intended behaviour and source: the docstring L2963-2983: the read must tell a filled stop from one that "genuinely VANISHED (cancelled/rejected ...)"; naked "ONLY if the SL did NOT fill AND the broker still shows an open position"; both reads failing counts as naked ("Fail-safe"). HISTORICAL.
+  - Actual code path: ORC L2792-2812, L2860, L2984-3017, L3078-3086; ZA L1908-1922.
+  - Actual behaviour and effective value: FACT: any last status other than COMPLETE counts as "did not fill". INTERPRETATION: a stop in a status the list drops (for example while it is modified), or one placed between the list read and the row read, is taken for missing; CHECK9 then sends a MARKET exit, a soft kill and a CRITICAL alert while the stop is live, and does not cancel the stop.
+  - Evidence: RC-S047, RC-S048; A04 RD-07 (inherited).
+  - Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) and (b) hold; (c) not established (a transient status or a placement in that moment is not shown); (d) is contested (the return rule intends the outcome, the purpose does not). Not given.
+  - Severity or impact: not minor: an unwanted exit, a soft kill and a possible second fill. Occurrence UNKNOWN / NOT ESTABLISHED.
+  - Owner: A12 (ORC); A04 (the list, RD-07, as recorded).
+  - Cross-reference: AR-15, AR-16, AR-40; A04 RD-07; section 4.6 row 27 (add this record).
+  - Rama: not needed.
+
+C-078 | CONFIRMED | REQUIRED
+Checked: M25 RC8 (L133-146): compare total capital with the broker's available margin as a percentage; "Do NOT auto-correct (operator decision). But DO soft_kill to prevent further trading." LD RC8 (L2278-2287) wants the event and a CRITICAL alert only. DH L147-162 logs an event from the reconciler at INFO and stops ("non-escalating"). M25 RC8 is in no IS row (IS-077 ends at L131, IS-078 begins at L159), and the A09 AUDIT and its intent file name LD RC8 only.
+Text: IS file: "IS-nnn | M25 RC8 (L133-146) | capital drift: percentage test against `available`; event, CRITICAL alert, 'Do NOT auto-correct (operator decision). But DO soft_kill to prevent further trading' | HISTORICAL". AR-42: "MATCH for the live-only rule and the skip of unreliable margins. The sources differ on the reaction to a drift (M25 RC8: soft kill; LD RC8: event and alert only) and on the measure (a percentage of `available`; a rupee tolerance on `net`); the code follows LD RC8. The reaction is A09's and A13's." An intent-conflict row (IC) of the same kind as IC-11 should name it.
+
+C-079 | CONFIRMED | REQUIRED
+Checked: `_check_cnc_overnight_positions` (ORC L743-812) reads `get_positions()` only (L756). Its docstring says what it is for: "warn if the broker holds any CNC (delivery) positions that have no corresponding OPEN local trade ... unexpected overnight carry-over positions". ORC L861-863 and L829-831 say that a carried CNC holding is in `holdings()`, not in `positions()`. `docs/audit/holdings_blind_readers_verdicts_04aug2026.md` L66-74 calls it "WRONG ... a check whose entire purpose is spotting CNC positions the system did not open reads `positions()` only". Section 4.4 row 146 (A09 LR-17) answers with "advisory" only, and A04 RD-22's hand-over is named nowhere.
+Text (new record in place of AR-44):
+  Title: The start-up check for delivery positions carried overnight reads `positions()` only, where a carried holding does not appear, so it cannot warn of what it is for (ISSUE)
+  - Area and flow: `_check_cnc_overnight_positions` (ORC L743-812), once at `start()`.
+  - Issue category: intended against actual; alerting (examined: data flow).
+  - Intended behaviour and source: the docstring (L744-754): warn of "unexpected overnight carry-over positions"; advisory, no exit, no kill. HISTORICAL.
+  - Actual code path: ORC L756, L777-812.
+  - Actual behaviour and effective value: FACT: only rows of `get_positions()` are tested. HISTORICAL (ORC L861-863; GM L469-470; the 04-Aug record L68-71): from the day after the purchase a delivery position is in `holdings()`. INTERPRETATION: a delivery position carried from an earlier day never raises the warning. MATCH part: the check is advisory, as intended.
+  - Evidence: RC-S066; IS-152; A04 RD-22 (inherited).
+  - Result and classification: ISSUE with a MATCH part. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds; (b) holds for every holding of an earlier day; (d) holds (no source intends the gap; the 05-Aug record L422 only calls the reader advisory); (c) has two readings: the docstring names the case and delivery is enabled (CFG L142, L155), so it holds; under the A09 reading used in AR-16 it is not established, because the T+1 split is known from HISTORICAL records only. If (c) is accepted: KNOWN DEFECT (provisional); otherwise not given.
+  - Severity or impact: not minor: an alert is missing.
+  - Owner: A12 (ORC); A04 (the two reads, RD-22, a match there).
+  - Cross-reference: AR-22; A04 RD-22; A09 LR-17; CB-001.
+  - Rama: not needed.
+Section 4.4 row 146: "ISSUE with a MATCH part (AR-nn)". Counts: one MATCH less, one ISSUE more.
+
+C-080 | CONFIRMED | REQUIRED
+Checked: Under a HARD_KILL L2034 leads to L2206-2223 for an MIS or unknown product, in every cycle in which the row is in the snapshot. `_flatten_broker_position` (L2301-2341) sends the full quantity again each time: a LIMIT 1 % through the LTP (`orders/price_math.py` L124), which can rest, or a MARKET without an LTP. It writes no row, keeps no memory and cancels nothing. I looked for a suppression set (the CNC branch says in terms that there is none, L2050-2053), a row and a tag check: none exists. The kill's own sweep (KS L1911-1995) flattens the same untracked positions, also without a row that ORC could read. FIX-181 intends the reconciler as "a backstop to the kill_switch broker-position sweep" (L2014-2018); it does not speak of repeats.
+Text (new record):
+  Title: Under a HARD_KILL the reconciler sends a new full-size flatten in every 15 s cycle for an entry that filled unrecorded, without a row, a memory or a cancel of the earlier order (ISSUE)
+  - Area and flow: CHECK2 → `_check2_inflight_orphan` → `_flatten_broker_position` (ORC L926-946, L2034-2223, L2301-2341); the kill's broker sweep (KS L1911-1995).
+  - Issue category: order placement; concurrency; record keeping.
+  - Intended behaviour and source: FIX-181, ORC L2014-2018: flatten "immediately ... as a backstop to the kill_switch broker-position sweep" (new IS row). HISTORICAL. No source speaks of repeated or parallel exits.
+  - Actual code path: ORC L2206-2223, L2313-2341; KS L1916-1995; CFG L469.
+  - Actual behaviour and effective value: FACT: each cycle that still sees the position places another exit for its whole quantity; nothing is stored or cancelled. INTERPRETATION: a LIMIT that has not filled within 15 s, or the kill's own order, is live beside the new one; if both fill, the position is reversed.
+  - Evidence: RC-S034, RC-S036.
+  - Result and classification: ISSUE (a weakness that the code shows). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered: no mechanism against the repeat exists.
+  - Severity or impact: not minor: two or more exits for one position. Occurrence UNKNOWN / NOT ESTABLISHED (HISTORICAL: INFLIGHT_ORPHAN_FLATTEN had 0 rows in the July and 01-Aug records).
+  - Owner: A12 (ORC); A13 (the kill's sweep).
+  - Cross-reference: AR-10, AR-16, AR-31.
+  - Rama: not needed.
+
+C-081 | CONFIRMED | REQUIRED
+Checked: When no live SL is left, ORC L3583 calls `self._g5b_crash_recovery_sl(trade)` without the position snapshot, so the FIX-186 test at L3247-3255 is skipped. None of G5b's other guards stops the case: a COMPLETE row is outside the L3201 count, the 10 s window looks at the entry's age only, and no live stop is found at the broker. The result is not read; L3584 always writes "re-placed protective SL (canonical raced to fill)", also when G5b returned None or a failure row, and the action is stored with `success=True` (L3616).
+Text (new record, or an addition to AR-17):
+  Title: After a duplicate-stop clean-up the reconciler places a recovery order without testing whether the position still exists, and always reports it as placed (ISSUE)
+  - Area and flow: `_dedupe_exit_leg` (ORC L3509-3617) → `_g5b_crash_recovery_sl` (L3159-3404).
+  - Issue category: failure handling; alerting (examined: order placement, concurrency).
+  - Intended behaviour and source: SYSTEM_MAP L1393: "re-verify + re-place via G5b if the cancel races a fill"; the comment L3578-3580 "Re-place protective SL NOW"; G5b's docstring (FIX-186, L3175-3180): skip when the snapshot shows no position (new IS rows). HISTORICAL.
+  - Actual code path: ORC L3572-3593, L3199-3255, L3292-3325, L3616.
+  - Actual behaviour and effective value: FACT: the snapshot is not passed, the result is not read and the text is fixed. INTERPRETATION: when the kept stop has just filled, G5b places a new order for a position that is closing: a MARKET exit if the price is at or through the stop, otherwise a new stop. The CRITICAL alert says "re-placed" even when nothing was placed.
+  - Evidence: RC-S058, RC-S053 to RC-S055.
+  - Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: the re-place without a position test: (d) fails (SYSTEM_MAP and the comment intend the re-place); the false text: (a), (b) and (d) hold, (c) not established. Not given.
+  - Severity or impact: not minor: an extra order after a filled stop, and an alert that can be false.
+  - Owner: A12 (ORC).
+  - Cross-reference: AR-17, AR-19, AR-40.
+  - Rama: not needed.
+
+C-082 | CONFIRMED | REQUIRED
+Checked: ORC L938-946 takes PENDING_FILL and PENDING trades only. A timed-out entry is UNKNOWN_IN_FLIGHT (OP L1449); an entry whose cancel was forced is FAILED (OP L1963-2008, from OM L1107-1124, L1192-1199 and L831-841). Both go to `_check2_orphan_adoption`, whose docstring says "the system has no record of this symbol at all" (L1802-1803). For a PENDING trade without a HARD_KILL L2225-2241 logs a WARNING and returns COSMETIC in every cycle, without a limit, a stop or an alert.
+Addition (it strengthens the finding): the docstring of `_check2_inflight_orphan` names the forced cancel for a HARD_KILL: "(or the entry was force-marked CANCELLED while it actually filled). The position must not survive the kill" (L2014-2018). The caller cannot send such a trade there.
+Text (new record; it can also be added to AR-23 and AR-10):
+  Title: CHECK2 recognises the system's own filled entry only while its trade is PENDING or PENDING_FILL: a timed-out or force-cancelled entry that filled is filed as an operator's order, also under a HARD_KILL, and a PENDING one is left without a stop, an alert or a limit in time (ISSUE)
+  - Area and flow: CHECK2's routing (ORC L926-946), `_check2_orphan_adoption` (L1796-1885), `_check2_inflight_orphan` (L2008-2241).
+  - Issue category: intended against actual; failure handling; protection (examined: consistency across components).
+  - Intended behaviour and source: FIX-182, L1800-1804 ("the system has no record of this symbol at all"; IS-022); FIX-181, L2010-2018 (under a HARD_KILL also an entry "force-marked CANCELLED while it actually filled ... must not survive the kill") and L2023-2025 ("the normal fill path ... will transition this trade to OPEN within a cycle or two") (new IS rows). HISTORICAL.
+  - Actual code path: ORC L938-946, L1838-1885, L2225-2241; OP L1433-1465, L1963-2008; OM L1107-1124, L1192-1199, L831-841; SS L709-727.
+  - Actual behaviour and effective value: FACT: an UNKNOWN_IN_FLIGHT, FAILED or CANCELLED trade is not looked up; its position is logged once a day at INFO, gets one WARNING if naked, and is neither protected nor flattened. FACT: for a PENDING trade each cycle writes a WARNING log line only. INTERPRETATION: a filled entry in one of these states is a live position without a managed trade.
+  - Evidence: RC-S030 to RC-S032, RC-S034, RC-S035; A04 CS-08, A10 AX-01 (inherited).
+  - Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: the PENDING and the UNKNOWN_IN_FLIGHT case: (c) not established (a placement that timed out or crashed after the broker had accepted the order). The force-cancelled entry under a HARD_KILL: (a), (b) and (d) hold; (c) has two readings: the docstring names the case and ties it to the GICRE incident (HISTORICAL), so it holds; under the A09 reading it is not established (a cancel answer that crosses a fill). If (c) is accepted: KNOWN DEFECT (provisional) for this part; otherwise not given.
+  - Severity or impact: not minor: a live position without a stop. Occurrence UNKNOWN / NOT ESTABLISHED.
+  - Owner: A12 (ORC); A10 and A11 (the statuses, boundary); A01 (the wiring of the recovery).
+  - Cross-reference: AR-10, AR-14, AR-23; A10 AX-01.
+  - Rama: question Q-01 covers the policy for operator orders; this record is about the system's own entries.
+
+C-083 | CONFIRMED | MINOR
+Checked: M25 L80-83 reads "Tier: UNRECOVERABLE (halt)." and then "Action: Log CRITICAL. Send CRITICAL alert (sentinel + telegram). Trigger soft_kill (unknown position = uncontrolled risk)."; M25 L102-104 has the same two labels. LD L104: "Place fresh SL at last DB-known SL level". The AUDIT's quotes leave the labels out, and AR-17's title adds "the".
+Text: AR-10: "Tier: UNRECOVERABLE (halt)"; "Action: Log CRITICAL. Send CRITICAL alert (sentinel + telegram). Trigger soft_kill (unknown position = uncontrolled risk). Do NOT attempt auto-adoption (manual operator action)". AR-13: "Tier: UNRECOVERABLE (halt)"; "Action: Log CRITICAL. Soft_kill. CRITICAL alert. Unknown growth = uncontrolled risk". AR-17, title: "... although the foundation decision says 'last DB-known SL level' ...".
+
 C-129 | CONFIRMED WITH CORRECTION | REQUIRED
 Checked: The route holds line by line. ORC L666-667 runs the reconciler first and the delivery monitor after it. GM L504-506 (GTT triggered, holding 0) or L519-528 calls `_finalize_gtt_exit`; the trade becomes CLOSED (SS L2423-2437), `exit_time` is set to now (SS L2456-2467) and the GTT row becomes CLEANED (GM L605). In the next cycle, 15 s later (CFG L469), the symbol is neither in `local_symbols` (OPEN and PARTIAL trades, ORC L858, L878) nor in `delivery_symbols` (ACTIVE GTT rows, L865-870), and no EXITING, PENDING or PENDING_FILL trade exists (L934-945), so L946 calls `_check2_orphan_adoption`. `_detect_system_oversell` (L1902-1937) then holds: a LONG trade closed within 300 s, a negative quantity not larger than `qty_filled`, and a price within 2 % (skipped when a price is 0). It tests neither the product nor a duplicate leg. L1949-1952 sends BUY MARKET, INTRADAY. I looked for a guard, a gate, a switch and a configuration value that stops this and found none.
 Checked (broker side): the CNC row of -N on the day of the sale is a HISTORICAL measurement: `docs/audit/rulings_1_2_verification_07aug2026.md` L180-181 and L775-785 (07-Aug, one share), `docs/design/f6_delivery_exit_predicate_design_06aug2026.md` L62-64 and L87 (06-Aug), and GM's own comment L469-470 ("on a T+1 exit the broker reports holdings 0 and a same-day position of -1 (the sale)"). `tests/unit/test_ramcoind_dup_exit_fix.py` L358-373 shows that a row of this shape is covered with a BUY.
@@ -119,7 +211,7 @@ PART 2: FURTHER ERRORS I MET (CB)
 ========================================
 
 ID | REQUIRED/MINOR | location | what is wrong | evidence | proposed wording
-(none so far)
+CB-001 | REQUIRED | AR-44 (section 7.4), or the new record from C-079 | The start-up check also gives a false warning: on a start later on the day of a delivery sale the trade is already CLOSED and the broker's CNC row is -N; `if not qty` lets the negative row pass, so the WARNING says "Broker holds CNC ... qty=-N ... may be an overnight carry-over" for a position that was sold. | ORC L775-812 (L790 tests only for zero); GM L469-470 and rulings_1_2_verification_07aug2026.md L180-181 for the negative row (HISTORICAL) | Add to the record: "FACT: a negative (sold) CNC row passes the test at L790. HISTORICAL: such a row exists on the day of a sale. INTERPRETATION: a start later that day raises a false carry-over WARNING for a closed trade."
 
 ========================================
 PART 3: NOT RE-CHECKED, AND WHY
@@ -131,11 +223,11 @@ PART 3: NOT RE-CHECKED, AND WHY
 PART 4: COUNTS
 ========================================
 
-Findings in my share: 56. Decided in this file: 19.
-CONFIRMED: 12
-CONFIRMED WITH CORRECTION: 7
+Findings in my share: 56. Decided in this file: 26.
+CONFIRMED: 18
+CONFIRMED WITH CORRECTION: 8
 NOT CONFIRMED: 0
-Graded REQUIRED: 14
-Graded MINOR: 5
-CB findings: 0
-Still open: C-077, C-078, C-079, C-080, C-081, C-082, C-083, C-084, C-085, C-086, C-087, C-088, C-089, C-090, C-091, C-092, C-093, C-094, C-095, C-096, C-097, C-098, C-099, C-130, C-134, C-135, C-137, C-138, C-139, C-140, C-141, C-142, C-144, C-145, C-147, C-148, C-149
+Graded REQUIRED: 20
+Graded MINOR: 6
+CB findings: 1
+Still open: C-084, C-085, C-086, C-087, C-088, C-089, C-090, C-091, C-092, C-093, C-094, C-095, C-096, C-097, C-098, C-099, C-130, C-134, C-135, C-137, C-138, C-139, C-140, C-141, C-142, C-144, C-145, C-147, C-148, C-149

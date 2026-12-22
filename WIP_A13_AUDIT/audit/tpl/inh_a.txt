@@ -1,0 +1,14 @@
+A02 K-06 | KE-39 to KE-41; KE-15 | MATCH with an ISSUE (latent) part: the flatten upper-cases the product and compares it with the constants' set; NRML is KE-15
+A02 K-07 | KE-45, BK-33 | no new result: KS receives `emergency_exit_buffer_pct` from the configuration (KW-S052); the constants beside the key are A02's
+A04 AU-13 | KE-46 | MATCH for A13's side: the class is not counted and the alert goes out once an hour; the premise is A04-04's question, not asked again
+A04 TT-24 | RV-30, BK-41 | no A13 finding: after a token kill the same day needs an operator; the token procedure is A04's
+A04 RD-07 | BK-38 | MATCH for the kill; the list on which the orphan test rests is A04's
+A04 PR-07 | KE-15 | ISSUE (latent) on A13's side: the coercion would send every exit of the flatten as MIS; it is off at the committed settings
+A04 PR-09 | KE-40 | MATCH for a trade stored as CO; the entry that is stored as MIS or CNC with the variety "co" is A04's record, dormant at the committed wiring
+A04 CL-17 | KE-44 | no A13 finding of its own: the flatten uses the adapter's result objects without an interface class; the unread cancel result is A04 CS-01
+A04 MO-24 | KE-07 | no A13 finding of its own: the flatten's status sets hold live statuses only; what they leave out is KE-07
+A04 MO-25 | KE-07, KE-12 | the same: the sets differ between components; the effect on the flatten is in the two records
+A05 XC-04 | KE-16 | no A13 finding: KS builds its own `NSE:` key for the price read; a read that fails ends in KE-16
+A06 EV-05 | KE-04 | the client-side limit is counted each time; the count that is never set back is KE-04
+A09 PS-08 | KE-35 | MATCH: the sizing route's count line exists and cannot be reached with a counted type (TB-S020)
+A12 AR-08 | KE-20 | ISSUE (minor): `OWN_KILL` has a documented writer that does not write it

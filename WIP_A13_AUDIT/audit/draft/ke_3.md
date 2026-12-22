@@ -75,3 +75,16 @@
 - **Owner:** A13.
 - **Cross-reference:** BK-10, RV-16 (the same limit for the other parts).
 - **Rama:** not needed; no recollection is asked for.
+
+##### KE-20 — The flatten writes no order row and no closure source, although two texts name it as the writer of `OWN_KILL`; its closes are later booked as somebody else's (ISSUE (minor))
+- **Area and flow:** the trace of the flatten's exits (KS L1521-1552, L1855-1909, L1985-2011) and the closure vocabulary (`core/closure_source.py` L46).
+- **Issue category:** intended against actual (documented behaviour that the code does not implement); consistency across components.
+- **Intended behaviour and source:** `OWN_KILL`: "kill-switch flatten / orphan sweep", written by `kill_switch` (IS-235). HISTORICAL.
+- **Actual code path:** KS writes `EXITING` on the trade and CANCELLED on the resting legs only; no line of KS names `closure_source` or inserts an order.
+- **Actual behaviour and effective value:** FACT: the trade that the flatten closes is found flat by the reconciler and booked there as CLOSED_MANUAL with the source EXTERNAL and the message for a close by the broker or by hand (A12 AR-07, AR-08). FACT: a swept position has no row at all. INTERPRETATION: after a HARD_KILL the records and messages point to an operator or the broker, not to the kill.
+- **Evidence:** KW-S054, KW-S057, KW-S089; A12 EQ-26, AR-07, AR-08, AR-26.
+- **Result and classification:** ISSUE (minor). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) fails (no code writes the value). Not given.
+- **Severity or impact:** minor: basis, no order or exit changes; the source and the message of the close are wrong as to its cause.
+- **Owner:** A13 (the writer that the texts name); A12 (AR-08, the vocabulary and the booking, unchanged).
+- **Cross-reference:** A12 AR-07, AR-08 (which hand the question to A13), EQ-26; A11-68 (the same text, context).
+- **Rama:** not needed.

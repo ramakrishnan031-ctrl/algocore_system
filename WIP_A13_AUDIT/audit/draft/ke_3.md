@@ -27,7 +27,7 @@
 ##### KE-16 — Without a last price the flatten sends a MARKET order without market protection, which the broker's published rule says is refused (ISSUE)
 - **Area and flow:** `_marketable_exit_params` and the three `place_order` calls of the flatten (KS L1366-1383, L1882-1890, L1994-2002, L2109-2117).
 - **Issue category:** intended against actual (an external rule); failure handling (examined: consistency across components).
-- **Intended behaviour and source:** FIX-181: a LIMIT order through the last price, "else MARKET" (IS-026, IS-051): MATCH part. FACT (web, read on 21-Dec-2026 for A12 and recorded there: the A12 intent-sources file, IS-151): market orders need a market protection from 1 April 2026, "otherwise they will be rejected". The design of 03-Sep-2026, on the end-of-day exits: the fallback "must NOT be raw MARKET" (the same file, IS-118). HISTORICAL apart from the web fact.
+- **Intended behaviour and source:** FIX-181: a LIMIT order through the last price, "else MARKET" (IS-026, IS-051): MATCH part. FACT (web, read on 21-Dec-2026 for A12 and recorded there): market orders need a market protection from 1 April 2026; the design of 03-Sep-2026 for the end-of-day exits asks for a fallback that is not a bare MARKET order (IS-197). HISTORICAL apart from the web fact.
 - **Actual code path:** KS L1377-1379; no caller of KS passes `market_protection`; ZA L639-654 leaves the field out.
 - **Actual behaviour and effective value:** FACT: every failure of the price read, and a price of 0, gives a MARKET order without a price band; the failure itself is not logged (KW-S037). INTERPRETATION: under the published rule the order is refused, goes to the retry list and is tried again with a new price read after 5, 15 and then every 45 seconds; the position has lost its stop and target meanwhile (KE-10).
 - **Evidence:** KW-S037, KW-S052, KW-S056; A04 OA-16; A12 EQ-08, AR-16.
@@ -35,7 +35,7 @@
 - **Severity or impact:** not minor: an emergency exit can be refused. Occurrence: UNKNOWN / NOT ESTABLISHED.
 - **Owner:** A13 (the flatten's fallback); A04 (OA-16, the adapter's default, unchanged).
 - **Cross-reference:** A04-17 (whose Owner field names A13); A12-03 (the same question for the exits of the end of the day and the reconciler; it does not name the kill switch).
-- **Rama:** OPEN FOR RAMA only if he wishes to answer it for the kill switch too: question Q-01 (section 11).
+- **Rama:** not needed to classify. A12-03, which Rama answered OPEN, is the same question for two other parts; it is not asked again here.
 
 ##### KE-17 — The ways in which a kill ends leave unequal traces: the automatic clears publish no event and send no message, and `resume` leaves no record of what it cleared (ISSUE)
 - **Area and flow:** `clear_stale_state`, `auto_clear_scheduled_kill` (KS L315-429), `_record_cleared_kill` (KS L443-478) and `resume` (KS L756-789).

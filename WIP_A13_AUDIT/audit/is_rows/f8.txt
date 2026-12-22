@@ -23,3 +23,5 @@ IS-230 | `orders/eod_squareoff.py` L21-23, L29, L536 | the end of day raises its
 IS-231 | `core/time_authority.py` L28-40 | a wrong clock only calls the callback: "Does not halt the system"
 IS-232 | `ops_dashboard/backend/services/controls.py` L4-6, L306-312 | the operator's screen of 17-Aug-2026: a pause of entries that "clears on restart" and a "Full Trading Stop" that "uses the persisted kill switch"
 IS-233 | `ops_dashboard/frontend/templates/controls.html` L254-268, L534-539, L651-661 | "exits are always permitted unless a HARD kill is set"; "No runtime owner exists for an active flatten. Reported, not offered."; recovery by `resume.sh`
+IS-234 | `utils/startup_checks.py` L1017-1030 | a live start refuses a risk engine without a kill switch
+IS-235 | `core/closure_source.py` L46, `docs/closure_source_contract.md` L48 | `OWN_KILL`: "kill-switch flatten / orphan sweep", written by `kill_switch`

@@ -122,7 +122,10 @@
 
 ## 9. Strategy pause (Q7, Q12)
 
-- TB-S080 FACT: the strategy governor is a separate breaker that never touches the kill switch: it refuses the signals of one strategy when its loss today is more than 2.0 times its average losing day of the last 10 days, tested before 12:00 only (SG L49-87; CFG L732-736). The pause is in memory; a restart before 12:00 can set it again, a restart after 12:00 cannot (SG L60-65, L144-174). A database error lets the signal pass (SG L70-72). It is asked by the signal processor (SP L985, L2088, L2427). The file is A09's; only its place among the breakers is recorded here.
+- TB-S080 FACT: the strategy governor is a separate breaker that never touches the kill switch: it refuses the signals of one strategy when its loss today is more than 2.0 times its average losing day of the last 10 days, tested before 12:00 only (SG L49-87; CFG L732-736). The pause is in memory and only a new process empties it (SG L42, L60-61, L132); a restart before 12:00 can set it again, a restart after 12:00 cannot (SG L60-65, L144-174). It sends one WARNING when it begins (SG L142-186). A database error lets the signal pass (SG L70-72). It is asked by the signal processor (SP L985, L2088, L2427). The file is A09's; only its place among the breakers is recorded here.
+
+- TB-S081 FACT: the risk engine holds three day limits that refuse entries without touching the kill switch: a streak of losing trades closed today (4, `risk.max_consecutive_losses`, CFG L315; RE L345-350, L673-682), the day's loss before a trade (RE L684-731) and the day's number of trades (10, `risk.max_daily_trades`, CFG L272; RE L645-671). Their figures are read at each decision and end with the day; the streak is computed from the closed trades in the database (SS L972-1009), so a restart does not reset it. While it holds, only a non-losing close of a trade that is still open ends it on the same day. The comments call the streak a "breaker" that will "halt" (RE L674-675; CFG L315); no state is stored, no kill is raised and no operator route lifts it. The loss gate uses the realised figure alone when the unrealised one is switched off, as it is in the committed file (CFG L324), or stale (RE L692-709). The gates are A09's (RE-21 for the streak); only their place among the breakers is recorded here.
+- TB-S082 FACT: other failure counters found by the search only log or alert and raise no kill: the smart target's failed changes per trade (3, CFG L646; its callback is not wired, MAIN L2973-2988), the break-even manager's per trade (a WARNING each time the retries are used up, `orders/breakeven_manager.py` L348-376), the target-retry manager's failed cycles (TRM L164-181, L194-214) and the candle store's closes without real data (`data/candle_store.py` L294-305). They are A11's and A05's.
 
 ## 10. Thresholds: where each value lives (Q9)
 
@@ -144,10 +147,11 @@
 | end-of-day resume | true | `eod_squareoff.auto_resume_kill_switch` (CFG L362), read by nothing (A02 K-14) | the resume is unconditional | KW-S062 |
 | flatten retry | 5, 15, 45 s; 2 h | — | KS L85, L2017 | KW-S056 |
 | strategy pause | 2.0 times, 12:00, 10 days | `strategy_circuit_breaker` (CFG L732-736) | — | TB-S080 |
+| losing streak, trades a day | 4; 10 | `risk.max_consecutive_losses`, `risk.max_daily_trades` (CFG L315, L272) | — | TB-S081 |
 
 ## 11. The exact fragments read in files of other topics
 
-MAIN: the callbacks of TB-S010 (contents A13's by the index; wiring A01's). OM L632-757, L794-875, L1100-1126 (A04: the counters and calls that end in A13's callbacks). SP: the 16 count lines and the 6 kill checks (A06). OP L1049-1058, L1319-1343, L1524-1561, L3780-3815 and the 13 call sites (A10, A11: the kill calls and checks). ORC L717-736, L2008-2223, L2915-2926, L4218-4222, L4428-4526 (A12, A10: the kill calls and the flatten choice). FM L986-1040, L1337-1361, L2473-2511 and DH in full (A09: the kill calls and the drift ladder's outcome). TM L121-224, CSP L94-141 (A04), TA L171-256 (A01), LF L302-322, L416-483, L655-667, L740-782 (A05), CGM L134-142, L720-728 (A11), EOD L380-392, L536-544 (A12), SM L693-744, L901, L950-964 (A15), RPL L273-285, L366 (A12), SG (A09). In each file the fragment falls to A13 only because it raises, asks or clears the kill.
+MAIN: the callbacks of TB-S010 (contents A13's by the index; wiring A01's). OM L632-757, L794-875, L1100-1126 (A04: the counters and calls that end in A13's callbacks). SP: the 16 count lines and the 6 kill checks (A06). OP L1049-1058, L1319-1343, L1524-1561, L3780-3815 and the 13 call sites (A10, A11: the kill calls and checks). ORC L717-736, L2008-2223, L2915-2926, L4218-4222, L4428-4526 (A12, A10: the kill calls and the flatten choice). FM L986-1040, L1337-1361, L2473-2511 and DH in full (A09: the kill calls and the drift ladder's outcome). TM L121-224, CSP L94-141 (A04), TA L171-256 (A01), LF L302-322, L416-483, L655-667, L740-782 (A05), CGM L134-142, L720-728 (A11), EOD L380-392, L536-544 (A12), SM L693-744, L901, L950-964 (A15), RPL L273-285, L366 (A12), SG and RE L645-731 (A09). In each file the fragment falls to A13 only because it raises, asks or clears the kill.
 
 ## 12. UNKNOWN / NOT ESTABLISHED
 
@@ -168,3 +172,4 @@ MAIN: the callbacks of TB-S010 (contents A13's by the index; wiring A01's). OM L
 - TB-P10: no operator control that raises a kill (TB-S002).
 - TB-P11: what stops with the order monitor after its breaker (TB-S025).
 - TB-P12: fixed values beside configured ones (section 10).
+- TB-P13: three kinds of stop beside the kill switch, each with its own memory, trace and end (TB-S080, TB-S081).

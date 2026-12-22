@@ -15,12 +15,12 @@ core/time_authority.py|A01|L60-80, L171-256|the clock tiers|TB-S040
 core/events.py|A01|L32-37, L146-161, L300-345|the kill event and its delivery|KW-S080
 core/exceptions.py|A01|L243-292|the counted classes|KW-S070, TB-S027
 core/constants.py|A01|L5-10, L42|the product table of the flatten|KW-S048
-core/state_store.py|A03|L112, L251-264, L506-543, L2482-2523|the write of the kill row, the connection close, the start and stop markers|KW-S012; RR-S021, RR-S033, RR-S095
+core/state_store.py|A03|L112, L251-264, L506-543, L972-1009, L2482-2523|the write of the kill row, the connection close, the losing streak, the start and stop markers|KW-S012; RR-S021, RR-S033, RR-S095; TB-S081
 core/schema.sql|A03|L445-451, L565-572|the tables of the kill and of the system events|KW-S003; RR-S095
 data/live_feed.py|A05|L302-322, L416-483, L655-667, L740-782|three wired and three unwired kill routes|TB-S044 to TB-S046
 signals/webhook_receiver.py|A06|L364-406, L556-568|the first entry check; no control route|KW-S021, KW-S022; TB-S002
 signals/signal_processor.py|A06|the kill checks and the 16 count lines|entry checks; the entry-side count|KW-S021; TB-S020, TB-S021
-capital/risk_engine.py|A09|L216-220, L366-369, L516-519|the kill check of the risk gate|KW-S021, KW-S028
+capital/risk_engine.py|A09|L216-220, L345-350, L366-369, L516-519, L645-731|the kill check of the risk gate; the day limits beside it|KW-S021, KW-S028; TB-S081
 capital/fund_manager.py|A09|L986-1040, L1337-1361, L1887-1888, L2473-2513|two HARD_KILL routes and the daily-loss route|TB-S032, TB-S033, TB-S051; RR-S023
 capital/drift_handler.py|A09|the ladder and its kill calls|a breaker with a soft and a hard outcome|TB-S050
 capital/strategy_governor.py|A09|L49-87, L131-188|a breaker beside the kill switch|TB-S080

@@ -53,6 +53,7 @@
 | strategy pause | memory (TB-S080) | lost | lost | set again only before 12:00 |
 | flatten state and retry list | memory (KW-S040, KW-S056) | up to 15 s to finish, then lost | lost | empty |
 | trades marked EXITING, orders marked CANCELLED | `trades`, `orders` | stay | stay | read by the reconciler and others (A12) |
+| day limits of the risk engine (TB-S081) | computed from the `trades` rows and the capital figures at each decision (A09) | stay | stay | read again; end with the day |
 | end-of-day run | `eod_squareoff_log` (A12) | stays | stays, `IN_PROGRESS` | recovery run (EOD L1736-1800) |
 | session date, start and stop markers | `session`, `system_events` | SHUTDOWN row | no SHUTDOWN row | scenario |
 

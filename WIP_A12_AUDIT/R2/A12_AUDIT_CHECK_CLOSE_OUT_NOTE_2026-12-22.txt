@@ -1,0 +1,89 @@
+A12 AUDIT - CLOSE-OUT NOTE ON THE INDEPENDENT CHECK
+Date: 22-Dec-2026, 13:55 IST (web Date header).
+WRITTEN BY CLAUDE (LEAD), NOT BY THE CHECKER. It answers point R1 of ChatGPT's step-7 review of 22-Dec-2026.
+It supplements A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt (ba98643c...), which stays exactly as it is, interim header
+included. No part of the check was repeated for this note. Working record; not a repository file (D-17).
+
+1. WHAT HAPPENED
+- The first checker (one helper, Claude Opus 5.6, max effort) started on 22-Dec-2026 at 09:06:54 IST and wrote 149 finding
+  entries, C-001 to C-149 (98 REQUIRED, 51 MINOR).
+- Rama stopped the run at 11:40 IST because of the delay, before the checker had written the closing part of its report.
+- C-001 to C-128 were saved to the remote branch by the checker itself. C-129 to C-149 were in its own working file
+  (last written 11:38 IST); Claude added them to the findings file after the stop, unchanged, and saved it at 11:42 IST.
+  A comparison made for this note shows the 21 entries identical in both files.
+
+2. WHO DID WHAT
+  First check of the whole first version: the first checker. Result: C-001 to C-149.
+  Verification of 64 findings on AUDIT sections 5 and 6 (parts AM and EQ): Helper A. 44 confirmed, 20 confirmed with a
+    correction, 0 refuted; 6 further points, CA-001 to CA-006.
+  Verification of 56 findings on AUDIT sections 7 and 8 (parts AR and EJ): Helper B. 28 confirmed, 28 confirmed with a
+    correction, 0 refuted; 6 further points, CB-001 to CB-006.
+  Verification of 29 findings, C-100 to C-128 (section 4; the intent-sources file with section 3; sections 1 to 3 and 9
+    to 16): Claude (lead). All accepted, 0 refuted.
+  Verification of the 12 further points (CA and CB): Claude (lead). All accepted, 0 refuted.
+- Helpers A and B ran at the same time, 11:43 to 12:47 IST, after the first check. They did not replace it and did not
+  repeat it.
+- Claude wrote the AUDIT, so its verification of the 29 findings and 12 points is the author's own, not an independent one.
+  There is no separate report of it; the resolution file gives one line for each.
+
+3. WHAT THE FIRST CHECKER'S RECORDS SUPPORT
+- Its findings file has one heading for each part of the submission. The headings give the size of each part; the counts
+  of findings below are Claude's, by script.
+    AUDIT section 5 (AM-01 to 12, AM-20 to 30)                            C-001 to C-032    32 (19 REQUIRED, 13 MINOR)
+    AUDIT section 6 (EQ-01 to 22, EQ-30 to 45)                            C-033 to C-058    26 (19, 7)
+    AUDIT section 7 (AR-01 to 24, AR-30 to 45)                            C-059 to C-083    25 (19, 6)
+    AUDIT section 8 (EJ-01 to 13, EJ-30 to 40)                            C-084 to C-099    16 (10, 6)
+    Section 4 (148 inherited items, 7 leads, 14 handoff points)           C-100 to C-109    10 (8, 2)
+    Intent-sources file (117 IS rows, 13 IC rows) and AUDIT section 3     C-110 to C-119    10 (5, 5)
+    Sections 1 to 3 and 9 to 16                                           C-120 to C-128     9 (5, 4)
+    Completeness of the 13 A12 files                                      C-129 to C-149    21 (13, 8)
+- Its working notes for the completeness step (last written 11:21 IST) record the reading of each of the 13 files.
+- Its step list, when it was stopped: the parts above down to "sections 1 to 3 and 9 to 16" marked complete; the
+  completeness step marked in progress; the closing step not started.
+- Of the 71 ISSUE and UNKNOWN records of the first version, 67 are named in the location of at least one finding; of the 54
+  MATCH rows, 29. Not named in any location: AM-12, AR-07, AR-24, EQ-10; AM-21, 22, 26, 28, 30; EQ-30, 31, 37, 43, 45;
+  AR-30, 32, 33, 34, 36, 38, 41; EJ-30, 31, 33, 34, 35, 37, 38, 40.
+  This list is derived by Claude from the findings. It shows where no finding was located. It is not the checker's
+  statement that these were checked and found right.
+
+4. CLOSING ITEMS OF THE CHECKER BRIEF (its sections 5 and 6)
+  Item                                                        State
+  Files checked, with the SHA-256 seen                        written (header)
+  Start time                                                  written (09:06:54 IST)
+  One line for each finding                                   written (C-001 to C-149)
+  Final status line                                           NOT WRITTEN (the header still says IN PROGRESS)
+  End time                                                    NOT WRITTEN; the run was stopped at 11:40 IST
+  Counts of records, MATCH, disposition and IS rows checked   NOT WRITTEN; the headings give the size of each part only
+  List of records and rows checked with no finding            NOT WRITTEN; see the limits of the derived list above
+  Re-derived counts (A1, A2, A6; section 14 totals)           NOT WRITTEN; NOT ESTABLISHED. The counts in the AUDIT are
+                                                              Claude's own, by script (AUDIT section 1.5)
+  Anything not re-checked, and why                            NOT WRITTEN; NOT ESTABLISHED. This includes whether the broker
+                                                              web pages (IS-150 to IS-152) were read again
+  Last verified checkpoint, in the header                     NOT WRITTEN; given in section 5 below
+  The checks of records rules (brief, 3.g)                    no statement in the file; Claude's identifier scan of the
+                                                              topic folder gives 0 findings
+Helpers A and B each completed their reports, including their counts and their lists of what was not re-checked. Those
+cover their own shares only and do not fill the gaps above.
+
+5. CHECKPOINTS ON THE REMOTE (temporary branches of algocore_system; read back from the remote for this note)
+  Branch and commit                                                              SHA-256 of the report there
+  wip/a12-audit-check, the checker's own last checkpoint, 11:07:47 IST:
+    9978635dc537a19612d47693f9f89203d31e471e (C-001 to C-128)
+        ff78f682515bb48897210b2109e275e07738467759b598ebed16a7cb080910f5
+  wip/a12-audit-check, saved by Claude after the stop, 11:42:33 IST (branch head):
+    01b83f8e413db075c2ab8c4fb8b2d5d3686c9406 (C-001 to C-149)
+        ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
+  wip/a12-audit-check-a, Helper A, final (branch head):
+    7ac9c570bf0546ac740a5ea113f5aff7f5aa9076
+        e9ccd8558d3a57c449e854dd04e83eceb3df9639510e3156e861eaef08520368
+  wip/a12-audit-check-b, Helper B, final (branch head):
+    034b9cf28677d0553f089baf8aa5eecd0d5885ba
+        a0a7a0a1289ee790801b821884bcca9d1b76b1d1db4c9a20ede7167f5f472154
+  The last three hashes are those of the three files sent for the step-7 review.
+
+6. WHAT THIS MEANS
+- The 149 findings stand; each was verified by a helper or by Claude, and none was refuted.
+- Record-by-record coverage by the first checker, and its own totals, cannot be shown from the surviving records. They are
+  not claimed. AUDIT Revision 2 (section 15.2) and the proposed D-63 say so.
+
+END

@@ -1,0 +1,260 @@
+A12 AUDIT - RESOLUTION OF THE INDEPENDENT CHECK (REVISION 1) AND OF THE STEP-7 POINTS (REVISION 2)
+Date: 22-Dec-2026, 13:55 IST (time from a web Date header).
+Prepared by: Claude (lead). For: ChatGPT's step-7 review (Document 04, section 4; D-61, M3), then Rama.
+Working record for review; not a repository file (D-17).
+Replaces A12_AUDIT_R1_RESOLUTION_2026-12-22.txt (7d8826bd...): sections 2 and 3 corrected, section 8 added; of the 161
+lines only C-127 changed.
+
+1. INPUTS (SHA-256)
+- First version (as checked): A12_AUDIT_2026-12-21.md b9b34c82101b9dd14d298333ae54e503d5262645cfa64c8f32b8b591a58919f6;
+  evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md b1100826f3ac34b4c093e0b5df67dbaa795b8b99259f8398c1d21a2f5d3055df.
+- Findings of the check: A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt
+  ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
+  (C-001 to C-149: 98 REQUIRED, 51 MINOR).
+- Verification A (parts AM and EQ): A12_AUDIT_VERIFICATION_A_2026-12-22.txt
+  e9ccd8558d3a57c449e854dd04e83eceb3df9639510e3156e861eaef08520368
+  (64 findings: 44 confirmed, 20 confirmed with a correction, 0 refuted; CA-001 to CA-006).
+- Verification B (parts AR and EJ): A12_AUDIT_VERIFICATION_B_2026-12-22.txt
+  a0a7a0a1289ee790801b821884bcca9d1b76b1d1db4c9a20ede7167f5f472154
+  (56 findings: 28 confirmed, 28 confirmed with a correction, 0 refuted; CB-001 to CB-006).
+
+2. OUTPUTS (SHA-256)
+- Revision 1 (sent for the step-7 review, 13:21 IST):
+  df9ebe24f99f9a7f13d00fbb8a6425b63c9f0467f49bc8eefd1acaf24df26dcf  A12_AUDIT_2026-12-21.md
+  b540734b5c0d4396cd2ad54f5fcb97793dc38611901dac235ca82333da3f7115  evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md
+- Revision 2 (after the step-7 review):
+  283954793af7c9cccd06ce28890451f481039318a35a087746106b902033d8c9  A12_AUDIT_2026-12-21.md
+  b540734b5c0d4396cd2ad54f5fcb97793dc38611901dac235ca82333da3f7115  evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md (unchanged)
+The file names keep the date of the first version, as the A11 AUDIT did through its revisions.
+
+3. HOW THE CHECK RAN (corrected after ChatGPT's step-7 review, R2)
+- First check: one helper, as D-61 D2 and M3 provide, on Rama's GO of 22-Dec-2026, 09:06 IST (Option A). It had written
+  C-001 to C-149 when Rama stopped it at 11:40 IST because of the delay. It did not write its closing part; the close-out
+  note A12_AUDIT_CHECK_CLOSE_OUT_NOTE_2026-12-22.txt lists what is missing.
+- Added verification: at 11:40 IST Rama instructed: "please use 2 agents at a time instead of I was already selected 1
+  agent option, getting so much delay". Two further helpers then ran at the same time (11:43 to 12:47 IST). They did not
+  replace the first check and did not repeat it; they verified its 120 findings on sections 5 to 8 (A 64, B 56).
+- Claude, the author of the AUDIT, re-verified the other 29 findings (C-100 to C-128) and the 12 further points.
+- The added verification is an addition to D-61 M3, and the change of models a change to D-61 D2, both on Rama's
+  instruction. The proposed D-63, in the same commit as the AUDIT, records both and the unfinished closing part (text in
+  the review request). AUDIT section 15.2 states the same.
+
+4. METHOD OF THE RESOLUTION
+- Every finding was re-read at the baseline 970aabf3 or in the project record before it was applied.
+- Edits were made by exact-match replacement scripts (each old text must occur exactly once).
+- After assembly a script looked for the resolving text of each of the 161 lines below in the two output files: 161 of
+  161 found, in Revision 1 and again in Revision 2.
+
+5. RESULT
+- 161 points (149 + 12): 161 accepted and applied; 48 of them in the corrected form that a verification gave. None
+  refuted.
+- 24 new ISSUE records: AM-13 to AM-16; EQ-23 to EQ-29; AR-25 to AR-29 and AR-46 to AR-51; EJ-14, EJ-15.
+- 2 MATCH rows changed to ISSUE (AR-42, AR-44); 1 MATCH row withdrawn (EQ-32, now part of EQ-13); 3 MATCH rows added
+  (EQ-46, AR-52, EJ-41).
+- KNOWN DEFECT (provisional): AM-02 and EQ-13 now given, with AM-06 and EQ-21 as before; EQ-02 changed from given to
+  contested.
+
+  Totals (counted by script)     First version   Revision 1
+  ISSUE                               66             92
+  UNKNOWN / NOT ESTABLISHED            5              5
+  MATCH                               54             54
+  KNOWN DEFECT (provisional) given     3              4
+  KNOWN DEFECT contested               -              9
+  Considered, not given               43             59
+  Not considered                      20             20
+  OPEN FOR RAMA (records)              4             10
+  Intent-source rows                 117            183
+  Conflicts between sources           13             28
+  STUDY additions (section 13)         5             29
+  Draft questions for Rama             4              5
+
+6. CHECKS ON REVISION 1 (the first, third and last lines repeated on Revision 2 with the same result)
+- Project validator: 95 checks, PASS, 0 failed. Identifier scan of the topic folder: 8 files, 0 findings.
+- Allocated items: 72 points and 25 UNKNOWN items, none missing; 148 inherited items; every STUDY statement cited.
+- 97 ISSUE and UNKNOWN records, each with all eleven fields; no undefined record, IS or IC number (EQ-32 and IS-239 are
+  named only as "not used").
+- Intent-source rows: file and line range of each of the 183 rows exist at the baseline.
+- Legacy clone: HEAD 970aabf3, status empty. algocore_system: main at b3bea6fd, only the two AUDIT files untracked.
+
+7. LINE BY LINE
+Columns: finding | grade given by the check (REQ, MIN) | verified by (A or B = the verifying helper, * = confirmed with a
+correction, which was used; L = Claude) | where resolved (AUDIT record or section; IS file = the intent-sources file) |
+what was done.
+
+C-001 | REQ | A | AM-01 | MIS L34 cited in both fields.
+C-002 | MIN | A* | AM-01; IC-01 | CFG L90 added; the words "earlier than the 10-Sep texts" replace "later-dated".
+C-003 | REQ | A | AM-02 | DEADLINE_BREACH_ANTICIPATED added; seven states named.
+C-004 | REQ | A | AM-02; sections 1.6, 14, 15.3 | condition (d) re-read: it holds; KNOWN DEFECT (provisional) given; IS-188 to IS-190 added.
+C-005 | REQ | A* | AM-02 | the wrong basis is out; "not minor", with section 1.6 as basis and the working sink named.
+C-006 | MIN | A | AM-03; IS-181 | the unit's own selection rule added as source (6).
+C-007 | REQ | A | AM-04 | corrected: with no MIS position the pass ends as NO_MIS before any cancel.
+C-008 | REQ | A* | AM-04, EQ-18; sections 1.6, 14 | both now "not considered: (a) fails"; the counts come from the script.
+C-009 | REQ | A | AM-05 | "shipped" replaced: in the baseline code, deployment not established; the design's dependency quoted.
+C-010 | MIN | A | AM-05 | the 16-character cut of the tag added.
+C-011 | REQ | A | AM-06 | two failure modes stated; condition (b) rewritten for both.
+C-012 | REQ | A | AM-06 | the empty side in the test for a resting stop, and the possible false "UNPROTECTED", added.
+C-013 | MIN | A | AM-06 (title) | "the module docstring".
+C-014 | REQ | A | AM-07 | PASS_1's lines L359-385 and PASS_2's L337-357 corrected.
+C-015 | REQ | A | AM-07, AM-08, AM-25; IS-008 | the gate's texts cited at MIS L573-590.
+C-016 | REQ | A | AM-07; IS-118 | section 4E of the design named for the quoted words; the row's lines widened.
+C-017 | MIN | A | AM-07; IS-182 | the source for part (iii) added.
+C-018 | MIN | A | AM-07 | the unbounded re-arm after a raise added.
+C-019 | MIN | A | AM-08 | the unit's 10-Sep comments added as sources.
+C-020 | REQ | A* | AM-08 | the part-filled leg added as a second route.
+C-021 | MIN | A | AM-08, AR-15, EQ-19 | the design's rule "re-read before every exit" added.
+C-022 | MIN | A | AM-09 | the further stale texts listed.
+C-023 | REQ | A | AM-11 | the docstring read in full; that part is now a MATCH part.
+C-024 | MIN | A | AM-11; IS-192 | the comment on the count cited.
+C-025 | MIN | A | AM-11 | "stops blocking" replaces "leave".
+C-026 | REQ | A | AM-23, AM-03 | the test is the product alone; the segment case added.
+C-027 | REQ | A | AM-24; IS file | source corrected; a row for MIS L745-751 added.
+C-028 | MIN | A | AM-25 | the two limits added.
+C-029 | MIN | A | AM-27 | the pause is skipped after a failed item.
+C-030 | REQ | A | AM-29 | MIS L330-331.
+C-031 | REQ | A* | AM-13 (new ISSUE); section 13, row 8 | new record.
+C-032 | REQ | A* | AM-14 (new ISSUE); section 13, row 9 | new record.
+C-033 | REQ | A* | sections 1.6, 14, 15.3; AM-08, EQ-02, EQ-06, EQ-14, EQ-19, EQ-20 | one reading stated; the three records that turn on it (AM-08, EQ-02, EQ-19) are "contested" with both outcomes.
+C-034 | REQ | A* | EQ-02 | M22 quoted exactly; a soft kill asked for during the fire is a no-op; the HARD_KILL callers listed; (d) narrowed.
+C-035 | REQ | A* | EQ-03 | the start window and the HALT gate added.
+C-036 | REQ | A | EQ-23 (new ISSUE); section 13, row 11; IC-14 | new record.
+C-037 | REQ | A | EQ-42 | MATCH limited to starts that pass the HALT gate; M22 quoted.
+C-038 | REQ | A | AM-04 (title) | start between 15:06 and 18:15 that passes the start gates.
+C-039 | REQ | A* | EQ-21 | the points corrected; condition (c) narrowed.
+C-040 | REQ | A* | EQ-04, EQ-39; IS-016 | lines corrected; the unprotected positions added.
+C-041 | REQ | A* | EQ-24 (new ISSUE); section 13, row 12 | new record; cross-references in EQ-08, AM-10.
+C-042 | REQ | A | EQ-09, EQ-35; IC-15 | the Audit 5.2 source and the conflict with LD EOD6 added.
+C-043 | REQ | A* | EQ-11 | the three points added.
+C-044 | MIN | A | EQ-12 | wording corrected (sweep, clean-up, restart).
+C-045 | REQ | A* | EQ-32 withdrawn; EQ-13; sections 1.6, 9, 13 (row 6) | the MATCH is withdrawn; the fact is EQ-13, KNOWN DEFECT (provisional) given.
+C-046 | REQ | A | EQ-13 | premise corrected; merged with C-045 in one record.
+C-047 | REQ | A* | EQ-14 | FIX-063 and FIX-182 added; the terminal status and the hard kill added; test restated; latent.
+C-048 | REQ | A | EQ-15; IC-17 | FIX-182 added; result "a conflict between sources"; (d) fails.
+C-049 | MIN | A | EQ-16; IS file | LD EOD10 added; the 15:20 texts added.
+C-050 | REQ | A* | EQ-17 | (b), not (a), fails; the restart route named.
+C-051 | REQ | A | EQ-18; IC-18 | both texts quoted; the conflict stated; label "not considered: (a) fails" (see C-008).
+C-052 | REQ | A | EQ-33 | Audit #6 is the source.
+C-053 | MIN | A | EQ-01 | wording corrected; LD P2 added.
+C-054 | REQ | A* | EQ-25 (new ISSUE); section 13, row 13 | new record.
+C-055 | MIN | A | EQ-40 | the gate clear that is not wired is named.
+C-056 | MIN | A | EQ-38 | what each check does; nothing reads the mark or retries.
+C-057 | MIN | A | EQ-40 | the P&L booked after the reset, and the source, added.
+C-058 | MIN | A | EQ-05, EQ-06, EQ-11 and the other EQ records named | quotations made exact or the marks dropped.
+C-059 | REQ | B | AR-01 | lines corrected; LD RC5 (c) added; test split.
+C-060 | REQ | B* | AR-02 | L955 out; test in two halves.
+C-061 | MIN | B* | AR-03 | "sixteen steps"; LD RC12 and FIX-148 named; basis restated.
+C-062 | REQ | B | AR-04; IS file | FIX-148 added with a MATCH part; A04 RD-08 named; the superseded proxy rule is stated in the intent-sources file, not as a conflict.
+C-063 | REQ | B | AR-05; IS file | "minor" dropped; the two sources and the readers of `exit_reason` added.
+C-064 | MIN | B | AR-06 | CHECK1's own line; the stored row; the ERROR line; (d) holds.
+C-065 | MIN | B* | AR-08; IS file | the W8 design and its build order added.
+C-066 | REQ | B* | AR-11 | the LAYER 3 text and SYSTEM_MAP added; the single attempt stated and tested.
+C-067 | REQ | B | AR-12; IC-26 | docstring and SYSTEM_MAP added with a MATCH part; last-slice P&L; the own-leg trigger.
+C-068 | MIN | B | AR-13; IS file | FIX-038's text added.
+C-069 | REQ | B | AR-14; section 13, row 6 | rewritten: CHECK6 examines no working entry; the release route is latent.
+C-070 | REQ | B* | AR-15 | the block list is a MATCH part; docstring quoted; repeated alert intended.
+C-071 | MIN | B | AR-16 | "that the published rule says the broker rejects".
+C-072 | REQ | B | AR-17; section 4.4, row 80 | the 0.0 price added with A04 RD-12's test; the row points to AR-17.
+C-073 | REQ | B* | AR-17, AR-37; IC-22; Q-04 | the order type as MATCH part; the conflict with LD RC6 added.
+C-074 | REQ | B | AR-18 | title and paths split between G5b and CHECK9.
+C-075 | REQ | B | AR-22; IC-20 | the EXITING route, the sources and the test added.
+C-076 | REQ | B | AR-23; AR-14; lead 5 (a) | title and interpretation corrected; sources added.
+C-077 | REQ | B* | AR-25 (new ISSUE); AR-40; section 13, row 17 | new record; AR-40 limited to its MATCH part.
+C-078 | REQ | B | AR-42 (now ISSUE); IC-21; Q-05 | the conflict on the reaction recorded; label OPEN FOR RAMA.
+C-079 | REQ | B | AR-44 (now ISSUE); section 13, row 22 | the MATCH is withdrawn; KNOWN DEFECT contested.
+C-080 | REQ | B | AR-26 (new ISSUE); section 13, row 18 | new record.
+C-081 | REQ | B | AR-27 (new ISSUE); section 13, row 19 | new record.
+C-082 | REQ | B | AR-28 (new ISSUE; contested); section 13, row 20 | new record.
+C-083 | MIN | B | AR-10, AR-13 and the other AR records named | quotations made exact or the marks dropped.
+C-084 | REQ | B* | EJ-12; SN-U02 (section 8.2.2); EJ-39; IS-240; sections 9, 13 (row 7) | the run record of 28-Jul-2026 stated (HISTORICAL); the deliberate points are out of the ISSUE.
+C-085 | REQ | B* | EJ-15 (new ISSUE); section 13, row 28 | new record.
+C-086 | REQ | B | EJ-02; SN-P03 | second test added (A03 U-23); the further points numbered.
+C-087 | REQ | B | EJ-03 | (d) holds; (c) and (b) not established; the missing half added.
+C-088 | REQ | B* | EJ-04 | no live order involved; basis named part by part.
+C-089 | REQ | B* | EJ-06; IC-27, IC-28 | MATCH parts split off; each part tested on its own.
+C-090 | REQ | B* | EJ-08 | minor (text); expected_alarms cited; the corrected report text named.
+C-091 | REQ | B | EJ-10; IC-09 | the daily runbook named as the text that differs; the second conflict withdrawn.
+C-092 | REQ | B* | EJ-11 | the conditions of a rebuild added; the block list and the deferral clock are MATCH parts.
+C-093 | REQ | B* | EJ-07 | the selection of the runbook's query added.
+C-094 | MIN | B* | EJ-01 | RPL L366 used; (d) also fails for the kill.
+C-095 | MIN | B | EJ-05; IS file | the 03-Aug measurement added.
+C-096 | MIN | B | EJ-09 | the two later reports of a missing heartbeat, and the marker, added.
+C-097 | MIN | B | EJ-32, EJ-06 | the limit added (exception only).
+C-098 | MIN | B | EJ-09; section 4.4, row 32; section 4.5, rows 22 and 23; section 4.6, row 6 | the `--db` point added with A03 D-09, U-17, U-18.
+C-099 | MIN | B | EJ-11, EQ-17 | quotation marks dropped.
+C-100 | REQ | L | section 4.7; section 4.4, rows 39, 90, 152; section 4.5, row 7; AM-11, EJ-04 | the five inherited KNOWN DEFECT labels stated, counted with their owners.
+C-101 | REQ | L | EQ-39; section 4.2, row 6; section 4.4, row 39; section 4.6, rows 11 and 12 | MATCH for the normal route; the fallback as A03 P-01, inherited.
+C-102 | REQ | L | EJ-11; AR-15; lead 2; HO-U02; section 4.4, row 90; section 13, row 5 | the condition of A04 MO-09 added everywhere.
+C-103 | REQ | L | AM-16, EQ-29 (new ISSUEs, latent); AR-09; section 4.4, row 75 | two new records; the wrong cross-reference corrected.
+C-104 | REQ | L | AR-43; section 4.4, rows 134 and 136 | A09 FL-13 and FL-19 stated as inherited ISSUEs (latent).
+C-105 | REQ | L | section 4.4 (the 18 rows named), sections 4.5 and 4.6 (the rows named) | each row now names the record that treats the owner's subject, or a result of its own.
+C-106 | REQ | L | EQ-33, EQ-27, EJ-36, EQ-15, EJ-12; section 4.7 | the inherited A12-owned issues named in the A12 records.
+C-107 | REQ | L | section 4.2, second table | every A11 item ID answered on its own row.
+C-108 | MIN | L | sections 4.1, 4.4, 4.5 | the search or the lines named in the rows that had none.
+C-109 | MIN | L | EJ-02, EJ-04, EJ-12, AR-02, EQ-11 | the owner records' tests quoted; "orphaned" listed as not established.
+C-110 | REQ | L | sections 1.5, 3; IS file | 11 rows support no record: 4 searched only, 7 in search lists only.
+C-111 | REQ | L | IS file (the rows named) and the records that repeat the lines | lines or subjects corrected.
+C-112 | MIN | L | IS file, section 5 | the three cells completed.
+C-113 | MIN | L | IS-118, IS-122, IS-133, IS-162, IS-170; AM-01, AM-20 | line ranges widened.
+C-114 | REQ | L | IC-03; Q-02 | limited to closing-auction stocks.
+C-115 | MIN | L | IC-01, IC-02 | sources corrected.
+C-116 | REQ | L | IS file, section 3; sections 3 and 11.3 | IC-14 to IC-28 added; the reason stated for each conflict that is not put to Rama.
+C-117 | MIN | L | IS file, section 4 | the list of legacy attributions completed.
+C-118 | REQ | L | IS file, section 2.12; AM-05, AR-15, AR-16, EQ-23, EQ-25 | rows added and used in the records.
+C-119 | MIN | L | IS file, section 2.12 and its closing sentence | rows added for those used; the others listed as read and not used.
+C-120 | REQ | L | sections 1.6, 11, 14; AM-10, EQ-08, AR-13, AR-16, AR-17 | OPEN FOR RAMA applied to Q-01 to Q-05 and their records; 10 records counted.
+C-121 | REQ | L | sections 1.6, 14, 15.3; every ISSUE record | one rule for conflicts: "considered: (d) fails"; a reason in every record.
+C-122 | MIN | L | section 2.5 | every record and MATCH row placed in the table.
+C-123 | REQ | L | field "Issue category" in parts AR and EJ; section 12 | the six kinds named first, the detail in brackets.
+C-124 | REQ | L | section 4.4, rows 1, 2 and 9; section 4.6, row 2 | the A12 part of A01 C11, C13 and C35 answered.
+C-125 | MIN | L | section 10; AR-21, EJ-04 | references, owners and the A14 and A01/A17 rows corrected.
+C-126 | REQ | L | sections 9, 13 | the STUDY statements listed as records observations; section 13 now has 29 rows.
+C-127 | MIN | L | section 11.1; EQ-18, AR-16 | Q-01, Q-03 and Q-04 reworded (Q-03 again in Revision 2, section 8).
+C-128 | MIN | L | header; section 16.3 | the AUDITs opened are named; the others "through the handoff ledger only".
+C-129 | REQ | B* | AR-29 (new ISSUE; contested); AR-11; section 13, row 21 | new record.
+C-130 | REQ | B* | AR-46 (new ISSUE; contested); AR-10; section 13, row 22 | new record.
+C-131 | REQ | A* | EQ-26 (new ISSUE); section 13, row 14 | new record.
+C-132 | REQ | A* | EQ-27 (new ISSUE); EQ-33; IC-19; section 13, row 15 | new record; EQ-33 is a MATCH for the order of the steps only.
+C-133 | REQ | A* | EQ-28 (new ISSUE; contested); EQ-05, EQ-41, EQ-44; section 13, row 16 | new record.
+C-134 | REQ | B* | AR-47 (new ISSUE); AR-12, AR-20; section 13, row 23 | new record.
+C-135 | REQ | B* | AR-48 (new ISSUE); AR-39; section 13, row 24 | new record.
+C-136 | REQ | A | AM-15 (new ISSUE); section 13, row 10 | new record.
+C-137 | REQ | B* | AR-01, AR-15, AR-17, EQ-09; IS file | the side taken from the trade stated in AR-15 and AR-17; sources added.
+C-138 | REQ | B* | AR-49 (new ISSUE); section 13, row 25 | new record.
+C-139 | REQ | B* | AR-50 (new ISSUE); AR-45; section 13, row 26 | new record.
+C-140 | REQ | B* | EJ-14 (new ISSUE); EQ-15 | new record; the STUDY already states the counting rules, so section 13 has no row for it.
+C-141 | REQ | B* | AR-51 (new ISSUE); AR-35; section 13, row 27 | new record.
+C-142 | MIN | B* | AR-42 | the tolerance and its two sources added.
+C-143 | MIN | A | EQ-18 | the ownership test stated as it is.
+C-144 | MIN | B | AR-04, AR-12 | the wrong label for an LTP price added.
+C-145 | MIN | B* | AR-15, AR-17 | both branches added.
+C-146 | MIN | A | AM-01, AM-04 | the three facts added.
+C-147 | MIN | B | EJ-01 | the effect added.
+C-148 | MIN | B* | EJ-41, EQ-46, AR-52 (new MATCH rows) | three rows added.
+C-149 | MIN | B* | EQ-09, AR-10, AR-14, AR-23 | the legacy records added as support.
+CA-001 | MIN | L | AM-23 | the out-of-date docstring named.
+CA-002 | MIN | L | AR-21; section 13, row 2 | the two scripts that read the log named.
+CA-003 | REQ | L | EQ-36; IC-16 | the conflict recorded.
+CA-004 | REQ | L | EQ-05; IC-23 | the source and the conflict added.
+CA-005 | MIN | L | EQ-42, EQ-43 | the log levels of M22 stated.
+CA-006 | MIN | L | EQ-45, EQ-35 | Audit 5.2 named for the quantity, M-O5 for the filter.
+CB-001 | REQ | L | AR-44 | the false warning after a sale added.
+CB-002 | REQ | L | AR-12; section 13, row 29 | the second release of a slice added.
+CB-003 | REQ | L | AR-42; IS file | both RC8 texts have a row.
+CB-004 | MIN | L | EJ-06 | the missing half of detection 3 added.
+CB-005 | REQ | L | EQ-34, EJ-38, EJ-40; EJ-08; IC-25 | the runbook's opposite text recorded.
+CB-006 | MIN | L | AR-42 | the wrong label in the stored row added.
+
+Lines: 161 (98 REQ and 51 MIN of the check; 6 REQ and 6 MIN of the verifications).
+
+8. CHATGPT'S STEP-7 REVIEW OF REVISION 1 (22-Dec-2026, NOT PASS YET): POINTS AND WHAT WAS DONE
+R1 | REQUIRED | the first checker's file has no closing part | done: Claude's close-out note, clearly marked as Claude's;
+   the checker's file is unchanged (ba98643c...). AUDIT section 15.2 states what is missing.
+R2 | REQUIRED | the two helpers did not replace the first check | done: AUDIT sections 1.5 and 15.2, section 3 above and
+   the proposed D-63 give the exact sequence.
+P1 | answer | the four KNOWN DEFECTs stay given (provisional) | no change needed.
+P2 | answer | the nine contested records stay contested, both readings to the issue sheet | no change needed.
+P3 | answer | the 29 STUDY additions wait for D-61 M5 | recorded in AUDIT section 15.4; no STUDY file changed.
+P4 | answer | the register proposal's columns are enough for now | recorded in AUDIT section 15.4.
+P5 | MINOR suggestion | Q-03 to name its two cases separately | done: AUDIT sections 6.8 and 11.1.
+No record, result, label or count changed in Revision 2.
+
+END

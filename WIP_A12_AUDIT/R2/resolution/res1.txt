@@ -1,0 +1,88 @@
+C-001~AM-01~MIS L34 cited in both fields~"PASS 1 @ cutoff - first_offset (15:03) — PRICE. LIMIT_THEN_MARKET, grace capped." (MIS L34
+C-002~AM-01; IC-01~CFG L90 added; the words "earlier than the 10-Sep texts" replace "later-dated"~still calls CHECK 1 the "price-seeking pass" (IS-052); it is earlier
+C-003~AM-02~DEADLINE_BREACH_ANTICIPATED added; seven states named~BROKER_STATE_UNAVAILABLE, DEADLINE_BREACH_ANTICIPATED
+C-004~AM-02; sections 1.6, 14, 15.3~condition (d) re-read: it holds; KNOWN DEFECT (provisional) given; IS-188 to IS-190 added~every source found wants the alert sent and none accepts its loss
+C-005~AM-02~the wrong basis is out; "not minor", with section 1.6 as basis and the working sink named~the unit's own Telegram alert is lost for every critical state
+C-006~AM-03; IS-181~the unit's own selection rule added as source (6)~(6) the unit's own selection rule
+C-007~AM-04~corrected: with no MIS position the pass ends as NO_MIS before any cancel~the pass then ends as NO_MIS before any store read, cancel or order
+C-008~AM-04, EQ-18; sections 1.6, 14~both now "not considered: (a) fails"; the counts come from the script~no mechanism bounds the pass; a missing guard is not a failing mechanism
+C-009~AM-05~"shipped" replaced: in the baseline code, deployment not established; the design's dependency quoted~whether Block A was deployed is not established
+C-010~AM-05~the 16-character cut of the tag added~both passes reach the broker as "mis_autosq_pass_"
+C-011~AM-06~two failure modes stated; condition (b) rewritten for both~the restore has two modes and neither can re-place a stop
+C-012~AM-06~the empty side in the test for a resting stop, and the possible false "UNPROTECTED", added~compares each broker order's side with the empty side and can never match
+C-013~AM-06 (title)~"the module docstring"~the module docstring says it re-places the SL leg
+C-014~AM-07~PASS_1's lines L359-385 and PASS_2's L337-357 corrected~MIS L359-385 (PASS_1: attempt count, up to 3
+C-015~AM-07, AM-08, AM-25; IS-008~the gate's texts cited at MIS L573-590~both could fill" (MIS L583-584, IS-008)
+C-016~AM-07; IS-118~section 4E of the design named for the quoted words; the row's lines widened~the 03-Sep design, section 4E: "no blind retry after an ambiguous submission
+C-017~AM-07; IS-182~the source for part (iii) added~A pass that could not READ broker truth has not completed
+C-018~AM-07~the unbounded re-arm after a raise added~a PASS_2 that raises is re-armed with no bound
+C-019~AM-08~the unit's 10-Sep comments added as sources~REQUIRED, not ceremonial
+C-020~AM-08~the part-filled leg added as a second route~in part (CANCELLED with a filled quantity
+C-021~AM-08, AR-15, EQ-19~the design's rule "re-read before every exit" added~re-read
+C-022~AM-09~the further stale texts listed~MST L87
+C-023~AM-11~the docstring read in full; that part is now a MATCH part~a successful trade writes nothing, so the symbol stays unblocked (MATCH with MBL L14-15)
+C-024~AM-11; IS-192~the comment on the count cited~counted after the persist succeeded
+C-025~AM-11~"stops blocking" replaces "leave"~an entry is never removed from the store; it only stops blocking
+C-026~AM-23, AM-03~the test is the product alone; the segment case added~an MIS position in another segment is therefore a candidate
+C-027~AM-24; IS file~source corrected; a row for MIS L745-751 added~I:745-751
+C-028~AM-25~the two limits added~already terminal
+C-029~AM-27~the pause is skipped after a failed item~continue
+C-030~AM-29~MIS L330-331~MIS L330-331
+C-031~AM-13 (new ISSUE); section 13, row 8~new record~must be visible to /health like the EOD one
+C-032~AM-14 (new ISSUE); section 13, row 9~new record~verify/restore 15:08
+C-033~sections 1.6, 14, 15.3; AM-08, EQ-02, EQ-06, EQ-14, EQ-19, EQ-20~one reading stated; the three records that turn on it (AM-08, EQ-02, EQ-19) are "contested" with both outcomes~Two readings, and the label "KNOWN DEFECT contested"
+C-034~EQ-02~M22 quoted exactly; a soft kill asked for during the fire is a no-op; the HARD_KILL callers listed; (d) narrowed~is a no-op while EOD's is active
+C-035~EQ-03~the start window and the HALT gate added~a start between 08:00 and 18:15 (or with a bypass) runs a full fire
+C-036~EQ-23 (new ISSUE); section 13, row 11; IC-14~new record~the kill of the same day stops the restart before EOD's recovery can run
+C-037~EQ-42~MATCH limited to starts that pass the HALT gate; M22 quoted~HALT gate
+C-038~AM-04 (title)~start between 15:06 and 18:15 that passes the start gates~between 15:06 and 18:15 that passes the start gates
+C-039~EQ-21~the points corrected; condition (c) narrowed~when the process was down from before 15:15, or went down between 15:15 and 15:17
+C-040~EQ-04, EQ-39; IS-016~lines corrected; the unprotected positions added~the open positions then have no stop and no exit until a later try
+C-041~EQ-24 (new ISSUE); section 13, row 12~new record; cross-references in EQ-08, AM-10~fall in the 15:15-15:20 window
+C-042~EQ-09, EQ-35; IC-15~the Audit 5.2 source and the conflict with LD EOD6 added~Audit 5.2
+C-043~EQ-11~the three points added~The promotion's own `try` has the same defect
+C-044~EQ-12~wording corrected (sweep, clean-up, restart)~no poll of the running process moves the row
+C-045~EQ-32 withdrawn; EQ-13; sections 1.6, 9, 13 (row 6)~the MATCH is withdrawn; the fact is EQ-13, KNOWN DEFECT (provisional) given~because it reads trades in PENDING_FILL, while the trade of a working entry is PENDING
+C-046~EQ-13~premise corrected; merged with C-045 in one record~no code sets a trade to PARTIAL
+C-047~EQ-14~FIX-063 and FIX-182 added; the terminal status and the hard kill added; test restated; latent~so after PASS 1's write a late fill can no longer be recorded as OPEN
+C-048~EQ-15; IC-17~FIX-182 added; result "a conflict between sources"; (d) fails~FIX-182 supports the outcome
+C-049~EQ-16; IS file~LD EOD10 added; the 15:20 texts added~texts of a broker square-off at 15:20 remain
+C-050~EQ-17~(b), not (a), fails; the restart route named~that mechanism is not wired for EOD's orders in the process that places them
+C-051~EQ-18; IC-18~both texts quoted; the conflict stated; label "not considered: (a) fails" (see C-008)~two texts of FIX-182 conflict; the code follows the docstring
+C-052~EQ-33~Audit #6 is the source~Audit #6
+C-053~EQ-01~wording corrected; LD P2 added~LD P2
+C-054~EQ-25 (new ISSUE); section 13, row 13~new record~raise no alert of their own
+C-055~EQ-40~the gate clear that is not wired is named~A07 EG-02
+C-056~EQ-38~what each check does; nothing reads the mark or retries~EOD_EXIT_FAILED
+C-057~EQ-40~the P&L booked after the reset, and the source, added~RESET_PNL
+C-058~EQ-05, EQ-06, EQ-11 and the other EQ records named~quotations made exact or the marks dropped~INSERT OR REPLACE so recovery fire on same date overwrites the partial row
+C-059~AR-01~lines corrected; LD RC5 (c) added; test split~for the side test (d) also fails (LD RC5 (c)
+C-060~AR-02~L955 out; test in two halves~KNOWN DEFECT considered, in two halves
+C-061~AR-03~"sixteen steps"; LD RC12 and FIX-148 named; basis restated~"six reconciliation checks" for a cycle of sixteen steps
+C-062~AR-04; IS file~FIX-148 added with a MATCH part; A04 RD-08 named; the superseded proxy rule is stated in the intent-sources file, not as a conflict~the order of the three sources is FIX-148's
+C-063~AR-05; IS file~"minor" dropped; the two sources and the readers of `exit_reason` added~is read by EOD's daily summary message
+C-064~AR-06~CHECK1's own line; the stored row; the ERROR line; (d) holds~What remains is CHECK1's own log line for the trade
+C-065~AR-08; IS file~the W8 design and its build order added~W8
+C-066~AR-11~the LAYER 3 text and SYSTEM_MAP added; the single attempt stated and tested~the symbol is marked as handled before the cover is sent
+C-067~AR-12; IC-26~docstring and SYSTEM_MAP added with a MATCH part; last-slice P&L; the own-leg trigger~the full close later writes only the last slice's P&L
+C-068~AR-13; IS file~FIX-038's text added~FIX-038
+C-069~AR-14; section 13, row 6~rewritten: CHECK6 examines no working entry; the release route is latent~so it examines no working entry
+C-070~AR-15~the block list is a MATCH part; docstring quoted; repeated alert intended~the in-memory block list
+C-071~AR-16~"that the published rule says the broker rejects"~the published rule says the broker rejects
+C-072~AR-17; section 4.4, row 80~the 0.0 price added with A04 RD-12's test; the row points to AR-17~a quote without `last_price` arrives as 0.0
+C-073~AR-17, AR-37; IC-22; Q-04~the order type as MATCH part; the conflict with LD RC6 added~the code places a stop-limit SL, which replaces the SL-M
+C-074~AR-18~title and paths split between G5b and CHECK9~G5b can place a recovery SL, or a MARKET exit, on a position the square-off is closing
+C-075~AR-22; IC-20~the EXITING route, the sources and the test added~the stuck-EXITING route calls CHECK1 with no delivery test at all
+C-076~AR-23; AR-14; lead 5 (a)~title and interpretation corrected; sources added~so nothing resolves a timed-out (UNKNOWN_IN_FLIGHT) or crashed (PENDING) entry
+C-077~AR-25 (new ISSUE); AR-40; section 13, row 17~new record; AR-40 limited to its MATCH part~takes a live stop for a missing one
+C-078~AR-42 (now ISSUE); IC-21; Q-05~the conflict on the reaction recorded; label OPEN FOR RAMA~G3 alerts on capital drift but does not kill
+C-079~AR-44 (now ISSUE); section 13, row 22~the MATCH is withdrawn; KNOWN DEFECT contested~a delivery position carried from an earlier day never raises the warning
+C-080~AR-26 (new ISSUE); section 13, row 18~new record~sends a new full-size flatten in every 15 s cycle
+C-081~AR-27 (new ISSUE); section 13, row 19~new record~without testing whether the position still exists
+C-082~AR-28 (new ISSUE; contested); section 13, row 20~new record~recognises the system's own filled entry only while its trade is PENDING or PENDING_FILL
+C-083~AR-10, AR-13 and the other AR records named~quotations made exact or the marks dropped~Tier: UNRECOVERABLE (halt)
+C-084~EJ-12; SN-U02 (section 8.2.2); EJ-39; IS-240; sections 9, 13 (row 7)~the run record of 28-Jul-2026 stated (HISTORICAL); the deliberate points are out of the ISSUE~the run record states one run with `--commit` on 28-Jul-2026
+C-085~EJ-15 (new ISSUE); section 13, row 28~new record~but nothing reads the code
+C-086~EJ-02; SN-P03~second test added (A03 U-23); the further points numbered~Lost ERROR row: (c) fails
+C-087~EJ-03~(d) holds; (c) and (b) not established; the missing half added~a carried holding whose local trade is closed or absent is in neither symbol map
+C-088~EJ-04~no live order involved; basis named part by part~No live order is involved

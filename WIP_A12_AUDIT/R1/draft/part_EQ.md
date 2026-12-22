@@ -459,4 +459,4 @@ EQ records: ISSUE 28 (EQ-01 to EQ-21 and EQ-23 to EQ-29), UNKNOWN / NOT ESTABLIS
 
 ### 6.8 Draft questions about intent for Rama (plain wording; not asked here)
 
-- Q-03 (OPEN FOR RAMA; EQ-08, AR-16): When an exit of the end of the day, or an emergency exit of the reconciler, cannot use a limit price (no price available, or a limit has not filled in time), what should happen: a market order with a protection band, or stop and alert you?
+- Q-03 (OPEN FOR RAMA; EQ-08, AR-16): An exit of the end of the day, or an emergency exit of the reconciler, can be left without a working limit order in two cases: (i) no usable price is available; (ii) a limit order has not filled before its deadline. What should happen in each case: a market order with a protection band, or stop and alert you? The answer may be the same for both cases or different.

@@ -5,7 +5,7 @@ set -euo pipefail
 REPO=/home/user/algocore_system; W=/home/user/a12_work/audit; C=$W/commit; OUT=$C/package
 R=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
 T=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION
-SRC=$W/assembled_r1
+SRC=$W/assembled_r2
 SCAN=/mnt/project-files/a11/step11/package_v2/tools/scan_identifiers_step9_REV3.py
 AE=/home/user/a12_work/tools/v2/apply_edits.py
 BASE=b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a

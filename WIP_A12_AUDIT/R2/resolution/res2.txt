@@ -1,0 +1,73 @@
+C-089~EJ-06; IC-27, IC-28~MATCH parts split off; each part tested on its own~KNOWN DEFECT considered part by part
+C-090~EJ-08~minor (text); expected_alarms cited; the corrected report text named~The report text named in IA-P8-05 (a) was corrected before the baseline
+C-091~EJ-10; IC-09~the daily runbook named as the text that differs; the second conflict withdrawn~The daily runbook expects exit 4 for every restart with a soft kill of the same day
+C-092~EJ-11~the conditions of a rebuild added; the block list and the deferral clock are MATCH parts~ends a same-day start as HALT (exit 4) before the maps are rebuilt
+C-093~EJ-07~the selection of the runbook's query added~takes only trades with status CLOSED that were created today
+C-094~EJ-01~RPL L366 used; (d) also fails for the kill~standalone: log CRITICAL, manual intervention
+C-095~EJ-05; IS file~the 03-Aug measurement added~HONEST-VERIFY
+C-096~EJ-09~the two later reports of a missing heartbeat, and the marker, added~CRITICAL by the cron officer's evening report at 18:50
+C-097~EJ-32, EJ-06~the limit added (exception only)~An answer of `positions()` that is no dictionary, or an empty answer of `orders()`
+C-098~EJ-09; section 4.4, row 32; section 4.5, rows 22 and 23; section 4.6, row 6~the `--db` point added with A03 D-09, U-17, U-18~`--db` does not isolate a run of RP, EC, EVF or EBR
+C-099~EJ-11, EQ-17~quotation marks dropped~names `eod_squareoff` as
+C-100~section 4.7; section 4.4, rows 39, 90, 152; section 4.5, row 7; AM-11, EJ-04~the five inherited KNOWN DEFECT labels stated, counted with their owners~five inherited items carry KNOWN DEFECT (provisional) in their owner's AUDIT
+C-101~EQ-39; section 4.2, row 6; section 4.4, row 39; section 4.6, rows 11 and 12~MATCH for the normal route; the fallback as A03 P-01, inherited~the fallback for a failed write-ahead, EQ-39, KNOWN DEFECT (provisional) as A03 P-01, inherited
+C-102~EJ-11; AR-15; lead 2; HO-U02; section 4.4, row 90; section 13, row 5~the condition of A04 MO-09 added everywhere~only if the order is still OPEN at the first poll after the restart
+C-103~AM-16, EQ-29 (new ISSUEs, latent); AR-09; section 4.4, row 75~two new records; the wrong cross-reference corrected~every exit of the fire can be dropped with a WARNING
+C-104~AR-43; section 4.4, rows 134 and 136~A09 FL-13 and FL-19 stated as inherited ISSUEs (latent)~the whole map is stamped fresh after a partial refresh
+C-105~section 4.4 (the 18 rows named), sections 4.5 and 4.6 (the rows named)~each row now names the record that treats the owner's subject, or a result of its own~its text is A13's
+C-106~EQ-33, EQ-27, EJ-36, EQ-15, EJ-12; section 4.7~the inherited A12-owned issues named in the A12 records~A03 R-03 (EQ-27, EQ-33)
+C-107~section 4.2, second table~every A11 item ID answered on its own row~The A11 item IDs that these rows name, each with its A12 side
+C-108~sections 4.1, 4.4, 4.5~the search or the lines named in the rows that had none~the A12 code was examined at the statements, lines or search listed
+C-109~EJ-02, EJ-04, EJ-12, AR-02, EQ-11~the owner records' tests quoted; "orphaned" listed as not established~A03 U-04, inherited
+C-110~sections 1.5, 3; IS file~11 rows support no record: 4 searched only, 7 in search lists only~11 rows support no record
+C-111~IS file (the rows named) and the records that repeat the lines~lines or subjects corrected~I:25 rows
+C-112~IS file, section 5~the three cells completed~I:EJ
+C-113~IS-118, IS-122, IS-133, IS-162, IS-170; AM-01, AM-20~line ranges widened~I:IS-118
+C-114~IC-03; Q-02~limited to closing-auction stocks~the legacy notes give 15:25 for the others
+C-115~IC-01, IC-02~sources corrected~I:IC-01
+C-116~IS file, section 3; sections 3 and 11.3~IC-14 to IC-28 added; the reason stated for each conflict that is not put to Rama~The twenty-eight conflicts between sources
+C-117~IS file, section 4~the list of legacy attributions completed~I:CLASSIFY
+C-118~IS file, section 2.12; AM-05, AR-15, AR-16, EQ-23, EQ-25~rows added and used in the records~leaves no order row with payload, broker error and attempt number
+C-119~IS file, section 2.12 and its closing sentence~rows added for those used; the others listed as read and not used~I:Read during the check of the AUDIT and relied on by no record
+C-120~sections 1.6, 11, 14; AM-10, EQ-08, AR-13, AR-16, AR-17~OPEN FOR RAMA applied to Q-01 to Q-05 and their records; 10 records counted~OPEN FOR RAMA: AM-03 and AR-10 (Q-01)
+C-121~sections 1.6, 14, 15.3; every ISSUE record~one rule for conflicts: "considered: (d) fails"; a reason in every record~A conflict between the sources is one ground everywhere
+C-122~section 2.5~every record and MATCH row placed in the table~Each kind was looked for in every part
+C-123~field "Issue category" in parts AR and EJ; section 12~the six kinds named first, the detail in brackets~failure handling (an alert that cannot fire
+C-124~section 4.4, rows 1, 2 and 9; section 4.6, row 2~the A12 part of A01 C11, C13 and C35 answered~the reconciler's own 09:00-15:45 window
+C-125~section 10; AR-21, EJ-04~references, owners and the A14 and A01/A17 rows corrected~A14 (`scripts/alert_watcher.py`
+C-126~sections 9, 13~the STUDY statements listed as records observations; section 13 now has 29 rows~STUDY statements that the check showed to be incomplete or wrong
+C-127~section 11.1; EQ-18, AR-16~Q-01, Q-03 and Q-04 reworded (Q-03 again in Revision 2, section 8)~or an emergency exit of the reconciler, can be left without a working limit order
+C-128~header; section 16.3~the AUDITs opened are named; the others "through the handoff ledger only"~the other prior-topic records through the handoff ledger only
+C-129~AR-29 (new ISSUE; contested); AR-11; section 13, row 21~new record~takes the normal GTT sale of a carried delivery position for an over-sell
+C-130~AR-46 (new ISSUE; contested); AR-10; section 13, row 22~new record~rests on regular open orders only
+C-131~EQ-26 (new ISSUE); section 13, row 14~new record~without testing for an exit of the kill switch that is still working
+C-132~EQ-27 (new ISSUE); EQ-33; IC-19; section 13, row 15~new record; EQ-33 is a MATCH for the order of the steps only~EOD places its exit although a protective leg may still be live
+C-133~EQ-28 (new ISSUE; contested); EQ-05, EQ-41, EQ-44; section 13, row 16~new record~Failed reads, and exits that fail after they were placed, are not counted as failures
+C-134~AR-47 (new ISSUE); AR-12, AR-20; section 13, row 23~new record~is "left for retry", but after CHECK1 no code cancels it again
+C-135~AR-48 (new ISSUE); AR-39; section 13, row 24~new record~on one position reading, taken before the open trades are read
+C-136~AM-15 (new ISSUE); section 13, row 10~new record~blocks the MIS exit in both passes whatever its reason
+C-137~AR-01, AR-15, AR-17, EQ-09; IS file~the side taken from the trade stated in AR-15 and AR-17; sources added~the exit's side comes from the trade
+C-138~AR-49 (new ISSUE); section 13, row 25~new record~is dropped without a log line, an alert or a row
+C-139~AR-50 (new ISSUE); AR-45; section 13, row 26~new record~`reconciliation_log.success` is 1 for actions that failed
+C-140~EJ-14 (new ISSUE); EQ-15~new record; the STUDY already states the counting rules, so section 13 has no row for it~do not count a trade in EXITING as open
+C-141~AR-51 (new ISSUE); AR-35; section 13, row 27~new record~Nobody is told when the reconciler cannot do its work
+C-142~AR-42~the tolerance and its two sources added~above Rs 6,000 once a human symbol is noted
+C-143~EQ-18~the ownership test stated as it is~a position that a person opened in a symbol the system traded today
+C-144~AR-04, AR-12~the wrong label for an LTP price added~a last traded price is labelled "broker_trades"
+C-145~AR-15, AR-17~both branches added~when the emergency order is accepted but `insert_order` fails
+C-146~AM-01, AM-04~the three facts added~which the code says "must be VISIBLE"
+C-147~EJ-01~the effect added~would also replace the day's row that EBR wrote at 15:58
+C-148~EJ-41, EQ-46, AR-52 (new MATCH rows)~three rows added~EJ-41
+C-149~EQ-09, AR-10, AR-14, AR-23~the legacy records added as support~M-O4
+CA-001~AM-23~the out-of-date docstring named~ZA L1243-1252
+CA-002~AR-21; section 13, row 2~the two scripts that read the log named~gemini_log_review.py
+CA-003~EQ-36; IC-16~the conflict recorded~MARKET orders guarantee fill
+CA-004~EQ-05; IC-23~the source and the conflict added~One row per fire
+CA-005~EQ-42, EQ-43~the log levels of M22 stated~M22 L267-268 asks only for a WARNING
+CA-006~EQ-45, EQ-35~Audit 5.2 named for the quantity, M-O5 for the filter~M-O5
+CB-001~AR-44~the false warning after a sale added~a start later that day raises a false carry-over WARNING
+CB-002~AR-12; section 13, row 29~the second release of a slice added~the slice's P&L enters `fm_ledger` twice
+CB-003~AR-42; IS file~both RC8 texts have a row~I:RC8
+CB-004~EJ-06~the missing half of detection 3 added~the ledger half of detection 3
+CB-005~EQ-34, EJ-38, EJ-40; EJ-08; IC-25~the runbook's opposite text recorded~the daily runbook's opposite text, "Closes all open positions"
+CB-006~AR-42~the wrong label in the stored row added~still calls the expected broker net "local"

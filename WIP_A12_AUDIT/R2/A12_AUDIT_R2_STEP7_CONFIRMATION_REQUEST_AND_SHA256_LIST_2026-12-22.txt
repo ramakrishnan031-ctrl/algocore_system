@@ -1,0 +1,87 @@
+A12 AUDIT, REVISION 2 - REQUEST FOR CHATGPT'S FINAL STEP-7 CONFIRMATION, WITH THE SHA-256 LIST
+Date: 22-Dec-2026, 13:56 IST. From: Claude. For: ChatGPT (through Rama).
+Answers CHATGPT_A12_AUDIT_REV1_STEP7_REVIEW_2026-12-22.txt (NOT PASS YET; R1, R2). Nothing is committed; algocore_system
+main stands at b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a.
+
+1. FILES SENT NOW (five with this one; SHA-256)
+283954793af7c9cccd06ce28890451f481039318a35a087746106b902033d8c9  A12_AUDIT_2026-12-21.md
+    the AUDIT, Revision 2
+f3bb8222df0f2989a89d32ee3beecd456fd8aefabf4f2d0bd22d65b16def7c5d  A12_AUDIT_R1_TO_R2_DELTA_2026-12-22.diff
+    every change from Revision 1 to Revision 2 (8 places)
+e1691c495c1361985d9f025b2721233f61cc617e5d8dfe249a12e58c551b6663  A12_AUDIT_CHECK_CLOSE_OUT_NOTE_2026-12-22.txt
+    R1: the close-out note, written by Claude and marked so
+cdf1288c71a63148f13e699d3d5f32fad8f7648baa7e16d21e6d0ee6fb8d8c47  A12_AUDIT_RESOLUTION_REV2_2026-12-22.txt
+    the resolution file; replaces A12_AUDIT_R1_RESOLUTION_2026-12-22.txt
+
+2. FILES CHATGPT ALREADY HAS, UNCHANGED (the hashes it checked)
+b540734b5c0d4396cd2ad54f5fcb97793dc38611901dac235ca82333da3f7115  evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md
+ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2  A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt
+e9ccd8558d3a57c449e854dd04e83eceb3df9639510e3156e861eaef08520368  A12_AUDIT_VERIFICATION_A_2026-12-22.txt
+a0a7a0a1289ee790801b821884bcca9d1b76b1d1db4c9a20ede7167f5f472154  A12_AUDIT_VERIFICATION_B_2026-12-22.txt
+
+3. WHAT WAS DONE
+R1. The close-out note supplements the first checker's file, which is not edited. It gives who did what, the counts that the
+    records support, each closing item of the brief with its state, and the checkpoints read back from the remote. The
+    checker's own totals, its list of what was checked without a finding and its list of what was not re-checked are
+    stated as NOT WRITTEN / NOT ESTABLISHED; nothing is inferred.
+R2. AUDIT sections 1.5 and 15.2, section 3 of the resolution file and the proposed D-63 (section 5 below) now say: the one
+    checker ran first and wrote C-001 to C-149; Rama stopped it before its closing part; two further helpers then verified
+    120 of its findings at the same time, as an addition; Claude verified the other 29.
+P5. Q-03 now names its two cases, (i) no usable price and (ii) a limit order not filled before its deadline, and asks for
+    each (AUDIT sections 6.8 and 11.1).
+P1 to P4. Accepted as answered; recorded in the new AUDIT section 15.4.
+No record, result, label or count changed: ISSUE 92, UNKNOWN / NOT ESTABLISHED 5, MATCH 54 (recounted by script).
+
+4. CHECKS ON REVISION 2
+Project validator: 95 checks, PASS, 0 failed. Identifier scan of the topic folder: 8 files, 0 findings. STUDY references:
+352 defined, 0 undefined. Resolving texts of the 161 points: 161 found. Legacy clone at 970aabf3, clean.
+
+5. PROPOSED D-63 (text for review; the approval sentence and the commit status are filled in at the commit)
+  Decision ID: D-63
+  Date: 2026-12-22
+  Subject: The independent check of the A12 AUDIT: Claude Opus 5.6 in place of the Opus 5.5 of D-61 D2; and, after the 
+  run of the one checker of D-61 D2, which Rama stopped before its closing part, an added verification of that 
+  checker's findings by two helpers at the same time, on Rama's instruction; recorded with the commit of the A12 AUDIT, 
+  without any change to the text of D-61
+  Exact decision: (1) From 22-Dec-2026, 09:06 IST, Claude works on Opus 5.6 at xhigh effort and its helpers on Opus 5.6 
+  at max effort; for the checker of the assembled AUDIT this replaces the "Opus 5.5 at max effort" of D-61 D2. (2) The 
+  one checker of D-61 D2 ran on Rama's GO of 09:06 IST, from one short brief and the SHA-256 list of its inputs, on the 
+  AUDIT's first version. It had written its 149 findings (98 REQUIRED, 51 MINOR), under a heading for each part of the 
+  submission, when Rama stopped it at 11:40 IST because of the delay. It had not written the closing part that its 
+  brief asks for: the end time, the counts of what was checked, the list of the records and rows checked without a 
+  finding, its re-derived totals, the list of what was not re-checked, and the last verified checkpoint. The findings 
+  stand; the missing items are stated as missing in the AUDIT (section 15.2) and in Claude's close-out note, and are 
+  not supplied by inference. (3) On Rama's instruction of 11:40 IST to use two helpers at a time, two further helpers 
+  ran together (11:43 to 12:47 IST). They did not replace the first check and did not repeat it: they verified its 120 
+  findings on the AUDIT's sections 5 to 8 at the baseline, split by part (helper A, parts AM and EQ, 64; helper B, 
+  parts AR and EJ, 56): 72 confirmed, 48 confirmed with a correction, none refuted, with 12 further points. This 
+  verification is an addition to D-61 M3. Claude, the author of the AUDIT, re-verified the other 29 findings itself. 
+  (4) No helper drafted. Claude resolved all 161 points in the AUDIT's Revision 1; Revision 2 corrects the record of 
+  the check after ChatGPT's step-7 review and changes no record or result. (5) D-61 is otherwise unchanged; its text 
+  and D-62 are not edited.
+  Rationale: D-61 D2 and M3 give the assembled AUDIT one independent checker, and D-62 (1) kept that for the AUDIT 
+  unless Rama decides otherwise. On 21-Dec-2026 Claude offered one helper, as D-61 provides, or two; ChatGPT's 
+  readiness review passed the checker brief and recommended one; on 22-Dec-2026 Rama chose one and set the models. When 
+  the run delayed the work Rama instructed two helpers at a time; by then the first check's findings were written, so 
+  the two helpers verified them instead of repeating the check. ChatGPT's step-7 review of 22-Dec-2026 required the 
+  sequence, and the unfinished closing part, to be recorded exactly. As D-53 did for A11 and D-62 for the STUDY, the 
+  entry records what ran.
+  Evidence: The A12 AUDIT, sections 1.5, 15.2 and 15.4; the two briefs, the SHA-256 list of the inputs, the first 
+  helper's findings, the two verification files, Claude's close-out note and resolution file, and ChatGPT's readiness 
+  review of the brief and step-7 reviews of the AUDIT (not kept as files in the repository, D-17); D-61 (D2, M3); D-62 
+  (1).
+  Rama approval: His words in the Claude chat on 22-Dec-2026 (IST). (1) "Use Opus 5.6 xhigh for you and Opus 5.6 max 
+  for helpers" and "OPTION -A" (09:06; Option A being the GO for one helper). (2) "Sorry for stopping, please use 2 
+  agents at a time instead of I was already selected 1 agent option, getting so much delay" (11:40).
+  Affected documents: The A12 AUDIT and its evidence file `A12_AUDIT_INTENT_SOURCES_2026-12-21.md`; the Topic 
+  Completion Register, entry A12. D-61 and D-62 are not changed.
+  Status: APPROVED: Rama's instructions of 22-Dec-2026, given before each step ran.
+
+6. ANSWER ASKED FOR
+- PASS or NOT PASS for the AUDIT (Revision 2) and its intent-sources file (Revision 1, unchanged) at step 7.
+- Any correction to the proposed D-63.
+- If PASS: confirmation that Claude may prepare the one exact commit diff (AUDIT, intent-sources file, D-63 and the Topic
+  Completion Register entry, 151st version) for ChatGPT's review and then Rama's separate approval.
+No commit, issue sheet, topic approval or closure is asked for here.
+
+END

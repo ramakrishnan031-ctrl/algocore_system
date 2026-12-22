@@ -1,0 +1,53 @@
+A12 AUDIT, REVISION 1 - REQUEST FOR CHATGPT'S STEP-7 REVIEW, WITH THE SHA-256 LIST
+Date: 22-Dec-2026, 13:21 IST. From: Claude. For: ChatGPT (through Rama).
+Gate: Document 04, section 4, step 7; D-61, M3. The AUDIT is DRAFT and not committed; algocore_system main stands at
+b3bea6fd8f6a9c832e0c80fbc01cc60f8182ed8a.
+
+1. FILES (seven with this one; SHA-256)
+df9ebe24f99f9a7f13d00fbb8a6425b63c9f0467f49bc8eefd1acaf24df26dcf  A12_AUDIT_2026-12-21.md
+    the AUDIT, Revision 1 (review this)
+b540734b5c0d4396cd2ad54f5fcb97793dc38611901dac235ca82333da3f7115  evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md
+    its intent-sources file, Revision 1 (review this)
+7d8826bdf1b4b1a434a6e0ad4d2300babb012c5032c491e1945315427ddf7508  A12_AUDIT_R1_RESOLUTION_2026-12-22.txt
+    one line for each of the 161 points
+ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2  A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt
+    the check's findings C-001 to C-149
+e9ccd8558d3a57c449e854dd04e83eceb3df9639510e3156e861eaef08520368  A12_AUDIT_VERIFICATION_A_2026-12-22.txt
+    verification of the findings on parts AM and EQ
+a0a7a0a1289ee790801b821884bcca9d1b76b1d1db4c9a20ede7167f5f472154  A12_AUDIT_VERIFICATION_B_2026-12-22.txt
+    verification of the findings on parts AR and EJ
+The STUDY and its five evidence files are those of commit b3bea6fd (PUSH VERIFIED, 21-Dec-2026) and are not changed.
+
+2. WHAT CHANGED SINCE THE VERSION CHATGPT SAW (b9b34c82, b1100826)
+- The independent check gave 149 findings; two helpers and Claude verified them; none was refuted; all are applied, with
+  12 further points. The resolution file gives one line for each.
+- Totals now: ISSUE 92, UNKNOWN / NOT ESTABLISHED 5, MATCH 54; KNOWN DEFECT (provisional) given 4 (AM-02, AM-06, EQ-13,
+  EQ-21), contested 9; 183 intent-source rows; 28 conflicts; 5 draft questions for Rama.
+
+3. DEPARTURE FROM D-61 M3, ON RAMA'S INSTRUCTION
+ChatGPT recommended one checker, and Rama gave the GO for one (09:06 IST). At 11:40 IST Rama stopped the run because of the
+delay and instructed: "please use 2 agents at a time instead of I was already selected 1 agent option, getting so much
+delay". The one checker had covered its whole list by then. Two helpers then verified its findings on sections 5 to 8.
+Claude proposes to record this as D-63 in the same commit as the AUDIT (as D-62 did for the STUDY).
+
+4. POINTS ON WHICH CLAUDE ASKS FOR CHATGPT'S VIEW (AUDIT section 15.3)
+P1. The four KNOWN DEFECTs given (provisional): AM-02, AM-06, EQ-13, EQ-21.
+P2. The nine contested records and the reading of conditions (b) and (c) of the KNOWN DEFECT rule (AUDIT section 1.6 and
+    the table in section 15.3). Claude's proposal: keep them contested, with both outcomes stated, and let Rama choose
+    the reading on the one issue sheet. No result changes either way: all nine are ISSUE.
+P3. STUDY corrections (AUDIT section 13, rows 6 and 7): correct the committed STUDY now, or with the reconciled topic
+    record? Claude's proposal: with the reconciled topic record, so that there is no extra commit.
+P4. Section 12, the register proposal: the columns given now, and the rest at the register update (D-61, M5).
+P5. The wording of the five draft questions (AUDIT section 11.1), before the one combined issue sheet (D-61, M4).
+
+5. ANSWER ASKED FOR
+- PASS or NOT PASS for the AUDIT and its intent-sources file, with one list of REQUIRED and MINOR points, each with its
+  section or record.
+- A short answer to each of P1 to P5.
+- If PASS: confirmation that, after Rama's approval, Claude may prepare one commit with the AUDIT, the intent-sources
+  file, D-63 and the Topic Completion Register entry (151st version), for the exact-diff review.
+
+6. NOT ASKED FOR HERE
+No commit, no issue sheet, no topic approval or closure. No Phase 2 or development authority is created.
+
+END

@@ -38,3 +38,33 @@ A-027 | CARRIED | TB-S022 | - | -
 A-028 | PARTLY | TB-S032, TB-P05, STUDY 2, STUDY 4.1 rows 9 and 19, STUDY 5.1 | The second half of the condition, "or when the reset did not happen", is missing in three places that the finding names: STUDY 5.3 (both sentences on the daily loss), RR-S081 and RR-S082. They say without a condition that the day's figure is 0. TB-S032 holds the exception: the square-off can break off before its step 7, or the reset itself can fail, and the kill follows all the same (EOD L529-534; MAIN L796-814). | STUDY 5.3, "what a clear does not lift": "The day's loss is normally not among them: the square-off inside the daily-loss sequence sets it to 0 before the kill is stored; when that reset did not happen, it still counts (TB-S032, RR-S082)." STUDY 5.3, "causes that come back": "and the daily loss only when the losses booked after that reset reach the limit again, or at the next release of used capital when the reset did not happen". RR-S081: after "reach the limit again" add ", or when that reset did not happen". RR-S082: "so after a clear neither this check nor the pre-trade gate of the risk engine sees the old loss, unless that reset did not happen (TB-S032)".
 A-029 | CARRIED | KW-S046, KW-S050, KW-S051, STUDY 3.3 steps 2 and 4 | - | -
 A-030 | CARRIED | KW-S006, STUDY 3.1 | - | -
+A-031 | CARRIED | KW-S027 | - | -
+A-032 | CARRIED | KW-S082 | - | -
+A-033 | CARRIED | TB-S060 | - | -
+A-034 | CARRIED | TB-S012 | - | -
+A-035 | CARRIED | KW-S085, KW-S083 | - | -
+A-036 | CARRIED | TB-S071 | - | -
+A-037 | CARRIED | KW-S043, KW-S044, KW-S045, KW-P07, STUDY 3.3 (step 2 and the INTERPRETATION) | - | -
+A-038 | CARRIED | KW-S045, TB-S064, STUDY 3.3 (FACT on exits and the INTERPRETATION) | - | -
+A-039 | CARRIED | KW-S055, STUDY 3.3 step 6 | - | -
+A-040 | CARRIED | KW-S049, TB-S051, KW-S045 | - | -
+A-041 | CARRIED | KW-S053, KW-P07, STUDY 3.3 (second INTERPRETATION) | - | -
+A-042 | CARRIED | KW-S088, STUDY 6.5, IH section 8 row 24 | - | -
+A-043 | PARTLY | KW-S070, TB-S021, TB-S022, TB-S023, TB-S028, STUDY 3.2, STUDY 4.1 rows 1 and 2, STUDY 4.4 | Small: "row 3 correspondingly". Row 3 of STUDY 4.1 lacks the clause that row 2 has. TB-S023 says that a time-out neither counts nor resets, but no statement says that an error of one kind leaves the count of the other kind as it is. | STUDY 4.1 row 3: "3 authentication errors, over all orders, without a successful poll between them; time-outs and other errors in between neither count nor reset". TB-S023, second sentence: "A time-out neither counts nor resets, and an error of one kind leaves the count of the other kind as it is (OM L640-689, L702-703)."
+A-044 | CARRIED | TB-S025, TB-P11, STUDY 4.1 (FACT on affected operations) | - | -
+A-045 | CARRIED | TB-S022, RR-S044 | - | -
+A-046 | CARRIED | KW-S065, TB-S031, STUDY 2 (sixth point; life table), STUDY 3.6, RR-S013, RR-S014 | - | -
+A-047 | CARRIED | KW-S040, KW-S082, KW-P10, STUDY 3.3 (last FACT) | - | -
+A-048 | CARRIED | KW-S054, RR-S031 | - | -
+A-049 | CARRIED | TB-S063, TB section 1 row 13, STUDY 3.2, STUDY 4.1 row 17 | - | -
+A-050 | CARRIED | TB-S080, STUDY 4.1 row 18 | - | -
+A-051 | PARTLY | TB-S082, STUDY 4.1 (note below the table, in part) | Small. STUDY 4.1 says that two counters "give up a single entry". It names neither check 6 of the reconciler nor that it releases the entry's capital, and the second counter gives up a waiting signal, not an entry (EG L435-455). TB-S082 has the same loose word ("Two act on an entry"). | STUDY 4.1: "Other failure counters raise no kill. Two act on one entry or signal: check 6 of the reconciler marks an entry FAILED and releases its capital, and the entry gate gives up a waiting signal (without a source at the committed settings). The others only log or alert (TB-S082)." TB-S082: "Two act on one entry or signal: ..."
+A-052 | CARRIED | KW-S048 | - | -
+A-053 | CARRIED | STUDY 7.4 (row "flatten finished or given up"), KW-S041, KW-S054 | - | -
+A-054 | CARRIED | IH section 2 row 88, TB-S036 | - | -
+A-055 | CARRIED | KW-S089, KW-S025, KW-S053, RR-S031, STUDY 3.3 (INTERPRETATION), STUDY 6.1, STUDY 6.5 | - | -
+A-056 | CARRIED | TB-S054, KW-S046, STUDY 4.1 row 14 | - | -
+A-057 | CARRIED | TB-S027, TB-S028, STUDY 4.4 (one word there is too general: line Q2-10) | - | -
+A-058 | PARTLY | KW-S052, STUDY 3.3 step 4, STUDY 4.3 (row "no price") | The last point of the text for KW-S052: that the question what should happen to an exit without a usable price is open as A12-03. No A13 file names A12-03. My first text was not exact enough: A12-03 asks it for the exits of the end of the day and for the reconciler's emergency exit (Open Issues Register L7983; A12 record L573), not for the kill switch's own flatten. | KW-S052, after "whether one was refused is UNKNOWN": "What should happen to an exit that has no usable price is OPEN for the exits of the end of the day and of the reconciler (A12-03); that question does not name the flatten of the kill switch."
+A-059 | CARRIED | KW-S053 | - | -
+A-060 | CARRIED | KW-S049 | - | -

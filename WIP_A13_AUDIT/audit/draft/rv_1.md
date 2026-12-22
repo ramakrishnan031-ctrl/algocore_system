@@ -9,7 +9,7 @@
 - **Severity or impact:** not minor: after a HARD_KILL the next day trades although nobody has looked at its cause.
 - **Owner:** A13 (A01 handed IC-27 over: "A13's to raise").
 - **Cross-reference:** RR-P01; A01 S-05, C7b, IC-27; A12 EJ-10 (the operator documents; group TG10, unchanged); BK-03, KE-17.
-- **Rama:** his decision is on record and is not asked again; the two premises are put on the issue sheet.
+- **Rama:** his decision is on record and is not asked again; whether the analysis was a condition of it is question Q-02 (section 10.1).
 
 ##### RV-02 — The same-day clear of a scheduled kill looks at the first stored cause and at three trade statuses only (ISSUE)
 - **Area and flow:** `auto_clear_scheduled_kill` (KS L366-429; MAIN L2262-2265).
@@ -87,7 +87,7 @@
 - **Severity or impact:** not minor. Occurrence: UNKNOWN / NOT ESTABLISHED (RR-U02).
 - **Owner:** A13; A12 (EQ-23, the recovery that cannot run, unchanged); A10 (AX-01) and A12 (AR-23), entries in flight, unchanged.
 - **Cross-reference:** RR-P07; IC-15; KE-07, RV-06; A12 EQ-23.
-- **Rama:** the choice between HALT and a start that manages positions was left open in the legacy records; it goes on the issue sheet.
+- **Rama:** the choice between HALT and a start that manages positions was left open in the legacy records: question Q-01 (section 10.1).
 
 ##### RV-08 — `resume.sh` stops the service before it looks at the kill and reports success whatever the start does (ISSUE)
 - **Area and flow:** RSH L24-41 with CKS L55-79.
@@ -126,7 +126,7 @@
 - **Severity or impact:** not minor: the alarm built for a silent day is off in the most ordinary form of it. Occurrence: UNKNOWN / NOT ESTABLISHED.
 - **Owner:** A13 (what the stored state means: an old kill, an automatic kill); A15 (the check); A14 (the messages).
 - **Cross-reference:** RR-P10; IC-12; BK-07; A01 C25; A04 TT-42, TT-43.
-- **Rama:** the contested reading goes on the issue sheet.
+- **Rama:** the contested reading (KD-3, section 10.2).
 
 ##### RV-11 — The readers of the stored kill do not agree on what an unreadable row means (ISSUE)
 - **Area and flow:** the start, the clear script, the health server, the metrics, the morning checks, the liveness check (RR-S070, RR-S098).

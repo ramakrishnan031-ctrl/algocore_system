@@ -48,7 +48,7 @@
 - **Severity or impact:** not minor: an emergency stop by a person is not possible without giving up the management of open positions.
 - **Owner:** A13; A15 (the control screen); A12 (`fire_now`).
 - **Cross-reference:** TB-P10; IC-09; A01 IS-9.14 and A06 WI-25 (addresses that never existed); RV-14.
-- **Rama:** not needed to classify.
+- **Rama:** not needed to classify; what he wanted at the end is question Q-03 (section 10.1).
 
 ##### BK-05 — Limits of the kill that A13 owns stand in the code only: the flatten's retry times and its two-hour end, and the 30 minutes of the token check (ISSUE (minor))
 - **Area and flow:** KS L85, L1075-1108, L2017; MAIN L3394; beside them the configured limits of the same family (TB section 10).

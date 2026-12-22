@@ -37,7 +37,7 @@
 - **Cross-reference:** KW-P03; A12 EJ-08 (which reason stands after 15:17); TB-S063 (the evening script stores nothing under an active kill).
 - **Rama:** not needed to classify.
 
-##### KE-04 — The counter of "consecutive" API failures is never set back, so three counted failures over the whole life of the process raise the kill (ISSUE)
+##### KE-04 — The counter of "consecutive" API failures is never set back, so three counted failures over the whole life of the process raise the kill (ISSUE; KNOWN DEFECT contested)
 - **Area and flow:** `record_api_failure` and `record_success` (KS L791-885), called by the signal processor.
 - **Issue category:** logic and calculation; intended against actual (examined: flow and state).
 - **Intended behaviour and source:** "api_failure_threshold consecutive failures" (KS L27-28, IS-004), "Reset the consecutive API failure counter on any successful API call" (KS L883), M18 L87-96 "Counter resets on any successful API call" (IS-074), CFG L355-357 "consecutive API failures before auto soft_kill" (IS-053), the test of the reset (IS-201), "3+ consecutive broker API failures" (IS-153). HISTORICAL; every source agrees.
@@ -48,7 +48,7 @@
 - **Severity or impact:** not minor: entries are blocked for the rest of the day. Occurrence: UNKNOWN / NOT ESTABLISHED (TB-U02).
 - **Owner:** A13; A07 (the caller; RP-01, unchanged).
 - **Cross-reference:** KW-P04; A04 RL-02 (A04-29); A07 RP-01 (one signal can add three counts).
-- **Rama:** not needed to classify.
+- **Rama:** the contested reading (KD-1, section 10.2).
 
 ##### KE-05 — When the write of the state fails, a HARD_KILL neither changes the state nor starts the flatten (ISSUE)
 - **Area and flow:** `hard_kill` (KS L721-753) and `_persist_state` (KS L934-1002).

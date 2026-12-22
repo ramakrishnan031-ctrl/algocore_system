@@ -35,7 +35,7 @@
 - **Severity or impact:** not minor: an intraday position can stay open under a HARD_KILL. Occurrence: UNKNOWN / NOT ESTABLISHED.
 - **Owner:** A13.
 - **Cross-reference:** KW-P07, KW-P10; IC-16; KE-07; KE-14 (the texts).
-- **Rama:** the contested reading goes on the issue sheet.
+- **Rama:** the contested reading (KD-2, section 10.2).
 
 ##### KE-10 — The flatten takes the broker's acceptance of an exit for the exit itself: it removes the stop and the target first, does not follow the order to its fill and reports the position as flat (ISSUE)
 - **Area and flow:** the exit of one trade (KS L1855-1909) and of a swept position (KS L1985-2011); the closing line (KS L1246-1249); what follows in the reconciler.

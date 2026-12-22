@@ -1,0 +1,23 @@
+A12 topic package approved by Rama (D-64)
+
+The approval commit of topic A12, on Rama's approval of 22-Dec-2026 after
+ChatGPT's review of every package file (PASS, no required correction).
+
+The A12 RECONCILED TOPIC RECORD added as the topic's authoritative document,
+marked APPROVED; the STUDY, the AUDIT (Revision 2) and the six evidence files
+marked APPROVED, their content unchanged except one missing comma added in the
+AUDIT's "Related documents" line.
+Decision Register, forty-sixth version: D-64, the approval, with Rama's
+decisions on the record's section 22.1: P1 (a), the STUDY's content stays as
+committed and the record applies the AUDIT's 29 corrections; P2 (a), the four
+KNOWN DEFECT labels keep the word "provisional"; P3 (a), A12 may close with
+A12-01 to A12-15 open and five records UNKNOWN / NOT ESTABLISHED.
+Audit Findings Register (eightieth version) and Open Issues Register
+(eighty-ninth version): the A12 source lines, the AFR entries line and
+A12-15's "Raised with Rama" field record the approval. Topic Completion
+Register (hundred-and-fifty-third version): A12 APPROVED BY RAMA.
+No finding, classification, treatment, issue status or count changed. A12
+closes once ChatGPT has verified this commit; its open items stay open and
+no Phase 2 work is authorised.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

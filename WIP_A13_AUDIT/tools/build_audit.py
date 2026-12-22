@@ -53,7 +53,7 @@ for k,t in ev.items():
 pts=rows('audit/tpl/points.txt'); have={r[0] for r in pts}
 G['T_POINTS']=tab(['Point or item','A13 record'],pts)
 print('POINTS NOT IN TABLE',sorted(x for x in allpts-have if x not in('IH-P01','IH-P02')),'EXTRA',sorted(have-allpts))
-ptxt=' '.join(' '.join(r[1:]) for r in pts); G['NOPOINT']=' and '.join(r for r in order if r not in ptxt)
+ptxt=' '.join(' '.join(r[1:]) for r in pts); _np=[r for r in order if r not in ptxt]; G['NOPOINT']=', '.join(_np[:-1])+' and '+_np[-1]
 G['T_QUESTIONS']=tab(['No.','Subject','Records'],rows('audit/tpl/questions.txt'))
 # kinds
 K=['intended against actual','logic and calculation','flow and state','failure handling','consistency across components','weakness']
@@ -126,8 +126,8 @@ def earlier(p):
         elif m.group(6)=='.': cur=None
         elif m.group(5) and cur:
             c=m.group(5)
-            if c in known[cur] and re.match(r'[A-Z]{2}-\d\d$|[CSBWM]-?\d+[a-z]?$|EQ-|R1[89]$',c): out.setdefault(cur,set()).add(c)
-    return ', '.join('%s %s'%(k,', '.join(sorted(out[k],key=lambda x:(re.sub(r'\d.*','',x),int(re.search(r'\d+',x).group()),x)))) for k in sorted(out)).replace(', A','; A')+'; and of the Open Issues Register '+', '.join(sorted(op))
+            if c in known[cur] and re.match(r'[A-Z]{2}-\d\d$|[CSBWM]-?\d+[a-z]?$|EQ-|R1[89]$',c) or (c in known[cur] and cur in('A02','A03') and re.match(r'[A-Z]-\d\d$',c)): out.setdefault(cur,set()).add(c)
+    return '; '.join('%s %s'%(k,', '.join(sorted(out[k],key=lambda x:(re.sub(r'\d.*','',x),int(re.search(r'\d+',x).group()),x)))) for k in sorted(out))+'; and, of the Open Issues Register, '+', '.join(sorted(op))
 for p in ['KE','BK','RV']: G[p+'_EARLIER']=earlier(p)
 def fill(t,g):
     return re.sub(r'\{\{(\w+)\}\}',lambda m:g[m.group(1)] if m.group(1) in g else V.get(m.group(1),m.group(0)),t)

@@ -1,0 +1,1768 @@
+{
+ "items": [
+  {
+   "sec": 4,
+   "cells": [
+    "1",
+    "AU1, 5.5",
+    "the reconciler named as backstop in OP comments; the post-restart fill with no rebuilt fill-map entry (A12's adoption); a comment mirroring the reconciler's terminal statuses",
+    "RC-S050, RC-S064, RC-S067, RC-S071",
+    "A"
+   ]
+  },
+  {
+   "sec": 4,
+   "cells": [
+    "2",
+    "AU2, 6.5",
+    "the recovery adoption's `needs_tgt_retry` flag; G5b's SL against a queued exit retry; broker orders with no local row; closure classification of an emergency fill stored as EOD_SQUAREOFF; stuck EXITING",
+    "RC-S017, RC-S023, RC-S026 to RC-S028, RC-S052 to RC-S057, RC-S064, RC-S065",
+    "A"
+   ]
+  },
+  {
+   "sec": 4,
+   "cells": [
+    "3",
+    "AU3, 7.5",
+    "U-06's EOD rule; checks 8 and 9; `eod_cleanup` step 3 and the `smart_tgt_state` rows",
+    "SN-S022, RC-S047 to RC-S049, RC-S050, RC-S062",
+    "A"
+   ]
+  },
+  {
+   "sec": 4,
+   "cells": [
+    "4",
+    "AU4, 8.5",
+    "stuck-EXITING resolution of a flatten whose fill closes no trade (XF-09); the remainder after a partial exit fill (XF-27); the reverse position after the close (XF-30); closure classification (XF-31, XF-58, IS-465); the backstop for routes that leave a trade open (XF-18, XF-19, XF-32); the EOD square-off (XF-08, XF-48), its restart split included; SEM reading no square-off state (XF-03); the re-protection and capital backstops (XF-60, XF-61)",
+    "RC-S017, RC-S023, RC-S028, RC-S033, RC-S038 to RC-S040, EM-S041, INV-S022",
+    "A"
+   ]
+  },
+  {
+   "sec": 4,
+   "cells": [
+    "5",
+    "AU5, 9.5",
+    "the GTT monitor's call sites and cadence in ORC; the delivery exclusion and its \"spurious\" SL comment; G5b and CHECK9 consequences",
+    "RC-S004, RC-S006, RC-S065, RC-S066",
+    "A"
+   ]
+  },
+  {
+   "sec": 4,
+   "cells": [
+    "6",
+    "AU6, 10.5",
+    "the reconciler's publishes after a failed financials write; the EOD module's write-ahead row, step-6 publish and recovery fire",
+    "RC-S018, EM-S041, EM-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "1",
+    "A01",
+    "C11",
+    "ISSUE; AGREED in part",
+    "Market-open, holiday, time, token and path rules are repeated with different rules.",
+    "EM-S001, SN-S058",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "2",
+    "A01",
+    "C13",
+    "ISSUE; AGREED",
+    "Workers start before the last checks and the reconciliation.",
+    "RC-S003, EM-S065",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "3",
+    "A01",
+    "C14",
+    "ISSUE; AGREED",
+    "The stop-signal handlers are set only after 7 to 12 threads have started; no failed start runs \u2026",
+    "EM-S012, EM-S036, RC-S003",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "4",
+    "A01",
+    "C15",
+    "ISSUE; AGREED",
+    "The late start-up steps are unguarded; a failure there leaves the workers and the webhook \u2026",
+    "RC-S003, EM-S065",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "5",
+    "A01",
+    "C16",
+    "ISSUE (with a MATCH part); AGREED",
+    "The \"boot order\" flag is set even when the reconciliation failed.",
+    "RC-S003, RC-S005",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "6",
+    "A01",
+    "C19",
+    "ISSUE; AGREED",
+    "Several workers have no stop method; servers and pools are never stopped; no thread is waited \u2026",
+    "EM-S012, EM-S036, RC-S003",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "7",
+    "A01",
+    "C23",
+    "ISSUE; AGREED",
+    "Fixed 14:45 and 09:15 times; the warning lists delivery positions and omits part-filled trades.",
+    "EM-S045, EM-S048",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "8",
+    "A01",
+    "C23 (e) and (g)",
+    "ISSUE; AGREED",
+    "Fixed 14:45 and 09:15 times; the warning lists delivery positions and omits part-filled trades.",
+    "EM-S045, EM-S048",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "9",
+    "A01",
+    "C35",
+    "ISSUE; AGREED in part",
+    "Special sessions: not traded on weekends or evenings; also, a malformed special-session entry \u2026",
+    "EM-S038",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "10",
+    "A01",
+    "C41",
+    "ISSUE; AGREED",
+    "No kill check after the second reconciliation.",
+    "RC-S003",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "11",
+    "A01",
+    "B-36",
+    "ISSUE; AGREED",
+    "The market-calendar search is capped at 30 days, against its specification's 10.",
+    "EM-S038",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "14",
+    "A01",
+    "M-12",
+    "ISSUE; AGREED",
+    "Several event descriptions do not match the code that sends them.",
+    "RC-S043, EM-S041",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "15",
+    "A01",
+    "M-16",
+    "ISSUE; AGREED",
+    "Conflicting statements on the broker's order-tag length; recovery relies on a 16-character tag.",
+    "RC-S050, RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "16",
+    "A01",
+    "M-19",
+    "ISSUE; AGREED",
+    "Thirteen error types are defined outside the central error module.",
+    "EM-S008",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "17",
+    "A01",
+    "M-20",
+    "ISSUE; AGREED",
+    "Several error types are never raised.",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "22",
+    "A02",
+    "L-06",
+    "ISSUE; AGREED",
+    "The MIS timing defaults are the values the 03-Sep change replaced",
+    "EM-S001, EM-S008",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "25",
+    "A02",
+    "F-11",
+    "ISSUE; AGREED",
+    "`main.py --config` overrides the configuration directory only for some readers",
+    "SN-S011, SN-S051",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "26",
+    "A02",
+    "F-14",
+    "ISSUE; AGREED",
+    "`.env.example`, the template for `.env`, omits 20 names that the code reads, among them names \u2026",
+    "SN-S002, SN-S010, SN-S040",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "29",
+    "A02",
+    "K-12",
+    "ISSUE; AGREED",
+    "Consumer-side floors and fallbacks replace values that the loader accepts",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "32",
+    "A03",
+    "D-09",
+    "ISSUE; AGREED",
+    "A script run with `--db` records its heartbeat to the default relative path, not to that \u2026",
+    "SN-S004",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "33",
+    "A03",
+    "D-14",
+    "ISSUE; AGREED",
+    "The EOD TRUNCATE checkpoint: the FIX-088 guard cannot activate, a block can hold its thread \u2026",
+    "EM-S041",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "36",
+    "A03",
+    "H-10",
+    "ISSUE; AGREED",
+    "Comments, banners and defaults that differ from the DDL or from what the writers do",
+    "SN-S015, SN-S032, SN-S056",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "38",
+    "A03",
+    "H-17",
+    "ISSUE; AGREED",
+    "Tables written but never read in non-test code",
+    "SN-S100",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "39",
+    "A03",
+    "P-01",
+    "ISSUE; AGREED",
+    "`update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback \u2026",
+    "EM-S041",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "41",
+    "A03",
+    "P-06",
+    "ISSUE; AGREED",
+    "Order terminal and open sets differ from the order state machine's",
+    "RC-S067, SN-S021, SN-S030",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "42",
+    "A03",
+    "P-08",
+    "UNKNOWN / NOT ESTABLISHED; UNKNOWN / NOT ESTABLISHED (no treatment)",
+    "UNKNOWN: `fail_recovery_trade` excludes PENDING_FILL while the recovery states and the other \u2026",
+    "RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "43",
+    "A03",
+    "P-11",
+    "ISSUE; AGREED",
+    "Callers combine separately committed range calls; a stop between them leaves partial state, in \u2026",
+    "RC-S011 to RC-S020",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "44",
+    "A03",
+    "P-28",
+    "MATCH; FACT; HISTORICAL (AUDIT row; no AFR finding)",
+    "Reservation lookup / EOD11 (`docs/locked_decisions.yaml` L1530 to L1543, 2026-04-17): \"the \u2026",
+    "RC-S019",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "47",
+    "A03",
+    "Q-14",
+    "ISSUE; AGREED",
+    "Date filters and time stamps: eight `DATE()` filters against the store's own M-K1 rule, \u2026",
+    "SN-S013, SN-S030",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "51",
+    "A03",
+    "R-02",
+    "ISSUE; AGREED",
+    "Raw `trades` status writes without a from-state predicate: the trigger stops only terminal \u2026",
+    "RC-S045",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "56",
+    "A03",
+    "R-09",
+    "ISSUE; AGREED",
+    "Order and trade status sets are copied as literals in the runtime raw SQL and differ between \u2026",
+    "RC-S067, SN-S021, SN-S030, SN-S053",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "62",
+    "A03",
+    "U-22",
+    "ISSUE; AGREED",
+    "`eod_broker_reconcile.py`: two upserts in separate transactions; `persist` and `close` \u2026",
+    "SN-S056, SN-S062",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "68",
+    "A04",
+    "CL-29",
+    "MATCH; FACT; INTERPRETATION (AUDIT row; no AFR finding)",
+    "The paper or live path, and so whether a client is built, in the three reconcile scripts \u2026",
+    "SN-S010, SN-S040, SN-S052",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "69",
+    "A04",
+    "AU-01",
+    "ISSUE; AGREED",
+    "`load_token` and `is_token_valid` against their contract: a non-UTF-8 file raises, non-object \u2026",
+    "SN-S010",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "70",
+    "A04",
+    "OA-08",
+    "ISSUE; AGREED",
+    "`place_order` marks the internal order FAILED on every SDK exception, timeouts included, while \u2026",
+    "EM-S056, RC-S050",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "71",
+    "A04",
+    "OA-14",
+    "ISSUE; AGREED",
+    "Tags at the chokepoint: the adapter's comment gives a 20-character limit and says matching is \u2026",
+    "EM-S027, RC-S050",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "74",
+    "A04",
+    "RD-04",
+    "ISSUE; AGREED",
+    "Response parsing outside any `try`: raw Python exceptions, neither translated nor logged by \u2026",
+    "RC-S008",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "75",
+    "A04",
+    "RD-05",
+    "ISSUE; AGREED",
+    "`get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, \u2026",
+    "EM-S049, EM-S060",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "76",
+    "A04",
+    "RD-06",
+    "ISSUE; AGREED",
+    "`get_margins` turns an unexpected response, or an absent field, into 0.0 with no marker",
+    "RC-S059",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "79",
+    "A04",
+    "RD-09",
+    "ISSUE; AGREED",
+    "A field present with the value `None`: three conventions across the reads (the string \"None\", \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "80",
+    "A04",
+    "RD-12",
+    "ISSUE; AGREED",
+    "`get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some \u2026",
+    "EM-S051, RC-S055",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "89",
+    "A04",
+    "RL-06",
+    "ISSUE; AGREED",
+    "No request limit is shared across processes: nine script clients use no limiter, three scripts \u2026",
+    "SN-S053",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "90",
+    "A04",
+    "MO-09",
+    "ISSUE; AGREED",
+    "Rehydration's one-step bring-forward cannot reach OPEN, PARTIAL or TRIGGER_PENDING from \u2026",
+    "RC-S071",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "92",
+    "A04",
+    "MO-13",
+    "ISSUE; AGREED",
+    "A failed or timed-out cancel is handled six different ways; on the two PARTIAL paths the order \u2026",
+    "EM-S059, RC-S014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "93",
+    "A04",
+    "MO-23",
+    "ISSUE; AGREED",
+    "The state machine's texts: \"Single source of truth\" for a machine no component reads, \"8\" \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "95",
+    "A04",
+    "PR-07",
+    "ISSUE; AGREED",
+    "While `force_intraday_only` is on, `place_order` coerces every intent other than the exact \u2026",
+    "EM-S056, RC-S050",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "99",
+    "A04",
+    "CG-05",
+    "ISSUE; AGREED",
+    "Every round trip is costed as a BUY at the entry and a SELL at the exit, so for a SHORT trade \u2026",
+    "RC-S018, RC-S038",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "100",
+    "A04",
+    "CG-06",
+    "ISSUE; AGREED",
+    "One calculator, three sources for its `product`: the normal exit path derives it from the \u2026",
+    "RC-S015, RC-S018",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "101",
+    "A04",
+    "CG-07",
+    "ISSUE; AGREED",
+    "The fail-open zero: a costing failure books `charges = 0.0` and a gross `pnl_delta`, as E4's \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "102",
+    "A04",
+    "CG-08",
+    "ISSUE; AGREED",
+    "CHECK4 costs each partly closed slice as a full round trip, so the entry order's leg and its \u2026",
+    "RC-S038, RC-S039",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "103",
+    "A04",
+    "CG-12",
+    "ISSUE; AGREED",
+    "Tick rounding exists twice (the slippage module's helpers and \u2026",
+    "EM-S061",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "104",
+    "A04",
+    "CG-15",
+    "UNKNOWN / NOT ESTABLISHED; UNKNOWN / NOT ESTABLISHED (no treatment)",
+    "UNKNOWN: in Live every stored charge is an estimate from configured rates (on CHECK1, CHECK4 \u2026",
+    "RC-S016",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "106",
+    "A05",
+    "XC-04",
+    "ISSUE; AGREED",
+    "Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each handled separately \u2026",
+    "EM-S051, EM-S061",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "107",
+    "A06",
+    "EV-04",
+    "ISSUE; AGREED",
+    "Placement timeout: a failing kill-switch call or `TIMEOUT` write sends the reservation to the \u2026",
+    "RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "110",
+    "A06",
+    "XA-01",
+    "ISSUE (minor); AGREED",
+    "Which refusals leave a `signals` row, and the status names readers expect: the receiver's \u2026",
+    "SN-S023",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "117",
+    "A08",
+    "FC-03",
+    "ISSUE (minor); AGREED",
+    "Nothing is ever removed from either cache: the fetcher's `_mem` and the zone cache's `_store` \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "120",
+    "A08",
+    "RT-08",
+    "ISSUE (latent); AGREED",
+    "The end-of-day clear writes no status: the cleared signals keep `RETEST_WAITING` with no final \u2026",
+    "EM-S041",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "121",
+    "A08",
+    "RT-09",
+    "ISSUE (minor, latent), with a MATCH part; AGREED",
+    "The divert's and the monitor's bookkeeping: three separate writes after the memory insert, \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "122",
+    "A08",
+    "RT-14",
+    "ISSUE (minor, latent); AGREED",
+    "The monitor writes its final rejections and its confirmation in the `RETEST_*` family, which \u2026",
+    "SN-S023",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "125",
+    "A09",
+    "PD-05",
+    "ISSUE (minor, latent); OPEN QUESTION",
+    "`marketable_limit_price`'s \"Raises\" omits the negative-buffer error, and its result is not \u2026",
+    "EM-S061, RC-S036",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "126",
+    "A09",
+    "PD-14",
+    "ISSUE (latent), with MATCH parts; OPEN QUESTION",
+    "Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_derive_prices` \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "129",
+    "A09",
+    "FL-06",
+    "ISSUE, with MATCH parts; OPEN QUESTION",
+    "`commit_to_used` is single-shot per reservation and treats a commit for an absent record as \u2026",
+    "RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "131",
+    "A09",
+    "FL-09",
+    "ISSUE, with MATCH parts and latent parts; OPEN QUESTION",
+    "`release_used` frees the committed margin of the caller's bucket and quantity, with no check \u2026",
+    "RC-S019, RC-S046",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "133",
+    "A09",
+    "FL-12",
+    "ISSUE, with a MATCH part; OPEN QUESTION",
+    "Reservations can stay held with no holder: after a violation in `reserve`, a failing status \u2026",
+    "EM-S044",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "134",
+    "A09",
+    "FL-13",
+    "ISSUE (latent); OPEN QUESTION",
+    "The unrealized MTM carries one freshness stamp for the whole map: a refresh that updates one \u2026",
+    "RC-S063",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "135",
+    "A09",
+    "FL-16",
+    "ISSUE; OPEN QUESTION",
+    "A03 P-11's A09 side: (1) after a stop or failure between CHECK1's claim and `release_used`, \u2026",
+    "RC-S011 to RC-S020",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "136",
+    "A09",
+    "FL-19",
+    "ISSUE (latent), with MATCH parts; OPEN QUESTION",
+    "Numeric inputs that the lifecycle does not validate: a NaN top-up would pass the `<= 0` test \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "140",
+    "A09",
+    "LR-05",
+    "ISSUE; OPEN QUESTION",
+    "A replayed RESERVE-only record (an OPEN or PARTIAL trade whose chain has a RESERVE row and no \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "141",
+    "A09",
+    "LR-06",
+    "ISSUE; OPEN QUESTION",
+    "Partial closes are invisible to the replay: an OPEN or PARTIAL trade's chain never shows its \u2026",
+    "RC-S038",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "142",
+    "A09",
+    "LR-07",
+    "ISSUE; OPEN QUESTION",
+    "The replay trusts the open-trade read: a trade returned twice (two ENTRY order rows, with no \u2026",
+    "SN-S054",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "143",
+    "A09",
+    "LR-08",
+    "ISSUE; OPEN QUESTION",
+    "A trade that the replay skips (no signal ID, no RESERVE row, no chain rows, or no product and \u2026",
+    "RC-S026",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "144",
+    "A09",
+    "LR-09",
+    "ISSUE (minor), with MATCH parts; OPEN QUESTION",
+    "What the ledger records against what the boot rebuilds: the replay's scope follows the later \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "146",
+    "A09",
+    "LR-17",
+    "ISSUE; OPEN QUESTION",
+    "The carry fields are set only by the rehydrate and never reduced when a carried position \u2026",
+    "RC-S066",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "148",
+    "A09",
+    "GA-02",
+    "UNKNOWN / NOT ESTABLISHED; no treatment",
+    "UNKNOWN: the governor's measure of a strategy's day (today's gross P&L of the trades whose \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "150",
+    "A10",
+    "AS-02",
+    "ISSUE; OPEN QUESTION",
+    "Exceptions that are not `BrokerError` subclasses (an unknown protocol's `ValueError`, the \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "151",
+    "A10",
+    "AS-07",
+    "ISSUE, with MATCH parts; OPEN QUESTION",
+    "The only durable record before submission is the trades row: the entry `orders` row is written \u2026",
+    "RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "152",
+    "A10",
+    "AS-08",
+    "ISSUE, with MATCH and UNKNOWN parts; OPEN QUESTION",
+    "`_handle_placement_failure`: the \"ORDER REJECTED\" alert runs before the broker cancel, against \u2026",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "153",
+    "A10",
+    "AL-01",
+    "ISSUE, with a MATCH part; OPEN QUESTION",
+    "Events that find no fill-map entry are dropped by all three handlers with no log, alert or \u2026",
+    "RC-S071",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "154",
+    "A10",
+    "AL-02",
+    "ISSUE; OPEN QUESTION",
+    "A failed fill-timeout cancel (route R5) reaches A10 as a zero-fill FAILED: A10 releases the \u2026",
+    "RC-S045",
+    "A"
+   ]
+  },
+  {
+   "sec": 5,
+   "cells": [
+    "155",
+    "A10",
+    "AL-03",
+    "ISSUE; OPEN QUESTION",
+    "A failed first-PARTIAL or stuck-partial cancel (routes R3 and R4) publishes nothing: A10 keeps \u2026",
+    "EM-S045",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "3",
+    "A02",
+    "K-15",
+    "33 notifier call sites ignore the YAML alert settings",
+    "a caller of the notifier",
+    "EM-S032, EM-S033, SN-S033, SN-S051",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "4",
+    "A02",
+    "K-32",
+    "`broker_limits.yaml`: the 429 sequence and the connect timeout are \u2026",
+    "a script owner",
+    "SN-S010, SN-S040, SN-S052",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "5",
+    "A03",
+    "H-04",
+    "\"Immutable\" and \"Append-only\" tables are updated and deleted by their \u2026",
+    "the end-of-day clean-up",
+    "SN-S022, SN-S023",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "6",
+    "A03",
+    "H-09",
+    "The terminal-state trigger covers status UPDATEs only, while its \u2026",
+    "the transitions",
+    "RC-S013, RC-S038",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "7",
+    "A03",
+    "H-11",
+    "Time stamps are stored in five forms against the header's single \u2026",
+    "a reader and writer of time stamps",
+    "SN-S013, SN-S024",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "10",
+    "A03",
+    "P-09",
+    "ENTRY-leg multiplicity: the sources disagree and the methods resolve \u2026",
+    "a consumer of the ENTRY join",
+    "RC-S015, RC-S019",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "11",
+    "A03",
+    "P-10",
+    "Docstrings and comments of the range that differ from the code",
+    "the CHECK1 log text",
+    "RC-S013",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "12",
+    "A03",
+    "Q-03",
+    "`system_events` vocabulary: two required types are never written, two \u2026",
+    "recovery (event types)",
+    "EM-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "13",
+    "A03",
+    "Q-09",
+    "Status setters without a from-state predicate or a match check (GTT, \u2026",
+    "the order reconciliation status (CHECK9)",
+    "RC-S047, RC-S048",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "14",
+    "A03",
+    "Q-22",
+    "Eight methods without a non-test caller, two of them with docstrings \u2026",
+    "the reconciliation readers",
+    "SN-S056, SN-S059",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "15",
+    "A03",
+    "R-01",
+    "OrderManager is documented as the owner of all `trades` and `orders` \u2026",
+    "its raw writers",
+    "RC-S013, RC-S038, EM-S062, SN-S021",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "16",
+    "A03",
+    "R-12",
+    "`DATE()` on IST-offset text in the runtime raw SQL yields the UTC date",
+    "owner (EOD `_human_order_symbols_for_date`)",
+    "EM-S063",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "20",
+    "A03",
+    "U-09",
+    "`eod_cleanup.py`: retention and date inputs are not validated before \u2026",
+    "owner",
+    "SN-S023",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "22",
+    "A03",
+    "U-17",
+    "Dry runs documented as writing nothing to the database record a \u2026",
+    "a script owner",
+    "SN-S004",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "23",
+    "A03",
+    "U-18",
+    "Other dry runs also record heartbeats",
+    "a script owner",
+    "SN-S004",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "25",
+    "A03",
+    "G-23",
+    "Host-clock dates in file names and marker checks, against the single \u2026",
+    "a writer of dated file names",
+    "SN-S071",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "26",
+    "A03",
+    "G-29",
+    "UNKNOWN: retention of `data_store/` script families with no clean-up",
+    "a script family with no clean-up",
+    "SN-S071",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "29",
+    "A04",
+    "CS-03",
+    "The callers answer the same adapter exception classes in different \u2026",
+    "its exception handlers",
+    "RC-S005, RC-S008, RC-S010, EM-S017",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "32",
+    "A04",
+    "PR-08",
+    "One order, two resolutions: the adapter resolves the coerced intent \u2026",
+    "the reconciler's exit rows",
+    "RC-S036, RC-S050",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "33",
+    "A04",
+    "PR-14",
+    "UNKNOWN: what a successful CO bracket cancel establishes about the \u2026",
+    "a caller of the CO cancel",
+    "EM-S053, EM-S054",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "35",
+    "A08",
+    "RT-21",
+    "Runtime facts of the V2 retest path that do not survive: whether the \u2026",
+    "point (8): the EOD fire and parked candidates (runtime)",
+    "EM-S041",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "36",
+    "A09",
+    "PD-04",
+    "`calc_sl_limit_price`'s \"Always > 0 for a positive trigger\" fails for \u2026",
+    "a caller of the helpers",
+    "RC-S055",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "37",
+    "A09",
+    "RE-11",
+    "The \"active\" set's exclusions at the A09 checks (A03 P-07's and \u2026",
+    "routes that leave PENDING and UNKNOWN_IN_FLIGHT trades",
+    "RC-S044, RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "39",
+    "A09",
+    "LR-02",
+    "The seed and the 09:15 sync accept any broker figure: no guard for a \u2026",
+    "G3's zero guard",
+    "RC-S059",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "42",
+    "A11",
+    "RQ-50",
+    "After an accepted emergency order, a failure in the persist, \u2026",
+    "stuck-EXITING recovery and CHECK1",
+    "RC-S011, RC-S026",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "43",
+    "A11",
+    "XF-38",
+    "Runtime facts of the structure-exit and exit-fill paths that static \u2026",
+    "runtime facts on its side",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "44",
+    "A11",
+    "GT-06",
+    "No lock is shared by the fill path, the exit retry, the monitor and \u2026",
+    "the reconciler's thread and lock",
+    "RC-S005, RC-S070",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "46",
+    "A11",
+    "GT-17",
+    "The GTT route writes neither closure axis although the closure \u2026",
+    "closure classification, the contract's writer",
+    "RC-S017, RC-S024, INV-S022",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "48",
+    "A11",
+    "GT-25",
+    "An exception inside a monitor pass abandons the remaining rows and \u2026",
+    "the callers' handling",
+    "RC-S006, RC-S008",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "50",
+    "A11",
+    "LC-02",
+    "No per-trade lock or in-flight exit marker is shared by the A11 exit \u2026",
+    "G5b and the reconciler",
+    "RC-S052 to RC-S056, RC-S070",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "51",
+    "A11",
+    "LC-03",
+    "On every A11 placement the broker call precedes the local record, so \u2026",
+    "the reconciler's orphan handling",
+    "RC-S030 to RC-S034",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "52",
+    "A11",
+    "LC-06",
+    "The shutdown routine stops the A11 managers and the reconciler before \u2026",
+    "its workers at shutdown",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 6,
+   "cells": [
+    "53",
+    "A11",
+    "LC-08",
+    "The final handlers of the A11 escaping-exception routes write log \u2026",
+    "ORC's comment on relayed CRITICAL lines",
+    "\u2014",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "1",
+    "A01-13",
+    "C23 (R17, remaining part)",
+    "Were the helper threads meant to follow special sessions (13a), and was the \u2026",
+    "history OPEN QUESTION; treatment AGREED",
+    "EM-S007, EM-S045, EM-S048",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "2",
+    "A01-18",
+    "C35 (R11)",
+    "How were weekend or evening special sessions (for example Muhurat trading) \u2026",
+    "history OPEN QUESTION; treatment AGREED",
+    "EM-S007, EM-S038",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "3",
+    "A01-19",
+    "C41 (R24)",
+    "Was the kill check meant to cover the second synchronous reconcile?",
+    "history OPEN QUESTION; treatment AGREED",
+    "RC-S003",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "4",
+    "A02-11",
+    "K-07 (the SL-offset part)",
+    "Was the crash-recovery path's fixed stop-loss limit offset (the constant \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S055",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "5",
+    "A03-06",
+    "P-04",
+    "Was \"last updated\" (`updated_at`) of a manually closed trade's exit figures \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S018",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "6",
+    "A03-10",
+    "D-09",
+    "where were heartbeats of a `--db` run meant to be written? A: To the live \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "SN-S004",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "8",
+    "A03-16",
+    "H-04",
+    "were these statements meant to be enforced by the database (no update or delete \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "SN-S022, SN-S023",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "9",
+    "A03-17",
+    "H-06, H-07, H-08, H-10",
+    "were the comment-listed status values meant to be enforced by the database (a \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "SN-S014, SN-S032, SN-S042, SN-S056",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "11",
+    "A03-21",
+    "H-33",
+    "was the `DEFAULT 'COMPLETE'` intended? A: Yes (for example, for single-shot \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "EM-S041, EM-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "12",
+    "A03-22",
+    "P-01",
+    "was the completion update meant to signal a missing row so that the fallback \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "EM-S041",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "13",
+    "A03-28",
+    "P-03",
+    "which guard was intended? A: The row guard, as the docstring says (write only \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S017",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "14",
+    "A03-29",
+    "P-03 (a part derived from that AUDIT \u2026",
+    "was this write meant to stamp `updated_at`? A: Yes, like the other writes. B: \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S017",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "15",
+    "A03-30",
+    "R-02",
+    "were these unchecked writes meant to differ from the checked ones? A: No; every \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S045, EM-S062",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "16",
+    "A03-31",
+    "R-03",
+    "were the end-of-day CANCELLED writes meant to be guarded in the same way? A: \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "SN-S021, RC-S067",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "17",
+    "A03-34",
+    "P-06, R-09, P-36",
+    "were these different lists meant to differ? A: No; all were meant to follow the \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S014, RC-S067, SN-S021, SN-S030",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "18",
+    "A03-35",
+    "P-08",
+    "was PENDING_FILL meant to be left out of `fail_recovery_trade`? A: Yes (left to \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "20",
+    "A03-37",
+    "Q-22, P-21",
+    "were these methods kept as planned interface, or left over? For (a): A: Kept, \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "SN-S056",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "21",
+    "A03-39",
+    "H-07, Q-05",
+    "which values were intended? A: The current writer's (OK, VARIANCE). B: The \u2026",
+    "history OPEN QUESTION; treatment not asked",
+    "SN-S042, SN-S056",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "23",
+    "A03-44",
+    "D-14",
+    "was the end-of-day caller meant to pass the live feed, so that the FIX-088 \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "EM-S041",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "24",
+    "A03-46",
+    "G-29",
+    "what retention was intended for (a) the evidence backup copies (one copy of \u2026",
+    "history OPEN QUESTION; treatment not asked",
+    "SN-S071",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "25",
+    "A04-16",
+    "OA-08",
+    "When a placement timed out, so that it was not known whether the broker had \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S050, RC-S064",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "26",
+    "A04-17",
+    "OA-16, OA-15 related",
+    "Was the protected-MARKET band (commit `8f9afe0`, 10-Sep-2026) meant to stay \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "EM-S027, EM-S056, SN-S090, SN-S091",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "27",
+    "A04-19",
+    "RD-07",
+    "Were broker statuses that are not final, other than \"OPEN\" and \"TRIGGER \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S044, SN-S053",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "28",
+    "A04-20",
+    "RD-05, RD-06",
+    "When the broker returned a response of an unexpected shape, was the adapter \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "EM-S049, RC-S059",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "29",
+    "A04-25",
+    "MO-13",
+    "When a cancel failed because the broker call timed out (not because the broker \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "EM-S024, RC-S014",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "30",
+    "A04-28",
+    "RL-06",
+    "Were the scripts that call the broker with the same account outside the trading \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "SN-S012, SN-S041, SN-S053",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "31",
+    "A04-34",
+    "CG-05",
+    "Was the calculator's convention (a BUY at the entry price and a SELL at the \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S018",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "32",
+    "A04-36",
+    "CG-08",
+    "CHECK4 charges each partly closed slice a full round trip, entry leg included. \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S038",
+    "A"
+   ]
+  },
+  {
+   "sec": 7,
+   "cells": [
+    "33",
+    "A04-37",
+    "PR-05",
+    "Was `ProductResolver.intent_for` meant to replace the literal \u2026",
+    "history OPEN QUESTION; treatment AGREED in part",
+    "RC-S015",
+    "A"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+A13 AUDIT CARRY CHECK - HELPER B
+Task: compare findings B-001 to B-077, one at a time and in full, with the corrected AUDIT and the corrected intent-sources file; then check the new or changed text of AUDIT sections 1 to 4 and 7 to 13 and of the intent-sources file (rows IS-244 to IS-275, conflicts IC-01 to IC-20, sections 1, 4 and 5).
+Date of work (IST): 23-Dec-2026. Status: IN PROGRESS.
+Files checked: AUDIT = A13_AUDIT_2026-12-22.md (corrected); IS file = evidence/A13_AUDIT_INTENT_SOURCES_2026-12-22.md (corrected). "L" with a number after one of these two names is a line of the CORRECTED file; "old L" is a line of first_version/.
+Input: all seven hashes of SHA256_LIST.txt agree. Baselines confirmed: 970aabf3c78d777d9d34549e021f7c8e756c7bdb and 42ea5a156b01ee3ff134f3d846686187193662d3.
+File names in short as in AUDIT 1.7.
+
+PART 1. THE 77 FINDINGS
+Format: ID | FULL, PART or MISSING | where in the corrected file | the missing or wrong point, or "-" | proposed text, or "-"
+
+B-001 | FULL | AUDIT section 11, row RV-02 (L1227); IS file section 5, row "Function and variable names" (L392) | - (both places say `auto_clear_scheduled_kill`, the method of KS L366; the wrong name stands nowhere in the two files any more) | -
+B-002 | FULL | RV-02, Cross-reference (L921); section 2.2 (L76-77) agrees | - | -
+B-003 | FULL | RV-34, code path (L1114) | - (KS L397-404 is the test, L431-441 the count; read again) | -
+B-004 | FULL | RV-02, Severity (L919) | - (all three points: CFG L47 is `entry_end` "15:00"; the square-off inside the daily-loss sequence is named; the label "minor for entries" is gone, section 12 counts no minor record in RV) | -
+B-005 | FULL | RV-05, title, Area and behaviour (b) (L950, L951, L955); section 9, row A01 (L1151) | - (the lead counts four routes instead of three with a wider (a); right: MAIN L2822-2825, L3894-3899, L4285-4293 and a kill raised by the stop) | -
+B-006 | FULL | RV-05, behaviour (L955) | - (the worker runs on in all four cases; the answer to A01-11 holds all four refused calls: KS L1629-1640, L2012-2013) | -
+B-007 | FULL | RV-08, behaviour (a) (L994) | - | -
+B-008 | FULL | RV-09, title (L1002); section 11 (L1234) | - | -
+B-009 | FULL | RV-09, behaviour, first FACT (L1007) | - | -
+B-010 | FULL | RV-01, behaviour, second premise (L903) | - | -
+B-011 | FULL | RV-01, intended behaviour (L901) | - (one premise with the decision; the comment of FIX-127 as a second one, named as an older change; SYSTEM_MAP L1746-1754 says that the clear "already worked") | -
+B-012 | FULL | RV-04, behaviour (b) and (d) (L942), evidence RR-S103 (L943) | - | -
+B-013 | FULL | RV-04, title (L937); section 11 (L1229) | - | -
+B-014 | FULL | RV-13, behaviour (L1059), code path (L1058) | - (the three leftovers and their results are there; the end of the second state is not exact in the finding's own text and was carried with it: R-B01) | -
+B-015 | FULL | RV-13, title (L1054) and last FACT (L1059); section 11 (L1238) | - | -

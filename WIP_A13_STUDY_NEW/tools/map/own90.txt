@@ -79,7 +79,7 @@ A09|LR-02|A HARD_KILL at 09:15 or at a boot is stored; it goes at the next day's
 A09|LR-04|A boot that fails in the replay stores a HARD_KILL and starts a flatten.|RR-S023|R
 A09|LR-08|The flatten marks trades EXITING, which the replay then leaves out.|KW-S053, RR-S031|R
 A09|LR-11|The invariant's reason text names no bucket.|TB-S051, TB-S055|R
-A09|LR-14|Three log-only events of the three fund-manager sources, without a smaller or larger one between them, trip the soft kill; repeated calls are no-ops.|TB-S050, KW-S030|R
+A09|LR-14|Three log-only events of the three acting sources (two of the fund manager, one of the reconciler), without a smaller or larger one between them, trip the soft kill; repeated calls are no-ops.|TB-S050, KW-S030|R
 A09|LR-15|The stored reason names no record.|TB-S050, TB-S055|R
 A09|GA-02|No A13 code writes a closed trade; its only trade write is EXITING on a live one.|KW-S054, KW-S057|R
 A10|AS-02|`is_active("entry")` raises only for an unknown word.|KW-S020|R

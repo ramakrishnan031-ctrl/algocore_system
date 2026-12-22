@@ -14,6 +14,17 @@ tl=sum(x[1] for x in r); tb=sum(x[2] for x in r); td=sum(x[3] or 0 for x in r); 
 sys.path.insert(0,"/home/user/a13_work/s2/tools")
 from frag import frags
 M,S=frags("/home/user/a13_work/s2/study/evidence",LEG,10)
+# line references that stand without a file abbreviation, or in a table, in the KW, TB and RR files (checked by hand, helper B line B-048)
+ADD={"main.py":([(360,378),(657,685),(688,724),(727,752),(756,817),(820,843),(1764,1772),(2476,2476),(3005,3010),(3952,3955),(3960,3961)],["TB-S010"]),"broker/order_monitor.py":([(530,588)],[]),"orders/eod_squareoff.py":([(1736,1887)],[])}
+def merge(p,extra,gap=10):
+    have=[tuple(int(n) for n in re.findall(r"\d+",x)) for x in M[p].split(", ")]
+    out=[]
+    for a,b in sorted([(h[0],h[-1]) for h in have]+extra):
+        if out and a<=out[-1][1]+gap: out[-1][1]=max(out[-1][1],b)
+        else: out.append([a,b])
+    return ", ".join(f"L{a}-{b}" if b>a else f"L{a}" for a,b in out)
+for p,(rng,st) in ADD.items():
+    M[p]=merge(p,rng); S[p]+= [s for s in st if s not in S[p]]
 itf=[l.split("|") for l in open("/home/user/a13_work/s2/tools/itf.txt",encoding="utf-8").read().strip().split("\n")]
 A13={x[0] for x in own}; listed=[x[0] for x in itf]
 assert len(set(listed))==len(listed)

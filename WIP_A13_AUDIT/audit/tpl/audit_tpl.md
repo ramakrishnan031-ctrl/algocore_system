@@ -36,7 +36,7 @@ All lines are at `970aabf3`. Which commit production ran is UNKNOWN / NOT ESTABL
 
 - The seven steps of Document 08, section 6: from the STUDY's statements to the sources of the intent in every family of Document 04, section 5.1; every route of a flow; defaults, limits and constants; every kind of Document 04, section 5.3; then a result with every field of section 5.4.
 - Claude did the fieldwork and wrote this file and the intent-sources file. No helper drafted any part. Every record was saved to the temporary branch `wip/a13-audit` when it was written; that branch is never merged (D-17).
-- The code lines that a record cites were read again at the baseline for the AUDIT. Read-only scripts checked the {{N_IS}} rows of the intent-sources file against the lines they name and every quotation in the records against the text of the source files, and made the counts, the "Cited by" column and the tables of sections 2, 4, 11 and 12.
+- The code lines on which a record rests were read at the baseline, for the STUDY or for this AUDIT, and the check of section 13.2 opened them again. Read-only scripts checked the {{N_IS}} rows of the intent-sources file against the lines they name and every quotation in the records against the text of the source files, and made the counts, the "Cited by" column and the tables of sections 2, 4, 11 and 12.
 - Independent check: section 13.2.
 
 ### 1.6 Results, labels and the KNOWN DEFECT rule
@@ -67,7 +67,7 @@ The project's rule, word for word: "Never write passwords, API secrets, tokens, 
 
 {{T_POINTS}}
 
-IH-P01 and IH-P02 (the inherited items) are section 4. Records that no point names: KE-12, KE-15 and KE-20 come from inherited items and the statements; the others that a point does not list are MATCH rows for the rest of the scope.
+IH-P01 and IH-P02 (the inherited items) are section 4. ISSUE records that no point names: {{NOPOINT}}, which come from inherited items (section 4.1). The other records that a point does not list are MATCH rows for the rest of the scope.
 
 ### 2.3 The direction's 30 questions
 

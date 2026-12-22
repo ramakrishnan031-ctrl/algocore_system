@@ -53,6 +53,7 @@ for k,t in ev.items():
 pts=rows('audit/tpl/points.txt'); have={r[0] for r in pts}
 G['T_POINTS']=tab(['Point or item','A13 record'],pts)
 print('POINTS NOT IN TABLE',sorted(x for x in allpts-have if x not in('IH-P01','IH-P02')),'EXTRA',sorted(have-allpts))
+ptxt=' '.join(' '.join(r[1:]) for r in pts); G['NOPOINT']=' and '.join(r for r in order if r not in ptxt)
 G['T_QUESTIONS']=tab(['No.','Subject','Records'],rows('audit/tpl/questions.txt'))
 # kinds
 K=['intended against actual','logic and calculation','flow and state','failure handling','consistency across components','weakness']

@@ -2,7 +2,7 @@ A12 AUDIT CHECK: VERIFICATION OF THE FIRST CHECKER'S FINDINGS, HELPER B
 Date: 22-Dec-2026 (IST)
 Model: claude-opus-5-6, effort max
 Start: 22-Dec-2026 11:43 IST (web Date header 06:13:55 GMT)
-End: in progress (checkpoint 3: C-129, C-059 to C-099)
+End: in progress (checkpoint 4: C-129, C-059 to C-099, C-130, C-134, C-135, C-137 to C-140)
 Share: C-129 (first), C-059 to C-099, C-130, C-134, C-135, C-137 to C-142, C-144, C-145, C-147, C-148, C-149 (56 findings; parts AR and EJ and the missed issues in them)
 Input files (SHA-256 as I saw them at the start):
 - A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt: ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
@@ -329,12 +329,126 @@ Text (new record; number AR-nn as the AUDIT assigns it):
   - Rama: not needed to classify.
 Text (AR-11): replace "latent: needs an oversell residual in a non-MIS product" by "not latent: AR-nn shows a normal route to a negative CNC row"; the word "(latent)" in the title and the severity basis change with it.
 
+C-130 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: ORC L1986-2006 answers "not naked" only when `broker_orders_fn` returns an order on the opposite side with `trigger_price` > 0. MAIN L3134 passes `broker_adapter.get_open_orders`, which reads `kite.orders()` and keeps OPEN and TRIGGER PENDING orders (ZA L1898-1923); a GTT is not in that list. L1852-1868 then sends the WARNING "no local trade and NO protective stop at the broker". The comment L1850-1851 says "A human position WITH its own protection stays silent (FIX-182 unchanged)". The legacy records agree: IA L1774-1795 (IA-P5-06), `docs/expected_alarms.md` L262-275 ("GTT-blind"; "FALSE every time it fired"), `docs/audit/ledger_3a_9_5_step1_03aug2026.md` L318-330, `docs/MASTER_PENDING_01-Aug-2026.md` L1662. The AUDIT's AR-10 (L1178) says only "a WARNING naked alert once". No other record holds the point.
+Correction: (1) "an operator's holding": a carried holding is not in `positions()` (ORC L862-863), so the GTT case is a delivery position on its buy day only. (2) The legacy gives two different causes for the five alerts of 31-Jul: "held deliberately, each with a verified GTT" (`ledger_3a_9_5_step1` L327; `expected_alarms.md` L267-268) and the delivery sale of that day (IA L1778-1784; IA-P8-04, IA L2756-2760: quantity -3 for each). The quantities support the sale. Both causes are false alerts.
+Text (new record; number AR-nn as the AUDIT assigns it):
+  Title: CHECK2's WARNING "NO protective stop at the broker" rests on regular open orders only: a delivery position protected by a GTT, and the negative CNC row of a delivery sale, are both reported as naked (ISSUE)
+  - Area and flow: `_position_is_naked` and the WARNING of `_check2_orphan_adoption` (ORC L1846-1868, L1986-2006).
+  - Issue category: alerts (a false statement); intended against actual.
+  - Intended behaviour and source: ORC L1850-1851: "A human position WITH its own protection stays silent (FIX-182 unchanged)"; docstring L1990-1991: the default "keeps an operator's own protected manual orders silent" (new IS row). HISTORICAL.
+  - Actual code path: ORC L1852-1868, L1986-2006; MAIN L3134; ZA L1898-1923.
+  - Actual behaviour and effective value: FACT: only OPEN and TRIGGER PENDING regular orders with a trigger price on the opposite side count as protection; a GTT and the product are not looked at. INTERPRETATION: an operator's delivery position with a GTT gives the WARNING on its buy day; a delivery sale gives it as a "short" without a stop. It is sent once a day for each symbol.
+  - Evidence: RC-S031; HISTORICAL: IA-P5-06 (IA L1774-1795), IA-P8-04 (IA L2756-2768), `docs/expected_alarms.md` L262-275, `docs/audit/ledger_3a_9_5_step1_03aug2026.md` L318-333 (new IS rows): five alerts on 31-Jul, all false; the records differ on the cause (a held basket with GTTs, or the sale of that day).
+  - Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered. GTT case: (a), (b) and (d) hold; (c) has two readings: "its own protection" in general (then (c) holds), or a regular stop order only, which is all that the docstring describes ("a long needs a SELL stop", L1987-1988; then (c) fails). If the first reading is accepted the result is KNOWN DEFECT (provisional); otherwise it is not given. Sale case: (c) not established (no intent source names it; the broker's row is known from HISTORICAL records only).
+  - Severity or impact: not minor: the alert states a fact about the broker that is false; it changes no order, close or capital figure.
+  - Owner: A12 (ORC).
+  - Cross-reference: AR-10; the record from C-129 (the same negative CNC row); IS-133 (add L262-275).
+  - Rama: not needed to classify.
+
+C-134 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: ORC L1692 says "any other error -> leave alone for retry; log ERROR" and L1757 logs "left for retry". CHECK1 sets CLOSED_MANUAL first (L1230-1231) and cancels afterwards (L1275), so the trade is not read again (L978-981). I followed every other caller of `cancel_order`. The exit-fill handler returns at its double-close guard (OP L2379-2385) before the sibling cancel (L2433-2438). EOD step 3b and the MIS unit read OPEN and PARTIAL trades (SS L1162, L1197), the kill switch OPEN, PARTIAL and PENDING_FILL (KS L93, L1696-1705). The order monitor skips exit legs (OM L551, L828). None reaches the leg of a CLOSED_MANUAL trade; the sweep only writes CANCELLED (ORC L472-536). CHECK4's text "Old SL/TGT cancelled; G5b will re-place at new qty" (L2520) does not depend on the result of L2506.
+Correction: (1) With the committed adapter a broker error does not raise: ZA L1060-1074 returns every failure of the broker call, a timeout included, as `success=False`. Such a leg is logged ERROR, marked ambiguous, and the close alert is the CRITICAL text ("Why: ambiguous_cancel_reason"). Only the rate limiter's wait, outside the `try` (ZA L1058), can raise (A04 PR-12); only then can the INFO text "Closed by OUR OWN ... leg" go out while the other leg is live. (2) "Never tried again" holds for CHECK1. After CHECK4 the trade is still open, so the leg is met again when the other leg fills (OP L4511-4531), at EOD step 3b, by the MIS unit or by the kill; the reconciler itself does not try again. (3) KNOWN DEFECT for the missing retry: "not considered" (section 1.6: a missing guard is not a failing mechanism).
+Text (new record; number AR-nn as the AUDIT assigns it):
+  Title: A protective leg whose cancellation fails is "left for retry", but after CHECK1 no code cancels it again; it can stay live at the broker and is later written CANCELLED; CHECK4's alert says "Old SL/TGT cancelled" whatever the broker answered (ISSUE)
+  - Area and flow: `_cancel_orphaned_orders_for_trade` (ORC L1671-1763) in CHECK1 and CHECK4.
+  - Issue category: intended against actual; failure handling; alerts.
+  - Intended behaviour and source: ORC L1692 and L1757 (retry); L2503-2505: "Cancel stale SL/TGT orders (they're sized for old qty)" (IS-025); the exit-fill path's OCO comment, OP L2427-2428: "so a late fill can't re-open a naked position" (new IS rows). HISTORICAL.
+  - Actual code path: ORC L1230-1231, L1275-1278, L1716-1721, L1755-1762, L978-981, L2506-2523, L1000-1002; OP L2379-2385; SS L1162, L1197; KS L93; ZA L1058-1074; ORC L472-536.
+  - Actual behaviour and effective value: FACT: in CHECK1 the claim comes before the cancellation and no later reader selects the trade, so a refused or raised cancellation is final; the `reconciliation_log` row keeps `success` 1 and does not name the failed cancellation. In CHECK4 the quantity is reduced first; the next cycle finds the trade HEALTHY, and an SL row that was not cancelled keeps G5b out (L1000-1002), so the leg of the old size stays until another path meets it. INTERPRETATION: such a leg can fill after the close and open a reversed position; the over-sell check looks back 300 s (L1889), and later the position is noted as a human one (AR-10).
+  - Evidence: RC-S014, RC-S039, RC-S067, RC-S068; A04 PR-12 (inherited).
+  - Result and classification: ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered for the retry (no mechanism). For CHECK4's alert text: (a), (b) and (d) hold, (c) not established (the broker's refusal is known from HISTORICAL records only; the A09 reading). Not given.
+  - Severity or impact: not minor: a live order can outlast its trade, and a stored status and an alert are false. Occurrence UNKNOWN / NOT ESTABLISHED.
+  - Owner: A12 (ORC); A04 (the cancel interface, PR-12 as recorded).
+  - Cross-reference: AR-10, AR-12, AR-19, AR-20; A04 PR-12, PR-14.
+  - Rama: not needed.
+
+C-135 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: ORC L850 reads the positions and L858 the open trades afterwards; L887-889 sends every trade that is missing from the position map to CHECK1, which claims it (L1230-1231) with no second read and no test of the entry's age. A trade that the monitor's thread records OPEN between the two reads (`orders/order_manager.py` L409-421) is therefore closed in that cycle. ORC L1134-1136 names "a stale positions snapshot" and says that the path without the deferral "closes the trade and releases its capital outright on the same premise". No AUDIT record holds this: AR-09 is about an empty answer, AR-36 about the claim, AR-39 about the committed 0.0.
+Correction: (1) "The deferral that would confirm it" is wrong. The gate asks only whether one of our legs is being filled. With any value above 0, a live trade whose resting legs are cancelled normally is closed just the same (L1162-1165, L1220-1231); the comment's "strictly less harm" holds for the mid-fill branch only. (2) The other checks guard against other lags: G5b's 10 s against late local order rows (L167-174), CHECK9's second read against a late local order status (L2966-2973). (3) M25 CHECK 1 asks for exactly this rule ("check if symbol missing from broker positions", L69-75, IS-076), so the basis is a weakness that the code shows, not a difference from intent. (4) KNOWN DEFECT: not "(b) fails"; there is no mechanism to test, so "not considered" (section 1.6). (5) AR-39 stays a MATCH for the committed default; it needs only a pointer.
+Text (new record; number AR-nn as the AUDIT assigns it):
+  Title: CHECK1 closes a trade and releases its capital on one position reading, taken before the open trades are read; a late or stale answer closes a live trade (ISSUE)
+  - Area and flow: the position and trade reads (ORC L847-889) and CHECK1 (L1194-1498).
+  - Issue category: weakness; concurrency (examined: failure handling, intended against actual).
+  - Intended behaviour and source: M25 CHECK 1: "check if symbol missing from broker positions ... Mark trade as CLOSED_MANUAL ... Release used capital" (IS-076): one reading. ORC L1133-1136 and `docs/audit/check1_deferral_26jul2026.md` L75-78 name the stale-snapshot case and its harm (new IS rows). HISTORICAL.
+  - Actual code path: ORC L850, L858, L877-889, L1219-1231, L1162-1165; `orders/order_manager.py` L409-421; CFG L475.
+  - Actual behaviour and effective value: FACT: one reading decides; there is no second read and no entry-age test; the deferral is off (0.0) and would test another case. INTERPRETATION: an entry recorded OPEN between the two reads is closed at once, with the LTP as its exit price when the day has no exit-side fill of the symbol, its capital released and the CRITICAL text "Position closed externally". The live position is then untracked (AR-10).
+  - Evidence: RC-S006, RC-S011 to RC-S013, RC-S016.
+  - Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered (no mechanism tests the reading).
+  - Severity or impact: not minor: a live trade can be closed in the records and its capital released. The gap between the two reads exists at the committed set-up; for a broker answer that lags the fill the case is latent (such an answer is not established). Occurrence UNKNOWN / NOT ESTABLISHED.
+  - Owner: A12 (ORC).
+  - Cross-reference: AR-09, AR-10, AR-36, AR-39.
+  - Rama: not needed.
+Text (AR-39, result cell): add "(CHECK1's single reading is AR-nn)".
+
+C-137 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: the emergency exit takes its side from `trade["direction"]` (ORC L3031, L3044) and from the broker only `abs(int(_p.qty))` of the first row with the symbol, any product (L3054-3057), then `min(qty, live_held)` (L3069); its comment says "never sell what isn't there" (L3050-3051). G5b takes the side the same way (L3237, L3292-3325) and tests the broker quantity only for "not zero" (L3247-3255). `broker/position_helpers.py` L1-19 and L48-68 decide by the sign, "not the local intended direction"; the kill switch (KS L1866-1868, L2094-2096) and the placer (OP L3886-3888) use it. The 07-Aug record (`rulings_1_2_verification_07aug2026.md` L175-199, H5b) and the 24-Jul note (L50) say what the finding quotes, and neither is in the AUDIT or the intent file. A second trade in a symbol sold from delivery that day is allowed: `has_active_position` reads PENDING_FILL, OPEN and PARTIAL (SS L934-948), and the day rule (CFG L302) counts per book.
+Correction: (1) The two records carry limits that must be quoted with them: H5b L195-196: "Most of these are on INTRADAY paths where the net genuinely reaches 0 and the row is filtered out, so the `abs()` is harmless today"; 24-Jul L50 goes on "but the EOD path is not that mechanism; verified above" (for a correctly labelled short). (2) The route to two rows is stronger than the finding says: it is intended. SS L775-779 and `signals/signal_processor.py` L841-846 cite Ruling 2 (07-Aug, a legacy attribution to Rama): the symbol is "eligible again the INSTANT it is flat", so a closed delivery trade "no longer spends intraday's slot". (3) In EQ-09 only the promotion is touched (EOD L1612-1616, no product filter); the first map takes MIS and CO rows only (L1078-1087). (4) The enlargement is limited to `min(qty, broker size)`.
+Text (AR-15): add to "Intended behaviour": "ORC L3046-3051: 'Sell only what is genuinely held ... (never sell what isn't there)'; FIX-190's helper decides 'by the ACTUAL broker position, not the local intended direction' (`broker/position_helpers.py` L9-13); the 07-Aug verification H5b (L175-199) lists this guard as a 'CONFIRMED DEFECT' of a class, 'harmless today' on most intraday paths (new IS rows)." Add to "Actual behaviour": "FACT: the exit's side comes from the trade, its size from the absolute broker quantity of the first row with the symbol, whatever its product. INTERPRETATION: a reversed position is made larger; a sold CNC row of the day counts as held." Test, for this part: "(a), (b) and (d) hold; (c) not established (a reversed position and the negative CNC row are known from HISTORICAL records only). Not given."
+Text (AR-17): add "G5b takes the side from the trade (L3237, L3292-3325) and tests the broker quantity only for zero (L3247-3255), so a reversed position gets a stop, or a MARKET exit, that enlarges it."
+Text (AR-01, severity): "Two rows for one symbol can arise at the committed set-up: a delivery holding is sold (the broker keeps a CNC row of -N that day, HISTORICAL) and a new intraday trade in the symbol is allowed the same day (SS L775-783, L934-948). 'Latent' stays for two open trades in one symbol and for a side reversal." Test: "(c) not established: M25 RC19 asks for the product but does not name two rows; ORC L2059-2067 names the case as not repaired. Not given."
+Text (EQ-09, severity): the same route, for the promotion only (EOD L1612-1616); add the 24-Jul note L50 with its whole sentence.
+
+C-138 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: ORC L3540-3558: an exception gives a WARNING and `continue`; a refusal other than "already gone" meets no branch at all; with nothing cancelled the method returns `[]` under the comment "all extras already terminal — nothing actually changed". So the check gives no alert, no action and no `reconciliation_log` row. The extra leg's row stays live, so the next cycle tries again in the same silence. The aim is at L3480-3483: "so the over-sell can never occur regardless of HOW the duplicate arose". RC-S058 and AR-19 do not state this.
+Correction: "not logged at all" holds for the reconciler; the adapter writes the broker's error to its own log (ZA L1069). With the committed adapter a broker error never raises, so the WARNING at L3543-3545 needs the rate limiter (ZA L1058; A04 PR-12); a refusal and a timeout both take the silent path.
+Text (new record; number AR-nn as the AUDIT assigns it; it may also stand as a named part of AR-19):
+  Title: A duplicate exit leg that the broker does not let the reconciler cancel is dropped without a log line, an alert or a row, under a comment that says all extras are already terminal (ISSUE)
+  - Area and flow: `_dedupe_exit_leg` (ORC L3509-3617), called every cycle by `_check_duplicate_exits` (L3472-3507).
+  - Issue category: failure handling; alerts (examined: intended against actual).
+  - Intended behaviour and source: ORC L3480-3483: the check cancels the duplicate "so the over-sell can never occur regardless of HOW the duplicate arose — the always-on net behind the Layer-1 G5b guard"; the docstring L3513: "Returns [] when there is nothing to do (0 or 1 live legs)" (new IS row). HISTORICAL.
+  - Actual code path: ORC L3536-3558; compare L1756-1762 (the same refusal in CHECK1 is an ERROR and is marked ambiguous); ZA L1058-1074.
+  - Actual behaviour and effective value: FACT: a refused cancellation leaves two live legs and returns the same empty list as "nothing to do"; it is tried again each cycle. INTERPRETATION: while the refusal lasts, only the adapter's log shows that the duplicate is live; if both legs fill, the position is over-sold.
+  - Evidence: RC-S058; A04 PR-12 (inherited).
+  - Result and classification: ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a), (b) and (d) hold; (c) not established (the broker's refusal is known from HISTORICAL records only; the A09 reading). Not given.
+  - Severity or impact: not minor: a live duplicate exit order stays without an alert. Occurrence UNKNOWN / NOT ESTABLISHED.
+  - Owner: A12 (ORC); A04 (the cancel interface).
+  - Cross-reference: AR-19; the record from C-134 (the same refusal in CHECK1 and CHECK4); AR-11 (the over-sell cover).
+  - Rama: not needed.
+
+C-139 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: SCH L658: "1 = action succeeded; 0 = action failed". CHECK9 stores `success=True` for every emergency result and also after a `soft_kill` that raised (ORC L2917-2926, L2944-2959); only the action text holds `emergency_exit=failed(...)`. The duplicate-exit check stores `success=True` with "re-place FAILED (...) — NAKED, manual action" (L3585-3586, L3606-3617). The over-sell path stores the real outcome (L1976-1984, `success=placed_ok`). Readers: `ops_dashboard/backend/services/audit.py` L286 ("Success"/"Failed"), `system_logs.py` L218-228 ("Recovery Completed") and `trade_logs.py` L598.
+Correction: (1) KNOWN DEFECT: (c) does not simply hold. A failed emergency exit is known from HISTORICAL records only (03-Sep incident L50-52, L58-59: failed 8 times), so by the reading used in AR-16 it is not established; (a) stays open (a constant value). The result is the same: not given. (2) The list is longer. CHECK1 stores 1 after a failed capital release (L1380-1384; `success` is not changed). CHECK5 stores "CapitalDriftDetected published" in every cycle, although the event is published only when the backoff allows it (L2560-2593). In the duplicate check G5b's answer is not read (L3583-3584): G5b returns a failed placement instead of raising it (L3367-3404), so the row and the CRITICAL alert say "re-placed protective SL" when the placement failed or was skipped.
+Text (new record; number AR-nn as the AUDIT assigns it; AR-14 keeps its CHECK6 part and refers to it):
+  Title: `reconciliation_log.success` is 1 for actions that failed: CHECK9's emergency exit, CHECK6, CHECK1 after a failed capital release and the duplicate-exit check; two action texts state something that did not happen (ISSUE)
+  - Area and flow: the actions returned by CHECK1, CHECK5, CHECK6, CHECK9 and `_dedupe_exit_leg`, and their storage (ORC L1069-1088).
+  - Issue category: record keeping (a false stored status); alerts.
+  - Intended behaviour and source: SCH L657-658: `action_taken` "what reconciler did", `success` "1 = action succeeded; 0 = action failed"; the Audit screen's text "success (a real outcome)" (`ops_dashboard/backend/services/audit.py` L13) (new IS rows). HISTORICAL.
+  - Actual code path: ORC L1207, L1380-1384, L1487-1498; L2560-2593; L2670-2681; L2917-2926, L2944-2959; L3582-3617; compare L1976-1984.
+  - Actual behaviour and effective value: FACT: the value is the constant `True` in CHECK5, CHECK6, CHECK9 and the duplicate check; in CHECK1 a failed release does not change it. FACT: CHECK9's text says "soft_kill triggered" also when the call raised; the duplicate check's text and alert say "re-placed protective SL" without reading G5b's answer. The dashboard shows such rows as "Success" and "Recovery Completed".
+  - Evidence: RC-S018, RC-S043, RC-S044, RC-S058; the 03-Sep incident record L50-59 (HISTORICAL).
+  - Result and classification: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (b) and (d) hold; (a) is open (a constant can be read as "no mechanism"); (c) not established (a failed exit is known from HISTORICAL records only). Not given.
+  - Severity or impact: not minor: a stored status is false, and one alert can state a stop that was not placed.
+  - Owner: A12 (ORC); A15 (the dashboard readers).
+  - Cross-reference: AR-06 (the failed release), AR-13, AR-14, AR-15, AR-45.
+  - Rama: not needed.
+Text (AR-45, result cell): "MATCH for the rows being written; the lost rows are AR-02, the false `success` value is AR-nn".
+
+C-140 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: EVF counts trades in OPEN or PARTIAL whose `created_at` is the day itself (L117-122); with a count of 0 it prints "positions/orders clear" (L211-213), under a docstring that says "confirms all positions closed, orders settled" (L4-6). RP reads OPEN and PARTIAL (L181-190) and reports a broker quantity without a local one as ORPHAN_AT_BROKER (L264-266). EBR reads `get_all_open_trades` (L254; SS L1432-1466, OPEN and PARTIAL). SN-S013 and SN-S036 state the filters; EJ-05 names only the 'PENDING' orders and the missing product filter. EQ-15 cites "EVF and RP count only OPEN and PARTIAL as open" as intended behaviour.
+Correction: (1) The case has a limit that must be stated. While the main process runs (it stays up until at least 17:35, CFG L112), the reconciler resolves an EXITING trade after 30 minutes (ORC L1500-1551; CFG L474). So the checks miss it only when the exit began less than 30 minutes earlier, or when the process has stopped, the case that ORC L1506-1509 describes ("If the process dies mid-exit ... the trade lingers in EXITING"). (2) RP and EBR do alert in this case, but under a wrong name; only EVF gives a clean report. (3) For EQ-15 the EVF and RP filters are not only no statement of intent: they leave EXITING out of "open", so they point the other way.
+Text (new record, or a named part of EJ-05; number as the AUDIT assigns it):
+  Title: The after-close checks do not count a trade in EXITING as open, and EVF does not count a trade opened on an earlier day; EVF then reports "positions/orders clear" (ISSUE)
+  - Area and flow: EVF's trade count (L117-122, L209-213); RP's and EBR's system side (RP L176-198; EBR L249-262).
+  - Issue category: intended against actual; consistency across components (status meanings); alerts.
+  - Intended behaviour and source: EVF L4-6: "confirms all positions closed" (IS-035); the daily runbook, 15:55: "Confirms all positions closed" (IS-130); ORC L1504-1509 and SYSTEM_MAP: EXITING is an exit under way, not a close (IS-124). HISTORICAL.
+  - Actual code path: EVF L117-122, L134-136, L211-213; RP L181-190, L264-266; EBR L254-260; SS L1463; ORC L1524-1535; CFG L474.
+  - Actual behaviour and effective value: FACT: the three checks read OPEN and PARTIAL only; EVF also asks for `created_at` = the day. INTERPRETATION: a trade that is EXITING at 15:55 (its exit began less than 30 minutes earlier, or the process stopped during the exit), or an intraday trade left OPEN from an earlier day, gives "positions/orders clear" while the position may be open; at 15:45 and 15:58 the same position is reported as an orphan at the broker or as a difference, not as a known exit under way.
+  - Evidence: SN-S013, SN-S036; RC-S026 to RC-S029; EM-S063.
+  - Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered (EVF): (a), (b) and (d) hold; (c) not established: no text of EVF names EXITING or an older trade. Not given.
+  - Severity or impact: not minor: the operator's evening check can report a clean state while a position is open. Occurrence UNKNOWN / NOT ESTABLISHED.
+  - Owner: A12 (EVF, RP, EBR).
+  - Cross-reference: EJ-03, EJ-05, EQ-15, AR-30.
+  - Rama: not needed.
+Text (EQ-15, "Intended behaviour"): replace "EVF and RP count only OPEN and PARTIAL as open (IS-035, IS-033)" by "ORC L1505-1506: 'EXITING is meant to be transient (EXITING -> CLOSED/CLOSED_MANUAL once the exit reconciles)'".
+
 ========================================
 PART 2: FURTHER ERRORS I MET (CB)
 ========================================
 
 ID | REQUIRED/MINOR | location | what is wrong | evidence | proposed wording
 CB-001 | REQUIRED | AR-44 (section 7.4), or the new record from C-079 | The start-up check also gives a false warning: on a start later on the day of a delivery sale the trade is already CLOSED and the broker's CNC row is -N; `if not qty` lets the negative row pass, so the WARNING says "Broker holds CNC ... qty=-N ... may be an overnight carry-over" for a position that was sold. | ORC L775-812 (L790 tests only for zero); GM L469-470 and rulings_1_2_verification_07aug2026.md L180-181 for the negative row (HISTORICAL) | Add to the record: "FACT: a negative (sold) CNC row passes the test at L790. HISTORICAL: such a row exists on the day of a sale. INTERPRETATION: a start later that day raises a false carry-over WARNING for a closed trade."
+CB-002 | REQUIRED | AR-12 (with C-067's own-leg trigger) | A slice that CHECK4 has released can be released a second time. When the trade's own TGT or SL fills in part, CHECK4 releases that slice; if the same leg then completes (CHECK4's cancellation came too late or failed, C-134), the exit-fill handler closes the still open trade and releases the order's whole filled quantity. The slice's margin and P&L are then booked twice. | ORC L910-912, L2412-2418, L2470-2479, L2506; OP L2341 (`exit_qty = int(event.filled_qty)`), L2370-2378, L2449-2458; FM L1396-1401 (no cap), L2427-2440; no record found: A11 LC-24 counts "one release" over three close paths without CHECK4, and A09 FL-09 (ii) says that no caller is shown to exceed the committed quantity | Add to "Actual behaviour": "INTERPRETATION: if the leg that filled in part completes after CHECK4's release, the exit-fill handler releases for the whole order: the slice's P&L enters `fm_ledger` twice and more margin is freed than was committed; when the bucket holds no other trade its `used` falls below the invariant's limit, which raises a hard kill. Occurrence UNKNOWN / NOT ESTABLISHED." Severity: capital figure, not minor. Owner: A12 (CHECK4), A11 (the exit-fill handler), A09 (the release).
 
 ========================================
 PART 3: NOT RE-CHECKED, AND WHY
@@ -346,11 +460,11 @@ PART 3: NOT RE-CHECKED, AND WHY
 PART 4: COUNTS
 ========================================
 
-Findings in my share: 56. Decided in this file: 42.
+Findings in my share: 56. Decided in this file: 49.
 CONFIRMED: 26
-CONFIRMED WITH CORRECTION: 16
+CONFIRMED WITH CORRECTION: 23
 NOT CONFIRMED: 0
-Graded REQUIRED: 31
+Graded REQUIRED: 38
 Graded MINOR: 11
-CB findings: 1
-Still open: C-130, C-134, C-135, C-137, C-138, C-139, C-140, C-141, C-142, C-144, C-145, C-147, C-148, C-149
+CB findings: 2
+Still open: C-141, C-142, C-144, C-145, C-147, C-148, C-149

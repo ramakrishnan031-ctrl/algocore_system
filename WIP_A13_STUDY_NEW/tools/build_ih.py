@@ -9,11 +9,11 @@ def cut(s,n):
     s=s[:n]; s=s[:s.rfind(" ")].rstrip(" ,;:(")
     if s.count("`")%2: s=s[:s.rfind("`")].rstrip(" ,;:(")
     return s+" …"
-NA={("A01","S-05"):("The kill-switch auto-clears come before the detection","MATCH; FACT; HISTORICAL"),("A01","C22"):("The 09:15 re-sync and the drift ladder","MATCH (A01's part; the consequence handed off)"),("A01","C27"):("Failure handling in the callbacks","MATCH (A01's part; the internals handed off)"),("A01","IS-9.14"):("Intent-source row: the April 2026 documents trigger kills through addresses that never existed","intent source (no classification)"),("A04","TT-39"):("The watcher's exit-4 and exit-3 branches","MATCH; FACT; INTERPRETATION"),("A06","PQ-12"):("Worker-side expiry: order of checks, limit, time zone, base","MATCH"),("A08","RT-31"):("The confirmation handoff","MATCH"),("A09","PD-20"):("The two default constants of the price rules","MATCH (A09 side)"),("A09","RE-18"):("Check 1 (KILL_SWITCH) and check 2 (SIZING_VALID)","MATCH"),("A10","AS-23"):("The persist-failure and registration-failure routes","MATCH, with a recorded conflict"),("A10","AL-15"):("Failure continuation after a commit or record failure","MATCH"),("A10","AX-06"):("Intent texts that differ from the code","MATCH, with a recorded conflict")}
+NA={("A01","S-05"):("The kill-switch auto-clears come before the detection","MATCH (IC-27 recorded); FACT; HISTORICAL"),("A01","C22"):("The 09:15 re-sync and the drift ladder","MATCH (A01's part; the consequence handed off)"),("A01","C27"):("Failure handling in the callbacks","MATCH (A01's part; the internals handed off)"),("A01","IS-9.14"):("Intent-source row: the April 2026 documents trigger kills through addresses that never existed","intent source (no classification)"),("A04","TT-39"):("The watcher's exit-4 and exit-3 branches","MATCH; FACT; INTERPRETATION"),("A06","PQ-12"):("Worker-side expiry: order of checks, limit, time zone, base","MATCH"),("A08","RT-31"):("The confirmation handoff","MATCH"),("A09","PD-20"):("The two default constants of the price rules","MATCH (A09 side)"),("A09","RE-18"):("Check 1 (KILL_SWITCH) and check 2 (SIZING_VALID)","MATCH"),("A10","AS-23"):("The persist-failure and registration-failure routes","MATCH, with a recorded conflict"),("A10","AL-15"):("Failure continuation after a commit or record failure","MATCH"),("A10","AX-06"):("Intent texts that differ from the code","MATCH, with a recorded conflict")}
 def afr(t,i,n=150):
     r=rows.get(t,{}).get(i)
     if r:
-        c=r[1]; k=re.sub(r"^ISSUE with","ISSUE, with",c[10]); k=cut(k.split("Basis")[0].rstrip(". "),70)
+        c=r[1]; k=re.sub(r"^ISSUE with","ISSUE, with",c[10]); k=cut(k,70) if "Basis" not in k else cut(k.split("Basis")[0].rstrip(". "),70).rstrip(" …")+" …"
         return cut(c[3],n),k,c[14].strip().rstrip("."),True
     x=NA.get((t,i)); assert x,(t,i); return x[0],x[1]+" (AUDIT row; no AFR finding)","—",False
 # section 2
@@ -47,7 +47,7 @@ TO=[]
 def stat(s):
     s=s.replace("Not an approved V2 design decision, treatment, architecture or implementation.","").replace("Not an approved V2 design decision.","")
     p=[]
-    for lab,txt in re.findall(r"(History(?: \([^)]*\))?|Treatment|Decision|New-system input): (.*?)(?=(?:\. (?:Treatment|New-system input|History)[ :])|$)",s):
+    for lab,txt in re.findall(r"(History(?: \([^)]*\))?|Treatment|Decision|Reading|New-system input): (.*?)(?=(?:\. (?:Treatment|New-system input|History)[ :])|$)",s):
         v="; ".join(re.findall(r"AGREED in part|OPEN QUESTION in part|ANSWERED BY RAMA|OPEN QUESTION|AGREED",re.sub(r"\([^()]*\)","",txt))); p.append(lab.split(" (")[0]+": "+v)
     return "; ".join(p)
 fc={}
@@ -60,6 +60,23 @@ for x in mo:
     TO.append(f"| {x[0]} | {cut(e[0],130)} | {st} | {cl} | {x[1]} | {x[2]} |")
 print("OIR",len(TO)); [print("   ",v,k) for k,v in fc.items()]
 # owner text
+# further register entries (context) and MATCH records
+FU=[]
+for x in rd("further.txt"):
+    e=E[x[0]]; assert not re.search(r"\bA13\b",e[1].get("Owner","")),x[0]
+    FU.append(f"| {x[0]} | {cut(e[0],150)} | {x[3] if len(x)>3 else stat(e[1]['Status'])} | {x[1]} | {x[2]} |")
+print("FURTHER",len(FU),"not answered OPEN:",[x[0] for x in rd("further.txt") if "answered OPEN" not in E[x[0]][1]["Status"]]); [print("  ",r) for r in FU]
+TT_="/home/user/algocore_system/doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION"
+MA=[]
+for k,(t,i,s_,d) in enumerate(rd("match.txt"),1):
+    L=open(glob.glob(f"{TT_}/{t}_*/{t}_AUDIT_*.md")[0],encoding="utf-8").read().split("\n")
+    h=[(n,l) for n,l in enumerate(L,1) if l.startswith(f"| {i} |") and re.search(r"\bA13\b",l)]
+    assert h,(t,i); n,l=h[0]; c=[y.strip() for y in l.strip("| ").split(" | ")]
+    assert "MATCH" in l,(t,i)
+    sub=c[2] if t=="A01" else c[1]
+    if (t,i)==("A01","B-09"): sub="Time-authority wiring: "+sub
+    MA.append(f"| {k} | {t} {i} | L{n} | {cut(sub,130)} | {s_} |")
+print("MATCH",len(MA)); [print("  ",r) for r in MA]
 ot=rd("ot.txt"); TT=[]
 for k,(t,i,b,s,d) in enumerate(ot,1):
     a=afr(t,i,120) if i in rows.get(t,{}) else ("(not in the register)","(AUDIT record; no AFR finding)","—",False)
@@ -68,8 +85,8 @@ co={}
 for x in ot: co[x[4]]=co.get(x[4],0)+1
 print("OT",len(ot),co,"no AFR",[x[0]+" "+x[1] for x in ot if x[1] not in rows.get(x[0],{})])
 t=open(W+"ih_tpl.md",encoding="utf-8").read()
-for k,v in {"@@OWN@@":T,"@@A11@@":T11,"@@A12@@":T12,"@@OIR@@":TO,"@@OT@@":TT}.items():
+for k,v in {"@@OWN@@":T,"@@A11@@":T11,"@@A12@@":T12,"@@OIR@@":TO,"@@OT@@":TT,"@@FU@@":FU,"@@MA@@":MA}.items():
     assert t.count(k)==1,k; t=t.replace(k,"\n".join(v))
-t=t.replace("@@FND@@",str(fnd)).replace("@@NF@@",str(len(m)-fnd)).replace("@@CNT@@",f"R {cnt.get('R',0)}, A {cnt.get('A',0)}, C {cnt.get('C',0)}").replace("@@NOT@@",str(len(ot))).replace("@@COT@@",f"R {co.get('R',0)}, A {co.get('A',0)}, C {co.get('C',0)}")
+t=t.replace("@@NMA@@",str(len(MA))).replace("@@NFU@@",str(len(FU))).replace("@@FND@@",str(fnd)).replace("@@NF@@",str(len(m)-fnd)).replace("@@CNT@@",f"R {cnt.get('R',0)}, A {cnt.get('A',0)}, C {cnt.get('C',0)}").replace("@@NOT@@",str(len(ot))).replace("@@COT@@",f"R {co.get('R',0)}, A {co.get('A',0)}, C {co.get('C',0)}")
 assert "@@" not in t
 open(OUT,"w",encoding="utf-8").write(t); print("WRITTEN",t.count("\n"))

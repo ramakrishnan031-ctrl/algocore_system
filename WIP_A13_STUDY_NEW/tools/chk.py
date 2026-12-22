@@ -13,7 +13,7 @@ for f in files:
         m=re.match(r"^- ("+ID+r")[ :]",l)
         if m and "/evidence/" in f: defs.setdefault(m.group(1),[]).append(b+":%d"%n)
         for c in re.findall(ID,l): cites.setdefault(c,set()).add(b+":%d"%n)
-        for m in re.finditer(r"\b([A-Z]{2,4}) (L\d+(?:-\d+)?(?:, L\d+(?:-\d+)?)*)",l):
+        for m in re.finditer(r"\b([A-Z]{2,4}) (L\d+(?:-\d+)?(?:(?:, |; | and )L\d+(?:-\d+)?)*)",l):
             a=m.group(1)
             if a not in AB:
                 if a not in("AFR","OIR","DR","CTI","TCR"): print("ABBR?",b,n,m.group(0)[:50])

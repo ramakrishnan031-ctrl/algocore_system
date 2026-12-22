@@ -1,44 +1,73 @@
-main.py|A01|the seven failure callbacks and the event logger (TB-S010); the clears, the HALT decision, `--resume`, the last kill question, the wait for the flatten (RR, section 11)|named by the index entry and D-65 (D3): halt, resume and recovery effect|TB-S010 to TB-S014; RR-S001 to RR-S024, RR-S040 to RR-S043
-utils/startup_checks.py|A01|L192-397, L1017-1064, L1508-1692|the kill part of the start scenario and of the start checks|RR-S010 to RR-S018; KW-S028
-deploy/token_watcher.sh|A04|the exit-code contract, L4-15, L105-191|the restart contract only (index entry A13)|RR-S061 to RR-S066
-deploy/systemd/trading-system.service|A17|L22-35|which exits lead to a restart|RR-S042, RR-S060
-broker/order_monitor.py|A04|L632-757, L794-875, L1100-1126|two breakers, the force close and the orphan route end in A13's callbacks|TB-S022 to TB-S025, TB-S030, TB-S036
-broker/token_monitor.py|A04|L121-224|the token route ends in a kill|TB-S042
-broker/clock_skew_probe.py|A04|L94-141|drives the clock route|TB-S040, TB-S041
-broker/zerodha_adapter.py|A04|the results of `cancel_order` (L1027-1029), `get_positions`, `get_quote_raw`|what the flatten receives|KW-S037, KW-S049 to KW-S051
-broker/rate_limiter.py|A04|L236-244|refused calls during a stop|KW-S058
-broker/position_helpers.py|A04|L27-68|side and quantity of the flatten|KW-S050
-config/broker_limits.yaml|A02|L5, L25-29|the text of the 429 ladder|TB-S027
-config/system_config.yaml|A02|L183-190, L355-362, L723-745|the thresholds|TB, section 10
-core/config_loader.py|A02|L1906-1918|the order of the drift thresholds|TB-S050
-core/time_authority.py|A01|L60-80, L171-256|the clock tiers|TB-S040
-core/events.py|A01|L32-37, L146-161, L300-345|the kill event and its delivery|KW-S080
-core/exceptions.py|A01|L243-292|the counted classes|KW-S070, TB-S027
-core/constants.py|A01|L5-10, L42|the product table of the flatten|KW-S048
-core/state_store.py|A03|L112, L251-264, L506-543, L972-1009, L2482-2523|the write of the kill row, the connection close, the losing streak, the start and stop markers|KW-S012; RR-S021, RR-S033, RR-S095; TB-S081
-core/schema.sql|A03|L445-451, L565-572|the tables of the kill and of the system events|KW-S003; RR-S095
-data/live_feed.py|A05|L302-322, L416-483, L655-667, L740-782|three wired and three unwired kill routes|TB-S044 to TB-S046
-signals/webhook_receiver.py|A06|L364-406, L556-568|the first entry check; no control route|KW-S021, KW-S022; TB-S002
-signals/signal_processor.py|A06|the kill checks and the 16 count lines|entry checks; the entry-side count|KW-S021; TB-S020, TB-S021
-capital/risk_engine.py|A09|L216-220, L345-350, L366-369, L516-519, L645-731|the kill check of the risk gate; the day limits beside it|KW-S021, KW-S028; TB-S081
-capital/fund_manager.py|A09|L986-1040, L1337-1361, L1887-1888, L2473-2513|two HARD_KILL routes and the daily-loss route|TB-S032, TB-S033, TB-S051; RR-S023
-capital/drift_handler.py|A09|the ladder and its kill calls|a breaker with a soft and a hard outcome|TB-S050
-capital/strategy_governor.py|A09|L49-87, L131-188|a breaker beside the kill switch|TB-S080
-orders/order_placer.py|A10 (A11 for the exits)|L1049-1058, L1319-1343, L1524-1561, L3780-3815, the 13 call sites|entry checks; two HARD_KILL routes|KW-S021; TB-S052 to TB-S054
-orders/order_reconciler.py|A12 (A10 for the entry recovery)|L423-455, L717-736, L2008-2223, L2915-2926, L4218-4222, L4428-4526|two SOFT_KILL routes; the flatten choice under HARD_KILL|TB-S026, TB-S061, TB-S064; RR-S019
-orders/eod_squareoff.py|A12|L380-392, L536-544, L1736-1800|raises and clears its own kill|KW-S062; TB-S060
-orders/cnc_gtt_monitor.py|A11|L134-142, L720-728|one SOFT_KILL route|TB-S061
-orders/tgt_retry_manager.py|A11|L272-278|asks the kill before a target|KW-S023
-scripts/system_manager.py|A15|L693-744, L901, L950-964, L1335|raises a stored kill for the next day; reports the state|TB-S063; RR-S097
-scripts/reconcile_pnl.py|A12|L273-285, L366|a SOFT_KILL route without a kill switch|TB-S062
-scripts/liveness_probe.py|A15|L138-190|silent while a kill is active|RR-S097 to RR-S099
-scripts/healthcheck_server.py|A15|L49-62, L150, L229-234|shows the state|RR-S097, RR-S098
-scripts/check_vm_state.py|A15|L5-38|the retired direct reset|RR-S056
-scripts/gemini_premarket_brief.py|A15|L124-137|shows the state|RR-S097, RR-S098
-scripts/preflight/checks/state.py|A20|L45-81|the morning check of the stored kill|RR-S097, RR-S098
-scripts/preflight/autofix.py|A20|L34-43|a permitted repair name without code|RR-S100
-utils/instance_lock.py|A01|L129-160|one process at a time|RR-S003
-ops_dashboard/backend/api/operations.py|A15|L46-87|control requests without a server|TB-S002
-ops_dashboard/backend/readers/control_client.py|A15|L49-93|the same|TB-S002
-ops_dashboard/backend/readers/db_reader.py|A15|L137, L3353-3360|shows the state|RR-S097
-ops_dashboard/backend/services/live_activity.py|A15|L1015-1018|a legacy claim about counts|RR-S101
+main.py|A01|the seven failure callbacks and the event logger; the clears, the HALT decision, `--resume`, the last kill question, the wait for the flatten and the stop order: named by the index entry and D-65 (D3); the other lines are the places where a kill or a breaker is wired
+utils/startup_checks.py|A01|the kill part of the start scenario and of the start checks
+utils/instance_lock.py|A01|one process at a time; the clear script takes no such lock
+core/time_authority.py|A01|the clock tiers, the last of which raises a kill
+core/events.py|A01|the kill event and its delivery
+core/exceptions.py|A01|the error classes that count as API failures
+core/constants.py|A01|the product table that the flatten uses
+config/system_config.yaml|A02|the thresholds of the breakers
+config/broker_limits.yaml|A02|the text of the 429 ladder
+config/expected_managers.yaml|A02|the expected kill counter
+core/config_loader.py|A02|the order of the drift thresholds
+scripts/revert_temp_config.py|A02 (*)|a script that can rewrite some thresholds (A02 F-20 to F-24, decided there)|L33-90, L147-174|TB, section 10
+core/state_store.py|A03|the write of the kill row, the connection, the losing streak, the day's figures, the start and stop markers
+core/schema.sql|A03|the tables of the kill and of the system events
+core/migrations.py|A03|the only other code that writes the kill table
+broker/order_monitor.py|A04|two breakers, the force close and the orphan route end in A13's callbacks
+broker/token_monitor.py|A04|the token route ends in a kill
+broker/clock_skew_probe.py|A04|drives the clock route
+broker/zerodha_adapter.py|A04|what the flatten receives from cancels, positions and quotes
+broker/rate_limiter.py|A04|refused calls during a stop
+broker/position_helpers.py|A04|side and quantity of the flatten
+deploy/token_watcher.sh|A04|the restart contract only (index entry A13); the lines on the token file were not studied
+data/live_feed.py|A05|three wired and three unwired kill routes
+data/candle_store.py|A05|a failure count that raises no kill
+signals/webhook_receiver.py|A06|the first entry check; no control route
+signals/signal_processor.py|A06|the entry checks and the entry-side failure count
+signals/entry_throttle.py|A06|an entry limit beside the kill switch
+strategies/control.py|A07|a manual switch per strategy beside the kill switch
+screening/entry_gate.py|A07|an entry limit beside the kill switch
+screening/secondary_screener.py|A07|the learned blocklist, which stops nothing at the committed settings
+capital/risk_engine.py|A09|the kill check of the risk gate; the day limits beside it
+capital/fund_manager.py|A09|two HARD_KILL routes and the daily-loss route
+capital/drift_handler.py|A09|a breaker with a soft and a hard outcome
+capital/strategy_governor.py|A09|a pause beside the kill switch
+capital/position_sizer.py|A09|a broker call whose failure is caught and not counted
+capital/invariant.py|A09|the tolerance behind a HARD_KILL route
+orders/order_placer.py|A10 (A11 for the exits)|the last entry checks; two HARD_KILL routes; the failure count
+orders/order_manager.py|A10|creates the trade row that a flatten can miss
+orders/order_protocol_limit.py|A10|the stop after a fill, whose failure can raise a HARD_KILL
+orders/full_entry_engine.py|A10|the protection of a delivery trade, whose failure can raise a HARD_KILL
+orders/order_reconciler.py|A12 (A10 for the entry recovery)|two SOFT_KILL routes; what the reconciler does during and after a kill; the flatten choice under HARD_KILL
+orders/eod_squareoff.py|A12|raises and clears its own kill; the day's reset
+orders/mis_autosquareoff.py|A12|a closing pass that a start ended by a kill can cut off
+core/mis_blocklist.py|A12|the learned blocklist, which stops nothing at the committed settings
+scripts/reconcile_pnl.py|A12|a SOFT_KILL route without a kill switch
+orders/cnc_gtt_monitor.py|A11|one SOFT_KILL route
+orders/cnc_gtt.py|A11|the one broker trigger of a delivery trade
+orders/tgt_retry_manager.py|A11|asks the kill before a target
+orders/breakeven_manager.py|A11|a failure count that raises no kill
+core/effect_telemetry.py|A15|the counter of kill effects
+reports/daily_report.py|A15|shows the kill of the day
+scripts/system_manager.py|A15|raises a stored kill for the next day; reports the state
+scripts/liveness_probe.py|A15|silent while a kill is active
+scripts/healthcheck_server.py|A15|shows the stored state
+scripts/check_vm_state.py|A15|shows the stored state; the retired direct reset
+scripts/gemini_premarket_brief.py|A15|shows the stored state
+scripts/gemini_watchman.py|A15|hands kill lines of the log to an AI service
+scripts/gemini_log_review.py|A15|the same
+ops_dashboard/backend/api/operations.py|A15|control requests without a server
+ops_dashboard/backend/readers/control_client.py|A15|the same
+ops_dashboard/backend/readers/db_reader.py|A15|shows the stored state
+ops_dashboard/backend/services/live_activity.py|A15|a legacy claim about counts
+ops_dashboard/backend/services/system_health.py|A15|shows the automatic clears as healthy
+ops_dashboard/backend/services/controls.py|A15 (*)|texts on operator controls (intent source only)|L4-6, L306-312|IV-S042
+ops_dashboard/frontend/templates/controls.html|A15 (*)|the same|L246-268, L534-539, L651-661|IV-S042
+config/cron_registry.yaml|A16|when the readers of the state are declared to run
+deploy/systemd/trading-system.service|A17|which exits lead to a restart
+scripts/preflight/checks/state.py|A20|the morning check of the stored kill
+scripts/preflight/checks/engine.py|A20|the 09:14 check, which fails while a kill is stored
+scripts/preflight/checks/services.py|A20|starts a stopped watcher, never the trading service
+scripts/preflight/checks/__init__.py|A20|which checks belong to which run
+scripts/preflight/deliver.py|A20|when a pre-flight message is sent
+scripts/preflight/autofix.py|A20|a permitted repair name without code

@@ -1,0 +1,15 @@
+A04-15|the watcher's window against the start guard's|RR-S002, RR-S065
+A05-10|a feed route to a kill|TB-S044 to TB-S046
+A05-15|a feed route to a kill|TB-S044 to TB-S046
+A06-16|end-of-day alerts while a kill is active|KW-S022
+A09-12|a process that runs over midnight; a start with `--resume`|KW-S064, RR-S015|KNOWN DEFECT reading: OPEN QUESTION; New-system input: AGREED in part; OPEN QUESTION in part
+A09-57|a capital difference and the kill|TB-S050
+A09-60|a capital difference and the kill|TB-S050
+A10-40|429s and client-side refusals|TB-S021, TB-S027|History: not asked; Treatment: OPEN QUESTION
+A11-09|a stop for unrecorded protective orders and the flatten|KW-S049
+A11-13|a hard kill and the stop and target of a fill|KW-S025, KW-S027
+A11-14|the target retry under a soft kill|KW-S023
+A11-18|protective exits during a hard kill|KW-S025, KW-S089
+A11-33|the structure exit under a kill|KW-S025
+A11-58|a message for a hard kill|KW-S034, TB-S070
+A12-10|the contested reading of AR-28, under a hard kill|TB-S064|Reading: OPEN QUESTION; Treatment of AR-28: AGREED

@@ -11,7 +11,7 @@
 
 - File abbreviations as in the KW file, section 0, and in addition: OM `broker/order_monitor.py`; TM `broker/token_monitor.py`; TA `core/time_authority.py`; CSP `broker/clock_skew_probe.py`; LF `data/live_feed.py`; FM `capital/fund_manager.py`; DH `capital/drift_handler.py`; SG `capital/strategy_governor.py`; CGM `orders/cnc_gtt_monitor.py`; RPL `scripts/reconcile_pnl.py`; BL `config/broker_limits.yaml`; CL `core/config_loader.py`; OPL `orders/order_protocol_limit.py`; PS `capital/position_sizer.py`; ET `signals/entry_throttle.py`; EG `screening/entry_gate.py`; GTT `orders/cnc_gtt.py`; CTL `strategies/control.py`; MBL `core/mis_blocklist.py`; SCR `screening/secondary_screener.py`; INV `capital/invariant.py`. "L" is a line of the file named; all lines are at `970aabf3`.
 - Labels as in the KW file, section 0.
-- **Boundary:** each trigger's own detection logic belongs to the topic that owns its file; A13 studies the fragment that raises the kill, its reason, its handling of a failing kill call, and the effect. Section 8 names the exact fragments per file.
+- **Boundary:** each trigger's own detection logic belongs to the topic that owns its file; A13 studies the fragment that raises the kill, its reason, its handling of a failing kill call, and the effect. The inventory, section 2, names the exact fragments per file.
 
 ## 1. Every production call that raises a kill (Q2, Q11, Q12)
 
@@ -159,7 +159,7 @@ A script run by hand, `scripts/revert_temp_config.py`, can rewrite some of these
 
 ## 11. The exact fragments read in files of other topics
 
-MAIN: the callbacks of TB-S010 (contents A13's by the index; wiring A01's). OM L618-757, L794-977, L1100-1126 (A04: the counters and calls that end in A13's callbacks). SP: the 16 count lines and the 6 kill checks (A06). OP L1049-1058, L1319-1343, L1524-1561, L3780-3815 and the 13 call sites (A10, A11: the kill calls and checks). ORC L717-736, L926-1005, L2008-2223, L2802-3065, L4218-4222, L4428-4526 (A12, A10: the kill calls and the flatten choice). FM L986-1040, L1337-1361, L2473-2511 and DH in full (A09: the kill calls and the drift ladder's outcome). TM L121-224, CSP L94-141 (A04), TA L171-256 (A01), LF L302-322, L416-483, L655-667, L740-782 (A05), CGM L134-142, L720-728 (A11), EOD L380-392, L536-544 (A12), SM L693-744, L901, L950-964 (A15), RPL L273-285, L366 (A12), SG and RE L525-796 (A09). In each file the fragment falls to A13 only because it raises, asks or clears the kill.
+One list serves all evidence files: the inventory, section 2 (IV-S010), gives for each file the owner, every line range that the statements of this file cite, and the reason. In each file the fragment falls to A13 only because it raises, asks or clears a kill, counts towards one, or stands beside one as another limit; the detection logic stays with the owner. The contents of the callbacks of TB-S010 are A13's by the index entry; their wiring is A01's.
 
 ## 12. UNKNOWN / NOT ESTABLISHED
 

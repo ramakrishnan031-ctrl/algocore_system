@@ -1,16 +1,16 @@
-A01|W-04|no kill or worker failure stops the process|RR-S010|R
+A01|W-04|the kill paths|RR-S010|R
 A02|K-07|configured consumers of a key|KW-S052|A
 A03|R-01|raw writers of the trade status|KW-S054, KW-S057|R
 A03|R-09|the status sets|KW-S043, KW-S057|R
-A03|R-14|several exit rows for one trade|KW-S049|A
-A03|E-47|a stale temporary token file that stops the watcher|RR-S061|A
+A03|R-14|(no part named)|KW-S043, KW-S047|R
+A03|E-47|the restart contract|RR-S067|R
 A04|CL-17|the consumers' annotations of the adapter's results|KW-S049|A
-A04|TT-18|the watcher's file discipline|RR-S061|A
-A04|TT-26|any use of the service control as a kill measure|TB-S002|R
+A04|TT-18|the restart contract|RR-S067|R
+A04|TT-26|any use of the service control as a kill measure|TB-S002, RR-S058|R
 A04|MO-24|a status set|KW-S043|A
 A04|MO-25|status sets per component|KW-S043|A
-A04|MO-46|the force-close message|TB-S030|R
-A04|PR-14|what the callers do with the helper's result|KW-S050|R
+A04|MO-46|the alert text; the text meant is the API-failure message's fixed "3 consecutive"|TB-S013|R
+A04|PR-14|what the callers do with the helper's result|KW-S047|R
 A05|LF-02|the feed's failure routes|TB-S044 to TB-S046|R
 A09|LR-03|the kill effects of the ladder|TB-S050|R
 A09|LR-05|the kills after a failed commit|TB-S051|R
@@ -21,8 +21,8 @@ A11|RQ-16|the kill switch's use of the net-quantity helper|KW-S050|R
 A11|RQ-22|the kill switch's own notice|KW-S034, TB-S070|R
 A11|RQ-28|the hard kill after an exit that may already be at the broker|TB-S053, KW-S049|R
 A11|GT-31|an estimated exit price in the daily-loss limit|TB-S032|R
-A11|LC-02|two closing orders at one time|KW-S049, KW-S053|R
+A11|LC-02|two closing orders at one time|KW-S053, KW-S055, KW-S088|R
 A12|EQ-04|a failing kill write in the square-off|KW-S010, TB-S071|R
-A12|EQ-07|the daily-loss kill after the square-off|TB-S032 to TB-S034|R
+A12|EQ-07|the daily-loss kill after the square-off|TB-S032 to TB-S034, RR-S081, RR-S082|R
 A12|EQ-23|the HALT before the recovery|RR-S010, RR-S032|R
 A12|AR-15|the soft kill for a missing exit|TB-S061|R

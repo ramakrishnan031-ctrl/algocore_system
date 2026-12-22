@@ -36,3 +36,33 @@ B-027 | CARRIED | STUDY 5.3 | - (a third way from outside: see Q2, line 6) | -
 B-028 | CARRIED | STUDY 6.1, RR section 3 table | - | -
 B-029 | CARRIED | RR-S032, STUDY 6.2 | - | -
 B-030 | CARRIED | RR-S096, STUDY 7.4 | - | -
+B-031 | CARRIED | RR-S081 | - | -
+B-032 | CARRIED | RR-S003, IV-S010 (row utils/instance_lock.py) | - | -
+B-033 | CARRIED | RR section 9 table | - | -
+B-034 | CARRIED | TB-S081, TB section 10 | - (the phrase no longer stands in RR-S082) | -
+B-035 | CARRIED | RR section 3 table | - | -
+B-036 | CARRIED | RR-S018, STUDY 5.2 | - | -
+B-037 | CARRIED | RR-S098 | - | -
+B-038 | CARRIED | RR-S051 | - | -
+B-039 | CARRIED | RR-S101 | - | -
+B-040 | CARRIED | KW-S083, STUDY 7.4 | - | -
+B-041 | CARRIED | RR-S060, STUDY 6.5 | - | -
+B-042 | CARRIED | RR-S033, STUDY 6.2 | - | -
+B-043 | CARRIED | STUDY 5.3 | - | -
+B-044 | CARRIED | STUDY 5.5 | - | -
+B-045 | CARRIED | IV-S034 | - (both counts repeated with the pattern given: 129 and 92) | -
+B-046 | CARRIED | IV-S020 | - | -
+B-047 | CARRIED | IV-S011 | - | -
+B-048 | PARTLY | IV-S010 and the rows of IV section 2, STUDY 1.2 | The script did not pick up line references that stand without the file's abbreviation, and those inside tables. Row main.py: the full ranges of TB-S010 and TB-S012, L1764-1772 (RR section 3 table), L2476 (RR-S017), L3005-3010 (TB-S010, TB-S022) and L3952, L3955, L3960-3961 (RR-S032, RR section 3 table) are missing, and TB-S010 is missing under "Statements". Row broker/order_monitor.py: L530-588 (RR section 3 table) is missing. Row orders/eod_squareoff.py: the range is L1763-1876, the RR section 3 table cites L1736-1887 | Row main.py, "Lines read": "L360-378, L657-685, L688-724, L727-752, L756-843" for "L366-378, L666-682, L698-716, L735-751, L774-829"; "L1764-1776" for "L1773-1776"; "L2476-2484" for "L2484"; "L2973-3010" for "L2973-2998"; "L3952-3961" for "L3958"; "Statements": add TB-S010. Row broker/order_monitor.py: "L530-709" for "L594-709". Row orders/eod_squareoff.py: "L1736-1887" for "L1763-1876"
+B-049 | CARRIED | IV-S036 (a) to (e), RR-U02, RR-U04, STUDY 11, 12 | - (the dates stand in IV-S036, to which RR-U02 and RR-U04 point) | -
+B-050 | CARRIED | IV-S038 (f) to (h) | - | -
+B-051 | CARRIED | IV-S033 | - | -
+B-052 | CARRIED | IV-S031 | - (the text adds module 23 on purpose; right: module_23_invariant.txt L122 names the failure callback) | -
+B-053 | CARRIED | IV-S037, KW-P03, TB-P10, RR-P06, STUDY 10 | - | -
+B-054 | CARRIED | IV-S032 | - (the text cites L63-141 for K1 to K3; right: L56-61 is only the heading) | -
+B-055 | CARRIED | IV-S030 | - | -
+B-056 | CARRIED | IV-S035 | - | -
+B-057 | CARRIED | KW-S023, KW-S027, IH section 3 row 1, IH section 2 row 89 | - | -
+B-058 | CARRIED | RR-S044, IH section 3 row 7, IH section 6, STUDY 6.1 | - | -
+B-059 | CARRIED | TB-S071, IH section 2 row 63 | - | -
+B-060 | CARRIED | IH section 2 row 59 | - | -

@@ -47,3 +47,16 @@ B-036 | FULL | Section 3 (L189-190) | - (the delivery point stands in the second
 B-037 | FULL | RV-12, title (L1041), intended behaviour (L1044), code path (L1045), cross-reference (L1051); section 11 (L1237); IS-261 (IS file L225) | - (one new row for the three passages instead of three; the lines of the four texts read again) | -
 B-038 | FULL | IS-262 (IS file L226); RV-14, intended behaviour (L1070) | - | -
 B-039 | FULL | Section 7.4 (L1130) | - (all 40 IDs of the proposal are in the list) | -
+B-040 | FULL | RV-01, intended behaviour (L901); IS-132, IS-137, IS-138, "Cited by" (IS file L166, L171, L172) | - (the three notes read again at their lines) | -
+B-041 | FULL | IS-137 (IS file L171), IC-19 (L353), BK-03 (L747), BK-04 (L760) | - (audit_05jul2026.md L583 read again) | -
+B-042 | FULL | IS file section 1, third point (L14) | - ("can be written" instead of "are written" is right: some rows keep the signs of the source, for example IS-131) | -
+B-043 | FULL | IC-08 (IS file L342), IC-18 (L352) | - (incident guide L32, L48-59, L73-79 read again) | -
+B-044 | FULL | IS-226 (IS file L273) | - | -
+B-045 | FULL | IS-228 (IS file L275) | - | -
+B-046 | FULL | IS file section 4, rows of 21-Jul (L367), 30-Jul Q6 (L373), 03-Aug D3 (L378) and 17-Aug-2026 (L380) | - (21-Jul in other words, "asked to choose, kept the service running": right by fix_sprint_21jul2026.md L42-47) | -
+B-047 | FULL | IS-244 (IS file L190), IC-09 (L343), IC-12 (L346), RV-07 (L979), RV-10 (L1018), BK-04 (L760), Q-03 (L1174) | - (all points; one misplaced quotation mark in IS-244: R-B02) | -
+B-048 | FULL | IS-052 (IS file L85), IS-255 (L201), BK-32, second column (L867) | - | -
+B-049 | FULL | RV-41 (L1121), section 7.4 (L1130), IS-248 (IS file L194) | - (IS-248 is cited by RV-41 only, because RV-32 does not use it: right) | -
+B-050 | FULL | IS-258 (IS file L204), IS-266 (L247), KE-01 (L382), KE-07 (L460, L462), KE-30 (L682), IC-02 (L336) | - (KS L1612-1668 read again: a refused cancel is counted, an exception gives a WARNING) | -
+B-051 | FULL | IS-263 (IS file L227), IC-02 (L336), IC-10 (L344), BK-09 | - (the lines L85-86 of the row are right, the L86-88 of the finding are not) | -
+B-052 | PART | IS-264 (IS file L228) carried; IS-246 (L192) only in part; RV-15 (L1083) holds the main point | IS-246 leaves out the statement for which RV-15 cites it: that raised kills "are not written to `system_events` at all" (f2_config_reload_investigation_24jul2026.md L69, also L48), and the closure that the note proposes (one row for each operator kill). A reader who follows RV-15 to the row does not find the fact there | IS-246, after "the one row of the kill table keeps no history": "and raised kills "are not written to `system_events` at all"; one row for each operator kill is proposed, not built"

@@ -1,0 +1,8 @@
+20-Jun-2026 | every kill of an earlier day clears at the next start, whatever its kind; the analysis of the cleared kills is a later task | IS-149 | RV-01, BK-03, RV-15
+02-Jul-2026 | the dashboard gets "safe controls", an emergency halt among them | IS-142 | BK-04
+22-Jul-2026 (Decision 7) | the halt of the day after an exit that cannot be placed stays | IS-127 | BK-36
+25-Jul-2026 | F2, the operator's kill of the running system, is dropped | IS-123, IS-148 | BK-04, RV-14
+28-Jul-2026 | the drift steps stay at Rs 1,000 (soft) and Rs 2,500 (hard) | IS-110 | BK-33
+30-Jul-2026 (Q4) | a HARD_KILL closes intraday positions only; delivery survives it | IS-117 | KE-39
+03-Aug-2026 | the oversell on a symbol held in two products is a hard gate on the carry pilot, not on the push | IS-140 | KE-39
+25-Aug-2026 | the self-exit no longer waits for a delivery position | IS-043 | RV-01, RV-41

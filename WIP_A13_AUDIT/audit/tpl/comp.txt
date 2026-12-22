@@ -1,0 +1,31 @@
+KE-14 | `capital/kill_switch.py` (texts)
+KE-05 | `capital/kill_switch.py`; `main.py` (callers)
+KE-20 | `capital/kill_switch.py`; `core/closure_source.py` at the interface
+KE-17 | `capital/kill_switch.py`; `main.py`; `scripts/clear_kill_switch.py`
+KE | `capital/kill_switch.py`
+BK-01 | `main.py` (callbacks); `broker/order_monitor.py`, `broker/token_monitor.py` at the interface
+BK-02 | `main.py` (callbacks); `capital/kill_switch.py`
+BK-03 | `scripts/system_manager.py`; `capital/kill_switch.py`
+BK-04 | the control of the running system (none found)
+BK-05 | `capital/kill_switch.py`; `main.py`
+BK-06 | `broker/order_monitor.py`; `main.py` (callback)
+BK-07 | `capital/kill_switch.py`; `main.py`; the callers of `hard_kill`
+BK-08 | the callers of `soft_kill` and `hard_kill`; `main.py`
+BK-09 | the operator documents
+BK-10 | the triggers (runtime evidence)
+RV-01 | `capital/kill_switch.py`; `main.py` (start)
+RV-02 | `capital/kill_switch.py` (`clear_stale_scheduled_state`)
+RV-03 | `main.py` (`--resume`); `scripts/clear_kill_switch.py`; `deploy/resume.sh`
+RV-04 | `main.py` (start); `deploy/systemd/trading-system.service`
+RV-05 | `main.py` (stop); `capital/kill_switch.py`
+RV-06 | `capital/kill_switch.py`; `main.py` (start)
+RV-07 | `utils/startup_checks.py`; `main.py` (start)
+RV-08 | `deploy/resume.sh`
+RV-09 | the operator documents; texts of `main.py` and `scripts/clear_kill_switch.py`
+RV-10 | `scripts/liveness_probe.py`
+RV-11 | the readers of the kill row
+RV-12 | the recovery guide; the `kill_switch` row
+RV-13 | `main.py` (daily-loss callback); `capital/kill_switch.py`
+RV-14 | the control of the running system; `main.py` (stop)
+RV-15 | `reports/daily_report.py`; the event records
+RV-16 | the start and the operator routes (runtime evidence)

@@ -1,7 +1,7 @@
 TRADING_SYSTEM-v2_redesign (algocore_system)
 A12 (END OF DAY, SQUARE-OFF, CLOSURE AND RECONCILIATION): THE ONE COMBINED ISSUE SHEET, FOR RAMA
 92 findings in 14 groups, 5 questions, 9 contested readings, 5 items that cannot be established
-Date: 22-Dec-2026, 14:20 IST (checked)
+Date: 22-Dec-2026, 14:27 IST (checked)
 Prepared by: Claude. First version, for ChatGPT's one review before Rama answers it (D-61, M4, clarification 4).
 Source: A12_AUDIT_2026-12-21.md, Revision 2, as committed in algocore_system main b5fb9a17 (SHA-256
 7c04c6a7...). It describes the old system at 970aabf3. Working material, not committed (D-17).

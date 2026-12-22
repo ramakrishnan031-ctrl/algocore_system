@@ -8,7 +8,7 @@ Please reply once, with every point marked REQUIRED or MINOR (Rama's rule 5).
 The sheet of D-61, M4 (clarification 4): all 92 ISSUE records, each on its own line and in exactly one treatment group;
 the 5 UNKNOWN / NOT ESTABLISHED records; the 5 questions (AUDIT section 11.1, word for word); the 4 provisional KNOWN
 DEFECTs and the 9 contested ones with both readings; the treatment scope (ISSUE part only). It is written from the AUDIT as
-committed in b5fb9a17. Nothing has been asked of Rama and nothing is recorded in a register.
+committed in b5fb9a17 (your PUSH VERIFIED of 22-Dec-2026). Nothing has been asked of Rama and nothing is recorded in a register.
 
 2. LEAN FORM, AGAINST THE A11 SHEETS
 One plain line and one effect line per finding, with the AUDIT's result copied by script; evidence, code lines and sources stay
@@ -33,5 +33,6 @@ P5  The two general readings (section 4, points A and B) cover seven of the nine
 
 4. FILES (SHA-256)
 @SHA@
+The third file is the AUDIT exactly as committed in b5fb9a17, for your check of the lines.
 
 END

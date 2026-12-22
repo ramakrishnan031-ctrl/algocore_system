@@ -1,0 +1,19 @@
+F0 PASS: fresh clone of origin made in a new temporary folder (branch main)
+F1 PASS: HEAD = origin/main = 6a25b99744e2df001f29653a8c1c884e29cb6efe; tree a692c2e439b21378fffbd473fb7a9221dd633325; parent b5fb9a179d9a4831173d4596986696189d006d2d
+   6a25b99 2026-12-22 15:02:50 +0530 A12: issue discussion (step 8) recorded; 97 findings; A12-01 to A12-15
+   b5fb9a1 2026-12-22 14:14:02 +0530 A12: AUDIT and intent sources committed as DRAFT; D-63; TCR
+   b3bea6f 2026-12-21 22:37:19 +0530 A12: STUDY and evidence committed as DRAFT; D-62; TCR
+   F2 numstat: 140	1	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md
+   F2 numstat: 250	1	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md
+   F2 numstat: 6	6	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+F2 PASS: git diff b5fb9a179d9a4831173d4596986696189d006d2d HEAD: sha256 52257048937e0083, byte-identical to the reviewed diff
+   F3 file: AUDIT_FINDINGS_REGISTER_2026-11-06.md  00b1ccc9278fcb4e40a3ce308f18efec735fd59a8d3394628464a8a7a47dbfaa  2492 lines  = built file
+   F3 file: OPEN_ISSUES_REGISTER_2026-11-05.md  cd017ff943728fbb39c5ab69c71da4af734602f153c751d0c2996fe171b27b09  8220 lines  = built file
+   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  08fdf92c3841e81d39b98769d85c822e895968431bc2cd78332ec8b83c601cbf  238 lines  = built file
+   F3 unchanged register: DECISION_REGISTER_2026-11-04.md  9a9df0651f9dca47f330f2481da75c443fcbc8c05dc6f680a212e4838901919d
+   F3 unchanged register: SOURCE_INVENTORY_2026-11-04.md  9f76c4d6dfd29210068731098b1d9450d6035c2648a203333d846278d8568e8f
+F3 PASS: exactly the 3 files changed, each equal to its built file; every other file unchanged
+F4 PASS: raw message = message file; ends with the Co-Authored-By line; no session link; author and committer identity = base commit's; signature header present: new 1, base 1
+F5 PASS: validator on the fresh clone: exit 0, 95 checks, PASS (0 failed); identical to the commit-time output except the repository path
+F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = 6a25b997, clean
+RESULT: PASS

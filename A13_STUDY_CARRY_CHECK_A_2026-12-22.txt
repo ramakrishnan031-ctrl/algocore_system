@@ -143,7 +143,7 @@ Changed sentences checked against the code and found right: STUDY status line; s
 
 2. Counts: 97 findings: 84 CARRIED, 13 PARTLY, 0 MISSING.
    PARTLY: A-013, A-024, A-025, A-028, A-043, A-051, A-058, A-062, A-077, A-084, A-093, A-094, A-096.
-   By weight: with a point of substance A-013, A-024, A-028, A-058, A-062, A-077, A-084; small A-025, A-043, A-051, A-093; very small, border cases A-094, A-096.
+   By weight: with a point of substance A-024, A-028, A-058, A-062, A-077, A-084; small A-013, A-025, A-043, A-051, A-093; very small, border cases A-094, A-096.
    Q2: 12 lines. Q2-1 to Q2-8 concern what Revision 2 added or changed (Q2-6 is doubtful, the others are wrong, incomplete or missing); Q2-9 to Q2-12 were met on the way in text that Revision 2 did not change.
 
 3. Not checked, and why:

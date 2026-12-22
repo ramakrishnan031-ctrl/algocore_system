@@ -1,0 +1,6 @@
+EQ-02|`resume` accepts a HARD_KILL from an automatic caller|`resume` accepts either kind and any name.|KW-S061, KW-S062|R
+AR-08|whether a producer of `OWN_KILL` is intended|KS writes no closure value and no order row; intent is for the AUDIT.|KW-S054|A
+EQ-26|the HARD_KILL flatten writes no row that the square-offs could see|Re-read.|KW-S054|R
+AR-26|the same for the reconciler|Re-read, with the flatten choice in the recovery.|KW-S054, TB-S064|R
+EJ-10|the start clears, the HALT and the operator documents|Re-read; the comparison of the documents is the AUDIT's.|RR-S010 to RR-S016, RR-S064, RR-S065|R
+AUDIT 4.4, row 8|the daily-loss message "Closing all positions"|Re-read.|TB-S035|R

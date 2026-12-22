@@ -1,0 +1,90 @@
+A01|C3|The mark is set only for a reason with "BrokerAuthError", which the wired caller never sends; the order monitor's authentication failure hard-kills instead.|TB-S014, TB-S024|R
+A01|C4|Kill-related exits are 4, 3 and 1; the unit does not restart 3, 4 and 5; the watcher treats exit 1 as a crash.|RR-S001, RR-S060 to RR-S063|R
+A01|C5|Both options run the two automatic clears; under an active kill `--status` ends with 4 and shows nothing.|RR-S017, KW-S066|R
+A01|C7b|Without a session row the kill is not read first; the second detection gives exit 3 and `--resume` is not applied.|RR-S016|R
+A01|S-05|The clears come before the detection; any kill of an earlier day goes, a scheduled one of today when no trade is open.|RR-S011 to RR-S014, KW-S064, KW-S065|R
+A01|C17|Refused orders of the flatten go to its retry list; refused reads fall back to local data or to MARKET; the wait is 15 seconds.|KW-S058, RR-S040, RR-S041|R
+A01|C22|One sample at Rs 1,000 or Rs 2,500 is enough for a soft or a hard kill, whatever its sign or cause.|TB-S050, KW-S033|R
+A01|C23 (e), (g)|(e) The texts are literals: "15:15" in the stored reason and the message, "3 consecutive" in the API-failure message. (g) The daily-loss message says "Closing all positions", while the end-of-day routine it runs leaves delivery open.|TB-S013, TB-S030, TB-S035|R
+A01|C27|Only the hard-kill callback wraps its kill call; six soft-kill calls do not; the lock side is in TB-S033 and KW-S085.|TB-S011, TB-S071, KW-S085, KW-S086|R
+A01|C29|A failed event is logged and changes nothing; the automatic clears publish none; a kill before the subscription reaches no subscriber.|KW-S066, KW-S080|R
+A01|C30|Only the 30-second tier has a callback; it repeats without effect while the kill is active, and nothing lifts the kill.|TB-S040, TB-S041|R
+A01|C41|A kill raised after the last question leaves the process up with entries blocked.|RR-S019, RR-S020|R
+A01|B-05|`--resume` also bypasses the window guard and leaves the self-exit unarmed, also when no kill is active.|RR-S015|R
+A01|B-19|The watcher's window ends at 16:00, the start guard's at 18:15.|RR-S065|R
+A01|B-28|The flatten worker can outlive the release of the instance lock.|RR-S021|R
+A01|B-03|The failure path never sets the mark, so the rename is not reached.|TB-S014, RR-S045|R
+A01|B-40|Installation and behaviour stay UNKNOWN.|RR-U01|R
+A01|M-12|The kill event is published for each raise and `resume`, not for the automatic clears; the module text differs.|KW-S066, KW-S080, KW-S082|R
+A01|M-28|An unknown or missing product is flattened as INTRADAY after an alert.|KW-S048|R
+A01|M-30|NRML is outside the known set: an alert, then an exit with the intent DELIVERY.|KW-S048|R
+A01|IS-9.14|No route raises a kill in the running service.|TB-S002|R
+A02|K-06|The flatten upper-cases the product and compares it with literals and with the constants' set.|KW-S046 to KW-S048|A
+A02|K-14|The end-of-day resume follows its own mark, not the setting.|KW-S062, TB-S060|R
+A03|N-08|The two clears and their event rows are written on every start that reaches them, diagnostics included.|RR-S017, KW-S066|R
+A03|Q-03|`KILL_SWITCH` and `RECOVERY` have no writer; `KILL_AUTO_CLEARED` has one.|RR-S095, KW-S066|R
+A04|AU-09|`soft_kill` raises when its database write fails; the mark is set before, so the kill is not tried again in that episode.|KW-S010, TB-S042, TB-S071|R
+A04|AU-10|The message and the order monitor's own breaker contradict each other; the kinds differ by component.|TB-S024 to TB-S026, TB-S042|R
+A04|AU-11|Nothing lifts the token kill in the running process.|TB-S042, RR-S081|R
+A04|AU-13|The class is not counted; the IP message goes out at most once an hour; what the premise should be is A04-04's question.|KW-S070|A
+A04|TT-14|Whether the watcher can start the service between the reset and the clear is UNKNOWN from the files.|RR-S066|R
+A04|TT-15|Exits other than 0, 3 and 4 take this branch; the text is A04's.|RR-S062|R
+A04|TT-17|The hourly limit rests on a file of the watcher.|RR-S062|R
+A04|TT-19|The watcher names `main.py --resume`, the script's header names itself.|RR-S065, RR-S051|R
+A04|TT-24|After a token failure the kill needs an operator on the same day; the token procedure itself is A04's.|TB-S042, RR-S064|A
+A04|TT-39|Exit 4 of today: no start; of an earlier day: one start, whose clear removes the kill.|RR-S061, RR-S012|R
+A04|OA-16|The flatten falls back to a MARKET order without a band when it has no price.|KW-S052|R
+A04|RD-01|The flatten reads the raw quote before its order.|KW-S037|R
+A04|RD-05|An empty list reads as flat: EXITING without an order; in the sweep it means nothing to close.|KW-S051, KW-S055|R
+A04|RD-07|KS does not call `get_open_orders`; the orphan soft kill can follow from such a list.|TB-S036|A
+A04|CS-01|The flatten does not read the cancel result and marks the row CANCELLED.|KW-S049|R
+A04|CS-03|The kill switch counts the time-out and the client-side limit only; authentication and 429 go other ways.|KW-S070, TB-S028|R
+A04|CS-10|KS builds the exit price itself and leaves the rounding to the adapter.|KW-S052|R
+A04|RL-01|No code raises a kill for lasting 429s; the text says one does.|TB-S027|R
+A04|RL-02|The entry-side count takes the client-side limit and not the 429; the order monitor takes both; the entry-side count is never set back.|KW-S070 to KW-S073, TB-S021, TB-S022|R
+A04|RL-03|A stop can end in a stored HARD_KILL; the next start of the day is a HALT.|RR-S044, KW-S058|R
+A04|MO-07|A repeated `hard_kill` changes no state, but starts a new flatten when the last one is complete.|TB-S023, KW-S032, KW-S040, RR-S085|R
+A04|MO-13|A refused cancel at the fill time-out ends in the orphan soft kill.|TB-S036|R
+A04|MO-17|After a restart past the time the callback runs again; the kill is new when the start had cleared the first.|TB-S030, RR-S014, RR-S081|R
+A04|MO-19|The stored reason holds two order IDs and no cause; a failing kill call is not caught there.|TB-S036, TB-S071|R
+A04|PR-07|The flatten hands over the product's intent; the coercion is A04's.|KW-S048|A
+A04|PR-09|The flatten's cover-order branch depends on the stored product word "CO".|KW-S047|A
+A04|PR-10|The first pass and the retry use the net figure of all rows of the symbol.|KW-S050, KW-S051, KW-S056|R
+A04|PR-11|The "already flat" text is written also when the position list was empty for another reason; a failed read falls back without a log line.|KW-S050, KW-S051|R
+A04|PR-13|KS's second reader has no caller; the sweep marks a symbol after its first row.|KW-S038, KW-S055|R
+A04|CG-15|The daily-loss kill uses the stored net result, estimated charges included.|TB-S032|R
+A05|LF-06|A repeated `soft_kill` is a no-op while the kill is active.|KW-S030, TB-S044|R
+A05|LF-07|The same.|KW-S030, TB-S044|R
+A05|XC-04|KS builds its own `NSE:` key for the price read.|KW-S037|A
+A05|XC-06|No A13 file is concerned; the documented consumers are A11's.|—|C
+A06|WI-04|An end-of-day alert is accepted under a kill and goes to the watchlist.|KW-S022|R
+A06|WI-25|The addresses never existed; no other route replaces them.|TB-S002|R
+A06|PQ-12|`is_active("entry")` and `is_active()` give the same answer.|KW-S020, KW-S021|R
+A06|EV-04|The time-out is counted; when the count trips the kill and its write fails, the exception reaches the signal worker.|TB-S021, TB-S071|R
+A06|EV-05|A refusal by the client-side limit is counted each time.|TB-S021|A
+A06|ET-03|The late kill check comes after the message at the three sites; the order is A06's.|KW-S021|C
+A07|RP-01|Up to four counts for one signal; the third count of the process trips the kill.|TB-S021, KW-S072|R
+A07|RP-11|The values in force on the machine stay UNKNOWN.|IV-U01|R
+A08|RT-31|The resumption asks the kill twice.|KW-S021|R
+A09|PD-01|KS has its own price rule.|KW-S052|R
+A09|PD-20|KS receives the configured 0.01.|KW-S052|R
+A09|PS-08|The count line of the sizing call exists; that its branch cannot be reached is A09's result.|TB-S020|A
+A09|RE-09|A `BrokerError` that is neither a time-out nor a limit is not counted.|KW-S070, TB-S020|R
+A09|RE-18|The risk gate reads the state only.|KW-S021, KW-S028|R
+A09|FL-01|A failed boot can leave a stored HARD_KILL.|RR-S023, TB-S051|R
+A09|FL-06|A second commit ends in a HARD_KILL with a flatten.|TB-S051, KW-S033|R
+A09|FL-07|The same outcome for the deficit case.|TB-S051, KW-S033|R
+A09|FL-10|(a) `soft_kill` can raise there; (b) only an operator can lift the kill on that day; (c) no A13 code waits for the capital lock while it holds its own.|TB-S032 to TB-S034, TB-S071, RR-S082, KW-S085|R
+A09|LR-02|A HARD_KILL at 09:15 or at a boot is stored; it goes at the next day's start.|RR-S012, RR-S023, TB-S050|R
+A09|LR-04|A boot that fails in the replay stores a HARD_KILL and starts a flatten.|RR-S023|R
+A09|LR-08|The flatten marks trades EXITING, which the replay then leaves out.|KW-S053, RR-S031|R
+A09|LR-11|The invariant's reason text names no bucket.|TB-S051, TB-S055|R
+A09|LR-14|Three log-only events in any sources trip the soft kill; repeated calls are no-ops.|TB-S050, KW-S030|R
+A09|LR-15|The stored reason names no record.|TB-S050, TB-S055|R
+A09|GA-02|No A13 code writes a closed trade; its only trade write is EXITING on a live one.|KW-S054, KW-S057|R
+A10|AS-02|`is_active("entry")` raises only for an unknown word.|KW-S020|R
+A10|AS-23|The placer cancels first and then hard-kills; a failing call is logged only.|TB-S052, TB-S071|R
+A10|AL-02|The refused cancel ends in the orphan soft kill.|TB-S036|R
+A10|AL-03|No kill follows on these two routes.|TB-S036|A
+A10|AL-15|A hard kill does not stop the placement of protection: no exit asks the kill.|KW-S025, KW-S027, TB-S051|R
+A10|AX-06|The example names a method that does not exist; no callback is passed.|KW-S042|R

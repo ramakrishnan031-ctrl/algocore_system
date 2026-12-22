@@ -1,0 +1,7 @@
+AU1, 5.5|the resting-exit cancel and legs without a row or placed later; the kill texts against placements under a kill|The cancel reads the local `orders` table once per trade; a leg without a row, or placed after it, is not cancelled. No exit placement asks the kill.|KW-S025, KW-S027, KW-S049|R
+AU2, 6.5|`is_active` under SOFT_KILL; the hard kill as called from the exit retry; EXITING trades; the stored actor; the sweep|"entry" and "any" are True in both states, "exit" only under HARD_KILL. The first pass leaves EXITING trades out; the sweep reaches their broker position.|KW-S020, KW-S032, KW-S043, KW-S049, KW-S055, TB-S053|R
+AU3, 7.5|the managers read no kill state; the queue-full soft kill|Confirmed on A13's side; the queue-full kill is not wired.|KW-S025, TB-S045|R
+AU4, 8.5|the structure exit reads no kill state; the cancel helper as a contrast; the orphan soft kill; how kill exits are classified|The first three are re-read; the flatten writes no order row for its exits, so the classification follows from other records.|KW-S025, KW-S049, KW-S054, TB-S036|R
+AU5, 9.5|the hard kill through the fill path; the soft kill for two active triggers|Both calls are re-read.|TB-S053, TB-S061|R
+AU6, 10.5|the daily-loss sequence under the capital lock; the forced-exit price read|Both are re-read.|TB-S033, TB-S034, KW-S037|R
+AU7, 11.5|the hard kill after the emergency exit and in a stop; the conditional EXITING write; delivery left out|All are re-read. Which topic examines the stop route stays OIR A11-04's question.|TB-S054, KW-S046, KW-S057, KW-S058, RR-S044|R

@@ -5,7 +5,7 @@ IS-212 | `deploy/systemd/trading-system.service` L22-35 | exit 4: "kill switch a
 IS-213 | `scripts/liveness_probe.py` L32-48, L184-187 | silent under an active kill: "a deliberate, recorded halt"; "an active kill makes main() halt by design"; "a missed real death costs a trading session"
 IS-214 | `scripts/system_manager.py` L10-22, L950-951 | the end-of-day report trips "SOFT_KILL for tomorrow on a genuine safety violation", also when a HARD_KILL has fired today
 IS-215 | `data/live_feed.py` L302, L427-440, L481, L626-634 | the feed's three kills: full queue, reconnect attempts used up ("During market hours this is a genuine incident"), dead consumer thread
-IS-216 | `broker/token_monitor.py` L6-14, L19-23, L175-178 | an expired token: message and SOFT_KILL, the process goes on; no hard kill, "that is reserved for capital/DB drift"; a transient error raises no kill
+IS-216 | `broker/token_monitor.py` L6-14, L19-23, L175-178, L205-211 | an expired token: message and SOFT_KILL, the process goes on; no hard kill, "that is reserved for capital/DB drift"; a transient error raises no kill; the message: "Order monitor continues managing existing SL/TGT orders."
 IS-217 | `broker/order_monitor.py` L193-198, L524-527, L664-666 | the monitor's two failure callbacks and the 15:15 callback; the monitor "deliberately stops itself after 3 consecutive auth failures"; "3 consecutive -> fire hard_kill"
 IS-218 | `orders/order_placer.py` L38-41, L1320-1326 | OP-LM1 and A-3: the last kill check and its repeat; "soft_kill has no order-cancellation backstop; only hard_kill cancels"
 IS-219 | `orders/order_placer.py` L62-67, L77-81 | a hard kill when the order rows cannot be stored after the broker accepted them, and only then
@@ -15,9 +15,9 @@ IS-222 | `orders/order_reconciler.py` L45-47, L2785-2786 | RC12: the third authe
 IS-223 | `orders/order_reconciler.py` L1504-1517 | a trade that stays in EXITING: closed when flat, else back to OPEN, so that the stop, the target, the end of day "or an active kill switch's own flatten loop then closes it"
 IS-224 | `orders/order_reconciler.py` L2014-2021, L2036-2041, L2114-2121, L4409-4411, L4486 | an entry filled during or after a HARD_KILL: "FLATTEN immediately"; delivery spared; a cover order refused with a CRITICAL each cycle; in the recovery "FLATTEN, never resume"
 IS-225 | `orders/order_reconciler.py` L600-603, L3748-3755 | what the reconciler measures against the broker's margin "is informational here"; it "cannot change kill escalation in either direction"
-IS-226 | `capital/drift_handler.py` L16-26, L31-43, L62-66 | DH1 to DH4: the sources that escalate ("Today that's {"fund_manager"}" in the header, three in the code), the four steps, the count of three cycles
+IS-226 | `capital/drift_handler.py` L15-24, L29-40, L66-70 | DH1 to DH4: the sources that escalate ("Today that's {"fund_manager"}" in the header, three in the code), the four steps, the count of N cycles (3 by the setting, IS-055)
 IS-227 | `capital/fund_manager.py` L51-67 | FM19, FM20: a broken capital sum "cancels open orders immediately rather than just blocking new ones"; a failed commit is a hard kill as well
-IS-228 | `capital/strategy_governor.py` L4-12, L145-159 | the strategy pause "for the rest of the trading day", "in-memory only"; the ruling of 04-Aug-2026 that it should persist
+IS-228 | `capital/strategy_governor.py` L4-12, L144-159 | the strategy pause "for the rest of the trading day", "in-memory only"; the ruling of 04-Aug-2026 that it should persist
 IS-229 | `signals/signal_processor.py` L1384-1387, `orders/tgt_retry_manager.py` L29 | the second kill check before the placement; no target retry while the kill is active
 IS-230 | `orders/eod_squareoff.py` L21-23, L29, L536 | the end of day raises its own soft kill and clears it "ONLY if WE set it"; `fire_now` "for emergency/manual fire"
 IS-231 | `core/time_authority.py` L28-40 | a wrong clock only calls the callback: "Does not halt the system"
@@ -25,5 +25,5 @@ IS-232 | `ops_dashboard/backend/services/controls.py` L4-6, L306-312 | the opera
 IS-233 | `ops_dashboard/frontend/templates/controls.html` L254-268, L534-539, L651-661 | "exits are always permitted unless a HARD kill is set"; "No runtime owner exists for an active flatten. Reported, not offered."; recovery by `resume.sh`
 IS-234 | `utils/startup_checks.py` L1017-1030 | a live start refuses a risk engine without a kill switch
 IS-235 | `core/closure_source.py` L46, `docs/closure_source_contract.md` L48 | `OWN_KILL`: "kill-switch flatten / orphan sweep", written by `kill_switch`
-IS-239 | `reports/daily_report.py` L254-272 | the row of an automatic clear is "routine" and leaves the count of critical events; "A genuine future KILL/CRITICAL" event would count
+IS-239 | `reports/daily_report.py` L254-272 | the row of an automatic clear is "routine" and leaves the count of critical events, but stays visible as a "Kill Switch Events" tally, "reclassified, not hidden"; "A genuine future KILL/CRITICAL" event would count
 IS-240 | `orders/eod_squareoff.py` L358-363 | M-3: a recovery run that also fails "stays IN_PROGRESS and alerts the operator"; "(no auto-retry loop)"

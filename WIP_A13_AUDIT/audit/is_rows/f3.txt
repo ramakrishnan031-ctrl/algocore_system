@@ -8,8 +8,8 @@ IS-075 | M18 L100-120 | KS8 the event "on every state change", `resume` included
 IS-076 | M18 L122-138 | KS10 the state for `--status`; KS12 no time-based logic; KS13: no restart after a halt ("manual resume() only"), "Telegram alerts (logger CRITICAL fires alerter elsewhere)"
 IS-077 | M18 L166-184 | the tests it asks for: `resume` from either kill, the counter reset, no change of state when the write fails
 IS-078 | `docs/web_claude/01_module_instructions/module_14_order_monitor.txt` L87-92, L162 | an authentication error stops the monitor thread; "3 consecutive cycles with auth error -> call on_critical_failure callback"
-IS-079 | `docs/web_claude/01_module_instructions/module_15_fund_manager.txt` L131-139 | capital sums off by more than 0.01: CRITICAL and the failure callback
-IS-080 | `docs/web_claude/01_module_instructions/module_17_risk_engine.txt` L53, L108-116 | the kill is the first check of the risk engine, "defense in depth, not duplication"
+IS-079 | `docs/web_claude/01_module_instructions/module_15_fund_manager.txt` L131-139, `docs/web_claude/01_module_instructions/module_34_main.txt` L109-114 | capital sums off by more than 0.01: "This is CRITICAL severity. Fires on_critical_failure callback before raising"; the main module gives the fund manager this callback, "on_critical_failure=_on_critical_failure_cb"
+IS-080 | `docs/web_claude/01_module_instructions/module_17_risk_engine.txt` L53, L58, L108-116, L124-128 | the kill is the first check of the risk engine, "defense in depth, not duplication"; the losing streak is check 6 of the same list (RE10), a refusal, no kill
 IS-081 | `docs/web_claude/01_module_instructions/module_19_webhook_receiver.txt` L54, L212-213 | 403 while a kill is active, soft or hard
 IS-082 | `docs/web_claude/01_module_instructions/module_20_signal_processor.txt` L66, L173-176 | the entry question at the start; a kill during the work is found "at next pre-flight on next signal"; "record_api_failure called on any BrokerError caught"
 IS-083 | `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L45-53 | OP4: the last kill check "IMMEDIATELY before adapter.place_order() call"

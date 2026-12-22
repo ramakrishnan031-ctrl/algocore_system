@@ -1,5 +1,5 @@
 # chk_is.py ROWSDIR LEGACY [NEWREPO]: every quoted text of an IS row must stand in the cited lines of its file
-import re,sys,glob,os
+import re,sys,glob,os,zipfile,html
 rows,leg=sys.argv[1],sys.argv[2]; new=sys.argv[3] if len(sys.argv)>3 else None
 AB={'KS':'capital/kill_switch.py','RSH':'deploy/resume.sh','CKS':'scripts/clear_kill_switch.py','CFG':'config/system_config.yaml','MAIN':'main.py','SU':'utils/startup_checks.py','TWS':'deploy/token_watcher.sh','LD':'docs/locked_decisions.yaml','DS':'docs/v2_design_spec.md','M18':'docs/web_claude/01_module_instructions/module_18_kill_switch.txt','UF':'deploy/systemd/trading-system.service','SG':'strategies/strategy_governor.py','OP':'orders/order_placer.py','OM':'orders/order_monitor.py','OR':'orders/order_reconciler.py','FM':'capital/fund_manager.py','DH':'capital/drift_handler.py','RE':'capital/risk_engine.py','LF':'data/live_feed.py','SP':'signals/signal_processor.py','LP':'scripts/liveness_probe.py','SM':'scripts/system_manager.py','EV':'core/events.py','MSP':'docs/SYSTEM_MAP.md'}
 def norm(s):
@@ -13,18 +13,27 @@ for f in sorted(glob.glob(os.path.join(rows,'f*.txt'))):
         p=ln.split(' | ',2)
         if len(p)!=3: print('SHAPE',ln[:80]); bad+=1; continue
         i,src,txt=p; ids.append(i)
-        m=re.match(r'`([^`]+)`',src); key=src.split()[0]
-        path=m.group(1) if m else AB.get(key)
-        base=leg
-        if path and path.startswith('NEW:'): path=path[4:]; base=new
-        if not path: print('NOFILE',i,src); bad+=1; continue
-        fp=os.path.join(base,path)
-        if not os.path.exists(fp): print('MISSING',i,path); bad+=1; continue
-        L=open(fp,encoding='utf-8',errors='replace').read().split('\n')
-        rg=[(int(a),int(b or a)) for a,b in re.findall(r'L(\d+)(?:-(\d+))?',src)]
-        for a,b in rg:
-            if b>len(L) or a>b: print('RANGE',i,a,b,len(L)); bad+=1
-        t=norm('\n'.join('\n'.join(L[a-1:b]) for a,b in rg))
+        seg=[]
+        for tk in re.finditer(r'`([^`]+)`|\b([A-Z][A-Z0-9]{1,3})(?= (?:L\d|G\d|EV|OP-|EOD\d|RC\d))|\bL(\d+)(?:-(\d+))?|par\. (\d+)(?:-(\d+))?',src):
+            if tk.group(1): seg.append([tk.group(1),[]])
+            elif tk.group(2) and tk.group(2) in AB: seg.append([AB[tk.group(2)],[]])
+            elif tk.group(3): seg[-1][1].append((int(tk.group(3)),int(tk.group(4) or tk.group(3))))
+            elif tk.group(5): seg[-1][1].append((int(tk.group(5)),int(tk.group(6) or tk.group(5))))
+        if not seg: print('NOFILE',i,src); bad+=1; continue
+        t='';L=[]
+        for path,rg in seg:
+            base=leg
+            if path.startswith('NEW:'): path=path[4:]; base=new
+            fp=os.path.join(base,path)
+            if not os.path.exists(fp): print('MISSING',i,path); bad+=1; continue
+            if path.endswith('.docx'):
+                x=zipfile.ZipFile(fp).read('word/document.xml').decode('utf8')
+                L=[html.unescape(re.sub('<[^>]+>','',z)) for z in re.findall(r'<w:p[ >].*?</w:p>',x,re.S)]; off=0
+            else: L=open(fp,encoding='utf-8',errors='replace').read().split('\n'); off=1
+            if not rg: print('NO LINES',i,path); bad+=1
+            for a,b in rg:
+                if b>len(L) or a>b: print('RANGE',i,a,b,len(L)); bad+=1
+            t+=norm('\n'.join('\n'.join(L[a-off:b+1-off]) for a,b in rg))
         for s in re.findall(r'"([^"]+)"',txt):
             q+=1
             parts=[x for x in re.split(r'\s*\.\.\.\s*',s) if x.strip()]

@@ -262,7 +262,7 @@ Family by file: MIS, MBL, EOD, ORC, EVF are A12 code texts; MAIN, KS, OP, SS, SC
 | IS-246 | `docs/first_day_live_runbook.md` L113-115 | the first live day's close | EJ-07, section 8.1 |
 | IS-247 | EOD L349-350 | the parked retest candidates are cleared | EQ-46 |
 
-Read during the check of the AUDIT and relied on by no record (they only repeat what a listed row states): the crash-test scenarios CT044, CT045, CT073, CT074, CT106 and CT109 (`docs/web_claude/07_crash_test/03_detailed_scenarios.md`; paper mode), `docs/audit/mc8_investigation_16jul2026.md`, `docs/audit/flip_push_plan_04aug2026.md` L252-268, `docs/CONFIG_GUIDE.md` L192-211, `orders/order_manager.py` L387-398 and the integrity audit's Phase 5 to 7 items on the reconciler that no record cites.
+Read during the check of the AUDIT and relied on by no record (they only repeat what a listed row states): the crash-test scenarios numbered 044, 045, 073, 074, 106 and 109 (`docs/web_claude/07_crash_test/03_detailed_scenarios.md`; paper mode), `docs/audit/mc8_investigation_16jul2026.md`, `docs/audit/flip_push_plan_04aug2026.md` L252-268, `docs/CONFIG_GUIDE.md` L192-211, `orders/order_manager.py` L387-398 and the integrity audit's Phase 5 to 7 items on the reconciler that no record cites.
 
 ## 3. Conflicts between sources (IC)
 

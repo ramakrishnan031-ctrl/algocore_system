@@ -1,0 +1,35 @@
+A12 CLOSURE - CHATGPT SOURCES REFRESH LIST
+Prepared by Claude, 22-Dec-2026, 16:04 IST.
+All files are copies of algocore_system main at the closure commit c694505 (c6945056564d0776865d7ec4999f1a7f5462bef9).
+The count stays at 25.
+
+DELETE these 7 files from ChatGPT's Sources:
+1. TOPIC_COMPLETION_REGISTER_2026-11-04_AT_855499a.md
+2. DECISION_REGISTER_2026-11-04_AT_855499a.md
+3. OPEN_ISSUES_REGISTER_2026-11-05_AT_855499a.md
+4. AUDIT_FINDINGS_REGISTER_2026-11-06_AT_855499a.md
+5. A01_TO_A11_RECONCILED_TOPIC_RECORDS_COMBINED_2026-12-21_APPROVED.md
+6. A11_STUDY_2026-12-12_AT_855499a.md
+7. A11_AUDIT_AND_INTENT_SOURCES_AT_855499a.txt
+
+ADD these 7 files (SHA-256):
+1. TOPIC_COMPLETION_REGISTER_2026-11-04_AT_c694505.md                   faf60e2f32199d21f867ff5c7df2a760da2ebfb71fe6148966840a16d626143c
+2. DECISION_REGISTER_2026-11-04_AT_c694505.md                           0cfe28948ee21cd19d0f3d42c7fcec80e39bd3591b58dd027083668a23bd74b4
+3. OPEN_ISSUES_REGISTER_2026-11-05_AT_c694505.md                        0cd169e034b551e8bebacbc43512ce68c30edb0b15ff24217281ce37935ccd4b
+4. AUDIT_FINDINGS_REGISTER_2026-11-06_AT_c694505.md                     9ba9acedbed6eaac92b7ec229686b46418d2c872a135228ee201f2e612b385af
+5. A01_TO_A12_RECONCILED_TOPIC_RECORDS_COMBINED_2026-12-22_APPROVED.md  6d379f78328cfaa6108631f4f278e1139bd35986f51e6be98fbb00c390774a22
+6. A12_STUDY_2026-12-21_AT_c694505.md                                   f511eb88b15d5263cec1f0a71c0f3f28621248257caad986a29290cf78a4f495
+7. A12_AUDIT_AND_INTENT_SOURCES_AT_c694505.txt                          11c1f4a5e8e2916b5fa868066d02540201a1ab62d3624c58db489ae072faa2e2
+
+Files 1 to 4 and 6 are byte-identical to the committed files. File 5 joins the twelve approved RECONCILED TOPIC RECORDS, A01 to
+A12, and file 7 the A12 AUDIT and its intent-sources evidence file, each part byte-identical to the committed file, with its own
+SHA-256 in the file's header. The A12 STUDY's evidence files stay in the repository only, as before. The A11 STUDY and AUDIT leave
+the Sources because A11 is closed: its approved record stays in file 5, and both remain in the repository.
+
+UNCHANGED (18): Documents 01 to 10; MASTER_SYSTEM_INVESTIGATION_INDEX, SOURCE_INVENTORY, WHOLE_SYSTEM_OVERVIEW,
+OPERATIONAL_WORKFLOWS, PHASE1_METHODOLOGY_APPLICATION, BASE_FILES_REVISION_5_REPORT, BASE_FILES_REVISION_6_REPORT,
+GITHUB_ALGOCORE_SYSTEM_SETUP_RECORD. None of them changed in A12 (A12's commits changed only the four registers and the A12 topic
+folder).
+
+ChatGPT: after the replacement, please confirm that the Sources hold 25 files and that the 7 added files match the SHA-256 values
+above.

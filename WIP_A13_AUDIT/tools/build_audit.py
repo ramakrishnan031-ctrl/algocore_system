@@ -117,7 +117,7 @@ def earlier(p):
     s=' '.join(rec[r]['body']+' ' for r in order if r[:2]==p)+' '.join(' '.join(c) for m,c in mat.items() if m[:2]==p)
     s=re.sub(r'`[^`]*`',' ',s)
     cur=None; out={}; op=set()
-    for m in re.finditer(r'\b(A(?:0\d|1[0-2])-\d\d)\b|\b(A(?:0\d|1[0-2]))(?= )|\b((?:KE|BK|RV|KW|TB|RR|IV|IH|KD|IA|BL|M)-[A-Z]?[A-Z0-9-]*\d+)\b|\b(IS|IC|SN|D|L|OP|FIX|P)-?\d+|\b([A-Z]{1,3}-?\d+[a-z]?)\b|([.;]) |\bassumption (A\d\d)',s):
+    for m in re.finditer(r'\b(A(?:0\d|1[0-2])-\d\d)\b|\b(A(?:0\d|1[0-2]))(?= )|\b((?:KE|BK|RV|KW|TB|RR|IV|IH|KD|IA|BL|M)-[A-Z]?[A-Z0-9-]*\d+)\b|\b(IS|IC|SN|D|L|OP|FIX)-?\d+|\b([A-Z]{1,3}-?\d+[a-z]?)\b|([.;]) |\bassumption (A\d\d)',s):
         if m.group(1): (op.add(m.group(1)) if m.group(1) in oids else print('BAD OIR',m.group(1),p)); cur=m.group(1)[:3] if False else cur
         elif m.group(2): cur=m.group(2)
         elif m.group(3):

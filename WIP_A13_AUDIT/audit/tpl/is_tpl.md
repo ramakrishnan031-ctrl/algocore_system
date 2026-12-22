@@ -33,7 +33,7 @@ The legacy files attribute these statements to Rama. They are HISTORICAL and are
 
 {{RAMA_TABLE}}
 
-What the Open Issues Register records of Rama's answers on A13's subject in this project stands in the entries of the AUDIT's section 10.3 (the ones that A13 cites as sources: IS-180 to IS-191). Those entries keep their status.
+What the Open Issues Register records of Rama's answers on A13's subject in this project stands in the entries of the AUDIT's section 10.3 (the rows IS-180 to IS-191 give the register lines of a part of them). Those entries keep their status.
 
 ## 5. Coverage of the families of Document 04, section 5.1
 

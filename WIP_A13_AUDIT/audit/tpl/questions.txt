@@ -1,5 +1,5 @@
 1 | states and where they are stored | KE-01, KE-31, KE-48
-2 | what raises each state | BK-30 to BK-43; BK-01, BK-03, BK-04, BK-11, RV-04; the end-of-day routine's own SOFT_KILL: A12 EQ-31 (MATCH), its clear KE-02
+2 | what raises each state | BK-30 to BK-43; BK-01, BK-03, BK-04, BK-11, BK-12, RV-04; the end-of-day routine's own SOFT_KILL: A12 EQ-31 (MATCH), its clear KE-02
 3 | what each state blocks | KE-01, KE-30, KE-33; RV-07
 4 | persistence | KE-05, KE-06, KE-31, KE-32
 5 | reasons, levels, owners | KE-03, BK-02
@@ -26,5 +26,5 @@
 26 | logs, events, records, alerts | KE-17, KE-18, KE-21, KE-45, BK-02, BK-07, BK-08; RV-10, RV-15
 27 | dependencies and their owners | section 9
 28 | the sources of the intent | section 3; the intent-sources file
-29 | conflicts and gaps in the intent | IC-01 to IC-20
+29 | conflicts and gaps in the intent | IC-01 to IC-21
 30 | what needs Rama, what the evidence settles | section 10

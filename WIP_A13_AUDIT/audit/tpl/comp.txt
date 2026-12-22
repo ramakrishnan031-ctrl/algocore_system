@@ -16,6 +16,7 @@ BK-07 | `capital/kill_switch.py`; `main.py`; the callers of `hard_kill`
 BK-08 | the callers of `soft_kill` and `hard_kill`; `main.py`
 BK-09 | the operator documents
 BK-11 | `data/live_feed.py`; `main.py` (callback)
+BK-12 | `capital/fund_manager.py`; `main.py` (callback); `capital/risk_engine.py`
 BK-10 | the triggers (runtime evidence)
 RV-01 | `capital/kill_switch.py`; `main.py` (start)
 RV-02 | `capital/kill_switch.py` (`auto_clear_scheduled_kill`)

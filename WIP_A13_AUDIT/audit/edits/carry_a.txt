@@ -1,0 +1,180 @@
+#S KE-01 | Actual behaviour and effective value
+So the unread texts would lead a reader to expect that no other part sends an order during the flatten; at the baseline the square-offs, the emergency exits and the reconciler do (KE-10).
+=>
+Whoever reads only the module's texts would expect that no other part sends an order during the flatten; at the baseline the square-offs, the emergency exits and the reconciler do (KE-10).
+#S KE-07 | Area and flow
+for a trade whose entry works at the broker (status PENDING).
+=>
+for a trade whose entry works at the broker (status PENDING, or UNKNOWN_IN_FLIGHT after a timed-out submit), and its cancels of the stop and the target.
+#S KE-07 | Intended behaviour and source
+, failed cancels give a CRITICAL alert (IS-073), a rule that the check of 22-Jul-2026 calls "CURRENT" (IS-247);
+=>
+, failed cancels give a CRITICAL alert (IS-073);
+#S KE-12 | Result and classification
+KNOWN DEFECT considered: (c) not established: the position of such an entry needs a failed write of PENDING, which is not shown to arise under the documented set-up; for a position of another origin neither the code nor a source names the case. Not given.
+=>
+KNOWN DEFECT considered: for the position of such an entry (c) is not established: it needs a failed write of PENDING, which is not shown to arise under the documented set-up; for a position of another origin (c) fails: neither the code nor a source names the case. Not given.
+#S KE-14 | Intended behaviour and source
+(KS L225-231, L852-879)
+=>
+(KS L233-238, L852-879)
+#S KE-16 | Cross-reference
+A04-17 (whose Owner field names A13);
+=>
+KW-P07; A04-17 (OPEN, not asked again; its Owner field names A13);
+#S KE-17 | Severity or impact
+does not exist; the cleared kill is seen only by a person who opens the dashboard, and after `resume.sh`
+=>
+does not exist: the cleared kill is counted and shown as routine, and after `resume.sh`
+#S KE-17 | Owner
+A15 (a reader of the rows, if one is wanted)
+=>
+A15 (an evaluation of the rows, if one is wanted)
+#S KE-19 | Intended behaviour and source
+(`docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md` L50-51; IS-127, IS-220); against both "HARD_KILL has never fired" (A12 EQ-26, from `docs/MASTER_PENDING_01-Aug-2026.md` L1656), which rests on the logs of 29-Jun to 31-Jul-2026; and, later than every text that says so (the last: 05-Aug-2026, `docs/audit/ADDENDUM_capital_drift_05-Aug-2026.md` L201), a HARD_KILL at the live start of 10-Aug-2026, 08:15:25, when
+=>
+(`docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md` L50-51; IS-127, IS-220). Two texts say the opposite: "HARD_KILL has never fired" (A12 EQ-26, from `docs/MASTER_PENDING_01-Aug-2026.md` L1656), which rests on the logs of 29-Jun to 31-Jul-2026 only, and the same as late as 05-Aug-2026 (`docs/audit/ADDENDUM_capital_drift_05-Aug-2026.md` L201). After both, a HARD_KILL came at the live start of 10-Aug-2026, 08:15:25, when
+#S KE-20 | Cross-reference
+and A09 GA-02 (the flatten writes no closed trade, only EXITING), kept.
+=>
+and A09 GA-02 (the governor counts closed trades; the flatten writes none, only EXITING), kept.
+#S KE-21 | Actual behaviour and effective value
+FACT: a spared position gives CRITICAL log lines only, which say that it was spared, with or without a trigger: the flatten writes one in each of its two passes, the reconciler's check 2 one in each cycle and a row in `reconciliation_log` (ORC L2064-2087, L1069-1083); no message goes out.
+=>
+FACT: a spared position gives CRITICAL log lines only, which say that it was spared, with or without a trigger: one from the first pass for its trade and, on the day of the purchase, one from the sweep (from the next day the broker's position list no longer holds it, as the same decision document measures, L64-73). Only a position whose entry has filled while its trade is still PENDING or PENDING_FILL gets a line and a row in `reconciliation_log` from the reconciler's check 2, in every cycle while that lasts (ORC L926-946, L2064-2087, L1069-1083). No message goes out.
+#S KE-21 | Owner
+A11 (the trigger, GT-02, RQ-22, unchanged);
+=>
+A11 (the trigger: GT-02; the refused emergency exit without an alert: RQ-22; both unchanged);
+#T KE-22
+The recovery of an entry in flight would answer a filled delivery entry under a HARD_KILL with an intraday sale, although delivery is to survive (ISSUE (latent))
+#S KE-22 | Area and flow
+the reconciler's recovery of an entry whose submit timed out (ORC L4428-4432, L4482-4526)
+=>
+the late recovery by the reconciler of an entry whose submit timed out or that a crash left in flight (ORC L4177-4200, L4428-4432, L4482-4526)
+#S KE-22 | Actual code path
+ORC L4428-4432 (the question "exit" and the mark EXITING), L4482-4526 (the trade read by `SELECT * FROM trades`),
+=>
+ORC L4220 (the question "exit"), L4428-4432 (the branch under a HARD_KILL), L4482-4526 (the mark EXITING, L4493-4496, and the trade read by `SELECT * FROM trades`, L4509-4512),
+#S KE-23 | Severity or impact
+The webhook, the start of the signal's work and the two checks of the order placer would still refuse an entry (KE-30).
+=>
+The webhook, the two questions of the signal processor and the two checks of the order placer would still refuse an entry (KE-30).
+#S KE-35 | T
+the client-side class is A04 RL-02)
+=>
+the client-side class is A04 RL-02, its question A04-29, OPEN, not asked again)
+#S KE-44 | T
+the statuses are A03 R-09; that the flatten writes no closed trade is A09 GA-02; all kept)
+=>
+the statuses are A03 R-09; the flatten writes no closed trade, only EXITING (KW-S054, KW-S057), so what the governor of A09 GA-02 counts is never written by it; all kept)
+#S BK-03 | Severity or impact
+six checks (position, trade and loss limits, the integrity of the database, a HARD_KILL of the day)
+=>
+six checks (the limits of the number of positions, of the trades, of the day's loss and of the value of a position, the integrity of the database, a HARD_KILL of the day)
+#S BK-04 | Intended behaviour and source
+On the other side: Rama's choice of 25-Jul-2026, "an authenticated in-process operator trigger into the existing `KillSwitch`" (IS-246), was dropped on the same day,
+=>
+On the other side: Rama's choice, recorded on 25-Jul-2026, of "an authenticated in-process operator trigger into the existing `KillSwitch`" (IS-246), was dropped on that day,
+#T BK-05
+Limits of the kill that A13 owns stand in the code only: the flatten's retry times, its two-hour end, the pauses between two alerts, the 15 seconds that a stop waits for it, and the 30 minutes of the token check (ISSUE (minor))
+#S BK-06 | Actual behaviour and effective value
+and it spares delivery (TB-S064), so a delivery entry that fills then has no broker trigger until a restart.
+=>
+and it spares delivery (TB-S064), so a delivery entry that fills then has no broker trigger, and a restart brings none either: the start rebuilds the placer's list without entry orders, and the fill is dropped without a line (OP L773-833, L1774-1780; A10 AL-01, kept).
+#S BK-06 | Cross-reference
+A04 AU-10, MO-07;
+=>
+A04 AU-10, MO-07; A10 AL-01 (the entry order after a restart);
+#S BK-07 | Actual behaviour and effective value
+whether the two AI readers ran is UNKNOWN. FACT: a SOFT_KILL
+=>
+whether the two AI readers ran is UNKNOWN. FACT: two checks of the morning read the stored row: the one of 08:30 fails for a kill of the same day, the one of 09:14 for every stored kill, and a failed critical check is always sent (RR-S097; RV-10). FACT: a SOFT_KILL
+#S BK-07 | Severity or impact
+entries stop and positions are closed, and the first message that is certain to name the kill comes with the evening report;
+=>
+entries stop and positions are closed, and for a kill after 09:14 the first message that is certain to name it comes with the evening report;
+#S BK-08 | Cross-reference
+TB-P08;
+=>
+TB-P08; KW-P05;
+#S BK-09 | Cross-reference
+IC-08, IC-09, IC-10, IC-18;
+=>
+TB-P02, TB-P03; IC-08, IC-09, IC-10, IC-18;
+#T BK-11
+The loss of the live feed's connection stops every new entry, although nothing is subscribed to the feed until an exit retry needs a price (ISSUE)
+#S BK-11 | Actual code path
+L731-734 (the check for missing ticks, which does ask for a subscription)
+=>
+L731-739 (the check for missing ticks, which acts only after a first tick has come)
+#S BK-11 | Actual behaviour and effective value
+FACT: neither path asks whether a token is subscribed before it raises the kill. INTERPRETATION: an outage of a connection that carries nothing ends the day's entries;
+=>
+FACT: neither path asks whether a token is subscribed before it raises the kill. Whether the gap of 10 minutes can be reached before the 10 attempts are used up is UNKNOWN (A05 LF-07, kept); the used-up reconnects raise the kill in market hours in any case. INTERPRETATION: as long as no exit retry has subscribed a token, an outage of a connection that carries nothing ends the day's entries;
+#C BK-32 | 5
+MATCH for the order and the limit; not for the cancel of the pending entries: the square-off cancels no entry that works at the broker (A12 EQ-13, KNOWN DEFECT (provisional), kept). That the kill stops both books is BK-12. The figure is net of estimated charges (A04 CG-15, A11 GT-31, kept). The lock is A09 FL-10, the reset of the day's figure and the gap between the two kills are A12 EQ-07, kept; the text is BK-02, the halt that is lost is RV-13. Owner A13; A09, A12
+#S BK-32 | T
+3 percent, one kill for both books (IS-052, IS-255);
+=>
+3 percent (IS-052);
+#S BK-34 | T
+(what counts as a failed commit or a broken sum is A09 FL-06, FL-07, LR-05, LR-11;
+=>
+(what counts as a failed commit or a broken sum is A09 FL-06, FL-07, LR-05, LR-11; A09-60 stays OPEN;
+#S BK-37 | T
+a refused emergency exit raises a SOFT_KILL only, "worth escalation" (IS-256)
+=>
+a refused emergency exit of the reconciler raises a SOFT_KILL only; the security report of 02-Jul-2026 suggests a HARD_KILL there ("worth escalation", IS-256), which was not built
+#S BK-39 | T
+that the feed serves nothing at the committed wiring is BK-11
+=>
+that nothing is subscribed to the feed at a start is BK-11
+#S BK-40 | T
+each further sample over the limit calls again, which does nothing while the kill is active;
+=>
+each further sample calls again as long as the average of the last samples is at 30 seconds or more, which does nothing while the kill is active;
+#S BK-44 | T
+for the losing streak module 17, check 6 and RE10)
+=>
+for the losing streak module 17, check 6 and RE10, IS-080)
+#S RV-03 | Cross-reference
+RR-P02, RR-P03, RR-P05;
+=>
+RR-P02 to RR-P05;
+#S RV-04 | Result and classification
+INTERPRETATION ((d)).
+=>
+INTERPRETATION (what the service manager does after (a) and (b); (d)).
+#S RV-04 | Cross-reference
+A09 FL-01, LR-04, LR-05 (the failed replay that raises the kill), kept;
+=>
+A09 FL-01, LR-04 (a failed replay that raises the kill), LR-05 (a rebuilt record that the reconciler's check 7 turns into a kill), kept;
+#F RV-08 | Owner
+A13.
+#S RV-11 | Cross-reference
+RR-P11;
+=>
+RR-P11; KW-P06;
+#S RV-13 | Actual behaviour and effective value
+the square-off's own scheduled kill with a run IN_PROGRESS (from EOD L383 up to its `resume`), or no kill and a run COMPLETE (after EOD L539, while the daily summary is sent, and before MAIN L811).
+=>
+for a moment a run IN_PROGRESS without a kill (EOD L364-383), the square-off's own scheduled kill with a run IN_PROGRESS (from EOD L383 until the run is marked COMPLETE, EOD L465-475), the same kill with a run COMPLETE (from there up to its `resume`, EOD L539), or no kill and a run COMPLETE (after EOD L539, while the daily summary is sent, and before MAIN L811).
+#S RV-13 | Actual behaviour and effective value
+In the second case, with no open trade, the next start
+=>
+In the case of the scheduled kill with a run IN_PROGRESS, with no open trade, the next start
+#S RV-13 | Actual behaviour and effective value
+with an open trade the HALT names the wrong cause. In the third case the next start takes entries at once, whether a trade is open or not.
+=>
+with an open trade the HALT names the wrong cause. A run IN_PROGRESS without a kill is repeated in the same way, with an open trade too. With the scheduled kill and a run COMPLETE, and no open trade, the next start clears the kill and repeats nothing; the sum is 0 only when the reset (EOD L531) had run. In the last case the next start takes entries at once, whether a trade is open or not.
+#S RV-39 | T
+its window against the start's is A01 B-19)
+=>
+its window against the start's is A01 B-19 and A04-15, OPEN, not asked again)
+#F RV-08 | Issue category
+logic (order of steps); failure handling (examined: intended against actual).
+#F RV-12 | Issue category
+flow and state; weakness (examined: intended against actual).
+#F RV-14 | Issue category
+weakness (a missing control); consistency across components (examined: intended against actual).

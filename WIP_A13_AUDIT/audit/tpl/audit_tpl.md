@@ -50,7 +50,7 @@ All lines are at `970aabf3`. Which commit production ran is UNKNOWN / NOT ESTABL
 
 ### 1.7 Record fields and short names
 
-- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A12 AUDIT used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between are not used.
+- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A12 AUDIT used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between are not used. KE-47 of the first version is withdrawn (its subject is KE-23) and is not used again.
 - Short names are those of the STUDY's evidence files (KW, TB and RR files, section 0): KS `capital/kill_switch.py`; RSH `deploy/resume.sh`; CKS `scripts/clear_kill_switch.py`; MAIN `main.py`; SU `utils/startup_checks.py`; SS `core/state_store.py`; SCH `core/schema.sql`; CON `core/constants.py`; TA `core/time_authority.py`; FXT `core/effect_telemetry.py`; PH `broker/position_helpers.py`; ZA `broker/zerodha_adapter.py`; OM `broker/order_monitor.py`; TM `broker/token_monitor.py`; OP `orders/order_placer.py`; OMGR `orders/order_manager.py`; ORC `orders/order_reconciler.py`; EOD `orders/eod_squareoff.py`; MIS `orders/mis_autosquareoff.py` (the STUDY's MSQ); TRM `orders/tgt_retry_manager.py`; CGM `orders/cnc_gtt_monitor.py`; WHR `signals/webhook_receiver.py`; SP `signals/signal_processor.py`; RE `capital/risk_engine.py`; FM `capital/fund_manager.py`; DH `capital/drift_handler.py`; SG `capital/strategy_governor.py`; LF `data/live_feed.py`; HS `scripts/healthcheck_server.py`; LP `scripts/liveness_probe.py`; SM `scripts/system_manager.py`; DR `reports/daily_report.py`; PFS `scripts/preflight/checks/state.py`; PFA `scripts/preflight/autofix.py`; TW `deploy/token_watcher.sh`; UNIT `deploy/systemd/trading-system.service`; CFG `config/system_config.yaml`; LD `docs/locked_decisions.yaml`; DS `docs/v2_design_spec.md`; M18, M20, M22 and M33 the module instructions with these numbers. KS1 to KS13 are the rules of module 18.
 
 ### 1.8 Security
@@ -67,7 +67,7 @@ The project's rule, word for word: "Never write passwords, API secrets, tokens, 
 
 {{T_POINTS}}
 
-IH-P01 and IH-P02 (the inherited items) are section 4. ISSUE records that no point names: {{NOPOINT}}. KE-15 and KE-20 come from inherited items (section 4.1); KE-21, KE-22, KE-23 and BK-11 come from the independent check (section 13.2). The other records that a point does not list are MATCH rows for the rest of the scope.
+IH-P01 and IH-P02 (the inherited items) are section 4. ISSUE records that no point names: {{NOPOINT}}. KE-15 and KE-20 come from inherited items (section 4.1); KE-21, KE-22, KE-23 and BK-11 come from the independent check, BK-12 from the comparison that followed it (section 13.2). The other records that a point does not list are MATCH rows for the rest of the scope.
 
 ### 2.3 The direction's 30 questions
 
@@ -136,7 +136,7 @@ Every finding and open item of A01 to A12 that a record or row of this part name
 
 ### 5.5 Hand-offs
 
-A15: the health page and the metrics show the stored row, which can differ from the state in force (KE-48); a reader of the clears, if one is wanted (KE-17). A14: messages for the clears and for a spared delivery position without a trigger, if wanted (KE-17, KE-21). A10, A12: the recovery of an entry in flight, if it is ever wired (KE-22). A12: none new otherwise.
+A01: the start's check for a kill switch (KE-23). A03: the unreadable row (KE-06), the event types without a writer (KE-17). A10, A12: the recovery of an entry in flight, if it is ever wired (KE-22). A11: the trigger of a spared delivery position (KE-21), the legs that the flatten's cancel does not reach (KE-11). A12: check 2 as the only cover after a kill (KE-07), the booking of the flatten's closes (KE-20). A14: messages for the clears and for a spared delivery position without a trigger, if wanted (KE-17, KE-21). A15: the health page and the metrics show the stored row, which can differ from the state in force (KE-48); an evaluation of the clears, if one is wanted (KE-17).
 
 ## 6. Part BK — What raises a kill: triggers, callbacks and circuit breakers
 
@@ -158,7 +158,7 @@ As in section 5.4, for this part: {{BK_EARLIER}}; and A12 EJ-01, EQ-31 (section 
 
 ### 6.5 Hand-offs
 
-A05: the feed that nothing uses (BK-11). A09: the callback that is not given (BK-07). A14: the texts and the missing message (BK-02, BK-07, BK-08). A15: the evening script and the control screen (BK-03, BK-04). A16: when the evening script runs (BK-03).
+A04: the stop of the order monitor beside a HARD_KILL and the session (BK-01, BK-06). A05: the feed whose loss stops the entries (BK-11). A09: the callback that is not given (BK-07); the figure and the limit of the daily loss for two books (BK-12). A09, A10: a commit, a write or a protection that fails while the kill cannot be stored (BK-08). A14: the texts and the missing message (BK-02, BK-07, BK-08). A15: the evening script, the control screen, the later readers of the log (BK-03, BK-04, BK-07). A16: when the evening script runs (BK-03).
 
 ## 7. Part RV — Halt, resume, restart and recovery
 
@@ -180,16 +180,16 @@ As in section 5.4, for this part: {{RV_EARLIER}}.
 
 ### 7.5 Hand-offs
 
-A01: the ends of a start and of a stop (RV-04, RV-05), the other effects of `--resume` (RV-03), the plain stop (RV-14). A03: the restore (RV-12). A14: the messages for a HALT (RV-10). A15: the liveness check, the health server and the metrics (RV-10, RV-11), the reports and the dashboard (RV-15). A17: the unit and the deployment script (RV-04, RV-08, RV-16). A20: the morning check and its permitted repair without code (RV-01, RV-11).
+A01: the ends of a start and of a stop (RV-04, RV-05), the other effects of `--resume` (RV-03), the plain stop (RV-14). A03: the restore (RV-12). A14: the messages for a HALT (RV-10). A15: the liveness check, the health server and the metrics (RV-10, RV-11), the reports and the dashboard (RV-15). A17: the unit (RV-04) and what was installed (RV-16). A20: the morning check and its permitted repair without code (RV-01, RV-11).
 
 ## 8. Notes on the STUDY
 
 The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
 
-- **One statement is wrong in its second half:** KW-S028 says that the live start refuses a risk engine built without a kill switch. The check tests the object in `main.py`, not the engine (KE-23).
-- **Two statements are incomplete.** RR-S087 (STUDY, section 6.1) names one of the possible leftovers of a process that ends inside the daily-loss sequence; RV-13 names them all. IV-S036 (the legacy claims of what happened) lacks the hard kill at the start of 10-Aug-2026, the kill of 09-Sep-2026 with its clear on the next day, and the two kills of the order monitor's breaker of 16 and 18-Jun-2026 (KE-19, BK-10, RV-01).
-- **One statement needs its condition:** RR-S054 and the STUDY, section 5.4 ("a refused or failed clear leaves the service stopped"), describe what the script does; whether the watcher starts the service afterwards is UNKNOWN (RR-S066, RV-08 (e)).
-- **Three facts that the STUDY does not state are used here:** Rama's decision of 20-Jun-2026 names the evening script's kill among those that clear (IS-149; BK-03); the token message goes out before its kill is tried (BK-08); the daily report's own comment wants the clears shown in its kill section (IS-239; RV-15).
+- **Two statements are wrong in one part.** KW-S028 says that the live start refuses a risk engine built without a kill switch. The check tests the object in `main.py`, not the engine (KE-23). RR-S102 says that the stored field "classification" is used by nothing. The dashboard's audit screen shows it, with the former state and reason; no code evaluates it (KE-17, RV-15).
+- **Two statements are incomplete.** RR-S087 (STUDY, section 6.1) names one of the possible leftovers of a process that ends inside the daily-loss sequence; RV-13 names those that were found. IV-S036 (the legacy claims of what happened) lacks the hard kill at the start of 10-Aug-2026, the kill of 09-Sep-2026 with its clear on the next day, and the two kills of the order monitor's breaker of 16 and 18-Jun-2026 (KE-19, BK-10, RV-01).
+- **Two statements need their condition:** RR-S050 and RR-S054 (STUDY, section 5.4: "a refused or failed clear leaves the service stopped") describe what the script does; whether the watcher starts the service afterwards is UNKNOWN (RR-S066, RV-08 (e)).
+- **Facts that the STUDY does not state are used here,** among them: Rama's decision of 20-Jun-2026 names the evening script's kill among those that clear (IS-149; BK-03); the token message goes out before its kill is tried (BK-08); the daily report's own comment wants the clears shown in its kill section (IS-239; RV-15); the close in the reconciler's recovery reads a product that `trades` does not hold (KE-22); the breaker of the daily loss adds up both books (BK-12).
 
 No other statement was found to be wrong.
 
@@ -200,14 +200,14 @@ No other statement was found to be wrong.
 | A01 | the clear by date (IC-27); `--resume` and its other effects (C5, B-05); the ends of a start with a kill and the ends without a wait (C4, C14, C17, C41, B-28); the plain stop; the start's check for a kill switch | RV-01, RV-03, RV-04, RV-05, RV-14, KE-23 |
 | A03 | the restore and the kill row; the unreadable row; the event types without a writer (Q-03) | RV-12, KE-06, KE-17 |
 | A04 | the stop of the order monitor beside a HARD_KILL (MO-07); the session (AU-10, AU-11); the watcher's message and its start of an inactive unit (TT-14, TT-19, TT-26) | BK-01, BK-06, RV-09, RV-14 |
-| A05 | the kill for a feed that nothing uses (LF-05) | BK-11 |
-| A09, A10 | a commit, a write or a protection that fails while the kill cannot be stored; the callback that the fund manager is not given (A09); the recovery of an entry in flight (A10) | BK-08, BK-07, KE-22 |
+| A05 | the kill for a feed to which nothing is subscribed at a start (LF-05, LF-17) | BK-11 |
+| A09, A10 | a commit, a write or a protection that fails while the kill cannot be stored; the callback that the fund manager is not given, the figure and the limit of the daily loss for two books, the reset of the day's sum (A09 FL-10); the recovery of an entry in flight (A10) | BK-08, BK-07, BK-12, KE-22, RV-13 |
 | A11 | the trigger of a spared delivery position; the legs that the flatten's cancel does not reach | KE-21, KE-11 |
 | A12 | check 2 as the only cover after a kill; the booking of the flatten's closes (AR-07, AR-08); the recovery of an entry in flight (AR-23); the runs of the end of day (EQ-03, EQ-07, EQ-23) | KE-07, KE-20, KE-22, RV-04, RV-07, RV-13 |
 | A14 | a message for a HARD_KILL, for a failed kill, for a clear, for a spared position; the message texts; the messages for a HALT | BK-02, BK-07, BK-08, KE-17, KE-21, RV-10 |
 | A15 | the liveness check, the health server, the daily report, the dashboard, the evening script, the control screen, the later readers of the log | KE-17, KE-48, BK-03, BK-04, BK-07, RV-10, RV-11, RV-15 |
 | A16 | when the evening script runs | BK-03 |
-| A17 | the unit's restarts and `resume.sh` as a deployed script; what was installed | RV-04, RV-08, RV-16 |
+| A17 | the unit's restarts; what was installed | RV-04, RV-16 |
 | A20 | the morning check and the permitted repair that no code carries out | RV-01, RV-11 |
 
 The operator documents (BK-09, RV-09, RV-12, RV-14) belong to no topic (index rule 11); synthesis item S3 collects them.
@@ -220,7 +220,7 @@ Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of t
 
 - **Q-01 (RV-07; IC-15).** After an emergency kill, when a restart on the same day finds positions still open: was the system meant to stay stopped until you act, or to come up and look after the open positions without new entries? The legacy records registered this on 28-Jul-2026 and left it open for a time after 04-Aug-2026. Answers: stay stopped / come up for the open positions only / something else / OPEN.
 - **Q-02 (RV-01, RV-15).** On 20-Jun-2026 you decided that every kill of an earlier day clears at the next start; the record says that a report would analyse the cleared kills, and that report was never built. Was the report a condition of the decision? Answers: a condition / a later addition / something else / OPEN.
-- **Q-03 (BK-04, RV-14; IC-09).** On 16 and 21-Jul-2026 you had asked for a soft kill during a running session. On 25-Jul-2026 you first chose an operator's kill inside the running process and then dropped it, because it would have needed a signed request, while a decision of 02-Jul-2026 and the control screen of 17-Aug-2026 contain an emergency halt. At the end, was such a control still wanted in the old system? Answers: still wanted / dropped / something else / OPEN.
+- **Q-03 (BK-04, RV-14; IC-09).** On 16 and 21-Jul-2026 you had asked for a soft kill during a running session. By 25-Jul-2026 you had chosen an operator's kill inside the running process, and on that day you dropped it, because it would have needed a signed request, while a decision of 02-Jul-2026 and the control screen of 17-Aug-2026 contain an emergency halt. At the end, was such a control still wanted in the old system? Answers: still wanted / dropped / something else / OPEN.
 
 ### 10.2 Contested readings (3)
 
@@ -230,11 +230,11 @@ Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of t
 
 ### 10.3 Open items that are not asked again
 
-A01-05 (RV-03), A01-11 (RV-05), A01-12 (BK-33), A01-14 (the exact effect of the two kills; KE-01, RV-14), A01-19 (RV-04, RV-35), A03-32 (RV-02, RV-41), A04-09 (one policy for a rejected session; BK-01), A04-15 (RV-39), A04-23 (BK-31), A04-27 (BK-09, BK-43), A04-29 (KE-04, KE-35), A04-30 (RV-05), A05-09, A05-10 and A05-15 (BK-39), A06-16 (KE-30), A09-12 (RV-41), A09-57 (BK-33, RV-04), A09-60 (BK-33, BK-34), A10-40 (BK-36), A11-04 (RV-05, BK-36), A11-09 (BK-36), A11-13, A11-18 and A11-33 (KE-01), A11-14 (KE-01, KE-33), A11-58 (BK-07), A12-03 (KE-16), A12-05 (BK-33), A12-07 (KE-02), A12-10 (KE-07, BK-06). Each entry's evidence here is in the record beside it; no status changes.
+A01-05 (RV-03), A01-11 (RV-05), A01-12 (BK-33), A01-13 (BK-02), A01-14 (the exact effect of the two kills; KE-01, RV-14), A01-19 (RV-04, RV-35), A03-32 (RV-02, RV-41), A03-34 (KE-44), A04-04 (KE-46), A04-09 (one policy for a rejected session; BK-01), A04-15 (RV-39), A04-17 (KE-16), A04-18 (KE-10), A04-20 (KE-13), A04-23 (BK-31), A04-25 (BK-38), A04-27 (BK-09, BK-43), A04-29 (KE-04, KE-35), A04-30 (RV-05), A04-32 (KE-08, KE-13), A04-33 (KE-39), A05-09, A05-10 and A05-15 (BK-39), A06-16 (KE-30), A09-12 (RV-41), A09-57 (BK-33, RV-04), A09-60 (BK-33, BK-34), A10-40 (BK-36), A11-04 (RV-05, BK-36), A11-09 (BK-36), A11-13, A11-18 and A11-33 (KE-01), A11-14 (KE-01, KE-33), A11-58 (BK-07), A11-68 (KE-20), A12-03 (KE-16), A12-05 (BK-33), A12-07 (KE-02), A12-10 (KE-07, BK-06). What this AUDIT found on the subject of each entry stands in the record beside it; no status changes.
 
 ## 11. Proposal for the Audit Findings Register
 
-One line for each ISSUE and UNKNOWN record. MATCH records have no register entry. The treatment column is filled only after the discussion with Rama.
+One line for each ISSUE and UNKNOWN record. MATCH records have no register entry. The register's fields on the treatment are not shown here; they are filled only after the discussion with Rama.
 
 {{T_AFR}}
 
@@ -247,12 +247,17 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 ### 13.1 Gaps
 
 - Runtime: nothing of the legacy period survives, so no occurrence is established (KE-19, BK-10, RV-16).
-- External: how the service manager reports a unit after a reset (RR-S066) and how the broker answers while a session is rejected are known from documentation or legacy notes only.
+- External: how the service manager reports a unit after a reset is UNKNOWN / NOT ESTABLISHED (RR-S066; RV-08 (e), RV-16). How the broker answers while a session is rejected is known from documentation or legacy notes only (BK-01).
 - The intent of the ten texts of KE-14 and of the older module instructions was compared with the later sources; where a later source replaces an earlier one, the record names both.
 
 ### 13.2 The independent check
 
-{{CHECK}}
+- **The check.** Two independent read-only helpers checked the first version (D-65), split by part: helper A the parts KE and BK, helper B the part RV, the intent-sources file and the other sections. They checked and did not draft. They reported 63 and 77 findings, together 140: 108 required corrections and 32 on wording.
+- **What was done.** Claude read the evidence of every finding again at the baseline or in the record before it was applied; where a source line showed something else than the proposed text, the source was followed. The corrections add four ISSUE records (KE-21, KE-22, KE-23, BK-11), withdraw one MATCH row (KE-47, whose subject is KE-23), and correct conditions, line numbers, labels, owners, cross-references and lists.
+- **The comparison.** Two helpers then compared the whole content of each of the 140 findings with the corrected text: 134 stood there in full, 5 in part, 1 was missing. They made 44 further remarks, 19 of them required corrections; four of those correct a point that a finding of the first check had itself given wrongly. Claude checked each at its source and completed the text.
+- **One record came out of a remark.** A helper noted that BK-32 left out a requirement of Rama of 06-Aug-2026. Claude followed it, found more legacy text on the same subject and made it the ISSUE BK-12 with the conflict IC-21. BK-12 and the corrections made after the comparison were read by Claude and by the scripts, not by a helper.
+- **Results before and after:** first version ISSUE 43, UNKNOWN / NOT ESTABLISHED 3, MATCH 53 (99 records); now ISSUE 48, UNKNOWN / NOT ESTABLISHED 3, MATCH 52 (103 records). KNOWN DEFECT given 0 and contested 3 in both.
+- **Disclosures.** Three searches of helper A in the check ran without the exclusion of `*.local.yaml`, and one search of helper A in the comparison ran over all tracked files without the exclusion list; no file of an excluded kind was printed or opened. The name of the folder of the early drafts was seen in listings, and one search that prints file names only passed over it; nothing in it was opened or used.
 
 ### 13.3 Points for ChatGPT's review
 

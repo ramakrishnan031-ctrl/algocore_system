@@ -1,6 +1,6 @@
 A13 AUDIT CARRY CHECK - HELPER B
 Task: compare findings B-001 to B-077, one at a time and in full, with the corrected AUDIT and the corrected intent-sources file; then check the new or changed text of AUDIT sections 1 to 4 and 7 to 13 and of the intent-sources file (rows IS-244 to IS-275, conflicts IC-01 to IC-20, sections 1, 4 and 5).
-Date of work (IST): 23-Dec-2026. Status: IN PROGRESS.
+Date of work (IST): 23-Dec-2026. Status: FINISHED.
 Files checked: AUDIT = A13_AUDIT_2026-12-22.md (corrected); IS file = evidence/A13_AUDIT_INTENT_SOURCES_2026-12-22.md (corrected). "L" with a number after one of these two names is a line of the CORRECTED file; "old L" is a line of first_version/.
 Input: all seven hashes of SHA256_LIST.txt agree. Baselines confirmed: 970aabf3c78d777d9d34549e021f7c8e756c7bdb and 42ea5a156b01ee3ff134f3d846686187193662d3.
 File names in short as in AUDIT 1.7.
@@ -108,3 +108,31 @@ R-B16 | MINOR | Section 4.2 (L287, L324, L343, L352, L355) | Rows that do not na
 R-B17 | MINOR | Section 11, first paragraph (L1188) | "The treatment column is filled only after the discussion with Rama": the table below has no such column; a reader looks for it | AUDIT L1190 (seven columns) | "The register's fields on the treatment are not shown here; they are filled only after the discussion with Rama"
 R-B18 | REQUIRED | Section 13.1, second point (L1257) | "how the service manager reports a unit after a reset (RR-S066) ... [is] known from documentation or legacy notes only" contradicts RV-08 (e), RV-16 and section 8 (L1142), which call it UNKNOWN; RR-S066 is an UNKNOWN statement and names no documentation | RR file L112 (RR-S066: "which the baseline does not show"); AUDIT L994, L1093, L1142 | "External: how the service manager reports a unit after a reset is UNKNOWN / NOT ESTABLISHED (RR-S066; RV-08 (e), RV-16); how the broker answers while a session is rejected is known from documentation or legacy notes only (BK-01)."
 R-B19 | MINOR | Heads of both files (AUDIT L3, L5; IS file L3, L5) | "first version, before the independent check" no longer describes the corrected text (sections 1.5, 2.2 and 4.2 speak of the check as done). Perhaps it waits for section 13.2; then only as a reminder | AUDIT L39, L124 | Status and revision history to be changed together with section 13.2
+
+
+PART 3. COUNTS, HASHES, AND WHAT WAS NOT CHECKED
+
+Findings: FULL 72, PART 4, MISSING 1; together 77.
+PART: B-030, B-052, B-066, B-067. MISSING: B-060.
+Remarks: REQUIRED 9 (R-B01, R-B03, R-B04, R-B05, R-B06, R-B07, R-B08, R-B09, R-B18); MINOR 10 (R-B02, R-B10, R-B11, R-B12, R-B13, R-B14, R-B15, R-B16, R-B17, R-B19); together 19.
+
+How the lines were made: every finding was read to its last word and compared by reading with every place that it names; where the corrected text differs from the proposed one, the source lines were opened. Scripts were a second net, never the only ground of a verdict (word differences between the two versions; every identifier, quotation and cited line range looked up; Owner fields, sections 2, 4, 7.4, 7.5, 9, 10.3, 11 and 12 compared with the records and with the registers).
+
+SHA-256 values seen, at the start and again at the end, all seven equal to SHA256_LIST.txt:
+ca84a14f169a862a3db73c1c1fd5c1f2814bea63c34bc654a556309d381691db  A13_AUDIT_2026-12-22.md
+d619635c539b7a0a30a086c876b7c7f3c55042b1218134dfdc1e96fbf0ca621f  evidence/A13_AUDIT_INTENT_SOURCES_2026-12-22.md
+b2a2fcfeb05a04ae589239d988a412c991a58a69b05e5a63d28aebeebf2e9677  A13_AUDIT_CHECK_FINDINGS_A_2026-12-22.txt
+15c48995a1d95f5c361d602daaac09a02dda8286559f31c6968ca637d6611c7a  A13_AUDIT_CHECK_FINDINGS_B_2026-12-22.txt
+81a91d2008238b86c52e8537faf794ceab5544fdf1b6a176e00dd8cdafda9c2e  CHATGPT_A13_STUDY_PUSH_VERIFIED_2026-12-22.txt
+bd5e06847cc119c91a245dc2f57fe04d210f7d65541511717b1ab9a31b2ade1f  first_version/A13_AUDIT_2026-12-22.md
+f9d68379e1b2009b34d8d34bf8278b9f9627d3573e0f042a0a25603f3609a9f5  first_version/A13_AUDIT_INTENT_SOURCES_2026-12-22.md
+
+Not checked, and why:
+1. AUDIT sections 5 and 6 beyond the places that the findings B-001 to B-077 name or that sections 1 to 4 and 7 to 13 repeat: Helper A's part. The 63 findings of file A were read only where a changed text came from one of them.
+2. Section 13.2: a placeholder on purpose. The totals of section 12 are right for the text as it stands; they must be counted again if a remark of either helper changes a result.
+3. Rows IS-001 to IS-243 that did not change, that no finding names and that no new text uses: not read again at their sources (first check).
+4. Sentences of the kind "no source was found": tested by text searches in the tracked text files and in the three Word files only. The 34 pictures were not opened. The baseline holds one commit, so older commit messages could not be read.
+5. Legacy documents were read at the cited lines and around them, not from end to end. Tests were read, not run; no legacy code was run.
+6. No database, log, broker answer or machine state is in the baseline. HISTORICAL statements were checked against the texts that make them, not against the events. The state of a unit after a reset (RV-08 (e), RV-16) stays UNKNOWN; no outside document was read.
+7. The files that the brief excludes (D-07, the early drafts, the branch of the field work) were not opened.
+Nothing was written, run or changed in the legacy clone or in algocore_system, and no input file was changed.

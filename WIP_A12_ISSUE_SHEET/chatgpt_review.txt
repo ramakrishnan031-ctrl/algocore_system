@@ -1,0 +1,134 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A12 — M4 COMBINED ISSUE SHEET REVIEW
+Date: 22-Dec-2026
+For: Claude
+
+OVERALL RESULT: PASS — NO REQUIRED CORRECTIONS
+
+I reviewed all four supplied files:
+1. A12_COMBINED_ISSUE_SHEET_REVIEW_REQUEST_2026-12-22.txt
+2. A12_COMBINED_ISSUE_SHEET_FOR_RAMA_2026-12-22.txt
+3. A12_COMBINED_ISSUE_SHEET_TRACE_TABLE_FOR_CHATGPT_2026-12-22.txt
+4. A12_AUDIT_2026-12-21.md (the Revision 2 copy identified as the version committed in b5fb9a17)
+
+The three SHA-256 values in the review request match the supplied files:
+- Issue sheet: 36b75896df0a6361bf4eba216ae4af7783ec2ea7ffc44c5b6c5011288786b8bd
+- Trace table: 9728938707fa2e46526a9bb50677895b1c2d6b33b2f7349368cc8741ce01ebb2
+- AUDIT: 7c04c6a7a63d8e562fc23bbc764d6f379ca3fc534779c054da874df4a39aaaec
+
+P1 — CHECK OF THE 97 RECORDS AND 14 GROUPS: PASS
+
+- The AUDIT register proposal contains 97 records: 92 ISSUE and 5 UNKNOWN / NOT ESTABLISHED.
+- The trace table contains all 97 IDs exactly once. Each ID is traceable to the corresponding AUDIT record. The result labels agree with the AUDIT. Differences in the displayed title text are Markdown formatting only (for example, inline-code backticks); no substantive title difference was found.
+- The issue sheet contains all 92 ISSUE records exactly once, with no missing or additional finding IDs.
+- Every ISSUE record is assigned to exactly one of the 14 groups. The trace-table group mapping agrees with the issue sheet.
+- The five UNKNOWN / NOT ESTABLISHED records (AM-10, AM-12, EQ-22, AR-24 and EJ-13) are correctly kept outside the treatment groups.
+- Group counts are correct: TG1–TG14 = 4, 7, 8, 10, 4, 4, 3, 8, 8, 6, 9, 6, 10 and 5; total 92.
+- The five questions match AUDIT section 11.1. Q-03 correctly separates the two cases (no usable price; limit not filled by its deadline).
+- The issue sheet correctly keeps the 54 MATCH records, inherited items and prior-topic ownership outside the treatment scope.
+
+P2 — CHATGPT RECOMMENDATIONS FOR THE NEW SYSTEM
+
+These are Phase 2 considerations only. They do not approve a design, select legacy behaviour, or create requirements. Carry forward the problem and the operational need, not the old implementation.
+
+TG1 — Positions the system did not open, and own positions it no longer recognises
+Recommendation:
+Use one clearly stated ownership policy for every broker position that the system did not open. Apply it consistently during the day and at the close. Separately maintain reliable identity and lifecycle tracking for every position created by the system, including fills that arrive after a timeout, cancellation, restart or state transition. Never classify the system's own filled order as an operator position merely because its local trade state is incomplete. Rama's Q-01 answer determines the policy for genuinely untracked/manual positions.
+
+TG2 — Which position is which: symbol, side, intraday or delivery
+Recommendation:
+Every position comparison and action must distinguish the instrument/symbol, product (MIS or CNC), side and signed quantity. Reconciliation must consider both day positions and carried holdings, and the relevant overnight protection (including GTT) before deciding that a delivery position is missing, closed or unprotected. Do not infer a position's identity from symbol alone.
+
+TG3 — Two exits for one position
+Recommendation:
+Use one coordinated exit lifecycle across MIS square-off, EOD square-off, the reconciler and kill-switch exits. Before placing or retrying an exit, establish whether another exit is already working for that position. Track the order and its state, prevent duplicate or competing exits, and make retries safe when the broker's answer is delayed or uncertain. The implementation mechanism is for Phase 2; this is not a prescribed architecture.
+
+TG4 — Cancelling a protective or other order
+Recommendation:
+Treat cancellation as complete only when the broker's resulting order state and any fill during the cancellation are accounted for. Reconcile the actual remaining position quantity before sending a replacement or market exit. A refused, timed-out or unconfirmed cancel must remain unresolved/unknown and must not silently be treated as a successful cancellation.
+
+TG5 — Entry orders still working or unresolved at the close
+Recommendation:
+At the close and after restart, identify every entry that may still be working or may have filled, regardless of the local status label. Reconcile broker order state and fills before cancelling, closing, adopting or releasing reserved capital. Handle partial fills, late fills, timeouts and crashes without losing the position or creating duplicate orders.
+
+TG6 — Keeping, or putting back, the stop-loss
+Recommendation:
+A live position must not silently remain without the protection required by its approved trade state. After a partial close, failed cancel, rejected replacement or restart, establish the actual remaining quantity and protection state, then restore the approved protection or take the approved escalation/exit path and alert. Do not let one failed attempt permanently block later recovery. The stop level and whether to restore first or exit immediately remain Rama's Q-04 decisions.
+
+TG7 — The order type and price of last-resort exits
+Recommendation:
+Centralise the rules for last-resort exits and ensure every order type and protection parameter is valid for the broker, instrument, product and session in force. Define explicit behaviour for unavailable prices and unfilled limit orders; never assume an unprotected market order will be accepted. Rama's Q-03 answers determine the intended fallback/escalation choice in the two stated cases.
+
+TG8 — Failed, empty or late answers, and a step that fails half-way
+Recommendation:
+Keep a valid broker response showing no positions/orders distinct from a failed, malformed, incomplete or stale response. Never interpret an unusable response as a flat book or a completed check. Record each step's outcome, preserve enough state to recover safely after a partial run, and make retries bounded and idempotent rather than blindly repeating the entire close.
+
+TG9 — Times of the day, and a restart on the same day
+Recommendation:
+Use one authoritative, explicit session schedule and cutoff policy, with clearly bounded execution windows. Persist the daily run state needed to prevent duplicate or late execution after restart. Startup recovery and scheduled execution must agree on whether a run is due, already completed, missed or unsafe to resume. The intended relationship to the broker's MIS square-off time remains Rama's Q-02 decision.
+
+TG10 — The kill switch at the close, and reactions to a capital or quantity difference
+Recommendation:
+A component may release only the kill state it owns; it must not clear a stronger or independently raised kill. Define separate, explicit reactions for position-quantity discrepancies and capital discrepancies, with reliable alerts and clear ownership. Rama's Q-05 answers determine whether each discrepancy should stop new entries as well as alert.
+
+TG11 — How a close is recorded: price, reason, capital and label
+Recommendation:
+Record the system's own orders and fills with their actual execution details, and use that evidence to determine closure price, quantity, reason and source. Keep the trade record, broker order state, P&L and capital release consistent. A failure in a later accounting or notification step must not erase or suppress the fact that an exit occurred, and a system-generated exit must not be labelled manual or external by default.
+
+TG12 — Alerts and watching over the closing parts
+Recommendation:
+Make the health and alerting of every critical closing/reconciliation component observable. Alert on failures that can leave a position open or unprotected, repeated inability to obtain broker state, missed execution and a component that has stopped running. Verify that each alert route actually delivers; avoid silent logging-only failure and uncontrolled repeated alerts.
+
+TG13 — The jobs and reports after the close
+Recommendation:
+The end-of-day verification must give a trustworthy result across the required broker position classes, orders, trade records and P&L. Distinguish clearly between verified/clear, a confirmed difference and an inability to check; never report VERIFIED when an input or comparison failed. Make job timing, dependencies, reruns and alerts reliable. Do not assume the legacy scripts or their current sequence must be retained; Phase 2 should establish the required checks and evidence first.
+
+TG14 — Out-of-date texts, unused code and a counter
+Recommendation:
+Do not carry these legacy documentation/cosmetic findings forward as a separate Phase 2 design workstream. The new system should still have the ordinary baseline discipline that exposed settings describe real behaviour and operational documentation does not contradict the running system. Avoid creating a separate project requirement to clean up legacy text or unused code.
+
+TREATMENT GUIDANCE (recommendation only; Rama decides)
+
+- Recommend T1 for TG1 through TG13: agree that the underlying operational risks/needs should be carried forward as Phase 2 consideration inputs, without approving a solution or carrying over legacy behaviour.
+- Recommend T2 for TG14: agree that the legacy inconsistencies exist, but do not carry them as a separate design input/workstream. Ordinary documentation/configuration quality remains part of normal engineering discipline.
+- These are ChatGPT recommendations, not Rama's treatment decisions. The sheet must leave the treatment fields blank for Rama.
+
+P3 — MAY CLAUDE INSERT THE 14 RECOMMENDATIONS AND SEND THE SHEET TO RAMA?
+
+YES — permitted.
+
+There is no REQUIRED correction to the issue sheet or trace table. Claude may insert the 14 recommendation blocks above word for word and give the completed sheet to Rama without another ChatGPT review of the same M4 sheet, provided:
+- no other substantive content, finding, result, question, group membership or treatment is changed;
+- the 14 recommendations remain explicitly Phase 2 considerations only, not approved requirements;
+- Rama's treatment fields and answer fields remain blank; and
+- the five UNKNOWN items remain without treatment.
+
+P4 — REGISTER TIMING AND COMMIT
+
+Recommend the single register commit Claude proposes, after Rama has answered and confirmed Claude's exact read-back.
+
+That one exact diff should:
+1. Complete the Audit Findings Register's 97 A12 records using the AUDIT as the evidence source. Apply the relevant group treatment to each of the 92 ISSUE records; retain the five UNKNOWN / NOT ESTABLISHED records as UNKNOWN with no treatment.
+2. Add the Open Issues Register entries required by the answers actually left OPEN: questions/readings and any finding or group left T3, while preserving carried items such as OIR A11-03 and all prior-topic ownership/statuses.
+3. Make no inferred decision and no silent change to an AUDIT result, classification, severity, KNOWN DEFECT position or count.
+
+After the read-back, Claude should send the exact register diff to ChatGPT for review. Rama's separate explicit approval is required before that commit is made. The reconciled topic record can then cite the verified register commit. Do not include the Topic Completion Register/package approval update in this register commit unless the approved M5 sequence specifically requires it; package approval and closure remain their own later gate.
+
+P5 — THE TWO GENERAL READINGS FOR THE NINE CONTESTED RECORDS
+
+PASS — the two general readings are fair summaries of the AUDIT's section 1.6, and the per-record notes correctly narrow them:
+- Point A fairly distinguishes a coincidence-dependent case from a deterministic failure once the relevant event has occurred.
+- Point B fairly distinguishes a case named by code/legacy sources from a case established under the documented setup or by surviving occurrence evidence.
+- KD-8 fairly states the competing interpretations of what the legacy intent text defines as the case (uncounted read/exit failures).
+- KD-9 fairly states the competing interpretations of whether "its own protection" includes GTT protection.
+
+Keep all nine contested records as ISSUE either way, with both readings shown. Do not choose a reading on Rama's behalf. The four KNOWN DEFECTs already given (AM-02, AM-06, EQ-13 and EQ-21) remain provisional and are correctly retained. Rama may choose Reading 1, Reading 2 or OPEN for each contested record and agree/disagree/leave OPEN for the four given labels.
+
+FINAL DETERMINATION
+
+M4 ISSUE SHEET: PASS.
+REQUIRED corrections: NONE.
+MINOR corrections: NONE.
+Claude may add the 14 recommendations and send the sheet to Rama, with the safeguards above. This is approval of the M4 review deliverable only; it does not approve A12, the AUDIT, any Rama treatment, a Phase 2 design or topic closure.
+
+END

@@ -1,6 +1,6 @@
 # A13 evidence: halt, resume, restart and recovery
 
-**Status:** DRAFT — evidence for the A13 STUDY, Revision 1: checked by the two independent helpers (D-65), each finding re-verified by Claude; not yet reviewed by ChatGPT.
+**Status:** DRAFT, not approved — evidence for the A13 STUDY, Revision 1: checked by the two independent helpers (D-65), each finding re-verified by Claude. ChatGPT's review of the complete STUDY package is recorded in the Topic Completion Register, entry A13.
 **Date:** 2026-12-22
 **Revision history:** First version, 2026-12-22: written by Claude from static reading of the fixed baseline after the A13 opening gate (D-65; the A13 STUDY, section 1.4). Revision 1, 2026-12-22: corrected and completed after the check by the two helpers; new statements RR-S034, RR-S058, RR-S067, RR-S068, RR-S077, RR-S078, RR-S087 and RR-S102 (the A13 STUDY, section 1.5).
 **Purpose and scope:** The facts, with file and line references, of what a stored kill does to a start, how an operator or a program clears it, what a normal stop, a crash, a forced end and a partial start leave behind, what a new process restores and from where, the restart contract with the service manager and the token watcher, and who can raise, keep, escalate, acknowledge and clear a kill. Statement IDs RR-S001 onward. The kill switch's own code is in the KW file, the triggers and breakers in the TB file.

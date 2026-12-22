@@ -1,6 +1,6 @@
 # A13 evidence: the kill switch itself — states, storage, enforcement, flatten and clearing
 
-**Status:** DRAFT — evidence for the A13 STUDY, Revision 1: checked by the two independent helpers (D-65), each finding re-verified by Claude; not yet reviewed by ChatGPT.
+**Status:** DRAFT, not approved — evidence for the A13 STUDY, Revision 1: checked by the two independent helpers (D-65), each finding re-verified by Claude. ChatGPT's review of the complete STUDY package is recorded in the Topic Completion Register, entry A13.
 **Date:** 2026-12-22
 **Revision history:** First version, 2026-12-22: written by Claude from static reading of the fixed baseline after the A13 opening gate (D-65; the A13 STUDY, section 1.4). Revision 1, 2026-12-22: corrected and completed after the check by the two helpers; new statements KW-S083, KW-S088 and KW-S089 (the A13 STUDY, section 1.5).
 **Purpose and scope:** The facts, with file and line references, of `capital/kill_switch.py` in full: the three states, the stored row, what is read back at a start, the reading API and every place that asks it, the raising API, the HARD_KILL flatten, the four ways a kill is cleared, the alerts and events it produces, and its locks. Statement IDs KW-S001 onward. Who raises a kill is in `A13_TRIGGERS_CALLBACKS_AND_CIRCUIT_BREAKERS_2026-12-22.md` (TB-S); the halt, resume, restart and recovery steps are in `A13_HALT_RESUME_RESTART_AND_RECOVERY_2026-12-22.md` (RR-S).

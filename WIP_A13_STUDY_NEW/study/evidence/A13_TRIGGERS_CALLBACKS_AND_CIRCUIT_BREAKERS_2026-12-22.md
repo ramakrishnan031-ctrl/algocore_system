@@ -1,6 +1,6 @@
 # A13 evidence: what raises a kill — triggers, callbacks and circuit breakers
 
-**Status:** DRAFT — evidence for the A13 STUDY, Revision 1: checked by the two independent helpers (D-65), each finding re-verified by Claude; not yet reviewed by ChatGPT.
+**Status:** DRAFT, not approved — evidence for the A13 STUDY, Revision 1: checked by the two independent helpers (D-65), each finding re-verified by Claude. ChatGPT's review of the complete STUDY package is recorded in the Topic Completion Register, entry A13.
 **Date:** 2026-12-22
 **Revision history:** First version, 2026-12-22: written by Claude from static reading of the fixed baseline after the A13 opening gate (D-65; the A13 STUDY, section 1.4). Revision 1, 2026-12-22: corrected and completed after the check by the two helpers; new statement TB-S083 (the A13 STUDY, section 1.5).
 **Purpose and scope:** The facts, with file and line references, of every production place that raises a kill, the seven failure callbacks of `main.py` (contents A13's, wiring A01's), and each circuit breaker: its condition, threshold, counter, state change, reset and affected operations. Statement IDs TB-S001 onward. The kill switch's own code is in `A13_KILL_SWITCH_STATE_ENFORCEMENT_AND_FLATTEN_2026-12-22.md` (KW-S); clearing at a start and the operator's routes are in `A13_HALT_RESUME_RESTART_AND_RECOVERY_2026-12-22.md` (RR-S).

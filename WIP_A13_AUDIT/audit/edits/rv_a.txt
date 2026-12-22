@@ -1,0 +1,234 @@
+#S BK-37 | 5
+L12-28)
+=>
+L61-64)
+#F RV-01 | Intended behaviour and source
+LD G5c: "hard_kill ALWAYS requires manual --resume flag"; a soft kill ends "IF the original triggering condition has cleared" (IS-092; IS-088, IS-098, IS-099, IS-049). Against it Rama's decision of 20-Jun-2026: every kill of an earlier day clears at the next start, whatever its type (IS-149, IS-013, IS-112, IS-151; its tests, IS-202, IS-275), with the premise that "the safety net shifts from "block startup" to the EOD report's analysis of what was cleared". The comment of the older change FIX-127 beside the call adds a second one: "if the trigger was legitimate, startup reconciliation will re-trigger it within seconds" (IS-044). Later legacy notes keep the decision and name its limits: it "is the guarantee, chosen deliberately", with a compensating control (IS-132); a cause that the reconciliation does not find again "is silently lifted" (IS-138); the backstops hold only for conditions that can be found again, and an exception for HARD_KILL was proposed and not built (IS-137). HISTORICAL; the later decision is the one the code follows.
+#S RV-01 | Actual behaviour and effective value
+a failed commit, a failed write of an entry, a failed protection and three failed polls are past events and do not (RR-S081).
+=>
+a failed commit, a failed write of an entry and a failed protection are past events and do not come back; three failed polls come back only while the broker still fails and an order is watched (RR-S081; TB-S022).
+#S RV-01 | Evidence
+RR-S072, RR-S081,
+=>
+RR-S072, RR-S080, RR-S081,
+#F RV-01 | Severity or impact
+not minor: after a HARD_KILL the next day trades although nobody has looked at its cause. HISTORICAL: on 10-Sep-2026 the start cleared an emergency kill of the day before (missing exits) in this way, at 08:15:21 (`docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md` L47-64); the start of 17-Jul-2026 cleared the operator's pause of the day before (`docs/audit/q9_batch5_post_restart_capital_18jul2026.md` L262).
+#F RV-01 | Owner
+A13 (A01 IC-27, handed over: "A13's to raise"); A20 (the morning check's list).
+#F RV-01 | Rama
+the decision is on record and is not asked again; whether the analysis was a condition of it is question Q-02 (section 10.1).
+#S RV-02 | Actual behaviour and effective value
+FACT: a trade marked EXITING with an exit order that is not filled does not count as open, so the clear goes through while the position may be held.
+=>
+FACT: a trade marked EXITING with an exit order that is not filled does not count as open, and neither does one in PENDING or UNKNOWN_IN_FLIGHT, whose entry may have reached the broker; the clear then goes through while a position may be held (KW-S065, RR-S034).
+#S RV-02 | Evidence
+RR-S014, RR-S086.
+=>
+RR-S014, RR-S034, RR-S086.
+#S RV-02 | Result and classification
+(c) not established for both parts (no source names a second cause after 15:15 or an unfilled exit at this clear; the audit's sentence is a finding, not an intent). Not given.
+=>
+for the second cause after 15:15 (c) fails: neither the code nor a source names it; for the unfilled exit (c) is not established: the comment says "as long as no open positions", but which trades were to count as open is A03-32, OPEN, and the audit's sentence is a finding, not an intent. Not given.
+#F RV-02 | Severity or impact
+not minor: a start that should halt does not halt, and the emergency cause is not stored. After the 15:15 and the 15:17 kill no entry follows, because the entry window (to 15:00, CFG L47) is over; the same scheduled reason raised by the square-off inside the daily-loss sequence can stand at any hour, and entries are then taken again (RV-13).
+#F RV-02 | Cross-reference
+KE-03, KE-10; KW-P03; RV-13; A09 LR-08 (EXITING trades in the replay, unchanged); A03 P-07 and A03-32 (the same three statuses in the store's methods; unchanged, not asked again).
+#S RV-03 | Actual behaviour and effective value
+and on a clear the script prints the state but not the reason (RR-S053). FACT: `--resume` clears either kill with one flag; the script asks for `--force` (RR-S052). FACT: with `--status` or `--dry-run` the flag `--resume` also clears and then ends (RR-S017; A01 C5, B-05, kept).
+=>
+and on a clear the script's own line names the state but not the reason (RR-S053). INTERPRETATION: the class's CRITICAL line with state, reason and actor appears on the same terminal before it (KS L1043-1047), because the script sets up no logging of its own. FACT: `--resume` clears either kill with one flag, when a session row exists; without one it clears nothing and the start ends with exit 3 (RR-S016); the script asks for `--force` (RR-S052). FACT: with `--status` or `--dry-run` the flag `--resume` also clears and then ends; without the flag `--status` ends in a HALT with exit 4 before it prints anything, so it shows nothing in the one case in which an operator asks for the kill (RR-S017; A01 C5, B-05, kept).
+#S RV-03 | Evidence
+RR-S015, RR-S017, RR-S018, RR-S050 to RR-S057, RR-S090.
+=>
+RR-S015 to RR-S018, RR-S050 to RR-S057, RR-S080, RR-S090.
+#S RV-03 | Cross-reference
+A01 R19 (the operator's route, answered by evidence: `resume.sh`).
+=>
+A01 R19 (the operator's route, answered by evidence: `resume.sh`); A01-05 (OPEN, not asked again).
+#T RV-04
+A kill that the start itself raises has three different ends, and one of them can repeat again and again, ten seconds after each end, although the recovery is meant not to loop (ISSUE)
+#S RV-04 | Intended behaviour and source
+decision ledger: two steps of a start can raise a kill (IS-146). HISTORICAL.
+=>
+the pending list of 01-Aug-2026: two steps of a start can raise a kill (IS-146); a contingency note of 06-Aug-2026 gives the operator a branch per exit code: at 3 "Do NOT run `resume.sh`" (IS-264). HISTORICAL.
+#F RV-04 | Actual behaviour and effective value
+FACT: (a) in the capital replay: exit 3; (b) at the question: exit 1; (c) after the question: the process stays up with entries blocked (A01 C41). INTERPRETATION (RR-S020), by the unit file as declared (RV-38): nothing restarts the process after (a) on that day; after (b) the service manager restarts it 10 seconds after the process has ended (with a HARD_KILL only when its flatten is done), and that start ends with 4; (d) when the recovery run fails before its own clear and no trade is open, its scheduled kill stays, the start ends with 1 (or 2), the next start clears the kill, repeats the run and fails again, as long as the cause lasts; each repeated run sends a CRITICAL message, the first run of a day without a row sends none (RR-S103).
+#S RV-04 | Evidence
+RR-S060, RR-S062.
+=>
+RR-S060, RR-S062, RR-S103.
+#F RV-04 | Severity or impact
+not minor for (d); (a) to (c): the operator gets three pictures of one state. Occurrence: UNKNOWN / NOT ESTABLISHED (RR-U02); HISTORICAL: (a) is recorded for 10-Aug-2026 (KE-19).
+#S RV-04 | Cross-reference
+A12 EQ-04.
+=>
+A12 EQ-04; A04 TT-15 (the watcher's text for such an end), A09 FL-01, LR-04, LR-05 (the failed replay that raises the kill), kept; A09-57 (OPEN, not asked again).
+#T RV-05
+A stop makes no trace of an unfinished flatten, and four routes end the process or its connection without waiting for one (ISSUE)
+#S RV-05 | Area and flow
+(MAIN L3894-3899, L4285-4293; a HARD_KILL raised during the stop)
+=>
+(MAIN L2814-2825, L3894-3899, L4285-4293; a HARD_KILL raised during the stop)
+#S RV-05 | Actual behaviour and effective value
+FACT: not awaited are (a) the flatten of a kill at the start's question, whose process closes its connection and returns 1; (b) the flatten of a kill raised by the stop itself (A04 RL-03, A11 LC-07), which starts after the wait; (c) any flatten when the stop comes before the signal handlers are installed. In (a) and (b) the worker runs on with the process, in (b) until the service manager's 30 seconds are over. FACT, answer to A01-11's dependency: a call refused by the limiter during a stop counts as a failed exit and goes to the retry list; a refused read falls back to local data or to a MARKET order (KW-S058).
+=>
+FACT: not awaited are (a) the flatten of a kill at the start's question, whose process closes its connection and returns 1; (b) the flatten of a kill in the capital replay of the start, which does the same and returns 3 (RR-S023; HISTORICAL: 10-Aug-2026, KE-19); (c) the flatten of a kill raised by the stop itself (A04 RL-03, A11 LC-07), which starts after the wait; (d) any flatten when the stop comes before the signal handlers are installed. In all four the worker, which is no daemon thread, runs on with the process: in (a) and (b) until it has finished, in (c) and (d) until it has finished or the service manager's 30 seconds are over. FACT, answer to A01-11's dependency: when the limiter refuses a call during a stop, an exit or the cancel of a bracket counts as failed and goes to the retry list; the cancel of a resting stop or target is only logged and the exit follows all the same; a refused position read gives the local side and quantity, in the sweep it ends the sweep; a refused price read gives a MARKET order (KW-S058).
+#S RV-05 | Evidence
+RR-S021, RR-S040 to RR-S044.
+=>
+RR-S021, RR-S023, RR-S040 to RR-S044.
+#S RV-05 | Cross-reference
+RR-P06; A01-11;
+=>
+RR-P06; A01-11, A04-30 (OPEN, not asked again);
+#S RV-06 | Actual behaviour and effective value
+after a clear the trades are ordinary open trades again.
+=>
+after a clear the trades without an accepted exit are ordinary open trades again; those already marked EXITING are left to the reconciler (KW-S089; A12 AR-30).
+#S RV-06 | Actual behaviour and effective value
+stay without protection until a start passes the HALT and the reconciler places a stop.
+=>
+stay without protection until a start passes the HALT and the reconciler places a stop at the first stop level, or sells or buys at market when the price is already beyond it (KW-S089; ORC L3159-3404).
+#S RV-07 | Intended behaviour and source
+and leaves it open "after 4-Aug" (IS-112, IS-115). HISTORICAL.
+=>
+and leaves it open "after 4-Aug" (IS-112, IS-115). On 21-Jul-2026 a kill stored by hand ended the start in HALT; told that no operator can reach a state in which the system runs with entries blocked, Rama chose to keep the service running (IS-244). HISTORICAL.
+#S RV-07 | Actual behaviour and effective value
+FACT: in HALT nothing of the trading process runs. Positions rest on the orders at the broker and on the broker's own square-off.
+=>
+FACT: in HALT nothing of the trading process runs. INTERPRETATION: open positions then depend on the orders that rest at the broker, for intraday positions on the broker's own square-off, and on the operator (RR-S022).
+#F RV-08 | Area and flow
+RSH L24-41 with CKS L48-79, also when the clear script is run alone.
+#S RV-08 | Intended behaviour and source
+The runbook's first step is a look at the state with the clear script (IS-157). HISTORICAL.
+=>
+The runbook's first step is a look at the state with the clear script (IS-157); two investigations of July 2026 state what a clear beside a running process leaves: "DB = INACTIVE, trader memory = still killed" (IS-252); the contingency note of 06-Aug-2026 first asks which kill it is and allows `resume.sh` for a scheduled reason only (IS-264). HISTORICAL.
+#F RV-08 | Actual behaviour and effective value
+FACT: (a) the stop comes first: a flatten that still runs is awaited for 15 seconds, runs on beside the rest of the stop and is ended by force after 30 seconds at the latest (RV-05), also when the clear is refused afterwards because `--force` is missing; the script then does not start the service. (b) With `--dry-run` and a SOFT_KILL nothing is cleared, but the service is stopped and started again; under an emergency kill of the same day that start ends in HALT (exit 4), so a mere look takes the service and its exit management down; with a HARD_KILL the script does not start it again. (c) A failed stop is ignored; the clear then changes the row and not the running process. The same holds when the clear script is run alone beside a running service, which it does not check: it reports "cleared", the process keeps its kill, `/health` and the metrics show none, and the next start finds none (RR-S055). (d) The script ends with 0 after 3 seconds and does not show whether the start got past its checks or the hours of its guards; outside the window the kill is cleared and nothing runs. (e) UNKNOWN: whether the watcher starts the service after the script's `reset-failed`, in the seconds before the clear or after a refused clear, when the last exit was not 0 (RR-S066; RV-16; A04 TT-14, kept). If it does, that start ends in HALT again; before the clear it can leave a cleared row and no running service.
+#F RV-08 | Evidence
+RR-S050, RR-S052, RR-S054, RR-S055, RR-S061, RR-S066.
+#S RV-08 | Result and classification
+ISSUE, with a MATCH part. FACT; HISTORICAL.
+=>
+ISSUE, with a MATCH part. FACT; UNKNOWN / NOT ESTABLISHED for (e); HISTORICAL.
+#F RV-08 | Severity or impact
+not minor: (a) one forgotten word ends the exit of all positions; (b) a look can take the service down; in (c) and (d) the stored kill is gone while the old process still refuses entries or nothing runs.
+#T RV-09
+The operator texts give four different ways out of a kill; one of them does not work, one leaves no trace and one ends in a paper process (ISSUE)
+#S RV-09 | Actual behaviour and effective value
+FACT: a plain start on the day of the kill ends with exit 4 and stays down.
+=>
+FACT: a plain start on the day of an emergency kill, or of a scheduled kill with an open trade, ends with exit 4 and stays down; after a scheduled kill without an open trade the plain start clears the kill by itself (RV-32).
+#S RV-09 | Actual behaviour and effective value
+and the wrong one in another (L114).
+=>
+and the wrong one in another (L114). Only the contingency note of 06-Aug-2026 gives a branch per exit code (IS-264).
+#F RV-09 | Owner
+A13; A04 (TT-19, unchanged); the documents belong to no topic (index rule 11).
+#S RV-10 | Intended behaviour and source
+expected_alarms expects a strong message at 09:00 (IS-161) (IC-12). HISTORICAL.
+=>
+expected_alarms expects a strong message at 09:00 (IS-161) (IC-12). A note of 21-Jul-2026 already says that the check "treats a persisted `SOFT_KILL` as `OPERATOR_HALT` and stays silent" (IS-244). HISTORICAL.
+#S RV-10 | Result and classification
+by the letter of its own table (`state IN ('SOFT_KILL','HARD_KILL')`: SILENT) it is intended.
+=>
+by its table (`state IN ('SOFT_KILL','HARD_KILL')`: SILENT), its comment ("an active kill makes main() halt by design", IS-213) and its design note ("parked ⇒ inactive is expected", IS-131) the silence under any active kill is intended.
+#S RV-11 | Actual code path
+LP L138-157; PFS L69-70.
+=>
+LP L138-157; PFS L69-70; `scripts/gemini_premarket_brief.py` L124-137.
+#S RV-11 | Result and classification
+KNOWN DEFECT considered with KE-06: (c) not established. Not given.
+=>
+KNOWN DEFECT considered with KE-06: (c) not established for the read error; (d) fails, because no source gives one rule for all readers. Not given.
+#F RV-11 | Owner
+A13; A15 (the health server, the metrics, the liveness check, the morning brief); A20 (the morning check).
+#T RV-12
+The documented restore steps (four operator texts) and the new empty database of the recovery guide replace or remove a stored kill, and no text says so (ISSUE)
+#F RV-12 | Area and flow
+the restore of the database in four operator texts and the new empty database in the recovery guide.
+#S RV-12 | Intended behaviour and source
+A18: the kill survives a restart (IS-164);
+=>
+assumption A18 of the legacy list: the kill survives a restart (IS-164);
+#S RV-12 | Intended behaviour and source
+The guide's own section on a kill does not mention its restore steps (IS-159). HISTORICAL.
+=>
+The guide's own section on a kill does not mention its restore steps (IS-159); the incident guide, the deployment guide and the runbook hold the same restore without a word on the kill (IS-261). HISTORICAL.
+#S RV-12 | Actual code path
+the guide's sections (IS-159);
+=>
+the sections of the four texts (IS-159, IS-261);
+#F RV-12 | Owner
+A13 (the effect on the kill); A03 (the restore; its guide is a document without a topic, index rule 11).
+#F RV-12 | Cross-reference
+RR-P15; A03 J-19 (the four procedures, unchanged).
+#T RV-13
+A process that ends inside the daily-loss sequence can lose the halt, and once the square-off has reset the day's sum, the loss counts from zero after a clear on that day (ISSUE)
+#S RV-13 | Intended behaviour and source
+the order of the sequence is documented (IS-041); a daily-loss kill ends with a new day (IS-099: "a new day for the daily loss"; IS-170 "Auto-clears next day");
+=>
+the order of the sequence is documented (IS-041; its tests, IS-274); a daily-loss kill ends with a new day (IS-099: "Daily loss limit → check date is new day"; IS-170: "Auto-clears next day");
+#F RV-13 | Actual code path
+MAIN L780-815; EOD L363-387, L466-475, L529-544, L559-565; KS L377-407.
+#F RV-13 | Actual behaviour and effective value
+FACT: the kill with the reason `daily_loss_limit_breached` is stored last, after a square-off that can take minutes. A crash, a forced end or a stop in between leaves, depending on the moment, no kill and no run (before EOD L369, for example while the alert goes out), the square-off's own scheduled kill with a run IN_PROGRESS (from EOD L383 up to its `resume`), or no kill and a run COMPLETE (after EOD L539, while the daily summary is sent, and before MAIN L811). In the second case, with no open trade, the next start of the same day clears the kill, repeats the run, sets the day's realised sum to 0 and takes entries again, although the message "halting new trades" was sent; with an open trade the HALT names the wrong cause. In the third case the next start takes entries at once, whether a trade is open or not. FACT: the square-off sets the sum to 0 also on the undisturbed way, so after an operator's clear the kill and the gate before a trade both count from 0; when that reset did not happen, both still see the loss (RR-S082).
+#S RV-13 | Result and classification
+(c) not established: no source names an end of the process inside the sequence;
+=>
+(c) fails: neither the code nor a source names an end of the process inside the sequence;
+#T RV-14
+The only halt that the baseline offers an operator is the stop of the service: it ends the management of open positions, stores no halt, and the next start trades without a question (ISSUE)
+#S RV-14 | Intended behaviour and source
+words that mean something else than SOFT_KILL and HARD_KILL; a stop
+=>
+words that mean something else than SOFT_KILL and HARD_KILL; the incident guide's "Emergency Stop": stop the service and "manually close ALL positions" at the broker (IS-262); an investigation of July 2026 calls the stop the "Emergency Halt" that exists (IS-252); a stop
+#S RV-14 | Intended behaviour and source
+stop, set the kill, start, HALT (IS-143), and does not outlast the morning start (IS-138). HISTORICAL.
+=>
+stop, set the kill, start, HALT (IS-143; the liveness check honours it, IS-213), and does not outlast the morning start (IS-138). HISTORICAL.
+#S RV-14 | Actual behaviour and effective value
+The liveness check reports such a stop like a death.
+=>
+FACT: a stop, a SOFT_KILL set by hand while the service is down, and a start give a stored halt (exit code 4 until a clear or the next day's start); the liveness check honours it as "parked" (LP L42-46). No script of the baseline sets that kill (TB-S002); a legacy record claims one use, on 16-Jul-2026 (IS-141, IS-245). Between 09:00 and 16:00, and only while no kill is stored, the liveness check reports a plain stop like a death; under a stored kill, the 15:15 one included, it is silent (RV-10).
+#F RV-14 | Owner
+A13; A01 (the stop); A04 (TT-14, TT-26, unchanged); the runbook belongs to no topic (index rule 11).
+#T RV-15
+The daily report's "Kill Switch Events" counts the automatic clears only and never a raised kill (ISSUE)
+#S RV-15 | Intended behaviour and source
+the report's own comment: "A genuine future KILL/CRITICAL" event would count (IS-239). HISTORICAL.
+=>
+the report's own comment wants the clears shown there, "reclassified, not hidden", and says that "A genuine future KILL/CRITICAL" event would count (IS-239); a note of 24-Jul-2026 already states that raised kills are not written to `system_events` (IS-246). HISTORICAL.
+#S RV-15 | Actual code path
+`ops_dashboard/backend/services/system_health.py` L658-665.
+=>
+`ops_dashboard/backend/services/system_health.py` L658-678; `ops_dashboard/backend/services/audit.py` L204-275.
+#S RV-15 | Actual behaviour and effective value
+FACT: the stored classification "emergency" is read by nothing. The evening script counts raised kills from the day's log file and does not read the clears.
+=>
+FACT: the stored classification "emergency" is evaluated by nothing. FACT: the dashboard shows each clear as a success (audit screen, with the former state and reason) or as healthy (health screen); it shows a raised kill only while the row holds it. FACT: the evening script counts raised kills of both kinds from the day's log file (SM L592-601, L618-619) and does not read the clears.
+#F RV-15 | Owner
+A13 (the events); A15 (the reports, the evening script, the dashboard).
+#T RV-16
+Whether a start ever ended in HALT, whether a HARD_KILL was ever cleared and by which route, what was installed and which configuration values were in force, and whether the watcher can start the service inside `resume.sh` (UNKNOWN / NOT ESTABLISHED)
+#F RV-16 | Intended behaviour and source
+not applicable. The legacy texts claim single cases that do not all agree: a HARD_KILL cleared with `deploy/resume.sh --force` on 19-Jun-2026 (`docs/SYSTEM_MAP.md` L341), a SOFT_KILL cleared by `--resume` on 18-Jun-2026 (L895-902), a HALT on 16-Jul-2026 at 10:55:22 (IS-141, IS-245) and on 21-Jul-2026 at 11:37:53, the second cleared by `deploy/resume.sh` (IS-154, IS-244); the integrity audit finds no HALT, no HARD_KILL and no resume in July 2026 (IV-S036). A rejected session ended starts on 20-Jun-2026 and before (IS-149). HISTORICAL.
+#F RV-16 | Actual behaviour and effective value
+UNKNOWN / NOT ESTABLISHED: no database, log or machine state is in the baseline. The local configuration files are not opened (D-07), so every threshold and time in sections 5 to 7 is the committed value, a FACT about the file only (IV-U01; A07 RP-11).
+#F RV-16 | Evidence
+RR-U01 to RR-U04; IV-U01; IV-S036; RR-S066, RR-S101; A01 B-40; A04 TT-14; A07 RP-11.
+#C RV-33 | 1
+An emergency kill of the same day, and a scheduled one while a trade is open, stay through a restart (a scheduled one without an open trade is RV-32)
+#C RV-34 | 3
+KS L397-404, L431-441
+#S RV-36 | 5
+what it does not ask is RV-03)
+=>
+what it does not ask is RV-03; what the watcher does after a refused clear is RV-08 (e))
+#C RV-41 | 5
+MATCH for the two questions. After a finished flatten a trade that is still EXITING with an unfilled exit does not hold the process (RR-S043): A03 P-07, A03-32, kept. A process that stays up over the evening (a start with `--resume`, `--interactive` or TS_IGNORE_MARKET_WINDOW=1, IS-048, A01 R18; an open intraday trade or one of unclear identity; a failed read; a running flatten) gets no start in the morning, so nothing clears the kill of the day before and entries stay refused on that day (RR-S063; a legacy note of 06-Aug-2026 says the same, IS-248): A01 C24a, kept; whether that was normal operation is A09-12, OPEN, not asked again. Owner A13 (the question); A01, A12
+#C RV-43 | 2
+Rama's ruling R5(a), 02-Aug-2026 (IS-249): the raw reset goes; the row is cleared by the two routes only (IS-151, IS-157)
+#C RV-46 | 2
+the kill first, entries last (IS-044, IS-047)

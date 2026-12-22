@@ -1,0 +1,8 @@
+#S RV-07 | Intended behaviour and source
+told that no operator can reach a state in which the system runs with entries blocked, Rama chose to keep the service running (IS-244). HISTORICAL.
+=>
+asked to choose between a halted service and one that takes entries, Rama chose to keep the evening's checks, so the kill was cleared and the service ran on (IS-244). HISTORICAL.
+#S RV-16 | Intended behaviour and source
+A rejected session ended starts on 20-Jun-2026 and before (IS-149). HISTORICAL.
+=>
+The entry of 20-Jun-2026 tells of a HALT with exit 4 in the morning after a rejected session, resumed by hand (IS-149). HISTORICAL.

@@ -66,7 +66,8 @@ AUDIT is next revised (M5).
 DR D-64 (46th version); TCR 152nd version; OIR A12-01 (88th version); AFR 79th version.
 
 9. NEXT
-- On your PUSH VERIFIED of b5fb9a17, Claude prepares M4 (D-61): the one combined issue sheet, with every ISSUE, every
+- While you review this, Claude drafts M4 (D-61; Document 04, step 8), and sends it only after your PUSH VERIFIED of
+  b5fb9a17: the one combined issue sheet, with every ISSUE, every
   UNKNOWN and every open question that needs Rama's input separately identifiable, the five questions Q-01 to Q-05, and
   both readings of the nine contested KNOWN DEFECT records. You review it once, then Rama decides.
 - ChatGPT Sources: no change now. The registers in Sources stay at their earlier version until the next Sources refresh.

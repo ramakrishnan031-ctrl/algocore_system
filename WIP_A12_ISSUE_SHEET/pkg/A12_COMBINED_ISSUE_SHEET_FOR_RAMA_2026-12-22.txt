@@ -1,0 +1,875 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A12 (END OF DAY, SQUARE-OFF, CLOSURE AND RECONCILIATION): THE ONE COMBINED ISSUE SHEET, FOR RAMA
+92 findings in 14 groups, 5 questions, 9 contested readings, 5 items that cannot be established
+Date: 22-Dec-2026, 14:20 IST (checked)
+Prepared by: Claude. First version, for ChatGPT's one review before Rama answers it (D-61, M4, clarification 4).
+Source: A12_AUDIT_2026-12-21.md, Revision 2, as committed in algocore_system main b5fb9a17 (SHA-256
+7c04c6a7...). It describes the old system at 970aabf3. Working material, not committed (D-17).
+
+================================================================================================================
+1. HOW TO ANSWER (this is all you need to do)
+================================================================================================================
+
+A. Section 2: five questions. Pick one of the choices, answer in your own words, or say OPEN.
+B. Section 3: fourteen groups of findings. For each group give one treatment:
+     T1 - Agree, and carry the findings forward as an input to the design of the new system (Phase 2).
+     T2 - Agree, but do not carry them forward.
+     T3 - Leave the treatment OPEN.
+   One answer for all is fine ("T1 for all groups"). To treat one finding differently, write its ID and the
+   treatment you want for it.
+C. Section 4: the label KNOWN DEFECT. Say Reading 1, Reading 2 or OPEN. Leaving all of them OPEN is a full
+answer.
+D. Section 5: nothing to decide. Tell us only if you remember something or still have a log.
+
+Nothing here repairs the old system, and nothing becomes a requirement of the new one by your answers. A
+treatment covers the ISSUE part of a finding only; it changes no AUDIT result, label, count or earlier topic's
+record. Nothing is preselected.
+
+Words used
+  - MIS / CNC: intraday / delivery product at the broker.
+  - MIS square-off: the two passes at 15:03 and 15:06, with the cutoff 15:09 (orders/mis_autosquareoff.py).
+  - 15:17 square-off: the end-of-day run (orders/eod_squareoff.py). "Early square-off" is the same run started
+    by a daily-loss breach (fire_now).
+  - reconciler: the part that compares the broker with the system's records every 15 seconds
+    (orders/order_reconciler.py).
+  - soft kill / hard kill: stop new trades / stop everything and close positions.
+  - GTT: the broker's stored order that protects a delivery position overnight.
+  - minor, latent: the AUDIT's words (its section 1.6). Minor: no order, close, stored status, capital figure or
+    alert changes. Latent: it needs a setting, wiring or broker answer other than the committed or established
+    one.
+
+Each finding below is one line in plain words, then its effect, then its result exactly as the AUDIT records it.
+The full record with code lines and sources is in the AUDIT under the same ID (AM: section 5.3, EQ: 6.3, AR:
+7.3, EJ: 8.3); where the short line and the AUDIT differ, the AUDIT counts. Whether any of these cases happened
+in live trading is UNKNOWN / NOT ESTABLISHED: no production log or database survives.
+
+================================================================================================================
+2. THE FIVE QUESTIONS
+================================================================================================================
+
+The question texts are the AUDIT's (section 11.1), word for word. Your answer is recorded as your statement of
+what you want or meant, not as proof of what ran. Claude's view for the new system stands with the group named,
+not here.
+
+Q-01   Records: AM-03, AR-10 (OPEN FOR RAMA); the sweep's side in EQ-18   Group: TG1
+  "Does the broker account the system uses also hold your own (manual) positions? For a position the system did
+  not open, what should happen: at the close, square it off or leave it alone; during the day, only note it,
+  alert you, or stop new trades (the reconciler's choice, AR-10)?"
+  What the old system did: the MIS square-off closed such positions; the reconciler left them alone, and so did
+  the 15:17 square-off unless the system had traded the same symbol that day. Two legacy notes, both attributed
+  to you, point in opposite directions: "the system manages only system trades", and "any position in the
+  Zerodha book the system did not open is an anomaly, not a manual trade".
+  Your choice (or your own words):
+    (a) Does the account also hold your own positions?   Yes / No / OPEN
+    (b) At the close, a position the system did not open:   square it off / leave it alone / OPEN
+    (c) During the day, such a position:   only note it / alert me / stop new trades and alert me / OPEN
+  Answer: ______________________________________________
+
+Q-02   Records: AM-10 (UNKNOWN / NOT ESTABLISHED, OPEN FOR RAMA)   Group: TG9
+  "The broker's current page gives 3:25 PM for the MIS auto-square-off. The schedule was set early because the
+  broker had given 15:10 or 15:12 for closing-auction (F&O-listed) stocks; the legacy notes give 15:25 for the
+  others. Is the 15:03 / 15:06 / 15:09 schedule still what you intend, or should the passes be placed relative
+  to the broker's time?"
+  What the old system did: passes at 15:03 and 15:06, cutoff 15:09, and the 15:17 run as a backstop. The
+  broker's page, as read on 21-Dec-2026, gives 3:25 PM.
+  Your choice (or your own words):
+    (a) keep 15:03 / 15:06 / 15:09  /  place the passes relative to the broker's time  /  OPEN
+  Answer: ______________________________________________
+
+Q-03   Records: EQ-08, AR-16 (OPEN FOR RAMA)   Group: TG7
+  "An exit of the end of the day, or an emergency exit of the reconciler, can be left without a working limit
+  order in two cases: (i) no usable price is available; (ii) a limit order has not filled before its deadline.
+  What should happen in each case: a market order with a protection band, or stop and alert you? The answer may
+  be the same for both cases or different."
+  What the old system did: the 15:17 square-off sent a market order without a protection band in both cases. The
+  reconciler sent such market orders directly in its emergency exits, except under a hard kill when it had a
+  price (then a limit order). The broker's published rule from 1-Apr-2026 says that market orders without a
+  protection band are rejected.
+  Your choice (or your own words):
+    (i) no usable price:   market order with a protection band / stop and alert me / OPEN
+    (ii) limit order not filled in time:   market order with a protection band / stop and alert me / OPEN
+  Answer: ______________________________________________
+
+Q-04   Records: AR-17 (OPEN FOR RAMA)   Group: TG6
+  "When the system finds one of its trades without a stop-loss (after a crash or a partial close), (a) should
+  the new stop use the trade's first stop-loss level or the latest one (after any trailing), and (b) should it
+  put the stop back first and exit only if that fails, or exit at once?"
+  What the old system did: for a trade with no working stop it put a new stop at the first level, or exited with
+  a market order if the price had already passed that level. For a trade whose stop had disappeared from the
+  broker's list, another check, which runs first, exited at once with a market order.
+  Your choice (or your own words):
+    (a) level of the new stop:   first level / latest (trailed) level / OPEN
+    (b) order of steps:   stop first, exit only if that fails / exit at once / OPEN
+  Answer: ______________________________________________
+
+Q-05   Records: AR-13, AR-42 (OPEN FOR RAMA)   Group: TG10
+  "When the broker shows more shares than the system has recorded, or a capital figure that differs from the
+  system's by more than the allowed amount, should the system stop new trades (soft kill) and alert you, or only
+  alert you?"
+  What the old system did: more shares than recorded gave an event and a log row, no alert; a capital difference
+  gave an alert, no kill.
+  Your choice (or your own words):
+    (a) more shares than recorded:   stop new trades and alert me / only alert me / OPEN
+    (b) capital difference above the allowed amount:   stop new trades and alert me / only alert me / OPEN
+  Answer: ______________________________________________
+
+================================================================================================================
+3. THE 92 FINDINGS IN 14 GROUPS (one treatment per group; every finding on its own line)
+================================================================================================================
+
+The considerations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+TG1 - Positions the system did not open, and own positions it no longer recognises
+      4 findings; question Q-01
+----------------------------------------------------------------------------------------------------------------
+  AM-03  The 15:03 and 15:06 MIS square-off passes close every MIS position in the broker account, also one you
+         opened yourself. The reconciler leaves such a position alone, and so does the 15:17 square-off unless
+         the system traded the same symbol that day.
+         Effect: One position is treated by two opposite rules on the same afternoon.
+         AUDIT result: ISSUE; OPEN FOR RAMA.
+
+  AR-10  When the reconciler finds a broker position with no trade of its own behind it, it writes one INFO line
+         and leaves it. The sources ask for different reactions, from "stop new trades and alert" to "leave it".
+         Effect: An untracked position gets no protection, no kill and no adoption.
+         AUDIT result: ISSUE; OPEN FOR RAMA.
+
+  EQ-18  The last sweep of the 15:17 square-off counts a symbol as handled even when its exit has just failed,
+         so it is not tried again. It also closes a position you opened by hand if the system traded the same
+         symbol that day.
+         Effect: A system position whose exit failed stays open at the broker after the sweep.
+         AUDIT result: ISSUE, with MATCH parts.
+
+  AR-28  A system entry that timed out or was force-cancelled, but had filled at the broker, is filed as an
+         operator order. One whose trade is still PENDING gets only a repeated log warning.
+         Effect: A live position of the system can stand without a stop.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-5].
+
+  Claude's recommendation (for the new system only)
+    The future system should have one written rule, used by every part, for a position it did not open (your
+    answer to Q-01 says which), and should recognise a position that comes from its own order in any state of
+    that order, so that such a position is never treated as somebody else's.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG1 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-03, AR-10, EQ-18, AR-28
+
+----------------------------------------------------------------------------------------------------------------
+TG2 - Which position is which: symbol, side, intraday or delivery
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  AR-01  The reconciler finds a position by symbol only and compares sizes without the direction or the product
+         (MIS or CNC). A LONG trade and a SHORT position of the same size read as healthy.
+         Effect: Two rows of one symbol can be mixed up; the committed set-up can produce two such rows after a
+         delivery sale.
+         AUDIT result: ISSUE (latent).
+
+  EQ-09  The 15:17 square-off also finds quantities by symbol and drops the direction. When it replaces an
+         unfilled limit order by a market order, it re-reads positions without asking whether they are intraday
+         or delivery.
+         Effect: A market order can go out for the wrong row and leave a position in the wrong direction.
+         AUDIT result: ISSUE, with latent parts; KNOWN DEFECT contested [KD-4].
+
+  AR-11  When the reconciler covers a position it thinks the system oversold, it sends an intraday (MIS) market
+         order for the whole broker quantity without checking the product, and without an order row. It tries
+         once a day.
+         Effect: A cover in the wrong product does not net the position; a refused cover is not repeated and the
+         rest is filed as yours.
+         AUDIT result: ISSUE, with a MATCH part.
+
+  AR-22  The reconciler can close, in its records, a delivery trade that is still held: it is protected from
+         this only while its overnight-protection (GTT) row is ACTIVE and can be read.
+         Effect: A live holding can lose its trade record and its capital booking.
+         AUDIT result: ISSUE.
+
+  AR-29  A normal delivery sale through the GTT can be taken for an oversell by the system, and the reconciler
+         then sends a market BUY (MIS) for the quantity sold.
+         Effect: An unwanted order for a position that was correctly closed.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-6].
+
+  AR-44  The start-up check for delivery positions carried overnight reads only the day positions at the broker,
+         where a carried holding does not appear. After a sale it can warn falsely.
+         Effect: For a position bought on an earlier day the warning cannot come, and a false one is possible.
+         AUDIT result: ISSUE, with a MATCH part; KNOWN DEFECT contested [KD-7].
+
+  AR-46  The warning "NO protective stop at the broker" looks only at regular orders. A delivery position
+         protected by a GTT, or the row left by a delivery sale, is reported as unprotected.
+         Effect: A false alert about protection.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-9].
+
+  Claude's recommendation (for the new system only)
+    The future system should identify a position by symbol, product and side together, everywhere, and should
+    read holdings and overnight protection (GTT) as well as day positions before it judges a delivery trade.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG2 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AR-01, EQ-09, AR-11, AR-22, AR-29, AR-44, AR-46
+
+----------------------------------------------------------------------------------------------------------------
+TG3 - Two exits for one position: no shared rule between the parts that can close it
+      8 findings
+----------------------------------------------------------------------------------------------------------------
+  AM-07  A retry of the first MIS pass places exits again without looking at the orders of its first attempt. An
+         exit the broker accepts and later rejects leaves the position without its stop and target.
+         Effect: Duplicate exits, or an unprotected position.
+         AUDIT result: ISSUE.
+
+  EQ-06  The early square-off (after a daily-loss breach) can start while another square-off is running, or
+         again after one. It runs on the thread that released capital, which waits for it.
+         Effect: Duplicate exits are possible, and the capital manager is blocked during the run (the order
+         monitor too, when it started it).
+         AUDIT result: ISSUE.
+
+  EQ-20  The MIS square-off and the 15:17 square-off share no information: an MIS exit still working at 15:17 is
+         not seen and not cancelled.
+         Effect: Both exits for one position can fill.
+         AUDIT result: ISSUE.
+
+  EQ-26  Neither square-off checks whether an exit of the kill switch is still working for the same position.
+         Effect: Both exits can fill and reverse the position.
+         AUDIT result: ISSUE.
+
+  AR-18  While the square-offs are closing a position, the reconciler can place a new stop or a market exit on
+         it, or trigger a soft kill.
+         Effect: An extra order on a closing position.
+         AUDIT result: ISSUE.
+
+  AR-25  If a live stop was missing from the list the reconciler had just read, the stop is taken for lost: a
+         market exit, a soft kill and a CRITICAL alert follow, and the stop stays live.
+         Effect: An unwanted exit and a possible second fill.
+         AUDIT result: ISSUE.
+
+  AR-26  Under a hard kill, the reconciler sends a new full-size exit every 15 seconds for an entry that filled
+         without being recorded, without remembering or cancelling the last one.
+         Effect: Two or more exits for one position.
+         AUDIT result: ISSUE.
+
+  AR-27  After removing a duplicate stop, the reconciler places a recovery order without checking that the
+         position still exists, and always reports that the stop was put back.
+         Effect: An extra order after a filled stop, and an alert that can be false.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should have one owner, or one shared guard, for closing a position, so that every part
+    sees an exit already on its way before it sends another.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG3 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-07, EQ-06, EQ-20, EQ-26, AR-18, AR-25, AR-26, AR-27
+
+----------------------------------------------------------------------------------------------------------------
+TG4 - Cancelling a protective or other order: confirmed by the broker, or only assumed
+      10 findings
+----------------------------------------------------------------------------------------------------------------
+  AM-08  In the MIS square-off, a stop or target that fills during its own cancel is counted as "cancelled", and
+         the exit still goes out for the size read before.
+         Effect: What filled is sold (or bought) twice; a reversed position is possible.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-1].
+
+  AM-15  If the broker refuses to cancel a stop or target, for any reason, the MIS exit is not sent in either
+         pass, even when that order has already ended at the broker.
+         Effect: No exit from this unit, and possibly no stop, until another part or the broker acts.
+         AUDIT result: ISSUE.
+
+  EQ-12  For a cover order (CO) without a broker ID the square-off raises an error instead of the planned market
+         exit, and the marker row it writes for a CO cancel is not followed.
+         Effect: No CO trade is produced by the committed set-up.
+         AUDIT result: ISSUE (minor, latent).
+
+  EQ-19  At 15:17 the market order that replaces an unfilled limit order uses the size read before the limit was
+         cancelled; if the cancel fails, the market order goes out anyway.
+         Effect: If the limit fills late, a reversed position is possible.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-3].
+
+  EQ-27  The 15:17 square-off sends its exit although a stop or target may still be live: after a refused or
+         failed cancel, or an accepted cancel that nobody confirmed.
+         Effect: The exit and the old order can both fill.
+         AUDIT result: ISSUE.
+
+  AR-19  The reconciler's cancels leave out the order variety and also try orders that have expired; for a cover
+         order the cancel would fail.
+         Effect: Concerns cover orders, which the legacy records say were not used.
+         AUDIT result: ISSUE (latent).
+
+  AR-20  The clean-up of old orders marks every open order of a finished trade CANCELLED without asking the
+         broker, rejected ones included.
+         Effect: An order still live at the broker disappears from the records.
+         AUDIT result: ISSUE.
+
+  AR-47  When the reconciler closes a trade in its records and the cancel of its stop or target fails, nothing
+         tries again. After a partial close the alert says "Old SL/TGT cancelled" whatever the broker answered.
+         Effect: A live order can outlast its trade, and a status and an alert can be false.
+         AUDIT result: ISSUE.
+
+  AR-49  A duplicate exit order that the broker refuses to cancel is dropped without a log line, an alert or a
+         record.
+         Effect: A live duplicate order that nobody is told about.
+         AUDIT result: ISSUE.
+
+  EJ-04  The clean-up job after the close marks earlier days' orders CANCELLED without asking the broker, and
+         deletes the trailing-target state of trades whose exit is still under way.
+         Effect: A stored order status can be false; trailing state is lost. Its other points are texts and a
+         preview count.
+         AUDIT result: ISSUE, with minor parts; the time stamp KNOWN DEFECT (provisional) as A03 U-07,
+         inherited.
+
+  Claude's recommendation (for the new system only)
+    The future system should treat an order as cancelled only when the broker confirms it, read what filled
+    before it sizes the next order, act on the reason for a refusal, and never write a final order status that
+    the broker has not given.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG4 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-08, AM-15, EQ-12, EQ-19, EQ-27, AR-19, AR-20, AR-47, AR-49, EJ-04
+
+----------------------------------------------------------------------------------------------------------------
+TG5 - Entry orders still working or unresolved at the close
+      4 findings
+----------------------------------------------------------------------------------------------------------------
+  EQ-13  The 15:17 square-off is meant to cancel entry orders that are still working, but it searches for a
+         status that such trades no longer have, so it cancels none (unless an earlier status write had failed).
+         Effect: A position can open or grow after the square-off.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional).
+
+  EQ-14  Where that cancel does run, it marks the trade and its entry CANCELLED without checking what had
+         already filled, and releases the capital.
+         Effect: A part-filled position can be left without a trade record. It is reached only after a failed
+         status write.
+         AUDIT result: ISSUE (latent).
+
+  AR-14  The reconciler's check for stuck entries looks for the same outdated status, so it examines no working
+         entry (unless an earlier status write had failed); where it does act, it does not ask the broker first.
+         Effect: A stuck entry is seen by no check.
+         AUDIT result: ISSUE.
+
+  AR-23  The code that should resolve entries interrupted by a time-out or a crash never runs, because the
+         start-up does not connect it.
+         Effect: Such an entry and its reserved capital stay unresolved until an operator acts.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should find every entry that is not finished, whatever its status, settle it with the
+    broker before or at the close, and also recover it after a crash or time-out.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG5 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: EQ-13, EQ-14, AR-14, AR-23
+
+----------------------------------------------------------------------------------------------------------------
+TG6 - Keeping, or putting back, the stop-loss
+      4 findings; question Q-04
+----------------------------------------------------------------------------------------------------------------
+  AM-06  When an MIS exit fails after the stop was cancelled, the unit promises to put the stop back "on EVERY
+         failure path". The code cannot do it on any of them.
+         Effect: An open MIS position is left without its stop.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional).
+
+  AR-12  At a partial close the reconciler cancels both the stop and the target; only the stop comes back. Each
+         slice is charged a full round trip, and the trade row keeps only the last slice's profit or loss.
+         Effect: The rest of the position has no target, and booked figures are wrong.
+         AUDIT result: ISSUE, with a MATCH part.
+
+  AR-15  The check for missing exits can block itself: one emergency exit that the broker accepts and then
+         rejects stops every later attempt for that trade, while the CRITICAL alert repeats every cycle.
+         Effect: A position without protection can be left without a further exit attempt.
+         AUDIT result: ISSUE, with MATCH parts.
+
+  AR-17  The recovery stop uses the first stop level, not the trailed one. A rejected stop blocks recovery in
+         every later cycle, a failed order list is read as "no stop", and a failed placement is only logged.
+         Effect: A position can stay without a recovery stop and without an alert.
+         AUDIT result: ISSUE, with a MATCH part; OPEN FOR RAMA.
+
+  Claude's recommendation (for the new system only)
+    The future system should not leave an open position without protection: a stop that was removed or lost is
+    put back, or the position is closed, or you are alerted at once; one failed attempt does not block the next.
+    The level to use is your answer to Q-04.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG6 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-06, AR-12, AR-15, AR-17
+
+----------------------------------------------------------------------------------------------------------------
+TG7 - The order type and price of last-resort exits
+      3 findings; question Q-03
+----------------------------------------------------------------------------------------------------------------
+  EQ-08  The market orders of the 15:17 square-off (no price available, or a limit order not filled in time)
+         carry no market-protection value. The broker's published rule from 1-Apr-2026 says such orders are
+         rejected.
+         Effect: Under that rule the exit is refused and the position is left to the broker's own square-off.
+         AUDIT result: ISSUE, with a MATCH part; OPEN FOR RAMA.
+
+  EQ-10  The square-off rounds its limit price to two decimals and leaves the tick size to the broker
+         connection, whose fallback is 0.05 when the tick is unknown.
+         Effect: Only an unknown tick other than 0.05 would differ.
+         AUDIT result: ISSUE (minor, latent).
+
+  AR-16  The reconciler's emergency market orders (missing exits, a stop already passed, the oversell cover, the
+         hard-kill exit without a price) also carry no market-protection value.
+         Effect: Under the same rule the last-resort exits are refused.
+         AUDIT result: ISSUE; OPEN FOR RAMA.
+
+  Claude's recommendation (for the new system only)
+    The future system should use, for every last-resort exit, an order type that the broker accepts on that day,
+    with a stated price limit, chosen in one place for all parts. What to do when no price is available or a
+    limit order does not fill is your answer to Q-03.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG7 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: EQ-08, EQ-10, AR-16
+
+----------------------------------------------------------------------------------------------------------------
+TG8 - Failed, empty or late answers, and a step that fails half-way
+      8 findings
+----------------------------------------------------------------------------------------------------------------
+  AM-16  If the broker's answer has no usable list, the MIS unit reads it as "no MIS position" or "order already
+         ended".
+         Effect: If such an answer came, exits would be missed or doubled.
+         AUDIT result: ISSUE (latent).
+
+  EQ-04  An error in some steps of the 15:17 square-off ends it with an unfinished record, and the scheduler
+         starts the whole run again every 5 seconds while the error lasts. Nobody is alerted.
+         Effect: The close may not happen and the log row and summary do not show it.
+         AUDIT result: ISSUE.
+
+  EQ-11  If the exit order was placed but recording or following it fails, the trade is marked as a failed exit
+         although the exit is working.
+         Effect: After an early square-off this can lead to a second exit.
+         AUDIT result: ISSUE (latent).
+
+  EQ-28  Failed reads, and exits that fail after they were placed, are not counted as failures, so the
+         square-off is stored as COMPLETE with none.
+         Effect: After an early square-off, the 15:17 run is then off for the day although positions may be
+         left.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-8].
+
+  EQ-29  An empty position list is read as "everything is already closed", although the broker connection also
+         gives an empty list for an unusable answer.
+         Effect: If such an answer came, no intraday position would be exited.
+         AUDIT result: ISSUE (latent).
+
+  AR-02  An error in an unguarded step ends the whole reconciler cycle: later checks do not run and that cycle's
+         actions are not written to the log table.
+         Effect: The checks for missing exits and missing stops can be skipped.
+         AUDIT result: ISSUE.
+
+  AR-09  An unusable position answer is read as "no positions". The reconciler then closes every open intraday
+         trade in its records, cancels their stops and targets and releases their capital, with no limit on the
+         number.
+         Effect: If such an answer came, live positions would lose all protection.
+         AUDIT result: ISSUE (latent).
+
+  AR-48  The reconciler closes a trade in its records on one single position reading, taken before it reads the
+         open trades.
+         Effect: A trade opened between the two reads is closed in the records while its position is live.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should keep "the broker says none", "the read failed" and "the answer is old" apart, act
+    on "none" only when it is confirmed, count every failure, and finish or safely repeat a run that stopped
+    half-way.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG8 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-16, EQ-04, EQ-11, EQ-28, EQ-29, AR-02, AR-09, AR-48
+
+----------------------------------------------------------------------------------------------------------------
+TG9 - Times of the day, and a restart on the same day
+      8 findings; question Q-02 (AM-10)
+----------------------------------------------------------------------------------------------------------------
+  AM-04  The second MIS pass has no latest time: a process started between 15:06 and 18:15 that passes the start
+         checks runs it at once, also after the market has closed.
+         Effect: Exit orders outside the planned window after a restart.
+         AUDIT result: ISSUE.
+
+  EQ-03  After a crash during the square-off, the next start runs the whole square-off again at any hour the
+         start checks allow, before the reconciler has run. An error in it ends the start-up.
+         Effect: Exit orders can go out after the close.
+         AUDIT result: ISSUE.
+
+  EQ-05  If an early square-off had failures, the same process tries again at 15:17, but after a restart it does
+         not.
+         Effect: Intraday positions left by the failed run are not retried.
+         AUDIT result: ISSUE.
+
+  EQ-07  A successful early square-off resets the day's profit and loss at that moment and switches off the
+         15:17 run. For a short time between two kills the kill state is off.
+         Effect: The effect of the reset on the daily-loss limit belongs to the capital topic (A09) and is not
+         established here.
+         AUDIT result: ISSUE, with MATCH parts.
+
+  EQ-21  After a start later than 15:30 with no record for the day, the code decides not to square off, but a
+         few seconds later its own scheduler runs the full square-off.
+         Effect: Orders and record changes after the market close, against the stated intent.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional); found at the AUDIT.
+
+  EQ-23  After a crash with an intraday trade open, a kill stored that day stops the restart before the
+         square-off recovery can run.
+         Effect: Positions stay open past the square-off until an operator acts.
+         AUDIT result: ISSUE.
+
+  EQ-24  The 15:17 run is called the emergency backstop, but by the configuration's own comment closing-auction
+         (F&O) stocks accept no orders from 15:15 to 15:20.
+         Effect: For those stocks it would be no backstop; the real rule is not established.
+         AUDIT result: ISSUE; the real rule UNKNOWN / NOT ESTABLISHED.
+
+  EJ-11  Several things the close relies on are kept in memory and start empty after a restart. If an end-of-day
+         exit is still open when the process starts again, its fill closes the trade at once; without a restart
+         it waits for the reconciler.
+         Effect: How one exit is closed, booked and labelled depends on whether the process restarted.
+         AUDIT result: ISSUE, with MATCH parts.
+
+  Claude's recommendation (for the new system only)
+    The future system should keep all closing times in one place relative to the broker's published times, give
+    every closing action an earliest and a latest time, and after any restart decide from stored facts what is
+    still to be done that day. The schedule itself is your answer to Q-02.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG9 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-04, EQ-03, EQ-05, EQ-07, EQ-21, EQ-23, EQ-24, EJ-11
+
+----------------------------------------------------------------------------------------------------------------
+TG10 - The kill switch at the close, and reactions to a capital or quantity difference
+      6 findings; question Q-05
+----------------------------------------------------------------------------------------------------------------
+  EQ-01  The setting that should decide whether the square-off releases its own kill (auto_resume_kill_switch)
+         is never read; it always releases the kill it set.
+         Effect: No difference at the committed value; the setting has no effect.
+         AUDIT result: ISSUE; latent part.
+
+  EQ-02  When the square-off releases its kill at the end, it clears whatever kill is active, also a hard kill
+         that another part raised meanwhile.
+         Effect: A hard kill can be cleared without an operator.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-2].
+
+  AR-13  When the broker shows more shares than the system has recorded, the reconciler neither stops new trades
+         nor alerts; it publishes an event and writes a log row in every cycle.
+         Effect: A position larger than recorded raises no alert.
+         AUDIT result: ISSUE, with a MATCH part; OPEN FOR RAMA.
+
+  AR-42  When the capital figures differ by more than the allowed amount, the reconciler alerts but does not
+         stop new trades, against one of its sources. In market hours the allowed difference is far wider than
+         the locked decision's.
+         Effect: It decides whether new entries stop and whether an alert goes out.
+         AUDIT result: ISSUE, with a MATCH part; OPEN FOR RAMA.
+
+  EJ-08  On a normal day the 15:15 force close has already set a soft kill when the 15:17 square-off runs, so
+         that kill stays on for the day. Two configuration comments and the runbook say otherwise.
+         Effect: Texts only; no order or status changes.
+         AUDIT result: ISSUE (minor), with a MATCH part.
+
+  EJ-10  The daily runbook and the alarm guide describe the restart rules after a kill differently from the
+         code.
+         Effect: An operator who follows them can misjudge a restart on the same day.
+         AUDIT result: ISSUE; documentation conflict IC-09.
+
+  Claude's recommendation (for the new system only)
+    The future system should let a part release only the kill that it set itself, never a stronger one, and
+    should have one stated reaction for each kind of difference between the broker's and its own figures. Which
+    reaction is your answer to Q-05.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG10 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: EQ-01, EQ-02, AR-13, AR-42, EJ-08, EJ-10
+
+----------------------------------------------------------------------------------------------------------------
+TG11 - How a close is recorded: price, reason, capital and label
+      9 findings
+----------------------------------------------------------------------------------------------------------------
+  AM-05  MIS exits and cancels write no order row and no trade change. The trade is closed later by the
+         reconciler as if someone outside had closed it.
+         Effect: The system's own exits are mislabelled, alerted as external, and invisible to its other parts.
+         AUDIT result: ISSUE.
+
+  EQ-15  The daily summary counts a trade whose exit is still under way as closed.
+         Effect: You can be told a trade is closed while it is open.
+         AUDIT result: ISSUE.
+
+  EQ-17  The exits of the 15:17 square-off do not close the trade themselves; it stays open until the reconciler
+         marks it CLOSED_MANUAL.
+         Effect: The stored exit reason is wrong and capital is released late. Who should follow such exits
+         stays OPEN (A11-03).
+         AUDIT result: ISSUE; the follow-up owner stays OPEN FOR RAMA under OIR A11-03.
+
+  AR-04  For a close it did not follow, the reconciler books the last exit fill of that symbol that day, or else
+         the current price, or else the entry price.
+         Effect: Booked profit or loss and released capital can differ from the broker's.
+         AUDIT result: ISSUE, with a MATCH part.
+
+  AR-05  The reconciler leaves the exit reason "MANUAL" even when it knows that the stop, the target or the
+         square-off closed the trade.
+         Effect: The daily summary and report show the system's own closes as manual.
+         AUDIT result: ISSUE.
+
+  AR-06  The figures, the event and the alert of a close are sent only if the capital release succeeds.
+         Effect: An outside close can pass without any alert.
+         AUDIT result: ISSUE.
+
+  AR-07  Own exits without an order row are labelled external and alerted CRITICAL as "RMS/MANUAL CLOSE".
+         Effect: Alarms about the system's own exits.
+         AUDIT result: ISSUE.
+
+  AR-08  The table that says which part writes which closure label does not match the code; the kill-switch
+         label is never written.
+         Effect: Read only by the dashboard and a one-time script.
+         AUDIT result: ISSUE (minor).
+
+  AR-50  The reconciler's log table stores "success" for some actions that failed, and two of its texts state
+         something that may not have happened.
+         Effect: A stored status is false, and one alert can name a stop that was not placed.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should record every order it sends, close a trade from its own fill at the real price,
+    store who closed it and why, and report the close even when a later booking step fails.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG11 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-05, EQ-15, EQ-17, AR-04, AR-05, AR-06, AR-07, AR-08, AR-50
+
+----------------------------------------------------------------------------------------------------------------
+TG12 - Alerts and watching over the closing parts
+      6 findings
+----------------------------------------------------------------------------------------------------------------
+  AM-02  The MIS unit's own Telegram CRITICAL is called with wrong arguments, so every such call fails and is
+         only logged. A second route sends the same state by e-mail and Telegram.
+         Effect: One of the two alert routes for critical MIS states never works.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional).
+
+  AM-13  The code says that a dead MIS scheduler must show on the health page, but nothing connects it.
+         Effect: If that thread stopped, nothing would say so.
+         AUDIT result: ISSUE.
+
+  AM-14  The 15:08 "verify/restore" step named in the code does not exist. The only check comes at once after
+         the last exit, and nothing looks again after the second pass.
+         Effect: A false CRITICAL is possible, and a late failure is reported by nobody at that time.
+         AUDIT result: ISSUE.
+
+  EQ-25  Failed cancels, exits and position reads of the 15:17 square-off raise no alert of their own, and the
+         daily summary names neither them nor positions left open.
+         Effect: You may not learn from it that a position is still open.
+         AUDIT result: ISSUE, with a MATCH part.
+
+  AR-21  A drifted cover-order stop is only logged; the code expects another job to send that line to Telegram,
+         but that job does not read it.
+         Effect: Concerns cover orders, which the legacy records say were not used.
+         AUDIT result: ISSUE (latent).
+
+  AR-51  When the position read keeps timing out, or cycles end on an error, there is one log line per cycle and
+         no alert.
+         Effect: The checks for closed, unprotected or unknown positions stop, and nobody is told.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should prove that each alert route works, alert you on every failure that leaves a
+    position open or a check not running, and show each closing part on one health view.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG12 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-02, AM-13, AM-14, EQ-25, AR-21, AR-51
+
+----------------------------------------------------------------------------------------------------------------
+TG13 - The jobs and reports after the close
+      10 findings
+----------------------------------------------------------------------------------------------------------------
+  EJ-01  The P&L comparison job is described as running at 16:15 but is not scheduled. It relies on login
+         settings that a sister job says are never set, and it notes a soft kill that it cannot trigger.
+         Effect: A manual run would mislead a reader of its table.
+         AUDIT result: ISSUE.
+
+  EJ-02  The position check writes no row when the broker fails or when nothing is open, reports a true mismatch
+         as a failed job, and adds duplicate rows on a second run.
+         Effect: The next job cannot tell "checked, flat" from "failed".
+         AUDIT result: ISSUE.
+
+  EJ-03  Two evening checks compare trades of every product with the broker's day positions only, so a carried
+         delivery trade is reported missing every day, and a carried holding without a trade is not reported.
+         Effect: Daily false CRITICAL alerts can hide a real one.
+         AUDIT result: ISSUE.
+
+  EJ-05  The end-of-day verification reads only the local database and can never record VERIFIED in its
+         scheduled place; problems go out at INFO level.
+         Effect: The runbook's "EOD VERIFIED" check cannot pass.
+         AUDIT result: ISSUE.
+
+  EJ-06  The newer broker check, built to "never false-VERIFY", always verifies the ledger, inverts its
+         comparison with the old check, and can pass a failed local read as VERIFIED.
+         Effect: Its trial results cannot show whether it may replace the old jobs.
+         AUDIT result: ISSUE, with MATCH parts.
+
+  EJ-07  The evening P&L checks use three different tolerances, the runbook's query leaves out trades closed as
+         CLOSED_MANUAL, and whether the broker's figure is before or after charges is not established.
+         Effect: The runbook's check can fail on a correct day.
+         AUDIT result: ISSUE; OPEN QUESTION on the basis.
+
+  EJ-09  The evening jobs depend on each other's order, and a failed verification job shows up only hours later
+         as a missing heartbeat.
+         Effect: A failing check raises no alert of its own.
+         AUDIT result: ISSUE.
+
+  EJ-12  The one-time label script can undo its changes without the promised --commit, writes its undo file only
+         at the end, and still says "NOT RUN" although a run is on record.
+         Effect: One-time script, not scheduled.
+         AUDIT result: ISSUE (minor).
+
+  EJ-14  The evening checks do not count a trade whose exit is still under way, and one of them ignores trades
+         opened on an earlier day.
+         Effect: They can report "clear" while a position is open.
+         AUDIT result: ISSUE.
+
+  EJ-15  The verification job returns a special code for "issues found" so that monitoring catches it, but
+         nothing reads the code.
+         Effect: A bad verdict raises no alert above INFO.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should have one evening check against the broker that covers intraday and delivery
+    positions, says clearly "clear", "difference" or "could not check", and alerts on the last two.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG13 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: EJ-01, EJ-02, EJ-03, EJ-05, EJ-06, EJ-07, EJ-09, EJ-12, EJ-14, EJ-15
+
+----------------------------------------------------------------------------------------------------------------
+TG14 - Out-of-date texts, unused code and a counter
+      5 findings
+----------------------------------------------------------------------------------------------------------------
+  AM-01  The texts and a setting describe a first MIS pass with a price-seeking limit order; both passes send a
+         protected market order, and the code for the old way is unused.
+         Effect: No order changes.
+         AUDIT result: ISSUE (minor), with a MATCH part.
+
+  AM-09  Several texts still give the replaced square-off times (15:07, 15:10, 15:12).
+         Effect: No time or order changes.
+         AUDIT result: ISSUE (minor).
+
+  AM-11  The counter of the MIS blocklist rises even when saving the entry failed, against its own comment.
+         Effect: The list is only observed, not applied, at the committed setting.
+         AUDIT result: ISSUE (minor), with a MATCH part.
+
+  EQ-16  Texts of the 15:17 square-off describe an unused state machine and another order of steps.
+         Effect: No order, state or alert depends on them.
+         AUDIT result: ISSUE (minor).
+
+  AR-03  The reconciler's texts disagree with its code: the number of checks, the tiers, and what the
+         missing-exits check does.
+         Effect: No behaviour changes.
+         AUDIT result: ISSUE (minor).
+
+  Claude's recommendation (for the new system only)
+    The future system should keep texts, settings and code in step: no setting without effect, no unused path,
+    and one place for each time and rule.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for TG14 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: AM-01, AM-09, AM-11, EQ-16, AR-03
+
+================================================================================================================
+4. THE LABEL "KNOWN DEFECT"
+================================================================================================================
+
+The label is given only when four conditions of the A01 AUDIT (section 1.6) all hold. It changes neither the
+finding nor its treatment; all 13 records below are findings either way.
+
+KD-0  Given for four records (provisional; ChatGPT's step-7 review kept them):
+        AM-02 (TG12)
+        AM-06 (TG6)
+        EQ-13 (TG5)
+        EQ-21 (TG9)
+      Your answer (agree / disagree with which / OPEN): ______
+
+Nine more are contested: the rule can be read in two ways. The AUDIT applies Reading 1 and does not give the
+label. No recommendation is made.
+
+Point A - the fault shows only when a second event falls into a short time window.
+   Reading 1: a fault that needs such a coincidence does not happen every time, so it is not a known defect.
+   Reading 2: once the event has fallen into that window the code fails every time, so it is a known defect.
+      KD-1  AM-08 (TG4): a stop or target that fills during its cancel is counted as cancelled, and the exit
+            still goes out.
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+      KD-2  EQ-02 (TG10): the square-off clears a kill that another part raised while it was running.
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+      KD-3  EQ-19 (TG4): a limit order that fills just before its cancel is followed by a market order for the
+            full size (this part only; the failed-cancel part is not contested).
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+Point B - the code or its sources name the case, but that it really arises is known only from old legacy notes,
+or no occurrence is on record.
+   Reading 1: that is not enough to say that the case arises, so it is not a known defect.
+   Reading 2: it is enough that the code or its sources name the case, so it is a known defect.
+      KD-4  EQ-09 (TG2): the replacement market order reads positions without asking for the product (this part
+            only).
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+      KD-5  AR-28 (TG1): under a hard kill, a force-cancelled entry that had filled is filed as an operator
+            order (this part only).
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+      KD-6  AR-29 (TG2): a delivery sale through the GTT is taken for an oversell and bought back.
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+      KD-7  AR-44 (TG2): the start-up check cannot see a carried holding, so its warning is missing (this part
+            only).
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+Point C and point D - what the old texts mean by the case.
+      KD-8  EQ-28 (TG8): a failed read of the order list, or of the positions in the last sweep, is not counted
+            as a failure (points 1 and 3 of the record only).
+            Reading 1 (as the AUDIT applies it): the legacy record that defines the case speaks only of failures
+               that were counted; for those the code works as described, so it is not a known defect.
+            Reading 2: the code's own description promises a second run whenever positions or cancels were left
+               undone, and an uncounted failure breaks that promise, so it is a known defect.
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+      KD-9  AR-46 (TG2): a delivery position protected by a GTT is reported as having no stop (the GTT part
+            only).
+            Reading 1 (as the AUDIT applies it): "its own protection" means a regular stop order only, which is
+               all the code's description names, so the GTT case is outside it and it is not a known defect.
+            Reading 2: "its own protection" means any protection, the GTT included, so it is a known defect.
+            Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+================================================================================================================
+5. THE FIVE ITEMS THAT CANNOT BE ESTABLISHED (not findings; no treatment)
+================================================================================================================
+
+  AM-10  which closing time the broker applied to MIS positions of closing-auction stocks in 2026. It is asked
+         in Q-02; your answer there is about the schedule you want.
+  AM-12  whether the MIS square-off ever placed or filled an exit, and whether its CRITICAL alerts reached you.
+  EQ-22  on which days the 15:17 square-off ran, with what result.
+  AR-24  whether the reconciler's cases ever occurred.
+  EJ-13  how the evening jobs and the next-day start really ran.
+
+They stay UNKNOWN / NOT ESTABLISHED. If you remember something or have a surviving log or database, say so here;
+a memory is recorded as your statement, not as evidence of what ran.
+Optional remark: ______________________________________________
+
+================================================================================================================
+6. NOT ASKED HERE
+================================================================================================================
+
+  - Open Issues Register A11-03 (who follows the exits that A12 places; EQ-17 and EJ-11): you answered OPEN on
+    17-Dec-2026. It stays OPEN and is not asked again.
+  - EJ-07: whether the broker's "realised" figure is before or after charges stays an OPEN QUESTION for the
+    broker's documentation.
+  - The 54 matches, the 148 inherited items and the points handed to other topics keep their records and owners.
+  - The 29 additions and corrections to the STUDY wait for the reconciled topic record (ChatGPT's step-7
+    review).
+
+================================================================================================================
+7. WHAT HAPPENS WITH YOUR ANSWERS
+================================================================================================================
+
+  - Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.
+  - Then the register change is prepared: in the Audit Findings Register one line for each of the 97 records,
+    with the group's treatment repeated for each finding; in the Open Issues Register one entry for each
+    question or reading you leave OPEN and each finding or group you leave T3. ChatGPT reviews its exact diff
+    and you approve the commit separately.
+  - Any effect of an answer on a record is settled in the reconciled topic record, after ChatGPT's review.
+
+================================================================================================================
+8. SHORT ANSWER FORM (copy, fill in, send)
+================================================================================================================
+
+Q-01 (a) ____ (b) ____ (c) ____     Q-02 ____     Q-03 (i) ____ (ii) ____
+Q-04 (a) ____ (b) ____     Q-05 (a) ____ (b) ____
+Treatments: T1 / T2 / T3 for all 14 groups: ____     Different for: ________________
+KD-0 ____     KD-1 ____ KD-2 ____ KD-3 ____ KD-4 ____ KD-5 ____ KD-6 ____ KD-7 ____ KD-8 ____ KD-9 ____
+Remark on section 5 (optional): ________________
+
+END

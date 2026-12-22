@@ -3,14 +3,14 @@ A12 AUDIT - VERIFICATION OF THE CHECKER'S FINDINGS, HELPER A
 Status: COMPLETE (64 of 64 findings).
 Share: C-001 to C-058, C-131, C-132, C-133, C-136, C-143, C-146 (64 findings: parts AM and EQ; MIS, MST, MBL and EOD).
 Model: claude-opus-5-6 (Claude Opus 5.6, effort max).
-Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 12:38 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
+Start: 22-Dec-2026 11:43 IST. End: 22-Dec-2026 12:41 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
 Input files, SHA-256 as seen:
 - A12_AUDIT_2026-12-21.md  b9b34c82101b9dd14d298333ae54e503d5262645cfa64c8f32b8b591a58919f6
 - evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md  b1100826f3ac34b4c093e0b5df67dbaa795b8b99259f8398c1d21a2f5d3055df
 - A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt  ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
 Baselines: legacy repository at 970aabf3 (read only); algocore_system at b3bea6fd.
 Short names of files as in AUDIT section 1.7. "Text" gives the words proposed for the AUDIT; IS-nnn, IC-nn, AM-nn and EQ-nn with letters stand for a new row or record whose number the lead gives.
-Verdicts so far: CONFIRMED 44, CONFIRMED WITH CORRECTION 20, NOT CONFIRMED 0. Grades: REQUIRED 43, MINOR 21.
+Verdicts: CONFIRMED 44, CONFIRMED WITH CORRECTION 20, NOT CONFIRMED 0. Grades: REQUIRED 43, MINOR 21.
 
 VERDICTS
 --------
@@ -177,7 +177,7 @@ C-033 | CONFIRMED WITH CORRECTION | REQUIRED
 Checked: AUDIT L696 (EQ-02), L534, L748, L852, L917, L930; A03_AUDIT_2026-11-10.md:2512, A10_AUDIT_2026-12-09.md:2069 and A11_AUDIT_2026-12-16.md:8942 all say that (b) fails where an interleaving is needed; A09_AUDIT_2026-12-06.md:76 and A10_AUDIT_2026-12-09.md:63 show the practice for contested readings.
 Correction: The list is not complete: AM-07 (i), AM-11, EQ-04 and EQ-13 use the same wide form. And passing (b) alone gives no KNOWN DEFECT: on the narrow reading only AM-08 and EQ-19 (the late fill) join EQ-02 with all four conditions.
 Text: Section 1.6, add: "Condition (b) and races. The approved A03 (R-08), A10 (AX-02) and A11 (GT-22) records say that (b) fails when the outcome needs an interleaving of threads or of a fill with a step. On that reading EQ-02, AM-08 and EQ-19 (the late fill) are not KNOWN DEFECTs. If the case is taken as "the interleaving has happened", all three meet the four conditions. This is a contested reading: both outcomes are stated in the three records, none is given, and the count is a range (section 14; section 15.3)."
-Per record on the narrow reading: AM-08 (a) to (d) hold; EQ-19, late fill, (a) to (d) hold, its failed-cancel part fails (d) (the comment "proceeding with MARKET anyway"); AM-07 (i), EQ-06, EQ-20: (a) fails (a missing guard is not a failing mechanism); EQ-14: see C-047; AM-11: (a) fails (C-023); EQ-04: (d) fails (the comment at EOD L224-226 wants the retry); EQ-13: see C-045 and C-046.
+Per record on the narrow reading: AM-08 (a) to (d) hold; EQ-19, late fill, (a) to (d) hold, its failed-cancel part fails (d) (the comment "proceeding with MARKET anyway"); AM-07 (i), EQ-06, EQ-20: (a) fails (a missing guard is not a failing mechanism), and with their present reason, "(b) fails", the result is the same: not given; EQ-14: see C-047; AM-11: (a) fails (C-023); EQ-04: (d) fails (the comment at EOD L224-226 wants the retry); EQ-13: see C-045 and C-046.
 Count for these records: AM-02 (C-004), AM-06 and EQ-21 given; EQ-02, AM-08 and EQ-19 contested: 3 to 6, before C-045 and the other shares.
 
 C-034 | CONFIRMED WITH CORRECTION | REQUIRED
@@ -201,8 +201,8 @@ Text: a new record:
 - Title: After a crash with an intraday trade open, the kill of the same day stops the restart before EOD's recovery can run, so the recovery cannot act in the case it was written for (ISSUE)
 - Area and flow: the start gate (MAIN L2257-2292), EOD's restart recovery (MAIN L3866; EOD L1736-1887) and the MIS unit's start (MAIN L3343-3380).
 - Issue category: intended against actual (a conflict between sources that the code resolves one way); failure handling (restart recovery); flow and state.
-- Intended behaviour and source: for the recovery: M-3, "prior fire crashed; recover (fire again)" (EOD L1740-1744, IS-016); EOD9, LD EOD3 and EOD9 (IS-013, IS-094, IS-096); M22 L265: "Restart at 15:18 with no log row for today -> recovery fire" (IS-075); V3_STEP9 gap map L20: never "a position left open past intended flat" (IS-nnn). For the stop: FIX-154, "as long as no open positions" (MAIN L2262-2264; KS L366-372); the unit file, L30-31; the daily runbook, L190-195 (IS-131); K1 (IS-nnn). HISTORICAL. Conflict: new IC row.
-- Actual code path: OM L794-867 and MAIN L698-701; MAIN L2260-2290; KS L397-404, L431-441; `utils/startup_checks.py` L262-286; unit file L33-35; TW L146-150.
+- Intended behaviour and source: for the recovery: M-3, "prior fire crashed; recover (fire again)" (EOD L1740-1744, IS-016); EOD9, LD EOD3 and EOD9 (IS-013, IS-094, IS-096); M22 L265: "Restart at 15:18 with no log row for today -> recovery fire" (IS-075); V3_STEP9 gap map L20: never "a position left open past intended flat" (IS-nnn). For the stop: FIX-154, "as long as no open positions" (MAIN L2262-2264; KS L366-372); `deploy/systemd/trading-system.service` L30-31; the daily runbook, L190-195 (IS-131); `docs/decisions/ACTIONS_not_decisions.md` L63-68, K1 (IS-nnn). HISTORICAL. Conflict: new IC row.
+- Actual code path: OM L794-867 and MAIN L698-701; MAIN L2260-2290; KS L397-404, L431-441; `utils/startup_checks.py` L262-286; `deploy/systemd/trading-system.service` L33-35; `deploy/token_watcher.sh` L146-150.
 - Actual behaviour and effective value: FACT: with a kill of that day stored and an OPEN, PARTIAL or PENDING_FILL trade of any product, a start without --resume returns 4 before the MIS unit, the recovery and the reconciler are started; neither systemd nor the watcher starts it again that day. INTERPRETATION: the open intraday positions then get no exit from this system until an operator clears the kill; before 15:30 (or with an IN_PROGRESS row at any time) the recovery then fires.
 - Evidence: SN-S083, SN-S110 to SN-S112; EM-S047, EM-S064; the lines above.
 - Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the recovery); (b) holds (the start returns for certain); (c) holds (M-3 names the crash; the unit file restarts a crash); (d) fails (FIX-154 and the runbook support the stop). Not given.
@@ -426,3 +426,41 @@ Text: EQ-18, MATCH part: "FACT: a residual whose symbol has no trade row created
 C-146 | CONFIRMED | MINOR
 Checked: orders/mis_autosquareoff.py:344-348 (the comment "it must be VISIBLE"; `_emit` without `critical`, only when PASS_1 had tried) and 1295-1304 (without `critical` an INFO log line and no alert); L274-275 and L486-497 (the estimate: 400 ms plus 800 ms per symbol); L95-117 (the two 5 s settle budgets of 03-Sep and 04-Sep-2026); L419 and L1265-1283 (the only uses of the margin after its check in MST L121-135).
 Text: AM-04, add: "FACT: PASS_1_ABANDONED_FOR_PASS_2, which the code says "must be VISIBLE", is an INFO log line without an alert, and it is not written when PASS_1 never ran (MIS L342-348, L1295-1304)." AM-01, add: "FACT: the pre-flight estimate (400 ms plus 800 ms per symbol, MIS L486-497) is older than the two 5 s settle budgets (MIS L95-117) and does not contain them. FACT: `mis_squareoff_margin_sec` is only checked, printed in the start log (MIS L419) and used by the uncalled `effective_grace_sec` (MIS L1265-1283; EM-S009)."
+
+FURTHER ERRORS MET
+------------------
+(ID | grade | location | what is wrong | evidence | proposed wording)
+
+CA-001 | MINOR | AM-23 (MATCH row) | The docstring of the product test is out of date and the AUDIT does not say so: it says that the paper adapter defaults an absent product to "MIS"; since 28-Aug-2026 that adapter defaults it to "". | MIS L521-525; ZA L1243-1252 | Add: "(the docstring's statement that the paper adapter defaults an absent product to "MIS", MIS L523-525, is out of date: ZA L1243-1252)". The result stays.
+
+CA-002 | MINOR | AR-21 (title, and its row in section 12) and section 13, row 2 | "nothing turns that log line into an alert" and "has no path" leave out two scripts that read the log: the AI log review at 16:20 (enabled) and the AI watchman (when it runs) can send a message made from WARNING, ERROR and CRITICAL lines. | scripts/gemini_log_review.py L116-125, L229, L241-256; CRG L641-654; scripts/gemini_watchman.py L236-257, L273-275 | "no component relays that line as such; the AI log review at 16:20, and the AI watchman when it runs, may mention it". The result stays.
+
+CA-003 | REQUIRED | EQ-36 (MATCH row), source cell; intent-sources file, section 3 (a further conflict for C-116) | The conflict on the type of EOD's first exit is not recorded; the row names only the sources for the LIMIT. | For a MARKET at once and no waiting: LD EOD5 L1463-1467 ("place MARKET exit order", "MARKET orders guarantee fill"); M22 L87-91, L145-146, L168-172 ("Does NOT block waiting for confirmations") and its test L252 ("Open INTRADAY positions exited with MARKET"); EOD L11-12, L25, L35. For the LIMIT first: CFG L363-365 ("Audit 3.3 — aggressive LIMIT, MARKET fallback"); EOD L1039-1047 (MARKET is "legacy") | EQ-36, sources, add: "earlier texts ask for a MARKET exit at once and no waiting for fills (LD EOD5, IS-095; M22, IS-070, IS-071, IS-nnn; EOD L11-12, L35, IS-013); the configuration replaced them (IC-nn)". New IC row: "LD EOD5, M22 EOD1, EOD5 and EOD7 and EOD L11-12, L35 (MARKET, no waiting) against CFG L363-365 and EOD L1039-1047 (LIMIT, 120 s, then MARKET) | the type of EOD's first exit | EQ-08, EQ-36". The result stays, as in C-042.
+
+CA-004 | REQUIRED | EQ-05, sources; intent-sources file, section 3 (a further conflict for C-116) | A source against the replaced row is missing. The module's docstring and M22 say "One row per fire"; the locked decision says one row per trading day, and the code follows it. | EOD L26 (EOD8); M22 L179 (EOD8, in no IS row); LD EOD8 L1499-1504; SS L1358-1368; SCH L638-639 (unique index on the date) | EQ-05, sources, add: "against it: "One row per fire" (EOD L26, IS-013; M22 L179, IS-nnn)". New IC row: "M22 EOD8 and EOD L26 (one row per fire) against LD EOD8 (one row per trading day) | the log row after a second fire on one day | EQ-05". The result stays.
+
+CA-005 | MINOR | EQ-42 and EQ-43 (MATCH rows), log level | M22 EOD9 asks for a CRITICAL when the recovery fires; the code logs a WARNING. For a start after 15:30 M22's test asks for a WARNING, while LD EOD3 and EOD9 and the code use CRITICAL. | M22 L189-190 ("log CRITICAL and DO fire") against EOD L1880-1884; M22 L267-268 against LD L1433, L1518-1519 and EOD L1825-1831 | EQ-42: "MATCH for the recovery fire (its log line is a WARNING where M22 L189-190 asks for CRITICAL)". EQ-43, sources, add: "M22 L267-268 asks only for a WARNING (IS-075)". The results stay.
+
+CA-006 | MINOR | EQ-45 (MATCH row), source cell | M-O5 (IS-123) speaks of the filter that drops a symbol that is flat at the broker, not of the exit quantity; the sizing by the broker's quantity comes from Audit 5.2. | docs/SYSTEM_MAP.md L89; EOD L1053-1058, L1257-1260 | "the filter: M-O5 (IS-123); the broker quantity: the Audit 5.2 docstring (EOD L1053-1058, IS-nnn, see C-042)". The result stays.
+
+
+NOT RE-CHECKED, AND WHY
+-----------------------
+- The real rules of the broker and the exchange (square-off times, closing-auction stocks, the 15:15-15:20 window, the answer to the cancel of an ended order): no web search was made and no page was needed for a verdict. The legacy texts stay HISTORICAL, the broker pages as the AUDIT labels them.
+- Runtime behaviour: nothing was run, and the clone holds no log, database or broker record of the legacy period. Every "occurrence" therefore stays UNKNOWN / NOT ESTABLISHED.
+- The findings of the other two shares: read only where one of this share names them (C-074, C-080, C-116, C-121).
+- The STUDY's evidence statements and the prior topics' records: read only where a finding rests on them.
+- The AUDIT's totals after all changes together: only the effect of this share is given below.
+- A clock time from a web Date header: refused by the machine's proxy (see the header).
+
+
+COUNTS
+------
+Verdicts: CONFIRMED 44; CONFIRMED WITH CORRECTION 20 (C-002, C-005, C-008, C-020, C-031, C-032, C-033, C-034, C-035, C-039, C-040, C-041, C-043, C-045, C-047, C-050, C-054, C-131, C-132, C-133); NOT CONFIRMED 0. Together 64.
+Grades: REQUIRED 43; MINOR 21. Further errors: 6 (CA-001 to CA-006; REQUIRED 2, MINOR 4).
+Effect of this share alone on the table of AUDIT section 14, before the other shares and before the label question of C-121:
+- ISSUE 72 (66, plus the new records of C-036, C-041, C-045, C-054, C-131, C-132 and C-133, less EQ-13, which goes into C-045's record); 75 if C-031, C-032 and C-136 become records of their own. MATCH 53 (EQ-32 leaves the table). UNKNOWN / NOT ESTABLISHED 5.
+- KNOWN DEFECT given 4 (AM-02, AM-06, EQ-21, C-045's record); contested, both outcomes stated and none given, 4 (EQ-02, AM-08, EQ-19 for the late fill, C-133's parts (1) and (3)); so the count is 4 to 8.
+- Considered, not given 42 (45 with the three optional records); not considered 22. 4 + 4 + 42 + 22 = 72.
+- New IC rows: C-036, C-042, C-048, C-051, C-132, CA-003, CA-004.
+Texts changed after their first publication: C-033 (one clause added on the present labels) and C-036 (file names written out). No verdict changed.

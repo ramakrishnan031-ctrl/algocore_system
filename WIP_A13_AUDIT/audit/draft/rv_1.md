@@ -19,7 +19,7 @@
 - **Actual behaviour and effective value:** FACT: an emergency SOFT_KILL that comes after 15:15 is not stored (KE-03); the row keeps the scheduled reason, and a restart without open trades clears it although an emergency kill was raised. FACT: a trade marked EXITING with an exit order that is not filled does not count as open, so the clear goes through while the position may be held.
 - **Evidence:** KW-S036, KW-S065; RR-S014, RR-S086.
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION (the held position). KNOWN DEFECT considered: (c) not established for both parts (no source names a second cause after 15:15 or an unfilled exit at this clear; the audit's sentence is a finding, not an intent). Not given.
-- **Severity or impact:** not minor: entries can be open again on the same day after an emergency; in practice the entry window has ended by 15:15, so the effect is on the start's other steps and on the record.
+- **Severity or impact:** minor for entries: basis, the entry window (to 15:00, CFG L28, L48) is over when a scheduled kill stands; what changes is that the start does not halt and that the emergency cause leaves no record.
 - **Owner:** A13.
 - **Cross-reference:** KE-03, KE-10; KW-P04; A09 LR-08 (EXITING trades in the replay, unchanged).
 - **Rama:** not needed to classify.
@@ -27,7 +27,7 @@
 ##### RV-03 — Neither operator route asks about cause, positions or an unfinished flatten, and one of the two clears a HARD_KILL without a second step (ISSUE)
 - **Area and flow:** `main.py --resume` (MAIN L2283-2292) and `resume.sh` with the clear script (RSH L24-38; CKS L48-86).
 - **Issue category:** consistency across components; weakness (a missing guard); intended against actual.
-- **Intended behaviour and source:** "confirm root cause first" (IS-036), "fix the root cause FIRST ... otherwise it re-trips" (IS-035), "verify capital + positions, confirm the root cause is handled" (IS-157), "DO NOT restart immediately" (IS-155); the refusal without `--force` is there "precisely because an emergency kill re-trips" (IS-151). For `--resume`: "Clear HARD_KILL/SOFT_KILL and allow startup from HALT scenario" (IS-037, IS-089, IS-092). HISTORICAL.
+- **Intended behaviour and source:** "confirm root cause first" (IS-036), "fix the root cause FIRST ... otherwise it re-trips" (IS-035), "verify capital + positions, confirm the root cause is handled" (IS-157), "DO NOT restart immediately" (IS-155); the refusal without `--force` is there "precisely because an emergency kill" re-trips when its cause is not fixed (IS-151). For `--resume`: "Clear HARD_KILL/SOFT_KILL and allow startup from HALT scenario" (IS-037, IS-089, IS-092). HISTORICAL.
 - **Actual code path:** the lines above; KS L756-789.
 - **Actual behaviour and effective value:** FACT: the advice stands in texts only; no route prints the open positions, the token's state or an unfinished flatten, and on a clear the script prints the state but not the reason (RR-S053). FACT: `--resume` clears either kill with one flag; the script asks for `--force` (RR-S052). FACT: with `--status` or `--dry-run` the flag `--resume` also clears and then ends (RR-S017; A01 C5, B-05, kept).
 - **Evidence:** RR-S015, RR-S017, RR-S018, RR-S050 to RR-S057, RR-S090.

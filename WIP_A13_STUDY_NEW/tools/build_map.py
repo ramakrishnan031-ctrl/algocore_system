@@ -53,7 +53,7 @@ o=["A13 STUDY, Revision 2: where the content of each finding stands in the final
 "HOW IT WAS MADE","- The list of Revision 1 was wrong in method: it tested only whether the text at a named place had changed. It called every finding applied, also where a part of the content was missing.",
 "- For this map the two helpers compared the whole content of each of the 215 findings with the corrected text (before their last remarks were applied). Result: 178 CARRIED, 37 PARTLY, 0 MISSING.",
 "- Claude verified each missing part in the code or in the record and wrote it in. For each completion below, a script checked that the quoted words stand at the named place of the final text.",
-"- The places of the CARRIED lines are the helpers' own; a script checked that every statement ID named there still exists. No sentence of a carried finding was taken out afterwards.",
+"- The places of the CARRIED lines are the helpers' own; a script checked that every statement ID named there still exists. No sentence of a carried finding was taken out afterwards. Words in brackets are the helpers' notes; \"line Q2-n\" is the remark of the same helper in part 3.",
 "- Places: STUDY n.n = section of the STUDY; KW, TB, RR, IV, IH = statement or section of the evidence file with these letters.","",
 "PART 1: CHATGPT'S NINE CORRECTIONS"]
 o+=[f"{i} | {t} | {g(l)}" for i,t,l in NINE]

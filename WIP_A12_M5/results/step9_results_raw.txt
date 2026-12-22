@@ -1,0 +1,49 @@
+C1a PASS record blocks and MATCH rows against AUDIT 14, by part: {'AM': (14, 2, 11), 'EQ': (28, 1, 16), 'AR': (36, 1, 15), 'EJ': (14, 1, 12)}
+C1b PASS no ID both a record and a MATCH row; 151 distinct IDs
+C1c PASS every record has the eleven fields: []
+C1d PASS KNOWN DEFECT positions against AUDIT 14, by part: {'AM': (2, 1, 5, 6), 'EQ': (2, 4, 18, 4), 'AR': (0, 4, 25, 7), 'EJ': (0, 0, 11, 3)}
+C1e PASS severity words 'minor' and 'latent' against AUDIT 14: {'AM': (3, 1), 'EQ': (3, 7), 'AR': (2, 4), 'EJ': (3, 0)}
+C2a PASS AUDIT 12 rows = record blocks (IDs, finding, result): []
+C2b PASS AFR rows = record blocks, one to one: 97 rows
+C2c PASS AFR component and finding cells = AUDIT 12: []
+C2d PASS AFR field cells word for word = the AUDIT fields (or their marked opening): [] n=0
+C2e PASS AFR 'AUDIT line N' references fall inside the record's block: []
+C3a PASS 14 groups divide the 92 ISSUE records, each once
+C3b PASS treatments: T1 87, T2 5, none T3: {'T1': 87, 'T2': 5}
+C3c PASS treatment and status cells of the 97 rows agree with the group lines: []
+   sample ISSUE cell: A12 group TG14, T2: agreed, not carried forward ("A12 treatment decisions", above) | AGREED
+   sample UNKNOWN cell: Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment)
+C4a PASS OIR: 15 summary rows and 15 entries, A12-01 to A12-15
+C4b PASS each entry has question, evidence, impact, owner, next action and status (Document 05, 11.2): []
+C4c PASS A12-01 to A12-05 quote the AUDIT's five questions word for word: []
+C4d PASS nine contested: AUDIT titles = AUDIT 15.3's table: ['AM-08', 'EQ-02', 'EQ-09', 'EQ-19', 'EQ-28', 'AR-28', 'AR-29', 'AR-44', 'AR-46']
+C4e PASS A12-06 to A12-14 = the nine contested records, each once: {'A12-06': 'AM-08', 'A12-07': 'EQ-02', 'A12-08': 'EQ-19', 'A12-09': 'EQ-09', 'A12-10': 'AR-28', 'A12-11': 'AR-29', 'A12-12': 'AR-44', 'A12-13': 'EQ-28', 'A12-14': 'AR-46'}
+C4f PASS KNOWN DEFECT given: the four of the AUDIT titles are named in the AFR (KD-0) and in the OIR discussion: ['AM-02', 'AM-06', 'EQ-13', 'EQ-21']
+C4g PASS all fifteen entries are open
+   TCR fields: ['Field', 'Topic ID', 'Topic name', 'Scope', 'Phase', 'Status', 'STUDY', 'AUDIT', 'RECONCILED TOPIC RECORD', 'Issues raised with Rama', 'Open issues', 'Reviewer', 'Approval', 'Publication reference', 'Closure date']
+   TCR Open issues: A12-01 to A12-05 (step 8: the AUDIT's five questions, Q-01 to Q-05, answered OPEN, every part; the treatments of the ISSUE findings they bear on are T1, agreed). A12-06 to A12-14 (step 8: the nine contested KNOWN DEFECT readings, KD-1 to KD-9, of AM-08, EQ-02, EQ-19, EQ-09, AR-28, AR-29, AR-44, EQ-28 and AR-46, answered OPEN, neither reading chosen; the treatments of these findings are T1, agreed)
+C4h PASS TCR entry A12 lists A12-01 to A12-15
+C5a PASS 72 points and 25 UNKNOWN items defined in the evidence files
+C5b PASS each has a disposition row (HO-P01 to HO-P04: AUDIT 9, 8.2.3, 4 and 4.3, no row); two rows only for EM-P04, EM-P07, EM-U05: no row: ['HO-P01', 'HO-P02', 'HO-P03', 'HO-P04']; two rows: ['EM-P04', 'EM-P07', 'EM-U05']
+C5c PASS every record named in a disposition row exists: []
+C5d PASS the result word of each point row agrees with the records named: []
+C6a PASS inherited items: rows of AUDIT 4.2, 4.4, 4.5 and 4.6: {'4.2': 37, '4.4': 80, '4.5': 33, '4.6': 29}
+C6b PASS every record named in them exists: []
+C6c PASS items marked A in the handoff ledger, sections 5, 6 and 7: {'5': 80, '6': 33, '7': 29}
+C7a PASS every STUDY statement ID named in the AUDIT and the intent-sources file exists: {}
+C7b PASS every IS and IC number named exists (IS-239: named only as 'not used'; IS-465: A11's own): {'IS-239'}
+C7c PASS every statement, point and UNKNOWN ID named in the STUDY exists: []
+C7d PASS every record named in the intent-sources file exists: []
+C8a PASS 28 conflicts; each record named in a conflict row names the conflict: []
+C8b PASS the eight conflicts left to Rama are those of Q-01 to Q-05: []
+C9 PASS 29 STUDY additions and corrections; records and statements named exist: []
+C10STUDY PASS SHA-256 as AUDIT 16.1 gives it: 5af84260
+C10EM PASS SHA-256 as AUDIT 16.1 gives it: 6a237b5d
+C10RC PASS SHA-256 as AUDIT 16.1 gives it: ab1ea321
+C10SN PASS SHA-256 as AUDIT 16.1 gives it: fc60ec43
+C10INV PASS SHA-256 as AUDIT 16.1 gives it: 437021d2
+C10HO PASS SHA-256 as AUDIT 16.1 gives it: 6bb7180d
+C11 PASS every EM, RC and SN statement is cited in the AUDIT, ranges expanded: []
+C12 PASS handoff rows of AUDIT 10; records named exist: 11 rows
+C13 PASS line references of the 151 records lie inside the baseline files: 947 references; []
+FAILS 0

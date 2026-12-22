@@ -1,0 +1,31 @@
+PASS R1 no template or code residue  
+PASS R2a statements exist 159 
+PASS R2b points exist 72 
+PASS R2b all 72 present  
+PASS R2c unknown items 25 
+PASS R2d records exist 118 
+PASS R2d every ISSUE and UNKNOWN record present  
+PASS R2e intent rows exist 60 
+PASS R2f conflicts 28 
+PASS R2g A12 entries 15 
+PASS R2h groups  
+PASS R2i decisions exist ['D-07', 'D-12', 'D-13', 'D-17', 'D-21', 'D-23', 'D-24', 'D-25', 'D-61', 'D-62', 'D-63'] 
+PASS R2j other OIR entries exist ['A04-23', 'A11-03', 'A11-64'] 
+PASS R3a all 29 rows applied  
+PASS R3b sections as in 6.2  
+PASS R3c IDs belong to the row  
+PASS R3d every record of a row named  
+PASS R3e number of markers 33 
+PASS R4 internal section references exist 56 
+PASS R5 STUDY sections exist ['1.2', '1.7', '1.8', '10', '10.4', '11', '14', '2', '3', '3.4', '4', '5', '6', '7', '8', '9', '9.5'] 
+PASS R5 AUDIT sections exist ['1.3', '1.5', '1.6', '1.7', '10', '11.1', '11.3', '12', '13', '14', '15.1', '15.2', '15.4', '16.1', '2', '2.3', '3', '4', '4.3', '4.4', '4.7', '5.2.1', '5.3', '5.4', '6.2.1', '6.3', '7.2.1', '7.3', '8.2.1', '8.2.3', '8.3', '9'] 
+PASS R6 findings, results, severities verbatim 101 
+PASS R7 considerations verbatim in the AFR  
+PASS R8 hashes  
+PASS R9 quotations found in the sources 26 
+PASS R10 tables rectangular  
+PASS R11 no trailing blanks, tabs, CR  
+PASS R11 final newline  
+PASS R12 gendered pronouns in hand text  
+PASS R13 no session link, address or machine path  
+FAILS 0

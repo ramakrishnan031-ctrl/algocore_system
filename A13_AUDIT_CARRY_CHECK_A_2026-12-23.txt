@@ -58,6 +58,18 @@ A-048 | FULL | intent file, section 4: rows 16-Jul, 21-Jul, 25-Jul (choice, then
 A-049 | FULL | BK-07: title, Actual (last two sentences); section 11, row BK-07 | - (titles and texts at KS L1412-1427, L1460-1477, L1508-1519; closing and crash lines KS L1237-1256) | -
 A-050 | FULL | KE-16: Intended (eight refusals of 03-Sep-2026), Actual (last FACT), Evidence (test file), Result, Severity | - (ORC L2704-2736 and the test file L44-60 read) | -
 A-051 | FULL | BK-37 Result (the five soft kills, A12 AR-10, AR-13, AR-14, AR-17, AR-42); BK-38 Intended (IS-089, IS-170); IS-085, last column (BK-37, BK-42) | - (the note "not raised" stands in BK-37 instead of the last column) | -
+A-052 | FULL | BK-31, Result (special session: A02 K-73, A01 C35, "none is configured"; A04 MO-17); section 6.4 (A01 C35, A02 K-73, A04 MO-17) | - | -
+A-053 | FULL | KE-11: Actual ((d) and "FACT for (d)"), Evidence (KW-S049), Cross-reference (the seven A11 IDs; the answer to A11 AUDIT L4133); KE-10: Cross-reference (KE-11 (d)) | - (calls at KS L1805, L1858 and the read at L1598-1617 checked) | -
+A-054 | FULL | BK-02: (2), Result, Owner, Cross-reference; section 6.4 (A11 FP-07, RQ-31) | - | -
+A-055 | FULL | BK-32: Intended and Result; BK-02 (6) and Cross-reference (A12 EQ-13); section 6.4 (A04 CG-15, A11 GT-31, A12 EQ-13) | - | -
+A-056 | FULL | BK-36, Result (as in the merged text); section 6.4, all 13 IDs | - | -
+A-057 | FULL | BK-37, Result (as in the merged text, with A-042 and A-051); section 6.4 (A11 GT-24; A12 AR-10, 13, 14, 15, 17, 18, 25, 40, 42) | - | -
+A-058 | FULL | KE-17, BK-08, KE-01: Cross-reference; row KE-33, Result; section 5.4 (A01 C29, M-12; A11 FP-36, RQ-01, RQ-13, XF-03) and section 6.4 (A01 C27; A06 EV-04; A12 EQ-04) | - | -
+A-059 | FULL | opening sentence of section 4.2 ("An item that the record itself does not name is context there") and the IDs in KE-07, KE-12, KE-16, KE-20, KE-40, KE-41, KE-42, BK-07, BK-33, BK-34, BK-35, BK-38, BK-39, BK-42, BK-44; A07 RP-11 stands in RV-16, to which its row in 4.2 and KE-19 now lead | - | -
+A-060 | FULL | BK-10 and KE-19: Intended (five kills of June 2026 with their times); BK-01 and BK-06: Severity | - (note read at L148-152 and L262-273) | -
+A-061 | FULL | intent file: IC-20 with rows IS-269, IS-270; rows KE-38 and KE-39 | - | -
+A-062 | FULL | KE-05, Intended (row IS-256); row BK-37, Intended (rows IS-256, IS-267) | - | -
+A-063 | FULL | BK-09: (1), (10), Severity, FACT for (10); IC-02, IC-10; row IS-263 | - | -
 
 2. NEW OR CHANGED TEXT OF SECTIONS 5 AND 6 THAT NO FINDING ASKED FOR
 One line per remark: ID | REQUIRED or MINOR | place | what is wrong | evidence (file:line) | proposed text.

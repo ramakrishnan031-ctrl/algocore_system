@@ -176,11 +176,11 @@ If the proposals are accepted: KE 22 ISSUE (new KE-21, KE-22, KE-23), 1 UNKNOWN,
 - Published broker rules were not opened (no web page allowed); KE-16's page is taken from the evidence of A04 and A12.
 
 6. FINDINGS THAT TOUCH HELPER B'S PART
-A-038 (RV-04), A-039 (RV-05), A-040 (RV-16, Q-03), A-042 (RV-01), A-043 (section 4.1), A-044 (IC-02, intent file), A-045 (Q-03, IC-01, IC-09, intent file), A-048, A-051 and A-061 (intent file), A-052 (section 4.4), A-053, A-055, A-057, A-058 and A-059 (pointers of section 4.2), A-063 (IC-02, IC-10).
+These: A-038 (RV-04), A-039 (RV-05), A-040 (RV-16, Q-03), A-042 (RV-01), A-043 (section 4.1), A-044 (IC-02, intent file), A-045 (Q-03, IC-01, IC-09, intent file), A-048, A-051 and A-061 (intent file), A-052 (section 4.4), A-053, A-055, A-057, A-058 and A-059 (pointers of section 4.2), A-063 (IC-02, IC-10).
 
 7. DISCLOSURES
 - Corrected on the same day, with the correction in the text: A-041, A-045, A-046 (its first version was wrong in the main point), A-047, A-053 and A-060.
 - Three recursive searches of tracked legacy files did not carry the exclusion of `*.local.yaml` (the other exclusions of the brief were met by the file types searched); no such file appeared in the results and none was opened. All other searches carried the exclusions or were limited to named files or other file types.
-- The names of the two places that the brief closes to me (the folder of early papers and the branch of the field work) were seen in a listing; nothing in them was opened, listed or used.
+- The names of the two places that the brief closes to me (the folder of early papers and the branch of the field work) were seen by accident in a listing of the place above them; nothing in them was opened, listed or used.
 - Two scratch outputs were first written to the general folder for temporary files instead of my own; they were removed.
 - No file of the legacy clone or of the project repository was changed; nothing was imported or run; no outside service was used other than the push of this file to its own branch.

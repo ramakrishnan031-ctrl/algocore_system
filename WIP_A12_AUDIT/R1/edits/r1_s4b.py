@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0, "/home/user/a12_work/audit/tools")
+from r1lib import Part
+Q = Part("part_EQ.md")
+Q.sub("EQ-26", "Actual behaviour and effective value", "The same holds for a flatten of A11's managers that is still working, which also marks the trade EXITING (A11 XF-03, inherited).", "The same holds for a flatten of A11's structure-exit manager that is still working, which also marks the trade EXITING (A11 XF-03, inherited).")
+Q.save()
+R = Part("part_AR.md")
+R.add("AR-14", "Cross-reference", "A03 R-07 (inherited).")
+R.save()
+S = Part("part_S4.md")
+S.gsub("ISSUE: closed by CHECK1 as OWN_EOD at the last fill's price", "ISSUE: CHECK1 is the closer; the closure value is AR-08, the price AR-04")
+S.gsub("| EOD L349-356 | EQ-16 |", "| EOD L349-356 | — |")
+S.gsub("(ORC L2743-2751, L3111-3148)", "(ORC L2743-2751, L3111-3155)")
+S.save()

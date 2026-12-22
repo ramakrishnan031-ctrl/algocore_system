@@ -46,6 +46,18 @@ A-036 | FULL | BK-02: title, Actual (2) and (3), Result, Severity | - (checked a
 A-037 | FULL | KE-10: Intended (IA-P7-03, IS-134); KE-11: Intended (way (c)) and Actual (two selected trades of one symbol, KW-S088); BK-39: Result (LF-01, A05-10) | - | -
 A-038 | FULL | KE-19: Intended; BK-10: Intended; BK-34: Result; RV-04: Severity (10-Aug-2026 in each of the four) | - | -
 A-039 | FULL | RV-05: title (four routes), Area and flow (MAIN L2814-2825), Actual (route (b), exit 3, RR-S023) | - (the last sentence differs from the proposal: it lets the worker run on in all four routes; right, because the unit stops the service with SIGINT (UNIT L24), which the entry point does not catch as an `Exception` (MAIN L4285-4293), and the worker is no daemon thread) | -
+A-040 | FULL | BK-04: Intended (his two requests, IS-245 and IS-244); KE-19: Intended (the clear of 21-Jul-2026); RV-16: Intended (both HALTs with their times); question Q-03, first sentence; rows IS-244 and IS-245 | - | -
+A-041 | FULL | BK-33: Result (the note of 03-Aug-2026; the reconciler's own comparison, A12 AR-42; check 7, TB-S050); new row IS-251 | - (the note read at L549-642) | -
+A-042 | FULL | BK-10: Intended; BK-37: Result (10-Sep-2026, a position without a local trade); RV-01: Severity (both clears); section 8, second note (IV-S036) | - (checked in `docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md` L47-64 and `docs/audit/q9_batch5_post_restart_capital_18jul2026.md` L262) | -
+A-043 | FULL | section 4.1, row A02 K-07 (KE-10, KE-16; result as proposed); KE-10, Cross-reference (A02 K-07) | - | -
+A-044 | FULL | KE-07: title, Intended (rule 13), Actual (cancels without a check), Cross-reference (A04 CS-01); KE-01: Intended (rule 13; H-10); KE-30; KE-14 (10); rows IS-258, IS-266; IC-02 | - (rule and review read at the source) | -
+A-045 | FULL | BK-04: Intended (commands, list, condition, choice and drop) and Actual (first FACT; the answer to A01 AUDIT L2234); BK-09 (9) with Severity; KE-07: Intended; KE-19: Intended (23 automatic clears); Q-03; IC-01, IC-09; rows IS-246, IS-260, IS-265 | - ("on port 5000" is left out of BK-04 and of IS-260; no effect. RR-S058 instead of the proposed RR-S080 to RR-S085 is the right statement for the plain stop) | -
+A-046 | FULL | KE-18: Intended ("every retry cycle", "during the retry loop", the contract of 09-Aug-2026) and Actual (second FACT); row IS-257; title and classification kept as the finding says | - | -
+A-047 | FULL | KE-02: Intended behaviour, last sentence; row IS-268 | - | -
+A-048 | FULL | intent file, section 4: rows 16-Jul, 21-Jul, 25-Jul (choice, then drop) and 30-Jul-2026 (separate action), all leading to BK-04 | - | -
+A-049 | FULL | BK-07: title, Actual (last two sentences); section 11, row BK-07 | - (titles and texts at KS L1412-1427, L1460-1477, L1508-1519; closing and crash lines KS L1237-1256) | -
+A-050 | FULL | KE-16: Intended (eight refusals of 03-Sep-2026), Actual (last FACT), Evidence (test file), Result, Severity | - (ORC L2704-2736 and the test file L44-60 read) | -
+A-051 | FULL | BK-37 Result (the five soft kills, A12 AR-10, AR-13, AR-14, AR-17, AR-42); BK-38 Intended (IS-089, IS-170); IS-085, last column (BK-37, BK-42) | - (the note "not raised" stands in BK-37 instead of the last column) | -
 
 2. NEW OR CHANGED TEXT OF SECTIONS 5 AND 6 THAT NO FINDING ASKED FOR
 One line per remark: ID | REQUIRED or MINOR | place | what is wrong | evidence (file:line) | proposed text.

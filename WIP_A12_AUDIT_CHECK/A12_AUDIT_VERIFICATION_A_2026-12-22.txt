@@ -1,0 +1,67 @@
+A12 AUDIT - VERIFICATION OF THE CHECKER'S FINDINGS, HELPER A
+============================================================
+Status: IN PROGRESS: 12 of 64 findings done (to C-012); later checkpoints add the rest.
+Share: C-001 to C-058, C-131, C-132, C-133, C-136, C-143, C-146 (64 findings: parts AM and EQ; MIS, MST, MBL and EOD).
+Model: claude-opus-5-6 (Claude Opus 5.6, effort max).
+Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 11:55 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
+Input files, SHA-256 as seen:
+- A12_AUDIT_2026-12-21.md  b9b34c82101b9dd14d298333ae54e503d5262645cfa64c8f32b8b591a58919f6
+- evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md  b1100826f3ac34b4c093e0b5df67dbaa795b8b99259f8398c1d21a2f5d3055df
+- A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt  ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
+Baselines: legacy repository at 970aabf3 (read only); algocore_system at b3bea6fd.
+Short names of files as in AUDIT section 1.7. "Text" gives the words proposed for the AUDIT; IS-nnn, IC-nn, AM-nn and EQ-nn with letters stand for a new row or record whose number the lead gives.
+Verdicts so far: CONFIRMED 9, CONFIRMED WITH CORRECTION 3, NOT CONFIRMED 0. Grades: REQUIRED 9, MINOR 3.
+
+VERDICTS
+--------
+
+C-001 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:33-34: L33 is the underline of the heading, L34 is the quoted PASS 1 sentence. EM-S028 also gives L34; the range of IS-002 (L32-35) already covers it.
+Text: In "Intended behaviour and source": "(MIS L34, IS-002)". In "Evidence": "EM-S027, EM-S028, EM-S035; MIS L34, L860, L1258-1283."
+
+C-002 | CONFIRMED WITH CORRECTION | MINOR
+Checked: config/system_config.yaml:90-92: "CHECK 1 = cutoff - 6m = 15:03 (price-seeking pass)" and "CHECK 2 = cutoff - 3m = 15:06 (certainty pass)", in a comment block dated 03-Sep-2026. AM-01 and IC-01 do not cite it.
+Correction: "later-dated" holds only against the 28-Aug-2026 original. The comment (03-Sep-2026) is earlier than the 10-Sep-2026 texts that AM-01 reads as replacing it, so AM-01's MATCH part stands.
+Text: Add to AM-01's sources and to IC-01: "CFG L90 (03-Sep-2026) still calls CHECK 1 the "price-seeking pass" (IS-052); it is earlier than the 10-Sep-2026 texts."
+
+C-003 | CONFIRMED | REQUIRED
+Checked: every call of _emit in orders/mis_autosquareoff.py. Critical: L453, L492-497, L773-779, L790-794, L819, L852-855, L907, L1230, L1242-1247, L1255. Seven states, DEADLINE_BREACH_ANTICIPATED (L492-497) among them; PASS_1_ABANDONED_FOR_PASS_2 (L347-348) is not critical.
+Text: "the seven states emitted with critical=True: BROKER_STATE_UNAVAILABLE, DEADLINE_BREACH_ANTICIPATED, CANCEL_FAILED, RECONCILIATION_UNKNOWN, EXIT_REJECTED, MIS_REMAINS and DEADLINE_BREACH".
+
+C-004 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:1306-1314: the quoted comment stands above the call of the critical sink ("F (D-1b). Invoked AFTER the log, in its own guard ...") and speaks of that sink and of the log line; the direct notifier call (L1316-1324) has no comment. alerts/mis_squareoff_notifier.py:2-16, 138-146: F is the "Human-facing delivery" of these states; nothing there says that the direct call may fail. alerts/telegram_notifier.py:348-356 against main.py:2628, 3376: the call cannot bind its arguments. Three more sources count against the outcome: main.py:3252-3254 names the same failure form as an error (a sink call without source_module "made the §6.7 sentinel raise TypeError on every call (swallowed -- never fired)"); docs/SYSTEM_MAP.md:1404-1405 (24-Jun-2026: a notifier call without a required argument, the alert "silently lost", repaired); docs/locked_decisions.yaml:434-437 (fail_fast_no_silent). A10 AUDIT L63 and L1718 read the same failure form as (d) holds.
+Text: Title: "... (ISSUE; KNOWN DEFECT (provisional))". Sources: "`_emit`'s comment on the critical sink: "F (D-1b). Invoked AFTER the log, in its own guard, so a broken or absent notifier changes nothing about the CRITICAL that just happened" (MIS L1306-1307, IS-010); the direct notifier call that follows has no comment (MIS L1316-1324); MAIN L3252-3254 and SYSTEM_MAP L1405 (the same failure form, a swallowed `TypeError`, named and repaired as a lost alert); LD fail_fast_no_silent (L434-437)." Result: "KNOWN DEFECT test (A01 AUDIT section 1.6): (a) holds: the code implements a Telegram CRITICAL for each critical state (MIS L1316-1322); (b) holds: `send` has no `message` parameter and requires `body` and `source_module`, so the call raises `TypeError` for certain against the wired notifier (TN L348-356; MAIN L2628, L3376); (c) holds: the call is written for the critical states, and they arise under the committed set-up (a failed position read is enough, MIS L449-456; IS-116 records EXIT_REJECTED and MIS_REMAINS); (d) holds: every source found wants the alert sent, and none accepts its loss; the F docstring makes the sink the human-facing delivery but does not say that this call may fail. Given (provisional), for ChatGPT's review: the working sink limits the effect, not the test." Counts: KNOWN DEFECT given 4 (AM-02, AM-06, EQ-02, EQ-21) in sections 1.6, 5.6, 12, 14 and 15.3, before the other changes proposed below.
+
+C-005 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: the word "severity" does not occur in Documents 04 and 08; Document 10 L114 only names the field ("Severity or impact where established."). AUDIT section 1.6 (L50) does define the severity words. main.py:3343-3353 and 3377-3378: the sink sends each state by e-mail and, through the same TelegramNotifier with correct keywords, by Telegram; its notify_critical (alerts/mis_squareoff_notifier.py:290-310) passes every state on, without a filter on its CRITICAL_CONDITIONS list.
+Correction: "section 1.6 names none" is inexact: section 1.6 defines "Minor" and "Latent"; what does not exist is a Document 08 severity rule.
+Text: "not minor (section 1.6: the case concerns an alert): the unit's own Telegram alert is lost for every critical state. The critical sink still sends the same state by e-mail and by Telegram (MAIN L3343-3353, L3377-3378), so what is lost is a second Telegram message; whether any message arrived is UNKNOWN / NOT ESTABLISHED (EM-U02)."
+
+C-006 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:549-557 (quoted rule at L551-553); no IS row covers it. The 10-Sep record itself points to it (docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md:95-98).
+Text: Add to AM-03: "(6) the unit's own selection rule: "ELIGIBLE: broker position exists AND explicit product == "MIS" AND qty != 0 AND a truthy symbol" (MIS L551-553, IS-nnn), with no condition on who opened the position." New IS row: "MIS L549-557 | the unit's eligibility rule | AM-03, AM-23".
+
+C-007 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:459, 478-482: with no MIS position at the broker the pass sets NO_MIS and returns before L501; the store read (L815) and the cancels (L824-839) run only inside the loop over broker positions.
+Text: "INTERPRETATION: after 15:25 (the broker's square-off time on the current page, IS-150) or after 15:30 the broker is expected to show no MIS position; the pass then ends as NO_MIS before any store read, cancel or order (MIS L478-482). For a symbol that the broker still shows as MIS, the pass first cancels that symbol's local resting legs (EM-S024) and then places the exit; what the broker answers to an exit after the close is not established."
+
+C-008 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: AUDIT section 1.6 (L51: "not considered, where no mechanism exists to test (a missing guard is not a failing mechanism)"); AM-04 (L482) and EQ-18 (L904) give "(a) fails" but are labelled "considered ... Not given"; AM-01, AM-05, AM-09, EQ-15, EQ-16 and EQ-17 give "(a) fails" and are labelled "not considered". A script over all 66 ISSUE records finds no third such case.
+Correction: the words quoted for EQ-18 are not the AUDIT's; EQ-18 reads "(a) fails for the failed-exit retry (no mechanism retries it)". The label of EQ-18 also depends on C-051.
+Text: AM-04: "KNOWN DEFECT not considered: (a) fails (no mechanism bounds the pass; a missing guard is not a failing mechanism)." EQ-18: "KNOWN DEFECT not considered: (a) fails (no mechanism exists)." By this change alone: considered and not given 41, not considered 22 (part AM 3 and 6; part EQ 14 and 5) in sections 1.6, 14 and 15.3 point 2; sections 5.6, 6.6 and 12 where they carry the label.
+
+C-009 | CONFIRMED | REQUIRED
+Checked: docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md:113-118: "Production is **untouched** and still runs the unprotected path"; MIS L573 and tests/unit/test_mis_market_protection.py:1-3 show that Block A was built on 10-Sep-2026, no text read shows that it ran. docs/design/2026-09-03_exit_path_design.md:249, 301-302: the hard dependency is of C6, whose payload is O3 (the resting SL modified into the exit, L146-157) or a shared marketable-LIMIT constructor, not a protected MARKET.
+Text: Title (and section 12): "MIS exits and cancels write no `orders` row and no trade change and carry no trade identity, although the 03-Sep design allows its new exit payload (C6) only together with persistence; ...". Actual behaviour: "FACT: the protected MARKET (Block A, built 10-Sep-2026) is in the baseline code (EM-S027) and persistence is not; whether Block A was deployed is not established (the 10-Sep record says production was untouched, IS-126). INTERPRETATION: Block A takes the place of the design's C6, whose payload was the modified SL (O3) or a marketable LIMIT; the reason for the dependency, an exit the local store cannot see, applies to it in the same way."
+
+C-010 | CONFIRMED | MINOR
+Checked: orders/mis_autosquareoff.py:876 (tag "mis_autosq_pass_1" or "_2", 17 characters); broker/zerodha_adapter.py:636-637 and core/ids.py:104-124 (every tag cut to 16 characters).
+Text: Add to AM-05: "(the adapter cuts the tag to 16 characters, ZA L636-637, so both passes reach the broker as "mis_autosq_pass_")".
+
+C-011 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:956-976: without an SL row in `resting` that get_orders_for_trade returns again, the restore ends with "RESTORE FAILED: original SL parameters not found" and makes no order call; L1033-1052: with one, place_order(side="") raises (broker/zerodha_adapter.py:229, 560-562, 2093-2096). core/state_store.py:1196-1201: `resting` holds only SL and TGT rows of OPEN or PARTIAL MIS trades that are not terminal. MIS L758-761 names the PASS_2 case: "PASS_1 already drove those rows to CANCELLED". The 10-Sep record (L68-85) lists the same two modes.
+Text: "FACT: the restore has two modes and neither can re-place a stop. (1) An open SL row exists: the side read is "", `place_order(side="")` raises in validation before any broker call, and the restore returns "RESTORE FAILED (...) -- POSITION UNPROTECTED" (EM-S030). (2) No open SL row is found (an operator position; legs already terminal, as in PASS_2 after PASS_1 cancelled them, MIS L758-761; a trade not OPEN or PARTIAL; a failed store read): it returns "RESTORE FAILED: original SL parameters not found" with no order call (MIS L975-976; IS-116)." Condition (b): "(b) holds: in mode (1) the side is "" for every row and the adapter's validation raises for certain; in mode (2) there are no parameters to place; so the restore fails whenever it is called." Title: replace "so it calls the adapter with an empty side, which raises before any broker call" by "so its order call has an empty side and raises before any broker call, and without an open SL row it makes no order call".
+
+C-012 | CONFIRMED | REQUIRED
+Checked: orders/mis_autosquareoff.py:995-1019: `already` needs transaction_type == exit_side, and exit_side is "" (C-011); the adapter returns the broker's own side for each open order (broker/zerodha_adapter.py:1909-1923), so the test can never match. L824-835: the cancel loop stops at the first refusal and the SL comes first (core/state_store.py:1202 ORDER BY o.leg). L846-857 then calls the restore and sends CANCEL_FAILED with its text. L1064-1066: "The operator rule is "RESTORE FAILED -> flatten by hand"".
+Text: Add to AM-06, actual behaviour: "FACT: the restore's test for a stop that already rests compares each broker order's side with the empty side and can never match (MIS L995-1004). When the broker refuses the cancel of the SL itself (it is cancelled first, SS L1202), the stop can still rest while the CRITICAL says "RESTORE FAILED (...) -- POSITION UNPROTECTED" (MIS L1047-1052). INTERPRETATION: with the operator rule quoted in the code, "RESTORE FAILED -> flatten by hand" (MIS L1064-1065), that text can lead to a manual exit beside a working stop." Severity: add "or, when the cancel of the SL is refused, is reported as unprotected while its stop may still rest".

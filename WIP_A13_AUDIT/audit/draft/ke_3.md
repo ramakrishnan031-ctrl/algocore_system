@@ -73,5 +73,5 @@
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED.
 - **Severity or impact:** none claimed.
 - **Owner:** A13.
-- **Cross-reference:** BK-13, RV-16 (the same limit for the other parts).
+- **Cross-reference:** BK-10, RV-16 (the same limit for the other parts).
 - **Rama:** not needed; no recollection is asked for.

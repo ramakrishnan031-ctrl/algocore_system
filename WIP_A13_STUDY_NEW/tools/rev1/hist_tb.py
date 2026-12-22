@@ -1,0 +1,1 @@
+E=[("after the A13 opening gate (D-65; the A13 STUDY, section 1.4).\n","after the A13 opening gate (D-65; the A13 STUDY, section 1.4). Revision 1, 2026-12-22: corrected and completed after the check by the two helpers; new statement TB-S083 (the A13 STUDY, section 1.5).\n")]

@@ -1,0 +1,38 @@
+A13 STUDY, SECOND PASS (CARRY CHECK), HELPER B
+Date of work (IST): 22-Dec-2026. Checker: Claude Opus 5.6, effort max. Read-only check of Revision 2; nothing drafted.
+Findings B-001 to B-118; Q2 for the changes in STUDY sections 5, 6 and 8 to 13 and in the RR and IV files.
+Fields: ID | verdict | places that carry it now | what is missing, or "-" | proposed text with its place, or "-"
+"small" marks a gap that changes little for the reader; the point then stands in another place, which is named.
+
+PART Q1
+
+B-001 | PARTLY | RR-S081, RR-S082, RR section 3 table, TB-S032, TB-S081, STUDY 4.1 rows 9 and 19, 5.1, 5.3 | small: RR section 3 table, row "day limits of the risk engine", says that the streak lasts "until the end of the day" and leaves out that a non-losing close also ends it (TB-S081 and STUDY 5.1 have it) | RR section 3 table, that row, last cell: "read again; streak and number of trades until the end of the day (the streak also by a non-losing close, TB-S081), the day's loss until the next completed end-of-day or daily-loss square-off, which sets it to 0"
+B-002 | PARTLY | RR section 3 table, RR-S082, STUDY 6.2 | STUDY 6.1 and 6.2 give the rule "complete means no second run, also after a daily-loss square-off" without its consequence: positions opened after a clear on that day are not squared off by the 15:17 run; only RR-S082 has it | STUDY 6.2: "complete means no second run, also after a daily-loss square-off, so positions opened after a clear on that day are not squared off by the 15:17 run (RR-S082); in progress means a recovery run; ..."
+B-003 | CARRIED | RR-S063, RR-S064, RR-S083, STUDY 2, 6.4 | - | -
+B-004 | PARTLY | RR-S031, RR section 3 table, KW-S054, KW-S089, STUDY 3.3 (the held case only), 6.1 | STUDY 6.1 says only that a trade left EXITING "is taken up" after 30 minutes, not what then happens; the flat case (closed, capital released) stands in no STUDY section, only in KW-S089 | STUDY 6.1, "Crash or forced end": "A trade left EXITING is taken up by the reconciler of a later process after 30 minutes: flat at the broker, it is closed and its capital released; still held, it goes back to OPEN with a WARNING message (KW-S089)."
+B-005 | CARRIED | RR-S099, STUDY 7.4 | - | -
+B-006 | CARRIED | RR-S054, RR-P08, STUDY 5.4 | - | -
+B-007 | CARRIED | RR-S050, STUDY 5.4 | - | -
+B-008 | CARRIED | RR section 9 table, KW-S067 | - | -
+B-009 | CARRIED | RR section 9 table | - | -
+B-010 | PARTLY | RR-S053 | small: "on a clear the state only" leaves out where the reason then stands: in the CRITICAL line that the class itself writes when it loads the row (KS L1043-1047) | RR-S053: "... in a dry run, on a clear the state only; the reason then stands in the class's own CRITICAL line (CKS L61-79; KS L1043-1047)"
+B-011 | CARRIED | RR-S056, RR-S097 | - | -
+B-012 | CARRIED | RR-S102, STUDY 7.4 | - | -
+B-013 | CARRIED | RR-S024, STUDY 6.1 | - | -
+B-014 | PARTLY | RR-S020, RR-S023, STUDY 5.1, 6.1, 6.5 | small: the new row of STUDY 5.1, "capital replay of a start raises a HARD_KILL", does not say "not restarted" (6.5 says it for exit 3 in general) | STUDY 5.1, that row, column "Effect": "exit 3, not restarted by the service manager; the process ends after its flatten worker"
+B-015 | PARTLY | RR-S061, STUDY 6.6 | RR-S096 and STUDY 7.4, row "start ends in HALT", still say "at most once a day" without the exception: a new message after the service has been seen running in between (TW L102-103, L140-141) | RR-S096: "the message comes from the watcher, at most once a day and again after the service has been seen running in between (RR-S061), as a Telegram message ..."; STUDY 7.4, that row, column "Message": "from the watcher, at most once a day and again after the service has been seen running in between, best effort; ..."
+B-016 | CARRIED | RR-S061 to RR-S063, STUDY 6.5, 6.6 | - | -
+B-017 | CARRIED | RR-S013, RR-S014, RR-S071, RR-S072, RR-S083, STUDY 6.3, 6.4 | - | -
+B-018 | CARRIED | RR-S072 | - | -
+B-019 | CARRIED | RR-S077, STUDY 6.3 | - | -
+B-020 | CARRIED | RR-S045, RR-S040 | - | -
+B-021 | CARRIED | RR-S044, RR-S042, STUDY 6.1 | - | -
+B-022 | CARRIED | RR-S052 table, RR-S065, STUDY 5.4 | - | -
+B-023 | CARRIED | RR-S017, RR-S016, STUDY 5.2 | - (a condition is missing in the new sentence itself: see Q2, line 8) | -
+B-024 | CARRIED | RR-S066, RR-U03, STUDY 6.6, 11 | - | -
+B-025 | CARRIED | RR-S085 | - | -
+B-026 | CARRIED | RR-S043 | - | -
+B-027 | CARRIED | STUDY 5.3 | - (a third way from outside: see Q2, line 6) | -
+B-028 | CARRIED | STUDY 6.1, RR section 3 table | - | -
+B-029 | CARRIED | RR-S032, STUDY 6.2 | - | -
+B-030 | CARRIED | RR-S096, STUDY 7.4 | - | -

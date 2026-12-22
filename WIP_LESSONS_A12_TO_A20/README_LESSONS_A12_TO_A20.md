@@ -19,6 +19,9 @@ before every submission to ChatGPT.
      CHATGPT_A12_INVESTIGATION_DIRECTION_AND_LEAN_METHOD_REVIEW_2026-12-21.txt (SHA-256
      efe4ed8f345757ef9ff03f474cae1a1377fdb2f64ce43beb00af683cd9fdd978).
    - ChatGPT wrote them for A12. Rama asked for them to be followed for A12 to A20.
+3. `A12_LESSONS_FOR_A13_TO_A20_2026-12-22.md`
+   - Added after A12 closed: what worked, what to correct from the start, the attachment limit and the reusable
+     scripts. Read it before opening each topic from A13 to A20.
 
 ## ChatGPT's practical tips (word for word)
 

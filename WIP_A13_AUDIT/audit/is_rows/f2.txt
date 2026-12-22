@@ -1,0 +1,12 @@
+# 2.2 Configuration (CFG `config/system_config.yaml`; other files by path)
+IS-050 | CFG L183-190 | the clock tiers: 30 seconds "fire on_critical_skew -> soft_kill"; the probe every 60 seconds
+IS-051 | CFG L206 | `emergency_exit_buffer_pct` 0.01: "emergency/kill exits use marketable LIMIT ... so they fill but cap worst-case slippage"
+IS-052 | CFG L315-317 | `max_consecutive_losses` 4: "halt after N consecutive losses"; `daily_loss_limit_pct` 0.03: "SOLE daily-loss authority"
+IS-053 | CFG L355-357 | `api_failure_threshold` 3: "consecutive API failures before auto soft_kill"; `enable_auto_trip`
+IS-054 | CFG L362 | `auto_resume_kill_switch` true: "if true, resume SOFT_KILL after EOD fire completes"
+IS-055 | CFG L726-730 | the drift steps Rs 250, 1,000 and 2,500 and `consecutive_cycles_before_escalate` 3
+IS-056 | CFG L732-736 | the strategy pause: loss above 2.0 times the average daily loss, not after 12:00, 10 days
+IS-057 | CFG L738-741 | `partial_fill_timeout_minutes` 5: "cancel stuck PARTIAL-fill entry orders after this many minutes"; `force_close_time` 15:15: "force-cancel all pending entries + close all positions at this IST time"; `max_api_failures` 3: "consecutive broker API errors before HARD_KILL"
+IS-058 | CFG L743-744 | `live_feed.max_reconnect_attempts` 10: "after this many consecutive failures, trigger SOFT_KILL"
+IS-059 | `config/broker_limits.yaml` L5, L25-29 | "On 429 from broker, apply backoff_sequence_sec then soft_kill (G7)"; "4th step is soft_kill -- handled in code, not here"
+IS-060 | `config/expected_managers.yaml` L31-37, L275-295 | the 15:15 kill gives at least one kill per trading day; the hard routes for a failed commit and for drift are expected to stay silent

@@ -1,0 +1,37 @@
+# 2.1 The texts in A13's own three files (docstrings, comments, alert and log texts)
+IS-001 | KS L5-7 | three modes: SOFT_KILL "block new entries, allow exits", HARD_KILL "block ALL orders, attempt broker cancellation"; "Last-mile gate per Project Rule 13"
+IS-002 | KS L11-12, L510-517 | KS1 and the `is_active` text: "exit" is "True only for HARD_KILL (soft_kill allows exits)"
+IS-003 | KS L13-18, L1004-1009, L1043-1047 | KS2, KS3: the state is persisted "for restart recovery"; a start keeps the kill; "Operator must call resume() to clear"
+IS-004 | KS L27-28, L791-797, L882-883 | KS7: "api_failure_threshold consecutive failures trigger soft_kill()"; `record_success` resets the counter "on any successful API call"
+IS-005 | KS L29-31 | KS8: `KillSwitchActivated` "on every state change including resume()"
+IS-006 | KS L32-34, L563-572 | KS9: persist before the memory; "If persist fails, abort: no state change, no event"; a second soft kill is a no-op, one under a HARD_KILL is ignored
+IS-007 | KS L35-36, L40 | KS10 `get_kill_info` "for startup_checks / --status flag"; KS12 "is_active() depends ONLY on current state"
+IS-008 | KS L41-54, L56-62 | KS13 and "What This Module Does NOT Do": no restart after a halt ("manual resume() only"), "Does not send Telegram alerts"; the note of 22-Jul-2026 that marks the flatten texts as superseded
+IS-009 | KS L81-98 | the retry limit of 2 hours, "escalate (instead of looping forever ...)"; one set of live trade statuses and one of final order statuses
+IS-010 | KS L119-125, L139-141, L366-376, L384-407 | the two scheduled reasons may be cleared at a start without open positions; every other kill is an emergency kill: "they require manual --resume"; "HARD_KILL is never auto-cleared"
+IS-011 | KS L144-168, L645-683 | the alert body: "Intraday positions: managed to SL/TGT/EOD" is wrong for a missing exit, which gets its own text; delivery "is carried by design"
+IS-012 | KS L286, L301-310 | the memory is "authoritative after construction"; the flatten's own lock must not delay `is_active()`
+IS-013 | KS L315-329 | `clear_stale_state`: "HEADLESS GUARANTEE (Rama's 2026-06-20 decision)": every kill of an earlier day is cleared, HARD_KILL included; "the safety net shifts from "block startup" to the EOD report's analysis of what was cleared"; the event row gives that report its data; a kill of the same day stays
+IS-014 | KS L693-720, L738-742 | `hard_kill`: the state is set before it returns; the flatten is asynchronous; one worker; "the running loop already re-derives from broker truth on every retry, so it covers late-appearing positions"; the WARNING "re-running cancellation"
+IS-015 | KS L756-766 | `resume`: "Manual operator action only"; a name is "required for audit trail"
+IS-016 | KS L798-824, L828-843 | FIX-185 and FIX-191: only connectivity errors count; an authentication error or a business refusal must not trip this breaker
+IS-017 | KS L852-879 | M-C4: count and decide inside the lock, trip outside it, so that no network call holds up the last order check
+IS-018 | KS L887-897 | the IP alert: one an hour, "an alert, not a halt"; entries recover by themselves once the address is allowed
+IS-019 | KS L941-960 | the time of the kill's write is measured; the write stays inside the lock "ON PURPOSE (a failed write must not leave a believed-active kill unrecorded)"
+IS-020 | KS L1075-1108 | `_run_cancel`: "failed trades are retried infinitely"; "during HARD_KILL the system MUST NOT give up on flattening"; MARKET orders
+IS-021 | KS L1152-1161, L1189-1192, L1203-1222, L1230-1236 | the self-exit must ask whether a flatten runs; the worker is not a daemon; without a thread the flatten runs on the caller's thread, because "an unflattened book is far worse than a blocked caller"; the state always ends in COMPLETE
+IS-022 | KS L1169-1186 | one worker at a time, because the running one "already picks up anything that appeared after it started"
+IS-023 | KS L1239-1256 | the closing lines: "N UNEXITED trade(s) ... MANUAL INTERVENTION REQUIRED", "all N attempted position(s) flat", "worker CRASHED"
+IS-024 | KS L1260-1273 | `drain_flatten`: "Called by main._shutdown before tearing anything down"; an outside stop gets a limited time only
+IS-025 | KS L1308-1332 | "the kill switch must always err toward flattening, never toward leaving a position open"; an exit on a flat position would open a new one
+IS-026 | KS L278-281, L1369-1376 | FIX-181: exits are LIMIT orders at the last price less or plus the buffer, "so they fill but cap worst-case slippage", else MARKET
+IS-027 | KS L1395-1407, L1439-1452 | a position without a known product: "FLATTEN + CRITICAL -- never soften, never silently spare"; a cover order that cannot be closed must reach the operator
+IS-028 | KS L1479-1483, L1522-1535 | an exit that failed for the whole limit is escalated by Telegram, once in 5 minutes per trade; the EXITING mark keeps a second flatten from selling twice
+IS-029 | KS L1599-1601, L1855-1857 | FIX-190 (Bug E): cancel the resting stop and target "BEFORE flattening, so they don't survive as orphans that later re-fire into a naked position"
+IS-030 | KS L1671-1684 | the exit loop: "after all trades are flat (or the retry deadline is hit ...)"
+IS-031 | KS L1712-1716, L1726-1728, L1911-1916 | FIX-181 LAYER A: "A HARD_KILL must leave NO live broker position, even one with no matching local ... trade -- e.g. an entry LIMIT that filled during/after the kill"
+IS-032 | KS L1741-1760, L1923-1937 | the delivery rule Q4: "no live INTRADAY position"; a delivery trade survives a HARD_KILL
+IS-033 | KS L1762-1772, L1938-1968 | a cover order is closed only by the cancel of its bracket, never by a reverse order
+IS-034 | KS L1860-1866, L2081-2094 | FIX-190 (Bug A) and H-4: side and quantity come from the broker's position at every try; on a read error the intended exit is sent
+IS-035 | RSH L4-14, L25-36 | the script: stop, clear, start under the service manager; "Use this instead of a standalone `main.py --resume`"; plain for a SOFT_KILL, `--force` "also clears HARD_KILL (emergency)"; "fix the root cause FIRST ... otherwise it re-trips"; a refused clear: "NOT starting the service"
+IS-036 | CKS L5-21, L65-72, L78-79 | the clear without the trading loop; `--dry-run`: "report current state, do NOT clear"; `--force`: "confirm root cause first"; the next step it prints is a start of the service "or use deploy/resume.sh"

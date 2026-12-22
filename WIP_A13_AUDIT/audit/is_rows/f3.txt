@@ -1,0 +1,9 @@
+# 2.3 Module instructions (`docs/web_claude/01_module_instructions/`; HISTORICAL build texts)
+IS-070 | M18 L5-9, L13-21 | the kill switch is "the system-wide STOP button"; HARD_KILL "block ALL orders + attempt to cancel open broker orders"; `is_active` "used by every order dispatch"
+IS-071 | M18 L23-33 | KS2, KS3: "DO NOT overwrite with INACTIVE on startup. Manual operator must call resume() to clear. Old bug: startup re-init overwrote operator's manual halt"
+IS-072 | M18 L35-42 | KS4: one lock that the same thread may take again
+IS-073 | M18 L62-79 | KS6: a second soft kill "is no-op", one under a HARD_KILL "ignored"; `hard_kill` "MUST attempt to cancel all known open orders", failed cancels give a CRITICAL alert; a second `hard_kill` "re-runs cancellation attempt (in case orders re-appeared)"
+IS-074 | M18 L81-96 | `resume`: "Manual operator action", refused when INACTIVE; the counter: "Counter resets on any successful API call"
+IS-075 | M18 L105-120 | KS8 the event "on every state change including resume()"; KS9 the row
+IS-076 | M18 L122-138 | KS10 the state for `--status`; KS12 no time-based logic; KS13: no restart after a halt ("manual resume() only"), "Telegram alerts (logger CRITICAL fires alerter elsewhere)"
+IS-077 | M18 L166-184 | the tests it asks for: `resume` from either kill, the counter reset, no change of state when the write fails

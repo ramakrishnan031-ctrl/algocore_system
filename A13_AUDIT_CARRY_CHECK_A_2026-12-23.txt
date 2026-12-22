@@ -1,0 +1,9 @@
+A13 AUDIT - FULL COMPARISON OF THE FINDINGS WITH THE CORRECTED TEXT, HELPER A
+Part: findings A-001 to A-063, one at a time and in full; then the new or changed text of AUDIT sections 5 and 6 that no finding asked for, with the records KE-21, KE-22, KE-23 and BK-11 read in full against the code.
+Date of work (IST): 23-Dec-2026. Baselines, read only: legacy clone at 970aabf3, project repository at 42ea5a15. Compared file: A13_AUDIT_2026-12-22.md (SHA-256 ca84a14f...) and evidence/A13_AUDIT_INTENT_SOURCES_2026-12-22.md (d619635c...).
+Short names as in the AUDIT, section 1.7. L = line. "Intent file" = the intent-sources file. "Merged text" = the merged texts at the end of the findings file A.
+STATUS: IN PROGRESS (lines are written and pushed as they are ready).
+
+1. THE COMPARISON
+One line per finding: ID | FULL, PART or MISSING | where in the corrected file | the missing or wrong point, or "-" | proposed text ready to use, or "-".
+

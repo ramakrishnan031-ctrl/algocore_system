@@ -1,0 +1,106 @@
+#F KE-01 | Intended behaviour and source
+"block ALL orders" (KS L6-7, L694; M18 L13-21; IS-001, IS-070), exits included: "True only for HARD_KILL (soft_kill allows exits)" (KS L512-517, IS-002); the project's own rule 13: the kill is asked "immediately before any order dispatch" to the broker, "not just at signal entry" (IS-258); decision 11: SOFT "ALLOWS EXITS", HARD "blocks ALL orders and dispatches an async FLATTEN" (IS-111); a hard kill stops "ALL orders + exits" (IS-170), "blocks everything and flattens the book" (IS-263). On the other side: the last kill check is defined for the entry order only (LD OP-LM1, OP L38-41; IS-095, IS-218); the pre-live review of April 2026 (H-10): `is_active("entry")` "is correct", and the docstrings are to say so (IS-266); the reconciler closes an entry filled under a HARD_KILL "immediately" (IS-224); the integrity audit asks whether the reconciler's protective orders should ask the kill and leaves it open (IA-P7-03, IS-134). HISTORICAL.
+#S KE-01 | Actual code path
+the question "exit": ORC L2031-2032 and L4221-4222 only; TRM L272-276.
+=>
+the question "exit": ORC L2030 and L4220 only (an error in the question counts as "no kill", ORC L2031-2032, L4221-4222); TRM L272-276.
+#F KE-01 | Cross-reference
+KW-P01; IC-02; A01-14 (the exact effect of the two kills stays OPEN), A11-13, A11-14, A11-18, A11-33 (Rama answered OPEN; not asked again); A11 FP-36, RQ-13 (protective orders placed under a HARD_KILL), RQ-01 (the target retry under a SOFT_KILL), XF-03 (the structure exit, not built): ISSUEs of A11, kept; this record counts the meaning of the two states only.
+#S KE-02 | Intended behaviour and source
+Against them the sources that name automatic clears (IC-04). HISTORICAL.
+=>
+Against them the sources that name automatic clears (IC-04). The review of April 2026 asked for a check of the caller, and it was deferred to v2.1 as "Rarely triggered" (IS-268). HISTORICAL.
+#F KE-03 | Severity or impact
+not minor: on an ordinary day the 15:15 kill is stored first, so a further cause that raises only a SOFT_KILL after 15:15 stays unstored and the next start treats the kill as scheduled (RV-02); a HARD_KILL overwrites the row and is kept.
+#S KE-04 | Intended behaviour and source
+"3+ consecutive broker API failures" (IS-153). HISTORICAL; every source agrees.
+=>
+"3+ consecutive broker API failures" (IS-153); the check of the module's rules of 22-Jul-2026 calls KS7 "CURRENT" (IS-247). HISTORICAL; every source agrees.
+#S KE-04 | Cross-reference
+A04 RL-02 (A04-29);
+=>
+A04 RL-02 (A04-29, OPEN, not asked again);
+#S KE-05 | Intended behaviour and source
+(KS L1209-1210, written for the worker's start, IS-021). HISTORICAL.
+=>
+(KS L1209-1210, written for the worker's start, IS-021). The security audit of 02-Jul-2026 names the gap, "the primary safety cannot engage during a DB outage", and only suggests a halt kept in memory (IS-256). HISTORICAL.
+#F KE-05 | Actual behaviour and effective value
+FACT: after a failed write the state stays as it was and nothing is flattened: from INACTIVE no kill is in force and entries stay allowed; from SOFT_KILL, the ordinary state after 15:15, the soft kill and its block on entries stay, and only the rise and the flatten are missing. No alert or CRITICAL line comes from the kill switch; the exception goes to the caller, which logs it (BK-08). `soft_kill` writes from INACTIVE only, so after its failed write entries stay allowed. The write waits up to 30 seconds for a locked database before it fails (KW-S012).
+#T KE-06
+A stored kill that cannot be read counts as no kill at the next start; one whose time cannot be read never clears by date (ISSUE)
+#S KE-06 | Intended behaviour and source
+A18: a kill that does not survive a restart
+=>
+assumption A18 of the legacy list: a kill that does not survive a restart
+#S KE-06 | Actual behaviour and effective value
+FACT: a read error and an unknown name each give an ERROR line and a process that trades; the row is not changed and nothing compares it with the memory later (KW-S014, KW-S015).
+=>
+FACT: a read error gives an ERROR line and a process that trades; the row is not changed and nothing compares it with the memory later (KW-S014, KW-S015). FACT: an unknown state name is treated the same way (KS L1025-1032), but the CHECK of the table refuses such a row (SCH L566-568; KW-S003), so this branch needs another schema than the committed one.
+#S KE-06 | Evidence
+RR-S070, RR-S071.
+=>
+RR-S070, RR-S071, RR-S083.
+#S KE-06 | Result and classification
+KNOWN DEFECT considered: (a) and (b) hold; (d) fails, because the loader's own text states the outcome; (c) not established (no source shows such a row or error). Not given.
+=>
+KNOWN DEFECT considered: for the read error (a) and (b) hold, (c) is not established (such an error at a start is not shown to arise under the documented set-up) and (d) fails, because the loader's own text states the outcome; for the unreadable time and the unknown name (c) fails: KS writes neither, and the table refuses the second. Not given.
+#T KE-07
+A HARD_KILL neither cancels nor marks an entry order that is still working at the broker, although the sources say that it cancels the open orders; a stop or a target that cannot be cancelled gives no alert (ISSUE)
+#F KE-07 | Issue category
+intended against actual; flow and state; failure handling (a failed cancel gives no alert) (examined: consistency across components).
+#F KE-07 | Intended behaviour and source
+the project's own rule 13: `hard_kill()` "MUST attempt to cancel all known open broker orders" and verify it; "Uncancelable orders MUST trigger a critical alert" (IS-258), taken over by M18 KS6: `hard_kill` "MUST attempt to cancel all known open orders", failed cancels give a CRITICAL alert (IS-073), a rule that the check of 22-Jul-2026 calls "CURRENT" (IS-247); "attempt broker cancellation" (KS L6-7, IS-001); decision 11: the flatten "cancels resting orders" (IS-111); "all open broker orders" (IS-171, IS-173); the operator documents of 18-Apr-2026: a hard kill "attempts to cancel all open broker orders", "all open orders attempted cancel + verify" (IS-260); the order placer relies on it: "soft_kill has no order-cancellation backstop; only hard_kill cancels" (OP L1324-1325, IS-218); FM19 "cancels open orders immediately" (IS-227). Rama's rule Q4: "leaves no live INTRADAY position" (IS-117). HISTORICAL; every source found agrees.
+#F KE-07 | Actual code path
+KS L1697-1705 (trades OPEN, PARTIAL or PENDING_FILL), L1606-1611 (orders of leg SL or TGT only), L1612-1668 (what follows a cancel), L1911-1984 (sweep: positions, not orders).
+#F KE-07 | Actual behaviour and effective value
+FACT: the trade of a working entry is PENDING, or UNKNOWN_IN_FLIGHT when its submit timed out (OP L1433-1465); the flatten selects neither, and no line of KS cancels a working entry: its cancels go to the stop and target rows (KS L1606-1611) and, for a selected trade stored as a cover order, to the entry order that holds the bracket (KS L1807, L2060), which no entry of this system is (KW-S044, KW-S047). FACT: a fill after the sweep has read the positions is not seen by the flatten. FACT: the stop and the target are cancelled without a check: a refusal is not read (A04 CS-01, kept), an exception or an unreadable list gives a WARNING line, no case gives an alert, and the closing line counts refused orders as cancelled (KS L1612-1668; KW-S049). INTERPRETATION: the reconciler's check 2 closes the position of a late fill in a later cycle while the trade is PENDING or PENDING_FILL (IS-224), that of an UNKNOWN_IN_FLIGHT trade not (TB-S064; A12 AR-28, kept); once the fill is recorded the trade is OPEN with a stop and a target, and nothing of the kill closes it any more. After the order monitor's own breaker nobody records the fill, and the entry's time-out cancel does not run either (BK-06).
+#F KE-07 | Evidence
+KW-S043 to KW-S045, KW-S047, KW-S049, KW-S055, KW-S089; TB-S025, TB-S064.
+#S KE-07 | Result and classification
+(d) holds; (a) fails: no code of the flatten handles a working entry (a missing step is not a failing mechanism). Not given.
+=>
+(d) holds; (a) fails: no code of the flatten handles a working entry, reads the answer to a cancel or prepares an alert for one that fails (a missing step is not a failing mechanism). Not given.
+#F KE-07 | Owner
+A13; A04 (CS-01, unchanged); A10 (the entry, unchanged); A12 (check 2: AR-26, AR-28, unchanged).
+#F KE-07 | Cross-reference
+KW-P07; A12-10 (the contested reading of AR-28 stays OPEN); A04 CS-01 (its KNOWN DEFECT test was made without rule 13; its classification stays); A12 AR-23, A10 AX-01 (the recovery that does not run); A04 MO-24, MO-25 (the status sets of the files, context).
+#S KE-08 | Result and classification
+(c) not established: no source shows either read failing during a kill (the reading of the A09 AUDIT, section 1.6). Not given.
+=>
+(c) not established: neither read is shown to fail during a kill under the documented set-up (section 1.6). Not given.
+#F KE-08 | Cross-reference
+KW-P07; A04 PR-11 (A04-32: the fallback of the per-trade position read is another case); A04 CS-22 (MATCH for the call sites, unchanged).
+#S KE-09 | Result and classification
+on the reading of the A12 AUDIT, section 1.6, a fault that needs a second event in a time window does not fail each time. Not given; both outcomes stated.
+=>
+on the reading of the A12 AUDIT, section 1.6, an outcome that needs "a second event in a short time window" does not fail each time the mechanism runs; here that time is the flatten's run, seconds when every exit is accepted and up to two hours when one fails. Not given; both outcomes stated.
+#S KE-10 | Intended behaviour and source
+"claims an invariant it never verifies" (IA-P7-01, IS-133). HISTORICAL.
+=>
+"claims an invariant it never verifies" (IA-P7-01, IS-133); the same audit describes the reopened trade and its new stop beside the flatten (IA-P7-03, IS-134). HISTORICAL.
+#F KE-10 | Cross-reference
+KW-P07; KE-11 (d) (the legs that the cancel does not reach); A02 K-07 (the buffer's key, unchanged); A12 EQ-26, AR-07; A04 CS-01 (the unread cancel result, a separate finding, kept), CS-22 (MATCH for the call sites, unchanged).
+#S KE-11 | Intended behaviour and source
+(IS-029). HISTORICAL.
+=>
+(IS-029); IA-P7-03 (IS-134) names way (c) below. HISTORICAL.
+#F KE-11 | Actual behaviour and effective value
+FACT: the mark guards the trade query only; the sweep looks at positions and does not know it. INTERPRETATION, five ways to two orders: (a) an emergency exit, a square-off or a reconciler exit is working when the sweep sends the full quantity, and on three routes of the order placer the emergency exit is sent just before the kill (OP L2940-2944, L3622-3626, L3643-3647); (b) a retry after a time-out whose first order is live; (c) the reconciler's new stop beside a retry of a trade whose exit failed (KW-S089); (d) a stop or target that the flatten's cancel does not reach; (e) a further `hard_kill` after the first flatten has ended starts a new one, whose sweep does not look for the first exit order that still rests unfilled (RR-S085). FACT for (d): the rows are read once for each trade from the local `orders` table (KS L1598-1617; calls at L1805 and L1858 only). A leg without a row (A11 FP-40; on latent routes FP-01, FP-02, FP-05, RQ-28, RQ-29), a leg placed after that read (A11 FP-36) and, when the rows cannot be read, every leg stays at the broker while the exit is sent; the sweep and the retries cancel nothing (KW-S049, KW-S055). If both orders fill, the position turns round. Two selected trades of one symbol would each send the whole net figure, a further way that the duplicate check of the risk engine (RE L788-794) normally prevents (KW-S088).
+#F KE-11 | Evidence
+KW-S049, KW-S053, KW-S055, KW-S056, KW-S088, KW-S089; TB-S054; RR-S085.
+#F KE-11 | Severity or impact
+not minor: a reversed position is possible. Occurrence for the code of the baseline: UNKNOWN / NOT ESTABLISHED. HISTORICAL: on 19-Jun-2026, before FIX-190, an exit and the flatten closed one position twice and left a short position (`docs/SYSTEM_MAP.md` L345-353); FIX-190 added the read of the position and the EXITING mark; the ways above are what those guards leave open.
+#F KE-11 | Cross-reference
+KW-P07; A11 LC-02, RQ-13, RQ-14; A12 EQ-26, AR-26, which hand this side to A13; A11 FP-01, FP-02, FP-05, FP-36, FP-40, RQ-28, RQ-29 (their routes, kept; this answers the question of A11 AUDIT L4133).
+#T KE-12
+A selected trade without a filled quantity is skipped, and its symbol is then kept away from the sweep as well (ISSUE)
+#F KE-12 | Actual behaviour and effective value
+FACT: the symbol counts as handled although nothing was done for it, so a broker position of that symbol, of whatever origin, is not swept. FACT: a trade has this status and quantity only between the creation of its row and the write of PENDING before the broker call (OMGR L236; OP L1064-1071), or after that write failed (KW-S044). FACT: a failed write does not stop the placement ("Non-fatal: continue with placement even if status update fails", OP L1066-1071), so the entry is sent and can fill; until its fill is recorded the trade stays in this state, and a flatten in that time leaves its position alone. A kill inside the step itself is met by the last question before the submit (KE-30).
+#F KE-12 | Result and classification
+ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (c) not established: the position of such an entry needs a failed write of PENDING, which is not shown to arise under the documented set-up; for a position of another origin neither the code nor a source names the case. Not given.
+#F KE-12 | Severity or impact
+not minor where it occurs: a position of that symbol stays open under a HARD_KILL without a line that says so. The state lasts for one step of each placement, or longer after a failed write of PENDING. Occurrence: UNKNOWN / NOT ESTABLISHED.
+#F KE-12 | Owner
+A13; A10 (the statuses, unchanged).
+#F KE-12 | Cross-reference
+KW-P07; KE-07; A04 MO-25 (the status sets of the files, context).

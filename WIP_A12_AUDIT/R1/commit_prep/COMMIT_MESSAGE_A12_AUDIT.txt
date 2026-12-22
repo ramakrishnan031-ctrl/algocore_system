@@ -1,0 +1,14 @@
+A12: AUDIT and intent sources committed as DRAFT; D-63; TCR
+
+Adds A12_AUDIT_2026-12-21.md (Revision 1) and its evidence file
+A12_AUDIT_INTENT_SOURCES_2026-12-21.md in the topic folder
+A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION, after ChatGPT's step-7
+review passed Revision 1. Results: ISSUE 92, UNKNOWN / NOT ESTABLISHED 5,
+MATCH 54. At the commit, the Status lines of both files and the AUDIT's
+section 15.2 were brought up to date for that review and for D-63; no record
+changed. Decision Register: D-63 (the AUDIT's check: Claude Opus 5.6, and two
+helpers at the same time for its second step, on Rama's instruction; D-61 and
+D-62 unchanged). Topic Completion Register: hundred-and-fifty-first version;
+A12 stays IN PROGRESS.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

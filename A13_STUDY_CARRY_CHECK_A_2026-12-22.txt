@@ -1,0 +1,40 @@
+A13 STUDY, SECOND PASS (CARRY CHECK), HELPER A: RESULT
+Date (IST): 22-Dec-2026. Helper A: Claude Opus 5.6, effort max; brief A13_STUDY_CARRY_CHECK_BRIEF_2026-12-22.txt.
+Text checked: Revision 2 of the STUDY and its evidence files as they stand in the input folder (SHA-256 values in the end part), against the legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb and the project records 30e7ccc6e49d4991c25cdd835aca8304c5f1c667, both read only.
+Scope: Q1 for the findings A-001 to A-097; Q2 for what Revision 2 changed in STUDY sections 1 to 4 and 7 and in the TB file.
+Line format of Q1: ID | verdict | places that carry it now | what is missing, or "-" | proposed text with its place, or "-".
+Strictness: PARTLY is given as soon as one point of the proposed text is missing in a place that the finding names and gives words for, also when the evidence statement beside it holds the point. The fourth field says how much weight the gap has.
+Abbreviations: as in section 0 of the KW and TB files; further OMGR = orders/order_manager.py, EXC = core/exceptions.py, RL = broker/rate_limiter.py. "L" is a line of the file named.
+
+--- Q1: findings A-001 to A-097 ---
+
+A-001 | CARRIED | KW-S024, KW-S027, TB-S064, STUDY 3.3 (exits), STUDY 8 (row "entry placement and its recovery") | - | -
+A-002 | CARRIED | TB-S036, TB section 1 row 5, STUDY 3.2, STUDY 4.1 row 15, STUDY 4.3 | - | -
+A-003 | CARRIED | TB-S044, TB section 1 row 2, TB section 10, STUDY 3.2, STUDY 4.1 row 7, STUDY 4.2 | - | -
+A-004 | CARRIED | TB-S045, STUDY 4.3 | - | -
+A-005 | CARRIED | TB-S020, TB-S021, TB section 1 row 7, STUDY 3.2, STUDY 4.1 row 1, STUDY 4.4 | - | -
+A-006 | CARRIED | TB-S026, STUDY 3.2, STUDY 4.1 row 4 | - | -
+A-007 | CARRIED | TB-S061, KW-S089, TB section 1 row 10, STUDY 3.2, STUDY 4.1 row 16, STUDY 4.3 (one more condition there: line Q2-6) | - | -
+A-008 | CARRIED | TB-S061, TB section 1 row 11, STUDY 3.2, STUDY 4.1 row 16 | - | -
+A-009 | CARRIED | TB-S053, TB section 1 row 20, STUDY 3.2, STUDY 4.1 row 14, STUDY 4.2, STUDY 4.4 (carried as proposed, but the reason in my own proposal was not exact: line Q2-1) | - | -
+A-010 | CARRIED | STUDY 2 (third point; life table, row "effect in the process"), KW-S024, KW-S027 | - | -
+A-011 | CARRIED | STUDY 2, STUDY 3.3, KW-S023, KW-S025, KW-S027 | - | -
+A-012 | CARRIED | STUDY 2, TB-S032, TB-S081, RR-S030 | - | -
+A-013 | PARTLY | STUDY 2, KW-S030, TB-S012, TB-S061, STUDY 7.4 (row "a second cause", in short form) | Small. STUDY 7.4 says only "some callers" and cites no statement for the token monitor, whose own message goes out too (TM L195-224; TB-S042). STUDY 7.3 still says that one of two causes "was only logged", the words that the finding calls wrong, without the callers' own messages. | STUDY 7.4, row "a second cause", column Message: "none from the kill switch; the callbacks of TB-S012, the reconciler, the trigger monitor and the token monitor still send their own"; column Statements: add TB-S042. STUDY 7.3, second sentence: "One of the two is not stored: the kill switch only logged it (its caller may still have sent a message, TB-S012), or a HARD_KILL overwrote it when it replaced a SOFT_KILL; it blocks again only if its own trigger fires again (KW-S030, KW-S032, KW-S068, RR-S086)."
+A-014 | CARRIED | TB-S050, TB section 1 rows 12 and 23, STUDY 3.2, STUDY 4.1 rows 10 and 11, STUDY 4.4 (a leftover of the old wording in the IH file: line Q2-11) | - | -
+A-015 | CARRIED | TB-S051, KW-S086 | - | -
+A-016 | CARRIED | TB-S041, STUDY 4.3 | - | -
+A-017 | CARRIED | TB-S070, KW-S031, STUDY 2 (life table, row "message"), STUDY 7.4 | - | -
+A-018 | CARRIED | KW-S056, STUDY 6.5, STUDY 7.4 | - | -
+A-019 | CARRIED | KW-S055, STUDY 3.3 step 6 | - | -
+A-020 | CARRIED | KW-S058 | - | -
+A-021 | CARRIED | KW-S049 | - | -
+A-022 | CARRIED | KW-S080, STUDY 7.4 (three rows on `resume`) | - | -
+A-023 | CARRIED | KW-S083, KW-S085, STUDY 7.4 (first FACT below the table) | - | -
+A-024 | PARTLY | TB-S081, TB-S083 (in part), STUDY 4.1 (row 19 and the FACT on it), STUDY 5.1 | The list of TB-S083 lacks three entry checks of the risk engine that the finding names: free capital (RE L529-541), a position or entry of the symbol in the opposite direction (RE L765-786) and one in the symbol at all (RE L788-794). Also missing: the 3 positions of the four gap strategies (only the default 2 is given), the values of the webhook's limit per address (60 at once, 5 a second), the condition of QUEUE_FULL, and where the counts of positions and trades live ("memory or database" is said for the entry throttle only). STUDY 4.1 says that TB-S083 names the others "with their values", which is not so for the webhook's limit. | TB-S083, in "Counts and limits": "positions per strategy (2 by default, `strategies/schema.py` L127; 3 for the four gap strategies, `config/strategies/gap_*.yaml`; SP L744-779)"; "the webhook's limit per address, 60 at once and 5 a second (CFG L341-342; WHR L495-504)"; "a signal dropped as QUEUE_FULL when the order bucket is empty and the queue is full (SP L415-461)"; and one more sentence: "Three further checks of the risk engine refuse an entry: too little free capital in the bucket (RE L529-541), an open or in-flight position of the symbol in the opposite direction (RE L765-786), or any in the symbol (RE L788-794). The counts of positions and trades are read from the database and completed with the live reservations in memory (RE L585-609, L652-671; SP L761-772)." STUDY 4.1, FACT on row 19: after "numbers of positions," add "free capital, an opposite or a second position in the same symbol,".
+A-025 | PARTLY | STUDY 3.3 (INTERPRETATION on the situations), KW-S043, KW-S047, KW-S055, KW-S056 | Small: all situations of the finding are there, but not its "At least". The sentence now reads as a complete list, and the evidence has more: a flatten cut off by a stop or a crash (RR-S031, RR-S040), a worker that crashes (KW-S041), and a trade skipped for a filled quantity of 0 whose symbol the sweep then leaves alone (KW-S044). The delivery position is named, but its statement KW-S046 is not in the list of sources. | STUDY 3.3: "INTERPRETATION (from KW-S043 to KW-S047, KW-S051, KW-S053, KW-S055, KW-S056, KW-S089): at least these situations leave a position without a closing order that the flatten follows up: ..."
+A-026 | CARRIED | TB-S025, TB-P11, KW-S054 | - | -
+A-027 | CARRIED | TB-S022 | - | -
+A-028 | PARTLY | TB-S032, TB-P05, STUDY 2, STUDY 4.1 rows 9 and 19, STUDY 5.1 | The second half of the condition, "or when the reset did not happen", is missing in three places that the finding names: STUDY 5.3 (both sentences on the daily loss), RR-S081 and RR-S082. They say without a condition that the day's figure is 0. TB-S032 holds the exception: the square-off can break off before its step 7, or the reset itself can fail, and the kill follows all the same (EOD L529-534; MAIN L796-814). | STUDY 5.3, "what a clear does not lift": "The day's loss is normally not among them: the square-off inside the daily-loss sequence sets it to 0 before the kill is stored; when that reset did not happen, it still counts (TB-S032, RR-S082)." STUDY 5.3, "causes that come back": "and the daily loss only when the losses booked after that reset reach the limit again, or at the next release of used capital when the reset did not happen". RR-S081: after "reach the limit again" add ", or when that reset did not happen". RR-S082: "so after a clear neither this check nor the pre-trade gate of the risk engine sees the old loss, unless that reset did not happen (TB-S032)".
+A-029 | CARRIED | KW-S046, KW-S050, KW-S051, STUDY 3.3 steps 2 and 4 | - | -
+A-030 | CARRIED | KW-S006, STUDY 3.1 | - | -

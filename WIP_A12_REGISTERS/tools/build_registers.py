@@ -144,7 +144,7 @@ A = ["## A12 — End-of-day, square-off, closure and reconciliation", "",
      + join_ids([str(sum(1 for i in UNK if i.startswith(p))) for p in SEC]) + f"); KNOWN DEFECT given: 4 ({join_ids(KD0)}), "
      "provisional, as the AUDIT records them; Rama agreed with the four labels on "
      f"{DAY}, which changes no classification: what the agreement settles, the word \"provisional\" included, is for the RECONCILED "
-     "TOPIC RECORD; contested readings: 9 ({join_ids([i for i in R if i in KDS])}), none given, each kept OPEN by Rama (Open Issues "
+     f"TOPIC RECORD; contested readings: 9 ({join_ids([i for i in R if i in KDS])}), none given, each kept OPEN by Rama (Open Issues "
      "Register A12-06 to A12-14). Where an A12 record is A12's side of an earlier topic's item (the AUDIT, section 4), it is "
      "entered as an A12 entry, and the earlier item's classification, status and treatment stay its own topic's, unchanged. "
      "Not entered: the 54 MATCH items, which stay in the AUDIT.", "",

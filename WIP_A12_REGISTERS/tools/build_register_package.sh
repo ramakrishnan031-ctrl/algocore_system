@@ -8,10 +8,11 @@ BASE=b5fb9a179d9a4831173d4596986696189d006d2d
 BUILD=/tmp/a12reg_build; rm -rf $BUILD
 git -C $REPO rev-parse HEAD | grep -qx $BASE
 git clone -q --no-hardlinks $REPO $BUILD; cd $BUILD; git checkout -q $BASE
-rm -rf $OUT; mkdir -p $OUT/built $OUT/base; cp $R/AUDIT_FINDINGS_REGISTER_2026-11-06.md $R/OPEN_ISSUES_REGISTER_2026-11-05.md $OUT/base/
+rm -rf $OUT; mkdir -p $OUT/built $OUT/base; cp $R/AUDIT_FINDINGS_REGISTER_2026-11-06.md $R/OPEN_ISSUES_REGISTER_2026-11-05.md $R/TOPIC_COMPLETION_REGISTER_2026-11-04.md $OUT/base/
 python3 -I -B $W/tools/build_registers.py $OUT/base $OUT/built "$1" "$2"
+python3 -I -B $W/tools/build_tcr.py $OUT/base $OUT/built
 cp $OUT/built/*.md $R/
-git add -- $R/AUDIT_FINDINGS_REGISTER_2026-11-06.md $R/OPEN_ISSUES_REGISTER_2026-11-05.md
+git add -- $R/AUDIT_FINDINGS_REGISTER_2026-11-06.md $R/OPEN_ISSUES_REGISTER_2026-11-05.md $R/TOPIC_COMPLETION_REGISTER_2026-11-04.md
 git status --porcelain
 git diff --cached --no-color --no-ext-diff HEAD > $OUT/A12_REGISTERS_COMMIT_EXACT_DIFF_2026-12-22.diff
 git diff --cached --numstat HEAD

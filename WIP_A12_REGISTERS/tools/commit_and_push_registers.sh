@@ -1,10 +1,10 @@
 #!/bin/bash
 # commit_and_push_registers.sh REPO REVIEWED_DIFF EXPECTED_DIFF_SHA256 EXPECTED_BASE EXPECTED_TREE MESSAGE_FILE OUTDIR
-# (the A12 AUDIT commit's script with the two registers of the step-8 commit and the labels changed)
+# (the A12 AUDIT commit's script with the three registers of the step-8 commit and the labels changed)
 # Commits the reviewed exact diff of the A12 step-8 register commit (Audit Findings Register 79th version; Open Issues
-# Register 88th version) unchanged and pushes it to main, on Rama's approval on a decision card
+# Register 88th version; Topic Completion Register 152nd version) unchanged and pushes it to main, on Rama's approval on a decision card
 # and ChatGPT's PASS of the exact diff. Same procedure: fetch; apply --check; apply;
-# git add of exactly the two files; staged diff byte-identical to the reviewed diff; write-tree = the reviewed tree;
+# git add of exactly the three files; staged diff byte-identical to the reviewed diff; write-tree = the reviewed tree;
 # validator on the staged state; commit with TZ=Asia/Kolkata, author and committer identity read from the base commit,
 # message file verbatim; push; ls-remote.
 #
@@ -26,8 +26,8 @@ G="git -C $REPO"
 REG=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
 TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION
 NEWFILES=""
-FILES="$REG/AUDIT_FINDINGS_REGISTER_2026-11-06.md $REG/OPEN_ISSUES_REGISTER_2026-11-05.md"
-NF=2
+FILES="$REG/AUDIT_FINDINGS_REGISTER_2026-11-06.md $REG/OPEN_ISSUES_REGISTER_2026-11-05.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md"
+NF=3
 SORTED=$(echo $FILES | tr ' ' '\n' | LC_ALL=C sort)
 [ "$(echo "$SORTED" | wc -l)" = $NF ] || { echo "SETUP FAIL: file list"; exit 2; }
 EXPSTATUS=$(echo "$SORTED" | while read -r p; do case " $NEWFILES " in *" $p "*) echo "A  $p" ;; *) echo "M  $p" ;; esac; done)
@@ -47,10 +47,10 @@ cleanup() {
     if [ "$APPLIED" = 1 ]; then
         if $G add -- $FILES && $G diff --cached --no-color --no-ext-diff HEAD -- $FILES | cmp -s - "$DIFF"; then
             $G reset -q -- $FILES && $G apply -R "$DIFF" \
-                && echo "CLEANUP OK: the two files unstaged and restored to HEAD (reverse apply)" \
+                && echo "CLEANUP OK: the three files unstaged and restored to HEAD (reverse apply)" \
                 || { echo "CLEANUP FAIL: reset or reverse apply failed"; rc=3; }
         else
-            echo "CLEANUP FAIL: the two files' diff against HEAD is not exactly the reviewed diff; left untouched"; rc=3
+            echo "CLEANUP FAIL: the three files' diff against HEAD is not exactly the reviewed diff; left untouched"; rc=3
         fi
     fi
     echo "RESULT: FAIL (stopped before completion, exit $rc)"; exit $rc
@@ -84,8 +84,8 @@ NAMES=$($G diff --cached --name-only) || stop K3 "diff --cached --name-only fail
 U=$($G diff --name-only) || stop K3 "diff --name-only failed"
 [ -z "$U" ] || stop K3 "unstaged changes present: $U"
 S=$($G status --porcelain --untracked-files=all) || stop K3 "status failed"
-[ "$S" = "$EXPSTATUS" ] || stop K3 "status is not exactly the $NF staged files (2 M): $S"
-pass K3 "staged diff byte-identical to the reviewed diff ($(sha256sum "$OUT/STAGED_DIFF.txt" | cut -c1-16)); exactly $NF files staged (2 modified); nothing unstaged or untracked"
+[ "$S" = "$EXPSTATUS" ] || stop K3 "status is not exactly the $NF staged files (3 M): $S"
+pass K3 "staged diff byte-identical to the reviewed diff ($(sha256sum "$OUT/STAGED_DIFF.txt" | cut -c1-16)); exactly $NF files staged (3 modified); nothing unstaged or untracked"
 T=$($G write-tree) || stop K4 "write-tree failed"
 [ "$T" = "$TREE" ] || stop K4 "write-tree = $T, expected $TREE"; pass K4 "write-tree = $T"
 

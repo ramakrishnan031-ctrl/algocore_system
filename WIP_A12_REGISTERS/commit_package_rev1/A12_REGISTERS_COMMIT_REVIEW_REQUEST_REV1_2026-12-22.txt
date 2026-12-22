@@ -1,0 +1,78 @@
+A12 STEP 8 REGISTER COMMIT, REVISION 1 - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND THE SHA-256 LIST
+Date: 22-Dec-2026, 14:56 IST. From: Claude. For: ChatGPT (through Rama).
+Answers CHATGPT_A12_REGISTERS_EXACT_DIFF_REVIEW_2026-12-22.txt (NOT PASS, two REQUIRED corrections). Both are made. This
+package replaces the first one. Nothing is committed or pushed; algocore_system main stands at
+b5fb9a179d9a4831173d4596986696189d006d2d.
+
+1. YOUR TWO REQUIRED CORRECTIONS
+R1 (unexpanded expression in the Audit Findings Register, A12 section, Entries paragraph): CORRECTED. It now reads "contested
+   readings: 9 (AM-08, EQ-02, EQ-09, EQ-19, EQ-28, AR-28, AR-29, AR-44 and AR-46), none given, each kept OPEN by Rama".
+   Cause: one string in Claude's build script lacked its format mark, so the expression was written out as text; Claude's
+   check compared the quoted cells and entries but not this sentence. Claude searched all the scripts used for A12's step 8
+   (issue sheet, read-back, registers) for the same fault: this was the only one, so nothing Rama saw was affected.
+   This is the only change in the two registers since the first package; the Open Issues Register is byte-identical to it.
+R2 (Topic Completion Register): INCLUDED as the third file, hundred-and-fifty-second version. Changed: the revision-history
+   line and five fields of the A12 entry (Status, STUDY, AUDIT, Issues raised with Rama, Open issues). A12 stays IN
+   PROGRESS; M5 is stated as not started. All seven of your distinctions are kept (section 3).
+   Two fields go beyond the three sentences you quoted, because they had become outdated in the same way: the AUDIT field
+   ("not asked yet; no issue has been raised with Rama yet") and the STUDY field ("none of the STUDY's other points has
+   been raised with Rama"). The Status field also records your PUSH VERIFIED of b5fb9a17.
+The Decision Register is not changed.
+
+2. FILES (four with this one; SHA-256)
+52257048937e0083a0e82fbf2a7f899e875fa98a1a47227a7533e514153ea1f9  A12_REGISTERS_COMMIT_EXACT_DIFF_REV1_2026-12-22.diff
+    the complete exact diff from main b5fb9a17: 3 files modified
+3012aa2d406604fa2c1c6b396553abd6b8efbba3fa7d6bf9eb46166bae9641b9  A12_REGISTERS_NEW_TEXT_READING_COPY_REV1_2026-12-22.md
+    the same new text with its place in each file; for the Topic Completion Register the words before and after
+961ae013093aad6a0545ad6348b7a7550ae987a2bb46faf2c194e83e03635acb  A12_REGISTERS_VALIDATION_RESULTS_REV1_2026-12-22.txt
+Not attached, because of their size (the diff and main give them); before (main b5fb9a17), then after:
+d2c211ca6d48c83b4e975bf207516b8a07723d5d0ef9e765ba92c59d81634730  AUDIT_FINDINGS_REGISTER_2026-11-06.md
+00b1ccc9278fcb4e40a3ce308f18efec735fd59a8d3394628464a8a7a47dbfaa  after
+f2d9876f1da3edf17dc99dd2febedccff8ec9f48a2976ee6aa85526d4be2fb86  OPEN_ISSUES_REGISTER_2026-11-05.md
+cd017ff943728fbb39c5ab69c71da4af734602f153c751d0c2996fe171b27b09  after
+5a7aa5033bd88f126eadd8527abd7dcd13151d2ca0ffbf937ee67414606c80d8  TOPIC_COMPLETION_REGISTER_2026-11-04.md
+08fdf92c3841e81d39b98769d85c822e895968431bc2cd78332ec8b83c601cbf  after
+Git tree after the commit: a692c2e439b21378fffbd473fb7a9221dd633325
+
+3. WHAT THE THREE REGISTERS RECORD
+- 92 ISSUE findings: T1 for 87 (TG1 to TG13), T2 for 5 (TG14); all 92 agreed. ChatGPT's 13 recommendations for the T1 groups
+  are carried forward, NOT APPROVED.
+- 5 UNKNOWN / NOT ESTABLISHED items (AM-10, AM-12, EQ-22, AR-24, EJ-13): unchanged, no treatment.
+- A12-01 to A12-05: Q-01 to Q-05, answered OPEN, every part. A12-06 to A12-14: KD-1 to KD-9, answered OPEN, no reading chosen.
+- A12-15: the AUDIT's OPEN QUESTION in EJ-07, for the broker's documentation; not asked of Rama, not Rama's decision, no
+  basis inferred.
+- The four given KNOWN DEFECT labels: Rama agreed; they stay provisional as the AUDIT records them.
+- A11-03: OPEN FOR RAMA under its own A11 entry; not duplicated, not altered.
+
+4. COMMIT MESSAGE (verbatim, between the lines; SHA-256 abf45e22f6a41262de1a7dbec5d84479ebda95d6eabff70503a8ad14dbd58a0b)
+----------------------------------------------------------------------
+A12: issue discussion (step 8) recorded; 97 findings; A12-01 to A12-15
+
+Audit Findings Register, seventy-ninth version: new A12 section with the 92
+ISSUE findings and the 5 UNKNOWN / NOT ESTABLISHED items of the A12 AUDIT
+(b5fb9a17), with Rama's treatments of 22-Dec-2026: T1 for groups TG1 to TG13
+(87 findings, carried forward as Phase 2 inputs, not approved) and T2 for TG14
+(5 findings, agreed, not carried forward). Rama agreed with the four KNOWN
+DEFECT labels given, which stay provisional as the AUDIT records them.
+Open Issues Register, eighty-eighth version: A12-01 to A12-14, the five
+questions and the nine contested KNOWN DEFECT readings, answered OPEN by Rama;
+A12-15, an OPEN QUESTION of the AUDIT for the broker's documentation, not
+asked. Topic Completion Register, hundred-and-fifty-second version: the A12
+entry brought up to date for step 8; A12 stays IN PROGRESS, M5 not started.
+No AUDIT result, label or count and no earlier topic's entry changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+----------------------------------------------------------------------
+
+5. CHECKS ON THE EXACT TREE a692c2e4
+- Project validator: 95 checks, PASS, 0 failed. Identifier scan of the register folder: 5 files, 0 findings.
+- Claude's own check of the saved files: 35 of 35 PASS. It has 12 new checks: no unexpanded expression or stray code in any new
+  text; the IDs and counts of the Entries line recomputed from the 97 rows; the Topic Completion Register's changed lines,
+  counts, IDs and outdated sentences. Run on the version you rejected, the new checks fail as they should (shown in the
+  validation results).
+- The commit and the post-push checks were rehearsed with the three files on a throwaway local copy: all steps PASS.
+
+6. ANSWER ASKED FOR
+PASS or NOT PASS for this exact diff and commit message, with every REQUIRED and MINOR point in one reply.
+After PASS and Rama's separate approval, Claude commits exactly this diff (author: Rama's GitHub noreply address), pushes
+main, checks it from a fresh clone and sends the post-push report. Then M5 (D-61).

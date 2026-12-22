@@ -9,6 +9,8 @@ DEFECT labels given, which stay provisional as the AUDIT records them.
 Open Issues Register, eighty-eighth version: A12-01 to A12-14, the five
 questions and the nine contested KNOWN DEFECT readings, answered OPEN by Rama;
 A12-15, an OPEN QUESTION of the AUDIT for the broker's documentation, not
-asked. No AUDIT result, label or count and no earlier topic's entry changed.
+asked. Topic Completion Register, hundred-and-fifty-second version: the A12
+entry brought up to date for step 8; A12 stays IN PROGRESS, M5 not started.
+No AUDIT result, label or count and no earlier topic's entry changed.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

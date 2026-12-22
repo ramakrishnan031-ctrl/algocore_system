@@ -122,4 +122,47 @@ own = re.sub(r"(?m)^\| (AM|EQ|AR|EJ)-\d\d \|.*$", "", new)
 chk("7 no gendered pronoun in the new text of Claude's", not re.search(r"\b(he|him|his|she|her|He|His)\b", own), re.findall(r".{30}\b(?:he|him|his|she|her|He|His)\b.{20}", own)[:5])
 chk("7 counts line", "| ISSUE | 92 (KNOWN DEFECT: 4 given, provisional" in a and "| UNKNOWN / NOT ESTABLISHED | 5 |" in a and a.rstrip().endswith("| **Entries** | **97** |"))
 chk("7 no session link, no home path, no e-mail", not re.search(r"claude\.ai|/home/|/mnt/|session_|@[a-z]+\.", new))
+# 8 no unexpanded template text; the Entries line's IDs and counts recomputed from the rows (after ChatGPT's NOT PASS of 22-Dec-2026)
+TF = "TOPIC_COMPLETION_REGISTER_2026-11-04.md"
+tb, tn = (B / TF).read_text(encoding="utf-8").split("\n"), (N / TF).read_text(encoding="utf-8").split("\n")
+td = [k for k in range(min(len(tb), len(tn))) if tb[k] != tn[k]]
+def added(x, y):  # the new words of a changed line, without its unchanged beginning and end
+    i = 0
+    while i < min(len(x), len(y)) and x[i] == y[i]: i += 1
+    j = 0
+    while j < min(len(x), len(y)) - i and x[-1 - j] == y[-1 - j]: j += 1
+    return y[i:len(y) - j]
+hist = {f: added((B / f).read_text(encoding="utf-8").split("\n")[4], (N / f).read_text(encoding="utf-8").split("\n")[4]) for f in (AF, OF, TF)}
+audit_text = "\n".join(AUD).replace("\\|", "|")
+prose = {"AFR text": re.sub(r"(?m)^\| (AM|EQ|AR|EJ)-\d\d \|.*$", "", a), "AFR own cells": "\n".join(" | ".join([r[1]] + r[12:]) for r in rows), "OIR": o,
+         "TCR": "\n".join(added(tb[k], tn[k]) for k in td), **{f"history {f[:5]}": h for f, h in hist.items()}}
+TPL = re.compile(r"[{}]|join_ids|\bfor \w+ in (?:[A-Z]{1,4}\b|\()|\blambda\b|\bKDS\b|\bNone\b(?! (?:in the discussion|yet))|\\n|%s|\]\)|\(\[|\bf\"")
+e = [(k, m[0], v[max(0, m.start() - 40):m.end() + 40]) for k, v in prose.items() for m in TPL.finditer(v)]
+chk(f"8 no brace, code word or unexpanded expression in the new text ({sum(map(len, prose.values()))} characters outside the quoted AUDIT cells)", not e, e[:5])
+e = [(r[0], x) for r in rows for c in (r[2], r[4], *r[6:12]) for x in re.findall(r"[^\s]*[{}][^\s]*", c) if x.replace("\\|", "|") not in audit_text]
+chk("8 every brace in a quoted cell is the AUDIT's own", not e, e[:5])
+j = lambda x: ", ".join(x[:-1]) + " and " + x[-1]
+con = [r[0] for r in rows if "KNOWN DEFECT contested" in r[10]]
+unk = [r[0] for r in rows if r[10].startswith("UNKNOWN")]
+giv = ["AM-02", "AM-06", "EQ-13", "EQ-21"]
+cnt = lambda ids: j([str(sum(i.startswith(p) for i in ids)) for p in ("AM", "EQ", "AR", "EJ")])
+isu = [r[0] for r in rows if r[10].startswith("ISSUE")]
+en = next(l for l in a.split("\n") if l.startswith("**Entries:**"))
+chk("8 the Entries line prints the nine contested IDs in the AUDIT's order: " + j(con), len(con) == 9 and f"contested readings: 9 ({j(con)}), none given" in en)
+chk("8 the Entries line prints the four given labels, the five UNKNOWN items and the counts by part", f"KNOWN DEFECT given: 4 ({j(giv)})" in en and f"items ({j(unk)})" in en and f"ISSUE {cnt(isu)}; UNKNOWN / NOT ESTABLISHED {cnt(unk)})" in en, en[:400])
+chk("8 the counts line prints the same nine IDs", f"9 contested readings, none given, OPEN: {j(con)};" in a)
+# 9 Topic Completion Register
+s0 = next(k for k, l in enumerate(tb) if l.startswith("## A12 ")); s1 = next(k for k in range(s0 + 1, len(tb)) if tb[k].startswith("## "))
+lab = lambda l: l.split(" | ")[0].strip("| ")
+chk("9 TCR: the same number of lines; only the revision-history line and five A12 fields changed", len(tb) == len(tn) and td[0] == 4 and all(s0 < k < s1 for k in td[1:]) and [lab(tb[k]) for k in td[1:]] == ["Status", "STUDY", "AUDIT", "Issues raised with Rama", "Open issues"] and all(lab(tb[k]) == lab(tn[k]) for k in td[1:]), td)
+A12 = {lab(l): l for l in tn[s0:s1] if l.startswith("| ")}
+chk("9 TCR: the revision history only extended, 152nd version", tn[4].startswith(tb[4] + " Hundred-and-fifty-second version, 2026-12-22: ") and tn[4].endswith("No other entry or topic changed."))
+chk("9 TCR: A12 IN PROGRESS, M5 not started; record, approval and closure rows as before", A12["Status"].startswith("| Status | IN PROGRESS, since 2026-12-21") and "M5 (D-61; steps 9 to 13), not started" in A12["Status"] and A12["RECONCILED TOPIC RECORD"] == "| RECONCILED TOPIC RECORD | Not started (step 10). |" and A12["Closure date"] == "| Closure date | Not closed. |" and "None yet" in A12["Approval"])
+stale = ["is next", "None yet for A12", "not asked yet", "has been raised with Rama", "| None yet. |"]
+chk("9 TCR: no stale sentence left in the A12 entry", not any(x in l for x in stale for k, l in A12.items()), [x for x in stale for l in A12.values() if x in l])
+ir, oi = A12["Issues raised with Rama"], A12["Open issues"]
+kdo = sorted(kd, key=lambda i: kd[i][1])
+chk("9 TCR: IDs and counts equal the two registers", all(x in ir for x in (f"5 findings: {j(cov['TG14'])}", "TG1 to TG13 (87 findings)", "92 entries AGREED", f"({j(giv)}), which stay provisional", f"({j(unk)}) stay unchanged, with no treatment", "A12-01 to A12-05", "A12-06 to A12-14", "A12-15", "A11-03")) and f"of {j(kdo)}, answered OPEN" in oi and sum(r[14] == "AGREED" for r in rows) == 92, (j(cov["TG14"]), j(kdo)))
+chk("9 TCR: the lists of earlier topics' open issues unchanged", oi.endswith(tb[td[5]].split("None yet for A12. ")[1]))
+chk("9 TCR: no pronoun, path or link in the new words", not re.search(r"\b(he|him|his|she|her|He|His)\b|claude\.ai|/home/|/mnt/|@[a-z]+\.", prose["TCR"]))
 print(f"{ok} PASS, {bad} FAIL")

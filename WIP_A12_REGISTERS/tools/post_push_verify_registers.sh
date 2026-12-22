@@ -1,8 +1,8 @@
 #!/bin/bash
 # post_push_verify_registers.sh REPO NEW_COMMIT BASE TREE REVIEWED_DIFF MESSAGE_FILE BUILT_DIR OUTDIR
-# (the A12 AUDIT commit's script with the two registers of the step-8 commit and the labels changed)
+# (the A12 AUDIT commit's script with the three registers of the step-8 commit and the labels changed)
 # Post-push verification of the A12 step-8 register commit from a FRESH clone of origin (checks F0-F6): F1 HEAD, tree, parent;
-# F2 diff against the base = the reviewed diff; F3 exactly the two files changed, each equal to its built file, every
+# F2 diff against the base = the reviewed diff; F3 exactly the three files changed, each equal to its built file, every
 # other file of the tree unchanged; F4 raw message and identity; F5 validator on the fresh clone; F6 fresh clone clean,
 # working clone at the new commit and clean. Copies the four registers out of the fresh clone as *_AT_<short>.md.
 # Fail closed. The fresh clone is removed at the end.
@@ -19,8 +19,8 @@ SHORT=${NEW:0:8}
 G="git -C $REPO --no-optional-locks"
 REG=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
 TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A12_END_OF_DAY_SQUARE_OFF_CLOSURE_AND_RECONCILIATION
-FILES="$REG/AUDIT_FINDINGS_REGISTER_2026-11-06.md $REG/OPEN_ISSUES_REGISTER_2026-11-05.md"
-NF=2
+FILES="$REG/AUDIT_FINDINGS_REGISTER_2026-11-06.md $REG/OPEN_ISSUES_REGISTER_2026-11-05.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md"
+NF=3
 SORTED=$(echo $FILES | tr ' ' '\n' | LC_ALL=C sort)
 COPYOUT="AUDIT_FINDINGS_REGISTER_2026-11-06.md DECISION_REGISTER_2026-11-04.md OPEN_ISSUES_REGISTER_2026-11-05.md
 TOPIC_COMPLETION_REGISTER_2026-11-04.md"

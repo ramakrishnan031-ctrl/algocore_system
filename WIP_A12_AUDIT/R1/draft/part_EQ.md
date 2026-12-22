@@ -440,6 +440,7 @@
 | EQ-43 | The late branch's alerting | LD EOD9 (CRITICAL, "EOD missed, broker RMS may have auto-squared"; IS-096); M22 L267-268 asks only for a WARNING (IS-075) | EOD L1825-1877: CRITICAL; open-row count; EOD_SKIPPED_LATE event and a CRITICAL alert when the count is not 0 | EM-S064 | MATCH for the alerting (the unset flag is EQ-21). Owner A12 |
 | EQ-44 | `fire_now`'s re-arm on failure | M-O5 (IS-123) | EOD L276-287: reset on an exception or on `positions_failed > 0` or `cancels_failed > 0`; set on success | EM-S039 | MATCH for the counted failures (the uncounted ones: EQ-28; re-entry is EQ-06; the restart route EQ-05). Owner A12 |
 | EQ-45 | A position MIS closed in part, at EOD | the filter: M-O5 (IS-123); the broker quantity: the Audit 5.2 docstring (EOD L1053-1058, IS-196; IC-15) | EOD sizes from the broker quantity, so only the remainder is exited; a flat symbol is dropped by E.5 | EM-S067 | MATCH (working MIS exits are EQ-20). Owner A12 |
+| EQ-46 | The clear of parked retest candidates at the start of the fire | EOD L349-350: "so none survive into the next session" (IS-247) | EOD L351-356; MAIN L3769-3794 | EM-S041 | MATCH for the clear; it does not run at the committed configuration (CFG L529 false); the missing final status is A08 RT-08, unchanged. Owner A12; A08 |
 
 ### 6.5 Handoffs to other topics
 
@@ -449,7 +450,7 @@
 
 ### 6.6 Totals
 
-EQ records: ISSUE 28 (EQ-01 to EQ-21 and EQ-23 to EQ-29), UNKNOWN / NOT ESTABLISHED 1 (EQ-22), MATCH 15 (EQ-30, EQ-31 and EQ-33 to EQ-45). KNOWN DEFECT (provisional) given 2 (EQ-13, EQ-21), contested 4 (EQ-02, EQ-09, EQ-19, EQ-28). OPEN FOR RAMA 2 (EQ-08, EQ-17). The first version's MATCH row EQ-32 ("Cancelling pending intraday entries") was wrong and is withdrawn; its subject is EQ-13, and the ID is not used again.
+EQ records: ISSUE 28 (EQ-01 to EQ-21 and EQ-23 to EQ-29), UNKNOWN / NOT ESTABLISHED 1 (EQ-22), MATCH 16 (EQ-30, EQ-31 and EQ-33 to EQ-46). KNOWN DEFECT (provisional) given 2 (EQ-13, EQ-21), contested 4 (EQ-02, EQ-09, EQ-19, EQ-28). OPEN FOR RAMA 2 (EQ-08, EQ-17). The first version's MATCH row EQ-32 ("Cancelling pending intraday entries") was wrong and is withdrawn; its subject is EQ-13, and the ID is not used again.
 
 ### 6.7 Could not establish
 

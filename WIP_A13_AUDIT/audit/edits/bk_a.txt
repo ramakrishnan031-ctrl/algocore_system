@@ -1,0 +1,203 @@
+#S KE-20 | Cross-reference
+A03 R-01 and A09 GA-02 (the flatten writes only EXITING), kept.
+=>
+A03 R-01 (the writers of the trade status) and A09 GA-02 (the flatten writes no closed trade, only EXITING), kept.
+#S KE-44 | 5
+(a refused cancel is A04 CS-01, kept; the statuses are A03 R-09 and A09 GA-02, kept)
+=>
+(a refused cancel is A04 CS-01; the statuses are A03 R-09; that the flatten writes no closed trade is A09 GA-02; all kept)
+#T BK-01
+A rejected broker session ends in a HARD_KILL when the order monitor watches an order and in a SOFT_KILL otherwise; the HARD_KILL then starts a flatten that must use the same rejected session (ISSUE)
+#S BK-01 | Actual behaviour and effective value
+FACT: with an order on the watch list the order monitor asks first and the kill is hard; without one it is soft (TB-S028).
+=>
+INTERPRETATION (TB-S028): with an order on the watch list three refused polls raise the HARD_KILL, also over a SOFT_KILL that the reconciler or the token check raised before (KS L725-733); without one the kill stays soft.
+#S BK-01 | Severity or impact
+Occurrence: UNKNOWN / NOT ESTABLISHED.
+=>
+Occurrence: HISTORICAL: two kills under the reason of the order monitor's breaker before the market opened, 16-Jun-2026 04:30 and 18-Jun-2026 07:59, by the code of that time (`docs/audit/orphan_adoption_forensics_22jul2026.md` L148-152, L271-272; soft or hard is not said); for the code of the baseline UNKNOWN / NOT ESTABLISHED.
+#T BK-02
+The stored reason, the actor or the message of several causes is wrong or leaves out what an operator needs (ISSUE)
+#S BK-02 | Intended behaviour and source
+against the delivery rule (IS-117). HISTORICAL.
+=>
+against the delivery rule (IS-117); Rama's ruling of 03-Aug-2026: the two 15:15 messages name the delivery exception instead of "all positions" (IS-250). HISTORICAL.
+#F BK-02 | Actual behaviour and effective value
+FACT, eight cases: (1) an orphan's reason holds two order IDs and no cause; its message shows the broker ID as "Reason" (A04 MO-19). (2) The reason of every protection failure begins "LIMIT_TRIPLE exits failed after ENTRY filled", also for a failed write of rows and a leg that could not be watched (13 sites, TB-S053); after it stand the class and the text of the exception, but neither the trade nor the symbol; the common reason and the common actor `order_placer._place_limit_triple_exits` are A11 FP-07 (first placement) and A11 RQ-31 (exit retry), kept and not counted here. (3) The first line of the API message says "3 consecutive broker API failures" for an authentication failure and for any configured number; its second line gives the monitor's reason with the real kind and number (MAIN L747). The message is sent also when the kill failed (BK-08). (4) The 15:15 reason and message hold the literal time, whatever time is configured. (5) The actor "auto" stands for two causes, "order_monitor" for a soft and a hard one. (6) The daily-loss message says "Closing all positions" and "Cancel pending entries", while delivery stays and no entry that works at the broker is cancelled (A12 EQ-13, kept); the two 15:15 messages were corrected on the ruling of 03-Aug-2026, this one was not. (7) The soft-kill alert says "Intraday positions: managed to SL/TGT/EOD" also when the cause is a rejected session, in which neither the order monitor nor the end-of-day exits can reach the broker (KS L679-683; A04 AU-11). (8) The 15:15 message says "pending entry orders cancelled" also when a cancel was refused (MAIN L713-717; OM L843-861).
+#F BK-02 | Result and classification
+ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: for the orphan's arguments A04 MO-19 holds the finding, for the reason and the actor of (2) A11 FP-07 and RQ-31; for (3) to (5) (a) fails; for (6) (d) fails (the callback's own docstring says "all positions"); for (7) (b) fails, because orders that rest at the broker go on working and the text is not wrong for certain; for (8) (d) is not established, because no source says what the message must say after a refused cancel. Not given.
+#F BK-02 | Severity or impact
+not minor: after an orphan the operator has to search the logs for the cause, after a protection kill for the trade, before a clear; (3) and (4) are minor at the committed values.
+#F BK-02 | Owner
+A13; A04 (MO-19, unchanged); A11 (FP-07, RQ-31, unchanged); A14 (the message texts).
+#F BK-02 | Cross-reference
+TB-P04, TB-P05 (the text); A01 C23 (e), (g) and A01 IC-50; A04 AU-10, AU-11, MO-13, MO-17; A11 FP-07, RQ-31; A12 EQ-13; KE-03, KE-17, KE-45.
+#S BK-03 | Intended behaviour and source
+so it clears as prior-day" (IS-149, IS-013). HISTORICAL.
+=>
+so it clears as prior-day" (IS-149, IS-013); the audit of 05-Jul-2026 already calls the evening kill "advisory only" (IS-137); the script's own tests expect no `resume.sh` for a kill of an earlier day (IS-275). HISTORICAL.
+#F BK-03 | Owner
+A13 (the kill); A15 (the script); A16 (its schedule).
+#F BK-03 | Cross-reference
+TB-P09; IC-19; KE-17; RV-01; A03 U-41 (MATCH for the write of this kill and its gate, unchanged).
+#F BK-03 | Rama
+not needed to classify; Rama's decision of 20-Jun-2026 is on record.
+#T BK-04
+The running system has no control with which an operator can raise a kill, although a locked decision, the operator documents and a control screen speak of one (ISSUE)
+#F BK-04 | Intended behaviour and source
+the operator documents of 18-Apr-2026 give two commands, a POST to `/kill-switch` ("SOFT KILL (Safest -- Use First)") and to `/hard-kill`, as the first measure "If something surprises you" and "AT ANY SIGN OF SYSTEM MISBEHAVIOUR IN LIVE" (IS-260; A01 IS-9.14); the operator's list of April 2026 and the condition for live use "Kill switch manually triggered at least once in paper" (IS-265); a kill "bound to a hotkey" (IS-267); locked, 02-Jul-2026: the dashboard gets "emergency halt" and "manual square-off" (IS-142); `fire_now` for an "operator emergency shutdown" (IS-084, IS-230); "Manual trigger" among the causes of a HARD_KILL (IS-155); Rama asked for such a control during a session on 16-Jul-2026 ("Soft-kill + flatten ACI", answered by "no live halt/flatten API", IS-245) and on 21-Jul-2026 ("soft-kill the system for the entire day", answered by "a state the architecture cannot occupy", IS-244); Rama, 30-Jul-2026: "Force-closing delivery must be a SEPARATE explicit action (DELIVERY_HARD_KILL / FORCE_EXIT_ALL), not part of normal HARD_KILL" (IS-117); the screen of 17-Aug-2026 with a "Full Trading Stop" (IS-232). On the other side: Rama's choice of 25-Jul-2026, "an authenticated in-process operator trigger into the existing `KillSwitch`" (IS-246), was dropped on the same day, because a signed request would have needed a helper script (`docs/audit/f2_dropped_and_halt_reality_25jul2026.md` L73-88): the operator's soft kill "DROPPED" (IS-123, IS-148); two investigations of 02 and 03-Jul-2026: no operator can raise a halt except by a raw write (IS-252); the audit of 05-Jul-2026: "No remote/API kill trigger" (IS-137); the control plane "NEVER BUILT ON THE TRADING SIDE" (01-Sep-2026, IS-147). HISTORICAL.
+#F BK-04 | Actual behaviour and effective value
+FACT: no route, script or signal of the baseline raises a kill in the running process, and a written row does not reach it (KW-S007); the two addresses of the operator documents never existed (A06 WI-25; A01 AUDIT L975), so whoever follows the written emergency procedure raises no kill. This answers the question that A01 handed over with the item (A01 AUDIT L2234). FACT: the separate action for delivery was not built either: no code or script holds it, so inside the running system nothing closes delivery positions on an operator's word. What an operator has is the stop of the service, which ends all management of positions (RR-S058; RV-14).
+#F BK-04 | Rama
+not needed to classify; what was wanted at the end is question Q-03 (section 10.1).
+#F BK-05 | Area and flow
+KS L85, L87, L102, L1075-1108, L2017; MAIN L1075, L1624, L3394; beside them the configured limits of the same family (TB section 10).
+#S BK-05 | Actual behaviour and effective value
+FACT: 5, 15 and 45 seconds, 2.0 hours and 1,800 seconds are in force and have no key.
+=>
+FACT: 5, 15 and 45 seconds, 2.0 hours, the 5 minutes and the hour between two alerts of one kind (KS L87, L102), the 15 seconds that a stop waits for the flatten (MAIN L1075) and 1,800 seconds are in force and have no key.
+#S BK-06 | Intended behaviour and source
+"continues managing existing SL/TGT orders" (IS-216; A04 AU-10).
+=>
+"continues managing existing SL/TGT orders" (TM L209, IS-216; A04 AU-10).
+#S BK-06 | Severity or impact
+Occurrence: UNKNOWN / NOT ESTABLISHED.
+=>
+Occurrence: HISTORICAL: two kills under this breaker's reason before the market opened, on 16 and 18-Jun-2026, by the code of that time (BK-01); for the code of the baseline UNKNOWN / NOT ESTABLISHED.
+#T BK-07
+For five of the six HARD_KILL causes the trading process sends no message when the HARD_KILL is raised; only a position that the flatten cannot close brings one that names it (ISSUE)
+#F BK-07 | Intended behaviour and source
+module 18 leaves the message to the log: "logger CRITICAL fires alerter elsewhere" (IS-076; KS L62, "logger CRITICAL is the signal", IS-008); the design asks for HARD_KILL "+ critical alert" at a drift and "alert" at a failed capital check (IS-100); for a broken capital sum modules 15 and 34 name the failure callback, which sends a CRITICAL message (IS-079), and FM19 keeps it beside the kill (IS-227); BL-2: "calls hard_kill + sends CRITICAL alert" (IS-198). HISTORICAL; every source of an expectation found asks for a message; one note of 23-Jun-2026 records that there is none ("`hard_kill` has no notifier send", IS-253).
+#F BK-07 | Actual code path
+KS L693-754 (no notifier call); MAIN L744-749 (row 18); OP L1539-1561, L3795-3815; FM L986-1040, L2473-2511, L2509-2517 (the callback, when given); MAIN L2718-2736 (not given); DH L238-260; `core/logger.py` L33 ("Does not send alerts").
+#F BK-07 | Actual behaviour and effective value
+FACT: the logger sends nothing. FACT: outside the trading process three readers of the log come later: the evening report at 18:45 names each HARD_KILL of the day as a violation in a CRITICAL message (SM L590-601, L1337-1341); the AI watchman in market hours sends a message only when the AI answer names it, and the AI review at 16:20 only the first 500 characters of its answer (RR-S097); whether the two AI readers ran is UNKNOWN. FACT: a SOFT_KILL has its own alert (KE-45), the heavier state has none. FACT: for the broken capital sum the call that would bring a message stands in the code, and `main.py` does not wire it (TB-S051); the callback that module 34 names takes two arguments (MAIN L662) and the fund manager calls with one (FM L2511), so handing it over as it stands would end in an error line. For a failed write of the entry rows the operator gets a WARNING "ORDER REJECTED" for the symbol "unknown", while the entry is at the broker and the book is being flattened. The messages about a failed exit (A11) or a capital difference (A09) do not name the kill. The flatten's own messages do ("HARD_KILL EXIT FAILED", "HARD_KILL UNKNOWN PRODUCT", "HARD_KILL CO NOT CLOSED"; KS L1412-1427, L1460-1477, L1508-1519), but they come only for a position that it cannot close as planned, for a refused exit after two hours at the earliest; a flatten that crashes, that cannot read the trades (KE-08) or that ends well sends none (KS L1237-1256).
+#F BK-07 | Result and classification
+ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: for the broken capital sum (b) fails (a mechanism that is not wired); for the others (a) fails: no code sends this message, and the "alerter elsewhere" does not exist. Not given.
+#F BK-07 | Severity or impact
+not minor: entries stop and positions are closed, and the first message that is certain to name the kill comes with the evening report; the liveness check is silent under an active kill (RV-10). Occurrence: UNKNOWN / NOT ESTABLISHED.
+#F BK-07 | Owner
+A13; A09 (the callback that is not given); A14 (delivery); A15 (the three later readers).
+#F BK-07 | Cross-reference
+TB-P07; A11-58 (whether failures written only to logs were meant to reach Rama: answered OPEN, not asked again); A10 AX-06; A11 RQ-22 (the missing alert of a refused emergency exit is counted there); KE-14, KE-18; RV-15.
+#T BK-08
+When a kill cannot be stored, most callers neither try again nor tell the operator, and one tells the operator that the kill was made (ISSUE)
+#S BK-08 | Actual code path
+OP L1541-1560, L3804-3820;
+=>
+OP L1541-1560, L3802-3815;
+#S BK-08 | Actual behaviour and effective value
+in the API callback the message "API Failure Hard Kill" is sent although no kill exists, and the token message "No new orders will be placed" goes out before its kill is tried.
+=>
+in the API callback the message "API Failure Hard Kill" is sent although no kill exists, and two messages go out before their kill is tried: the token message "No new orders will be placed" and the daily-loss message "Closing all positions and halting new trades" (MAIN L780-792, L811-814), whose square-off also ends before any exit when its own kill cannot be stored (TB-S071).
+#S BK-08 | Result and classification
+(c) not established: no source names a failed write at a kill as a case that a caller handles, and none shows one. Not given.
+=>
+(c) not established: a failed write at a kill is not shown to arise under the documented set-up, and no source names it as a case that a caller handles. Not given.
+#F BK-08 | Cross-reference
+TB-P08; KE-05; A01 C27 (the skipped message, handed to A13 and answered here); A06 EV-04 and A12 EQ-04 (what a failing kill call does in the time-out branch of an entry and in the end-of-day run), kept.
+#S BK-09 | Area and flow
+the incident guide, the daily runbook, the runbook, the crash-test table and the comments of the configuration, for triggers and effects;
+=>
+the incident guide, the daily runbook, the runbook, the operator documents of April 2026, the crash-test table, the overview and schema texts and the comments of the configuration, for triggers and effects;
+#S BK-09 | Intended behaviour and source
+and "System halts completely after closure" (IS-155), against Rama's rule
+=>
+and "System halts completely after closure" (IS-155), "HARD_KILL (close everything)" and "blocks everything and flattens the book" (IS-263), against Rama's rule
+#S BK-09 | Intended behaviour and source
+"SOFT_KILL" (IS-176). HISTORICAL.
+=>
+"SOFT_KILL" (IS-176). (9) The two kill commands of the operator documents of April 2026 (IS-260; BK-04). (10) A "Kill switch history" query on a table that holds one row (`docs/04_db_schema_reference.md` L330-333; KE-03, KE-17). HISTORICAL.
+#S BK-09 | Actual code path
+CFG L316, L362, L744; TB-S027, TB-S040, TB-S046.
+=>
+CFG L316, L362, L744; SCH L565-572; MAIN L669, L4060-4071; LF L626-667, L698-782; TB-S027, TB-S040, TB-S046.
+#S BK-09 | Actual behaviour and effective value
+FACT for (8): none of the 23 raise calls looks at whether a component still works (TB-S001); that nothing outside the process does either is A01 C25.
+=>
+FACT for (8): of the 23 raise calls only the live feed's look at whether a component still works (its connection, and a tick within 30 seconds once a first one has come, MAIN L669, TB-S044; its consumer thread, LF L663, not wired, TB-S045); none looks at the order monitor or the reconciler, which the document names. Whether their threads live is shown on `/health` (MAIN L4060-4071); nothing in the baseline acts on it (A01 C25). FACT for (9): the two addresses never existed (BK-04). FACT for (10): the query returns the last state only.
+#S BK-09 | Evidence
+TB-S001, TB-S002, TB-S032.
+=>
+TB-S001, TB-S002, TB-S032, TB-S044, TB-S045.
+#S BK-09 | Severity or impact
+(8) is not minor either: a component that stands still raises no kill; the others are minor.
+=>
+(8) is not minor either: a stopped order monitor or reconciler raises no kill; nor is (9): the written emergency procedure raises no kill; the others are minor.
+#F BK-09 | Owner
+A13 ((1) to (4), (8) to (10)); A04 ((5)), A02 and A05 ((6)), A02 and A12 ((7)), all unchanged; the documents belong to no topic (index rule 11).
+#S BK-09 | Cross-reference
+A12 EJ-08
+=>
+A01 C25, W-04 (no kill stops the process); A04-27 ((5), OPEN, not asked again); A06 WI-25; A12 EJ-08
+#F BK-10 | Intended behaviour and source
+not applicable. The legacy texts hold: five kills of June 2026, read from the service journal, three HARD_KILLs by the order placer after a refused leg (15-Jun 11:35:20, 16-Jun 10:00:22, 19-Jun 10:00:36) and two under the reason of the order monitor's breaker, "pre-market broker-auth failures" (16-Jun 04:30, 18-Jun 07:59; soft or hard is not said) (`docs/audit/orphan_adoption_forensics_22jul2026.md` L148-152, L262-273); a false automatic kill on 23-Jun-2026, when one broker refusal and two slippage refusals reached the limit of three without an outage (KS L838-842; `docs/SYSTEM_MAP.md` L1431-1441), after which FIX-191 let only connectivity errors count (KE-35); a count for 01 to 31-Jul-2026: the 15:15 kill on 20 of 20 trading days, one kill for missing exits on 01-Jul (a false one: the stop had just filled, ORC L2853-2861), no other trigger, five counted API failures, not in a row (`docs/audit/integrity_audit_2026.md` L2318-2345); the hard kill of 10-Aug-2026 at the start, by the capital check (FM L389-391, L1793-1800); kills for missing exits on 03-Sep-2026 (KS L148-152) and on 09-Sep-2026, the latter cleared by the start of 10-Sep-2026 at 08:15:21 (`docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md` L47-64); a rejected session at a start (IS-149); drift events of Rs 10,000 that the ladder did not act on (IS-116). They expect the 15:15 kill each day and no hard kill by drift or a failed commit (IS-060). HISTORICAL. For the counter as it stands at the baseline no text gives an occurrence.
+#S BK-10 | Evidence
+IV-S036.
+=>
+IV-S036; KS L838-842.
+#N bk_1.md
+##### BK-11 — The loss of the live feed's connection stops every new entry, although no part of the system uses the feed at the committed wiring (ISSUE)
+- **Area and flow:** the failure callback of the live feed (LF L416-424, L442-480; MAIN L657-685).
+- **Issue category:** weakness (a stop without a need); consistency across components (examined: failure handling).
+- **Intended behaviour and source:** a kill after the last reconnect attempt and for a gap above 10 minutes (IS-058, IS-086, IS-215), against the later decision of 25-Jul-2026 that the feed stays "DELIBERATELY DORMANT" and the comment that with nothing subscribed a missing tick "is not an anomaly" (IS-254). The legacy audit records the case (IA-P7-05 (b)): the feed's kill "can halt entries on behalf of a feed nothing consumes" (IS-254). HISTORICAL.
+- **Actual code path:** LF L416-424 (the gap), L442-480 (the reconnects used up, in market hours only), L731-734 (the check for missing ticks, which does ask for a subscription); OP L3404 (the only subscriber outside the tests); MAIN L2927-2938.
+- **Actual behaviour and effective value:** FACT: no token is subscribed at a start; only the exit retry subscribes one (TB-S044). FACT: neither path asks whether a token is subscribed before it raises the kill. INTERPRETATION: an outage of a connection that carries nothing ends the day's entries; as an emergency kill it also stops a restart of the same day (RV-07).
+- **Evidence:** TB-S044, TB-S045; the lines above.
+- **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (d) fails (the earlier sources want the kill). Not given.
+- **Severity or impact:** not minor: no entry for the rest of the day; not latent: an outage needs no other wiring. Occurrence: UNKNOWN / NOT ESTABLISHED (the legacy count for July 2026 names none, BK-10).
+- **Owner:** A13 (the kill); A05 (the feed: LF-05, LF-07, LF-17, unchanged).
+- **Cross-reference:** BK-39; RV-07; A05 LF-05, LF-07, LF-17.
+- **Rama:** not needed to classify.
+#S BK-31 | 5
+(the comment "close all positions" is A12 EJ-08;
+=>
+(the comment "close all positions" is A12 EJ-08; the time is not moved by a special session, A02 K-73, A01 C35, and none is configured; A04-23 stays OPEN;
+#C BK-32 | 2
+message, cancel of the pending entries, square-off, then SOFT_KILL "(not HARD_KILL ...)" (IS-041; the tests, IS-274); after a closed trade, on the realised loss (IS-163); 3 percent, one kill for both books (IS-052, IS-255); the figure counts one date only (IS-122)
+#C BK-32 | 5
+MATCH for the order and the limit; not for the first step: the square-off cancels no entry that works at the broker (A12 EQ-13, KNOWN DEFECT (provisional), kept). The figure is net of estimated charges (A04 CG-15, A11 GT-31, kept). The lock is A09 FL-10, the reset of the day's figure and the gap between the two kills are A12 EQ-07, kept; the text is BK-02, the halt that is lost is RV-13. Owner A13; A09, A12
+#C BK-33 | 5
+MATCH with decision 11 (it closes the older rule in percent of the capital, IS-100: HARD_KILL above 0.5 percent; the older texts with one source: IC-07; the inputs of the 09:15 comparison, a deposit (A01 C22, A01-12) and the count are A09 LR-02, LR-03, LR-14, the kill reason that names no cause is A09 LR-15, all kept; A09-57 and A09-60 stay OPEN). HISTORICAL: the legacy note of 03-Aug-2026 says that no step ever fired, because the only comparison with the broker's figure runs at 09:15, before the first entry (IS-251); the reconciler's own comparison with the broker later in the day raises no kill (A12 AR-42, kept), only its check of each reservation against the ledger does (check 7, TB-S050). Whether a difference should stop new trades is A12-05, OPEN, not asked again. Owner A13 (the kill); A09
+#C BK-34 | 5
+MATCH for the kill (what counts as a failed commit or a broken sum is A09 FL-06, FL-07, LR-05, LR-11; what the fill handler does next is A10 AL-15, A11 FP-36, kept); the failure callback that the same text asks for is not wired (BK-07). HISTORICAL: at the start of 10-Aug-2026 it fired on a wrong sum, not on a loss of capital; FIX 1 corrected the sum for delivery (FM L1793-1800), the intraday side is A09 LR-04, kept. Owner A13 (the kill); A09
+#C BK-35 | 5
+MATCH (its message is BK-07; a kill call that fails there is only logged, A10 AS-23, kept). Owner A13 (the kill); A10
+#C BK-36 | 3
+OP L2554-2577, L2850-2988, L3780-3815
+#C BK-36 | 5
+MATCH for the kill where the placer takes the exit for failed; the emergency exit before it runs at three of the 13 calls only (A11 FP-07, kept). No kill comes for a stop that waits in the last-price queue (three refused retries end in exit and kill; an entry older than 180 seconds is dropped with a WARNING, the reconciler's new stop being the backstop, OP L3510-3520; A11 RQ-40, GT-02), for a stop placed alone that cannot be watched (A11 FP-06) and on three latent routes (A11 RQ-18, RQ-28, FP-09). It comes although a stop works or may work in A11 RQ-11, FP-06, FP-40 and, latent, FP-01, FP-02, FP-05, FP-19 (a missing target of a cover order), RQ-29; all kept. INTERPRETATION: a HARD_KILL also flattens every other intraday position; the texts speak of a halt of the day and choose this kind by name. The older text is A10 AL-09 and A11 RQ-12. Other routes to it are A11 FP-27, LC-07, kept (A10-40, A11-04 and A11-09 stay OPEN). Owner A13 (the kill); A11
+#C BK-37 | 2
+SOFT_KILL and a CRITICAL (IS-222); the pre-live audit's "IF SL missing -> HALT SYSTEM", answered with a repair and an optional switch that was never built (IS-267); a refused emergency exit raises a SOFT_KILL only, "worth escalation" (IS-256)
+#C BK-37 | 5
+MATCH for the two cases. The kill comes also for a live stop that the broker's list did not show (A12 AR-25), when both reads fail (by design, A12 AR-40) and during a square-off (A12 AR-18); each later pass calls again, which does nothing under an active kill and raises it again after a clear (A12 AR-15; A11 GT-24, latent). The five soft kills that module 25 asks for on other findings of the reconciler (IS-085) are raised by no code: A12 AR-10, AR-13, AR-14, AR-17, AR-42; so a position without a local trade raises none (HISTORICAL: 10-Sep-2026, about two minutes, `docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md` L12-28). All kept. Owner A13 (the kill); A11, A12
+#C BK-38 | 2
+SOFT_KILL (IS-089, IS-170)
+#S BK-38 | 5
+what happens to the entry is A04 MO-13, A10 AL-02, AL-03, kept)
+=>
+what happens to the entry is A04 MO-13, A10 AL-02, AL-03; the list from which an order can be missing is A04 RD-07, A04-25; all kept)
+#S BK-39 | 5
+A02 K-30, A05 LF-16; the queue is LF-01, kept).
+=>
+A02 K-30, A05 LF-16; the queue is LF-01, A05-10, kept; what the connection does after an outage is A05 LF-05, LF-06, LF-07, kept; A05-15 stays OPEN); that the feed serves nothing at the committed wiring is BK-11.
+#C BK-42 | 5
+MATCH (only authentication errors count; a cycle that ends early neither adds nor sets back, TB-S026; A12 AR-03, AR-35, AR-51, kept). Owner A13; A12
+#S BK-43 | 5
+are A04 RL-01, RL-02, kept)
+=>
+are A04 RL-01, RL-02, kept; A04-27 stays OPEN)
+#C BK-44 | 2
+the strategy pause and the day limits refuse entries and raise no kill (IS-052, IS-056, IS-228; for the losing streak module 17, check 6 and RE10); the older design specification names the losing streak as a cause of a SOFT_KILL that ends with the new day (IS-099)
+#S BK-44 | 5
+MATCH for the separation:
+=>
+MATCH with the later sources for the separation:
+#S BK-44 | 5
+the streak is A09 RE-21, kept)
+=>
+what the governor counts is A09 GA-02, the streak is A09 RE-21, kept)
+#S BK-45 | 3
+OP L1541-1560, L3804-3820;
+=>
+OP L1541-1560, L3802-3815;

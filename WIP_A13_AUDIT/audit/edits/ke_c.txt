@@ -1,0 +1,8 @@
+#S KE-18 | Actual behaviour and effective value
+the retry lines say "trade sweep", the line
+=>
+the retry lines give "sweep" as the trade, the line
+#S KE-40 | 5
+is A04 PR-09, kept; the exits of such a trade elsewhere are A03 R-14 and A04 PR-14, kept)
+=>
+is A04 PR-09; that it is read from one order row without an order of rows is A03 R-14; what a cancelled bracket says about the position is A04 PR-14: all kept)

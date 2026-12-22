@@ -55,7 +55,7 @@
 - **Issue category:** logic and calculation; failure handling (alerts).
 - **Intended behaviour and source:** "escalate trades that could not be exited ... via CRITICAL Telegram, with a per-trade 5-min dedup" (KS L1479-1483, IS-028); the rule is written for messages "every retry cycle" and "during the retry loop" (KS L293-295, L1480-1483); the alert delivery contract of 09-Aug-2026: "A notification failure must ALWAYS remain observable" (IS-257). HISTORICAL.
 - **Actual code path:** KS L2010 (`"sweep"` as the trade ID of every swept position); KS L1492-1495 (the key is the trade ID).
-- **Actual behaviour and effective value:** FACT: the second and every further swept position that still fails at the limit is skipped, because the key "sweep" was stamped a moment before; the alert is sent once, at the limit, so the skipped ones are not sent later. FACT: the loop itself sends no message (KS L2031 is the only call), so for a trade with its own ID the five-minute rule never acts, and its only effect is this loss. FACT: the log names the symbols only when the exits first fail (KS L1985-1989, L2006-2008); the retry lines say "trade sweep", the line at the limit gives a number, and the closing line lists "sweep" once for each position (KS L2026-2040, L2133-2135, L1239-1244).
+- **Actual behaviour and effective value:** FACT: the second and every further swept position that still fails at the limit is skipped, because the key "sweep" was stamped a moment before; the alert is sent once, at the limit, so the skipped ones are not sent later. FACT: the loop itself sends no message (KS L2031 is the only call), so for a trade with its own ID the five-minute rule never acts, and its only effect is this loss. FACT: the log names the symbols only when the exits first fail (KS L1985-1989, L2006-2008); the retry lines give "sweep" as the trade, the line at the limit gives a number, and the closing line lists "sweep" once for each position (KS L2026-2040, L2133-2135, L1239-1244).
 - **Evidence:** KW-S056.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a), (b) and (d) hold; (c) fails: neither the code nor a source names several positions without a local trade at the limit. Not given.
 - **Severity or impact:** not minor: a CRITICAL message about an open position is lost. Occurrence: UNKNOWN / NOT ESTABLISHED.
@@ -86,7 +86,7 @@
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) fails (no code writes the value). Not given.
 - **Severity or impact:** minor for A13's part, the missing value: basis, no order or exit changes and the column is read by the dashboard and the backfill only (A12 AR-08); the CRITICAL message with the wrong cause is A12 AR-07.
 - **Owner:** A13 (the writer that the texts name); A12 (AR-08, the vocabulary and the booking, unchanged).
-- **Cross-reference:** A12 AR-07, AR-08 (which hand the question to A13), EQ-26; A11-68 (the same text, context); A03 R-01 and A09 GA-02 (the flatten writes only EXITING), kept.
+- **Cross-reference:** A12 AR-07, AR-08 (which hand the question to A13), EQ-26; A11-68 (the same text, context); A03 R-01 (the writers of the trade status) and A09 GA-02 (the flatten writes no closed trade, only EXITING), kept.
 - **Rama:** not needed.
 
 ##### KE-21 — Nothing checks at a HARD_KILL that a spared delivery position has a live trigger at the broker, although the decision that spares it asks for this check and for a CRITICAL (ISSUE)

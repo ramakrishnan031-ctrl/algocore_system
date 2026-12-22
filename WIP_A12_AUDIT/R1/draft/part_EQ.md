@@ -15,7 +15,7 @@
 | EM-P04 (EOD part) | no upper bound for the EOD due test; in-memory flag | EQ-21 | ISSUE; KNOWN DEFECT (provisional) |
 | EM-P07 (EOD part) | unused state machine; docstring order and step labels | EQ-16 | ISSUE (minor) |
 | EM-P08 | `auto_resume_kill_switch` not consumed; the resume rule | EQ-01 | ISSUE (latent part) |
-| EM-P09 | symbol-keyed, sign-dropping broker map; promotion read without product filter | EQ-09 | ISSUE (latent) |
+| EM-P09 | symbol-keyed, sign-dropping broker map; promotion read without product filter | EQ-09 | ISSUE, with latent parts; KNOWN DEFECT contested |
 | EM-P10 | LIMIT price to 2 decimals; adapter tick fallback 0.05 | EQ-10 | ISSUE (minor, latent) |
 | EM-P11 | EOD MARKET exits and promotions without `market_protection` | EQ-08 | ISSUE (OPEN FOR RAMA) |
 | EM-P12 | an order-row insert failure after a placed order counted as a failed exit | EQ-11 | ISSUE (latent) |
@@ -148,17 +148,17 @@
 - **Cross-reference:** EM-P11; SN-P11 (disposed of in section 8.2.1 to this record and AR-16); RC-P15 (AR-16). EQ-24 (the 15:15-15:20 window).
 - **Rama:** OPEN FOR RAMA: question Q-03 (whether EOD's MARKET fallback should exist at all, with protection, or be replaced by an escalation).
 
-##### EQ-09 — EOD keys broker quantities by symbol and drops the sign; the promotion re-reads positions with no product filter; two OPEN intraday trades in one symbol would each take the whole broker quantity; a direction other than "LONG" exits with BUY (ISSUE (latent))
+##### EQ-09 — EOD keys broker quantities by symbol and drops the sign; the promotion re-reads positions with no product filter; two OPEN intraday trades in one symbol would each take the whole broker quantity; a direction other than "LONG" exits with BUY (ISSUE, with latent parts; KNOWN DEFECT contested)
 - **Area and flow:** `_exit_open_positions` (EOD L1070-1094, L1257-1260, L1169) and `_promote_limits_to_market` (EOD L1612-1616).
 - **Issue category:** logic (sign and quantity); consistency across components (the reconciler defaults an empty direction to LONG, RC-S015) (examined: flow and state, weakness).
-- **Intended behaviour and source:** LD EOD6: side from direction, quantity from `qty_filled` (IS-095), replaced in the code by Audit 5.2: the broker's quantity when it was read (EOD L1053-1058, IS-196; IC-15); M25 RC19: positions carry product and side (IS-079); M-O5: "the E.5 broker-position filter re-queries broker truth so a retry cannot double-square" (IS-123). HISTORICAL.
+- **Intended behaviour and source:** LD EOD6: side from direction, quantity from `qty_filled` (IS-095), replaced in the code by Audit 5.2: the broker's quantity when it was read (EOD L1053-1058, IS-196; IC-15); M25 RC19: positions carry product and side (IS-079); M-O5: "the E.5 broker-position filter re-queries broker truth so a retry cannot double-square" (IS-123). HISTORICAL. FIX-015 in the same module: "EOD6 design mandates DELIVERY (CNC/NRML) positions are never touched ... we must exclude delivery to avoid using their qty or symbol presence" (EOD L1073-1077); the promotion's docstring: "Trades whose LIMIT fully filled during the grace window are skipped" (L1606-1607) (IS-236); the legacy item M-O4 on the promotion: "has no product filter" (04-Jul), "OPEN | 0 fix commits" (14-Jul), "LOW but LIVE NOW, not behind the delivery flip", consequence "HIGH (naked reverse ...)" (22-Jul) (IS-235); on the sign: H5b of 07-Aug and the 24-Jul note ("A mechanism that could take −1 → −2 would be a real defect regardless of size —", which goes on that the EOD path is not that mechanism for a correctly labelled short) (IS-231). HISTORICAL.
 - **Actual code path:** EOD L1070-1094 (`{symbol: abs(qty)}` for MIS and CO rows); L1257-1260 (broker quantity used when read); L1169 (SELL for "LONG", BUY otherwise); L1612-1616 (no product filter).
-- **Actual behaviour and effective value:** FACT: as stated in the title (EM-S049, EM-S052, EM-S057, EM-S059). INTERPRETATION: a broker position whose sign is opposite to the local direction (for example after an oversell) is exited in the local direction for its absolute size, doubling it; a promotion counts a CNC quantity of the same symbol; two trades in one symbol over-close.
+- **Actual behaviour and effective value:** FACT: as stated in the title (EM-S049, EM-S052, EM-S057, EM-S059). INTERPRETATION: a broker position whose sign is opposite to the local direction (for example after an oversell) is exited in the local direction for its absolute size, doubling it; a promotion counts a CNC quantity of the same symbol; two trades in one symbol over-close. INTERPRETATION (the promotion): when a LIMIT has filled in the grace window and the broker shows another row for the symbol (a human's CNC trade, or the -N row of a delivery sale of that day), the promotion takes that row for the remainder and sends a MIS MARKET order for its size in the exit direction (EOD L1612-1616, L1633-1641, L1663-1671). The residual sweep skips the symbol, because it was handled in the same fire (L1419, L1461).
 - **Evidence:** EM-S049, EM-S052, EM-S055, EM-S057, EM-S059; RC-S015.
-- **Result and classification:** ISSUE (latent). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (c) not established (a sign reversal, a same-symbol CNC position at 15:17 or two same-symbol intraday trades are not established under the documented set-up). Not given.
-- **Severity or impact:** latent: basis — each case needs a state (reversed position, same-symbol delivery position, two trades) that the committed admission rules are not established to produce (EM-U04).
+- **Result and classification:** ISSUE, with latent parts. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT contested for the promotion: (a), (b) and (d) hold (the filled-LIMIT test fails for certain when a second row exists; every source found says that nothing is to be sent); (c) holds if FIX-015's comment, the docstring and the 22-Jul record (HISTORICAL: the case can arise) are enough, and is not established under the reading that a same-symbol CNC position at 15:17 must be shown under the documented set-up. For the other parts: (c) not established (a sign reversal or two same-symbol intraday trades). Not given; both outcomes stated (section 15.3).
+- **Severity or impact:** not minor for the promotion: a position in the wrong direction after 15:17. Latent for the other parts: basis: each needs a state (a reversed position, two trades in one symbol) that the committed admission rules are not established to produce (EM-U04).
 - **Owner:** A12; A07, A09, A10 (admission of a second same-symbol trade; their records unchanged).
-- **Cross-reference:** EM-P09; EM-U04; AR-01 (the reconciler's symbol-keyed snapshot).
+- **Cross-reference:** EM-P09; EM-U04; AR-01 (the reconciler's symbol-keyed snapshot). AR-29 (the CNC row of a delivery sale).
 - **Rama:** not needed.
 
 ##### EQ-10 — EOD rounds its LIMIT price to two decimals and relies on the adapter's tick snap, whose fallback tick is 0.05 when the tick is unknown, while the residual exits price to the tick themselves (ISSUE (minor, latent))
@@ -379,7 +379,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered: (a) fails (nothing in EOD or MIS tests for the other exit; a missing guard is not a failing mechanism).
 - **Severity or impact:** not minor: duplicate exits and a reversed position are possible. Occurrence: UNKNOWN / NOT ESTABLISHED; the legacy wrote on 01-Aug-2026 "HARD_KILL has never fired" (`docs/MASTER_PENDING_01-Aug-2026.md` L1656, HISTORICAL).
 - **Owner:** A12 (EOD, MIS); A13 (the flatten, unchanged).
-- **Cross-reference:** EQ-18, EQ-20, EQ-34; AM-07; AR-07, AR-30, [[C-080]]; section 13 (a STUDY addition).
+- **Cross-reference:** EQ-18, EQ-20, EQ-34; AM-07; AR-07, AR-30, AR-26; section 13 (a STUDY addition).
 - **Rama:** not needed to classify.
 
 ##### EQ-27 — EOD places its exit although a protective leg may still be live: after a refused or raising leg cancel, after a failed read of the leg list, after an accepted cancel that nobody confirmed, and for an entry that filled during the pause (ISSUE)
@@ -449,12 +449,12 @@
 
 ### 6.6 Totals
 
-EQ records: ISSUE 28 (EQ-01 to EQ-21 and EQ-23 to EQ-29), UNKNOWN / NOT ESTABLISHED 1 (EQ-22), MATCH 15 (EQ-30, EQ-31 and EQ-33 to EQ-45). KNOWN DEFECT (provisional) given 2 (EQ-13, EQ-21), contested 3 (EQ-02, EQ-19, EQ-28). OPEN FOR RAMA 2 (EQ-08, EQ-17). The first version's MATCH row EQ-32 ("Cancelling pending intraday entries") was wrong and is withdrawn; its subject is EQ-13, and the ID is not used again.
+EQ records: ISSUE 28 (EQ-01 to EQ-21 and EQ-23 to EQ-29), UNKNOWN / NOT ESTABLISHED 1 (EQ-22), MATCH 15 (EQ-30, EQ-31 and EQ-33 to EQ-45). KNOWN DEFECT (provisional) given 2 (EQ-13, EQ-21), contested 4 (EQ-02, EQ-09, EQ-19, EQ-28). OPEN FOR RAMA 2 (EQ-08, EQ-17). The first version's MATCH row EQ-32 ("Cancelling pending intraday entries") was wrong and is withdrawn; its subject is EQ-13, and the ID is not used again.
 
 ### 6.7 Could not establish
 
 - The broker's answer to regular orders placed after 15:30 (EQ-21) and to unprotected MARKET orders on particular days (EQ-08; SN-U03).
-- Whether two same-symbol intraday trades can be admitted (EQ-09; EM-U04): A07, A09 and A10's.
+- Whether two same-symbol intraday trades can be admitted in any route (EQ-09; EM-U04): A07's, A09's and A10's; the legacy's Ruling 2 of 07-Aug-2026 allows one open position per symbol (IS-232, HISTORICAL).
 
 ### 6.8 Draft questions about intent for Rama (plain wording; not asked here)
 

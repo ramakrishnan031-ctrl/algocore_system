@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0, "/home/user/a12_work/audit/tools")
+from r1lib import Part
+P = Part("part_EQ.md")
+B, I, A, C, R, S, E, X, G, O = "Area and flow", "Intended behaviour and source", "Actual behaviour and effective value", "Actual code path", "Result and classification", "Severity or impact", "Evidence", "Cross-reference", "Issue category", "Owner"
+P.gsub("[[C-080]]", "AR-26")
+# EQ-09: C-137, C-149
+P.tsub("EQ-09", "(ISSUE (latent))", "(ISSUE, with latent parts; KNOWN DEFECT contested)")
+P.add("EQ-09", I, "FIX-015 in the same module: \"EOD6 design mandates DELIVERY (CNC/NRML) positions are never touched ... we must exclude delivery to avoid using their qty or symbol presence\" (EOD L1073-1077); the promotion's docstring: \"Trades whose LIMIT fully filled during the grace window are skipped\" (L1606-1607) (IS-236); the legacy item M-O4 on the promotion: \"has no product filter\" (04-Jul), \"OPEN | 0 fix commits\" (14-Jul), \"LOW but LIVE NOW, not behind the delivery flip\", consequence \"HIGH (naked reverse ...)\" (22-Jul) (IS-235); on the sign: H5b of 07-Aug and the 24-Jul note (\"A mechanism that could take −1 → −2 would be a real defect regardless of size —\", which goes on that the EOD path is not that mechanism for a correctly labelled short) (IS-231). HISTORICAL.")
+P.add("EQ-09", A, "INTERPRETATION (the promotion): when a LIMIT has filled in the grace window and the broker shows another row for the symbol (a human's CNC trade, or the -N row of a delivery sale of that day), the promotion takes that row for the remainder and sends a MIS MARKET order for its size in the exit direction (EOD L1612-1616, L1633-1641, L1663-1671). The residual sweep skips the symbol, because it was handled in the same fire (L1419, L1461).")
+P.set("EQ-09", R, "ISSUE, with latent parts. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT contested for the promotion: (a), (b) and (d) hold (the filled-LIMIT test fails for certain when a second row exists; every source found says that nothing is to be sent); (c) holds if FIX-015's comment, the docstring and the 22-Jul record (HISTORICAL: the case can arise) are enough, and is not established under the reading that a same-symbol CNC position at 15:17 must be shown under the documented set-up. For the other parts: (c) not established (a sign reversal or two same-symbol intraday trades). Not given; both outcomes stated (section 15.3).")
+P.set("EQ-09", S, "not minor for the promotion: a position in the wrong direction after 15:17. Latent for the other parts: basis: each needs a state (a reversed position, two trades in one symbol) that the committed admission rules are not established to produce (EM-U04).")
+P.add("EQ-09", X, "AR-29 (the CNC row of a delivery sale).")
+P.rset("EM-P09", P.t[P.row("EM-P09")[0]:P.row("EM-P09")[1]].replace("ISSUE (latent)", "ISSUE, with latent parts; KNOWN DEFECT contested"))
+P.gsub("contested 3 (EQ-02, EQ-19, EQ-28)", "contested 4 (EQ-02, EQ-09, EQ-19, EQ-28)")
+P.gsub("- Whether two same-symbol intraday trades can be admitted (EQ-09; EM-U04): A07, A09 and A10's.", "- Whether two same-symbol intraday trades can be admitted in any route (EQ-09; EM-U04): A07's, A09's and A10's; the legacy's Ruling 2 of 07-Aug-2026 allows one open position per symbol (IS-232, HISTORICAL).")
+P.save()

@@ -1,16 +1,16 @@
 A12 AUDIT - VERIFICATION OF THE CHECKER'S FINDINGS, HELPER A
 ============================================================
-Status: IN PROGRESS: 36 of 64 findings done (to C-036); later checkpoints add the rest.
+Status: IN PROGRESS: 48 of 64 findings done (to C-048); later checkpoints add the rest.
 Share: C-001 to C-058, C-131, C-132, C-133, C-136, C-143, C-146 (64 findings: parts AM and EQ; MIS, MST, MBL and EOD).
 Model: claude-opus-5-6 (Claude Opus 5.6, effort max).
-Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 12:06 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
+Start: 22-Dec-2026 11:43 IST. This checkpoint: 22-Dec-2026 12:17 IST. (Clock of the working machine: the web request for a Date header was refused by the machine's proxy; the clock agreed to the second with the server time inside GitHub's response headers at 11:50 and 11:52 IST.)
 Input files, SHA-256 as seen:
 - A12_AUDIT_2026-12-21.md  b9b34c82101b9dd14d298333ae54e503d5262645cfa64c8f32b8b591a58919f6
 - evidence/A12_AUDIT_INTENT_SOURCES_2026-12-21.md  b1100826f3ac34b4c093e0b5df67dbaa795b8b99259f8398c1d21a2f5d3055df
 - A12_AUDIT_CHECKER_FINDINGS_2026-12-21.txt  ba98643cb4222394589f2f64258cea519d6bd5cb98ecee00f4178362bf81fae2
 Baselines: legacy repository at 970aabf3 (read only); algocore_system at b3bea6fd.
 Short names of files as in AUDIT section 1.7. "Text" gives the words proposed for the AUDIT; IS-nnn, IC-nn, AM-nn and EQ-nn with letters stand for a new row or record whose number the lead gives.
-Verdicts so far: CONFIRMED 27, CONFIRMED WITH CORRECTION 9, NOT CONFIRMED 0. Grades: REQUIRED 24, MINOR 12.
+Verdicts so far: CONFIRMED 33, CONFIRMED WITH CORRECTION 15, NOT CONFIRMED 0. Grades: REQUIRED 35, MINOR 13.
 
 VERDICTS
 --------
@@ -177,7 +177,7 @@ C-033 | CONFIRMED WITH CORRECTION | REQUIRED
 Checked: AUDIT L696 (EQ-02), L534, L748, L852, L917, L930; A03_AUDIT_2026-11-10.md:2512, A10_AUDIT_2026-12-09.md:2069 and A11_AUDIT_2026-12-16.md:8942 all say that (b) fails where an interleaving is needed; A09_AUDIT_2026-12-06.md:76 and A10_AUDIT_2026-12-09.md:63 show the practice for contested readings.
 Correction: The list is not complete: AM-07 (i), AM-11, EQ-04 and EQ-13 use the same wide form. And passing (b) alone gives no KNOWN DEFECT: on the narrow reading only AM-08 and EQ-19 (the late fill) join EQ-02 with all four conditions.
 Text: Section 1.6, add: "Condition (b) and races. The approved A03 (R-08), A10 (AX-02) and A11 (GT-22) records say that (b) fails when the outcome needs an interleaving of threads or of a fill with a step. On that reading EQ-02, AM-08 and EQ-19 (the late fill) are not KNOWN DEFECTs. If the case is taken as "the interleaving has happened", all three meet the four conditions. This is a contested reading: both outcomes are stated in the three records, none is given, and the count is a range (section 14; section 15.3)."
-Per record on the narrow reading: AM-08 (a) to (d) hold; EQ-19, late fill, (a) to (d) hold, its failed-cancel part fails (d) (the comment "proceeding with MARKET anyway"); AM-07 (i), EQ-06, EQ-14, EQ-20: (a) fails (a missing guard is not a failing mechanism); AM-11: (a) fails (C-023); EQ-04: (d) fails (the comment at EOD L224-226 wants the retry); EQ-13: see C-045 and C-046.
+Per record on the narrow reading: AM-08 (a) to (d) hold; EQ-19, late fill, (a) to (d) hold, its failed-cancel part fails (d) (the comment "proceeding with MARKET anyway"); AM-07 (i), EQ-06, EQ-20: (a) fails (a missing guard is not a failing mechanism); EQ-14: see C-047; AM-11: (a) fails (C-023); EQ-04: (d) fails (the comment at EOD L224-226 wants the retry); EQ-13: see C-045 and C-046.
 Count for these records: AM-02 (C-004), AM-06 and EQ-21 given; EQ-02, AM-08 and EQ-19 contested: 3 to 6, before C-045 and the other shares.
 
 C-034 | CONFIRMED WITH CORRECTION | REQUIRED
@@ -210,3 +210,87 @@ Text: a new record:
 - Owner: A12 (the recovery); A01 and A13 (the gate and the clears, unchanged).
 - Cross-reference: EQ-03, EQ-21, EQ-42; EJ-08, EJ-10; A01 C7b; section 13 (STUDY addition).
 - Rama: not needed to classify.
+
+C-037 | CONFIRMED | REQUIRED
+Checked: main.py:2265-2290 (the clear, then `return 4` while a kill is active) stands before L3866 (the recovery); capital/kill_switch.py:389-404 (a scheduled kill is cleared only with no OPEN, PARTIAL or PENDING_FILL trade); orders/eod_squareoff.py:1879-1887; module_22_eod_squareoff.txt:265 reads as the finding quotes it.
+Text: EQ-42, source cell: "EOD9; LD EOD9; M22 L265: "Restart at 15:18 with no log row for today -> recovery fire" (IS-096, IS-075)". Result cell: "MATCH where the start passes the HALT gate: no kill of that day stored; or a scheduled kill with no OPEN, PARTIAL or PENDING_FILL trade left; or --resume. Otherwise no recovery fire occurs (the record of C-036). The missing `try` is EQ-03. Owner A12."
+
+C-038 | CONFIRMED | REQUIRED
+Checked: main.py:2000-2015 and L2157-2176 (starts only from 08:00 to before 18:15 unless bypassed), L2265-2290 (HALT gate), L3343-3380 (the MIS unit starts after the gates and before the recovery); orders/mis_autosquareoff.py:320-357 (no upper bound).
+Text: Title: "PASS_2 has no upper time bound and the pass flags are in memory: a process started on a trading day between 15:06 and 18:15 that passes the start gates runs PASS_2 at its first poll, after the 15:09 cutoff and after market close included (ISSUE)". Actual behaviour, add: "FACT: from 18:15 a start ends at once unless bypassed (MAIN L2157-2176). From 15:15 the HALT gate stops a start while a kill of that day is stored, unless it is a scheduled kill and no OPEN, PARTIAL or PENDING_FILL trade is left, or --resume is given (MAIN L2265-2290; KS L389-404). INTERPRETATION: after such a clear, the MIS positions PASS_2 can meet are human ones or ones whose trade has another status." (With C-007's text on the pass that finds no position.)
+
+C-039 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/eod_squareoff.py:1825-1877 (condition L1840, body L1861-1864), L290-312; main.py:2004-2015, L2262-2290, L3866, L3880, L3891, L4003, L4094-4100, L4129-4161; config/cron_registry.yaml:481-482; module_22_eod_squareoff.txt:267-268.
+Correction: Point (4) is no error. Between the late branch (MAIN L3866) and the scheduler's first check (L4094-4100) stand the startup reconcile, the sweep, the webhook start and a 2 s sleep, so "a few seconds later" is right. Point (6): the sentence itself is at EOD L1863. Point (1): the case also arises when the process went down between 15:15 and 15:17 with no OPEN, PARTIAL or PENDING_FILL trade left (the gate then clears the kill), or with --resume.
+Text: Title: "... the restart recovery declines to fire (and alerts "EOD Squareoff Missed" when the count of open intraday trades is not 0), but it leaves the day's flag unset, and the EOD scheduler's first poll a few seconds later runs the full fire ...".
+Sources: M22 L267-268: "Restart at 15:31 with no log row -> WARNING but no fire (past market close)"; the alert body: "Broker RMS will auto-squareoff. Review tomorrow." (EOD L1863). Supporting only: tests/unit/test_eod_squareoff.py:1126-1130 ("No fire must occur."; the test calls only the recovery, not the scheduler).
+Actual behaviour, end: "The soft kill and its resume, the WAL checkpoint, the P&L reset, the COMPLETE row, the event and the summary happen in any case; cancels, exits and failure marks only for trades still open after the startup reconcile (MAIN L3880) and, for exits, kept by the E.5 filter."
+(c): "... and it arises under the documented set-up when the process was down from before 15:15, or went down between 15:15 and 15:17 with no OPEN, PARTIAL or PENDING_FILL trade left, and starts between 15:30 and 18:15 (CRG L481-482 names the process being "down at 15:17", IS-061)." Last sentence of the test: "... possible at any later time while the process runs (it ends itself from 17:35 once flat, MAIN L4129-4156)". The result (KNOWN DEFECT, provisional) stands.
+
+C-040 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/eod_squareoff.py:358-362 and L224-226 (the two texts), L399-410 and L994-1000 (PASS 1 cancels the legs and writes CANCELLED), L1063 (unguarded read), L300-306 (the poll only logs); orders/order_reconciler.py:660-667, L999-1005, L3159-3404.
+Correction: "unprotected until the read succeeds" leaves out the reconciler. Every 15 s its G5b check finds no live SL row (PASS 1 wrote CANCELLED) and places a new stop, if its own reads work; the next try of PASS 1 cancels that stop again.
+Text: EQ-04: M-3 at "EOD L358-362", the comment at "EOD L224-226"; EQ-39 "M-3 (EOD L358-362, IS-016)"; IS-016 "L224-226" and "L358-362". Actual behaviour, add: "INTERPRETATION: when the failing step is PASS 2's store read (L1063), PASS 1 has already cancelled the SL and TGT legs; the open positions then have no stop and no exit until a later try reads them or the reconciler's next cycle places a new stop (G5b, ORC L999-1005, L3159-3404), which the next try cancels again. FACT: on the scheduled path nobody is alerted; the poll only logs the exception (L300-306)."
+
+C-041 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: config/system_config.yaml:71-73 (the sentence as quoted) and L80-81; orders/mis_autosquareoff.py:18-21; orders/eod_squareoff.py:1152-1350 and L1386-1407 (no test for the kind of stock). A search of the A12 files and of the legacy repository finds the 15:15-15:20 statement nowhere else.
+Correction: The lines are inside IS-051's range (L58-89); only its subject and every record leave the statement out. The same comment has the broker square these stocks off at 15:10-15:12, so by that text no such MIS position is left at 15:17; the finding does not say so.
+Text: a new record:
+- Title: EOD's exits at 15:17 fall in the 15:15-15:20 window in which, by the configuration's own comment, closing-auction (F&O-listed) stocks accept no orders, although 15:17 is called the "EMERGENCY BACKSTOP" (ISSUE; the real rule UNKNOWN / NOT ESTABLISHED)
+- Area and flow: PASS 2, the promotion and the residual sweep of the 15:17 fire (EOD L1027-1590), for F&O-listed equities.
+- Issue category: intended against actual (a configured time against its own stated external basis); consistency across sources.
+- Intended behaviour and source: CFG L49: "EOD ACCOUNTING + EMERGENCY BACKSTOP" (IS-050). CFG L71-73: "Published set: CAS 15:10-15:12 / non-CAS 15:25 / F&O 15:26 / MCX close-10m. CAS also accepts NO orders 15:15-15:20."; L80-81: CAS = "F&O-listed equities" (IS-051, subject to be extended). MIS L18-21: the continuous trading of these stocks "ends at 15:15" (IS-001). HISTORICAL.
+- Actual code path: MW L194-205 (one time for every symbol); EOD L1300-1308 (exits), L1392-1397 and L1663-1671 (promotions after 120 s).
+- Actual behaviour and effective value: FACT: EOD places its exits at 15:17 and its promotions about two minutes later for every open intraday trade, with no test for closing-auction stocks. INTERPRETATION: by the comment, orders for such a stock are refused at both times; by the same comment the broker has squared the position off by then, and E.5 drops the row. In either case the fire is no backstop for these stocks.
+- Evidence: EM-S005, EM-S051, EM-S058; the lines above.
+- Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the exit step); (c) not established (the exchange's and the broker's answer in that window). Not given.
+- Severity or impact: not established (it depends on that rule); not minor: it concerns exit orders.
+- Owner: A12.
+- Cross-reference: AM-10 (the broker's times), EQ-08, EQ-36; EM-U01; section 13 (STUDY addition).
+- Rama: not needed to classify.
+
+C-042 | CONFIRMED | REQUIRED
+Checked: docs/locked_decisions.yaml:1478-1479 ("Qty from qty_filled column."); orders/eod_squareoff.py:1053-1058 (Audit 5.2: "override row qty with the broker's truth ... on broker-fetch failure we fall back to the DB qty"), L1096-1103 (the E.5 comment, on the filter only), L1257-1260 (the code). M-O5 speaks only of the filter.
+Text: EQ-35, source cell: "the filter: M-O5 (IS-123) and the E.5 comment (EOD L1096-1103); the broker sizing: the Audit 5.2 docstring (EOD L1053-1058, IS-nnn). LD EOD6's "Qty from qty_filled column" (IS-095) is the earlier rule; the code uses it only when the broker read failed (IC-nn)". EQ-09, sources: "LD EOD6: side from direction, quantity from `qty_filled` (IS-095), replaced in the code by Audit 5.2: the broker's quantity when it was read (EOD L1053-1058, IS-nnn; IC-nn)". New IC row: "LD EOD6 (`qty_filled`) against the Audit 5.2 docstring (broker quantity) | the exit quantity | EQ-09, EQ-35". The results stay.
+
+C-043 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/eod_squareoff.py:1300-1350 (order in the `try`: placement, `track` L1313-1323, `pending_limits` L1326-1329, insert L1333-1350), L1398-1403, L1662-1716; broker/order_monitor.py:281-293 (`track` raises only for an ID already watched).
+Correction: A failed `track` has not "the same effect": it comes before the `pending_limits` entry, so that LIMIT is neither watched nor promoted. Only after a failed insert is the LIMIT watched and promoted.
+Text: Actual behaviour: "FACT: an exception after the order was placed marks the trade EOD_EXIT_FAILED and counts it failed although its exit works. After a failed `track` the LIMIT is neither watched nor promoted. After a failed insert it is watched and promoted without a row; if that promotion fails, the trade is counted failed a second time and one is taken from the succeeded count, to which it was never added (L1398-1403). The promotion's own `try` has the same defect: a MARKET order that was placed counts as a failed promotion when `track` or its insert fails (L1662-1716)." The result (ISSUE, latent) stays.
+
+C-044 | CONFIRMED | MINOR
+Checked: orders/eod_squareoff.py:1174-1177, L1209-1214 ("order_monitor will pick up CANCELLED + qty_filled=0 on poll"), L1216-1233 (no `track`); orders/order_reconciler.py:486-493 (the sweep needs a terminal trade); scripts/eod_cleanup.py:148-157; core/state_store.py:1074-1075 (a restart takes 'OPEN' rows).
+Text: Title: "... is written 'OPEN' with no broker ID of its own and is not tracked, although the comment says the order monitor will pick it up". Sources: "EOD L1174-1177 ("fall through to MARKET reverse"); EOD L1209-1214 (the order monitor picks the marker up on poll) (IS-018, extended)". Actual behaviour, add: "no poll of the running process moves the row; once the trade is terminal the stale-order sweep, or on a later day `eod_cleanup` (EC L148-157), sets it CANCELLED; after a restart the monitor polls an ID that is no broker order."
+
+C-045 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/order_placer.py:1060-1071 (the trade is set 'PENDING' before the broker call; only a failed write leaves PENDING_FILL); orders/order_manager.py:236 (the only write of 'PENDING_FILL' outside the tests); all writes of trades.status, none of which goes back to PENDING_FILL; core/state_store.py:1015-1039 (`t.status = 'PENDING_FILL'`); orders/eod_squareoff.py:873. I looked for a guard, a second reader and a later status write and found none. The A10 record (IC-027, AL-14) agrees.
+Correction: The 60 s entry timeout does not limit the window when the loss limit is broken by an SL or TGT fill. The callback then runs on the order monitor's own poll thread (EM-S039; OP L1767-1786, L2449; FM L1345-1361), so neither the timeout nor any fill is handled until the fire ends, up to about two minutes later. And a fourth unit test (tests/unit/test_eod_squareoff.py:1045-1123) uses a real store, but it creates the trade as PENDING_FILL and leaves out the FIX-071 step.
+Text: EQ-32 leaves the MATCH table; a new record, into which EQ-13 is merged (C-046):
+- Title: EOD's PASS 1 cancels no working entry order, whole or part-filled, because it reads trades in PENDING_FILL, while the trade of a working entry is PENDING (FIX-071) (ISSUE; KNOWN DEFECT (provisional))
+- Area and flow: `_cancel_pending_entries` (EOD L399-400, L864-945) in every fire; above all the mid-day `fire_now` of the daily-loss callback (MAIN L774-815).
+- Issue category: intended against actual; flow and state (a status that another step has replaced); consistency across components.
+- Intended behaviour and source: M22 EOD5 step 3: "Cancel all pending intraday entry orders" (L134) and its test "Pending INTRADAY orders cancelled" (L250) (IS-071, IS-075); LD EOD5 step 1 (IS-095); the callback's docstring and alert: "Cancel pending entries → Market-close all positions → SOFT_KILL" (MAIN L767, L787, IS-nnn); EOD L866: "Cancel all pending intraday entry orders" (IS-nnn). HISTORICAL.
+- Actual code path: OP L1060-1071 (PENDING before the broker call), L4637-4706 (the ENTRY row after it); `orders/order_manager.py` L236, L409-421 (OPEN at the fill), L709-716; SS L1015-1039; EOD L873-874.
+- Actual behaviour and effective value: FACT: the query returns no row for an entry that is working at the broker, unless the FIX-071 status write failed (a WARNING); PASS 1 then counts 0 entries, 0 failures. INTERPRETATION: a working entry stays live through the fire. If it fills before the residual sweep, that sweep may flatten it (EOD L1409-1423). If it fills later, a new position (with the stop and target that the fill handler places) stands after the "Market-close all positions", and when no failure was counted the 15:17 run is off for the day (EQ-07). At 15:17 the case needs an entry that outlived the 15:15 force close (OM L827-858).
+- Evidence: EM-S039, EM-S041, EM-S044, EM-S045; the lines above; A10 record IC-027, AL-14.
+- Result and classification: ISSUE; KNOWN DEFECT (provisional). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT test: (a) holds: PASS 1 and its query are the mechanism; (b) holds: `= 'PENDING_FILL'` can never match a trade that the placer has set to PENDING; (c) holds: every source names pending entries, and an entry can be working when the daily-loss callback fires; (d) holds: no source supports leaving it (FIX-182's comment, EOD L1409-1413, only deals with the consequence).
+- Severity or impact: not minor: orders and positions. Occurrence: UNKNOWN / NOT ESTABLISHED.
+- Owner: A12 (EOD's cancel); A03 (the query, P-07) and A10 (FIX-071), unchanged.
+- Cross-reference: EM-P14, EM-U03; EQ-06, EQ-07, EQ-14 (C-047), EQ-18; AR-14 (CHECK6's query has the same predicate, SS L1875-1901, L1897); A10 IC-027, AL-14; A03 P-07; A01 C23; section 13 (STUDY addition; also at RC-S044 and SN-S054).
+- Rama: not needed to classify.
+Counts from this finding alone: with EQ-13 merged, part EQ ISSUE 21, MATCH 15 (overall 66 and 53); with EQ-13 kept apart, ISSUE 22 and 67. One KNOWN DEFECT more: for the records of C-033, 4 to 7.
+
+C-046 | CONFIRMED | REQUIRED
+Checked: docs/design/terminal_state_write_guard_design_07jul2026.md:38 ("no production writer sets `status='PARTIAL'`"); my own search of every UPDATE and INSERT on trades finds none either; orders/order_manager.py:393-421 (a fill, whole or in part, sets OPEN); broker/order_monitor.py:910-940 (the ENTRY leg is cancelled at its first partial fill; after a refused cancel it is no longer watched). M22 L88-90 reads as the finding gives it.
+Text: EQ-13 is merged into C-045's record, with these sentences: "FACT: no code sets a trade to PARTIAL. A part-filled entry's trade is PENDING until the order monitor cancels the remainder at the first partial fill (OM L910-930) and the trade becomes OPEN. INTERPRETATION: if that cancel is refused, the order is no longer watched and the trade stays PENDING (OM L931-939), so neither PASS 1 nor PASS 2 sees it; only the residual sweep looks at the position." The M22 quote is then: "Cancels pending intraday orders first, then exits filled positions with staggered MARKET orders." (L88-90).
+
+C-047 | CONFIRMED WITH CORRECTION | REQUIRED
+Checked: orders/eod_squareoff.py:394-430 (FIX-063's text and pause), L884-910, L1409-1413; core/schema.sql:291-299 (the trigger refuses any change away from CANCELLED); capital/fund_manager.py:935-939 and L1020-1028 (unknown reservation, ValueError, HARD_KILL); orders/order_placer.py:2118-2150; M22 L137-138; docs/locked_decisions.yaml:1530.
+Correction: "(c) holds" does not agree with point (4). At the baseline PASS 1 reaches this write only for a trade left in PENDING_FILL by a failed FIX-071 write, which the documented set-up does not produce; so (c) fails.
+Text: Sources: M22 L137-138: "On success: state_machine transition to CANCELLED, fund_manager.release(reservation_id, "EOD_CANCEL")"; LD EOD10: "ENTRY order cancellations update trades.status='CANCELLED' directly in DB."; FIX-063 (EOD L417-423): a fill that arrives as the cancel is sent shall "Appear in the OPEN positions query below" (IS-016); FIX-182 (EOD L1409-1413, IS-019).
+Actual behaviour: "FACT: CANCELLED is terminal (SCH L291-299), so after PASS 1's write a late fill can no longer be recorded as OPEN, and PASS 2 does not see it, against FIX-063's text. FACT: the fill handler then finds no reservation, and `commit_to_used` raises a HARD_KILL (FM L935-939, L1025), which EOD's own resume can clear (EQ-02). INTERPRETATION: the residual sweep may still flatten the position (EM-S060)."
+Test: "KNOWN DEFECT considered: (a) holds (FIX-063's pause and second read); (b) contested (a race, C-033); (c) fails (at the baseline the write is reached only after a failed FIX-071 write); (d) open (FIX-182's sweep handles the position). Not given." Severity: "latent: basis: as (c); otherwise not minor (stored status, capital, a kill)". C-033's line on EQ-14 now points here.
+
+C-048 | CONFIRMED | REQUIRED
+Checked: orders/eod_squareoff.py:576-582 ("EXITING covers a close still in flight at EOD"), L653-656 (""closed" now spans CLOSED / CLOSED_MANUAL / EXITING"), L671-674; docs/SYSTEM_MAP.md:1885-1897; core/schema.sql:155-157 (EXITING is "transitional").
+Text: Category: consistency across sources and components. Sources, add: "FIX-182, EOD L576-582: "EXITING covers a close still in flight at EOD"; L653-656: ""closed" now spans CLOSED / CLOSED_MANUAL / EXITING so manual and RMS closes appear in the summary" (IS-nnn)"; new IC row: "FIX-182 (EOD L576-582) against SYSTEM_MAP L1885-1897 and SCH L155-157 | whether EXITING counts as closed | EQ-15". Result: "ISSUE (a conflict between sources that the code resolves one way). FACT; HISTORICAL. KNOWN DEFECT considered: (a) holds (the status set is the mechanism and does what FIX-182 says); (d) fails (FIX-182 supports the outcome). Not given." (For the label see C-121.)

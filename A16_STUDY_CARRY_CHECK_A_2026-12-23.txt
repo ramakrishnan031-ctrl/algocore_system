@@ -1,7 +1,7 @@
 A16 STUDY: COMPARISON OF THE FINDINGS WITH THE CORRECTED TEXT, HELPER A
 Date of work (IST): 23-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only comparison (brief: A16_STUDY_CARRY_CHECK_BRIEF_2026-12-23.txt, Revision 1 of the texts).
 Part: findings A-001 to A-068, the notes of file A "Seen by the way in Helper B's part"; then part 4 for DG, HB and STUDY sections 2, 3, 4, 5 and 7.
-STATE: IN WORK (lines are written as soon as they stand).
+STATE: FINAL.
 Input: the 14 SHA-256 values of SHA256_LIST.txt all agree. Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb and records da2d1328ed07f44df92164b3a16bd2f93a44611b (git rev-parse HEAD), work trees clean.
 Short names as in findings file A: REG, CRG, GEN, CRON, HBT, OFF, DRF, WDG, POST, PRE, PCM. DG, HB, OF, SI, HT = the corrected evidence files; STUDY = the corrected STUDY.
 
@@ -111,3 +111,35 @@ R-A18 | MINOR | STUDY 4.3, special sessions, "on one that falls on a listed holi
 R-A19 | MINOR | STUDY 4.5, row "delayed", column Marker, "compares it with a plan, for two jobs" | the marker's time is compared for `fetch_daily_candles` only; for `reconstruct_excursions` it is the start time in the job's own table | ops/control_tower/freshness.py:82-85, 107-112; OF-S061 | "the time shows it; only the control tower's freshness check compares a time with a plan of its own, for two jobs: the marker's time for the daily candles, the start time in the job's own table for the excursions (OF-S061)"
 R-A20 | MINOR | STUDY 5.1, "The trading process stores one for the scanner row `pb01_capture`" | not to be understood without A06 or A18 | HB-S018; signals/webhook_receiver.py:775-803 | "The trading process stores one in rows of its own under the name `pb01_capture`, when the evening alert of one scanner could not be taken or brought nothing (HB-S018)."
 R-A21 | MINOR | STUDY 4.1, "the calendar folder of the common guard" | the common guard is explained only in 4.3 | STUDY 4.3 | "the calendar folder of the common calendar guard (4.3)"
+
+=== 4. COUNTS AND END ===
+Findings A-001 to A-068: FULL 64, PART 4 (A-011, A-019, A-030, A-047), MISSING 0; sum 68.
+Notes "Seen by the way in Helper B's part": six, all FULL (not in the counts).
+Remarks: REQUIRED 10 (R-A01 to R-A10), MINOR 11 (R-A11 to R-A21); sum 21.
+Two of the ten REQUIRED remarks correct numbers that came from my own first findings: R-A05 (A-044) and R-A03 (A-033).
+
+SHA-256 values seen (sha256sum, at the start and again at the end; the 14 input files all agree with SHA256_LIST.txt):
+cf6f89f2dad2257d933622dbf1db0987b763d662779d91ca1a421057cdb124a8  A16_STUDY_CARRY_CHECK_BRIEF_2026-12-23.txt
+2d07bcd115d2eaa9a84cc30a168be50ebaa5098169ad1423c26614a4c7266e49  A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md (DG)
+9fc09cb328aebb020276a160d332d322bdad2544d4ddc1ea8320a5ebaa434357  A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md (HB)
+57831308e3c98f2278d5f707e5f289eff50da431a0f088e25d57ffa39d2fac32  A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md (OF)
+9e30b6afa468c7c3d6bf10005f35986a042eca876352782820947509c035cac6  A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (HT)
+ff024d3925aa4eff0b7c7c29216c0b568a3aa557e917092766c31d7befa503d2  A16_SOURCE_FILE_INVENTORY_2026-12-23.md (SI)
+b98a03a8da40a6219ad1f5ba0b3061d6dae0b876e2ea2133afe2dedca75b0c2f  A16_STUDY_2026-12-23.md (STUDY)
+f1fd591860dbec3dedb7cc1bac030ed3ba03feafdd2bc0dee035fec5b5bcb571  A16_STUDY_CHECK_FINDINGS_A_2026-12-23.txt
+16c4aa660e1d30bb8b6c0217cd40009c7352f7497ce36e59dc017d7b591f359a  A16_STUDY_CHECK_FINDINGS_B_2026-12-23.txt
+387451a50553c650dafd83096c0218be4ada098a54f757012358a0d146f2804d  first_version DG
+bc1255410a2e7ad72e385d7fa2b359b65007efe363ccc301c5e6661c37b19c8f  first_version HB
+0206e89e41f23a20e9708766983d042a57de1cd33bb7c4d0e342175c3678a96f  first_version OF
+9ac2422e66dd8ac4f4a21aaa6d8edde0d2338b95dc5efce597845daa2e49b2e6  first_version HT
+5ff51518e909d65d2e1494bc17692632814b7b28ac22767199aed5251391bbda  first_version SI
+280e49921843ac2f5d6bebbdbb0d963310ff545b97de4487e7e2e10c0c7cbf1d  first_version STUDY
+
+Not checked, and why:
+- HT: not compared; not my part. OF and SI: read only at the places that my findings and notes name; new text there is Helper B's part. STUDY 1, 6 and 8 to 13: not read for part 4 (Helper B); R-A05 and R-A10 name a place there only because it follows from a point of my part.
+- Unchanged text of DG, HB and STUDY 2, 3, 4, 5, 7 that no finding touched: read once for sense, not checked again against the code.
+- The records of A01 to A13 and the project's record of 17-Sep-2026 (SI-S050 (h)) that the texts cite: not opened; the brief asks for the comparison with the findings.
+- The own test named in DG-S043 (the archive command with a missing file): not repeated; the statement was compared with the finding and with the lines of the hook.
+- Manual pages of cron, crontab and git: not opened (no web page allowed).
+- Nothing on the machine, no database, log, marker or installed crontab: none is in the baseline.
+Both source clones: HEAD as in the header and work trees clean at the end too.

@@ -26,3 +26,34 @@ A-013 | CONFIRMED | AU SD-42 (half-sentence gone), SD-41 (now cites it); IF IS-2
 A-014 | CONFIRMED | AU SD-10 behaviour and label test, SD-43 | OFF L68-72, L924-928, L939-940; CRG L157-161, L279-288 | -
 A-015 | CONFIRMED | AU SD-10 behaviour | GEN L192, L260 | -
 A-016 | CONFIRMED | AU SD-03 title, section 11 | CRG L115-124, L253-263, L290-309; ops/control_tower/freshness.py L17, L82-85, L107-112 | -
+A-017 | CONFIRMED | AU SD-11 behaviour and cross-reference | A04 AUDIT L1534-1546 (TT-05, the interpreter that the pre-flight uses); scripts/preflight/checks/broker.py L101-110; scripts/preflight/autofix.py L45, L89-109 | -
+A-018 | CONFIRMED | IF IC-01 | docs/CONFIG_GUIDE.md L488-489; docs/06_deployment_guide.md L130-134; DEPLOYMENT.md L143-160; docs/disaster_recovery.md L199-208 | -
+A-019 | CONFIRMED | IF IC-07 | read-only git dates: docs/first_day_live_runbook.md one commit, 03-Jun-2026; docs/RUNBOOK.md 11-Jun to 26-Aug-2026 | -
+A-020 | CONFIRMED | AU SD-14; IF IS-260, IC-06 | docs/v2_design_spec.md L242; docs/SYSTEM_MAP.md L631, L634; docs/03_daily_operations_runbook.md L85, L87 | -
+A-021 | CONFIRMED | AU SD-09 title, behaviour, severity, cross-reference; section 11; 4.1 (AU:194) and section 9 (AU:1166), row A12; JR-33, CW-42, 10.1 Q-01 | scripts/auto_refresh_token.py L343, L362-367, L379, L385; scripts/eod_verify.py L198-202, L221-227; scripts/eod_broker_reconcile.py L352-361, L410-420; core/system_manager.py L1312-1322, L1337-1341; OFF L874-879, L906-908, L928-929; A12 AUDIT EJ-09, L2069 | -
+A-022 | CONFIRMED | AU SD-04 category, behaviour, section 11 | DRF L70-71, L107; CRG L290-309 | -
+A-023 | CONFIRMED | AU SD-07 behaviour, severity | PRE L20-26, L49-51, L58-67 | -
+A-024 | OPEN | AU SD-06 behaviour (AU:404) and severity (AU:407), against CW-09, SD-32 | POST L31-39; CRG L166; OFF L404-416; DRF L106-119 | the condition is taken over, but "the notice comes at the latest on the next evening of a trading day" does not hold for a job that the new registry only disables: F-A02
+A-025 | CONFIRMED | AU SD-02 code path, behaviour, 5.5; section 8 (DG-S005) | ops/control_tower/freshness.py L17, L82-85, L107-117; core/config_loader.py L62-83, L179-188; scripts/liveness_probe.py L95-114; scripts/preflight/startup_hook.py L32; RND L287, L379, L626; the holiday reader L256, L279-282, L595 | -
+A-026 | CONFIRMED | AU SD-01; IF IS-337 | docs/audit/audit_05jul2026.md L196-197 | -
+A-027 | OPEN | AU SD-35, last cell (AU:538), against SD-05, JR-35 | CRG L22-28, L115-124, L169-176, L299-309; REG L139, L154; own script over REG | the list is taken over, but "without effect at today's values" is wrong for "a marker of two jobs": F-A03
+A-028 | CONFIRMED | AU CW-09 (AU:945) | GEN L198-204, L215-228; DRF L118-119, L162 | -
+A-029 | CONFIRMED | AU SD-04; IF IS-286, IC-03 | tests/unit/test_cron_registry.py L250-265 | -
+A-030 | CONFIRMED | AU SD-05; IF IS-005 | REG L125-154; A03 AUDIT L4254-4264 | -
+A-031 | CONFIRMED | AU SD-12; IF IS-203 | docs/phase_c_cutover_runbook.md L136-140; OFF L52-65; core/system_manager.py L404-409 | -
+A-032 | CONFIRMED | AU SD-13 | scripts/wal_checkpoint.py L4-12; core/system_manager.py L5-6; reports/daily_report.py L4, L10-13; REG L556-560; core/config_loader.py L69-70; CRON (16:16 and 16:20) | -
+A-033 | OPEN | AU SD-15 (right), section 8, DG-S047 (AU:1145) | docs/audit/audit_05jul2026.md L179-180, L192; docs/campaign_practices.md L1676-1681 | the added records are right; the date range names a record that DG-S047 itself holds (minor): F-A05
+A-034 | CONFIRMED | AU SD-41 | REG L125-155 | -
+A-035 | CONFIRMED | AU 1.4, 13.1, JR-17, section 8; IF IS-250 | docs/approvals/cron_officer/20-Jun-2026/README.md L19; docs/approvals/preflight/21-Jun-2026/AUTHENTIC/README.md L3-5, L17 | -
+A-036 | OPEN | AU section 3, "What the sources agree on" (AU:162), against JR-36, CW-37 | CRG L141-142; OFF L359-362; docs/audit/monitoring_hardening_15jul2026.md L92-102; tests/unit/test_f3_cron_drift_markers.py L50-64; DRF L72-79 | the condition is there, but its text "information only" is the officer's side alone, not agreed by the sources: F-A01
+A-037 | CONFIRMED | AU section 3 (AU:164), JR-10; IF IS-271 | docs/foundation_engineering_rules.md L203-214 | -
+A-038 | CONFIRMED | AU SD-07 result; IF IS-338 | PRE L10-13, L51 | -
+A-039 | CONFIRMED | AU SD-02 title, result, severity, section 11, section 12 (own count: 5 latent, SD 4) | freshness.py L107-117 (one value differs today, `cost_drift_check`) | -
+A-040 | CONFIRMED | AU SD-11 title, behaviour, severity, section 11 | deploy/systemd/trading-system.service L10-13; scripts/preflight/startup_hook.py L58-67; scripts/preflight/checks/broker.py L101-110 | -
+A-041 | CONFIRMED | AU section 8, first bullet (DG-S055) | own count of the shell lines of CRON | -
+A-042 | CONFIRMED | AU 2.3 | own script: every one of the 100 records stands in a row of the table, no unknown number | -
+A-043 | CONFIRMED | IF section 1 | own script: 278 rows, 13 groups | -
+A-044 | CONFIRMED | AU SD-10; IF IS-339 | GEN L250-251, L262-282 | -
+A-045 | CONFIRMED | AU SD-07 behaviour | GEN L181-182; DRF L103-109, L195 | -
+A-046 | CONFIRMED | AU SD-32 | DRF L106-108, L118-119 | -
+A-047 | CONFIRMED | AU SD-14; IF IC-08 | read-only git dates: crash-test index 11-Jun-2026; checklist 19 to 28-Jul-2026 | -

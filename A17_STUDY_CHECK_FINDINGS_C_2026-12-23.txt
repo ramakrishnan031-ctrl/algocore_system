@@ -1,5 +1,5 @@
 A17 STUDY CHECK - FINDINGS OF HELPER C (D-70, D3)
-Work date (IST): 23-Dec-2026. Read-only check. STATUS: WORK IN PROGRESS (not complete until the closing part says COMPLETE).
+Work date (IST): 23-Dec-2026. Read-only check. STATUS: COMPLETE (75 findings; closing part at the end).
 Part: evidence files FI and PI, STUDY header and sections 1, 2, 3 and 11 to 16.
 Format: ID | REQUIRED or MINOR | statement or section | what is wrong | evidence (file:line) | proposed text
 Legacy file references are to the baseline 970aabf3. PROJ = project folder of the machine, ACCT = account code. "AFR" Audit Findings
@@ -47,7 +47,7 @@ C-026 | MINOR | FI-S040, row "no encryption" | cites the older copy of the locke
 
 C-027 | MINOR | STUDY 1.9 | "are not used as sources for A17" says more than FI-S030, which allows what such a text says about the state of a service, a setting or a file's rights (used, for example, in UL-S060: SMAP L1365) | FI L151; STUDY L65 | add the exception
 
-PART 2 - STUDY HEADER, 1, 2, 3 (first findings)
+PART 2 - STUDY HEADER, 1, 2, 3
 
 C-011 | REQUIRED | STUDY 2, third bullet (L71); HD-S020; PI row 94 | "Deployment complete." is not printed "in every case": the hook ends with exit 1 when the project folder cannot be entered, and it prints only for a push to main | deploy/hooks/post-receive:32 (cd ... or exit 1), :39 | "is printed also after a checkout that failed and when the crontab was not installed; only when the project folder cannot be entered does the hook stop before it"
 
@@ -59,7 +59,7 @@ C-014 | REQUIRED | STUDY 13, FI-S040 | "the crash-test texts" are said to be lis
 
 C-015 | MINOR | STUDY header, "Source" | the list of external pages leaves out git, which 1.4 names and HD-S044 uses | STUDY L7, L34 | add git
 
-PART 3 - INHERITED ITEMS (PI) (first findings)
+PART 3 - INHERITED ITEMS (PI), THEN FURTHER FINDINGS ON ALL PARTS (in the order in which they were found)
 
 C-016 | REQUIRED | PI row 30 (A03 G-30) | "one guide sets those of .env": two guides do | DEPLOYMENT.md:128; docs/06_deployment_guide.md:60; DK-S025 | "two guides set those of .env"
 
@@ -97,7 +97,7 @@ C-042 | REQUIRED | PI-S001 and STUDY 12 ("R 60, A 31, C 10"); PI rows 26, 32, 57
 
 C-043 | REQUIRED | FI-S040, row "how a deploy runs" (joins C-024) | the range L1572-1674 of docs/campaign_practices.md ends inside paragraph D6.1; section D "DEPLOY" is L1569-1708. D6.1 has facts for hook and crontab: the post-receive hook prints its installation line "on every push"; on 06-Aug-2026 at 22:04 the live crontab was byte-identical with the committed file (148 lines, 46 commands); and a standing step before every push: record the hash of the live crontab, compare after | docs/campaign_practices.md:1569, 1670-1691 (A16 AUDIT IS-249 uses L1684-1687) | cite L1569-1708; add the standing step to HD-S074 as a rule that no file enforces
 
-C-044 | REQUIRED | HD-S070 ("every route that the baseline's own files describe"), STUDY 2 and 4, PI row 83 (A07 XS-04) | ways in which files or settings reached a machine, or were to reach it, outside the push are missing: (a) by hand on the machine: on 29-Aug-2026 `.env` and `config/system_config.yaml` were "patched manually, out-of-band" and live before the push; two files were "hand-patched" on the testing machine only (09-Sep-2026); (b) the Word manuals by `scp`, not by git; (c) as a plan of 10-Sep-2026 for the testing machine: "by direct copy (never a push)"; (d) older texts of April and May 2026: `git pull` in the folder on the machine, then a restart | UNPUSHED_LEDGER.md:1644-1650, 1707; core/account_registry.py:265-267; .gitignore:41-42 and docs/SYSTEM_MAP.md:1095, 1849; message of commit 305ed3c; docs/web_claude/06_live_operations/monday_commands_runbook.docx, table 4, row 4; docs/audit_2026-05-18_completed.md:118-125 | add a row "by hand, by copy or by `git pull`, outside the push (HISTORICAL)" and name (a) in PI row 83, where it is a dated example of Rama's statement
+C-044 | REQUIRED | HD-S070 ("every route that the baseline's own files describe"), STUDY 2 and 4, PI row 83 (A07 XS-04) | ways in which files or settings reached a machine, or were to reach it, outside the push are missing: (a) by hand on the machine: on 06-Jul-2026 config/scoring_weights.yaml was edited there in market hours, with a restart, and committed later; on 29-Aug-2026 `.env` and `config/system_config.yaml` were "patched manually, out-of-band" and live before the push; two files were "hand-patched" on the testing machine only (09-Sep-2026); (b) the Word manuals by `scp`, not by git; (c) as a plan of 10-Sep-2026 for the testing machine: "by direct copy (never a push)"; (d) older texts of April and May 2026: `git pull` in the folder on the machine, then a restart | docs/SYSTEM_MAP.md:1363; UNPUSHED_LEDGER.md:1644-1650, 1707; core/account_registry.py:265-267; .gitignore:41-42 and docs/SYSTEM_MAP.md:1095, 1849; message of commit 305ed3c; docs/web_claude/06_live_operations/monday_commands_runbook.docx, table 4, row 4; docs/audit_2026-05-18_completed.md:118-125 | add a row "by hand, by copy or by `git pull`, outside the push (HISTORICAL)" and name (a) in PI row 83, where the first two are dated examples of Rama's statement
 
 C-045 | REQUIRED | PI sections 4 to 6 (PI-S003, PI-S004, PI-S021), STUDY 12 | D-70 (A2)(c) also asks for "any other reference in the approved records to A17's subjects", listed and counted. The ledger took only records whose Owner names A17 and rows that hold the text "A17". 26 more AUDIT records name a file of A17 (or logrotate) in their text and stand nowhere: A01 B-34; A02 L-10, L-21, F-11, F-18; A03 D-04, D-05, D-06, R-11, E-04, E-11, E-45, G-04, G-10, G-17, G-18, G-25; A04 AU-02, AU-03, TT-04, TT-24, TT-26; A06 WI-05; A07 QS-15; A12 EQ-23; A16 SD-14. More speak of the unit or the firewall without a file name (A01 C2, C17, B-28, S-34, W-14; A02 X-01; A04 TT-15; A06 WA-01, WA-02; A13 RV-05), and so do two register entries (A01-02: exits 5 and 6 under the unit; A02-13: the bind that rests on the firewall, history OPEN) | D-70, field "Exact decision"; own scripts over the fourteen AUDITs; e.g. A04_AUDIT L1672-1682, L1830-1833; A12_AUDIT L1053-1062; A16_AUDIT L506; A03_AUDIT L3885; OIR L69, L601 | add one list (record, AUDIT line, file or subject, statement) with its count; those that bear on a later result of A17: A04 TT-15 (code 5 at the watcher), TT-26 (automatic start of the token watcher), A12 EQ-23 and A13 RV-05 (stop and restart), A16 SD-14, A03 E-45 (log retention), A02 X-01. Name A02-13 beside A06-06 in STUDY 15 (way of the webhook)
 
@@ -155,10 +155,83 @@ C-071 | REQUIRED | PI section 6, PI-S004, PI-S005 (D-70 A2(c)); PI row 12 (A02 F
 
 C-072 | REQUIRED | FI (no statement), STUDY 12 and 13, PI-S004 (joins C-034) | the check of the five older technical records on A17's subjects is neither made nor named as open, though four approved topics left it with A17 in writing: A01's check leaves eleven passages, wholly or in part, as "OUTSIDE A01 (A17)" (start mode, restart list, stop signal, repository against installed units, hook); A02's five; A03's five, among them the host's zone and the log rotation; A04's five. My comparison with the baseline: the passages fit, except two. (a) The dashboard's unit "exists only on the machine", "there is no file for it anywhere in the tree": the baseline has ops_dashboard/deployment/gui-dashboard.service (UL-S001). (b) For `.env` "the file's own comment in the unit is the only declaration of this dependency": the unit has no comment on it, and DEPLOYMENT.md declares it too (DK-S045). The one question that A01 puts to A17 ("3 4" in program comments and guides, 3 4 5 in the unit) is answered by UL-S013 and A01 C4. A16's record already corrected three more passages (pre-receive file, third end of the hook, `systemctl start` by a job) | algocore_system: A01_LEGACY_RECORDS_CHECK L60, L102-105, L110, L197, L201, L214, L221-222; A02's L172, L263, L273, L322-323; A03's L143, L287-288, L376, L413; A04's L203-204, L224, L227, L252; 03_STARTUP_RUNTIME_AND_SCHEDULER.md L32, L39; 03A_CRON_REGISTRY_TABLE.md L90; A16 RECONCILED record L225-227; Document 08, section 9, L137 ("the relevant topic document records the correction"). Baseline: deploy/systemd/trading-system.service:13-20; DEPLOYMENT.md:110-141 | one statement in FI with the passages, the answer and the two corrections, or "left to the RECONCILED TOPIC RECORD" as A13 did (IV-S043)
 
-C-073 | REQUIRED | HD-P01 "the rule has been written since May 2026"; FI-S040, row "when a push is forbidden" (joins C-024) | the written rule is older than the guard in the code: a playbook of 18-Apr-2026 says "Do not push code during market hours. Not even a comment fix." and "NEVER git push during market" (09:15 to 15:30). A01's approved evidence names this text and leaves the rule to A17; no checked file names its folder | docs/web_claude/06_live_operations/monday_paper_playbook.docx, paragraphs 8, 38, 44 (added by `37f6ba5`, 18-Apr-2026, never changed); git show c3ce214 -- deploy/post-receive (16-May-2026); A01_AUDIT_INTENT_SOURCES L1097 | "a written rule since April 2026, in code since `c3ce214` (16-May-2026)"; add the playbook to the row, and monday_commands_runbook.docx (table 4, row 4: both sides must show the same commit) to the row "how a deploy runs"
+C-073 | REQUIRED | HD-P01 "the rule has been written since May 2026"; FI-S040, row "when a push is forbidden" (joins C-024) | the written rule is older than the guard in the code: a playbook of 18-Apr-2026 says "Do not push code during market hours. Not even a comment fix." and "NEVER git push during market" (09:15 to 15:30). A17's own guide points to this playbook (DEPLOYMENT.md:205), and A01's approved evidence leaves the rule to A17; no checked file names it or its folder | docs/web_claude/06_live_operations/monday_paper_playbook.docx, paragraphs 8, 38, 44 (added by `37f6ba5`, 18-Apr-2026, never changed); git show c3ce214 -- deploy/post-receive (16-May-2026); A01_AUDIT_INTENT_SOURCES L1097 | "a written rule since April 2026, in code since `c3ce214` (16-May-2026)"; add the playbook to the row, and monday_commands_runbook.docx (table 4, row 4: both sides must show the same commit) to the row "how a deploy runs"
 
 C-074 | REQUIRED | PI header (c) "every other reference found", PI-S003, PI-S004 | two groups of lines that name A17 were not searched, and the ledger does not say so (C-071 names two more). (a) 101 lines of prose in the fourteen AUDITs, outside tables and Owner fields (12 of them, in A09, mean the assumption "A17"). Most belong to records in the ledger. Not held: A02 L2400 (K-16, the folder in which each process ran), A04 L840 and L1977 (environment of the scheduled scripts; the machine's zone and restarts, whether anything cleaned `/tmp`), A09 L1121, L3850 and L3852 (PD-16 and two open points that "the deployed files (A17)" would settle). (b) 345 lines of the STUDYs (67), the evidence files (249) and the checks of C-072 (29). Nearly all came into the AUDITs. Not held, beside C-072 and C-073: what three lists of intent sources left to A17: A02_AUDIT_INTENT_SOURCES L370 (key baseline, config/security.yaml L98-107; docs/decisions/ACTIONS_not_decisions.md L7, L11), A03_AUDIT_INTENT_SOURCES L348 (section D2 of the report of 27-Jul-2026; SMAP L80, L1355, L1363, L1375-1378), A06_AUDIT_INTENT_SOURCES L110 (IS-171, the firewall steps of April) | own scripts over the approved files; the lines named | name the two groups with their counts; add the points to the rows of section 6 on the machine and on deployed settings, and the three lists as one row (see C-075)
 
-C-075 | REQUIRED | FI-S040, rows "firewall and the webhook's port" and "log-in and ban settings"; UL-S039; STUDY 7 (L203-204) | sources are missing that change what the reader learns. (a) A second firewall stands outside the machine, the provider's own list of open ports; no checked file names it and no file of the baseline sets it. HISTORICAL: a step of 18-Apr-2026 asks the operator to open port 5000 there by hand for every address, besides the rule by `ufw` on the machine; a text of 04-Jun-2026 names ports 22, 5000 and 8080 as open there; the comment of the setting relies on it; A06's record keeps it as UNKNOWN. (b) UL-S039 leaves open which tool was in use, but three texts of July 2026 say iptables: 05-Jul ("verified", kept by `netfilter-persistent`, `ufw` inactive), 16-Jul ("no `ufw`"), 27-Jul ("There is no `ufw`"), as UL-S060 does; and L12 of the guide names only ports, its `ufw` lines are L174-182. (c) Port 22 was open to every address in July 2026; closing it to a private network was planned in four steps and "REFUSED 27-Jul-2026, deliberately" | docs/web_claude/05_deployment/step3_systemd_and_firewall.txt:16, 44-72, 309-313; docs/crash_test_info_04jun2026.md:326, 744-750, 818; config/system_config.yaml:328-335; A06 RECONCILED record L284; PATHS.md:262-263; docs/audit/audit_b_phase9_ops_phase10_security_16jul2026.md:132-151; docs/audit/operator_backup_and_ssh_27jul2026.md:91-141; docs/decisions/ACTIONS_not_decisions.md:17; docs/06_deployment_guide.md:12, 174-182 | add the sources to the two rows; STUDY 7, firewall: "the provider's own list stands before it, declared by no file"; log-in: "from any address in July 2026 (HISTORICAL)"; UL-S039: "iptables in July 2026 (HISTORICAL); at the baseline UNKNOWN / NOT ESTABLISHED"
+C-075 | REQUIRED | FI-S040, rows "firewall and the webhook's port" and "log-in and ban settings"; FI-S041 and STUDY 13 ("Seven subjects"); UL-S039; STUDY 7 (L203-204) | sources are missing that change what the reader learns. (a) A second firewall stands outside the machine, the provider's own list of open ports; no checked file names it and no file of the baseline sets it. HISTORICAL: a step of 18-Apr-2026 asks the operator to open port 5000 there by hand for every address, besides the rule by `ufw` on the machine; a text of 04-Jun-2026 names ports 22, 5000 and 8080 as open there; the comment of the setting relies on it; A06's record keeps it as UNKNOWN. (b) UL-S039 leaves open which tool was in use, but three texts of July 2026 say iptables: 05-Jul ("verified", kept by `netfilter-persistent`, `ufw` inactive), 16-Jul ("no `ufw`"), 27-Jul ("There is no `ufw`"), as UL-S060 does; and L12 of the guide names only ports, its `ufw` lines are L174-182. (c) Port 22 was open to every address in July 2026; closing it to a private network was planned in four steps and "REFUSED 27-Jul-2026, deliberately" | docs/web_claude/05_deployment/step3_systemd_and_firewall.txt:16, 44-72, 309-313; docs/crash_test_info_04jun2026.md:326, 744-750, 818; config/system_config.yaml:328-335; A06 RECONCILED record L284; PATHS.md:262-263; docs/audit/audit_b_phase9_ops_phase10_security_16jul2026.md:132-151; docs/audit/operator_backup_and_ssh_27jul2026.md:91-141; docs/decisions/ACTIONS_not_decisions.md:17; docs/06_deployment_guide.md:12, 174-182 | add the sources to the two rows; STUDY 7, firewall: "the provider's own list stands before it, declared by no file"; log-in: "from any address in July 2026 (HISTORICAL)"; UL-S039: "iptables in July 2026 (HISTORICAL); at the baseline UNKNOWN / NOT ESTABLISHED"; FI-S041: two more subjects on which the texts do not agree, the firewall tool (UL-S039) and the restart list, "3 4" or 3 4 5 (UL-S013, A01 C4), so nine in STUDY 13
 
-(more follows; PI-S001 to PI-S021 row by row, FI-S020 to FI-S041 and STUDY 11 to 16 are still being checked)
+PART 4 - CLOSING PART
+
+Findings: 75, C-001 to C-075, of them 59 REQUIRED and 16 MINOR (C-008, 010, 013, 015, 020, 026, 027, 032, 040, 041, 057, 058, 059, 064,
+065, 066). No number was withdrawn. The sources of all 75 were opened a second time before this part was written.
+
+Index by file (in brackets: named only in the proposed text)
+- UL: 010, (032), 034, 035, (038), 039, 040, (048), (050), 060, 066, 075
+- HD: 004, 005, 010, 011, (012), 024, 025, 034, 035, (042), (043), 044, 046, (056), (059), 066, 069, 070, 073
+- SG: 004, 007, 008, 033, 051, 052, 053, 062, 068, (071)
+- DK: (048), 052, 054, 058
+- FI: 001 to 007, 009, 010, 014, 018 to 024, 026, 033, 034, 036, 043, 046, 059, 072, 073, 075
+- PI: 011, 016, 017, 028 to 032, 034, 035, 037 to 042, 044 to 052, 055 to 058, 060, 062 to 064, 068, 070 to 072, 074
+- STUDY: 003, 006 to 008, 011 to 015, 021, 025, 027, 034 to 036, 039, 042, 044 to 046, 051 to 053, 058 to 061, 065 to 067, 072, 075
+
+4.1 Files seen, with SHA-256 (the same at the start and at the end of the check)
+- 2b369af2677a9a89bef5b39670a87434c00194cae4e1f2b01324a8b11737f44e  A16_SOURCE_REFRESH_REVIEW_AND_A17_INVESTIGATION_DIRECTION_2026-12-23.txt
+- ed514d89d1e876b8818668bed612427c74e48eb891a35137b82f24009ed31beb  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md
+- 8d79f9ed22862a4152c844299892d6b23f4cf3f965cf34406e156dc1a7679bab  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md
+- fdb138ee02d8f11cc4659a08745784babe007f3333b70783b628e9b93858fa55  A17_SECURITY_CONTROLS_2026-12-23.md
+- 08e6b0977f64a18680de396505f5eea3834446923a3e056c4ff49edd37e026e8  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md
+- 493fd59e571077b8f88c6bcff07a2b2a390f83bbb3923e45383f50548ff35b32  A17_SOURCE_FILE_INVENTORY_2026-12-23.md
+- 62e78a9e6a95e08ccd75781257c732d0be7b9d8c19498fa363242d44d99e6326  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md
+- 44d797c8751b0729578fd379d042a38870cd18796c245a5cf7124dd8143a0d91  A17_STUDY_2026-12-23.md
+
+4.2 Checked at the source without a finding
+- FI: FI-S001 (all 31 rows run again: lines, bytes, definitions, date, blob, SHA-256; the purpose of the three AI-tool files: C-046), FI-S002,
+  FI-S003, FI-S004; FI-S010, the 37 rows in which no finding names a gap (length, blob, owner, and the cited lines that I opened);
+  FI-S011 beside C-004, 006, 033 and 059; FI-S020, 14 of 16 rows; FI-S030; FI-S040, the rows units, security monitor and copy
+  protection, secrets, packages, the gate after a deploy; FI-S041 beside C-024 and C-075; FI-U01; FI-P02.
+- PI: section 2, the 73 rows not named in a finding: all but 1, 4, 10, 11, 12, 14, 17, 26, 29, 30, 32, 33, 35, 44, 51, 57, 74, 75, 81, 83,
+  85, 89, 90, 91, 92, 94, 96, 97. Section 3, 12 of 14 rows (not A03-49, A04-13); 3.1, 3 of 4 (not A09-62). Section 4, 15 of 26 rows: all
+  but 4, 9, 11, 15, 17, 21 to 26. Section 5, title, line and statements of 18 of 19 rows (not row 10; the notes: C-042). Section 6, the rows
+  not named in C-035, 048, 049, 050 and 063. PI-S020, PI-P01.
+- STUDY: header beside C-015; 1.1, 1.2 beside C-003, 1.4 beside C-006, 1.5 to 1.8 (the ten questions of the direction are mapped; every
+  sub-question of questions 1, 9 and 10 has an answer beside C-006 and C-067, those of 2 to 8 have a place in sections 4 to 10);
+  section 2, the bullets and table rows not named; section 3 (groups and sums); section 11, limits 5, 5, 10 and 15 minutes and the rows
+  not named; section 12, all counts beside the notes (C-042); section 13 beside C-014, 021 and 075; section 14, the list agrees with
+  every U statement; section 15, every "none" tested against all 528 entries of the Open Issues Register, and the statuses of A01-04,
+  A01-20, A02-09, A03-05, A03-46, A04-17, A06-06, A06-07 and A16-06; section 16, ID ranges.
+- All files: no statement ID is used twice; every statement that another file cites exists. Labels: no ISSUE, MATCH or KNOWN DEFECT as a
+  result of A17's own. Own scan for addresses, e-mail, account codes, fingerprints, home paths and session links: nothing beside C-066.
+- Neutrality: nothing found that decides for Rama or opens an earlier answer again.
+
+4.3 Counts derived again with scripts of my own
+- FI-S001: 31 files, 3,762 lines, 168,247 bytes, 84 definitions, 6 classes: right. FI-S004: four executable files: right.
+- FI-S010: 49 rows are listed; 53 are needed (52 with an owner, 1 without): C-003.
+- FI-S020: 16 files and all numbers of test functions: right. FI-S040: 474 files right; 173 not reproducible (157, or 158): C-021.
+- PI-S001: 101 (A01 11, A02 3, A03 23, A04 14, A05 10, A06 19, A07 3, A08 5, A09 2, A13 2, A16 9), 90 with and 11 without a row in the
+  Audit Findings Register: right. Notes R 60, A 31, C 10 as written; R 66, A 31, C 4 by the file's own definition: C-042.
+- PI-S002: 528 entries; 14 name A17 as owner, 2 in another field; A09-52 means the assumption: right.
+- PI-S003: 1,497 Owner fields, 104 name A17 (A01 11, A02 5, A03 30, A04 13, A05 11, A06 16, A07 2, A08 4, A09 1, A12 1, A13 2, A16 8);
+  78 belong to section 2, 26 to section 4: right. Notes R 17, A 2, C 7 as written; R 22, A 2, C 2: C-042.
+- PI-S004: 153 table rows = 43 + 24 + 86: right; of the 86, 37 (not 23) are hand-off rows for A17 alone: C-047.
+- PI-S005: ten rows, eight without the assumption: right. Not counted by the ledger: 7 paragraphs of that register, 58 lines of the
+  approved records outside the owner rows (C-071), 101 lines of prose in the AUDITs and 345 lines in STUDYs and evidence files (C-074).
+
+4.4 Not checked, and why
+- The content of the statements of UL, HD, SG and DK beyond "exists and supports the use" (helpers A and B), and STUDY 4 to 10 except where
+  a finding of this part touches them.
+- External pages other than logrotate's (one manual page and one public bug page were read).
+- Files excluded by D-07 were not opened; what the texts say of them rests on A02's approved records.
+- No legacy program or test was run. What was on the machines is UNKNOWN / NOT ESTABLISHED.
+
+4.5 Seen in passing in the files of the other helpers (opened at the source, not counted above)
+- UL-S031: the watchdog's commands stand in docs/disaster_recovery.md L211-213, not in L219-221 (those lines are the AI tool's step).
+- DK-S046 and STUDY 4.4 ("covers a unit and the crontab"), also the table of STUDY 4.1: the way-back table of DEPLOYMENT.md has three more
+  rows, the log rotation (L216: remove the file), the accounts file and the broker limits (L218-219: the older text from git), and below it
+  the program files (L221-222: `git revert` and a new push); so in 4.1 the log rotation has a way back in the guide, not "none".
+
+4.6 Method, with its small deviations
+- Legacy files were read as text from the plain copy; history by git log and git show on named files. Beyond the brief's list, read only:
+  a few `git cat-file` and `git rev-parse` in the clone, one `git status` and one `git rev-parse` in algocore_system, `git log` for commit
+  messages without a file name; a few times Python took its text from standard input. Nothing outside this folder was written, no legacy
+  text was run, no machine or endpoint was contacted.

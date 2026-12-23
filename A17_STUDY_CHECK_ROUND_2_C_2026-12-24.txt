@@ -76,7 +76,7 @@ C-055 | FULL | PI L187 | A04_AUDIT L1638; main.py:2544-2552; deploy/systemd/trad
 C-056 | FULL | PI L185 | HD-S032, HD-S070; docs/06_deployment_guide.md:43; docs/disaster_recovery.md:196 | -
 C-057 | FULL | PI L181 | scripts/copy_gate.py:245-263; scripts/request_copy.py:57, 74, 89, 109 | -
 C-058 | PART | DK-S051, ST L86, L214 right; PI L196 (section 4, row 26, which the finding names) unchanged | docs/web_claude/05_deployment/step2_vm_venv_and_first_run.txt:326-327; step3_systemd_and_firewall.txt:195-196, 377-379; docs/06_deployment_guide.md:27; no file of a step 1 in the folder or its history | "compared by nothing" -> see below (MINOR)
-C-059 | FULL | ST L305, L308, L309; FI-S011 | HD-S024, HD-S028, HD-S056 and their lines | -
+C-059 | PART | ST L305, L308, L309; FI-S011 (FI L134, L137, L138) | HD-S024, HD-S028, HD-S056 and their lines; .gitignore:35-39 | the STUDY's rows are right; the row A05 of FI-S011 (FI L134) says that a push "gives its instrument-direction file the committed text again": the file is config/instruments.csv, the daily instrument file, and only until 21-Jun-2026 (HD-S028, ST L305) -> see below (line changed after a second reading; first written as FULL)
 C-060 | PART | ST L79, UL-S013, PI L31, L47, L121, L162 right; PI-P02 (L300) not | Open Issues Register A01-04 (Evidence, Impact, Resolution 1), A01-09 (Evidence); deploy/systemd/trading-system.service:33-35 | PI-P02 still says "restarts without a limit" -> see below (MINOR)
 C-061 | FULL | ST L82 | scripts/copy_gate.py:201-242; deploy/security/bin/copy-guard:33-37 | -
 C-062 | FULL | SG-S051, PI L213 | scripts/copy_gate.py:325-342, 345-364; scripts/request_copy.py:120, 129-130; deploy/security/install_copy_protection.sh:65 | -

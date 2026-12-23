@@ -1,0 +1,59 @@
+A16 AUDIT, FINAL CHECK, HELPER C: findings C-001 to C-047; changed lines of AUDIT sections 7, 10, 11, 13, 14 and of intent sources 2.3, 2.8, 2.10, IC-17 to IC-24
+Date: 23-Dec-2026 (IST). Helper C (Claude Opus 5.6). Read-only check. Short names (REG, CRG, GEN, CRON, HBT, OFF, RND, DRF, WDG, WTM, WSV) as in the AUDIT, section 1.7. PROJ = project folder of the machine, ACCT = account code.
+SHA-256 of the two final files that were read (all 15 values of SHA256_LIST.txt checked at the start: equal):
+1fd71bf6a86cb9932489548a2311bf9c236f045f89012a8700fa40ac9dc577ab  A16_AUDIT_2026-12-23.md
+43e6ee76840048287949b45a8c4e3118bb6409ba7194770ee81be341cfb283cf  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md
+Baseline seen: legacy clone 970aabf3; algocore_system 7696aa92.
+
+PART 1. THE FINDINGS C-001 TO C-047
+Format: ID | CONFIRMED or OPEN | places read | source lines opened, or "-" | what is open, or "-"
+
+OPEN = at least one remaining finding of part 3 touches the text that this finding asked for. Section 11 (title, result, category, owner, Rama) was compared with every record by own script; "s11" stands for its row.
+C-001 | CONFIRMED | CW-04 title, behaviour; s11 | RND L187-189, L244-295, L343-344, L352-385, L530, L587-634; OFF L75-86, L706-714, L728-733 | -
+C-002 | CONFIRMED | CW-04 behaviour; SD-11 | OFF L144-151, L911-923; REG L198-211 | -
+C-003 | OPEN | CW-05 title, behaviour; s11; CW-34; 7.5 | scripts/preflight/report.py L397-421; scripts/preflight/orchestrator.py L8-11, L211-218; OFF L359-371, L418-434, L488-500, L728-733; CRON L58-64 | "did not report raises nothing" is too wide (it came from my own finding): F-C01
+C-004 | OPEN | CW-05 intended, result; IS-340, IS-341, IS-349 | orchestrator.py L8-11, L235-237; scripts/preflight/deliver.py L9-12; docs/SYSTEM_MAP.md L1565, L1569-1570; report.py L414 | all three passages, the sentence and the result are there; one row subject is wider than its source (MINOR): F-C05
+C-005 | CONFIRMED | CW-16 title; s11 | OFF L374-426; DRF L57-80; OF section 8 tables | -
+C-006 | CONFIRMED | CW-09 title, behaviour; s11 | DRF L103-129, L226-240; OFF L627-645, L934-945; GEN L198-228 | -
+C-007 | CONFIRMED | CW-44; CW-04 | RND L102-115, L201-241, L307-311, L455-463; search for callers (tests/unit/test_cron_officer_phase3.py L73-74 only) | -
+C-008 | CONFIRMED | CW-12 | OFF L144-151, L665-673, L934-944 | -
+C-009 | CONFIRMED | CW-20 behaviour | signals/signal_processor.py L955-963; strategies/control.py L67-117; config/system_config.yaml L142, L149, L155; broker/zerodha_adapter.py L593; OFF L474-476 | -
+C-010 | CONFIRMED | CW-15 title, path, behaviour, severity; s11 | scripts/preflight/startup_hook.py L29-32, L51-96; scripts/preflight/checks/services.py L44-46, L71-94; deploy/token_watcher.sh L14, L53-71; search for other checks of the service `cron` | -
+C-011 | CONFIRMED | CW-08 | DRF L132-140, L195; OFF L555-560, L628-645 | -
+C-012 | OPEN | CW-17 result; KD-5 | OFF L12, L291-340, L888-900; OF-S025 | the two readings are there and fair; "cannot be read" names the wrong one of two cases (MINOR): F-C06
+C-013 | CONFIRMED | CW-39, CW-19, IC-21 | REG L692; RND L338-342, L521-527; OFF L708-709 | -
+C-014 | CONFIRMED | CW-04, IS-343, IC-24, section 3 | docs/SYSTEM_MAP.md L1410-1411; RND L288-291, L609-619 | -
+C-015 | CONFIRMED | 13.1, IS-250, CW-44, JR-17, 1.4 | docs/approvals/cron_officer/20-Jun-2026/README.md L15-19; the three sample files (text) | -
+C-016 | CONFIRMED | CW-05 behaviour (the wait) | REG L262-277; orchestrator.py L65-79, L191-218; OFF L68-72, L924-928 | -
+C-017 | CONFIRMED | CW-35, CW-19 | OFF L347-356, L737; RND L206, L251, L304, L357 | -
+C-018 | CONFIRMED | CW-01 | OFF L588-617, L656-661 | -
+C-019 | CONFIRMED | CW-08, CW-35 | OFF L628-645, L677-678 | -
+C-020 | CONFIRMED | CW-03, Q-04, IS-345, IC-23, IS-015 | DRF L5, L229-234; REG L685, L695; quotation of IS-345 by script | -
+C-021 | CONFIRMED | IC-04, IC-22, IS-342, CW-02, CW-16 | docs/SYSTEM_MAP.md L1405; OFF L402-416 | -
+C-022 | CONFIRMED | 7.5; section 9 against the owner lines | - | -
+C-023 | CONFIRMED | CW-20 reading 2, IS-344, KD-6 | docs/CONFIG_GUIDE.md L16-21; OFF L461-476 | -
+C-024 | CONFIRMED | 13.1, JR-07, JR-17, Q-05 | - | -
+C-025 | CONFIRMED | Q-04 | REG flags, counted by own script | -
+C-026 | CONFIRMED | 10.3 against 4.1, 4.2, 4.3 (27 entries) | - | -
+C-027 | CONFIRMED | IS-081 | RND L194, L236-240 | -
+C-028 | CONFIRMED | CW-01, KD-3, IS-346, IS-347 | docs/SYSTEM_MAP.md L1621; deploy_done_15jul2026.md L101; integration_deploy_15jul2026.md L133-135 | -
+C-029 | OPEN | CW-11 title, behaviour | DRF L197, L203-210; alerts/telegram_notifier.py L288-297, L372-444, L567-591, L706-758; core/logger.py L266-274; core/state_store.py L398-405 | points (2) to (4) are right in the text; point (1) of my own finding was wrong and was taken over: F-C02
+C-030 | CONFIRMED | CW-02, CW-03, CW-13, CW-17, CW-18 | OFF L310-321, L647-652, L911-923; WDG L38-40 | -
+C-031 | CONFIRMED | CW-16 | - | -
+C-032 | CONFIRMED | CW-38 | config/system_config.yaml L383 | -
+C-033 | CONFIRMED | Q-01 | - | -
+C-034 | CONFIRMED | IS-324, IC-10, JR-01, Q-02 | quotations by script | -
+C-035 | OPEN | IS-234, IC-22, JR-07, JR-08, CW-16, CW-03 | docs/audit/alert_stream_fixes_26jul2026.md L265-277 | the row is right, and JR-07, JR-08, CW-16 have IS-060 or IS-174 beside it; CW-03, which the finding names, still gives the sentence on one job as a rule for all (MINOR): F-C04
+C-036 | CONFIRMED | CW-20 title, result; 4.1 row A07 SL-05; 4.3 row SL-04; s11 | A07 AUDIT SL-04, SL-05 (whole records) | -
+C-037 | OPEN | CW-21; s11; IS-243, IS-350 | OFF L144-151, L359-371, L689, L705-706, L870-871, L882-883; core/state_store.py L3327-3340; docs/decisions/ACTIONS_not_decisions.md L239-262 | the record is there with all points; the ground of its KNOWN DEFECT line (proposed by me) does not meet the rule: F-C03
+C-038 | CONFIRMED | CW-44 | RND L202, L301, L462; sample_clean_eod.html (6 in total, 5 done, 1 pending, "100%"; dryrun_friday_19jun.html: 57%) | -
+C-039 | CONFIRMED | CW-19, IS-342 | OFF L406-408, L926-927 | -
+C-040 | CONFIRMED | section 8 | registry flags by own script | -
+C-041 | CONFIRMED | CW-20 (the evening's sizing line) | OFF L503-513, L712; main.py L2839, L2855; docs/CONFIG_GUIDE.md L20-21 | -
+C-042 | CONFIRMED | CW-18 | OFF L359-371, L418-422, L647-654; registry flags by own script | -
+C-043 | CONFIRMED | CW-32, CW-17, CW-03 | OFF L291-340, L706-714; REG L682-683 | -
+C-044 | CONFIRMED | CW-06 severity | - | -
+C-045 | CONFIRMED | CW-20 | scripts/strategy_status.py L59-74; OFF L461-485 | -
+C-046 | CONFIRMED | CW-37, CW-19 | DRF L7-8, L72-79, L165-166 | -
+C-047 | CONFIRMED | IS-231, CW-01, CW-06 | quotations by script | -
+

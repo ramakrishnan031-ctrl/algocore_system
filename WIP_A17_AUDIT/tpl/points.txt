@@ -1,0 +1,60 @@
+UL-P01 | UN-01, UN-32
+UL-P02 | UN-02
+UL-P03 | UN-03
+UL-P04 | UN-04, UN-05, UN-35
+UL-P05 | UN-06
+UL-P06 | UN-07
+UL-P07 | DD-07
+HD-P01 | DH-01
+HD-P02 | DH-02
+HD-P03 | DH-03
+HD-P04 | DD-01
+HD-P05 | DH-05, DH-34
+HD-P06 | DH-07, DH-33
+HD-P07 | DH-01, DH-04
+HD-P08 | DH-11
+HD-P09 | DH-08
+HD-P10 | DH-06, DH-09
+SG-P01 | SE-01
+SG-P02 | SE-02
+SG-P03 | SE-03
+SG-P04 | SE-04
+SG-P05 | SE-05, SE-06
+SG-P06 | SE-07
+SG-P07 | UN-04, DH-08
+SG-P08 | SE-08
+SG-P09 | SE-09
+SG-P10 | SE-10
+SG-P11 | section 7.5: a hand-off to A19; no record, because the tests are A19's
+SG-P12 | SE-03 (two runs at one time; A03 G-08), DD-07 (the zone)
+DK-P01 | DD-04
+DK-P02 | DD-01
+DK-P03 | DD-02
+DK-P04 | DD-03
+DK-P05 | DD-05
+DK-P06 | UN-02
+DK-P07 | DD-06
+DK-P08 | DD-07
+DK-P09 | DD-08
+FI-P01 | section 3 and the intent-sources file
+FI-P02 | UN-08
+FI-P03 | section 8
+UL-U01 | UN-10
+UL-U02 | UN-10
+UL-U03 | UN-10
+UL-U04 | UN-10, UN-07
+HD-U01 | DH-12
+HD-U02 | DH-12
+HD-U03 | DH-12
+HD-U04 | DH-12
+SG-U01 | SE-13, SE-01
+SG-U02 | SE-13
+SG-U03 | SE-13, SE-02
+SG-U04 | SE-13
+SG-U05 | SE-13, SE-07
+DK-U01 | DD-10
+DK-U02 | DD-10
+DK-U03 | DD-10
+DK-U04 | DD-10
+DK-U05 | DD-10, DD-05
+FI-U01 | UN-10, DH-12, SE-13, DD-10

@@ -1,0 +1,45 @@
+UN-01 | `deploy/systemd/trading-system.service`; `deploy/token_watcher.sh` at the interface
+UN-02 | `deploy/systemd/trading-system.service`; `deploy/systemd/security-watcher.service`
+UN-03 | `deploy/systemd/token-watcher.service`
+UN-04 | `deploy/install_vm_services.sh`; the units without an installer
+UN-05 | `deploy/install_vm_services.sh` (firewall rule)
+UN-06 | `deploy/logrotate/trading-system`
+UN-07 | `deploy/setup_uptimerobot.md`; `scripts/healthcheck_server.py` at the interface
+UN-08 | the modes of hooks, guard, installer and watcher script in git
+UN-09 | `deploy/systemd/trading-system.service` (texts)
+UN-10 | the installed units, firewall, log rotation and monitor (runtime evidence)
+DH-01 | `deploy/hooks/pre-receive`; `deploy/hooks/market_hours_guard.sh`; `deploy/hooks/post-receive`
+DH-02 | `deploy/hooks/market_hours_guard.sh`; `scripts/deploy_preflight.py`; the operator documents
+DH-03 | `deploy/hooks/post-receive`
+DH-04 | `deploy/hooks/pre-receive`
+DH-05 | `deploy/hooks/secret_scan.py`; `deploy/hooks/pre-commit`
+DH-06 | the push route; `core/state_store.py` at the interface
+DH-07 | `scripts/deploy_assert.py`
+DH-08 | the routes onto a new machine; `deploy/security/` files
+DH-09 | the routes back; `DEPLOYMENT.md`
+DH-10 | `deploy/hooks/post-receive`; `docs/CONFIG_GUIDE.md`
+DH-11 | `deploy/tools/claude/`
+DH-12 | the installed hooks and the deployed commit (runtime evidence)
+SE-01 | `deploy/systemd/security-watcher.service`; `scripts/security_monitor.py`
+SE-02 | `scripts/security_monitor.py`; `deploy/security/trading-security.rules`
+SE-03 | `scripts/approve_ssh_keys.py`; `scripts/security_monitor.py`
+SE-04 | `config/security.yaml`; `scripts/security_monitor.py`; `deploy/security/trading-security.rules`
+SE-05 | `scripts/security_monitor.py`
+SE-06 | `scripts/copy_gate.py`; `scripts/request_copy.py`; `scripts/approve_ssh_keys.py`
+SE-07 | the log-in setting; `scripts/security_monitor.py`
+SE-08 | `scripts/copy_gate.py`; `scripts/request_copy.py`; `scripts/security_monitor.py`
+SE-09 | `scripts/request_copy.py`; `scripts/security_monitor.py`
+SE-10 | `scripts/security_monitor.py`
+SE-11 | `scripts/security_monitor.py`; `config/security.yaml`
+SE-12 | `scripts/security_monitor.py`
+SE-13 | the installed security controls (runtime evidence)
+DD-01 | `requirements.txt`; the push route; `utils/startup_checks.py` at the interface
+DD-02 | `requirements.txt`; the programs that import `ntplib` and `psutil`
+DD-03 | `requirements.txt`; `requirements-dev.txt`
+DD-04 | the Python environment; the guides
+DD-05 | `DEPLOYMENT.md`; `README.md`
+DD-06 | `DEPLOYMENT.md` (clock)
+DD-07 | the units with a time; `deploy/install_vm_services.sh`; the guides
+DD-08 | the guides on `.env`
+DD-09 | `requirements-dev.txt`; the dashboard's list at the interface
+DD-10 | the machine's packages, clock and environment (runtime evidence)

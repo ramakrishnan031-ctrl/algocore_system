@@ -6,10 +6,11 @@ def norm(s):
     s=re.sub(r'[*`_"\'“”‘’⛔⚠️⭐]','',s); s=s.replace('—','-').replace('–','-').replace('--','-').replace('→','->')
     s=re.sub(r'(?m)^\s*(#|>|\|)+','',s); s=re.sub(r'\s+',' ',s); return s.lower().strip()
 def files(r):
-    out=subprocess.run(['git','-C',r,'ls-files','-z'],capture_output=True).stdout.decode().split('\0')
-    bad=re.compile(r'(^|/)\.env|\.local\.yaml$|token[^/]*\.json$|config/accounts\.csv$')
+    if (pathlib.Path(r)/'.git').exists(): out=subprocess.run(['git','-C',r,'ls-files','-z'],capture_output=True).stdout.decode().split('\0')
+    else: out=[str(x.relative_to(r)) for x in pathlib.Path(r).rglob('*') if x.is_file()]
+    bad=re.compile(r'(^|/)\.env|\.local\.yaml$|token[^/]*\.json$|config/accounts\.csv$|step2_cleanup_env_files')
     for f in out:
-        if f and not bad.search(f) and ('hooks/' in f or f.rsplit('.',1)[-1] in('py','md','txt','yaml','yml','sh','service','sql','html','js','cron','timer')): yield f
+        if f and not bad.search(f) and ('hooks/' in f or 'security/bin/' in f or 'logrotate/' in f or f.rsplit('.',1)[-1] in('py','md','txt','yaml','yml','sh','service','sql','html','js','cron','timer','conf','local','rules','csv')): yield f
 corpus=[]
 for r in (legacy,proj):
     for f in files(r):

@@ -4,7 +4,7 @@ H=open(sys.argv[1],encoding='utf-8').read()
 def sec(a,b): 
     i=H.index(a); return H[i:H.index(b,i)]
 led={}
-for a,b,c in (('## 2.','## 3.',1),('## 3.','### 3.1',0),('## 4.','## 5.',1)):
+for a,b,c in (('## 2.','## 3.',1),('## 3.','### 3.1',0),('## 4.','## 5.',1),('### 5.1','## 6.',1)):
     for l in sec(a,b).splitlines():
         x=[y.strip() for y in l.strip().strip('|').split(' | ')]
         if len(x)>5 and x[-1].strip(' |') in 'ARC' and x[-1]: led[x[c]]=x[-1].strip(' |')

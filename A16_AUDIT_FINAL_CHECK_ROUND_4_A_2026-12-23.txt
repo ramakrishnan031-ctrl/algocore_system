@@ -1,0 +1,13 @@
+A16 AUDIT: LAST ROUND 4 ON THE FINISHED TEXT, HELPER A (part of the check of the assembled AUDIT, D-68)
+Date of work (IST): 23-Dec-2026, started 18:59. Helper A: Claude Opus 5.6, effort max. Read-only; the lead decides on every remark.
+
+INPUT READ (the SHA-256 values of all 15 files of r4/SHA256_LIST.txt were checked first: all equal)
+  228a2412496bfde01887e41a7f86154fc858580d2cb278067f897127e1c21672  A16_AUDIT_2026-12-23.md
+  a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md
+SOURCES (read only): legacy baseline at 970aabf3c78d777d9d34549e021f7c8e756c7bdb; project records at 7696aa926c598c6e69f93499576c0dd7fbd2ddc8.
+  Both commit IDs were read with git rev-parse and are equal to the brief.
+
+Short forms: AU:n = line n of the final AUDIT; IF:n = line n of the final intent-sources file; REG, CRG, GEN, CRON, OFF, DRF, WDG, WSV, POST as in AU section 1.7.
+OWN COMPARISON (own script, both versions word by word): 8 changed lines, AU:404, 405, 407, 409, 430, 431, 433, 587, the same as CHANGES_AUDIT_R4.diff;
+  1309 lines before and after; the intent-sources file is byte for byte that of rounds 2 and 3.
+

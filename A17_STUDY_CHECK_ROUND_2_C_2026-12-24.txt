@@ -1,0 +1,20 @@
+A17 STUDY CHECK, ROUND 2 - HELPER C (carry check and final check of the corrected text; D-70, D3)
+Work date (IST): 24-Dec-2026. Read-only. Part: findings C-001 to C-075; the changed text of FI and PI and of the STUDY header and
+sections 1, 2, 3 and 11 to 16; the agreement of the seven files with each other.
+STATUS: IN PROGRESS
+Format of part 1: ID | FULL, PART or MISSING | places read | source lines opened | what is open, or "-".
+Short names: UL units, HD hooks, SG security, DK dependencies, FI source inventory, PI ledger, ST the STUDY ("ST L87" is line 87 of the
+corrected file). PROJ = project folder of the machine, ACCT = account code. "OIR" Open Issues Register, "AFR" Audit Findings Register.
+Legacy lines are at the baseline 970aabf3; project records at 5e79fa42.
+
+SHA-256 of the seven files read (all equal to the list; the list stands beside the input folder, not in it):
+- UL f36b958374e89774185e7363617a195edfcc2ae952c3077795208f290e699d15  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md
+- HD a1a78a0410ce70d45a2af8f924232596951e8971d854a8b22ac9b87cbe7f6a4a  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md
+- SG d367be7e29be0806c9c850fbbf6fe0e1167dc7509ed64bb139b1ebcc9880e718  A17_SECURITY_CONTROLS_2026-12-23.md
+- DK 01453e2bf035495fc3a85235bd8fc71bb76771fcc426069a9d9b57c7baafc31b  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md
+- FI 974c00440e05364349c9317fef41423a0b7749d4a4e8d8830d3d99511a362854  A17_SOURCE_FILE_INVENTORY_2026-12-23.md
+- PI bf90a39cfedcf26d04aa13b8263adea83e1acff9696f7b8a115d253f3d71bbf4  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md
+- ST e6c76bbe33520b22ebbebe7f0517a6569fb0d0256968ebd2cd19eaecbc9103b2  A17_STUDY_2026-12-23.md
+
+PART 1 - THE FINDINGS OF ROUND 1, ONE BY ONE
+

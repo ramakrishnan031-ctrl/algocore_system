@@ -25,6 +25,9 @@ before every submission to ChatGPT.
 4. `A13_LESSONS_FOR_A14_TO_A20_2026-12-23.md`
    - Added after A13's closure commit: what was sent back and why, the closing sequence, Rama's standing choices and
      the reusable scripts. Read it before opening each topic from A14 to A20.
+5. `A16_LESSONS_FOR_A17_AND_LATER_2026-12-23.md`
+   - Added after A16 closed (89e118ae, PUSH VERIFIED): what was sent back and why, the last helper round on the final text, and the
+     newest scripts. Read it before opening A17 and each later topic (order: A17, A20, A18, A14, A15, A19; D-67).
 
 ## ChatGPT's practical tips (word for word)
 

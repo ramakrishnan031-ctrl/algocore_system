@@ -59,3 +59,31 @@ B-041 | FULL | DK-S025; STUDY 9 (last bullet) | DEP L128; 06 guide L60; step2 L6
 B-042 | FULL | DK-U04 | audit_05jul L170, L188; integrity audit L4289-4295 (names by kind only) | -
 B-043 | FULL | DK-S042, DK-S046; STUDY 4.4 | DEP whole (L7-12, L209-222, L360-361) | -
 B-044 | FULL | DK-S043 | DEP L26, L185-202, L277, L381-382; the crontab (46 job lines, L73); INS L40-47; RCP L7; list of `reports/` | -
+B-045 | FULL | DK-S044; HD-S031; STUDY 4.3 | git show 428f923 (23-Jun-2026 16:17); SMAP L427; POST L34-38 | -
+B-046 | FULL | DK-S047, DK-U05 | DEP L298-403; system_config.yaml L328-335; INS L40-47; c2 investigation L13; crash_test_info L323; integrity audit L4297; SMAP L1365. DEP L300-301 is left out, rightly (L381-382 and L401-403 say it); the tunnel lines of two older runbooks too (they tell a person what to look at, no state) | -
+B-047 | FULL | DK-S049, DK-P05; HD-S074; STUDY 2, 4.5, 6 | README L7-21; SMAP L1101 | -
+B-048 | FULL | DK-S050, DK-S051, DK-P08; SG-P12; STUDY 1.5, 2, 7.2, 15 | SMN L354-356, L490-494, L536, L550-552, L1351; token_watcher.sh L34-49; PRE L43 | -
+B-049 | FULL | DK-S052 | DEP L243-294; ct126.yaml L21, L46; ct127.yaml L21, L45 | -
+B-050 | FULL | DK-S053; STUDY 7.1 (row "clock") | PATHS.md L226; SMAP L1424; closure of 24-Apr-2026 L147 | -
+B-051 | FULL | DK-S054, DK-P03; STUDY 7.2 (third bullet) | startup_checks.py L414-430, L506-573, L1567-1575, L1630-1642; vm_health.py L23-24, L118-139; engine.py L309-330; clock_skew_probe.py L19-26; cron_registry.yaml L230-261; day_reconstruction_15jul L64. The older program without a schedule is left out of DK-S054, rightly; DK-S002 names its import | -
+B-052 | FULL | DK-S007 (last sentence), DK-S001 (row pyotp) | refresh_instruments.py L300; auto_refresh_token.py L87-89; REQ L15 | -
+B-053 | FULL | DK-S051 | step2 L326-327; step3 L195-196, L377-379; 06 guide L10, L27 (L10 is the same guide, left out, rightly) | -
+B-054 | PART | DK-S048, DK-S011, DK-S012; STUDY 7.1 (rows "the machine" and "operating system, Python") | git show 799480a, 97b8b23, 2f8d35c; docs/web_claude/README.md L149-151; step2 L14, L77-87; r12 enumeration L99-114 | The facts are right. The lines cited for four values hold three of them, not Python 3.14.3: R2-B10
+B-055 | PART | DK-S040; HD-S070 (row "First set-up"); STUDY 2, 4.5; FI-S001 (row DEP) | git log of DEP: 316b335, b4b7a7a, 53e61e2, 799480a, 97b8b23, c3ce214, 2f8d35c, 67850b8; README L9; DEP L298, L399-403 | FI-S001 still calls DEP "the guide of April 2026": R2-B14. The row of HD-S070 is about the steps of April and may stay
+B-056 | FULL | STUDY 7.1 (row "firewall"); UL-S039, UL-S060 | DEP L379-383; 06 guide L174-182; PATHS.md L262-263; audit_b L134; operator_backup L99-101. DEP L401 (port open for direct testing) is left out, rightly: it is what INS declares | -
+B-057 | FULL | STUDY 7.1 (first row); DK-S014, DK-S048 | DEP L3; SMAP L316, L1807; docs/web_claude/README.md L149-150; system_config.yaml L466; vm_health.py L19-22 | -
+B-058 | FULL | SG-S081; STUDY 7.1 (row "copy protection") | q8 forensics L24 | -
+B-059 | FULL | STUDY 7.3 (first bullet) | SG-S001; CPG L201-242; ASK L107-119 | -
+B-060 | FULL | SG-S018, SG-S031, SG-S068, SG-P04; STUDY 7.3 (third bullet) | security.yaml L30-42, L125-134; AUD L15-34; SMN L198-210; CPG L126-131, L177-184; G0 L196 | -
+B-061 | FULL | SG-S052, SG-S057, SG-P09; STUDY 10 (row "when something fails") | RCP L82-94, L102-113; CPG L186-198 | -
+B-062 | FULL | STUDY 10 (row "record that stays"); SG-S040 | SMN L1224-1295, L1389-1395; ASK L107-119; CPG L245-263; RCP L57, L74, L89, L109; DAS L86-95; DPF L142-169 | -
+B-063 | FULL | STUDY 10 (rows "reads", "checks", "writes", "rights", "ends with"); SG-S035, SG-S046 | SMN L26-27, L186-210, L555-609, L616-620, L1302; security.yaml L119; RCP L56-99, L108-111; CPG L270-300; ASK L115-126; DPF L112-139, L148-160 | -
+B-064 | FULL | STUDY 10 (first bullet after the table); SG-S017 | SMN L724-741, L754-768 | -
+B-065 | FULL | STUDY 9 (second bullet); DK-S022 | A02 evidence on configuration files L183, L257-312; A02 AUDIT L1563, L1577 | -
+B-066 | PART | STUDY 7.1 (rows "time zone", "clock", "log-in", "ban"); DK-S051, DK-U03 | STOP_PROCEDURE of 06-Aug L18; crash_test_info L776; SG-S003, SG-S080, SG-S081, SG-U02, SG-U05; own search of all texts for later readings | "last read on 06-Aug-2026" does not hold; my finding of round 1 gave this date and was wrong too. A text of 26-Aug-2026 has a later one: R2-B11. The other points are done
+B-067 | FULL | STUDY 10 (third bullet); SG-S047 | SMN L1310-1312, L1376-1382; ASK L132-138 | -
+B-068 | FULL | SG-S040 (last paragraph), SG-P12; STUDY 15 | SMN L616-627, L1358, L1377, L1391; ASK L121-126 | -
+B-069 | FULL | UL-S054, UL-U04; STUDY 7.1 (row "outside monitor") | sweep_done L130-132; f2_injection L48, L60; dd4f3f4; healthcheck_server.py L301 | -
+B-070 | FULL | SG-S086, SG-U04, SG-S084 | critical_alert_stream_audit L59-74, L117-128; alert_stream_fixes L36-50, L68-104; SMN L634-668 (which message is which check) | -
+B-071 | FULL | DK-S005, DK-S002; STUDY 8 (first bullet) | run_tests.py L14; own count: `pytest` imported in 230 places in 210 files under `tests/`, in 11 of the dashboard and once elsewhere; own search: no caller of `pytest-cov` | -
+

@@ -4,7 +4,7 @@ IS-061 | SMN L9-24 | the list of ten checks with a severity for each
 IS-062 | SMN~26 | the log is read through the "group `adm`"
 IS-063 | SMN~43 | `--report`: "NO alerts, NO state writes"; `--baseline`: "capture current state as known-good (no alerts). Run once at setup."
 IS-064 | SEC~66 | the reason why the holiday check is in this program: "the one process that is always on"
-IS-065 | SMN~1048 | the rule for repeated messages: "every Finding.key encodes the IDENTITY of the condition"; "IT DOES NOT GO QUIET"
+IS-065 | SMN L1045-1049, L1052 | the rule for repeated messages: "every Finding.key encodes the IDENTITY of the condition"; "change to what is wrong produces a DIFFERENT key"; "IT DOES NOT GO QUIET"
 IS-066 | SMN~1210 | "every CRITICAL produces EXACTLY ONE sentinel"
 IS-067 | SMN~1398 | "exit 0 always (watcher must keep running); severity is in the alerts"
 IS-068 | SMN~827 | the check of copies: "Best-effort: silently no-ops if auditd/ausearch is unavailable"

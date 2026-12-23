@@ -125,5 +125,5 @@
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED.
 - **Severity or impact:** the records of this part speak of the committed files only.
 - **Owner:** A17.
-- **Cross-reference:** A01 B-40, A03 E-14, A13 RV-16, A16 SD-15 (kept); DH-10, SE-12, DD-09.
+- **Cross-reference:** A01 B-40, A03 E-14, A13 RV-16, A16 SD-15 (kept); DH-12, SE-13, DD-10.
 - **Rama:** not asked: recollections of events are not asked for.

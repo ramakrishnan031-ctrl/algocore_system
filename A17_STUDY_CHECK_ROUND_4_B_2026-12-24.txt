@@ -1,0 +1,34 @@
+A17 STUDY CHECK, ROUND 4 (LAST READING OF THE CHANGED LINES), HELPER B
+Date (IST): 24-Dec-2026. Read-only check by Claude Opus 5.6 (helper B), effort max, after A17_STUDY_CHECK_ROUND_4_BRIEF_2026-12-24.txt.
+Part: own remarks R3-B01 and R3-B02; the changed lines SG:105, DK:75 and STUDY:289.
+Legacy lines are those of commit 970aabf3; project records at 5e79fa42. Nothing of the legacy system was run, imported, tested or changed.
+
+SHA-256 OF THE SEVEN FILES READ (equal to SHA256_LIST.txt, checked before the first reading)
+d7b730a0a2b0caa1329beec18dd5f2606d1413cd74fbc27eee4cc9a5510aedbb  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md
+74d38b7edda9b6c32124c8034474a988810dac50382dd4a78ff39ea466c4a5e1  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md
+2c7d68e40285cf1da4773312e88dfe2b1a275889274d22cf44762032098602cc  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md
+5a4206d93e65c62760c5b8fafe843eb6414a78bd056bf9ad07bdd69d15087e97  A17_SECURITY_CONTROLS_2026-12-23.md
+43ec746e34e67a76be6a7f4e5d4aa76f099445d044e1287c149869efabc1745d  A17_SOURCE_FILE_INVENTORY_2026-12-23.md
+6db60919b114bcc1474e2494a8d63b3abea11754f5be30c716c5b51bd5456a2e  A17_STUDY_2026-12-23.md
+d42107d08831bf24b0eda32513766a2e81513275c59d4ed3cedf86d4acc3e526  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md
+The seven files of v3 have the values that round 3 recorded. CHANGES_V3_TO_V4.diff equals a diff of v3 and input made by myself: 16 changed lines.
+
+PART 1: MY REMARKS OF ROUND 3
+ID | YES or NO (carried) | where | what is open, or "-"
+R3-B01 | YES | STUDY:289 and SG:105, both in the proposed words; the old words stand nowhere in the seven files | -
+R3-B02 | YES | DK:75, with the full path in place of the short name; the old words stand nowhere in the seven files | -
+
+PART 2: THE CHANGED LINES
+file:line (statement) | OK or the ID of my remark | what I opened for it in this round, and what was compared
+SG:105 (SG-S057) | OK | CPG L79-98, L193-242, L270-322; RCP L50-113; CGD whole; RQC whole; alerts/telegram_notifier.py L81-102, L196-213, L271-297, L348-396, L398-444, L567-591; config/security.yaml L147-155; config/system_config.yaml L379-387. A missing name returns before the switch is read (L290-291 before L296); the switch is read below the folder of the start; "success" without sending (L375-382), so no file (CPG L290-292). The sender's own audit writes a log line only. Agrees with SG-S027, SG-S048, SG-P05, DK:66, PI section 2 row 14 and section 4 row 4
+DK:75 (DK-S025) | OK | the ten cited lines: DEP L128; docs/06_deployment_guide.md L60; step2_vm_venv_and_first_run.txt L62; security_items_scoped_25jul2026.md L43, L72; audit_05jul2026.md L170, L235; q8_vm_security_breach_forensics_14jul2026.md L26; integrity_audit_2026.md L4305 (its section is of 01-Aug-2026, L4275); ledger11_secrets_surface_measurement_04aug2026.md L72. Five dates and five reports in the same order; each line names 600. Own search again in the programs, units and settings: none sets or checks the rights of `.env`. Agrees with STUDY 9 (last bullet) and with SG:31, SG:113, SG:130, SG:135, HD:122, which name the same report by the same path
+STUDY:289 (10) | OK | as SG:105; SMN L1190, L1199-1221, L1387-1391; alerts/critical.py L91-92; the folder set in the alert watcher's unit (L16) and its setting (scripts/alert_watcher.py L501). The three conditions stand together ("not when ..., ... and ..."). Compared with the program's logic in all 16 combinations of names, folder, switch and Telegram's answer (own model, nothing imported): the new words fit all 16; the words of v3 did not fit the two with the names missing, which R3-B01 meant. Agrees with STUDY 1.5 ("can be lost without a sign") and STUDY 11 (A14)
+
+PART 3: REMARKS
+REMAINING FINDINGS: NONE.
+
+CLOSING
+The seven SHA-256 values were taken again at the end: equal to SHA256_LIST.txt.
+Own remarks of round 3: 2 YES, 0 NO. Changed lines: 3 read, 3 OK. Remarks: 0.
+Further checks by own scripts: the 296 statement IDs are the same as in v3, none is double, and none is named without being declared; the 19 legacy files opened for these lines equal commit 970aabf3 by their blob IDs.
+Not checked: the other 13 changed lines (parts of helpers A and C); what the programs do when they run (nothing was run); the files that D-07 excludes and step2_cleanup_env_files.txt (not opened, not searched); the machine (not contacted).

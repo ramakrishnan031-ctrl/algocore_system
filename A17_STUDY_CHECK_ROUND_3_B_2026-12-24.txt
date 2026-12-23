@@ -17,7 +17,7 @@ PART 1: MY POINTS OF ROUND 2, ONE BY ONE
 ID | YES or NO (carried) | where | what is open, or "-"
 R2-B01 | YES | SG-U01 (as proposed); SG-S024, SG-S083 and STUDY 2, 14 agree | -
 R2-B02 | YES | PI section 2, row 14, in the lead's own words (the value for all three, the folder for each, `PROJ` as the condition) | -
-R2-B03 | YES | SG-S027, SG-S057; STUDY 10, second bullet after the table; PI section 4, row 4 agrees | -
+R2-B03 | YES | SG-S027, SG-S057; STUDY 10, second bullet after the table; PI section 4, row 4 agrees | carried in my own words of round 2, but those words leave one condition out: R3-B01
 R2-B04 | YES | STUDY 10, first bullet after the table | -
 R2-B05 | YES | PI section 2, row 27: SG-S034 stands there now instead of SG-S016, which fits better (SG-S016 is about a change told once) | -
 R2-B06 | YES | SG-P11 | -
@@ -46,3 +46,55 @@ R2-B28 | YES | SG-S081; STUDY 7.1, row "ban after failed log-ins" | -
 R2-B29 | YES | DK-S025; STUDY 9, last bullet; STUDY 7.1 and 8 without "for a person" too | -
 R2-B30 | YES | SG-S065 ("As the reason for its one setting SSHD says"); DK-S012 ("the report of 25 July") | -
 R2-B31 | YES | UL section 0 (rule for "L"); SG-S027 (both places), SG-S068 (both), SG-S075; DK-S053 | -
+
+PART 2: EVERY CHANGED LINE OF MY FILES AND SECTIONS (36: SG 17, DK 10, STUDY 7.1 to 7.3, 8, 9 and 10: 9)
+file:line (statement) | OK or the ID of my remark | what I opened for it in this round. Short names as in UL section 0; reports without a folder are in docs/audit/.
+SG:7 (header) | OK | heading of SG section 8, STUDY header
+SG:66 (SG-S026) | OK | integrity_audit_2026.md L4301; SMN L686-700
+SG:67 (SG-S027) | OK | alerts/telegram_notifier.py L81-104, L271-297, L372-382; config/system_config.yaml L381, L387; SMN L1199-1221
+SG:92 (SG-S046) | OK | ASK L72-83, L121-130
+SG:99 (SG-S051) | OK | CPG L105-115, L156-165, L201-242; SMN L302-329, L774-779
+SG:100 (SG-S052) | OK | RCP L82-133; CPG L80-98, L186-191, L346-360; CGD L33-34
+SG:103 (SG-S055) | OK | docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md L202-211; CGD L10-18
+SG:105 (SG-S057) | R3-B01 | CPG L270-321; RCP L50-113; alerts/telegram_notifier.py L271-297, L372-382; CGD L33-34; RQC L8-9
+SG:113 (SG-S065) | OK | SSHD L1-13; q8 forensics report L84; SMAP L742-743; PATHS.md L153; operator_backup_and_ssh_27jul2026.md L91-141; docs/decisions/ACTIONS_not_decisions.md L17; integrity_audit_2026.md L4299, L4329
+SG:116 (SG-S068) | OK | AUD L1-45
+SG:125 (SG-S075) | OK | CPG L307-360; tests/unit/test_copy_gate.py whole
+SG:130 (SG-S081) | OK | SMAP L316; q8 forensics report L24, L76, L126
+SG:134 (SG-S086) | OK | critical_alert_stream_audit_25jul2026.md L59-74, L117-128; audit_05jul2026.md L171, L235; alert_stream_fixes_26jul2026.md L41-47, L72-79, L98-103
+SG:147 (SG-U01) | OK | messages of the commits 800d0c1, 7129b38, e3cb834 and cf6ecb8; SMAP L1807-1812; SG-S024, SG-S083
+SG:150 (SG-U04) | OK | config/security.yaml L106-112; the three reports of SG-S086; own search for the file's name
+SG:161 (SG-P07) | OK | SSHD L2-4; JAIL whole; SG-S065, SG-S066, UL-S027
+SG:165 (SG-P11) | OK | SG-S075
+DK:40 (DK-S009) | OK | SMAP L402-404, L1950-1958; fix4_requirements_split.txt L5-7, L78-79; day_reconstruction_15jul2026.md L73; UNPUSHED_LEDGER.md L3492-3493; REQ L6-15; RQD L3, L26-27
+DK:46 (DK-S012) | OK | mk3_fk_enforcement_25jul2026.md L227-228; UNPUSHED_LEDGER.md L3492; SMAP L316, L402
+DK:75 (DK-S025) | R3-B02 (the facts are right) | DEP L128; docs/06_deployment_guide.md L60; step2_vm_venv_and_first_run.txt L62; security_items_scoped_25jul2026.md L43, L63-78; audit_05jul2026.md L170, L235; q8 forensics report L26; integrity_audit_2026.md L4305; ledger11_secrets_surface_measurement_04aug2026.md L72
+DK:81 (DK-S040) | OK | git log of DEP up to 970aabf3 (8 commits); git show of 799480a, 97b8b23, c3ce214, 2f8d35c, 67850b8
+DK:89 (DK-S048) | OK | docs/web_claude/README.md L149-151; message of 97b8b23; step2_vm_venv_and_first_run.txt L14, L77-87
+DK:95 (DK-S051) | OK | docs/06_deployment_guide.md L27; SMAP L396; STOP_PROCEDURE_06-Aug-2026.md L18; BOOT_PROOF_75e637c_26-Aug-2026.md L151
+DK:97 (DK-S053) | OK | DEP L264-272
+DK:109 (DK-U01) | OK | as DK:40
+DK:113 (DK-U05) | OK | docs/crash_test_info_04jun2026.md L323, L763-764; c2_chartink_ip_investigation_03jul2026.md L13; docs/architectural_audit_2026-06-01.md L487; integrity_audit_2026.md L392-394, L4297; own search: the question is not answered later
+DK:124 (DK-P08) | OK | own search in all programs: only scripts/check_tz.sh works with a zone, and it tests the shell's zone data, not the setting of the machine
+STUDY:214 (7.1, time zone) | OK | as DK:95
+STUDY:216 (7.1, firewall) | OK | step3_systemd_and_firewall.txt L44-60, L312; docs/06_deployment_guide.md L11, L174-182; DEP L379-383; UPT L8, L36-40; PATHS.md L262-263; audit_b_phase9_ops_phase10_security_16jul2026.md L134; operator_backup_and_ssh_27jul2026.md L99-101
+STUDY:219 (7.1, ban) | OK | JAIL L17-19, L30; as SG:130
+STUDY:235 (7.3) | OK | SG-S001 (2 + 1 + 1 + 2 + 1 = 7)
+STUDY:254 (8) | OK | as DK:40
+STUDY:259 (8) | OK | DK-S013; docs/06_deployment_guide.md L26; docs/disaster_recovery.md L192; DEP L361; step2_vm_venv_and_first_run.txt L301
+STUDY:269 (9) | OK | as DK:75
+STUDY:288 (10) | OK | SMN L739-768, L1279-1288
+STUDY:289 (10) | R3-B01 | as SG:105; SMN L1386-1391
+
+PART 3: REMARKS
+ID | REQUIRED or MINOR | file and statement | what is wrong | evidence | "old words" -> "new words"
+R3-B01 | REQUIRED | STUDY 10, second bullet after the table (STUDY:289); SG-S057 (SG:105) | One condition is missing. The sender looks at the switch only after it has found its two names (SG-S027). In a shell without them no sender is made, the switch is not read, and the gate writes the alert file, also in `PROJ` and with Telegram switched off. STUDY 10 says that it does not, and SG-S057 can be read so ("Two cases fall out"). The case is narrow but real: by SG-S057 it is UNKNOWN whether the operator's shell held the names. The table of names in the DK file (DK:66: names missing, "an alert file instead") is right. The words are my own of round 2 (R2-B03), which named the folder and forgot the names. | alerts/telegram_notifier.py L288-291 (no name: returns None) before L296 (reads the switch); CPG L281-300 (no sender: writes the file) | STUDY: "not when the command is typed in `PROJ` and Telegram is switched off in the settings;" -> "not when the shell holds the sender's two names, the command is typed in `PROJ` and Telegram is switched off in the settings;" AND SG: "which the notifier sees only when the command is typed in `PROJ` (SG-S027), it reports success" -> "which the notifier sees only when it has its two names and the command is typed in `PROJ` (SG-S027), it reports success"
+R3-B02 | MINOR | DK-S025 (DK:75) | "the forensics report L26" cannot be opened from this file: the DK file names no such report anywhere, and three reports of the baseline have "forensics" in their name. The words are older than round 2, but they stand between the sources that were added now, each with its path. The same short form in SG-S083 is clear, because SG-S081 names the path. | DK:75; SG:130, SG:132; docs/audit/q8_vm_security_breach_forensics_14jul2026.md L26, orphan_adoption_forensics_22jul2026.md, exit_rejection_hard_kill_forensics_22jul2026.md | "the forensics report L26" -> "`docs/audit/q8_vm_security_breach_forensics_14jul2026.md` L26"
+Each of the three old texts stands exactly once in its file.
+
+CLOSING
+Own points of round 2: 31 YES, 0 NO.
+Changed lines: 36 read; 33 OK, 3 with a remark (SG:105 and STUDY:289 with R3-B01, DK:75 with R3-B02).
+Remarks: 2 (1 REQUIRED, 1 MINOR).
+Further checks by own scripts over the seven files: no statement ID double, new or gone against v2; no reference to an ID that does not exist (296 IDs).
+Not checked: UL, HD, FI, PI and the other sections of STUDY as such (parts of helpers A and C; read only where my points and lines touch them); what the programs do when they run (nothing was run); the files that D-07 excludes and step2_cleanup_env_files.txt, Word files and pictures (not opened); the machine (not contacted); the external manuals (not opened again: no changed line of my part quotes a new one).

@@ -56,7 +56,7 @@ STUDY L46 (1.5, changed answers) | F-B04 | each pointer opened: 4.3, 4.4, 3.5, 3
 STUDY L302, L304, L306, L314, L316, L341, L346 (section 6) | RIGHT | R-B19, B-008, R-B17, R-B20, R-B21, R-B14, R-B06; section 6 read once in full, no contradiction with OF
 STUDY L399, L401 (8.1) | RIGHT | R-B18, R-B09
 STUDY L440 (9); L451 (10) | F-B03; RIGHT | R-B12; R-B11
-STUDY L475, L485 (12) | RIGHT | R-B13; "14 lines": from the registry's text 46 enabled jobs, 22 with a marker, 24 without; every heartbeat call of the 24 opened: ten can leave a FAILED row with the code or the text of the error, the other 14 write none; HB-S040, HB-S050, HB-P09, STUDY 4.1 and 5.3 say the same, and no old count (17, seven) is left
+STUDY L475, L485 (12) | RIGHT | R-B13; "14 lines": from the registry's text 46 enabled jobs, 22 with a marker, 24 without; every heartbeat call of their programs listed by a search, the FAILED exits of auto_refresh_token, daily_trade_review, monitoring_canary and of the common timer opened: ten can leave a FAILED row with the code or the text of the error, the other 14 write none; HB-S040, HB-S050, HB-P09, STUDY 4.1 and 5.3 say the same, and no old count (17, seven) is left
 
 == REMAINING FINDINGS ==
 ID | REQUIRED or MINOR | place | what is wrong | evidence (file:line) | proposed text

@@ -44,7 +44,7 @@ Credential files and values are named by type and location only, and none was op
 
 From STUDY 2; each line is detailed in section 4.
 
-FACT: one object holds one of three states, `INACTIVE`, `SOFT_KILL` or `HARD_KILL`, with one reason, one time and one actor, and keeps the same values in one database row (KW-S001 to KW-S003). FACT: 19 wired places raise a kill, 13 soft and 6 hard, all automatic (TB-S001, TB-S002). FACT: only one cause is kept (KW-S030, KW-S032). FACT: no route that ends a kill checks whether its cause is gone (KW-S061, KW-S065; RR-S015).
+FACT: one object holds one of three states, `INACTIVE`, `SOFT_KILL` or `HARD_KILL`, with one reason, one time and one actor, and keeps the same values in one database row (KW-S001 to KW-S003). FACT: 19 wired places raise a kill, 13 soft and 6 hard, all automatic (TB-S001, TB-S002). FACT: only one cause is kept (KW-S030, KW-S032). FACT: no route that ends a kill checks whether its cause is gone (KW-S061, KW-S064, KW-S065; RR-S015).
 
 | Stage | SOFT_KILL | HARD_KILL | Statements |
 |---|---|---|---|
@@ -65,14 +65,14 @@ FACT: one object holds one of three states, `INACTIVE`, `SOFT_KILL` or `HARD_KIL
 - **Two other processes** change the same row: the clear script and the evening script. FACT: the trading process never reads the row again after its start; only its health page shows it (KW-S007).
 - **Order of a change.** FACT: the row is written first, for every raise and every clear; a failed write ends the call with an exception and changes nothing (KW-S010, KW-S011).
 - **At a start.** FACT: a read error, a missing row or an unknown state word gives `INACTIVE`; an unreadable time keeps the kill without a date (KW-S014). INTERPRETATION: after a read error the process trades as if no kill existed, while the row may still hold one (KW-S015).
-- **Causes.** FACT: a soft cause never changes an existing kill; a hard cause replaces a soft one and its reason; a second hard cause is not stored (KW-S030, KW-S032). INTERPRETATION: clearing the kill clears both causes; the one that was not stored blocks again only if its own trigger fires again (KW-S068).
+- **Causes.** FACT: a soft cause never changes an existing kill; a hard cause replaces a soft one and its reason; a second hard cause is not stored (KW-S030, KW-S032). INTERPRETATION: clearing the kill clears both causes; the one that was not stored, or was overwritten, blocks again only if its own trigger fires again (KW-S068).
 - **Who may clear.** FACT: `resume` accepts either kind, any reason and any name; the stored actor is never compared (KW-S036, KW-S061). FACT: the end-of-day routine clears whatever kill is active at its end if it raised a SOFT_KILL itself in the same run (KW-S062). No step lets an operator acknowledge a kill (RR-S057).
 - **By date and by rule.** FACT: a start clears every kill dated before today, whatever its kind and cause, and a scheduled SOFT_KILL when no OPEN, PARTIAL or PENDING_FILL trade is in the local records (KW-S064, KW-S065). [refined: the legacy record of Rama's decision of 20-Jun-2026 names the evening script's kill among those that end in this way (HISTORICAL); section 6.2, row 6, BK-03.]
 
 ### 4.2 What each state blocks, and the flatten (STUDY 3.3)
 
 - **Entries.** FACT: the question is asked at the webhook (for intraday scanners), twice in the signal processor, in the risk engine and twice in the order placer; each refuses under either kill (KW-S021, KW-S022). FACT: a risk engine built without a kill switch skips its check with one WARNING (KW-S028). [refined: the live start's check for a kill switch tests the object in `main.py`, not the risk engine, which is built after it, so it does not refuse that wiring; this corrects KW-S028; section 6.2, row 1, KE-23.]
-- **Exits.** FACT: no code that places or changes an exit asks the question, the retry of missing targets apart (KW-S023, KW-S025). FACT: the two callers that ask with the word "exit" would use the answer to close an entry; only check 2 of the reconciler runs, the other is not wired (KW-S024, TB-S064). [refined: the unwired one reads the product of its close from a table without a product column, so it would sell a delivery entry as intraday; section 6.2, row 9, KE-22.]
+- **Exits.** FACT: no code that places or changes an exit asks the question, the retry of missing targets apart (KW-S023, KW-S025). FACT: the two callers that ask with the word "exit" use the answer to close an entry; only check 2 of the reconciler runs, the other is not wired (KW-S024, TB-S064). [refined: the unwired one reads the product of its close from a table without a product column, so it would sell a delivery entry as intraday; section 6.2, row 9, KE-22.]
 - **The flatten.** FACT: a HARD_KILL starts one worker thread and returns at once; while the worker runs, a second HARD_KILL starts nothing (KW-S040, KW-S041). The worker takes the local trades that are OPEN, PARTIAL or PENDING_FILL, cancels the resting stop and target orders found in the local table without reading the result, reads side and quantity from the broker, and sends one LIMIT order at the last price less or plus 1 %, or a MARKET order without a price band when no price can be read (KW-S043, KW-S049, KW-S050, KW-S052). An accepted order counts as an exit and is not followed to its fill (KW-S053). A second pass closes every other broker position whose symbol was not handled (KW-S055). Failed exits are retried for up to two hours (KW-S056).
 - **What it leaves out.** FACT: delivery positions are spared (KW-S046); the entry order of a working entry is not cancelled (KW-S044); a cover order in the sweep is refused with an alert (KW-S047). [refined: no code checks that a spared delivery position has a live trigger at the broker, although the decision that spares it asks for that check; section 6.2, row 11, KE-21.] [refined: when the write of PENDING fails, the placement goes on all the same, so the entry can fill while the flatten skips its trade and keeps its symbol from the sweep; section 6.2, row 14, KE-12.]
 - **Positions that can remain.** INTERPRETATION: an entry that fills after the sweep has read the positions, an empty position list read as "flat", a LIMIT exit that stays unfilled, a list that cannot be read, a refused cover order, and an exit that still fails after two hours (KW-S045, KW-S051, and STUDY 3.3).
@@ -93,12 +93,12 @@ There is no single breaker component (STUDY 4.1). Seventeen breakers end in a ki
 | market data | a gap over 10 minutes at a reconnect; the reconnects used up in market hours; no tick for 30 seconds after a first one, in the entry window | soft | TB-S044 |
 | force close | 15:15, once a day | soft | TB-S030 |
 | daily loss | realised loss of the day at 3 % of the current capital | soft, after a whole end-of-day square-off | TB-S032 to TB-S034 |
-| capital difference | from Rs 1,000 to below Rs 2,500, or three smaller ones | soft | TB-S050 |
+| capital difference | one from Rs 1,000 to below Rs 2,500, or three from Rs 250 to below Rs 1,000 with no other between them | soft | TB-S050 |
 | capital difference | Rs 2,500 or more | hard | TB-S050 |
 | capital corruption | a failed commit, or sums that differ by more than Rs 1 | hard | TB-S051 |
 | entry not recorded | the rows of a placed entry cannot be written | hard | TB-S052 |
 | protection failed | a stop that could not be placed, or a placed leg that could not be recorded or watched, after a fill | hard | TB-S053 |
-| orphan order | an order the broker no longer shows, or a refused cancel of an entry | soft | TB-S036 |
+| orphan order | an order that the broker no longer shows, or whose list of open orders cannot be read; a refused cancel of an entry | soft | TB-S036 |
 | missing stop; double trigger | a recorded stop no longer open at the broker after a second look; more than one trigger recorded as active for one trade | soft | TB-S061 |
 | evening check | one of six checks fails after the session, when no kill is active | soft, stored for the next day | TB-S063 |
 | strategy pause | today's loss above 2.0 times the average losing day, tested before 12:00 | none; one strategy's signals refused | TB-S080 |
@@ -138,7 +138,7 @@ There is no single breaker component (STUDY 4.1). Seventeen breakers end in a ki
 
 - **Stored traces.** FACT: the one row, and one `KILL_AUTO_CLEARED` row for each automatic clear; no table keeps the history of kills raised or of an operator's clears (KW-S066, RR-S095).
 - **A cleared kill.** FACT: no code evaluates one; the daily report counts the automatic clears under "Kill Switch Events" and no kill that was raised (RR-S102). [refined: the stored field "classification", which RR-S102 calls unused, is shown by the dashboard's audit screen with the former state and reason; section 6.2, row 2, KE-17 and RV-15.] [refined: the daily report's own comment wants the clears in that section; section 6.2, row 8, RV-15.]
-- **A HALT.** FACT: the start writes a CRITICAL line and sends no message; the message comes from the token watcher, at most once a day, and from the 09:14 pre-flight run when the HALT lasts until then (RR-S096).
+- **A HALT.** FACT: the start writes a CRITICAL line and sends no message; the message comes from the token watcher, at most once a day (again after the service has been seen running in between), and from the 09:14 pre-flight run when the HALT lasts until then (RR-S096).
 - **The liveness check.** FACT: it calls every active kill "parked by operator" and stays silent, whatever the date of the kill (RR-S099).
 - **Claims about live days.** HISTORICAL: legacy records name single kills and clears; none can be checked against a database or a log (IV-S036). [refined: IV-S036 lacks the hard kill at the start of 10-Aug-2026, the kill of 09-Sep-2026 with its clear on the next day, and the two kills of the order monitor's breaker of 16 and 18-Jun-2026, all HISTORICAL; section 6.2, row 4, KE-19, BK-10 and RV-01.]
 

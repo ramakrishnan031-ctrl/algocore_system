@@ -1,0 +1,99 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A13 STEP 8 (D-65, M4): READ-BACK OF RAMA'S ANSWERS TO THE COMBINED ISSUE SHEET, FOR RAMA'S CONFIRMATION
+Date: 23-Dec-2026, 08:53 IST
+Prepared by: Claude
+Status: working material (D-17: not committed). Nothing is recorded in a register yet.
+What you answered: A13_COMBINED_ISSUE_SHEET_FOR_RAMA_FINAL_2026-12-23.txt (SHA-256 0e4c712d...). Your answers:
+A13_REPLY_TO_CLAUDE_RAMA_ANSWERS_2026-12-23.txt (e4f39a0d...), prepared by ChatGPT on your word and sent by you
+at 08:52 IST, with two screenshots of that chat.
+
+================================================================================================================
+1. THE THREE QUESTIONS: ALL OPEN
+================================================================================================================
+
+  Q-01 (restart after an emergency kill with open positions; RV-07): OPEN
+  Q-02 (whether the report was a condition of your decision of 20-Jun-2026; RV-01, RV-15): OPEN
+  Q-03 (whether an operator's kill inside the running system was still wanted; BK-04, RV-14): OPEN
+
+  Your reason, as recorded: you prefer to answer the historical questions of A01 to A20 together in Phase 2.
+  OPEN is deliberate, not overlooked and not incomplete. No answer, wish or legacy intent of yours is inferred.
+
+================================================================================================================
+2. THE THREE CONTESTED "KNOWN DEFECT" READINGS: ALL OPEN
+================================================================================================================
+
+  KD-1 (KE-04): OPEN
+  KD-2 (KE-09): OPEN
+  KD-3 (RV-10): OPEN
+
+  Neither reading is chosen; no label is given; the three stay findings.
+
+================================================================================================================
+3. THE TREATMENTS: T1 FOR ALL 11 GROUPS
+================================================================================================================
+
+  G1   T1  What a kill means, and how a stored kill ends (6): KE-01, KE-02, KE-03, RV-01, RV-02, BK-03
+  G2   T1  Storing and reading a kill (5): KE-05, KE-06, BK-08, RV-11, RV-12
+  G3   T1  The closing run of a hard kill: does it really close everything (8): KE-07, KE-08, KE-09, KE-10,
+           KE-11, KE-12, KE-13, KE-16
+  G4   T1  Delivery and other products at a hard kill (3): KE-15, KE-21, KE-22
+  G5   T1  What raises a kill, and which kind (4): KE-04, BK-01, BK-06, BK-11
+  G6   T1  The daily-loss stop (2): BK-12, RV-13
+  G7   T1  The operator's controls: stop and resume (4): BK-04, RV-14, RV-03, RV-08
+  G8   T1  Stops, restarts and halts while positions are open (4): RV-04, RV-05, RV-06, RV-07
+  G9   T1  Telling the operator: messages, records and the alarm (7): BK-07, BK-02, KE-17, KE-18, KE-20, RV-10,
+           RV-15
+  G10  T1  What the operator documents say (2): BK-09, RV-09
+  G11  T1  Old texts in the code, fixed limits and one start check (3): KE-14, BK-05, KE-23
+
+  48 findings, each once, all T1: agreed, and carried forward as inputs to Phase 2. You accept ChatGPT's
+  recommendation of each group as a Phase 2 consideration. That approves no requirement, no design and no work.
+
+================================================================================================================
+4. ONE POINT TO CHECK: KE-14
+================================================================================================================
+
+  KE-14 (minor, group G11) reads: "Ten texts of the kill switch's own code do not describe what the code does."
+  Your answer file says T1 for the whole of G11. The table in ChatGPT's chat, just before your words "ChatGPT
+  suggestion is accepted", suggested T1 for G11 "except KE-14: T2".
+
+  Read back here as your file says it: KE-14 = T1. If you meant ChatGPT's table, KE-14 becomes T2 (agreed, not
+  carried forward), and the totals become 47 T1 and 1 T2.
+
+================================================================================================================
+5. THE SUGGESTIONS FOR THE FUTURE SYSTEM ON Q-01, Q-02 AND Q-03
+================================================================================================================
+
+  Section 4 of your answer file holds one ChatGPT suggestion for each question. Each is recorded word for word
+  with its question, marked as a Phase 2 consideration, not approved. None of them answers the historical
+  question.
+
+================================================================================================================
+6. THE THREE ITEMS THAT CANNOT BE ESTABLISHED
+================================================================================================================
+
+  KE-19, BK-10, RV-16 stay UNKNOWN / NOT ESTABLISHED, without a treatment.
+
+================================================================================================================
+7. HOW IT WILL BE RECORDED, AFTER YOUR CONFIRMATION
+================================================================================================================
+
+  - Audit Findings Register: a new A13 section with 51 lines (48 findings with their treatment, status AGREED; 3
+    UNKNOWN / NOT ESTABLISHED), and ChatGPT's 11 recommendations word for word, marked "CARRIED FORWARD - NOT
+    APPROVED; Phase 2 consideration only".
+  - Open Issues Register: six new entries, all OPEN: A13-01 to A13-03 for Q-01 to Q-03, A13-04 to A13-06 for
+    KD-1 to KD-3.
+  - Topic Completion Register: A13's entry brought up to date; A13 stays IN PROGRESS.
+  - Not changed: every AUDIT result, label, owner and count, every earlier topic's record, and the Decision
+    Register, because no open item is closed and no design is decided.
+  - Your preference for A01 to A20 is quoted with the A13 entries. In A14 to A20 the questions will still be
+    listed, so that none is lost, and "OPEN" stays a full answer.
+
+================================================================================================================
+8. WHAT HAPPENS NEXT
+================================================================================================================
+
+  After you confirm, ChatGPT reviews the exact register change. Nothing is committed before ChatGPT has passed
+  it and you have separately approved the commit. Main is unchanged at 8ff645b0.
+
+END

@@ -1,0 +1,70 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A13 - RAMA'S ANSWERS TO THE FINAL COMBINED ISSUE SHEET
+Date: 23-Dec-2026
+
+Claude,
+
+Please record the following answers for A13.
+
+IMPORTANT CLARIFICATION
+I am leaving every historical question and every contested KNOWN DEFECT reading OPEN deliberately. I prefer to answer the historical questions across A01 to A20 together during Phase 2, when the full system context is available. OPEN does not mean that the question was overlooked or that the answer is incomplete. Do not infer or select a historical answer on my behalf.
+
+1. THE THREE QUESTIONS
+
+Q-01: OPEN
+
+Q-02: OPEN
+
+Q-03: OPEN
+
+2. TREATMENT OF THE 11 FINDING GROUPS
+
+G1: T1
+G2: T1
+G3: T1
+G4: T1
+G5: T1
+G6: T1
+G7: T1
+G8: T1
+G9: T1
+G10: T1
+G11: T1
+
+For all 11 groups, I accept ChatGPT's recommendation for the future system as a Phase 2 consideration/input.
+
+T1 means the findings are carried forward as inputs for Phase 2 consideration. It does NOT approve the recommendations as final requirements, settle the design, or authorise implementation. All material design decisions remain for Phase 2 and my approval.
+
+3. THE THREE CONTESTED "KNOWN DEFECT" READINGS
+
+KD-1: OPEN
+KD-2: OPEN
+KD-3: OPEN
+
+Do not select Reading 1 or Reading 2 for any of these.
+
+4. FUTURE-SYSTEM GUIDANCE FOR THE OPEN QUESTIONS
+
+The following are ChatGPT's suggestions for Phase 2 consideration. They are not answers to the historical questions and are not approved design decisions.
+
+Q-01 - Restart after an emergency kill while positions remain open
+Phase 2 should define an explicit restart policy for this situation. The policy should prevent new entries while the emergency condition remains unresolved, establish how existing positions and working entry orders are identified and managed, and make clear who or what is responsible for their protection and closure. A restart or halt must not silently leave an open position unmanaged. The final behaviour and any operator-authorisation requirement remain for Phase 2 decision.
+
+Q-02 - Clearing a kill from an earlier day and the proposed report
+Phase 2 should define clear conditions for clearing an earlier-day kill. The system should retain the original cause and full event history, establish whether that cause is still active, and record who or what authorised the clear and why. A report should make previous kills and their causes visible for review. Whether a report is a prerequisite for clearing a kill, or only a monitoring and review aid, must be decided in Phase 2. Do not assume that the historical report was a condition of the 20-Jun-2026 decision.
+
+Q-03 - Operator control to stop trading while the system is running
+Phase 2 should consider a clear, controlled operator action to stop new entries without stopping the service or abandoning management of open positions. Its scope, effect on existing positions and working orders, authorisation, confirmation, audit trail and resume conditions should be defined. A trading halt must be distinguished from shutting down the service. Whether this control was wanted in the old system remains OPEN; the future-system need should be assessed independently in Phase 2.
+
+5. IMPORTANT SCOPE AND RECORDING INSTRUCTIONS
+
+- Keep Q-01, Q-02, Q-03, KD-1, KD-2 and KD-3 OPEN.
+- Apply T1 to each of G1 to G11.
+- Carry ChatGPT's recommendations forward as Phase 2 considerations, not approved requirements.
+- Do not convert any OPEN historical answer into a fact or a decision.
+- Do not change any AUDIT result, finding label, owner, count or earlier topic record through these answers.
+- No legacy repair or modification is authorised.
+- No V2 design or development is authorised by this response.
+- Please read these answers back to me exactly once before recording anything, as stated in the issue sheet. I will confirm the read-back separately.
+
+END

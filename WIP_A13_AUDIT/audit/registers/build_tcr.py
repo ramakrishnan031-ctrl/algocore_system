@@ -6,7 +6,7 @@ KE14 = sys.argv[3]
 assert KE14 in ("T1", "T2")
 SENT = "submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit."
 TR = ("Rama chose T1 for each of the groups G1 to G11 (48 findings), no finding split out" if KE14 == "T1" else
-      "Rama chose T1 for each of the groups G1 to G11 except the finding KE-14 (47 findings), and T2 for KE-14")
+      "Rama chose T1 for each of the groups G1 to G11 except the finding KE-14 (47 findings), and T2 (agreed, not carried forward) for KE-14")
 TRH = "T1 for all 48" if KE14 == "T1" else "T1 for 47, T2 for KE-14"
 EDITS = [
     # Status

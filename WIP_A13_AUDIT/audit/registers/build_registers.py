@@ -162,7 +162,7 @@ A = ["## A13 — Kill switch, circuit breakers, failure and recovery", "",
      "the Claude chat the same day with an answer file that ChatGPT had prepared on Rama's instruction (\"For all questions: Open & For "
      "future system: ChatGPT suggestion is accepted\"): T1 for each of G1 to G11, and OPEN for the three questions and the three "
      "readings. Claude's read-back named one difference: the file gives T1 for the whole of G11, while ChatGPT's suggestion in the same "
-     "chat had been T2 for KE-14 alone; "
+     "chat had been T2 for KE-14 alone; ChatGPT's review found the read-back correct otherwise and left this choice to Rama; "
      + ("Rama confirmed the read-back as written, with KE-14 as T1" if KE14 == "T1" else "Rama confirmed the read-back with KE-14 as T2")
      + f" (\"{WORDS}\"); none of these files kept, D-17. So {SPLIT}"
      + ("; none is T2 or T3 and none is split out from its group" if N2 == 0 else " (agreed, not carried forward); none is T3")
@@ -178,7 +178,7 @@ QG = {"G1": "Q-02", "G9": "Q-02", "G7": "Q-03", "G8": "Q-01"}
 for g in GI:
     ids = GI[g]
     b = f"- **Group {g} — {GT[g]} ({len(ids)} findings: {', '.join(ids)}).** Rama's choice: T1, carry forward as a Phase 2 input"
-    b += "." if not (g == "G11" and N2) else ", except KE-14: T2, agreed, not carried forward."
+    b += "." if not (g == "G11" and N2) else ", except KE-14: T2, agreed, not carried forward; the Phase 2 consideration below is carried forward for BK-05 and KE-23 only, and KE-14 has none."
     if g in QG:
         q = QG[g]
         t = QTX[q] if isinstance(QTX[q], str) else QTX[q][g]

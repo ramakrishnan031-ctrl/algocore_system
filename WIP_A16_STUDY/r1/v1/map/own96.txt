@@ -1,0 +1,96 @@
+A01|C35|No A16 file reads a special session: the crontab's day fields, the cadence rule and the common guard know weekdays and the holiday file only.|DG-S058|R
+A01|B-33|A date of another year raises an error and gives the weekday rule; a file without dates means "no holiday", without a message. The baseline holds one calendar, for 2026.|HB-S003, HB-S009|A
+A01|B-37|No A16 file calls the market-time functions. Two scheduled scripts ask for the broker's hours at 15:40 and 15:45, before the weekly cut-off of 17:30.|DG-S058|R
+A02|T-19|The comment in the registry still names the tracked file as the one that the job writes.|SI-S042 (o)|R
+A02|F-15|A16's way: the shell of the crontab line loads `.env` and exports its variables before the interpreter starts; a failure stops the line, and its message does not reach the job's log.|DG-S020, DG-S021, DG-S055|A
+A02|K-05|The officer reads two of the three switches raw, with its own defaults, for the table of its briefing; it does not read `delivery_enabled`.|OF-S053|A
+A02|K-20|The officer asks the configuration for the folder, with a fixed fallback; the watchdog uses the fixed folder always.|OF-S054|R
+A03|D-02|Every Python line changes into the project folder first; the relative path of the heartbeat depends on it.|DG-S020, HB-S015|R
+A03|D-07|The declared times at which scheduled processes meet each other and the trading process.|DG-S056, HB-S012, HB-S034|R
+A03|D-08|Re-read: every heartbeat opens the full store.|HB-S012, HB-S015|R
+A03|D-09|Seven job programs hand over a path; all others and nearly every guard call use the default.|HB-S024|R
+A03|H-08|Five statuses are in use. The officer reads every word except FAILED and SKIPPED as completed, STARTED included; the drift check and the watchdog accept any.|HB-S017, OF-S011, OF-S030, OF-S041|A
+A03|N-38|While a newer schema waits, every heartbeat and all three watchers are refused.|HB-S015, OF-S052|A
+A03|P-01|Read as context: the five-minute job writes a heartbeat beside the trading process from 09:00 to 15:55.|DG-S056, HB-S012|C
+A03|Q-20|Re-read; no caller found reads the result, so a failed write looks like a job that did not run.|HB-S013|R
+A03|Q-21|Statuses as H-08; the marker job writes a SKIPPED row on a non-trading day and nothing on a trading day.|HB-S017, HB-S060 (row 26)|R
+A03|Q-22|The heartbeat reader of the store is called by a test only; no schedule exists for the missing script.|OF-S066, DG-S075|R
+A03|R-10|The control tower is job 39; a run that breaks off is known by its heartbeat and its marker only.|HB-S042, OF-S060|R
+A03|U-17|Which dry runs write the job's normal heartbeat; no reader can tell them from the scheduled run.|HB-S025, HB-S014|R
+A03|U-18|As U-17.|HB-S025, HB-S014|R
+A03|Y-34|Declared: backup of the analytics file 01:05, row retention 02:30; nothing but the time connects the two.|DG-S050 (rows 3, 8, 9), DG-S057|R
+A03|E-06|All redirects append to files without a date; the clean-up at 00:00 deletes `*.log` files that were not changed for 30 days; as A03 records, a log that is written every day is not deleted by it.|DG-S050 (row 1), DG-S053|R
+A03|E-13|Not on A16's side: the watcher is no scheduled job. What was installed is unknown.|DG-U01|C
+A03|E-26|Job 6: 02:05 every day, a shell line without a script, with a marker.|DG-S050 (row 6), DG-S053|R
+A03|E-36|Re-read: exit code and time, overwritten by each run.|DG-S022, HB-S035|R
+A03|E-44|The marker block creates its folder; the log redirect does not create `logs/` (the consequence is in A03's record).|DG-S021, DG-S022|R
+A03|E-48|Re-read: the control tower accepts a marker file of today whatever code it holds, and so does the drift check; the officer reads the code.|OF-S060, OF-S011, OF-S030|A
+A03|G-13|Re-read, with the consequence that today's list is not written either.|OF-S023|R
+A03|G-20|`disk_monitor` runs at every full hour, at 00:00 together with the log clean-up.|DG-S056, HB-S034|R
+A03|G-22|The officer looks under the job's name, the drift check under the marker's name; at the baseline this matters for one job.|OF-S016|A
+A03|G-23|The marker's time carries the machine's zone, the officer's "today" is India time.|HB-S039, HB-S043|R
+A03|G-27|No crontab line uses a lock; one job script has its own.|HB-S030 to HB-S033|A
+A03|J-03|Re-read; the job makes every report of the officer CRITICAL and every drift check a WARNING.|HB-S062, OF-S015, OF-S036|A
+A03|J-10|An abort in planning leaves the marker with 1 and no heartbeat; the readers look for the heartbeat.|HB-S042, HB-S060 (row 5), OF-S011|R
+A03|J-11|The row says SUCCESS whatever the drill found; the line has no marker, so the exit code is stored nowhere.|HB-S019, HB-S040, HB-S060 (row 10)|A
+A03|J-41|Declared `0 3 1 * *`; no time zone in the crontab.|DG-S050 (row 10), HB-S039|R
+A03|Z-02|Jobs 8 and 9 write to one log file; what they write is A03's.|DG-S050 (rows 8, 9)|R
+A03|Z-11|The officer reads SUCCESS as COMPLETED.|OF-S011|R
+A03|Z-12|As U-17; a dry run over the limit writes FAILED under the job's name.|HB-S025, HB-S014|R
+A03|Z-16|Declared 16:00 in a crontab that says India time; the text of the script gives a line for a machine on UTC.|HB-S039, SI-S042 (n)|R
+A03|Z-19|Job 28 has no marker and writes its heartbeat only after a good run; a failure therefore shows as MISSED.|HB-S019, HB-S060 (row 28), OF-S011|R
+A03|Z-22|Whether the four jobs were installed and ran stays unknown.|DG-U01, HB-U01|R
+A03|Z-24|The two lines have different times on that day (02:30 and 03:00); how long the first one lasts is unknown.|DG-S050 (rows 9, 10), HB-U02|R
+A03|Z-33|Re-read: shared marker, no heartbeat, text "daily" for both.|DG-S003, HB-S035, OF-S016, OF-S017|R
+A04|CL-12|Two lines pass an account code that the registry writes out; the token refresh passes none.|DG-S054|R
+A04|CL-13|The Python lines load `.env` in the shell; a run started by the pre-flight or by hand does not get that from A16.|DG-S020, DG-S055, DG-S061|R
+A04|AU-04|The declared clean-up deletes the token file every day at 05:00.|DG-S050 (row 11), HB-S011|C
+A04|TT-01|Declared 08:15; other texts say 08:00.|SI-S042 (i), SI-S042 (n)|R
+A04|TT-07|Job 12 is monitored by heartbeat and critical. A missing or FAILED row makes the officer's briefing CRITICAL at 09:20, without naming the job; the drift check would name a missing one at 18:00.|OF-S011, OF-S014, OF-S028, OF-S030|A
+A04|TT-08|As D-09, for the database; the calendar folder of the guard is relative too.|HB-S015, HB-S024, DG-S054|R
+A04|TT-16|A16's side: the crontab sets no time zone and holds only on a machine set to India time.|HB-S039|R
+A04|TT-27|The deletion is declared for every day; the design texts say Monday to Friday.|HB-S011, SI-S042 (j)|A
+A04|RL-06|Which jobs can run at the same time by their declared times; the limits themselves are A04's.|DG-S056, HB-S034|R
+A04|RL-07|The comment in the registry repeats the figure.|SI-S042 (o)|R
+A04|CG-13|The daily report is disabled since 29-Aug-2026; the module stays runnable by hand.|DG-S006, DG-S074|R
+A05|CM-11|Job 42 is declared at 18:15; whether it ran is unknown.|DG-S050 (row 42), HB-U01|R
+A05|IN-05|One declared refresh, 09:00 Monday to Friday; a second route is the pre-flight's repair.|DG-S050 (row 17), DG-S061|R
+A05|IN-10|The declared line changes into the project folder first; the pre-flight's repair runs in the folder of its caller.|DG-S020, DG-S061|R
+A05|IR-05|Re-read on the helper's side: every exit of the program inside the timer counts as FAILED; dry runs write a SUCCESS.|HB-S023, HB-S025|A
+A05|IR-12|Declared once a day at 09:00, Monday to Friday; other texts name other rhythms.|DG-S050 (row 17), SI-S042 (i)|R
+A05|DC-02|SUCCESS means that the run ended with 0; the job sets no functional status, and the live officer report would not show one.|HB-S018, HB-S019, OF-S013|A
+A05|DC-05|Declared at 15:40; the line hands over no date.|DG-S050 (row 21), DG-S054|R
+A05|DC-15|As IR-05, for this job; it writes both signs.|HB-S016, HB-S023, HB-S042|R
+A05|FB-03|As DC-02, for job 15.|HB-S018, HB-S019, OF-S013|A
+A05|FB-06|Declared at 08:35; the schema's comment says 08:30.|DG-S050 (row 15), SI-S042 (n)|R
+A05|FB-11|One start a day; the scheduler repeats nothing.|HB-S037|R
+A05|FB-12|As IR-05, for this job.|HB-S023|R
+A05|FB-16|The relative paths of the helper and of the job hold through the change of folder in the line.|DG-S020, DG-S054, HB-S015|R
+A05|XC-02|The declared lines supply the folder and the variables; runs by hand and by the pre-flight do not pass through them.|DG-S020, DG-S060, DG-S061, HB-S015|R
+A05|XC-05|The readers and what each accepts as a sign for this job.|OF-S011, OF-S030, OF-S060, OF-S061, OF-S069|A
+A06|WD-15|The trading process writes a heartbeat under a name that no registry job has; the helper's result is not read.|HB-S013, HB-S022|A
+A06|CK-08|The script has no schedule and is started by hand.|DG-S070|C
+A06|CK-12|As CK-08.|DG-S070|C
+A06|XA-05|A16's part answered from the code: no A16 reader expects this name. Retention of the rows is not found in the baseline.|HB-S022, OF-S010, OF-S030|A
+A07|SL-01|The officer hands the raw value on, unchecked.|OF-S053|R
+A07|SL-05|The officer's part: a raw read of two switches and a table built in its own process at 09:20.|OF-S053|A
+A07|SL-16|As D-09 and U-17, for jobs 33 and 36.|HB-S024, HB-S025|R
+A07|SL-17|As IR-05, for jobs 33 and 36.|HB-S023|R
+A07|SL-19|Declared at 16:15, after jobs 22 and 27; the daily report named there is disabled.|DG-S050 (rows 22, 27, 30, 33), DG-S006|R
+A07|SL-27|Declared times, options and wrapper are established; whether the jobs ran is not.|DG-S050 (rows 33, 36), DG-U01, HB-U01|R
+A07|SL-44|The guard and the timer take their own default folders, whatever the job's options say.|HB-S003, HB-S024|R
+A07|SL-47|As A02 T-19.|SI-S042 (o)|R
+A08|FC-02|No A16 file uses these caches.|— (no A16 statement)|C
+A08|FC-03|A16 declares no restart of the trading process; its starts are A17's and A04's.|DG-S004|C
+A08|FC-17|As FC-03; the baseline holds no log.|DG-S004, HB-U01|C
+A08|VO-08|The same pattern in every script with the common guard: the entry for hand runs is the guarded one.|HB-S008|A
+A08|VO-09|The time zone of the declared line.|HB-S039|R
+A08|VO-17|As D-09; the guard runs before the options are read.|HB-S024|R
+A08|VO-33|Re-read: the officer reads the code in the marker; for the drift check and the control tower a marker of today is enough.|HB-S060 (row 26), OF-S011, OF-S030, OF-S060|R
+A08|SC-14|No schedule is declared for the two scripts.|DG-S070|R
+A08|XW-22|A consumer list; A16's one call of A08 code is the line of job 26.|DG-S050 (row 26)|C
+A12|EJ-09|The jobs follow each other by time only; both scripts write a heartbeat without the timer, so no message goes out when they break off.|DG-S057, HB-S019, HB-S034, HB-S063|A
+A12|EJ-15|The line has no marker; the row says SUCCESS; no A16 reader learns of the 2.|HB-S020, HB-S040, OF-S011|A
+A12|EJ-01|No registry entry and no crontab line; another text names 16:15 by cron.|DG-S070, SI-S042 (n)|R
+A12|EJ-12|No registry entry and no crontab line.|DG-S070|R
+A13|BK-03|Job 43 runs at 18:45, Monday to Friday, without a calendar check; its exit code is stored nowhere.|DG-S050 (row 43), HB-S005, HB-S060 (row 43)|R

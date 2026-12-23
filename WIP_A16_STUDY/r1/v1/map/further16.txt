@@ -1,0 +1,6 @@
+A01-09|the guard's calendar against the configured one; a missing or broken holiday file|HB-S003, HB-S009
+A01-20|the machine's time zone|HB-S039, HB-S043
+A02-14|notifiers of the scheduled scripts|OF-S026, OF-S033
+A02-16|a calendar for the current year only|HB-S009
+A03-48|the log of the database retention jobs|DG-S050 (rows 8, 9)
+A06-36|whether the `pb01_capture` heartbeat was meant to be watched; retention of the heartbeat table|HB-S022

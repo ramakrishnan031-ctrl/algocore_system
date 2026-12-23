@@ -65,4 +65,16 @@ C-016 | REQUIRED | PI row 30 (A03 G-30) | "one guide sets those of .env": two gu
 
 C-017 | REQUIRED | PI row 81 (A07 HG-14) | "the guides name three versions": the three guides name two; the third comes from a report of July 2026 | DK-S011, DK-P01, STUDY L79 | "the three guides name two versions"
 
+C-028 | REQUIRED | PI row 10 (A01 B-38) | the cell "Finding" holds "14 Operator scripts", which is the name of the table's group; the classification leaves out FACT | A01_AUDIT L598, L2031 | "Operator time-zone self-check (merges C39's `check_tz.sh` point)"; "MATCH; FACT"
+
+C-029 | REQUIRED | PI row 11 (A01 R19) | the cell "Finding" holds "A04, A17", which is the owner; the classification is the placeholder "AUDIT row" | A01_AUDIT L2233, L2266 | "The token watcher's HALT text (`deploy/token_watcher.sh` L149) against `deploy/resume.sh` and the runbooks"; "ANSWERED BY EVIDENCE: `resume.sh`; the token-watcher text is a stale instruction (A04 and A17)"
+
+C-030 | REQUIRED | PI row 12 (A02 F-07) | "Both readers belong to A17": the record names four readers, and A17's are two of them (the monitor and the copy gate; the approval tool uses the monitor's settings); the pre-flight is A20's and the system manager A15's. In the pre-flight a missing file gives a failed check, not the built-in values | A02_AUDIT L1467-1475; scripts/preflight/checks/security.py:36-41, 65-83; scripts/system_manager.py:821-828 | "Two of the four readers are A17's (the monitor and the copy gate): ..."
+
+C-031 | REQUIRED | PI row 35 (A03 J-20) | the cited DK-S049 only lists the other guides and says nothing on retention or on the drill, so "the guides of the deploy side say it" has no evidence | docs/disaster_recovery.md:9, 233; docs/06_deployment_guide.md:203-204, 218-219; DK-S049 | cite these lines in the row or add a statement in DK
+
+C-032 | MINOR | PI row 4 (A01 C24a) | "the unit sets no longest running time" is right (TSV has no RuntimeMaxSec) but is not in the cited UL-S003 nor in UL-S019 | deploy/systemd/trading-system.service (whole file); UL-S003 | add "and no longest running time" to UL-S003
+
+C-033 | REQUIRED | FI-S010 row scripts/preflight/checks/services.py, FI-S011 row A20, SG-S073 | the state of a seventh service, the trading service itself (A17's unit), is asked in the second run of the pre-flight (09:14), there without the right to start it | scripts/preflight/checks/__init__.py:43-48; scripts/preflight/checks/services.py:84-94 | "six supporting services before the market and the trading service at 09:14 (this one is never started by the check)"
+
 (more follows; PI-S001 to PI-S021 row by row, FI-S020 to FI-S041 and STUDY 11 to 16 are still being checked)

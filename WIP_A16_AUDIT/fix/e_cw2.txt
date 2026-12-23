@@ -1,0 +1,107 @@
+CW-11 ||| T: ||| When the officer or the drift check cannot start its work, no message goes out; a WARNING that Telegram does not take reaches nobody; and one waiting schema change stops all three watchers (ISSUE)
+===
+CW-11 ||| leaves neither an alert file nor an entry in the log of failed alerts. ||| leaves neither an alert file nor an entry in the log of failed alerts; its text stands in the job's log only, with a line on the failed sending. With Telegram switched off or not configured the same holds for a CRITICAL of the drift check (at the baseline it is switched on).
+===
+CW-11 ||| speaks of the schema, not of the missing reports (OF-S052). ||| speaks of the schema, not of the missing reports (OF-S052). A database newer than the code stops the three in the same way, without an alert file (`core/state_store.py` L398-405; A03 N-20), and so does an analytics file that cannot be opened (A03 Y-04). The watchdog also shares the interpreter, the project folder and `.env` with the jobs it watches (OF-S040).
+===
+CW-11 ||| `alerts/telegram_notifier.py` L391-396, L567-591. ||| `alerts/telegram_notifier.py` L288-291, L372-396, L567-591; `core/state_store.py` L398-405.
+===
+CW-11 ||| OF-S002, OF-S033, OF-S044, ||| OF-S002, OF-S033, OF-S040, OF-S044,
+===
+CW-11 ||| A03 N-38, D-08, J-18 (kept) ||| A03 N-20, N-38, D-08, J-18, Y-04, E-01 (kept)
+===
+CW-12 ||| WDG L47-56; OFF L937-944. ||| WDG L47-56; OFF L665-673, L937-944.
+===
+CW-12 ||| The same holds for FAILED or SKIPPED. ||| The same holds for FAILED or SKIPPED. FACT: the officer's own part (d), "officer + drift-check both ran: OK", looks for a row of any status too; its own STARTED row, written just before the report is built, satisfies it, so the line says nothing about the officer's own work and judges the drift check by the presence of a row (OF-S020).
+===
+CW-12 ||| OF-S041, OF-S027; ||| OF-S020, OF-S041, OF-S027;
+===
+CW-13 ||| T: ||| The watchdog's own failures raise nothing: without a database it ends with 1 and no alert, after a failed write it still prints "CRITICAL sentinel written", and no program looks at the result of its run (ISSUE)
+===
+CW-15 ||| T: ||| If cron itself is dead, the crash-test texts expect the drift check to notice it at 18:00; the drift check is a cron job, and outside cron only the watchdog, if it is installed, and a start of the trading process between 08:30 and 09:20 can (ISSUE)
+===
+CW-15 ||| `scripts/preflight/startup_hook.py` L51-96. ||| `scripts/preflight/startup_hook.py` L29-32, L51-96; `deploy/token_watcher.sh` L53-71.
+===
+CW-15 ||| and, when the trading process starts in the morning window, pre-flight phase A, which checks the service `cron` and starts it (DG-S065). ||| and, when the trading process starts between 08:30 and 09:20 on a trading day and phase A has not reported, pre-flight phase A, which checks the service `cron` and starts it (DG-S062, DG-S065); the ordinary start of the day waits for the token that a cron job fetches.
+===
+CW-15 ||| DG-S046, DG-S065. ||| DG-S046, DG-S062, DG-S065.
+===
+CW-15 ||| F:Severity or impact ||| without the watchdog a dead scheduler is noticed by nobody, unless the trading process starts in those fifty minutes.
+===
+CW-16 ||| T: ||| Five readers judge the same signs by five sets of rules, so one job can be done for one of them, missing or failed for another and pending for a third (ISSUE)
+===
+CW-16 ||| a job without a heartbeat is MISSED (IS-060, IS-234) ||| a job without a heartbeat is MISSED (IS-060, IS-234, IS-342)
+===
+CW-16 ||| the dashboard's list "PENDING" all day, ||| the dashboard's list "PENDING" all day (an address that no page of the baseline reads, OF-S063),
+===
+CW-17 ||| T: ||| `--check-change` reports a difference when there is none and misses real ones: a disabled job counts as missing, shell jobs are left out, and of several jobs with one script only the last is compared (ISSUE; KNOWN DEFECT contested)
+===
+CW-17 ||| `build_change_report` (OFF L302-340) ||| `build_change_report` (OFF L291-340)
+===
+CW-17 ||| - **Actual code path:** OFF L302-340, ||| - **Actual code path:** OFF L291-340,
+===
+CW-17 ||| a changed command, day or option is not seen. ||| a changed command, day or option is not seen. FACT: when the live crontab cannot be read, every script is listed as a difference and sent (OF-S025).
+===
+CW-17 ||| (b), (c) and (d) hold for a crontab that equals the registry while a job is disabled: the false message is certain, the case is the committed state, and every source contradicts it. Reading 1: the function has no mechanism for disabled jobs, which came later than the mode; then (a) fails. Reading 2: the comparison itself is the mechanism, and it gives the wrong answer at every run; then (a) holds. Both stated; not given. ||| (b) and (c) hold for a crontab that equals the registry while a job is disabled: the message is certain, and the case is the committed state. Reading 1: the mode compares what stands in the two files, and its line is true as written; the texts of the mode name no exception for disabled jobs, which came later; then (a) and (d) fail. Reading 2: the mode says whether the registry "matches live crontab", and by the registry's own rule a disabled job has no line there; then the answer is wrong at every run, and all four hold. Both stated; not given.
+===
+CW-18 ||| T: ||| The evening's line on contracts checks nothing: the 0 of "0/45" and "all jobs accounted for" are fixed, while 11 enabled jobs are neither monitored, excluded nor personal (ISSUE)
+===
+CW-18 ||| among them both database backups and the liveness probe; they show at most as "No signal". ||| among them both database backups and the liveness probe; a run of theirs that is missing shows at most as "No signal". For nine of them a last run that ended with an error is FAILED, by their marker; for `liveness_probe` and `db_retention_vacuum` it is not seen (OF-S016).
+===
+CW-18 ||| OF-S020, OF-S022; HB-S060. ||| OF-S016, OF-S020, OF-S022; HB-S060.
+===
+CW-19 ||| the heads and fixed words of OFF and RND; ||| the heads and fixed words of OFF and RND; the message of the drift check;
+===
+CW-19 ||| a job without a heartbeat "shows as PENDING" (IS-237). HISTORICAL. ||| a job without a heartbeat "shows as PENDING" (IS-237); the time of the briefing "is a FIXED 09:20 (not wall-clock)" (IS-342; OFF L406-408); the drift check has "no self-signal by design" (IS-015; IC-21). HISTORICAL.
+===
+CW-19 ||| OFF L10-14, L68-71, L437-458, L924-925; ||| OFF L10-14, L68-71, L347-356, L406-408, L437-458, L924-927; DRF L7-8, L165-166;
+===
+CW-19 ||| L23, L173-176, L287, L328, L379, L491, L626; ||| L23, L173-176, L287, L328, L338-342, L379, L491, L521-527, L626;
+===
+CW-19 ||| after the grace a job is MISSED. ||| after the grace a job is MISSED. The briefing takes the clock time of its run, and the fixed 09:20 for a simulated date only (OFF L926-927). The drift check writes a row of its own, while every evening e-mail prints the registry's words on it; it lists a missing marker under "NO heartbeat in 24h" (DRF L165). The head of both reports names as "Mode" the mode of the newest trade, not the configured one, and "Live" on an error or without a trade (OF-S010).
+===
+CW-19 ||| OF-S005, OF-S023, OF-S039, OF-S048. ||| OF-S003, OF-S005, OF-S010, OF-S023, OF-S034, OF-S039, OF-S048, OF-S070.
+===
+CW-19 ||| OF-P13; IC-05, IC-22; ||| OF-P13; IC-05, IC-21, IC-22;
+===
+CW-20 ||| T: ||| When the strategy table of the briefing cannot be built, no line says so, and the evening's line on the sizing mode names the file's value, not the day's; the claims that table and gate cannot differ, tested for the officer's side (ISSUE; KNOWN DEFECT contested)
+===
+CW-20 ||| `_strategy_status_payload` (OFF L461-485) and the claims ||| `_strategy_status_payload` (OFF L461-485), `_tier_mode_line` (OFF L503-513) and the claims
+===
+CW-20 ||| "the briefing must never break on the table" (IS-064). HISTORICAL. ||| "the briefing must never break on the table" (IS-064). The configuration guide: a changed file counts from the next start; "an edit made in the evening is normally live by next morning" (IS-344). HISTORICAL.
+===
+CW-20 ||| OFF L461-485; RND L374-376, ||| OFF L461-485, L503-513, L712; RND L374-376,
+===
+CW-20 ||| the gate `signals/signal_processor.py` L957-962. ||| the gate `signals/signal_processor.py` L955-963; `main.py` L2839, L2855.
+===
+CW-20 ||| FACT: any error gives no table and a WARNING in the officer's log; no line of the briefing says so. INTERPRETATION: at the committed values table and gate agree (A07 SL-05). They can differ when the file was changed after the start, when a value has another type, and for a delivery strategy while `delivery_enabled` is off. ||| FACT: an error outside the single strategy files (the settings file, an import, the resolver) gives no table and a WARNING in the officer's log, and no line of the briefing says so; a faulty strategy file gives a row "CONFIG ERROR" (`scripts/strategy_status.py` L66-74). INTERPRETATION: at the committed values table and gate agree (A07 SL-05). They can differ when a file was changed after the start or when a value has another type. Neither of them reads `delivery_enabled`: with it off, and the two switches at their committed values, both say "will trade" for an enabled delivery strategy, and the broker adapter's lock refuses the order (A02 K-05, A07 SL-05). FACT: the evening's line "Tier multiplier today" is read from the file at 18:50 in the same way, with "on" when the key is missing (OF-S055); the process holds the mode of its start. INTERPRETATION: an edit made in the evening, the time that the configuration guide names, and before 18:50 is then shown as the mode of the day that was traded with the old value.
+===
+CW-20 ||| OF-S053; HT section 6 ||| OF-S053, OF-S055; HT section 6
+===
+CW-20 ||| ISSUE (A16's part: the raw reading and the silent loss of the table); KNOWN DEFECT contested. FACT; INTERPRETATION; HISTORICAL. The test of the claims, applied here for the officer's side: ||| ISSUE for the missing line and for the evening's sizing line; the raw reading for the table is A07 SL-05's and the loss of the table A07 SL-04's, and neither is counted again. KNOWN DEFECT contested, for the claims (the test that A02 K-05 and A07 IC-009 leave to A16). FACT; INTERPRETATION; HISTORICAL. For the officer's side:
+===
+CW-20 ||| a file that is edited while the process runs is an ordinary step of the documented set-up, and then the table shows the new value for certain while the gate keeps the old one; (b) and (c) hold. ||| the configuration guide describes an edit of the file while the running process "keeps its old values until it restarts" (IS-344), and for an edit between the start of the day and 09:20 the table then shows the new value for certain while the gate keeps the old one; (b) and (c) hold for that case.
+===
+CW-20 ||| the operator can read "will trade" for a strategy that the running process refuses, or no table at all. ||| the operator can read "will trade" for a strategy that the running process refuses, no table without a word why, or in the evening a sizing mode that was not the day's.
+===
+CW-32 ||| OFF L75-86, L429-434, L709 ||| OFF L75-86, L429-434, L706-714
+===
+CW-34 ||| | a pre-flight run that did not report | ||| | a pre-flight without a readable result of that day |
+===
+CW-34 ||| a run that failed: CW-05 ||| a phase that failed or did not report while another one did: CW-05
+===
+CW-35 ||| each part catches its own errors and says "UNKNOWN"; the change log and the discovery leave a WARNING in the log ||| each part catches its own errors; the roster parts, the sizing line and the retention line say "UNKNOWN" or "unknown", the change log and the discovery leave a WARNING in the log, and the word "Mode" falls back to "Live"
+===
+CW-35 ||| OF-S021, OF-S023 | MATCH; A16; the table of the briefing gives no line: CW-20; ||| OF-S010, OF-S021, OF-S023 | MATCH; A16; the word "Mode": CW-19; the table of the briefing gives no line: CW-20; an unknown part leaves the head line at "OK": CW-08;
+===
+CW-37 ||| `evidence_backup`: JR-07 ||| `evidence_backup`: JR-07; the message and the head of the file still speak of a heartbeat for the jobs that are judged by a marker: CW-19
+===
+CW-38 ||| a failed delivery: CW-06; ||| with more than three waiting alert files the e-mail is a digest without the report's content (A14; OF-S026); a failed delivery: CW-06;
+===
+CW-39 ||| the registry's "no self-signal by design" (IS-015) means that no reader expects one by the registry (IC-21) ||| against it the registry's "no self-signal by design" (IS-015; IC-21)
+===
+CW-39 ||| MATCH with the program's and the watchdog's texts; A16; ||| MATCH with the program's and the watchdog's texts; the registry's words no longer fit (CW-19); A16;
+===
+CW-44 ||| approved from samples (IS-190, IS-250); the counts add up to the total (IS-080, IS-293) | the renderer builds them from what the officer passes; `status_counts` counts every status that occurs (RND L110-115) ||| approved from samples (IS-190, IS-250) | the renderer builds them from what the officer passes
+===
+CW-44 ||| what the briefing leaves out: CW-04; fixed words: CW-19 ||| the counts, which are to leave no job uncounted (IS-080, IS-293), and what the briefing leaves out: CW-04; fixed words: CW-19; the evening's completion figure counts jobs without a signal and not tracked ones as not completed, so at the baseline it stays below 100 % on every day (OF-S038), while the approved sample of a clean day shows 100 %

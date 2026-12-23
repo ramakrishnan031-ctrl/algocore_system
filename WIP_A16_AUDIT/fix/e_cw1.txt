@@ -1,0 +1,87 @@
+CW-01 ||| its test (IS-290); FAILED ||| its test (IS-290); the list of what the operator is to see after the deployment of 15-Jul-2026: "Cron Officer shows FUNCTIONAL status (F2)" (IS-347); the dead path is "surfaced now" by the officer (IS-231); FAILED
+===
+CW-01 ||| `build_report` is the full report since 20-Jun-2026 (IS-072, IS-191). HISTORICAL; ||| `build_report` is the full report since 20-Jun-2026 (IS-072, IS-191), when the map called the older function "legacy" and "kept" (IS-346). HISTORICAL;
+===
+CW-01 ||| L374-426, L682-745, L928, L941 (live). ||| L374-426, L588-617, L656-661, L682-745, L928, L941 (live).
+===
+CW-01 ||| the marker of a broken e-mail path is not read. ||| the marker of a broken e-mail path is not read. FACT: the evening's part (c), "alert path", asks the Telegram service and writes a test file into the alert folder; it does not try the e-mail login, so with a dead e-mail path it says "ALIVE" and raises nothing (OF-S020).
+===
+CW-01 ||| HB-S017, HB-S018; OF-S011, OF-S013. ||| HB-S017, HB-S018; OF-S011, OF-S013, OF-S020.
+===
+CW-01 ||| Reading 1: the checks are an unwired part, and (b) fails for such a part; no label. Reading 2: the mechanism is the officer's report as the texts describe it; it leaves out both states at every run, so (a) and (b) hold. ||| Reading 1: the checks are an unwired part, written into a function that the map had called "legacy" since 20-Jun-2026; (b) fails for such a part; no label. Reading 2: the mechanism is the officer's report as the texts and the list of 15-Jul-2026 describe it; it leaves out both states at every run, so (a) and (b) hold.
+===
+CW-02 ||| (IS-062); its test (IS-292). ||| (IS-062); its test (IS-292); a genuine miss is "CRITICAL" (IS-342).
+===
+CW-02 ||| and the briefing therefore also goes out by e-mail every day. ||| and the briefing therefore also goes out by e-mail on each of these days.
+===
+CW-03 ||| the report covers "EVERY job due today" (IS-072). On the other side the head of the officer: the evening summary "18:30 Mon-Fri" (IS-051). HISTORICAL. ||| the report covers "EVERY job due today" (IS-072); the drift check was described as a daily run, the weekend included (IS-101; the crash test: "weekend: only check_cron_drift (daily)", IS-345). On the other side the head of the officer: the evening summary "18:30 Mon-Fri" (IS-051), and the registry, which declares the drift check for weekdays (IS-015) (IC-23). HISTORICAL.
+===
+CW-03 ||| REG L169-182, L682-712; ||| REG L169-182, L683-712;
+===
+CW-03 ||| no watcher of A16 runs on that day, ||| no watcher of A16 checks anything on that day,
+===
+CW-03 ||| (d) fails, because the officer's own text states weekdays only. ||| (d) fails, because the officer's head and the registry's line of the drift check name weekdays only.
+===
+CW-04 ||| T: ||| A CRITICAL briefing names neither the failed and missed jobs nor a silent security watcher, and the evening Telegram message leaves out two of the reasons (ISSUE)
+===
+CW-04 ||| No source says that the briefing names failed or missed jobs. HISTORICAL. ||| By the map's entry of 24-Jun-2026 the e-mail of a CRITICAL briefing holds the "full job list", and the Telegram text ends with "Full list → email" (IS-343); the approved sample of the briefing has lists of completed and pending jobs only (IS-250) (IC-24). HISTORICAL.
+===
+CW-04 ||| the subject and the text of the e-mail do not show the severity. INTERPRETATION: a token refresh that failed at 08:15 makes the briefing CRITICAL at 09:20 without its name; a gap of at least four between the total and the counts is there every day (OF-S029). ||| the e-mail lists completed and pending jobs only, and its subject and text do not show the severity. One reason is shown, a pre-flight that did not report (CW-34); a security watcher that is silent is not named (OF-S029). INTERPRETATION: a token refresh that failed at 08:15 and was not put right by a later run (SD-11) makes the briefing CRITICAL at 09:20 without its name; a gap of at least four between the total and the counts is there on every trading day (OF-S029). FACT: the evening's counts leave out jobs without a signal, not tracked, unknown or pending ones, at least four on a trading day, and the Telegram text names them nowhere; the function that counts every status is called by a test only (RND L110-115).
+===
+CW-04 ||| OF-S028, OF-S029, OF-S009. ||| OF-S028, OF-S029, OF-S009, OF-S012, OF-S016, OF-S034.
+===
+CW-04 ||| (a) fails for the briefing (it has no list of failures); ||| for the briefing (a), (b) and (c) hold on the entry of 24-Jun-2026, but (d) fails, because the approved layout has no other list;
+===
+CW-04 ||| CW-02, CW-05. ||| CW-02, CW-05, CW-44; IC-24.
+===
+CW-05 ||| T: ||| The banner of the briefing shows the pre-flight phase that wrote last: a critical failure of an earlier phase can be gone at 09:20, and a later phase that did not report raises nothing (ISSUE)
+===
+CW-05 ||| F:Area and flow ||| the briefing's use of the pre-flight result file (OFF L488-500, L726-733), which three phases write one after the other.
+===
+CW-05 ||| F:Issue category ||| flow and state (a status that the next phase overwrites; a report that does not wait) (examined: intended against actual).
+===
+CW-05 ||| F:Intended behaviour and source ||| "Missing or stale (run_date != today) => NOT_RUN", which "escalates the briefing to CRITICAL (spec)" (IS-065, IS-341; test IS-294); the banner knows CRITICAL_FAILURE (IS-083). The pre-flight's texts want a critical finding in its report, its result file and its own alert, "not the exit code", and the status of its phases in the officer's banner (IS-340); the file is to hold the "worst across the phases run so far (this phase's view)" (IS-349). No source asks that a critical failure raise the severity of the briefing. The gate that was to make the briefing wait is a stub (IS-053). HISTORICAL.
+===
+CW-05 ||| F:Actual code path ||| OFF L488-500, L728-733, L924-925; RND L555-565; `scripts/preflight/report.py` L397-421; `scripts/preflight/orchestrator.py` L65-79, L211-218; REG L262-277.
+===
+CW-05 ||| F:Actual behaviour and effective value ||| FACT, MATCH part: a missing, unreadable or old result gives CRITICAL; a result CRITICAL_FAILURE of today changes only the line at the head of the message, as the texts describe. FACT, the rest: the file holds one overall status, that of the phase which wrote last; the officer reads only this one. A critical failure of phase A or B that the last phase does not repeat is not shown at 09:20, and a phase B or C that did not report raises nothing, because the date in the file is of today; its missing marker is "No signal". FACT: the briefing waits for nothing. By REG phase C starts at 09:15, watches for 285 seconds and writes its result after the last sample, at the earliest 15 seconds before the briefing starts. INTERPRETATION: when its start and its samples take longer, the banner shows the result of the phase before.
+===
+CW-05 ||| F:Evidence ||| OF-S014, OF-S026, OF-S028; read for this AUDIT: `scripts/preflight/report.py` L397-421, `scripts/preflight/orchestrator.py` L65-79, L211-218.
+===
+CW-05 ||| F:Result and classification ||| ISSUE, with a MATCH part. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: for the officer's side (d) fails, it shows what the file says, and no source asks it to look at each phase; the comment of the writer (IS-349) says two things, and the test of the writer is A20's. Not given.
+===
+CW-05 ||| F:Severity or impact ||| not minor: a critical finding of 08:30 can be missing in the one line that is to carry it; the pre-flight's own alert of that phase was sent all the same.
+===
+CW-05 ||| F:Owner ||| A16 (the banner, the missing wait); A20 (the result file).
+===
+CW-05 ||| F:Cross-reference ||| OF-P06; CW-02, CW-19 (the stub), CW-34.
+===
+CW-06 ||| the hardening note recommends for the officer "report generated **AND delivered**" (the note of IS-231). ||| the hardening note recommends for the officer "report generated **AND delivered**" (IS-231).
+===
+CW-06 ||| "Never raises" (IS-074). HISTORICAL. ||| "Never raises" (IS-074), and the text at the STARTED row: "a SUCCESS row lands at the end" (IS-077). HISTORICAL.
+===
+CW-06 ||| Telegram that is not configured is an INFO line; ||| Telegram that is not configured or is switched off leaves no line at all, because the officer attaches no log handler and the INFO record is dropped (A03 G-25);
+===
+CW-06 ||| KNOWN DEFECT considered: (d) fails, because "Never raises" describes this. Not given. ||| KNOWN DEFECT considered: (a) fails: no code ties the sign to the delivery, the note of 15-Jul-2026 only recommends it; (d) fails too, because the text of IS-077 describes this outcome. Not given.
+===
+CW-06 ||| F:Severity or impact ||| not minor: when the evening's report on the jobs does not arrive, only its absence shows it.
+===
+CW-06 ||| IC-20; CW-01, CW-07, CW-12; ||| IC-20; CW-01, CW-07, CW-12; A03 G-25 (kept);
+===
+CW-08 ||| T: ||| When the live crontab cannot be read, the drift check skips the comparison, its message does not say so, and its good message still says "live == registry" (ISSUE)
+===
+CW-08 ||| DRF L132-141, L195, L144-169; OFF L625-645. ||| DRF L132-141, L195, L144-169; OFF L625-645, L677-678.
+===
+CW-08 ||| and no line of the message says so. ||| and no line of the message says so. Only a `crontab` that cannot be started or does not answer in ten seconds leaves a WARNING in the log (DRF L138-140).
+===
+CW-08 ||| and "OK" is printed to the log, not sent. ||| and "OK" is printed to the log, not sent. FACT: the officer's part (a) says "UNKNOWN" in the same case, but an unknown part is no issue, so the head line above it still says "ROSTER INTEGRITY: OK" (OF-S021).
+===
+CW-08 ||| OF-S032, OF-S020, OF-S036. ||| OF-S032, OF-S020, OF-S021, OF-S036.
+===
+CW-08 ||| F:Severity or impact ||| the drift check's comparison can be missing without a word in its message; the officer's roster line of the same evening then says "UNKNOWN" (OF-S020).
+===
+CW-09 ||| T: ||| The comparison of the live crontab is called bidirectional, but four kinds of difference pass unseen (ISSUE)
+===
+CW-09 ||| which is the fault of FIX-189; a guard that lets no check run on a weekend or holiday (JR-02). ||| which is the fault of FIX-189. On a weekend no comparison is made, on a weekday holiday only the officer's part (a) (JR-01, JR-02).
+===
+CW-09 ||| the machine held a line of the job that the registry had disabled (DG-S047). ||| the machine held a line of the job that the registry had disabled (DG-S047). INTERPRETATION, the other way round (latent): a new job without a marker whose name differs from its script's would be reported as "NOT in registry" although it is declared, until the fixed list of five names in the generator (GEN L198-204) is extended (DG-S027).

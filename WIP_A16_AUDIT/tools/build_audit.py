@@ -5,7 +5,7 @@ AU,NEW,OUT=sys.argv[1:4]
 rd=lambda p: open(os.path.join(AU,p),encoding='utf-8').read()
 TP=NEW+'/doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A16_SCHEDULER_CRON_REGISTRY_AND_SCHEDULED_JOB_CONTROL'
 rows=lambda p: [[c.strip() for c in l.split(' | ')] for l in rd(p).splitlines() if l.strip()]
-V=dict(l.split('=',1) for l in rd('tpl/values.txt').splitlines() if '=' in l)
+V=dict((l.split('=',1)[0],l.split('=',1)[1].replace('\\n','\n')) for l in rd('tpl/values.txt').splitlines() if '=' in l)
 # records
 PARTS=[('SD','5','The declaration: registry, generation, installation'),('JR','6','The runs: guards, overlap, heartbeats and markers'),('CW','7','The watchers: officer, drift check, watchdog and the other readers')]
 rec={};order=[];txt={}
@@ -113,6 +113,7 @@ for d in sorted(glob.glob(TW+'/A[01][0-9]_*')):
     known[k]=set(re.findall(r'\b([A-Z]{1,3}-?\d+[a-z]?)\b',s))
 oir=open(glob.glob(NEW+'/doc/00_PROJECT_CONTROL/*OPEN_ISSUES*.md')[0] if glob.glob(NEW+'/doc/00_PROJECT_CONTROL/*OPEN_ISSUES*.md') else glob.glob(NEW+'/doc/**/*OPEN_ISSUES*.md',recursive=True)[0],encoding='utf-8').read()
 oids=set(re.findall(r'\bA(?:0\d|1[0-3])-\d\d\b',oir))
+A02T=open(sorted(glob.glob(glob.glob(TW+'/A02_*')[0]+'/A02_AUDIT*.md'))[0],encoding='utf-8').read()
 def earlier(p):
     s=' '.join(rec[r]['body']+' ' for r in order if r[:2]==p)+' '.join(' '.join(c) for m,c in mat.items() if m[:2]==p)
     s=re.sub(r'`[^`]*`',' ',s)
@@ -124,6 +125,7 @@ def earlier(p):
             if m.group(3).startswith('M-') and cur=='A01': out.setdefault(cur,set()).add(m.group(3))
             elif not m.group(3).startswith(('M-','IA','BL')): cur=None if re.match(r'(SD|JR|CW)-',m.group(3)) else cur
         elif m.group(4) and m.group(0).startswith('D-') and cur=='A03' and m.group(0) in known['A03']: out.setdefault(cur,set()).add(m.group(0))
+        elif m.group(4) and m.group(0).startswith('L-') and cur=='A02' and re.search(r'\b'+re.escape(m.group(0))+r'\b',A02T): out.setdefault(cur,set()).add(m.group(0))
         elif m.group(6)=='.': cur=None
         elif m.group(5) and cur:
             c=m.group(5)

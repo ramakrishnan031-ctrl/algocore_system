@@ -30,11 +30,12 @@ JR-14 | `utils/cron_heartbeat.py`; `core/schema.sql` (`cron_heartbeat`)
 JR-15 | `scripts/reconstruct_excursions.py`; `utils/instance_lock.py`
 JR-16 | `utils/cron_heartbeat.py` (`HeartbeatTimer`)
 JR-17 | the runs of the scheduled jobs (runtime evidence)
+JR-18 | `scripts/monitoring_canary.py`
 CW-01 | `scripts/cron_officer.py`
 CW-02 | `scripts/cron_officer.py`
 CW-03 | `scripts/cron_officer.py`; `scripts/check_cron_drift.py`; `config/cron_registry.yaml`
 CW-04 | `scripts/cron_report_render.py`; `scripts/cron_officer.py`
-CW-05 | `scripts/cron_officer.py`
+CW-05 | `scripts/cron_officer.py`; `scripts/preflight/report.py` at the interface
 CW-06 | `scripts/cron_officer.py`
 CW-07 | `scripts/cron_officer.py`; `alerts/telegram_notifier.py`
 CW-08 | `scripts/check_cron_drift.py`
@@ -50,3 +51,4 @@ CW-17 | `scripts/cron_officer.py`
 CW-18 | `scripts/cron_officer.py`
 CW-19 | `scripts/cron_officer.py`; `scripts/cron_report_render.py`; the documents about them
 CW-20 | `scripts/cron_officer.py`; `scripts/strategy_status.py` at the interface
+CW-21 | `scripts/cron_officer.py` (`--as-of-date`)

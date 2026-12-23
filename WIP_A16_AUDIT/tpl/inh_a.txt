@@ -5,9 +5,9 @@ A03 H-08 | CW-16, CW-12, JR-09 | no second finding on the list of statuses; A16'
 A03 N-38 | JR-42, CW-11 | MATCH for the refusal of the heartbeat's opening; ISSUE for the three watchers that share this one cause
 A03 E-48 | CW-16 | the marker of today that counts with any code is confirmed and stays A03's; the missing common rule of the readers is CW-16
 A03 G-22 | SD-05 | ISSUE: at the baseline the difference has an effect for one job, `db_retention_vacuum`
-A03 G-27 | JR-10 | the lock rule stays counted in A03; A16 adds that no line has a time limit, a retry or a way to make up for a missed start
+A03 G-27 | JR-10 | the missing lock and two runs at one time stay counted in A03; A16 adds that no line has a time limit, a retry or a way to make up for a missed start
 A03 J-03 | JR-07 | ISSUE; KNOWN DEFECT contested, for the declaration and its effect on every report
-A03 J-11 | JR-05, JR-08, JR-11 | SUCCESS whatever the verdict: JR-05 (one of four meanings); no row when the drill breaks off: JR-08; no marker: JR-11
+A03 J-11 | JR-05, JR-08, JR-11 | SUCCESS whatever the verdict: JR-05; no row when the drill breaks off: JR-08; no marker: JR-11
 A04 TT-07 | CW-04 | ISSUE: the officer's briefing is a second signal for a failed or missing refresh, but it does not name the job
 A04 TT-27 | SD-44 | MATCH with the registry and the later sources; the conflict with the early design stays A04's (IC-18)
 A05 IR-05 | JR-16 | ISSUE for the timer, which counts every exit inside its block as FAILED; the scripts stay counted in A05
@@ -16,14 +16,14 @@ A05 FB-03 | JR-05, JR-06 | the same for the ban list
 A05 XC-05 | CW-16 | A16's side: five readers, five rules; the signals of the producers stay A05's
 A06 WD-15 | JR-04, JR-12 | the unread answer of the helper is JR-04, the name without a job JR-12
 A06 XA-05 | JR-12 | answered from the code: no A16 reader expects the name; no program of the baseline deletes rows of the table (HB-S026)
-A07 SL-05 | CW-20 | A16's part: the officer's raw reading; A07's result stays
+A07 SL-05 | CW-20 | the raw reading stays A07's; A16 adds the test for the officer's side and the line that is missing when no table is made
 A08 VO-08 | JR-02 | ISSUE: the same pattern in every script with the common guard
-A12 EJ-09 | SD-09, JR-08, JR-39 | the order by time alone is MATCH with the texts; the missing message of the two critical checks is SD-09, their end without a row JR-08
+A12 EJ-09 | SD-09, JR-08, JR-39 | the order by time alone is MATCH with the texts; that a failed run of the two critical checks sends no message is SD-09, their end without a row JR-08
 A12 EJ-15 | JR-05, JR-11 | A12's result stays; A16 adds the missing common meaning of the codes and the 14 lines without any record of them
 A03-17 | JR-09, CW-12, CW-16 | the history stays OPEN; Rama's input: one list of allowed values (IS-314)
-A03-45 | JR-02, JR-05, CW-03 | the history stays OPEN; what the legacy report does on each point of Rama's input stands in the records of part CW
+A03-45 | JR-02, JR-05, JR-14, CW-03, CW-06 | the history stays OPEN; what the legacy report does on each point of Rama's input stands in these records and in part CW
 A03-46 | none | no source found asks for a limit on the heartbeat rows, the markers or the officer's job lists; nothing deletes them (HB-S026, HB-S035, OF-S023); the retention stays A03's
-A03-49 | JR-05, JR-08, JR-11 | as A03 J-11
+A03-49 | JR-05, JR-06, JR-08, JR-11 | as A03 J-11; no second status: JR-06
 A03-50 | JR-07 | as A03 J-03
 A05-50 | JR-05, JR-06 | as A05 DC-02
 A05-51 | JR-05, JR-06 | as A05 DC-02
@@ -31,7 +31,7 @@ A05-53 | CW-16 | as A05 XC-05
 A08-02 | JR-02 | as A08 VO-08; not asked again
 A03 G-03 | CW-01 | ISSUE; KNOWN DEFECT contested: the live report does not read the marker at all; when it is cleared stays A03's
 A03 G-29 | none | as A03-46
-A03 J-22 | JR-13, SD-09 | a copy that ends with an error is FAILED and named in the evening; one that did not run raises no alarm; which code a failed copy gives stays UNKNOWN, as A03 says
+A03 J-22 | JR-13, SD-09 | a marker of today with a code other than 0 is FAILED and named in the evening; a copy that did not run raises no alarm; which code a failed copy gives stays UNKNOWN, as A03 says
 A03 Z-17 | JR-02 | as A08 VO-08
 A12 EJ-02 | JR-05, SD-09 | the job stores a mismatch as FAILED while two others store one as SUCCESS; A12's result stays
 A03 AUDIT L1492 | CW-11 | which program meets a new schema first is a matter of the hour; the order is in the ledger, section 6

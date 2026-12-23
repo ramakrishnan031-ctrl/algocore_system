@@ -33,3 +33,4 @@ IS-080 | RND L60, L74-76, L111-112 | severity "INFO | WARN | CRITICAL"; the coun
 IS-081 | RND L236-240 | the evening Telegram ends with the severity and "Full details → email"
 IS-082 | RND L287, L379 | fixed text: "EOD report ≈", "18:50 IST"
 IS-083 | RND L556-559 | the pre-flight banner names CRITICAL_FAILURE and "NOT RUN — investigate"
+IS-350 | OFF L145, L870-871 | the reading function: "Latest heartbeat per job for `today` (IST)"; the option `--as-of-date`: "Simulate the report for YYYY-MM-DD (dry-run a market day on a non-market day)."

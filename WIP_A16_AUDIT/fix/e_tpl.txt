@@ -1,0 +1,153 @@
+SD-11 ||| (b) fails (the outcome depends on the machine). ||| (b) fails (whether the name resolves depends on the machine), and (c) is not established (that it does not resolve there is not shown).
+===
+CW-13 ||| - **Evidence:** OF-S043 ||| - **Evidence:** SI-S021; OF-S043
+===
+JR-02 ||| - **Evidence:** HB-S003, HB-S008; OF-S037. ||| - **Evidence:** HB-S003, HB-S008; OF-S020, OF-S025, OF-S037; SI-S022.
+===
+tpl/audit_tpl.md ||| no database, log, marker or crontab taken from a machine is in the baseline (SI-S031). So every occurrence is UNKNOWN / NOT ESTABLISHED, ||| no database, log, marker or crontab file taken from a machine is in the baseline (SI-S031). Two saved outputs of dry runs on the machine are: the officer's report for 19-Jun-2026 and the pre-flight's of 21-Jun-2026 (`docs/approvals/`); they are HISTORICAL and older than the baseline. So every occurrence at the baseline is UNKNOWN / NOT ESTABLISHED,
+===
+tpl/audit_tpl.md ||| Both readings are stated and the label is not given. ||| Both readings are stated and the label is not given. Where the outcome needs a further event, the case with this event and the case without it are the two readings, as in the A12 AUDIT.
+===
+tpl/audit_tpl.md ||| (SD-14 the operator documents; JR-09 the ways a holiday is recorded; JR-16 the timer, from A05 IR-05; CW-20 is HT-P03) ||| (SD-14 the operator documents; JR-09 the ways a holiday is recorded; JR-16 the timer, from A05 IR-05; JR-18 the canary's second look; CW-20 is HT-P03; CW-21 the report for a past day, OF-S006)
+===
+tpl/audit_tpl.md ||| a job that should have run and left no sign is to raise an alarm; a normal trading day must never be skipped by a guard; the watcher of the scheduler must stand outside the scheduler. ||| a monitored job that should have run and left no sign is to raise an alarm (for a job judged by its marker alone: information only); a normal trading day must never be skipped by a guard.
+===
+tpl/audit_tpl.md ||| whether a run by hand works on any day (IC-11); who notices a missing evening report and a dead cron (IC-17, IC-18); how much the comparison of the live crontab covers (IC-19). ||| whether a run by hand works on any day (IC-11); who notices a missing evening report and a dead cron, a cron job or a watcher outside cron (IC-17, IC-18); how much the comparison of the live crontab covers and on which days it is made (IC-19, IC-23); what the briefing's e-mail lists (IC-24).
+===
+tpl/audit_tpl.md ||| what should happen to a heartbeat that cannot be written (JR-04), to a run that is still going when the next one starts (JR-10; the project's rule asks for a lock file only), to a failure inside a watcher (CW-11, CW-13), and how long the signs are kept (section 4.1, A03-46). ||| what trace a heartbeat that cannot be written is to leave (JR-04); a time limit, a retry or the days on which the machine was off (JR-10; for the shadow recorder a source exists); who watches the watchdog (CW-13); and how long the signs are kept (section 4.1, A03-46). For a second start while the first run is still going the project's rule is clear, "Stop execution." and "Already running" (IS-271; A03 G-27).
+===
+tpl/audit_tpl.md ||| at the baseline only tests call it (CW-01). ||| at the baseline only tests call it (HT-S034; CW-01).
+===
+tpl/audit_tpl.md ||| the entry part of the 35 programs of other topics that the registry starts, and of A16's own. ||| the entry part of the 34 programs of other topics that the registry starts, of the disabled `daily_report`, and of A16's own.
+===
+tpl/audit_tpl.md ||| A15: the evening script's expectation of the retired report (SD-12). A17: the hooks ||| A15: the evening script's expectation of the retired report (SD-12), the windows of the control tower and of the liveness check (SD-02). A17: the hooks
+===
+tpl/audit_tpl.md ||| and the units (SD-06, SD-07, SD-15). A19: ||| and the units (SD-01, SD-06, SD-07, SD-08, SD-15). A19:
+===
+tpl/audit_tpl.md ||| A15: `liveness_probe`, the excursions job and the metrics jobs (JR-11, JR-12, JR-15). A19: ||| A06: the row `pb01_capture` (JR-12). A15: `liveness_probe`, the excursions job, the metrics jobs and the canary (JR-11, JR-12, JR-15, JR-18). A18: the end of the shadow recorder without a row after a crash (JR-08). A19:
+===
+tpl/audit_tpl.md ||| A07 and A15: the strategy table outside the officer (CW-20). A14: the two ways out, the form of the Telegram text, a WARNING that is lost (CW-06, CW-07, CW-11). A15: the control tower, the system manager and the dashboard as readers (CW-16). A17: the watchdog's units and the security watcher (CW-13, CW-14, CW-32). A19: the watchdog without a test (CW-13). A20: the pre-flight result in the briefing (CW-05). ||| A03: the store that stops the watchers (CW-11). A07 and A15: the strategy table outside the officer (CW-20). A14: the marker of the e-mail path, the two ways out, the form of the Telegram text, a WARNING that reaches nobody (CW-01, CW-06, CW-07, CW-11). A15: the control tower, the system manager and the dashboard as readers, the timer's state on the dashboard (CW-16, CW-13). A17: the watchdog's units, the units of CW-15 and the security watcher (CW-13, CW-14, CW-15, CW-32). A19: the watchdog without a test (CW-13). A20: the pre-flight result in the briefing, whose overall status is that of the phase that wrote last, and the check of the service `cron` (CW-05, CW-15).
+===
+tpl/audit_tpl.md ||| - **One number needs its condition.** DG-S055 speaks of the variables of `.env` for the 42 Python jobs. 42 is the number of jobs in the registry; 41 of them have a crontab line, because `daily_report` is disabled (SD-31). ||| - **One number needs its condition.** DG-S055 speaks of the variables of `.env` for the 42 Python jobs. 42 is the number of Python jobs in the registry (47 jobs in all); 41 of them have a crontab line, because `daily_report` is disabled (SD-31).
+- **Statements that need a correction or a condition:**
+  - DG-S042: that the hook keeps the old crontab "when the generator fails" holds only while the committed file is not empty (SD-33).
+  - DG-S005: the control tower uses 15:40 at L82-85 and 15:50 at L107-112; L114-117 is the square-off of the trading process (SD-02).
+  - DG-S047: later and further records from the machine exist, from 05-Jul to 06-Aug-2026 (SD-07, SD-15).
+  - HB-S019 speaks of four meanings of SUCCESS for 20 jobs; `system_manager_eod` and `reconstruct_excursions` write SUCCESS only for a good result (JR-05).
+  - HB-S041 names the log file of the liveness probe as a trace of a run, and OF-S027 an INFO line of the officer; neither program attaches a log handler, so an INFO line is dropped (JR-11, CW-06).
+  - SI-S031 and HB-U01: one of the three approved samples is a real dry run on the machine's database, for 19-Jun-2026, and the pre-flight's output of 21-Jun-2026 is not named (section 1.4, JR-17).
+===
+tpl/audit_tpl.md ||| No statement of the STUDY was found to be wrong. ||| No other statement of the STUDY was found to be wrong.
+===
+tpl/audit_tpl.md ||| ## 9. Ownership and hand-offs, by topic
+ ||| ## 9. Ownership and hand-offs, by topic
+
+The table names the main points only; the owner field of each record is complete.
+===
+tpl/audit_tpl.md ||| (B-33) | JR-03, JR-30 | ||| (B-33); the shared test of a process number | JR-03, JR-30, JR-15, SD-02 |
+===
+tpl/audit_tpl.md ||| the watchdog's fixed folder (K-20) | JR-03, CW-20, CW-13 | ||| the watchdog's fixed folder (K-20); the stop time that rests on a job's time | JR-03, CW-20, CW-13, SD-02 |
+===
+tpl/audit_tpl.md ||| | A03 | the store that a heartbeat opens, ||| | A03 | the store that a heartbeat and the watchers open,
+===
+tpl/audit_tpl.md ||| | JR-04, JR-14, JR-07, JR-08, JR-13, SD-05 | ||| | JR-04, CW-11, JR-14, JR-05, JR-07, JR-08, JR-13, SD-05, SD-09, SD-13 |
+===
+tpl/audit_tpl.md ||| the failed refresh without a name in the briefing | SD-11, CW-04 | ||| the failed refresh without a name in the briefing | SD-11, SD-09, SD-13, CW-04 |
+===
+tpl/audit_tpl.md ||| candles, ban list and instruments | JR-05, JR-06 |
+ ||| candles, ban list and instruments | JR-05, JR-06, SD-11 |
+| A06 | the row `pb01_capture`, which belongs to no job | JR-12 |
+===
+tpl/audit_tpl.md ||| | A07 | the claims about the strategy table | CW-20 | ||| | A07 | the claims about the strategy table; the metrics job without a calendar | CW-20, JR-03, SD-13 |
+===
+tpl/audit_tpl.md ||| exit codes, ends without a row, no message | JR-05, JR-08, SD-09 | ||| exit codes, ends without a row, no message of a failed run | JR-05, JR-08, JR-03, SD-09, SD-13 |
+===
+tpl/audit_tpl.md ||| the messages of the watchers and of the jobs | CW-06, CW-07, CW-11, JR-33 | ||| the messages of the watchers and of the jobs; the marker of the e-mail path | CW-01, CW-06, CW-07, CW-11, JR-16, JR-33, SD-09 |
+===
+tpl/audit_tpl.md ||| the excursions job, the retired report | CW-16, SD-12, JR-01, JR-11, JR-12, JR-15 | ||| the excursions job, the canary, the retired report | CW-13, CW-16, CW-20, SD-02, SD-09, SD-12, SD-13, JR-01, JR-03, JR-05, JR-08, JR-09, JR-11, JR-12, JR-13, JR-15, JR-18 |
+===
+tpl/audit_tpl.md ||| the watchdog's units | SD-06, SD-07, SD-15, CW-13, CW-14 |
+ ||| the watchdog's units; the security watcher | SD-01, SD-06, SD-07, SD-08, SD-15, CW-13, CW-14, CW-15, CW-32 |
+| A18 | the end of the shadow recorder without a row after a crash | JR-08 |
+===
+tpl/audit_tpl.md ||| the result file of the pre-flight | SD-11, JR-14, CW-05 | ||| the result file of the pre-flight; the check of the service `cron` | SD-02, SD-11, SD-13, JR-09, JR-12, JR-14, CW-05, CW-15 |
+===
+tpl/audit_tpl.md ||| The guide says that such a job also sends a message when it succeeds; an older function counts only critical jobs that are missing; the report turns CRITICAL for any missing or failed job. Answers: only the extra message / ||| The guide and the alert policy say that such a job also sends a message when it succeeds and that its failure weighs more; an older function counts only critical jobs that are missing; the report turns CRITICAL for any missing or failed job. Answers: only these messages /
+===
+tpl/audit_tpl.md ||| meant to run? Answers: both run / ||| meant to run? Older texts differ: one says that the officer "doesn't run on holidays", another counts on its evening report on such a day. Answers: both run /
+===
+tpl/audit_tpl.md ||| - **Q-04 (CW-03).** Some jobs run at the weekend, when no watcher runs: the backups, the clean-up of the database on Sunday and the weekly review, which the registry marks as watched. Were these runs meant to raise an alarm when they fail or do not run? Answers: yes / only the weekly review / no / ||| - **Q-04 (CW-03; IC-23).** Some jobs run at the weekend, when no watcher checks: the backups, their retention, the daily self-test of the alert paths, the clean-up of the database on Sunday and the weekly review. The registry marks some of them as watched, among them the weekly review, and some not; older texts describe the drift check as a daily run, the weekend included. Were these runs meant to raise an alarm when they fail or do not run? Answers: yes, all / only those marked as watched / no /
+===
+tpl/audit_tpl.md ||| If the header of the installed crontab, which names the guard as working, and the plans to arm it count as the set-up: ||| If the header of the installed crontab, which names the guard as working, and the plans to arm it after a dry run count as the set-up:
+===
+tpl/audit_tpl.md ||| If they are a separate, unwired part: no label. ||| If they are a separate, unwired part, written into a function that was already called "legacy": no label.
+===
+tpl/audit_tpl.md ||| If the function has no part for disabled jobs, which came later: no label. If the comparison itself is the mechanism: ||| If the mode compares what stands in the two files: no label, the line is true as written. If it says whether the two match, and a disabled job has no line by the registry's own rule:
+===
+tpl/audit_tpl.md ||| If they speak of the live behaviour: KNOWN DEFECT (provisional). ||| If they speak of the live behaviour, and the settings file is changed between the start of the day and 09:20: KNOWN DEFECT (provisional).
+- **KD-7 (JR-02).** The promise that a run by hand works on any day. If "a manual run" is a call of the function `main()`: no label. If it is a run from the shell, which meets the guard: KNOWN DEFECT (provisional). The question is that of A08-02, which you answered OPEN; it is not asked again.
+- **KD-8 (JR-08).** The log review on a clean day, which ends without a row and is reported as missed. If the program alone is judged: no label, it has no sign for the case. If the judgement of a watched job is the mechanism (as in KD-2): KNOWN DEFECT (provisional).
+- **KD-9 (JR-15).** The lock of the excursions job, which trusts a process number. If the case is a killed run that leaves the file: no label, the number may be free. If it is the file whose number another process has: KNOWN DEFECT (provisional).
+- **KD-10 (JR-18).** The canary that stores only its second look. If the case is any restart loop: no label, the second look may still see it. If it is a loop whose second look falls while the service runs: KNOWN DEFECT (provisional).
+===
+tpl/audit_tpl.md ||| A01-09 and A02-16 (the calendar; JR-03), A01-18 (special sessions; SD-40), A01-20 (the machine's time zone; JR-43), A02-14 (the notifiers of the scripts), ||| A01-09 and A02-16 (the calendar; JR-03), A01-18 (special sessions; SD-40), A01-20 (the machine's time zone; JR-43), A02-14 (the notifiers of the scripts; no A16 record),
+===
+tpl/audit_tpl.md ||| A03-17 (JR-09, CW-16), A03-36 and A03-37 (no A16 record; sections 4.2 and 4.3), A03-45 (JR-02, JR-05), A03-46 (section 4.1), A03-48 (SD-05), A03-49 (JR-05, JR-08), A03-50 (JR-07), A04-01 (SD-44), ||| A03-17 (JR-09, CW-12, CW-16), A03-36 and A03-37 (no A16 record; sections 4.2 and 4.3), A03-45 (JR-02, JR-05, JR-14, CW-03, CW-06), A03-46 (no A16 record; section 4.1), A03-48 (no A16 record; SD-05 speaks of the same two jobs), A03-49 (JR-05, JR-06, JR-08, JR-11), A03-50 (JR-07), A04-01 (no A16 record; section 4.3),
+===
+tpl/audit_tpl.md ||| A06-43 (no schedule for the scanner check), ||| A06-43 (no A16 record; no schedule for the scanner check),
+===
+tpl/audit_tpl.md ||| What this AUDIT found on the subject of each entry stands in the record beside it; no status changes. ||| Where a record stands beside an entry, it holds what this AUDIT found on the subject; no status changes.
+===
+tpl/audit_tpl.md ||| - Runtime: the baseline holds no trace of a run, so no occurrence is established (SD-15, JR-17). The one report that is known, supplied by Rama for topic A03, is not used here (HT-S032; Q-05). ||| - Runtime: the baseline holds no trace of a run of its own code; two older outputs from the machine are HISTORICAL (section 1.4). So no occurrence is established (SD-15, JR-17). The one report of the officer that is known besides, supplied by Rama for topic A03, supports no result here; JR-17 names it as a HISTORICAL pointer only (HT-S032; Q-05).
+===
+tpl/audit_tpl.md ||| the samples are layouts of a clean day of June 2026, and the renderer was not run. ||| two samples show a clean day of June 2026, the third a dry run for 19-Jun-2026 with three missed jobs, and the renderer was not run.
+===
+tpl/audit_tpl.md ||| 5. JR-04 repeats the cause that A03 Q-20 counts and adds what the watchers make of it. ||| 5. JR-04 rests on the cause that A03 Q-20 counts and adds only what the officer makes of it.
+===
+tpl/audit_tpl.md ||| 6. Whether any record repeats ||| 6. JR-18 (the canary) concerns a program that A15 owns; A16 records the sign that it leaves. Is that the right place, or is it a hand-off to A15 only?
+7. Whether any record repeats
+===
+tpl/questions.txt ||| SD-32, SD-35, SD-40, SD-46 ||| SD-32, SD-35, SD-39, SD-40, SD-46
+===
+tpl/questions.txt ||| SD-38, SD-42, SD-45
+ ||| SD-38, SD-42, SD-44, SD-45; JR-17
+===
+tpl/questions.txt ||| JR-16, JR-32 to JR-38, ||| JR-16, JR-18, JR-32 to JR-38,
+===
+tpl/questions.txt ||| CW-01 to CW-20, CW-30 to CW-44 ||| CW-01 to CW-21, CW-30 to CW-44; SD-09, SD-43
+===
+tpl/comp.txt ||| JR-17 | the runs of the scheduled jobs (runtime evidence) ||| JR-17 | the runs of the scheduled jobs (runtime evidence)
+JR-18 | `scripts/monitoring_canary.py`
+===
+tpl/comp.txt ||| CW-05 | `scripts/cron_officer.py` ||| CW-05 | `scripts/cron_officer.py`; `scripts/preflight/report.py` at the interface
+===
+tpl/comp.txt ||| CW-20 | `scripts/cron_officer.py`; `scripts/strategy_status.py` at the interface ||| CW-20 | `scripts/cron_officer.py`; `scripts/strategy_status.py` at the interface
+CW-21 | `scripts/cron_officer.py` (`--as-of-date`)
+===
+tpl/rama.txt ||| a CRITICAL briefing also goes out by e-mail; INFO and WARN by Telegram only ||| a CRITICAL briefing after the Telegram ban also goes out as an e-mail (the text adds that INFO and WARN go by Telegram only)
+===
+tpl/inh_a.txt ||| SUCCESS whatever the verdict: JR-05 (one of four meanings); ||| SUCCESS whatever the verdict: JR-05;
+===
+tpl/inh_a.txt ||| A03 G-27 | JR-10 | the lock rule stays counted in A03; A16 adds that ||| A03 G-27 | JR-10 | the missing lock and two runs at one time stay counted in A03; A16 adds that
+===
+tpl/inh_a.txt ||| A16's part: the officer's raw reading; A07's result stays ||| the raw reading stays A07's; A16 adds the test for the officer's side and the line that is missing when no table is made
+===
+tpl/inh_a.txt ||| the missing message of the two critical checks is SD-09, ||| that a failed run of the two critical checks sends no message is SD-09,
+===
+tpl/inh_a.txt ||| A03-45 | JR-02, JR-05, CW-03 | ||| A03-45 | JR-02, JR-05, JR-14, CW-03, CW-06 |
+===
+tpl/inh_a.txt ||| in the records of part CW ||| in these records and in part CW
+===
+tpl/inh_a.txt ||| A03-49 | JR-05, JR-08, JR-11 | as A03 J-11 ||| A03-49 | JR-05, JR-06, JR-08, JR-11 | as A03 J-11; no second status: JR-06
+===
+tpl/inh_a.txt ||| a copy that ends with an error is FAILED and named in the evening; one that did not run raises no alarm; ||| a marker of today with a code other than 0 is FAILED and named in the evening; a copy that did not run raises no alarm;
+===
+tpl/is_tpl.md ||| - "Cited by" lists the AUDIT records and sections that name the row; a script filled it. ||| - "Cited by" lists the AUDIT records that name the row, and "section 4" where section 4 of this file names it; a script filled it. A row without a record says so.
+===
+tpl/is_tpl.md ||| - One IS number stands for one passage, or a group of near passages of one file, with one subject. Numbers have gaps between the families. ||| - One IS number stands for one passage, or a group of passages with one subject. Numbers have gaps between the families; rows from IS-323 on were added after the independent check and stand at the end of their family.
+===
+tpl/is_tpl.md ||| The legacy files attribute these statements to Rama. They are ||| The legacy files attribute these statements to Rama or name Rama in them. They are
+===
+tpl/values.txt ||| CHECK=Three independent read-only helpers check this file and the intent-sources file (D-68). The result is written here when the check is finished. ||| CHECK=@@CHECK@@
+===
+tpl/values.txt ||| A statement that is not cited describes the method, the baseline or the count of a table (SI, HT), or the way a character is written in the crontab (DG-S032). ||| Most statements that are not cited describe the method, the baseline or the count of a table (SI, HT), or the way a character is written in the crontab (DG-S032); @@OTHER@@ state other facts.

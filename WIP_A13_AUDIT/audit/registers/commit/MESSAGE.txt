@@ -2,13 +2,13 @@ A13: issue discussion (step 8) recorded; 51 entries; A13-01 to A13-06
 
 Audit Findings Register, eighty-first version: new A13 section with the 48
 ISSUE findings and the 3 UNKNOWN / NOT ESTABLISHED items of the A13 AUDIT
-(8ff645b0), with Rama's treatments of 23-Dec-2026: T1 for the groups G1 to G11
-(47 findings, carried forward as Phase 2 inputs, not approved) and T2 for
-KE-14 of G11 (agreed, not carried forward). No KNOWN DEFECT label is given.
-Open Issues Register, ninetieth version: A13-01 to A13-06, the three questions
-and the three contested KNOWN DEFECT readings, answered OPEN by Rama. Topic
-Completion Register, hundred-and-fifty-eighth version: the A13 entry brought up
-to date for step 8; A13 stays IN PROGRESS, M5 not started. No AUDIT result,
-label or count and no earlier topic's entry changed.
+(8ff645b0), with Rama's treatments of 23-Dec-2026: T1 for 47 findings across
+groups G1 to G11, excluding KE-14 (carried forward as Phase 2 inputs, not
+approved), and T2 for KE-14 of G11 (agreed, not carried forward). No KNOWN
+DEFECT label is given. Open Issues Register, ninetieth version: A13-01 to
+A13-06, the three questions and the three contested KNOWN DEFECT readings,
+answered OPEN by Rama. Topic Completion Register, hundred-and-fifty-eighth
+version: the A13 entry brought up to date for step 8; A13 stays IN PROGRESS, M5
+not started. No AUDIT result, label or count and no earlier topic's entry
+changed.
 
-(plus the usual Co-Authored-By line; the full file is in the project folder)

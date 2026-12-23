@@ -36,7 +36,7 @@ A-026 | FULL | DG-S063; STUDY 4.1 | - | -
 A-027 | FULL | DG-S071; STUDY 7; OF-S048 | - | -
 A-028 | FULL | DG-P09; STUDY 12 (row on the flag `critical`) | - | -
 A-029 | FULL | DG-S047 | - | -
-A-030 | FULL | HB-S003, HB-S004, HB-S044, HB-S045, HB-S060 rows 13, 25, 27, 31, 43, HB-P03; STUDY 2, 4.3 (see the remark on HB-S045 in part 3) | - | -
+A-030 | PART | HB-S003, HB-S004, HB-S044, HB-S045, HB-S060 rows 13, 25, 27, 31, 43, HB-P03; STUDY 2, 4.3 (all points added) | point (2) still contradicts the general sentence: "the guards themselves never stop a trading day by a calendar error" (STUDY 4.3), "The guards alone therefore never stop a trading day" (HB-S044), "the guards let the jobs run" (STUDY 2). The own guard of daily_trade_review does stop it: with a damaged calendar file its test raises before any work, also on a trading day (reports/daily_trade_review.py L2857-2862 catches a missing file only, called at L2889; HB-S004 says so) | HB-S044: "The guards alone stop no trading day, one apart: the own guard of `daily_trade_review` ends the program with an error when the file is damaged (HB-S004). A missing or damaged calendar does stop the work of these five jobs." STUDY 4.3: "So, the daily trade review with a damaged file apart, the guards themselves stop no trading day by a calendar error, and a holiday can be worked." STUDY 2: "the guards let the jobs run (a damaged file ends the daily trade review in its own guard), but five jobs ..."
 A-031 | FULL | HB-S009; STUDY 4.3 | - | -
 A-032 | FULL | HB-S008; STUDY 4.3 | - | -
 A-033 | FULL | HB-S012, HB-P13; STUDY 2 (table, row "sign"), 5.1 (see the remark on the count of HB-S012 in part 3) | - | -

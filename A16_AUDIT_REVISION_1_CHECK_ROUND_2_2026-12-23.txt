@@ -1,0 +1,18 @@
+A16 AUDIT, REVISION 1: INDEPENDENT READ-ONLY CHECK, ROUND 2 (D-67, D3)
+Date of work (IST): 23-Dec-2026. Start: 21:21 IST.
+Helper: Claude Opus 5.6, effort max, one helper. Lead: Claude (Opus 5.6, xhigh).
+AUDIT read (Revision 1, corrected): SHA-256 06454e0169fda408f99594ee90dd7f91118699657cfc56b6387022cdf7bfc3b1
+Input: the four SHA-256 values of SHA256_LIST_ROUND_2.txt match (the list lies in check/, the four files in check/input2/).
+Legacy baseline at 970aabf3c78d777d9d34549e021f7c8e756c7bdb and algocore_system at ef0e4e97cbc57daa739e1dd5b60f5d045d0feb9c: confirmed with git rev-parse.
+Short names: RND = scripts/cron_report_render.py, OFF = scripts/cron_officer.py; samples in docs/approvals/cron_officer/20-Jun-2026/:
+  BRI = sample_morning_briefing.html, CLN = sample_clean_eod.html, FRI = dryrun_friday_19jun.html.
+
+a. THE FINDINGS R-01 TO R-07 (ID | CONFIRMED or OPEN | what is open, or "-")
+R-01 | CONFIRMED | - (all three texts stand in 13.4 Result, CW-44 and 13.4 last point. Source: the line is OFF L380 at f8babfb and the second line under NOTES of FRI; 1a1cb25, 29-Aug-2026 15:34 IST, took it out, its message says "false since 30-Jun-2026"; at the baseline OFF L710 is extra = [wline]; a search of the whole baseline finds the sentence in FRI only. The words of the last point "except the one note line": S-03)
+R-02 | CONFIRMED | - (13.4, second point; OFF L563-585, L577-578 leave out the jobs of the registry; agrees with CW-41)
+R-03 | CONFIRMED | - (13.1, third point, and 13.4, second point; RND L141, L147, L149, L150, L472, L526, L618, L619 opened; the same text at f8babfb L123, L129, L131, L132, L420, L474, L533, L534. One more case for the list of 13.4: S-02)
+R-04 | CONFIRMED | - (13.4, last point with its new title; 57d4ead of 21-Jun-2026 14:34 brought the sizing line, 600e345 of 23-Jun-2026 16:40 the status and the roster lines, 12c4ab1 of 29-Aug-2026 15:06 the retention line; all after f8babfb, 21-Jun-2026 08:51; no approval of them in the messages, the docs or PATHS.md)
+R-05 | CONFIRMED | - (13.4, last sentence; the issue discussion is commit ef0e4e97 of 23-Dec-2026 20:29 IST, section 10 has five questions and eleven readings and not this one. The RECONCILED TOPIC RECORD is not in my input)
+R-06 | CONFIRMED | - (13.4, table, first row; my own comparison: BRI matches with both later blocks left out, and does not match with the banner or with the table in it; RND L628; OFF L488-500, L731)
+R-07 | OPEN | the point is there and right in its other parts, but it now calls the text of 4e488a30 "the first version", while line 1289 of the same section uses "first version" for the text with 98 records and ISSUE 50; 4e488a30 has 100 records and ISSUE 52. New contradiction: S-01
+Part a: CONFIRMED 6, OPEN 1.

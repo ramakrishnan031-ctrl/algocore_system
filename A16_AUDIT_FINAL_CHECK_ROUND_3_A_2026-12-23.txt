@@ -9,8 +9,8 @@ Short forms: AU = the final AUDIT (AU:n = line n); IF = the final intent-sources
 path of the legacy checkout. "-" = nothing to state.
 
 PART 1. MY FINDINGS OF ROUND 2: ID | CONFIRMED or OPEN | places read | what is open, or "-"
-G-A01 | OPEN | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433), word for word as proposed (the evidence line in the form of AU:894, AU:907); opened again: PS/security_monitor.py L746-764, L1298-1334, L1384-1391 (a changed hash gives the finding with the severity of the settings, the first one is sent as it is; a missing or unreadable file is only noted), config/security.yaml L11 (switched on), L125, L132 (`.env`, CRITICAL), deploy/systemd/security-watcher.service L2-6, L12-22; WDG L19-29, WSV L7-15; compared with CW-11 (AU:970), CW-15 (AU:1023), SD-01 (AU:339), SD-15, the row of A17 (AU:1169) | everything that is new in it is right; an older clause of the same sentences, which my proposal kept, leaves out a condition: H-A01 (minor). (This line said CONFIRMED in the pushes of 18:36 and 18:38 IST.)
-G-A02 | OPEN | AU SD-06, behaviour (AU:404), word for word as proposed; opened again: PS/cron_officer.py L391-422, L488-500, L627-645, L682-722, L874-879, L911-945; config/cron_registry.yaml L766 (grace 2 minutes: due at 09:17 is MISSED at 09:20, due at 09:18 still PENDING); PS/check_cron_drift.py L103-129, L185-212, L226-240; GEN L72-88, L313-332; CRG L65-92, L199-235; CRON L46, L139, L142; deploy/hooks/market_hours_guard.sh L32-46; compared with AU:402, AU:407, SD-01, CW-09 (AU:945), CW-11 (AU:970) | order, times and conditions are right; the words "if it loads" are too narrow for one of the three ways: H-A02 (minor). (This line said CONFIRMED in the pushes of 18:36 and 18:38 IST.)
+G-A01 | OPEN | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433), word for word as proposed (the evidence line in the form of AU:894, AU:907); opened again: PS/security_monitor.py L746-764, L1298-1334, L1384-1391 (a changed hash gives the finding with the severity of the settings, the first one is sent as it is; a missing or unreadable file is only noted), config/security.yaml L11 (switched on), L125, L132 (`.env`, CRITICAL), deploy/systemd/security-watcher.service L2-6, L12-22; WDG L19-29, WSV L7-15; compared with CW-11 (AU:971), CW-15 (AU:1023), SD-01 (AU:339), SD-15, the row of A17 (AU:1169) | everything that is new in it is right; an older clause of the same sentences, which my proposal kept, leaves out a condition: H-A01 (minor). (This line said CONFIRMED in the pushes of 18:36 and 18:38 IST.)
+G-A02 | OPEN | AU SD-06, behaviour (AU:404), word for word as proposed; opened again: PS/cron_officer.py L391-422, L488-500, L627-645, L682-722, L874-879, L911-945; config/cron_registry.yaml L766 (grace 2 minutes: due at 09:17 is MISSED at 09:20, due at 09:18 still PENDING); PS/check_cron_drift.py L103-129, L185-212, L226-240; GEN L72-88, L313-332; CRG L65-92, L199-235; CRON L46, L139, L142; deploy/hooks/market_hours_guard.sh L32-46; compared with AU:402, AU:407, SD-01, CW-09 (AU:945), CW-11 (AU:971) | order, times and conditions are right; the words "if it loads" are too narrow for one of the three ways: H-A02 (minor). (This line said CONFIRMED in the pushes of 18:36 and 18:38 IST.)
 
 PART 2. THE CHANGED LINES (own comparison of both versions: the same 14 lines as CHANGES_AUDIT_R3.diff; the intent-sources file is byte for byte that of round 2)
 AU line | what is new or changed in it, and where it was tested | result
@@ -32,7 +32,7 @@ H-A01 | MINOR | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:43
     three ways: the file is missing, its text ends with an error, or it is there and cannot be read. In the third way the watchdog stops too: it loads the same file before its work,
     as the same user, and nothing catches the error; it ends without an alert. AU:430 leads to the same wrong reading: it sets the fault of the folder, which "stops the watchdog
     too", against that of `.env`, and since this round it names a file that "cannot be read" as a case, so a reader takes the watchdog to be the one that speaks then. CW-11
-    (AU:970) and OF-S040 already say that the watchdog shares `.env` with the jobs it watches.
+    (AU:971) and OF-S040 already say that the watchdog shares `.env` with the jobs it watches.
   Evidence: scripts/cron_watchdog.py L22-23 (`load_dotenv(_ROOT / ".env")` at the top of the script, outside every `try`); deploy/systemd/cron-watchdog.service L13
     (the user in whose folder the hook installs the crontab, deploy/hooks/post-receive L23-35), L7-15 (no OnFailure; CW-13); requirements.txt L14 (python-dotenv==1.2.2). That the loader takes a missing file for an empty one and opens a file that is there without catching an
     error is known behaviour of that library; I read the place in the copy of this container (version 1.2.3, not a source of the project; nothing was run). The case can arise: the
@@ -47,14 +47,16 @@ H-A01 | MINOR | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:43
   Proposed text, AU:433: "a passing fault is noticed, its reason is not; a lasting fault of `.env` is noticed, of the three watchers, by the watchdog alone, if it is installed, and by none
     of them when the file is there and cannot be read; a lasting fault of the folder is noticed by none of them; the security watcher reports a changed content of `.env`, not the jobs
     that do not start. The fault concerns all Python jobs at once, because all use the same folder and load the same file."
-  Other places: none. CW-11 (AU:970) and OF-S040 agree; CW-15 (AU:1023) speaks of a dead cron, not of `.env`; title, result, owner, cross-reference, section 11 and the counts stay.
+  Other places: none. CW-11 (AU:971) and OF-S040 agree; CW-15 (AU:1023) speaks of a dead cron, not of `.env`; title, result, owner, cross-reference, section 11 and the counts stay.
 H-A02 | MINOR | AU SD-06: behaviour (AU:404), evidence (AU:405); the new words "if it loads (if not: SD-01, CW-11)" (my own proposal, G-A02)
-  What is wrong: the condition is too narrow for the second of the three ways that the cell names, a generator that fails. There the drift check never speaks, also when the registry
+  What is wrong: the condition is too narrow for the second of the three ways that the cell names, a generator that fails. There the drift check can stay silent although the registry
     loads. The validating loader accepts an enabled job without `cron_expression` or `command`; the generator stops on it; the drift check makes the lines with the generator's own
     functions, outside every `except`, so it breaks off at the same place: no message and no heartbeat. A reader of AU:404 takes the drift check at 18:00 to be one of the next to
     speak there. What is left is the evening report: its part (a) says "UNKNOWN", and on a day on which the drift check broke off its part (d) names it as missing (a WARN; both in
     the e-mail only, OF-S028).
-  Evidence: scripts/generate_crontab.py L79-80, L313-332; core/cron_registry.py L65-92 (both fields optional), L199-235; scripts/check_cron_drift.py L45-47, L106-109, L192-212 (`try`
+    The cell's last condition ("only for a difference that the comparison sees") does not tell it: it is explained there by the job that the new registry only disables (CW-09).
+  Evidence: scripts/generate_crontab.py L79-80, L313-332; core/cron_registry.py L65-92 (both fields optional), L199-235 (the only other word on which the generator's line function stops, a wrong
+    `env_wrapper`, GEN L48-54, L75-76, is refused by the validating loader too, L54, L108-113; that is the case "if not"); scripts/check_cron_drift.py L45-47, L106-109, L192-212 (`try`
     with `finally` only), L216-221 (the row comes after it); scripts/cron_officer.py L627-645, L665-675; DG-S012, DG-S013, OF-S020, OF-S021.
   Proposed text, AU:404; after "INTERPRETATION: from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11)." add:
     "When the generator failed at an enabled job without `cron_expression` or `command`, which the validating loader accepts, the drift check sends nothing: it makes the lines with
@@ -94,6 +96,8 @@ Own scripts: the 14 lines are the only difference between the two versions; the 
 Considered and not raised:
 - AU:404, "only when a job that is judged by its heartbeat and that the new registry sets before 09:18": a job without a readable time that is judged by its heartbeat would be MISSED at 09:20 too
   (OFF L404-416; DG-S012). The committed registry has none, and the case needs a further departure from it.
+- AU:404: a generator whose own program text is broken silences the drift check in the same way, because that imports it at the top (DRF L45-47). This is a fault of the pushed code itself, not of the
+  registry or the crontab, of which the record speaks. A character outside ASCII (SD-01, AU:339) stops the generator with `--out` only; the hook writes to the standard output (POST L34).
 - The number 13: a search in docs/, scripts/, tests/ and config/ found a rule against runs by hand for the shadow recorder only, so no other of the 13 falls out.
 - AU:587, "on a day without trading it does no work": on a weekday holiday with an unreadable calendar the guard goes on; the words did not change and JR-03 (AU:598) has the case.
 NOT CHECKED, and why: nothing was run, so the behaviour of cron, systemd, bash and the settings loader is read, not observed; sentences that did not change and that no finding names (section 2 (c) of the brief);
@@ -102,6 +106,8 @@ SLIPS AGAINST SECTION 4: one, of form. Two searches over the legacy clone (18:36
   A test on dummy files in my scratch folder shows that the excluded names stay excluded in this form too; no excluded file was opened.
 FOR COMPLETENESS: twice a grep stood behind a pipe outside the legacy clone (a diff of the two input versions; a list of file names of the project records). At the start one git status in each of the two
   source repositories; both index files are older than my start, so nothing was written. For H-A01 I read one file of the python-dotenv copy of this container, which is no source of the brief, and
-  searched the container for it by file name. The push of 18:45 IST named the general user name of the operating system in one evidence line; it is taken out. No legacy code was run or imported,
+  searched the container for it by file name. In the pushes up to 18:49 IST the sentence of CW-11 on `.env` was cited as AU:970; it stands in AU:971. The push of 18:45 IST named the general user name of the operating system in one evidence line; it is taken out. No legacy code was run or imported,
   nothing was written in the two repositories, no web page was opened, no other helper was started.
+Last test before the end: each sentence that a proposal replaces stands once in the final AUDIT, in the line named.
 Nothing is decided for Rama; HT-S032 stays OPEN FOR RAMA; no treatment, repair or V2 design.
+End: 23-Dec-2026 18:52 IST.

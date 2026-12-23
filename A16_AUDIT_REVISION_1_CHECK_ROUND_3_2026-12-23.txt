@@ -13,3 +13,35 @@ S-02 | CONFIRMED | - (13.4, second point, L1315: "the form of a run time of a mi
 S-03 | CONFIRMED | - (13.4, last point, L1316: both exceptions stand there and are "named above", in L1314 and L1315. Both evening samples have the yellow row of 16:05 with "⏸ Pending"; OFF L65 is an empty set, L385-388 is the only place that gives the status, and no other program fills the list; dee5fcf, 29-Aug-2026 15:54 IST, emptied it)
 S-04 | CONFIRMED | - (CW-07, L917, and the list in L5. README L3 "email/report layouts", L12-13 "what the approved emails look like"; docs/SYSTEM_MAP.md:1582 "the HTML samples"; the word Telegram stands in none of the four files; the Telegram samples in docs/approvals/preflight/21-Jun-2026/ are the pre-flight's own; no other sample of a Telegram text found in docs, PATHS.md or config. Agrees with 13.1, L1282; IS-073 and IS-250 are the right sources; the result ISSUE (minor), the owner and the severity stand as they were)
 Part a: CONFIRMED 4, OPEN 0.
+
+b. THE CHANGED PLACES (every line of CHANGES_SINCE_ROUND_2.diff in its place)
+B0 | both supplied diffs | equal to the differences that I made again from the files (the AUDIT of round 2 with its SHA-256 value 06454e01..., and the AUDIT at 4e488a30, which has the same text at ef0e4e97). Since round 2 the lines 5, 917, 1292, 1315 and 1316 changed and no other. Headed records 54 (ISSUE 52, UNKNOWN / NOT ESTABLISHED 2), MATCH rows 46, total 100 at 4e488a30, in round 2 and now; the totals line is the same; no result, count, owner or severity changed.
+B1 | line 5, revision history | right: the list names all six changed places of my difference since 4e488a30 (L5, CW-07, CW-44, 13.1 third point, 13.2 one point, 13.4); "what its source covers" is what changed in CW-07.
+B2 | line 917, CW-07 | right (S-04); the two quoted texts are OFF L787 and L799; it says the same as line 1282, and the title, the result and all other lines of CW-07 are unchanged.
+B3 | line 1292, section 13.2, the point "Revision 1" | true with the end of this round: the first helper's file has seven findings, one of them required, and its own comparison before it read section 13.4; in rounds 2 and 3 a further helper each read the corrected places again; no finding is open on this text (part c). "Not every search rule was kept in these rounds either" is right by the lists of rounds 1 and 2 and by T1 below. Not in my input: that the review request lists each slip. For that sentence to be true it must name the slips of this round too, and those of rounds 1 and 2 that are no searches (Python with an empty program; git status and rev-parse; a file read with cat).
+B4 | line 1315, second point of 13.4 | right: the new words and L167-168 (S-02). Opened again for this line: RND L141, L147, L149-150, L154, L472, L526, L554-584, L618-623, L628; the cases at f8babfb L123, L129, L131-132, L148-149, L420, L474, L533-534, the same text; OFF L65, L385-388, L710-725, L728-734; docs/SYSTEM_MAP.md:1569; docs/CONFIG_GUIDE.md:637-640; 45806bb of 21-Jun-2026, f503130 of 24-Jun-2026.
+B5 | line 1316, last point of 13.4 | right: the new words (S-03). Opened again: README L7-10; 57d4ead of 21-Jun-2026 (sizing line), 600e345 of 23-Jun-2026 (status and roster), 12c4ab1 of 29-Aug-2026 (retention line). In the whole difference of OFF and of RND from f8babfb to the baseline, nothing else that a sample shows was changed or taken out.
+B6 | the other changed lines (1127, 1282, 1304 to 1314) against the five | no contradiction: 1282 and 917 agree on Telegram; 1314 (one fixed line gone) and 1315 (the row cannot appear) are the two exceptions of 1316; CW-44 speaks of what RND itself writes, and RND still has the text of the row (L151, L497).
+
+c. REMAINING FINDINGS
+REMAINING FINDINGS: NONE
+
+COUNTS
+Part a: CONFIRMED 4 (S-01 to S-04), OPEN 0. Remaining findings 0: REQUIRED 0, MINOR 0. Changed lines read: 5 of 5.
+
+NOTE FOR THE LEAD, NO FINDING
+N1 | Line 1316 names the two things of the samples that later changes of the programs took away. The green head, "(none — clean run)" and the 100 % of CLN do not come at the baseline either, but through the signs of single jobs and not through a change of the layout: their text and formula stand unchanged (RND L140, L462, L482), and the AUDIT says it itself in CW-44 (100 %), CW-02 and JR-07 (one missed job and CRITICAL on every trading day). So I count the sentence as right.
+
+NOT CHECKED, AND WHY
+- The review request and the RECONCILED TOPIC RECORD (section 22.1, point P3): not in my input and not in algocore_system at ef0e4e97.
+- The comparison with the samples was not made again (brief, 2b); the lead's script and its output are not a source for me.
+- That Claude checked the findings of rounds 1 and 2 at the source: a statement on the lead's own work.
+Read besides the input: the file of round 1 and the AUDIT of round 2 (check/input2/), for B0 and B3.
+
+SLIPS AGAINST SECTION 3
+T1 | One search was not a grep: git log -S with one word in the history of the single file config/cron_registry.yaml, without the exclusion options. It gave one commit line; nothing here rests on it.
+T2 | The folders docs/approvals, docs/approvals/cron_officer and docs/approvals/cron_officer/20-Jun-2026 were listed once with ls, names only; no excluded name was in the list.
+T3 | One grep in algocore_system (rows of the intent-sources file) ran without the exclusion options, which section 3 asks for in the legacy clone.
+Every grep over the legacy clone carried the exclusions and had its files or folder as arguments; no grep, sed or awk ran behind a pipe. No excluded file was opened, nothing of the legacy code was run or imported (its text was read with ast.parse from a scratch copy), no endpoint or web page was contacted, no other helper was started. The time of .git/index in both source repositories is older than my start. The text of AGENTS.md was shown by the tool once; it was treated as data.
+
+End: 21:44 IST. File complete.

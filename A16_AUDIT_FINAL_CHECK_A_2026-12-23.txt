@@ -1,0 +1,28 @@
+A16 AUDIT: LAST ROUND ON THE FINISHED TEXT, PART A (findings A-001 to A-047; changed lines of AUDIT sections 1, 2, 3, 5, 8, 12 and of the
+intent-sources file sections 1, 2.1, 2.2, 2.5, 2.9, 2.11, IC-01 to IC-09)
+Date (IST): 23-Dec-2026. Helper A: Claude Opus 5.6, effort max. Read-only check; nothing decided for Rama; no treatment, no repair.
+Start: 23-Dec-2026 17:31 IST. SHA256_LIST.txt: all 15 input files checked, all OK.
+Files read (final text):
+  A16_AUDIT_2026-12-23.md                          1fd71bf6a86cb9932489548a2311bf9c236f045f89012a8700fa40ac9dc577ab
+  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md  43e6ee76840048287949b45a8c4e3118bb6409ba7194770ee81be341cfb283cf
+Sources (read only): legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb; project records 7696aa926c598c6e69f93499576c0dd7fbd2ddc8.
+Short forms: AU = the final AUDIT (AU:n = line n); IF = the final intent-sources file; PS = scripts/ of the legacy baseline; PROJ = the machine path
+of the legacy checkout. "-" = nothing to state.
+
+PART 1. FINDINGS: ID | CONFIRMED or OPEN | places read | source lines opened | what is open
+A-001 | CONFIRMED | AU SD-07 (AU:417), SD-15 (AU:521), section 8 (AU:1145); IF IS-334, IC-02 | docs/audit/integrity_audit_2026.md L3088-3092, L3270-3271, L3289; own search for later mentions of the hook: none after 01-Aug-2026 | - (the date range of the note in section 8: see A-033)
+A-002 | CONFIRMED | AU SD-07 intended behaviour, result (AU:415, 419), 10.2 KD-1; IF IS-036, IS-120, IS-189, IS-197, IS-205, IC-02 | GEN L12-14, L387-392; PCM L2-3; PATHS.md L616; docs/SYSTEM_MAP.md L1417; docs/disaster_recovery.md L209-210 (all three plans name the dry run) | -
+A-003 | CONFIRMED | AU SD-33, SD-06 MATCH part, section 8 (DG-S042) | POST L28-41; GEN L386-395 | -
+A-004 | CONFIRMED | AU SD-06 intended behaviour; IF IS-335, IS-336 | docs/audit/pre_receive_hook_investigation_20jul2026.md L169-172; docs/audit/integrity_audit_2026.md L3272-3276 | -
+A-005 | OPEN | AU SD-08 behaviour and severity (AU:430, 433), against CW-11 (AU:971) and OF-S040 | CRON, own count (41 prefixed lines, 17 with a marker); GEN L48-53, L67-69; WDG L5-9, L22-23, L62-66; cron-watchdog.service L11-15 | every point is taken over, but "a lasting one is noticed by the watchdog alone" does not hold for a lasting fault of the folder: F-A04
+A-006 | CONFIRMED | AU SD-01 behaviour | GEN L72-88, L313-332, L386-395 | -
+A-007 | CONFIRMED | AU SD-01 behaviour, evidence, severity | scripts/preflight/checks/config_integrity.py L185-204; scripts/preflight/checks/__init__.py L28-40; scripts/preflight/deliver.py L58-98; alerts/cron_alerts.py L45-57, L77-94; scripts/preflight/startup_hook.py L29-32, L79-92 | -
+A-008 | CONFIRMED | AU SD-01 code path | GEN L313, L323 | -
+A-009 | CONFIRMED | AU SD-35, fourth cell | CRG L201-234 | -
+A-010 | CONFIRMED | AU SD-34 | PCM L4, L5, L24-29 | -
+A-011 | CONFIRMED | AU SD-37 | GEN L137-144, L147-173, L335-357 | -
+A-012 | CONFIRMED | AU SD-38, 13.1; JR-13 | the five shell lines of CRON (three delete, two copy) | -
+A-013 | CONFIRMED | AU SD-42 (half-sentence gone), SD-41 (now cites it); IF IS-251 (only SD-41) | docs/decisions/09_prune_retention.md L3, L33-43 | -
+A-014 | CONFIRMED | AU SD-10 behaviour and label test, SD-43 | OFF L68-72, L924-928, L939-940; CRG L157-161, L279-288 | -
+A-015 | CONFIRMED | AU SD-10 behaviour | GEN L192, L260 | -
+A-016 | CONFIRMED | AU SD-03 title, section 11 | CRG L115-124, L253-263, L290-309; ops/control_tower/freshness.py L17, L82-85, L107-112 | -

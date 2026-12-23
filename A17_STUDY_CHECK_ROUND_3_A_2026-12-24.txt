@@ -1,0 +1,33 @@
+A17 STUDY CHECK, ROUND 3 (CLOSING CHECK OF THE CHANGED TEXT) - HELPER A (D-70, D3)
+Part: own points R2-A01 to R2-A44; then every changed line of UL (units), HD (hooks, routes) and STUDY sections 4, 5, 6, 7.4, 7.5.
+Date of work (IST): 24-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only; nothing of the legacy system was run.
+Status of this file: IN WORK.
+Files read (SHA-256, equal to the lead's list of round 3):
+  d9528a15521a66e6b4cb3c2c3a256cb8ea0a8ff77036501a9e5c67df21808eb1  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md (DK)
+  d27cd3f31e0c1adfe8b2dd31685ac4f4b89f6bad65242372b046b1c8a7169c5e  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md (HD)
+  355323ac16f26979f9f3c38cace726b8748973128d64525ed4fd5fb42435b6fb  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (PI)
+  4b810e92419fe75aca8f8b5a1b1f8c7c1651e55e75320fdb4d6a39d256ea66ed  A17_SECURITY_CONTROLS_2026-12-23.md (SG)
+  e40b44d7e54fbdcc8d4151bb8e4e45a3c4f184961d16f9ba41039805b0c73ba2  A17_SOURCE_FILE_INVENTORY_2026-12-23.md (FI)
+  93b259b681ff3e877480bdb009a3cfc64a45e9c980de1b5680fc77dbea8ce4a4  A17_STUDY_2026-12-23.md (STUDY)
+  bc6a07fcfe0cdb8c2d6424b61af8faa8e89e5898b2267d9dffafb88018c52590  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md (UL)
+Signs: PROJ, VENV, ACCT and the short names of files as in UL section 0; "UL:49" = line 49 of that file as it stands now (v3); "L" = line of
+the legacy file named, at 970aabf3.
+
+PART 1. THE OWN POINTS OF ROUND 2
+ID | YES or NO (carried at every place) | where (v3) | what is open, or "-"
+
+R2-A01 | YES | PI:119; the same count in UL:48, UL:51, ST:186, ST:187, PI:122 | -
+R2-A02 | YES | PI:122 (agrees with UL:51, UL:53) | -
+R2-A03 | YES | UL:53 (A04 TT-14 read again: signal-ended stop, `deactivating`) | -
+R2-A04 | YES | UL:83; ST:216 | -
+R2-A30 | YES | UL:83 (four texts, with L312); ST:216; own search for `ufw`: no fifth text that opens or denies a port | -
+R2-A07 | YES | HD:129; PI:120; PI:287 (30-Aug-2026 added, HANDOFF_30-Aug L51 read) | -
+R2-A09 | YES | UL:111 (01 L164, 03 L39-51, L232, 03A L83-112 read again); HD:19 points to it | -
+R2-A10 | YES | HD:19 (SMAP L427, PATHS L616, sweep_done L113-119, L134-136, ACTIONS L19, MASTER_PENDING L1991 read again); agrees with ST:76, HD:133 | -
+R2-A11 | YES | FI:50, FI:193 (agree with HD:80) | -
+R2-A12 | YES | HD:72 | -
+R2-A13 | YES | HD:122 (e) and (l) | -
+R2-A14 | YES | UL:55; ST:202 | -
+R2-A15 | YES | PI:75 (agrees with UL:60) | -
+R2-A16 | YES | FI:185 | -
+R2-A17 | YES | HD:113; ST:140 | -

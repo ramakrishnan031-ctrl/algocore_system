@@ -1,7 +1,9 @@
-April 2026 | question 2 of the locked decisions: no encryption anywhere in the system | IS-205 | SE-10
+April 2026 | question 2 of the locked decisions: no encryption anywhere in the system (`docs/v2_design_spec.md` L3, L11: the decisions were made "in dialogue with the system owner", Rama) | IS-205 | SE-10
 19-Jun-2026 | the monitor only alerts; log-in by key only is the barrier | IS-060 | SE-32, SE-07
 19-Jun-2026 | of the proposed log-in settings only the one against `root`; two others deliberately not set | IS-096 | SE-40, SE-07
-23-Jun-2026 | the hook before a push stays out | IS-146, IS-142 | DH-01
+20-Jun-2026 | the copy protection: detection only first, the block later on the same day | IS-157 | SE-08, SE-35
+14-Jul-2026 | no closed hours for the log-in, because they are the time in which Rama deploys | IS-150 | SE-40
 17-Jul-2026 | whether the hook with the market-hours guard is put in place is "Rama's call" | IS-184 | DH-01
-27-Jul-2026 | log-in through the private network only: refused | IS-180 | SE-07
+26-Jul-2026 | only Rama can commit the holiday file of the next year; the time reserved for it | IS-064 | SE-37, SE-14
+27-Jul-2026 | log-in through the private network only: refused; the text names Rama's phone and does not say who refused | IS-180 | SE-07
 02-Aug-2026 | no push before 18:15; the book is flat, and Rama flattens by hand | IS-161 | DH-02

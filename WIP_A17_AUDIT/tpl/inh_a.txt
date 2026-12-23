@@ -1,16 +1,16 @@
-A01 C4 | UN-01, UN-32 | the code list and the missing limit stay counted in A01; ISSUE on A17's side for code 5 alone, which the unit excepts and the second starter does not
+A01 C4 | UN-32, UN-37, UN-09 | the code list, the missing limit, the second start after code 5 and the missing line in the comment stay counted in A01; MATCH for the unit's exceptions
 A01 B-41 | DD-10, DD-07, DD-04 | UNKNOWN / NOT ESTABLISHED as before; ISSUE (latent) for the zone that no installer sets, ISSUE for the version that no file fixes
 A01 B-40 | UN-10 | UNKNOWN / NOT ESTABLISHED as before
-A01 R19 | UN-09 | ISSUE (minor): the unit's own comment names the older way out of a HALT too
+A01 R19 | UN-09 | stays A01's; the unit's own comment names the older way out of a HALT too (A04 TT-19)
 A02 F-07 | SE-11 | the reading without validation stays A02's; ISSUE (latent) for what the monitor does with the built-in values
 A02 F-15 | UN-02, DD-33 | the three ways stay A02's; ISSUE for the start without the file
 A03 N-18 | DH-06 | UNKNOWN stays A03's; no hook asks for a copy
 A03 N-36 | DH-33, DH-07 | MATCH for the reading; ISSUE for the tree from which the check is started
 A03 Y-04 | DH-07 | A03's finding stays; the deploy check does not look at the second file
-A03 E-05 | UN-06 | ISSUE; the effect is now read in the tool's published source: KNOWN DEFECT contested. A03's own result stays
+A03 E-05 | UN-06 | the effect stays counted in A03; ISSUE for what the tool's published source adds, with KNOWN DEFECT contested. A03's own result stays
 A03 E-06 | UN-06 | as E-05: one of the four rules
 A03 G-08 | SE-03 | the shared name and the damaged state stay A03's; ISSUE for what the approval accepts beside the key
-A03 G-09 | SE-32 | A03's finding stays; in the row it is the one exception of "exit 0 always"
+A03 G-09 | SE-32, SE-11 | A03's finding stays; in the row it is one of the exceptions of "exit 0 always"
 A03 G-30 | SE-13 | UNKNOWN / NOT ESTABLISHED as before; no unit or program of A17 sets the rights
 A03 J-45 | DH-10 | A03's finding stays; ISSUE for the edit that the next push takes back
 A04 TT-19 | UN-09 | as A01 R19
@@ -25,31 +25,31 @@ A08 RT-36 | DD-06, DD-10 | as A05 CA-03
 A13 RV-16 | UN-10 | UNKNOWN / NOT ESTABLISHED as before
 A16 SD-01 | DH-35, DH-04 | A16's finding stays; no hook checks the registry by itself
 A16 SD-06 | DH-03 | A16's finding stays; ISSUE (latent) for the failed checkout under the same closing line
-A16 SD-07 | DH-01 | contested, as A16 records (OIR A16-06, OPEN); ISSUE for the guard of the market hours that lies behind it
-A16 SD-08 | UN-02 | A16's finding stays; ISSUE for the services, which do not start at all without the file
+A16 SD-07 | DH-01 | contested, as A16 records (OIR A16-06, OPEN); ISSUE for the guard of the market hours, which shares the hook with it
+A16 SD-08 | UN-02 | A16's finding stays; ISSUE for the trading service and the security watcher, which do not start at all without the file
 A16 SD-15 | DH-12, UN-10 | UNKNOWN / NOT ESTABLISHED as before
 A16 CW-32 | SE-01, SE-32 | MATCH stays; the sign is fresh also when two checks get no answer (SE-01)
-A01-04 | UN-01 | the answer stands; the exception for code 5 holds for one starter only
+A01-04 | UN-32, UN-37 | the answer stands; the unit excepts code 5, the second starter is A01 C4 and A04 TT-15
 A01-20 | DD-07 | the history stays OPEN; no installer or program sets or compares the zone
 A03-05 | DH-06, DH-09 | the history stays OPEN; no A17 file makes or asks for a copy
 A03-46 | SE-08 | the history stays OPEN; the record of copies grows without a limit and no source found asks for one
-A06-06 | UN-05, DD-05 | the history stays OPEN; the files of A17 name four different ways (IC-05, IC-06)
-A07-29 | UN-10, DH-10, DD-10 | the history stays OPEN; no file of A17 names an overlay
+A06-06 | UN-05, DD-05 | the history stays OPEN; the files of A17 name two different ways (INS, DEP; IC-05, IC-06)
+A07-29 | UN-10, DH-10, DD-10 | the history stays OPEN; no file of A17 names an overlay of the trading settings; the monitor has one of its own for the approved log-in keys (SMN L188-210)
 A03 G-29 | SE-08 | as A03-46
 A04 CL-02 | DD-32, DD-01 | MATCH for the pin and its comparison; ISSUE for the installation that no step does
-A01 C2 | UN-32, UN-01 | the label stays A01's; the unit restarts code 2 as its text says
+A01 C2 | UN-32 | the label stays A01's; the unit restarts code 2 as its text says
 A01 C17 | UN-31 | A01's finding stays; the unit gives SIGINT and 30 seconds
 A02 X-01 | UN-05, DD-05 | the comment stays A02's; the rule on which it rests is open for every address in the committed form
 A03 E-45 | UN-06 | as A03 E-05
-A04 TT-15 | UN-01 | the message stays A04's; the same branch receives code 5
+A04 TT-15 | UN-37 | the message and the start after code 5 stay A04's; MATCH for the unit
 A04 TT-26 | UN-03, UN-36 | A04's finding stays; the unit itself has no part in it
 A06 WA-01 | UN-05 | A06's finding stays; the rule names no source address
-A12 EQ-23 | UN-32, UN-01 | A12's finding stays; the unit restarts a crash and does not restart code 4
+A12 EQ-23 | UN-32 | A12's finding stays; the unit restarts a crash and does not restart code 4
 A13 RV-05 | UN-31 | A13's finding stays; as A01 C17
-A16 SD-14 | DH-11, DD-05 | the documents on the crontab stay A16's; ISSUE (minor) for the three files of the tool, ISSUE for the guide
-A01 record L193, L446 | DD-33 | no result: the open question on the library keeps its status; by the published source both calls without a path find `PROJ/.env` (DK-S026)
+A16 SD-14 | DH-11, DD-05 | the documents on the crontab, the tool's README among them, stay A16's; ISSUE (minor) for the three left-over files, ISSUE for the guide
+A01 record L193, L446 | DD-33 | no result: the open question on the library keeps its status; by the published source both calls without a path find `PROJ/.env`, unless a file of that name lies in `scripts/` (DK-S026)
 A02 record L419, AFR L207 | SE-11 | the consumer's side of A02 F-07 that A02 handed over: ISSUE (latent)
 A03 L3576, L3600; A05 L3281 | UN-06 | read in the tool's published source: a file that is held open is removed under the program; the third pattern is an error for the tool
 A08 L1536, L2559, L3433 | DD-06, DD-10 | no file sets the synchronisation up; the state of the machine is UNKNOWN / NOT ESTABLISHED
-A16 L557, L1135, L1169; A16 record L345 | DH-01 to DH-04, DH-12, UN-34, SE-32 | the hook's market-hours part, which A16 left to A17: MATCH for its decision (DH-31), ISSUE for its wiring (DH-01)
-A02 intent sources L370; A03 intent sources L348; A06 intent sources L110 | SE-03, SE-07, UN-05 | the texts left to A17 were read: the key baseline (IS-072), the report of 27-Jul-2026 (IS-196), the entries of the map (IS-149, IS-155), the firewall steps of April 2026 (IS-124)
+A16 L557, L1135, L1169; A16 record L345 | DH-01 to DH-04, DH-12, DH-31, UN-34, SE-32 | the hook's market-hours part, which A16 left to A17: MATCH for its decision (DH-31), ISSUE for its wiring (DH-01)
+A02 intent sources L370; A03 intent sources L348; A06 intent sources L110 | SE-03, SE-07, UN-05, DH-10 | the texts left to A17 were read: the key baseline (IS-072), the report of 27-Jul-2026 (IS-196), the entries of the map (SMAP L80, L1355, L1375-1378: reports of single repairs and deploys, no row; L1363: a setting edited on the machine, used in DH-10 by HD-S076), the firewall steps of April 2026 (IS-124)

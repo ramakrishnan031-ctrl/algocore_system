@@ -1,10 +1,10 @@
 declared against effective configuration and defaults | UN-07; SE-01, SE-04, SE-06, SE-11; DD-05; SE-30, SE-33
 completeness of the install and deployment routes | UN-04; DH-08; DD-01, DD-05; SE-35
 service users, permissions, working folders, environment references | UN-02, UN-03, UN-08; SE-01, SE-13; DD-08, DD-33
-restart, dependency and order | UN-01, UN-02, UN-32 to UN-36; DH-06, DH-36
+restart, dependency and order | UN-02, UN-32 to UN-37; DH-06, DH-36
 log rotation and retention | UN-06; SE-08 (the record of copies)
 versions of dependencies against their users | DD-01 to DD-04, DD-09, DD-30 to DD-32
 validation, handling of errors, ways back | DH-03, DH-05 to DH-07, DH-09, DH-10; SE-05, SE-09, SE-11
-documents, comments, names, configuration and code against each other | UN-01, UN-05 to UN-07, UN-09; DH-02, DH-04, DH-07, DH-11; SE-02, SE-06, SE-12; DD-05, DD-06, DD-08
+documents, comments, names, configuration and code against each other | UN-05 to UN-07, UN-09; DH-02, DH-04, DH-07, DH-11; SE-02, SE-06, SE-12, SE-14; DD-04 to DD-06, DD-08
 boundaries and hand-offs between topics | sections 4, 5.4, 5.5, 6.4, 6.5, 7.4, 7.5, 8.4, 8.5 and 10
 missing or misleading controls and weaknesses of the code | UN-03, UN-05; DH-01, DH-04, DH-05; SE-01 to SE-05, SE-07, SE-08, SE-10 to SE-12; DD-02, DD-07

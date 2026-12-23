@@ -1,12 +1,12 @@
 # 2.13 Audits, investigations and decisions
-IS-180 | `docs/decisions/ACTIONS_not_decisions.md` L17 | log-in only through the private network: refused by Rama on 27-Jul-2026
+IS-180 | `docs/decisions/ACTIONS_not_decisions.md` L17 | log-in only through the private network: "REFUSED 27-Jul-2026, deliberately"; by whom is not said
 IS-181 | `docs/decisions/ACTIONS_not_decisions.md` L19 | the guard before a push: "DO NOT arm as-is"
 IS-182 | `docs/decisions/ACTIONS_not_decisions.md` L239-262 | the window after a push with a new version of the database; two ways out, neither decided
-IS-183 | `docs/audit/pre_receive_hook_investigation_20jul2026.md` L1-60 | the investigation of the guard before a push: its comparison would reject every push
+IS-183 | `docs/audit/pre_receive_hook_investigation_20jul2026.md` L1-60, L152-175 | the investigation of the hook before a push: its comparison of the crontab "WOULD FALSELY REJECT EVERY PUSH TODAY"; the market-hours guard "is the valuable part"; in the dry run the guard still refuses; four options, none recommended
 IS-184 | `docs/audit/sweep_done_17jul2026.md` L113, L116 | the market-hours guard was moved to the hook before the push; "NOT ARMED — Rama's call"; "Arming turns on two controls, one untested"
 IS-185 | `docs/audit/integrity_audit_2026.md` L3187, L3197-3198 | the audit of August 2026: "The deployed-tree-vs-HEAD invariant has no enforcement"; "the deploy path was built for speed (hook checkout) and its integrity was inherited from discipline, never from a check."
 IS-186 | `docs/audit/integrity_audit_2026.md` L3160-3162 | "push-immediately-before-boot is a PROCEDURE (calendar rule), not code"; "the hook has no time gate"
-IS-187 | `docs/audit/integrity_audit_2026.md` L4297-4301 | the log-in service on 1-Aug-2026: no password, no `root`; one `root` key with a fixed command; nothing checks the effective settings after an update of the packages; the hourly key of the check for `root`
+IS-187 | `docs/audit/integrity_audit_2026.md` L4297-4301 | the log-in service on 1-Aug-2026: no password, no `root`; one `root` key with a fixed command; nothing checks the effective settings after an update of the packages; the message on log-in attempts as `root` has a name with the hour, so the longer waits "can never engage for this finding"
 IS-188 | `docs/audit/ct_guard_invariant_and_secwatcher_18jul2026.md` L104-140 | the state of the monitor between two passes: "NOT A BUG"
 IS-189 | `docs/audit/ROLLBACK_AND_ATTENDANCE_23-Aug-2026.md` L755-779 | exit code 5 was added on the machine by hand; the folder of additions to the unit is not watched
 IS-190 | `docs/architectural_audit_2026-06-01.md` L457 | "Logrotate may not match any files, meaning old logs accumulate past 30 days."
@@ -20,7 +20,10 @@ IS-197 | `docs/audit/alert_stream_fixes_26jul2026.md` L41-103 | the approval of 
 IS-198 | `docs/audit/security_items_scoped_25jul2026.md` L43, L72 | the rights of `.env`: 600
 IS-199 | `docs/web_claude/03_audit_responses/deep_system_audit_2026-04-24_closure.md` L209 | "add DEPLOYMENT.md note requiring slew mode"
 IS-200 | `docs/MASTER_PENDING_30-Jul-2026.md` L203-214 | the entry on the paths of DEP: closed, "NO EDIT MADE"
-IS-201 | `docs/approvals/preflight/21-Jun-2026/AUTHENTIC/README.md` L25 | `ntplib` was not installed on the machine, so the clock check was skipped
+IS-201 | `docs/approvals/preflight/21-Jun-2026/AUTHENTIC/README.md` L22-25 | `ntplib` was not installed on the machine ("optional install to enable"), so the clock check was skipped; the report calls the skipped checks "all correct"
+IS-202 | `docs/audit/audit_05jul2026.md` L211 | the folder of additions to the unit: "one more `watched_files` row"
+IS-203 | `docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md` L204, L211 | the copy protection knows three programs only; a file that is fetched by a web page "would bypass copy-protection entirely"
+IS-204 | `scripts/capture_metrics_baseline.py` L121-126 | 29-Jun-2026: "psutil is absent from the VM venv"; load, memory and open files "stay -1.0 -- separate ticket, intentionally untouched here"
 # 2.14 Locked decisions
 IS-205 | `docs/locked_decisions.yaml` L195-205 | question 2: "NO ENCRYPTION ANYWHERE"
 IS-206 | `docs/locked_decisions.yaml` L1971 | a file of failed messages: "operator uses logrotate"
@@ -28,10 +31,10 @@ IS-207 | `docs/locked_decisions.yaml` L2151 | a second log: "file rotated by ope
 # 2.15 Test names (read as stated expectations, not run)
 IS-210 | `tests/unit/test_fix065_market_hours_guard.py` L107, L124 | "test_guard_is_wired_into_pre_receive_not_post_receive"; "test_unparseable_clock_fails_open"
 IS-211 | `tests/unit/test_deploy_assert.py` L10, L18, L28 | "test_clean_db_has_no_blocker"; "test_monitoring_degraded_warns_but_does_not_block"; "test_missing_db_is_a_blocker"
-IS-212 | `tests/unit/test_t4_deploy_preflight.py` L39, L63, L70 | "test_evaluate_fail_when_market_open_and_gated"; "test_evaluate_tz_check_failure_never_blocks"; "test_evaluate_clock_skew_boundary_inclusive"
+IS-212 | `tests/unit/test_t4_deploy_preflight.py` L39, L48, L63, L70 | "test_evaluate_fail_when_market_open_and_gated"; "test_evaluate_market_open_ok_when_not_gated"; "test_evaluate_clock_skew_boundary_inclusive"; "test_evaluate_tz_check_failure_never_blocks"
 IS-213 | `tests/unit/test_secret_scan.py` L57, L62, L81, L146 | "test_real_dotenv_file_blocked"; "test_env_example_nonplaceholder_credential_blocked"; "test_xlsx_unparseable_fails_closed"; "test_env_example_nonsecret_default_allowed"
-IS-214 | `tests/unit/test_security_monitor.py` L95, L259, L344, L369, L394, L438 | "test_authkeys_change_is_critical"; "test_copy_switch_seeds_silently_then_alerts_on_disable"; "test_copy_bypass_flags_unauthorized_outbound"; "test_copy_bypass_ignores_inbound_sink"; "test_copy_bypass_silent_within_token_window"; "test_send_writes_sentinel_when_telegram_disabled"
-IS-215 | `tests/unit/test_security_monitor_realert.py` L46, L82, L201, L214 | "test_repeat_of_an_unchanged_condition_is_never_critical"; "test_a_changed_condition_gets_a_new_identity_and_full_severity"; "test_every_live_finding_key_carries_its_identity"; "test_a_monitoring_gap_is_treated_as_a_clear"
+IS-214 | `tests/unit/test_security_monitor.py` L95, L259, L326, L344, L369, L394, L438 | "test_authkeys_change_is_critical"; "test_copy_switch_seeds_silently_then_alerts_on_disable"; "test_is_outbound_copy", where a remote source counts as a copy to the outside; "test_copy_bypass_flags_unauthorized_outbound"; "test_copy_bypass_ignores_inbound_sink"; "test_copy_bypass_silent_within_token_window"; "test_send_writes_sentinel_when_telegram_disabled"
+IS-215 | `tests/unit/test_security_monitor_realert.py` L82, L185, L201, L214 | "def test_repeat_of_an_unchanged_condition_is_never_critical"; "def test_a_monitoring_gap_is_treated_as_a_clear"; "def test_a_changed_condition_gets_a_new_identity_and_full_severity"; "def test_every_live_finding_key_carries_its_identity"
 IS-216 | `tests/unit/test_holiday_calendar_reminder.py` L76, L143, L261 | "test_the_current_year_is_always_due_and_next_year_only_in_the_window"; "test_the_check_is_actually_WIRED_into_run_pass"; "test_the_committed_security_yaml_actually_reaches_the_behaviour"
 IS-217 | `tests/unit/test_ni15_baseline_survives_none.py` L51, L141 | "test_delete_then_recreate_with_different_content_alerts"; "test_a_permanently_unreadable_path_never_alerts_and_never_crashes"
 IS-218 | `tests/unit/test_copy_gate.py` L69, L79, L91, L97, L160 | "test_timelock_overrides_even_a_valid_token"; "test_timelock_overrides_even_protection_off"; "test_session_limit_blocks"; "test_no_token_blocks"; "test_send_alert_emails_when_telegram_unavailable"

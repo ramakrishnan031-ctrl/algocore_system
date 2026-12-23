@@ -12,7 +12,7 @@ PL=[p for p,_,_ in PARTS]; EV=['UL','HD','SG','DK','FI','PI']
 rec={};order=[];txt={}
 for p,_,_ in PARTS:
     t='\n'.join(rd(f).strip('\n')+'\n' for f in sorted(os.path.relpath(x,AU) for x in glob.glob(AU+'/draft/%s_[0-9].md'%p.lower())))
-    i=t.index('##### '+p+'-01'); t=t[i:].rstrip()+'\n'; txt[p]=t
+    i=t.index('##### '+p+'-'); t=t[i:].rstrip()+'\n'; txt[p]=t
     for m in re.finditer(r'^##### (%s-\d+) — (.*?)\n(.*?)(?=^##### |\Z)'%p,t,re.S|re.M):
         rid,title,body=m.groups(); r=re.search(r' \(((?:ISSUE|UNKNOWN).*)\)$',title)
         f=dict((a.strip(),b.strip()) for a,b in re.findall(r'^- \*\*(.*?):\*\* (.*)$',body,re.M))
@@ -42,7 +42,7 @@ def rng(a):
     a=sorted(int(x[-2:]) for x in a); return '%02d to %02d'%(a[0],a[-1]) if a[-1]-a[0]+1==len(a) else ', '.join('%02d'%x for x in a)
 G={}
 isx=lambda r: rec[r]['res'].startswith('ISSUE')
-G['T_PARTS']=tab(['Part','Subject','ISSUE and UNKNOWN records','MATCH rows','Points of the STUDY'],[[ '%s (section %s)'%(p,s),n,p+'-'+rng([r for r in order if r[:2]==p]),p+'-'+rng([m for m in mat if m[:2]==p]),pp] for (p,s,n),pp in zip(PARTS,['UL-P01 to UL-P06; UL-U01 to UL-U04; FI-P02','HD-P01 to HD-P03, HD-P05 to HD-P10; HD-U01 to HD-U04','SG-P01 to SG-P12; SG-U01 to SG-U05','DK-P01 to DK-P05, DK-P07 to DK-P09; HD-P04, UL-P07; DK-U01 to DK-U05'])])
+G['T_PARTS']=tab(['Part','Subject','ISSUE and UNKNOWN records','MATCH rows','Points of the STUDY'],[[ '%s (section %s)'%(p,s),n,p+'-'+rng([r for r in order if r[:2]==p]),p+'-'+rng([m for m in mat if m[:2]==p]),pp] for (p,s,n),pp in zip(PARTS,['UL-P01 to UL-P06; DK-P06; UL-U01 to UL-U04; FI-P02','HD-P01 to HD-P03, HD-P05 to HD-P10; HD-U01 to HD-U04','SG-P01 to SG-P12; SG-U01 to SG-U05','DK-P01 to DK-P05, DK-P07 to DK-P09; HD-P04, UL-P07; DK-U01 to DK-U05'])])
 def refsok(s,where):
     for x in re.findall(r'\b(?:UN|DH|SE|DD)-\d\d\b',s):
         if x not in rec and x not in mat: print('BAD RECORD REF',x,where)

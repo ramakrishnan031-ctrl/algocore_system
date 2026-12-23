@@ -23,14 +23,14 @@ This is the AUDIT of topic A17 (Document 04, section 4, step 6). It classifies; 
 ### 1.3 Boundaries
 
 - A17 owns the declaration: the unit, the hook, the installer, the setting, the list, the guide and the six scripts. What a started program does stays with its topic. The crontab is A16's, `deploy/resume.sh` A13's, the alert watcher and its unit, the notifier and the alert files A14's, the watchman's and the dashboard's units, the control tower, the system manager and the page `/health` A15's, the token watcher's script A04's, `config/security.yaml` and the template of `.env` A02's, the network path of the webhook A06's, the checks before the market A20's, the tests A19's. The legacy project's own guides and maps belong to no topic, except `DEPLOYMENT.md` (rule 11 of the Master System Investigation Index); synthesis item S3 collects them.
-- **Findings of A01 to A13 and A16 keep their IDs, classifications, owners and statuses and are not raised again.** Where one of them touches A17, the A17 record names it and states A17's side only.
+- **Findings of A01 to A13 and A16 keep their IDs, classifications, owners and statuses and are not raised again.** Where one of them touches A17, the A17 record or section 4 names it and states A17's side only.
 - The register entries of section 11.3 stay as they are: they are not asked again, not inferred and not settled here.
 - Paper mode is not audited (project rule 9). Tests are read by name as stated expectations and were not run.
 - Credentials are outside this topic (D-07; section 1.8).
 
 ### 1.4 Baseline and runtime limit
 
-All lines are at `970aabf3`. A committed unit, hook, setting, package version or guide is never proof of what was installed, in force or run (Document 06, section 4.2). No file taken from the production machine is in the baseline (FI-S031), and the machine was deleted later, by Rama's statement of 24-Dec-2026. So every state of the machine at the baseline is UNKNOWN / NOT ESTABLISHED, every committed value is a FACT about the file only, and legacy texts about the machine are HISTORICAL, also where they quote a command's output.
+All lines are at `970aabf3`. A committed unit, hook, setting, package version or guide is never proof of what was installed, in force or run (Document 06, section 4.2). No file taken from the production machine is in the baseline (FI-S031), and both legacy machines were terminated, with no known backup (reported by Rama on 05-Oct-2026; Document 06, section 4.2). So every state of the machine at the baseline is UNKNOWN / NOT ESTABLISHED, every committed value is a FACT about the file only, and legacy texts about the machine are HISTORICAL, also where they quote a command's output.
 
 ### 1.5 Method
 
@@ -44,15 +44,15 @@ All lines are at `970aabf3`. A committed unit, hook, setting, package version or
 
 - **MATCH:** the file or program does what the sources intend. **ISSUE:** a difference from the intent; a conflict between sources that the files resolve one way; or, without an established intent, a weakness of a kind of Document 04, section 5.3, that the files themselves show. **UNKNOWN / NOT ESTABLISHED:** the answer needs runtime evidence that does not survive. A missing source alone makes no ISSUE. A record with a MATCH part and an ISSUE part counts as ISSUE.
 - Every legacy source of an intent is HISTORICAL. Where sources conflict, the conflict has a number (IC) and no source is chosen.
-- **"Minor":** the case changes no order, exit, close, stored status, capital figure or alert. **"Latent":** the case needs an input, a configuration, a wiring or a machine other than the committed one. Each word is used only with its basis.
+- **"Minor":** the case changes no order, exit, close, stored status, capital figure or alert. **"Latent":** the case needs an input, a configuration, a wiring or a machine other than the committed or documented one. Each word is used only with its basis.
 - **KNOWN DEFECT** (the A01 AUDIT's rule, unchanged) needs all four: (a) the code has a mechanism for the case; (b) by the language semantics it fails for certain whenever the case occurs; (c) the case is one that the code or a source says it handles and it can arise under the documented set-up; (d) the outcome contradicts every source found. The readings of the A09, A12, A13 and A16 AUDITs apply: (b) fails for unwired mechanisms, for mechanisms that work as their sources intend and for outcomes that are not certain; (c) fails for a case outside the documented set-up or one that neither the code nor a source says it handles, and is not established for a failure that is not shown to arise under the documented set-up. A conflict between sources makes (d) fail. For A17 the semantics of a unit or a stanza are those of the published manual and source of the program that reads it.
 - **Contested:** all four conditions hold on one reading and not on another. Both readings are stated and the label is not given.
 - **Result: KNOWN DEFECT given 0; contested {{N_CONT}}** ({{KD_CONTESTED}}). Labels that A01 to A13 and A16 gave stay theirs.
 
 ### 1.7 Record fields and short names
 
-- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A13 and A16 AUDITs used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between are not used.
-- Short names are those of the STUDY's evidence files: TSV `deploy/systemd/trading-system.service`; TKV `deploy/systemd/token-watcher.service`; SEV `deploy/systemd/security-watcher.service`; CWS `deploy/systemd/cron-watchdog.service`; CWT `deploy/systemd/cron-watchdog.timer`; INS `deploy/install_vm_services.sh`; LRT `deploy/logrotate/trading-system`; UPT `deploy/setup_uptimerobot.md`; POST `deploy/hooks/post-receive`; PRE `deploy/hooks/pre-receive`; PCM `deploy/hooks/pre-commit`; MHG `deploy/hooks/market_hours_guard.sh`; SSC `deploy/hooks/secret_scan.py`; CGD `deploy/security/bin/copy-guard`; RQC `deploy/security/bin/request-copy`; ICP `deploy/security/install_copy_protection.sh`; JAIL `deploy/security/jail.local`; SSHD `deploy/security/sshd_config.d/99-trading-security.conf`; AUD `deploy/security/trading-security.rules`; SMN `scripts/security_monitor.py`; CPG `scripts/copy_gate.py`; RCP `scripts/request_copy.py`; ASK `scripts/approve_ssh_keys.py`; DAS `scripts/deploy_assert.py`; DPF `scripts/deploy_preflight.py`; DEP `DEPLOYMENT.md`; REQ `requirements.txt`; RQD `requirements-dev.txt`; TCS `deploy/tools/claude/.claude/settings.json`; TCA `deploy/tools/claude/AGENTS.md`; TRD `deploy/tools/claude/README.md`; SMAP `docs/SYSTEM_MAP.md` (HISTORICAL text); and, new here, SEC `config/security.yaml` and CFG `config/system_config.yaml` (A02).
+- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A13 and A16 AUDITs used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between are not used. UN-01 is not used either: its subject, the second start after code 5, is counted in A01 C4 and A04 TT-15 (UN-37).
+- Short names are those of the STUDY's evidence files: TSV `deploy/systemd/trading-system.service`; TKV `deploy/systemd/token-watcher.service`; SEV `deploy/systemd/security-watcher.service`; CWS `deploy/systemd/cron-watchdog.service`; CWT `deploy/systemd/cron-watchdog.timer`; INS `deploy/install_vm_services.sh`; LRT `deploy/logrotate/trading-system`; UPT `deploy/setup_uptimerobot.md`; POST `deploy/hooks/post-receive`; PRE `deploy/hooks/pre-receive`; PCM `deploy/hooks/pre-commit`; MHG `deploy/hooks/market_hours_guard.sh`; SSC `deploy/hooks/secret_scan.py`; CGD `deploy/security/bin/copy-guard`; RQC `deploy/security/bin/request-copy`; ICP `deploy/security/install_copy_protection.sh`; JAIL `deploy/security/jail.local`; SSHD `deploy/security/sshd_config.d/99-trading-security.conf`; AUD `deploy/security/trading-security.rules`; SMN `scripts/security_monitor.py`; CPG `scripts/copy_gate.py`; RCP `scripts/request_copy.py`; ASK `scripts/approve_ssh_keys.py`; DAS `scripts/deploy_assert.py`; DPF `scripts/deploy_preflight.py`; DEP `DEPLOYMENT.md`; REQ `requirements.txt`; RQD `requirements-dev.txt`; TCS `deploy/tools/claude/.claude/settings.json`; TCA `deploy/tools/claude/AGENTS.md`; TRD `deploy/tools/claude/README.md`; SMAP `docs/SYSTEM_MAP.md` (HISTORICAL text); and, new here, SEC `config/security.yaml` and CFG `config/system_config.yaml` (A02). OIR is the Open Issues Register and AFR the Audit Findings Register of the project.
 - `PROJ` stands for the project folder of the machine, `VENV` for its Python environment, `ACCT` for an account code. "The machine" is the production server, "the PC" the operator's computer, "the store" the project's own way to open its database (`core/state_store.py`). "Alert file" is the file from which the alert watcher sends an e-mail.
 
 ### 1.8 Security
@@ -65,11 +65,13 @@ The project's rule, word for word: "Never write passwords, API secrets, tokens, 
 
 {{T_PARTS}}
 
+FI-P01, FI-P03, FI-U01 and PI-P01 to PI-P03 concern more than one part (section 2.2).
+
 ### 2.2 The 44 points and 19 UNKNOWN items of the STUDY
 
 {{T_POINTS}}
 
-PI-P01 to PI-P03 (the inherited items, the earlier findings that describe one mechanism from different sides, and the items whose only answer is what was installed) are section 4 and the cross-references of the records. ISSUE records that no point names: {{NOPOINT}}; they come from the texts and the statements (UL-S010, UL-S011, HD-S076, SG-S011, SG-S014, SG-S015, SG-S018, SG-S026, IC-18). The other records that a point does not list are MATCH rows for the rest of the scope.
+PI-P01 to PI-P03 (the inherited items, the earlier findings that describe one mechanism from different sides, and the items whose only answer is what was installed) are section 4 and the cross-references of the records. ISSUE records that no point leads to: {{NOPOINT}} (SE-12 names the nearest point as a cross-reference); they come from the texts and the statements (HD-S076, SG-S011, SG-S014, SG-S015, SG-S018, SG-S025, SG-S026, IC-18). The other records that a point does not list are MATCH rows for the rest of the scope.
 
 ### 2.3 The direction's ten questions
 
@@ -92,9 +94,9 @@ The STUDY answers them as facts. This table shows where the AUDIT compares the a
 ## 3. Sources of the intent (summary)
 
 - The intent-sources file holds {{N_IS}} rows in {{N_FAM}} groups, {{N_IC}} conflicts and Rama's recorded intent. Numbers between the groups are not used. FI-S040 names 156 texts that speak of a part of this topic; the rows take those that state an intent, a rule or an expectation. Left out are reports that only repeat a rule, texts on the crontab alone (A16), and texts whose subject is the exposure of a credential (FI-S030, D-07).
-- **What the sources agree on:** a new version reaches the machine by a push to one branch, whole, and takes effect at the next start; nothing is to be pushed while the market is open; the trading program is started again after a crash and not after an ordered end, a failed start check or a HALT; the monitor only reports; a copy off the machine needs a permission and is refused in the night; the packages are pinned.
+- **What the sources agree on:** a new version reaches the machine by a push to one branch, whole, and takes effect for the trading program at its next start, for the crontab and the jobs at once; nothing is to be pushed while the market is open; the trading program is started again after a crash and not after an ordered end, a failed start check or a HALT; the monitor only reports; a copy off the machine needs a permission and is refused in the night; the packages of the runtime list are pinned (since August 2026 also those for the tests).
 - **Where they differ, and the files follow one side or none:** which ends are excepted from a restart (IC-01); what happens without `.env` (IC-02); who starts the service (IC-03); who rotates and deletes the logs (IC-04); the firewall and the address of the webhook (IC-05, IC-06); the closed time for a push and who enforces it (IC-07, IC-08); what the deploy check covers (IC-09); how a push with a new version of the database is made (IC-10); where a setting is changed (IC-12); whether a copy that a PC starts is found (IC-13); what is sent when Telegram is switched off (IC-14); which guide describes the way (IC-17); smaller ones: IC-11, IC-15, IC-16, IC-18.
-- **Where no source was found:** why the token watcher runs as `root` and without the restrictions of the other units (UN-03); an installer for the security watcher (UN-04); a second attempt for a message that failed (SE-05); a step for the packages after a push (DD-01); a lock between two runs of the monitor (A03 G-08).
+- **Where no source was found:** why the token watcher runs as `root` and without the restrictions of the other units (UN-03); an installer for the security watcher (UN-04); a decision on the package step after a push, which an audit of July 2026 found missing (DD-01); a lock between two runs of the monitor (A03 G-08).
 
 ## 4. Inherited items: A17's side
 
@@ -112,7 +114,7 @@ An item that the record itself does not name is context there and adds no result
 
 ### 4.3 Without a result here (disposition C)
 
-A03 J-20, A04 CL-12, A04 CL-13 and A06 CK-08; A03 E-15 and A04 TT-01; four rows of the ledger's section 6 (treatments and designs that stay with A04 and A06); the six entries of its section 3.1; the 19 MATCH records of its section 5; and the 26 records of its section 5.1 with this disposition. The MATCH records were read beside the A17 result for the same file. None is contradicted.
+A03 J-20, A04 CL-12, A04 CL-13 and A06 CK-08; A03 E-15 and A04 TT-01; four rows of the ledger's section 6 (two treatments and designs of A06; the logging settings of A15 and the installed schedules of A16); the six entries of its section 3.1; the six MATCH records of its section 5 with this disposition; and the 26 records of its section 5.1 with it. The 13 other MATCH records of its section 5 (disposition R) were read beside the A17 result for the same file: SE-31, SE-32 and SE-38 repeat three of them (A03 G-36, G-56, G-41), and SE-06 adds a case that A03 G-36 does not hold; none is contradicted otherwise.
 
 ## 5. Part UN — {{TITLE_UN}}
 
@@ -134,7 +136,7 @@ Every finding and open item of A01 to A13 and A16 that a record or row of this p
 
 ### 5.5 Hand-offs
 
-A03: the four rules for one folder of logs (UN-06). A04: code 5 in the crash branch of the token watcher (UN-01); the script that `root` runs (UN-03). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02); the address of `/health` and that no program watches from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05).
+A03: the four rules for one folder of logs (UN-06). A01: the comment for code 4 and the end codes beside the unit's rule (UN-09, UN-37). A02: the setting of the listener's address (UN-05). A04: the script that `root` runs (UN-03). A13: `deploy/resume.sh`, which the comment does not name (UN-09). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02); the address of `/health` and that no program watches from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05).
 
 ## 6. Part DH — {{TITLE_DH}}
 
@@ -211,27 +213,29 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - UL-S042 and UL-P05 leave open what the third pattern does. By the source the tool reports a "duplicate log entry", ends with an error code and still handles the files of the first two patterns (UN-06).
   - DK-S045 says that without the file the unit does not start, and names no further effect. By the source the manager tries again by the restart rule, every 10 or 60 seconds (UN-02).
 - **The older technical records (FI-P03).** Four passages of the project's own records of the legacy system do not fit the baseline (FI-S032). They are project records, not legacy files, so they are no finding of this AUDIT; the RECONCILED TOPIC RECORD carries them as a note.
-- **Facts that the STUDY does not state are used here;** the evidence field of a record names its own reading. The main ones are the test that fixes the cut form of a condition's name (SE-12), and the text of the monitor on the same rule (IS-065).
+  - SG-S012 and SG-S034 hold for a file that is no JSON; one that is JSON of another form, or a state with bytes that are no UTF-8, ends the pass with an error (SE-11).
+  - SG-S020: the two seconds are for the connection and again for each wait on data (SE-10).
+- **Facts that the STUDY does not state are used here;** the evidence field of a record names its own reading. The main ones are the test that fixes the cut form of a condition's name (SE-12), the text of the monitor on the same rule (IS-065), the project's rule on versions (IS-134) and the way in which the expected time service corrects the clock (DD-06).
 
 No other statement of the STUDY was found to be wrong.
 
 ## 10. Ownership and hand-offs, by topic
 
-The table names the main points only; the owner field of each record is complete.
+The table names, for each topic, what its own files have to do with an A17 record. The owner field of a record names who owns the finding; so a topic can stand here although that field names A17 alone.
 
 | Topic | What its owner may examine | A17 record |
 |---|---|---|
-| A01 | the exit codes and the start checks behind the unit's rule; one compared package | UN-01, UN-09, DD-01, DD-08 |
+| A01 | the exit codes and the start checks behind the unit's rule; one compared package | UN-09, UN-37, DD-01, DD-08 |
 | A02 | `config/security.yaml` and its readers; settings edited on the machine; the listener's setting; the names of variables | SE-04, SE-10, SE-11, DH-10, UN-05, DD-05, DD-08 |
 | A03 | the store after a push with a new version; the second database; the logs' retention; files without rights set | DH-06, DH-07, UN-06, SE-13 |
-| A04 | the token watcher's script as `root`; its crash branch; one error text | UN-01, UN-03, DD-01 |
+| A04 | the token watcher's script as `root`; its crash branch; one error text | UN-03, UN-37, DD-01 |
 | A05 | one error text; the clock under the candles | DD-01, DD-06 |
 | A06 | the network path: the firewall rule, the guide's web server | UN-05, DD-05 |
 | A13 | `deploy/resume.sh`, which the unit's comment does not name | UN-09 |
 | A14 | its unit without the environment file; the notifier's answer when switched off | UN-02, SE-05, SE-06 |
-| A15 | the watchman's unit; `/health`; the evening check; the control tower's "clean"; the metrics; the dashboard's list | UN-02, UN-07, UN-08, DH-03, DH-10, SE-01, SE-05, DD-02, DD-09 |
+| A15 | the watchman's unit; `/health`; the evening check; the control tower's "clean"; the metrics; the dashboard's list | UN-02, UN-06 (the logger), UN-07, UN-08, DH-03, DH-10, SE-01, SE-05, DD-02, DD-09 |
 | A16 | the comparison before a push; the jobs after a push with a new version | DH-01, DH-06 |
-| A19 | the missing tests of the security scripts | SG-P11 (section 7.5) |
+| A19 | the missing tests of the security scripts; the tests of the market-hours guard, whose result is not established | SG-P11 (section 7.5), HD-P01 (section 6.5) |
 | A20 | two clock checks without their package; the state "activating" | DD-02, SE-01 |
 
 The operator documents other than `DEPLOYMENT.md` belong to no topic (index rule 11); synthesis item S3 collects them.
@@ -242,11 +246,11 @@ Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of t
 
 ### 11.1 Questions about the intent (5)
 
-- **Q-01 (UN-07).** Was a monitor outside the machine meant to be part of the old system? The note describes one that asks the page `/health`; since 08-Jul-2026 the committed program offers that page inside the machine only. Answers: yes, it was to watch the machine / it was only an idea / it was given up with the change of July 2026 / something else / OPEN.
+- **Q-01 (UN-07).** Was a monitor outside the machine meant to be part of the old system? The note describes one that asks the page `/health`; since 08-Jul-2026 the committed program offers that page inside the machine only. Texts of July 2026 write of the monitor as in use. Answers: yes, it was to watch the machine / it was only an idea / it was given up with the change of July 2026 / something else / OPEN.
 - **Q-02 (DH-01, DH-02; IC-07, IC-08).** Was the rule against a push while the market is open meant to be enforced by a program, or to be kept by you? And which closed time was the rule in the end? The files hold 09:15 to 15:30 in two forms, 09:15 to 17:05, not before 18:15, and others. Answers: by a program / by discipline only / something else / OPEN; and the time, or OPEN.
-- **Q-03 (UN-04, DH-08).** Were the security watcher, the ban setting and the log rotation meant to be put on a machine by a script or a written list of steps, like the trading service? Answers: yes / no, by hand once / something else / OPEN.
-- **Q-04 (DD-01).** After the hook that installed the packages was removed in July 2026: was a push meant to bring the packages up to date, or was that to be done by hand? Answers: by the push / by hand / not decided / something else / OPEN.
-- **Q-05 (DD-05; IC-17).** Which text was meant to be followed for a deploy in the last months: `DEPLOYMENT.md`, the README, the campaign practices, or none of them? Answers: one of them / none / something else / OPEN.
+- **Q-03 (UN-04, DH-08).** Were the security watcher and the ban setting meant to be put on a machine by a script or a written list of steps, as the trading service and the log rotation are? Answers: yes / no, by hand once / something else / OPEN.
+- **Q-04 (DD-01).** In April 2026 a hook installed the packages at each push ("every push re-syncs the venv"). By the legacy texts the hook on the machine did so no longer in June 2026, and the left-over file was deleted in July 2026. In the last months: was a push meant to bring the packages up to date, or was that to be done by hand? Answers: by the push / by hand / not decided / something else / OPEN.
+- **Q-05 (DD-05; IC-17).** Which text was meant to be followed for a deploy in the last months: `DEPLOYMENT.md`, the README, the older guide that the map names (`docs/06_deployment_guide.md`), the campaign practices, or none of them? Answers: one of them / none / something else / OPEN.
 
 ### 11.2 Contested readings ({{N_CONT}})
 
@@ -254,7 +258,7 @@ Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of t
 
 ### 11.3 Open items that are not asked again
 
-A01-02 (UN-01, DD-08), A01-04 (UN-01), A01-09 (SE-37), A01-16 (no A17 record; UL-S017), A01-20 (DD-07), A02-09 (SE-04), A02-13 (UN-05, DD-05), A03-04 and A03-05 (DH-06, DH-09), A03-09 (UN-10), A03-46 (SE-08), A03-49 (no A17 record), A03-51 (SE-08), A04-13 (UN-01), A04-17 (DD-10), A06-06 and A06-07 (UN-05, DD-05), A07-29 (DH-10), A09-62 (no A17 record; UN-32 speaks of the restarts), A16-06 (DH-01). Where a record stands beside an entry, it holds what this AUDIT found on the subject; no status changes.
+A01-02 (DD-08), A01-04 (UN-32, UN-37), A01-09 (SE-37), A01-16 (no A17 record; UL-S017), A01-20 (DD-07), A02-09 (SE-04), A02-13 (UN-05, DD-05), A03-04 and A03-05 (DH-06, DH-09), A03-09 (UN-10), A03-46 (SE-08), A03-49 (no A17 record), A03-51 (SE-08), A04-13 and A04-17 (context only: UN-37, DD-10), A06-06 and A06-07 (UN-05, DD-05), A07-29 (DH-10, DD-08), A09-62 (no A17 record; UN-32 speaks of the restarts), A16-06 (DH-01). Where a record stands beside another entry, it holds what this AUDIT found on the subject; no status changes.
 
 ## 12. Proposal for the Audit Findings Register
 
@@ -271,7 +275,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 ### 13.2 Gaps
 
 - Runtime: nothing taken from the production machine is in the baseline, and the machine no longer exists (section 1.4). No occurrence is established; UN-10, DH-12, SE-13 and DD-10 say what stays open.
-- The versions of systemd, logrotate, OpenSSH, chrony, git and the audit tools on the machine are UNKNOWN / NOT ESTABLISHED. The readings of UN-02, UN-06, SE-01, SE-02 and DD-06 rest on published manuals and on the sources for Ubuntu 24.04, which fits the Python version that legacy texts give; for another version they were not tested.
+- The versions of systemd, logrotate, OpenSSH, chrony, git and the audit tools on the machine are UNKNOWN / NOT ESTABLISHED. The readings of UN-02, UN-05, UN-06, DH-03, DH-05, DH-10, SE-01, SE-02 and DD-06 rest on published manuals, on known behaviour of the tools and on the sources for Ubuntu 24.04, which fits the Python version that legacy texts give; for another version they were not tested.
 - Nothing was run, so no effect was observed; the tests of the guard, the monitor and the gate were read by name only.
 - The template of the environment file was not opened; what is said about its names comes from the approved A02 records.
 
@@ -279,7 +283,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 
 ### 14.1 Outside sources read for this AUDIT (24-Dec-2026)
 
-- systemd 255.4, source package of Ubuntu 24.04 (`systemd_255.4.orig.tar.gz`, SHA-256 `96e75bd08c57ad40…`), read as text: `src/core/execute.c` and `src/core/service.c`, for a missing `EnvironmentFile=` and the restart after it (UN-02).
+- systemd 255.4, source package of Ubuntu 24.04 (`systemd_255.4.orig.tar.gz`, SHA-256 `96e75bd08c57ad40…`), read as text: `src/core/execute.c` and `src/core/service.c`, for a missing `EnvironmentFile=` and the restart after it (UN-02); `src/timesync/timesyncd-manager.c` and the manual page of `systemd-timesyncd`, for the way in which the clock is corrected (DD-06).
 - logrotate 3.21.0, source and packaging of Ubuntu 24.04 (`logrotate_3.21.0.orig.tar.gz`, SHA-256 `1680947a9431de1a…`; packaging `90e42eaa5d2cd4c7…`), read as text: `logrotate.c`, `config.c` and the distribution's main file, for `rotate 0`, `maxage`, the first run and a file that two patterns match (UN-06).
 - The manuals and release notes that the STUDY names (SG section 8, DK section 6, UL and HD at the statements).
 
@@ -290,13 +294,14 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 ### 14.3 Points for ChatGPT's review
 
 1. Whether the {{N_CONT}} contested readings (section 11.2) are stated fairly on both sides.
-2. UN-06 applies the KNOWN DEFECT test to a subject for which A03 E-05 held condition (b) as not established. Is it right that A17 states the result of the published source as "contested" while A03 E-05 keeps its own result?
-3. UN-01, UN-09 and UN-32 stand beside A01 C4. Is the line between the new part (code 5 and the second starter) and what A01 already counts drawn in the right place?
+2. UN-06 stands beside A03 E-05. The effect of the log rotation file stays counted there; UN-06 adds the first run, the third pattern and the reading in the tool's source, and applies the KNOWN DEFECT test to a subject for which A03 held condition (b) as not established. Is it right to keep UN-06 as an ISSUE of its own with "contested", or is it only a note to A03 E-05?
+3. The second start after code 5 is counted in A01 C4 and A04 TT-15, so A17 has only the MATCH row UN-37 and, for the unit's words, UN-09. Is that the right side of the line?
 4. DH-01 stands beside A16 SD-07 (contested, OPEN). A16 left the market-hours part of the hook to A17. Is that the right side of the boundary?
 5. DH-08 holds the missing whole route and UN-04 the installer. SG-P07 is answered in both. Is anything counted twice?
 6. SE-04, SE-07, SE-08 and SE-10 are weaknesses without a source that promises more. Is ISSUE the right result for each?
 7. Whether any record goes beyond D-07.
-8. Whether any record repeats an earlier finding that section 5.4, 6.4, 7.4 or 8.4 leaves with its owner.
+8. SE-14, UN-08, UN-09, DH-11 and DD-09 are ISSUE (minor). Is that right for each, or does one of them belong in a MATCH row as a note?
+9. Whether any record repeats an earlier finding that section 5.4, 6.4, 7.4 or 8.4 leaves with its owner.
 
 ## 15. Evidence index
 

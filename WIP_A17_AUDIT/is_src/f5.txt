@@ -1,35 +1,37 @@
 # 2.11 README, PATHS and the system map
 IS-140 | `README.md` | DEP is "how a change actually reaches the VM"; "Deploy ≠ restart"; "After 17:05, before 08:15"
 IS-141 | `PATHS.md`~262 | the firewall of the machine, July 2026: iptables, kept by "netfilter-persistent"
-IS-142 | `PATHS.md`~616 | the guard before a push stays out "by choice"
+IS-142 | `PATHS.md` L616 | 23-Jun-2026: the crontab check before a push is not installed, "by choice"
 IS-143 | `PATHS.md` L636-655 | September 2026: a push only with the commit and the branch written out
 IS-144 | `PATHS.md` L219-226 | the operator runs DPF before a deploy
 IS-145 | SMAP~390 | "deploy ≠ restart"
-IS-146 | SMAP~427 | the guard before a push: "DEFERRED — NOT installed (deliberate, 23-Jun)"
+IS-146 | SMAP L425-427 | the hook after a push "auto-installs" the crontab; the crontab check before a push: "DEFERRED — NOT installed (deliberate, 23-Jun)"
 IS-147 | SMAP~521 | the log files: "Plain FileHandler (not Rotating); a cron deletes"
 IS-148 | SMAP L655-663 | the table of services; for the trading service "RestartPreventExitStatus=3 4"
-IS-149 | SMAP~720 | the copy protection: a pull by a PC is "detect+alert only"
-IS-150 | SMAP~742 | "Never add an 18:00–08:00 SSH lock"
+IS-149 | SMAP L718-721 | the copy protection: a pull that the PC starts "cannot be hard-blocked"; it is "detect+alert only"
+IS-150 | SMAP L735-736 | "Never add an 18:00–08:00 SSH lock — that IS Rama's off-market deploy window"
 IS-151 | SMAP~790 | the older guard for market hours: "the guard has never been live"; "manual discipline only"
 IS-152 | SMAP~1802 | "modern scp's sftp-subsystem path may evade the execve rule"
 IS-153 | SMAP L396-404 | the zone of the machine and its Python environment, June 2026
 IS-154 | SMAP L411-421 | the four lines of the private tool are in the "live crontab only"
-IS-155 | SMAP L1365, L1367 | the audit of 05-Jul-2026: the firewall rule narrowed to one source; no log rotation for the program's logs on the machine; difference between units
+IS-155 | SMAP L1365, L1367 | the audit of 05-Jul-2026: the firewall rule narrowed to one source; no log rotation for the program's logs on the machine; the hook on the machine without a package step ("no venv/pip sync"), an open item rated "[MED]"; difference between units
+IS-156 | SMAP L662, L696-725 | the controls as the map lists them: the watcher is a "file-integrity monitor"; the audit rules watch `.env`, `config/`, units, keys and `sudoers`; "git push (ssh) + interactive ssh are NOT wrapped"
+IS-157 | SMAP L1717-1718, L1805-1806 | 20-Jun-2026: the copy protection first as detection only ("Rama's choice"), then the block, with "Rama's go-ahead"
 # 2.12 Practices, runbooks and calendars
 IS-160 | `docs/campaign_practices.md`~1571 | "THERE IS NO PARTIAL DEPLOY"
 IS-161 | `docs/campaign_practices.md`~1694 | "No push before 18:15 IST"; "the book is flat, and Rama flattens MANUALLY"
 IS-162 | `docs/campaign_practices.md` | "The VM is not a git checkout"
-IS-163 | `docs/chatgpt_project_clarification.md` L380-397 | the rules for a deploy, 10-Jul-2026: "never 09:15–15:30"; "`scripts/deploy_preflight.py` refuses a mid-session deploy"; a tag and a copy of both database files before a risky deploy; "Schema bumps apply at the next boot"
+IS-163 | `docs/chatgpt_project_clarification.md` L380-397 | the rules for a deploy, 10-Jul-2026: restarts "never 09:15–15:30"; "`scripts/deploy_preflight.py` refuses a mid-session deploy"; a tag and a copy of both database files before a risky deploy; "Schema bumps apply at the next boot"
 IS-164 | `docs/chatgpt_project_clarification.md` L368 | the log rotation is retention only, beside a plain "FileHandler"
 IS-165 | `docs/phase_c_cutover_runbook.md` L14-15 | July 2026: no push from 09:15 to 17:05 on a trading day
-IS-166 | `docs/ops/offmarket_deploy_plan_03jul2026.md` L18, L46-68 | the plan of 03-Jul-2026: the same closed time; when each part takes effect
+IS-166 | `docs/ops/offmarket_deploy_plan_03jul2026.md` L18, L46-68 | the plan of 03-Jul-2026 for one push: never from 15:30 to 17:05 ("Hard exclusion"), 09:15 to 15:30 to be avoided; when each part takes effect: the crontab "immediately on push", scripts at their "next invocation"
 IS-167 | `docs/DEPLOY_CALENDAR_28-JUL_TO_04-AUG.txt` L942-958 | no push from 18:05 to 18:25; a push that raises the version of the database "IMMEDIATELY BEFORE an off-market boot"
 IS-168 | `docs/RUNBOOK.md` L103-125 | taking code back: "TEMPORARY" by hand on the machine, "DURABLE" by a revert that is pushed
 IS-169 | `docs/monitoring_prevention_checklist.md` | the deploy gate "blocks a deploy ONLY on a BLOCKER-class failure (DB integrity / schema parity / trading correctness)"
 IS-170 | `docs/audit/monitoring_hardening_15jul2026.md` L126-129 | the same gate as built: integrity, foreign keys, version
 IS-171 | `docs/expected_alarms.md` L92-110 | evening jobs that refuse the database after a push with a new version
 IS-172 | `docs/expected_alarms.md` L219-245 | the private tool was removed on 04-Aug-2026
-IS-173 | `docs/audit/HANDOFF_30-Aug-2026_night.md` L49-58 | an approval bound to one commit and a window from 18:00 to 23:00
+IS-173 | `docs/audit/HANDOFF_30-Aug-2026_night.md` L49-58 | the approval of one push: bound to one commit and a window from 18:00 to 23:00
 IS-174 | `docs/audit/ROLLBACK_AND_ATTENDANCE_23-Aug-2026.md` L107-118, L265-278, L314-347 | the way back: to the last commit that is proven to start
 IS-175 | `docs/chatgpt_project_clarification.md`~384 | "Source of truth for CODE = the PC / `origin`"; "Source of truth for RUNTIME STATE = the VM"
 IS-176 | `docs/RUNBOOK.md` L94-99 | the settings folder is restored by a copy from a backup

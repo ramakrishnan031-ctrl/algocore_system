@@ -1,4 +1,3 @@
-UN-01 | `deploy/systemd/trading-system.service`; `deploy/token_watcher.sh` at the interface
 UN-02 | `deploy/systemd/trading-system.service`; `deploy/systemd/security-watcher.service`
 UN-03 | `deploy/systemd/token-watcher.service`
 UN-04 | `deploy/install_vm_services.sh`; the units without an installer
@@ -33,6 +32,7 @@ SE-10 | `scripts/security_monitor.py`
 SE-11 | `scripts/security_monitor.py`; `config/security.yaml`
 SE-12 | `scripts/security_monitor.py`
 SE-13 | the installed security controls (runtime evidence)
+SE-14 | `scripts/security_monitor.py` (message texts)
 DD-01 | `requirements.txt`; the push route; `utils/startup_checks.py` at the interface
 DD-02 | `requirements.txt`; the programs that import `ntplib` and `psutil`
 DD-03 | `requirements.txt`; `requirements-dev.txt`

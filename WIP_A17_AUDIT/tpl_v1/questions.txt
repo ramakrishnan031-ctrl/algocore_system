@@ -1,0 +1,10 @@
+1 | the complete inventory of files and owners | no comparison needed; the files without a way onto the machine: UN-04, DH-08; the modes in git: UN-08
+2 | the routes of deployment, installation, update and rollback | DH-03, DH-06, DH-08 to DH-10, DH-30, DH-36; UN-04, UN-05, UN-35; DD-01, DD-05
+3 | the units: type, user, folder, environment file, order, restart, hardening | UN-01 to UN-03, UN-09, UN-30 to UN-34, UN-36; SE-01
+4 | the hooks: order, checks, success and failure | DH-01 to DH-05, DH-30, DH-31, DH-34, DH-35
+5 | machine, clock, zone, security and log settings | UN-05 to UN-07; SE-04, SE-07, SE-40, SE-41; DD-06, DD-07
+6 | the dependencies | DD-01 to DD-04, DD-09, DD-30 to DD-32
+7 | the names of environment variables | UN-02; DD-08, DD-33
+8 | the six scripts | DH-07, DH-32, DH-33; SE-02, SE-03, SE-05, SE-06, SE-08 to SE-12, SE-30 to SE-34, SE-36 to SE-39
+9 | the fit with the other topics | sections 4 and 10; the owner fields of the records
+10 | what cannot be established; what is HISTORICAL | UN-10, DH-12, SE-13, DD-10; section 13.2

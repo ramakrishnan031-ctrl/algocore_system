@@ -27,7 +27,7 @@ No source is chosen here. "Recorded in" names the AUDIT records.
 
 ## 4. Rama's recorded intent
 
-The legacy files attribute these statements to Rama or name Rama in them. They are HISTORICAL and are not decisions of this project.
+The legacy files attribute these statements to Rama or name Rama in them; where a file does not say who decided, the row says so. They are HISTORICAL and are not decisions of this project.
 
 {{RAMA_TABLE}}
 
@@ -38,7 +38,7 @@ What the Open Issues Register records of Rama's answers on A17's subject in this
 | Family | Searched | Rows |
 |---|---|---|
 | Configuration (YAML, JSON, CSV, environment variables by key) | `config/security.yaml` and the webhook part of `config/system_config.yaml` with their comments; the package lists; excluded: the files of D-07 | sections {{S_CFG}} |
-| Documents: manuals, legacy technical records, README files | `DEPLOYMENT.md`, the guides for set-up, recovery and configuration, the deployment texts of April 2026, the README, `PATHS.md`, `docs/SYSTEM_MAP.md`, the runbooks, plans and calendars, the campaign practices, the project description | sections {{S_DOC}} |
+| Documents: manuals, legacy technical records, README files | `DEPLOYMENT.md`, the guides for set-up, recovery and configuration, the deployment texts of April 2026, the README, `PATHS.md`, `docs/SYSTEM_MAP.md`, the runbooks, plans and calendars, the campaign practices, the project description, the project's engineering rules | sections {{S_DOC}} |
 | Comments and docstrings | A17's 31 files; the notifier and the evening check at the interface | sections {{S_COM}} |
 | Function and variable names | `NoNewPrivileges`, `RestartPreventExitStatus`, `realert_backoff_multipliers`, `clear_token`: used where a text explains them | sections {{S_COM}} |
 | Log and alert texts | the hooks' output, the installer's closing lines, the texts of the monitor, the gate and the key approval | sections {{S_COM}} |

@@ -1,6 +1,6 @@
 E = [
 # --- head ---
-("REV", "step 4), first version, before the check by the two independent helpers (D-67) and before ChatGPT's review.", "step 4); Revision 1, after the check by the two independent helpers (D-67) and before ChatGPT's review."),
+("REV", "step 4), first version, before the check by the two independent helpers (D-67) and before ChatGPT's review.", "step 4); Revision 1: checked by the two independent helpers (D-67) and corrected. ChatGPT's review of the complete package (step 5) is recorded in the Topic Completion Register, entry A16."),
 ("REV", "after the A16 opening commit was verified (D-67; section 1.4).", "after the A16 opening commit was verified (D-67; section 1.4). Revision 1, 2026-12-23: the STUDY and the evidence files corrected and completed after the read-only check by the two helpers (section 1.5)."),
 ("A-049 B-053", "and the four programs that read them for A16: the cron officer with its renderer, the drift check and the watchdog. It holds the complete schedule-to-script map and A16's side of every item handed to A16", "and the programs that read them for A16: the cron officer with its renderer, the drift check and the watchdog. It holds the complete schedule-to-script map and A16's side of every item handed to A16"),
 ("B-070", "The UNKNOWN items are DG-U and HB-U; the points", "The UNKNOWN items are DG-U, HB-U and SI-U; the points"),

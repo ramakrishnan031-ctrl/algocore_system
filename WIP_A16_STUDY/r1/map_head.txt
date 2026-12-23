@@ -1,0 +1,10 @@
+A16 STUDY, Revision 1: where the content of each helper finding stands in the final text
+Date: 23-Dec-2026. Working record for the review; not for main (D-17).
+
+HOW IT WAS MADE
+- The two helpers of the first check reported 141 findings (A 68, B 73). Claude corrected the text.
+- Because a changed text does not prove that a finding was applied (A13), two helpers then compared the whole content of each finding with
+  the corrected text, before their last remarks were applied. Result: 135 FULL, 6 PART, 0 MISSING.
+- Claude opened the code or the record behind the 6 parts and the 42 remarks, found all right, and wrote them in. A script checked that the
+  words quoted below stand in the final text and that every statement named exists. The results FULL are the helpers' reading, not a script's.
+- Places: STUDY n.n = section of the STUDY; DG, HB, OF, SI, HT = statement, table or section of the evidence file with these letters.

@@ -15,3 +15,34 @@ The seven files of v2 have the values that round 2 recorded, and CHANGES_V2_TO_V
 
 PART 1: MY POINTS OF ROUND 2, ONE BY ONE
 ID | YES or NO (carried) | where | what is open, or "-"
+R2-B01 | YES | SG-U01 (as proposed); SG-S024, SG-S083 and STUDY 2, 14 agree | -
+R2-B02 | YES | PI section 2, row 14, in the lead's own words (the value for all three, the folder for each, `PROJ` as the condition) | -
+R2-B03 | YES | SG-S027, SG-S057; STUDY 10, second bullet after the table; PI section 4, row 4 agrees | -
+R2-B04 | YES | STUDY 10, first bullet after the table | -
+R2-B05 | YES | PI section 2, row 27: SG-S034 stands there now instead of SG-S016, which fits better (SG-S016 is about a change told once) | -
+R2-B06 | YES | SG-P11 | -
+R2-B07 | YES | SG-S052 (end), with RCP L102-113, L122, L127, CPG L80-98, L351 and CGD L33-34 | -
+R2-B08 | YES | SG-P07; SG-S001, SG-S065, SG-S066, HD-S070 and STUDY 4.1 agree | -
+R2-B09 | YES | STUDY 8, last bullet; DK-S013 agrees | -
+R2-B10 | YES | DK-S048; DK-S011 holds the Python version with its lines | -
+R2-B11 | YES | STUDY 7.1, row "time zone"; DK-S051 (end). Own search again: no text after 26-Aug-2026 gives a time of the machine with its zone | -
+R2-B12 | YES | SG-S026 | -
+R2-B13 | YES | SG-S065; FI-S040 and STUDY 7.1 agree | -
+R2-B14 | YES | FI-S001, row DEP ("April and May 2026"); DK-S040, STUDY 2 and 4.5 agree | -
+R2-B15 | YES | FI-S010: the four rows and the rule ("at most seven lines between them"). Own comparison by script again: every line that UL, HD, SG, DK and FI-S011 cite for these files is in the column | -
+R2-B16 | YES | FI-S011, row "A14 alerts" (names RCP through CPG as well) | -
+R2-B17 | YES | DK-S040, with git show of 97b8b23 (two commands) and 67850b8 (five lines) | -
+R2-B18 | YES | DK-S009, DK-U01; STUDY 8, third bullet. Own search again: no seventh package of REQ with a version for the machine | -
+R2-B19 | YES | SG-S046 (L124-125) | -
+R2-B20 | YES | UL-S039 and STUDY 7.1, row "firewall", in the lead's words (four texts; what each opens or denies; the three findings on `ufw` told apart) | -
+R2-B21 | YES | STUDY 2, bullet on the copy protection; SG-S051, rule (3); SG-S052 to SG-S054 agree | -
+R2-B22 | YES | SG-S055 | -
+R2-B23 | YES | SG-S065 (four texts); own search again: no fifth | -
+R2-B24 | YES | SG header, line "Source"; heading of SG section 8 and STUDY header agree | -
+R2-B25 | YES | SG-S086, SG-U04 (three reports); own search again: no fourth | -
+R2-B26 | YES | DK-S025 (five dates, five places) | -
+R2-B27 | YES | DK-U05 | -
+R2-B28 | YES | SG-S081; STUDY 7.1, row "ban after failed log-ins" | -
+R2-B29 | YES | DK-S025; STUDY 9, last bullet; STUDY 7.1 and 8 without "for a person" too | -
+R2-B30 | YES | SG-S065 ("As the reason for its one setting SSHD says"); DK-S012 ("the report of 25 July") | -
+R2-B31 | YES | UL section 0 (rule for "L"); SG-S027 (both places), SG-S068 (both), SG-S075; DK-S053 | -

@@ -132,7 +132,7 @@ assert len(rs) == 16 and len(qc) == 5
 
 # 24
 ver = lambda k: S9["versions"][k]
-names = [("STUDY", "Revision 1, DRAFT"), ("AUDIT", "DRAFT"), ("DG", "DRAFT"), ("HB", "DRAFT"), ("OF", "DRAFT"), ("SI", "DRAFT"), ("HT", "DRAFT"),
+names = [("STUDY", "Revision 1, DRAFT"), ("AUDIT", "Revision 1, DRAFT"), ("DG", "DRAFT"), ("HB", "DRAFT"), ("OF", "DRAFT"), ("SI", "DRAFT"), ("HT", "DRAFT"),
          ("IS", "DRAFT"), ("AFR", ver("AFR")), ("OIR", ver("OIR")), ("DR", ver("DR")), ("TCR", ver("TCR"))]
 X['T_HASH'] = table(["File", "Status or version", "SHA-256"],
     [row("`" + (("evidence/" if "/evidence/" in P[k] else "") + P[k].split("/")[-1]) + "`", s, "`" + SHA[k] + "`") for k, s in names])

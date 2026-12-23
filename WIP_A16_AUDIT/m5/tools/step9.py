@@ -80,7 +80,11 @@ for k, (n, c) in A.items():
         x = re.sub(r" ?\(…\)$", "", x)
         if not (u(f[fld][1]).startswith(x) and (cut or u(f[fld][1]) == x)):
             bad.append((k, fld))
-chk("C2d", "AFR field cells word for word = the AUDIT fields (or their marked opening)", not bad, f"{bad[:12]} n={len(bad)}")
+known = ""
+if AUDIT_FILE and bad == [("CW-07", "Intended behaviour and source")]:    # Revision 1 made this source text more exact; the register cell still holds the text committed at 4e488a30
+    o = subprocess.run(["git", "-C", REPO, "show", f"4e488a30:{P['AUDIT']}"], check=True, capture_output=True).stdout.decode("utf-8").split("\n")[R["CW-07"]["f"]["Intended behaviour and source"][0] - 1]
+    if u(FIELD.match(o)[2].strip()) == re.sub(r" \(AUDIT lines? [\d, and]+\)$", "", A["CW-07"][1][6]): bad, known = [], "; the cell of CW-07 (source) = the text committed at 4e488a30, which Revision 1 made more exact"
+chk("C2d", "AFR field cells word for word = the AUDIT fields (or their marked opening)" + known, not bad, f"{bad[:12]} n={len(bad)}")
 bad, nref = [], 0
 for k, (n, c) in A.items():
     for cell, fld in zip(c, (None, None, "Area and flow", None, "Issue category", None, "Intended behaviour and source", "Actual code path",
@@ -257,6 +261,16 @@ chk("C9", "AUDIT 8 names the eight statements to correct, complete or condition,
 # C10 files unchanged since their commits
 for k, c in [(k, "7696aa92") for k in ("STUDY", "DG", "HB", "OF", "SI", "HT")] + [("AUDIT", "4e488a30"), ("IS", "4e488a30")]:
     old = subprocess.run(["git", "-C", REPO, "show", f"{c}:{P[k]}"], check=True, capture_output=True).stdout
+    if k == "AUDIT" and AUDIT_FILE:
+        import difflib
+        a, b = old.decode("utf-8").split("\n"), T["AUDIT"].split("\n"); s13 = next(i for i, l in enumerate(b) if l.startswith("### 13.4 ")); s14 = next(i for i, l in enumerate(b) if l.startswith("## 14. "))
+        ops = [o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != "equal"]
+        rep = [b[o[3]][:40] for o in ops if o[0] == "replace"]; ins = [(o[3], o[4]) for o in ops if o[0] == "insert"]
+        ok = (all(o[0] in ("replace", "insert") and (o[0] == "insert" or o[2] - o[1] == o[4] - o[3] == 1) for o in ops) and len(rep) == 4 and rep[0].startswith("**Revision history:**")
+              and b[ops[1][3]].startswith("- **Intended behaviour and source:** \"Best-effort Telegram") and rep[2].startswith("| CW-44 |") and rep[3].startswith("- The officer's two e-mail")
+              and len(ins) == 2 and b[ins[0][0]].startswith("- **Revision 1.**") and ins[0][1] - ins[0][0] == 1 and s13 - 1 <= ins[1][0] and ins[1][1] <= s14 and b[s13 - 1] == "")
+        chk("C10 AUDIT", f"Revision 1 differs from {c} only in the revision history, CW-07 (source), CW-44, 13.1 (third point), 13.2 (one point added) and 13.4 (new)", ok, SHA[k][:8])
+        continue
     chk("C10 " + k, f"unchanged since {c}", hashlib.sha256(old).hexdigest() == SHA[k], SHA[k][:8])
 # C11 coverage
 cit = set()

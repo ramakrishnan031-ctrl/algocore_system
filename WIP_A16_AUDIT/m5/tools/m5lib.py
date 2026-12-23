@@ -21,6 +21,8 @@ P = {
 }
 _raw = {k: subprocess.run(["git", "-C", REPO, "show", f"{BASE}:{p}"], check=True, capture_output=True).stdout
         for k, p in P.items()}
+AUDIT_FILE = os.environ.get("A16_AUDIT_FILE")          # Revision 1 of the AUDIT, submitted with the record, not yet committed
+if AUDIT_FILE: _raw["AUDIT"] = open(AUDIT_FILE, "rb").read()
 SHA = {k: hashlib.sha256(v).hexdigest() for k, v in _raw.items()}
 T = {k: v.decode("utf-8") for k, v in _raw.items()}
 L = {k: v.split("\n") for k, v in T.items()}

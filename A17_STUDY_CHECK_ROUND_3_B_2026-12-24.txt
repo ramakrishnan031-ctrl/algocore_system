@@ -1,0 +1,17 @@
+A17 STUDY CHECK, ROUND 3 (CLOSING CHECK), HELPER B: THE CHANGED TEXT
+Date (IST): 24-Dec-2026. Read-only check by Claude Opus 5.6 (helper B), effort max, after A17_STUDY_CHECK_ROUND_3_BRIEF_2026-12-24.txt.
+Part: own points R2-B01 to R2-B31; then every changed line of SG, DK and STUDY sections 7.1, 7.2, 7.3, 8, 9 and 10.
+Legacy lines are those of commit 970aabf3; project records at 5e79fa42. Nothing of the legacy system was run, imported, tested or changed.
+
+SHA-256 OF THE SEVEN FILES READ (equal to SHA256_LIST.txt, checked before the first reading)
+d9528a15521a66e6b4cb3c2c3a256cb8ea0a8ff77036501a9e5c67df21808eb1  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md
+d27cd3f31e0c1adfe8b2dd31685ac4f4b89f6bad65242372b046b1c8a7169c5e  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md
+355323ac16f26979f9f3c38cace726b8748973128d64525ed4fd5fb42435b6fb  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md
+4b810e92419fe75aca8f8b5a1b1f8c7c1651e55e75320fdb4d6a39d256ea66ed  A17_SECURITY_CONTROLS_2026-12-23.md
+e40b44d7e54fbdcc8d4151bb8e4e45a3c4f184961d16f9ba41039805b0c73ba2  A17_SOURCE_FILE_INVENTORY_2026-12-23.md
+93b259b681ff3e877480bdb009a3cfc64a45e9c980de1b5680fc77dbea8ce4a4  A17_STUDY_2026-12-23.md
+bc6a07fcfe0cdb8c2d6424b61af8faa8e89e5898b2267d9dffafb88018c52590  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md
+The seven files of v2 have the values that round 2 recorded, and CHANGES_V2_TO_V3.diff equals a diff of v2 and input made by myself.
+
+PART 1: MY POINTS OF ROUND 2, ONE BY ONE
+ID | YES or NO (carried) | where | what is open, or "-"

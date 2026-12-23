@@ -8,3 +8,39 @@ File abbreviations as in the DG file, section 0 (REG, CRG, GEN, CRON, HBT, OFF, 
 == PART 1: THE 73 FINDINGS ==
 ID | FULL, PART or MISSING | where in the corrected files | the missing or wrong point, or "-" | proposed text ready to use, or "-"
 
+B-001 | FULL | OF-S045; OF section 7 (last row); OF-S050; STUDY 2 (last table row), 6.3, 6.4 | - | -
+B-002 | FULL | OF-S010, OF-S048; STUDY 6 (table), 8.1 (A01) | - | -
+B-003 | FULL | OF-S010, OF-S055 | - | -
+B-004 | FULL | OF-S013 | - | -
+B-005 | FULL | OF-S014, OF-S029; STUDY 6.1 (second FACT and last paragraph) | - | -
+B-006 | FULL | OF-S020 (b) | - | -
+B-007 | FULL | OF-S020 (head line and parts), OF-S021 | - | -
+B-008 | PART | OF-S007, OF-S011 and OF-S019 carry the setting, "heartbeat only" and the third full minute; STUDY 6.1 carries the setting | (1) STUDY 6.1, second paragraph, still says "PENDING until two minutes after the due time ... and then as MISSED". The code counts full minutes and keeps PENDING for 0, 1 and 2 of them (OFF L411-416), so MISSED starts with the third full minute, as OF-S019 says; the two places differ. (2) morning_briefing_time (REG L760) is named in none of the six files, nor that it serves only the placeholder check and a simulated date (OFF L925-927) | (1) STUDY 6.1: "none as PENDING up to two full minutes after the due time, a setting of the registry's officer block, and as MISSED from the third"; (2) OF-S003, after "its result is not used (OFF L68-72, L925)": "The setting morning_briefing_time of the officer block (REG L760: 09:20) is used only there and for a simulated date; the real time of the run is the crontab's (OFF L925-927)."
+B-009 | FULL | OF-S025; STUDY 6.1 (first paragraph) | - | -
+B-010 | FULL | OF-S026; STUDY 6.1 (delivery) | - | -
+B-011 | FULL | OF-S008, OF-S028 (last cell), OF-S029; STUDY 6.1 (delivery and last paragraph) | - | -
+B-012 | FULL | OF-S027; STUDY 6.1 (delivery) | - | -
+B-013 | FULL | OF-S028 (row 2); STUDY 6.1 (last paragraph) | - | -
+B-014 | FULL | OF-S029; STUDY 6.1 (last paragraph) | - | -
+B-015 | FULL | STUDY 6.1 (paragraph with the five entries) | - | -
+B-016 | FULL | STUDY 6.1 (third paragraph) | - | -
+B-017 | FULL | OF-S032; STUDY 6.2 (third paragraph) | - | -
+B-018 | FULL | OF-S033; STUDY 6.2 (last paragraph) | - | -
+B-019 | FULL | OF-S034; SI-S042 (p); STUDY 6.2 (last paragraph) | - | -
+B-020 | FULL | OF-S035; STUDY 6.2 (first paragraph, "the set of the scheduled run") | - | -
+B-021 | FULL | OF-S046; STUDY 6.3 (second paragraph) | - | -
+B-022 | FULL | OF section 7 (rows 1, 2, 4 and 9); STUDY 6.4 | - | -
+B-023 | FULL | OF-S070, OF-S071; STUDY 5.4 (two tables). One cell of OF-S070 is wrong for another reason, see the remark on it in part 2 | - | -
+B-024 | FULL | OF-S062; STUDY 5.4 | - | -
+B-025 | FULL | OF-S063 (one claim of the same statement: see the remark in part 2) | - | -
+B-026 | FULL | OF-S008, OF-S048, OF-S064; DG-S063, DG-S071; STUDY 7, 8.1 (A20); SI-S010 (rows deliver.py and report.py of the pre-flight) | - | -
+B-027 | FULL | OF-S002, OF-S006 (one line number: see the remark in part 2) | - | -
+B-028 | FULL | OF-S011, OF-S030, OF-S031 | - | -
+B-029 | FULL | OF-S052; STUDY 6.4 (one new half sentence of the HISTORICAL part: see the remark in part 2) | - | -
+B-030 | FULL | OF-S055 | - | -
+B-031 | FULL | OF-S018 | - | -
+B-032 | FULL | OF-S021 | - | -
+B-033 | FULL | OF-S007, OF-S009, OF-S023, OF-S038, OF-S067 (line numbers of OF-S007: see the remark in part 2) | - | -
+B-034 | FULL | OF-S024, OF-S049 | - | -
+B-035 | FULL | OF-S004 | - | -
+B-036 | FULL | STUDY 6.1 (paragraph on the evening's roster check) | - | -

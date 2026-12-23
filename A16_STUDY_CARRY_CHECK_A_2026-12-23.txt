@@ -55,3 +55,33 @@ A-045 | FULL | HB-S060 rows 5, 13, 25, 27, 31, 37, 38, 41, 43, 45: every cell ag
 A-046 | FULL | HB-S061, HB-S063, HB-P12 | - | -
 A-047 | PART | HB-S007, HB-S015 (both right now); HB-S011 | HB-S011 now names the log clean-up, but with a wrong time: "at 01:00". log_cleanup runs at 00:00 (REG L8-21, `0 0 * * *`; CRON L15-16; DG-S050 row 1); 01:00 is the database copy | "the log clean-up at 00:00"
 A-048 | FULL | HB-S030 (in brackets) | - | -
+A-049 | FULL | STUDY 2 (three programs, four runs, with their times), head (Purpose) | - | -
+A-050 | FULL | STUDY 2, table, row "sign" | - | -
+A-051 | FULL | STUDY 3.1 (INTERPRETATION) | - | -
+A-052 | FULL | STUDY 3.2, 2 (INTERPRETATION on evidence_backup); HB-S062; OF-S012 | - | -
+A-053 | FULL | STUDY 3.5 ("among others"); SI-S042 (h) | - | -
+A-054 | FULL | STUDY 4.2 | - | -
+A-055 | FULL | STUDY 5.2; HB-S042 | - | -
+A-056 | FULL | STUDY 5.4 ("two further differences"); OF-S062 | - | -
+A-057 | FULL | STUDY 7 (table); DG-S073 | - | -
+A-058 | FULL | DG-S028 (names, times, code places, the three effects), DG-S017; STUDY 3.2, 7; OF-S031 (first row); SI-S042 (q), SI-S050 (b) | - | -
+A-059 | FULL | DG-S019 | - | -
+A-060 | FULL | HB-S019 (1); STUDY 5.1 | - | -
+A-061 | FULL | STUDY 5.4 (first sentence and second table); OF section 7, OF-S070, OF-S071 | - | -
+A-062 | FULL | HB-S050; STUDY 2, 5.3 | - | -
+A-063 | FULL | HB-S031, HB-S032, HB-P14; STUDY 4.4 | - | -
+A-064 | FULL | STUDY 3.5 | - | -
+A-065 | FULL | STUDY 5.4 (row "only a sign of an earlier day"); OF section 8 (table), OF-S067; HB-S036 | - | -
+A-066 | FULL | HB-S016 | - | -
+A-067 | FULL | table of the routes in HB section 3; STUDY 4.5, 2; DG-S014, DG-S005; OF-S061 | - | -
+A-068 | FULL | HB-S013; STUDY 5.1, 5.4 (last row of the first table) | - | -
+
+=== 2. NOTES "SEEN BY THE WAY IN HELPER B'S PART" (findings file A; no numbers, not in the counts) ===
+Form: note | verdict | where | wrong or missing | proposed text
+
+SI-S010, row recovery.py | FULL | SI-S010 (L65-88, the marker folder and its repair, "it reads no sign"); OF-S064 | - | -
+OF-S045, OF section 7, STUDY 6.3 and 2 (the dashboard shows the watchdog's timer) | FULL | OF-S045; OF section 7 (last row); STUDY 6.3, 2 (table, row "watch the watchers") | - | -
+OF-S031, first row (personal_tooling gives WARNING) | FULL | OF-S031, first row; DG-S028 | - | -
+OF-S061 (OVERDUE, stored delay) | FULL | OF-S061 | - | -
+OF section 7 and STUDY 6.4 (four marker-judged jobs), OF-S051, OF-S062, SI-S042 (n) | FULL | OF section 7 (rows 1 and 2), STUDY 6.4 (first and last point), OF-S051, OF-S062, SI-S042 (n), DG-S076 | - | -
+REG L692 against the program ("no self-signal by design") | FULL | OF-S034; SI-S042 (p) | - | -

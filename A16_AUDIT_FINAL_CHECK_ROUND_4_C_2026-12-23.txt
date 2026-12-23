@@ -1,0 +1,18 @@
+A16 AUDIT: LAST ROUND 4 ON THE FINISHED TEXT, HELPER C (every changed line of CHANGES_AUDIT_R4.diff)
+Date of work (IST): 23-Dec-2026. Helper C: Claude Opus 5.6, effort max. Read-only check; nothing decided for Rama; no treatment, repair or V2 design.
+Short names (REG, CRG, GEN, CRON, HBT, OFF, RND, DRF, WDG, WTM, WSV, POST) as in the AUDIT, section 1.7. "AU nnn" = line nnn of the final AUDIT.
+SHA-256 of the two final files that were read (all 15 values of r4/SHA256_LIST.txt checked first: equal):
+228a2412496bfde01887e41a7f86154fc858580d2cb278067f897127e1c21672  A16_AUDIT_2026-12-23.md
+a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md (as in rounds 2 and 3)
+Sources seen (rev-parse HEAD): legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb; project records 7696aa926c598c6e69f93499576c0dd7fbd2ddc8.
+Start: 18:58 IST.
+
+PART 1. MY FINDINGS OF ROUND 3
+None were raised (round 3, helper C: REMAINING FINDINGS: NONE), so nothing is to be confirmed here. OPEN: none.
+
+PART 2. THE CHANGED LINES (own word-by-word comparison of round3_version with the final AUDIT: 8 changed lines, AU 404, 405, 407, 409, 430, 431, 433, 587, the same as in CHANGES_AUDIT_R4.diff, byte for byte; the intent-sources file is unchanged)
+Format: AU line (record) | what is new or changed in it, and where it was tested | result
+AU 404 (SD-06, behaviour) | (a) "judge the old crontab and its signs by the new registry, as far as it loads for them, each at its own next run": OFF L874-879, L627-645, L689-692 and DRF L185-193, L69-80, L103-129 (both take the registry of the machine, which is the new one, and compare it with `crontab -l`, the rows and the markers); (b) "the old line of a job that the new registry only disables runs on without a notice": DRF L107-109 (lines of enabled jobs only), L118 (the name is still in the registry, so the line is not "unregistered"), OFF L569-578 (the same question); CW-09 (AU 945) says it; (c) the new FACT: GEN L77-80 (the error), CRG L86-92 (both fields optional, so `CronRegistry.load` accepts the job), DRF L45-47, L106-109 (`compose` of the generator for every enabled job, the same order, so the same job and the same error), L192-212 (`try` with `finally` only: nothing catches it before the sending in L203-210) | right
+AU 405 (SD-06, evidence) | DG-S012 (what the validating loader does not check: `cron_expression` or `command` present), GEN L72-80 (`compose` up to the error), DRF L106-109, L192-221 opened: each line shows what the cell says | right
+AU 407 (SD-06, severity) | every program that reads the live crontab (own search): DRF L136 (CRON L139, 18:00, Monday to Friday), OFF L557 in the evening report only (L697-698; CRON L142, 18:50, Monday to Friday, no question for the holiday in L934-945), OFF L890 (`--check-change`, no schedule): after a push on a Friday evening behind the report the next comparison is that of Monday, three days later, also when this Monday is a holiday (the officer's); CW-09 and CW-11 hold the two reasons for which nothing is reported | right
+AU 409 (SD-06, cross-reference) | SD-35 (AU 538: the missing `cron_expression` or `command` that the validating loader lets pass) and CW-11 (AU 971: no message when the registry does not load) are named in the cell and say what it takes from them | right

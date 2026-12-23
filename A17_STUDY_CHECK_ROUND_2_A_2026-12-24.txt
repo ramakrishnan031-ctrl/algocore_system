@@ -1,0 +1,42 @@
+A17 STUDY CHECK, ROUND 2 - HELPER A (D-70, D3)
+Part: findings A-001 to A-065 of round 1; then the changed text of UL (units), HD (hooks, routes) and STUDY sections 4, 5, 6, 7.4, 7.5.
+Date of work (IST): 24-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only; nothing of the legacy system was run.
+Status of this file: IN WORK.
+Files read (SHA-256, equal to the lead's list):
+  01453e2bf035495fc3a85235bd8fc71bb76771fcc426069a9d9b57c7baafc31b  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md (DK)
+  a1a78a0410ce70d45a2af8f924232596951e8971d854a8b22ac9b87cbe7f6a4a  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md (HD)
+  bf90a39cfedcf26d04aa13b8263adea83e1acff9696f7b8a115d253f3d71bbf4  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (PI)
+  d367be7e29be0806c9c850fbbf6fe0e1167dc7509ed64bb139b1ebcc9880e718  A17_SECURITY_CONTROLS_2026-12-23.md (SG)
+  974c00440e05364349c9317fef41423a0b7749d4a4e8d8830d3d99511a362854  A17_SOURCE_FILE_INVENTORY_2026-12-23.md (FI)
+  e6c76bbe33520b22ebbebe7f0517a6569fb0d0256968ebd2cd19eaecbc9103b2  A17_STUDY_2026-12-23.md (STUDY)
+  f36b958374e89774185e7363617a195edfcc2ae952c3077795208f290e699d15  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md (UL)
+Signs: PROJ, VENV, ACCT and the short names of files as in UL section 0; DR = docs/disaster_recovery.md; G06 = docs/06_deployment_guide.md;
+SMAP = docs/SYSTEM_MAP.md; "L" = line at 970aabf3; "in" = corrected text (line of the corrected file).
+
+PART 1. THE FINDINGS OF ROUND 1, ONE BY ONE
+ID | FULL, PART or MISSING | places read | source lines opened | what is open, or "-"
+
+A-001 | FULL | HD-S073, HD-S070 row Push, HD-P10; STUDY 1.5, 4.1 row push, 4.4 (L159); searched all seven for revert/way back | docs/RUNBOOK.md L103-125; ROLLBACK_AND_ATTENDANCE_23-Aug-2026.md L314-347, L367-406; deploy_done_15jul2026.md L104-111; consolidation_16jul2026.md L73-75; offmarket_deploy_plan_03jul2026.md L301-306; SMAP L1344, L1354 | -
+A-002 | FULL | STUDY 4.1 row log rotation (L136), 4.4 (L160); DK-S046; HD-S070 row DEP | DEPLOYMENT.md L209-222 | -
+A-003 | FULL | HD-S072; STUDY 4.1 (L144); SG-S061 | DR L204-206; generate_crontab.py L24-28, L353-357, L365, L397-400; POST L19; SSHD L2-4; AUD L8-9; TRD L23-32; DEP L105-106, L131-137; ICP L57-71 | -
+A-004 | PART | UL-S011, UL-P01; STUDY 5 (L186); PI rows 1, 89, 91; searched all seven for exit/end codes | main.py L11-20, L1858, L1946, L2366-2374, L2528-2552, L2572; TSV L15-20, L27-35; A01 AUDIT C4 (table) | PI section 2 row 89 still says "after 1, 2 and 6 to 9" (R2-A01)
+A-005 | PART | UL-S014, S016, P01; STUDY 1.5, 2 (L79, L99), 5 (L187); PI rows 1, 87, 89, 92 | token_watcher.sh L17-28, L47-51, L125-191; TSV L22-25, L33-35; A01 AUDIT C4, C18; A04 AUDIT TT-14, TT-15 | PI row 92 still says that the unit or the watcher can start the service after any code but 3, 4 and 5 (R2-A02); the two cases of A04 TT-14 are cited but not said (R2-A03)
+A-006 | FULL | UL-S016; PI row 3 (title of the register row, copied) | A01 AUDIT C18 (fixed maxima 84 s, 99 s with a flatten, "plus the unbounded executor waits ...") | -
+A-007 | FULL | HD-S045; STUDY 6 (L205); DK-S021 | secret_scan.py L47-52, L58-63 | -
+A-008 | FULL | HD-S043, S045, S046; STUDY 6 (L205) | secret_scan.py L35-44, L58-63, L71-85, L99-128, L132-169, L172-205 | - (that the placeholder rule holds in the template too follows from HD-S045 and S046)
+A-009 | FULL | HD-S015, S017, S027; STUDY 2 (L76), 6 (L199); DK-S020 row PRE | pre-receive L15-23, L48-76 | -
+A-010 | FULL | UL-S031 | DR L211-213, L219-224 | -
+A-011 | FULL | UL-S027, S059; HD-S070 row Rebuild; FI-S040 row first set-up | DR L185-231 | -
+A-012 | FULL | UL-S059 | G06 L66-74, L76-98, L108-126 | -
+A-013 | FULL | UL-S021 | SMAP L733-743 | -
+A-014 | PART | UL-S039; STUDY 7.1 row firewall; FI-S041; UL-S060 | G06 L11, L174-182; DEP L379-383; UPT L8, L36-40; PATHS.md L262-263; audit_b_phase9_ops_phase10_security_16jul2026.md L134; operator_backup_and_ssh_27jul2026.md L99-101 | "three texts ... say that iptables with netfilter-persistent was in use": only the first names that package (R2-A04)
+A-015 | FULL | UL-S058, UL-U01, UL section 7 (head) | f2_live_process_surfaces_24jul2026.md L9-17, L49-60; SMAP L320; audit_05jul2026.md L32, L169, L235; TSV L33-35 | -
+A-016 | FULL | UL-S060 | SMAP L1365, L1367; PATHS.md L262-263 | -
+A-017 | FULL | HD-S014, S053, S074, P02; STUDY 6 (L203); FI-S040 row forbidden, FI-S041 | phase_c_cutover_runbook.md L14-16; offmarket_deploy_plan_03jul2026.md L18, L43-53; README.md L18-22; campaign_practices.md L1693-1695; DEPLOY_CALENDAR L941-954 | -
+A-018 | FULL | HD-S014, S053; STUDY 6 (L203); searched all seven for 08:00/08:15 | main.py L2000-2015; token_watcher.sh L47-51 | -
+A-019 | FULL | HD-P01; STUDY 2 (L76) | RUNBOOK_e4_w10_deploy.md L43-49; message of e4c6d3e | -
+A-020 | FULL | UL-S033 | INS L62-65 | -
+A-021 | FULL | UL-S035, S033 | INS L49-65 | -
+A-022 | FULL | UL-S040 | LRT L25 | -
+A-023 | FULL | UL-S012; PI row 89 | TSV L33; systemd.service manual (clean signals) | -
+A-024 | FULL | UL-S053; STUDY 7.5 | UPT L11-21 | -

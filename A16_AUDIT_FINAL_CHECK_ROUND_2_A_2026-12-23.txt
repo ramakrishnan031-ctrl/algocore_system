@@ -52,3 +52,25 @@ G-A01 | REQUIRED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU
   Other places: none. Title, result, owner, section 11 and the counts stay; the row of A17 in the hand-offs (AU:1169) names the security watcher and SD-08
     already; "the three watchers" is the term of CW-11 and of AU:178. SD-01 (AU:339) and CW-15 speak of an empty crontab and of a dead cron, which the
     security watcher does not look at: they stay.
+
+G-A02 | REQUIRED | AU SD-06: behaviour (AU:404), the sentence that F-A02 changed (the part before the change; the wording comes from my own A-024)
+  What is wrong: "from then on the watchers judge the old crontab by the new registry; the next to speak is the briefing of the next trading day, if the new
+    registry sets a monitored job before 09:18, else the drift check at 18:00 and the officer's evening report".
+    (1) The order is wrong for a push on a trading day after 15:30: then the drift check at 18:00 or, after 18:00, the evening report at 18:50 of the same day
+    comes first, also when the new registry sets a monitored job before 09:18. A push is refused from 09:15 to 15:30 only; the recorded deployment of
+    27-Jul-2026 was made at 18:17. (2) One of the three ways that the cell itself names is a generator that fails; when it fails because the registry cannot
+    be loaded, the officer and the drift check end without a message and judge nothing (SD-01, CW-11).
+  Evidence: deploy/hooks/market_hours_guard.sh L32-33, L44-46; deploy/cron/trading-system.cron L46 (09:20), L139 (18:00), L142 (18:50); scripts/check_cron_drift.py
+    L106-129, L187-191; scripts/cron_officer.py L627-641 (the evening report makes the same comparison), L874-879; HISTORICAL:
+    docs/decisions/ACTIONS_not_decisions.md L241.
+  Proposed text, AU:404; replace
+    "INTERPRETATION: from then on the watchers judge the old crontab by the new registry; the next to speak is the briefing of the next trading day, if the
+    new registry sets a monitored job before 09:18, else the drift check at 18:00 and the officer's evening report, provided that the old lines still start
+    them,"
+    by
+    "INTERPRETATION: from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11). The next to speak is the first
+    of these three whose time comes on a trading day after the push: the drift check at 18:00, the officer's evening report at 18:50 or, if the new registry
+    sets a monitored job before 09:18, the briefing at 09:20, provided that the old lines still start them,"
+    (the rest of the sentence, "and only for a difference that the comparison sees: ...", stays)
+  Other places: none. The severity (AU:407, "at the latest on the next evening of a trading day") is right for every time of a push and stays; title, result,
+    section 11 and the counts stay; the cross-reference names SD-01 already, CW-11 may be added to it (AU:409).

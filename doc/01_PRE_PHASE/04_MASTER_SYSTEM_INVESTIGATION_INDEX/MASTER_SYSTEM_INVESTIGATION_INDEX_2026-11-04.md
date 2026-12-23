@@ -2,7 +2,7 @@
 
 **Status:** APPROVED — Pre-Phase Deliverable 4, content proposed by ChatGPT (Decision Register, D-13 and D-16) and kept by Claude; approved by Rama on 2026-11-04 at the Pre-Phase → Phase 1 gate (D-27). A change to its topics, order or scope needs Rama's approval (Document 05, section 11.1).
 **Date:** 2026-11-04
-**Revision history:** First version, 2026-11-04: compiled by Claude from ChatGPT's index proposal of 04-Nov-2026 and from ChatGPT's reviews of Pre-Phase checkpoint 5 (topic A20; the owners of three `core/` files; the rule for the legacy project's own documents; a complete script crosswalk) and of Claude's `scripts/` function map (the owner of every script, with seven placements settled), and with ChatGPT's corrections from its review of the draft index (file ownership inside another topic's folder; `deploy/token_watcher.sh`; the seven package `__init__.py` files; the prerequisites of A20 and A19; index rule 9). Those proposals and reviews are not kept as files (D-17). Updated, 2026-11-04: rule 9, the prerequisites of A20 and section 6, items 1 and 2, record Rama's decisions on the topic sequence, OI-04 and OI-07 (Decision Register, D-23 to D-25). Approved, 2026-11-04: by Rama, with the other Pre-Phase deliverables, at the Pre-Phase → Phase 1 gate (Decision Register, D-27); status line only.
+**Revision history:** First version, 2026-11-04: compiled by Claude from ChatGPT's index proposal of 04-Nov-2026 and from ChatGPT's reviews of Pre-Phase checkpoint 5 (topic A20; the owners of three `core/` files; the rule for the legacy project's own documents; a complete script crosswalk) and of Claude's `scripts/` function map (the owner of every script, with seven placements settled), and with ChatGPT's corrections from its review of the draft index (file ownership inside another topic's folder; `deploy/token_watcher.sh`; the seven package `__init__.py` files; the prerequisites of A20 and A19; index rule 9). Those proposals and reviews are not kept as files (D-17). Updated, 2026-11-04: rule 9, the prerequisites of A20 and section 6, items 1 and 2, record Rama's decisions on the topic sequence, OI-04 and OI-07 (Decision Register, D-23 to D-25). Approved, 2026-11-04: by Rama, with the other Pre-Phase deliverables, at the Pre-Phase → Phase 1 gate (Decision Register, D-27); status line only. Updated, 2026-12-23: the study order changed by Rama (Decision Register, D-67): A14 and A15 are deferred to after A18; section 2, the Order lines of A14 and A15 and the prerequisites of A20; no topic, scope, path or ownership changed.
 **Purpose and scope:** The list of Phase 1 topics (Document 02, section 2). For each topic: its scope, the components and paths it covers, the coverage items of Document 08, section 3 that it serves, its study prerequisites and its order (Document 10, section 1; D-16). The paths are candidate ownership boundaries. This index is not authority to begin Phase 1, and no topic starts before the Pre-Phase → Phase 1 gate is passed.
 **Basis and labels:** Study baseline: trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21). Governing methodology: Document 08, Revision 5. ChatGPT proposes the content, Claude keeps the file, and Rama approves the index at the gate (Document 05, section 11.1). Labels follow Document 04, section 6.
 **Evidence:** Source Inventory, SRC-10 (the legacy repository at the baseline). The file names, module docstrings, `config/cron_registry.yaml`, the units in `deploy/systemd/` and the imports in `main.py`, read at the baseline for Claude's path check and `scripts/` function map of 04-Nov-2026 (handoffs, not kept; D-17). No module implementation was read, and nothing was run.
@@ -39,12 +39,12 @@
 | P5 | A11 Position management, protection and trade exits | 11, 12 | A08 to A10 |
 | P5 | A12 End-of-day, square-off, closure and reconciliation | 12, 13 | A04, A10, A11 |
 | P6 | A13 Kill switch, circuit breakers, failure and recovery | 20 | A01, A09 to A12 |
-| P6 | A14 Alerts and notifications | 14 | A01; A03 for persisted alert state |
-| P6 | A15 Reports, logs, monitoring and evidence | 15 | A03, A14 |
 | P7 | A16 Scheduler, cron registry and scheduled-job control | 3 | A01 to A03 |
 | P7 | A17 Deployment, environment, security controls and dependencies | 18 | A01, A04, A16 |
-| P7, after A17 | A20 Pre-flight orchestration and readiness checks | 3, 20 | A01 to A17 (provisional) |
+| P7, after A17 | A20 Pre-flight orchestration and readiness checks | 3, 20 | A01 to A13, A16 and A17 (provisional) |
 | P8 | A18 V3, shadow and allocation extensions | 5, 6, 9 | A05, A07 to A09 |
+| P8, after A18 | A14 Alerts and notifications | 14 | A01; A03 for persisted alert state |
+| P8, after A14 | A15 Reports, logs, monitoring and evidence | 15 | A03, A14 |
 | P9 | A19 Testing, test infrastructure and validation | 19 | A01 to A18, and A20 |
 | Across | S1 to S5, synthesis deliverables (section 4) | 2, 21 to 24 | Built across the topic sequence |
 
@@ -169,7 +169,7 @@
 
 ### A14 — Alerts and notifications
 
-- **Order:** P6.
+- **Order:** P8, after A18 (P6 until D-67).
 - **Scope:** alert creation, delivery contracts, Telegram and e-mail delivery, critical alerts, cron alerts and MIS square-off notifications.
 - **Paths:** `alerts/` (`telegram_notifier.py`, `critical.py`, `delivery.py`, `cron_alerts.py`, `mis_squareoff_notifier.py`); `deploy/systemd/alert-watcher.service`; `scripts/`: 1 file (Appendix A); the alert call sites in other topics.
 - **Coverage:** 14.
@@ -178,7 +178,7 @@
 
 ### A15 — Reports, logs, monitoring and evidence
 
-- **Order:** P6.
+- **Order:** P8, after A14 (P6 until D-67).
 - **Scope:** daily reports, trade review, signal-status reporting, structured logging, evidence contracts, telemetry, the Control Tower, the dashboard, the Gemini jobs and watchman, and the monitoring probes.
 - **Paths:** `reports/`; `core/logger.py`; `core/evidence_contract.py`; `core/effect_telemetry.py`; `core/daily_stats.py`; `core/evidence_artefact_manifest.txt`; `ops/`; `ops_dashboard/`; `deploy/systemd/trading-watchman.service`; `scripts/`: 17 files (Appendix A), including `scripts/gemini_*.py`, the monitoring canary and the liveness probe.
 - **Coverage:** 15.
@@ -209,7 +209,7 @@
 - **Scope:** `scripts/preflight/` as a coherent subsystem: the orchestrator, phase dispatch, checks, sentinels, report and delivery, the startup hook and any autofix declaration.
 - **Paths:** `scripts/preflight/` (20 files); `scripts/premarket_healthcheck.py` (deprecated predecessor). All 21 are listed in Appendix A.
 - **Coverage:** principally 3 and 20; supporting references to 4, 5, 13, 16, 17, 18 and 19 where the pre-flight checks touch them.
-- **Prerequisites:** A01 to A17 — provisional, reflecting the sequential study order (rule 9; D-23).
+- **Prerequisites:** A01 to A13, A16 and A17 — provisional, reflecting the sequential study order (rule 9; D-23, D-67).
 - **Boundary:** A20 owns the pre-flight framework and its check implementation. It cross-references A02, A03, A04, A06, A13 and A17 for the underlying configuration, database, broker, signal, recovery and deployment contracts, and does not duplicate those topics' investigation of the underlying modules. A16 owns the scheduler declarations, registry entries and invocation control; A20 records its schedule as a boundary reference to A16 and does not duplicate the scheduler audit. `scripts/premarket_healthcheck.py` is a deprecated predecessor and a historical replacement boundary; it is not treated as an active check merely because it exists. A20 does not absorb `scripts/preflight_scanner_check.py`, which remains A06's.
 
 ### A18 — V3, shadow and allocation extensions

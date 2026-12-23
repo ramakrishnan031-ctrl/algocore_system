@@ -1,0 +1,14 @@
+A16 AUDIT, LAST ROUND 2 ON THE FINISHED TEXT, HELPER C: findings F-C01 to F-C10; changed lines of AUDIT sections 7, 10, 11, 13, 14
+Date: 23-Dec-2026 (IST). Helper C (Claude Opus 5.6). Read-only check. Short names (REG, CRG, GEN, CRON, HBT, OFF, RND, DRF, WDG, WTM, WSV) as in the AUDIT, section 1.7. PROJ = project folder of the machine, ACCT = account code.
+SHA-256 of the two final files that were read (all 15 values of SHA256_LIST.txt checked at the start: equal):
+446682835f35880863400040f734dc2589f9121a597b487a1da9d0e5eeab31f9  A16_AUDIT_2026-12-23.md
+a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md
+Baseline seen: legacy clone 970aabf3; algocore_system 7696aa92.
+
+PART 1. THE FINDINGS F-C01 TO F-C10
+Format: ID | CONFIRMED or OPEN | places read | what is open, or "-"
+F-C01 | CONFIRMED | AUDIT L888 (title), L892 to L894 (code path, behaviour, evidence), L1249 (section 11), CW-34 (L1117), 7.5 (L1135); opened again: OFF L359-371, L418-434, L488-500, L728-733; CRON L58, L61, L64; scripts/preflight/orchestrator.py L8-11, L183-218, L235-237; scripts/preflight/report.py L397-421; OF-S011, OF-S070, DG-S062 | -
+F-C04 | CONFIRMED | AUDIT L865 (CW-03) against IS-234 (sources L276) and IC-22; docs/audit/alert_stream_fixes_26jul2026.md L269-273; REG L713-721 (monitored) | -
+F-C05 | CONFIRMED | sources L180 (IS-340); AUDIT L891 (CW-05); scripts/preflight/deliver.py L9-12 | -
+F-C06 | CONFIRMED | AUDIT L1049 (CW-17); OFF L273-281, L310-340, L888-900; OF-S025 | -
+F-C10 | CONFIRMED | AUDIT L967, L970 (CW-11); OFF L874-879, L903-908; OF-S002 names the same lines | -

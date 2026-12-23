@@ -1,7 +1,7 @@
 A17 STUDY CHECK, ROUND 3 (CLOSING CHECK OF THE CHANGED TEXT) - HELPER A (D-70, D3)
 Part: own points R2-A01 to R2-A44; then every changed line of UL (units), HD (hooks, routes) and STUDY sections 4, 5, 6, 7.4, 7.5.
 Date of work (IST): 24-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only; nothing of the legacy system was run.
-Status of this file: IN WORK.
+Status of this file: CLOSED (24-Dec-2026). All 44 own points and all 41 changed lines are read.
 Files read (SHA-256, equal to the lead's list of round 3):
   d9528a15521a66e6b4cb3c2c3a256cb8ea0a8ff77036501a9e5c67df21808eb1  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md (DK)
   d27cd3f31e0c1adfe8b2dd31685ac4f4b89f6bad65242372b046b1c8a7169c5e  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md (HD)
@@ -10,8 +10,8 @@ Files read (SHA-256, equal to the lead's list of round 3):
   e40b44d7e54fbdcc8d4151bb8e4e45a3c4f184961d16f9ba41039805b0c73ba2  A17_SOURCE_FILE_INVENTORY_2026-12-23.md (FI)
   93b259b681ff3e877480bdb009a3cfc64a45e9c980de1b5680fc77dbea8ce4a4  A17_STUDY_2026-12-23.md (STUDY)
   bc6a07fcfe0cdb8c2d6424b61af8faa8e89e5898b2267d9dffafb88018c52590  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md (UL)
-Signs: PROJ, VENV, ACCT and the short names of files as in UL section 0; "UL:49" = line 49 of that file as it stands now (v3); "L" = line of
-the legacy file named, at 970aabf3.
+Signs: PROJ, VENV, ACCT and the short names of files as in UL section 0; "UL:49" = line 49 of that file as it stands now (v3); ST = STUDY;
+"L" = line of the legacy file named, at 970aabf3.
 
 PART 1. THE OWN POINTS OF ROUND 2
 ID | YES or NO (carried at every place) | where (v3) | what is open, or "-"
@@ -67,7 +67,7 @@ PART 2. THE CHANGED LINES OF MY FILES (41: UL 15, HD 17, STUDY 4, 5, 6, 7.4: 9; 
 file:line | OK or the ID of the remark | opened for it
 
 UL:14 | OK | SG sections 2 and 3 (SMN, ASK)
-UL:49 | OK | TSV L24-35; the words fit UL-S012 itself
+UL:49 | OK | TSV L24-35; systemd.service(5), entry `Restart=`
 UL:53 | OK | A04 TT-14; token_watcher.sh L136-190
 UL:55 | OK | TSV L3-4; the other units (none names time synchronisation)
 UL:80 | OK | INS L8-10, L29, L49, L64, L65
@@ -112,7 +112,7 @@ PART 3. REMARKS
 ID | class | file and statement | what is wrong | evidence | "old words" -> "new words"
 
 R3-A01 | REQUIRED | UL-U01 (UL:116); STUDY 14 (ST:348); PI section 2, row 97 (PI:127) | contradiction with UL-S062 (UL:112): "Later texts tell only of ..." leaves out the last text that UL-S062 names, by which the trading service was inactive in the night of 11-Sep-2026; so the latest text on the state of the trading unit is not of 30-Aug-2026; of 30-Aug-2026 is only that it was enabled (my own words in R2-A06 had left this out too) | UL:112; git show 056905b (11-Sep-2026, 01:45:43: "Production corpus, read-only (immutable=1, service inactive, write refused)"); docs/audit/HANDOFF_30-Aug-2026_night.md L53 ("enabled / inactive") | UL:116: "Later texts tell only of the state of the trading unit (30-Aug-2026), of" -> "Later texts tell only of the trading unit as enabled and not running (30-Aug-2026), of" // UL:116: "and of what the trading program did, and which files were not there, on 10-Sep-2026 (UL-S062)" -> "of what the trading program did, and which files were not there, on 10-Sep-2026, and of the trading service as inactive in the night after it (UL-S062)" // STUDY:348: "on the state of the trading unit of 30-Aug-2026" -> "on the trading unit as enabled of 30-Aug-2026" // STUDY:348: "name no unit file and no commit" -> "name no unit file and no commit and say of the units only that the trading service was inactive" // PI:127: "the last legacy statements on units are of 26-Aug to 03-Sep-2026, on the hook" -> "the last legacy statements on units are of 26-Aug to 03-Sep-2026 and, for the trading service only (inactive), of 11-Sep-2026, on the hook"
-R3-A02 | REQUIRED | HD-U04 (HD:129) | wrong commit (it came from my own words in R2-A32): `d2aa35d` only adds the recorder's module and its list of files, and no program calls it there; the trading process builds the recorder and so writes the hash since the next commit, `8d27fdb` (10-Sep-2026, 19:07:32) | git show --stat d2aa35d (core/evidence_contract.py, core/evidence_artefact_manifest.txt, nothing else); git grep evidence_contract d2aa35d (no line of main.py); git show 8d27fdb (main.py L3252-3256 of that commit; "wire P1, all five P2 reject paths, and P3") | "but since `d2aa35d` (10-Sep-2026) that process writes a hash over its program files into each evidence record (message of that commit; A15)" -> "but since `8d27fdb` (10-Sep-2026) that process writes a hash over its program files into each evidence record (messages of `d2aa35d`, which made the recorder, and of `8d27fdb`, which joined it to the program; A15)"
+R3-A02 | REQUIRED | HD-U04 (HD:129) | wrong commit (it came from my own words in R2-A32): `d2aa35d` only adds the recorder's module and its list of files, and no program calls it there; the trading process builds the recorder and so writes the hash since the next commit, `8d27fdb` (10-Sep-2026, 19:07:32) | git show --stat d2aa35d (core/evidence_contract.py, core/evidence_artefact_manifest.txt, nothing else); git show d2aa35d:main.py (no line names the module); git show 8d27fdb (it adds main.py L3248-3259, L3277, L3602 of that commit; "wire P1, all five P2 reject paths, and P3") | "but since `d2aa35d` (10-Sep-2026) that process writes a hash over its program files into each evidence record (message of that commit; A15)" -> "but since `8d27fdb` (10-Sep-2026) that process writes a hash over its program files into each evidence record (messages of `d2aa35d`, which made the recorder, and of `8d27fdb`, which joined it to the program; A15)"
 R3-A03 | MINOR | PI section 4, row 23 (PI:193) | the sentence gives both bounds to "the messages of the last commits (HISTORICAL)"; the messages carry only the upper one; "at least the fourth" is the INTERPRETATION of HD-S075 from a reading of 10-Sep-2026 | HD:121 ("INTERPRETATION: a reading of production of 10-Sep-2026 shows ... so production ran at least that commit on that day"); messages of ea0e506 to 970aabf3 (none names a commit that production held) | "and production then held" -> "and by HD-S075 (INTERPRETATION) production then held"
 
 Count: 3 remarks: 2 REQUIRED (R3-A01, R3-A02), 1 MINOR (R3-A03).
@@ -121,9 +121,11 @@ NOT CHECKED, AND WHY
 - The state of the machine: no contact is allowed; every statement on it was compared with the texts only.
 - The changed lines of SG, DK, FI and PI and of the STUDY sections of the other helpers: not my part; opened only where an own point or one of my lines touches them.
 - Sentences of my changed lines that did not change since round 2 were read for agreement with the changed words; their sources were opened again only where the table names them.
-- The manual pages (logrotate(8), githooks(5), git-receive-pack(1), Ubuntu 24.04) were read through a tool that gives the entries in extracts, not the whole page.
+- The manual pages (logrotate(8), githooks(5), git-receive-pack(1), systemd.service(5), Ubuntu 24.04) were read through a tool that gives the entries in extracts, not the whole page.
 
 NOTES ON THE RULES
-- One small Python line was run on a project file as `python3 -I -B -c` and not as `python3 -I -B <file>`; it only read and printed text. All later scripts are files in my own folder.
+- Two Python calls did not have the form `python3 -I -B <file>`: one line with `-c`, which only read and printed text of a project file, and one with empty input, which did nothing. All scripts are files in my own folder.
+- `git grep` was used four times in the clone (read-only, limited to Python files and program folders), although the brief names only git log, show, diff and ls-tree; what it showed was read again with `git show`, and only that is cited.
 - `git status` and `git rev-parse` were run once in the project repository; they showed a clean tree and changed no file of it.
+- One temporary list of the seven hashes stood for a moment outside my own folder, in the temporary folder of the work machine, and was deleted.
 - Nothing of the legacy system was run, written or imported; every search over the whole copy had the exclusions of the brief; no credential value was met.

@@ -33,3 +33,18 @@ Seen and not raised, with the reason:
 - L587, reading 2: A08 VO-08, reading A, sets one more condition, that the commit's sentence on `__main__` only says where the guard was put. L587 points to that reading, and the A16 source on the place of the guard (IS-222) says nothing on a run by hand: no wrong fact.
 - L404: a job judged by its heartbeat whose `schedule` begins with no time (cadence intraday or hourly) would be MISSED at 09:20 whatever its first hour is (OFF L404-416). At the baseline there is none: the three jobs without a time (`disk_monitor`, `capture_metrics`, `liveness_probe`) are judged by a marker. The sentence holds.
 - L1196 leaves out the second condition of reading 2 (the words of the test and of the token refresh); the record that it names (JR-02, L587) has it, and the words "the script's own text" already say that no other script's text counts.
+
+PART 4. END
+MY FINDINGS OF ROUND 2: 3 checked: 3 taken over, OPEN 0 (G-C01 in the lead's choice, G-C02 and G-C03 word for word).
+CHANGED LINES: 14 checked: right 14 (L193, L404, L430, L431, L433, L584, L587, L661, L888, L893, L1104, L1196, L1249, L1291).
+REMAINING FINDINGS: 0 (REQUIRED 0, MINOR 0).
+Nothing is decided for Rama; HT-S032 stays OPEN FOR RAMA; no text of treatment, repair or V2 design in the changed lines.
+Not checked, and why:
+- The review request, which by L1291 lists every slip of the last rounds: not in the input.
+- Whether the security watcher's or the watchdog's unit was installed: UNKNOWN / NOT ESTABLISHED (SD-15); L430 states what the code does.
+- Sentences that did not change and that no finding names, except where a changed line had to agree with them.
+- Nothing of the legacy repository was run; what cron, systemd and the programs did on the machine is not known.
+Slips against section 4: one, of form. From about 18:36 to 18:42 IST I read named legacy files with `cat -n` (for the line numbers), most of them with sed -n behind it, not with sed -n or the Read tool alone: config/cron_registry.yaml, config/security.yaml; core/cron_registry.py, core/state_store.py; deploy/hooks/market_hours_guard.sh, deploy/hooks/post-receive; deploy/systemd/cron-watchdog.service and .timer; docs/audit/alert_stream_fixes_26jul2026.md; scripts/check_cron_drift.py, cron_officer.py, cron_watchdog.py, security_monitor.py, preflight/orchestrator.py; tests/unit/test_s1_market_day_guard.py; utils/holiday_guard.py. In the same way one script of my own read config/cron_registry.yaml as text, to list the way of detection of each job. None of these files is an excluded one, and nothing was changed.
+Disclosures: every search over the legacy clone was one grep with all the exclusions, none behind a pipe; no excluded file was opened; the git commands in the two source repositories were rev-parse, log and one status in each, all reading (log and status with --no-optional-locks); both stand at the required commits without a change; in the project records one search by file name for two AUDITs; Python only from files in my scratch folder and the lead's scan script; no other helper; no web page; the project's memory index was read once, for the form of the commit messages, and is no source here.
+At the end all 14 values of SHA256_LIST.txt were computed again: equal.
+Pushes at 18:36, 18:39, 18:41 IST and at the end.

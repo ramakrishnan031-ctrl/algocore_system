@@ -1,0 +1,22 @@
+A16 AUDIT, REVISION 1: INDEPENDENT READ-ONLY CHECK (D-67, D3)
+Date of work (IST): 23-Dec-2026. Start: 21:04 IST.
+Helper: Claude Opus 5.6, effort max, one helper. Lead: Claude (Opus 5.6, xhigh).
+AUDIT read (Revision 1): SHA-256 3bdc37ff17f22dda67891c70560c6859dcd915e32af6f7e649f3e3b6a57b37ed
+Input: the four SHA-256 values of SHA256_LIST.txt match (the list lies in check/, the four files in check/input/).
+Legacy baseline at 970aabf3c78d777d9d34549e021f7c8e756c7bdb and algocore_system at ef0e4e97cbc57daa739e1dd5b60f5d045d0feb9c: confirmed with git rev-parse.
+Short names: RND = scripts/cron_report_render.py, OFF = scripts/cron_officer.py; samples in docs/approvals/cron_officer/20-Jun-2026/:
+  BRI = sample_morning_briefing.html, CLN = sample_clean_eod.html, FRI = dryrun_friday_19jun.html.
+
+PART 1. MY OWN STATIC COMPARISON OF RND WITH THE THREE APPROVED SAMPLES
+(written and pushed before section 13.4 of the AUDIT and the changes diff were read)
+Method: route A = the three samples printed token by token (tags and text) and read by me line by line against the two HTML functions
+  render_briefing_html (RND 587-634) and render_eod_html (RND 439-551) with _pill 395-401, _stat_card 404-412, _html_progress 415-426,
+  _section 429-436 and the palettes _SEV 139-143, _STATUS 145-155. Route B = a parser of my own (see below). Nothing of RND was run or imported.
+A1 | BRI, parts and order | same as RND 628 without the two optional blocks: banner (590-597), TODAY'S PLAN (598-607), ALREADY COMPLETED (618), PENDING TODAY (619), footer line (624-627), frame (629-634).
+A2 | BRI, fixed words, labels, colours | same: heading and blue banner (#E3F2FD / #1565C0), "Mode:", four cards Total / Done / Pending / Skipped with #1565C0 / #2E7D32 / #1565C0 / #616161, green bar, section stripes #1565C0 / #2E7D32 / #1565C0, "EOD report ≈ 18:50 IST | Alert ID:".
+A3 | BRI, figures | 8 total, 4 done, 4 pending, 0 skipped = the 4 + 4 listed rows; 50 % = 4 / (8 - 0) (RND 605); rows in time order (RND 610).
+A4 | BRI, in RND but not in the sample | the pre-flight banner first of all (RND 555-584, 628) and the section STRATEGY STATUS between PENDING TODAY and the footer (RND 620-623, 628); the empty texts "(none yet)" and "(none)" (618, 619).
+A5 | CLN and FRI, parts and order | same as RND 544-545: banner (442-452), SUMMARY (454-464), FAILED (479-480), MISSED (481-482), SKIPPED BY DESIGN (483-484), CHANGE LOG (vs yesterday) (487-491), PER-TASK BREAKDOWN (494-518), EXCLUDED FROM MONITORING (521-527), NOTES (529-532), footer block (534-542), frame (546-551).
+A6 | CLN and FRI, table columns | Time, Task, Status, Detect, Run in both, as RND 511-515; the last two right-aligned in both.
+A7 | CLN, figures | 6 total, 5 done, 0 / 0 / 0; 100 % = 5 / (6 - 1 pending) (RND 462); banner green, severity INFO; six rows, stripes white / grey by row number, the daily_report row #FFFDE7 (RND 496-497).
+A8 | FRI, figures | 31 total, 17 done, 0 failed, 3 missed, 0 skipped; table rows: 17 Completed, 3 Missed, 1 Pending (the yellow redesign pill), 9 No signal, 1 Untracked = 31; 57 % = 17 / (31 - 1) (RND 462, 132); banner red, severity CRITICAL.

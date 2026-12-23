@@ -13,7 +13,7 @@ PART 1. FINDINGS: ID | CONFIRMED or OPEN | places read | what is open, or "-"
 F-A01 | CONFIRMED | AU:162; JR-36 (AU:811), CW-37; IF IS-232, IS-027, IS-059 | - (as proposed)
 F-A02 | CONFIRMED | AU SD-06, behaviour (AU:404) and severity (AU:407); CW-09 (AU:945), SD-32; DRF L106-129 read again | - (as proposed)
 F-A03 | CONFIRMED | AU SD-35, last cell (AU:538); SD-03, SD-05, JR-35; CRG L199-235 read again | - (as proposed)
-F-A04 | CONFIRMED | AU SD-08, behaviour (AU:430) and severity (AU:433); CW-11; WDG L19-23, WSV L14-15 read again | - (as proposed)
+F-A04 | OPEN | AU SD-08, behaviour (AU:430) and severity (AU:433); CW-11, CW-15; WDG L19-23, WSV L14-15 read again; the security watcher | the proposed text stands there, but my proposal itself was too wide in two places ("then only the watchdog can speak", "by the watchdog alone"): G-A01. (This line said CONFIRMED in the push of 18:19 IST; changed after the files of the security watcher were read.)
 F-A07 | CONFIRMED | AU 2.5, last sentence (AU:157); own script over the statements | - (as proposed)
 F-A09 | CONFIRMED | IF section 1 (IF:15); own script: all 279 cells equal the real use, "section 4" stands exactly where the table names the row | - (as proposed)
 F-A14 | CONFIRMED | AU SD-10, result (AU:458); CW-09, result (AU:947) | - (as proposed)
@@ -28,3 +28,27 @@ F-A13 | CONFIRMED | IF IS-271 (IF:319); docs/foundation_engineering_rules.md L20
 F-A16 | CONFIRMED | AU 13.2 (AU:1287-1291), in the lead's wording without numbers of findings | -
 F-A17 | CONFIRMED | AU SD-10, result (AU:458); PS/cron_officer.py L68-72, L925-927, L939-940; own search for the two settings | - (as proposed)
 F-A18 | CONFIRMED | AU section 3 (AU:164); IF IS-327, IS-348; JR-10 | - (as proposed)
+
+PART 3. REMAINING FINDINGS
+
+G-A01 | REQUIRED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433)
+  What is wrong: "then only the watchdog can speak" and "a lasting fault of `.env` is noticed by the watchdog alone" (my own wording of F-A04) are too
+    wide. Outside cron the security watcher looks at `.env` too and raises CRITICAL when its content changes, and an edit is the ordinary way in which a
+    file that loaded becomes one that does not. It reports the change, not the jobs that do not start; a file that is missing or cannot be read gives no
+    alert there. The STUDY is more careful for the like case of a dead cron: the watchdog "and the other topics' services" (OF-S051).
+  Evidence: config/security.yaml L125, L132 (`.env` is a watched file, CRITICAL, label dotenv); scripts/security_monitor.py L746-764 (a changed hash gives the
+    finding; a missing or unreadable file is only noted in the state file), L1199-1221 (Telegram and the alert file); deploy/systemd/security-watcher.service
+    L2-6, L12-22 (a systemd service, one pass about every 60 seconds); tests/unit/test_ni15_baseline_survives_none.py L51-72.
+  Proposed text, AU:430, two edits, the rest of the cell stays as it is:
+    (1) replace "then only the watchdog can speak, which was made for" by "then, of the three watchers, only the watchdog can speak, which was made for";
+    (2) add at the end of the cell, after "and the job's own log gets no line.": "FACT: the security watcher (A17), a service outside cron, raises CRITICAL
+    when the content of `.env` changes; it reports the change, not the jobs that do not start, and a file that is missing or cannot be read gives no alert
+    there."
+  Proposed text, AU:431 (evidence): "DG-S020, DG-S021, DG-S023; HB section 3 (routes of a run); own reading of `scripts/security_monitor.py` L746-764 and
+    `config/security.yaml` L125, L132."
+  Proposed text, AU:433 (severity): "a passing fault is noticed, its reason is not; a lasting fault of `.env` is noticed, of the three watchers, by the
+    watchdog alone, if it is installed, a lasting fault of the folder by none of them; the security watcher reports a changed content of `.env`, not the
+    jobs that do not start. The fault concerns all Python jobs at once, because all use the same folder and load the same file."
+  Other places: none. Title, result, owner, section 11 and the counts stay; the row of A17 in the hand-offs (AU:1169) names the security watcher and SD-08
+    already; "the three watchers" is the term of CW-11 and of AU:178. SD-01 (AU:339) and CW-15 speak of an empty crontab and of a dead cron, which the
+    security watcher does not look at: they stay.

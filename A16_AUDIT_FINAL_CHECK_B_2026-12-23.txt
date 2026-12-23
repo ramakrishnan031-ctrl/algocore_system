@@ -1,0 +1,34 @@
+A16 AUDIT: FINAL CHECK OF THE FINISHED TEXT, HELPER B
+Date of work (IST): 23-Dec-2026. Helper B: Claude Opus 5.6, effort max. Read-only check; no drafting of the project documents.
+Part: findings B-001 to B-056; then the changed lines of AUDIT sections 4, 6 and 9 and of the intent-sources file sections 2.4, 2.6, 2.7, 2.12, 2.13, 4, 5 and IC-10 to IC-16.
+SHA-256 values of the two final files that I read (all 15 values of SHA256_LIST.txt were compared first and agree):
+1fd71bf6a86cb9932489548a2311bf9c236f045f89012a8700fa40ac9dc577ab  A16_AUDIT_2026-12-23.md
+43e6ee76840048287949b45a8c4e3118bb6409ba7194770ee81be341cfb283cf  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md
+Sources, read only: legacy baseline 970aabf3 (rev-parse HEAD: 970aabf3c78d777d9d34549e021f7c8e756c7bdb), algocore_system 7696aa92 (rev-parse HEAD: 7696aa926c598c6e69f93499576c0dd7fbd2ddc8).
+"AUDIT L.." = line of the final AUDIT; "IS-file L.." = line of the final intent-sources file. Short names of legacy files as in AUDIT 1.7. PROJ = project folder of the machine, ACCT = an account code.
+Method: the code lines were opened in this round wherever the text differs from the proposal or the lines were not seen in this round; the earlier finding and the lead's text were not taken as proof.
+
+1. THE FINDINGS
+Format: ID | CONFIRMED or OPEN | places read | source lines opened, or "-" | what is open, or "-"
+B-001 | CONFIRMED | AUDIT L685 (JR-10), L563, L1235, L1141 | CRON counted by own script: 46 lines, 41 Python lines on 36 programs, 5 shell lines | -
+B-002 | CONFIRMED | AUDIT L563 (6.1) | own count of CRON: 36 programs less OFF and DRF = 34 | -
+B-003 | CONFIRMED | AUDIT L585, L581, title L580 and L1227 | guard call located in all 23 files by own script: 22 in `_cron_main`, one in `main()` (ops/control_tower/runner.py L73, L86-89, L101-107, L136-137); reports/daily_trade_review.py L2874-2875, L2889 | -
+B-004 | CONFIRMED | AUDIT L585; CW-09 (L945) and CW-03 agree | OFF L620-645, L887-900, L934-945; DRF guard L238 | -
+B-005 | CONFIRMED | AUDIT L676 (JR-09); CW-12 (L984) agrees | OFF L665-673; scripts/system_manager.py L424-434 (no filter on the status) | -
+B-006 | CONFIRMED | AUDIT L689 (JR-10); JR-39 L814 agrees | CRON L82 to L130: 15 starts from 15:40 to 16:22, gaps 0 to 6 minutes; next 16:40 | -
+B-007 | CONFIRMED | AUDIT L570 (JR-01), L596 (JR-03), L805 (JR-30), L1183 (Q-02); IS-file L224 (IS-323), L378 (IC-10), L380 (IC-12) | docs/chatgpt_project_clarification.md L369 (L195, left out of the row, says the same); ops/control_tower/runner.py L95-100; reports/daily_trade_review.py L2884-2888; docs/audit/batch_classification_16jul2026.md L107, L191 | -
+B-008 | CONFIRMED | AUDIT L815 (JR-40); JR-15 L758, section 9 row A15 (L1168) agree | scripts/reconstruct_excursions.py L330-345 | -
+B-009 | CONFIRMED | AUDIT L611, L609, L606 (JR-04), L817 (JR-42), L971 (CW-11), title in section 11 L1229 | HBT L80-95; core/state_store.py L326-355, L398-405, L420-427; A03 AUDIT L1464 (N-20) | -
+B-010 | CONFIRMED | AUDIT L637 (JR-06) | scripts/generate_screened_stocks_csv.py L339-352; scripts/monitoring_canary.py L332-349; scripts/forward_shadow_record.py L170-190, L266 | -
+B-011 | CONFIRMED | AUDIT L702 (JR-11) | scripts/liveness_probe.py L48, L69-78, L291-313 | -
+B-012 | CONFIRMED | AUDIT L619, L624 (JR-05), title in section 11 L1230, section 8 L1146, 4.1 L183, L195, L209 | scripts/system_manager.py L1343-1349; scripts/reconstruct_excursions.py L412-416, L473-478; OFF L917-923; reports/daily_trade_review.py L2889-2900 | -
+B-013 | CONFIRMED | AUDIT L715 (JR-12), L191 (4.1, A06 XA-05), L720 | scripts/system_manager.py L424-434; signals/webhook_receiver.py L786-787, L806-829; scripts/capture_metrics_baseline.py L326, L351-354 | -
+B-014 | CONFIRMED | AUDIT L767 (JR-16) | guard before timer in all eight entries by own script (for example scripts/refresh_instruments.py L433, L435); HBT L140-171 | -
+B-015 | CONFIRMED | AUDIT L658, L661, L663, L665, L669 (JR-08), L49 (1.6), L1197 (KD-8), L1233, section 12 | scripts/gemini_log_review.py L15-18, L187-199, L214-217, L231-238 | -
+B-016 | CONFIRMED | AUDIT L651 (JR-07), L780, L781, L786 (JR-17), L1186 (Q-05), L1279 (13.1) | grep over both files: HT-S030, HT-S031 and HT-S032 stand only at JR-17, Q-05, section 11 row JR-17 and 13.1 | -
+B-017 | CONFIRMED | AUDIT L684, L686, L687, L689, L694 (JR-10), L181 (4.1, A03 G-27), L164 (section 3), table 2.4, L1235 | A03 AUDIT L4324-4336 (G-27) | -
+B-019 | CONFIRMED | AUDIT L655 (JR-07), L668 (JR-08) | A03 AUDIT L4560-4572 (J-03), L5203-5215 (Z-19), L4656-4667 (J-10), L4669-4682 (J-11), L5133-5145 (Z-14), L3039-3051 (U-22) | -
+B-021 | CONFIRMED | IS-file L293 (IS-324), IS-224, L378 (IC-10); AUDIT L570 (JR-01), L1183 (Q-02) | docs/audit/sweep_done_17jul2026.md L183-190; docs/audit/s1s3s5_done_17jul2026.md L53-57 | -
+B-022 | CONFIRMED | IS-file L382 (IC-14) | scripts/gemini_log_review.py L15-18; scripts/eod_verify.py L32-35, L238-241 | -
+B-023 | CONFIRMED | IS-file L383 (IC-15) | scripts/backup_evidence.py L30-31, L37-41 | -
+B-024 | CONFIRMED | AUDIT L1146, L1151 (section 8), L183 (4.1, A03 J-11) | scripts/system_manager.py L1343-1348; scripts/reconstruct_excursions.py L412-416, L473-478 | -

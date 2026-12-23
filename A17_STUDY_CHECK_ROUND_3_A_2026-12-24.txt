@@ -20,8 +20,10 @@ R2-A01 | YES | PI:119; the same count in UL:48, UL:51, ST:186, ST:187, PI:122 | 
 R2-A02 | YES | PI:122 (agrees with UL:51, UL:53) | -
 R2-A03 | YES | UL:53 (A04 TT-14 read again: signal-ended stop, `deactivating`) | -
 R2-A04 | YES | UL:83; ST:216 | -
-R2-A30 | YES | UL:83 (four texts, with L312); ST:216; own search for `ufw`: no fifth text that opens or denies a port | -
+R2-A05 | YES | ST:44, ST:88, ST:348 (running commit up to 03-Sep-2026; the readings of 10-Sep-2026 name none) | - (the words that were added in ST:348 on the "state of the trading unit" are R3-A01)
+R2-A06 | NO | UL:112 is carried in full; UL:116, ST:348 and PI:127 are not | the last reading before the baseline (the trading service inactive in the night of 11-Sep-2026) is missing there: R3-A01
 R2-A07 | YES | HD:129; PI:120; PI:287 (30-Aug-2026 added, HANDOFF_30-Aug L51 read) | -
+R2-A08 | YES | HD:121; PI:193 (every commit number counted again with git log 7d4970a..970aabf3) | - (the source named in PI:193: R3-A03, MINOR)
 R2-A09 | YES | UL:111 (01 L164, 03 L39-51, L232, 03A L83-112 read again); HD:19 points to it | -
 R2-A10 | YES | HD:19 (SMAP L427, PATHS L616, sweep_done L113-119, L134-136, ACTIONS L19, MASTER_PENDING L1991 read again); agrees with ST:76, HD:133 | -
 R2-A11 | YES | FI:50, FI:193 (agree with HD:80) | -
@@ -31,13 +33,21 @@ R2-A14 | YES | UL:55; ST:202 | -
 R2-A15 | YES | PI:75 (agrees with UL:60) | -
 R2-A16 | YES | FI:185 | -
 R2-A17 | YES | HD:113; ST:140 | -
-R2-A05 | YES | ST:44, ST:88, ST:348 (running commit up to 03-Sep-2026; the readings of 10-Sep-2026 name none) | - (the words that were added in ST:348 on the "state of the trading unit" are R3-A01)
-R2-A06 | NO | UL:112 is carried in full; UL:116, ST:348 and PI:127 are not | the last reading before the baseline (the trading service inactive in the night of 11-Sep-2026) is missing there: R3-A01
-R2-A08 | YES | HD:121; PI:193 (every commit number counted again with git log 7d4970a..970aabf3) | -
 R2-A18 | YES | HD:44; ST:44, ST:150; FI:96 | -
 R2-A19 | YES | FI:43 | -
+R2-A20 | YES | HD:119 (no partial deploy, approval for one commit, window of 30-Aug-2026, push form of 03-Sep-2026; range L1569-1705); FI:182 | -
+R2-A21 | YES | HD:119 (paragraphs 9 and 148, counted from 1 with those in tables; own count again: 9 and 148 of 260) | -
 R2-A22 | YES | ST:191 (three places; agrees with UL:80, PI:74) | -
+R2-A23 | YES | HD:118, HD:129 (all tag names of the legacy texts listed again: 04-Jul-2026 and 15 to 22-Jul-2026, none later) | -
+R2-A24 | YES | HD:33; ST:76; PI:163 | -
+R2-A25 | YES | ST:85 (five texts, the first of 18-Jun-2026); ST:225 and PI:112 name July only and stay true | -
 R2-A26 | YES | UL:90, UL:127; ST:44, ST:243; PI:53, PI:247; FI:77, FI:94 (four rules at each place) | -
+R2-A27 | YES | UL:49, UL:93 | -
+R2-A28 | YES | ST:155 (agrees with HD:51; 428f923 and 5f89ec5 compared: comments only) | -
+R2-A29 | YES | HD:97; ST:124 (the sources named are those of the rows of HD:99-114) | -
+R2-A30 | YES | UL:83 (four texts, with L312); ST:216; own search for `ufw`: no fifth text that opens or denies a port | -
+R2-A31 | YES | HD:116; agrees with ST:143 and with the rows HD:104-114 | -
+R2-A32 | YES | HD:129 (same words) | my own words named the wrong commit: R3-A02
 R2-A33 | YES | FI:59 | -
 R2-A34 | YES | HD:46; ST:148; FI:117, FI:134 | -
 R2-A35 | YES | HD:43; ST:149 | -
@@ -46,3 +56,74 @@ R2-A37 | YES | HD:44 | -
 R2-A38 | YES | FI:113 | -
 R2-A39 | YES | FI:125 | -
 R2-A40 | YES | HD:43 | -
+R2-A41 | YES | HD:114 (docs/disaster_recovery.md L185-227, all eleven steps read again) | -
+R2-A42 | YES | HD:45 (githooks(5) and git-receive-pack(1) read again: no user named) | -
+R2-A43 | YES | UL:89 (logrotate(8) 3.21.0, entry `su`, read again) | -
+R2-A44 | YES | ST:76; UL:127 | -
+
+Count: 43 YES, 1 NO of 44.
+
+PART 2. THE CHANGED LINES OF MY FILES (41: UL 15, HD 17, STUDY 4, 5, 6, 7.4: 9; STUDY 7.5 has none)
+file:line | OK or the ID of the remark | opened for it
+
+UL:14 | OK | SG sections 2 and 3 (SMN, ASK)
+UL:49 | OK | TSV L24-35; the words fit UL-S012 itself
+UL:53 | OK | A04 TT-14; token_watcher.sh L136-190
+UL:55 | OK | TSV L3-4; the other units (none names time synchronisation)
+UL:80 | OK | INS L8-10, L29, L49, L64, L65
+UL:83 | OK | step3 L44-60, L312; UPT; 06 guide L11, L174-182; DEP L379-383; PATHS L262-263; audit_b L134; operator_backup L99-101
+UL:89 | OK | logrotate(8) 3.21.0; LRT L15-28
+UL:90 | OK | cron_registry.yaml L8-21, L97-124, L183-197; output_retention.py L96-114; disk_monitor.py L32-34, L104-154; A03 E-06, E-45, G-20
+UL:92 | OK | git show 67f21c0; architectural_audit L453-459; DK:89; git show 97b8b23
+UL:93 | OK | orphan_adoption L9-12, L168; pre15jun L53, L132; step4a L463-466
+UL:105 | OK | audit_05jul L169; ROLLBACK L763, L776-777; telegram_token_shadow L18; BOOT_PROOF L363
+UL:111 | OK | records 01 L3, L164; 03 L39-51, L232-238; 03A L83-112; FI-S032
+UL:112 | OK | HANDOFF_30-Aug L49-53; UNPUSHED_LEDGER L3466-3469, L3523-3528; ANANTRAJ L7-10, L207-215, L344-351; MIS_IDEA L6-8, L19-25; messages of 305ed3c, 056905b
+UL:116 | R3-A01 | UL:112 and its sources
+UL:127 | OK | LRT L3, L7-8; UL-S040 to UL-S046
+HD:19 | OK | SMAP L427; PATHS L616; sweep_done L113-119, L134-136; ACTIONS L19; MASTER_PENDING L1991; integrity_audit L4305
+HD:33 | OK | PRE L48-66; first commits of the three files (67f858b, 23-Jun-2026)
+HD:43 | OK | offmarket_deploy_plan L54-68; ed1c4b9; token-watcher.service L14-15, alert-watcher.service L32-33, gui-dashboard.service L19-20
+HD:44 | OK | state_store.py L326-355; ACTIONS L239-262; DEPLOY_CALENDAR L956-958; integrity_audit L3159-3160, L4588-4590; crontab L19
+HD:45 | OK | githooks(5), git-receive-pack(1): no user named
+HD:46 | OK | registry_seed_state_split L3-4, L17-33, L74-78; b27cf6a (both times)
+HD:50 | OK | deploy/post-receive at 3fff0b0, c3ce214 and 3d03ff0^; DK:89
+HD:72 | OK | DPF L32, L144
+HD:97 | OK | rows HD:99-114
+HD:113 | OK | TRD L15-21
+HD:114 | OK | disaster_recovery.md L185-227
+HD:116 | OK | rows HD:104-114; ST:143
+HD:118 | OK | chatgpt_project_clarification L4, L395; ROLLBACK L107-118, L265-278
+HD:119 | OK | campaign_practices L1569-1705; HANDOFF_30-Aug L49-58; PATHS L636-655; the playbook (.docx), paragraphs 9 and 148
+HD:121 | OK | git log 7d4970a..970aabf3; the status line in the messages of all of the last twelve commits (searched), the last four read in full; MIS_IDEA L6-8, L19-25, L118; PATHS L645
+HD:122 | OK | CONFIG_GUIDE L12-21, L741-745, L797-803; RUNBOOK L94-99
+HD:129 | R3-A02 | SMAP L338; deploy_done_15jul L51, L109-114; mo5_deploy_22jul L125-126; system_manager.py L1143-1224; forward_shadow_record.py L69-85; git show d2aa35d, 8d27fdb
+STUDY:124 | OK | HD:97, HD:122
+STUDY:140 | OK | HD:113; TRD L15-21
+STUDY:148 | OK | HD:46
+STUDY:149 | OK | HD:43
+STUDY:150 | OK | HD:44
+STUDY:155 | OK | HD:51; the hook's text at 428f923 and 5f89ec5
+STUDY:191 | OK | UL:80; INS
+STUDY:202 | OK | HD:18, HD:19
+STUDY:243 | OK | UL:90
+
+PART 3. REMARKS
+ID | class | file and statement | what is wrong | evidence | "old words" -> "new words"
+
+R3-A01 | REQUIRED | UL-U01 (UL:116); STUDY 14 (ST:348); PI section 2, row 97 (PI:127) | contradiction with UL-S062 (UL:112): "Later texts tell only of ..." leaves out the last text that UL-S062 names, by which the trading service was inactive in the night of 11-Sep-2026; so the latest text on the state of the trading unit is not of 30-Aug-2026; of 30-Aug-2026 is only that it was enabled (my own words in R2-A06 had left this out too) | UL:112; git show 056905b (11-Sep-2026, 01:45:43: "Production corpus, read-only (immutable=1, service inactive, write refused)"); docs/audit/HANDOFF_30-Aug-2026_night.md L53 ("enabled / inactive") | UL:116: "Later texts tell only of the state of the trading unit (30-Aug-2026), of" -> "Later texts tell only of the trading unit as enabled and not running (30-Aug-2026), of" // UL:116: "and of what the trading program did, and which files were not there, on 10-Sep-2026 (UL-S062)" -> "of what the trading program did, and which files were not there, on 10-Sep-2026, and of the trading service as inactive in the night after it (UL-S062)" // STUDY:348: "on the state of the trading unit of 30-Aug-2026" -> "on the trading unit as enabled of 30-Aug-2026" // STUDY:348: "name no unit file and no commit" -> "name no unit file and no commit and say of the units only that the trading service was inactive" // PI:127: "the last legacy statements on units are of 26-Aug to 03-Sep-2026, on the hook" -> "the last legacy statements on units are of 26-Aug to 03-Sep-2026 and, for the trading service only (inactive), of 11-Sep-2026, on the hook"
+R3-A02 | REQUIRED | HD-U04 (HD:129) | wrong commit (it came from my own words in R2-A32): `d2aa35d` only adds the recorder's module and its list of files, and no program calls it there; the trading process builds the recorder and so writes the hash since the next commit, `8d27fdb` (10-Sep-2026, 19:07:32) | git show --stat d2aa35d (core/evidence_contract.py, core/evidence_artefact_manifest.txt, nothing else); git grep evidence_contract d2aa35d (no line of main.py); git show 8d27fdb (main.py L3252-3256 of that commit; "wire P1, all five P2 reject paths, and P3") | "but since `d2aa35d` (10-Sep-2026) that process writes a hash over its program files into each evidence record (message of that commit; A15)" -> "but since `8d27fdb` (10-Sep-2026) that process writes a hash over its program files into each evidence record (messages of `d2aa35d`, which made the recorder, and of `8d27fdb`, which joined it to the program; A15)"
+R3-A03 | MINOR | PI section 4, row 23 (PI:193) | the sentence gives both bounds to "the messages of the last commits (HISTORICAL)"; the messages carry only the upper one; "at least the fourth" is the INTERPRETATION of HD-S075 from a reading of 10-Sep-2026 | HD:121 ("INTERPRETATION: a reading of production of 10-Sep-2026 shows ... so production ran at least that commit on that day"); messages of ea0e506 to 970aabf3 (none names a commit that production held) | "and production then held" -> "and by HD-S075 (INTERPRETATION) production then held"
+
+Count: 3 remarks: 2 REQUIRED (R3-A01, R3-A02), 1 MINOR (R3-A03).
+
+NOT CHECKED, AND WHY
+- The state of the machine: no contact is allowed; every statement on it was compared with the texts only.
+- The changed lines of SG, DK, FI and PI and of the STUDY sections of the other helpers: not my part; opened only where an own point or one of my lines touches them.
+- Sentences of my changed lines that did not change since round 2 were read for agreement with the changed words; their sources were opened again only where the table names them.
+- The manual pages (logrotate(8), githooks(5), git-receive-pack(1), Ubuntu 24.04) were read through a tool that gives the entries in extracts, not the whole page.
+
+NOTES ON THE RULES
+- One small Python line was run on a project file as `python3 -I -B -c` and not as `python3 -I -B <file>`; it only read and printed text. All later scripts are files in my own folder.
+- `git status` and `git rev-parse` were run once in the project repository; they showed a clean tree and changed no file of it.
+- Nothing of the legacy system was run, written or imported; every search over the whole copy had the exclusions of the brief; no credential value was met.

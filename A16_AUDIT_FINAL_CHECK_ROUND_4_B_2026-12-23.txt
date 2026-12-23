@@ -1,0 +1,20 @@
+A16 AUDIT: LAST ROUND 4 ON THE FINISHED TEXT, HELPER B
+Date of work (IST): 23-Dec-2026. Helper B: Claude Opus 5.6, effort max. Read-only; no drafting of the project documents.
+Read (SHA-256, all 15 values of r4/SHA256_LIST.txt checked first and equal):
+  228a2412496bfde01887e41a7f86154fc858580d2cb278067f897127e1c21672  A16_AUDIT_2026-12-23.md
+  a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md (IS; unchanged since round 2)
+Sources: legacy baseline at 970aabf3c78d777d9d34549e021f7c8e756c7bdb; project records at 7696aa926c598c6e69f93499576c0dd7fbd2ddc8
+(both commit IDs checked before the first line was read). "AUDIT nnn" = line nnn of the final AUDIT.
+
+Start 18:58 IST. Own comparison of round3_version with the final AUDIT: 8 changed lines (404, 405, 407, 409, 430, 431, 433, 587), the same
+as in CHANGES_AUDIT_R4.diff; the intent-sources file is unchanged.
+
+PART 1. THE CHANGED LINES (AUDIT line | record | result at the source and in the rest of the two files)
+404 | SD-06, behaviour | the new FACT is right: `compose` stops at an enabled job without `cron_expression` or `command` (scripts/generate_crontab.py L72-80); both fields are optional for the validating loader (core/cron_registry.py L88-89, L199-235); the drift check makes the lines with the same `compose` (scripts/check_cron_drift.py L45-47, L106-109), and nothing catches the error between L192 and L212 (try and finally only), so the text of L196-208 is never made or sent. "As far as it loads for them" is right for the officer and the drift check (cron_officer.py L874-879, check_cron_drift.py L185-189: both end when it does not load); the disabled job: `reg_names` holds every job, `gen_lines` the enabled ones only (L107-109, L118, L123-128). Agrees with SD-01 (339), SD-35 (538), CW-09 (945), CW-11 (971)
+407 | SD-06, severity | right: the comparison has two callers with a schedule and no other (own search for `content_drift` and `crontab`): the drift check at 18:00 and the officer's evening report at 18:50, both Monday to Friday (deploy/cron/trading-system.cron L139, L142); after 18:50 on a Friday the next is on Monday, on a weekday holiday the evening report alone (CW-09, 945): three days in both cases
+409 | SD-06, cross-reference | right: SD-35 names the two fields that the loader does not check, CW-11 the registry that does not load
+405 | SD-06, evidence | right: DG-S012 (the loader does not check that the two fields are there), GEN L72-80 (`compose` with the error), DRF L106-109 (the lines are made), L192-221 (no except; the heartbeat comes after it); section 2.5 still holds (own count: DG 58 of 59, HB 48, OF 67, SI 6 of 15, HT 4 of 12)
+430 | SD-08, behaviour | right: the watchdog loads PROJ/.env before its work and outside every try (scripts/cron_watchdog.py L19-23), and its unit starts in the same folder as the same user (deploy/systemd/cron-watchdog.service L13-15); "can stop" claims no more than that. Agrees with CW-11 (971, "shares the interpreter, the project folder and `.env`"), CW-15, SD-15
+431 | SD-08, evidence | right: WDG L19-23 is the folder and the loading; OF-S040 names both as shared; the lines of the security watcher are unchanged (scripts/security_monitor.py L746-764, config/security.yaml L125, L132)
+433 | SD-08, severity | right: says the same as 430 ("at most", "can itself start"); no other place of the two files says that the watchdog notices every lasting fault of `.env`
+587 | JR-02, result | right: IS-222 (IS 264: "enforced at the cron entry") is the change's text on the place of the guard; A08 VO-08, reading A, names both conditions, the sentence on the place of the guard and the test with the docstring of the token refresh (A08 AUDIT, record VO-08); IS-222 has JR-02 under "Cited by" already. Agrees with 47, 583, IC-11 (IS 380); 193 and KD-7 (1196) are short forms that name this record

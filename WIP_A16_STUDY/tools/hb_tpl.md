@@ -73,7 +73,7 @@ The routes of a run and what each leaves:
 - HB-S040 FACT: 22 of the 46 crontab lines write a marker (DG-S022); 24 do not, and for them the exit code is stored nowhere.
 - HB-S041 FACT: among the 24 is `liveness_probe`, which writes no heartbeat either: nothing in the baseline shows whether it ran, except its log file and its alarms.
 - HB-S042 FACT, both signs: eight jobs write a marker and are monitored by heartbeat (`backup_retention`, `output_retention`, `fetch_daily_candles`, `reconstruct_excursions`, `forward_shadow_record`, `control_tower`, `strategy_registry_officer`; and `evidence_backup`, which has the marker only); for them the officer and the drift check read the heartbeat and not the marker (CRG L137-147).
-- HB-S043 FACT: the time in the marker is written by `date -Iseconds` with the machine's offset; readers compare its first ten characters with today's date (OFF L367), the control tower uses the file's modification time (OF-S041).
+- HB-S043 FACT: the time in the marker is written by `date -Iseconds` with the machine's offset; readers compare its first ten characters with today's date (OFF L367), the control tower uses the file's modification time (OF-S060).
 
 ## 5. Scheduled, started, finished, successful (question 6)
 

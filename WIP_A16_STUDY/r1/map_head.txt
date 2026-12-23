@@ -7,4 +7,7 @@ HOW IT WAS MADE
   the corrected text, before their last remarks were applied. Result: 135 FULL, 6 PART, 0 MISSING.
 - Claude opened the code or the record behind the 6 parts and the 42 remarks, found all right, and wrote them in. A script checked that the
   words quoted below stand in the final text and that every statement named exists. The results FULL are the helpers' reading, not a script's.
+- Final check (ChatGPT's review of 23-Dec-2026, R-01): the two helpers then read the six parts, the 42 remarks and every other changed
+  line in the final text, in five rounds, until neither had an open finding. Part 3 lists what they still found and what stands there now.
+  Where a later correction worded a passage again, part 1 or 2 says so.
 - Places: STUDY n.n = section of the STUDY; DG, HB, OF, SI, HT = statement, table or section of the evidence file with these letters.

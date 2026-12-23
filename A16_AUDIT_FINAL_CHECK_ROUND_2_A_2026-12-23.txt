@@ -11,32 +11,47 @@ of the legacy checkout. "-" = nothing to state.
 
 PART 1. FINDINGS: ID | CONFIRMED or OPEN | places read | what is open, or "-"
 F-A01 | CONFIRMED | AU:162; JR-36 (AU:811), CW-37; IF IS-232, IS-027, IS-059 | - (as proposed)
-F-A02 | CONFIRMED | AU SD-06, behaviour (AU:404) and severity (AU:407); CW-09 (AU:945), SD-32; DRF L106-129 read again | - (as proposed)
+F-A02 | CONFIRMED | AU SD-06, behaviour (AU:404) and severity (AU:407); CW-09 (AU:945), SD-32; DRF L106-129 read again | - (as proposed; an older part of the same sentence: G-A02)
 F-A03 | CONFIRMED | AU SD-35, last cell (AU:538); SD-03, SD-05, JR-35; CRG L199-235 read again | - (as proposed)
 F-A04 | OPEN | AU SD-08, behaviour (AU:430) and severity (AU:433); CW-11, CW-15; WDG L19-23, WSV L14-15 read again; the security watcher | the proposed text stands there, but my proposal itself was too wide in two places ("then only the watchdog can speak", "by the watchdog alone"): G-A01. (This line said CONFIRMED in the push of 18:19 IST; changed after the files of the security watcher were read.)
-F-A07 | CONFIRMED | AU 2.5, last sentence (AU:157); own script over the statements | - (as proposed)
-F-A09 | CONFIRMED | IF section 1 (IF:15); own script: all 279 cells equal the real use, "section 4" stands exactly where the table names the row | - (as proposed)
-F-A14 | CONFIRMED | AU SD-10, result (AU:458); CW-09, result (AU:947) | - (as proposed)
-F-A15 | CONFIRMED | AU CW-09, behaviour (AU:945): the sentence is struck; SD-15 (AU:521) names the state of that day only as a pointer | -
 F-A05 | CONFIRMED | AU section 8 (AU:1145); docs/audit/audit_05jul2026.md L180, L192; docs/audit/integrity_audit_2026.md L3092, L3270-3271; DG-S047 lacks both; SD-07, SD-15 | - (as proposed)
 F-A06 | CONFIRMED | AU SD-01, title (AU:334) and its row in section 11 (AU:1212); DG-S010 (two loaders; a third, tolerant reader) | - (as proposed)
+F-A07 | CONFIRMED | AU 2.5, last sentence (AU:157); own script over the statements | - (as proposed)
 F-A08 | CONFIRMED | AU section 8 (AU:1149); git history of the crontab file: 9513b0d (23-Jun-2026) adds, 71f331b (04-Aug-2026) removes the four lines; JR-18 | - (as proposed)
+F-A09 | CONFIRMED | IF section 1 (IF:15); own script: all 279 cells equal the real use, "section 4" stands exactly where the table names the row | - (as proposed)
 F-A10 | CONFIRMED | IF IS-348 (IF:256); docs/03_daily_operations_runbook.md L30-38; docs/05_incident_response.md L206-209; AU:164, JR-10 | - (differs from the proposal by two words only; right)
 F-A11 | CONFIRMED | AU 1.6 (AU:48); A12 AUDIT, line 52, has the quoted words | - (as proposed)
 F-A12 | CONFIRMED | AU SD-04 (AU:380), SD-12 (AU:480, AU:484); IF IS-174 (IF:199); PS/system_manager.py L386-388; docs/CONFIG_GUIDE.md L494-495 | - (as proposed)
 F-A13 | CONFIRMED | IF IS-271 (IF:319); docs/foundation_engineering_rules.md L203-214 | - (as proposed)
+F-A14 | CONFIRMED | AU SD-10, result (AU:458); CW-09, result (AU:947) | - (as proposed)
+F-A15 | CONFIRMED | AU CW-09, behaviour (AU:945): the sentence is struck; SD-15 (AU:521) names the state of that day only as a pointer | -
 F-A16 | CONFIRMED | AU 13.2 (AU:1287-1291), in the lead's wording without numbers of findings | -
 F-A17 | CONFIRMED | AU SD-10, result (AU:458); PS/cron_officer.py L68-72, L925-927, L939-940; own search for the two settings | - (as proposed)
 F-A18 | CONFIRMED | AU section 3 (AU:164); IF IS-327, IS-348; JR-10 | - (as proposed)
 
+PART 2. OTHER CHANGED LINES (own comparison of the round 1 version with the final text; it equals the lead's two change lists; one line per group)
+AU sections 1 and 2 | AU:39, 48, 49, 157 | right: 279 rows; the A12 AUDIT, line 52, has the quoted words; the eleven contested records equal the records and
+  section 10.2 (KD-1 to KD-11); the uncited statements of 2.5 equal my own list
+AU section 3 | AU:161, 162, 164 | right: 279 rows, 13 groups, 24 conflicts; IS-232, IS-027, IS-059, IS-327, IS-348 and IS-271 say what is taken from them
+AU section 5, part SD | AU:334, 380, 404, 407, 430, 433, 458, 480, 484, 538 | right at the source, except one sentence of AU:404 (G-A02) and the wide words of
+  AU:430 and AU:433 (G-A01); at AU:480 the other texts on the retirement of `daily_report` were read too (docs/audit/batch3_done_17jul2026.md L145-160,
+  docs/audit/HANDOFF_30-Aug-2026_night.md L22, REG L530-555): none speaks against the step that was left out
+AU section 8 | AU:1145, 1147, 1149 | right: the two records of the machine; alerts/telegram_notifier.py L567-591, L654-758; scripts/monitoring_canary.py L319, L340
+AU section 11, rows of part SD | AU:1212 | the 15 rows of part SD (14 ISSUE, 1 UNKNOWN) equal their records in title, result, category, owner and the last cell
+AU section 12 | AU:1271-1274 | counted again by my own script from the records: SD 14/1/17/32/0/1/8/5/4/4, JR 17/1/14/32/0/5/9/3/2/1, CW 21/0/15/36/0/5/15/1/2/0,
+  Total 52/2/46/100/0/11/32/9/8/5: every cell equal
+AU sections 2.1 to 2.5, tables | - | counted again by my own script (38 points, 100 records, the statements of the five evidence files): equal
+IF section 1 | IF:14, 15 | right: 279 rows; "Cited by" equals the real use in every row
+IF section 2 | IF:88, 180, 182 (new row IS-351), 199, 203, 251, 256, 267, 278, 319 | right: every quotation stands at the named lines
+
 PART 3. REMAINING FINDINGS
 
 G-A01 | REQUIRED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433)
-  What is wrong: "then only the watchdog can speak" and "a lasting fault of `.env` is noticed by the watchdog alone" (my own wording of F-A04) are too
-    wide. Outside cron the security watcher looks at `.env` too and raises CRITICAL when its content changes, and an edit is the ordinary way in which a
-    file that loaded becomes one that does not. It reports the change, not the jobs that do not start; a file that is missing or cannot be read gives no
+  What is wrong: "then only the watchdog can speak" and "a lasting fault of `.env` is noticed by the watchdog alone" (my own wording: A-005,
+    kept in F-A04) are too wide. Outside cron the security watcher looks at `.env` too and raises CRITICAL when its content changes, and an edit is the
+    ordinary way in which a file that loaded becomes one that does not. It reports the change, not the jobs that do not start; a file that is missing or cannot be read gives no
     alert there. The STUDY is more careful for the like case of a dead cron: the watchdog "and the other topics' services" (OF-S051).
-  Evidence: config/security.yaml L125, L132 (`.env` is a watched file, CRITICAL, label dotenv); scripts/security_monitor.py L746-764 (a changed hash gives the
+  Evidence: config/security.yaml L125, L132 (`.env` is a watched file, CRITICAL, label dotenv; the program's own default list has it too, L221); scripts/security_monitor.py L746-764 (a changed hash gives the
     finding; a missing or unreadable file is only noted in the state file), L1199-1221 (Telegram and the alert file); deploy/systemd/security-watcher.service
     L2-6, L12-22 (a systemd service, one pass about every 60 seconds); tests/unit/test_ni15_baseline_survives_none.py L51-72.
   Proposed text, AU:430, two edits, the rest of the cell stays as it is:
@@ -74,3 +89,17 @@ G-A02 | REQUIRED | AU SD-06: behaviour (AU:404), the sentence that F-A02 changed
     (the rest of the sentence, "and only for a difference that the comparison sees: ...", stays)
   Other places: none. The severity (AU:407, "at the latest on the next evening of a trading day") is right for every time of a push and stays; title, result,
     section 11 and the counts stay; the cross-reference names SD-01 already, CW-11 may be added to it (AU:409).
+
+END
+Part 1: CONFIRMED 17; OPEN 1 (F-A04). Part 3: REQUIRED 2 (G-A01, G-A02); MINOR 0. Neither finding changes a result, a label, an owner
+or a count; both are sentences on who speaks first or at all, and both go back to wording of my own.
+Changed openly: F-A04 stood as CONFIRMED in the first push (18:19 IST) and was reopened in the second (18:23 IST).
+Not checked, and why: nothing was run, so the behaviour of cron, systemd and bash rests on the pages that the STUDY names; the changed lines of the parts JR
+  and CW, of sections 4, 9, 10, 11 (their rows), 13 and 14 and of the conflicts belong to helpers B and C (I read AU:811, AU:945, AU:947 and AU:1287-1291 for my
+  findings only); sentences that did not change and that no finding names were not read a second time. Whether the unit of the security watcher was installed
+  or ran is UNKNOWN / NOT ESTABLISHED, as for every unit.
+Slip against section 5: one. At about 18:24 IST one command had a second grep behind a pipe; it filtered the output of a search that carried all exclusions,
+  and its own output was thrown away. No excluded file was opened; nothing in the two repositories was written, run or changed.
+Disclosures: every search over the legacy clone was one grep with all exclusions (a wrapper in my scratch folder); file names were listed with ls in a few
+  folders of the clone; read-only git log and git rev-parse there; one search by file name in the project records.
+End: 23-Dec-2026 18:28 IST.

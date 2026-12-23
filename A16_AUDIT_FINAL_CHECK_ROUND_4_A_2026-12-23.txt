@@ -1,5 +1,5 @@
 A16 AUDIT: LAST ROUND 4 ON THE FINISHED TEXT, HELPER A (part of the check of the assembled AUDIT, D-68)
-Date of work (IST): 23-Dec-2026, started 18:59. Helper A: Claude Opus 5.6, effort max. Read-only; the lead decides on every remark.
+Date of work (IST): 23-Dec-2026, started 18:58. Helper A: Claude Opus 5.6, effort max. Read-only; the lead decides on every remark.
 
 INPUT READ (the SHA-256 values of all 15 files of r4/SHA256_LIST.txt were checked first: all equal)
   228a2412496bfde01887e41a7f86154fc858580d2cb278067f897127e1c21672  A16_AUDIT_2026-12-23.md
@@ -13,12 +13,12 @@ OWN COMPARISON (own script, both versions word by word): 8 changed lines, AU:404
 
 PART 1. MY FINDINGS OF ROUND 3 (ID | CONFIRMED or OPEN | is what was wrong gone, is nothing that a reader needs lost, and where it was read | what is open, or "-")
 H-A01 | CONFIRMED | in the lead's choice of words: AU:433 now says "at most by the watchdog, if it is installed and can itself start", AU:430 names both faults that can stop it (the folder; a file `.env` that is there and cannot be read), AU:431 has OF-S040 and WDG L19-23. No sentence is left that takes the watchdog for a sure voice when `.env` is faulty. Nothing is lost: that the folder's fault reaches the watchdog too stands in AU:430; "can" is the right strength, because the effect of an unreadable file rests on the library (requirements.txt L14 names it, its text is no source of this project) | -
-H-A02 | CONFIRMED | in the lead's choice: "if it loads" and the list of who speaks next are gone (0 places left in the AUDIT); AU:404 says that the drift check sends no message when the generator stopped at an enabled job without `cron_expression` or `command`, with the reason; AU:405 has DG-S012 and the lines. Opened again: GEN L72-80, L323-333; CRG L86-92, L199-235; DRF L45-47, L106-109, L185-223. Nothing that a reader needs is lost: the times of the watchers stand in CW-03, CW-10, CW-40 and in the STUDY, section 3.5 (its line 150), which also names the briefing and the control tower; that part (a) of the evening report then says "UNKNOWN" stands in CW-35 (AU:1118), that the drift check writes its row only after a completed check in CW-39 (AU:1122) | -
+H-A02 | CONFIRMED | in the lead's choice: "if it loads" and the list of who speaks next are gone (0 places left in the AUDIT); AU:404 says that the drift check sends no message when the generator stopped at an enabled job without `cron_expression` or `command`, with the reason; AU:405 has DG-S012 and the lines. Opened again: GEN L72-80, L323-332; CRG L86-92, L199-235; DRF L45-47, L106-109, L185-223. Nothing that a reader needs is lost: the times of the watchers stand in CW-03, CW-10, CW-40 and in the STUDY, section 3.5 (its line 150), which also names the briefing and the control tower; that part (a) of the evening report then says "UNKNOWN" stands in CW-35 (AU:1118), that the drift check writes its row only after a completed check in CW-39 (AU:1122) | -
 H-A03 | CONFIRMED | AU:587, word for word as proposed (own script: once in the AUDIT); both conditions of A08 VO-08, reading A, are there | -
 
 PART 2. THE CHANGED LINES (tested before part 1 was written)
 AU line | what is new or changed in it, and where it was tested | result
-AU:404 (SD-06, behaviour) | (1) "judge the old crontab and its signs by the new registry, as far as it loads for them": DRF L106-109, L185-196, OFF L374-426, L627-645, L690-692, L874-879. (2) not every kind of difference is seen, the only-disabled job: DRF L107-109, L114-128 (its name is in REG, so its line counts as known; it is not among the enabled ones), OFF L563-578. (3) the new FACT: CRG L86-92 (both fields optional), L199-235 (no check of them); GEN L72-80, L323-333; DRF L45-47, L106-109 (the same `compose`), L192-212 (`try` with `finally` only: the error leaves the program before L196, where the message is made, and before L216-221, the row) | right; agrees with AU:339, 402, 407, 538, 943, 945, 971, 1116, 1118, 1122
+AU:404 (SD-06, behaviour) | (1) "judge the old crontab and its signs by the new registry, as far as it loads for them": DRF L106-109, L185-196, OFF L374-426, L627-645, L690-692, L874-879. (2) not every kind of difference is seen, the only-disabled job: DRF L107-109, L114-128 (its name is in REG, so its line counts as known; it is not among the enabled ones), OFF L563-578. (3) the new FACT: CRG L86-92 (both fields optional), L199-235 (no check of them); GEN L72-80, L323-332; DRF L45-47, L106-109 (the same `compose`), L192-212 (`try` with `finally` only: the error leaves the program before L196, where the message is made, and before L216-221, the row) | right; agrees with AU:339, 402, 407, 538, 943, 945, 971, 1116, 1118, 1122
 AU:405 (SD-06, evidence) | DG-S012 (what the validating loader does not check: "is present at all; whether `command` is present"), DG-S041, DG-S042, OF-S020, OF-S031 read again; GEN L72-80 = the function up to the error, DRF L106-109 = the comparison up to the call, DRF L192-221 = from the `try` to the row | right
 AU:407 (SD-06, severity) | CRON L139 (18:00, Monday to Friday), L142 (18:50, Monday to Friday), OFF L911-923, L934-945 (the evening report has no question for a holiday, so it compares on a holiday Monday too), L696-698, L627-631; own search for every program that reads the live crontab: only DRF, the officer's part (a) and its option `--check-change`, which has no line | right: after a push on a Friday later than 18:50 the next comparison is on Monday; the kinds: CW-09 (not seen), CW-11 (the registry does not load)
 AU:409 (SD-06, cross-reference) | SD-35 (AU:538) and CW-11 (AU:966-976) are the records on which the changed cells rest | right
@@ -29,3 +29,26 @@ AU:587 (JR-02, result) | A08 AUDIT L1829, L1833 (reading A: "(d) holds if (2)'s 
 Own scripts on the 8 lines: no source or record ID went out; new in a line are SD-35, CW-11 (AU:404, 407, 409), DG-S012 (AU:405), OF-S040 (AU:431), IS-222 (AU:587), all cited elsewhere in the AUDIT before, so section 2.5 stays;
   "Cited by" of all 279 rows of the intent-sources file equals the use in the records (0 differences; IS-222 names JR-02 already); brackets, quotation marks and code marks are closed, no double space.
 
+PART 3. REMAINING FINDINGS
+REMAINING FINDINGS: NONE
+
+PART 4. END
+FINDINGS OF ROUND 3: 3; CONFIRMED 3 (H-A01, H-A02 in the lead's choice of words, H-A03 word for word); OPEN 0.
+CHANGED LINES: 8 of 8 tested at the source and against the rest of the two files; right 8 (AU:404, 405, 407, 409, 430, 431, 433, 587).
+REMAINING FINDINGS: 0 (REQUIRED 0, MINOR 0).
+Considered and not raised, with the reason:
+- AU:404, the new FACT, tested once more for a hidden way out: no program sets a handler for uncaught errors (own search in core, utils, alerts, scripts, ops, main.py: no hit), so nothing is sent when the comparison breaks off.
+- AU:404 does not say what the evening report shows in that case: "UNKNOWN" for part (a) and the missing row of the drift check; both stand in CW-35 and CW-39 (AU:1118, 1122). That a record could say more is no finding.
+- AU:406 (label) after the new FACT: no legacy text was found that names an enabled job without these two fields as a handled case (own search in docs, tests and the program folders), so condition (c) would fail for the drift check, as CW-11
+  finds for a registry that does not load; "Not given" stays right.
+- AU:407 names CW-09 and CW-11 for the kinds of difference and not the case of the new FACT; that case stands in the same record.
+- AU:404, "the watchers": the watchdog does not read the registry, it asks for two rows of the day (WDG L47-56). The words are older than this round and CW-12, CW-40 say what it does.
+- STUDY, section 3.5 (its line 150), names the drift check and the evening report as those who "can notice" the difference; with the new FACT this stays right as "can", so section 8 of the AUDIT needs no further line.
+NOT CHECKED, and why: nothing was run, so the ends of the programs and the behaviour of cron, systemd and the settings library are read, not observed; sentences that did not change and that no finding names (section 2 (c) of the
+  brief), except where a changed line had to agree with them; the review request that AU:1290 and 1291 name (not in the input). Whether a unit was installed or a job ran is UNKNOWN / NOT ESTABLISHED, as in the AUDIT.
+SLIPS AGAINST SECTION 4: none known. Every search over the legacy clone was one grep on named files or folders with all the exclusions; none read from a pipe and none had --include; named files there were read with sed -n only.
+FOR COMPLETENESS: the output of some of these commands went through a second sed (to put the line number before the line) or through cut. One search for a record ID in the project records had --include and was cut with head; section 4 sets that
+  form for the legacy clone only. The shell tool itself kept two long outputs (text of this AUDIT and of the A08 AUDIT, no legacy text) in a folder of its own, outside my scratch folder. In the two source repositories the only git command was rev-parse HEAD. Python only from files in my scratch folder and the lead's scan script. No legacy code was run or imported, nothing was written in the
+  two repositories, no web page was opened, no other helper was started.
+Nothing is decided for Rama; HT-S032 stays OPEN FOR RAMA; no treatment, repair or V2 design.
+All 15 SHA-256 values computed again at the end: equal. End: 23-Dec-2026 19:06 IST.

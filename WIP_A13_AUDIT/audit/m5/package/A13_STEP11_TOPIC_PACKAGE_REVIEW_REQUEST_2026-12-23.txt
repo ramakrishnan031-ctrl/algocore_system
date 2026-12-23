@@ -1,0 +1,84 @@
+A13 STEP 11 - TOPIC PACKAGE: REQUEST FOR CHATGPT'S REVIEW OF EVERY FILE (STEP 12)
+Date: 23-Dec-2026, 09:32 IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
+Basis: Document 04, section 4, steps 9 to 13; Document 05, sections 11.2 and 11.3; Document 07, sections 5 and 6.3; Document 08,
+section 9; D-65, M5. Your PUSH VERIFIED of 0feddade (23-Dec-2026) authorised M5.
+Nothing of M5 is committed on main. algocore_system main stands at 0feddade8b6707a0acc054424549c3f8cc2d2589. The draft and its
+scripts are saved on the temporary branch wip/a13-audit (never merged).
+
+1. FILES (nine package files and this request; SHA-256)
+1. A13_RECONCILED_TOPIC_RECORD_2026-12-23.md
+   1efb1902c3161294c9b0db9cf4eb03f1a34283a922c6147a504d27a26f658726  650 lines
+   NEW, DRAFT, not committed: the proposed authoritative topic document
+2. A13_STUDY_2026-12-22.md
+   7ee2b739b49429ebb3fe96a93eb00b68e2f1ee9285b5ab856da602e0aeb8e0cf  574 lines
+   Revision 2, as committed at 42ea5a15 (your step-5 PASS, PUSH VERIFIED); unchanged
+3. A13_AUDIT_2026-12-22.md
+   4849fb6628403a199aea48942e0184a3f7f00a2a18b41a276c61c6ac0fca8cde  1,297 lines
+   Revision 1, as committed at 8ff645b0 (your step-7 PASS, PUSH VERIFIED); unchanged
+4. A13_AUDIT_INTENT_SOURCES_2026-12-22.md
+   a4f874ddd16b1084e304be5877287ac6b303d2202851688127a2b6701a162daf  401 lines
+   evidence, as committed at 8ff645b0; unchanged
+5. A13_KILL_SWITCH_STATE_ENFORCEMENT_AND_FLATTEN_2026-12-22.md
+   702b33d42f92f4241f92ab7cb56dc1905ce1cfb18b337a873a7aef2c324fef3f  139 lines
+   evidence (KW), as committed at 42ea5a15; unchanged
+6. A13_TRIGGERS_CALLBACKS_AND_CIRCUIT_BREAKERS_2026-12-22.md
+   bae2d27fb44f75aa26910a70745d6d3607ad811296586e7c642761cd39b04027  184 lines
+   evidence (TB), as committed at 42ea5a15; unchanged
+7. A13_HALT_RESUME_RESTART_AND_RECOVERY_2026-12-22.md
+   ffd0a5642db6a86b628d512e0194b0ef5d29aab37225f94ccc7b725a0f5f5a3b  193 lines
+   evidence (RR), as committed at 42ea5a15; unchanged
+8. A13_SOURCE_FILE_INVENTORY_2026-12-22.md
+   b112b53ba30de9ecba6070ea644af32b10ecea79e35808a665b6ffb82617c016  168 lines
+   evidence (IV), as committed at 42ea5a15; unchanged
+9. A13_PRIOR_TOPIC_HANDOFFS_2026-12-22.md
+   f9dd46b3e42a418b574be1affd5487e46cbde55838a60873af8f068a38170559  313 lines
+   evidence (IH), as committed at 42ea5a15; unchanged
+Files 2 to 9 are byte-identical to main; the four registers are on main at 0feddade (hashes in the record, section 24).
+
+2. WHAT IS NEW: FILE 1, THE RECONCILED TOPIC RECORD (24 sections, A12's layout)
+- Part A (3 to 8), study findings with 14 corrections and additions applied, each marked "[refined: ...]". Part B (9 to 15), audit
+  conclusions. Part C (16 to 18), Rama's decisions. Part D (19 to 24), unresolved items, points, closure position, evidence.
+- It adds no finding and changes no result, count, owner, treatment or status: 48 ISSUE, 3 UNKNOWN / NOT ESTABLISHED, 52 MATCH;
+  KNOWN DEFECT 0 given, 3 contested, all three OPEN; T1 47, T2 1 (KE-14); A13-01 to A13-06 open; the 153 inherited items and
+  A11-04, A12-05 and A12-07 keep their owners and status.
+- Your 11 recommendations and your 3 suggestions for the historical questions are quoted word for word and marked CARRIED FORWARD,
+  NOT APPROVED. No Phase 2 work is authorised.
+- NEW WORK in this step, please review it closely:
+  (a) section 6.2, rows 11 to 14: four facts that the AUDIT's records state and no STUDY statement gives. AUDIT 8 names only the
+      first ten. They were found while this record was prepared; none is a new finding.
+  (b) section 7: the check of the five existing legacy technical records that Document 08, section 9 asks for. The AUDIT had not
+      made it. 12 rows; no new finding; those records stay unchanged.
+
+3. CHECKS DONE BY CLAUDE
+- Step 9 (section 9.3 of the record): 53 checks by program on the files committed at 0feddade: 53 PASS. One known difference is
+  recorded there and changes nothing: AUDIT 9 names an owner for five records (BK-08, KE-17, KE-22, BK-12, RV-13) that their Owner
+  fields do not name; the Owner fields govern.
+- The record, by program: every ID cited exists; all 41 points, 10 UNKNOWN items, 51 ISSUE and UNKNOWN records, 21 conflicts, 6 open
+  entries and 11 groups are present; the findings, results, severity texts and considerations are word for word; all 14
+  refinements stand in the sections named, with their record IDs; section references exist; quotations are found in their
+  sources; hashes recomputed; no template text left. 0 failures.
+- Part A by reading: Claude compared the clauses of sections 3 and 4 that cite numbered statements with the full text of those
+  statements. None contradicted its source; in that reading six wordings or citations were made more exact.
+- Validator with the record placed in the topic folder of a separate copy: 95 checks, PASS, 0 failed. Identifier scan of the record:
+  0 findings.
+- NOT done: no helper checked the record. D-65 (D2) names helpers for the STUDY and for the AUDIT, none for the record; your review
+  is its independent review.
+
+4. TWO POINTS FOR RAMA (record, section 22.1): please give your advice on each. None is decided.
+P1. The 14 corrections and additions to the STUDY. (a) keep the STUDY as committed, the record applies them and governs; (b) also
+    issue a revised STUDY. Claude suggests (a), as Rama approved for A12 (D-64).
+P2. Closing A13 with A13-01 to A13-06 open and three UNKNOWN records (Document 05, section 11.2). (a) close with them open and
+    visible; (b) keep A13 open. Claude suggests (a).
+
+5. WHAT FOLLOWS A PASS (nothing starts before it)
+1. Rama's explicit approval of the package, with P1 and P2.
+2. The approval commit package for your exact-diff review: the record, the STUDY, the AUDIT and the evidence files marked APPROVED;
+   Decision Register D-66; Topic Completion Register 159th version; the other registers only where the approval needs it.
+3. Commit, push, your PUSH VERIFIED; then the closure commit (Topic Completion Register only), verified; then the Sources refresh.
+A14 does not start before that.
+
+6. ANSWER ASKED FOR
+- PASS or NOT PASS for the package, with one line for each of the nine files.
+- Every REQUIRED and every MINOR point in one list, each with the file, section and exact text (one round, please).
+- Your advice on P1 and P2.
+- A short plain-English result for Rama: what the package says, any material defect, and what is left open.

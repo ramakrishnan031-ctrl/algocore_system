@@ -1,0 +1,7 @@
+A17 AUDIT - independent check, ROUND 2, Helper A (read only), 24-Dec-2026
+Part: AUDIT sections 5 (UN) and 6 (DH); intent-sources file sections 2.1 to 2.5, IS-210 to IS-213, IS-219, IS-134, IS-135, IC-01 to IC-12, IC-17; the findings A-001 to A-039
+of round 1. Files checked: version 2 of A17_AUDIT_2026-12-24.md ("AUDIT") and A17_AUDIT_INTENT_SOURCES_2026-12-24.md ("IS file"). Line numbers of these two files are those of
+version 2. Legacy lines are those of 970aabf3. PROJ = the project folder of the machine. ACCT = an account code. Short names (TSV, INS, PRE, ...) as in AUDIT section 1.7.
+Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence | proposed text
+STATUS: in work.
+

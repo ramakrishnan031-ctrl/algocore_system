@@ -1,0 +1,30 @@
+A16 AUDIT: LAST ROUND 2 ON THE FINISHED TEXT, PART A (findings F-A01 to F-A18; every changed line of AUDIT sections 1, 2, 3, 5, 8, 12 and of the
+intent-sources file sections 1 and 2)
+Date (IST): 23-Dec-2026. Helper A: Claude Opus 5.6, effort max. Read-only check; nothing decided for Rama; no treatment, no repair, no V2 design.
+Start: 23-Dec-2026 18:12 IST. SHA256_LIST.txt: all 15 input files checked, all OK.
+Files read (final text):
+  A16_AUDIT_2026-12-23.md                          446682835f35880863400040f734dc2589f9121a597b487a1da9d0e5eeab31f9
+  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md  a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3
+Sources (read only): legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb; project records 7696aa926c598c6e69f93499576c0dd7fbd2ddc8.
+Short forms: AU = the final AUDIT (AU:n = line n); IF = the final intent-sources file; PS = scripts/ of the legacy baseline; PROJ = the machine path
+of the legacy checkout. "-" = nothing to state.
+
+PART 1. FINDINGS: ID | CONFIRMED or OPEN | places read | what is open, or "-"
+F-A01 | CONFIRMED | AU:162; JR-36 (AU:811), CW-37; IF IS-232, IS-027, IS-059 | - (as proposed)
+F-A02 | CONFIRMED | AU SD-06, behaviour (AU:404) and severity (AU:407); CW-09 (AU:945), SD-32; DRF L106-129 read again | - (as proposed)
+F-A03 | CONFIRMED | AU SD-35, last cell (AU:538); SD-03, SD-05, JR-35; CRG L199-235 read again | - (as proposed)
+F-A04 | CONFIRMED | AU SD-08, behaviour (AU:430) and severity (AU:433); CW-11; WDG L19-23, WSV L14-15 read again | - (as proposed)
+F-A07 | CONFIRMED | AU 2.5, last sentence (AU:157); own script over the statements | - (as proposed)
+F-A09 | CONFIRMED | IF section 1 (IF:15); own script: all 279 cells equal the real use, "section 4" stands exactly where the table names the row | - (as proposed)
+F-A14 | CONFIRMED | AU SD-10, result (AU:458); CW-09, result (AU:947) | - (as proposed)
+F-A15 | CONFIRMED | AU CW-09, behaviour (AU:945): the sentence is struck; SD-15 (AU:521) names the state of that day only as a pointer | -
+F-A05 | CONFIRMED | AU section 8 (AU:1145); docs/audit/audit_05jul2026.md L180, L192; docs/audit/integrity_audit_2026.md L3092, L3270-3271; DG-S047 lacks both; SD-07, SD-15 | - (as proposed)
+F-A06 | CONFIRMED | AU SD-01, title (AU:334) and its row in section 11 (AU:1212); DG-S010 (two loaders; a third, tolerant reader) | - (as proposed)
+F-A08 | CONFIRMED | AU section 8 (AU:1149); git history of the crontab file: 9513b0d (23-Jun-2026) adds, 71f331b (04-Aug-2026) removes the four lines; JR-18 | - (as proposed)
+F-A10 | CONFIRMED | IF IS-348 (IF:256); docs/03_daily_operations_runbook.md L30-38; docs/05_incident_response.md L206-209; AU:164, JR-10 | - (differs from the proposal by two words only; right)
+F-A11 | CONFIRMED | AU 1.6 (AU:48); A12 AUDIT, line 52, has the quoted words | - (as proposed)
+F-A12 | CONFIRMED | AU SD-04 (AU:380), SD-12 (AU:480, AU:484); IF IS-174 (IF:199); PS/system_manager.py L386-388; docs/CONFIG_GUIDE.md L494-495 | - (as proposed)
+F-A13 | CONFIRMED | IF IS-271 (IF:319); docs/foundation_engineering_rules.md L203-214 | - (as proposed)
+F-A16 | CONFIRMED | AU 13.2 (AU:1287-1291), in the lead's wording without numbers of findings | -
+F-A17 | CONFIRMED | AU SD-10, result (AU:458); PS/cron_officer.py L68-72, L925-927, L939-940; own search for the two settings | - (as proposed)
+F-A18 | CONFIRMED | AU section 3 (AU:164); IF IS-327, IS-348; JR-10 | - (as proposed)

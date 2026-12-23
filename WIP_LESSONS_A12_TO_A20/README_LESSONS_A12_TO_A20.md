@@ -4,7 +4,7 @@ This branch is a temporary working copy, kept at Rama's request of 21-Dec-2026 (
 main and is not a project record (Decision Register, D-17). The project's governing rules stay in the ten foundation
 documents on main.
 
-**Use:** read both files before opening each topic from A12 to A20. Apply the six-point first-time-right checklist
+**Use:** read all files here before opening each topic from A12 to A20. Apply the six-point first-time-right checklist
 before every submission to ChatGPT.
 
 ## Files
@@ -22,6 +22,9 @@ before every submission to ChatGPT.
 3. `A12_LESSONS_FOR_A13_TO_A20_2026-12-22.md`
    - Added after A12 closed: what worked, what to correct from the start, the attachment limit and the reusable
      scripts. Read it before opening each topic from A13 to A20.
+4. `A13_LESSONS_FOR_A14_TO_A20_2026-12-23.md`
+   - Added after A13's closure commit: what was sent back and why, the closing sequence, Rama's standing choices and
+     the reusable scripts. Read it before opening each topic from A14 to A20.
 
 ## ChatGPT's practical tips (word for word)
 

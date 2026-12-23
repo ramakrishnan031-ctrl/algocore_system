@@ -19,13 +19,33 @@ C-005 | REQUIRED | HD-S060 against FI-S010 (owners) | HD-S060 gives scripts/copy
 
 C-006 | REQUIRED | FI-S011, STUDY 11 (question 9), FI-S010 row deploy/resume.sh | programs of other topics that act on A17's units or ask for their state are not named: deploy/resume.sh (A13) stops, resets and starts the trading service with sudo (L25-26, L38; FI has it as "named, no line cited"); scripts/liveness_probe.py (A15) asks for the state of the trading service every 5 minutes from 09 to 15 h (L82, L211-216; config/cron_registry.yaml L346-358); the dashboard asks for six units, four of them A17's (ops_dashboard/backend/readers/host_reader.py L29-54; ops_dashboard/backend/config/gui_config.yaml L53-59); the PC files of the morning ask over ssh (deploy/zerodha_morning.bat L71, .ps1 L81; A04) | the lines named | add the four uses to FI-S011 and to the A04, A13 and A15 rows of STUDY 11; give resume.sh its lines in FI-S010
 
-C-007 | REQUIRED | SG-S073, FI-S010 row scripts/preflight/checks/security.py, STUDY 11 row A20 | a third A20 check is not named: "time_lock_window" reads the closed hours of the copy protection and fails when they do not cover the market | scripts/preflight/checks/security.py:104-127 | add it; FI lines L17, L54-83, L104-127
+C-007 | REQUIRED | SG-S073, FI-S010 row scripts/preflight/checks/security.py, STUDY 11 row A20 | a third A20 check that reads A17's settings is not named: "time_lock_window" takes the closed hours of the copy protection from config/security.yaml, with built-in values 18 and 8 of its own, and warns when it runs inside them | scripts/preflight/checks/security.py:104-127 (and L130-135, the list of checks) | add it; lines cited in FI-S010: L17, L54-83, L104-127
 
 C-008 | MINOR | SG-S071, STUDY 11 row A15 | the system manager not only reads the files of the monitor, it also imports a class of security_monitor.py (SecConfig) for its settings | scripts/system_manager.py:822-825 | add "imports SecConfig from the monitor's program"
 
 C-009 | REQUIRED | FI-S040, row "the AI tools' limits on the machine" | docs/disaster_recovery.md L225-231 are the last steps of the rebuild and the heading of section 6; the AI-tool step is L219-225 | docs/disaster_recovery.md:219-231 | L219-225
 
 C-010 | MINOR | FI-S040, row "first set-up and rebuild" (same range in UL-S027, UL-S059, HD-S070) | L185-243 runs into section 6 (test of the backups), which starts at L231 | docs/disaster_recovery.md:185-243 | L185-227
+
+C-018 | REQUIRED | FI-S020, row tests/unit/test_control_tower_phase1a.py | described as "the reader of the last-run file (A15)"; it tests the WRITER, A17's own program (security_monitor._write_last_run_status and run_pass), besides the database tables and the size logger. The reader's test is tests/unit/test_control_tower_phase1b.py, which has no row | tests/unit/test_control_tower_phase1a.py:16, 124-206; tests/unit/test_control_tower_phase1b.py:134-162 | "the last-run file that SMN writes, and the count of its checks"; add phase1b as the reader's test (A15)
+
+C-019 | REQUIRED | FI-S021 | (a) the reference HD-S013 is about holidays, not about tests; (b) PRE is not run by any test either, its text and POST's text are only searched for the name of MHG; MHG itself is run with given times; (c) not named by any test, and missing from the list: CGD; and no test reads one of the five unit files, REQ or RQD | tests/unit/test_fix065_market_hours_guard.py:44-50, 130-141; tests/unit/test_fix136_batch9.py:429-465 (package files made by the test); own search of tests/ and ops_dashboard/tests/ for all names | "The hooks POST, PRE and PCM are not run by any test; MHG is run with given times, and PRE and POST are read as text (does the hook call MHG?)"; add CGD and the sentence on units and package lists
+
+C-020 | MINOR | FI-S020, row tests/unit/test_deploy_assert.py | "DAS with three small databases": two databases and a path where none exists | tests/unit/test_deploy_assert.py:10-30 | "DAS with two small databases and with a missing one"
+
+C-021 | REQUIRED | FI-S040 (also FI-P01, STUDY 13), the number 173 | 474 files is right; 173 cannot be derived again, because the words searched are not given and the count depends on them. With the names of all 31 files, the four hooks, "deploy/" and the four services I count 157 (158 without regard to capitals); 173 needs words outside the description, for example "systemd" or the units of other topics | own count over all files of docs/ | name the words, or write "about 160 of the 474 files" with the words used
+
+C-022 | REQUIRED | FI-S040, row "log rotation" | SMAP L420-421 speaks of the crontab lines of the AI tool, not of logs | docs/SYSTEM_MAP.md:420-421, 519-522 | SMAP L519-522; move L411-421 to the row on the AI tools
+
+C-023 | REQUIRED | FI-S040, row "clock and time zone" | PATHS.md L222-229 begins in the middle of the paragraph and ends in the next table | PATHS.md:219-229 | PATHS.md L219-226
+
+C-024 | REQUIRED | FI-S040, row "when a push is forbidden"; FI-S041 (closed time for a push); HD-S074, HD-P02 | the latest written rule is missing: "No push before 18:15 IST", only with a flat book (August 2026). It is a fourth closed time besides MHG, DPF and the plan of July | docs/campaign_practices.md:1693-1695 (outside the cited range L1572-1674) | add the source and the time in the four places
+
+C-025 | REQUIRED | HD-S023, HD-U04, STUDY 2 (L69 "keeps no record", L91), STUDY 14 (L317, L329) | right for the hook's text, but the legacy texts say that git itself kept a record on the machine: the log of HEAD in the bare repository, 801 entries from 3-May-2026 on, one line for each push and one for each checkout with its time, set to "never expire" on 28-Jul-2026. No checked file mentions it (search for "reflog": no hit) | docs/DEPLOY_CALENDAR_28-JUL_TO_04-AUG.txt:755-822; docs/decisions/ACTIONS_not_decisions.md:26-43; docs/audit/integrity_audit_2026.md:3050-3054, 3100-3102 | add as HISTORICAL to HD-S023 and HD-U04; STUDY 2: "the hook itself keeps no record"; STUDY 14: name this log among the things that would settle which commit was deployed
+
+C-026 | MINOR | FI-S040, row "no encryption" | cites the older copy of the locked decisions (31 decisions); docs/locked_decisions.yaml is the later one (181 decisions) and holds the same two texts | docs/locked_decisions.yaml:25, 195-205, 419-422 | cite docs/locked_decisions.yaml L195-205, L419-422
+
+C-027 | MINOR | STUDY 1.9 | "are not used as sources for A17" says more than FI-S030, which allows what such a text says about the state of a service, a setting or a file's rights (used, for example, in UL-S060: SMAP L1365) | FI L151; STUDY L65 | add the exception
 
 PART 2 - STUDY HEADER, 1, 2, 3 (first findings)
 

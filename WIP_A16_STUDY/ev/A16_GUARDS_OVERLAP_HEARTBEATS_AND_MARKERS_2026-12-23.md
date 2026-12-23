@@ -77,7 +77,7 @@ The routes of a run and what each leaves:
 | killed from outside | the shell writes the code if it still lives | none; for the officer's evening run its STARTED row stays (OFF L937-938) |
 | delayed | the time shows it, at the end of the run. One reader compares it with a plan: the control tower's freshness check, for the marker of `fetch_daily_candles` (against 15:40) and the start time of `reconstruct_excursions` (against 15:50); more than 15 minutes later is OVERDUE, a MEDIUM finding (`ops/control_tower/freshness.py` L17-19, L54-80, L82-85, L107-112) | the time shows it; no reader compares it |
 | a second run at the same time | the later one stays | two rows; for `reconstruct_excursions` the second run ends with 0 and no row (HB-S031) |
-| restarted after a failure or a stop | by cron: not before the next declared time. By a repair, the start hook or by hand: none, so the marker of the failed run stays | a further row; the officer, the control tower and the dashboard take the latest of the day, the system manager looks at every row (OF-S062). `reconstruct_excursions` takes over the lock of a dead run (HB-S031) |
+| restarted after a failure or a stop | by cron: not before the next declared time. By a repair, the start hook or by hand: none, so the marker of the failed run stays | a further row; the officer, the control tower and the dashboard's job list take the latest of the day, the system manager looks at every row (OF-S062). `reconstruct_excursions` takes over the lock of a dead run (HB-S031) |
 | started by hand or by another process | none | as the scheduled run |
 
 ## 4. Markers (question 6)

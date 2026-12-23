@@ -90,7 +90,7 @@
 | `ops/control_tower/freshness.py` | 119 | `04b3cd96` | A15 | L16-36, L54-85, L107-117 | holds its own times for two jobs and the square-off, and judges lateness; reads one marker | DG-S005; HB-S039; OF-S061 |
 | `ops/control_tower/size_logger.py` | 130 | `4f225b4e` | A15 | L16, L91-126 | a heartbeat name outside the registry | DG-S073, S076; HB-S022 |
 | `ops_dashboard/backend/api/system.py` | 141 | `893c1ac7` | A15 | L28-52 | gives the job list with the latest heartbeats, and the state of the watchdog's timer; no page reads it | OF-S045, S063, S070 |
-| `ops_dashboard/backend/readers/config_reader.py` | 336 | `624bc800` | A15 | L150-177 | reads the registry as raw text | DG-S010, S013 |
+| `ops_dashboard/backend/readers/config_reader.py` | 336 | `624bc800` | A15 | L150-177 | reads the registry with its own YAML read, without the checks of the loader | DG-S010, S013 |
 | `ops_dashboard/backend/readers/db_reader.py` | 4205 | `f59e4f58` | A15 | L1204-1213, L3725-3769 | reads the heartbeats: the latest of the day, the event lists, the number of rows | OF-S063 |
 | `ops_dashboard/backend/readers/host_reader.py` | 369 | `8cd463f1` | A15 | L29-54, L69-114, L125-230 | reads the state of the watchdog's timer; a comment records runs of it; it reads no crontab | DG-S047; HB-S063; OF-S045 |
 | `ops_dashboard/backend/services/system_logs.py` | 632 | `77300633` | A15 | L194-212, L296, L344 | shows the heartbeats with their messages, and a number of records in which this table is one of three | HB-U01; OF-S063 |

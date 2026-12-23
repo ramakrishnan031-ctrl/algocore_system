@@ -47,54 +47,54 @@
 | `core/state_store.py` | 3355 | `11866117` | A03 | L172-190, L326-355, L410-427, L3136-3138, L3305-3325, L3342-3355 | insert and read of the heartbeat rows; the refusal of a pending migration | DG-S076; HB-S012, S015; OF-S052, S066 |
 | `core/schema.sql` | 1654 | `b46d7489` | A03 | L1014-1025, L1417, L1463-1470, L1582-1584 | the heartbeat table and its comment | DG-S076; HB-S017; OF-S061 |
 | `scripts/backup_evidence.py` | 143 | `031cbe80` | A03 | L139 | job 4: entry, exit code; the missing heartbeat | DG-S050; HB section 6 |
-| `scripts/backup_retention.py` | 310 | `1b541332` | A03 | L262, L286-287, L304 | job 5: entry, heartbeat, exit code | HB section 6 |
+| `scripts/backup_retention.py` | 310 | `1b541332` | A03 | L257-262, L286-287, L304 | job 5: entry, heartbeat, exit code | HB section 6 |
 | `scripts/output_retention.py` | 315 | `e11baf33` | A03 | L305 | job 7: entry, heartbeat, exit code; the officer prints its rule by calling its function | HB section 6 |
 | `scripts/db_retention.py` | 230 | `3de2dded` | A03 | L63-70, L206, L223-226 | jobs 8 and 9: entry, exit code | DG-S050; HB-S026; HB section 6 |
-| `scripts/backup_restore_drill.py` | 377 | `fe12a5ef` | A03 | L43-73, L211-217, L259-279, L332, L377 | job 10: entry, heartbeat, exit code; it counts the heartbeat rows of a restored copy | HB-S026; HB section 6 |
-| `scripts/wal_checkpoint.py` | 70 | `3a6d603b` | A03 | L29, L42-70 | job 28: guard, heartbeat, exit code | DG-S050; HB-S008; HB section 6 |
-| `scripts/auto_refresh_token.py` | 420 | `57c71f49` | A04 | L297, L344, L366, L380, L414 | job 12: guard, heartbeat, exit code (the log-in itself was not studied) | DG-S050, S061; HB section 6 |
-| `scripts/fetch_fno_ban.py` | 378 | `8416cd9c` | A05 | L273-297, L365-367 | job 15: guard, timer | DG-S050; HB section 6 |
+| `scripts/backup_restore_drill.py` | 377 | `fe12a5ef` | A03 | L43-73, L211-217, L231-332, L377 | job 10: entry, heartbeat, exit code; it counts the heartbeat rows of a restored copy | HB-S026; HB section 6 |
+| `scripts/wal_checkpoint.py` | 70 | `3a6d603b` | A03 | L26-70 | job 28: guard, heartbeat, exit code | DG-S050; HB-S008; HB section 6 |
+| `scripts/auto_refresh_token.py` | 420 | `57c71f49` | A04 | L297, L344, L366, L380, L412-416 | job 12: guard, heartbeat, exit code (the log-in itself was not studied) | DG-S050, S061; HB section 6 |
+| `scripts/fetch_fno_ban.py` | 378 | `8416cd9c` | A05 | L273-297, L327-349, L365-367 | job 15: guard, timer | DG-S050; HB section 6 |
 | `scripts/refresh_instruments.py` | 446 | `2002a24b` | A05 | L433-435 | job 17: guard, timer | HB section 6 |
-| `scripts/fetch_daily_candles.py` | 346 | `4a149615` | A05 | L333-335 | job 21: guard, timer | DG-S050; HB section 6 |
+| `scripts/fetch_daily_candles.py` | 346 | `4a149615` | A05 | L233-240, L333-335 | job 21: guard, timer | DG-S050; HB section 6 |
 | `signals/webhook_receiver.py` | 1207 | `0f15a0ab` | A06 | L785-787, L801-834 | a heartbeat name written by the trading process | HB-S018, S022 |
-| `scripts/compute_strategy_metrics.py` | 352 | `c081a0a8` | A07 | L339-341 | job 33: guard, timer | DG-S050; HB section 6 |
+| `scripts/compute_strategy_metrics.py` | 352 | `c081a0a8` | A07 | L302-306, L339-341 | job 33: guard, timer | DG-S050; HB section 6 |
 | `scripts/strategy_status.py` | 221 | `d15942cc` | A07 | named, no line cited | the table of the officer's morning briefing | OF-S053 |
 | `scripts/strategy_registry_officer.py` | 305 | `c013518b` | A07 | L293-295 | job 36: guard, timer | DG-S050; HB section 6 |
 | `scripts/sr_detector_backfill.py` | 149 | `9e6d9a45` | A08 | L143 | job 26: guard, marker only | DG-S050; HB section 6 |
-| `scripts/reconcile_positions.py` | 454 | `a790550c` | A12 | L378, L428-450 | job 22: guard, timer, exit code 2 | DG-S063; HB-S020; HB section 6 |
-| `scripts/eod_cleanup.py` | 324 | `ab658108` | A12 | L311-313 | job 24: guard, timer | DG-S050; HB section 6 |
-| `scripts/eod_verify.py` | 261 | `36d774ad` | A12 | L202, L229-241, L255 | job 25: guard, heartbeat, exit code 2 | DG-S050; HB-S020; HB section 6 |
-| `scripts/eod_broker_reconcile.py` | 478 | `266cac23` | A12 | L354-361, L423-429, L472 | job 27: guard, heartbeat, exit code | DG-S050; HB section 6 |
+| `scripts/reconcile_positions.py` | 454 | `a790550c` | A12 | L362-372, L428-450 | job 22: guard, timer, exit code 2 | HB-S020; HB section 6 |
+| `scripts/eod_cleanup.py` | 324 | `ab658108` | A12 | L278, L311-313 | job 24: guard, timer | DG-S050; HB section 6 |
+| `scripts/eod_verify.py` | 261 | `36d774ad` | A12 | L186, L202, L229-241, L255 | job 25: guard, heartbeat, exit code 2 | DG-S050; HB-S020; HB section 6 |
+| `scripts/eod_broker_reconcile.py` | 478 | `266cac23` | A12 | L341-361, L378, L423-429, L472 | job 27: guard, heartbeat, exit code | DG-S050, S063; HB section 6 |
 | `scripts/reconcile_pnl.py` | 397 | `5d7ee4e8` | A12 | L9 | not scheduled; its head names a run by cron | DG-S076 |
 | `alerts/cron_alerts.py` | 117 | `66ce4b6b` | A14 | L46-49, L74-75 | the message of the timer jobs: which status is sent with which severity | DG-S010; HB-S016, S063 |
-| `alerts/telegram_notifier.py` | 914 | `21af5745` | A14 | L348-356, L372-382, L391-396, L567-591, L858-886 | the Telegram way out of the officer and the drift check | OF-S008, S027, S033 |
+| `alerts/telegram_notifier.py` | 914 | `21af5745` | A14 | L348-356, L372-396, L567-591, L858-886 | the Telegram way out of the officer and the drift check | OF-S008, S027, S033 |
 | `alerts/critical.py` | 199 | `8436d1f2` | A14 | named, no line cited | writes the alert files of the officer and the watchdog | OF-S043 |
 | `scripts/alert_watcher.py` | 839 | `fa81fc72` | A14 | L228-267, L505-594 | sends the alert files by e-mail, as a digest when more than three wait | OF-S026 |
 | `reports/daily_report.py` | 1946 | `ad40268a` | A15 | L110, L1938 | job 30 (disabled): guard, heartbeat | DG-S052, S074; HB section 6 |
-| `reports/daily_trade_review.py` | 2924 | `c448b797` | A15 | L2846-2862, L2874-2875, L2889-2915 | job 31: guard, heartbeat with functional status, `--force` | DG-S050, S052; HB-S008, S009; HB section 6 |
-| `scripts/capture_metrics_baseline.py` | 359 | `e926cc4a` | A15 | L326-333, L353 | jobs 34 and 46: guard, heartbeat name | DG-S050; HB section 6 |
+| `reports/daily_trade_review.py` | 2924 | `c448b797` | A15 | L2846-2862, L2874-2875, L2889-2917 | job 31: guard, heartbeat with functional status, `--force` | DG-S050, S052; HB-S008, S009; HB section 6 |
+| `scripts/capture_metrics_baseline.py` | 359 | `e926cc4a` | A15 | L326-333, L351-354 | jobs 34 and 46: guard, heartbeat name | DG-S050; HB section 6 |
 | `scripts/disk_monitor.py` | 212 | `054168b0` | A15 | L199-208 | job 45: exit code | DG-S050; HB section 6 |
-| `scripts/gemini_premarket_brief.py` | 309 | `f1d617c9` | A15 | L281-288, L303 | job 16: guard, heartbeat, exit code | DG-S050; HB section 6 |
-| `scripts/gemini_log_review.py` | 341 | `6332cfac` | A15 | L199, L217, L234, L335 | job 35: guard, heartbeat, exit code | DG-S050; HB section 6 |
-| `scripts/gemini_trade_coach.py` | 307 | `6d42f71d` | A15 | L226, L279-286, L301 | job 37: guard, heartbeat | DG-S050; HB section 6 |
-| `scripts/gemini_data_integrity_check.py` | 393 | `c3954120` | A15 | L269, L343, L365-372, L387 | job 38: guard, heartbeat | DG-S050; HB section 6 |
-| `scripts/gemini_weekly_patterns.py` | 209 | `8f1f5b03` | A15 | L155, L198-205 | job 41: heartbeat | DG-S050; HB section 6 |
-| `scripts/generate_screened_stocks_csv.py` | 357 | `3e6b5896` | A15 | L339-341 | job 29: guard, timer with functional status | DG-S050; HB section 6 |
-| `scripts/liveness_probe.py` | 313 | `35be05bf` | A15 | L99-135 | job 47: own guard, no sign | DG-S050; HB-S001; HB section 6 |
-| `scripts/monitoring_canary.py` | 354 | `b2c1c768` | A15 | L73-77, L315-317, L332-349 | job 13: timer with functional status; it needs the whole configuration | DG-S050, S063; HB section 6 |
-| `scripts/reconstruct_excursions.py` | 538 | `056a1577` | A15 | L64-65, L135, L325-383, L413-416, L448-449, L532 | job 23: guard, heartbeat, the only lock, the marker of another job | DG-S063; HB section 6 |
-| `scripts/system_manager.py` | 1355 | `04e776e6` | A15 | L124, L391-394, L404-413, L424-434, L669, L1295-1352 | job 43: no guard; heartbeat; it reads heartbeats itself and checks products of three jobs | DG-S007, S050; HB-S005, S006, S063; OF-S062; HB section 6 |
-| `scripts/trade_journal.py` | 180 | `59309f9a` | A15 | L167-169 | job 32: guard, timer | DG-S050; HB section 6 |
+| `scripts/gemini_premarket_brief.py` | 309 | `f1d617c9` | A15 | L241-248, L281-288, L303 | job 16: guard, heartbeat, exit code | DG-S050; HB section 6 |
+| `scripts/gemini_log_review.py` | 341 | `6332cfac` | A15 | L187-199, L215-217, L234, L335 | job 35: guard, heartbeat, exit code | DG-S050; HB section 6 |
+| `scripts/gemini_trade_coach.py` | 307 | `6d42f71d` | A15 | L224-226, L279-286, L301 | job 37: guard, heartbeat | DG-S050; HB section 6 |
+| `scripts/gemini_data_integrity_check.py` | 393 | `c3954120` | A15 | L267-269, L336-343, L365-372, L387 | job 38: guard, heartbeat | DG-S050; HB section 6 |
+| `scripts/gemini_weekly_patterns.py` | 209 | `8f1f5b03` | A15 | L153-155, L198-205 | job 41: heartbeat | DG-S050; HB section 6 |
+| `scripts/generate_screened_stocks_csv.py` | 357 | `3e6b5896` | A15 | L230-236, L339-352 | job 29: guard, timer with functional status | DG-S050; HB section 6 |
+| `scripts/liveness_probe.py` | 313 | `35be05bf` | A15 | L73-77, L99-135 | job 47: own guard, no sign | DG-S050, S063; HB-S001; HB section 6 |
+| `scripts/monitoring_canary.py` | 354 | `b2c1c768` | A15 | L311-350 | job 13: timer with functional status; it needs the whole configuration | DG-S050; HB section 6 |
+| `scripts/reconstruct_excursions.py` | 538 | `056a1577` | A15 | L52-65, L330-383, L413-416, L429-430, L443-456, L469-495, L532 | job 23: guard, heartbeat, the only lock, the marker of another job | HB section 6 |
+| `scripts/system_manager.py` | 1355 | `04e776e6` | A15 | L124, L385-414, L424-434, L669, L1295-1352 | job 43: no guard; heartbeat; it reads heartbeats itself and checks products of three jobs | DG-S007, S050; HB-S005, S006, S063; OF-S062; HB section 6 |
+| `scripts/trade_journal.py` | 180 | `59309f9a` | A15 | L149, L167-169 | job 32: guard, timer | DG-S050; HB section 6 |
 | `ops/control_tower/runner.py` | 137 | `4fac8c1f` | A15 | L3-4, L43-44, L79-89, L101-107, L125-128 | job 39: guard, heartbeat | DG-S050, S052, S054, S073; HB-S008, S025; HB section 6 |
 | `ops/control_tower/aggregator.py` | 323 | `ab479cea` | A15 | L94-153 | a reader of the registry, the markers and the heartbeats | DG-S010; HB-S013, S044; OF-S060, S070 |
-| `ops/control_tower/freshness.py` | 119 | `04b3cd96` | A15 | L16-19, L54-85, L107-117 | holds its own times for two jobs and the square-off, and judges lateness; reads one marker | DG-S005; HB-S039; OF-S061 |
-| `ops/control_tower/size_logger.py` | 130 | `4f225b4e` | A15 | L16, L119 | a heartbeat name outside the registry | DG-S073, S076; HB-S022 |
+| `ops/control_tower/freshness.py` | 119 | `04b3cd96` | A15 | L16-36, L54-85, L107-117 | holds its own times for two jobs and the square-off, and judges lateness; reads one marker | DG-S005; HB-S039; OF-S061 |
+| `ops/control_tower/size_logger.py` | 130 | `4f225b4e` | A15 | L16, L91-126 | a heartbeat name outside the registry | DG-S073, S076; HB-S022 |
 | `ops_dashboard/backend/api/system.py` | 141 | `893c1ac7` | A15 | L31-52 | shows the schedule with the latest heartbeats, and the state of the watchdog's timer | OF-S045, S063, S070 |
 | `ops_dashboard/backend/readers/config_reader.py` | 336 | `624bc800` | A15 | L150-177 | reads the registry as raw text | DG-S010, S013 |
 | `ops_dashboard/backend/readers/db_reader.py` | 4205 | `f59e4f58` | A15 | L1204-1213, L3725-3769 | reads the heartbeats: the latest of the day, the event lists, the number of rows | OF-S063 |
 | `ops_dashboard/backend/readers/host_reader.py` | 369 | `8cd463f1` | A15 | L29-54, L69-114, L125-230 | reads the state of the watchdog's timer; a comment records runs of it; it reads no crontab | DG-S047; HB-S063; OF-S045 |
 | `ops_dashboard/backend/services/system_logs.py` | 632 | `77300633` | A15 | L194-212, L296, L344 | shows the heartbeats with their messages, and how many rows the table holds | HB-U01; OF-S063 |
-| `ops_dashboard/backend/services/live_activity.py` | 1228 | `ceeb30c7` | A15 | L422-441, L535, L550, L583, L796-809, L1022, L1088-1149 | shows the heartbeats with their messages as events | OF-S063 |
+| `ops_dashboard/backend/services/live_activity.py` | 1228 | `ceeb30c7` | A15 | L422-441, L535, L550, L583, L796-809, L1022-1030, L1068, L1088-1149 | shows the heartbeats with their messages as events | OF-S063 |
 | `core/daily_stats.py` | 74 | `36fdf6b0` | A15 | L7 | a text that names a script and a schedule which do not exist | DG-S076 |
 | `ops/control_tower/db.py` | 146 | `c4dc9f5e` | A15 | L131-146 | stores the start time of the control tower's run | HB-S050 |
 | `ops_dashboard/backend/api/dashboard.py` | 53 | `786c4518` | A15 | L30-31, L42 | main page: recent heartbeats, state of the watchdog's timer | OF-S045, S063 |
@@ -108,16 +108,16 @@
 | `deploy/systemd/cron-watchdog.timer` | 13 | `f73ecfc5` | A17 | L2-10 | the watchdog's time | DG-S004, S005; HB-S038, S039; OF-S040, S046 |
 | `deploy/install_vm_services.sh` | 65 | `16dd4f02` | A17 | named, no line cited | installs other units, not the watchdog's | DG-S045 |
 | `deploy/systemd/trading-system.service` | 49 | `3d97c92c` | A17 | L11 | the search path of the trading process, which a phase started by it inherits | DG-S061 |
-| `deploy/logrotate/trading-system` | 28 | `20462909` | A17 | named, no line cited | a daily schedule outside the registry that clears the jobs' logs | DG-S004 |
+| `deploy/logrotate/trading-system` | 28 | `20462909` | A17 | L7-28 | a daily schedule outside the registry that clears the jobs' logs | DG-S004 |
 | `scripts/security_monitor.py` | 1403 | `42ebed04` | A17 | L928-969 | its state file is an input of the officer; it reports a missing calendar | HB-S045 |
-| `scripts/forward_shadow_record.py` | 306 | `6c57c0e1` | A18 | L185, L266-282, L300 | job 42: guard, heartbeat with functional status, alert on a crash | DG-S050; HB section 6 |
+| `scripts/forward_shadow_record.py` | 306 | `6c57c0e1` | A18 | L104-125, L135, L170-190, L266-282, L300 | job 42: guard, heartbeat with functional status, alert on a crash | DG-S050, S063; HB section 6 |
 | `scripts/preflight/orchestrator.py` | 241 | `55b937f8` | A20 | L82-89, L112-113, L184 | jobs 14, 18 and 19: guard, exit code | DG-S061; HB-S009; HB section 6 |
 | `scripts/preflight/startup_hook.py` | 96 | `cea1fc3e` | A20 | L29-32, L51-96 | runs a missed phase after a start | DG-S005, S062 |
 | `scripts/preflight/deliver.py` | 99 | `a34d1879` | A20 | L34-46, L94-96 | sends its Telegram text through the officer's function; reads the Telegram pause of the registry | DG-S010, S063; OF-S008, S064 |
 | `scripts/preflight/checks/broker.py` | 427 | `2dbb0c62` | A20 | L101-111, L187-196, L219-239 | the repairs that start two scheduled jobs, and their conditions | DG-S061 |
-| `scripts/preflight/checks/config_integrity.py` | 247 | `bff5d236` | A20 | L34-50, L185-204 | a reader of the registry | DG-S010; HB-S045; OF-S064 |
+| `scripts/preflight/checks/config_integrity.py` | 247 | `bff5d236` | A20 | L34-50, L127-143, L185-204 | a reader of the registry | DG-S010; HB-S045; OF-S064 |
 | `scripts/preflight/checks/recovery.py` | 134 | `b14bdc8e` | A20 | L65-88 | checks the folder of the markers and creates it as a repair; it reads no sign | OF-S064 |
-| `scripts/premarket_healthcheck.py` | 252 | `c81fc21e` | A20 | L26-28, L216 | not scheduled; a heartbeat name outside the registry; a crontab line in its head | DG-S073, S076; HB-S022 |
+| `scripts/premarket_healthcheck.py` | 252 | `c81fc21e` | A20 | L3-9, L26-28, L216 | not scheduled; a heartbeat name outside the registry; a crontab line in its head | DG-S073, S076; HB-S022 |
 | `scripts/preflight/autofix.py` | 153 | `3401c0b8` | A20 | L34-35, L45, L89-109, L126 | when a repair starts and how long it is waited for | DG-S061, S065 |
 | `scripts/preflight/checks/__init__.py` | 61 | `4c16ecde` | A20 | L28-55 | which checks, and so which repairs, belong to a phase | DG-S061 |
 | `scripts/preflight/checks/services.py` | 94 | `f73a2630` | A20 | L44-46, L71-94 | checks and starts the service `cron` | DG-S065 |
@@ -217,4 +217,4 @@
   - (g) two identical lines for the daily review in the committed crontab file of 01-Jun-2026, before the generator existed (`docs/architectural_audit_2026-06-01.md` L445-451);
   - (h) the crontab of a testing machine, captured on 17-Sep-2026: 42 active lines, that is the 46 of the committed file less five AI jobs that were commented out by hand on 09-Sep-2026, plus one line added by hand (`sr_shadow_evaluate`, 16:05); its installed post-receive hook and the two units of the watchdog equal the repository's files (`03_STARTUP_RUNTIME_AND_SCHEDULER.md` L46-47, L207-222, L232; `03A_CRON_REGISTRY_TABLE.md` L70-79, L88-89, both of SI-S051). It is a testing machine, not production;
   - (i) the watchdog's run of 13-Jul-2026 at 19:30, which opened the database first after a deployment and so applied a new schema (`docs/audit/migration_on_open_rule_14jul2026.md` L23-29); the rule of HB-S015 came afterwards.
-- SI-S051 FACT: the existing legacy technical records in algocore_system (folder `00_EXISTING_LEGACY_TECHNICAL_RECORDS`; Document 08, section 9) speak about this topic in `03A_CRON_REGISTRY_TABLE.md` (whole file), `03_STARTUP_RUNTIME_AND_SCHEDULER.md`, `01_SYSTEM_OVERVIEW.md` L88-112, L140-153, and `02_REPOSITORY_AND_FILE_MAP.md` (entries on six of the nine files, L264-278, L2476-2491, L2823-2894, L3136-3151). By their own words they rest on a working copy of another commit and on a testing machine, and production was never read. They are a secondary reading; no statement of A16 about the baseline rests on them. Some of their statements do not agree with the baseline, and Document 08, section 9, asks the topic to record it. Found, among them: (1) two of them say that the drift check compares the live crontab with the generated file (`03_STARTUP_RUNTIME_AND_SCHEDULER.md` L217; `01_SYSTEM_OVERVIEW.md` L140), while the code compares it with REG (OF-S031), as the third one says (`02_REPOSITORY_AND_FILE_MAP.md` L2827). (2) Two leave open whether the pre-receive guard exists (`03_STARTUP_RUNTIME_AND_SCHEDULER.md` L314; `02_REPOSITORY_AND_FILE_MAP.md` L3151), while the file is in the baseline and is not installed by default (DG-S043). (3) `02_REPOSITORY_AND_FILE_MAP.md` says that the renderer touches no file (L2892), against OF-S048; that the officer sends its Telegram text as MarkdownV2 (L2871, L2873), against OF-S008; and that "every cron script" calls the heartbeat helper (L2480), against HB-S041 and HB-S062.
+- SI-S051 FACT: the existing legacy technical records in algocore_system (folder `00_EXISTING_LEGACY_TECHNICAL_RECORDS`; Document 08, section 9) speak about this topic in `03A_CRON_REGISTRY_TABLE.md` (whole file), `03_STARTUP_RUNTIME_AND_SCHEDULER.md`, `01_SYSTEM_OVERVIEW.md` L88-112, L140-153, and `02_REPOSITORY_AND_FILE_MAP.md` (entries on six of the nine files, L264-278, L2476-2491, L2823-2839, L2860-2894, L3136-3151); `LEGACY_SYSTEM_MANUAL_INDEX.md` names it in its lists only (L13, L27, L40). By their own words they rest on a working copy of another commit and on a testing machine, and production was never read. They are a secondary reading; no statement of A16 about the baseline rests on them. Some of their statements do not agree with the baseline, and Document 08, section 9, asks the topic to record it. Found, among them: (1) `03_STARTUP_RUNTIME_AND_SCHEDULER.md` (L217) and `01_SYSTEM_OVERVIEW.md` (L140) say that the drift check compares the live crontab with the generated file, and the table of `03A_CRON_REGISTRY_TABLE.md` (L74-79) shows it in the same way, while the code compares it with REG (OF-S031), as `02_REPOSITORY_AND_FILE_MAP.md` (L2827) says. (2) Two records leave open whether the pre-receive guard exists (`03_STARTUP_RUNTIME_AND_SCHEDULER.md` L314; `02_REPOSITORY_AND_FILE_MAP.md` L3151), while the file is in the baseline and is not installed by default (DG-S043). (3) `02_REPOSITORY_AND_FILE_MAP.md` says that the renderer touches no file (L2892), against OF-S048; that the officer sends its Telegram text as MarkdownV2 (L2871, L2873), against OF-S008; and that "every cron script" calls the heartbeat helper (L2480), against HB-S041 and HB-S062.

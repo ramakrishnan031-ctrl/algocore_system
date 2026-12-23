@@ -23,9 +23,12 @@ own=[("config/cron_registry.yaml","the declared jobs and the officer's settings"
 f=lambda x:"—" if x is None else str(x)
 r=[(p,)+info(p)+(ro,ev) for p,ro,ev in own]
 T1="\n".join(f"| `{p}` | {l} | {b} | {f(d)} | {f(c)} | `{bl}` | `{sh}` | {ro} | {ev} |" for p,l,b,d,c,bl,sh,ro,ev in r)
-M,S,amb,T=frags(EV,LEG,8); assert not amb,amb
-ADD={"scripts/reconstruct_excursions.py":[(64,65),(325,383)],"scripts/preflight/orchestrator.py":[(184,184)]}
-def merge(p,extra,gap=8):
+M,S,amb,T=frags(EV,LEG,9); assert not amb,amb
+import json
+# ranges that a statement gives after a job's name or for a file named earlier in it (final check, F-A03); the merged cell must equal the helper's
+CELL={p:[tuple(x) for x in v] for p,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cells16.json"))).items()}
+ADD={**CELL,"scripts/preflight/orchestrator.py":[(184,184)]}
+def merge(p,extra,gap=9):
     have=[[int(n) for n in re.findall(r"\d+",x)] for x in M.get(p,"").split(", ") if x]; out=[]
     for a,b in sorted([(h[0],h[-1]) for h in have]+extra):
         if out and a<=out[-1][1]+gap: out[-1][1]=max(out[-1][1],b)
@@ -47,6 +50,7 @@ def ids(v):
 rows=[]
 for p,ow,why in itf:
     l,b,d,c,bl,sh=info(p); fr=merge(p,ADD.get(p,[])) or "named, no line cited"
+    if p in CELL: assert fr==", ".join(f"L{x}-{y}" if y>x else f"L{x}" for x,y in CELL[p]),(p,fr,CELL[p])
     rows.append(f"| `{p}` | {l} | `{bl}` | {ow} | {fr} | {why} | {ids(S.get(p,[]))} |")
 TESTS=[("test_generate_crontab.py","splitting and rebuilding nine stored lines; it reads neither REG nor CRON"),("test_cron_registry.py","loading, due and expected jobs, the officer's times; the crontab's shell and `.env` lines"),("test_check_cron_drift_content.py","the comparison of the live crontab"),("test_f3_cron_drift_markers.py","markers in the drift check"),("test_cron_officer.py","classification, reports, change log"),("test_cron_officer_phase3.py","unknown crontab lines, counts, the roster check, the test of the alert path, a report that survives a failing part"),("test_cron_officer_revision.py","the revised layouts and times"),("test_cron_officer_preflight_banner.py","the pre-flight line of the briefing"),("test_cron_officer_security.py","the security part of the report"),("test_cron_heartbeat_contract.py","the signature of `record_heartbeat` and of its stand-ins in other tests"),("test_cron_alerts.py","messages of the timer jobs; the common guard"),("test_f2_functional_status.py","storing and reading the functional status, and the line about failed e-mails"),("test_s1_market_day_guard.py","no `market_day_only` job is without a guard name in its text (HB-S006); no exceptions are named"),("test_s5_benign_functional.py","functional results that are no fault"),("test_sentinel_retention_scope.py","the file pattern of one shell job")]
 allt=subprocess.run(["git","-C",LEG,"ls-files","tests/unit"],capture_output=True,text=True).stdout.split()

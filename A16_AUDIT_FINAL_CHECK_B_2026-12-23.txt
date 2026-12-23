@@ -66,3 +66,24 @@ B-053 | CONFIRMED | AUDIT L661, L665 (JR-08), L742 (JR-14); IS-file L294 (IS-329
 B-054 | CONFIRMED | AUDIT L749, L752, L755, L757, L758, L759 (JR-15), L48 (1.6, the new sentence), L49, L1198 (KD-9), L1240, section 12; IS-file L295 (IS-330) | utils/instance_lock.py L17-24, L68-85; docs/audit/batch3_done_17jul2026.md L187-197; scripts/reconstruct_excursions.py L348-376; A12 AUDIT L52, L574 | -
 B-055 | CONFIRMED | AUDIT L713, L715, L720 (JR-12); IS-file L178 (IS-331), L179 (IS-332) | docs/SYSTEM_MAP.md L1380; tests/unit/test_control_tower_phase1d.py L99-109; scripts/premarket_healthcheck.py L3-9; signals/webhook_receiver.py L809-817; scripts/capture_metrics_baseline.py L322-355; REG and CRON searched for both former names: no hit | -
 B-056 | CONFIRMED | AUDIT L622 (JR-05); IS-file L296 (IS-333), L382 (IC-14) | docs/audit/full_system_audit_04july2026.md L162; docs/audit/integrity_audit_2026.md L2799; scripts/eod_verify.py L32-35 | -
+
+2. THE OTHER CHANGED LINES OF MY SECTIONS
+AUDIT section 4 | all 8 changed lines read (rows A03 G-27, A03 J-11, A07 SL-05, A12 EJ-09, A03-45, A03-49, A03 J-22; 4.3). Rows A07 SL-05 and A12 EJ-09, which no finding of B covers, agree with CW-20, SD-09, JR-08 and with the A07 and A12 records at the source. Counts by own script against the ledger: 44 rows in 4.1 (A), 98 items in 96 rows in 4.2 (R), 16 items in 4.3 (C, the row at A03 AUDIT L3896 included), the same items with the same dispositions as in the ledger; no difference. Two rows open: L190 (F-B02), L193 (F-B05)
+AUDIT section 6, 6.1 and JR-01 to JR-06 | every changed line read; new statements at the source; what is open stands in F-B01, F-B04 and F-B06
+AUDIT section 6, JR-07 to JR-13 | every changed line read; two words on the KNOWN DEFECT test of JR-08 and JR-11 stand in F-B07 and F-B09
+AUDIT section 6, JR-14 to JR-18 | every changed line read; JR-17 is in F-B03 and F-B08, one word on the test of JR-14 in F-B09
+AUDIT section 6, JR-30, JR-33, JR-40, 6.4, 6.5 | read, with JR-34 (F-B02); JR-30 (the rule on alerts as the other side) agrees with IC-12 and IS-323; the 86 IDs of 6.4 counted; 6.5 agrees with the owner fields
+AUDIT section 9 | the sentence and all 14 rows read; own script over the 54 owner fields: no topic and no record is missing; the records in a row whose owner field does not name the topic (A02 CW-13 and CW-20, A04 CW-04, A05 JR-06, A19 SD-30, A20 JR-14, and three MATCH rows) fit the second column
+IS-file 2.4 | IS-101, IS-107, IS-108, IS-325 | DRF L5-9, L24-26, L229-234; WDG L5-9; tests/crash_test/scenarios/ct130.yaml L26-28 | the words stand there
+IS-file 2.6 | IS-326, IS-327, IS-328, IS-331, IS-332, IS-340, IS-349 | the files of B-025, B-051, B-052, B-055; scripts/preflight/orchestrator.py L8-11, L235-237; scripts/preflight/deliver.py L9-12; scripts/preflight/report.py L414 | the words stand there
+IS-file 2.7 and 2.13 | no changed line
+IS-file 2.12 | IS-286 | tests/unit/test_cron_registry.py L250-262 | the words stand there
+IS-file 4 and 5 | section 4: the first line and the row of 24-Jun-2026 (B-036, B-037); section 5: no changed line, and its table still fits the added rows
+IS-file IC-10 to IC-16 | all changed rows read against their sources; IC-16 is unchanged | the sides are given fairly, the numbers in brackets belong to the side they stand for
+IS-file, counts by own script | 278 rows (28 from IS-323 on, none missing), 24 conflicts; the "Cited by" column compared for all rows: no difference; the record column of all conflicts agrees with the records (the IC-18 that SD-44 names is A04's)
+
+3. KNOWN DEFECT IN PART JR (AUDIT 1.6 applied to all 17 ISSUE records)
+JR-02, JR-07, JR-08, JR-15, JR-18 (contested) | both readings of JR-07, JR-15 and JR-18 are fair, each condition was tested at the code; JR-02: the second reading is too wide (F-B01); JR-08: the test of the ends after an error names no reading (F-B07)
+JR-01, JR-03, JR-05, JR-06, JR-09, JR-10, JR-12, JR-13, JR-16 (no label) | the condition named as failing does fail, or there is no mechanism; JR-03: the own guard of `daily_trade_review` promises for an unreadable file only that weekends stay blocked (reports/daily_trade_review.py L2849-2853), which it does
+JR-04 (no label) | tested for the helper only, although the record now speaks of the officer's judgement (F-B04); JR-11, JR-14 (no label) | the added facts are not covered by the test (F-B09)
+The new sentence of 1.6 (L48) says what the A12 AUDIT does (A12 AUDIT L52, L574), and JR-15 and JR-18 follow it.

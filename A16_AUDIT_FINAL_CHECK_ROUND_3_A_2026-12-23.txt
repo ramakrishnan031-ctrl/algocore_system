@@ -25,3 +25,27 @@ AU:888, 1249 (CW-05, title; section 11) | OFF L359-371, L418-434, L488-500, L728
 AU:893 (CW-05, behaviour) | the same lines; PS/preflight/report.py L397-421, orchestrator.py L183-218; CRON L58, L61, L64; DRF L72-77, L149-150, L164-166 (a marker that is absent or of another day is listed at 18:00, one with an error code is not); AU:162, 811, 1117, 1120, 1135 | right
 AU:1104 (CW-21, severity) | OFF L144-151 (the newest row since the midnight of the day asked for), L359-371, L391-403, L881-885; core/state_store.py L3327-3340; no line of REG or CRON has the option; docs/decisions/ACTIONS_not_decisions.md L251; AU:1101, 1200 | right: "can", because a later run may have failed too and a job judged by its marker shows "No signal"
 AU:1291 (13.2, disclosures) | helper B's file of round 2 (part 1, F-B10: two in the check, one in round 1) | right
+
+PART 3. REMAINING FINDINGS (written when found; the test of the proposal stands at the end of the line)
+H-A01 | MINOR | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433); the sentences that G-A01 changed (their older part is my own wording too: A-005)
+  What is wrong: "a lasting fault of `.env` is noticed, of the three watchers, by the watchdog alone, if it is installed" (AU:433) leaves out a condition. The loading fails in
+    three ways: the file is missing, its text ends with an error, or it is there and cannot be read. In the third way the watchdog stops too: it loads the same file before its work,
+    as the same user, and nothing catches the error; it ends without an alert. AU:430 leads to the same wrong reading: it sets the fault of the folder, which "stops the watchdog
+    too", against that of `.env`, and since this round it names a file that "cannot be read" as a case, so a reader takes the watchdog to be the one that speaks then. CW-11
+    (AU:970) and OF-S040 already say that the watchdog shares `.env` with the jobs it watches.
+  Evidence: scripts/cron_watchdog.py L22-23 (`load_dotenv(_ROOT / ".env")` at the top of the script, outside every `try`); deploy/systemd/cron-watchdog.service L13 (User=ubuntu),
+    L7-15 (no OnFailure; CW-13); requirements.txt L14 (python-dotenv==1.2.2). That the loader takes a missing file for an empty one and opens a file that is there without catching an
+    error is known behaviour of that library; I read the place in the copy of this container (version 1.2.3, not a source of the project; nothing was run). The case can arise: the
+    file is readable for its owner only (docs/06_deployment_guide.md L60; DEPLOYMENT.md L128), and a legacy instruction checks it after an edit (docs/audit/security_items_scoped_25jul2026.md L72).
+  Proposed text, AU:430; replace
+    "A lasting fault of the folder stops the watchdog too, whose unit starts in the same folder (CW-11)."
+    by
+    "Two lasting faults stop the watchdog too (CW-11): a file `.env` that is there and cannot be read, because the script loads the same file before its work, and a fault of the
+    folder, in which its unit starts."
+  Proposed text, AU:431: "DG-S020, DG-S021, DG-S023; OF-S040; HB section 3 (routes of a run). Read for this AUDIT: `scripts/security_monitor.py` L746-764, `config/security.yaml` L125,
+    L132 and WDG L22-23."
+  Proposed text, AU:433: "a passing fault is noticed, its reason is not; a lasting fault of `.env` is noticed, of the three watchers, by the watchdog alone, if it is installed, and by none
+    of them when the file is there and cannot be read; a lasting fault of the folder is noticed by none of them; the security watcher reports a changed content of `.env`, not the jobs
+    that do not start. The fault concerns all Python jobs at once, because all use the same folder and load the same file."
+  Other places: none. CW-11 (AU:970) and OF-S040 agree; CW-15 (AU:1023) speaks of a dead cron, not of `.env`; title, result, owner, cross-reference, section 11 and the counts stay.
+H-A02 | MINOR | AU SD-06: behaviour (AU:404), evidence (AU:405); the new words "if it loads (if not: SD-01, CW-11)" (my own proposal, G-A02) | [first note; full text follows] In the second of the three ways, a generator that fails, the drift check never speaks, also when the registry loads: it makes the lines with the generator's own functions outside every `except` (DRF L106-109, L192-212) and breaks off there.

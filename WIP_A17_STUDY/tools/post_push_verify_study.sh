@@ -1,7 +1,7 @@
 #!/bin/bash
 # post_push_verify_study.sh REPO NEW_COMMIT BASE TREE REVIEWED_DIFF MESSAGE_FILE BUILT_DIR OUTDIR
-# (the A16 STUDY commit's script with the eight files of the A16 STUDY commit and the labels changed)
-# Post-push verification of the A16 STUDY commit from a FRESH clone of origin (checks F0-F6): F1 HEAD, tree, parent;
+# (the A16 STUDY commit's script with the eight files of the A17 STUDY commit and the labels changed)
+# Post-push verification of the A17 STUDY commit from a FRESH clone of origin (checks F0-F6): F1 HEAD, tree, parent;
 # F2 diff against the base = the reviewed diff; F3 exactly the eight files changed, each equal to its built file, every
 # other file of the tree unchanged; F4 raw message and identity; F5 validator on the fresh clone; F6 fresh clone clean,
 # working clone at the new commit and clean. Copies the four registers out of the fresh clone as *_AT_<short>.md.
@@ -18,14 +18,14 @@ NEW=$2; BASE=$3; TREE=$4
 SHORT=${NEW:0:8}
 G="git -C $REPO --no-optional-locks"
 REG=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
-TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A16_SCHEDULER_CRON_REGISTRY_AND_SCHEDULED_JOB_CONTROL
-NEWFILES="$TOP/A16_STUDY_2026-12-23.md $TOP/evidence/A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md $TOP/evidence/A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md $TOP/evidence/A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md $TOP/evidence/A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md $TOP/evidence/A16_SOURCE_FILE_INVENTORY_2026-12-23.md"
-FILES="$REG/DECISION_REGISTER_2026-11-04.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md $NEWFILES"
+TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A17_DEPLOYMENT_ENVIRONMENT_SECURITY_CONTROLS_AND_DEPENDENCIES
+NEWFILES="$TOP/A17_STUDY_2026-12-23.md $TOP/evidence/A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md $TOP/evidence/A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md $TOP/evidence/A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md $TOP/evidence/A17_SECURITY_CONTROLS_2026-12-23.md $TOP/evidence/A17_SOURCE_FILE_INVENTORY_2026-12-23.md $TOP/evidence/A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md"
+FILES="$REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md $NEWFILES"
 NF=8
 SORTED=$(echo $FILES | tr ' ' '\n' | LC_ALL=C sort)
 COPYOUT="AUDIT_FINDINGS_REGISTER_2026-11-06.md DECISION_REGISTER_2026-11-04.md OPEN_ISSUES_REGISTER_2026-11-05.md
 TOPIC_COMPLETION_REGISTER_2026-11-04.md"
-TMPD=$(mktemp -d /tmp/a16studyfresh.XXXXXX) || { echo "SETUP FAIL: mktemp"; exit 2; }
+TMPD=$(mktemp -d /tmp/a17studyfresh.XXXXXX) || { echo "SETUP FAIL: mktemp"; exit 2; }
 FC="$TMPD/algocore_system"
 F="git -C $FC --no-optional-locks"
 FINISHED=0
@@ -69,7 +69,7 @@ for p in $SORTED; do
     case " $(echo $COPYOUT) " in *" $f "*) cp "$FC/$p" "$OUT/${f%.md}_AT_$SHORT.md" || stop F3 "copy failed: $f" ;; esac
 done
 X=$($F diff --name-only "$BASE" HEAD -- . ':(exclude)'"$REG" ':(exclude)'"$TOP" | wc -l) || stop F3 "name-only (others) failed"
-[ "$X" = 0 ] || stop F3 "files outside the register folder and the A16 topic folder changed"
+[ "$X" = 0 ] || stop F3 "files outside the register folder and the A17 topic folder changed"
 for p in $($F ls-tree --name-only HEAD "$REG/"); do
     f=${p##*/}
     x=$($F rev-parse "HEAD:$p") && y=$($F rev-parse "$BASE:$p") || stop F3 "rev-parse failed: $p"

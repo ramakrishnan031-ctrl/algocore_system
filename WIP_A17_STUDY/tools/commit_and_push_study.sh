@@ -1,8 +1,8 @@
 #!/bin/bash
 # commit_and_push_study.sh REPO REVIEWED_DIFF EXPECTED_DIFF_SHA256 EXPECTED_BASE EXPECTED_TREE MESSAGE_FILE OUTDIR
-# (the A16 STUDY commit's script with the eight files of the A16 STUDY commit and the labels changed)
-# Commits the reviewed exact diff of the A16 STUDY commit (the STUDY and its five evidence files, new; Decision Register
-# 50th version; Topic Completion Register 162nd version) unchanged and pushes it to main, on Rama's approval on a decision card
+# (the A16 STUDY commit's script with the eight files of the A17 STUDY commit and the labels changed)
+# Commits the reviewed exact diff of the A17 STUDY commit (the STUDY and its six evidence files, new; Topic Completion
+# Register 168th version) unchanged and pushes it to main, on Rama's approval on a decision card
 # and ChatGPT's PASS of the exact diff. Same procedure: fetch; apply --check; apply;
 # git add of exactly the eight files; staged diff byte-identical to the reviewed diff; write-tree = the reviewed tree;
 # validator on the staged state; commit with TZ=Asia/Kolkata, author and committer identity read from the base commit,
@@ -24,9 +24,9 @@ REPO=$(realpath "$1") && DIFF=$(realpath "$2") && MSG=$(realpath "$6") && OUT=$(
 DSHA=$3; BASE=$4; TREE=$5
 G="git -C $REPO"
 REG=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
-TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A16_SCHEDULER_CRON_REGISTRY_AND_SCHEDULED_JOB_CONTROL
-NEWFILES="$TOP/A16_STUDY_2026-12-23.md $TOP/evidence/A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md $TOP/evidence/A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md $TOP/evidence/A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md $TOP/evidence/A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md $TOP/evidence/A16_SOURCE_FILE_INVENTORY_2026-12-23.md"
-FILES="$REG/DECISION_REGISTER_2026-11-04.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md $NEWFILES"
+TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A17_DEPLOYMENT_ENVIRONMENT_SECURITY_CONTROLS_AND_DEPENDENCIES
+NEWFILES="$TOP/A17_STUDY_2026-12-23.md $TOP/evidence/A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md $TOP/evidence/A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md $TOP/evidence/A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md $TOP/evidence/A17_SECURITY_CONTROLS_2026-12-23.md $TOP/evidence/A17_SOURCE_FILE_INVENTORY_2026-12-23.md $TOP/evidence/A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md"
+FILES="$REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md $NEWFILES"
 NF=8
 SORTED=$(echo $FILES | tr ' ' '\n' | LC_ALL=C sort)
 [ "$(echo "$SORTED" | wc -l)" = $NF ] || { echo "SETUP FAIL: file list"; exit 2; }
@@ -47,7 +47,7 @@ cleanup() {
     if [ "$APPLIED" = 1 ]; then
         if $G add -- $FILES && $G diff --cached --no-color --no-ext-diff --full-index HEAD -- $FILES | cmp -s - "$DIFF"; then
             $G reset -q -- $FILES && $G apply -R "$DIFF" \
-                && echo "CLEANUP OK: the eight files unstaged and restored to HEAD (reverse apply; the six new files removed)" \
+                && echo "CLEANUP OK: the eight files unstaged and restored to HEAD (reverse apply; the seven new files removed)" \
                 || { echo "CLEANUP FAIL: reset or reverse apply failed"; rc=3; }
         else
             echo "CLEANUP FAIL: the eight files' diff against HEAD is not exactly the reviewed diff; left untouched"; rc=3
@@ -84,8 +84,8 @@ NAMES=$($G diff --cached --name-only) || stop K3 "diff --cached --name-only fail
 U=$($G diff --name-only) || stop K3 "diff --name-only failed"
 [ -z "$U" ] || stop K3 "unstaged changes present: $U"
 S=$($G status --porcelain --untracked-files=all) || stop K3 "status failed"
-[ "$S" = "$EXPSTATUS" ] || stop K3 "status is not exactly the $NF staged files (2 M, 6 A): $S"
-pass K3 "staged diff byte-identical to the reviewed diff ($(sha256sum "$OUT/STAGED_DIFF.txt" | cut -c1-16)); exactly $NF files staged (2 modified, 6 added); nothing unstaged or untracked"
+[ "$S" = "$EXPSTATUS" ] || stop K3 "status is not exactly the $NF staged files (1 M, 7 A): $S"
+pass K3 "staged diff byte-identical to the reviewed diff ($(sha256sum "$OUT/STAGED_DIFF.txt" | cut -c1-16)); exactly $NF files staged (1 modified, 7 added); nothing unstaged or untracked"
 T=$($G write-tree) || stop K4 "write-tree failed"
 [ "$T" = "$TREE" ] || stop K4 "write-tree = $T, expected $TREE"; pass K4 "write-tree = $T"
 

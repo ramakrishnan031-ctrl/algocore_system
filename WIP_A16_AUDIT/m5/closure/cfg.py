@@ -1,0 +1,9 @@
+"""Values of the closure package (A16, base = the pushed approval commit)."""
+REPO = "/home/user/algocore_system"
+BASE = "ac71ffad983bc8225063d51fdcb992507f016543"          # the pushed and verified approval commit
+REC = "A16_RECONCILED_TOPIC_RECORD_2026-12-23.md"
+DAY, ISO = "23-Dec-2026", "2026-12-23"      # the day of the closure
+APPISO = "2026-12-23"                       # the day of Rama's approval of the package
+APPPASS = "23-Dec-2026"                     # the day of ChatGPT's PASS of the approval diff
+APPPV = "23-Dec-2026"                       # the day of PUSH VERIFIED of the approval commit
+NCONS, CONS = 15, "one for each of the ten treatment groups and of the five questions"

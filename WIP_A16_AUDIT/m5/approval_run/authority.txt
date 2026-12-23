@@ -1,0 +1,5 @@
+Your exact-diff review of 23-Dec-2026 (RESULT: PASS, no minor point), and Rama's approval in the Claude chat of 23-Dec-2026
+   (21:58 IST) on Claude's decision card "Approve the A16 topic package, with option (a) for P1, P2 and P3?": "Approve, option (a)
+   for all three". The text of that option said that Claude commits and pushes the approval once you pass the exact changes. So the
+   commit was approved in advance, subject to your PASS. Main had not moved, and the diff applied is the one you passed.
+   Nothing of the closure change is in this commit.

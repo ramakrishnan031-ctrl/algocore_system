@@ -52,6 +52,14 @@ APPENDIX A. COMMIT AND PUSH OUTPUT (verbatim; local paths replaced by <path>)
 APPENDIX B. POST-PUSH VERIFICATION OUTPUT FROM THE FRESH CLONE (verbatim; local paths replaced by <path>)
 {LINE}
 {post}
+
+APPENDIX C. RAW COMMIT MESSAGE AND IDENTITY (from the pushed commit)
+{LINE}
+Author:    {g('show', '-s', '--format=%an <%ae>', 'HEAD')}
+Committer: {g('show', '-s', '--format=%cn <%ce>', 'HEAD')}
+
+{g('show', '-s', '--format=%B', 'HEAD')}
+{LINE}
 END
 """
 t = re.sub(r"/(?:home|tmp|mnt)/[^\s:]*", "<path>", t)

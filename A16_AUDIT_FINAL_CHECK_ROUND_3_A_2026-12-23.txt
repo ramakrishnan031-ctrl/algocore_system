@@ -17,7 +17,7 @@ AU line | what is new or changed in it, and where it was tested | result
 AU:404 (SD-06, behaviour) | G-A02, see part 1 | right, apart from the case of H-A02; AU:407 ("at the latest on the next evening of a trading day") agrees
 AU:430, 431, 433 (SD-08) | G-A01, see part 1 | right, apart from the condition of H-A01; no other sentence of the two files on `.env` or the folder stands against it
 AU:584 (JR-02, code path) | PS/fetch_daily_candles.py L229-240; PS/reconcile_positions.py L356-365; both entries (L345-346, L453-454) go through `_cron_main` first | right: the check stands in L233-240 and L361-365
-AU:587 (JR-02, result) | own reading of the entries of all 23 callers (22 in scripts/, ops/control_tower/runner.py L103-104): 13 guard texts make the promise, two programs in their own weekend check, 8 none; 13 - 2 (token refresh, shadow recorder) + 2 = 13; tests/unit/test_s1_market_day_guard.py L133, L179; PS/auto_refresh_token.py L409-410; A08 AUDIT L1833 (reading A), A04 AUDIT L1500, A03 AUDIT L5183; the rule for the shadow recorder: docs/MASTER_PENDING_01-Aug-2026.md L1995 | right; AU:49, 583, 585, 590, IF:264, 267, 327, 350, 359, 380 agree
+AU:587 (JR-02, result) | own reading of the entries of all 23 callers (22 in scripts/, ops/control_tower/runner.py L103-104): 13 guard texts make the promise, two programs in their own weekend check, 8 none; 13 - 2 (token refresh, shadow recorder) + 2 = 13; tests/unit/test_s1_market_day_guard.py L133, L179; PS/auto_refresh_token.py L409-410; A08 AUDIT L1833 (reading A), A04 AUDIT L1500, A03 AUDIT L5183; the rule for the shadow recorder: docs/MASTER_PENDING_01-Aug-2026.md L1995 | number, scripts, lines and exceptions are right; AU:49, 583, 585, 590, IF:267, 327, 350, 359 agree; one of the two conditions of A08 VO-08, reading A, is left out, against IF:264 and IF:380: H-A03 (minor)
 AU:193 (4.1, A08 VO-08) | the same count; the script of VO-08 (`sr_detector_backfill`, L138-139) and that of A03 Z-17 (`wal_checkpoint`, L56; AU:208 "as A08 VO-08") are among the 13 | right
 AU:1196 (10.2, KD-7) | against AU:587 and OIR A08-02 (IF:359): the same reading, the same number, the same two exceptions | right
 AU:661 (JR-08, intended behaviour) | docs/audit/alert_stream_fixes_26jul2026.md L266-276 (the row L273 speaks of `system_manager_eod` only); REG L713-720 (`monitored: true`); IF:276; the other uses of IS-234 (AU:648, 865, 1034, IF:391) | right
@@ -65,19 +65,36 @@ H-A02 | MINOR | AU SD-06: behaviour (AU:404), evidence (AU:405); the new words "
   Proposed text, AU:405: "DG-S012, DG-S013, DG-S041, DG-S042; OF-S020, OF-S021, OF-S031. Read for this AUDIT: DRF L106-109, L192-221."
   Other places: none. AU:407 speaks of the case "where the comparison sees the difference" and stays; SD-01, SD-35 (AU:538), CW-09 and CW-11 agree; title, result, owner, section 11
     and the counts stay (all named statements are cited in the AUDIT already, so section 2.5 stays too).
+H-A03 | MINOR | AU JR-02: result (AU:587), the first sentence of reading 2 (new in this round)
+  What is wrong: the reading names one of the two conditions under which (d) holds, and the conclusion "then all four conditions hold for 13 scripts" needs both. (d) asks for an outcome that
+    contradicts every source found, and a conflict between sources makes it fail (AU:47). Among the sources of this record stands one that does not speak against the outcome: the same change
+    puts the guard "at the cron entry", the one entry that a run from the shell uses (IS-222, AU:583), and IC-11 sets it on the other side of the conflict. So (d) holds on reading 2 only if
+    these words say no more than where the guard was put. A08 VO-08, reading A, states exactly this as its first condition and the one on the test and the docstring of the token refresh as its
+    second. AU:587 states the second alone and names A08's reading for it, so a reader takes it for the whole condition.
+  Evidence: AU:47; AU:583; IF:264 (IS-222), IF:380 (IC-11); docs/audit/s1s3s5_done_17jul2026.md L9, L40-41; A08 AUDIT L1833 ("(d) holds if (2)'s `__main__` sentence describes only where the
+    guard was put and if the same commit's test and token-refresh docstring (5) are not taken as intent for this script").
+  Proposed text, AU:587; replace
+    "Reading 2: it is a run from the shell wherever the script's own text does not speak of a run of `main()`, and the words of the change of 17-Jul-2026 that do (its test, the docstring of the
+    token refresh) are not taken as intent for the other scripts (as in A08 VO-08, reading A); then all four conditions hold for 13 scripts."
+    by
+    "Reading 2: it is a run from the shell wherever the script's own text does not speak of a run of `main()`; the words of the change of 17-Jul-2026 that do (its test, the docstring of the token
+    refresh) are not taken as intent for the other scripts, and its words on the place of the guard (IS-222) say only where it was put (both as in A08 VO-08, reading A); then all four conditions
+    hold for 13 scripts."
+  Other places: none. AU:193 and KD-7 (AU:1196) are short forms of this record and stay; IS-222 names JR-02 under "Cited by" already; the number, the result and the counts stay.
+  (In the push of 18:47 IST this point stood under "considered and not raised"; the rule in AU:47 and IC-11 were not weighed there.)
 
 PART 4. END
 FINDINGS OF ROUND 2: 2; CONFIRMED 0; OPEN 2 (G-A01, G-A02). Both were taken over word for word; they are open only because wording of my own leaves out a condition.
-CHANGED LINES: 14 of 14 tested; 10 right without a remark (AU:193, 584, 587, 661, 888, 893, 1104, 1196, 1249, 1291); in 4 (AU:404, 430, 431, 433) what is new is right, apart from H-A01 and H-A02.
-REMAINING FINDINGS: 2; REQUIRED 0; MINOR 2 (H-A01, H-A02). Neither changes a title, a result, a label, a severity word, an owner or a count. The main statement of both sentences holds; one case is
-  left out in each.
+CHANGED LINES: 14 of 14 tested; 9 right without a remark (AU:193, 584, 661, 888, 893, 1104, 1196, 1249, 1291); 5 right apart from a condition that is left out (AU:404: H-A02; AU:430, 431, 433: H-A01;
+  AU:587: H-A03).
+REMAINING FINDINGS: 3; REQUIRED 0; MINOR 3 (H-A01, H-A02, H-A03). None changes a title, a result, a label, a severity word, an owner or a count. The main statement of each sentence holds; one
+  condition is left out in each.
 Own scripts: the 14 lines are the only difference between the two versions; the proposals of G-B01, G-B02, G-C02 and G-C03 stand in the text word for word; the only record numbers that came in
   are SD-01, CW-11 (AU:404) and CW-37 (AU:893), no IS or IC number came in or went out, so the column "Cited by" still holds; titles and results of the 54 records equal section 11.
 Considered and not raised:
 - AU:404, "only when a job that is judged by its heartbeat and that the new registry sets before 09:18": a job without a readable time that is judged by its heartbeat would be MISSED at 09:20 too
   (OFF L404-416; DG-S012). The committed registry has none, and the case needs a further departure from it.
-- AU:587 names one of the two conditions of A08 VO-08, reading A, and points to that reading for the other (that the change's sentence on the place of the guard says only where it was put); KD-7 (AU:1196)
-  is a short form of AU:587. No wrong fact follows. A search in docs/, scripts/, tests/ and config/ found a rule against runs by hand for the shadow recorder only, so 13 holds.
+- The number 13: a search in docs/, scripts/, tests/ and config/ found a rule against runs by hand for the shadow recorder only, so no other of the 13 falls out.
 - AU:587, "on a day without trading it does no work": on a weekday holiday with an unreadable calendar the guard goes on; the words did not change and JR-03 (AU:598) has the case.
 NOT CHECKED, and why: nothing was run, so the behaviour of cron, systemd, bash and the settings loader is read, not observed; sentences that did not change and that no finding names (section 2 (c) of the brief);
   the review request (AU:1290, 1291 point to it; not in the input). Whether any unit was installed or ran is UNKNOWN / NOT ESTABLISHED, as in the AUDIT.

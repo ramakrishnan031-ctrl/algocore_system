@@ -1,0 +1,53 @@
+A17 STUDY CHECK, ROUND 4 (LAST READING OF THE CHANGED LINES) - HELPER A (D-70, D3)
+Part: own remarks R3-A01 to R3-A03; the changed lines UL:116, HD:129, PI:120, PI:127, PI:193, PI:287, ST:348.
+Date of work (IST): 24-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only; nothing of the legacy system was run.
+Status of this file: CLOSED (24-Dec-2026). The three own remarks and the seven lines are read.
+Files read (SHA-256, equal to the lead's list of round 4):
+  d7b730a0a2b0caa1329beec18dd5f2606d1413cd74fbc27eee4cc9a5510aedbb  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md (DK)
+  74d38b7edda9b6c32124c8034474a988810dac50382dd4a78ff39ea466c4a5e1  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md (HD)
+  2c7d68e40285cf1da4773312e88dfe2b1a275889274d22cf44762032098602cc  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (PI)
+  5a4206d93e65c62760c5b8fafe843eb6414a78bd056bf9ad07bdd69d15087e97  A17_SECURITY_CONTROLS_2026-12-23.md (SG)
+  43ec746e34e67a76be6a7f4e5d4aa76f099445d044e1287c149869efabc1745d  A17_SOURCE_FILE_INVENTORY_2026-12-23.md (FI)
+  6db60919b114bcc1474e2494a8d63b3abea11754f5be30c716c5b51bd5456a2e  A17_STUDY_2026-12-23.md (STUDY)
+  d42107d08831bf24b0eda32513766a2e81513275c59d4ed3cedf86d4acc3e526  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md (UL)
+The list of changes was made again from v3 and v4: the same 16 lines (UL 1, HD 1, PI 6, SG 1, DK 1, FI 2, STUDY 4), no other.
+Signs: "UL:116" = line 116 of that file as it stands now (v4); ST = STUDY; "L" = line of the legacy file named, at 970aabf3.
+
+PART 1. THE OWN REMARKS OF ROUND 3
+ID | YES or NO (carried: content, not wording) | where (v4) | what is open, or "-"
+
+R3-A01 | YES | UL:116 (enabled and not running on 30-Aug-2026; inactive in the night after 10-Sep-2026); ST:348 (in the lead's words: whether the unit was enabled; of the units only that the trading service was inactive in that night); PI:127 (for the trading service alone, inactive, the night after 10-Sep-2026) | -
+R3-A02 | YES | HD:129 (`8d27fdb`; the messages of both commits named) | -
+R3-A03 | YES | PI:193 (the upper bound by the messages, HISTORICAL; the lower bound by the reading of 10-Sep-2026, INTERPRETATION); agrees with HD:121 | -
+
+Count: 3 YES, 0 NO.
+
+PART 2. THE CHANGED LINES OF MY PART
+file:line | OK or the ID of the remark | opened for it
+
+UL:116 | OK | UL:112; HANDOFF_30-Aug L49-58; UNPUSHED_LEDGER L1600-1724, L3456-3542; ANANTRAJ L7-10, L206-215, L344-351; MIS_SQUAREOFF_REJECTION_IDEA (whole); messages of d3ee69d, 305ed3c, e1952e4, 056905b, 970aabf3; BOOT_PROOF L363; own search for a unit or service in all commit messages since 26-Aug-2026 and in the lines that eleven dated texts gained after ae6c344: no further statement on a unit of production, so "only" holds
+HD:129 | OK | expected_alarms L418-429; STOP_PROCEDURE_05-Aug L250-254; HD:42, HD:46; system_manager.py L1113-1252; cron_registry.yaml L618-640 (the job of 16:22), L713-726 (the report at 18:45); MASTER_PENDING_01-Aug L48, L773-834, L1661, L1663; ledger10_deployed_tree_check; registry_seed_state_split; integrity_audit L3084-3200; git show d2aa35d (the module and its list of files only; main.py does not name it) and 8d27fdb (joins it to main.py); main.py L3248-3279; the list of tracked files (no saved report). The added "04" is right: L250-251 say of the same violation "also present on 04-Aug against a different SHA". It also fits the times: the check reached the machine with the push of 03-Aug-2026, 18:22:51, and the next commit with that of 04-Aug, 19:08:09, after the run of 18:45. No text was met that gives a result for 03-Aug or for a day after 06-Aug
+PI:120 | OK | as HD:129; comparisons by hand: audit_05jul2026 L179; ROLLBACK_AND_ATTENDANCE L59, L489; BOOT_PROOF L34, L318; HANDOFF_30-Aug L51; UNPUSHED_LEDGER L3466-3469; PATHS L14; ANANTRAJ L345-347
+PI:127 | OK | UL:112, UL:116; messages of 305ed3c, 056905b; A16 AUDIT L518-524 (SD-15)
+PI:193 | OK | HD:121; git log 7d4970a..970aabf3 counted again: 32 commits, no merge; 5455ced the 4th, 3b15bbf the 12th, d3ee69d the 16th, d2aa35d the 17th; message of 970aabf3 (not deployed to either machine, not pushed)
+PI:287 | OK | as PI:120; A04 AUDIT L3723, L4692, L5023; A07 L4328; A08 L3302; A09 L1121, L3850, L3852
+ST:348 | OK | as UL:116; ST:28, ST:44, ST:88, ST:352
+
+Agreement with the other places on the same subjects (all seven files searched): HD:42, 46, 119, 121, 126; UL:77, 112; PI:113, 118; ST:75, 88, 100, 148, 309, 340, 352; FI:93, 117, 125; SG:148; DK:109-113: no contradiction. The two new citations in HD:129 touch no list or count of FI (FI-S010 leaves the legacy texts out).
+
+PART 3. REMARKS
+
+REMAINING FINDINGS: NONE
+
+READ AND JUDGED NOT A REMARK
+- PI:120, PI:287, "comparisons by hand, among others on ... found them equal" (or "no difference"): on the evening of 05-Aug-2026 the one file that the check had named was also looked at by hand, with the same difference (MASTER_PENDING_01-Aug L773-808). That is a look at one file, not a comparison of the folder, and the words directly before give the difference and its days. No comparison of the whole folder by hand that found a difference was met.
+- The same lines, 02-Sep-2026: the texts quote commit IDs at three places (UNPUSHED_LEDGER L3466-3469; PATHS L14), not a list of differing files. The sentence is HISTORICAL and says what the texts claim; UL-S062 has the exact words ("measured at").
+- "an evening job" for the job of 16:22: HD-S028 has the same words, and the approved intent sources of A07 (L171) count the job among the evening jobs.
+
+NOT CHECKED, AND WHY
+- The state of the machine: no contact is allowed; every statement on it was compared with the texts only.
+- The nine changed lines outside my part (SG:105, DK:75, ST:289; FI:173, FI:203, PI:230, PI:300, ST:40, ST:327): helpers B and C.
+- The sentences of my seven lines that did not change were read for agreement with the changed words; their sources were opened again only where the table names them.
+
+NOTES ON THE RULES
+- Every search over the legacy copy had the exclusions of the brief; in the clone only git log, show, diff and ls-tree; no credential value was met; nothing of the legacy system was run, written or imported. Python only as files of my own, with one slip: one call with an empty program from standard input (no line of code, nothing read or written).

@@ -1,0 +1,14 @@
+A16 AUDIT: LAST ROUND 3 ON THE FINISHED TEXT, HELPER A (findings G-A01, G-A02; every changed line of CHANGES_AUDIT_R3.diff)
+Date (IST): 23-Dec-2026. Helper A: Claude Opus 5.6, effort max. Read-only check; nothing decided for Rama; no treatment, no repair, no V2 design.
+Start: 23-Dec-2026 18:33 IST. SHA256_LIST.txt: all 14 input files checked, all OK.
+Files read (final text):
+  A16_AUDIT_2026-12-23.md                          1009ce8ff0e349bcb3263270be58404bd0075365845b8278e6c9b28af09445a8
+  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md  a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3 (unchanged since round 2)
+Sources (read only): legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb; project records 7696aa926c598c6e69f93499576c0dd7fbd2ddc8.
+Short forms: AU = the final AUDIT (AU:n = line n); IF = the final intent-sources file (IF:n); PS = scripts/ of the legacy baseline; PROJ = the machine
+path of the legacy checkout. "-" = nothing to state.
+
+PART 1. MY FINDINGS OF ROUND 2: ID | CONFIRMED or OPEN | places read | what is open, or "-"
+G-A01 | CONFIRMED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433), word for word as proposed (the evidence line in the form of AU:894, AU:907); opened again: PS/security_monitor.py L746-764 (a changed hash gives the finding with the severity of the settings; a missing or unreadable file is only noted), config/security.yaml L125, L132 (`.env`, CRITICAL), deploy/systemd/security-watcher.service L2-6, L12-22; compared with CW-11 (AU:970), CW-15 (AU:1023), SD-01 (AU:339), SD-15, the row of A17 (AU:1169) | -
+G-A02 | CONFIRMED | AU SD-06, behaviour (AU:404), word for word as proposed; opened again: PS/cron_officer.py L391-422, L488-500, L627-641, L682-722, L874-879, L911-945; config/cron_registry.yaml L766 (grace 2 minutes: due at 09:17 is MISSED at 09:20, due at 09:18 still PENDING); PS/check_cron_drift.py L103-129, L185-189, L226-240; CRON L46, L139, L142; deploy/hooks/market_hours_guard.sh L32-46; compared with AU:402, AU:407, SD-01, CW-09 (AU:945), CW-11 (AU:970) | -
+

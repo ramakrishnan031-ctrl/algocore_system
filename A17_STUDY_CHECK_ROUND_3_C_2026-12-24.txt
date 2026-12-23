@@ -44,3 +44,29 @@ R2-C23 | YES | ST L373, PI L143 | - (Open Issues Register A03-04, A03-05)
 R2-C24 | YES | PI L300 | -
 R2-C25 | YES | PI L36, L196; DK L124; ST L86 | - (step2_vm_venv_and_first_run.txt:326-327; step3_systemd_and_firewall.txt:377-379; no program that reads the machine's zone found)
 R2-C26 | YES | UL L92, HD L50, DK L89 | - (search: the folder name stands in none of the seven files)
+R2-C27 | YES | ST L7, L33, L34 | - (the outside programs named equal those of UL, HD, SG section 8 and DK section 6)
+R2-C28 | YES | ST L23, FI L129 | -
+R2-C29 | YES | FI L190 | - (older copy L195-205, L393-396; present copy L195-205, L419-422)
+R2-C30 | YES | HD L119 | - (own numbering of all 260 paragraphs: 9 and 148)
+R2-C31 | YES | PI L24 | - (own count of the register: 12 rows with the text, 2 of them only as "ZA17"; 7 paragraphs outside the rows)
+R2-C32 | YES | PI L235 | - (trading-system.service has no KillMode)
+R2-C33 | YES | ST L235; agrees with SG-S001 | - (2+1+1+2+1 = 7)
+R2-C34 | YES | FI L136; agrees with SG-S027, SG-S057, ST L308 | - (copy_gate.py:270-300; request_copy.py:36; approve_ssh_keys.py:57-67)
+R2-C35 | YES | SG L165 | -
+R2-C36 | YES | HD L129; PI L120, L287 | the three dates and UL-S062 are carried; the count "three" in PI L287 is new and not right, see R3-C04
+R2-C37 | YES | PI L49; agrees with PI L50, HD-S056, HD-S057, HD-S074, ST section 4.2 | - (deploy_assert.py:60-64)
+R2-C38 | YES | PI L75; agrees with UL-S020 | - (token_watcher.sh:23, 25, 27, 28)
+R2-C39 | YES | PI L171, L189; agree with UL-S012, UL-S014, UL-S016, ST L187 | - (token_watcher.sh:168-187; main.py:4286-4293 catches no KeyboardInterrupt, so an early SIGINT ends the program as a signal)
+R2-C40 | YES | PI L119; agrees with UL-S011, UL-S014 | -
+R2-C41 | YES | PI L111, L140 | - (Open Issues Register A01-09)
+R2-C42 | YES | PI L243 | - (deploy_assert.py:39)
+R2-C43 | YES | PI L263; agrees with UL-S014 | - (main.py:2283-2290)
+R2-C44 | YES | FI L117; agrees with HD-S028 | -
+R2-C45 | YES | FI L50, L193; agree with HD-S057, ST section 4.2 | - (deploy_assert.py:5, 14-15, 70-75, 85, 94)
+R2-C46 | YES | FI L159 | - (Master System Investigation Index L111, L304; test file L1-37, L181-197)
+R2-C47 | YES | FI L36; agrees with SG-S062 | -
+R2-C48 | YES | SG L7 | -
+R2-C49 | YES | PI L233 | - (A01_AUDIT L1244-1249)
+R2-C50 | YES | PI L248, L255, L262 | - (locked_decisions.yaml:2145-2152; alert_watcher.py:462-472; requirements.txt:7, 15)
+R2-C51 | YES | PI L60; agrees with UL-S033, SG-S040 | -
+R2-C52 | YES | PI L94, L102, L105, L109, L191; agree with DK-S010, DK-U02 | - (A06_AUDIT L1392, L3962-3963, L4868, L5905; A05_AUDIT L2357, L2362)

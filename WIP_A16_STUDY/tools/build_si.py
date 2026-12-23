@@ -34,7 +34,7 @@ def merge(p,extra,gap=8):
 itf=[l.split("|") for l in open(ITF,encoding="utf-8").read().strip().split("\n")]
 listed=[x[0] for x in itf]; assert len(set(listed))==len(listed)
 A16={x[0] for x in own}
-need={p for p in S if p not in A16 and not p.startswith(("docs/","tests/")) and p not in("PATHS.md","UNPUSHED_LEDGER.md","DEPLOYMENT.md","config/accounts.csv")}
+need={p for p in S if p not in A16 and not p.startswith(("docs/","tests/")) and p not in("PATHS.md","UNPUSHED_LEDGER.md","DEPLOYMENT.md","deploy/tools/claude/README.md","config/accounts.csv")}
 print("cited, not listed:",need-set(listed)); print("listed, not cited:",set(listed)-need)
 assert not need-set(listed)
 def ids(v):

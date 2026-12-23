@@ -30,7 +30,7 @@ A03|G-20|`disk_monitor` runs at every full hour, at 00:00 together with the log 
 A03|G-22|The officer looks under the job's name, the drift check under the marker's name; at the baseline this matters for one job.|OF-S016|A
 A03|G-23|The marker's time carries the machine's zone, the officer's "today" is India time.|HB-S039, HB-S043|R
 A03|G-27|No crontab line uses a lock; one job script has its own.|HB-S030 to HB-S033|A
-A03|J-03|Re-read; the job makes every report of the officer CRITICAL and every drift check a WARNING.|HB-S062, OF-S015, OF-S036|A
+A03|J-03|Re-read; the job makes every report of the officer CRITICAL and every drift check of a trading day at least a WARNING.|HB-S062, OF-S015, OF-S036|A
 A03|J-10|An error while the plan is built leaves the marker with 1 and no heartbeat, so the readers of the heartbeat report the job as missing; an abort at the deletion limit writes FAILED, sends a WARNING and ends with 2.|HB-S021, HB-S042, HB-S060 (row 5), OF-S011|R
 A03|J-11|The row says SUCCESS when the drill ran to its end, whatever it found. Without a backup, or when a step raises, there is no row, and the officer and the drift check report the job as missing. The line has no marker, so the exit code is stored nowhere.|HB-S019, HB-S021, HB-S040, HB-S060 (row 10)|A
 A03|J-41|Declared `0 3 1 * *`; no time zone in the crontab.|DG-S050 (row 10), HB-S039|R

@@ -1,0 +1,19 @@
+20-Jun-2026 | every kill of an earlier day clears at the next start, whatever its kind; the analysis of the cleared kills is a later task | IS-149 | RV-01, BK-03, RV-15
+02-Jul-2026 | the dashboard gets "safe controls", an emergency halt among them | IS-142 | BK-04
+16-Jul-2026 | asked during a session for "Soft-kill + flatten ACI"; answered by "no live halt/flatten API" | IS-245 | BK-04, RV-14
+21-Jul-2026 | asked for a soft kill for the whole day; asked to choose, kept the evening's checks, so the service ran on | IS-244 | BK-04, RV-07
+22-Jul-2026 (Decision 7) | the halt of the day after an exit that cannot be placed stays | IS-127 | BK-36
+25-Jul-2026 | F2, the operator's kill of the running system: first the choice of a trigger inside the process (its day is not stated), then, on 25-Jul-2026, the drop | IS-246, IS-123, IS-148 | BK-04, RV-14
+28-Jul-2026 | the drift steps stay at Rs 1,000 (soft) and Rs 2,500 (hard) | IS-110 | BK-33
+30-Jul-2026 (Q4) | a HARD_KILL closes intraday positions only; delivery survives it | IS-117 | KE-39, KE-21, KE-22
+30-Jul-2026 (Q4) | closing delivery by force must be a separate, explicit action | IS-117 | BK-04
+30-Jul-2026 (Q6) | an unknown product is flattened too, each time with a CRITICAL | IS-118 | KE-15, KE-41
+02-Aug-2026 (R5(a)) | the direct reset of the stored kill is removed; a clear goes through `resume.sh` or the clear script only | IS-249 | RV-43
+03-Aug-2026 | the two 15:15 messages name the delivery exception instead of "all positions" | IS-250 | KE-45, BK-02
+03-Aug-2026 | the oversell on a symbol held in two products is a hard gate on the carry pilot, not on the push | IS-140 | KE-39
+03-Aug-2026 (D1; a ruling by delegation, as the file says) | a cover order is closed by the cancel of its bracket; the sweep refuses and escalates | IS-033; `docs/MASTER_PENDING_01-Aug-2026.md` L954 | KE-40
+03-Aug-2026 (D3; a ruling by delegation, as the file says; the code dates it 04-Aug-2026) | the strategy pause should be kept across a restart | IS-162, IS-228 | RV-42, BK-44
+04-Aug-2026 | the target architecture: two independent pipelines that share, among others, the existence of the kill switch (as the legacy register gives it) | IS-276 | BK-12
+06-Aug-2026 | a halt at the loss limit should apply only to the affected pipeline; the answer written beside it is a gate for entries and a kill that stays for the whole portfolio; the question was left open | IS-255, IS-278 | BK-12
+17-Aug-2026 | Screen 17 is the operational control surface | IS-232 | BK-04
+25-Aug-2026 | the self-exit no longer waits for a delivery position | IS-043 | RV-41

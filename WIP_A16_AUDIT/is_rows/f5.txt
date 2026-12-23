@@ -1,0 +1,10 @@
+# 2.5 The hooks and the units
+IS-120 | PCM L2-4, L24 | "friction-remover so a normal commit never trips the pre-receive equality guard"; acts "when the registry or the generator changed in this commit"
+IS-121 | PRE L2-8 | "NOT INSTALLED by default"; first a dry run, "then switch to enforcing once real pushes confirm zero false-rejects"
+IS-122 | PRE L10-13 | "Rejects a push whose committed canonical != generate(committed registry), so a hand-edited deploy/cron/trading-system.cron (drift) is UN-PUSHABLE"; a limit on mass changes
+IS-123 | PRE L28-31, L45-46 | the market-hours guard: "Rejects a push during 09:15-15:30 IST so a deploy cannot swap code under a live session"; a missing guard file "FAILS OPEN"
+IS-124 | POST L2-11 | "THIS IS THE LIVE HOOK"; it "runs on every push to main: checkout, then crontab auto-install"
+IS-125 | POST L13-20 | "this file and the armed hook must stay byte-identical"; "Nothing auto-installs this file"
+IS-126 | POST L22, L33-37 | "A crontab swap does NOT disrupt in-flight jobs"; on a difference "crontab NOT installed"
+IS-127 | `deploy/systemd/cron-watchdog.service` L1-8 | "NOT installed by default"; "assert cron_officer_eod + check_cron_drift ran today"
+IS-128 | `deploy/systemd/cron-watchdog.timer` L1-4 | 19:30, "after cron_officer_eod 18:50 + check_cron_drift 18:00"; "Persistent=true catches a missed run after downtime"

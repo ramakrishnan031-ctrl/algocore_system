@@ -1,0 +1,30 @@
+1 | states and where they are stored | KE-01, KE-31, KE-48
+2 | what raises each state | BK-30 to BK-43; BK-01, BK-03, BK-04, BK-11, BK-12, RV-04; the end-of-day routine's own SOFT_KILL: A12 EQ-31 (MATCH), its clear KE-02
+3 | what each state blocks | KE-01, KE-30, KE-33; RV-07
+4 | persistence | KE-05, KE-06, KE-31, KE-32
+5 | reasons, levels, owners | KE-03, BK-02
+6 | who clears whose state | KE-02, KE-34; RV-02
+7 | the breakers that exist | BK-30 to BK-44
+8 | condition, count, reset, effect | KE-04, BK-06, BK-30 to BK-44
+9 | thresholds: configured, fixed, ignored | BK-05, BK-09
+10 | failing triggers, missing data | KE-05, KE-13, KE-23, BK-08; RV-11
+11 | separate behaviour per kind of failure | BK-01, BK-30, BK-43
+12 | routes that halt, block, resume | RV-03, RV-07, RV-14, RV-30, RV-35, RV-36, RV-41; BK-44
+13 | checks before a resume | RV-03
+14 | can a resume pass an active cause | KE-02, KE-03, RV-01, RV-02
+15 | the path of `resume.sh` | RV-08, RV-36
+16 | the callbacks of `main.py` | BK-02, BK-08, BK-31, BK-32, BK-45
+17 | what a restart, crash, forced end or half start leaves | RV-04, RV-05, RV-06, RV-13, RV-42
+18 | what is restored and in which order | RV-31, RV-46
+19 | missing, damaged, old state | KE-06, RV-11, RV-12, RV-34, RV-45
+20 | a wrong clear, a wrong resume, a lasting block | RV-01, RV-02, RV-04, RV-13; KE-06
+21 | retries; repeated recovery | KE-08 to KE-11, KE-43; RV-04, RV-06, RV-44
+22 | the restart contract of the watcher | RV-38, RV-39
+23 | who may raise, keep, raise further, acknowledge, clear | KE-02, BK-04; RV-03
+24 | is ownership enforced | KE-02
+25 | two causes, one cleared | KE-03, RV-02
+26 | logs, events, records, alerts | KE-17, KE-18, KE-21, KE-45, BK-02, BK-07, BK-08; RV-10, RV-15
+27 | dependencies and their owners | section 9
+28 | the sources of the intent | section 3; the intent-sources file
+29 | conflicts and gaps in the intent | IC-01 to IC-21
+30 | what needs Rama, what the evidence settles | section 10

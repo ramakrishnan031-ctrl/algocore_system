@@ -37,7 +37,7 @@
 | Topic | What meets | Statements |
 |---|---|---|
 | A04 token tooling | TKV starts A04's script as root; the script loads `.env` for its messages and starts TSV; the token job needs a package of REQ; two morning files on the PC ask the machine over `ssh` whether TSV is active (`deploy/zerodha_morning.bat` L71, `deploy/zerodha_morning.ps1` L81) | UL-S020 to UL-S023, DK-S001 |
-| A05 market data | a push gives its instrument-direction file the committed text again | HD-S028 |
+| A05 market data | a push set its instrument file back to the committed text until `2b4d976` (21-Jun-2026) | HD-S028 |
 | A13 recovery | `deploy/resume.sh`, which stops, resets and starts TSV with `sudo` (L25-26, L38), and the end codes 3, 4 and 5, which TSV excepts from a restart | UL-S013, UL-S014 |
 | A14 alerts | the notifier and the alert files that SMN, CPG and ASK use; the alert watcher's unit, which INS installs; DAS warns when the alert watcher's marker of a failed mail exists | UL-S033, SG-S027, SG-S057, HD-S056 |
 | A15 reports and dashboard | who reads the monitor's results; the evening check of the running folder against the commit; the watchman's and the dashboard's units; the second `/health` server; the liveness job, which asks for the state of TSV every five minutes from 09 to 15 h on weekdays (`scripts/liveness_probe.py` L82, L211-216; `config/cron_registry.yaml` L346-358); the dashboard, which asks for the state of six units, four of them A17's (`ops_dashboard/backend/readers/host_reader.py` L29-54; `ops_dashboard/backend/config/gui_config.yaml` L53-59) | SG-S070, SG-S071, HD-S024, UL-S051 |

@@ -1,0 +1,36 @@
+A01|B-34||SMN reads the clock itself|SG-S004|C
+A01|C2||exit 2 is restarted by the unit|UL-S011, UL-S013|A
+A01|C17||the stop signal and the 30 seconds of the unit|UL-S016|A
+A01|B-28||a new start by the unit while the old process ends|UL-S017|C
+A01|S-34|The guard A5 ends the start with exit 3|exit 3 is excepted; the comment in the code says "3 4"|UL-S011, UL-S013|C
+A01|W-14|The pre-flight hook at the start of the trading program|by the unit's default way of killing, a stop ends the hook's child processes too|UL-S016|C
+A02|L-10||REQ's comment on `pydantic` as a source of intent|DK-S001|C
+A02|L-21|Unknown keys at model level|the same comment|DK-S001|C
+A02|F-11||the unit names no `--config` and sets the working folder|UL-S002, UL-S010|C
+A02|F-18|Personal and network data in tracked configuration files (information, not counted)|what SSC looks for; the contents of `config/security.yaml`|HD-S041, SG-S016|C
+A02|X-01||the firewall rule on which the comment rests|UL-S038, UL-S039, DK-S047|A
+A03|D-04||DAS as a reader of the database|HD-S056|C
+A03|D-05||DAS as a reader that opens read-only|HD-S056|C
+A03|D-06||DAS builds one of the three addresses|HD-S056|C
+A03|R-11||the unit starts with a fixed mode|UL-S010|C
+A03|E-04||the working folder that the units set|UL-S002|C
+A03|E-11||DEP names the script that copies the token|DK-S043|C
+A03|E-45|Retention of the dated log families: 30 days by cron rule and LRT, 7 trading days by a program|LRT as one of three rules for the same logs|UL-S041 to UL-S044|A
+A03|G-04||rotation of the alert watcher's log left to the operator's logrotate|UL-S041, UL-S043|C
+A03|G-10||one alert file for one CRITICAL, in SMN and CPG|SG-S027, SG-S057|C
+A03|G-17||LRT and the cron rule do not reach the file|UL-S040, UL-S043|C
+A03|G-18|Withdrawn: counted once as E-06|as E-06 (section 2)|UL-S043|C
+A03|G-25||SMN and CPG set up their own log output|SG-S028|C
+A04|AU-02||the pinned version of `requests`|DK-S001|C
+A04|AU-03||DEP as a source for the log-in on the PC|DK-S043|C
+A04|TT-04||REQ's comment on `pyotp`|DK-S001|C
+A04|TT-15||what the watcher does after a crash or exit 5|UL-S014|A
+A04|TT-24||DEP names the morning script|DK-S043|C
+A04|TT-26||the watcher's unit is started again by the checks before the market|SG-S073, UL-S021|A
+A06|WI-05||REQ's comment on `waitress`|DK-S001|C
+A06|WA-01||the firewall and the provider's rules on which the comment rests|UL-S038, UL-S039|A
+A06|WA-02|Date on which `require_hmac` was set to false (records)|the same comment|UL-S038|C
+A07|QS-15|The scorer's constructor and step names|REQ's comment on `pydantic`|DK-S001|C
+A12|EQ-23||the unit starts the program again after a crash; the kill of the day then ends it with 3 or 4|UL-S011, UL-S013|A
+A13|RV-05||what a stop by the unit gives the program: SIGINT and 30 seconds|UL-S016|A
+A16|SD-14||documents on the crontab, POST and the AI tool's lines|HD-S020, HD-S067|A

@@ -79,10 +79,18 @@ for k,(t,i,s_) in enumerate(rd("match19.txt"),1):
     assert "MATCH" in l,(t,i)
     MA.append(f"| {k} | {t} {i} | L{n} | {cut(c[2] if i=="S-54" else c[1],130)} | {s_} |")
 [print("  ",r) for r in MA]
+MO=[];cm={}
+B={}
+for k,(t,i,sub,touch,s_,d) in enumerate(rd("more36.txt"),1):
+    if t not in B: B[t]=blocks(t)
+    n,ls=B[t][i]; r=AFR.get((t,i)); assert (t,i) not in {(x[0],x[1]) for x in m}|{(x[0],x[1]) for x in ot},(t,i)
+    assert sub or r,(t,i); cm[d]=cm.get(d,0)+1
+    MO.append(f"| {k} | {t} {i} | L{n} | {sub or cut(r[1][3],130)} | {touch} | {s_} | {d} |")
+print("MORE",len(MO),cm)
 t=open(W+"pi_tpl.md",encoding="utf-8").read()
-for k,v in {"@@OWN@@":TA,"@@OIR@@":TO,"@@OT@@":TT,"@@FU@@":FU,"@@MA@@":MA}.items():
+for k,v in {"@@OWN@@":TA,"@@OIR@@":TO,"@@OT@@":TT,"@@FU@@":FU,"@@MA@@":MA,"@@MO@@":MO}.items():
     assert t.count(k)==1,k; t=t.replace(k,"\n".join(v))
 f=lambda c:f"R {c.get('R',0)}, A {c.get('A',0)}, C {c.get('C',0)}"
-for k,v in {"@@NOWN@@":len(m),"@@NOIR@@":len(own),"@@NOT@@":len(ot),"@@NMA@@":len(MA),"@@FND@@":fnd,"@@NF@@":len(m)-fnd,"@@CNT@@":f(cnt),"@@COT@@":f(co),"@@PER@@":", ".join(f"{a} {b}" for a,b in per.items())}.items(): t=t.replace(k,str(v))
+for k,v in {"@@NOWN@@":len(m),"@@NOIR@@":len(own),"@@NOT@@":len(ot),"@@NMA@@":len(MA),"@@NMO@@":len(MO),"@@CMO@@":f(cm),"@@FND@@":fnd,"@@NF@@":len(m)-fnd,"@@CNT@@":f(cnt),"@@COT@@":f(co),"@@PER@@":", ".join(f"{a} {b}" for a,b in per.items())}.items(): t=t.replace(k,str(v))
 assert "@@" not in t
 open(OUT,"w",encoding="utf-8").write(t); print("WRITTEN",t.count("\n"))

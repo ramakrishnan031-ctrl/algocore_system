@@ -17,7 +17,7 @@
 
 ## 1. The units side by side (question 3)
 
-- UL-S001 FACT: the baseline holds nine unit files: seven in `deploy/systemd/` and one service of the dashboard in `ops_dashboard/deployment/`, plus one timer among the seven: `trading-system.service`, `token-watcher.service`, `security-watcher.service`, `cron-watchdog.service`, `cron-watchdog.timer` (A17), `alert-watcher.service` (A14), `trading-watchman.service` (A15) and `gui-dashboard.service` (A15).
+- UL-S001 FACT: the baseline holds eight unit files, seven services and one timer: seven files in `deploy/systemd/` and the dashboard's service in `ops_dashboard/deployment/`: `trading-system.service`, `token-watcher.service`, `security-watcher.service`, `cron-watchdog.service`, `cron-watchdog.timer` (A17), `alert-watcher.service` (A14), `trading-watchman.service` (A15) and `gui-dashboard.service` (A15).
 - UL-S002 FACT, the declarations of the four services of A17:
 
 | Declaration | TSV | TKV | SEV | CWS |
@@ -109,7 +109,7 @@ These lines report commands that others ran on the machine; no output file of th
 
 ## 8. UNKNOWN / NOT ESTABLISHED
 
-- UL-U01: which of the nine units, the log rotation file and the firewall rule were installed and enabled on the machine at the baseline, in which text, and whether files of additions changed them. The reports of section 7 end on 26-Aug-2026; the baseline is a commit of 11-Sep-2026. No unit file, `systemctl` output or listing of `/etc` survives in the repository.
+- UL-U01: which of the eight units, the log rotation file and the firewall rule were installed and enabled on the machine at the baseline, in which text, and whether files of additions changed them. The reports of section 7 end on 26-Aug-2026; the baseline is a commit of 11-Sep-2026. No unit file, `systemctl` output or listing of `/etc` survives in the repository.
 - UL-U02: the versions of the operating system, systemd and logrotate on the machine. One text says Python 3.12.3 (DK-S012), which is the version of Ubuntu 24.04; older texts say Ubuntu 22.04. The manuals cited here are of Ubuntu 24.04.
 - UL-U03: whether INS was ever run in its committed form, and with which result; the order and position of the firewall rules.
 - UL-U04: whether the external monitor of UPT was ever set up.

@@ -42,7 +42,7 @@
 
 - DK-S010 FACT: no file that a program reads states the Python version: REQ, RQD and the units name none, and the baseline has no `pyproject.toml`, `setup.py`, `setup.cfg`, `.python-version` or similar file. The units and the crontab name the folder of the environment, `VENV`, and no file says how that environment is built except the guides below.
 - DK-S011 FACT, the guides disagree: 3.14.3 (`docs/web_claude/05_deployment/step2_vm_venv_and_first_run.txt` L14, L77-87, April 2026); 3.11 (`docs/06_deployment_guide.md` L26, L33; `docs/disaster_recovery.md` L192, L195, which also names Ubuntu 22.04, L190).
-- DK-S012 HISTORICAL, the machine: Python 3.12.3, stated on 3 July 2026 after a check on the machine (`docs/SYSTEM_MAP.md` L316) and in `PATHS.md` L232 and `docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md` L221; 2 processors and 11 GiB of memory (the same line of SYSTEM_MAP). Neither guide would build that environment.
+- DK-S012 HISTORICAL, the machine: Python 3.12.3, stated on 3 July 2026 after a check on the machine (`docs/SYSTEM_MAP.md` L316) and in `PATHS.md` L232 and `docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md` L221; 2 processors and 11 GiB of memory (the same line of SYSTEM_MAP). None of the three guides would build that environment.
 - DK-S013 FACT: no file lists the system packages that the baseline's files call. By reading, A17's own files need: `git`, `bash`, `systemd`, `sudo`, `iptables` and `netfilter-persistent` (INS L40-47), `logrotate`, `cron`, `rsync`, `scp` and `sftp`, `ssh-keygen`, `ss`, `ps`, the audit tools (`auditctl`, `augenrules`, `ausearch`) and the ban service. Two guides list system packages (`docs/06_deployment_guide.md` L26; `docs/disaster_recovery.md` L192): Python with its environment package, `sqlite3` and, in the first only, `git`; none of the others stands in a list. The tool `sqlite3` is called by the nightly backup lines (`config/cron_registry.yaml` L33, L48; A03, A16), and no installer puts it on the machine. No file sets up a mail program either, to which cron hands the output that a line does not redirect (A16 SD-08). HISTORICAL: `docs/SYSTEM_MAP.md` L1821 says that the ban and audit services were installed by hand on 19-Jun-2026.
 - DK-S014 FACT, room on disk: the trading program needs 2 GB free at its start (`config/system_config.yaml` L466, A02). The guides name "2 vCPU / 2 GB / 20 GB" as the least size (SYSTEM_MAP L306, HISTORICAL).
 
@@ -110,7 +110,7 @@
 
 ## 8. Points for the AUDIT
 
-- DK-P01: three Python versions in the guides, none of them the one on the machine, and no file that fixes it (DK-S010 to DK-S012).
+- DK-P01: two Python versions in the three guides, neither of them the one that a later text gives for the machine, and no file that fixes it (DK-S010 to DK-S012).
 - DK-P02: only one of ten package versions is ever checked, and no deploy step installs packages (DK-S007; HD-P04).
 - DK-P03: two imported packages in no list, one of which decides whether a clock check marked CRITICAL runs (DK-S002, DK-S003).
 - DK-P04: no lock file for the packages below the first level (DK-S004).

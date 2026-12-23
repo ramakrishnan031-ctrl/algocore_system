@@ -21,7 +21,7 @@ ADD these 7 files (SHA-256):
 
 Files 1 to 4 and 6 are byte-identical to the committed files. File 5 joins the fourteen approved RECONCILED TOPIC RECORDS, A01 to
 A13 and A16, and file 7 the A16 AUDIT and its intent-sources evidence file, each part byte-identical to the committed file, with
-its own SHA-256 in the file's header. The A16 STUDY's evidence files stay in the repository only, as before. The A13 STUDY and AUDIT
+its own SHA-256 in the file's header (in file 5 a line break is added after A10's record, which ends without one). The A16 STUDY's evidence files stay in the repository only, as before. The A13 STUDY and AUDIT
 leave the Sources because A13 is closed: its approved record stays in file 5, and both remain in the repository.
 
 UNCHANGED (18): Documents 01 to 10; MASTER_SYSTEM_INVESTIGATION_INDEX, SOURCE_INVENTORY, WHOLE_SYSTEM_OVERVIEW,

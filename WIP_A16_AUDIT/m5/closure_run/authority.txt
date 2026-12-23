@@ -1,0 +1,4 @@
+Your exact-diff review of 23-Dec-2026 (PASS for the diff and the commit message, no required and no minor point), and Rama's
+   separate approval in the Claude chat of 23-Dec-2026 (22:24 IST), given after your PASS, on Claude's decision card "Approve the A16
+   closure commit, to be made once ChatGPT passes the exact change?": "Approve, commit after ChatGPT's PASS". The commit was made
+   after both. Main had not moved, and the diff applied is the one you passed.

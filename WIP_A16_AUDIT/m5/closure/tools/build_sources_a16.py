@@ -66,6 +66,9 @@ def combined(name, title, files, note):
     for _, p, n, h in parts:
         last = git('log', '-1', '--format=%h', CF, '--', p).decode().strip()
         hd.append(f"- {p} ({n} lines; last changed at {last}; sha256 {h})")
+    nonl = [os.path.basename(p)[:3] for p in files if not show(p).endswith(b'\n')]
+    if nonl:
+        hd.append(f"Only difference: the committed file of {', '.join(nonl)} ends without a line break; one is added here before its end marker.")
     write(name, ('\n'.join(hd) + '\n\n' + ''.join(x[0] for x in parts)).encode('utf-8'))
 
 

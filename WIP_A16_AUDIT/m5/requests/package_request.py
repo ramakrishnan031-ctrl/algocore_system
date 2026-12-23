@@ -22,7 +22,9 @@ rowsnew = "\n".join(rows)
 t = f"""A16 STEP 11 - TOPIC PACKAGE: REQUEST FOR CHATGPT'S REVIEW OF EVERY FILE (STEP 12)
 Date: {DAY}, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
 Basis: Document 04, section 4, steps 9 to 13; Document 05, sections 11.2 and 11.3; Document 07, sections 5 and 6.3; Document 08,
-section 9; D-67, M5. Your PUSH VERIFIED of {B8} came before the record was built from it.
+section 9; D-67, M5. Your PUSH VERIFIED of {B8} authorised M5.
+Claude had drafted the record's text in advance, from the committed STUDY and AUDIT, while Rama's answers were awaited. The record you
+get was built from {B8}, with Rama's real answers, and checked after your PUSH VERIFIED. No draft was submitted or put on main before.
 Nothing of M5 is committed on main. algocore_system main stands at {BASE}. The draft and its
 scripts are saved on the temporary branch wip/a16-audit (never merged).
 

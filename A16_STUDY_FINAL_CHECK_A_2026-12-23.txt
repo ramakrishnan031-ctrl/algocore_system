@@ -1,0 +1,25 @@
+A16 STUDY: FOCUSED FINAL CHECK OF THE FINISHED TEXT, HELPER A
+Date of work (IST): 23-Dec-2026. Helper A: Claude Opus 5.6, effort max. Read-only (brief: A16_STUDY_FINAL_CHECK_BRIEF_2026-12-23.txt, Revision 1).
+Part: A-011, A-019, A-030, A-047 and R-A01 to R-A21 (25 items); then the changed lines of DG, HB and STUDY sections 2 to 5 and 7.
+STATE: IN WORK.
+Input: the 18 SHA-256 values of SHA256_LIST.txt all agree. Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb, records da2d1328ed07f44df92164b3a16bd2f93a44611b (git rev-parse HEAD), work trees clean.
+SHA-256 values of the six final files that I read:
+b3ded193ddf7becb9a1b7ec3d9f2f750746300d1cc310adeacd31fc0245a6a92  A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md (DG)
+28474193b85e7d3807adee1b02b83aec7a6cb05824762c5fe6065bb1d76e1d23  A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md (HB)
+76103b056812ac4e188907ef5317e1e4070d703ffae365b4d0d2426d4bb0a329  A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md (OF)
+d37fe82ad0bf14d72dea0488575c4ca3975fb513046809d5df9fd6da8b92c7a3  A16_SOURCE_FILE_INVENTORY_2026-12-23.md (SI)
+8b49a702c879a67778e09ee5adaccff76a8a9a39ec7a699acef35f7489c375bb  A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (HT)
+cc831b15b6cae45d1e5646fa9c70aff0fe997fbbfea44b3c3157a397c65a97bd  A16_STUDY_2026-12-23.md (STUDY)
+
+=== 1. ITEMS ===
+Line form: ID | CONFIRMED or OPEN | places read in the final files | source lines opened | what is open, or "-"
+A-011 | CONFIRMED | STUDY 3.1 (both FACTs on the loaders, INTERPRETATION), 2 (table, row "generate"); DG-S010, S013, P10; other files searched for generator, wrapper, ASCII: nothing else | GEN L72-88, L313-332, L386-395; CRG L86, L199-235; DRF L106-109; ops_dashboard/backend/readers/config_reader.py L163-177; PCM L24-29 | -
+A-019 | CONFIRMED | DG-S045; SI-S042 (a) and (q), SI-S040 (row on installation) | deploy/tools/claude/README.md L15-21; docs/disaster_recovery.md L185-217; deploy/install_vm_services.sh L17-31; POST L35; search of the baseline for "crontab <file>" | -
+R-A08 | CONFIRMED | DG-S013; STUDY 3.1 ("when an enabled job has an unknown wrapper, no cron fields or no command") | GEN L72-80, L326-330 (compose is called after the skip of a disabled job) | -
+A-030 | CONFIRMED | STUDY 1.5 (last paragraph), 2 (FACT on the calendar), 4.3 (two FACTs), 8.1 (A02), 12 (row on the calendar); HB-S003, S004, S009, S021, S044, S045, S060 (rows 13, 25, 27, 31, 43), P03; HT rows on A01-09 and A02-16 | reports/daily_trade_review.py L2846-2862, L2889; HBT L194-199; scripts/preflight/orchestrator.py L82-89; scripts/liveness_probe.py L131-135; OFF L912-916; utils/holiday_guard.py L44-66, L92-95; core/config_loader.py L2441-2450, L2480-2514; monitoring_canary L311-317; reconcile_positions L367-372; compute_strategy_metrics L301-306; eod_broker_reconcile L341-354; system_manager L1316-1322; scripts/security_monitor.py L928-969; config/security.yaml L89-91; config_integrity.py L34-50 | -
+R-A03 | CONFIRMED | HB-S012, P13; STUDY 2 (table, row "sign"), 5.1; OF-S006 | options of all 36 scheduled programs: 22 take a date, three of them write no row (db_retention, pre-flight orchestrator, sr_detector_backfill), so 19; OFF L870-871, L920-921, L930-944; trade_journal L149; eod_verify L186; system_manager L1297; reconstruct_excursions L429-430; forward_shadow_record L266 | -
+R-A04 | CONFIRMED | HB-S025; STUDY 5.1 (dry run); SI-S010 (row runner.py) | auto_refresh_token L412-416; gemini_log_review L333-337; forward_shadow_record L298-302; DRF L216-221, L236-240; ops/control_tower/runner.py L84-85, L101-107, L125 | -
+R-A05 | CONFIRMED | HB-S040, S050, S060 (rows 12, 13, 31), P09; STUDY 4.1, 5.3, 12; SI-S010 (row auto_refresh_token.py); the old counts searched in all six, none left | CRON (24 lines without a marker: 10 and 14); auto_refresh_token L293-304, L341-345, L366-367, L377-381; daily_trade_review L2902-2918; monitoring_canary L311-317, L328-350; HBT L140-154; entries of the other 21 programs | -
+R-A10 | CONFIRMED | STUDY 1.4; DG-S043, S044 | no baseline source: own tests, as DG-S043 and S044 describe them | -
+R-A17 | CONFIRMED | STUDY 3.1 (last FACT); DG-S012, S018 | CRG L22-28, L169-176, L299-309 | -
+R-A21 | CONFIRMED | STUDY 4.1, 4.3; DG-S054 | HBT L61, L119, L176-179 | -

@@ -1,0 +1,37 @@
+A17 STUDY CHECK, ROUND 2, HELPER B: CARRY CHECK AND FINAL CHECK OF THE CORRECTED TEXT
+Date (IST): 24-Dec-2026. Read-only check by Claude Opus 5.6 (helper B), effort max, after A17_STUDY_CHECK_ROUND_2_BRIEF_2026-12-24.txt.
+Part: findings B-001 to B-071 of round 1; then the changed text of SG, DK and STUDY sections 7.1, 7.2, 7.3, 8, 9 and 10.
+Legacy lines are those of commit 970aabf3; project records at 5e79fa42. Nothing of the legacy system was run, imported, tested or changed.
+
+SHA-256 OF THE SEVEN FILES READ (equal to the lead's list, checked before the first reading; checked again at the end, see CLOSING)
+01453e2bf035495fc3a85235bd8fc71bb76771fcc426069a9d9b57c7baafc31b  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md
+a1a78a0410ce70d45a2af8f924232596951e8971d854a8b22ac9b87cbe7f6a4a  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md
+bf90a39cfedcf26d04aa13b8263adea83e1acff9696f7b8a115d253f3d71bbf4  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md
+d367be7e29be0806c9c850fbbf6fe0e1167dc7509ed64bb139b1ebcc9880e718  A17_SECURITY_CONTROLS_2026-12-23.md
+974c00440e05364349c9317fef41423a0b7749d4a4e8d8830d3d99511a362854  A17_SOURCE_FILE_INVENTORY_2026-12-23.md
+e6c76bbe33520b22ebbebe7f0517a6569fb0d0256968ebd2cd19eaecbc9103b2  A17_STUDY_2026-12-23.md
+f36b958374e89774185e7363617a195edfcc2ae952c3077795208f290e699d15  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md
+The seven files of round 1 (v1) have the values that round 1 recorded, and the lead's diff file equals a diff of v1 and input made by myself.
+
+PART 1: THE FINDINGS OF ROUND 1, ONE BY ONE
+ID | FULL, PART or MISSING | places read | source lines opened | what is open, or "-"
+B-001 | PART | SG-S083, SG-S024, SG-U01, SG-P01; UL-S025, UL-S061; STUDY 2, 14 | git show 800d0c1, 7129b38, e3cb834, cf6ecb8 (messages, dates); SYSTEM_MAP L1800-1813 | SG-S083 has both texts with the right words, dates and limits. SG-U01 says of both that they do not say who started `sudo`; SG-S083 says that the second was a trial by hand: R2-B01
+B-002 | FULL | SG-S024, SG-S053, SG-S072, SG-P01; STUDY 2, 10 | SMN L307-323, L343-364, L536-552 | -
+B-003 | FULL | SG-S046, SG-S048, SG-P05; STUDY 1.5, 10 (two cells), 11; PI (A02 K-15) | ASK L57-67, L107-140; telegram_notifier L196-212 (8 s for the whole sending), L372-382, L567-591, L707-758; SMN L1354-1356 | -
+B-004 | FULL | SG-S057, SG-S027, SG-P05; STUDY 10 (second bullet), 11 (A14) | CPG L270-300; telegram_notifier L81-102, L372-382; system_config.yaml L387 | - for the finding; a condition that the new words leave out (the switch is itself read below the present folder) is R2-B03
+B-005 | PART | SG-S027, SG-S040 (last row), SG-S057; STUDY 10; HD-S056; PI (A02 K-20) | critical.py L57, L91-92; security.yaml L121, L155; SEV L15; CGD L33-34; RQC L8-9; alert_watcher.py L501 with its unit L16; DAS L86-87; A02 AUDIT K-20 | SG and STUDY are right. PI row 14 (A02 K-20) still says that monitor, gate and deploy check "All give the same folder": R2-B02
+B-006 | FULL | SG-S027, SG-S048, SG-S057; DK-S020 (rows CPG/RCP, SMN/ASK, SEV); STUDY 9 (first bullet); PI (A02 K-15) | telegram_notifier L270-297; own search: 22 load_dotenv calls outside the tests, none in SMN, ASK, CPG, RCP, alerts/; SEV L18 | -
+B-007 | FULL | SG-S015, SG-S013 (row 2), SG-S019 | SMN L86, L281-283, L671-683; own test of the pattern | -
+B-008 | FULL | SG-S023, SG-S022, SG-S062; STUDY 10 (bullet on copies) | SMN L510-528; AUD L45-47; own test of the four patterns with 21 commands | -
+B-009 | FULL | SG-S055, SG-S023, SG-P02, SG section 8; STUDY 2, 10 (bullet on copies) | CGD L4-16; CPG L24-26; SYSTEM_MAP L719-721, L1800-1803; manual pages sshd(8) and rsync(1) of Ubuntu 24.04 (the quoted sentence stands in "LOGIN PROCESS") | -
+B-010 | FULL | SG-S026, SG-S016 | SMN L643, L660, L688, L697, L715, L789, L810, L1045-1060, L1126-1196 | - (the fixed keys of the switch and of "file missing" are left out; the sentence does not claim to be complete)
+B-011 | PART | SG-S016; STUDY 10 (first bullet) | SMN L639, L686-718, L759, L779-793, L1285, L1307-1309 | SG-S016 is right. STUDY 10 still says without the condition that the last-run file says "clean" again a minute later: R2-B04
+B-012 | FULL | SG-S011, SG-S012, SG-S013 (row 1); STUDY 11 (A02); PI (A02 F-07) | SMN L132, L151-210, L243-257, L634-668; security.yaml L108-115 | -
+B-013 | FULL | SG-S034 (new); STUDY 1.5, 10 (statements row); PI row 27 (A03 G-08) | SMN L616-620, L639-650, L671-683, L753-760, L1146-1190 | - for the text; the ledger row that states this fact does not name SG-S034: R2-B05
+B-014 | FULL | SG-S066; STUDY 7.1 (row ban) | JAIL L11-14, L16-32 | -
+B-015 | FULL | SG-S070; STUDY 11 (first bullet after the table), 15 | cron_officer.py L75-86; system_manager.py L801-808, L869-875; preflight/checks/security.py L17, L54-62; aggregator.py L40, L54-90 | -
+B-016 | FULL | SG-S072; STUDY 2, 11 (first bullet after the table) | aggregator.py L74-87; SMN L1273-1288; the lines of B-015 | -
+B-017 | FULL | SG-S071, SG-S073 | system_manager.py L756-777, L811-876; SMN L151-183; preflight/checks/security.py L71-83 | -
+B-018 | FULL | SG-S022, SG-P09; STUDY 10 | SMN L536-552, L566, L595, L824-865 | -
+B-019 | FULL | SG-S051, SG-S058, SG-S073; STUDY 2 ("at the committed settings"), 11 (A20) | CPG L105-115; security.yaml L148-152; SMN L797-821; preflight/checks/security.py L104-127 | -
+B-020 | PART | SG-S075, SG-P11; STUDY 3; FI-S020, FI-S021 | own count by syntax tree: 36, 22, 22, 6, 17 and 9 (four on the monitor); test_copy_gate.py L1, L8-14 | SG-S075 is right. In SG-P11 a comma is lost, so the sentence says something else: R2-B06

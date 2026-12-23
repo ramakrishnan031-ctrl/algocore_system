@@ -35,3 +35,27 @@ B-017 | FULL | SG-S071, SG-S073 | system_manager.py L756-777, L811-876; SMN L151
 B-018 | FULL | SG-S022, SG-P09; STUDY 10 | SMN L536-552, L566, L595, L824-865 | -
 B-019 | FULL | SG-S051, SG-S058, SG-S073; STUDY 2 ("at the committed settings"), 11 (A20) | CPG L105-115; security.yaml L148-152; SMN L797-821; preflight/checks/security.py L104-127 | -
 B-020 | PART | SG-S075, SG-P11; STUDY 3; FI-S020, FI-S021 | own count by syntax tree: 36, 22, 22, 6, 17 and 9 (four on the monitor); test_copy_gate.py L1, L8-14 | SG-S075 is right. In SG-P11 a comma is lost, so the sentence says something else: R2-B06
+B-021 | FULL | SG-S080; STUDY 7.1 (row "copy protection") | SMAP L696-704, L721-725, L1717-1725, L1805-1812, L1815-1825 | -
+B-022 | FULL | SG-S085, SG-S024, SG-U01 (for another point see R2-B01); STUDY 7.3 | q8 forensics L62; G3_0 L108-113; integrity audit L4301 (last sentence of S085) | -
+B-023 | PART | SG-S035, SG-S046, SG-S051, SG-S052, SG-S057, SG-S061; STUDY 10 (rows "started by", "checks", "ends with") | CPG L105-115, L325-364; RCP L65-69, L102-137; ASK L74-83, L121-126; SMN L677, L705-706, L960-961, L1354-1356; CGD L33-34; RQC L8-9; ICP L64-65 | `--config` of the gate and of the permission tool, and the option `--revoke`, are in none of the seven files, with no reason given: R2-B07
+B-024 | FULL | SG-S053; STUDY 10 (row "rights") | CPG L156-165, L252; SMN L302-329 | -
+B-025 | FULL | SG-S019 | SMN L336-364, L412-458 | -
+B-026 | PART | SG-S065, SG-P07; HD-S070 (rows on the log-in and the ban settings); STUDY 7.1 | SSHD L2-13; JAIL whole; q8 forensics L84; SMAP L742-743 | SG-S065 is right; SG-P07, which the finding names, still says "without a written way in": R2-B08
+B-027 | FULL | SG-S068 | AUD L11-13, L18, L31-34; POST L31 | -
+B-028 | FULL | SG-S013 (rows 2 to 4), SG-S015, SG-S018, SG-S020 | SMN L86-89, L376-409, L672-682, L710; ASK L121-126 | -
+B-029 | FULL | SG-S003, SG-S022, SG-S025, SG-S050, SG-S052, SG-S062 | SMN L922-954, L976-1000; CGD L4-8; JAIL L13-14; SMAP L722-723 | -
+B-030 | FULL | DK-S008, DK-S001; STUDY 8 | main.py L106, L3947-3987; zerodha_login.py L31-36; secret_scan.py L140-145; own trace of the load-time imports from the text: 87 project modules, seven packages, none only inside a `try` | -
+B-031 | FULL | DK-S002; STUDY 8 | capture_metrics_baseline.py L67-81, L102-117, L135-156; premarket_healthcheck.py L119-139; vm_health.py L44-54 | -
+B-032 | FULL | DK-S003; STUDY 8 | AUTHENTIC/README.md of 21-Jun L25; SMAP L306; G0 L184; PATHS.md L234 | -
+B-033 | FULL | DK-S009, DK-U01, DK-S005; STUDY 8 | SMAP L402-404 with f140339 (18-Jun-2026); day_reconstruction_15jul L73; fix4_requirements_split L5-7, L78-79; UNPUSHED_LEDGER L3491-3493; RQD whole. The words of RQD L18-19 on the PC are left out, rightly: the ledger says the same | -
+B-034 | FULL | DK-S007 | startup_checks.py L1309-1350, L1625-1628 | -
+B-035 | FULL | DK-S011, DK-S012, DK-U02; UL-U02; STUDY 7.1 | disaster_recovery L189, L192, L195; 06 guide L26, L33; mk3_fk_enforcement L227-228; UNPUSHED_LEDGER L3492; own search of all texts for the version: five places, no later one | -
+B-036 | PART | DK-S013; STUDY 8 (last bullet) | own search for installation commands: the four texts and no other for the machine; 06 guide L26; disaster_recovery L192; DEP L360-361; step2 L301; DPF L79, L88; INS L40-47; SMAP L696, L1821 | DK-S013 is right. The new words of STUDY 8, "mostly Python's", do not fit the four lists: R2-B09
+B-037 | FULL | DK-S014; STUDY 7.1 (row "the machine") | 06 guide L7-9; system_config.yaml L466; vm_health.py L19-22; SMAP L316, L1807; DEP L3. SMAP's own word "stale" is left out, rightly: both values stand side by side | -
+B-038 | FULL | DK-S020; STUDY 9 (first bullet) | DAS L17-48; RQC L8-9; CGD L27, L33; ICP L32, L61, L64; DPF L32, L87; PRE L15-18, L43; PCM L7; CPG L250-251; RCP L84; units' `Environment` lines | -
+B-039 | FULL | DK-S022; STUDY 9 (fifth bullet) | A02 evidence on configuration files L183, L265 ff.; own count: 57 reads, three in the dashboard; token_watcher.sh L78; resume.sh L29 | -
+B-040 | FULL | DK-S023, DK-P09; STUDY 9 (third bullet) | 06 guide L52-60; main.py L219-232, L2425-2430; startup_checks.py L1555-1558; disaster_recovery L226; DEP L113-115; A02 evidence L310 | -
+B-041 | FULL | DK-S025; STUDY 9 (last bullet) | DEP L128; 06 guide L60; step2 L62; security_items_scoped L72; audit_05jul L170, L235; q8 forensics L26; integrity audit L4305; own search: no program looks at the rights of the file | -
+B-042 | FULL | DK-U04 | audit_05jul L170, L188; integrity audit L4289-4295 (names by kind only) | -
+B-043 | FULL | DK-S042, DK-S046; STUDY 4.4 | DEP whole (L7-12, L209-222, L360-361) | -
+B-044 | FULL | DK-S043 | DEP L26, L185-202, L277, L381-382; the crontab (46 job lines, L73); INS L40-47; RCP L7; list of `reports/` | -

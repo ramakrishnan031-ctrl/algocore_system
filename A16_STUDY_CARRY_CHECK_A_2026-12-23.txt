@@ -7,3 +7,32 @@ Short names as in findings file A: REG, CRG, GEN, CRON, HBT, OFF, DRF, WDG, POST
 
 === 1. FINDINGS A-001 TO A-068 ===
 Line form: ID | FULL, PART or MISSING | where in the corrected files | missing or wrong point | proposed text
+A-001 | FULL | DG-S006; STUDY 7 (row "declared, no line") | - | -
+A-002 | FULL | DG-S007 (FACT and INTERPRETATION, owner A15), DG-P11; STUDY 3.2 (disabled jobs), 7 (row "declared, no line"), 12 | - | -
+A-003 | FULL | DG-S002; STUDY 2 (second FACT) | - | -
+A-004 | FULL | DG-S004; STUDY 3.3; SI-S011 | - | -
+A-005 | FULL | DG-S005; STUDY 3.3; OF-S061 | - | -
+A-006 | FULL | DG-S005 (examples, 18:15 with its test, 15:45 of the dashboard, pointer to SI-S042 (n)); STUDY 3.3; SI-S042 (n) with the three heads that were missing | - | -
+A-007 | FULL | DG-S076, DG-S073 (size_logger's step now called by the runner); STUDY 7 (two rows); SI-S042 (n) | - | -
+A-008 | FULL | DG-S010 (last row of the table); OF-S020 (head line), OF-S010; STUDY 3.1 | - | -
+A-009 | FULL | DG-S011 | - | -
+A-010 | FULL | DG-S012 (three defaults, "at today's values none takes effect"); STUDY 3.1 | - | -
+A-011 | PART | DG-S013 (full list, empty crontab, missing fields, text "false": all carried); STUDY 3.1 | STUDY 3.1, new sentence "the generator stops only when ...": the word "only" is back with a list that leaves out a case of DG-S013, the stop at a character that is not ASCII when it writes to a file (GEN L389-392), the mode that the pre-commit hook uses (PCM L26) | "FACT: the generator stops when the YAML cannot be read, when a part of it has the wrong form, when an enabled job has an unknown wrapper, no cron fields or no command, and, when it writes to a file, at a character that is not ASCII; it checks nothing else (DG-S013)."
+A-012 | FULL | DG-S015; STUDY 3.2 | - | -
+A-013 | FULL | DG-S017; STUDY 3.2; OF-S011 (row none/log_marker), OF-S030 | - | -
+A-014 | FULL | DG-S027 (rule and INTERPRETATION); STUDY 3.4 (see the remarks on DG-S027 and STUDY 3.4 in part 3) | - | -
+A-015 | FULL | DG-S025 (three options, ends with 2, no date) | - | -
+A-016 | FULL | DG-S041; STUDY 3.5 (table) | - | -
+A-017 | FULL | DG-S042; STUDY 2 (third FACT), 3.5 (three results) | - | -
+A-018 | FULL | DG-S043, DG-S044; STUDY 3.5 (table) | - | -
+A-019 | PART | DG-S045 (pointer to SI-S042 (a) added) | the further text for an installation by hand, deploy/tools/claude/README.md L20 ("crontab deploy/cron/trading-system.cron" on a fresh machine), stands in no list of installation texts: SI-S042 (a) names three others, and (q) cites L20 only for the private lines | DG-S045: "further texts for an installation by hand are in SI-S042 (a) and in `deploy/tools/claude/README.md` L20 (a rebuilt machine)"
+A-020 | FULL | DG-S054 (both groups); STUDY 4.1 | - | -
+A-021 | FULL | DG-S057; STUDY 4.4; HB-S036 | - | -
+A-022 | FULL | DG-S058; STUDY 4.3 (special sessions) | - | -
+A-023 | FULL | DG-S065, HB-S038; STUDY 4.2 (last condition), 6.4; OF-S051 | - | -
+A-024 | FULL | DG-S061 (30 and 120 seconds, conditions, search path by route, UNKNOWN); STUDY 4.2 | - | -
+A-025 | FULL | DG-S062 (L29-32, both phases side by side), DG-S005 (L32); STUDY 4.2 | - | -
+A-026 | FULL | DG-S063; STUDY 4.1 | - | -
+A-027 | FULL | DG-S071; STUDY 7; OF-S048 | - | -
+A-028 | FULL | DG-P09; STUDY 12 (row on the flag `critical`) | - | -
+A-029 | FULL | DG-S047 | - | -

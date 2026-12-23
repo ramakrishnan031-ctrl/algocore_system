@@ -58,3 +58,33 @@ B-047 | FULL | SI-S050 (h), SI-S051; DG-S047 (last sentence); STUDY 3.5, 10 (one
 B-048 | FULL | SI-S010 (columns "Lines cited" and "Main statements") | - | -
 B-049 | FULL | SI-S050 (f), (g), (i) | - | -
 B-050 | FULL | SI-S040 (125 and 129, with the search words) | - | -
+B-051 | FULL | HT rows 6 and 76; HT section 6 (row A02 L1884, L2356); HT-P03; STUDY 9, 12 | - | -
+B-052 | FULL | HT-S004, HT-S006; STUDY 9 (all twelve rows opened; every record that they cite is an entry of section 2, except A08 FC-15, as HT-S006 says) | - | -
+B-053 | FULL | HT section 6, rows L4866, L3520, A08 L2023/L3432, A05 L2012 and A02 L2369; STUDY 9 (15 rows, counted) | - | -
+B-054 | FULL | HT row 35; HT section 6 (row L4866); HB-S021; HB section 6 (row 10); STUDY 5.1, 8.2 | - | -
+B-055 | FULL | HT row 34 | - | -
+B-056 | FULL | HT section 6, row L1492 | - | -
+B-057 | FULL | HT-S005 | - | -
+B-058 | FULL | HB-S026; HT row 74, section 3 (row A03-46), section 3.1 (row A06-36); STUDY 5.1, 8.1, 12 | - | -
+B-059 | FULL | HT section 3.1 (rows A06-43 and A08-20); STUDY 9 ("Eight further entries"), 12 | - | -
+B-060 | FULL | HT section 3, row A03-37 | - | -
+B-061 | FULL | OF-S053; HT section 4, row 20 | - | -
+B-062 | FULL | HT-S034; STUDY 8.2 (last FACT) | - | -
+B-063 | FULL | HT rows 5 and 86 | - | -
+B-064 | FULL | STUDY 8.2 (last row of the table) | - | -
+B-065 | FULL | STUDY 6 (table), 6.1 to 6.3, 8.1 (row A17) | - | -
+B-066 | FULL | STUDY 6.1 (first and second paragraph) | - | -
+B-067 | FULL | STUDY 8.1 (rows A01, A03, A08, A14, A15, A20) | - | -
+B-068 | FULL | STUDY 8.2 (row on the database copies); HB-S061, HB-S063 | - | -
+B-069 | FULL | STUDY 8.2 (rows on the S&R results, on times in the scripts' texts, on the registry's comments and on the candle fetch) | - | -
+B-070 | FULL | STUDY paragraph on the statement IDs (head), 11, 13 | - | -
+B-071 | FULL | STUDY 12 (all seven groups; the introduction says "examples") | - | -
+B-072 | FULL | STUDY 10 ("among them"), 12 | - | -
+B-073 | FULL | HB-S009, HB-S044, HB-S045, HB-P03; STUDY 4.3, 12 | - | -
+
+Notes of findings file B for Helper A's files (not counted in the totals)
+NOTE 1 | FULL | DG-S005 (18:15 with its test; 15:45) | - | -
+NOTE 2 | FULL | DG-S047 (arming on 03-Jul-2026; installation of 21-Jun-2026; the runbook, L62) | - | -
+NOTE 3 | FULL | HB-S018 (row pb01_capture) | - | -
+NOTE 4 | FULL | HB-S025 (SKIPPED row of the drift check in a dry run) | - | -
+NOTE 5 | FULL | HB-S026 (the restore drill lists the table and prints its number of rows) | - | -

@@ -31,3 +31,29 @@ C-010 | FULL | FI L184, UL-S027, UL-S059, HD-S070 | docs/disaster_recovery.md:18
 C-011 | PART | ST L77, HD-S020, HD-S021, PI L124 | deploy/hooks/post-receive:31-39 | PI row 94 (A16 SD-06), which the finding names, still says "is printed in every case" -> R2-C02
 C-012 | PART | ST L76, L96, L199; HD-S010, HD-S015 to HD-S017; PI L125, L163 | deploy/hooks/pre-receive:20-26, 39-44, 49-66 | STUDY 2 is right; PI 3.1, row A16-06, says the same thing without the conditions ("it would reject every push") -> R2-C03
 C-013 | FULL | ST L87, DK-S042 | DEPLOYMENT.md:19-30, 84-92 | -
+C-014 | FULL | ST L331 (the words "crash-test texts" are gone), FI-S040 | STUDY 13 against the 14 rows of FI-S040 | -
+C-015 | FULL | ST L7, L34 | HD-S044 names git; for rsync in L34 see the remaining findings | -
+C-016 | FULL | PI L60, DK-S025, ST L269 | DEPLOYMENT.md:128; docs/06_deployment_guide.md:60; docs/web_claude/05_deployment/step2_vm_venv_and_first_run.txt:62; docs/audit/security_items_scoped_25jul2026.md:72; own search for "chmod ... .env" (the excluded text left out): these four and no other | -
+C-017 | FULL | PI L111, DK-S011, DK-S012, DK-P01, ST L85 | step2_vm:14, 77-87; docs/06_deployment_guide.md:26, 33; docs/disaster_recovery.md:192, 195; docs/SYSTEM_MAP.md:316 | -
+C-018 | FULL | FI L156, L157 | tests/unit/test_control_tower_phase1a.py:16, 124-206; test_control_tower_phase1b.py:134-162; own count of the test functions: 9 and 10 | -
+C-019 | FULL | FI L159, L160, L167 | own search of tests/ and ops_dashboard/tests/ for the names of all 31 files; tests/unit/test_registry_seed_state_split.py:181-197; test_generate_crontab.py:66-69; test_fix065_market_hours_guard.py:44-50, 130-141; test_fix136_batch9.py:429-468 | -
+C-020 | FULL | FI L158 | tests/unit/test_deploy_assert.py:10-31 | -
+C-021 | FULL | FI-S040, FI-P01, ST L331 | own count with the words of FI-S040 over all files of docs/: 474 files, 156 with a hit (the excluded text not opened; the three .docx not in the count) | -
+C-022 | FULL | FI L187, L195 | docs/SYSTEM_MAP.md:411-421, 519-522, 1367 (O-6) | -
+C-023 | FULL | FI L194 | PATHS.md:219-226 | -
+C-024 | FULL | FI L183, L197; HD-S074, HD-P02; ST L203 | docs/campaign_practices.md:1693-1695; docs/phase_c_cutover_runbook.md:14-15; docs/ops/offmarket_deploy_plan_03jul2026.md:18, 46-53; README.md:18-22; docs/DEPLOY_CALENDAR_28-JUL_TO_04-AUG.txt:942-954 | -
+C-025 | FULL | HD-S023, HD-U04, ST L75, L340, L354 | docs/DEPLOY_CALENDAR_28-JUL_TO_04-AUG.txt:755-822; docs/decisions/ACTIONS_not_decisions.md:26-43 | -
+C-026 | FULL | FI L190 | docs/locked_decisions.yaml:25, 195-205, 419-422; docs/web_claude/00_source_documents/locked_decisions.yaml:195-206, 393-396 | - (the line numbers of the older copy: see the remaining findings)
+C-027 | FULL | ST L71, FI L171 | the two texts against each other; used so in UL-S060 | -
+C-028 | MISSING | PI L40 (row 10, A01 B-38) | A01_AUDIT L598, L2031 | the cells still read "14 Operator scripts" and "MATCH (AUDIT row; no AFR finding)" -> REQUIRED, see below
+C-029 | MISSING | PI L41 (row 11, A01 R19) | A01_AUDIT L2233, L2266 | the cells still read "A04, A17" and "AUDIT row (AUDIT row; no AFR finding)" -> REQUIRED, see below
+C-030 | FULL | PI L42, ST L302 | A02_AUDIT L1465-1476 | -
+C-031 | FULL | PI L65 | docs/disaster_recovery.md:9, 233; docs/06_deployment_guide.md:203-204, 218-219 | -
+C-032 | FULL | UL-S003, PI L34 | own search of all unit files for RuntimeMaxSec: none | -
+C-033 | FULL | SG-S073, FI L101, L126, FI-S011 (A20) | scripts/preflight/checks/__init__.py:43-48; services.py:71-94 | -
+C-034 | PART | FI-S032, UL-S061, HD-S002, HD-U01, UL-U01, ST L349, L354, PI L127, L301, FI L113, HD-S076 (h) | records 03 L3-5, 16, 39-51, 230-238; 03A L70-112; 01 L26-27, 163-176; core/account_registry.py:250-267; core/evidence_contract.py:303-309 | what the records say of the post-receive hook (byte-identical) and of the running folder (not described by its own bare repository) stands nowhere, although HD-S002 points to UL-S061 for the hook -> see below
+C-035 | PART | HD-S075, HD-U01, HD-U04, UL-S062, UL-U01, ST L44, L88, L348, L352, PI L104, L120, L127, L179, L193, L287 | docs/audit/HANDOFF_30-Aug-2026_night.md:49-56; UNPUSHED_LEDGER.md:3466-3469, 3523-3526, 3549-3553; docs/incident/2026-09-03_naked_position_ANANTRAJ.md:7-10, 344-351; PATHS.md:645; docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md:6-25; git log and messages 7d4970a..970aabf3; git show 5455ced | (a) the statement of 30-Aug-2026 (folder at 39292d3, trading unit "enabled / inactive") stands nowhere and no reason is given; (b) three sentences of the STUDY say that texts name the running commit up to 10-Sep-2026: the text of that day names no commit -> see below
+C-036 | FULL | FI-S031, ST L28 | docs/archive/CRON_FIX_2026_05_18.md:49-77 (eight commands) | -
+C-037 | PART | PI L122 (row 92, A13 RV-16) | deploy/systemd/trading-system.service:28-35; deploy/token_watcher.sh:140-179 | code 5 is right now; "ended with a code other than 3, 4 and 5" also takes in 0, which the unit does not restart (UL-S011) -> see below
+C-038 | FULL | PI L126, UL-S005 | the EnvironmentFile lines of all unit files: trading-system.service:13, security-watcher.service:18; none in token-watcher.service and cron-watchdog.service | -
+C-039 | FULL | UL-S046, UL-S007, PI L81, ST L223, L244 | docs/audit/orphan_adoption_forensics_22jul2026.md:9-12, 168; docs/audit/pre15jun_large_orphans_22jul2026.md:53, 132; docs/web_claude/05_deployment/step4a_systemd_restart_test.txt:463-466; own search for journal settings: texts only | -

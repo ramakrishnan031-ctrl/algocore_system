@@ -1,8 +1,8 @@
 # A16 evidence: intended-behaviour sources for the A16 AUDIT
 
-**Status:** DRAFT, not approved — the intent-sources evidence file of the A16 AUDIT (Document 04, section 4, step 6; D-67, M3). ChatGPT's review and the approvals are recorded in the Topic Completion Register, entry A16.
+**Status:** APPROVED — the intent-sources evidence file of the A16 AUDIT (Document 04, section 4, step 6; D-67, M3), approved by Rama on 2026-12-23 with the A16 topic package (Decision Register, D-69). Checked by the independent helpers and corrected (AUDIT, section 13.2); passed by ChatGPT's step-7 review (23-Dec-2026).
 **Date:** 2026-12-23
-**Revision history:** First version, 23-Dec-2026: written by Claude with the AUDIT.
+**Revision history:** First version, 23-Dec-2026: written by Claude with the AUDIT. Approved by Rama on 2026-12-23 with the A16 topic package (Decision Register, D-69): status marked APPROVED; content unchanged.
 **Purpose and scope:** The inventory of the admitted sources that state or imply the intended behaviour of A16's scheduler, registry, heartbeats, markers and watchers, as the AUDIT found and cited them; the conflicts between those sources, side by side, none chosen; and Rama's recorded intent on A16 behaviour.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (written `970aabf3`), read from the local read-only clone with grep, sed and read-only `git` commands; `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` were excluded from every search and none of them was opened (D-07); nothing in the clone was written, run, imported, tested or installed; no broker, scanner, webhook or other endpoint was contacted and no web page was read for this file. Project records: algocore_system `main` at `7696aa926c598c6e69f93499576c0dd7fbd2ddc8` (written `7696aa92`), read only.
 **Related documents:** the A16 STUDY (`A16_STUDY_2026-12-23.md`) and its five evidence files, cited for what they record, never as intent; `A16_AUDIT_2026-12-23.md`, which cites these rows as IS-nnn and IC-nn.

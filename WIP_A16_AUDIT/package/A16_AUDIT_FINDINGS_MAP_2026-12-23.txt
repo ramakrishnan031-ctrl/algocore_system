@@ -1,0 +1,222 @@
+A16 AUDIT: where each finding of the independent check stands, and how the last rounds ended
+Date: 23-Dec-2026. Working record for the review; not for main (D-17).
+
+HOW IT WAS MADE
+- Check: helpers A, B and C reported 150 findings on the assembled AUDIT (110 REQUIRED, 40 MINOR). Claude opened the evidence of each and
+  corrected the text.
+- Last round 1: the same helper letter read each finding to its end and compared it with the corrected text at every place (present,
+  complete, supported, no contradiction): 132 confirmed, 18 open. The column "places" is the helper's own (AU, AUDIT, IF, IS-file or a
+  record ID; line numbers are those of the text of round 1).
+- 39 further points came out of round 1 (F-), 7 out of round 2 (G-), 5 out of round 3 (H-); round 4 left none. Many of them correct words that a
+  helper had proposed itself. A script joined this file from the helpers' files; it judged nothing.
+
+PART 1: THE 150 FINDINGS
+Fields: finding | grade | record or section | result | places read by the helper
+A-001 | REQUIRED | SD-07, actual behaviour; DG-S047 (note for section 8) | confirmed in round 1 | AU SD-07 (AU:417), SD-15 (AU:521), section 8 (AU:1145); IF IS-334, IC-02
+A-002 | REQUIRED | SD-07, result, reading 2; INT IS-036, IS-197 (cited by), IC-02 | confirmed in round 1 | AU SD-07 intended behaviour, result (AU:415, 419), 10.2 KD-1; IF IS-036, IS-120, IS-189, IS-197, IS-205, IC-02
+A-003 | REQUIRED | SD-33 (row), SD-06 (MATCH part), section 8 ("No statement of the STUDY was found to be wrong": DG-S042) | confirmed in round 1 | AU SD-33, SD-06 MATCH part, section 8 (DG-S042)
+A-004 | REQUIRED | SD-06, intended behaviour | confirmed in round 1 | AU SD-06 intended behaviour; IF IS-335, IS-336
+A-005 | REQUIRED | SD-08, interpretation and severity | left open in round 1; closed by F-A04, G-A01, H-A01; round 4 | AU SD-08 behaviour and severity (AU:430, 433), against CW-11 (AU:971) and OF-S040
+A-006 | REQUIRED | SD-01, actual behaviour | confirmed in round 1 | AU SD-01 behaviour
+A-007 | REQUIRED | SD-01, interpretation and severity | confirmed in round 1 | AU SD-01 behaviour, evidence, severity
+A-008 | MINOR | SD-01, actual code path | confirmed in round 1 | AU SD-01 code path
+A-009 | REQUIRED | SD-35 (row) | confirmed in round 1 | AU SD-35, fourth cell
+A-010 | REQUIRED | SD-34 (row) | confirmed in round 1 | AU SD-34
+A-011 | REQUIRED | SD-37 (row) | confirmed in round 1 | AU SD-37
+A-012 | REQUIRED | SD-38 (row) | confirmed in round 1 | AU SD-38, 13.1; JR-13
+A-013 | REQUIRED | SD-42 (row); INT IS-251 (cited by) | confirmed in round 1 | AU SD-42 (half-sentence gone), SD-41 (now cites it); IF IS-251 (only SD-41)
+A-014 | REQUIRED | SD-10, actual behaviour (a missed part); SD-43, last cell | left open in round 1; closed by F-A17; round 2 | AU SD-10 behaviour and label test, SD-43
+A-015 | REQUIRED | SD-10, actual behaviour | confirmed in round 1 | AU SD-10 behaviour
+A-016 | REQUIRED | SD-03, title (and section 11) | confirmed in round 1 | AU SD-03 title, section 11
+A-017 | REQUIRED | SD-11, cross-reference and actual behaviour (a repeated finding) | confirmed in round 1 | AU SD-11 behaviour and cross-reference
+A-018 | REQUIRED | IC-01 | confirmed in round 1 | IF IC-01
+A-019 | REQUIRED | IC-07 | confirmed in round 1 | IF IC-07
+A-020 | REQUIRED | SD-14, intended behaviour | confirmed in round 1 | AU SD-14; IF IS-260, IC-06
+A-021 | REQUIRED | SD-09, title (and section 11), actual behaviour, severity | confirmed in round 1 | AU SD-09 title, behaviour, severity, cross-reference; section 11; 4.1 (AU:194) and section 9 (AU:1166), row A12; JR-33, CW-42, 10.1 Q-01
+A-022 | REQUIRED | SD-04, category line and actual behaviour | confirmed in round 1 | AU SD-04 category, behaviour, section 11
+A-023 | REQUIRED | SD-07, actual behaviour and severity | confirmed in round 1 | AU SD-07 behaviour, severity
+A-024 | REQUIRED | SD-06, actual behaviour and severity | left open in round 1; closed by F-A02 (round 2); an older part of the same sentence: G-A02, H-A02; round 4 | AU SD-06 behaviour (AU:404) and severity (AU:407), against CW-09, SD-32
+A-025 | REQUIRED | SD-02, actual code path and interpretation | confirmed in round 1 | AU SD-02 code path, behaviour, 5.5; section 8 (DG-S005)
+A-026 | REQUIRED | SD-01, intended behaviour ("No source names a check of the content before an installation."); INT 2.10 | confirmed in round 1 | AU SD-01; IF IS-337
+A-027 | REQUIRED | SD-35, last cell ("what it does not check: SD-03, SD-10"); DG-S012 | left open in round 1; closed by F-A03; round 2 | AU SD-35, last cell (AU:538), against SD-05, JR-35
+A-028 | REQUIRED | SD-30 or CW-09: a missed case (latent) | confirmed in round 1 | AU CW-09 (AU:945)
+A-029 | MINOR | SD-04, intended behaviour; IC-03; IS-286 | confirmed in round 1 | AU SD-04; IF IS-286, IC-03
+A-030 | MINOR | SD-05; IS-005 | confirmed in round 1 | AU SD-05; IF IS-005
+A-031 | MINOR | SD-12; IS-203 | confirmed in round 1 | AU SD-12; IF IS-203
+A-032 | MINOR | SD-13, actual behaviour | confirmed in round 1 | AU SD-13
+A-033 | MINOR | SD-15; DG-S047 (note for section 8) | left open in round 1; closed by F-A05; round 2 | AU SD-15 (right), section 8, DG-S047 (AU:1145)
+A-034 | MINOR | SD-41 | confirmed in round 1 | AU SD-41
+A-035 | REQUIRED | AUDIT 1.4 ("no database, log, marker or crontab taken from a machine is in the baseline (SI-S031) ... So (...) | confirmed in round 1 | AU 1.4, 13.1, JR-17, section 8; IF IS-250
+A-036 | REQUIRED | section 3, "What the sources agree on" | left open in round 1; closed by F-A01; round 2 | AU section 3, "What the sources agree on" (AU:162), against JR-36, CW-37
+A-037 | REQUIRED | section 3, "Where no source was found"; IS-271 | left open in round 1; closed by F-A18; round 2 | AU section 3 (AU:164), JR-10; IF IS-271
+A-038 | REQUIRED | SD-07, result, reading 1 | confirmed in round 1 | AU SD-07 result; IF IS-338
+A-039 | REQUIRED | SD-02, title, result, severity; section 11; section 12 | confirmed in round 1 | AU SD-02 title, result, severity, section 11, section 12 (own count: 5 latent, SD 4)
+A-040 | REQUIRED | SD-11, title, actual behaviour, severity | confirmed in round 1 | AU SD-11 title, behaviour, severity, section 11
+A-041 | REQUIRED | section 8, first bullet | confirmed in round 1 | AU section 8, first bullet (DG-S055)
+A-042 | MINOR | section 2.3 | confirmed in round 1 | AU 2.3
+A-043 | MINOR | INT section 1, "Cited by" | left open in round 1; closed by F-A09; round 2 | IF section 1 (IF:15)
+A-044 | MINOR | SD-10, interpretation on `--bootstrap` | confirmed in round 1 | AU SD-10; IF IS-339
+A-045 | REQUIRED | SD-07, actual behaviour (a missed part); CW-09 quotes the same sentence as intent | confirmed in round 1 | AU SD-07 behaviour
+A-046 | MINOR | SD-32 (row) | confirmed in round 1 | AU SD-32
+A-047 | MINOR | SD-14, actual behaviour; IC-08 | confirmed in round 1 | AU SD-14; IF IC-08
+B-001 | REQUIRED | JR-10, "Area and flow" | confirmed in round 1 | AUDIT L685 (JR-10), L563, L1235, L1141
+B-002 | REQUIRED | section 6.1 | confirmed in round 1 | AUDIT L563 (6.1)
+B-003 | REQUIRED | JR-02, "Actual behaviour" | confirmed in round 1 | AUDIT L585, L581, title L580 and L1227
+B-004 | REQUIRED | JR-02, "Actual behaviour", last sentence | confirmed in round 1 | AUDIT L585; CW-09 (L945) and CW-03 agree
+B-005 | REQUIRED | JR-09, "Actual behaviour" | confirmed in round 1 | AUDIT L676 (JR-09); CW-12 (L984) agrees
+B-006 | REQUIRED | JR-10, "Actual behaviour" | confirmed in round 1 | AUDIT L689 (JR-10); JR-39 L814 agrees
+B-007 | REQUIRED | JR-01, JR-03 and JR-30 "Intended behaviour"; intent-sources section 2 and IC-10, IC-12; Q-02 | confirmed in round 1 | AUDIT L570 (JR-01), L596 (JR-03), L805 (JR-30), L1183 (Q-02); IS-file L224 (IS-323), L378 (IC-10), L380 (IC-12)
+B-008 | REQUIRED | JR-40, last column | confirmed in round 1 | AUDIT L815 (JR-40); JR-15 L758, section 9 row A15 (L1168) agree
+B-009 | REQUIRED | JR-04, title, "Actual behaviour" (and the title in section 11) | confirmed in round 1 | AUDIT L611, L609, L606 (JR-04), L817 (JR-42), L971 (CW-11), title in section 11 L1229
+B-010 | REQUIRED | JR-06, "Actual behaviour" | confirmed in round 1 | AUDIT L637 (JR-06)
+B-011 | REQUIRED | JR-11, "Actual behaviour" | confirmed in round 1 | AUDIT L702 (JR-11)
+B-012 | REQUIRED | JR-05, title and "Actual behaviour" (and the title in section 11) | confirmed in round 1 | AUDIT L619, L624 (JR-05), title in section 11 L1230, section 8 L1146, 4.1 L183, L195, L209
+B-013 | REQUIRED | JR-12, "Actual behaviour" | confirmed in round 1 | AUDIT L715 (JR-12), L191 (4.1, A06 XA-05), L720
+B-014 | REQUIRED | JR-16, "Actual behaviour" | confirmed in round 1 | AUDIT L767 (JR-16)
+B-015 | REQUIRED | JR-08, "Result and classification" (with sections 1, 10.2 and 12) | left open in round 1; closed by F-B07, G-B02; round 3 | AUDIT L658, L661, L663, L665, L669 (JR-08), L49 (1.6), L1197 (KD-8), L1233, section 12
+B-016 | REQUIRED | JR-07 "Evidence" against section 13.1 | confirmed in round 1 | AUDIT L651 (JR-07), L780, L781, L786 (JR-17), L1186 (Q-05), L1279 (13.1)
+B-017 | REQUIRED | JR-10, title and "Issue category" (with sections 2.4 and 11) | confirmed in round 1 | AUDIT L684, L686, L687, L689, L694 (JR-10), L181 (4.1, A03 G-27), L164 (section 3), table 2.4, L1235
+B-018 | REQUIRED | JR-04, title, category and cross-reference (with section 11, L1188) | left open in round 1; closed by F-B02, F-B04; round 2 | AUDIT L606, L608, L616 (JR-04), L1229 (section 11), L1298 (13.3 point 5): right; L190 (4.1, A06 WD-15) and L809 (JR-34) still give the unread answer to JR-04
+B-019 | REQUIRED | JR-07 and JR-08, "Cross-reference" | confirmed in round 1 | AUDIT L655 (JR-07), L668 (JR-08)
+B-020 | REQUIRED | section 9 | confirmed in round 1 | AUDIT L1155-1172 (section 9), L826 (6.5)
+B-021 | MINOR | IC-10; JR-01 "Intended behaviour"; Q-02 | confirmed in round 1 | IS-file L293 (IS-324), IS-224, L378 (IC-10); AUDIT L570 (JR-01), L1183 (Q-02)
+B-022 | REQUIRED | intent-sources IC-14 | confirmed in round 1 | IS-file L382 (IC-14)
+B-023 | MINOR | intent-sources IC-15 | confirmed in round 1 | IS-file L383 (IC-15)
+B-024 | REQUIRED | section 8, last sentence; section 4.1, row A03 J-11 | confirmed in round 1 | AUDIT L1146, L1151 (section 8), L183 (4.1, A03 J-11)
+B-025 | REQUIRED | missed issue (entry part of a scheduled program; near JR-06) | confirmed in round 1 | AUDIT L788-799 (JR-18), L49, L63, L131, L1168, L1199 (KD-10), L1243, table 2.4, section 12, 13.2, 13.3; IS-file L175 (IS-326)
+B-026 | REQUIRED | JR-02, "Result and classification" (with sections 1.6, 10.2 and 12) | left open in round 1; closed by F-B01, F-B11, G-B01 (round 3), H-A03; round 4 | AUDIT L580, L587, L591 (JR-02), L49, L1196 (KD-7), L1227, section 12: contested, with both readings; the scope of reading 2 is too wide
+B-027 | MINOR | JR-01, "Result and classification" | confirmed in round 1 | AUDIT L574 (JR-01)
+B-028 | MINOR | section 6.4 | confirmed in round 1 | AUDIT L822 (6.4) against JR-01 to JR-18 and JR-30 to JR-43
+B-029 | MINOR | JR-10 and JR-15, code lines | confirmed in round 1 | AUDIT L750, L753 (JR-15); JR-10 has no such line any more (B-017)
+B-030 | MINOR | JR-14, "Actual behaviour" | confirmed in round 1 | AUDIT L741 (JR-14)
+B-031 | MINOR | section 4.1, row A03 J-22 | confirmed in round 1 | AUDIT L207 (4.1, A03 J-22), L728 (JR-13)
+B-032 | MINOR | sections 4.1 and 10.3 against each other and against the records | confirmed in round 1 | AUDIT 4.1 to 4.3 (L170-324) against 10.3 (L1203)
+B-033 | REQUIRED | JR-03, "Actual behaviour" and "Severity" (the record says "another year or a damaged file") | confirmed in round 1 | AUDIT L593, L598 (JR-03), L1228
+B-034 | REQUIRED | JR-14 "Owner" against section 9 (row A03) and section 6.5 | confirmed in round 1 | AUDIT L745 (JR-14), L1239, L1161 (section 9), L826 (6.5)
+B-035 | MINOR | JR-30 | confirmed in round 1 | AUDIT L805 (JR-30)
+B-036 | MINOR | intent-sources section 4, row "24-Jun-2026" | confirmed in round 1 | IS-file section 4, row 24-Jun-2026
+B-037 | MINOR | intent-sources section 4, first line | confirmed in round 1 | IS-file section 4, first line
+B-038 | REQUIRED | JR-02, "Intended behaviour"; intent-sources section 2.4 and IC-11 | confirmed in round 1 | IS-file L137 (IS-325), L379 (IC-11); AUDIT L583 (JR-02)
+B-039 | REQUIRED | section 2.5, table (row HT) and last sentence; section 4.3 | confirmed in round 1 | AUDIT L147-157 (2.5), L324 (4.3)
+B-040 | MINOR | JR-14, "Actual behaviour" (or JR-06) | confirmed in round 1 | AUDIT L741 (JR-14)
+B-041 | REQUIRED | JR-33 (MATCH), code and cross-reference | confirmed in round 1 | AUDIT L808 (JR-33), L822 (6.4), L971 (CW-11)
+B-042 | REQUIRED | JR-02, "Result and classification" and "Cross-reference"; IC-11 ("recorded as …"); section 6.4 | confirmed in round 1 | AUDIT L587, L590 (JR-02), L822; IS-file L379 (IC-11)
+B-043 | REQUIRED | JR-04, "Actual behaviour" and "Cross-reference" (also CW-11, the common cause of the watchers) | confirmed in round 1 | AUDIT L611, L616 (JR-04), L971 (CW-11), L822, 7.4
+B-044 | MINOR | JR-05 and JR-08, "Cross-reference" (with section 6.4) | confirmed in round 1 | AUDIT L629 (JR-05), L668 (JR-08), L822
+B-045 | REQUIRED | JR-11, "Actual behaviour" (with section 8 and B-024) | confirmed in round 1 | AUDIT L702, L707 (JR-11), L1147 (section 8), L822
+B-046 | REQUIRED | JR-04, "Actual behaviour" ("the job's own log says that all went well") | confirmed in round 1 | AUDIT L611 (JR-04)
+B-047 | REQUIRED | CW-06, "Actual behaviour" (part CW; found with B-045) | confirmed in round 1 | AUDIT L906, L911 (CW-06), L1147
+B-048 | REQUIRED | JR-17, "Actual behaviour" and "Evidence" | left open in round 1; closed by F-B03; round 2 | AUDIT L780, L781 (JR-17)
+B-049 | MINOR | intent-sources IC-13 | confirmed in round 1 | IS-file L381 (IC-13)
+B-050 | REQUIRED | missed weakness; JR-11, title (also in section 11) and "Actual behaviour" | confirmed in round 1 | AUDIT L697, L702, L703, L707 (JR-11), L1236
+B-051 | REQUIRED | JR-10, "Intended behaviour" ("No source was found for a time limit, a retry or the days on which the machine (...) | confirmed in round 1 | AUDIT L583 (JR-02), L687 (JR-10); IS-file L176 (IS-327), L255 (IS-348), L379 (IC-11)
+B-052 | REQUIRED | JR-04, "Intended behaviour" ("No source says what should happen to the answer"); intent-sources section 2 | confirmed in round 1 | AUDIT L609 (JR-04); IS-file L177 (IS-328)
+B-053 | REQUIRED | JR-08, "Intended behaviour" and "Result and classification"; JR-14, "Evidence"; intent-sources section 2 | confirmed in round 1 | AUDIT L661, L665 (JR-08), L742 (JR-14); IS-file L294 (IS-329)
+B-054 | REQUIRED | JR-15, KNOWN DEFECT test, "Intended behaviour" and "Cross-reference"; intent-sources section 2 | confirmed in round 1 | AUDIT L749, L752, L755, L757, L758, L759 (JR-15), L48 (1.6, the new sentence), L49, L1198 (KD-9), L1240, section 12; IS-file L295 (IS-330)
+B-055 | REQUIRED | JR-12, "Intended behaviour"; intent-sources section 2 | confirmed in round 1 | AUDIT L713, L715, L720 (JR-12); IS-file L178 (IS-331), L179 (IS-332)
+B-056 | MINOR | JR-05, "Intended behaviour"; IC-14; intent-sources section 2 | confirmed in round 1 | AUDIT L622 (JR-05); IS-file L296 (IS-333), L382 (IC-14)
+C-001 | REQUIRED | CW-04, title, and its row in section 11 | confirmed in round 1 | CW-04 title, behaviour; s11
+C-002 | REQUIRED | CW-04, actual behaviour | confirmed in round 1 | CW-04 behaviour; SD-11
+C-003 | REQUIRED | CW-05, title and actual behaviour, its row in section 11; CW-34, area | left open in round 1; closed by F-C01, G-C02; round 3 | CW-05 title, behaviour; s11; CW-34; 7.5
+C-004 | REQUIRED | CW-05, intended behaviour, KNOWN DEFECT test and result; intent-sources file, section 2.12 or 2.8 (missing (...) | left open in round 1; closed by F-C05; round 2 | CW-05 intended, result; IS-340, IS-341, IS-349
+C-005 | REQUIRED | CW-16, title, and its row in section 11 | confirmed in round 1 | CW-16 title; s11
+C-006 | REQUIRED | CW-09, title, actual behaviour, and its row in section 11 | confirmed in round 1 | CW-09 title, behaviour; s11
+C-007 | REQUIRED | CW-44 (MATCH) against CW-04 (ISSUE), IS-080 | confirmed in round 1 | CW-44; CW-04
+C-008 | REQUIRED | missed weakness, belongs to CW-12 (or a record of its own) | confirmed in round 1 | CW-12
+C-009 | REQUIRED | CW-20, actual behaviour | confirmed in round 1 | CW-20 behaviour
+C-010 | REQUIRED | CW-15, title, actual behaviour, severity | confirmed in round 1 | CW-15 title, path, behaviour, severity; s11
+C-011 | REQUIRED | CW-08, title and severity | confirmed in round 1 | CW-08
+C-012 | REQUIRED | CW-17, KNOWN DEFECT test (and KD-5 in section 10.2, if it repeats the ground) | left open in round 1; closed by F-C06; round 2 | CW-17 result; KD-5
+C-013 | REQUIRED | CW-39 (MATCH) and IC-21, intended behaviour | confirmed in round 1 | CW-39, CW-19, IC-21
+C-014 | REQUIRED | CW-04, intended behaviour and KNOWN DEFECT test; intent-sources file (missing sources) | confirmed in round 1 | CW-04, IS-343, IC-24, section 3
+C-015 | REQUIRED | section 13.1, third gap; IS-250; CW-44 | confirmed in round 1 | 13.1, IS-250, CW-44, JR-17, 1.4
+C-016 | REQUIRED | missed weakness, belongs to CW-05 (JR-10 speaks of the afternoon only) | confirmed in round 1 | CW-05 behaviour (the wait)
+C-017 | REQUIRED | CW-35 (MATCH), code path and behaviour; CW-19 | confirmed in round 1 | CW-35, CW-19
+C-018 | REQUIRED | CW-01, actual behaviour (missed) | confirmed in round 1 | CW-01
+C-019 | REQUIRED | CW-08 (missed part), CW-35 | confirmed in round 1 | CW-08, CW-35
+C-020 | REQUIRED | CW-03, intended behaviour and KNOWN DEFECT test; Q-04 | confirmed in round 1 | CW-03, Q-04, IS-345, IC-23, IS-015
+C-021 | REQUIRED | IC-22; IC-04, CW-02 | confirmed in round 1 | IC-04, IC-22, IS-342, CW-02, CW-16
+C-022 | REQUIRED | section 7.5; section 9 | confirmed in round 1 | 7.5; section 9 against the owner lines
+C-023 | REQUIRED | CW-20, KNOWN DEFECT test, reading 2 | confirmed in round 1 | CW-20 reading 2, IS-344, KD-6
+C-024 | REQUIRED | section 13.1, first gap, against JR-07 and JR-17 | confirmed in round 1 | 13.1, JR-07, JR-17, Q-05
+C-025 | REQUIRED | section 10.1, Q-04 | confirmed in round 1 | Q-04
+C-026 | REQUIRED | section 10.3 against sections 4.1, 4.3 and the records | confirmed in round 1 | 10.3 against 4.1, 4.2, 4.3 (27 entries)
+C-027 | REQUIRED | IS-081 | confirmed in round 1 | IS-081
+C-028 | MINOR | CW-01, KNOWN DEFECT test, the two readings; intent-sources file | confirmed in round 1 | CW-01, KD-3, IS-346, IS-347
+C-029 | MINOR | CW-11, title, actual behaviour | left open in round 1; closed by F-C02; round 2 | CW-11 title, behaviour
+C-030 | MINOR | CW-02, CW-03, CW-13, CW-17, CW-18: words wider than the facts of the same record | confirmed in round 1 | CW-02, CW-03, CW-13, CW-17, CW-18
+C-031 | MINOR | CW-16, area, actual behaviour, severity | confirmed in round 1 | CW-16
+C-032 | MINOR | CW-38 (MATCH), evidence OF-S026 | confirmed in round 1 | CW-38
+C-033 | MINOR | section 10.1, Q-01 | confirmed in round 1 | Q-01
+C-034 | MINOR | IC-10, Q-02 (source not named) | confirmed in round 1 | IS-324, IC-10, JR-01, Q-02
+C-035 | MINOR | IS-234 and its use in CW-03, JR-07, CW-16 | left open in round 1; closed by F-C04; round 2 | IS-234, IC-22, JR-07, JR-08, CW-16, CW-03
+C-036 | REQUIRED | CW-20, title, result ("ISSUE (A16's part: the raw reading and the silent loss of the table)") | confirmed in round 1 | CW-20 title, result; 4.1 row A07 SL-05; 4.3 row SL-04; s11
+C-037 | REQUIRED | missed issue, `scripts/cron_officer.py`, option `--as-of-date` (JR-14 has only the row that such a run writes) | left open in round 1; closed by F-C03 (round 2), F-C07, G-C03; round 3 | CW-21; s11; IS-243, IS-350
+C-038 | MINOR | CW-44 (MATCH), CW-04 | confirmed in round 1 | CW-44
+C-039 | MINOR | CW-19, actual behaviour; intent-sources file (no row) | confirmed in round 1 | CW-19, IS-342
+C-040 | MINOR | section 8, first note (outside my part, seen in passing) | confirmed in round 1 | section 8
+C-041 | REQUIRED | missed weakness, belongs to CW-20 (or CW-44, which only cites OF-S055) | confirmed in round 1 | CW-20 (the evening's sizing line)
+C-042 | REQUIRED | CW-18, actual behaviour | confirmed in round 1 | CW-18
+C-043 | REQUIRED | CW-32, CW-17, CW-03: wrong lines | confirmed in round 1 | CW-32, CW-17, CW-03
+C-044 | REQUIRED | CW-06, severity | confirmed in round 1 | CW-06 severity
+C-045 | REQUIRED | CW-20, actual behaviour | confirmed in round 1 | CW-20
+C-046 | MINOR | CW-37 (MATCH), CW-19 | confirmed in round 1 | CW-37, CW-19
+C-047 | MINOR | CW-06, intended behaviour and KNOWN DEFECT test; CW-01; IS-231 | confirmed in round 1 | IS-231, CW-01, CW-06
+
+PART 2: THE 51 POINTS OF ROUNDS 1 TO 3
+Fields: point | grade | place | what was wrong (shortened) | how the later rounds read it
+Claude's own choices where a proposal was not taken word for word: F-B04 (way 2 of two that the helper gave: the result stays, with its
+reason); F-A16, F-B10, F-C09 (section 13.2 without numbers of findings, the slips in the review request); H-A02, H-B01, H-B02 (the list of who
+speaks next in SD-06 is struck instead of completed); H-A01 ("at most by the watchdog"). The helpers confirmed each choice in round 4 or 2.
+F-A01 | REQUIRED | AU section 3, "What the sources agree on" (AU:162) | "(for a job judged by its marker alone: information only)" is not what the sources agree on. Only the texts about the officer want information for a missing marker (IS-027, IS-059, IS-191); the drift check is to flag it ("a marker job that genuinely didn't (...) | round 2: confirmed
+F-A02 | REQUIRED | AU SD-06, actual behaviour (AU:404) and severity (AU:407) | "the notice comes at the latest on the next evening of a trading day" lacks a condition. When the new registry only disables a job, its old line runs on and nothing reports it: the comparison knows the names of all jobs, the disabled ones included, and looks (...) | round 2: confirmed
+F-A03 | REQUIRED | AU SD-35, last cell (AU:538) | "without effect at today's values, ... a marker of two jobs" is wrong: both database clean-up jobs carry the marker `db_retention` today, and SD-05 (AU:391) states the effect: the Sunday run writes the marker of the other job. JR-35 (AU:810) points to it as (...) | round 2: confirmed
+F-A04 | MINOR | AU SD-08, actual behaviour (AU:430) and severity (AU:433) | "a lasting one is noticed by the watchdog alone" holds for a lasting fault of `.env` only. The sentence speaks of both faults of the title, the change of folder and `.env`. When the folder itself cannot be entered, the watchdog does not start either: its unit (...) | round 2: open, the rest is G-A01
+F-A05 | MINOR | AU section 8, DG-S047 (AU:1145) | "later and further records from the machine exist, from 05-Jul to 06-Aug-2026": the record of 06-Aug-2026 stands in the STUDY already (DG-S047: "in August 2026 with 46 command lines"; SI-S050 (a)). What the STUDY lacks and SD-07 and SD-15 use are the records (...) | round 2: confirmed
+F-A06 | REQUIRED | AU SD-01, title (AU:334) and the same title in section 11 (AU:1211) | "a registry that every other reader refuses" is a wrong fact. Only the readers that use `CronRegistry.load` refuse it. The dashboard has a third reader, which refuses nothing and returns what it can read, and the drift check's second pass and the officer's (...) | round 2: confirmed
+F-A07 | MINOR | AU 2.5, last sentence (AU:157) | The list of the statements that are not cited and state other facts lacks SI-S051 (what the older technical records say about this topic and where they do not agree with the baseline); that is neither the method nor a count. The table above it is right. | round 2: confirmed
+F-A08 | MINOR | AU section 8, "Facts that the STUDY does not state are used here:" (AU:1149) | It reads as the full list and names two facts. The corrected AUDIT uses more, and the line was not brought up to date: JR-18 is new and says itself "no statement of the STUDY holds it" (AU:794); SD-14 has the history of the four private lines in the committed (...) | round 2: confirmed
+F-A09 | MINOR | IF section 1, "Cited by" (IF:15) | The rule says that "section 4" stands in the cell where section 4 names the row. The last sentence of section 4 (IF:409) names IS-310 to IS-322; their 13 cells (IF:349-361) do not have it. The eight rows of the table of section 4 have it. The words came from (...) | round 2: confirmed
+F-A10 | MINOR | IF IS-348 (IF:255) | "the operator starts it by hand, from the PC or "on VM directly"": on the PC the documents name two other programs, not the refresh job; only on the machine is the job's own program started. The cited lines of the second document name both ways too. | round 2: confirmed
+F-A11 | MINOR | AU 1.6, "Contested" (AU:48) | "as in the A12 AUDIT": the A12 AUDIT says this for "a second event in a short time window" only. Here the two readings are used for any further event, for example in JR-15. The rule itself is applied evenly; only the reference says too much. | round 2: confirmed
+F-A12 | MINOR | AU SD-04, result (AU:380), and SD-12, result (AU:484) | The reason given is only "(a) fails (no mechanism ...)". JR-07 (AU:652) and CW-17 (AU:1051) give the same kind of case a second reading, in which the judgement that is wrong at every run is itself the mechanism. On that reading too no label is due, but for a (...) | round 2: confirmed
+F-A13 | MINOR | IF IS-271 (IF:318) | The range L201-214 begins inside rule 3.5 ("No Auto-Overwrite Rule"); rule 3.6, from which every quoted word comes, stands at L203-214. | round 2: confirmed
+F-A14 | MINOR | AU SD-10, result (AU:458); the same in CW-09, result (AU:947), which is part CW | The result line gives "FACT; HISTORICAL", while the record holds a sentence that is marked INTERPRETATION (SD-10: `--bootstrap` would stop at the baseline; CW-09: the job that would be reported as "NOT in registry", added with the correction). Document 04, (...) | round 2: confirmed
+F-A15 | MINOR | AU CW-09, actual behaviour (AU:945); part CW, found when I tested F-A02 | "HISTORICAL: on 29-Aug-2026 the machine held a line of the job that the registry had disabled (DG-S047)" stands there as an example of a difference that the comparison does not see. It is none: the commit that disabled the job was not pushed yet ("PENDING (...) | round 2: confirmed
+F-A16 | MINOR | AU 13.2, "What was done" (AU:1287) and "The last rounds" (AU:1289); part of helper C, but it is about my findings | "none was found wrong, and all were applied, some in a shorter form": the findings themselves hold, but the wording that I had proposed in seven of them was not right in every part and stood in the text until this round (F-A01, F-A02, F-A03, F-A04, F-A09, (...) | round 2: confirmed
+F-A17 | MINOR | AU SD-10, result (AU:458) | "for the three settings of the officer (b) fails (a gate that is by its own text a stub)": the stub is the time gate of the briefing, so this reason fits `morning_briefing_time` only. The evening floor and the gap have a mechanism of their own, (...) | round 2: confirmed
+F-A18 | MINOR | AU section 3, "Where no source was found" (AU:164) | "a time limit, a retry or the days on which the machine was off (JR-10; for the shadow recorder a source exists)" says more than JR-10 (AU:687). JR-10 speaks of a time limit or a retry "of a line", and it names a second source beside the one for the shadow (...) | round 2: confirmed
+F-B01 | REQUIRED | AUDIT L587 (JR-02, Result) and L1196 (10.2, KD-7) | Reading 2 is stated for all 23 scripts ("every run from the shell meets it, the texts name the case, and on a day without trading it does no work, against each source that speaks of runs by hand"). Three points are wrong. (1) The record itself names a source (...) | round 2: open, the rest is G-B01, G-C01
+F-B02 | REQUIRED | AUDIT L190 (4.1, row A06 WD-15, third cell) and L809 (JR-34, last cell) | Both say that the unread answer of the helper is JR-04. JR-04 itself says that "the answer that nobody reads" is counted in A03 Q-20 and that "this record adds the officer's reading" (L616; 13.3 point 5, L1298, says the same). Two leftovers of B-018, a (...) | round 2: confirmed
+F-B03 | REQUIRED | AUDIT L780 (JR-17), the first file named | "`docs/MASTER_PENDING_01-Aug-2026.md` L210-211" is given as the place of numbers of runs by result. L210 is empty and L211 is the head of the entry; the numbers ("38 runs = 33 SUCCESS/4 FAILED/1 SKIPPED") stand in L212-213. | round 2: confirmed
+F-B04 | REQUIRED | AUDIT L613 (JR-04, Result), with L606, L612, L617 and the counts | Since B-018 the record holds the officer's judgement (title L606; L616: "this record adds the officer's reading"), but the test still speaks of the helper only: "not considered (no mechanism for the case; "never raises" works as written)". For the officer's (...) | round 2: confirmed
+F-B05 | MINOR | AUDIT L193 (4.1, row A08 VO-08, third cell) | "ISSUE: the same pattern in every script with the common guard" does not name the contested reading of JR-02, which stands "on the question of" this very record (L587), while the like rows name theirs (L176, L182, L205); and what is the same in every script (...) | round 2: open, the rest is G-B01, G-C01
+F-B06 | MINOR | AUDIT L609 (JR-04, Intended behaviour) | "Two texts want a heartbeat that fails to be swallowed, so that it never changes the job's result" can be read as the opposite of what the texts say (a heartbeat that does not manage to be swallowed). | round 2: confirmed
+F-B07 | REQUIRED | AUDIT L661 (JR-08, Intended) against L665 (JR-08, Result); L665, last sentence | (1) "a monitored job without a sign is a missed one (IS-234, IS-060)" is wider than the two texts: IS-060 speaks of "a genuinely missed job", IS-234 says that the officer flags the job "MISSED if it does not run". Read as it stands, two sources want MISSED (...) | round 2: open, the rest is G-B02
+F-B08 | MINOR | AUDIT L780 (JR-17), "(17 of 31 jobs done, three missed; IS-250)" | The number 31 stands in no text that IS-250 names; it stands only in the head of the per-task table of the saved dry run itself ("PER-TASK BREAKDOWN (31 jobs)"). The row IS-250 gives 17 done, 3 missed and 1 (pending). | round 2: confirmed
+F-B09 | MINOR | AUDIT L704 (JR-11, Result), L717 (JR-12, Result) and L743 (JR-14, Result) | Facts that came in with the check stand outside the test of the same record. JR-11: the two jobs that run many times a day and whose marker keeps the last run only (title, L702); the test names the probe and the exit codes only. JR-14: the second status of (...) | round 2: confirmed
+F-B10 | REQUIRED | AUDIT L1290 (13.2, Disclosures) | The sentence is overtaken by my own slips in this round (part 5): "helper B started Python twice with an empty input" is now three times, and a fourth such command was stopped by the permission check before it ran; two more searches of mine ran without the (...) | round 2: confirmed
+F-B11 | REQUIRED | AUDIT L583 (JR-02, Intended) and L587 (JR-02, last sentence); IS-file section 2.6 and L379 (IC-11) | A source is missing in both files; it names the case for two of the 23 scripts in words of the command line. The change FIX-180 (16-Jun-2026) gave both programs a weekend check of their own and left runs with an explicit date out of it: "Explicit historical (...) | round 2: confirmed
+F-C01 | REQUIRED | CW-05, title (L888) and actual behaviour (L893); section 11, row CW-05 (L1248) | "a later phase that did not report raises nothing" (title) and "a phase B or C that did not report raises nothing" are too wide (the words came from my finding C-003). A phase that broke off with an error did not report either, but its crontab line writes a (...) | round 2: open, the rest is G-C02
+F-C02 | REQUIRED | CW-11, actual behaviour (L971), code path, cross-reference | "its text stands in the job's log only, with a line on the failed sending", and by "the same holds" also for a CRITICAL with Telegram switched off or not configured, is wrong for a part of the cases (it rests on point (1) of my finding C-029, which was (...) | round 2: confirmed
+F-C03 | REQUIRED | CW-21, result (L1103), title, Rama field; section 11, row CW-21 (L1264); sections 1.6, 10.2, 12, 13.2, 13.3 | The ground of the label does not meet the rule. By 1.6 (c) asks for "the code or a source"; the record says only that "no text of the officer" promises it. But its own field "Intended behaviour" quotes a source that counts on it (the lost evening report of (...) | round 2: confirmed
+F-C04 | MINOR | CW-03, intended behaviour (L865) | "a monitored job is flagged "MISSED if it does not run — an active alarm on absence" (IS-234)" makes a sentence on one job a rule for all; the row IS-234 now says so ("for `system_manager_eod`"). C-035 named this place. The general rule stands in IS-178, (...) | round 2: confirmed
+F-C05 | MINOR | IS-340 (sources, L180) and CW-05, intended behaviour (L891) | "the status of phases A and B "surfaces in the Cron Officer briefing banner"" and "the status of its phases in the officer's banner (IS-340)": the source speaks only of "Phase A/B clean runs", whose status surfaces there because they send no message; a (...) | round 2: confirmed
+F-C06 | MINOR | CW-17, actual behaviour (L1049) | "when the live crontab cannot be read, every script is listed as a difference and sent" can be taken for the wrong one of two cases: the code's own words "Could not read crontab" stand for a program that cannot be started or gives no answer in ten seconds, (...) | round 2: confirmed
+F-C07 | REQUIRED | CW-21, title "(ISSUE (minor))", result, severity (L1104); section 11, row CW-21; section 12 | "minor" does not agree with section 1.6 ("the case changes no ... alert"), and its ground there ("no scheduled report uses the option") is another one. Without `--dry-run` the report for the past day is sent as the officer's evening message, and a job that (...) | round 2: open, the rest is G-C03
+F-C08 | MINOR | CW-06, actual behaviour (L906), code path, evidence (a changed line) | "a failed alert file and a failed Telegram call are log lines" is exact for the alert file only. The officer logs `cron_officer.telegram_failed` only when the call raises an error; a sending that fails raises none, `send()` returns an answer with success (...) | round 2: confirmed
+F-C09 | REQUIRED | 13.2, "What was done" (L1287) and "Disclosures" (L1290) | "none was found wrong, and all were applied" does not describe the state at submission: single points of my findings C-003, C-029 and C-037 were wrong, and those of C-004 and C-012 too wide (F-C01, F-C02, F-C03, F-C05, F-C06, F-C07). "In the check some (...) | round 2: confirmed
+F-C10 | REQUIRED | CW-11, code path (L970, a changed line) and area (L967) | The lines given for the registry that does not load, "OFF L870-876", hold the option `--as-of-date` and the start of the `try`; the end that the record describes, the line on the output and the 1, stands in L877-879, outside the range. The missing database is (...) | round 2: confirmed
+G-A01 | REQUIRED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433) | "then only the watchdog can speak" and "a lasting fault of `.env` is noticed by the watchdog alone" (my own wording: A-005, kept in F-A04) are too wide. Outside cron the security watcher looks at `.env` too and raises CRITICAL when its content changes, and an (...) | round 3: open, the rest is H-A01
+G-A02 | REQUIRED | AU SD-06: behaviour (AU:404), the sentence that F-A02 changed (its older part; the wording comes from my own A-024) | "from then on the watchers judge the old crontab by the new registry; the next to speak is the briefing of the next trading day, if the new registry sets a monitored job before 09:18, else the drift check at 18:00 and the officer's evening report". (1) The (...) | round 3: open, the rest is H-A02, H-B01, H-B02
+G-B01 | REQUIRED | AU 587 (JR-02, result, from "Reading 2" to the end); AU 193 (4.1, A08 VO-08, third cell); AU 1196 (10.2, KD-7, third sentence) | Two statements of reading 2 are wrong. (1) "all four conditions hold for 14 scripts": by the sum 12 + 2 + the shadow recorder + 8 = 23 the token refresh is one of the twelve. For it (d) fails in this very case: A04 TT-02 tests the run from the shell, finds (...) | round 3: confirmed
+G-B02 | MINOR | AU 661 (JR-08, intended behaviour, first sentence) | "a genuinely missed job is MISSED (IS-060), and the officer "flags it MISSED if it does not run" (IS-234)" makes a sentence on one job a rule for every missed job. The source speaks of `system_manager_eod` only; the row IS-234 says so, and AU 865 (CW-03) was (...) | round 3: confirmed
+G-C01 | REQUIRED | AUDIT L1196 (10.2, KD-7), third sentence; the same count in L193 (4.1, row A08 VO-08, third cell) | "KNOWN DEFECT (provisional) for the 14 scripts whose texts make this promise": the texts of 15 scripts make it. JR-02 (L587) says so itself: 12 guard texts, the two own weekend checks, and "the shadow recorder, whose guard's text makes the same promise", for (...) | round 3: confirmed
+G-C02 | MINOR | AUDIT CW-05, title (L888), actual behaviour (L893); section 11, row CW-05 (L1249) | "a phase that did not start or has not ended raises nothing once another phase has reported" (behaviour: "raises nothing once another phase has written the file on that day") does not say where. It holds for the briefing. Taken for the day it is wrong: a (...) | round 3: confirmed
+G-C03 | MINOR | AUDIT CW-21, severity (L1104) | "a report that is made up by hand and sent shows a job that failed on that day as done" leaves out the condition and is too wide. Without a later run of the job its row of that day is the newest one, and the report shows it as FAILED; so for a lost evening (...) | round 3: confirmed
+H-A01 | MINOR | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433); the sentences that G-A01 changed (their older part is my own wording too: A-005) | "a lasting fault of `.env` is noticed, of the three watchers, by the watchdog alone, if it is installed" (AU:433) leaves out a condition. The loading fails in three ways: the file is missing, its text ends with an error, or it is there and cannot be read. In (...) | round 4: confirmed
+H-A02 | MINOR | AU SD-06: behaviour (AU:404), evidence (AU:405); the new words "if it loads (if not: SD-01, CW-11)" (my own proposal, G-A02) | the condition is too narrow for the second of the three ways that the cell names, a generator that fails. There the drift check can stay silent although the registry loads. The validating loader accepts an enabled job without `cron_expression` or `command`; (...) | round 4: confirmed
+H-A03 | MINOR | AU JR-02: result (AU:587), the first sentence of reading 2 (new in this round) | the reading names one of the two conditions under which (d) holds, and the conclusion "then all four conditions hold for 13 scripts" needs both. (d) asks for an outcome that contradicts every source found, and a conflict between sources makes it fail (AU:47). (...) | round 4: confirmed
+H-B01 | REQUIRED | AUDIT 404 (SD-06, actual behaviour), the two conditions that are new in this round: "if it loads (if not: SD-01, CW-11)" and "(only when a job that (...) | (1) "the watchers judge the old crontab by the new registry, if it loads" and then "the drift check at 18:00" is wrong for one of the three ways that this cell itself names, the generator that fails. When it fails because an enabled job has no (...) | round 4: confirmed
+H-B02 | MINOR | AUDIT 404 (SD-06, actual behaviour), the list after "The next to speak is the one of these that runs first after the push" (new in this round; found (...) | the list goes from the briefing at 09:20 to the drift check at 18:00 and leaves out the control tower at 17:05, which also judges the day by the new registry: a monitored job that is due by then and has neither a heartbeat nor a marker of that day is a (...) | round 4: confirmed
+END

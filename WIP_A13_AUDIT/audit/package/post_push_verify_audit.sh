@@ -54,7 +54,8 @@ H=$($F rev-parse HEAD) && T=$($F rev-parse HEAD^{tree}) && P=$($F rev-parse HEAD
 pass F1 "HEAD = origin/main = $H; tree $T; parent $P"
 $F log -3 --format='   %h %ad %s' --date=iso | cat
 
-$F diff --no-color --no-ext-diff "$BASE" HEAD > "$OUT/FRESH_CLONE_DIFF.txt" || stop F2 "diff failed"
+# --abbrev=7: a full clone holds the wip branches too, and git then prints longer short hashes in the "index" lines
+$F diff --no-color --no-ext-diff --abbrev=7 "$BASE" HEAD > "$OUT/FRESH_CLONE_DIFF.txt" || stop F2 "diff failed"
 cmp -s "$OUT/FRESH_CLONE_DIFF.txt" "$DIFF" || stop F2 "fresh-clone diff differs from the reviewed diff"
 $F diff --numstat "$BASE" HEAD | sed 's/^/   F2 numstat: /'
 pass F2 "git diff $BASE HEAD: sha256 $(sha256sum "$OUT/FRESH_CLONE_DIFF.txt" | cut -c1-16), byte-identical to the reviewed diff"

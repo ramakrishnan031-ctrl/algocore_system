@@ -32,3 +32,37 @@ B-021 | CONFIRMED | IS-file L293 (IS-324), IS-224, L378 (IC-10); AUDIT L570 (JR-
 B-022 | CONFIRMED | IS-file L382 (IC-14) | scripts/gemini_log_review.py L15-18; scripts/eod_verify.py L32-35, L238-241 | -
 B-023 | CONFIRMED | IS-file L383 (IC-15) | scripts/backup_evidence.py L30-31, L37-41 | -
 B-024 | CONFIRMED | AUDIT L1146, L1151 (section 8), L183 (4.1, A03 J-11) | scripts/system_manager.py L1343-1348; scripts/reconstruct_excursions.py L412-416, L473-478 | -
+B-018 | OPEN | AUDIT L606, L608, L616 (JR-04), L1229 (section 11), L1300 (13.3 point 5): right; L190 (4.1, A06 WD-15) and L809 (JR-34) still give the unread answer to JR-04 | A03 AUDIT L2155-2167 (Q-20) | two leftovers against the cross-reference at L616; see F-B02
+B-020 | CONFIRMED | AUDIT L1155-1172 (section 9), L826 (6.5) | own script over all 54 owner fields: every topic named there has a row that holds the record; no owner field without a row | -
+B-025 | CONFIRMED | AUDIT L788-799 (JR-18), L49, L63, L131, L1168, L1199 (KD-10), L1243, table 2.4, section 12, 13.2, 13.3; IS-file L175 (IS-326) | scripts/monitoring_canary.py L140-153, L175-218, L233-254, L311-350; core/config_loader.py L1112-1113; deploy/systemd/alert-watcher.service L9-10, L32-33 | -
+B-026 | OPEN | AUDIT L580, L587, L591 (JR-02), L49, L1196 (KD-7), L1227, section 12: contested, with both readings; the scope of reading 2 is too wide | guard texts of all 23 entries (own script): 13 make the promise, 10 do not; docs/audit/s1s3s5_done_17jul2026.md L82-87 (14 jobs, the same 13 files); docs/MASTER_PENDING_01-Aug-2026.md L1995; A08 AUDIT L1833 (VO-08); Open Issues Register L4318-4331 (A08-02); A04 AUDIT L1492-1504 (TT-02) | reading 2 says "against each source that speaks of runs by hand" for all 23 scripts, against IS-327 in the same record; see F-B01
+B-027 | CONFIRMED | AUDIT L574 (JR-01) | - | -
+B-028 | CONFIRMED | AUDIT L822 (6.4) against JR-01 to JR-18 and JR-30 to JR-43 | own script: 86 IDs in the list, every earlier ID named in the part stands there and the other way round | -
+B-029 | CONFIRMED | AUDIT L750, L753 (JR-15); JR-10 has no such line any more (B-017) | scripts/reconstruct_excursions.py L346-377 | -
+B-030 | CONFIRMED | AUDIT L741 (JR-14) | OFF L391-416 | -
+B-031 | CONFIRMED | AUDIT L207 (4.1, A03 J-22), L728 (JR-13) | OFF L359-371 | -
+B-032 | CONFIRMED | AUDIT 4.1 to 4.3 (L170-324) against 10.3 (L1203) | own script over all 27 register entries: the A16 records are the same in both places; the eight entries without a row in section 4 are the ledger's section 3.1 | -
+B-033 | CONFIRMED | AUDIT L593, L598 (JR-03), L1228 | reports/daily_trade_review.py L2846-2862, L2889 | -
+B-034 | CONFIRMED | AUDIT L745 (JR-14), L1239, L1161 (section 9), L826 (6.5) | - | -
+B-035 | CONFIRMED | AUDIT L805 (JR-30) | HBT L191-209; utils/holiday_guard.py L85-95 | -
+B-036 | CONFIRMED | IS-file section 4, row 24-Jun-2026 | OFF L812-820, L838-842 | -
+B-037 | CONFIRMED | IS-file section 4, first line | docs/phase_c_cutover_runbook.md L40-42; docs/design/classification_leakage_06aug2026.md L80 | -
+B-038 | CONFIRMED | IS-file L137 (IS-325), L379 (IC-11); AUDIT L583 (JR-02) | DRF L24-26; tests/crash_test/scenarios/ct130.yaml L26-28 | -
+B-039 | CONFIRMED | AUDIT L147-157 (2.5), L324 (4.3) | own script: DG 59 and 58, HB 48 and 48, OF 67 and 67, SI 15 and 6, HT 12 and 4 cited, the same lists; the 17 statements not cited read | -
+B-040 | CONFIRMED | AUDIT L741 (JR-14) | scripts/generate_screened_stocks_csv.py L230-238, L287, L319-323, L349-352 | -
+B-041 | CONFIRMED | AUDIT L808 (JR-33), L822 (6.4), L971 (CW-11) | alerts/cron_alerts.py L7-21, L86-117; alerts/telegram_notifier.py L288-291, L372-382; A03 AUDIT L3604-3616 (E-01) | -
+B-042 | CONFIRMED | AUDIT L587, L590 (JR-02), L822; IS-file L379 (IC-11) | A04 AUDIT L1492-1504 (TT-02); docs/03_daily_operations_runbook.md L30-39; docs/05_incident_response.md L209 | -
+B-043 | CONFIRMED | AUDIT L611, L616 (JR-04), L971 (CW-11), L822, 7.4 | core/state_store.py L247, L371-375, L398-405; A03 AUDIT L3314-3326 (Y-04) | -
+B-044 | CONFIRMED | AUDIT L629 (JR-05), L668 (JR-08), L822 | A03 AUDIT L3039-3051, L5133-5145, L5189-5201 | -
+B-045 | CONFIRMED | AUDIT L702, L707 (JR-11), L1147 (section 8), L822 | scripts/liveness_probe.py L80, L291-313; core/logger.py L266-274; A03 AUDIT L4296-4308 (G-25) | -
+B-046 | CONFIRMED | AUDIT L611 (JR-04) | core/logger.py L266-274 | -
+B-047 | CONFIRMED | AUDIT L906, L911 (CW-06), L1147 | OFF L46, L761-763, L796-798; alerts/telegram_notifier.py L375-382, L398-444 (both lines INFO, by the officer's own logger) | -
+B-048 | OPEN | AUDIT L780, L781 (JR-17) | docs/MASTER_PENDING_01-Aug-2026.md L208-214; docs/audit/audit_05jul2026.md L735-736; docs/SYSTEM_MAP.md L1981-1986; docs/audit/followup_investigation_15jul2026.md L55; docs/audit/batch2_done_17jul2026.md L133; docs/approvals/cron_officer/20-Jun-2026/README.md L19 and the sample (31 jobs) | the content is there, but the line numbers of the first note are wrong: L210-211 do not hold the numbers of runs, they stand in L212-213; see F-B03
+B-049 | CONFIRMED | IS-file L381 (IC-13) | core/schema.sql L1015-1017, L1023 | -
+B-050 | CONFIRMED | AUDIT L697, L702, L703, L707 (JR-11), L1236 | GEN L67-69; CRON L49, L76; scripts/disk_monitor.py L199-208; scripts/capture_metrics_baseline.py L314-333 | -
+B-051 | CONFIRMED | AUDIT L583 (JR-02), L687 (JR-10); IS-file L176 (IS-327), L255 (IS-348), L379 (IC-11) | scripts/forward_shadow_record.py L48-51; docs/MASTER_PENDING_01-Aug-2026.md L1995; docs/audit/EVENING_OPERATOR_CARD_05-Aug-2026.md L561-564; tests/unit/test_n907_forward_shadow_encoding.py L12-15, L22-23; docs/03_daily_operations_runbook.md L30-39; docs/05_incident_response.md L209 | - (the effect of IS-327 on reading 2 of JR-02: see B-026)
+B-052 | CONFIRMED | AUDIT L609 (JR-04); IS-file L177 (IS-328) | signals/webhook_receiver.py L819-829; scripts/forward_shadow_record.py L172-190; docs/audit/silent_failure_gaps_2026-07-25.md L208, L216-218 | - (one ambiguous sentence at L609: see F-B06)
+B-053 | CONFIRMED | AUDIT L661, L665 (JR-08), L742 (JR-14); IS-file L294 (IS-329) | docs/audit/monday_post_session_results_20jul2026.md L313-334; docs/audit/system_health_audit_15jul2026.md L37 | -
+B-054 | CONFIRMED | AUDIT L749, L752, L755, L757, L758, L759 (JR-15), L48 (1.6, the new sentence), L49, L1198 (KD-9), L1240, section 12; IS-file L295 (IS-330) | utils/instance_lock.py L17-24, L68-85; docs/audit/batch3_done_17jul2026.md L187-197; scripts/reconstruct_excursions.py L348-376; A12 AUDIT L52, L574 | -
+B-055 | CONFIRMED | AUDIT L713, L715, L720 (JR-12); IS-file L178 (IS-331), L179 (IS-332) | docs/SYSTEM_MAP.md L1380; tests/unit/test_control_tower_phase1d.py L99-109; scripts/premarket_healthcheck.py L3-9; signals/webhook_receiver.py L809-817; scripts/capture_metrics_baseline.py L322-355; REG and CRON searched for both former names: no hit | -
+B-056 | CONFIRMED | AUDIT L622 (JR-05); IS-file L296 (IS-333), L382 (IC-14) | docs/audit/full_system_audit_04july2026.md L162; docs/audit/integrity_audit_2026.md L2799; scripts/eod_verify.py L32-35 | -

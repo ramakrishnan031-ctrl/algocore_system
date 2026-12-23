@@ -16,7 +16,7 @@
 ## 1. How a hook becomes active
 
 - HD-S001 FACT: git runs a hook only from the `hooks` folder of a repository and only when it is executable. The four hook files and the scanner in `deploy/hooks/` are ordinary tracked files with mode 100644 (FI-S004); each header gives the commands to copy it and set the execute bit by hand (POST L15-19, PRE L3-5, PCM L4). No installer of the baseline does it (INS, UL-S035), and no `core.hooksPath` setting is named anywhere.
-- HD-S002 FACT, what the headers say about the state on the machine: POST "THIS IS THE LIVE HOOK", which must stay byte for byte equal to the installed one, "Nothing auto-installs this file" (POST L4-20); PRE "NOT INSTALLED by default" (PRE L3); PCM belongs in the local clone on the PC (PCM L4). HISTORICAL: an investigation of 20-Jul-2026 found only git's sample file for `pre-receive` in the bare repository and POST installed (`docs/audit/pre_receive_hook_investigation_20jul2026.md` L23-32).
+- HD-S002 FACT, what the headers say about the state on the machine: POST "THIS IS THE LIVE HOOK", which must stay byte for byte equal to the installed one, "Nothing auto-installs this file" (POST L4-20); PRE "NOT INSTALLED by default" (PRE L3); PCM belongs in the local clone on the PC (PCM L4). HISTORICAL: an investigation of 20-Jul-2026 found only git's sample file for `pre-receive` in the bare repository and POST installed (`docs/audit/pre_receive_hook_investigation_20jul2026.md` L23-32); on 01-Aug-2026 the installed post-receive hook had the same checksum as the tracked one (`docs/audit/integrity_audit_2026.md` L3092).
 - HD-S003 FACT: an edited POST takes effect one step late by construction: it is pushed, checked out by the old installed hook, and copied afterwards by hand (POST L15-20). Nothing in the baseline compares the installed hook with the committed one at run time.
 
 ## 2. The push route on the server side (questions 2 and 4)
@@ -117,10 +117,10 @@
 
 ## 7. UNKNOWN / NOT ESTABLISHED
 
-- HD-U01: which hooks were installed in the bare repository at the baseline, and in which text (A16 SD-15). The last legacy statements are of July 2026 (HD-S002) and of the header of POST.
+- HD-U01: which hooks were installed in the bare repository at the baseline, and in which text (A16 SD-15). The last legacy statement is of 01-Aug-2026 (HD-S002).
 - HD-U02: whether PCM was installed in the clone from which the baseline's commits were made.
 - HD-U03: whether DPF and DAS were run before a given deploy. Reports of July 2026 quote results (`docs/audit/deployment_evidence_pb01_shadow_14jul2026.md` L18; `docs/audit/integration_deploy_15jul2026.md` L85), HISTORICAL.
-- HD-U04: which commit was deployed on the machine at a given time, and whether its files were equal to the commit.
+- HD-U04: which commit was deployed on the machine at a given time, and whether its files were equal to the commit. HISTORICAL: `docs/audit/integrity_audit_2026.md` L3135-3149 says that no program compares the running folder with the commit, except a search for left-over compiled files.
 
 ## 8. Points for the AUDIT
 

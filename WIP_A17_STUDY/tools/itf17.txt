@@ -1,0 +1,42 @@
+main.py|A01|where the web server is started (its package), what a stop signal does, the address of `/health`
+utils/startup_checks.py|A01|the start check of one package version against REQ; the clock check
+utils/instance_lock.py|A01|the lock against a second trading process (named)
+core/time_authority.py|A01|the fixed distance from UTC (named)
+scripts/check_tz.sh|A01|run by DPF for display only (named)
+scripts/ist_now.sh|A01|the operator's clock (named)
+.env.example|A02|not opened; its use by SSC and its counts from A02's records
+config/accounts.csv|A02|not opened; named in the watched list
+config/security.yaml|A02|the input of SMN, CPG and RCP: limits, watched files, allowed `sudo` commands, copy rules (key values that identify a key or an address not copied)
+config/system_config.yaml|A02|the webhook's address and port; the least free disk space
+core/config_loader.py|A02|imports two pinned packages
+strategies/loader.py|A02|imports a pinned package
+strategies/schema.py|A02|imports a pinned package
+core/state_store.py|A03|the schema version that DAS reads
+scripts/output_retention.py|A03|leaves the monitor's state file alone
+deploy/token_watcher.sh|A04|what TKV starts: the names it takes over, the start of the trading unit, end codes
+deploy/zerodha_morning.ps1|A04|calls no A17 file (named)
+broker/zerodha_adapter.py|A04|imports the broker package when loaded
+scripts/auto_refresh_token.py|A04|imports the one-time-code package
+data/live_feed.py|A05|imports the broker package when loaded
+signals/webhook_receiver.py|A06|imports the web and duplicate-check packages
+alerts/telegram_notifier.py|A14|the sender that SMN, CPG and ASK use; imports `requests`
+deploy/systemd/alert-watcher.service|A14|one of the other units; its own text on the restart loop
+core/logger.py|A15|which log files the program itself turns over, next to LRT
+ops/control_tower/aggregator.py|A15|reads the last-run file of SMN
+ops_dashboard/backend/config/gui_config.yaml|A15|the dashboard's address of `/health`
+ops_dashboard/backend/requirements.txt|A15|the dashboard's own package list
+ops_dashboard/deployment/INSTALL.md|A15|the dashboard's own environment and route
+scripts/capture_metrics_baseline.py|A15|imports a package that no list holds
+scripts/healthcheck_server.py|A15|the second `/health` server, against UPT
+scripts/system_manager.py|A15|reads the copy record, counts audit rules, checks the deployed tree
+config/cron_registry.yaml|A16|the lines on the log folder and retention next to LRT
+core/cron_registry.py|A16|imports a pinned package
+deploy/cron/trading-system.cron|A16|holds none of the lines that TRD describes
+scripts/cron_officer.py|A16|the age of the monitor's state file
+scripts/cron_watchdog.py|A16|what CWS starts
+scripts/preflight/checks/engine.py|A20|asks `/health`
+scripts/preflight/checks/security.py|A20|the age of the state file; the switch of the copy protection
+scripts/preflight/checks/services.py|A20|the state of six services; the start of a stopped one
+scripts/preflight/checks/vm_health.py|A20|imports a package that no list holds
+scripts/premarket_healthcheck.py|A20|the same, in the older program
+scripts/test_webhook.py|A19|imports the web package

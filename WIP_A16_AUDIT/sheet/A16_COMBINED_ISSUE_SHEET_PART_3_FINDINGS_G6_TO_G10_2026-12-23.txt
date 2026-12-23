@@ -1,0 +1,225 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A16 (SCHEDULER, CRON REGISTRY AND SCHEDULED-JOB CONTROL): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 3 OF 3: THE FINDINGS OF G6 TO G10 (26 OF 52)
+Date: 23-Dec-2026, 19:26 IST
+Prepared by: Claude (D-67, M4). First version, for ChatGPT's review before Rama answers it. How to answer, the
+words used and the answer form: part 1. Each group gets one treatment (T1 carry forward, T2 do not carry
+forward, T3 OPEN); every finding stands on its own line.
+The recommendations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+G6 - Which jobs are watched, and how much each one weighs
+      6 findings; questions Q-01 and Q-04
+----------------------------------------------------------------------------------------------------------------
+  SD-09  The mark `critical: true` promises a message when a job succeeds and when it fails. It brings one for
+         only two of the nine critical jobs; five send a message of their own, whatever the mark says; the two
+         database backups send none.
+         Effect: A failed backup sends no message, and four of the five send none when their run ends early. The
+         officer, the drift check and the watchdog do not ask for the mark.
+         AUDIT result: ISSUE.
+
+  JR-07  `evidence_backup` is declared as watched by its heartbeat, but the program never writes one.
+         Effect: It counts as missed on every trading day, whether it ran or not. So every report of the officer
+         is CRITICAL, every drift check ends at least in a warning, and a backup that really failed looks the
+         same.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-2].
+
+  JR-13  Both nightly database backups are marked critical but are not watched. A backup that did not run at all
+         shows only as "No signal", without an alarm.
+         Effect: The worse case gives the weaker sign. For the main database the system manager warns in the
+         evening; for the analytics database no program does.
+         AUDIT result: ISSUE.
+
+  CW-02  One missing or failed job of any weight makes the officer's report CRITICAL, and in the old system one
+         job is always missing (JR-07).
+         Effect: The word is the same on every trading day, so a true alarm looks like the daily one.
+         AUDIT result: ISSUE.
+
+  CW-03  No report covers a run on a Saturday or a Sunday, or one that ends after the evening report. A job that
+         is marked as watched and runs on Sundays is checked by nobody.
+         Effect: A failed backup, clean-up or restore drill of a weekend reaches no alarm of the watchers
+         studied here.
+         AUDIT result: ISSUE.
+
+  CW-16  Five readers (the officer, the drift check, the control tower, the system manager and the dashboard)
+         judge the same signs by five sets of rules.
+         Effect: On one day, one job can be done for one of them, missing or failed for another and pending for
+         a third.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    Each job should have one stated weight and one way in which it is watched, and this should be tested against
+    the sign that the job really leaves. Every expected run, weekends included, should be judged once, by one
+    rule that all readers share. How much a job weighs, and what makes a report CRITICAL, stays your decision.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G6 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SD-09, JR-07, JR-13, CW-02, CW-03, CW-16
+
+----------------------------------------------------------------------------------------------------------------
+G7 - What the officer's reports show
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  CW-01  The texts say that the officer shows a job with a bad result, and an e-mail path that is dead. Both
+         checks exist, but in a function that only tests call; the live report shows neither.
+         Effect: A job whose result was bad stands as completed, and the evening's line on the alert path can
+         say "ALIVE" although e-mail does not work.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-3].
+
+  CW-04  A CRITICAL briefing names neither the failed and missed jobs nor a silent security watcher, and the
+         evening Telegram message leaves out two of the possible reasons.
+         Effect: At 09:20 you learn that something is wrong, and not what.
+         AUDIT result: ISSUE.
+
+  CW-05  The briefing shows only the pre-flight phase that wrote last, and it does not wait for a phase that
+         still runs.
+         Effect: A critical failure of an earlier phase can be gone at 09:20, and a phase that did not start or
+         has not ended raises nothing in the briefing once another one has reported. The pre-flight's own alert
+         of the earlier phase was sent all the same.
+         AUDIT result: ISSUE.
+
+  CW-07  The officer prepares its Telegram text in a form that the sending program does not accept.
+         Effect: The message goes out with stars and backslashes as plain characters.
+         AUDIT result: ISSUE (minor).
+
+  CW-18  The evening's line on "contracts" checks nothing: the 0 of "0/45" and the words "all jobs accounted
+         for" are fixed, while 11 enabled jobs belong to none of the three classes that the line names.
+         Effect: The report states each evening that no job is left out of the monitoring, without having
+         looked.
+         AUDIT result: ISSUE.
+
+  CW-20  When the strategy table of the briefing cannot be built, no line says so. The table (at 09:20) and the
+         evening's line on the sizing mode (at 18:50) are read from the settings file, not from the running
+         system.
+         Effect: When the file was changed after the start of the day, the briefing can say "will trade" for a
+         strategy that the running system refuses, and the evening can name a sizing mode that was not the
+         day's.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-6].
+
+  CW-21  A report that is made by hand for a past day takes the newest sign since that day, so later runs count
+         as that day's.
+         Effect: A job that failed on that day can stand as done, if it ran again since. No scheduled report
+         uses this.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-11].
+
+  Claude's recommendation (for the new system only)
+    A report should name the job or part behind every alarm, show bad results and dead alert ways, say when a
+    part of it could not be made, and take the settings from the running system. No line should state a check
+    that was not made.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G7 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: CW-01, CW-04, CW-05, CW-07, CW-18, CW-20, CW-21
+
+----------------------------------------------------------------------------------------------------------------
+G8 - Comparing the installed crontab with the job list
+      3 findings
+----------------------------------------------------------------------------------------------------------------
+  CW-08  When the installed crontab cannot be read, the drift check skips the comparison and does not say so;
+         its good message would still say "live == registry".
+         Effect: The comparison can be missing without a word in that message. The officer's evening line then
+         says "UNKNOWN", under a head line that still says OK.
+         AUDIT result: ISSUE.
+
+  CW-09  The comparison is called complete in both directions, but four kinds of difference pass unseen: a
+         second line of a known job at another time, the line of a disabled job, the same line twice, and a
+         changed or missing `SHELL` line.
+         Effect: A job can run twice or at a second time without notice. A wrong `SHELL` line was the cause of
+         the largest known failure of the old scheduler, and it would pass.
+         AUDIT result: ISSUE.
+
+  CW-17  The officer's comparison by hand (`--check-change`) reports a difference where there is none, because
+         it counts a disabled job as missing. It also misses real ones: it leaves out shell jobs, and of several
+         jobs with one script it compares only the last.
+         Effect: A false warning for whoever starts it by hand. The daily check does not use it.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-5].
+
+  Claude's recommendation (for the new system only)
+    After every deployment and once a day, what is installed should be compared in full with what was approved,
+    double lines and general settings included. A comparison that could not be made should itself be an alarm.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G8 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: CW-08, CW-09, CW-17
+
+----------------------------------------------------------------------------------------------------------------
+G9 - Who watches the watchers
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  CW-06  The officer writes SUCCESS for its report even when both ways of sending it, Telegram and e-mail,
+         failed.
+         Effect: A report that nobody received counts as done for the watchdog, for the officer's own check and
+         on the dashboard.
+         AUDIT result: ISSUE.
+
+  CW-10  The drift check says that it also watches the officer. But it runs at 18:00, when the evening report of
+         18:50 is not yet expected, and on the next day the same holds again.
+         Effect: A missing evening report is noticed by the watchdog alone, if it is installed.
+         AUDIT result: ISSUE.
+
+  CW-11  When the officer or the drift check cannot start its work, no message goes out. A warning of the drift
+         check that Telegram does not take reaches nobody. And one waiting change of the database structure
+         stops all three watchers.
+         Effect: The watchers fail in silence, and the next one in line can fail from the same cause.
+         AUDIT result: ISSUE.
+
+  CW-12  For the watchdog any row of the day is enough, also one that says only that the report was started.
+         Effect: An evening report that broke off after its start counts as done.
+         AUDIT result: ISSUE.
+
+  CW-13  The watchdog's own failures raise nothing. Without a database it ends without an alert, when it cannot
+         write its alert file it still prints that the alert was written, and no program looks at the result of
+         its run.
+         Effect: The last watcher can fail without anyone being told.
+         AUDIT result: ISSUE.
+
+  CW-14  A timer setting is to catch a watchdog run that was missed because the machine was off. A run that is
+         made up on a later day judges that later day, not the missed one.
+         Effect: The missing evening is never reported, and the next morning can bring a false alarm.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-4].
+
+  CW-15  If cron itself is dead, old texts expect the drift check to notice it at 18:00. But the drift check is
+         started by cron. Outside cron only the watchdog can notice it, if it is installed, or a start of the
+         trading process between 08:30 and 09:20.
+         Effect: Without the watchdog a dead scheduler is noticed by nobody, unless the trading process starts
+         in those fifty minutes.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    At least one watcher should stand outside everything that it watches, with its own start, its own data and
+    its own way to reach you. A report should count as done only when it was delivered, and the silence of a
+    watcher should itself raise an alarm.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G9 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: CW-06, CW-10, CW-11, CW-12, CW-13, CW-14, CW-15
+
+----------------------------------------------------------------------------------------------------------------
+G10 - Texts and documents that no longer fit
+      3 findings
+----------------------------------------------------------------------------------------------------------------
+  SD-13  The heads and comments of scheduled programs, and the database schema, name times, runs and jobs that
+         the job list does not hold. Example: the token refresh "at 08:00"; it is declared for 08:15.
+         Effect: A reader looks for a run at the wrong time.
+         AUDIT result: ISSUE (minor).
+
+  SD-14  The operator documents give other jobs, times, numbers of lines, tables and ways to install the crontab
+         than the code.
+         Effect: An operator looks in the wrong table and for jobs that do not exist.
+         AUDIT result: ISSUE (minor).
+
+  CW-19  Texts of the officer, of the program that lays out its reports and of the documents about them no
+         longer fit. Example: two texts call the officer "hourly"; it runs twice on a trading day.
+         Effect: A reader is told other times and rules than those that hold.
+         AUDIT result: ISSUE (minor).
+
+  Claude's recommendation (for the new system only)
+    Lists of jobs and times in documents should be produced from the schedule itself or left out, so that they
+    cannot grow old. No effort should go into correcting the old texts.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G10 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SD-13, SD-14, CW-19
+
+END OF PART 3

@@ -1,0 +1,499 @@
+A16 COMBINED ISSUE SHEET - TRACE TABLE FOR CHATGPT'S REVIEW (not for Rama)
+Date: 23-Dec-2026, 19:26 IST
+For each of the 54 records: the AUDIT's own title, result and owner (section 11, as committed in 4e488a30) and
+the sheet's plain line, side by side; then the AUDIT's text of the 11 contested readings (section 10.2).
+
+SD-01 | G1 | ISSUE (latent)
+  AUDIT: The registry is read by two loaders, and the one that makes and installs the crontab validates almost
+         nothing: a registry that every reader with the validating loader refuses can still be installed, down
+         to a crontab without a single job
+  OWNER: A16 (loader, generator); A17 (the hooks)
+  SHEET: The job list is read by two loaders. The one that makes and installs the crontab checks almost nothing,
+         so a faulty job list that the other loader refuses can still be installed, in the worst case as a
+         crontab without a single job. // None with the committed list. With a faulty one, jobs are missing or
+         the officer and the drift check stop without a message until the next change; the pre-flight check of
+         the next trading morning names the fault, if its own line is still installed.
+
+SD-02 | G1 | ISSUE (latent)
+  AUDIT: Times of scheduled jobs are written a second time in other programs, which would not follow a change of
+         the registry
+  OWNER: A16 (the declaration); A15, A20, A02 with A01 (their copies)
+  SHEET: The times of some jobs are written a second time in other programs (for example the control tower and
+         the program that starts the pre-flight check), which do not read the job list. // None today, because
+         the times agree. After a change of such a time in the job list, these programs would judge or act by
+         the old one.
+
+SD-03 | G1 | ISSUE (latent)
+  AUDIT: schedule is called documentation, but the registry's answer whether a job was due by now rests on it,
+         and nothing compares it with the field from which the crontab is made
+  OWNER: A16
+  SHEET: The field `schedule` is called documentation, but whether a job was due by now is worked out with it.
+         The crontab is made from another field, and nothing compares the two. // If only one of them is
+         changed, a job that ran is reported as missed or a job is never expected, or the watch moves and the
+         run does not.
+
+SD-04 | G1 | ISSUE (minor)
+  AUDIT: A disabled job still counts as due: the retired daily_report stands in every trading day's report, and
+         two documents say that the expectation "now skips disabled jobs"
+  OWNER: A16
+  SHEET: A disabled job still counts as due. The retired `daily_report` therefore stands in every trading day's
+         report as a job without a sign, although two documents say that disabled jobs are now left out. // You
+         see a job that no longer exists, and the completion figure is lower.
+
+SD-05 | G1 | ISSUE
+  AUDIT: The two database clean-up jobs carry one text, one cadence and one marker, so the monitoring cannot say
+         anything true about the Sunday job
+  OWNER: A16 (declaration, officer); A03 (the job; G-22, whose readers are named there)
+  SHEET: The two jobs that clean up the database, one for the weekdays and Saturday and one for Sunday, have the
+         same description, the same "daily" rhythm and the same marker name. // A failed Sunday clean-up can be
+         seen nowhere in the monitoring, and on every trading day the report shows "No signal" for a run that
+         was never due.
+
+SD-06 | G2 | ISSUE (latent)
+  AUDIT: A refused installation leaves a new registry beside the old crontab; the push ends as "Deployment
+         complete.", and in one of the three ways no warning is printed
+  OWNER: A17 (the hook); A16 (the crontab and what notices the difference)
+  SHEET: When a deployment cannot install the new crontab, the new job list stays beside the old crontab and the
+         deployment still ends with "Deployment complete.". In one of the three ways in which this can happen,
+         the deployment prints no warning of its own. // Jobs run by the old schedule until somebody installs
+         the new crontab. Whether a watcher reports it depends on the kind of the difference.
+
+SD-07 | G2 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The crontab's own header says that a guard rejects a crontab edited by hand; that guard is not
+         installed by default, and as it stands it would reject every push
+  OWNER: A17 (the hook's file); A16 (the header and the subject of the comparison). The market-hours part of the
+         hook (IS-123) is A17's and is not examined
+  SHEET: The crontab's own header says that a guard rejects a crontab that was edited by hand. That guard is not
+         installed by default, and as it is written it would reject every push. // Without the guard such an
+         edit can be pushed; only the installation step then refuses it with a warning. With the guard, no
+         change could be deployed until somebody uses the override word.
+
+SD-08 | G2 | ISSUE
+  AUDIT: When the change of folder or the loading of .env fails, the reason reaches neither the job's log nor,
+         by the declaration, any reader
+  OWNER: A16; A17 (the machine's mail and .env)
+  SHEET: When the change to the project folder or the loading of `.env` fails, a job does not start, and the
+         reason goes neither to the job's log nor to any reader that the declaration names. // The officer shows
+         such a job as failed or missed, never why. While the fault lasts, no Python job starts, the officer and
+         the drift check included; of the three watchers only the watchdog can then speak, if it is installed
+         and can itself start.
+
+SD-09 | G6 | ISSUE
+  AUDIT: critical: true promises a message on success and on failure, but the flag brings one for two of the
+         nine critical jobs only; five have a message of their own whatever the flag says, the two backups have
+         none, and the watchers do not ask for the flag
+  OWNER: A16 (flag, timer); A14 (the policy); A03, A04, A12, A15 (the seven jobs)
+  SHEET: The mark `critical: true` promises a message when a job succeeds and when it fails. It brings one for
+         only two of the nine critical jobs; five send a message of their own, whatever the mark says; the two
+         database backups send none. // A failed backup sends no message, and four of the five send none when
+         their run ends early. The officer, the drift check and the watchdog do not ask for the mark.
+
+SD-10 | G1 | ISSUE (minor)
+  AUDIT: Fields, options and texts of the registry, the loader and the generator that have no effect
+  OWNER: A16
+  SHEET: Several settings of the job list, an option of the generator (`--check`) and some texts have no effect.
+         For example, the mark `market_day_only` stops nothing by itself; each job has to skip a holiday on its
+         own. // Whoever changes such a setting changes nothing, and the texts beside it do not say so.
+
+SD-11 | G2 | ISSUE
+  AUDIT: The pre-flight starts two scheduled jobs again by another route than the declared line: with the python
+         of the search path instead of the declared interpreter
+  OWNER: A20 (the repair); A04, A05 (the two programs); A16 (the declared line)
+  SHEET: The pre-flight check can start two jobs again (the login token and the instrument list), but it uses
+         the `python` that the machine finds first, not the project's own as the crontab does. // Whether cron
+         finds a program of that name is not established. If it does not, the only second attempt of the day for
+         the token does not work.
+
+SD-12 | G1 | ISSUE
+  AUDIT: daily_report was retired in the registry, but the evening run of the system manager still expects its
+         file and warns every trading day
+  OWNER: A15 (the script); A16 (the retirement of a job)
+  SHEET: `daily_report` was retired, but the evening run of the system manager still expects its file, because
+         the last step of the retirement was not made. // By the code it warns every trading day, and a warning
+         that is always there hides a true one.
+
+SD-13 | G10 | ISSUE (minor)
+  AUDIT: Texts in the code name schedules, runs and jobs that the registry does not hold
+  OWNER: the owners of the files (A03, A04, A07, A12, A15, A20); A16 (REG)
+  SHEET: The heads and comments of scheduled programs, and the database schema, name times, runs and jobs that
+         the job list does not hold. Example: the token refresh "at 08:00"; it is declared for 08:15. // A
+         reader looks for a run at the wrong time.
+
+SD-14 | G10 | ISSUE (minor)
+  AUDIT: The operator documents give other jobs, times, numbers of lines, tables and ways to install than the
+         baseline
+  OWNER: no topic (index rule 11; synthesis item S3 collects the operator documents); A16 (the facts)
+  SHEET: The operator documents give other jobs, times, numbers of lines, tables and ways to install the crontab
+         than the code. // An operator looks in the wrong table and for jobs that do not exist.
+
+SD-15 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: What was installed on the machine is not established: the crontab in force, the three hooks, the
+         watchdog's units
+  OWNER: A17 (the installation); A16 (the declaration)
+  SHEET: what was installed on the machine: the crontab in force, the three deployment hooks, and the units of
+         the watchdog. The old notes name some states of June to August 2026, none of the date of the code
+         studied.
+
+JR-01 | G3 | ISSUE
+  AUDIT: Two jobs marked market_day_only have no holiday guard, and the test that is to prove "30/30" passes
+         them because their files contain the searched word for another purpose
+  OWNER: A16 (the officer, the flag); A15 (the system manager); A19 (the test)
+  SHEET: Two jobs marked for trading days only, the officer's evening report and the evening run of the system
+         manager, do not check for a holiday. The test that is to prove this check for all 30 jobs passes them,
+         because it finds the searched word in their files where it serves another purpose. // False warnings in
+         two messages on every holiday that falls on a weekday.
+
+JR-02 | G3 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The guard's texts promise that a run by hand works on any day, but the entry that a run from the shell
+         uses is the guarded one, in every script with the common guard
+  OWNER: A16 (the helper, the drift check); the owners of the scripts
+  SHEET: Texts at the trading-day guard promise that a run by hand works on any day. But in every script with
+         the common guard, a run from the command line meets that guard too. // On a weekend or a holiday a
+         repair by hand does nothing and ends without an error; only a row in a table says so.
+
+JR-03 | G3 | ISSUE (latent)
+  AUDIT: "A missing calendar can never starve the token" holds for the common guard, but five scheduled jobs,
+         three of them critical, cannot work without the calendar file of the year, and the baseline holds 2026
+         only
+  OWNER: A01 (calendar module), A02 (loader); A16 (guards); A12, A15, A07 (the five jobs)
+  SHEET: The common guard goes on when the calendar file is missing, as its text promises. But five scheduled
+         jobs, three of them critical, cannot work without the calendar file of the year, and the old system
+         holds only that of 2026. // From the first trading day of 2027 without a new file, three critical
+         checks after the close would not run; the trading process would not start either.
+
+JR-04 | G5 | ISSUE
+  AUDIT: A job whose heartbeat could not be written looks to the officer like a job that did not run: MISSED and
+         CRITICAL
+  OWNER: A16 (helper); A03 (the store)
+  SHEET: When a job cannot write its heartbeat (for example because the database is locked or full), the helper
+         that writes it leaves no trace of this. // The officer reports a job that did its work as MISSED, and
+         the report turns CRITICAL. The true fault, a database that cannot be written, is not named.
+
+JR-05 | G5 | ISSUE
+  AUDIT: SUCCESS has no common meaning, a bad result is a SUCCESS row in many jobs, and the exit code that is to
+         carry the finding has no reader
+  OWNER: the owners of the jobs (A03, A05, A12, A15); A16 (the meaning of the status and its readers)
+  SHEET: SUCCESS has no common meaning: in some jobs it says that the program ended, in others that a check ran
+         to its end, whatever it found. The exit code that is to carry a bad result has no reader. // A job can
+         stand as completed although its result was bad. The same kind of finding is FAILED in one job and
+         SUCCESS in two others.
+
+JR-06 | G5 | ISSUE
+  AUDIT: "Every job carries an EXECUTION status AND a FUNCTIONAL status" is the rule; four of the 46 scheduled
+         jobs write one, two of them in one case only
+  OWNER: the owners of the jobs; A16 (the helper)
+  SHEET: The rule of July 2026 is that every job gives two states: did it run, and was its result good. Of the
+         46 scheduled jobs, four give the second one, two of them in one case only. // For the other jobs a bad
+         result stands only in their own message, report or log.
+
+JR-07 | G6 | ISSUE; KNOWN DEFECT contested
+  AUDIT: evidence_backup is declared monitored: true and writes no heartbeat, so every report of the officer is
+         CRITICAL and every drift check ends at least in a WARNING, whether the backup ran or not
+  OWNER: A16 (declaration, readers); A03 (the program's sign)
+  SHEET: `evidence_backup` is declared as watched by its heartbeat, but the program never writes one. // It
+         counts as missed on every trading day, whether it ran or not. So every report of the officer is
+         CRITICAL, every drift check ends at least in a warning, and a backup that really failed looks the same.
+
+JR-08 | G5 | ISSUE; KNOWN DEFECT contested
+  AUDIT: Monitored jobs end without a heartbeat in cases that are no failure or that are a named failure, so the
+         watchers report "missed" for both
+  OWNER: A15 (the log review, the reports); A03, A12, A18 (their jobs); A16 (the readers)
+  SHEET: Some watched jobs end without a heartbeat in a case that is no failure, or after a failure that they
+         name themselves. Example: the log review on a day without a warning in the log and without notes. //
+         The officer reports both as missed. In the example, the better the day, the more certain the alarm.
+
+JR-09 | G3 | ISSUE (minor)
+  AUDIT: A holiday is recorded in five different ways, and by its marker a skipped run cannot be told from a
+         real one
+  OWNER: A16 (guard, marker); A15, A20 (the own guards)
+  SHEET: A holiday is recorded in five different ways, and the marker of a skipped run looks like that of a real
+         one. // Some lines of the reports count a skipped run as a run.
+
+JR-10 | G4 | ISSUE
+  AUDIT: No scheduled line has a time limit, a retry or a way to make up for a missed start
+  OWNER: A16 (the lines); the owners of the scripts
+  SHEET: No line of the crontab has a time limit, a repeat after a failure or a way to make up for a missed
+         start. Other programs repeat only the token refresh, the instrument list and the first two pre-flight
+         phases. // A run that hangs is noticed only because its sign is missing, and the end-of-day jobs of a
+         day on which the machine was off are never made up.
+
+JR-11 | G5 | ISSUE
+  AUDIT: For 14 of the 46 lines the exit code is stored nowhere, for two that run many times a day only that of
+         the last run, and liveness_probe leaves no sign at all
+  OWNER: A16 (the lines, the declaration); A15 (the probe); the owners of the 14 jobs
+  SHEET: For 14 of the 46 crontab lines the exit code is stored nowhere, and for two that run many times a day
+         only the last one is kept. `liveness_probe`, the check that is to notice a dead trading process, leaves
+         no sign at all. // If that check does not run, nobody sees it: its silence can mean that all is well or
+         that it does not run.
+
+JR-12 | G5 | ISSUE (minor)
+  AUDIT: Four heartbeat names belong to no job of the registry; the two metrics jobs write SUCCESS under one of
+         them and SKIPPED under their own
+  OWNER: A15 (the metrics script, the size step); A20; A06 (pb01_capture); A16 (the names)
+  SHEET: Four heartbeat names belong to no job of the job list. The two metrics jobs write SUCCESS under one of
+         these names, and a skipped day under their own. // Whoever counts the runs of a metrics job by its name
+         finds only its holidays.
+
+JR-13 | G6 | ISSUE
+  AUDIT: A nightly database backup that did not run raises no alarm in A16, although both backups are critical:
+         true
+  OWNER: A16 (declaration, officer); A03 (the backups); A15 (the evening check)
+  SHEET: Both nightly database backups are marked critical but are not watched. A backup that did not run at all
+         shows only as "No signal", without an alarm. // The worse case gives the weaker sign. For the main
+         database the system manager warns in the evening; for the analytics database no program does.
+
+JR-14 | G5 | ISSUE
+  AUDIT: A run by hand, a dry run, a repair, a run for another day and a run on a copy of the database leave the
+         same row as the scheduled run
+  OWNER: A16 (helper, readers); A03 (the table); the owners of the scripts
+  SHEET: A run by hand, a dry run, a repair, a run for another day and a run on a copy of the database leave the
+         same row as the scheduled run. // A scheduled run that was missed can look done.
+
+JR-15 | G4 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The lock of reconstruct_excursions trusts a process number: after a killed run another program with
+         that number counts as a live run, and the job ends with 0 and without work
+  OWNER: A15 (the script); A01 (the shared test of a process number); A16 (the signs)
+  SHEET: The job that reconstructs the excursions of the trades has a lock that stores a process number. After a
+         killed run, any other program that has this number counts as a run that is still working. // The job
+         ends with code 0 and without work. Its marker says that all is well, the officer says that it was
+         missed.
+
+JR-16 | G5 | ISSUE
+  AUDIT: The timer counts every exit inside its block as FAILED, a request for help with exit code 0 included,
+         and sends the job's alarm for it
+  OWNER: A16 (the timer); A14 (the message)
+  SHEET: The timer that writes the heartbeats counts every exit inside its block as a failure, even a request
+         for help that ends with code 0. // A FAILED row and a false alarm, CRITICAL for two jobs. It needs a
+         start by hand with such an option on a trading day.
+
+JR-17 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Whether, when and with what result any scheduled job ran, how long it took and whether two runs met is
+         not established
+  OWNER: A16
+  SHEET: whether, when and with what result any scheduled job ran, how long it took, and whether two runs met.
+         The old notes name single runs; Q-05 asks only whether one saved report may count for its day.
+
+JR-18 | G5 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The canary looks at its five paths twice in one run and stores only the second look: a restart loop
+         that its own message reports can stand in the row as OK
+  OWNER: A15 (the program); A16 (the sign)
+  SHEET: The canary (a daily self-test of five paths of the monitoring) looks twice in one run and stores only
+         the second look. // A restart loop that its own message reports can stand in the stored row as OK. The
+         message itself is sent.
+
+CW-01 | G7 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The texts say that the officer shows a bad functional status and a dead e-mail path; both checks stand
+         in a function that only tests call, and the live report shows neither
+  OWNER: A16; A14 (the marker of the e-mail path)
+  SHEET: The texts say that the officer shows a job with a bad result, and an e-mail path that is dead. Both
+         checks exist, but in a function that only tests call; the live report shows neither. // A job whose
+         result was bad stands as completed, and the evening's line on the alert path can say "ALIVE" although
+         e-mail does not work.
+
+CW-02 | G6 | ISSUE
+  AUDIT: One missing or failed job of any weight makes a report CRITICAL, and at the baseline one job is always
+         missing, so the word is the same on every trading day
+  OWNER: A16
+  SHEET: One missing or failed job of any weight makes the officer's report CRITICAL, and in the old system one
+         job is always missing (JR-07). // The word is the same on every trading day, so a true alarm looks like
+         the daily one.
+
+CW-03 | G6 | ISSUE
+  AUDIT: No report covers a run of a Saturday or a Sunday or one that ends after the evening report; a job that
+         is monitored on Sundays is checked by nobody
+  OWNER: A16
+  SHEET: No report covers a run on a Saturday or a Sunday, or one that ends after the evening report. A job that
+         is marked as watched and runs on Sundays is checked by nobody. // A failed backup, clean-up or restore
+         drill of a weekend reaches no alarm of the watchers studied here.
+
+CW-04 | G7 | ISSUE
+  AUDIT: A CRITICAL briefing names neither the failed and missed jobs nor a silent security watcher, and the
+         evening Telegram message leaves out two of the reasons
+  OWNER: A16
+  SHEET: A CRITICAL briefing names neither the failed and missed jobs nor a silent security watcher, and the
+         evening Telegram message leaves out two of the possible reasons. // At 09:20 you learn that something
+         is wrong, and not what.
+
+CW-05 | G7 | ISSUE
+  AUDIT: The banner of the briefing shows the pre-flight phase that wrote last: a critical failure of an earlier
+         phase can be gone at 09:20, and a phase that did not start or has not ended raises nothing in the
+         briefing once another phase has reported
+  OWNER: A16 (the banner, the missing wait); A20 (the result file)
+  SHEET: The briefing shows only the pre-flight phase that wrote last, and it does not wait for a phase that
+         still runs. // A critical failure of an earlier phase can be gone at 09:20, and a phase that did not
+         start or has not ended raises nothing in the briefing once another one has reported. The pre-flight's
+         own alert of the earlier phase was sent all the same.
+
+CW-06 | G9 | ISSUE
+  AUDIT: The officer writes SUCCESS when both ways of delivery failed
+  OWNER: A16; A14 (the two ways)
+  SHEET: The officer writes SUCCESS for its report even when both ways of sending it, Telegram and e-mail,
+         failed. // A report that nobody received counts as done for the watchdog, for the officer's own check
+         and on the dashboard.
+
+CW-07 | G7 | ISSUE (minor)
+  AUDIT: The Telegram form that the officer prepares is never used: the notifier does not accept it, and the
+         text goes out as another form with its marks as plain characters
+  OWNER: A16; A14 (the notifier)
+  SHEET: The officer prepares its Telegram text in a form that the sending program does not accept. // The
+         message goes out with stars and backslashes as plain characters.
+
+CW-08 | G8 | ISSUE
+  AUDIT: When the live crontab cannot be read, the drift check skips the comparison, its message does not say
+         so, and its good message still says "live == registry"
+  OWNER: A16
+  SHEET: When the installed crontab cannot be read, the drift check skips the comparison and does not say so;
+         its good message would still say "live == registry". // The comparison can be missing without a word in
+         that message. The officer's evening line then says "UNKNOWN", under a head line that still says OK.
+
+CW-09 | G8 | ISSUE
+  AUDIT: The comparison of the live crontab is called bidirectional, but four kinds of difference pass unseen
+  OWNER: A16
+  SHEET: The comparison is called complete in both directions, but four kinds of difference pass unseen: a
+         second line of a known job at another time, the line of a disabled job, the same line twice, and a
+         changed or missing `SHELL` line. // A job can run twice or at a second time without notice. A wrong
+         `SHELL` line was the cause of the largest known failure of the old scheduler, and it would pass.
+
+CW-10 | G9 | ISSUE
+  AUDIT: The drift check says that it "already watches the Officer", but at its own time the officer's evening
+         run is never expected
+  OWNER: A16
+  SHEET: The drift check says that it also watches the officer. But it runs at 18:00, when the evening report of
+         18:50 is not yet expected, and on the next day the same holds again. // A missing evening report is
+         noticed by the watchdog alone, if it is installed.
+
+CW-11 | G9 | ISSUE
+  AUDIT: When the officer or the drift check cannot start its work, no message goes out; a WARNING that Telegram
+         does not take reaches nobody; and one waiting schema change stops all three watchers
+  OWNER: A16; A03 (the store); A14 (the WARNING)
+  SHEET: When the officer or the drift check cannot start its work, no message goes out. A warning of the drift
+         check that Telegram does not take reaches nobody. And one waiting change of the database structure
+         stops all three watchers. // The watchers fail in silence, and the next one in line can fail from the
+         same cause.
+
+CW-12 | G9 | ISSUE
+  AUDIT: For the watchdog any row of the day is enough: an evening report that broke off after its STARTED row
+         counts as done
+  OWNER: A16
+  SHEET: For the watchdog any row of the day is enough, also one that says only that the report was started. //
+         An evening report that broke off after its start counts as done.
+
+CW-13 | G9 | ISSUE
+  AUDIT: The watchdog's own failures raise nothing: without a database it ends with 1 and no alert, after a
+         failed write it still prints "CRITICAL sentinel written", and no program looks at the result of its run
+  OWNER: A16; A17 (the unit); A19 (the missing test); A15 (what the dashboard shows)
+  SHEET: The watchdog's own failures raise nothing. Without a database it ends without an alert, when it cannot
+         write its alert file it still prints that the alert was written, and no program looks at the result of
+         its run. // The last watcher can fail without anyone being told.
+
+CW-14 | G9 | ISSUE; KNOWN DEFECT contested
+  AUDIT: "Persistent=true catches a missed run after downtime": a run that is made up on a later day judges that
+         day, not the missed one
+  OWNER: A16 (the script); A17 (the timer unit)
+  SHEET: A timer setting is to catch a watchdog run that was missed because the machine was off. A run that is
+         made up on a later day judges that later day, not the missed one. // The missing evening is never
+         reported, and the next morning can bring a false alarm.
+
+CW-15 | G9 | ISSUE
+  AUDIT: If cron itself is dead, the crash-test texts expect the drift check to notice it at 18:00; the drift
+         check is a cron job, and outside cron only the watchdog, if it is installed, and a start of the trading
+         process between 08:30 and 09:20 can
+  OWNER: A16; A17 (units); A20 (the check of the service)
+  SHEET: If cron itself is dead, old texts expect the drift check to notice it at 18:00. But the drift check is
+         started by cron. Outside cron only the watchdog can notice it, if it is installed, or a start of the
+         trading process between 08:30 and 09:20. // Without the watchdog a dead scheduler is noticed by nobody,
+         unless the trading process starts in those fifty minutes.
+
+CW-16 | G6 | ISSUE
+  AUDIT: Five readers judge the same signs by five sets of rules, so one job can be done for one of them,
+         missing or failed for another and pending for a third
+  OWNER: A16 (officer, drift check); A15 (the other three)
+  SHEET: Five readers (the officer, the drift check, the control tower, the system manager and the dashboard)
+         judge the same signs by five sets of rules. // On one day, one job can be done for one of them, missing
+         or failed for another and pending for a third.
+
+CW-17 | G8 | ISSUE; KNOWN DEFECT contested
+  AUDIT: --check-change reports a difference when there is none and misses real ones: a disabled job counts as
+         missing, shell jobs are left out, and of several jobs with one script only the last is compared
+  OWNER: A16
+  SHEET: The officer's comparison by hand (`--check-change`) reports a difference where there is none, because
+         it counts a disabled job as missing. It also misses real ones: it leaves out shell jobs, and of several
+         jobs with one script it compares only the last. // A false warning for whoever starts it by hand. The
+         daily check does not use it.
+
+CW-18 | G7 | ISSUE
+  AUDIT: The evening's line on contracts checks nothing: the 0 of "0/45" and "all jobs accounted for" are fixed,
+         while 11 enabled jobs are neither monitored, excluded nor personal
+  OWNER: A16
+  SHEET: The evening's line on "contracts" checks nothing: the 0 of "0/45" and the words "all jobs accounted
+         for" are fixed, while 11 enabled jobs belong to none of the three classes that the line names. // The
+         report states each evening that no job is left out of the monitoring, without having looked.
+
+CW-19 | G10 | ISSUE (minor)
+  AUDIT: Texts of the officer, the renderer and the documents about them that no longer fit
+  OWNER: A16; the documents belong to no topic (synthesis item S3)
+  SHEET: Texts of the officer, of the program that lays out its reports and of the documents about them no
+         longer fit. Example: two texts call the officer "hourly"; it runs twice on a trading day. // A reader
+         is told other times and rules than those that hold.
+
+CW-20 | G7 | ISSUE; KNOWN DEFECT contested
+  AUDIT: When the strategy table of the briefing cannot be built, no line says so, and the evening's line on the
+         sizing mode names the file's value, not the day's; the claims that table and gate cannot differ, tested
+         for the officer's side
+  OWNER: A16 (the officer's reading); A07 (the claims and the table); A15 (the dashboard's side)
+  SHEET: When the strategy table of the briefing cannot be built, no line says so. The table (at 09:20) and the
+         evening's line on the sizing mode (at 18:50) are read from the settings file, not from the running
+         system. // When the file was changed after the start of the day, the briefing can say "will trade" for
+         a strategy that the running system refuses, and the evening can name a sizing mode that was not the
+         day's.
+
+CW-21 | G7 | ISSUE; KNOWN DEFECT contested
+  AUDIT: A report that is made for a past day takes the newest sign since that day, so later runs count as that
+         day's
+  OWNER: A16
+  SHEET: A report that is made by hand for a past day takes the newest sign since that day, so later runs count
+         as that day's. // A job that failed on that day can stand as done, if it ran again since. No scheduled
+         report uses this.
+
+  AUDIT 10.2: KD-1 (SD-07). The guard before a push that would reject every push. If the documented set-up is a
+         machine without this hook: no label. If the header of the installed crontab, which names the guard as
+         working, and the plans to arm it after a dry run count as the set-up: KNOWN DEFECT (provisional).
+  AUDIT 10.2: KD-2 (JR-07). `evidence_backup`, watched for a sign that it never gives. If the declaration is a
+         wiring that was never finished: no label. If the judgement of a watched job is the mechanism, which is
+         wrong at every run: KNOWN DEFECT (provisional).
+  AUDIT 10.2: KD-3 (CW-01). The checks for a bad result and for a dead e-mail path, which the live report does
+         not make. If they are a separate, unwired part, written into a function that was already called
+         "legacy": no label. If the report as the texts describe it is the mechanism: KNOWN DEFECT
+         (provisional).
+  AUDIT 10.2: KD-4 (CW-14). The missed run of the watchdog that is made up on a later day and judges that day.
+         If the comment speaks only of the start: no label. If it speaks of the check that was missed: KNOWN
+         DEFECT (provisional).
+  AUDIT 10.2: KD-5 (CW-17). The comparison by hand that reports the disabled job as missing. If the mode
+         compares what stands in the two files: no label, the line is true as written. If it says whether the
+         two match, and a disabled job has no line by the registry's own rule: KNOWN DEFECT (provisional).
+  AUDIT 10.2: KD-6 (CW-20). The claims that the strategy table and the entry gate cannot differ, for the
+         officer's side. If they speak of the shared function: no label. If they speak of the live behaviour,
+         and the settings file is changed between the start of the day and 09:20: KNOWN DEFECT (provisional).
+  AUDIT 10.2: KD-7 (JR-02). The promise that a run by hand works on any day. If "a manual run" is a call of the
+         function `main()`: no label. If it is a run from the shell wherever the script's own text does not
+         speak of a run of `main()`: KNOWN DEFECT (provisional) for 13 scripts; not for the token refresh, whose
+         text does, and not for the shadow recorder, for which a later rule forbids every run by hand. The
+         question is that of A08-02, which you answered OPEN; it is not asked again.
+  AUDIT 10.2: KD-8 (JR-08). The log review on a clean day, which ends without a row and is reported as missed.
+         If the program alone is judged: no label, it has no sign for the case. If the judgement of a watched
+         job is the mechanism (as in KD-2): KNOWN DEFECT (provisional).
+  AUDIT 10.2: KD-9 (JR-15). The lock of the excursions job, which trusts a process number. If the case is a
+         killed run that leaves the file: no label, the number may be free. If it is the file whose number
+         another process has: KNOWN DEFECT (provisional).
+  AUDIT 10.2: KD-10 (JR-18). The canary that stores only its second look. If the case is any restart loop: no
+         label, the second look may still see it. If it is a loop whose second look falls while the service
+         runs: KNOWN DEFECT (provisional).
+  AUDIT 10.2: KD-11 (CW-21). The report for a past day, which takes the newest sign since that day. If the
+         option is only for a trial of the report: no label. If it is for the report of that day, on which a
+         note of July 2026 counts for a lost evening report, and a job ran again since: KNOWN DEFECT
+         (provisional).
+
+SUMMARY: records 54; ISSUE 52 (each in exactly one group); UNKNOWN / NOT ESTABLISHED 2; groups 10 (7, 4, 4, 2,
+9, 6, 7, 3, 7, 3); KNOWN DEFECT given 0, contested 11; minor 8, latent 5; questions 5; open items not asked
+again 27
+END

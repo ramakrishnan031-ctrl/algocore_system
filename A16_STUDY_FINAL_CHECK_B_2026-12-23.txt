@@ -38,3 +38,22 @@ R-B18 | CONFIRMED | STUDY 8.1 (row of A13); also 8.1 (row of A15), SI-S010, DG-S
 R-B19 | CONFIRMED | STUDY 6.1 (first FACT); OF-S025; DG-S072 | OFF:273-340,752-766,888-900; the rule repeated with an own script: without a crontab text one difference message with all 37 script names, sent by the same route | -
 R-B20 | CONFIRMED | STUDY 6.1 (delivery, last sentence); OF-S008, OF-P07; the word "fallback" stands for this nowhere else | OFF:786-807; alerts/telegram_notifier.py:348-356 (no parameter `parse_mode`),673 | -
 R-B21 | CONFIRMED | STUDY 6.1 (last FACT); OF-S029; OF-S012, OF-S016, OF-S034 | RND:244-257; OFF:359-371,390-426; CRG:115-147; REG:67-81,140-154,346-354,683-694: at 09:20 `evidence_backup` MISSED, `db_retention_vacuum` and `liveness_probe` no signal, `check_cron_drift` not tracked | -
+
+== PART 2: THE OTHER CHANGED LINES (OF, SI, HT; STUDY head, sections 1, 6 and 8 to 13) ==
+group (line numbers of the final files) | result | what was compared or opened
+
+OF L3, L5; SI L3, L5; HT L3, L5; STUDY L3 (status, revision history) | RIGHT | Document 04, section 4, steps 4 and 5; the register's entries A13 (a review is recorded there) and A16; no "before ChatGPT's review" is left in the six files. The pointer to the register holds once the entry A16 is updated with the STUDY: at da2d1328 it reads "Not committed yet"
+OF L18, L20, L41, L130, L143, L176-178, L196 | RIGHT | the items R-B01, R-B02, B-008, R-B03, R-B14, R-B06, R-B04 and R-B08; the sentence below the table of OF-S070 stands where it belongs and says the same as STUDY 5.4, row 4
+OF L150; SI L97 | F-B01 | R-B05 (right) and R-B15 (one line number)
+HT L23; L62 | RIGHT | R-B12 (A08 AUDIT:1467,1536: what the row takes from FC-15) and R-B16
+SI L55, L59, L88 (line numbers of three interface files) | RIGHT | scripts/auto_refresh_token.py:297,344,366,380,414 (heartbeat, three FAILED exits, guard); signals/webhook_receiver.py:785-787,801-834; ops/control_tower/runner.py:101-107,125-128; lengths and blobs of the three and of live_activity.py equal the table
+SI L180; L220 | RIGHT; F-B02 | B-043; R-B10 and R-B11
+STUDY L33 (1.4, two constructions of a hook) | RIGHT | DG-S043 ("own test with own text files") and DG-S044 ("in an empty folder outside the clone")
+STUDY L40 (1.5, the comparison) | RIGHT | counted in the carry files: FULL 64 + 71 = 135, PART 4 + 2 = 6 (A-011, A-019, A-030, A-047, B-008, B-043), MISSING 0; remarks 21 + 21 = 42, REQUIRED 10 + 13 = 23, MINOR 11 + 8 = 19; the four that correct the findings themselves: R-A03, R-A05, R-B05, R-B06. The findings files: A 68 (61, 7), B 73 (62, 11), sum 141
+STUDY L42 (1.5, this final check) | RIGHT as to scope | brief, sections 2 to 4: 25 + 23 items = 6 + 42. Its last sentence describes the state at submission; it becomes true when the findings below (and Helper A's) are corrected and checked again
+STUDY L44 (1.5, new items) | RIGHT | the statement IDs of the first version and of the final files compared by an own script: 225 and 246, exactly the 21 named are new, none is gone, none is used without being defined; interface rows of SI-S010 65 and 87
+STUDY L46 (1.5, changed answers) | F-B04 | each pointer opened: 4.3, 4.4, 3.5, 3.1, 5.4, 6.3, 12; reports/daily_trade_review.py:2846-2862,2889; utils/holiday_guard.py:85-95
+STUDY L302, L304, L306, L314, L316, L341, L346 (section 6) | RIGHT | R-B19, B-008, R-B17, R-B20, R-B21, R-B14, R-B06; section 6 read once in full, no contradiction with OF
+STUDY L399, L401 (8.1) | RIGHT | R-B18, R-B09
+STUDY L440 (9); L451 (10) | F-B03; RIGHT | R-B12; R-B11
+STUDY L475, L485 (12) | RIGHT | R-B13; "14 lines": from the registry's text 46 enabled jobs, 22 with a marker, 24 without; every heartbeat call of the 24 opened: ten can leave a FAILED row with the code or the text of the error, the other 14 write none; HB-S040, HB-S050, HB-P09, STUDY 4.1 and 5.3 say the same, and no old count (17, seven) is left

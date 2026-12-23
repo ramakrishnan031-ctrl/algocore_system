@@ -1,0 +1,9 @@
+A16 STUDY: COMPARISON OF THE FINDINGS WITH THE CORRECTED TEXT, HELPER A
+Date of work (IST): 23-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only comparison (brief: A16_STUDY_CARRY_CHECK_BRIEF_2026-12-23.txt, Revision 1 of the texts).
+Part: findings A-001 to A-068, the notes of file A "Seen by the way in Helper B's part"; then part 4 for DG, HB and STUDY sections 2, 3, 4, 5 and 7.
+STATE: IN WORK (lines are written as soon as they stand).
+Input: the 14 SHA-256 values of SHA256_LIST.txt all agree. Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb and records da2d1328ed07f44df92164b3a16bd2f93a44611b (git rev-parse HEAD), work trees clean.
+Short names as in findings file A: REG, CRG, GEN, CRON, HBT, OFF, DRF, WDG, POST, PRE, PCM. DG, HB, OF, SI, HT = the corrected evidence files; STUDY = the corrected STUDY.
+
+=== 1. FINDINGS A-001 TO A-068 ===
+Line form: ID | FULL, PART or MISSING | where in the corrected files | missing or wrong point | proposed text

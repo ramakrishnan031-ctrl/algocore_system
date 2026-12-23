@@ -3,7 +3,7 @@
 set -euo pipefail
 W=/home/user/a16_work/m5/approval; T=$W/tools; CFG=$(realpath "$1"); OUT=$W/package; SCAN=/home/user/a16_work/audit/tools/scan.py
 val() { python3 -I -B -c "import runpy,sys;print(runpy.run_path(sys.argv[1])[sys.argv[2]])" "$CFG" "$1"; }
-REPO=$(val REPO); BASE=$(val BASE); REC=$(val REC); ISO=$(val ISO); export A16_RECORD=$REC
+REPO=$(val REPO); BASE=$(val BASE); REC=$(val REC); ISO=$(val ISO); export A16_RECORD=$REC A16_AUDIT_FILE=$(val AUDIT_FILE)
 BUILD=/tmp/a16appr_build; X=/tmp/a16appr_rehearse; rm -rf $BUILD $X $OUT $W/built; mkdir -p $OUT/built
 [ "$(git -C $REPO rev-parse HEAD)" = "$BASE" ]; [ -z "$(git -C $REPO status --porcelain)" ]
 git clone -q --no-hardlinks $REPO $BUILD; cd $BUILD; git checkout -q $BASE

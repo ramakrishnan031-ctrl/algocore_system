@@ -3,14 +3,14 @@
 import difflib, os, runpy, subprocess, sys
 C = runpy.run_path(sys.argv[1]); B = sys.argv[2].rstrip("/") + "/"; BASE = C["BASE"]
 o = ["# READING COPY OF THE A16 APPROVAL CHANGE (not a repository file)", "",
-     f"The words removed and added, line by line. The RECONCILED TOPIC RECORD is compared with the version ChatGPT reviewed ({C['DRAFT_SHA'][:8]}); "
-     "in the exact diff it is a new file. The exact diff governs.", ""]
+     f"The words removed and added, line by line. The RECONCILED TOPIC RECORD and the AUDIT are compared with the versions ChatGPT reviewed ({C['DRAFT_SHA'][:8]} and {C['AUDIT_SHA'][:8]}); "
+     "in the exact diff the record is a new file, and the AUDIT also shows the changes of its Revision 1. The exact diff governs.", ""]
 order = ["RECONCILED", "A16_STUDY", "A16_AUDIT_2026", "INTENT", "DECLARATIONS", "GUARDS", "OFFICER", "SOURCE_FILE", "HANDOFFS", "DECISION", "AUDIT_FIND", "OPEN_ISS", "TOPIC_COMP"]
 P = [os.path.relpath(os.path.join(d, f), B) for d, _, fs in os.walk(B) for f in fs]
 P.sort(key=lambda p: next(i for i, k in enumerate(order) if k in os.path.basename(p))); assert len(P) == 13
 for p in P:
     f = os.path.basename(p); new = open(B + p, encoding="utf-8").read().split("\n")
-    old = (open(C["DRAFT"], encoding="utf-8").read() if "RECONCILED" in f else
+    old = (open(C["DRAFT"], encoding="utf-8").read() if "RECONCILED" in f else open(C["AUDIT_FILE"], encoding="utf-8").read() if f.startswith("A16_AUDIT_2026") else
            subprocess.run(["git", "-C", C["REPO"], "show", BASE + ":" + p], capture_output=True, check=True).stdout.decode()).split("\n")
     o += ["---", "", f"## {f}", ""]
     for t, a, b, c, e in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():

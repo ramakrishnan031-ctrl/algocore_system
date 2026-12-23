@@ -22,11 +22,15 @@ E = [T + "evidence/" + f for f in ("A16_AUDIT_INTENT_SOURCES_2026-12-23.md", "A1
      "A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md", "A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md",
      "A16_SOURCE_FILE_INVENTORY_2026-12-23.md", "A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md")]
 for p in [S, A] + E:
-    f = p.split("/")[-1]; o, n = old(p), new(p); L, M = o.split("\n"), n.split("\n")
+    f = p.split("/")[-1]; o, n = old(p), new(p)
+    if p == A: rev1 = open(C["AUDIT_FILE"], encoding="utf-8").read(); ck("1 the AUDIT starts from Revision 1 as ChatGPT passed it", sha(rev1) == C["AUDIT_SHA"]); base_audit, o = o, rev1
+    L, M = o.split("\n"), n.split("\n")
     ck(f"1 {f}: only lines 3 and 5 changed", changed(o, n) == [3, 5], changed(o, n))
     ck(f"1 {f}: status APPROVED with D-69; no DRAFT or 'not approved' in it", M[2].startswith("**Status:** APPROVED — ") and "D-69" in M[2] and "DRAFT" not in M[2] and "not approved" not in M[2])
     ck(f"1 {f}: the old revision history kept, text only added", M[4].startswith(L[4].rstrip()) and "D-69" in M[4][len(L[4]):])
     added += [M[2], M[4]]
+m = new(A).split("\n"); q = base_audit.split("\n"); dd = [x for x in difflib.SequenceMatcher(None, q, m, autojunk=False).get_opcodes() if x[0] != "equal"]
+ck("1 AUDIT against main: lines 3, 5, 917, 1127 and 1282 replaced; one line (13.2) and section 13.4 inserted; nothing removed", [(x[1] + 1, x[2]) for x in dd if x[0] == "replace"] in ([(3, 3), (5, 5), (917, 917), (1127, 1127), (1282, 1282)],) and [x[0] for x in dd if x[0] != "replace"] == ["insert", "insert"] and not [x for x in dd if x[0] == "insert" and x[1] < 1290], dd)
 REC = T + C["REC"]
 d = open(C["DRAFT"], encoding="utf-8").read(); r = new(REC)
 ck(f"2 the record starts from the version ChatGPT passed ({sha(d)[:8]})", sha(d) == C["DRAFT_SHA"])
@@ -38,20 +42,20 @@ def sec(i):                                           # number of the section a 
     k = [m[1] for l in DL[:i + 1] for m in [re.match(r"^#{2,3} (\d+(?:\.\d+)?)[. ]", l)] if m]
     return k[-1] if k else "header"
 where = [sec(i) for i in lines]
-ck("2 record: 17 lines changed, only in the header, 1.1, 6.2, 22.1, 22.2, 23, 23.1, 23.2 and 24", len(lines) == 17 and set(where) == {"header", "1.1", "6.2", "22.1", "22.2", "23", "23.1", "23.2", "24"}, (len(lines), where))
+ck("2 record: 18 lines changed, only in the header, 1.1, 6.2, 22.1, 22.2, 23, 23.1, 23.2 and 24", len(lines) == 18 and set(where) == {"header", "1.1", "6.2", "22.1", "22.2", "23", "23.1", "23.2", "24"}, (len(lines), where))
 ck("2 record: one table of eight hashes inserted in section 24, nothing removed", len(ins) == 1 and ins[0][1] == ins[0][0] and ins[0][3] - ins[0][2] == 11 and sec(ins[0][0]) == "24", ins)
 added += [RL[c] for t, a, b, x, e in ops for c in range(x, e)]
 ck("2 record: no outdated sentence", not re.findall(r"not yet: step|\| not yet \||None is decided here|not approved$|proposed RECONCILED TOPIC RECORD of topic|only with Rama's approval of the package|with Rama's decision on point", r))
 tab = dict(re.findall(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$", r, re.M)); tab6 = dict(re.findall(r"^\| `([^`]+)` \| [^|]+ \| `([0-9a-f]{64})` \|$", r, re.M))
 ck("2 record: 8 new hashes = the files as marked APPROVED", len(tab) == 8 and all(sha(new(T + f)) == h for f, h in tab.items()))
-ck("2 record: 12 hashes at the base commit unchanged and right", len(tab6) == 12 and all(sha(old((G if "REGISTER" in f else T) + f)) == h for f, h in tab6.items()))
-ck("2 record: two decisions of Rama, each option (a)", len(re.findall(r"\*Rama's decision \(%s, D-69\):\* option \(a\): " % DAY, r)) == 2)
+ck("2 record: 11 hashes at the base commit and the hash of the AUDIT's Revision 1 unchanged and right", len(tab6) == 12 and all(sha(rev1 if T + f == A else old((G if "REGISTER" in f else T) + f)) == h for f, h in tab6.items()))
+ck("2 record: three decisions of Rama, each option (a)", len(re.findall(r"\*Rama's decision \(%s, D-69\):\* option \(a\): " % DAY, r)) == 3)
 AF, OF, DF, TF = (G + x for x in ("AUDIT_FINDINGS_REGISTER_2026-11-06.md", "OPEN_ISSUES_REGISTER_2026-11-05.md", "DECISION_REGISTER_2026-11-04.md", "TOPIC_COMPLETION_REGISTER_2026-11-04.md"))
 def at(p, start):                                     # line numbers inside the A13 section that begin with one of these
     L = old(p).split("\n"); a = next(i for i, l in enumerate(L) if l.startswith("## A16 "))
     return [i + 1 for i in range(a, len(L)) if L[i].startswith(start)]
 tf = tuple(f"| {x} | " for x in ("Status", "STUDY", "AUDIT", "RECONCILED TOPIC RECORD", "Approval", "Publication reference"))
-for p, want, tag, nn in ((AF, [5] + at(AF, ("**Source:**", "**Entries:**")), "Eighty-fourth", 3), (OF, [5] + at(OF, "**Source:**"), "Ninety-third", 2), (TF, [5] + at(TF, tf), "Hundred-and-sixty-fifth", 7)):
+for p, want, tag, nn in ((AF, sorted([5] + at(AF, ("**Source:**", "**Entries:**", "| CW-07 | `scripts"))), "Eighty-fourth", 4), (OF, [5] + at(OF, "**Source:**"), "Ninety-third", 2), (TF, [5] + at(TF, tf), "Hundred-and-sixty-fifth", 7)):
     o, n = old(p), new(p); f = p.split("/")[-1]
     ck(f"3 {f}: only line 5 and the {nn - 1} named A16 line(s) changed {want}", changed(o, n) == want and len(want) == nn, changed(o, n))
     L, M = o.split("\n")[4], n.split("\n")[4]

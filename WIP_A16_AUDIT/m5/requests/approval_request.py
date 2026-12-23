@@ -21,9 +21,12 @@ import difflib; dl = [l for l in difflib.ndiff(old, new) if l[:2] in ("- ", "+ "
 regs = "\n".join(f"{sha(P + 'built/' + f)}  {f} ({v})\n    before: {shb(show(REPO, BASE, REG + f))}" for f, v in (("AUDIT_FINDINGS_REGISTER_2026-11-06.md", "84th version"), ("DECISION_REGISTER_2026-11-04.md", "51st"), ("OPEN_ISSUES_REGISTER_2026-11-05.md", "93rd"), ("TOPIC_COMPLETION_REGISTER_2026-11-04.md", "165th")))
 t = f"""A16 APPROVAL COMMIT (D-69) - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW (WITH THE COMMIT MESSAGE AND SHA-256 LIST)
 Date: {DAY}, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
-Basis: your package review of {C['REVDAY']} (PASS) and Rama's approval in the Claude chat, {C['DAY']}, {C['HHMM']} IST, in answer to Claude's
-decision card "{C['CARDQ']}":
-    "{C['OPT1']}"
+Basis: your final package review of {C['REVDAY']} (PASS, no correction; Rama sent me the picture of your result, not the .txt file: if that
+file holds a condition that the picture does not show, please repeat it here) and Rama's approval in the Claude chat, {C['DAY']},
+{C['HHMM']} IST, on Claude's decision card "{C['CARDQ']}":
+    "{C['WORDS']}"
+The text of that option was: "{C['OPT1'][:C['OPT1'].index('I commit')].strip()}
+    {C['OPT1'][C['OPT1'].index('I commit'):]}"
 The option said that Claude commits and pushes the approval once you pass the exact changes. So Rama has approved this commit in
 advance, subject to your PASS (as for A12 and A13); no further approval is needed. Nothing is committed or pushed.
 algocore_system main stands at {BASE}.
@@ -42,16 +45,18 @@ The four registers after the change (not attached because of their size; the dif
 The hashes of the STUDY, the AUDIT and the six evidence files, before and after, are in the record's section 24.
 
 2. WHAT CHANGES
-- The record: status APPROVED; Rama's two decisions under P1 and P2 (22.1) and where they bear (header, 1.1, 6.2, 22.2, 23); section
+- The record: status APPROVED; Rama's three decisions under P1, P2 and P3 (22.1) and where they bear (header, 1.1, 6.2, 22.2, 23); section
   24 gives the eight topic files' hashes as marked APPROVED. Against the version you passed ({C['DRAFT_SHA'][:8]}): {nm} lines
   replaced by {na}.
-- The STUDY, the AUDIT and the six evidence files: the status line, and an addition at the end of the revision history. Content
-  unchanged.
-- Decision Register: D-69, the approval with the two decisions, placed before the file's closing "Related documents" line.
+- The STUDY and the six evidence files: the status line, and an addition at the end of the revision history. Content unchanged.
+- The AUDIT: the same two lines, on Revision 1 exactly as you passed it (e8988673). Because Revision 1 was not committed before, the
+  diff also shows its changes against main: lines 917, 1127 and 1282, the point added to 13.2, and section 13.4.
+- Decision Register: D-69, the approval with the three decisions, placed before the file's closing "Related documents" line.
 - Topic Completion Register: A16 APPROVED BY RAMA, not closed. As for A13, the package submission (UNDER REVIEW) is recorded here and
   had no commit of its own.
 - Audit Findings Register and Open Issues Register: the A16 source lines, which still said "DRAFT ... not approved by Rama", and the
-  Audit Findings Register's entries line ("proposed" becomes approved with D-69).
+  Audit Findings Register's entries line ("proposed" becomes approved with D-69). In the Audit Findings Register also the one cell
+  that I announced: CW-07, intended behaviour, follows the AUDIT's Revision 1 (the samples are of the e-mails only).
 - The sequence is stated as you required for A13: this commit; your verification of it; the separate closure commit (Topic Completion
   Register only), reviewed, approved, pushed and verified by you; only then A16 is CLOSED and A17 may start.
 Unchanged: every finding, result, classification, severity word, owner, KNOWN DEFECT position, treatment, issue status and count;

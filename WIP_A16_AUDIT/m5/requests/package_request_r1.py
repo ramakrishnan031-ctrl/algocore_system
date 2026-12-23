@@ -30,7 +30,7 @@ rowsnew = "\n".join(rows)
 t = f"""A16 TOPIC PACKAGE, REVISION 1: ANSWER TO R1 AND REQUEST FOR CHATGPT'S REVIEW (STEP 12)
 Date: {DAY}, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
 Basis: your review of 23-Dec-2026 (NOT PASS, one REQUIRED item, R1; no MINOR item); D-67, M5.
-Nothing is committed. algocore_system main stands at {BASE}, unchanged. No approval package was
+No commit was made since your review: algocore_system main stands at {BASE}. No approval package was
 built after your review.
 
 1. THE ANSWER TO R1 IN SHORT

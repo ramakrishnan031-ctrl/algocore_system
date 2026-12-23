@@ -211,7 +211,7 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - UL-S042 and UL-P05 leave open what the third pattern does. By the source the tool reports a "duplicate log entry", ends with an error code and still handles the files of the first two patterns (UN-06).
   - DK-S045 says that without the file the unit does not start, and names no further effect. By the source the manager tries again by the restart rule, every 10 or 60 seconds (UN-02).
 - **The older technical records (FI-P03).** Four passages of the project's own records of the legacy system do not fit the baseline (FI-S032). They are project records, not legacy files, so they are no finding of this AUDIT; the RECONCILED TOPIC RECORD carries them as a note.
-- **Facts that the STUDY does not state are used here:** the test that fixes the cut form of a condition's name (SE-12), and the text of the monitor on the same rule (IS-065).
+- **Facts that the STUDY does not state are used here;** the evidence field of a record names its own reading. The main ones are the test that fixes the cut form of a condition's name (SE-12), and the text of the monitor on the same rule (IS-065).
 
 No other statement of the STUDY was found to be wrong.
 

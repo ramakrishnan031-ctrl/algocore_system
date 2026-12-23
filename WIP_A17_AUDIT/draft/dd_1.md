@@ -19,7 +19,7 @@
 - **Actual behaviour and effective value:** FACT: each import stands in a `try`. An environment made from REQ has neither package. Without `ntplib` both clock checks give "skipped"; without `psutil` the program stores -1 for load, memory and open files as if they were measured. The trading program's own clock check at the start does not need the package (DK-S054).
 - **Evidence:** DK-S002, DK-S003, DK-S054.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails (the programs' texts foresee the missing package and skip). Not given.
-- **Severity or impact:** two checks that count as CRITICAL look on for ever and test nothing on a machine that is set up by the list; a wrong clock between 08:30 and 09:14 is then found by nothing in that window.
+- **Severity or impact:** on a machine that is set up by the list two checks that count as CRITICAL test nothing, each day; a wrong clock between 08:30 and 09:14 is then found by nothing in that window.
 - **Owner:** A17 (the list); A20 (the checks); A15 (the metrics).
 - **Cross-reference:** DK-P03; DD-07, DD-10; A06 PQ-09, A05 CA-16 (kept).
 - **Rama:** not needed.

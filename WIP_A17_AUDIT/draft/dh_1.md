@@ -110,7 +110,7 @@
 - **Actual behaviour and effective value:** FACT: no program makes the tag, the copy or the return, and none stops a push while the temporary state stands; POST then overwrites it. FACT: DEP's table has units, log rotation, crontab and two settings files, below it a revert of the code; it names no packages, no database and no hook, and its copy of the crontab lies in `/tmp`. FACT: after a raised version of the database older code refuses to open it (A03), so neither way leads back then; two lines of the map say that a switch in the settings is the way in such a case (HD-S073).
 - **Evidence:** HD-S070, HD-S073, HD-S074; DK-S046.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT: not considered (no mechanism exists; the runbook states the limit of the quick way itself).
-- **Severity or impact:** the return under time pressure depends on what one person remembers; a colleague's or a later push silently ends it.
+- **Severity or impact:** the return under time pressure depends on what one person remembers; the next push, whoever makes it, silently ends it.
 - **Owner:** A17.
 - **Cross-reference:** HD-P10; A03 J-19, J-45, N-18 (kept); OIR A03-05 (not asked again); DH-06, DD-05.
 - **Rama:** not needed.

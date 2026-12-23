@@ -8,7 +8,7 @@
 - **Result and classification:** ISSUE; KNOWN DEFECT contested. FACT; INTERPRETATION; HISTORICAL. (a) holds (two checks with their calls) and (b) holds by the manuals for each pass under this unit. Reading 1: the documented set-up is the committed unit, the settings file says without a condition that such a copy "is caught" and such a session count raises an alert; then (c) and (d) hold. Reading 2: the check's own text foresees that it does nothing when its source cannot be asked, so (d) fails for the copies; and texts of July 2026 show calls of `sudo` by the monitor's code that ran, and an outside place in its store (SG-S083), so that the installed unit may have differed and (c) is not established. Both stated; not given.
 - **Severity or impact:** two of the ten checks may never have worked under the service manager, with every sign of health; the copy protection then has no second line (SE-02).
 - **Owner:** A17.
-- **Cross-reference:** SG-P01; A03 E-13 and C-rows on rights (kept); SE-02, SE-13 (what was installed); UN-33.
+- **Cross-reference:** SG-P01; A03 E-13, G-30 (the rights of files, kept); SE-02, SE-13 (what was installed); UN-33.
 - **Rama:** the contested reading (section 11.2).
 
 ##### SE-02 — A copy that a PC starts is said to be found afterwards; by the rules and the check as written it is not, for the present form of `scp`, for `rsync` without a user name, and for a copy whose options hold a certain letter (ISSUE)
@@ -99,7 +99,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT: not considered (the parts do what their steps say; the width contradicts no source in words).
 - **Severity or impact:** the trail names who asked and why, not what left; one permission covers more than one copy.
 - **Owner:** A17.
-- **Cross-reference:** SG-P08; SE-01, SE-02, SE-09; DH-34.
+- **Cross-reference:** SG-P08; SE-01, SE-02, SE-09; SE-34.
 - **Rama:** not needed.
 
 ##### SE-09 — A withdrawal that could not be carried out is reported as done, and a permission that was withdrawn still excuses copies for the monitor (ISSUE (latent))

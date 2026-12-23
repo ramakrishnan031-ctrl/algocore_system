@@ -1,0 +1,21 @@
+A16 AUDIT: LAST ROUND 3 ON THE FINISHED TEXT, HELPER B
+Date of work (IST): 23-Dec-2026. Helper B: Claude Opus 5.6, effort max. Read-only; no drafting of the project documents.
+Read (SHA-256, all 14 values of r3/SHA256_LIST.txt checked first and equal):
+  1009ce8ff0e349bcb3263270be58404bd0075365845b8278e6c9b28af09445a8  A16_AUDIT_2026-12-23.md
+  a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md (IS; unchanged since round 2)
+Sources: legacy baseline at 970aabf3c78d777d9d34549e021f7c8e756c7bdb; project records at 7696aa926c598c6e69f93499576c0dd7fbd2ddc8
+(both commit IDs checked before the first line was read). "AUDIT nnn" = line nnn of the final AUDIT.
+
+Start 18:33 IST. Own comparison of round2_version with the final AUDIT: 14 changed lines (193, 404, 430, 431, 433, 584, 587, 661, 888, 893,
+1104, 1196, 1249, 1291), byte for byte the same as CHANGES_AUDIT_R3.diff; the intent-sources file is unchanged.
+
+PART 1. MY FINDINGS OF ROUND 2 (ID | CONFIRMED or OPEN | places read | what is open, or "-")
+G-B01 | CONFIRMED | AUDIT 193, 584, 587, 1196: the proposed words stand there, each word for word (own script), and at no other place a 14 for this count is left (49, 204, 208, 580-591, 1228 agree). Opened again: the guard texts of the 23 callers: 11 that promise a run by hand and do not speak of a run of `main()`, the token refresh (scripts/auto_refresh_token.py L409-410, "`main()` run"), the shadow recorder (IS-327), the two own weekend checks (scripts/fetch_daily_candles.py L229-240, scripts/reconcile_positions.py L356-365), 8 without such a text: 11 + 2 + 2 + 8 = 23. Own search over docs, scripts, tests, utils, ops, core: only the S1 test (L100, L125, L133, L179) and the token refresh tie the way by hand to `main()` itself, as the bracket in 587 says. A08 VO-08 is `sr_detector_backfill` ("this script among them" is right) and its reading A has this condition (A08 AUDIT L1833); A04 TT-02 and A03 Z-17 read again: agree | -
+G-B02 | CONFIRMED | AUDIT 661: the proposed words stand there, word for word; docs/audit/alert_stream_fixes_26jul2026.md L269-273 opened again (one job, `system_manager_eod`; "a monitored job": config/cron_registry.yaml L713-721); IS-234 (IS 276) and AUDIT 865 (CW-03) say the same; the result (665) does not rest on it | -
+
+PART 2. THE 14 CHANGED LINES (AUDIT line | record | result at the source and in the rest of the two files)
+193 | 4.1, A08 VO-08 | right: 13 of the 23, `sr_detector_backfill` is one of them; agrees with 204, 208 (A03 Z-17 is `wal_checkpoint`, also one of the 13), 587, 1196
+584 | JR-02, code path | right: L233-240 and L361-365 are the two checks themselves, opened again
+587 | JR-02, result | right in every number and clause (G-B01 above); agrees with 580-591, 1196, 1228, IC-11 (IS 380) and IS-225 (14 jobs, 13 scripts: another count)
+661 | JR-08, intended behaviour | right (G-B02 above)
+1196 | 10.2, KD-7 | right; the shorter form of reading 2 in 587, no contradiction

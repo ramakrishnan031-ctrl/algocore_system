@@ -1,49 +1,65 @@
-main.py|A01|where the web server is started (its package), what a stop signal does, the address of `/health`
+main.py|A01|where the web server is started (its package), what a stop signal does, the address of `/health`, the names that the start requires, the end codes
 utils/startup_checks.py|A01|the start check of one package version against REQ; the clock check
 utils/instance_lock.py|A01|the lock against a second trading process (named)
-core/time_authority.py|A01|the fixed distance from UTC (named)
+core/time_authority.py|A01|the fixed distance from UTC; imported by DPF (DPF L42-51)
 scripts/check_tz.sh|A01|run by DPF for display only (named)
 scripts/ist_now.sh|A01|the operator's clock (named)
 .env.example|A02|not opened; its use by SSC and its counts from A02's records
 config/accounts.csv|A02|not opened; named in the watched list
 config/security.yaml|A02|the input of SMN, CPG and RCP: limits, watched files, allowed `sudo` commands, copy rules (key values that identify a key or an address not copied)
 config/system_config.yaml|A02|the webhook's address and port; the least free disk space
-core/config_loader.py|A02|imports two pinned packages
+core/config_loader.py|A02|imports two pinned packages; imported by DPF (DPF L42-51)
 strategies/loader.py|A02|imports a pinned package
 strategies/schema.py|A02|imports a pinned package
-core/state_store.py|A03|the schema version that DAS reads
+core/state_store.py|A03|the schema version that DAS reads (L102) and what a program does with an older database
 scripts/output_retention.py|A03|leaves the monitor's state file alone
 deploy/token_watcher.sh|A04|what TKV starts: the names it takes over, the start of the trading unit, end codes
-deploy/zerodha_morning.ps1|A04|calls no A17 file (named)
+deploy/zerodha_morning.ps1|A04|asks the machine whether TSV is active|L81|FI-S011
 broker/zerodha_adapter.py|A04|imports the broker package when loaded
 scripts/auto_refresh_token.py|A04|imports the one-time-code package
 data/live_feed.py|A05|imports the broker package when loaded
-signals/webhook_receiver.py|A06|imports the web and duplicate-check packages
+signals/webhook_receiver.py|A06|imports the web, duplicate-check and YAML packages|L51-53
 alerts/telegram_notifier.py|A14|the sender that SMN, CPG and ASK use; imports `requests`
 deploy/systemd/alert-watcher.service|A14|one of the other units; its own text on the restart loop
 core/logger.py|A15|which log files the program itself turns over, next to LRT
 ops/control_tower/aggregator.py|A15|reads the last-run file of SMN
-ops_dashboard/backend/config/gui_config.yaml|A15|the dashboard's address of `/health`
+ops_dashboard/backend/config/gui_config.yaml|A15|the dashboard's address of `/health`; the six units it asks for|L43-44, L53-59|FI-S011
 ops_dashboard/backend/requirements.txt|A15|the dashboard's own package list
 ops_dashboard/deployment/INSTALL.md|A15|the dashboard's own environment and route
 scripts/capture_metrics_baseline.py|A15|imports a package that no list holds
 scripts/healthcheck_server.py|A15|the second `/health` server, against UPT
 scripts/system_manager.py|A15|reads the copy record, counts audit rules, checks the deployed tree
-config/cron_registry.yaml|A16|the lines on the log folder and retention next to LRT
+config/cron_registry.yaml|A16|the lines on the log folder and retention next to LRT; the liveness job|L8-21, L33, L48, L346-358|FI-S011
 core/cron_registry.py|A16|imports a pinned package
 deploy/cron/trading-system.cron|A16|holds none of the lines that TRD describes
 scripts/cron_officer.py|A16|the age of the monitor's state file
 scripts/cron_watchdog.py|A16|what CWS starts
-scripts/preflight/checks/engine.py|A20|asks `/health`
-scripts/preflight/checks/security.py|A20|the age of the state file; the switch of the copy protection
-scripts/preflight/checks/services.py|A20|the state of six services; the start of a stopped one
-scripts/preflight/checks/vm_health.py|A20|imports a package that no list holds
+scripts/preflight/checks/engine.py|A20|asks `/health`; a clock check at 09:14
+scripts/preflight/checks/security.py|A20|the age of the state file; the switch and the closed hours of the copy protection|L17, L54-83, L104-127
+scripts/preflight/checks/services.py|A20|the state of six supporting services; the start of a stopped one|L13-14, L23-46, L71-74
+scripts/preflight/checks/vm_health.py|A20|imports a package that no list holds; the least memory and disk; a clock check
 scripts/premarket_healthcheck.py|A20|the same, in the older program
 scripts/test_webhook.py|A19|imports the web package
 capital/kill_switch.py|A13|changed between the last recorded deployment and the baseline (named)
-deploy/resume.sh|A13|the way of clearing a HALT that the unit's comment does not name (named)
+deploy/resume.sh|A13|stops, resets and starts TSV; the way of clearing a HALT that the unit's comment does not name|L25-29, L38|FI-S011
 orders/mis_autosquareoff.py|A12|changed between the last recorded deployment and the baseline (named)
 orders/order_reconciler.py|A12|changed between the last recorded deployment and the baseline (named)
 .gitignore|no topic (index, rule 11)|why the instrument file is no longer tracked
 scripts/zerodha_login.py|A04|loads `.env` without naming a path
 scripts/refresh_instruments.py|A05|loads `.env` without naming a path
+core/market_windows.py|A01|the exchange's hours, imported by DPF (DPF L42-51)|named, no line cited|HD-S053
+core/account_registry.py|A01|names a second, testing machine onto which the machine's disk had been copied
+broker/clock_skew_probe.py|A04|what the broker's time is that the start compares with
+scripts/copy_token_to_vm.bat|A04|copies the token file to the machine by hand (named)
+deploy/zerodha_morning.bat|A04|asks the machine whether TSV is active|L71|FI-S011
+config/strategy_direction_registry.yaml|A02|gets its committed text again with each push (named)
+config/scoring_weights.yaml|A02|named in a HISTORICAL route for one settings file
+alerts/critical.py|A14|writes the alert file for SMN and CPG
+scripts/generate_crontab.py|A16|the crontab generator that POST (L34), PRE (L49-54) and PCM (L25-26) run|named, no line cited|HD-S020
+deploy/systemd/trading-watchman.service|A15|one of the other units (named)|named, no line cited|UL-S001, UL-S006; DK-S022
+ops_dashboard/deployment/gui-dashboard.service|A15|one of the other units (named)|named, no line cited|UL-S001, FI-S032
+scripts/liveness_probe.py|A15|asks for the state of TSV|L82, L211-216|FI-S011
+ops_dashboard/backend/readers/host_reader.py|A15|asks for the state of six units|L29-54|FI-S011
+scripts/forward_shadow_record.py|A18|an evening job whose output a push at the wrong time can prevent
+scripts/preflight/checks/__init__.py|A20|the second run asks for the state of TSV
+run_tests.py|A19|imports `pytest`

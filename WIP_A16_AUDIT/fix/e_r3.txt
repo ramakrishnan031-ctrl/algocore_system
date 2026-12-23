@@ -1,0 +1,15 @@
+SD-06 ||| from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11). The next to speak is the one of these that runs first after the push: on a trading day the briefing at 09:20 (only when a job that is judged by its heartbeat and that the new registry sets before 09:18 has not run by then) and the drift check at 18:00, on every weekday the officer's evening report at 18:50, provided that the old lines still start them, and only for a difference that the comparison sees: the old line of a job that the new registry only disables runs on without a notice (CW-09). ||| from then on the watchers judge the old crontab and its signs by the new registry, as far as it loads for them (SD-01, CW-11), each at its own next run; not every kind of difference is seen: the old line of a job that the new registry only disables runs on without a notice (CW-09). FACT: when the generator stopped at an enabled job without `cron_expression` or `command`, which the validating loader accepts (SD-35), the comparison of the drift check stops with the same error, because it makes the lines with the same function; the drift check then sends no message.
+===
+SD-06 ||| F:Evidence ||| DG-S012, DG-S041, DG-S042; OF-S020, OF-S031. Read for this AUDIT: GEN L72-80; DRF L106-109, L192-221.
+===
+SD-06 ||| F:Severity or impact ||| jobs run by the old declaration until someone installs the new crontab; whether a watcher reports it depends on the kind of the difference (CW-09, CW-11), and after a push on a Friday later than the evening report the next comparison of the crontab comes three days later.
+===
+SD-06 ||| F:Cross-reference ||| DG-P05; SD-01, SD-33, SD-35; CW-09, CW-11.
+===
+SD-08 ||| A lasting fault of the folder stops the watchdog too, whose unit starts in the same folder (CW-11). ||| A lasting fault of the folder, or a file `.env` that is there and cannot be read, can stop the watchdog too, because it uses the same folder and loads the same file (CW-11).
+===
+SD-08 ||| F:Evidence ||| DG-S020, DG-S021, DG-S023; OF-S040; HB section 3 (routes of a run). Read for this AUDIT: `scripts/security_monitor.py` L746-764, `config/security.yaml` L125, L132 and WDG L19-23.
+===
+SD-08 ||| a lasting fault of `.env` is noticed, of the three watchers, by the watchdog alone, if it is installed, a lasting fault of the folder by none of them; ||| a lasting fault is noticed, of the three watchers, at most by the watchdog, if it is installed and can itself start;
+===
+JR-02 ||| wherever the script's own text does not speak of a run of `main()`, and the words of the change of 17-Jul-2026 that do (its test, the docstring of the token refresh) are not taken as intent for the other scripts (as in A08 VO-08, reading A); then ||| wherever the script's own text does not speak of a run of `main()`; the words of the change of 17-Jul-2026 that do (its test, the docstring of the token refresh) are not taken as intent for the other scripts, and its words on the place of the guard (IS-222) say only where it was put (both as in A08 VO-08, reading A); then

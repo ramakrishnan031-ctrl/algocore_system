@@ -1,0 +1,31 @@
+SD-08 ||| then only the watchdog can speak, which was made for ||| then, of the three watchers, only the watchdog can speak, which was made for
+===
+SD-08 ||| and the job's own log gets no line. ||| and the job's own log gets no line. FACT: the security watcher (A17), a service outside cron, raises CRITICAL when the content of `.env` changes; it reports the change, not the jobs that do not start, and a file that is missing or cannot be read gives no alert there.
+===
+SD-08 ||| F:Severity or impact ||| a passing fault is noticed, its reason is not; a lasting fault of `.env` is noticed, of the three watchers, by the watchdog alone, if it is installed, a lasting fault of the folder by none of them; the security watcher reports a changed content of `.env`, not the jobs that do not start. The fault concerns all Python jobs at once, because all use the same folder and load the same file.
+===
+SD-08 ||| +:Evidence ||| Read for this AUDIT: `scripts/security_monitor.py` L746-764 and `config/security.yaml` L125, L132.
+===
+SD-06 ||| from then on the watchers judge the old crontab by the new registry; the next to speak is the briefing of the next trading day, if the new registry sets a monitored job before 09:18, else the drift check at 18:00 and the officer's evening report, provided that the old lines still start them, ||| from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11). The next to speak is the one of these that runs first after the push: on a trading day the briefing at 09:20 (only when a job that is judged by its heartbeat and that the new registry sets before 09:18 has not run by then) and the drift check at 18:00, on every weekday the officer's evening report at 18:50, provided that the old lines still start them,
+===
+JR-02 ||| Reading 2: it is a run from the shell; then all four conditions hold for 14 scripts. For twelve of them the guard's text makes the promise ||| Reading 2: it is a run from the shell wherever the script's own text does not speak of a run of `main()`, and the words of the change of 17-Jul-2026 that do (its test, the docstring of the token refresh) are not taken as intent for the other scripts (as in A08 VO-08, reading A); then all four conditions hold for 13 scripts. For eleven of them the guard's text makes the promise
+===
+JR-02 ||| it does no work, against each source that speaks of their runs by hand. For the shadow recorder, whose guard's text makes the same promise, (d) fails, because a later rule forbids every run by hand (IS-327); for the other eight of the 23 no text found makes a promise that the guard breaks. ||| it does no work, against the texts that promise it. For two more scripts whose guard's text makes a promise (d) fails: for the token refresh, because its own text speaks of a "`main()` run" (A04 TT-02), and for the shadow recorder, because a later rule forbids every run by hand (IS-327). For the other eight of the 23 no text found makes a promise that the guard breaks.
+===
+JR-02 ||| For the token refresh A04 TT-02 let (d) fail on the words "`main()` run"; the drift check's text has no such words. Both stated; ||| Both stated;
+===
+JR-02 ||| the like entries of the other scripts. ||| the like entries of the other scripts; the own weekend check of `scripts/fetch_daily_candles.py` (L233-240) and of `scripts/reconcile_positions.py` (L361-365).
+===
+tpl/inh_a.txt ||| in every script with the common guard, a promise that it breaks stands in the texts of 14 of the 23 ||| in every script with the common guard; on the reading of a run from the shell the four conditions hold for 13 of the 23, this script among them
+===
+tpl/audit_tpl.md ||| If it is a run from the shell, which meets the guard: KNOWN DEFECT (provisional) for the 14 scripts whose texts make this promise. ||| If it is a run from the shell wherever the script's own text does not speak of a run of `main()`: KNOWN DEFECT (provisional) for 13 scripts; not for the token refresh, whose text does, and not for the shadow recorder, for which a later rule forbids every run by hand.
+===
+JR-08 ||| and the officer "flags it MISSED if it does not run" (IS-234); ||| and of the evening run of the system manager, a monitored job, a note says that the officer "flags it MISSED if it does not run" (IS-234);
+===
+CW-05 ||| T: ||| The banner of the briefing shows the pre-flight phase that wrote last: a critical failure of an earlier phase can be gone at 09:20, and a phase that did not start or has not ended raises nothing in the briefing once another phase has reported (ISSUE)
+===
+CW-05 ||| A phase that did not start or has not ended raises nothing once another phase has written the file on that day, because the date in it is of today and the missing marker of the phase is "No signal"; a scheduled run that broke off with an error code ||| A phase that did not start or has not ended raises nothing in the briefing once another phase has written the file on that day, because the date in it is of today and the missing marker of the phase is "No signal"; when the marker is still missing at 18:00, the drift check reports the phase (CW-37). A scheduled run that broke off with an error code
+===
+CW-21 ||| F:Severity or impact ||| not minor: a report that is made up by hand and sent can show a job that failed on that day as done, when the job ran again since; no scheduled report uses the option.
+===
+tpl/values.txt ||| three times, once of them in the last rounds. ||| three times, one of them in the last rounds.

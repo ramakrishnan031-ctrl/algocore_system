@@ -49,11 +49,13 @@ PART 3. REMAINING FINDINGS
 G-A01 | REQUIRED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433)
   What is wrong: "then only the watchdog can speak" and "a lasting fault of `.env` is noticed by the watchdog alone" (my own wording: A-005,
     kept in F-A04) are too wide. Outside cron the security watcher looks at `.env` too and raises CRITICAL when its content changes, and an edit is the
-    ordinary way in which a file that loaded becomes one that does not. It reports the change, not the jobs that do not start; a file that is missing or cannot be read gives no
-    alert there. The STUDY is more careful for the like case of a dead cron: the watchdog "and the other topics' services" (OF-S051).
-  Evidence: config/security.yaml L125, L132 (`.env` is a watched file, CRITICAL, label dotenv; the program's own default list has it too, L221); scripts/security_monitor.py L746-764 (a changed hash gives the
-    finding; a missing or unreadable file is only noted in the state file), L1199-1221 (Telegram and the alert file); deploy/systemd/security-watcher.service
-    L2-6, L12-22 (a systemd service, one pass about every 60 seconds); tests/unit/test_ni15_baseline_survives_none.py L51-72.
+    ordinary way in which a file that loaded becomes one that does not. It reports the change, not the jobs that do not start; a file that is missing or
+    cannot be read gives no alert there. The STUDY is more careful for the like case of a dead cron: the watchdog "and the other topics' services"
+    (OF-S051).
+  Evidence: config/security.yaml L125, L132 (`.env` is a watched file, CRITICAL, label dotenv); scripts/security_monitor.py L221 (the program's own default
+    list has it too), L746-764 (a changed hash gives the finding; a missing or unreadable file is only noted in the state file), L1199-1221 (Telegram and
+    the alert file); deploy/systemd/security-watcher.service L2-6, L12-22 (a systemd service, one pass about every 60 seconds);
+    tests/unit/test_ni15_baseline_survives_none.py L51-72.
   Proposed text, AU:430, two edits, the rest of the cell stays as it is:
     (1) replace "then only the watchdog can speak, which was made for" by "then, of the three watchers, only the watchdog can speak, which was made for";
     (2) add at the end of the cell, after "and the job's own log gets no line.": "FACT: the security watcher (A17), a service outside cron, raises CRITICAL
@@ -68,24 +70,29 @@ G-A01 | REQUIRED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU
     already; "the three watchers" is the term of CW-11 and of AU:178. SD-01 (AU:339) and CW-15 speak of an empty crontab and of a dead cron, which the
     security watcher does not look at: they stay.
 
-G-A02 | REQUIRED | AU SD-06: behaviour (AU:404), the sentence that F-A02 changed (the part before the change; the wording comes from my own A-024)
+G-A02 | REQUIRED | AU SD-06: behaviour (AU:404), the sentence that F-A02 changed (its older part; the wording comes from my own A-024)
   What is wrong: "from then on the watchers judge the old crontab by the new registry; the next to speak is the briefing of the next trading day, if the new
     registry sets a monitored job before 09:18, else the drift check at 18:00 and the officer's evening report".
-    (1) The order is wrong for a push on a trading day after 15:30: then the drift check at 18:00 or, after 18:00, the evening report at 18:50 of the same day
-    comes first, also when the new registry sets a monitored job before 09:18. A push is refused from 09:15 to 15:30 only; the recorded deployment of
-    27-Jul-2026 was made at 18:17. (2) One of the three ways that the cell itself names is a generator that fails; when it fails because the registry cannot
-    be loaded, the officer and the drift check end without a message and judge nothing (SD-01, CW-11).
-  Evidence: deploy/hooks/market_hours_guard.sh L32-33, L44-46; deploy/cron/trading-system.cron L46 (09:20), L139 (18:00), L142 (18:50); scripts/check_cron_drift.py
-    L106-129, L187-191; scripts/cron_officer.py L627-641 (the evening report makes the same comparison), L874-879; HISTORICAL:
-    docs/decisions/ACTIONS_not_decisions.md L241.
+    (1) The order is wrong for a push on a trading day after 15:30: the drift check at 18:00 or, after 18:00, the evening report at 18:50 of the same day comes
+    first, also when the new registry sets a job before 09:18. The committed guard refuses a push from 09:15 to 15:30 only; the recorded deployment of
+    27-Jul-2026 was made at 18:17. On a weekday holiday the evening report alone makes the comparison (CW-09 says so, AU:945); after a push on the evening
+    before such a day it is the next to speak.
+    (2) The briefing calls a job missed only when the job is judged by its heartbeat and has not run by then; one judged by its marker shows "No signal".
+    (3) One of the three ways that the cell itself names is a generator that fails; when it fails because the registry cannot be loaded, the officer and the
+    drift check end without a message and judge nothing (SD-01, CW-11).
+  Evidence: (1) deploy/hooks/market_hours_guard.sh L32-33, L44-46; deploy/cron/trading-system.cron L46 (09:20), L139 (18:00), L142 (18:50, Monday to Friday);
+    scripts/check_cron_drift.py L195, L226-240 (nothing on a holiday); scripts/cron_officer.py L627-641 (the evening report makes the same comparison), L911-921
+    (no briefing on a holiday), L934-945 (no such question in the evening); OF-S037; HISTORICAL: docs/decisions/ACTIONS_not_decisions.md L241.
+    (2) scripts/cron_officer.py L391-422, L429-434. (3) scripts/cron_officer.py L874-879; scripts/check_cron_drift.py L187-191.
   Proposed text, AU:404; replace
     "INTERPRETATION: from then on the watchers judge the old crontab by the new registry; the next to speak is the briefing of the next trading day, if the
     new registry sets a monitored job before 09:18, else the drift check at 18:00 and the officer's evening report, provided that the old lines still start
     them,"
     by
-    "INTERPRETATION: from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11). The next to speak is the first
-    of these three whose time comes on a trading day after the push: the drift check at 18:00, the officer's evening report at 18:50 or, if the new registry
-    sets a monitored job before 09:18, the briefing at 09:20, provided that the old lines still start them,"
+    "INTERPRETATION: from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11). The next to speak is the one of
+    these that runs first after the push: on a trading day the briefing at 09:20 (only when a job that is judged by its heartbeat and that the new registry
+    sets before 09:18 has not run by then) and the drift check at 18:00, on every weekday the officer's evening report at 18:50, provided that the old lines
+    still start them,"
     (the rest of the sentence, "and only for a difference that the comparison sees: ...", stays)
   Other places: none. The severity (AU:407, "at the latest on the next evening of a trading day") is right for every time of a push and stays; title, result,
     section 11 and the counts stay; the cross-reference names SD-01 already, CW-11 may be added to it (AU:409).
@@ -93,7 +100,9 @@ G-A02 | REQUIRED | AU SD-06: behaviour (AU:404), the sentence that F-A02 changed
 END
 Part 1: CONFIRMED 17; OPEN 1 (F-A04). Part 3: REQUIRED 2 (G-A01, G-A02); MINOR 0. Neither finding changes a result, a label, an owner
 or a count; both are sentences on who speaks first or at all, and both go back to wording of my own.
-Changed openly: F-A04 stood as CONFIRMED in the first push (18:19 IST) and was reopened in the second (18:23 IST).
+Changed openly: F-A04 stood as CONFIRMED in the first push (18:19 IST) and was reopened in the second (18:23 IST). The proposed text of
+  G-A02 in the pushes of 18:26 and 18:28 said "on a trading day" for all three and "a monitored job"; that was wrong for a weekday holiday and too wide for a
+  job judged by its marker, and is replaced above.
 Not checked, and why: nothing was run, so the behaviour of cron, systemd and bash rests on the pages that the STUDY names; the changed lines of the parts JR
   and CW, of sections 4, 9, 10, 11 (their rows), 13 and 14 and of the conflicts belong to helpers B and C (I read AU:811, AU:945, AU:947 and AU:1287-1291 for my
   findings only); sentences that did not change and that no finding names were not read a second time. Whether the unit of the security watcher was installed
@@ -102,4 +111,4 @@ Slip against section 5: one. At about 18:24 IST one command had a second grep be
   and its own output was thrown away. No excluded file was opened; nothing in the two repositories was written, run or changed.
 Disclosures: every search over the legacy clone was one grep with all exclusions (a wrapper in my scratch folder); file names were listed with ls in a few
   folders of the clone; read-only git log and git rev-parse there; one search by file name in the project records.
-End: 23-Dec-2026 18:28 IST.
+End: 23-Dec-2026 18:29 IST.

@@ -19,3 +19,28 @@ PART 1 - MY POINTS OF ROUND 2, ONE BY ONE
 Format: ID | YES or NO | where | what is open, or "-"
 
 R2-C01 | YES | FI L59, L64, L66, L71, L72, L77, L78, L84, L93, L94, L96, L113, L116, L125 | - (own recount of all 65 rows against UL, HD, SG, DK and FI-S011: length and blob right, every cited line inside its cell, ranges joined with at most seven lines between; the two reasons now say what account_registry.py:265-267 and forward_shadow_record.py:69-85 say)
+R2-C02 | YES | PI L124; agrees with HD-S020, ST L77 | - (post-receive:31-32, 39)
+R2-C03 | YES | PI L163; agrees with HD-S010, HD-S015, HD-S017, ST L76 | - (pre-receive:26, 51-66)
+R2-C04 | YES | PI L40 | - (A01_AUDIT L598, L2031)
+R2-C05 | YES | PI L41 | - (A01_AUDIT L2233, L2266)
+R2-C06 | YES | UL L111; HD-S002 points to it | - (record 03 L39-51, L232-238; 03A L83-94, L96-112, compared line by line with post-receive:28-40; 01 L164)
+R2-C07 | YES | ST L44, L88, L348; UL L116 | the commits and dates of the point are carried; the new text on the night after 10-Sep-2026 leaves one contradiction, see R3-C02
+R2-C08 | YES | UL L112; agrees with HD L129, PI L120, L287 | - (HANDOFF_30-Aug-2026_night.md:49-53)
+R2-C09 | YES | PI L122; agrees with UL-S014, ST section 5 | - (each code named, clean end of the same day included; trading-system.service:33-35, token_watcher.sh:140-187)
+R2-C10 | YES | ST L191, UL L80 | - (install_vm_services.sh:8-10, 49, 64)
+R2-C11 | YES | PI L113; agrees with HD-S076 (e) | - (SYSTEM_MAP.md:1363; UNPUSHED_LEDGER.md:1644-1650, commit 0823b75 of 29-Aug-2026; no third dated edit found by search)
+R2-C12 | YES | PI L257; agrees with DK-S041, DK-S043 | - (DEPLOYMENT.md:169-203: log-in L181-184, copy L185-188)
+R2-C13 | YES | PI L57, L230, L239, L252, L254, L295 | carried at all six places, but the line number that this point proposed for PI L230 was wrong (L68 is empty, the constant stands in L69), see R3-C01
+R2-C14 | YES | PI L282; agrees with UL-S002, UL-S020, PI L45, L55 | -
+R2-C15 | YES | PI L107; agrees with UL-S013, UL-S014 | - (token_watcher.sh:27, 168-178)
+R2-C16 | YES | FI L134; agrees with HD-S028 | - (.gitignore:35-39)
+R2-C17 | YES | FI L173, L203; ST L327 | the point is carried, and the passage of record 02 on the monitor is now compared; one item of that comparison is open, see R3-C03
+R2-C18 | YES | UL L83, ST L216 | - (PATHS.md:262-263; audit_b_phase9_ops_phase10_security_16jul2026.md:134; operator_backup_and_ssh_27jul2026.md:99-101; the four texts on ufw opened as well)
+R2-C19 | YES | UL L90, L127; ST L44, L243; PI L53, L247; FI L77, L94 | - (the lead found a fourth rule, disk_monitor; the four places name four)
+R2-C20 | YES | PI L44; agrees with SG-S027, SG-S057, HD-S056 | - (security.yaml:121, 155; deploy_assert.py:84-89)
+R2-C21 | YES | PI L174; agrees with SG-S027, SG-S048, SG-S057 | - (telegram_notifier.py:81-104, 271-297)
+R2-C22 | YES | ST L118 | - (own count of FI L147-165: 19)
+R2-C23 | YES | ST L373, PI L143 | - (Open Issues Register A03-04, A03-05)
+R2-C24 | YES | PI L300 | -
+R2-C25 | YES | PI L36, L196; DK L124; ST L86 | - (step2_vm_venv_and_first_run.txt:326-327; step3_systemd_and_firewall.txt:377-379; no program that reads the machine's zone found)
+R2-C26 | YES | UL L92, HD L50, DK L89 | - (search: the folder name stands in none of the seven files)

@@ -32,12 +32,12 @@
 
 ## 2. Files of other topics: the fragments read and why
 
-- SI-S010 FACT (count step C2): the evidence reads fragments of 64 files that other topics own, among them the 35 Python programs that REG starts and that are not A16's own. No file changes its owner (D-67, A1). "Lines cited" joins the line ranges that the DG, HB and OF files cite (ranges with at most eight lines between them are joined); the whole entry part of each scheduled program (guard, heartbeat calls, exit codes) was read, the work itself was not studied.
+- SI-S010 FACT (count step C2): the evidence reads fragments of 65 files that other topics own, among them the 35 Python programs that REG starts and that are not A16's own. No file changes its owner (D-67, A1). "Lines cited" joins the line ranges that the DG, HB and OF files cite (ranges with at most eight lines between them are joined); the whole entry part of each scheduled program (guard, heartbeat calls, exit codes) was read, the work itself was not studied.
 
 | File | Length | Blob | Owner | Lines cited | Why it matters for A16 | Statements |
 |---|---|---|---|---|---|---|
 | `main.py` | 4293 | `445fb0d8` | A01 | L2221-2235, L4084-4091 | the start hook that can run a missed pre-flight phase; the only start allowed to apply a newer schema | DG-S062; HB-S015 |
-| `utils/holiday_guard.py` | 131 | `68867925` | A01 | L46 | the calendar behind every trading-day guard | HB-S009 |
+| `utils/holiday_guard.py` | 131 | `68867925` | A01 | L46-54 | the calendar behind every trading-day guard | HB-S009 |
 | `utils/instance_lock.py` | 257 | `f73345ed` | A01 | named, no line cited | the one process lock of the project; no scheduled job uses it | HB-S032 |
 | `config/nse_holidays_2026.yaml` | 47 | `12864359` | A02 | named, no line cited | the only calendar file (named; its dates were not studied) | HB-S009 |
 | `core/state_store.py` | 3355 | `11866117` | A03 | L172-190, L326-355, L410-426, L3305-3325, L3342-3355 | insert and read of the heartbeat rows; the refusal of a pending migration | HB-S012, S015; OF-S066 |
@@ -54,6 +54,7 @@
 | `scripts/fetch_daily_candles.py` | 346 | `4a149615` | A05 | L333-335 | job 21: guard, timer | DG-S050; HB section 6 |
 | `signals/webhook_receiver.py` | 1207 | `0f15a0ab` | A06 | L806-834 | a heartbeat name written by the trading process | HB-S022 |
 | `scripts/compute_strategy_metrics.py` | 352 | `c081a0a8` | A07 | L339-341 | job 33: guard, timer | DG-S050; HB section 6 |
+| `scripts/strategy_status.py` | 221 | `d15942cc` | A07 | named, no line cited | the table of the officer's morning briefing | OF-S053 |
 | `scripts/strategy_registry_officer.py` | 305 | `c013518b` | A07 | L293-295 | job 36: guard, timer | DG-S050; HB section 6 |
 | `scripts/sr_detector_backfill.py` | 149 | `9e6d9a45` | A08 | L143 | job 26: guard, marker only | DG-S050; HB section 6 |
 | `scripts/reconcile_positions.py` | 454 | `a790550c` | A12 | L378, L428-450 | job 22: guard, timer, exit code 2 | DG-S063; HB-S020; HB section 6 |
@@ -172,6 +173,8 @@
   - (k) The comparison before a push: "deferred", to be armed later as a protection (`docs/SYSTEM_MAP.md` L427; `docs/disaster_recovery.md` L209-210), against "DO NOT arm as-is" (`docs/decisions/ACTIONS_not_decisions.md` L19).
   - (l) Exit code 2 for a finding: a debt to be cleared for `reconcile_positions` (`docs/expected_alarms.md` L459), chosen on purpose for `eod_verify` "so cron/monitoring catches it" (HB-S020).
   - (m) The drift check: "bidirectional content-pass drift check" (`docs/SYSTEM_MAP.md` L651), against what it does not look at (OF-S031, OF-S032).
+  - (n) Times that programs state about themselves: `scripts/auto_refresh_token.py` L6 08:00 (REG 08:15); `scripts/wal_checkpoint.py` L4-12 a crontab line for a machine on UTC (REG 16:00, India time); `scripts/capture_metrics_baseline.py` L25 `0 16` for the summary (REG 16:16); `core/schema.sql` L989 08:30 for the ban list (REG 08:35); `scripts/reconcile_pnl.py` L9 16:15 by cron (not in REG); `scripts/cron_officer.py` L10-11 (OF-S005).
+  - (o) Two comments inside REG: L624-625 says that the strategy registry officer writes `config/strategy_direction_registry.yaml`; since 10-Aug-2026 production writes only the state file under `data_store/` (A02 T-19; A07 SL-47). L392 gives "<=3 req/sec" for the shadow recorder; A04 RL-07 records that no committed limit has this figure for it.
 
 ## 6. HISTORICAL: what legacy texts record about runs
 

@@ -16,6 +16,7 @@ scripts/refresh_instruments.py|A05|job 17: guard, timer
 scripts/fetch_daily_candles.py|A05|job 21: guard, timer
 signals/webhook_receiver.py|A06|a heartbeat name written by the trading process
 scripts/compute_strategy_metrics.py|A07|job 33: guard, timer
+scripts/strategy_status.py|A07|the table of the officer's morning briefing
 scripts/strategy_registry_officer.py|A07|job 36: guard, timer
 scripts/sr_detector_backfill.py|A08|job 26: guard, marker only
 scripts/reconcile_positions.py|A12|job 22: guard, timer, exit code 2

@@ -87,6 +87,8 @@
   - (k) The comparison before a push: "deferred", to be armed later as a protection (`docs/SYSTEM_MAP.md` L427; `docs/disaster_recovery.md` L209-210), against "DO NOT arm as-is" (`docs/decisions/ACTIONS_not_decisions.md` L19).
   - (l) Exit code 2 for a finding: a debt to be cleared for `reconcile_positions` (`docs/expected_alarms.md` L459), chosen on purpose for `eod_verify` "so cron/monitoring catches it" (HB-S020).
   - (m) The drift check: "bidirectional content-pass drift check" (`docs/SYSTEM_MAP.md` L651), against what it does not look at (OF-S031, OF-S032).
+  - (n) Times that programs state about themselves: `scripts/auto_refresh_token.py` L6 08:00 (REG 08:15); `scripts/wal_checkpoint.py` L4-12 a crontab line for a machine on UTC (REG 16:00, India time); `scripts/capture_metrics_baseline.py` L25 `0 16` for the summary (REG 16:16); `core/schema.sql` L989 08:30 for the ban list (REG 08:35); `scripts/reconcile_pnl.py` L9 16:15 by cron (not in REG); `scripts/cron_officer.py` L10-11 (OF-S005).
+  - (o) Two comments inside REG: L624-625 says that the strategy registry officer writes `config/strategy_direction_registry.yaml`; since 10-Aug-2026 production writes only the state file under `data_store/` (A02 T-19; A07 SL-47). L392 gives "<=3 req/sec" for the shadow recorder; A04 RL-07 records that no committed limit has this figure for it.
 
 ## 6. HISTORICAL: what legacy texts record about runs
 

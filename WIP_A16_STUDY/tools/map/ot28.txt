@@ -1,0 +1,28 @@
+A02|K-15|a caller of the notifier's factory|OF-S026, OF-S033|C
+A03|D-13|the heartbeat helper|HB-S012|C
+A03|U-25|the declared run of the backfill|DG-S050 (row 26), DG-S054|R
+A03|E-07|the markers, written in place|DG-S022, OF-S011|R
+A03|G-03|the officer as a reader of the degraded marker|OF-S013|A
+A03|G-12|the job list, written in place|OF-S023|R
+A03|G-29|the job lists of the officer|OF-S023|A
+A03|J-05|the installation of the line|DG-S045, DG-S047, DG-U01|R
+A03|J-18|the heartbeat helper|HB-S015, OF-S052|R
+A03|J-22|the markers of the two database backups|HB-S061, HB-S063, DG-S022|A
+A03|Z-07|the reader of the marker|DG-S022, OF-S011|R
+A03|Z-17|the guard|HB-S003, HB-S008|A
+A03|Z-23|the time zone of the crontab|HB-S039, HB-U02|R
+A05|IN-12|the invocation|DG-U01, HB-U01|R
+A05|IR-03|the wrapper of the job|HB-S016, HB-S063|R
+A05|IR-04|the heartbeat record|HB-S012, HB-S060 (row 17)|R
+A05|IR-14|the declaration and the heartbeat|DG-U01, HB-U01|R
+A05|FB-08|the heartbeat rows, the installed schedule|DG-U01, HB-U01|R
+A05|XC-09|the signs and reports|HB-U01|R
+A07|SL-04|the handler around the briefing's table|OF-S053|R
+A07|SL-15|the log targets of the two lines|DG-S050 (rows 33, 36), DG-S021|C
+A07|SL-18|the heartbeat of the metrics job|HB-S016, HB-U02|R
+A07|SL-26|the schedule of the registry officer|DG-S050 (row 36), HB-S033|R
+A08|VO-07|the declaration|DG-S050 (row 26), DG-S054|R
+A08|VO-18|the schedule, the marker, the heartbeat|DG-U01, HB-U01|R
+A12|EJ-02|how the wrapper stores the exit codes|HB-S020, HB-S060 (row 22)|A
+A12|EJ-05|the schedule|DG-S050 (rows 25, 31), HB-S019|R
+A12|EJ-10|the operator's documents, at the boundary|— (no A16 statement)|C

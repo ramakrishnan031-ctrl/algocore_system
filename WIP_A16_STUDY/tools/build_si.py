@@ -1,6 +1,6 @@
 """Builds the SI evidence file: si_tpl.md + tables counted from the clone and from the citations (read-only; text only).
 usage: python3 -I -B build_si.py LEGACY EVIDENCE_DIR TPL ITF OUT"""
-import subprocess,hashlib,os,re,sys
+import ast,subprocess,hashlib,os,re,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from frag16 import frags
 LEG,EV,TPL,ITF,OUT=sys.argv[1:6]
@@ -8,7 +8,9 @@ def info(p):
     b=open(os.path.join(LEG,p),"rb").read()
     blob=subprocess.run(["git","-C",LEG,"rev-parse","HEAD:"+p],capture_output=True,text=True).stdout.strip()
     t=b.decode("utf-8","replace").split("\n"); py=p.endswith(".py")
-    return b.count(b"\n"),len(b),sum(1 for l in t if re.match(r"\s*(async )?def ",l)) if py else None,sum(1 for l in t if l.startswith("class ")) if py else None,blob[:8],hashlib.sha256(b).hexdigest()[:16]
+    N=list(ast.walk(ast.parse(b.decode("utf-8")))) if py else []
+    nd=sum(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) for n in N); nc=sum(isinstance(n,ast.ClassDef) for n in N)
+    return b.count(b"\n"),len(b),nd if py else None,nc if py else None,blob[:8],hashlib.sha256(b).hexdigest()[:16]
 own=[("config/cron_registry.yaml","the declared jobs and the officer's settings","DG, HB"),
 ("core/cron_registry.py","loads and validates the registry; what is due, expected and by which sign","DG, HB, OF"),
 ("deploy/cron/trading-system.cron","the generated crontab, committed","DG"),
@@ -22,7 +24,7 @@ f=lambda x:"—" if x is None else str(x)
 r=[(p,)+info(p)+(ro,ev) for p,ro,ev in own]
 T1="\n".join(f"| `{p}` | {l} | {b} | {f(d)} | {f(c)} | `{bl}` | `{sh}` | {ro} | {ev} |" for p,l,b,d,c,bl,sh,ro,ev in r)
 M,S,amb,T=frags(EV,LEG,8); assert not amb,amb
-ADD={"scripts/reconstruct_excursions.py":[(64,65),(325,383)],"deploy/hooks/pre-receive":[(1,27)],"ops_dashboard/backend/readers/host_reader.py":[(60,80)],"scripts/preflight/orchestrator.py":[(184,184)]}
+ADD={"scripts/reconstruct_excursions.py":[(64,65),(325,383)],"scripts/preflight/orchestrator.py":[(184,184)]}
 def merge(p,extra,gap=8):
     have=[[int(n) for n in re.findall(r"\d+",x)] for x in M.get(p,"").split(", ") if x]; out=[]
     for a,b in sorted([(h[0],h[-1]) for h in have]+extra):
@@ -46,7 +48,7 @@ rows=[]
 for p,ow,why in itf:
     l,b,d,c,bl,sh=info(p); fr=merge(p,ADD.get(p,[])) or "named, no line cited"
     rows.append(f"| `{p}` | {l} | `{bl}` | {ow} | {fr} | {why} | {ids(S.get(p,[]))} |")
-TESTS=[("test_generate_crontab.py","the generated crontab against REG; order, shell line, round trip"),("test_cron_registry.py","loading, due and expected jobs, the officer's times"),("test_check_cron_drift_content.py","the comparison of the live crontab"),("test_f3_cron_drift_markers.py","markers in the drift check"),("test_cron_officer.py","classification, reports, change log"),("test_cron_officer_phase3.py","the officer's extended report and its order of jobs"),("test_cron_officer_revision.py","the revised layouts and times"),("test_cron_officer_preflight_banner.py","the pre-flight line of the briefing"),("test_cron_officer_security.py","the security part of the report"),("test_cron_heartbeat_contract.py","known names and statuses of heartbeats"),("test_cron_alerts.py","messages of the timer jobs; the common guard"),("test_f2_functional_status.py","the functional status in the evening summary"),("test_s1_market_day_guard.py","every `market_day_only` job has a guard, with named exceptions"),("test_s5_benign_functional.py","functional results that are no fault"),("test_sentinel_retention_scope.py","the file pattern of one shell job")]
+TESTS=[("test_generate_crontab.py","splitting and rebuilding nine stored lines; it reads neither REG nor CRON"),("test_cron_registry.py","loading, due and expected jobs, the officer's times; the crontab's shell and `.env` lines"),("test_check_cron_drift_content.py","the comparison of the live crontab"),("test_f3_cron_drift_markers.py","markers in the drift check"),("test_cron_officer.py","classification, reports, change log"),("test_cron_officer_phase3.py","unknown crontab lines, counts, the roster check, the test of the alert path, a report that survives a failing part"),("test_cron_officer_revision.py","the revised layouts and times"),("test_cron_officer_preflight_banner.py","the pre-flight line of the briefing"),("test_cron_officer_security.py","the security part of the report"),("test_cron_heartbeat_contract.py","the signature of `record_heartbeat` and of its stand-ins in other tests"),("test_cron_alerts.py","messages of the timer jobs; the common guard"),("test_f2_functional_status.py","storing and reading the functional status, and the line about failed e-mails"),("test_s1_market_day_guard.py","no `market_day_only` job is without a guard name in its text (HB-S006); no exceptions are named"),("test_s5_benign_functional.py","functional results that are no fault"),("test_sentinel_retention_scope.py","the file pattern of one shell job")]
 allt=subprocess.run(["git","-C",LEG,"ls-files","tests/unit"],capture_output=True,text=True).stdout.split()
 KW=re.compile(r"cron_registry|cron_heartbeat|cron_officer|check_cron_drift|generate_crontab|cron_report_render|cron_watchdog|trading-system\.cron|skip_if_non_trading_day")
 txt={p:open(os.path.join(LEG,p),encoding="utf-8",errors="replace").read() for p in allt if p.endswith(".py")}

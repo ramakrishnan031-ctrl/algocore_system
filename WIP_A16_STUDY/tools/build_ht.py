@@ -61,6 +61,7 @@ for x in mo:
     for i in re.findall(r"\b([A-Z]{1,2}-?\d+[a-z]?)\b",e[0].split(":")[0].split("(")[0]):
         if (t,i) in AFR and i not in ids: ids.append(i)
     cl="; ".join(f"{i}: {afr(t,i)[1]}" for i in ids) or "no finding of its own"
+    cl+={"A03-37":"; P-21: MATCH; FACT; HISTORICAL (AUDIT row; no AFR finding)"}.get(x[0],"")  # B-060
     st=stat(e[1]["Status"]); fc[st]=fc.get(st,0)+1
     TO.append(f"| {x[0]} | {cut(e[0],130)} | {st} | {cl} | {x[1]} | {x[2]} |")
 [print("   ",v,k) for k,v in fc.items()]

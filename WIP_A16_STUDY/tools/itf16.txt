@@ -1,14 +1,18 @@
 main.py|A01|the start hook that can run a missed pre-flight phase; the only start allowed to apply a newer schema
 utils/holiday_guard.py|A01|the calendar behind every trading-day guard
-utils/instance_lock.py|A01|the one process lock of the project; no scheduled job uses it
+utils/instance_lock.py|A01|the lock of the trading process; no scheduled job takes it; `reconstruct_excursions` uses its test of a process number
+core/account_registry.py|A01|the account tag that the officer, the renderer, the drift check and the watchdog print; it reads the accounts file
 config/nse_holidays_2026.yaml|A02|the only calendar file (named; its dates were not studied)
+core/config_loader.py|A02|needs the calendar file of the current year; holds the recorder's time 18:15 as a limit
+config/system_config.yaml|A02|settings that the officer reads straight from the file; the digest limit of the alert watcher
+config/security.yaml|A02|the days before the year's end on which a missing calendar is reported
 core/state_store.py|A03|insert and read of the heartbeat rows; the refusal of a pending migration
 core/schema.sql|A03|the heartbeat table and its comment
 scripts/backup_evidence.py|A03|job 4: entry, exit code; the missing heartbeat
 scripts/backup_retention.py|A03|job 5: entry, heartbeat, exit code
-scripts/output_retention.py|A03|job 7: entry, heartbeat, exit code
+scripts/output_retention.py|A03|job 7: entry, heartbeat, exit code; the officer prints its rule by calling its function
 scripts/db_retention.py|A03|jobs 8 and 9: entry, exit code
-scripts/backup_restore_drill.py|A03|job 10: entry, heartbeat, exit code
+scripts/backup_restore_drill.py|A03|job 10: entry, heartbeat, exit code; it counts the heartbeat rows of a restored copy
 scripts/wal_checkpoint.py|A03|job 28: guard, heartbeat, exit code
 scripts/auto_refresh_token.py|A04|job 12: guard, heartbeat, exit code (the log-in itself was not studied)
 scripts/fetch_fno_ban.py|A05|job 15: guard, timer
@@ -23,9 +27,13 @@ scripts/reconcile_positions.py|A12|job 22: guard, timer, exit code 2
 scripts/eod_cleanup.py|A12|job 24: guard, timer
 scripts/eod_verify.py|A12|job 25: guard, heartbeat, exit code 2
 scripts/eod_broker_reconcile.py|A12|job 27: guard, heartbeat, exit code
+scripts/reconcile_pnl.py|A12|not scheduled; its head names a run by cron
 alerts/cron_alerts.py|A14|the message of the timer jobs: which status is sent with which severity
+alerts/telegram_notifier.py|A14|the Telegram way out of the officer and the drift check
+alerts/critical.py|A14|writes the alert files of the officer and the watchdog
+scripts/alert_watcher.py|A14|sends the alert files by e-mail, as a digest when more than three wait
 reports/daily_report.py|A15|job 30 (disabled): guard, heartbeat
-reports/daily_trade_review.py|A15|job 31: guard, heartbeat with functional status
+reports/daily_trade_review.py|A15|job 31: guard, heartbeat with functional status, `--force`
 scripts/capture_metrics_baseline.py|A15|jobs 34 and 46: guard, heartbeat name
 scripts/disk_monitor.py|A15|job 45: exit code
 scripts/gemini_premarket_brief.py|A15|job 16: guard, heartbeat, exit code
@@ -35,31 +43,45 @@ scripts/gemini_data_integrity_check.py|A15|job 38: guard, heartbeat
 scripts/gemini_weekly_patterns.py|A15|job 41: heartbeat
 scripts/generate_screened_stocks_csv.py|A15|job 29: guard, timer with functional status
 scripts/liveness_probe.py|A15|job 47: own guard, no sign
-scripts/monitoring_canary.py|A15|job 13: timer with functional status
+scripts/monitoring_canary.py|A15|job 13: timer with functional status; it needs the whole configuration
 scripts/reconstruct_excursions.py|A15|job 23: guard, heartbeat, the only lock, the marker of another job
-scripts/system_manager.py|A15|job 43: no guard; heartbeat; it reads heartbeats itself
+scripts/system_manager.py|A15|job 43: no guard; heartbeat; it reads heartbeats itself and checks products of three jobs
 scripts/trade_journal.py|A15|job 32: guard, timer
 ops/control_tower/runner.py|A15|job 39: guard, heartbeat
 ops/control_tower/aggregator.py|A15|a reader of the registry, the markers and the heartbeats
-ops/control_tower/freshness.py|A15|holds its own deadlines for three jobs; reads one marker
+ops/control_tower/freshness.py|A15|holds its own times for two jobs and the square-off, and judges lateness; reads one marker
 ops/control_tower/size_logger.py|A15|a heartbeat name outside the registry
-ops_dashboard/backend/api/system.py|A15|shows the schedule
+ops_dashboard/backend/api/system.py|A15|shows the schedule with the latest heartbeats, and the state of the watchdog's timer
 ops_dashboard/backend/readers/config_reader.py|A15|reads the registry as raw text
-ops_dashboard/backend/readers/db_reader.py|A15|reads the heartbeats
-ops_dashboard/backend/readers/host_reader.py|A15|a comment that records the watchdog timer's runs; it reads no crontab
-ops_dashboard/backend/services/system_logs.py|A15|shows the heartbeats
-ops_dashboard/backend/services/live_activity.py|A15|shows the heartbeats
+ops_dashboard/backend/readers/db_reader.py|A15|reads the heartbeats: the latest of the day, the event lists, the number of rows
+ops_dashboard/backend/readers/host_reader.py|A15|reads the state of the watchdog's timer; a comment records runs of it; it reads no crontab
+ops_dashboard/backend/services/system_logs.py|A15|shows the heartbeats with their messages, and how many rows the table holds
+ops_dashboard/backend/services/live_activity.py|A15|shows the heartbeats with their messages as events
+core/daily_stats.py|A15|a text that names a script and a schedule which do not exist
+ops/control_tower/db.py|A15|stores the start time of the control tower's run
+ops_dashboard/backend/api/dashboard.py|A15|main page: recent heartbeats, state of the watchdog's timer
+ops_dashboard/backend/config/gui_config.yaml|A15|names the watchdog's timer among the units shown
+ops_dashboard/backend/services/holdings.py|A15|prints a job's time as fixed text
+ops_dashboard/backend/services/system_health.py|A15|shows the state of the watchdog's timer
 deploy/hooks/post-receive|A17|installs the crontab after a deployment
 deploy/hooks/pre-receive|A17|the comparison before a deployment, not installed
 deploy/hooks/pre-commit|A17|regenerates the crontab in a local clone
 deploy/systemd/cron-watchdog.service|A17|starts the watchdog
 deploy/systemd/cron-watchdog.timer|A17|the watchdog's time
 deploy/install_vm_services.sh|A17|installs other units, not the watchdog's
+deploy/systemd/trading-system.service|A17|the search path of the trading process, which a phase started by it inherits
+deploy/logrotate/trading-system|A17|a daily schedule outside the registry that clears the jobs' logs
+scripts/security_monitor.py|A17|its state file is an input of the officer; it reports a missing calendar
 scripts/forward_shadow_record.py|A18|job 42: guard, heartbeat with functional status, alert on a crash
 scripts/preflight/orchestrator.py|A20|jobs 14, 18 and 19: guard, exit code
 scripts/preflight/startup_hook.py|A20|runs a missed phase after a start
-scripts/preflight/deliver.py|A20|reads the officer settings of the registry
-scripts/preflight/checks/broker.py|A20|the repair that starts two scheduled jobs
+scripts/preflight/deliver.py|A20|sends its Telegram text through the officer's function; reads the Telegram pause of the registry
+scripts/preflight/checks/broker.py|A20|the repairs that start two scheduled jobs, and their conditions
 scripts/preflight/checks/config_integrity.py|A20|a reader of the registry
-scripts/preflight/checks/recovery.py|A20|a reader of yesterday's heartbeats
-scripts/premarket_healthcheck.py|A20|not scheduled; a heartbeat name outside the registry
+scripts/preflight/checks/recovery.py|A20|checks the folder of the markers and creates it as a repair; it reads no sign
+scripts/premarket_healthcheck.py|A20|not scheduled; a heartbeat name outside the registry; a crontab line in its head
+scripts/preflight/autofix.py|A20|when a repair starts and how long it is waited for
+scripts/preflight/checks/__init__.py|A20|which checks, and so which repairs, belong to a phase
+scripts/preflight/checks/services.py|A20|checks and starts the service `cron`
+scripts/preflight/report.py|A20|uses two functions of the renderer
+scripts/preflight/sentinel.py|A20|the result file that the officer's briefing reads

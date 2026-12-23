@@ -1,0 +1,27 @@
+A16 STUDY: REPEATED FINAL CHECK OF THE CHANGED MATERIAL (ROUND 4), HELPER A
+Date of work (IST): 23-Dec-2026. Helper A: Claude Opus 5.6, effort max. Read-only (brief: A16_STUDY_FINAL_CHECK_BRIEF_ROUND_4_2026-12-23.txt).
+Part: H-A01 to H-A03; the changed lines of DG (1), HB (1), SI (1) and the STUDY (3).
+STATE: IN WORK.
+Input: the 15 SHA-256 values of SHA256_LIST.txt all agree; my own comparison of the two versions gives the same 11 changed lines as CHANGES_SINCE_ROUND_3.diff (DG 1, HB 1, OF 5, SI 1, STUDY 3; HT none). Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb, records da2d1328ed07f44df92164b3a16bd2f93a44611b (git rev-parse HEAD), work trees clean.
+SHA-256 values of the six final files that I read:
+651addf87fa1ef17d0ae65a4fdc992ed20a922fc8a396a190251b572d46c3e9d  A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md (DG)
+54c38f82f8f1592c57107e8d0207c15108987267b82c3fc2ef09edf0975d6353  A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md (HB)
+e9296167ca8f4e01f1054bdbe57974661cd931b4646de4bd3e8e865f8b94c223  A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md (OF)
+b2376c5529e518353a275245d5ae270c1f8142345d19880bd358b2441aa98ab5  A16_SOURCE_FILE_INVENTORY_2026-12-23.md (SI)
+8b49a702c879a67778e09ee5adaccff76a8a9a39ec7a699acef35f7489c375bb  A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (HT)
+2d1addd18b4a270ce4adfbd4177aeb8992e9759c61bfb2fc46bfff5ecca8a7a7  A16_STUDY_2026-12-23.md (STUDY)
+
+=== 1. H-A01 TO H-A03 ===
+Line form: ID or place | CONFIRMED or OPEN | places read | source lines opened | what is open, or "-"
+H-A01 | CONFIRMED | OF-S062 (OF L149) and HB L80, both with the proposed words; every other place on which row a reader takes: HB L62; OF L26, L95, L118, L154, L155, L159-168, L195; STUDY L220, L262-273, L284, L286, L296; SI L92, L94. No place says any more that the dashboard as a whole takes or shows the latest row, and none disagrees with OF-S063 | latest row only: scripts/cron_officer.py:144-151,667,689-692 with core/state_store.py:3327-3340 (newest first); ops/control_tower/aggregator.py:115-128; ops_dashboard/backend/api/system.py:28-45 with ops_dashboard/backend/readers/db_reader.py:1204-1213. Every row: scripts/system_manager.py:424-434; ops_dashboard/backend/readers/db_reader.py:3725-3740; ops_dashboard/backend/services/system_logs.py:194-212,296; ops_dashboard/backend/services/live_activity.py:422-441,796-809,1148 | -
+H-A02 | CONFIRMED | STUDY L284, with the proposed words; L220, L262, L286, L288, L341; OF L149 | the lines of H-A01; scripts/check_cron_drift.py:67-79 (names only, so rightly not among the three); scripts/system_manager.py:385-414 (the three products) | -
+H-A03 | CONFIRMED | SI L93, with the proposed words; DG L30 ("a third, tolerant reader"), L40 ("its own YAML read"), L45, L183; STUDY L108; "raw text" stands nowhere in the six files any more | ops_dashboard/backend/readers/config_reader.py:150-177 (L160 `yaml.safe_load`, L163-169 form only, L170-176 five fields), against core/cron_registry.py:65-113,199-235 (the checks that it lacks); length 336 and blob 624bc800 agree; its only caller is ops_dashboard/backend/api/system.py:32 | -
+
+=== 2. THE CHANGED LINES OF MY PART (6) ===
+DG L45 (S013, "in the dashboard's reader") | CONFIRMED | the whole line; DG L30, L34-L41, L43 (S011), L66; STUDY L108-L112; SI L93 | scripts/generate_crontab.py:72-88,313-332,386-395; scripts/check_cron_drift.py:103-109; ops_dashboard/backend/readers/config_reader.py:172 (`bool("false")` is true); core/cron_registry.py:65-113 (L86; no strict mode, so "false" is read as False), 200-226; requirements.txt:7 | -
+HB L80 (section 3, "restarted after a failure or a stop") | CONFIRMED | the whole table L70-L81; HB L62; OF L149, L155; STUDY L220 | as H-A01; the example of a repeated run: scripts/preflight/checks/broker.py:101-104,179-205; scripts/auto_refresh_token.py:293-304,344,366,380,386 (same name, a further row) | -
+SI L93 (SI-S010, readers/config_reader.py) | CONFIRMED | all seven cells of the row; SI L35, L92, L94; the statements that cite the file (DG L30, L45; point DG L183): the range L150-177 covers them | as H-A03 | -
+STUDY L220 (4.5, "restarted") | CONFIRMED | the whole table L210-L221; HB L70-L81; OF L149 | as H-A01 | -
+STUDY L275 (5.4, "On a trading day") | CONFIRMED | L275-L288; OF L131, L170-L180, L195; HB L137; HT L45, L118; STUDY L304, L320, L340; the 20 judgements of the table read against the code, and they hold on every trading day; on other days the limit is needed (the jobs are not due, and the backfill leaves a SKIPPED row) | config/cron_registry.yaml:230-277,408-423 (the only four with exit_code_file, all monitored, market_day, not critical); core/cron_registry.py:137-147,253-263,290-309; scripts/cron_officer.py:359-371,418-434; scripts/check_cron_drift.py:67-80,143-170; ops/control_tower/aggregator.py:94-100,107-135; scripts/system_manager.py:424-434; ops_dashboard/backend/api/system.py:33-45; scripts/sr_detector_backfill.py:131-145; utils/cron_heartbeat.py:176-209; scripts/preflight/orchestrator.py:183-187; every writer of heartbeats outside tests listed: only the backfill's guard uses one of the four names | -
+STUDY L284 (5.4) | CONFIRMED | as H-A02 | as H-A02 | -
+

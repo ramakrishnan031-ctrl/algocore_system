@@ -115,8 +115,9 @@ r = one(r, "- **Status after this package:** the STUDY, the AUDIT and the eviden
         "- **Status after this package:** the STUDY, the AUDIT and the six evidence files are marked APPROVED with Rama's approval "
         "of the package (D-66; Document 07, section 6.3).")
 r = one(r, "The position on the date of this version, for the review and the decision. A13 is not closed.",
-        "The position at Rama's approval of the package (23-Dec-2026; D-66). A13 is not closed: it closes once ChatGPT has verified "
-        "the approval commit, with its open items carried forward.")
+        "The position at Rama's approval of the package (23-Dec-2026; D-66). A13 is not closed: after ChatGPT has verified "
+        "the approval commit, a separate closure commit (Topic Completion Register only) follows, and A13 is CLOSED, with its open items "
+        "carried forward, when that commit too has been pushed and verified by ChatGPT.")
 r = one(r, "| ChatGPT has reviewed every file of the package | not yet: step 12 |",
         "| ChatGPT has reviewed every file of the package | met: step 12, 23-Dec-2026, every file passed, no required correction |")
 r = one(r, "| Rama has approved the final document | not yet: step 13 |",
@@ -179,12 +180,12 @@ D66 = f"""## D-66 — Approval of the A13 topic package
 | Decision ID | D-66 |
 | Date | 2026-12-23 |
 | Subject | The A13 topic package (Document 04, section 4, step 13; Document 07, section 6.3; D-11; D-65, M5) and the two points that the RECONCILED TOPIC RECORD put to Rama (its section 22.1) |
-| Exact decision | Rama approves the complete A13 topic package: the RECONCILED TOPIC RECORD (`{REC}`) as A13's authoritative topic document, with the STUDY (Revision 2), the AUDIT (Revision 1) and the six evidence files (the STUDY's five and the AUDIT's intent-sources file), and the A13 entries of the registers: the Audit Findings Register's 51 entries and A13 treatment decisions, the Open Issues Register's entries A13-01 to A13-06 and the Topic Completion Register's entry A13. On the two points: (P1) option (a): the STUDY's content stays as committed; the 14 corrections and additions to it are applied in the RECONCILED TOPIC RECORD, which governs where the two differ. (P2) option (a): A13 may close with its unresolved items open and visible (Document 05, section 11.2; D-24): A13-01 to A13-06, each of which stays open, and the three UNKNOWN / NOT ESTABLISHED records (KE-19, BK-10 and RV-16), which stay without treatment. The STUDY, the AUDIT and the six evidence files are marked APPROVED with their content unchanged. A13 closes once ChatGPT has verified the approval commit (Document 04, section 11). Closing resolves no open item; no V2 requirement is created, the Phase 2 considerations (one for each of the eleven treatment groups and of the three questions) stay carried forward, not approved, and no Phase 2 work is authorised. No finding, result, classification, severity word, latent label, KNOWN DEFECT position, owner, treatment, issue status or count changes. |
+| Exact decision | Rama approves the complete A13 topic package: the RECONCILED TOPIC RECORD (`{REC}`) as A13's authoritative topic document, with the STUDY (Revision 2), the AUDIT (Revision 1) and the six evidence files (the STUDY's five and the AUDIT's intent-sources file), and the A13 entries of the registers: the Audit Findings Register's 51 entries and A13 treatment decisions, the Open Issues Register's entries A13-01 to A13-06 and the Topic Completion Register's entry A13. On the two points: (P1) option (a): the STUDY's content stays as committed; the 14 corrections and additions to it are applied in the RECONCILED TOPIC RECORD, which governs where the two differ. (P2) option (a): A13 may close with its unresolved items open and visible (Document 05, section 11.2; D-24): A13-01 to A13-06, each of which stays open, and the three UNKNOWN / NOT ESTABLISHED records (KE-19, BK-10 and RV-16), which stay without treatment. The STUDY, the AUDIT and the six evidence files are marked APPROVED with their content unchanged. This approval does not close A13. After ChatGPT has verified the pushed approval commit, a separate closure commit (Topic Completion Register only) follows; A13 is CLOSED when that closure change has been reviewed and approved as required, committed, pushed and verified by ChatGPT (Document 04, section 11; D-61, clarification 5; D-65, D1). Closing resolves no open item; no V2 requirement is created, the Phase 2 considerations (one for each of the eleven treatment groups and of the three questions) stay carried forward, not approved, and no Phase 2 work is authorised. No finding, result, classification, severity word, latent label, KNOWN DEFECT position, owner, treatment, issue status or count changes. |
 | Rationale | ChatGPT's step-12 review of 23-Dec-2026 passed every file of the package with no required correction and no blocking minor point, and advised option (a) on each of the two points; Claude had suggested the same. Every A13 issue has been raised with Rama and its treatment or OPEN status recorded. P1 keeps the history of the reviewed STUDY and follows A12's approval (D-64); under P2 no open item hides a gap in the evidence that work on the baseline could still fill. |
 | Evidence | ChatGPT's step-12 review and Claude's review request of 23-Dec-2026 (not kept as files, D-17); the record as reviewed, SHA-256 {DRAFT_SHA}, before the approval marking; the STUDY, the AUDIT and the six evidence files as committed at `0feddade` (their hashes, before and after the marking, are in the record's section 24). |
 | Rama approval | Rama's message in the Claude chat on 23-Dec-2026 ({HHMM} IST), after ChatGPT's PASS, in answer to Claude's decision card "Approve the A13 package, with ChatGPT's advice on both points?", whose first option was "Approve, with (a) for P1 and P2": "{WORDS}" That option stated that Claude commits and pushes the approval once ChatGPT passes the exact changes. |
 | Affected documents | The A13 topic folder (the RECONCILED TOPIC RECORD, the STUDY, the AUDIT and the six evidence files); the Audit Findings Register (82nd version); the Open Issues Register (91st version); the Topic Completion Register (159th version). |
-| Status | APPROVED. A13 closes when ChatGPT has verified the approval commit; the next topic, A14, may then start under D-23. |
+| Status | APPROVED. A13 is not closed by this decision or by the approval commit: first ChatGPT verifies the pushed approval commit; then the separate closure commit (Topic Completion Register only) is reviewed and approved as required, committed, pushed and verified by ChatGPT, and A13 is CLOSED. The next topic, A14, may start only after A13's closure is verified (D-23). |
 """
 END = "\n**Related documents:** 01, 02, 03, 04, 05, 06, 07, 08, 09 and 10.\n"
 assert s.endswith(END) and s.count(END) == 1
@@ -216,7 +217,8 @@ def status(v):
             "PASS of that diff.")
     return ("APPROVED BY RAMA, on 2026-12-23 (Decision Register, D-66), after ChatGPT's review of every package file (step 12, "
             "23-Dec-2026: every file passed, no required correction), with Rama's decisions on the two points of the record's section "
-            "22.1 (P1 and P2, option (a) each); A13 closes once ChatGPT has verified the approval commit. UNDER REVIEW earlier on "
+            "22.1 (P1 and P2, option (a) each). A13 is not closed: after ChatGPT has verified the approval commit, a separate closure commit "
+            "(this register only) follows, and A13 is CLOSED when that commit too has been pushed and verified by ChatGPT. UNDER REVIEW earlier on "
             "2026-12-23: the topic package (the proposed RECONCILED TOPIC RECORD, DRAFT, with the STUDY, the AUDIT and their six "
             "committed evidence files) submitted for ChatGPT's review of every file (Document 04, section 4, steps 11 and 12), after "
             "the study and the audit had been reconciled (steps 9 and 10); as for A12, that submission had no commit of its own. " + v)
@@ -252,8 +254,8 @@ s = eol(s, 5, "**Revision history:**", " Hundred-and-fifty-ninth version, 2026-1
         "(Decision Register, D-66), after ChatGPT's review of every package file the same day passed the package, with Rama's "
         "decisions on points P1 and P2 of the record's section 22.1 (option (a) each); the Status field records also ChatGPT's "
         "verification of the register commit `0feddade`, the reconciliation (steps 9 and 10) and the package submission; the STUDY, "
-        "AUDIT, RECONCILED TOPIC RECORD, Approval and Publication reference fields record the approval; A13 closes once ChatGPT has "
-        "verified the approval commit. This version was submitted for ChatGPT's review of its exact diff; Rama approved its commit in "
+        "AUDIT, RECONCILED TOPIC RECORD, Approval and Publication reference fields record the approval; A13 is not closed: a separate closure "
+        "commit follows ChatGPT's verification of the approval commit. This version was submitted for ChatGPT's review of its exact diff; Rama approved its commit in "
         "advance, subject to ChatGPT's PASS of that diff. No other entry or topic changed.")
 files[TCR] = s
 

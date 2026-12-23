@@ -77,6 +77,12 @@ hit = [m[0] for m in re.finditer(r".{0,30}(?:\b(?:he|his|him|she|her)\b|https?:/
 ck("5 no gendered pronoun, link, address or machine path in the new words", not hit, hit[:5])
 ck("5 every date in the new text is not later than 23-Dec-2026", not re.findall(r"2026-12-(?:2[4-9]|3\d)|(?:2[4-9]|3\d)-Dec-2026", txt))
 ck("5 no A12 identifier left from the model", not [m for m in re.findall(r".{0,40}(?:6a25b997|b5fb9a17|b3bea6fd|TG\d+|A12_[A-Z]).{0,20}", txt) if m not in olds])
+msg = open("/home/user/a13_work/m5/approval/COMMIT_MESSAGE_A13_APPROVAL.txt", encoding="utf-8").read()
+new_only = txt.replace("\n", " ") + " " + " ".join(msg.split())
+ck("7 nowhere in the new text or the message: A13 closes with, or A14 starts after, the approval commit's verification", not re.findall(r"A13 (?:\(it )?closes (?:once|when)|it closes (?:once|when)|may then start", new_only), re.findall(r".{40}closes (?:once|when).{40}", new_only))
+ck("7 the separate closure commit is named in D-66 (twice), the record, the register (twice) and the message", D.count("separate closure commit") == 2 and r.count("separate closure commit") == 1 and "\n".join(l for l in new(TF).split("\n")).count("A13 is not closed: ") == 2 and " ".join(msg.split()).count("separate closure commit") == 1)
+tl = new(TF).split("\n"); q = next(i for i, l in enumerate(tl) if l.startswith("## A13 "))
+ck("7 Topic Completion Register: A13 status APPROVED BY RAMA, closure date 'Not closed.'", any(l.startswith("| Status | APPROVED BY RAMA, on 2026-12-23") for l in tl[q:]) and "| Closure date | Not closed. |" in tl[q:q + 20])
 al = subprocess.run(["git", "-C", N, "status", "--porcelain", "--untracked-files=all"], capture_output=True, text=True).stdout.split("\n")[:-1]
 ck("6 exactly 13 files changed: 12 modified, 1 added", len(al) == 13 and sum(x.startswith("A ") for x in al) == 1 and sum(x.startswith("M ") for x in al) == 12, al)
 print(f"\n{ok} PASS, {bad} FAIL")

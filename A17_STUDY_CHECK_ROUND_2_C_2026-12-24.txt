@@ -18,3 +18,16 @@ SHA-256 of the seven files read (all equal to the list; the list stands beside t
 
 PART 1 - THE FINDINGS OF ROUND 1, ONE BY ONE
 
+C-001 | FULL | FI L76 | core/state_store.py:102, 134-139, 180-186, 326-355, 420-427; scripts/deploy_assert.py:37-67 | -
+C-002 | PART | FI L63-127, every cell "Lines cited" against UL, HD, SG, DK and FI-S011 | main.py:11-20, 1858, 1946, 2370-2374, 2528-2542, 2552, 2572; deploy/token_watcher.sh:22-28; utils/startup_checks.py:1625-1642; config/security.yaml:121, 155; scripts/preflight/checks/services.py:23-28; signals/webhook_receiver.py:51-53 | main.py, services.py and webhook_receiver.py are complete; three of the six cells are not: startup_checks.py still L1630-1642, token_watcher.sh still L22-23, security.yaml still ends with L151 -> R2-C01
+C-003 | FULL | FI-S010 (65 rows: 64 with an owner, 1 without), ST L23, L42, L396 | own script: length and blob of all 65 rows and lines, bytes, blob, SHA-256, definitions and date of the 31 files are right; index, topic entries, Appendix A and rule 11: all owners right | -
+C-004 | FULL | FI L66, L73, L112, L119, L120, L138; SG-S027, SG-S057 | deploy/hooks/post-receive:34; pre-receive:49-54; pre-commit:25-26; scripts/deploy_preflight.py:42-51; scripts/security_monitor.py:1216; scripts/copy_gate.py:294 | -
+C-005 | FULL | HD-S060, UL-S053, FI L67-68, L115 | index, Appendix A, A01 and A04 rows | -
+C-006 | FULL | FI L79, L88, L106, L116, L123, L124, FI-S011 (A04, A13, A15); ST L32, L304, L307, L309 | deploy/resume.sh:25-26, 38; scripts/liveness_probe.py:82, 211-216; config/cron_registry.yaml:346-358; ops_dashboard/backend/readers/host_reader.py:29-54; gui_config.yaml:53-59; deploy/zerodha_morning.bat:71, .ps1:81; own search for "systemctl": no other program acts on a unit of A17 or asks for its state | -
+C-007 | FULL | SG-S073, FI L100, FI-S011 (A20), ST L312 | scripts/preflight/checks/security.py:104-127, 130-135 | -
+C-008 | FULL | SG-S071, ST L309 | scripts/system_manager.py:821-828 | -
+C-009 | FULL | FI L195; HD-S067 uses L216-218 | docs/disaster_recovery.md:216-225 | -
+C-010 | FULL | FI L184, UL-S027, UL-S059, HD-S070 | docs/disaster_recovery.md:185-233 | -
+C-011 | PART | ST L77, HD-S020, HD-S021, PI L124 | deploy/hooks/post-receive:31-39 | PI row 94 (A16 SD-06), which the finding names, still says "is printed in every case" -> R2-C02
+C-012 | PART | ST L76, L96, L199; HD-S010, HD-S015 to HD-S017; PI L125, L163 | deploy/hooks/pre-receive:20-26, 39-44, 49-66 | STUDY 2 is right; PI 3.1, row A16-06, says the same thing without the conditions ("it would reject every push") -> R2-C03
+C-013 | FULL | ST L87, DK-S042 | DEPLOYMENT.md:19-30, 84-92 | -

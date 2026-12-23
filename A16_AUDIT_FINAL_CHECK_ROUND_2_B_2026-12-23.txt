@@ -1,0 +1,22 @@
+A16 AUDIT: LAST ROUND 2 ON THE FINISHED TEXT, PART B (part of the check of the assembled AUDIT, D-68)
+Date of work (IST): 23-Dec-2026. Helper B: Claude Opus 5.6, effort max. Read-only.
+SHA-256 of the two final files read:
+  446682835f35880863400040f734dc2589f9121a597b487a1da9d0e5eeab31f9  A16_AUDIT_2026-12-23.md
+  a62a892461f311485b5b4ed08d4b04265ca43055b14b4b0e84fd9a23403009f3  evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md
+All 15 values of r2/SHA256_LIST.txt recomputed and equal. Legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb and project
+records 7696aa926c598c6e69f93499576c0dd7fbd2ddc8: both checked out at these commits (rev-parse HEAD).
+Abbreviations: AU = the final AUDIT, IS = the final intent-sources file, R1 = the round 1 version; numbers after them are line numbers.
+
+PART 1. THE FINDINGS OF ROUND 1, F-B01 TO F-B11
+ID | CONFIRMED or OPEN | places read | what is open, or "-"
+F-B01 | OPEN | AU 587, 583, 585, 591, 1196, 1197, 1227; IS 182, 267, 380 | AU 587 is right and agrees with the guard texts (all 23 entries read again: 13 make the promise, the shadow recorder among them; 8 make none; `fetch_daily_candles` and `reconcile_positions` make it in their own weekend check); IS-225 "L82-87", "14 jobs that it names (13 scripts)": right. Open: AU 1196 "the 14 scripts whose texts make this promise": by AU 587 the texts of 15 scripts make it, and the 14 are those for which the four conditions hold: G-B01
+F-B02 | CONFIRMED | AU 190, 809, 616, 1299 (13.3 point 5) | A03 AUDIT L2161, A06 AUDIT L3134 opened again: right | -
+F-B03 | CONFIRMED | AU 780 | docs/MASTER_PENDING_01-Aug-2026.md L211-213: the numbers stand in L212-213, the head of the entry in L211 | -
+F-B04 | CONFIRMED | AU 613, 606, 612, 617, 1230, 1272, 1274; IS 251, 278 | way 2, the lead's choice; the added words "those that write a heartbeat included" stand in docs/expected_alarms.md L98-99, the accepted day in docs/audit/migration_on_open_rule_14jul2026.md L73; agrees with CW-11 (AU 973) | -
+F-B06 | CONFIRMED | AU 609 | - | -
+F-B08 | CONFIRMED | AU 780 | docs/approvals/cron_officer/20-Jun-2026/README.md L19; IS 292 | -
+F-B09 | CONFIRMED | AU 704, 717, 743 | scripts/generate_screened_stocks_csv.py L313-316 and scripts/capture_metrics_baseline.py L344-347 opened again: the texts stand there | -
+F-B05 | OPEN | AU 193, with 204, 208 | the contested reading is named now; the number 14 is wrong for "the texts": by AU 587 the texts of 15 of the 23 hold a promise that the guard breaks (13 guard texts, the shadow recorder's among them, and the two own weekend checks). The number was my own proposal: G-B01
+F-B07 | OPEN | AU 661, 665, 658, 1197, 1234; IS 88, 203 | AU 665 is right: IS-062 and IS-178 opened again (scripts/cron_officer.py L429-434; docs/CONFIG_GUIDE.md L535-536), "Cited by" with JR-08. Open: in AU 661 the words of IS-234, which speak of one job, stand as a rule for every missed job (my own proposal; the same point as F-C04 in CW-03): G-B02
+F-B10 | CONFIRMED | AU 1288, 1290, 1291 | worded without numbers of findings, the lead's choice; "three times, once of them in the last rounds" is right (two in the check, one in round 1); the fourth command, which was stopped before it ran, is for the review request | -
+F-B11 | CONFIRMED | AU 39, 161, 268, 583, 587, 590, 822, 1288; IS 14, 182, 380 | scripts/fetch_daily_candles.py L229-232 and scripts/reconcile_positions.py L356-358: the words stand there; 279 rows by own script | -

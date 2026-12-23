@@ -194,7 +194,7 @@ NOT CHECKED, AND WHY
 - The excluded files (D-07) and docs/web_claude/05_deployment/step2_cleanup_env_files.txt: not opened; a statement on them was judged by the other sources only.
 - Outside manuals: only systemd.service(5) and systemd.kill(5) were opened (for UL-S012, UL-S016, R2-C32, R2-C39); they hold what the statements say. The other manuals were not opened again.
 - UL, HD, SG, DK and ST 4 to 10: read in full for the agreement; their sources were opened only as far as C-001 to C-075 and the agreement needed it. They are the part of helpers A and B.
-- The rows of PI section 2 that did not change (76 of 101): compared with A17's statements, not again with the full text of their records.
+- The rows of PI section 2 that did not change (76 of 101): read against the statements that they name, and at the source where a row states a fact of its own; not again against the full text of their records.
 - The passages of record 02 on the security monitor: opened, not compared sentence by sentence (R2-C17 names this).
 - The result of round 2 in ST 1.5 (L42 to L44): it describes the state at submission and is left to the lead.
 

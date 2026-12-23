@@ -1,0 +1,21 @@
+A16 STUDY: REPEATED FINAL CHECK OF THE CHANGED MATERIAL (ROUND 2), HELPER A
+Date of work (IST): 23-Dec-2026. Helper A: Claude Opus 5.6, effort max. Read-only (brief: A16_STUDY_FINAL_CHECK_BRIEF_ROUND_2_2026-12-23.txt).
+Part: F-A01 to F-A07; every changed line of DG, HB, STUDY section 2; the table SI-S010 (column "Lines cited", all 87 rows).
+STATE: IN PROGRESS.
+Input: the 15 SHA-256 values of SHA256_LIST.txt all agree; CHANGES_SINCE_THE_FINAL_CHECK.diff holds exactly the lines that my own diff of the two versions gives. Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb, records da2d1328ed07f44df92164b3a16bd2f93a44611b (git rev-parse HEAD), work trees clean.
+SHA-256 values of the six final files that I read:
+2b0abbf12982ce192a3ee6a233b6d1894b3950426e8a12fad88bfc44c92ce021  A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md (DG)
+91a5349f696be0a3205d326c176d8b397cda6aa458d6e75e9a25da0321b247ed  A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md (HB)
+78913f9eb416a1ff67a342d7cd7853585e2e51db1cb7c26e8501bc463a128772  A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md (OF)
+b30eb73aa9279b595e1487dd7a39448e35f41d916fe84783bed331a12399276a  A16_SOURCE_FILE_INVENTORY_2026-12-23.md (SI)
+8b49a702c879a67778e09ee5adaccff76a8a9a39ec7a699acef35f7489c375bb  A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (HT)
+0ec19e81af8f84c72594f8a70d64a89d21d95faedbda747922cab53f2333d20a  A16_STUDY_2026-12-23.md (STUDY)
+
+=== 1. FINDINGS OF THE FINAL CHECK ===
+Line form: ID | CONFIRMED or OPEN | places read | source lines opened | what is open, or "-"
+F-A01 | CONFIRMED | DG-S027 (corrected as proposed), DG-S020 (table, row `claude_cd`), DG-S028, OF-S022, OF-S031; STUDY 3.4 gives the rule in short with the pointer to DG-S027, no contradiction; all six files searched for claude_cd, "marker's name", exceptions, GEN L198-228 | GEN L198-228 (L218-220 the wrapper before any marker, L221-222 `db_retention`, L223-224 marker, L225-227 list of five, L228 script), L43-61, L91-126; DRF L103-129 (L118); OFF L563-585 | -
+F-A02 | CONFIRMED | DG-S013 (corrected as proposed); it agrees now with its own first sentence, DG-S011, STUDY 3.1 (FACT on the generator, INTERPRETATION), DG-P01, DG-P10; all six files searched for misspelt, unknown field, "does not stop it" | GEN L72-88 (only `cron_expression` and `command` are required, L77-80), L129-133, L313-332; CRG L65-113 (L68 extra fields forbidden), L199-235; ops_dashboard/backend/readers/config_reader.py L166-176 | -
+F-A04 | CONFIRMED | DG-S012 ("Four defaults": the list holds four); DG-S018, S019, OF-S003, STUDY 3.1 (last FACT) agree; no other place counts them | CRG L22-28, L169-176, L283, L299-309; OFF L769-774, L925-927; REG L757-767; own count over REG as text: the three jobs without a clock time are not monitored, so "At today's values none of them takes effect" holds | -
+F-A05 | CONFIRMED | HB-S040 (corrected as proposed); HB-S018, S044, S050, S060 (row 13), P09, STUDY 4.1, 5.3 agree; all six files searched for "functional" | scripts/monitoring_canary.py L311-317, L328-350 (L346-347 UNKNOWN, L348-349 FAILED, no text set for exit code 1); utils/cron_heartbeat.py L35-41, L140-154 | -
+F-A06 | CONFIRMED | STUDY 2 ("none of them judges by"), HB-S018 (last sentence), HB-S050, STUDY 5.3, OF-S013, OF-S063, HB-P11, OF-P01 agree. STUDY 8.2 (row "ban list, daily candles": "not read by the officer") stands for the SUCCESS rows of these two jobs and is right: the officer takes no text from such a row (OFF L402-403); no contradiction | OFF L374-426 (L396-398, L402-403), L208-266; RND L217-223, L315-318, L466-480, L498; DRF L57-80; WDG L47-56; HBT L24-52 | -
+F-A07 | CONFIRMED | DG-S063 (corrected as proposed); SI-S010: L135, L378 and L73-77 stand now in the rows of the three calling programs and are gone from the rows of the three called ones, and the pointer S063 moved with them; STUDY 4.1 agrees; "functions of others" searched in all six files | scripts/forward_shadow_record.py L135; scripts/eod_broker_reconcile.py L378; scripts/liveness_probe.py L73-77; DRF L50; OFF L525, L630; scripts/preflight/deliver.py L44-46 | -

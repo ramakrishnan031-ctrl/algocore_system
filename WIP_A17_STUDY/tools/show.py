@@ -3,7 +3,7 @@ import sys,re
 W=200
 def mask(s):
     s=re.sub(r'\b(?!127\.|0\.0\.0\.0)\d{1,3}(\.\d{1,3}){3}\b','<ADDR>',s)
-    s=re.sub(r'SHA'+'256:\S+','<FP>',s); s=re.sub(r'\b[A-Z]{2,4}\d{3,6}\b','<ACCT>',s)
+    s=re.sub(r'SHA'+r'256:\S+','<FP>',s); s=re.sub(r'\b[A-Z]{2,4}\d{3,6}\b','<ACCT>',s)
     s=re.sub(r'[\w.+-]+@[\w-]+\.[\w.]+','<MAIL>',s)
     return s
 for a in sys.argv[1:]:

@@ -14,10 +14,10 @@ A05 IR-05 | JR-16 | ISSUE for the timer, which counts every exit inside its bloc
 A05 DC-02 | JR-05, JR-06 | A16's side: no functional status is written by this job, and the live report would not show one (CW-01)
 A05 FB-03 | JR-05, JR-06 | the same for the ban list
 A05 XC-05 | CW-16 | A16's side: five readers, five rules; the signals of the producers stay A05's
-A06 WD-15 | JR-04, JR-12 | the unread answer of the helper is JR-04, the name without a job JR-12
+A06 WD-15 | JR-04, JR-12 | the unread answer of the helper stays counted in A03 Q-20 and A06 WD-15; what the officer makes of the missing row is JR-04, the name without a job JR-12
 A06 XA-05 | JR-12 | answered from the code: no A16 reader expects the name; no program of the baseline deletes rows of the table (HB-S026)
 A07 SL-05 | CW-20 | the raw reading stays A07's; A16 adds the test for the officer's side and the line that is missing when no table is made
-A08 VO-08 | JR-02 | ISSUE: the same pattern in every script with the common guard
+A08 VO-08 | JR-02 | ISSUE; KNOWN DEFECT contested: the guarded entry is the same in every script with the common guard, a promise that it breaks stands in the texts of 14 of the 23
 A12 EJ-09 | SD-09, JR-08, JR-39 | the order by time alone is MATCH with the texts; that a failed run of the two critical checks sends no message is SD-09, their end without a row JR-08
 A12 EJ-15 | JR-05, JR-11 | A12's result stays; A16 adds the missing common meaning of the codes and the 14 lines without any record of them
 A03-17 | JR-09, CW-12, CW-16 | the history stays OPEN; Rama's input: one list of allowed values (IS-314)

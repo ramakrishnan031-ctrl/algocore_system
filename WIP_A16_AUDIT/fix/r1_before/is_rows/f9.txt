@@ -1,0 +1,22 @@
+# 2.9 Installation, operation and recovery documents
+IS-200 | `docs/phase_c_cutover_runbook.md` L30-35 | a retired job gets `enabled: false`; `expected_heartbeat_jobs` "now skips disabled jobs", so it is "never 'expected' → no false MISSED from the Cron Officer"
+IS-201 | `docs/phase_c_cutover_runbook.md` L40-42 | "the cron change deploys on push — Rama does not hand-edit the VM crontab"
+IS-202 | `docs/phase_c_cutover_runbook.md` L65-67 | the operator is to watch the push output; on the warning "STOP and investigate line endings / registry drift — do not proceed"
+IS-203 | `docs/phase_c_cutover_runbook.md` L136-140 | when `daily_report` is retired: set `enabled: false`, take it out of `_PENDING_REDESIGN_JOBS` and "remove the daily_report.xlsx _check(...) line in scripts/system_manager.py"
+IS-204 | `docs/disaster_recovery.md` L199-206 | a new machine: regenerate, install, then the gate, "expect GATE PASS (zero drops)"
+IS-205 | `docs/disaster_recovery.md` L207-213 | the hook after a push; the comparison before a push "is intentionally NOT installed — arm later"; the watchdog's units are installed by hand
+IS-206 | `docs/disaster_recovery.md` L216-218 | the four lines of the private tool "live in the live crontab only (not the canonical)"
+IS-207 | `docs/06_deployment_guide.md` L130-134 | "Install from the canonical cron file" by hand
+IS-208 | `docs/06_deployment_guide.md` L136-151 | a table of key jobs: token refresh 08:00, "Premarket healthcheck" 08:30, "EOD squareoff (via main.py)" 15:17, instrument refresh on Sunday 18:00
+IS-209 | `DEPLOYMENT.md` L143-160 | installation by hand: "replaces the entire ubuntu crontab with the committed file"
+IS-210 | `docs/03_daily_operations_runbook.md` L15-22 | the morning's jobs, with the token refresh at 08:00 and the health check at 08:30
+IS-211 | `docs/03_daily_operations_runbook.md` L77-93 | the evening's jobs, with "Daily review report" at 16:00 and "Daily report (excel)" at 16:05
+IS-212 | `docs/first_day_live_runbook.md` L23, L104-107, L130 | "Verify crontab matches"; the report of 16:05 to be reviewed at once; "All cron jobs fired on schedule (check cron_heartbeat)"
+IS-213 | `docs/RUNBOOK.md` L13 | "crontab -l | wc -l" with "expect 20+ lines"
+IS-214 | `docs/RUNBOOK.md` L127-131 | the check of scheduled jobs: "system_events table for cron heartbeats"; "If missing: Check cron logs"
+IS-215 | `docs/expected_alarms.md` L92-100 | after a schema push every opener but the off-market start "refuses and aborts by construction"; "It self-heals at the next off-market 08:15 boot"
+IS-216 | `docs/expected_alarms.md` L219-245 | a private-tool job absent from the live crontab is a WARNING, any other CRITICAL, "a real scheduling gap"; four jobs were removed from the live crontab before the registry
+IS-217 | `docs/expected_alarms.md` L459 | AD-2: "exit 2 is a business finding"; the timer maps it to FAILED, so "a correct job reports as broken"; retired by a project-wide rule for exit codes
+IS-218 | `docs/expected_alarms.md` L5-9 | the document "lowers the ALARM, never the CHECK"
+IS-219 | `docs/audit/MONDAY_POST_SESSION_CHECKLIST.md` L154-164 | the check of a day's jobs by the heartbeat table: "all expected jobs present and SUCCESS"; bad is "any expected job missing or FAILED"
+IS-348 | `docs/03_daily_operations_runbook.md` L30-40; `docs/05_incident_response.md` L209 | after a failed token refresh the operator starts it by hand, from the PC or "on VM directly": "PYTHONPATH=. python3 scripts/auto_refresh_token.py"

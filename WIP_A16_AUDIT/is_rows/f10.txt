@@ -4,7 +4,7 @@ IS-221 | `docs/audit/audit_b_phase9_ops_phase10_security_16jul2026.md` L262-266 
 IS-222 | `docs/audit/s1s3s5_done_17jul2026.md` L9 | S1: "market_day_only enforced at the cron entry — 30/30 (was 16/30)"
 IS-223 | `docs/audit/s1s3s5_done_17jul2026.md` L35-43 | the guard in the generator was rejected: "Blast radius wildly disproportionate to the bug"
 IS-224 | `docs/audit/s1s3s5_done_17jul2026.md` L53-67 | S1 is "waste-elimination, NOT a safety fix"; "The Officer never false-alarmed on holidays", because market-day jobs drop out of its list; wrongly skipping a trading day means "THE SYSTEM CANNOT TRADE"
-IS-225 | `docs/audit/s1s3s5_done_17jul2026.md` L82-83 | `main()` "deliberately left unguarded so manual/ad-hoc runs on a non-trading day still work"
+IS-225 | `docs/audit/s1s3s5_done_17jul2026.md` L82-87 | `main()` "deliberately left unguarded so manual/ad-hoc runs on a non-trading day still work", for 14 jobs that it names (13 scripts)
 IS-226 | `docs/audit/s1s3s5_done_17jul2026.md` L93-103 | a missing calendar: "the job RUNS. A missing calendar can never starve the token"; the test is "an anti-decay pin: every market_day_only job must resolve to a guarded script"
 IS-227 | `docs/monitoring_prevention_checklist.md` L7-12 | class 1, "green heartbeat, dead work": "Every job carries an EXECUTION status AND a FUNCTIONAL status"; class 2: "a dead channel is a visible, machine-readable DEGRADED state, not silence"
 IS-228 | `docs/monitoring_prevention_checklist.md` L14-24 | seven items, "NO new cron/service ships to production without ALL of them": functional criterion, own heartbeat, alert path, second path, test, owner, monitoring class

@@ -1,0 +1,144 @@
+tpl/audit_tpl.md ||| a monitored job that should have run and left no sign is to raise an alarm (for a job judged by its marker alone: information only); ||| a monitored job that should have run and left no sign is to raise an alarm (for a job judged by its marker this is the drift check's part, IS-232; the officer is only to inform, IS-027, IS-059);
+===
+SD-06 ||| provided that the old lines still start them. ||| provided that the old lines still start them, and only for a difference that the comparison sees: the old line of a job that the new registry only disables runs on without a notice (CW-09).
+===
+SD-06 ||| F:Severity or impact ||| jobs run by the old declaration until someone installs the new crontab; where the comparison sees the difference, the notice comes at the latest on the next evening of a trading day, after a push on a Friday evening three days later; the old line of a job that the new registry only disables runs on without a notice (CW-09).
+===
+SD-35 ||| the agreement of the fields (SD-03) and, without effect at today's values, a missing `cron_expression` or `command`, an unreadable time, a marker of two jobs, a key that stands twice, ||| the agreement of the fields (SD-03), a marker of two jobs (SD-05) and, without effect at today's values, a missing `cron_expression` or `command`, an unreadable time, a key that stands twice,
+===
+SD-01 ||| T: ||| The registry is read by two loaders, and the one that makes and installs the crontab validates almost nothing: a registry that every reader with the validating loader refuses can still be installed, down to a crontab without a single job (ISSUE (latent))
+===
+SD-08 ||| if it is installed (CW-15, SD-15). ||| if it is installed (CW-15, SD-15). A lasting fault of the folder stops the watchdog too, whose unit starts in the same folder (CW-11).
+===
+SD-08 ||| F:Severity or impact ||| a passing fault is noticed, its reason is not; a lasting fault of `.env` is noticed by the watchdog alone, if it is installed, a lasting fault of the folder by no watcher; it concerns all Python jobs at once, because all use the same folder and load the same file.
+===
+tpl/audit_tpl.md ||| DG-S047: later and further records from the machine exist, from 05-Jul to 06-Aug-2026 (SD-07, SD-15). ||| DG-S047: further records from the machine exist, among them those of 05-Jul-2026 (the hooks present and the watchdog's timer) and of 01-Aug-2026 (the hook equal to its file, the guard before the push not armed) (SD-07, SD-15).
+===
+tpl/values.txt ||| SI-S011, SI-S041 and HT-S021 state other facts. ||| SI-S011, SI-S041, SI-S051 and HT-S021 state other facts.
+===
+tpl/audit_tpl.md ||| - **Facts that the STUDY does not state are used here:** ||| - **Facts that the STUDY does not state are used here, among them:**
+===
+tpl/audit_tpl.md ||| so that a changed line shows as a missing job (CW-33). ||| so that a changed line shows as a missing job (CW-33); the committed crontab held the four lines of the private tool from 23-Jun to 04-Aug-2026 (SD-14); the canary looks at its five paths twice in one run and stores only the second look (JR-18).
+===
+tpl/is_tpl.md ||| and "section 4" where section 4 of this file names it; ||| and "section 4" where the table of section 4 of this file names it;
+===
+IS-348 ||| `docs/03_daily_operations_runbook.md` L30-40; `docs/05_incident_response.md` L209 | after a failed token refresh the operator starts it by hand, from the PC or "on VM directly": "PYTHONPATH=. python3 scripts/auto_refresh_token.py" ||| `docs/03_daily_operations_runbook.md` L30-38; `docs/05_incident_response.md` L206-209 | after a failed token refresh the operator has two ways by hand: on the PC the programs `zerodha_morning.bat` and `copy_token_to_vm.bat`, or "on VM directly" the job's own program: "PYTHONPATH=. python3 scripts/auto_refresh_token.py"
+===
+tpl/audit_tpl.md ||| Where the outcome needs a further event, the case with this event and the case without it are the two readings, as in the A12 AUDIT. ||| Where the outcome needs a further event, the case with this event and the case without it are the two readings; the A12 AUDIT, section 1.6, reads "a second event in a short time window" in this way, and this AUDIT does the same for any further event.
+===
+SD-04 ||| (a) fails (no mechanism for a disabled job is in either function). Not given. ||| (a) fails (no mechanism for a disabled job is in either function), and (d) fails too: by the configuration guide `cadence` drives whether a job is due (IS-174), and for the expected sign the sources differ (IC-03). Not given.
+===
+SD-12 ||| (a) fails (no mechanism ties the check to the registry; the step was a manual one). Not given. ||| (a) fails (no mechanism ties the check to the registry; the step was a manual one), and (d) fails too: by its own text the check gives a WARNING also for a report that is rightly missing (`scripts/system_manager.py` L386-388). Not given.
+===
+SD-12 ||| HISTORICAL; every source agrees. ||| HISTORICAL; every source on the retirement agrees.
+===
+IS-271 ||| L201-214 ||| L203-214
+===
+SD-10 ||| F:Result and classification ||| ISSUE (minor). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) fails (the fields and the option have no code); for the three settings of the officer (b) fails, because they are not wired for a scheduled run (the time gate of the briefing is by its own text a stub, and nothing uses its answer; the rule for the evening report is called in a simulated run only). Not given.
+===
+CW-09 ||| ISSUE, with a MATCH part. FACT; HISTORICAL. ||| ISSUE, with a MATCH part. FACT; HISTORICAL; INTERPRETATION.
+===
+CW-09 |||  HISTORICAL: on 29-Aug-2026 the machine held a line of the job that the registry had disabled (DG-S047). ||| 
+===
+tpl/audit_tpl.md ||| a time limit, a retry or the days on which the machine was off (JR-10; for the shadow recorder a source exists); ||| a time limit or a retry of a scheduled line and the days on which the machine was off (JR-10; for the shadow recorder and for a failed token refresh a source exists, IS-327, IS-348);
+===
+JR-02 ||| Reading 2: it is a run from the shell; then all four conditions hold: the guard outside `main()` is the mechanism, every run from the shell meets it, the texts name the case, and on a day without trading it does no work, against each source that speaks of runs by hand. ||| Reading 2: it is a run from the shell; then all four conditions hold for 14 scripts. For twelve of them the guard's text makes the promise (IS-107, IS-225; the drift check among them), and the guard outside `main()` is the mechanism; for `fetch_daily_candles` and `reconcile_positions` their own weekend check makes it for a run with an explicit date (IS-351), and the exception in that check is the mechanism. Every run of these scripts from the shell meets the guard at the entry first, the texts name the case, and on a day without trading it does no work, against each source that speaks of their runs by hand. For the shadow recorder, whose guard's text makes the same promise, (d) fails, because a later rule forbids every run by hand (IS-327); for the other eight of the 23 no text found makes a promise that the guard breaks.
+===
+JR-02 ||| Nothing new was found that settles the question. ||| Nothing was found that settles the question.
+===
+JR-02 ||| give the command line as the way by hand (IS-325). ||| give the command line as the way by hand (IS-325). Two programs leave a run with an explicit date out of their own weekend check: "allowed any day" (`fetch_daily_candles`), "unaffected" (`reconcile_positions`) (IS-351).
+===
+JR-02 ||| A03 Z-17, A04 TT-02, A08 VO-08 (all kept); ||| A03 Z-17, A04 TT-02, A08 VO-08 (all kept); A05 DC-15 (kept);
+===
+tpl/audit_tpl.md ||| If it is a run from the shell, which meets the guard: KNOWN DEFECT (provisional). ||| If it is a run from the shell, which meets the guard: KNOWN DEFECT (provisional) for the 14 scripts whose texts make this promise.
+===
+IS-225 ||| L82-83 ||| L82-87
+===
+IS-225 ||| "deliberately left unguarded so manual/ad-hoc runs on a non-trading day still work" ||| "deliberately left unguarded so manual/ad-hoc runs on a non-trading day still work", for 14 jobs that it names (13 scripts)
+===
+tpl/inh_a.txt ||| the unread answer of the helper is JR-04, the name without a job JR-12 ||| the unread answer of the helper stays counted in A03 Q-20 and A06 WD-15; what the officer makes of the missing row is JR-04, the name without a job JR-12
+===
+JR-34 ||| that nobody reads the answer: JR-04 ||| that nobody reads the answer: A03 Q-20 (kept); what the missing row then looks like: JR-04
+===
+JR-17 ||| L210-211 ||| L211-213
+===
+JR-04 ||| F:Result and classification ||| ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: for the helper (a) fails (it has nothing for the missing row; "never raises" works as written); for the officer's judgement, the mechanism of reading 2 in JR-07 and JR-08, (c) is not established for a locked, full or damaged database, and for a waiting schema (d) fails, because the sources accept that every other program is refused then, those that write a heartbeat included (IS-215, IS-236). Not given.
+===
+IS-215 ||| after a schema push every opener but the off-market start "refuses and aborts by construction"; ||| after a schema push every opener but the off-market start, "the ~33 heartbeat-writing crons" included, "refuses and aborts by construction";
+===
+tpl/inh_a.txt ||| A08 VO-08 | JR-02 | ISSUE: the same pattern in every script with the common guard ||| A08 VO-08 | JR-02 | ISSUE; KNOWN DEFECT contested: the guarded entry is the same in every script with the common guard, a promise that it breaks stands in the texts of 14 of the 23
+===
+JR-04 ||| Two texts want a heartbeat that fails to be swallowed, so that it never changes the job's result; ||| Two texts want the failure of a heartbeat to be swallowed, so that it never changes the job's result;
+===
+JR-08 ||| a monitored job without a sign is a missed one (IS-234, IS-060); ||| a genuinely missed job is MISSED (IS-060), and the officer "flags it MISSED if it does not run" (IS-234);
+===
+JR-08 ||| For the ends after an error (c) holds (IS-329), but (a) fails: no code of these programs writes a row for them. ||| For the ends after an error (c) holds (IS-329); on reading 1 (a) fails, because no code of these programs writes a row for them; on reading 2 (d) fails, because an alarm is due for such a run and comes (IS-062, IS-178), only its word is wrong.
+===
+JR-17 ||| (17 of 31 jobs done, three missed; IS-250) ||| (17 jobs done, three missed; IS-250)
+===
+JR-11 ||| (d) fails for the probe (its comment accepts that it is not expected); for the exit codes see A12 EJ-15. Not given. ||| (d) fails for the probe (its comment accepts that it is not expected); for the two jobs that run many times a day (c) fails, because no text found names the case; for the exit codes see A12 EJ-15. Not given.
+===
+JR-12 ||| KNOWN DEFECT: not considered. ||| KNOWN DEFECT: not considered (the choice of the name at the guard does what its note says; for the name of the real runs there is no mechanism).
+===
+JR-14 ||| KNOWN DEFECT: not considered (no mechanism for the case). ||| KNOWN DEFECT: not considered (no mechanism for the missing field; the second status of `generate_screened_csv` does what its own text says, "today's CSV", `scripts/generate_screened_stocks_csv.py` L313-316).
+===
+tpl/inh_r.txt ||| A05 DC-15 | JR-16 ||| A05 DC-15 | JR-02, JR-16
+===
+IC-11 ||| `main()` "deliberately left unguarded") and the documents that give the command line as the way by hand ||| `main()` "deliberately left unguarded"), two programs' own weekend check, which leaves out a run with an explicit date, and the documents that give the command line as the way by hand
+===
+IC-11 ||| (IS-107, IS-225, IS-281, IS-325; IS-222) ||| (IS-107, IS-225, IS-281, IS-325, IS-351; IS-222)
+===
+CW-05 ||| T: ||| The banner of the briefing shows the pre-flight phase that wrote last: a critical failure of an earlier phase can be gone at 09:20, and a phase that did not start or has not ended raises nothing once another phase has reported (ISSUE)
+===
+CW-05 ||| is not shown at 09:20, and a phase B or C that did not report raises nothing, because the date in the file is of today; its missing marker is "No signal". ||| is not shown at 09:20. A phase that did not start or has not ended raises nothing once another phase has written the file on that day, because the date in it is of today and the missing marker of the phase is "No signal"; a scheduled run that broke off with an error code is FAILED by its marker and makes the briefing CRITICAL, without its name (CW-04).
+===
+CW-05 ||| OFF L488-500, L728-733, L924-925; ||| OFF L359-371, L418-434, L488-500, L728-733, L924-925; CRON L58-64;
+===
+CW-05 ||| OF-S014, OF-S026, OF-S028; ||| OF-S011, OF-S014, OF-S026, OF-S028, OF-S070;
+===
+CW-05 ||| and the status of its phases in the officer's banner (IS-340); ||| and the status of a clean run of phase A or B in the officer's banner (IS-340);
+===
+IS-340 ||| the status of phases A and B "surfaces in the Cron Officer briefing banner" ||| the status of a clean run of phase A or B "surfaces in the Cron Officer briefing banner"
+===
+CW-11 ||| FACT: a WARNING of the drift check that Telegram refuses leaves neither an alert file nor an entry in the log of failed alerts; its text stands in the job's log only, with a line on the failed sending. With Telegram switched off or not configured the same holds for a CRITICAL of the drift check (at the baseline it is switched on). ||| FACT: a WARNING of the drift check that Telegram does not take leaves neither an alert file nor an entry in the log of failed alerts; its text stands in the job's log only. A line on the failed sending stands beside it when Telegram rejects the message (`telegram.4xx_permanent_failure`) or when the eight seconds for one message are used up (`telegram.send_deadline_exceeded`); when the connection fails at once, or when the four tries end before that time, there is none, because the notifier's own line on every sending ("alert_send") is an INFO record and the drift check attaches no log handler (A03 G-25). With Telegram switched off or not configured a CRITICAL of the drift check, too, leaves neither an alert file nor an entry, and no line says that nothing was sent (at the baseline it is switched on).
+===
+CW-11 ||| `alerts/telegram_notifier.py` L288-291, L372-396, L567-591; ||| `alerts/telegram_notifier.py` L288-291, L372-444, L567-591, L678-758;
+===
+CW-11 ||| OFF L870-876, L903-909; ||| OFF L874-879, L903-908;
+===
+CW-11 ||| the early ends of OFF (L870-906), ||| the early ends of OFF (L874-908),
+===
+CW-11 ||| D-08, J-18, Y-04, E-01 (kept) ||| D-08, G-25, J-18, Y-04, E-01 (kept)
+===
+CW-21 ||| T: ||| A report that is made for a past day takes the newest sign since that day, so later runs count as that day's (ISSUE; KNOWN DEFECT contested)
+===
+CW-21 ||| F:Result and classification ||| ISSUE; KNOWN DEFECT contested. FACT; INTERPRETATION; HISTORICAL. (a) holds (the option and the reading function are the mechanism). Reading 1: the option is for a trial of the report; neither its help nor the note of July 2026 says that such a report shows the signs of the past day; then (c) fails and no label is due. Reading 2: the case is the report for a past day, which the help names and on which the note counts for the lost evening report, and a job that ran again since; then the later row is taken for certain, against every source found, and all four hold. Both stated; not given.
+===
+CW-21 ||| F:Severity or impact ||| not minor: a report that is made up by hand and sent shows a job that failed on that day as done; no scheduled report uses the option.
+===
+CW-21 ||| F:Rama ||| the contested reading (section 10.2).
+===
+CW-06 ||| FACT: a failed alert file and a failed Telegram call are log lines; Telegram that is not configured or is switched off leaves no line at all, because the officer attaches no log handler and the INFO record is dropped (A03 G-25); the function returns the texts, not the outcome, and the caller writes the ordinary heartbeat. ||| FACT: a failed alert file is a log line. A Telegram sending that fails raises no error in the officer, which does not look at the answer: for a CRITICAL report, at the baseline every one (CW-02), the notifier adds an entry to the log of failed alerts; for another report a line is left in the job's log only when Telegram rejects the message or when the eight seconds for one message are used up, not when the connection fails at once (CW-11). Telegram that is not configured or is switched off leaves no line at all, because the officer attaches no log handler and the INFO record is dropped (A03 G-25). The function returns the texts, not the outcome, and the caller writes the ordinary heartbeat.
+===
+CW-06 ||| F:Actual code path ||| OFF L786-807, L843-856, L930-931, L943-944; `alerts/telegram_notifier.py` L504-517, L567-591, L678-758.
+===
+CW-06 ||| F:Evidence ||| OF-S026, OF-S027; read for this AUDIT: `alerts/telegram_notifier.py`, the lines named.
+===
+CW-03 ||| a monitored job is flagged "MISSED if it does not run — an active alarm on absence" (IS-234); ||| the evening run of the system manager, a monitored job, is flagged "MISSED if it does not run — an active alarm on absence" (IS-234);
+===
+CW-17 ||| FACT: when the live crontab cannot be read, every script is listed as a difference and sent (OF-S025). ||| FACT: the return code of `crontab -l` is not looked at: when it gives no text, every Python script of REG is listed as a difference and sent; when the program cannot be started or does not answer in ten seconds, the mode prints a line, ends with 1 and sends nothing (OF-S025).
+===
+tpl/audit_tpl.md ||| - **KD-10 (JR-18).** The canary that stores only its second look. If the case is any restart loop: no label, the second look may still see it. If it is a loop whose second look falls while the service runs: KNOWN DEFECT (provisional). ||| - **KD-10 (JR-18).** The canary that stores only its second look. If the case is any restart loop: no label, the second look may still see it. If it is a loop whose second look falls while the service runs: KNOWN DEFECT (provisional).
+- **KD-11 (CW-21).** The report for a past day, which takes the newest sign since that day. If the option is only for a trial of the report: no label. If it is for the report of that day, on which a note of July 2026 counts for a lost evening report, and a job ran again since: KNOWN DEFECT (provisional).
+===
+tpl/values.txt ||| none was found wrong, and all were applied, some in a shorter form. ||| all were applied, some in a shorter form, and some in a wording that the last rounds corrected again.
+===
+tpl/values.txt ||| with 28 rows of sources (IS-323 to IS-350) ||| with 29 rows of sources (IS-323 to IS-351)
+===
+tpl/values.txt ||| Four readings are now stated as contested (JR-02, JR-08, JR-15, JR-18), because ||| Five readings are now stated as contested (JR-02, JR-08, JR-15, JR-18, CW-21), because
+===
+tpl/values.txt ||| until none of them had an open finding on the text as it stands here. The number of rounds and the hashes of the files stand in the review request. ||| until none of them had an open finding on the text as it stands here. In these rounds the wording that the helpers had proposed was found not right in every part in some places and was corrected, together with places that the first correction had left; the helpers' files name each one. The number of rounds and the hashes of the files stand in the review request.
+===
+tpl/values.txt ||| In the check some searches of all three helpers inside single legacy files, each given by its name, ran without the exclusion options; ||| In the check, and again in the last rounds, some searches of all three helpers inside single legacy files, each given by its name, ran without the exclusion options;
+===
+tpl/values.txt ||| helper B started Python twice with an empty input. ||| helper B started Python with an empty input three times, once of them in the last rounds. The review request lists every slip of the last rounds.

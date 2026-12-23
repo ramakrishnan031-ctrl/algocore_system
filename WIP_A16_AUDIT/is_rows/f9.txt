@@ -14,9 +14,9 @@ IS-211 | `docs/03_daily_operations_runbook.md` L77-93 | the evening's jobs, with
 IS-212 | `docs/first_day_live_runbook.md` L23, L104-107, L130 | "Verify crontab matches"; the report of 16:05 to be reviewed at once; "All cron jobs fired on schedule (check cron_heartbeat)"
 IS-213 | `docs/RUNBOOK.md` L13 | "crontab -l | wc -l" with "expect 20+ lines"
 IS-214 | `docs/RUNBOOK.md` L127-131 | the check of scheduled jobs: "system_events table for cron heartbeats"; "If missing: Check cron logs"
-IS-215 | `docs/expected_alarms.md` L92-100 | after a schema push every opener but the off-market start "refuses and aborts by construction"; "It self-heals at the next off-market 08:15 boot"
+IS-215 | `docs/expected_alarms.md` L92-100 | after a schema push every opener but the off-market start, "the ~33 heartbeat-writing crons" included, "refuses and aborts by construction"; "It self-heals at the next off-market 08:15 boot"
 IS-216 | `docs/expected_alarms.md` L219-245 | a private-tool job absent from the live crontab is a WARNING, any other CRITICAL, "a real scheduling gap"; four jobs were removed from the live crontab before the registry
 IS-217 | `docs/expected_alarms.md` L459 | AD-2: "exit 2 is a business finding"; the timer maps it to FAILED, so "a correct job reports as broken"; retired by a project-wide rule for exit codes
 IS-218 | `docs/expected_alarms.md` L5-9 | the document "lowers the ALARM, never the CHECK"
 IS-219 | `docs/audit/MONDAY_POST_SESSION_CHECKLIST.md` L154-164 | the check of a day's jobs by the heartbeat table: "all expected jobs present and SUCCESS"; bad is "any expected job missing or FAILED"
-IS-348 | `docs/03_daily_operations_runbook.md` L30-40; `docs/05_incident_response.md` L209 | after a failed token refresh the operator starts it by hand, from the PC or "on VM directly": "PYTHONPATH=. python3 scripts/auto_refresh_token.py"
+IS-348 | `docs/03_daily_operations_runbook.md` L30-38; `docs/05_incident_response.md` L206-209 | after a failed token refresh the operator has two ways by hand: on the PC the programs `zerodha_morning.bat` and `copy_token_to_vm.bat`, or "on VM directly" the job's own program: "PYTHONPATH=. python3 scripts/auto_refresh_token.py"

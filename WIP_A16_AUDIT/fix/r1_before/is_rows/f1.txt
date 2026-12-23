@@ -1,0 +1,19 @@
+# 2.1 The registry's own texts
+IS-001 | REG L1-3 | "SINGLE EXECUTABLE SOURCE OF TRUTH"; the crontab is generated from it; "Edit jobs HERE, regenerate"
+IS-002 | REG L4-5 | the generation fields "are authoritative; `schedule` is documentation. enabled:false = not generated"
+IS-003 | REG L67-68, L74 | `evidence_backup`: "a SAME-DISK copy, NOT off-box"; `monitored: true`
+IS-004 | REG L98-111 | `output_retention`: "retain the newest 7 per family", by the date in the file name; "7 TRADING days by construction"; "Refuses anything matching no family"
+IS-005 | REG L125-154 | the two database clean-up jobs carry one text, "scripts/db_retention.py (Sun: --vacuum)", one `schedule`, "02:30 daily", and one marker name
+IS-006 | REG L212-222 | `monitoring_canary`: "DAILY self-test of the alert plumbing"; "QUIET when healthy"
+IS-007 | REG L335-347 | `liveness_probe`: "One CRITICAL per incident"; silent on holidays and outside the window; "monitored:false matches capture_metrics — a 5-minute job cannot be heartbeat-expected"
+IS-008 | REG L389-393 | `forward_shadow_record`: "fail-safe & fail-LOUD"; "Idempotent"; "<=3 req/sec"
+IS-009 | REG L481-484 | `eod_broker_reconcile` runs beside `eod_verify` in shadow; "at cutover this becomes authoritative and eod_verify is retired"
+IS-010 | REG L499-501 | `daily_review` deleted on 01-Jul-2026, "Entry removed entirely (not disabled) per Rama's directive"
+IS-011 | REG L530-538 | `daily_report` retired on 29-Aug-2026: "generate_crontab omits it"; "the Cron Officer stops expecting a heartbeat, so a job that no longer runs cannot be reported MISSED"
+IS-012 | REG L539-543 | `daily_report.py` "is intentionally LEFT IN PLACE and still runnable by hand"
+IS-013 | REG L556-560 | `daily_trade_review` runs after the excursions (15:50), `eod_verify` and the checkpoint and before the journal; "monitored → writes a cron_heartbeat("daily_trade_review") on success"
+IS-014 | REG L618-625 | `strategy_registry_officer`: "writes config/strategy_direction_registry.yaml"; "DATA/REGISTRY only; no trading-decision change"
+IS-015 | REG L684-692 | `check_cron_drift`: `schedule` "18:00 Mon-Fri", `detection_method: none`; "no self-signal by design"
+IS-016 | REG L757-762 | the officer's block: day window 00:00 to 23:59, briefing 09:20, evening floor 18:45, gap 5 minutes
+IS-017 | REG L763-766 | the grace of 2 minutes "stops the 09:20 cron-cluster false-CRITICAL"; "Real misses (> N min) still flag"
+IS-018 | REG L767 | the stale Telegram ban was removed: "null = no ban"

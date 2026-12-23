@@ -12,7 +12,7 @@
 - One IS number stands for one passage, or a group of passages with one subject. Numbers have gaps between the families; rows from IS-323 on were added after the independent check and stand at the end of their family. Line numbers are at `970aabf3`; a path that begins with `NEW:` is a file of algocore_system at `7696aa92`.
 - Every legacy source is HISTORICAL as a source of intent: it says what someone intended at the time. A comment or docstring describes intent; the code itself is the actual behaviour. A sentence that a legacy file attributes to Rama is a HISTORICAL legacy attribution, not a decision of this project (section 4).
 - Quoted words stand in the named file at the named lines. A script compared every row with those lines ({{N_IS}} rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
-- "Cited by" lists the AUDIT records that name the row, and "section 4" where section 4 of this file names it; a script filled it. A row without a record says so.
+- "Cited by" lists the AUDIT records that name the row, and "section 4" where the table of section 4 of this file names it; a script filled it. A row without a record says so.
 - Short names are those of the AUDIT, section 1.7. No account identifier, server address or machine path is reproduced: where a cited document contains one, the row says only what the passage is about.
 
 ## 2. Sources by family

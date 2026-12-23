@@ -11,8 +11,8 @@
 
 - One IS number stands for one passage, or a group of passages with one subject. Numbers have gaps between the families; rows from IS-323 on were added after the independent check and stand at the end of their family. Line numbers are at `970aabf3`; a path that begins with `NEW:` is a file of algocore_system at `7696aa92`.
 - Every legacy source is HISTORICAL as a source of intent: it says what someone intended at the time. A comment or docstring describes intent; the code itself is the actual behaviour. A sentence that a legacy file attributes to Rama is a HISTORICAL legacy attribution, not a decision of this project (section 4).
-- Quoted words stand in the named file at the named lines. A script compared every row with those lines (278 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
-- "Cited by" lists the AUDIT records that name the row, and "section 4" where section 4 of this file names it; a script filled it. A row without a record says so.
+- Quoted words stand in the named file at the named lines. A script compared every row with those lines (279 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
+- "Cited by" lists the AUDIT records that name the row, and "section 4" where the table of section 4 of this file names it; a script filled it. A row without a record says so.
 - Short names are those of the AUDIT, section 1.7. No account identifier, server address or machine path is reproduced: where a cited document contains one, the row says only what the passage is about.
 
 ## 2. Sources by family
@@ -85,7 +85,7 @@
 | IS-059 | OFF L359-362 | a marker: "Fresh-today + rc 0 -> COMPLETED; rc!=0 -> FAILED"; "absent/stale -> NO_SIGNAL (informational, NEVER a false CRITICAL)" | JR-13, CW-30 |
 | IS-060 | OFF L376-380, L402, L406-410 | the grace; "SUCCESS / PARTIAL / STARTED (Bug B self-row) -> completed"; "a genuinely missed job (due > grace ago) still returns MISSED" | JR-07, JR-08, CW-16, CW-30, IC-22 |
 | IS-061 | OFF L424 | "detection_method none / log_marker (unimplemented) -> visibility only" | CW-30 |
-| IS-062 | OFF L429-431 | "CRITICAL on any FAILED/MISSED or a stale security watcher"; "NO_SIGNAL and NOT_TRACKED never escalate" | SD-09, CW-02, CW-32, IC-04 |
+| IS-062 | OFF L429-431 | "CRITICAL on any FAILED/MISSED or a stale security watcher"; "NO_SIGNAL and NOT_TRACKED never escalate" | SD-09, JR-08, CW-02, CW-32, IC-04 |
 | IS-063 | OFF L437-439, L456 | the job list of the day is saved "for tomorrow's diff"; "never block the report on the change-log" | CW-19, CW-35 |
 | IS-064 | OFF L461-465, L483 | the strategy table reads "the same values the running app loads"; "the briefing must never break on the table" | CW-20 |
 | IS-065 | OFF L488-490, L726-727 | the pre-flight result: "Missing or stale (run_date != today) => NOT_RUN", which "escalates the briefing to CRITICAL (spec)" | CW-05, CW-34 |
@@ -177,8 +177,9 @@
 | IS-328 | `signals/webhook_receiver.py` L819-823; `scripts/forward_shadow_record.py` L172-182; `docs/audit/silent_failure_gaps_2026-07-25.md` L208, L216-218 | a heartbeat that fails is swallowed on purpose: "Observability must never be able to break the thing it observes", "so a heartbeat failure can never turn a clean empty day into a failure"; since 25-Jul-2026 "A MISSING forward_shadow_record HEARTBEAT MEANS DEAD" | JR-04, JR-08 |
 | IS-331 | `scripts/capture_metrics_baseline.py` L344-347 | "this ONE script backs TWO registry jobs"; the skip "must be attributed to the job that actually ran, or the heartbeat would land under the wrong name" | JR-12 |
 | IS-332 | `docs/SYSTEM_MAP.md` L1380; `tests/unit/test_control_tower_phase1d.py` L99-109; `scripts/premarket_healthcheck.py` L3-9; `signals/webhook_receiver.py` L809-817 | the other heartbeat names: `control_tower_size_logger` "is REPLACED by `control_tower`"; the health check is "DEPRECATED: subsumed by scripts/preflight (Phase A)"; `pb01_capture` is "one cron_heartbeat row per EOD alert" | JR-12 |
-| IS-340 | `scripts/preflight/orchestrator.py` L8-11, L235-237; `scripts/preflight/deliver.py` L9-12 | "ALERT-ONLY": the marker says "did pre-flight run", not "did the system pass"; critical findings "go to the report/sentinel/alert, not the exit code"; the status of phases A and B "surfaces in the Cron Officer briefing banner" | CW-05 |
+| IS-340 | `scripts/preflight/orchestrator.py` L8-11, L235-237; `scripts/preflight/deliver.py` L9-12 | "ALERT-ONLY": the marker says "did pre-flight run", not "did the system pass"; critical findings "go to the report/sentinel/alert, not the exit code"; the status of a clean run of phase A or B "surfaces in the Cron Officer briefing banner" | CW-05 |
 | IS-349 | `scripts/preflight/report.py` L414 | the result file of the pre-flight: "overall = worst across the phases run so far (this phase's view)" | CW-05 |
+| IS-351 | `scripts/fetch_daily_candles.py` L229-232; `scripts/reconcile_positions.py` L356-358 | FIX-180, the programs' own weekend check leaves out a run with an explicit date: "Explicit historical fetches (--backfill or a date arg) are allowed any day"; "explicit --date backfills are unaffected" | JR-02, IC-11 |
 
 ### 2.7 The schema and the store
 
@@ -195,11 +196,11 @@
 | IS-171 | `docs/CONFIG_GUIDE.md` L488-489 | to change a job: edit, regenerate, then install by hand with "crontab deploy/cron/trading-system.cron" | SD-14, IC-01 |
 | IS-172 | `docs/CONFIG_GUIDE.md` L491-492 | "critical: true" means "a SUCCESS run also alerts (and FAILED always alerts)" | SD-09, JR-13, CW-02, IC-04 |
 | IS-173 | `docs/CONFIG_GUIDE.md` L493 | "market_day_only: true" means "the script self-skips on NSE holidays (emits a SKIPPED heartbeat)" | SD-10, JR-01, JR-09, JR-31, IC-16 |
-| IS-174 | `docs/CONFIG_GUIDE.md` L494-495 | `cadence` "drives 'is it due today'"; "the Cron Officer / drift checker expect a heartbeat when due" | SD-03, SD-05, JR-07, IC-15 |
+| IS-174 | `docs/CONFIG_GUIDE.md` L494-495 | `cadence` "drives 'is it due today'"; "the Cron Officer / drift checker expect a heartbeat when due" | SD-03, SD-04, SD-05, JR-07, IC-15 |
 | IS-175 | `docs/CONFIG_GUIDE.md` L497-500 | FIX-189: without bash and `. ./.env` "every job dies silently. Enforced by a unit test" | SD-08, SD-11, SD-31 |
 | IS-176 | `docs/CONFIG_GUIDE.md` L502-504 | the holiday calendar: "Update it at year-end / when NSE revises the calendar" | JR-03, IC-12 |
 | IS-177 | `docs/CONFIG_GUIDE.md` L516-517 | "7-day retention (cron 01:00 / 01:05 / 02:00)"; "DB row pruning + Sunday VACUUM" | SD-05, SD-41 |
-| IS-178 | `docs/CONFIG_GUIDE.md` L535-536 | "every monitored cron emits a heartbeat"; the drift check and the officer "alert if an expected job goes silent" | JR-04, JR-07, JR-13, CW-03, IC-15 |
+| IS-178 | `docs/CONFIG_GUIDE.md` L535-536 | "every monitored cron emits a heartbeat"; the drift check and the officer "alert if an expected job goes silent" | JR-04, JR-07, JR-08, JR-13, CW-03, IC-15 |
 | IS-179 | `docs/CONFIG_GUIDE.md` L537-539 | the system manager at 18:45 "can trip tomorrow's SOFT_KILL on a real violation" | SD-45 |
 | IS-180 | `docs/chatgpt_project_clarification.md` L300-303 | the registry is "the executable source of truth for cron" | SD-30 |
 | IS-181 | `docs/chatgpt_project_clarification.md` L310-312 | the live crontab "must NEVER be manually edited"; "post-receive auto-installs"; "Manual edits drift and get overwritten" | SD-14, IC-01 |
@@ -247,12 +248,12 @@
 | IS-212 | `docs/first_day_live_runbook.md` L23, L104-107, L130 | "Verify crontab matches"; the report of 16:05 to be reviewed at once; "All cron jobs fired on schedule (check cron_heartbeat)" | SD-14, IC-06, IC-07 |
 | IS-213 | `docs/RUNBOOK.md` L13 | "crontab -l / wc -l" with "expect 20+ lines" | SD-14, IC-06 |
 | IS-214 | `docs/RUNBOOK.md` L127-131 | the check of scheduled jobs: "system_events table for cron heartbeats"; "If missing: Check cron logs" | SD-14, IC-07 |
-| IS-215 | `docs/expected_alarms.md` L92-100 | after a schema push every opener but the off-market start "refuses and aborts by construction"; "It self-heals at the next off-market 08:15 boot" | CW-11, JR-42 |
+| IS-215 | `docs/expected_alarms.md` L92-100 | after a schema push every opener but the off-market start, "the ~33 heartbeat-writing crons" included, "refuses and aborts by construction"; "It self-heals at the next off-market 08:15 boot" | JR-04, CW-11, JR-42 |
 | IS-216 | `docs/expected_alarms.md` L219-245 | a private-tool job absent from the live crontab is a WARNING, any other CRITICAL, "a real scheduling gap"; four jobs were removed from the live crontab before the registry | SD-14, CW-33, IC-08 |
 | IS-217 | `docs/expected_alarms.md` L459 | AD-2: "exit 2 is a business finding"; the timer maps it to FAILED, so "a correct job reports as broken"; retired by a project-wide rule for exit codes | JR-05, IC-14 |
 | IS-218 | `docs/expected_alarms.md` L5-9 | the document "lowers the ALARM, never the CHECK" | context; no record |
 | IS-219 | `docs/audit/MONDAY_POST_SESSION_CHECKLIST.md` L154-164 | the check of a day's jobs by the heartbeat table: "all expected jobs present and SUCCESS"; bad is "any expected job missing or FAILED" | JR-17, IC-07 |
-| IS-348 | `docs/03_daily_operations_runbook.md` L30-40; `docs/05_incident_response.md` L209 | after a failed token refresh the operator starts it by hand, from the PC or "on VM directly": "PYTHONPATH=. python3 scripts/auto_refresh_token.py" | JR-10 |
+| IS-348 | `docs/03_daily_operations_runbook.md` L30-38; `docs/05_incident_response.md` L206-209 | after a failed token refresh the operator has two ways by hand: on the PC the programs `zerodha_morning.bat` and `copy_token_to_vm.bat`, or "on VM directly" the job's own program: "PYTHONPATH=. python3 scripts/auto_refresh_token.py" | JR-10 |
 
 ### 2.10 Audit, hardening and decision notes of July and August 2026
 
@@ -263,7 +264,7 @@
 | IS-222 | `docs/audit/s1s3s5_done_17jul2026.md` L9 | S1: "market_day_only enforced at the cron entry — 30/30 (was 16/30)" | JR-01, JR-02, IC-10, IC-11 |
 | IS-223 | `docs/audit/s1s3s5_done_17jul2026.md` L35-43 | the guard in the generator was rejected: "Blast radius wildly disproportionate to the bug" | JR-30 |
 | IS-224 | `docs/audit/s1s3s5_done_17jul2026.md` L53-67 | S1 is "waste-elimination, NOT a safety fix"; "The Officer never false-alarmed on holidays", because market-day jobs drop out of its list; wrongly skipping a trading day means "THE SYSTEM CANNOT TRADE" | JR-01, JR-30, IC-10 |
-| IS-225 | `docs/audit/s1s3s5_done_17jul2026.md` L82-83 | `main()` "deliberately left unguarded so manual/ad-hoc runs on a non-trading day still work" | JR-02, IC-11 |
+| IS-225 | `docs/audit/s1s3s5_done_17jul2026.md` L82-87 | `main()` "deliberately left unguarded so manual/ad-hoc runs on a non-trading day still work", for 14 jobs that it names (13 scripts) | JR-02, IC-11 |
 | IS-226 | `docs/audit/s1s3s5_done_17jul2026.md` L93-103 | a missing calendar: "the job RUNS. A missing calendar can never starve the token"; the test is "an anti-decay pin: every market_day_only job must resolve to a guarded script" | JR-01, JR-03, IC-10, IC-12 |
 | IS-227 | `docs/monitoring_prevention_checklist.md` L7-12 | class 1, "green heartbeat, dead work": "Every job carries an EXECUTION status AND a FUNCTIONAL status"; class 2: "a dead channel is a visible, machine-readable DEGRADED state, not silence" | JR-06, CW-06, CW-11, IC-20 |
 | IS-228 | `docs/monitoring_prevention_checklist.md` L14-24 | seven items, "NO new cron/service ships to production without ALL of them": functional criterion, own heartbeat, alert path, second path, test, owner, monitoring class | JR-06, JR-11, CW-18, IC-15 |
@@ -274,7 +275,7 @@
 | IS-233 | `docs/audit/alert_stream_fixes_26jul2026.md` L220-225 | the officer's evening report is sent "always"; the briefing's e-mail "only if ban-active or CRITICAL" | CW-38 |
 | IS-234 | `docs/audit/alert_stream_fixes_26jul2026.md` L269-273 | for `system_manager_eod`, `monitored: true` means that the officer's evening report "flags it MISSED if it does not run — an active alarm on absence" | JR-07, JR-08, CW-03, CW-16, IC-22 |
 | IS-235 | `docs/audit/migration_on_open_rule_14jul2026.md` L46, L59 | the officer "runs 09:20 (5 min after open) and hourly" | CW-19, IC-05 |
-| IS-236 | `docs/audit/migration_on_open_rule_14jul2026.md` L65-73 | only the start of the trading process may migrate; every other process must "FAIL LOUDLY"; "one loudly-missed research day beats a silent mid-session migration on the live DB" | CW-11, JR-42 |
+| IS-236 | `docs/audit/migration_on_open_rule_14jul2026.md` L65-73 | only the start of the trading process may migrate; every other process must "FAIL LOUDLY"; "one loudly-missed research day beats a silent mid-session migration on the live DB" | JR-04, CW-11, JR-42 |
 | IS-237 | `docs/audit/silent_failure_gaps_2026-07-25.md` L48-54 | a missing database in `daily_report` "looks identical to 'cron never fired'"; a monitored job without a heartbeat "shows as PENDING to the Cron Officer" | JR-04, CW-16, CW-19, IC-22 |
 | IS-238 | `docs/audit/silent_failure_gaps_2026-07-25.md` L62-73 | the shadow recorder's early end without rows writes "NOTHING": "the zero-signal day is genuinely uninstrumented" | JR-08 |
 | IS-239 | `docs/audit/system_health_audit_15jul2026.md` L56-72 | "the EOD report jobs write a heartbeat SUCCESS independently of whether the email/sentinel actually delivered. Heartbeat ≠ delivery. This is the root monitoring gap" | CW-01, CW-06, IC-20 |
@@ -315,7 +316,7 @@
 | IS-268 | `docs/web_claude/07_crash_test/03_detailed_scenarios.md` L1358-1366 | scenario 103: a metrics run beside heavy signal processing: "No DB lock contention" | JR-17 |
 | IS-269 | `docs/web_claude/07_crash_test/00_index_and_addendum.md` L301-305 | the check of scheduled jobs through the table `system_events`: "table for cron heartbeats" | SD-14, IC-07 |
 | IS-270 | `docs/archive/CRON_FIX_2026_05_18.md` L3-26 | the daily report's line failed until a change of folder was put in front: "Working directory wasn't set to project root" | SD-31 |
-| IS-271 | `docs/foundation_engineering_rules.md` L201-214 | rule 3.6, the lock file: "Before script execution"; "If lock exists": "Stop execution."; "Already running"; "Prevents double execution and race conditions." | JR-10, JR-15 |
+| IS-271 | `docs/foundation_engineering_rules.md` L203-214 | rule 3.6, the lock file: "Before script execution"; "If lock exists": "Stop execution."; "Already running"; "Prevents double execution and race conditions." | JR-10, JR-15 |
 | IS-345 | `docs/web_claude/07_crash_test/03_detailed_scenarios.md` L1601; `docs/crash_test_info_04jun2026.md` L41, L674 | the crash test, scenario 117: "weekend: only check_cron_drift (daily)"; the list of jobs: "18:00 IST daily", "30 12 * * *" | CW-03, IC-23 |
 
 ### 2.12 Test names and test texts (none was run)
@@ -376,7 +377,7 @@ No source is chosen here. "Recorded in" names the AUDIT records.
 | IC-08 | the tool's README (the four lines of the private tool stand in the committed crontab) against the maps and the rebuild steps (in the live crontab only) and the later record (removed from the live crontab before the registry); by the history of the file the committed crontab held the four lines from 23-Jun to 04-Aug-2026 (IS-152; IS-188, IS-206; IS-216) | where the private tool's lines are kept | SD-14 |
 | IC-09 | the early design (the token file is deleted Monday to Friday) against the registry (every day), the refresh's text and Rama's account of the daily cycle (IS-261, IS-262; IS-140, IS-320) | on which days the token file is deleted; recorded as A04 IC-18 | SD-44 |
 | IC-10 | the notes and the test of S1 ("30/30", "every market_day_only job must resolve to a guarded script"; the officer and the system manager in the list of guarded scripts), the rule "no real alerts on non-trading days" and the note of 17-Jul-2026, by which the officer "doesn't run on holidays", against the officer's own text, by which an evening report follows on a day without a briefing, and the S1 note, by which the officer "never false-alarmed on holidays" (IS-220, IS-222, IS-226, IS-280, IS-323, IS-324; IS-076, IS-224) | whether the two evening jobs were meant to run on a holiday | JR-01 |
-| IC-11 | the guard's texts (a run by hand "on any day still works", `main()` "deliberately left unguarded") and the documents that give the command line as the way by hand against the same change's place for the guard, the one entry that a run from the shell uses (IS-107, IS-225, IS-281, IS-325; IS-222); for the shadow recorder a later rule forbids every run by hand (IS-327) | what a run by hand on a holiday does; recorded as A03 Z-17, A04 TT-02 and A08 VO-08 | JR-02 |
+| IC-11 | the guard's texts (a run by hand "on any day still works", `main()` "deliberately left unguarded"), two programs' own weekend check, which leaves out a run with an explicit date, and the documents that give the command line as the way by hand against the same change's place for the guard, the one entry that a run from the shell uses (IS-107, IS-225, IS-281, IS-325, IS-351; IS-222); for the shadow recorder a later rule forbids every run by hand (IS-327) | what a run by hand on a holiday does; recorded as A03 Z-17, A04 TT-02 and A08 VO-08 | JR-02 |
 | IC-12 | the notes, the guard and the test (a missing calendar never stops a job: "the job RUNS") against the loader of the configuration and the calendar's own text, which refuse to work without it, and the note of 16-Jul-2026 on the same weekday fallback, which "collides with the" rule on alerts (A02 L-01; IS-226, IS-097, IS-107, IS-282; IS-100, IS-176, IS-323) | what a job does without a calendar | JR-03, JR-30 |
 | IC-13 | the schema's first lines and the helper's (a row "on success") against the schema's list (three words, FAILED among them), the helper's list (four words), the officer's STARTED row and the two statuses of F2 (IS-160, IS-090; IS-161, IS-093, IS-077, IS-091) | what a heartbeat row says; the list itself is A03 H-08 and Q-21 | JR-05 |
 | IC-14 | `eod_verify` (2 for a finding, "so cron/monitoring catches it") and the log review (2 for an empty day) against the notes of August 2026 (exit codes are for the health of the process; a finding goes into a status field) (IS-147, IS-145, IS-333; IS-217, IS-246, IS-248) | what an exit code means | JR-05 |

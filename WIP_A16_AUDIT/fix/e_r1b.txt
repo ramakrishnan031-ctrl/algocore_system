@@ -1,0 +1,1 @@
+tpl/audit_tpl.md ||| so an INFO line is dropped (JR-11, CW-06). ||| so an INFO line is dropped (JR-11, CW-06). OF-S027 also calls a failed Telegram call a log line; for a report that is not CRITICAL that does not hold when the connection fails at once (CW-06).

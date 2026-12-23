@@ -1,0 +1,436 @@
+A13 COMBINED ISSUE SHEET - TRACE TABLE FOR CHATGPT'S REVIEW (not for Rama)
+Date: 23-Dec-2026, 08:44 IST
+For each of the 51 records: the AUDIT's own title, result and owner (section 11, as committed in 8ff645b0) and the sheet's plain line, side by side.
+
+KE-01 | G1 | ISSUE
+  AUDIT: The texts say that a HARD_KILL blocks every order; at the baseline it blocks new entries only, as a
+         SOFT_KILL does, and no exit asks the kill switch before it is sent
+  OWNER: A13 (the meaning of the states); A10, A11, A12 (their own orders, unchanged)
+  SHEET: The texts say that a hard kill blocks every order, exits included. The code blocks new entries only, as
+         a soft kill does; no exit asks the kill switch before it is sent. // During a hard kill the
+         square-offs, the emergency exits and the reconciler can send orders beside the kill's own closing run.
+
+KE-02 | G1 | ISSUE
+  AUDIT: resume is documented as "Manual operator action only" and accepts any caller, either kill state, any
+         cause and a running flatten
+  OWNER: A13 (resume); A12 (the end-of-day caller, EQ-01 and EQ-02, unchanged)
+  SHEET: The function that ends a kill is described as "Manual operator action only", but it accepts any caller,
+         both kinds of kill, any cause, and also a closing run that is still working. // A hard kill can end
+         without an operator, and a kill can end while its closing run still works.
+
+KE-03 | G1 | ISSUE
+  AUDIT: Only one cause of a kill is kept: a second cause leaves at most a log line, and one clear ends both
+  OWNER: A13
+  SHEET: Only one cause of a kill is stored. A second cause leaves at most a log line, and one clear ends both.
+         // On an ordinary day the 15:15 kill is stored first; a later cause that raises only a soft kill is
+         then not stored, and the stored reason does not tell you of it.
+
+KE-04 | G5 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The counter of "consecutive" API failures is never set back, so three counted failures over the whole
+         life of the process raise the kill
+  OWNER: A13; A07 (the caller; RP-01, unchanged)
+  SHEET: The counter of "consecutive" API failures is never set back by a success, so three counted failures
+         (the number in the committed settings) at any time in the life of the process raise the soft kill. //
+         New entries are blocked for the rest of the day.
+
+KE-05 | G2 | ISSUE
+  AUDIT: When the write of the state fails, a HARD_KILL neither changes the state nor starts the flatten
+  OWNER: A13; A03 (the store, unchanged: R-33 is a MATCH for the order of the write)
+  SHEET: If a hard kill cannot be written to the database, the state does not change and the closing run does
+         not start. // Positions stay open; new entries stay allowed too, unless a soft kill was already active.
+
+KE-06 | G2 | ISSUE
+  AUDIT: A stored kill that cannot be read counts as no kill at the next start; one whose time cannot be read
+         never clears by date
+  OWNER: A13; A03 (handed the point over, A03 AUDIT L2665)
+  SHEET: A stored kill that cannot be read at a start counts as "no kill". One whose time cannot be read is
+         never cleared by its date. // The system could trade although a kill is stored; in the second case the
+         starts halt until an operator clears it (a scheduled soft kill without an open trade apart).
+
+KE-07 | G3 | ISSUE
+  AUDIT: A HARD_KILL neither cancels nor marks an entry order that is still working at the broker, although the
+         sources say that it cancels the open orders; a stop or a target that cannot be cancelled gives no alert
+  OWNER: A13; A04 (CS-01, unchanged); A10 (the entry, unchanged); A12 (check 2: AR-26, AR-28, unchanged)
+  SHEET: A hard kill neither cancels nor marks an entry order that is still working at the broker, although the
+         sources say that it cancels the open orders. A stop or target that cannot be cancelled gives no alert.
+         // A new position can arise after a hard kill.
+
+KE-08 | G3 | ISSUE
+  AUDIT: A failed read of the local trades ends the whole flatten, and a failed read of the broker positions
+         ends the sweep; neither is repeated, and after a failed sweep the closing line can still say that all
+         positions are flat
+  OWNER: A13
+  SHEET: If the system's own open trades cannot be read, the whole closing run ends; if the broker's positions
+         cannot be read, its last step, the sweep, ends. Neither is repeated, and after a failed sweep the log
+         can still say that all positions are flat. // Positions stay open under a hard kill with a log line
+         only.
+
+KE-09 | G3 | ISSUE; KNOWN DEFECT contested
+  AUDIT: Three texts say that a running flatten also covers positions that appear later; the code never looks
+         for them again
+  OWNER: A13
+  SHEET: Three texts say that a closing run also covers positions that appear while it works. The code never
+         looks for new positions again; a run can last up to two hours. // An intraday position that appears in
+         that time can stay open under a hard kill.
+
+KE-10 | G3 | ISSUE
+  AUDIT: The flatten takes the broker's acceptance of an exit for the exit itself: it removes the stop and the
+         target first, does not follow the order to its fill and reports the position as flat
+  OWNER: A13; A12 (the stuck trade, unchanged: AR-30's MATCH and AR-17); A11 (RQ-17, unchanged)
+  SHEET: The closing run takes the broker's acceptance of an exit order for the exit itself: it removes the stop
+         and the target first, does not follow the order until it fills, and reports the position as flat. // If
+         the exit does not fill, a live position has no protection and is reported as flat.
+
+KE-11 | G3 | ISSUE
+  AUDIT: The flatten sends its exit without looking for a closing order that is still open, so two can work for
+         one position
+  OWNER: A13 (the flatten); A10, A11, A12 (their exits, unchanged)
+  SHEET: The closing run sends its exit without looking for another closing order that is still open for the
+         same position. // If both orders fill, the position is reversed. The old notes record one such case, on
+         19-Jun-2026; two guards were added after it, and this finding is what they leave open.
+
+KE-12 | G3 | ISSUE
+  AUDIT: A selected trade without a filled quantity is skipped, and its symbol is then kept away from the sweep
+         as well
+  OWNER: A13; A10 (the statuses, unchanged)
+  SHEET: A trade whose filled quantity is not recorded yet is skipped, and its symbol is then left out of the
+         sweep as well. // A position of that symbol stays open under a hard kill and no line says so. The state
+         lasts for one step of each new order, or longer after a failed write.
+
+KE-13 | G3 | ISSUE (latent)
+  AUDIT: An empty or missing position list reads as flat: the flatten then sends no exit and marks the trade
+         EXITING
+  OWNER: A13 (the use); A04 (RD-05, the reduction, unchanged)
+  SHEET: An empty or missing position list is read as "flat": the run then sends no exit and marks the trade as
+         closing, although its stop and target are already cancelled. // If such an answer came, an open
+         position would be left without protection.
+
+KE-14 | G11 | ISSUE (minor)
+  AUDIT: Ten texts of the kill switch's module and class do not describe its code
+  OWNER: A13; A10 (AX-06) and A04 (PR-13) for the shared points, unchanged
+  SHEET: Ten texts of the kill switch's own code do not describe what the code does. // Texts only; no order,
+         exit, state or alert changes.
+
+KE-15 | G4 | ISSUE (latent)
+  AUDIT: A position under the product NRML is "flattened" with a delivery order that does not offset it, while
+         the log line names the intraday fallback and the message only says that the position is being flattened
+  OWNER: A13 (the flatten's use of the table and its two texts); A04 (the mapping and the coercion, unchanged)
+  SHEET: A position under the product NRML would be "closed" with a delivery order, which does not offset it.
+         The log line names the intraday fallback, and the message says only that the position is being closed.
+         // The position would stay open, with a delivery sale beside it. No order of this system uses the
+         product.
+
+KE-16 | G3 | ISSUE
+  AUDIT: Without a last price the flatten sends a MARKET order without market protection, which the broker's
+         published rule says is refused
+  OWNER: A13 (the flatten's fallback); A04 (OA-16, the adapter's default, unchanged)
+  SHEET: Without a last price the closing run sends a market order without a protection band. The broker's
+         published rule says that such an order is refused; the run then tries again, with a new price read each
+         time, for up to two hours. // An emergency exit can be refused after the stop and the target are
+         already gone.
+
+KE-17 | G9 | ISSUE
+  AUDIT: The ways in which a kill ends leave unequal traces: the automatic clears publish no event and send no
+         message, and resume leaves no record of the cause that it cleared
+  OWNER: A13; A15 (an evaluation of the rows, if one is wanted)
+  SHEET: The ways in which a kill ends leave unequal traces: an automatic clear is stored but publishes no event
+         and sends no message, and an operator's clear leaves no record of the cause that it cleared. // The
+         cleared kill is counted and shown as routine; after the resume script its cause is found in the log
+         files only.
+
+KE-18 | G9 | ISSUE
+  AUDIT: At the two-hour limit only the first failed exit of the sweep is reported to the operator: all swept
+         positions share one alert key
+  OWNER: A13
+  SHEET: When several positions without a trade of their own still cannot be closed after two hours, only the
+         first one is reported, because all of them share one alert key. // A CRITICAL message about an open
+         position is lost.
+
+KE-19 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Whether a kill, a clear by an operator, a failed write or an unfilled flatten order ever happened in
+         live use
+  OWNER: A13
+  SHEET: whether a kill, a clear by an operator, a failed write or an unfilled order of a closing run ever
+         happened in live use. The old notes name several kills and clears of June to August 2026, but they do
+         not all agree.
+
+KE-20 | G9 | ISSUE (minor)
+  AUDIT: The flatten writes no order row and no closure source, although two texts name it as the writer of
+         OWN_KILL; its closes are later booked as somebody else's
+  OWNER: A13 (the writer that the texts name); A12 (AR-08, the vocabulary and the booking, unchanged)
+  SHEET: The closing run writes no order row and no closing reason for its exits, although two texts name it as
+         the writer of that reason. Its closes are later booked as somebody else's. // The records point to an
+         operator or the broker, not to the kill; no order changes.
+
+KE-21 | G4 | ISSUE
+  AUDIT: Nothing checks at a HARD_KILL that a spared delivery position has a live trigger at the broker,
+         although the decision that spares it asks for this check and for a CRITICAL
+  OWNER: A13; A11 (the trigger: GT-02; the refused emergency exit without an alert: RQ-22; both unchanged); A14
+         (the message)
+  SHEET: A hard kill leaves delivery positions open, by your recorded decision of 30-Jul-2026. The same decision
+         asks for a check that such a position has a live stop trigger at the broker, and for a CRITICAL if not;
+         this was not built. // A delivery position without protection can stay open under a hard kill, while
+         the log says only that it was spared.
+
+KE-22 | G4 | ISSUE (latent)
+  AUDIT: The recovery of an entry in flight would answer a filled delivery entry under a HARD_KILL with an
+         intraday sale, although delivery is to survive
+  OWNER: A13 (the kill choice); A10, A12 (the recovery, unchanged)
+  SHEET: The code that would recover an interrupted entry would answer a filled delivery entry under a hard kill
+         with an intraday sale. The old system does not connect this code. // Where it ran, the intraday sale
+         would stand beside the delivery position and leave that position open.
+
+KE-23 | G11 | ISSUE (latent)
+  AUDIT: The live start's check for a kill switch tests the object in main.py, not the risk engine that is built
+         after it, so the missing wiring it names would pass
+  OWNER: A13; A01 (the start, unchanged); A09 (RE-18, the engine's WARNING, unchanged)
+  SHEET: The live start's check for a missing kill switch looks at the main program's object, not at the risk
+         engine that is built after it, so the missing connection it names would pass. // None with the
+         committed set-up; five other checks before an order would still refuse an entry.
+
+BK-01 | G5 | ISSUE
+  AUDIT: A rejected broker session ends in a HARD_KILL when the order monitor watches an order and in a
+         SOFT_KILL otherwise; the HARD_KILL then starts a flatten that must use the same rejected session
+  OWNER: A13; A04 (AU-10, AU-11, CS-03, MO-07, unchanged); A01 (C3, the unused token mark, unchanged)
+  SHEET: When the broker rejects the login session, a hard kill follows if the order monitor is watching an
+         order, and a soft kill otherwise. The hard kill starts a closing run that must use the same rejected
+         session. // By the code, such a closing run changes nothing at the broker and retries for two hours;
+         the same day then needs an operator. The old notes record two kills by failed order checks before the
+         market opened (16 and 18-Jun-2026), by the code of that time.
+
+BK-02 | G9 | ISSUE
+  AUDIT: The stored reason, the actor or the message of several causes is wrong or leaves out what an operator
+         needs
+  OWNER: A13; A04 (MO-19, unchanged); A11 (FP-07, RQ-31, unchanged); A14 (the message texts)
+  SHEET: In eight cases the stored reason, the name of the part or the message is wrong or leaves out what an
+         operator needs. Examples: the trade is not named, or the text says "Closing all positions" while
+         delivery stays. // Before a clear, an operator has to search the logs for the cause or the trade.
+
+BK-03 | G1 | ISSUE
+  AUDIT: The evening script's SOFT_KILL "for tomorrow" is cleared by the next start, so a violation found in the
+         evening stops nothing on the next day, while its report says that a kill was triggered and must be
+         cleared by hand
+  OWNER: A13 (the kill); A15 (the script); A16 (its schedule)
+  SHEET: The evening check sets a soft kill "for tomorrow", but the next start clears it; on an ordinary day
+         nothing is stored at all, because the 15:15 kill is still active. The check's report says that a kill
+         was triggered and must be cleared by hand. // A violation found in the evening stops nothing on the
+         next day, and the message says something else.
+
+BK-04 | G7 | ISSUE
+  AUDIT: The running system has no control with which an operator can raise a kill, although a locked decision,
+         the operator documents and a control screen speak of one
+  OWNER: A13; A15 (the control screen); A12 (fire_now)
+  SHEET: The running system has no control with which an operator can raise a kill, although a locked decision,
+         the operator documents and a control screen speak of one. // A person cannot make an emergency stop
+         without giving up the management of open positions.
+
+BK-05 | G11 | ISSUE (minor)
+  AUDIT: Limits of the kill that A13 owns stand in the code only: the flatten's retry times, its two-hour end,
+         the pauses between two alerts, the 15 seconds that a stop waits for it, and the 30 minutes of the token
+         check
+  OWNER: A13 (the flatten, the wiring value); A04 (MO-46, unchanged); A12 (the reconciler's 3); A09, A05, A11
+         (the other fixed values of the table: LR-11, LF-16, unchanged)
+  SHEET: Several limits are written in the code only and have no setting: the closing run's retry times and its
+         two-hour end, the pauses between two alerts, the 15 seconds that a stop waits for the run, and the 30
+         minutes of the token check. // No effect at the present values.
+
+BK-06 | G5 | ISSUE
+  AUDIT: The breaker that raises the HARD_KILL ends the order monitor for good, and with it the only parts that
+         would record a late entry fill, protect it or cancel the entry
+  OWNER: A13 (what the kill leaves); A04 (MO-07, the count and the stop, unchanged); A12 (check 2)
+  SHEET: Three failed polls in a row raise the hard kill and stop the order monitor for good. The failures are
+         counted across all watched orders; if three orders are being watched, the three failures can occur
+         within one cycle. When the monitor ends, the only parts that would record a late entry fill, protect it
+         or cancel the entry end as well. // An entry that is still working can fill after the monitor stops.
+         The system then does not record that fill, place its stop or target, cancel the entry at its timeout,
+         or poll resting stops; the 15:15 monitor step also does not run in that process. (Two kills in June
+         2026 in the old notes: see BK-01.)
+
+BK-07 | G9 | ISSUE
+  AUDIT: For five of the six HARD_KILL causes the trading process sends no message when the HARD_KILL is raised;
+         only a position that the flatten cannot close brings one that names it
+  OWNER: A13; A09 (the callback that is not given); A14 (delivery); A15 (the three later readers)
+  SHEET: For five of the six causes of a hard kill the trading process sends no message when the kill is raised.
+         Only a position that the closing run cannot close brings a message that names it. // Entries stop and
+         positions are closed; for a kill after 09:14 the first message that is certain to name it comes with
+         the evening report.
+
+BK-08 | G2 | ISSUE
+  AUDIT: When a kill cannot be stored, most callers neither try again nor tell the operator, and one tells the
+         operator that the kill was made
+  OWNER: A13; A04 (AU-09, unchanged); A09 (FL-10 (a)), A10, A12 (their callers)
+  SHEET: When a kill cannot be stored, most of the parts that raised it neither try again nor tell the operator,
+         and one tells the operator that the kill was made. // Entries go on, or an unprotected position stays,
+         and you are not told, or are told that the system has stopped.
+
+BK-09 | G10 | ISSUE
+  AUDIT: The operator documents describe triggers and effects of the kills that the code does not have
+  OWNER: A13 ((1) to (4), (8) to (10)); A04 ((5)), A02 and A05 ((6)), A02 and A12 ((7)), all unchanged; the
+         documents belong to no topic (index rule 11)
+  SHEET: The operator documents describe causes and effects of the kills that the code does not have. Examples:
+         that a hard kill closes all positions (delivery stays open), or that a stopped order monitor raises a
+         kill (it does not). // An operator who relies on them can take open delivery positions for closed, or
+         follow an emergency procedure that raises no kill.
+
+BK-10 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Which triggers ever fired, and whether the entry-side count ever reached three without an outage
+  OWNER: A13
+  SHEET: which causes ever raised a kill, and whether the counter of KE-04 ever reached three without an outage.
+         The old notes name causes for some days of June to September 2026.
+
+BK-11 | G5 | ISSUE
+  AUDIT: The loss of the live feed's connection stops every new entry, although nothing is subscribed to the
+         feed until an exit retry needs a price
+  OWNER: A13 (the kill); A05 (the feed: LF-05, LF-07, LF-17, unchanged)
+  SHEET: When the connection of the live price feed is lost and does not come back, every new entry stops,
+         although nothing is subscribed to the feed until an exit retry needs a price. // A connection that
+         carries nothing can end the day's entries, and also stop a restart on the same day.
+
+BK-12 | G6 | ISSUE
+  AUDIT: The daily-loss kill stops both books, and closes the intraday positions, also when the loss comes from
+         delivery, although Rama's requirement of 06-Aug-2026 was a halt of the affected pipeline only
+  OWNER: A13 (what the kill stops); A09 (the figure, the limit and the check before an entry: FL-10, RE-02,
+         unchanged); A12 (the square-off, unchanged)
+  SHEET: The daily-loss stop adds up the results of both books, intraday and delivery. When the limit is
+         reached, the intraday positions are closed and new entries of both books stop, also when the loss came
+         from delivery. The old notes record your requirement of 06-Aug-2026 that a halt should apply to the
+         affected book only. // Positions are closed and entries stop in a book that made no loss.
+
+RV-01 | G1 | ISSUE
+  AUDIT: Every kill of an earlier day ends at the next start without an operator, a HARD_KILL included; the
+         premises on which this rests hold only in part
+  OWNER: A13 (A01 IC-27, handed over: "A13's to raise"); A20 (the morning check's list)
+  SHEET: Every kill of an earlier day, a hard kill included, is cleared by the next start without an operator.
+         This follows your recorded decision of 20-Jun-2026, but the analysis of the cleared kills that was to
+         replace the block was never built, and some causes do not come back by themselves. // After a hard kill
+         the system trades again on the next day although nobody has looked at the cause. The old notes record
+         two clears of this kind: 17-Jul-2026 (a pause set by the operator the day before) and 10-Sep-2026 (an
+         emergency kill of the day before).
+
+RV-02 | G1 | ISSUE
+  AUDIT: The same-day clear of a scheduled kill looks at the first stored cause and at three trade statuses only
+  OWNER: A13
+  SHEET: On the same day, a start clears a scheduled kill (for example the 15:15 one) after looking only at the
+         first stored cause and at three trade statuses. An emergency soft kill raised after it, or a position
+         whose entry or exit is still on its way, does not stop the clear. // A start that should halt does not.
+         After 15:15 no entry follows, because the entry window is over; inside a daily-loss stop earlier in the
+         day entries can start again (RV-13).
+
+RV-03 | G7 | ISSUE
+  AUDIT: Neither operator route asks about cause, positions or an unfinished flatten, and one of the two clears
+         a HARD_KILL without a second step
+  OWNER: A13; A01 (the flag and its other effects, C5, B-05, unchanged)
+  SHEET: The two ways in which an operator clears a kill do not ask about the cause, open positions or an
+         unfinished closing run. One of them (`--resume`) clears a hard kill without a second step; the other
+         asks for `--force`. // A hard kill can be lifted while positions are open and its cause still exists.
+
+RV-04 | G8 | ISSUE
+  AUDIT: A kill that the start itself raises has three different ends, and one of them can repeat again and
+         again, ten seconds after each end, although the recovery is meant not to loop
+  OWNER: A13 (the kill's effect); A01 (C4, C41, the steps and codes, unchanged); A12 (EQ-03, the recovery at a
+         start, unchanged); A17 (the unit)
+  SHEET: A kill that the start itself raises ends in three different ways. In one case the start can fail, begin
+         again ten seconds later and fail again as long as the cause lasts, although the recovery is meant not
+         to loop. // The operator gets three pictures of one state; in the repeating case each repeated run
+         sends a CRITICAL message. The old notes record one start that a kill ended, on 10-Aug-2026.
+
+RV-05 | G8 | ISSUE
+  AUDIT: A stop makes no trace of an unfinished flatten, and four routes end the process or its connection
+         without waiting for one
+  OWNER: A13; A01 (C14, C17, B-28, unchanged)
+  SHEET: A stop leaves no trace of an unfinished closing run except a log line, and in four cases the process or
+         its connection ends without waiting for the run (the old notes record one of them for 10-Aug-2026). //
+         Positions can stay open after a hard kill with a log line as the only sign.
+
+RV-06 | G8 | ISSUE
+  AUDIT: A flatten that was cut off is never taken up again
+  OWNER: A13
+  SHEET: A closing run that was cut off is never taken up again. // Positions whose stop and target were already
+         cancelled stay without protection until a start gets past the halt and the reconciler places a new
+         stop.
+
+RV-07 | G8 | ISSUE
+  AUDIT: A HALT stops all management of open positions, and an entry that still works at the broker can fill
+         during it without a stop
+  OWNER: A13; A12 (EQ-23, the recovery that cannot run, unchanged); A10 (AX-01) and A12 (AR-23), entries in
+         flight, unchanged
+  SHEET: After an emergency kill, a restart on the same day ends in a halt. Nothing then manages the open
+         positions, and an entry order that still works at the broker can fill without a stop. // Open positions
+         depend on the orders that rest at the broker, on the broker's own square-off for intraday positions,
+         and on you.
+
+RV-08 | G7 | ISSUE
+  AUDIT: resume.sh stops the service before it looks at the kill and reports success whatever the start does
+  OWNER: A13
+  SHEET: The resume script stops the service before it looks at the kill, and reports success whatever the start
+         does. // The stop cuts off a closing run that still works, and if the word `--force` was forgotten the
+         service then stays down; even a trial run can take the service down; and the script can report success
+         while nothing runs.
+
+RV-09 | G10 | ISSUE
+  AUDIT: The operator texts give four different ways out of a kill; one of them does not work, one leaves no
+         trace and one ends in a paper process
+  OWNER: A13; A04 (TT-19, unchanged); the documents belong to no topic (index rule 11)
+  SHEET: The operator texts give four different ways out of a kill. One does not work, one leaves no trace, and
+         one ends in a paper process. // After a hard kill the documents can lead to a service that does not
+         come up, or to a process that does not trade live.
+
+RV-10 | G9 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The liveness check reads any stored kill as "parked by operator" and stays silent, so it gives no alarm
+         after an emergency HALT, and none when the service does not start in the morning while the kill of the
+         day before is still stored
+  OWNER: A13 (what the stored state means: an old kill, an automatic kill); A15 (the check); A14 (the messages)
+  SHEET: The check that raises the alarm when the system is down reads any stored kill as "parked by operator"
+         and stays silent. // It gives no alarm after an emergency halt, and none when the service does not
+         start in the morning while the kill of the day before is still stored. Two other messages remain (the
+         watcher's warning and the 09:14 check).
+
+RV-11 | G2 | ISSUE
+  AUDIT: The readers of the stored kill do not agree on what an unreadable row means
+  OWNER: A13; A15 (the health server, the metrics, the liveness check, the morning brief); A20 (the morning
+         check)
+  SHEET: The parts that read the stored kill do not agree on what an unreadable one means: the start, the clear
+         script and the metrics take it for "no kill"; the others report "unknown", "not ok" or a warning. //
+         The one reader whose answer decides about trading, the start, reads it as "no kill".
+
+RV-12 | G2 | ISSUE
+  AUDIT: The documented restore steps (four operator texts) and the new empty database of the recovery guide
+         replace or remove a stored kill, and no text says so
+  OWNER: A13 (the effect on the kill); A03 (the restore; its guide is a document without a topic, index rule 11)
+  SHEET: The documented steps to restore the database, and the new empty database of the recovery guide, replace
+         or remove a stored kill, and no text says so. // After such a restore on the day of a hard kill,
+         trading can start again without a clear or a record.
+
+RV-13 | G6 | ISSUE
+  AUDIT: A process that ends inside the daily-loss sequence can lose the halt, and once the square-off has reset
+         the day's sum, the loss counts from zero after a clear on that day
+  OWNER: A13 (the kill that is stored last); A12 (EQ-07), A09 (FL-10), unchanged
+  SHEET: The daily-loss kill is stored last, after the square-off. If the process ends before that, the halt can
+         be lost. The square-off also sets the day's loss back to zero, so after a clear on the same day the
+         loss counts from zero. // Trading can go on after the daily loss limit was reached.
+
+RV-14 | G7 | ISSUE
+  AUDIT: The only halt that the baseline offers an operator is the stop of the service: it ends the management
+         of open positions, stores no halt, and the next start trades without a question
+  OWNER: A13; A01 (the stop); A04 (TT-14, TT-26, unchanged); the runbook belongs to no topic (index rule 11)
+  SHEET: The only halt that an operator has is to stop the service. It ends the management of open positions,
+         stores no halt, and the next start trades without a question. // Open positions are then not managed,
+         and the runbook's words "HARD" and "NUCLEAR" for a stop can be taken for the states of the kill switch.
+
+RV-15 | G9 | ISSUE
+  AUDIT: The daily report's "Kill Switch Events" counts the automatic clears only and never a raised kill
+  OWNER: A13 (the events); A15 (the reports, the evening script, the dashboard)
+  SHEET: The daily report's line "Kill Switch Events" counts only the automatic clears and never a raised kill.
+         // The report gives no sign of a hard kill of the day under its own heading for it.
+
+RV-16 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Whether a start ever ended in HALT, whether a HARD_KILL was ever cleared and by which route, what was
+         installed and which configuration values were in force, and whether the watcher can start the service
+         inside resume.sh
+  OWNER: A13; A17 (the installation)
+  SHEET: whether a start ever ended in a halt, whether a hard kill was ever cleared and by which way, what was
+         installed, which settings were in force, and whether the watcher can start the service inside the
+         resume script.
+
+SUMMARY: records 51; ISSUE 48 (each in exactly one group); UNKNOWN / NOT ESTABLISHED 3; groups 11 (6, 5, 8, 3, 4, 2, 4, 4, 7, 2, 3); KNOWN DEFECT given 0, contested 3
+END

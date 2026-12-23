@@ -1,8 +1,8 @@
 A16 STUDY: REPEATED FINAL CHECK OF THE CHANGED MATERIAL (ROUND 4), HELPER A
 Date of work (IST): 23-Dec-2026. Helper A: Claude Opus 5.6, effort max. Read-only (brief: A16_STUDY_FINAL_CHECK_BRIEF_ROUND_4_2026-12-23.txt).
 Part: H-A01 to H-A03; the changed lines of DG (1), HB (1), SI (1) and the STUDY (3).
-STATE: IN WORK.
-Input: the 15 SHA-256 values of SHA256_LIST.txt all agree; my own comparison of the two versions gives the same 11 changed lines as CHANGES_SINCE_ROUND_3.diff (DG 1, HB 1, OF 5, SI 1, STUDY 3; HT none). Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb, records da2d1328ed07f44df92164b3a16bd2f93a44611b (git rev-parse HEAD), work trees clean.
+STATE: COMPLETE.
+Input: the 15 SHA-256 values of SHA256_LIST.txt all agree; my own comparison of the two versions gives the same 11 changed lines as CHANGES_SINCE_ROUND_3.diff (DG 1, HB 1, OF 5, SI 1, STUDY 3; HT none). Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb, records da2d1328ed07f44df92164b3a16bd2f93a44611b (git rev-parse HEAD), work trees clean. All of this was confirmed at the start and again at the end.
 SHA-256 values of the six final files that I read:
 651addf87fa1ef17d0ae65a4fdc992ed20a922fc8a396a190251b572d46c3e9d  A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md (DG)
 54c38f82f8f1592c57107e8d0207c15108987267b82c3fc2ef09edf0975d6353  A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md (HB)
@@ -25,3 +25,15 @@ STUDY L220 (4.5, "restarted") | CONFIRMED | the whole table L210-L221; HB L70-L8
 STUDY L275 (5.4, "On a trading day") | CONFIRMED | L275-L288; OF L131, L170-L180, L195; HB L137; HT L45, L118; STUDY L304, L320, L340; the 20 judgements of the table read against the code, and they hold on every trading day; on other days the limit is needed (the jobs are not due, and the backfill leaves a SKIPPED row) | config/cron_registry.yaml:230-277,408-423 (the only four with exit_code_file, all monitored, market_day, not critical); core/cron_registry.py:137-147,253-263,290-309; scripts/cron_officer.py:359-371,418-434; scripts/check_cron_drift.py:67-80,143-170; ops/control_tower/aggregator.py:94-100,107-135; scripts/system_manager.py:424-434; ops_dashboard/backend/api/system.py:33-45; scripts/sr_detector_backfill.py:131-145; utils/cron_heartbeat.py:176-209; scripts/preflight/orchestrator.py:183-187; every writer of heartbeats outside tests listed: only the backfill's guard uses one of the four names | -
 STUDY L284 (5.4) | CONFIRMED | as H-A02 | as H-A02 | -
 
+=== 3. SEARCHES AND ONE OWN TEST ===
+An own script listed every place of the six files with "dashboard", "job list", "latest", "later one/run/row", "further row", "every row", "most readers", "other readers", "the readers", "FAILED row", "system manager", "PENDING", "SKIPPED", "not counted", "judged by marker", "on a/every trading day", "non-trading day", "enabled", "loader", "validat" or "raw text", and every cross-reference to DG-S010, DG-S013, HB-S035, OF-S062, OF-S063, OF-S068, OF-S070, OF-S071 and OF-P11, with the text around it; all were read there, and the lines named in parts 1 and 2 in full. No other sentence, cell, count or cross-reference disagrees with the changed lines. The old words of H-A01 to H-A03, H-B02 and H-B03 stand nowhere any more; the two tables of STUDY 5.4 agree with those of OF section 8; the changed table rows keep their number of cells.
+Own test, in memory only, with the queries copied by hand as text: a FAILED row at 08:15 and a SUCCESS row at 08:30 of one job give SUCCESS for the officer, the control tower and the dashboard's job list, both rows for the dashboard's event pages, and FAILED in the list of the system manager, in either order of insertion. The text "false" counts as enabled in `j.get("enabled", True)` and in `bool(...)`, and as disabled in a pydantic 2 model.
+
+=== 4. REMAINING FINDINGS ===
+REMAINING FINDINGS: NONE
+
+=== 5. CLOSING PART ===
+Items: 9 (H-A01 to H-A03 and 6 changed lines): CONFIRMED 9, OPEN 0. Remaining findings: REQUIRED 0, MINOR 0.
+STUDY 1.5 (L42, "until neither had an open finding") is true for Helper A's part.
+Not checked, and why: the changed lines of OF, G-B03 and H-B01 to H-B03 as such, and every other sentence on the dashboard, are Helper B's part; they were read here only where an item leads there. Unchanged text away from the changed lines was not checked again. The pages of the dashboard were read as source text. Nothing of the legacy clone was run, imported or installed, no crontab was listed and nothing outside was contacted, so no statement here rests on a run of the legacy code or on the state of a machine. The files left out for D-07 were not opened or searched.
+Own scripts, all in the scratch folder: the comparison of the two versions, the listing of the places, the count of the cells, the check of the words and tables, and the test of section 3. No project document and neither repository was changed.

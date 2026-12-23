@@ -44,3 +44,17 @@ B-033 | FULL | OF-S007, OF-S009, OF-S023, OF-S038, OF-S067 (line numbers of OF-S
 B-034 | FULL | OF-S024, OF-S049 | - | -
 B-035 | FULL | OF-S004 | - | -
 B-036 | FULL | STUDY 6.1 (paragraph on the evening's roster check) | - | -
+B-037 | FULL | SI-S001 and its table (126 definitions, row utils/cron_heartbeat.py: 7; recounted: 126) | - | -
+B-038 | FULL | SI-S010, row scripts/preflight/checks/recovery.py | - | -
+B-039 | FULL | SI-S010, row utils/instance_lock.py; HB-S032 | - | -
+B-040 | FULL | SI-S010 (recounted: 87 rows; every length and blob equals the baseline) | - | -
+B-041 | FULL | SI-S011; DG-S004; STUDY 3.3 | - | -
+B-042 | FULL | SI-S020 (cells), SI-S023; STUDY 3.4 | - | -
+B-043 | PART | SI-S040, row "exit codes and heartbeats": source, state and the rest of the text are carried | the line is wrong: "awaiting Rama's ruling" stands at L80 of docs/design/classification_leakage_06aug2026.md; that file has 80 lines, so L82 does not exist | "a design entry "awaiting Rama's ruling" (L80)"
+B-044 | FULL | SI-S040, SI-S042 (h) | - | -
+B-045 | FULL | SI-S042 (n), (q), (r), (s), (t), (u); DG-S076 | - | -
+B-046 | FULL | SI-S031, SI-S050 (a); STUDY 1.3 | - | -
+B-047 | FULL | SI-S050 (h), SI-S051; DG-S047 (last sentence); STUDY 3.5, 10 (one line number of SI-S051: see the remark in part 2) | - | -
+B-048 | FULL | SI-S010 (columns "Lines cited" and "Main statements") | - | -
+B-049 | FULL | SI-S050 (f), (g), (i) | - | -
+B-050 | FULL | SI-S040 (125 and 129, with the search words) | - | -

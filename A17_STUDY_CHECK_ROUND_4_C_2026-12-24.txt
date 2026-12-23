@@ -1,0 +1,79 @@
+A17 STUDY CHECK, ROUND 4 (LAST READING OF 16 CHANGED LINES) - HELPER C (D-70, D3)
+Work date (IST): 24-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only; nothing of the legacy system was run or changed.
+Part: own remarks R3-C01 to R3-C06; FI:173, FI:203; PI:120, PI:127, PI:193, PI:230, PI:287, PI:300; ST:40, ST:327, ST:348; the numbers of STUDY
+1.5 on round 3.
+STATUS: COMPLETE
+Short names: UL units, HD hooks, SG security, DK dependencies, FI inventory, PI handoffs, ST the STUDY ("ST:40" is line 40 of v4). SMN is
+scripts/security_monitor.py. "02 L3374" is a line of record 02 of the older technical records. Legacy lines are at the baseline 970aabf3, project
+records at 5e79fa42.
+
+SHA-256 of the seven files read (all equal to SHA256_LIST.txt; the lead's diff equals one made by myself: 16 changed lines):
+- UL d42107d08831bf24b0eda32513766a2e81513275c59d4ed3cedf86d4acc3e526  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md
+- HD 74d38b7edda9b6c32124c8034474a988810dac50382dd4a78ff39ea466c4a5e1  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md
+- SG 5a4206d93e65c62760c5b8fafe843eb6414a78bd056bf9ad07bdd69d15087e97  A17_SECURITY_CONTROLS_2026-12-23.md
+- DK d7b730a0a2b0caa1329beec18dd5f2606d1413cd74fbc27eee4cc9a5510aedbb  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md
+- FI 43ec746e34e67a76be6a7f4e5d4aa76f099445d044e1287c149869efabc1745d  A17_SOURCE_FILE_INVENTORY_2026-12-23.md
+- PI 2c7d68e40285cf1da4773312e88dfe2b1a275889274d22cf44762032098602cc  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md
+- ST 6db60919b114bcc1474e2494a8d63b3abea11754f5be30c716c5b51bd5456a2e  A17_STUDY_2026-12-23.md
+
+PART 1 - MY REMARKS OF ROUND 3
+ID | YES or NO (content carried at every place) | where | what is open, or "-"
+R3-C01 | YES | PI:230 | -
+R3-C02 | YES | ST:348, PI:127; UL:116 in helper A's words; agree with UL:112, ST:44, ST:88 | -
+R3-C03 | YES | FI:173 (d), FI:203, ST:327; agree with SG-S028, SG-S032, UL:111 | -
+R3-C04 | YES | HD:129, PI:120, PI:287; agree with HD:42, HD:46 | - (the added day 04-Aug-2026 is right, see part 2)
+R3-C05 | YES | PI:193; agrees with HD:121 | -
+R3-C06 | YES | PI:300; agrees with UL:90, PI:53, ST:243 | -
+
+PART 2 - THE CHANGED LINES OF MY PART
+file:line | OK or the ID of my remark | opened for it
+FI:173 | OK | 02 L3363-3380 held against SMN statement by statement (length, 8 importers, every line number, ten checks, 12 of 22 settings, 3 + 2 + 7 log calls); for (d) 02 L3374, SMN L623-627, L1391, L1398-1399, A03_AUDIT L4091-4100; for (a) and (b) and the rest record 03 L12-51, L164-197, L230-240, L282, L306-315, record 03A L81-112, record 01 L19, L149, L164, the trading and token watcher units, the post-receive hook; the lines named of the checks by A01 to A04; the A16 record L222-232
+FI:203 | OK | as FI:173: (a), (b), (d) contradicted, (c) incomplete: 3 + 1 = 4
+PI:120 | OK | docs/audit/STOP_PROCEDURE_05-Aug-2026.md L248-254; docs/expected_alarms.md L418-434; docs/audit/registry_seed_state_split_10aug2026.md L15-33; scripts/system_manager.py L1112-1252; HANDOFF_30-Aug-2026_night.md L49-53; UNPUSHED_LEDGER.md L3466-3469; the ANANTRAJ incident L344-347; ROLLBACK_AND_ATTENDANCE_23-Aug-2026.md L18-21, L58-59, L489; BOOT_PROOF_75e637c_26-Aug-2026.md L34, L318; docs/MASTER_PENDING_01-Aug-2026.md L773-808 (see part 5); own search over docs/; 7 cells as before
+PI:127 | OK | messages of 305ed3c (10-Sep-2026, 21:26) and 056905b (11-Sep-2026, 01:45); HANDOFF L53; UNPUSHED_LEDGER.md L3523-3527; ANANTRAJ L9, L208-215; the text files changed by the 32 commits: no later statement on a unit
+PI:193 | OK | git log 7d4970a..970aabf3 counted again: 32 commits, 4th 5455ced, 12th 3b15bbf, 16th d3ee69d, 17th d2aa35d; messages of the last commits; MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md L6-8, L19-25, L118
+PI:230 | OK | SMN L69 (the fixed distance; L68 is empty), L1351
+PI:287 | OK | as PI:120; 4 cells as before
+PI:300 | OK | A03_AUDIT L3660 (E-05), L3674 (E-06), L3885 (E-45), L4226 (G-20)
+ST:40 | R4-C01 | the three files of round 3 (part 3)
+ST:327 | OK | as FI:173
+ST:348 | OK | as PI:127; UL:105, UL:112
+HD:129 and UL:116 (lines of helper A, read for R3-C04 and R3-C02 only) | OK
+The day 04-Aug-2026 that the lead added in HD:129, PI:120 and PI:287 is right: STOP_PROCEDURE L250-251 says that the violation was "also present on 04-Aug
+against a different SHA", words of 05-Aug-2026, 19:04 (e3feee4). The check (2965667, 03-Aug) is in the history of 4149263, the deployed commit until
+the push of 04-Aug, 19:08 (docs/MASTER_PENDING_01-Aug-2026.md L48), so it ran at 18:45 of that day.
+Form: every ID that the changed lines cite exists; 296 statement IDs, none new, gone or double; the table rows keep their number of cells.
+
+PART 3 - THE NUMBERS OF STUDY 1.5 ON ROUND 3 (counted by script from the three files)
+helper | points of round 2 | YES | NO | remarks | REQUIRED | MINOR
+A | 44 | 43 | 1 (R2-A06) | 3 | 2 | 1
+B | 31 | 31 | 0 | 2 | 1 | 1
+C | 52 | 52 | 0 | 6 | 4 | 2
+all | 127 | 126 | 1 | 11 | 7 | 4
+Seen by two helpers: R3-A01 = R3-C02 (REQUIRED) and R3-A03 = R3-C05 (MINOR), that is two points and four of the 11 entries. Different points: nine.
+The numbers 126, 127, 11, 7, 4 and two are right; how the last one is joined to the 11 is R4-C01.
+
+PART 4 - REMARKS
+ID | REQUIRED or MINOR | file and statement | what is wrong | evidence | "old words" -> "new words"
+R4-C01 | MINOR | STUDY 1.5 (ST:40) | "made 11 remarks (7 REQUIRED, 4 MINOR), two of them seen by two helpers" reads as eleven different remarks. The 11 are the sum of the three lists (3 + 2 + 6), in which the two shared points stand twice; the different points are nine. For round 2 the text names the three lists, so that the sum is plain; here it does not | R3-A01 and R3-C02 (both UL:116, ST:348, PI:127); R3-A03 and R3-C05 (both PI:193) | "11 remarks (7 REQUIRED, 4 MINOR), two of them seen by two helpers." -> "11 remarks (7 REQUIRED, 4 MINOR; two points that two helpers saw are counted twice)."
+The old text stands once in the file. I have read the new words against the three files: taken over as they stand, the line is right and I have no open
+remark on it.
+
+PART 5 - READ AND LEFT WITHOUT A REMARK; LIMITS
+- FI:173, "The other passages ... fit the program": taken as "say nothing that the program does not do". Small things that their lists leave out are
+  not counted: the field `persistent_count` of the last-run file (02 L3374; SMN L1287), the look for the holiday file among the inputs (02 L3373;
+  SMN L968; it stands in 02 L3367), the change of the search path (02 L3375; SMN L61-63); nor two standard modules under "Third-party / external" (02
+  L3371), as said in round 3.
+- ST:348 and UL:116: the report of 10-Sep-2026 also names a startup of the trading program at about 08:15 of that day (its L51-52). It names no unit, so
+  "a start of the trading service ... of 03-Sep-2026" stands.
+- PI:120 and PI:287, comparisons by hand: one of 05-Aug-2026 did find a difference (docs/MASTER_PENDING_01-Aug-2026.md L773-808, "flagged as a possible
+  pre-push blocker"). It is the settings file that the same sentences name as differing on that day, so they stand; HD:129 says only that such
+  comparisons "are quoted". My search over docs/ showed no other hand comparison of the deployed folder since August 2026 with a difference.
+- Not checked: the state of any machine (no contact is allowed); manuals outside the project (no changed line of my part quotes one); the changed
+  lines of helpers A and B as such.
+- Deviations, reading only: the first run of my searches over docs/ left out the one file of docs/web_claude/05_deployment/ that must not be opened, but
+  not the whole folder, as this round's brief asks. No hit came from that folder. The seven searches were run again without it: the same number of hits
+  in six; for the seventh (who imports SMN) the first run had not shown its total, and the same 12 program lines came back. In algocore_system
+  `git log -1` and `git status --short` were run once to confirm the commit.
+
+COUNTS: own remarks 6, YES 6, NO 0. Changed lines 11: OK 10, with a remark 1. Remarks 1: REQUIRED 0, MINOR 1.

@@ -1,0 +1,34 @@
+A16 STUDY: REPEATED FINAL CHECK OF THE CHANGED MATERIAL (ROUND 3), HELPER B
+Date of work (IST): 23-Dec-2026. Helper B: Claude Opus 5.6, effort max; read-only. State: IN PROGRESS.
+Scope: F-B02 and G-B01 to G-B04; every changed line of OF and SI, with the text around them.
+Sources: legacy baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb and algocore_system da2d1328ed07f44df92164b3a16bd2f93a44611b, both confirmed with git rev-parse HEAD at the start, work trees clean.
+All 15 input files equal SHA256_LIST.txt at the start. File abbreviations as in the DG file, section 0.
+
+SHA-256 values of the six final files read:
+383e2f2dbd441a91a5cd33f030af1c5934b66b1fa0b56dea68404872f8a015d6  A16_STUDY_2026-12-23.md
+1ec8a0512da959099012a948804adf1d45492290b25dfa5887e6548d5a5ca494  A16_DECLARATIONS_GENERATION_AND_JOB_MAP_2026-12-23.md (DG)
+3acabe76976314b7641fcb9a2c18f6b25ce703551b8257390e697280fd9be87f  A16_GUARDS_OVERLAP_HEARTBEATS_AND_MARKERS_2026-12-23.md (HB)
+2b79a2d5d94e0268b62db69137a5f08c39eda2e021894cc03584f328726b8b67  A16_OFFICER_DRIFT_CHECK_WATCHDOG_AND_READERS_2026-12-23.md (OF)
+6ec3245d06a812e236af34dd2dc868ef94bd1754ce9a282e739c7dfff3685bbd  A16_SOURCE_FILE_INVENTORY_2026-12-23.md (SI)
+8b49a702c879a67778e09ee5adaccff76a8a9a39ec7a699acef35f7489c375bb  A16_PRIOR_TOPIC_HANDOFFS_2026-12-23.md (HT)
+
+== PART 1: F-B02 AND G-B01 TO G-B04 ==
+ID | CONFIRMED or OPEN | places read | source lines opened | what is open, or "-"
+F-B02 | CONFIRMED | SI-S051 (L220), all its points; SI-S050 (h) (L218); DG-S043, DG-S047, HB-S041, HB-S062, OF-S008, OF-S031, OF-S048; no other place of the six files names the records | Document 08:127-141; 01_SYSTEM_OVERVIEW.md:3,88-112,140-153; 02_REPOSITORY_AND_FILE_MAP.md:3,264-278,2476-2491,2823-2839,2860-2894,3136-3151; 03_STARTUP_RUNTIME_AND_SCHEDULER.md:3-6,46-47,205-224,232,314; 03A_CRON_REGISTRY_TABLE.md:3,64-79,88-89; LEGACY_SYSTEM_MANUAL_INDEX.md:1-124; against them scripts/check_cron_drift.py:103-129,194-195; scripts/cron_officer.py:799-805; alerts/telegram_notifier.py:348-356,858-886; scripts/cron_report_render.py:23,173-176; core/account_registry.py:302-318; deploy/hooks/pre-receive:1-12 | -
+G-B01 | CONFIRMED | SI-S051 (L220), list of places | LEGACY_SYSTEM_MANUAL_INDEX.md:1-124 (read whole and searched for every word of the topic: L13, L23, L27, L40, L100 name it, no other line does) | -
+G-B02 | CONFIRMED | SI-S051 (L220), point (2); DG-S043 | LEGACY_SYSTEM_MANUAL_INDEX.md:40 (column "Unresolved"); 03_STARTUP_RUNTIME_AND_SCHEDULER.md:314; 02_REPOSITORY_AND_FILE_MAP.md:3151; deploy/hooks/pre-receive:1-12 | -
+G-B03 | OPEN | OF-S045, S062, S063, S071, P11 and the heads of the two tables (L159, L172); STUDY 4.5 (L220), 5.4 (L264, L277, L284, L288), 6.3 (L334); DG-S010 (L40), DG-P09 (L183); HB section 3 (L80); SI-S010 (L92, L94, L103) | ops_dashboard/backend/app.py:272-302; ops_dashboard/backend/api/system.py:1-52; ops_dashboard/backend/readers/config_reader.py:150-177; ops_dashboard/backend/readers/db_reader.py:1204-1213,1369-1379,3725-3740; ops_dashboard/backend/readers/host_reader.py:29-54,77-114,125-201; ops_dashboard/backend/services/system_health.py:72-76,204-222,630-734,983; ops_dashboard/frontend/templates/base.html:68,156,175; services.html:296-345,495; dashboard.html:109-158,340-351; logs.html:366-393; live_activity.html:281-293; `/api/services` searched in the whole baseline (otherwise the comment ops_dashboard/backend/api/analytics2.py:264, two test files, documents) | the correction stands at every place that the finding named, and what it says of the address, of the list and of the timer on two pages is right. Open: two words of its new sentence in OF-S063 are not right, "no jobs" (H-B01), and four places that the finding did not name still say it the old way (H-B02)
+G-B04 | CONFIRMED | OF-S063 (L150), last sentence; SI-S010 (L96) | ops_dashboard/backend/readers/db_reader.py:3743-3769; ops_dashboard/backend/services/system_logs.py:344; ops_dashboard/frontend/templates/logs.html:472-481; `per_source` searched in all pages: no use | -
+
+== PART 2: THE CHANGED LINES OF OF (6) AND SI (3) ==
+Own comparison of the two versions with an own script: equal to CHANGES_SINCE_ROUND_2.diff; no other line of OF and SI changed.
+place | CONFIRMED or OPEN | places read | source lines opened | what is open, or "-"
+OF L122 (OF-S045) | CONFIRMED | OF L139; STUDY 3 (L100), 6.3 (L334); SI L92, L95, L100, L101, L103 | ops_dashboard/backend/config/gui_config.yaml:53-59; host_reader.py:29-54,77-114,125-201; ops_dashboard/backend/api/system.py:48; ops_dashboard/backend/api/dashboard.py:42; system_health.py:72-76,204-222; dashboard.html:109-134,340-351; system_logs.py:342,398-440 with logs.html:366-393 (gets the units, does not show them); base.html:156,175 (the same); deploy/systemd/cron-watchdog.service and .timer | -
+OF L150 (OF-S063) | OPEN | OF-S060, S062, S067, S068, S071; STUDY 5.3 (L258), 5.4; HB L100; SI L92-L97, L100, L103 | as G-B03 and G-B04; live_activity.py:422-441,535,550,583,796-809,1022,1030,1068,1088-1149; system_logs.py:194-212,296; ops_dashboard/backend/api/dashboard.py:30-31; scripts/cron_officer.py:391-403; scripts/cron_report_render.py:217-223,315-318 | "no jobs": H-B01; all else in the line is right
+OF L159 (head of the first table) | CONFIRMED | all eight cells under it; STUDY L264-273 | ops_dashboard/backend/api/system.py:33-45; db_reader.py:1204-1213 | -
+OF L172 (head of the second table) | OPEN | the three cells under it, L170, L178; STUDY L275-282 | ops_dashboard/backend/api/system.py:33-45; db_reader.py:1204-1213; scripts/preflight/orchestrator.py:183-187; scripts/sr_detector_backfill.py:143-145; utils/cron_heartbeat.py:201-208 | the head is right; the table holds on trading days only and does not say so: H-B03
+OF L180 (OF-S071) | CONFIRMED | OF-S063, S070; HB-S062; STUDY 5.4 (L288) | the same; config/cron_registry.yaml:408-422; ops/control_tower/aggregator.py:94-100,121-135 | -
+OF L195 (OF-P11) | OPEN | OF-S071; HB section 6, row 26 | as OF L172 | "always": H-B03
+SI L92 (SI-S010, ops_dashboard/backend/api/system.py) | CONFIRMED | the ranges that DG-P09, OF-S045, S063 and S070 cite, joined by the rule of SI-S010 | ops_dashboard/backend/api/system.py:28-52 | -
+SI L96 (SI-S010, ops_dashboard/backend/services/system_logs.py) | CONFIRMED | OF-S063; HB-U01 | system_logs.py:18,194-212,296,344; db_reader.py:3743-3769; logs.html:472-481 | -
+SI L220 (SI-S051) | CONFIRMED | as F-B02, G-B01, G-B02 | as F-B02, G-B01, G-B02 | -

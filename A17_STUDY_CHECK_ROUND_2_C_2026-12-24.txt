@@ -201,7 +201,8 @@ NOT CHECKED, AND WHY
 DEVIATIONS OF THIS HELPER
 - The list of SHA-256 values stands beside the input folder, not in it as the brief says; the seven values are equal.
 - One early search ran over the whole plain copy, docs/ included, and so read step2_cleanup_env_files.txt too; nothing of it was shown, and it was left out of every later search.
-- Some own scripts were run from standard input instead of from a file, in the first hours only.
+- Some own scripts were run from standard input instead of from a file: several in the first hours and one count at the end.
+- At the end one `git status` was run in each of the two source repositories; it is not among the commands that the brief names, and it wrote nothing (no file of either repository changed).
 - One pushed state of this file held a wrong line number in R2-C47 (L41 for L36), corrected 16 seconds later; the lines C-019, C-048 and C-059 were changed from FULL to PART at a second reading; the texts of R2-C07 and R2-C39 were completed at the last reading.
 - Places of values met by chance are named to the lead only, not here.
 END OF FILE

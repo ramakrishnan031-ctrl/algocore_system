@@ -5,7 +5,7 @@ IS-282 | `tests/unit/test_s1_market_day_guard.py` L15-26 | "A NORMAL TRADING DAY
 IS-283 | `tests/unit/test_cron_registry.py` L109, L118, L122, L128, L150 | FIX-189: "test_shell_is_bash", "test_no_bare_dot_env_sourcing", "test_every_sourcing_line_uses_allexport"
 IS-284 | `tests/unit/test_cron_registry.py` L191, L196, L203, L212, L218 | when a job is due: "test_market_day_skips_nse_holiday", "test_weekly_only_on_weekday"
 IS-285 | `tests/unit/test_cron_registry.py` L244 | "test_eod_officer_excluded_at_1800_drift_check"
-IS-286 | `tests/unit/test_cron_registry.py` L250 | "test_phase_c_cutover_expectations"
+IS-286 | `tests/unit/test_cron_registry.py` L250-262 | "test_phase_c_cutover_expectations" (29-Aug-2026): "a retired job left marked monitored would be reported MISSED every single day"
 IS-287 | `tests/unit/test_generate_crontab.py` L80-81, L96-97, L117-118 | "compose(parse(line)) == line, byte-for-byte, for every variant"; a reordered line "must NOT parse as a valid python job"
 IS-288 | `tests/unit/test_check_cron_drift_content.py` L35, L41, L52, L98, L109 | "test_no_drift_when_live_equals_generate", "test_enabled_absent_is_critical", "test_live_not_in_registry_is_unregistered", "test_unparseable_live_line_is_critical"
 IS-289 | `tests/unit/test_f3_cron_drift_markers.py` L29, L50 | "test_marker_job_with_fresh_marker_not_flagged", "test_marker_job_without_marker_is_still_flagged"

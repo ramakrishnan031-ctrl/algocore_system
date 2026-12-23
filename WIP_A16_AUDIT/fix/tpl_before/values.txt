@@ -1,0 +1,6 @@
+STATUS=DRAFT, not approved — the AUDIT of topic A16 (Document 04, section 4, step 6; D-67, M3). ChatGPT's review and the approvals are recorded in the Topic Completion Register, entry A16.
+REVHIST=First version, 23-Dec-2026: written by Claude.
+STATUS_IS=DRAFT, not approved — the intent-sources evidence file of the A16 AUDIT (Document 04, section 4, step 6; D-67, M3). ChatGPT's review and the approvals are recorded in the Topic Completion Register, entry A16.
+REVHIST_IS=First version, 23-Dec-2026: written by Claude with the AUDIT.
+CHECK=Three independent read-only helpers check this file and the intent-sources file (D-68). The result is written here when the check is finished.
+STMT_COUNT={{STMT_ROWS}}\n\nA statement that is not cited describes the method, the baseline or the count of a table (SI, HT), or the way a character is written in the crontab (DG-S032).

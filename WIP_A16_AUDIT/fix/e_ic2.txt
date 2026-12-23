@@ -1,0 +1,9 @@
+IC-22 ||| against the officer's own text and the notes of 26-Jul-2026 and the map's ||| against the officer's own text, the notes of 26-Jul-2026 and the map's
+===
+IS-107 ||| "Guard here, not in main(), ||| "drift is still checked every trading day"; "Guard here, not in main(),
+===
+IS-015 ||| `check_cron_drift`: `detection_method: none`; ||| `check_cron_drift`: `schedule` "18:00 Mon-Fri", `detection_method: none`;
+===
+IS-250 ||| README.md` L3-10, L17-19 | ||| README.md` L3-10, L17-19; `docs/approvals/cron_officer/20-Jun-2026/sample_morning_briefing.html` L1 |
+===
+IS-250 ||| ; the third file is ||| ; the sample of the briefing has lists of completed and pending jobs only; the third file is

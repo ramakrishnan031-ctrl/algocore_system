@@ -1,0 +1,29 @@
+IC-01 ||| the configuration guide L488-489, the deployment guide, `DEPLOYMENT.md` and the rebuild steps (install by hand after an edit) against the project description, the cut-over runbook, the hook's own text and the system map (a push installs; "must NEVER be manually edited") (IS-171, IS-207, IS-209, IS-204; IS-181, IS-201, IS-124, IS-182, IS-189) ||| the configuration guide L488-489 (install by hand after an edit), the deployment guide and `DEPLOYMENT.md` (install by hand in the course of a deployment) against the project description, the cut-over runbook, the hook's own text and the system map (a push installs; "must NEVER be manually edited"); the rebuild steps install by hand once on a new machine and then arm the hook (IS-171, IS-207, IS-209; IS-181, IS-201, IS-124, IS-182, IS-189; IS-204)
+===
+IC-02 ||| against the hook's first lines, the maps and the rebuild steps (not installed; "arm later") and the notes of July 2026 ("WOULD FALSELY REJECT EVERY PUSH"; "DO NOT arm as-is") (IS-039, IS-042, IS-122; IS-121, IS-182, IS-189, IS-205; IS-240, IS-242) ||| (it never refuses a valid push) against the hook's first lines, the maps and the rebuild steps (not installed; "arm later") and the notes of July and August 2026 ("WOULD FALSELY REJECT EVERY PUSH"; "DO NOT arm as-is"; "UNARMED") (IS-036, IS-039, IS-042, IS-120, IS-122; IS-121, IS-182, IS-189, IS-197, IS-205; IS-240, IS-242, IS-334)
+===
+IC-03 ||| against the function's own text and the registry's comment, which rests on `monitored: false` (IS-196, IS-200; IS-033, IS-011) ||| against the function's own text, the registry's comment and the test of 29-Aug-2026, which rest on `monitored: false` (IS-196, IS-200; IS-033, IS-011, IS-286)
+===
+IC-04 ||| (any FAILED or MISSED job is CRITICAL, whatever its flag) (IS-172, IS-095, IS-098; IS-058; IS-062) ||| (any FAILED or MISSED job is CRITICAL, whatever its flag) (IS-172, IS-095, IS-098; IS-058; IS-062, IS-342)
+===
+IC-07 ||| against the schema and the later runbooks (`cron_heartbeat`) ||| against the schema, the first-day runbook and the checklist of July 2026 (`cron_heartbeat`)
+===
+IC-10 ||| the officer and the system manager in the list of guarded scripts) against the officer's own text, by which an evening report follows on a day without a briefing (IS-220, IS-222, IS-226, IS-280; IS-076) ||| the officer and the system manager in the list of guarded scripts), the rule "no real alerts on non-trading days" and the note of 17-Jul-2026, by which the officer "doesn't run on holidays", against the officer's own text, by which an evening report follows on a day without a briefing, and the S1 note, by which the officer "never false-alarmed on holidays" (IS-220, IS-222, IS-226, IS-280, IS-323, IS-324; IS-076, IS-224)
+===
+IC-11 ||| (a run by hand "on any day still works", `main()` "deliberately left unguarded") against ||| (a run by hand "on any day still works", `main()` "deliberately left unguarded") and the documents that give the command line as the way by hand against
+===
+IC-11 ||| (IS-107, IS-225, IS-281; IS-222) ||| (IS-107, IS-225, IS-281, IS-325; IS-222); for the shadow recorder a later rule forbids every run by hand (IS-327)
+===
+IC-11 ||| recorded as A03 Z-17 and A08 VO-08 ||| recorded as A03 Z-17, A04 TT-02 and A08 VO-08
+===
+IC-12 ||| which refuse to work without it (A02 L-01; IS-226, IS-097, IS-107, IS-282; IS-100, IS-176) ||| which refuse to work without it, and the note of 16-Jul-2026 on the same weekday fallback, which "collides with the" rule on alerts (A02 L-01; IS-226, IS-097, IS-107, IS-282; IS-100, IS-176, IS-323)
+===
+IC-13 ||| the schema and the helper's first lines (a row "on success") against the helper's list (four words), the officer's STARTED row and the two statuses of F2 (IS-160, IS-161, IS-090; IS-093, IS-077, IS-091) ||| the schema's first lines and the helper's (a row "on success") against the schema's list (three words, FAILED among them), the helper's list (four words), the officer's STARTED row and the two statuses of F2 (IS-160, IS-090; IS-161, IS-093, IS-077, IS-091)
+===
+IC-14 ||| `eod_verify` and the log review (an exit code other than 0 for a finding or an empty day, so that monitoring sees it) against the notes of August 2026 (exit codes are for the health of the process; a finding goes into a status field) (IS-147, IS-145; IS-217, IS-246, IS-248) ||| `eod_verify` (2 for a finding, "so cron/monitoring catches it") and the log review (2 for an empty day) against the notes of August 2026 (exit codes are for the health of the process; a finding goes into a status field) (IS-147, IS-145, IS-333; IS-217, IS-246, IS-248)
+===
+IC-15 ||| which names its exit code as its only sign ||| which names no sign but its exit code
+===
+IC-21 ||| against its own text and the watchdog's, which rest on its heartbeat ||| against the drift check's own text and the watchdog's, which rest on its heartbeat
+===
+IC-22 ||| (MISSED after the grace) (IS-237; IS-060, IS-234, IS-191) ||| and the map's entry of 24-Jun-2026 (MISSED after the grace) (IS-237; IS-060, IS-234, IS-342)

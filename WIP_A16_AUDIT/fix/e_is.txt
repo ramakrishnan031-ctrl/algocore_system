@@ -1,0 +1,25 @@
+IS-005 ||| REG L125-127, L140-154 ||| REG L125-154
+===
+IS-081 ||| RND L194, L238-239 ||| RND L236-240
+===
+IS-197 ||| "would hard-reject a push whose canonical != generate" ||| "would hard-reject a push whose canonical != generate"; its plan: "Arm: install + inject `CRON_GUARD_DRYRUN=1` (dry-run) → clear to enforce"
+===
+IS-203 ||| set `enabled: false` and "remove ||| set `enabled: false`, take it out of `_PENDING_REDESIGN_JOBS` and "remove
+===
+IS-224 ||| wrongly skipping a trading day means ||| "The Officer never false-alarmed on holidays", because market-day jobs drop out of its list; wrongly skipping a trading day means
+===
+IS-231 ||| ; "Converting the tail is incremental" ||| ; for the officer and the system manager "report generated **AND delivered** — surfaced now via the sentinel `.delivered` state + the F1 email-degraded marker (Officer)", with a further status "ENQUEUED" to be added; "Converting the tail is incremental"
+===
+IS-234 ||| L271-273 | `monitored: true` means that the officer "flags it MISSED if it does not run — an active alarm on absence" ||| L269-273 | for `system_manager_eod`, `monitored: true` means that the officer's evening report "flags it MISSED if it does not run — an active alarm on absence"
+===
+IS-243 ||| "Not decided, not built" ||| "Not decided, not built"; the evening report that was lost on 27-Jul-2026 is "regenerable (derived from the DB)"
+===
+IS-250 ||| "on a clean day (all jobs OK)" ||| "on a clean day (all jobs OK)"; the third file is "A real dry-run rendered on the VM database, as-of Fri 19-Jun (17 done / 3 missed / 1"
+===
+IS-251 ||| | "NO cron change" ||| | 25-Jul-2026, the decision on the pruning of rows of `signals` by the 15:50 job: "NO cron change"
+===
+IS-271 ||| "If lock exists"; "Prevents ||| "If lock exists": "Stop execution."; "Already running"; "Prevents
+===
+IS-286 ||| L250 | "test_phase_c_cutover_expectations" ||| L250-262 | "test_phase_c_cutover_expectations" (29-Aug-2026): "a retired job left marked monitored would be reported MISSED every single day"
+===
+SD-41 ||| the newest seven of each family of reports and logs (IS-004) ||| the newest seven of each family of reports and logs (IS-004); a decision of July 2026 on the pruning of rows left the schedule as it was (IS-251)

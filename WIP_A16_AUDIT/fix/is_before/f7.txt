@@ -1,0 +1,3 @@
+# 2.7 The schema and the store
+IS-160 | `core/schema.sql` L1015-1017 | `cron_heartbeat`: "Records successful cron job executions. Each cron job writes a row on success"; "Used by scripts/check_cron_drift.py to detect missing heartbeats"
+IS-161 | `core/schema.sql` L1023 | the statuses "SUCCESS | PARTIAL | FAILED"

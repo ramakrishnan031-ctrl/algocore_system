@@ -22,3 +22,4 @@ IS-039 | GEN L177-182 | the crontab's header: "GENERATED ARTIFACT. DO NOT HAND-E
 IS-040 | GEN L184-188 | FIX-189: bash and exported settings; markers "let the Cron Officer read shell/ unmonitored jobs at EOD"; "All times IST"
 IS-041 | GEN L336, L350, L354-355 | the gate: "zero drops; the only addition is sentinel_retention"
 IS-042 | GEN L387-392 | ASCII and LF "so the pre-receive byte-equality guard holds cross-platform"
+IS-339 | GEN L250-251 | `--bootstrap`: "STOP on any registry job that has no live line"

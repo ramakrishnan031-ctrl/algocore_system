@@ -1,0 +1,13 @@
+# 2.11 The original design, the assumptions, the crash-test documents
+IS-260 | `docs/v2_design_spec.md` L242 | a daily review "Triggered by cron at 16:05 IST"
+IS-261 | `docs/web_claude/05_deployment/step3_systemd_and_firewall.txt` L185-196 | the token file is deleted at 05:00 so that the system "forces fresh login"; "1-5 = Monday-Friday"
+IS-262 | `docs/web_claude/01_module_instructions/consolidated_module_41_with_context.txt` L317-319 | "SU18 — Token cleanup (documentation only, not code)", Monday to Friday
+IS-263 | `docs/SYSTEM_ASSUMPTIONS.md` L16 | assumption A10: "Cron runs on schedule (crontab reliable)"; if false "EOD jobs missed"; "PENDING_VM"
+IS-264 | `docs/web_claude/07_crash_test/01_framework_bible.md` L508-512 | a dead part that is not critical "(telegram, cron): continue with degraded mode"
+IS-265 | `docs/web_claude/07_crash_test/01_framework_bible.md` L554 | cron dead: "Jobs missed, detected at 18:00"
+IS-266 | `docs/web_claude/07_crash_test/02_scenario_catalog.md` L780-782 | scenario 130, a job that fails silently: "Missing heartbeat detected. Telegram alert."
+IS-267 | `docs/web_claude/07_crash_test/03_detailed_scenarios.md` L1346-1356 | scenario 102: "check_cron_drift detects missing heartbeat → Telegram alert"; "Cron drift detection catches missing jobs"
+IS-268 | `docs/web_claude/07_crash_test/03_detailed_scenarios.md` L1358-1366 | scenario 103: a metrics run beside heavy signal processing: "No DB lock contention"
+IS-269 | `docs/web_claude/07_crash_test/00_index_and_addendum.md` L301-305 | the check of scheduled jobs through the table `system_events`: "table for cron heartbeats"
+IS-270 | `docs/archive/CRON_FIX_2026_05_18.md` L3-26 | the daily report's line failed until a change of folder was put in front: "Working directory wasn't set to project root"
+IS-271 | `docs/foundation_engineering_rules.md` L201-214 | rule 3.6, the lock file: "Before script execution"; "If lock exists"; "Prevents double execution and race conditions."

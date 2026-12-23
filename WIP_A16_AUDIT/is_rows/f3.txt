@@ -30,6 +30,6 @@ IS-077 | OFF L935-936 | Bug B: STARTED before the report "so the officer stops c
 IS-078 | RND L4-5, L14-16 | "PURE rendering for the Cron Officer's morning briefing + EOD report. No I/O, no DB, no network"
 IS-079 | RND L30-38 | "due later today (briefing only)"; "Statuses that drive the headline CRITICAL severity"; RAN_UNVERIFIED is "needs attention", not "broken"
 IS-080 | RND L60, L74-76, L111-112 | severity "INFO | WARN | CRITICAL"; the counts sum to the total, "no job falls into an uncounted bucket"
-IS-081 | RND L194, L238-239 | the evening Telegram ends with the severity and "Full details → email"
+IS-081 | RND L236-240 | the evening Telegram ends with the severity and "Full details → email"
 IS-082 | RND L287, L379 | fixed text: "EOD report ≈", "18:50 IST"
 IS-083 | RND L556-559 | the pre-flight banner names CRITICAL_FAILURE and "NOT RUN — investigate"

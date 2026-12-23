@@ -10,4 +10,5 @@ IS-267 | `docs/web_claude/07_crash_test/03_detailed_scenarios.md` L1346-1356 | s
 IS-268 | `docs/web_claude/07_crash_test/03_detailed_scenarios.md` L1358-1366 | scenario 103: a metrics run beside heavy signal processing: "No DB lock contention"
 IS-269 | `docs/web_claude/07_crash_test/00_index_and_addendum.md` L301-305 | the check of scheduled jobs through the table `system_events`: "table for cron heartbeats"
 IS-270 | `docs/archive/CRON_FIX_2026_05_18.md` L3-26 | the daily report's line failed until a change of folder was put in front: "Working directory wasn't set to project root"
-IS-271 | `docs/foundation_engineering_rules.md` L201-214 | rule 3.6, the lock file: "Before script execution"; "If lock exists"; "Prevents double execution and race conditions."
+IS-271 | `docs/foundation_engineering_rules.md` L201-214 | rule 3.6, the lock file: "Before script execution"; "If lock exists": "Stop execution."; "Already running"; "Prevents double execution and race conditions."
+IS-345 | `docs/web_claude/07_crash_test/03_detailed_scenarios.md` L1601; `docs/crash_test_info_04jun2026.md` L41, L674 | the crash test, scenario 117: "weekend: only check_cron_drift (daily)"; the list of jobs: "18:00 IST daily", "30 12 * * *"

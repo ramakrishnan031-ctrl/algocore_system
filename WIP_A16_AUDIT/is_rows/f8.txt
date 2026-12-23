@@ -26,6 +26,12 @@ IS-193 | `docs/SYSTEM_MAP.md` L1973-1978 | 18-Jun-2026: "single source of truth,
 IS-194 | `docs/SYSTEM_MAP.md` L1983-1986 | FIX-189: under dash "the bare . .env in every market job failed"; the earlier proof "had only ever been exercised via a manual bash run"
 IS-195 | `docs/SYSTEM_MAP.md` L1411 | 24-Jun-2026: the officer's CRITICAL briefing no longer leaves a raw sentinel; `_send_telegram_md` "now passes write_sentinel=False"
 IS-196 | `PATHS.md` L605 | "`expected_heartbeat_jobs` now skips disabled jobs (no false MISSED for the retired daily_review)"
-IS-197 | `PATHS.md` L612-616 | generator, canonical file, live crontab equal; the generator's options "--gate", "--selftest", "--bootstrap", "--check"; the comparison before a push "would hard-reject a push whose canonical != generate"
+IS-197 | `PATHS.md` L612-616 | generator, canonical file, live crontab equal; the generator's options "--gate", "--selftest", "--bootstrap", "--check"; the comparison before a push "would hard-reject a push whose canonical != generate"; its plan: "Arm: install + inject `CRON_GUARD_DRYRUN=1` (dry-run) → clear to enforce"
 IS-198 | `PATHS.md` L247 | "44 command-lines" on 30-Jun-2026
 IS-199 | `PATHS.md` L618 | the watchdog "asserts cron_officer_eod+check_cron_drift heartbeated → CRITICAL sentinel (cron-independent) if not"
+IS-323 | `docs/chatgpt_project_clarification.md` L369; `ops/control_tower/runner.py` L95-100; `reports/daily_trade_review.py` L2884-2888; `docs/audit/batch_classification_16jul2026.md` L107, L191 | "no false alerts on non-trading days."; "FOUNDATION RULE — no real alerts on non-trading days"; the note of 16-Jul-2026 on the guard's weekday fallback: it "collides with the" rule "no real alerts on non-trading days"
+IS-341 | `docs/SYSTEM_MAP.md` L1565, L1569-1570 | the pre-flight run is "ALERT-ONLY"; the officer's briefing "embeds a pre-flight banner"; "NOT_RUN/stale → briefing CRITICAL"
+IS-342 | `docs/SYSTEM_MAP.md` L1405 | 24-Jun-2026: the time of the briefing "is a FIXED 09:20 (not wall-clock)"; the grace of two minutes; "A genuine miss (due > grace ago) still → MISSED → CRITICAL"
+IS-343 | `docs/SYSTEM_MAP.md` L1410-1411; RND L289-291 | 24-Jun-2026: "full job list in email"; the briefing's Telegram text ends with "Full list → email"
+IS-344 | `docs/CONFIG_GUIDE.md` L16-21 | "Changes apply on the next service restart — NOT immediately."; the running process "keeps its old values until it restarts"; the service ends "at EOD (16:00 IST once flat)", "so an edit made in the evening is normally live by next morning"
+IS-346 | `docs/SYSTEM_MAP.md` L1621 | 20-Jun-2026: "legacy `build_eod_summary`/`build_briefing` kept"

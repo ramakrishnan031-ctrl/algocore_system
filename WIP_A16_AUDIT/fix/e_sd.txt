@@ -1,0 +1,133 @@
+SD-01 ||| No source names a check of the content before an installation. HISTORICAL. ||| An audit of 05-Jul-2026 names the missing check as a gap: "No schema validation for" this file, "generator round-trip is the only structural check" (IS-337). HISTORICAL.
+===
+SD-01 ||| (`load_jobs`, `generate`) ||| (`load_jobs`, `generate_canonical`)
+===
+SD-01 ||| FACT: the generator stops only on unreadable YAML, a job that is no mapping, an unknown wrapper and a missing `cron_expression` or `command` of an enabled job. ||| FACT: the generator stops on a missing or unreadable file, on a top level or a `jobs` block that is neither a mapping nor empty, on a job that is no mapping, on an unknown wrapper or a missing `cron_expression` or `command` of an enabled job, and with `--out` on a character outside ASCII; it checks nothing else.
+===
+SD-01 ||| INTERPRETATION: after that installation the officer, the drift check and the per-job alert refuse the registry; with an empty crontab the two of them do not even start, and the watchdog is the first to speak (CW-15). ||| INTERPRETATION: after that installation the officer and the drift check end without a message (CW-11), and the per-job alert sends every failure as CRITICAL and no success; as long as the crontab still holds its line, the pre-flight run of 08:30 reports the invalid registry as CRITICAL on the next trading day. With an empty crontab none of them starts by cron; then only the watchdog, if it is installed, or a start of the trading process between 08:30 and 09:20, which runs that check, can speak (CW-15).
+===
+SD-01 ||| OF-S064; own reading of GEN L313-332. ||| OF-S064; own reading of GEN L313-332, `alerts/cron_alerts.py` L45-57, L78-92 and `scripts/preflight/checks/config_integrity.py` L185-204.
+===
+SD-01 ||| jobs are missing or the watchers are down until the next change. ||| jobs are missing or the watchers are down until the next change; while its line is still installed, the pre-flight run names the faulty registry on the next trading morning.
+===
+SD-01 ||| SD-06, SD-30, SD-34; CW-15. ||| SD-06, SD-30, SD-34; CW-11, CW-15.
+===
+SD-02 ||| a change of the registry (ISSUE (minor)) ||| a change of the registry (ISSUE (latent))
+===
+SD-02 ||| RND, `ops_dashboard/backend/services/holdings.py`). ||| RND, `ops_dashboard/backend/services/holdings.py`, `scripts/liveness_probe.py`).
+===
+SD-02 ||| control tower L17, L107-117 (15:40, 15:50); ||| control tower L17, L82-85, L107-112 (15:40, 15:50);
+===
+SD-02 ||| holdings L256, L279-282, L595 (15:45). ||| holdings L256, L279-282, L595 (15:45); the window of the liveness check L95-114 (09:00 to 16:00), whose comment wants "the cron AND this bound moved together".
+===
+SD-02 ||| the start hook would start a phase at the wrong time, and the texts would be wrong. ||| the start hook would start a phase at the wrong time, the loader would accept a stop time of the trading process that is later than the moved recorder's line, which only the test would show, the liveness check would do nothing outside its own window, and the texts would be wrong.
+===
+SD-02 ||| - **Evidence:** DG-S005; OF-S039, OF-S061. ||| - **Evidence:** DG-S005; OF-S039, OF-S061; HB-S041; own reading of `scripts/liveness_probe.py` L95-114.
+===
+SD-02 ||| ISSUE (minor: the values agree today). ||| ISSUE (latent: the values agree today; it needs a change of a time in the registry).
+===
+SD-02 ||| minor at the baseline; the next change of a time meets it. ||| none at the baseline; the next change of a time meets it.
+===
+SD-03 ||| — `schedule` is called documentation, but every judgement whether a job was due rests on it, and nothing compares it ||| — `schedule` is called documentation, but the registry's answer whether a job was due by now rests on it, and nothing compares it
+===
+SD-04 ||| (the generator and the drift check honour `enabled`, the loader's questions do not). ||| (the generator and the drift check's comparison of the crontab honour `enabled`; the loader's questions, and with them the drift check's search for missing signs, do not).
+===
+SD-04 ||| (REG L530-538, IS-011). Against the first two texts ||| (REG L530-538, IS-011); by the test of 29-Aug-2026 a retired job left marked monitored "would be reported MISSED every single day" (IS-286). Against the first two texts
+===
+SD-04 ||| would be MISSED on every day and make every report CRITICAL; none exists at the baseline (DG-S016). ||| would be MISSED in the reports of every day on which it is due and make them CRITICAL, and the drift check would list it as a job without a sign (DRF L70-71); none exists at the baseline (DG-S016).
+===
+SD-05 ||| (REG L125-127, L140-154, IS-005); ||| (REG L125-154, IS-005);
+===
+SD-05 ||| The officer looks for `db_retention_vacuum.done`, which no line writes, and shows "No signal" on every trading day. ||| The officer looks for `db_retention_vacuum.done`, which no line writes (A03 G-22, kept); what this record adds: because the job counts as due every day, it stands as "No signal" in the report of every trading day.
+===
+SD-06 ||| (IS-202). HISTORICAL. No source says what tells the operator later. ||| (IS-202). Later the drift check is to tell: it "alerts daily at 18:00 on live-vs-registry drift" (IS-335); a note of 01-Aug-2026 records that the hook keeps the old crontab "with no persistent alert" (IS-336). HISTORICAL.
+===
+SD-06 ||| FACT, MATCH part: on a difference, or when the generator fails, a warning is printed and the old crontab stays. ||| FACT, MATCH part: on a difference, or when the generator fails while the committed file is not empty, a warning is printed and the old crontab stays (the empty file: SD-33).
+===
+SD-06 ||| INTERPRETATION: from then on the watchers judge the old crontab by the new registry; the next to speak are the drift check at 18:00 and the officer's evening report of the next trading day, provided that the old lines still start them. ||| INTERPRETATION: from then on the watchers judge the old crontab by the new registry; the next to speak is the briefing of the next trading day, if the new registry sets a monitored job before 09:18, else the drift check at 18:00 and the officer's evening report, provided that the old lines still start them. FACT: the result of the checkout is not looked at either (POST L31); INTERPRETATION: when it fails and both old files stay, they agree, the old crontab is installed again and the success line is printed.
+===
+SD-06 ||| until the next evening of a trading day jobs can run by the old declaration; after a push on a Friday evening that is three days. ||| jobs run by the old declaration until someone installs the new crontab; the notice comes at the latest on the next evening of a trading day, after a push on a Friday evening three days later.
+===
+SD-07 ||| ASCII and LF "so the pre-receive byte-equality guard holds cross-platform" (IS-042). ||| ASCII and LF "so the pre-receive byte-equality guard holds cross-platform" (IS-042); the guard "never rejects a valid push" (IS-036), a normal commit "never trips" it (IS-120), and a push that "doesn't touch cron" is meant to pass (IS-338).
+===
+SD-07 ||| "arm later" (IS-189, IS-205); ||| "arm later" (IS-189, IS-197, IS-205);
+===
+SD-07 ||| it would refuse every push to `main`, apart from its dry run and the override word; ||| it would refuse every push to `main`, apart from its dry run, the override word and a commit that lacks one of the three files (DG-S043);
+===
+SD-07 ||| the last record found says no (20-Jul-2026). ||| the last record found says no: "remains UNARMED" (01-Aug-2026, IS-334).
+===
+SD-07 ||| POST then refuses to install it, with a warning (SD-06, SD-33). ||| POST then refuses to install it, with a warning (SD-06, SD-33). FACT: the header's next sentence, by which the daily drift check compares the live crontab "against this", does not hold either: the drift check compares it with REG (DRF L103-108, L195), so no scheduled check notices an edit by hand of the committed file; the warning of POST at a push is the only notice.
+===
+SD-07 ||| Reading 1: the documented set-up is a machine without this hook (IS-121, IS-182), and the later notes state the outcome themselves (IS-240); then (c) and (d) fail and no label is due. Reading 2: the header of the installed crontab names the guard as working, and three documents plan its installation (IS-039, IS-189, IS-205); then the case arises with the first push and the outcome contradicts what the guard is for. Both stated; not given. ||| (d) holds: no source wants a guard that refuses every push. Reading 1: the documented set-up is a machine without this hook (IS-121, IS-182), and the later notes say not to arm it as it stands (IS-242); then (c) fails and no label is due. Reading 2: the header of the installed crontab names the guard as working (IS-039), the baseline's own texts say that it never refuses a valid push (IS-036, IS-042, IS-120), and three documents plan its installation after a dry run (IS-189, IS-197, IS-205); then the case arises with the first push, as a false "WOULD REJECT" in the dry run and as a refusal afterwards; (c) holds. Both stated; not given.
+===
+SD-07 ||| as installed (reading 1) nothing is refused before the push, ||| without the hook (reading 1) nothing is refused before the push,
+===
+SD-08 ||| The marker holds the code of the failed step. INTERPRETATION: the officer shows a job judged by its marker as FAILED with the code, a job judged by its heartbeat as MISSED; neither names the cause, and the job's own log is empty. ||| The marker, where the line has one (17 of the 41), holds the code of the failed step. INTERPRETATION: while the fault lasts, the officer and the drift check do not start either, because their lines have the same prefix; then only the watchdog can speak, which was made for a "broken shared env" (IS-108) and names `.env` in its alert, if it is installed (CW-15, SD-15). When the fault has passed before the evening, the officer shows a job judged by its marker as FAILED with the code and a job judged by its heartbeat as MISSED; no report names the cause, and the job's own log gets no line.
+===
+SD-08 ||| the failure itself is noticed, its reason is not; it concerns all Python jobs at once, because all load the same file. ||| a passing fault is noticed, its reason is not; a lasting one is noticed by the watchdog alone, if it is installed; it concerns all Python jobs at once, because all load the same file.
+===
+SD-08 ||| A03 E-44 (the folder `logs/`); SD-31. ||| A03 E-44 (the folder `logs/`); SD-31, JR-11.
+===
+SD-09 ||| — `critical: true` promises a message on success and on failure, but only two of the nine critical jobs can send one, and the watchers do not ask for the flag (ISSUE) ||| — `critical: true` promises a message on success and on failure, but the flag brings one for two of the nine critical jobs only; five have a message of their own whatever the flag says, the two backups have none, and the watchers do not ask for the flag (ISSUE)
+===
+SD-09 ||| For `db_backup`, `analytics_backup`, `auto_refresh_token`, `cron_officer_briefing`, `eod_verify`, `eod_broker_reconcile` and `system_manager_eod` the flag sends nothing; some of them have a message of their own. ||| For `db_backup` and `analytics_backup` no message exists. `auto_refresh_token`, `cron_officer_briefing`, `eod_verify`, `eod_broker_reconcile` and `system_manager_eod` send one of their own when a run is completed, whatever the flag says; apart from the token refresh, which reports its failures as CRITICAL, a run that ends early sends none.
+===
+SD-09 ||| (a) fails for the seven jobs (they never call the timer); ||| (a) fails for the other seven jobs (they never call the timer);
+===
+SD-09 ||| not minor: a reader of the registry or of the guide expects a message that seven of nine critical jobs do not send. ||| not minor: a reader of the registry or of the guide expects a message on every failure; the two backups send none at all, and four others none when a run ends early.
+===
+SD-09 ||| A12 EJ-09 (the alert level of two of the jobs) and the hand-off row ||| A12 EJ-09 (kept: the two end-of-day checks send INFO and do not use the timer) and the hand-off row
+===
+SD-10 ||| "the script self-skips on NSE holidays" (IS-173), which the audit of 16-Jul-2026 calls "decorative" (IS-220); ||| "the script self-skips on NSE holidays" (IS-173), which the audit of 16-Jul-2026 calls "decorative" (IS-220); the briefing's time, "earliest the EOD report fires" and "fire +N min after the last expected job" (IS-028);
+===
+SD-10 ||| the crontab line of the officer is written by hand in REG, not derived; ||| the crontab line of the officer is written by hand in REG, not derived; the briefing's time, the evening floor and the gap are used only when a report for another date is simulated (OFF L925-927, L939-940), so a change of them moves no scheduled report;
+===
+SD-10 ||| `market_day_only` is read by no production code, the skip is each job's own (HB-S007); ||| `market_day_only` is copied by the one-time `--bootstrap` (GEN L192, L260) and has no effect on any run, the skip is each job's own (HB-S007);
+===
+SD-10 ||| INTERPRETATION: `--bootstrap`, the step that once made this registry from a live crontab, would stop at the baseline, because the disabled `daily_report` has no line (GEN L262-282). ||| INTERPRETATION: `--bootstrap`, the step that once made this registry from a live crontab, would stop at the baseline, as its text wants for a job without a live line (IS-339), because the disabled `daily_report` has none (GEN L262-282).
+===
+SD-10 ||| OFF L144-151, L424-426. ||| OFF L68-72, L144-151, L424-426, L924-927, L939-940.
+===
+SD-10 ||| - **Evidence:** DG-S017, DG-S019, DG-S025; HB-S007. ||| - **Evidence:** DG-S017 to DG-S019, DG-S025; HB-S007.
+===
+SD-10 ||| KNOWN DEFECT considered: (a) fails (the fields and the option have no code). Not given. ||| KNOWN DEFECT considered: (a) fails (the fields and the option have no code); for the three settings of the officer (b) fails (a gate that is by its own text a stub). Not given.
+===
+SD-11 ||| — The pre-flight starts two scheduled jobs again by another route than the declared line: another interpreter name, the caller's folder and environment (ISSUE) ||| — The pre-flight starts two scheduled jobs again by another route than the declared line: with the `python` of the search path instead of the declared interpreter (ISSUE)
+===
+SD-11 ||| FACT: the repair starts `python` from the search path in the caller's folder, with a limit of 120 seconds of its own and a wait of 30 seconds; after 30 seconds the repair counts as failed while the program goes on (DG-S061). Whether a program named `python` exists in cron's search path on that machine, and which one, is UNKNOWN / NOT ESTABLISHED. The run writes the job's normal heartbeat and no marker (JR-14). ||| FACT: the repair starts `python` from the search path, with a limit of 120 seconds of its own and a wait of 30 seconds; after 30 seconds the repair counts as failed while the program goes on (DG-S061; for the token A04 TT-05). When cron starts the phase, the crontab sets no search path, and whether a program named `python` exists there, and which one, is UNKNOWN / NOT ESTABLISHED; when the trading process starts it, its unit names the project's interpreter first. Folder and `.env` are the same on both routes. The run writes the job's normal heartbeat (JR-14).
+===
+SD-11 ||| if the name does not resolve, there is none. ||| if the name does not resolve under cron, there is none.
+===
+SD-11 ||| A04 TT-05 (the time limits of the token repair, kept), TT-48; ||| A04 TT-05 (kept: the time limits and the `python` of the search path for the token repair; new here are the instrument refresh and the comparison with the declared line), TT-48;
+===
+SD-12 ||| FACT: the first step was made (29-Aug-2026 by the comment), the second was not: the line is still there at the baseline. ||| FACT: the runbook's first two steps were made (the second is the officer's list `_PENDING_REDESIGN_JOBS`, OFF L65, which is empty), the third was not: the line is still there at the baseline.
+===
+SD-12 ||| when `daily_report` is retired, set `enabled: false` and "remove the daily_report.xlsx _check(...) line in scripts/system_manager.py" (IS-203); ||| when `daily_report` is retired, set `enabled: false`, take it out of the officer's list and "remove the daily_report.xlsx _check(...) line in scripts/system_manager.py" (IS-203);
+===
+SD-13 ||| a script named as the filler of `daily_symbol_stats` does not exist; ||| the checkpoint is declared at 16:00 Indian time, not at 10:00 of a machine on UTC (A03 Z-16); the system manager runs before the officer's evening report, not after it; the retired report still stands as a run at 16:05 in its own head, in the comment of `daily_trade_review` (REG L556-560) and in `core/config_loader.py` L70; a script named as the filler of `daily_symbol_stats` does not exist;
+===
+SD-14 ||| a daily review at 16:00 and the Excel report at 16:05 ||| a daily review at 16:00 or 16:05 and the Excel report at 16:05
+===
+SD-14 ||| neither REG nor CRON holds a line of the private tool. INTERPRETATION: ||| neither REG nor CRON holds a line of the private tool. HISTORICAL: the committed crontab held the four lines from 23-Jun to 04-Aug-2026 (commits 9513b0d and 71f331b). INTERPRETATION:
+===
+SD-15 ||| HISTORICAL pointers: equality on 23-Jun and in August 2026; on 29-Aug-2026 the machine still held ||| HISTORICAL pointers: equality recorded several times from 23-Jun to 06-Aug-2026; on 05-Jul-2026 only the post-receive hook was present and the watchdog's timer active; on 01-Aug-2026 the same hook equal to its file and the guard before the push "UNARMED" (IS-334); on 29-Aug-2026 the machine still held
+===
+SD-15 ||| - **Evidence:** DG-S045 to DG-S047, DG-U01; SI-S050. ||| - **Evidence:** DG-S045 to DG-S047, DG-U01; SI-S050; `docs/audit/audit_05jul2026.md` L179-180, L192; `docs/audit/integrity_audit_2026.md` L3088-3092.
+===
+SD-32 ||| MATCH; A16; that the job still counts as due: SD-04, CW-17 ||| MATCH; A16; that a live line of the disabled job passes unseen: CW-09; that the job still counts as due: SD-04, CW-17
+===
+SD-33 ||| on a difference or a failed generation a warning and no installation. INTERPRETATION: replacing ||| on a difference a warning and no installation; a failed generation gives an empty text and so counts as a difference, unless the committed file is empty too: then the hook hands the empty file to `crontab`, because it never reads the generator's exit code. INTERPRETATION: replacing
+===
+SD-34 ||| PCM L24-29: it generates CRON again and adds it to the commit; when the generator fails, the commit stops ||| PCM L24-29: in a clone into which it was copied (L4), it generates CRON again from the working copy and adds it to the commit; when the generator fails, the commit stops. INTERPRETATION: a commit that takes only a part of the changes of REG gets a CRON that does not fit it (SD-06)
+===
+SD-35 ||| these, and also a missing or unreadable file, an unknown field, a wrong type, a word outside its list and a wrong `officer` block, each as an error of its own kind | DG-S011 | MATCH; A16; what it does not check: SD-03, SD-10; the generator's own loader: SD-01 ||| these, and also an unreadable file, an unknown field, a value that cannot be converted to its type, a word outside its list and a wrong `officer` block, all as one kind of error; a missing file as another; a top level that is no mapping or a file that is not UTF-8 ends in an error outside the loader's own | DG-S011, DG-S012 | MATCH; A16; what it does not check: the agreement of the fields (SD-03) and, without effect at today's values, a missing `cron_expression` or `command`, an unreadable time, a marker of two jobs, a key that stands twice, a script that does not exist, and three officer settings that fall back without a message (DG-S012); the generator's own loader: SD-01
+===
+SD-37 ||| both do that and end with 1 on a difference; ||| both do that and end with 1 on a line that differs; the gate lets a missing line of `sentinel_retention` pass, which it only reports (L347-356), and neither looks at the `SHELL` line (L141);
+===
+SD-38 ||| a shell line whose file is missing ends without an error ||| the deleting shell lines end without an error when there is nothing to delete; what the two copying lines return without their database is not established (section 13.1)
+===
+SD-41 ||| REG L22-155: ||| REG L22-154:
+===
+SD-42 ||| is "still runnable by hand" (IS-012); the retention decision wanted "NO cron change" (IS-251) ||| is "still runnable by hand" (IS-012)
+===
+SD-43 ||| MATCH; A16; settings without effect: SD-10; that the line is not derived from the rule: SD-03 ||| MATCH for the values and the sum; A16; settings without effect, and that the line is not derived from the rule: SD-10

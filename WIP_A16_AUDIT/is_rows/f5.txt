@@ -8,3 +8,4 @@ IS-125 | POST L13-20 | "this file and the armed hook must stay byte-identical"; 
 IS-126 | POST L22, L33-37 | "A crontab swap does NOT disrupt in-flight jobs"; on a difference "crontab NOT installed"
 IS-127 | `deploy/systemd/cron-watchdog.service` L1-8 | "NOT installed by default"; "assert cron_officer_eod + check_cron_drift ran today"
 IS-128 | `deploy/systemd/cron-watchdog.timer` L1-4 | 19:30, "after cron_officer_eod 18:50 + check_cron_drift 18:00"; "Persistent=true catches a missed run after downtime"
+IS-338 | PRE L51 | the hook before a push lets a commit pass that lacks the registry: the "push doesn't touch cron"

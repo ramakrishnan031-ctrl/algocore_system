@@ -1,0 +1,31 @@
+# 2.8 The configuration guide, the maps and the project descriptions
+IS-170 | `docs/CONFIG_GUIDE.md` L481-486 | the registry is "the authoritative list of all cron jobs"; the crontab "is generated from this file"; "never hand-edit the crontab"
+IS-171 | `docs/CONFIG_GUIDE.md` L488-489 | to change a job: edit, regenerate, then install by hand with "crontab deploy/cron/trading-system.cron"
+IS-172 | `docs/CONFIG_GUIDE.md` L491-492 | "critical: true" means "a SUCCESS run also alerts (and FAILED always alerts)"
+IS-173 | `docs/CONFIG_GUIDE.md` L493 | "market_day_only: true" means "the script self-skips on NSE holidays (emits a SKIPPED heartbeat)"
+IS-174 | `docs/CONFIG_GUIDE.md` L494-495 | `cadence` "drives 'is it due today'"; "the Cron Officer / drift checker expect a heartbeat when due"
+IS-175 | `docs/CONFIG_GUIDE.md` L497-500 | FIX-189: without bash and `. ./.env` "every job dies silently. Enforced by a unit test"
+IS-176 | `docs/CONFIG_GUIDE.md` L502-504 | the holiday calendar: "Update it at year-end / when NSE revises the calendar"
+IS-177 | `docs/CONFIG_GUIDE.md` L516-517 | "7-day retention (cron 01:00 / 01:05 / 02:00)"; "DB row pruning + Sunday VACUUM"
+IS-178 | `docs/CONFIG_GUIDE.md` L535-536 | "every monitored cron emits a heartbeat"; the drift check and the officer "alert if an expected job goes silent"
+IS-179 | `docs/CONFIG_GUIDE.md` L537-539 | the system manager at 18:45 "can trip tomorrow's SOFT_KILL on a real violation"
+IS-180 | `docs/chatgpt_project_clarification.md` L300-303 | the registry is "the executable source of truth for cron"
+IS-181 | `docs/chatgpt_project_clarification.md` L310-312 | the live crontab "must NEVER be manually edited"; "post-receive auto-installs"; "Manual edits drift and get overwritten"
+IS-182 | `docs/SYSTEM_MAP.md` L427 | the hook installs the crontab only when it equals the generated text, "else WARNs + skips — self-protecting"; the comparison before a push is "DEFERRED — NOT installed"
+IS-183 | `docs/SYSTEM_MAP.md` L432-434 | any process that opens the database with newer code migrates it; the officer opens it "at 09:20 + hourly"
+IS-184 | `docs/SYSTEM_MAP.md` L612-647 | the list of scheduled jobs of that time, with `reports/daily_review.py` at 16:00 and the daily Excel report at 16:05
+IS-185 | `docs/SYSTEM_MAP.md` L649-652 | "Self-maintaining": live equals canonical equals generated; "43 command-lines as of 29-Jun"; `check_cron_drift.py` "is the bidirectional content-pass drift check"
+IS-186 | `docs/SYSTEM_MAP.md` L660 | the alert watcher is one process that polls every 60 seconds by default
+IS-187 | `docs/SYSTEM_MAP.md` L663 | the watchdog: "asserts cron_officer_eod + check_cron_drift both heartbeated today, else a CRITICAL sentinel"; it "can't fail the way a dead crond / broken shared-env cron would"
+IS-188 | `docs/SYSTEM_MAP.md` L411-421 | the four lines of the private tool are "in the live crontab only"; a new installation of the canonical file "would drop them"
+IS-189 | `docs/SYSTEM_MAP.md` L1417 | 23-Jun-2026: "single executable source of truth"; equality in four places; the comparison before a push: "arm later via dry-run"; "Until armed, post-receive still keeps a bad canonical off the live crontab — it just won't reject the push"
+IS-190 | `docs/SYSTEM_MAP.md` L1581-1586 | 21-Jun-2026: "Rama signed off the HTML samples"; "a broken/unwritable data_store/cron_marks dir does NOT alter the job's captured exit"
+IS-191 | `docs/SYSTEM_MAP.md` L1603-1613 | 20-Jun-2026: `build_report` "classifies EVERY job due today by detection method"; "missing → NO_SIGNAL, never a false CRITICAL"
+IS-192 | `docs/SYSTEM_MAP.md` L1617-1619 | "EOD always emails; morning briefing emails during the ban, else Telegrams"
+IS-193 | `docs/SYSTEM_MAP.md` L1973-1978 | 18-Jun-2026: "single source of truth, 30 jobs"; "Universal heartbeats via HeartbeatTimer(alert=True)"; a guard for holidays
+IS-194 | `docs/SYSTEM_MAP.md` L1983-1986 | FIX-189: under dash "the bare . .env in every market job failed"; the earlier proof "had only ever been exercised via a manual bash run"
+IS-195 | `docs/SYSTEM_MAP.md` L1411 | 24-Jun-2026: the officer's CRITICAL briefing no longer leaves a raw sentinel; `_send_telegram_md` "now passes write_sentinel=False"
+IS-196 | `PATHS.md` L605 | "`expected_heartbeat_jobs` now skips disabled jobs (no false MISSED for the retired daily_review)"
+IS-197 | `PATHS.md` L612-616 | generator, canonical file, live crontab equal; the generator's options "--gate", "--selftest", "--bootstrap", "--check"; the comparison before a push "would hard-reject a push whose canonical != generate"
+IS-198 | `PATHS.md` L247 | "44 command-lines" on 30-Jun-2026
+IS-199 | `PATHS.md` L618 | the watchdog "asserts cron_officer_eod+check_cron_drift heartbeated → CRITICAL sentinel (cron-independent) if not"

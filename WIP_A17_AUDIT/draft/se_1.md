@@ -4,19 +4,19 @@
 - **Intended behaviour and source:** too many sessions are to raise an alert (IS-071); "A raw scp run without a token is caught by the auditd bypass check" (IS-081), and CPG and CGD rely on it (IS-083, IS-086); the check itself is "Best-effort: silently no-ops if auditd/ausearch is unavailable" (IS-068). HISTORICAL.
 - **Actual code path:** SEV L19-21, L28; SMN L302-323, L342-364, L537-549, L772-794, L824-865.
 - **Actual behaviour and effective value:** FACT: the unit sets `NoNewPrivileges=true`; the functions call `sudo -n` and turn each failure into an empty list, without a line in the log. INTERPRETATION, by the manuals of systemd, sudo and the Linux kernel: a process with this flag and its children cannot become `root` through `sudo`. Under the committed unit check 7 then always counts zero, check 9 finds no copy, and the pass ends with the last-run file "clean" and a fresh state file, which four readers take as a sign of health (SG-S070, SG-S072). FACT: check 9 also moves its mark forward when the question failed, so the copies of that time are never looked at later.
-- **Evidence:** SG-S022, SG-S024, SG-S072, SG-S083; own reading of SMN L300-323, L824-865 and SEV.
+- **Evidence:** UL-S025; SG-S022, SG-S024, SG-S033, SG-S072, SG-S083; own reading of SMN L300-323, L824-865 and SEV.
 - **Result and classification:** ISSUE; KNOWN DEFECT contested. FACT; INTERPRETATION; HISTORICAL. (a) holds (two checks with their calls) and (b) holds by the manuals for each pass under this unit. Reading 1: the documented set-up is the committed unit, the settings file says without a condition that such a copy "is caught" and such a session count raises an alert; then (c) and (d) hold. Reading 2: the check's own text foresees that it does nothing when its source cannot be asked, so (d) fails for the copies; and texts of July 2026 show calls of `sudo` by the monitor's code that ran, and an outside place in its store (SG-S083), so that the installed unit may have differed and (c) is not established. Both stated; not given.
 - **Severity or impact:** two of the ten checks may never have worked under the service manager, with every sign of health; the copy protection then has no second line (SE-02).
 - **Owner:** A17.
 - **Cross-reference:** SG-P01; A03 E-13 and C-rows on rights (kept); SE-02, SE-13 (what was installed); UN-33.
-- **Rama:** the contested reading (section 10.2).
+- **Rama:** the contested reading (section 11.2).
 
 ##### SE-02 — A copy that a PC starts is said to be found afterwards; by the rules and the check as written it is not, for the present form of `scp`, for `rsync` without a user name, and for a copy whose options hold a certain letter (ISSUE)
 - **Area and flow:** copies from the machine to a PC that the PC starts; AUD L45-47; SMN L510-528.
 - **Issue category:** intended against actual (conflicting sources, IC-13); logic and calculation (the reading of options) (examined: consistency across components).
 - **Intended behaviour and source:** "A PC-INITIATED pull cannot be intercepted here -- security_monitor's auditd bypass check detects those" (IS-083); "detected post-hoc" (IS-086); inbound pushes do "NOT false-fire" (IS-069); against it the map: the newer `scp` "may evade" the rule (IS-152), and only "detect+alert" was wanted for a pull (IS-149) (IC-13). HISTORICAL.
 - **Actual code path:** AUD L45-47; SMN L510-528, L824-865.
-- **Actual behaviour and effective value:** INTERPRETATION, by the release notes of OpenSSH: since version 9.0 `scp` uses the SFTP protocol; the machine then runs the server's SFTP part, which none of the three rules names, so there is no record to look at. FACT: for `rsync` only `user@host:` or `::` counts as a copy to the outside; `host:/path` and the server form that a PC starts do not. FACT: for `scp` a word of options with a `t` in it counts as inbound, `-oPort=…` or `-lt` too, and one with an `f`, such as `-rf`, as outbound. FACT: a copy that brings a file in counts as outbound when it names a remote source. FACT: when the check is asked after a gap of more than about ten minutes, the older records are not read.
+- **Actual behaviour and effective value:** INTERPRETATION, by the release notes of OpenSSH: since version 9.0 `scp` uses the SFTP protocol; the machine then runs the server's SFTP part, which none of the three rules names, so there is no record to look at. FACT: for `rsync` only `user@host:` or `::` counts as a copy to the outside; `host:/path` and the server form that a PC starts do not. FACT: for `scp` a word of options with a `t` in it counts as inbound, `-oPort=…` or `-lt` too, and one with an `f`, such as `-rf`, as outbound. FACT: a copy that brings a file in counts as outbound when it names a remote source. INTERPRETATION, by the manuals of the log-in service and of `rsync`: CGD's sentence that a copy started by a PC runs "the real binary by absolute path" and never meets the wrapper holds for the SFTP service only; `rsync` and the older `scp` are looked up in the search path of the session, so they can meet the wrapper and be refused, in both directions (SG-S055). FACT: when the check is asked after a gap of more than about ten minutes, the older records are not read.
 - **Evidence:** SG-S022, SG-S023, SG-S055, SG-S067.
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (d) fails, because the map says itself that the newer copy may pass unseen and put the better record off; (c) is not established, since the version on the machine is unknown (SG-U03). Not given.
 - **Severity or impact:** the text of the gate and of the settings promises more than the machine can see; whoever holds a log-in key can copy without a trace in the copy record.
@@ -30,12 +30,12 @@
 - **Intended behaviour and source:** "It ALWAYS sends a Telegram so a re-baseline can NEVER happen silently" (IS-074); on the other side the mode is to "capture current state as known-good (no alerts). Run once at setup." (IS-063); it is to be run "After ANY legitimate SSH key rotation" (IS-072), as it was in July 2026 (IS-197). HISTORICAL.
 - **Actual code path:** ASK L107-139; SMN L1300-1333, L1376-1382.
 - **Actual behaviour and effective value:** FACT: the second process runs all ten checks, stores the present content of each watched file, each address of the whole log-in log and the present switch of the copy protection as known, and drops the findings. The message to Rama names the keys only; the findings that were dropped are written nowhere, and ASK prints "ok" for the second process. FACT: a change of the trading unit, of the log-in settings or of the settings file that fell into the time since the last pass, or into a longer stop of the monitor, is then never reported. INTERPRETATION: with the unit's passes one minute apart the window is short; it is long when the monitor was stopped, which is when an approval by hand is likely.
-- **Evidence:** SG-S010, SG-S046, SG-S047; own reading of ASK L107-139.
+- **Evidence:** SG-S010, SG-S034, SG-S046, SG-S047; own reading of ASK L107-139.
 - **Result and classification:** ISSUE; KNOWN DEFECT contested. FACT; INTERPRETATION; HISTORICAL. (a) and (b) hold: whenever another change is waiting, it is accepted without a word. Reading 1: "a re-baseline can NEVER happen silently" covers what the step does, and it re-baselines everything; then (c) and (d) hold. Reading 2: the sentence means the keys, for which the message is sent, and the text of `--baseline` wants no alerts; then (d) fails. Both stated; not given.
 - **Severity or impact:** a change that should raise a CRITICAL message can pass for good through the very step that follows a suspicious or a rightful change of keys.
 - **Owner:** A17.
 - **Cross-reference:** SG-P03; A03 G-08 (two runs at one time, and a damaged state that is accepted silently: kept); SE-05, SE-06; SG-P12.
-- **Rama:** the contested reading (section 10.2).
+- **Rama:** the contested reading (section 11.2).
 
 ##### SE-04 — The watched list leaves out most of what decides how the machine runs, among it the controls' own files, and one of its CRITICAL entries can never raise a message (ISSUE)
 - **Area and flow:** the list of watched files (SEC L125-134), check 6, the switch check and the audit rules.
@@ -43,7 +43,7 @@
 - **Intended behaviour and source:** the files are compared by content (IS-073), with severities by file (IS-061); the audit rules are the record of who and when (IS-097); the map calls the two together the integrity watch (SG-S080). No source says that the list is complete or why a file is left out; Rama's input for the new system: "Need a broader check & alert required" (IS-235). HISTORICAL.
 - **Actual code path:** SEC L125-134; SMN L721-769, L797-821; AUD L15-34.
 - **Actual behaviour and effective value:** FACT: not in the list: the units of the token watcher, alert watcher, watchman, watchdog and dashboard; the folders of additions, whose files change a unit without changing the listed one; the folder of `sudo` rules; the hooks; the crontab; the script that `root` runs; the ban and audit settings; the closed hours, permission time and session limit in `config/security.yaml`; the monitor, the gate, the wrapper and its links, and the files below `data_store/security/`, which are believed as they are found: a permission or a list of accepted keys written by hand counts. The audit rules record some of these and nobody reads those records. FACT: `/etc/sudoers` stands in the list as CRITICAL; the program's own comment says that the unit's user cannot read it, it is skipped, and the name goes to a place in the state file that nothing reads.
-- **Evidence:** SG-S017, SG-S031, SG-S058, SG-S067 to SG-S069; UL-S055.
+- **Evidence:** SG-S017, SG-S031, SG-S040, SG-S058, SG-S067 to SG-S069; UL-S055.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered, for the entry of `/etc/sudoers`: (d) fails (the program's text says that it "stays skipped"). Not given; for the files outside the list no mechanism exists.
 - **Severity or impact:** a change of a file that starts programs as `root` or that switches a control off can go unseen; the additions to the trading unit that legacy texts describe were of this kind.
 - **Owner:** A17 (the program and the rules); A02 (the settings file).
@@ -95,7 +95,7 @@
 - **Intended behaviour and source:** "every off-box copy leaves a deliberate, attributable trail" (IS-084); a permission for 15 minutes (IS-085); more sessions than the limit raise an alert, never a block (IS-071), while at the gate they refuse the copy (IS-082). How long the record of copies was to be kept, and whether a copy of the backups off the machine was intended, is OPEN (IS-239, IS-244). HISTORICAL.
 - **Actual code path:** CPG L118-165, L201-242; RCP L46-99; CGD L25-37; SMN L776-793.
 - **Actual behaviour and effective value:** FACT: the permission holds an ID, a reason that may be missing, a user and two times; it names no target, file, direction or number. During its time each copy by each user who can run the gate passes, and the monitor leaves out every copy of that time, those that pass by the wrapper too. The user is noted from a name in the environment. FACT: the gate counts different addresses, the monitor connections, both with the limit 2; three sessions from one PC are an alert for the one and one address for the other. FACT: where `sudo` gives no answer the gate counts zero and its third rule lets pass. FACT: a copy that brings a file in is refused under the same rules as one to the outside, although the text speaks of outbound copies.
-- **Evidence:** SG-S022, SG-S051 to SG-S056.
+- **Evidence:** SG-S022, SG-S029, SG-S040, SG-S051 to SG-S056.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT: not considered (the parts do what their steps say; the width contradicts no source in words).
 - **Severity or impact:** the trail names who asked and why, not what left; one permission covers more than one copy.
 - **Owner:** A17.
@@ -128,17 +128,17 @@
 - **Cross-reference:** SG-P10; SE-01 (whether check 7 ever counted under the unit).
 - **Rama:** not needed.
 
-##### SE-11 — If the settings of the monitor cannot be read, it goes on with built-in values that hold no accepted key, and the test for a foreign key falls away with one line in the journal (ISSUE (latent))
-- **Area and flow:** SMN L118-183, L186-210, L654-662; the readers of the same file in A15 and A20.
+##### SE-11 — When the monitor cannot read its settings or the log-in log, it goes on with nothing to compare, leaves one line in the journal and calls the pass clean (ISSUE (latent))
+- **Area and flow:** SMN L118-210, L654-662, L1279-1333; the readers of the same settings file in A15 and A20.
 - **Issue category:** failure handling; consistency across components (examined: intended against actual).
-- **Intended behaviour and source:** "an empty allow-list makes check_authorized_keys skip the unexpected-key test entirely"; "silently disabling the check is worse than a wrong value" (IS-072); the program "NEVER crashes its caller" (IS-060). HISTORICAL.
-- **Actual code path:** SMN L132, L177-183, L198-210, L654-662.
-- **Actual behaviour and effective value:** FACT: a damaged or missing settings file gives a warning or an error line in the log, no message, and values without an accepted key. If the operator's own list exists it still fills the gap; if that is missing or damaged as well, the test is left out without a word. In the same case the evening check takes the switch as on, and the check before the market calls it a failure (SG-S071, SG-S073). That the file is read without validation, and the default list without the log-in drop-in, is A02 F-07 and stays there.
-- **Evidence:** SG-S011, SG-S012, SG-S071, SG-S073.
-- **Result and classification:** ISSUE (latent: it needs a damaged or missing file). FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails in part (the program's rule is to go on), and (a) fails for a missing list (no mechanism reports it). Not given.
-- **Severity or impact:** the strongest of the monitor's tests can be off while it reports itself as clean.
-- **Owner:** A17; A02 (the file).
-- **Cross-reference:** A02 F-07 (kept); SE-05; SG-P05.
+- **Intended behaviour and source:** "an empty allow-list makes check_authorized_keys skip the unexpected-key test entirely"; "silently disabling the check is worse than a wrong value" (IS-072); on the other side the program "NEVER crashes its caller" (IS-060). For a log that cannot be read no source was found. HISTORICAL.
+- **Actual code path:** SMN L132, L177-183, L198-210, L654-662, L1300-1305, L1328-1333.
+- **Actual behaviour and effective value:** FACT, the settings: a damaged or missing file gives a warning or an error line in the log, no message, and values without an accepted key. If the operator's own list exists it still fills the gap; if that is missing or damaged as well, the test for a foreign key is left out without a word. In the same case the evening check takes the switch of the copy protection as on, and the check before the market calls it a failure. FACT, the log: when it cannot be read, checks 2 to 5 work on an empty list and find nothing. FACT, in both cases and when a check ends with an error: the last-run file gives the full number of checks and "clean", because the number is the length of the list. That the settings are read without validation is A02 F-07 and stays there.
+- **Evidence:** SG-S011, SG-S012, SG-S014, SG-S030, SG-S071, SG-S073; own reading of SMN L1295-1333.
+- **Result and classification:** ISSUE (latent: it needs a file that is damaged, missing or not readable). FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails in part (the program's rule is to go on), and (a) fails for the silence (no mechanism reports it). Not given.
+- **Severity or impact:** the strongest of the monitor's tests, or all tests of log-ins, can be off while it reports itself as clean.
+- **Owner:** A17; A02 (the settings file).
+- **Cross-reference:** A02 F-07 (kept); SE-01, SE-05.
 - **Rama:** not needed.
 
 ##### SE-12 — Several of the monitor's rules for reading text cut or widen what they compare: the names of conditions, IPv6 addresses and `sudo` commands (ISSUE; KNOWN DEFECT contested)
@@ -152,7 +152,7 @@
 - **Severity or impact:** a second foreign key, a log-in or a command that should be reported can pass as known.
 - **Owner:** A17.
 - **Cross-reference:** SE-05, SE-30; SG-P05.
-- **Rama:** the contested reading (section 10.2).
+- **Rama:** the contested reading (section 11.2).
 
 ##### SE-13 — Which of the security controls were in force on the machine is not established (UNKNOWN / NOT ESTABLISHED)
 - **Area and flow:** the watcher's unit, the wrapper, the log-in, ban and audit settings and the files under `data_store/security/` at the baseline.

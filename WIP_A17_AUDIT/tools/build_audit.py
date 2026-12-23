@@ -118,6 +118,7 @@ A02T=open(sorted(glob.glob(glob.glob(TW+'/A02_*')[0]+'/A02_AUDIT*.md'))[0],encod
 def earlier(p):
     s=' '.join(rec[r]['body']+' ' for r in order if r[:2]==p)+' '.join(' '.join(c) for m,c in mat.items() if m[:2]==p)
     s=re.sub(r'`[^`]*`',' ',s)
+    s=re.sub(r'\bQ-\d\d \(section',' ',s)
     cur=None; out={}; op=set()
     for m in re.finditer(r'\b(A(?:0\d|1[0-36])-\d\d)\b|\b(A(?:0\d|1[0-36]))(?= )|\b((?:UN|DH|SE|DD|UL|HD|SG|DK|FI|PI|KD|IA|BL|M)-[A-Z]?[A-Z0-9-]*\d+)\b|\b(IS|IC|SN|D|L|OP|FIX)-?\d+|\b([A-Z]{1,3}-?\d+[a-z]?)\b|([.;]) |\bassumption (A\d\d)',s):
         if m.group(1): (op.add(m.group(1)) if m.group(1) in oids else print('BAD OIR',m.group(1),p)); cur=m.group(1)[:3] if False else cur

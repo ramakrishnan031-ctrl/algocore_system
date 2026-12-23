@@ -9,7 +9,7 @@
 - **Severity or impact:** the first start after such a push fails or runs on versions that were not tested; in April 2026 a missing package stopped the service before the market opened (HD-S031, HISTORICAL).
 - **Owner:** A17 (the lists and the route); A01 (the start check); A04 and A05 (the two texts).
 - **Cross-reference:** HD-P04, DK-P02; A01 W-24, A04 CL-18 (kept); DD-03, DD-10; DH-08.
-- **Rama:** Q-04 (section 10.1).
+- **Rama:** Q-04 (section 11.1).
 
 ##### DD-02 — Two packages that the programs import stand in no list; without one of them the two clock checks marked CRITICAL are skipped, without the other false numbers are stored (ISSUE)
 - **Area and flow:** `ntplib` and `psutil`; REQ; the checks before the market (A20) and the metrics program (A15).
@@ -61,7 +61,7 @@
 - **Severity or impact:** a person who follows it on the present machine sets the crontab and the firewall back to April and expects a protection of the port that does not exist; whether the port was protected otherwise is A06's record.
 - **Owner:** A17; A06 (the network path); A02 (the listener's setting).
 - **Cross-reference:** DK-P05; A02 X-01, A06 WI-09, WA-01 (kept); OIR A02-13, A06-06, A06-07 (not asked again); UN-02, UN-04, DD-06, DD-08; DH-09.
-- **Rama:** Q-05 (section 10.1).
+- **Rama:** Q-05 (section 11.1).
 
 ##### DD-06 — For a machine with chrony the guide gives a line that allows steps of the clock at any time and says that it forbids them (ISSUE (latent))
 - **Area and flow:** DEP L264-272.

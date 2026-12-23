@@ -9,7 +9,7 @@
 - **Severity or impact:** a push in market hours replaces the files under the running program: modules that are loaded later, the next cron jobs and the security watcher use the new code at once (HD-S025). Whether it ever happened is not established here.
 - **Owner:** A17 (hooks, guard); A16 (the comparison).
 - **Cross-reference:** HD-P01, HD-P07; IC-08; A16 SD-07; DH-02, DH-31, DH-10.
-- **Rama:** Q-02 (section 10.1).
+- **Rama:** Q-02 (section 11.1).
 
 ##### DH-02 — The closed time for a push is written in at least eight texts with different limits, and the two programs that know one use different rules (ISSUE)
 - **Area and flow:** MHG, DPF, and the rules for the operator.
@@ -22,7 +22,7 @@
 - **Severity or impact:** a person who follows the older text pushes into the hours in which the evening jobs run; at most times nothing would refuse it (DH-01).
 - **Owner:** A17.
 - **Cross-reference:** HD-P02; IC-07; DH-01, DH-06.
-- **Rama:** Q-02 (section 10.1).
+- **Rama:** Q-02 (section 11.1).
 
 ##### DH-03 — A checkout that fails is not noticed by the hook: the push ends with "Deployment complete." and the repository and the running folder no longer agree (ISSUE (latent))
 - **Area and flow:** POST L30-39 after the push was accepted.
@@ -61,7 +61,7 @@
 - **Severity or impact:** a safeguard with known gaps; what follows from them is not looked for (D-07).
 - **Owner:** A17.
 - **Cross-reference:** HD-P05; DH-34 (what it does as written).
-- **Rama:** the contested reading (section 10.2).
+- **Rama:** the contested reading (section 11.2).
 
 ##### DH-06 — A push that raises the version of the database closes it for every program that opens it through the store until the next start of the trading program in the closed hours, and neither hook looks at version, copy or time (ISSUE)
 - **Area and flow:** a push with a new version constant, the evening jobs after it, the next start.
@@ -100,7 +100,7 @@
 - **Severity or impact:** a machine that is rebuilt by the guide trades, but without its watcher, its copy protection, its ban and log-in settings, and nothing says so.
 - **Owner:** A17.
 - **Cross-reference:** HD-P09, SG-P07; UN-04, UN-05, UN-08; DD-01, DD-04, DD-05; A03 J-01, J-19, J-22 (kept).
-- **Rama:** Q-03 (section 10.1).
+- **Rama:** Q-03 (section 11.1).
 
 ##### DH-09 — Taking a deploy back rests on texts only: the quick way is undone by the next push, the guide's table knows neither packages nor the database, and older code refuses a database that has grown (ISSUE)
 - **Area and flow:** the return to an earlier commit after a bad deploy.

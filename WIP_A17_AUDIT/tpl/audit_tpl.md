@@ -17,7 +17,7 @@ This is the AUDIT of topic A17 (Document 04, section 4, step 6). It classifies; 
 
 ### 1.2 Scope
 
-- The 31 files of D-70 (A1), and in the files of other topics the fragments that call them, read their results, act on their units or give them their settings (the inventory, FI-S010).
+- The 31 files of D-70 (A1; FI-S001 to FI-S003), and in the files of other topics the fragments that call them, read their results, act on their units or give them their settings (the inventory, FI-S010, FI-S011).
 - The STUDY's 44 points and 19 UNKNOWN items (section 2.2), and the inherited items of the hand-off ledger (section 4).
 
 ### 1.3 Boundaries
@@ -69,7 +69,7 @@ The project's rule, word for word: "Never write passwords, API secrets, tokens, 
 
 {{T_POINTS}}
 
-PI-P01 to PI-P03 (the inherited items, the earlier findings that describe one mechanism from different sides, and the items whose only answer is what was installed) are section 4 and the cross-references of the records. ISSUE records that no point names: {{NOPOINT}}; they come from the texts (HD-S076, SG-S011, SG-S015, SG-S018, SG-S026, UL-S010, IC-18). The other records that a point does not list are MATCH rows for the rest of the scope.
+PI-P01 to PI-P03 (the inherited items, the earlier findings that describe one mechanism from different sides, and the items whose only answer is what was installed) are section 4 and the cross-references of the records. ISSUE records that no point names: {{NOPOINT}}; they come from the texts and the statements (UL-S010, UL-S011, HD-S076, SG-S011, SG-S014, SG-S015, SG-S018, SG-S026, IC-18). The other records that a point does not list are MATCH rows for the rest of the scope.
 
 ### 2.3 The direction's ten questions
 
@@ -98,7 +98,7 @@ The STUDY answers them as facts. This table shows where the AUDIT compares the a
 
 ## 4. Inherited items: A17's side
 
-The hand-off ledger (`evidence/A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md`) lists every item with its recorded classification and status. This section adds only the A17 record that answers it. No earlier record is changed, re-classified or counted again. The groups of the ledger overlap; no total is given (D-70, A2).
+The hand-off ledger (`evidence/A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md`) lists every item with its recorded classification and status (PI-S001 to PI-S006, PI-S020, PI-S021, PI-S030). This section adds only the A17 record that answers it. No earlier record is changed, re-classified or counted again. The groups of the ledger overlap; no total is given (D-70, A2).
 
 ### 4.1 The items that needed a result of their own (disposition A)
 
@@ -178,7 +178,7 @@ As in section 5.4, for this part: {{SE_EARLIER}}.
 
 ### 7.5 Hand-offs
 
-A02: the list of watched files and the reading without validation (SE-04, SE-11); the address of the outside service, which stands in no register (SE-10). A14: the notifier's answer "success" when it is switched off (SE-06). A15: the readers that take a fresh file for a working monitor, and "clean" after a reported change (SE-01, SE-05). A19: no test covers the scripts and settings under `deploy/security/`, ASK, RCP and the call of CPG by the wrapper, and none reads SEV together with SMN (SG-P11). A20: the check that takes "activating" for healthy (SG-S073; SE-01).
+A02: the list of watched files and the reading without validation (SE-04, SE-11); the address of the outside service, which stands in no register (SE-10). A14: the notifier's answer "success" when it is switched off (SE-06). A15: the readers that take a fresh file for a working monitor, and "clean" after a reported change (SE-01, SE-05). A19: no test covers the scripts and settings under `deploy/security/`, ASK, RCP and the call of CPG by the wrapper, and none reads SEV together with SMN (SG-P11; SG-S075). A20: the check that takes "activating" for healthy (SG-S073; SE-01).
 
 ## 8. Part DD — {{TITLE_DD}}
 

@@ -38,7 +38,7 @@ DK-P08 | DD-07
 DK-P09 | DD-08
 FI-P01 | section 3 and the intent-sources file
 FI-P02 | UN-08
-FI-P03 | section 8
+FI-P03 | section 9
 UL-U01 | UN-10
 UL-U02 | UN-10
 UL-U03 | UN-10

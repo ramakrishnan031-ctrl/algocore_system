@@ -1,0 +1,17 @@
+# 2.16 Approved project records and Rama's recorded answers
+IS-230 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L112 | Rama, 05-Nov-2026 (A01-04): "NO — repeated failures should not restart indefinitely; retain a start limit."; for the new system three attempts in total
+IS-231 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L82 | Rama, 05-Nov-2026 (A01-02): a missing credential name at a live start was meant to give "EXIT 5 (invalid configuration)"
+IS-232 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L187 | Rama, 05-Nov-2026 (A01-09): OPEN, whether a missing or broken holiday file was meant to stop the start
+IS-233 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L292 | Rama, 05-Nov-2026 (A01-16): OPEN for the lock beside the private folder for temporary files; for the new system "Use a reliable single-instance control."
+IS-234 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L352 | Rama, 05-Nov-2026 (A01-20): OPEN; "The deployment documents establish intended configuration only, not the actual historical VM state."
+IS-235 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L554 | Rama, 08-Nov-2026 (A02-09): OPEN; for the new system "Need a broader check & alert required"
+IS-236 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L614 | Rama, 09-Nov-2026 (A02-13): OPEN, whether the address of the listener was meant to rest on the token in the address alone
+IS-237 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L794 | Rama, 10-Nov-2026 (A03-04): OPEN, whether an automatic restart after 15:30 was meant to apply a new version of the database
+IS-238 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L809 | Rama, 10-Nov-2026 (A03-05): OPEN; accepted input: "A verified, recoverable backup is a mandatory precondition for any schema migration."
+IS-239 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L1424 | Rama, 11-Nov-2026 (A03-46): OPEN, among others for the retention of the record of copies
+IS-240 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L3103 | Rama, 19-Nov-2026 (A06-06): OPEN, how the requests reached port 5000
+IS-241 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L3118 | Rama, 19-Nov-2026 (A06-07): OPEN, which network path was intended; accepted input: "The future system should have one explicitly approved production network route."
+IS-242 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L4195 | Rama, 25-Nov-2026 (A07-29): OPEN, whether an environment file or an overlay that changed values existed
+IS-243 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L8440 | Rama, 23-Dec-2026 (A16-06): OPEN, neither reading of the guard before a push that would reject every push
+IS-244 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L1499 | Rama, 11-Nov-2026 (A03-51): OPEN, whether an off-box copy of the backups was intended
+IS-245 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L1469 | Rama, 11-Nov-2026 (A03-49): OPEN, for the parts of the monthly restore drill

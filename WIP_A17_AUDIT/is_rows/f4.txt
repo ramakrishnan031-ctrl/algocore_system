@@ -1,0 +1,30 @@
+# 2.9 The package lists and the guide DEPLOYMENT.md
+IS-100 | REQ L1-2 | "pinned runtime dependencies"; "Update pins after each venv rebuild; record exact versions from `pip freeze`"
+IS-101 | REQ L8, L12, L15 | kiteconnect: "DO NOT upgrade without full regression test"; pyotp: "verify vs `pip freeze` on venv rebuild"; waitress: "production WSGI server"
+IS-102 | RQD L3, L7, L21 | "Production VMs should NOT install this file"; "PINNED AND CAPPED"; "Do NOT relax these to `>=`"
+IS-103 | DEP L4-5 | "This file is the single point of truth for the post-F.1 deploy story"
+IS-104 | DEP L39, L68, L91 | "Pre-deploy diff check (MANDATORY)"; "Each step is idempotent"; "Units remain disabled and inactive at this point"
+IS-105 | DEP L115-117 | without `.env`: "the service will start but every broker/notify call fails with a cryptic `KeyError`"
+IS-106 | DEP L228 | starting on the arrival of the token "is NOT implemented"
+IS-107 | DEP L94-107; DEP L143-165 | the log rotation is installed by hand, with a dry run; the crontab is replaced by hand
+IS-108 | DEP L209-222 | taking back: a table with units, log rotation, crontab and two settings files; below it "git revert" and a push for the code
+IS-109 | DEP L243, L268, L272 | the clock: "slew mode required"; "`-1` as the second argument disables stepping after the initial sync"; "never step at runtime"
+IS-110 | DEP L300-301, L306-307 | the web server: the program "binds to" the loopback address, "localhost only"; "Do not expose this port directly to the internet"
+IS-111 | DEP L402-403 | "must be locked down before production use"; "before Week 2 of live trading"
+IS-112 | CFG L332-333 | the setting for the listener: it "relies on require_hmac=true plus firewall/security-group restrictions"
+IS-113 | CFG L336 | "require_hmac: false"
+# 2.10 The other guides
+IS-120 | `docs/06_deployment_guide.md` L7-13, L26-33 | the first set-up: Ubuntu 22.04 or later, ports 5000 and 8080, "python3.11", "timedatectl set-timezone Asia/Kolkata"
+IS-121 | `docs/06_deployment_guide.md` L48-60 | the names in `.env` and "chmod 600"
+IS-122 | `docs/06_deployment_guide.md` L174-200 | UFW opens 5000 and 8080; the hook "auto-deploys to the working directory"
+IS-123 | `docs/disaster_recovery.md` L189-227 | the rebuild: "Configure systemd service"; the hooks are "all git-tracked and re-installable"; the guard before a push "intentionally NOT installed"
+IS-124 | `docs/web_claude/05_deployment/step3_systemd_and_firewall.txt` L14-16, L374-375 | April 2026: "auto-start on boot, auto-restart on crash"; "Open firewall port 5000"; "after 3 failures in 300s, systemd stops trying. Good."
+IS-125 | `docs/web_claude/05_deployment/step3_systemd_and_firewall.txt` L348, L379 | "Do NOT `systemctl enable` either service"; the zone "Must show Asia/Kolkata"
+IS-126 | `docs/web_claude/05_deployment/fixes/fix4_requirements_split.txt` L22-23 | why the test packages have a list of their own: "tests don't run in production"
+IS-127 | `docs/CONFIG_GUIDE.md` L16-18 | "Changes apply on the next service restart — NOT immediately."; "`git push` deploys code/config to the VM but also does NOT restart."
+IS-128 | `docs/CONFIG_GUIDE.md` L15, L455, L744 | "Edit with"; "Durable: edit `trading-system.service` `ExecStart` to `--mode paper`"; "Tokens/chat IDs live in `.env` + the systemd drop-in, never in this file."
+IS-129 | `docs/web_claude/05_deployment/step2_vm_venv_and_first_run.txt` L14, L77-87 | April 2026: Python 3.14.3 for the environment of the machine of that time
+IS-130 | `docs/web_claude/05_deployment/step3_systemd_and_firewall.txt` L368-370 | April 2026, among the troubles of a start: "EnvironmentFile=... not found"; "Permissions must allow service user (ubuntu) to read."
+IS-131 | `docs/web_claude/06_live_operations/monday_paper_playbook.docx` par. 8, par. 147 | April 2026: "Do not push code during market hours. Not even a comment fix."; "NEVER git push during market."
+IS-132 | `docs/web_claude/05_deployment/step4a_systemd_restart_test.txt` L463-466 | April 2026, on a limit for the journal: "not our scope"
+IS-133 | `docs/CONFIG_GUIDE.md` L748-750 | "I want to silence all alerts temporarily"; "CRITICAL email sentinels are a separate path"

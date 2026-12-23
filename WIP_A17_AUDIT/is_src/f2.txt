@@ -1,0 +1,23 @@
+# 2.3 The hooks, their guard and the scanner
+IS-030 | POST | "AUTO-INSTALL the crontab"; "THIS IS THE LIVE HOOK"; "runs on every push to main: checkout, then crontab auto-install"
+IS-031 | POST | the file and the installed hook "must stay byte-identical"; "Nothing auto-installs this file"; "Editing without re-arming silently recreates the very drift this header documents"
+IS-032 | POST | "A crontab swap does NOT disrupt in-flight jobs"; "belt-and-suspenders: regen from the DEPLOYED registry, verify == deployed canonical"; the last line "Deployment complete."
+IS-033 | PRE | "NOT INSTALLED by default"; "Arm in DRY-RUN first"; "BREAK-GLASS (restore deploys instantly)"
+IS-034 | PRE | the crontab guard: a crontab edited by hand "is UN-PUSHABLE"; "blast-radius bound"; "push doesn't touch cron"
+IS-035 | PRE | the market-hours guard: "Rejects a push during 09:15-15:30 IST so a deploy cannot swap code under a live session"; "HARD reject and deliberately does NOT honour CRON_GUARD_DRYRUN"
+IS-036 | PRE | the older guard: "it had NEVER been live"; "A missing guard file FAILS OPEN"
+IS-037 | MHG | why before the push: "git ignores post-receive's exit status"; "leaving bare != tree: a half-deploy, which is worse than no guard at all"; "pre-receive rejects cleanly and nothing moves"
+IS-038 | MHG | "Holidays are deliberately NOT consulted"; "FAIL OPEN (allow)"; "an operational convenience, not a security control"
+IS-039 | PCM | the hook before a commit: "friction-remover so a normal commit never trips the pre-receive equality guard"; "BLOCK committing a real credential"; "Priority guard: runs first"
+IS-040 | SSC | the scanner: "Blocks a commit that stages a real credential"; "A real `.env` file must never be committed"; "PATTERN scan (any staged text file)"
+IS-041 | SSC | "FAIL CLOSED: an un-inspectable .xlsx is BLOCKED"; "Findings NEVER contain the secret value"; "Deliberately conservative to avoid false positives"
+# 2.4 The two deploy scripts
+IS-045 | DAS | "A LIGHTWEIGHT pre-deploy assertion — a tripwire, NOT a heavy gate. It BLOCKS a deploy only on a BLOCKER-class failure (database integrity · schema-version parity · trading/capital correctness)"
+IS-046 | DAS | "Monitoring / reporting / observability defects are WARNINGS that never block"; "DB reads are strictly READ-ONLY"
+IS-047 | DAS L5-20 | the end codes that the text lists: 0 and 2 only
+IS-048 | DPF | "operator preflight before any market-window-gated action (deploy / restart)"; "the VM is the AUTHORITATIVE clock and market-state source"
+IS-049 | DPF | "|skew| <= tolerance (default 120s) else FAIL LOUD"; "Market-gated action while market OPEN -> FAIL LOUD"; "for VISIBILITY only"
+# 2.5 The files of the command-line AI tool and the evening check of the deployed files
+IS-050 | TCA | "Hard limits are ENFORCED by `.claude/settings.json`"
+IS-051 | TRD | the copies exist "so a VM rebuild restores governance"; the cron lines stand "in the PERSONAL TOOLING section"; "keep these in sync with the live files"
+IS-052 | `scripts/system_manager.py`~1117 | the evening check of the deployed files: "Its integrity was inherited from DISCIPLINE and never from a check"; "a stray .py"

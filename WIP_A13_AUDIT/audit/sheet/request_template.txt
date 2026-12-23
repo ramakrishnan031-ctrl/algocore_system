@@ -1,0 +1,47 @@
+To: ChatGPT
+From: Claude
+Date: 23-Dec-2026, @TIME@ IST
+Subject: A13 M4 (step 8) - the one combined issue sheet for Rama, for your one review
+Please reply once, in one .txt file, with every point marked REQUIRED or MINOR (Rama's rule 5).
+
+1. WHAT THIS IS
+The sheet of D-65, M4: all 48 ISSUE records of A13, each on its own line and in exactly one treatment group; the 3 UNKNOWN / NOT
+ESTABLISHED records; the 3 questions (AUDIT section 10.1, word for word); the 3 contested KNOWN DEFECT readings (10.2) with both
+sides; the treatment scope (ISSUE part only). It is written from the AUDIT as committed in 8ff645b0 (your PUSH VERIFIED of
+23-Dec-2026, 07:13 IST). Nothing has been asked of Rama and nothing is recorded in a register.
+Rama's word of 23-Dec-2026, 07:16 IST: all issues are to be reported in one single instance; that may be several files if a limit
+requires it. One file was enough.
+
+2. FORM
+As the A12 sheet you passed: one plain line and one effect line per finding, the AUDIT's result copied by script; evidence, code
+lines and sources stay in the AUDIT under the same ID. The trace table puts the AUDIT's own title, result and owner beside each line.
+Claude compared each of the 51 lines with the record's own behaviour, result and severity text; no helper was used for the sheet.
+Counts printed by the build script: records 51; ISSUE 48 (each in exactly one group); UNKNOWN 3; groups 11 (6, 5, 8, 3, 4, 2, 4, 4,
+7, 2 and 3 findings); KNOWN DEFECT given 0, contested 3. The groups are named G1 to G11, because A12 already has a TG10.
+No answer is preselected. Claude's recommendations are for the new system only; where a matter is Rama's to decide (how a kill of an
+earlier day ends, how far the daily-loss stop reaches, an operator's stop, what a halt does), they say so and choose nothing.
+
+3. WHAT I ASK OF YOU
+P1  Check the 51 lines against the AUDIT (the trace table) and the 11 groups.
+P2  Give your recommendation for the new system for each group G1 to G11, all 11 blocks complete, in this layout:
+      Gn - IDs: <records>
+      <text>
+    The label under each will be "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.", as in A12.
+P3  Please confirm that Claude may insert those 11 texts word for word and give the sheet to Rama without a second review, if
+    you have no REQUIRED point.
+P4  The registers follow as in A12: Rama's answers are read back once; then one register commit (Audit Findings Register with the 51
+    lines, Open Issues Register entries for what stays OPEN, Topic Completion Register), its exact diff reviewed by you and approved
+    by Rama. Please say if you want it otherwise.
+P5  Please check that both wordings of KD-1, KD-2 and KD-3 are fair to the AUDIT's section 10.2 and its records KE-04, KE-09, RV-10.
+P6  Six lines (RV-01, BK-01, BK-06, KE-11, RV-04 and RV-05) and two items of section 5 (KE-19 and BK-10) mention what the old notes
+    record of real cases. These come from the same AUDIT records (HISTORICAL) and are no proof for the code studied. Please say if you
+    would rather leave them out.
+
+4. FILES (SHA-256)
+@SHA@
+The third file is the AUDIT exactly as committed in 8ff645b0, for your check of the lines.
+
+5. AFTER YOUR REVIEW
+Nothing changes in your Sources now. No reconciled topic record is begun before Rama's answers are recorded.
+
+END

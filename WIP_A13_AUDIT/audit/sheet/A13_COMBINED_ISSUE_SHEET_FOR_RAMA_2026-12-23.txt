@@ -1,0 +1,600 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A13 (KILL SWITCH, CIRCUIT BREAKERS, FAILURE AND RECOVERY): THE COMBINED ISSUE SHEET, FOR RAMA
+48 findings in 11 groups, 3 questions, 3 contested readings, 3 items that cannot be established
+Date: 23-Dec-2026, 07:21 IST
+Prepared by: Claude (D-65, M4). First version, for ChatGPT's review before Rama answers it. All A13 issues are
+in this one sheet; nothing follows later.
+Source: A13_AUDIT_2026-12-22.md, Revision 1, as committed in algocore_system main 8ff645b0 (SHA-256
+4849fb66...). It describes the old system at 970aabf3. Working material, not committed (D-17).
+
+================================================================================================================
+1. HOW TO ANSWER (this is all you need to do)
+================================================================================================================
+
+A. Section 2: three questions. Pick one of the choices, answer in your own words, or say OPEN.
+B. Section 3: eleven groups of findings. For each group give one treatment:
+     T1 - Agree, and carry the findings forward as an input to the design of the new system (Phase 2).
+     T2 - Agree, but do not carry them forward.
+     T3 - Leave the treatment OPEN.
+   One answer for all is fine ("T1 for all groups"). To treat one finding differently, write its ID and the
+   treatment you want for it.
+C. Section 4: the label KNOWN DEFECT. Say Reading 1, Reading 2 or OPEN. Leaving all three OPEN is a full answer.
+D. Section 5: nothing to answer.
+
+Nothing here repairs the old system, and nothing becomes a requirement of the new one by your answers. A
+treatment covers the ISSUE part of a finding only; it changes no AUDIT result, label, owner or count, and no
+earlier topic's record. Nothing is preselected.
+
+Words used
+  - kill switch: the part that stops trading and remembers that it is stopped (capital/kill_switch.py).
+  - soft kill: no new entries; open positions go on to their stop, target or square-off.
+  - hard kill: no new entries, and a closing run for the intraday positions starts; delivery positions stay
+    open.
+  - closing run: what the AUDIT calls the flatten: it cancels stops and targets and sends an exit for every
+    intraday position. Its last step, the sweep, closes the intraday positions at the broker that no trade of
+    the system covers.
+  - scheduled kill, emergency kill: the soft kill of 15:15 and that of the square-off (15:17) are scheduled;
+    every other kill is an emergency kill.
+  - clear: the end of a kill, by the start, by the square-off or by an operator.
+  - halt: a start that finds a kill in force and ends without trading.
+  - order monitor, reconciler: the parts that follow the orders, and that compare the broker with the system's
+    records.
+  - minor, latent: the AUDIT's words (its section 1.6). Minor: no order, exit, close, stored status, capital
+    figure or alert changes. Latent: it needs an input, a setting or a wiring other than the committed one, or a
+    broker answer whose form is not established.
+
+Each finding below is one line in plain words, then its effect, then its result exactly as the AUDIT records it.
+The full record with code lines, sources and owner is in the AUDIT under the same ID (KE: section 5.2, BK: 6.2,
+RV: 7.2); where the short line and the AUDIT differ, the AUDIT counts. Whether any of these cases happened in
+live trading is UNKNOWN / NOT ESTABLISHED, because no production log or database survives; where the old notes
+record one, the line says so (HISTORICAL).
+The groups are called G1 to G11, because A12 already has a group TG10.
+
+================================================================================================================
+2. THE THREE QUESTIONS
+================================================================================================================
+
+The question texts are the AUDIT's (section 10.1), word for word. They ask what was meant in the old system.
+Your answer is recorded as your statement, not as proof of what ran.
+
+Q-01   Records: RV-07   Group: G8
+  "After an emergency kill, when a restart on the same day finds positions still open: was the system meant to
+  stay stopped until you act, or to come up and look after the open positions without new entries? The legacy
+  records registered this on 28-Jul-2026 and left it open for a time after 04-Aug-2026."
+  What the old system did: it ended the start with a halt. Nothing looked after the open positions until an
+  operator cleared the kill, or until the next day's start cleared it.
+  Your choice (or your own words):
+    stay stopped  /  come up for the open positions only  /  something else  /  OPEN
+  Answer: ______________________________________________
+
+Q-02   Records: RV-01, RV-15   Group: G1 and G9
+  "On 20-Jun-2026 you decided that every kill of an earlier day clears at the next start; the record says that a
+  report would analyse the cleared kills, and that report was never built. Was the report a condition of the
+  decision?"
+  What the old system did: it cleared every kill of an earlier day at the next start. The daily report only
+  counts the cleared kills; nothing analyses them.
+  Your choice (or your own words):
+    a condition  /  a later addition  /  something else  /  OPEN
+  Answer: ______________________________________________
+
+Q-03   Records: BK-04, RV-14   Group: G7
+  "On 16 and 21-Jul-2026 you had asked for a soft kill during a running session. By 25-Jul-2026 you had chosen
+  an operator's kill inside the running process, and on that day you dropped it, because it would have needed a
+  signed request, while a decision of 02-Jul-2026 and the control screen of 17-Aug-2026 contain an emergency
+  halt. At the end, was such a control still wanted in the old system?"
+  What the old system did: it had no such control. An operator could only stop the service, which also ends the
+  management of open positions.
+  Your choice (or your own words):
+    still wanted  /  dropped  /  something else  /  OPEN
+  Answer: ______________________________________________
+
+================================================================================================================
+3. THE 48 FINDINGS IN 11 GROUPS (one treatment per group; every finding on its own line)
+================================================================================================================
+
+The recommendations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+G1 - What a kill means, and how a stored kill ends
+      6 findings; question Q-02
+----------------------------------------------------------------------------------------------------------------
+  KE-01  The texts say that a hard kill blocks every order, exits included. The code blocks new entries only, as
+         a soft kill does; no exit asks the kill switch before it is sent.
+         Effect: During a hard kill the square-offs, the emergency exits and the reconciler can send orders
+         beside the kill's own closing run.
+         AUDIT result: ISSUE.
+
+  KE-02  The function that ends a kill is described as "Manual operator action only", but it accepts any caller,
+         both kinds of kill, any cause, and also a closing run that is still working.
+         Effect: A hard kill can end without an operator, and a kill can end while its closing run still works.
+         AUDIT result: ISSUE.
+
+  KE-03  Only one cause of a kill is stored. A second cause leaves at most a log line, and one clear ends both.
+         Effect: On an ordinary day the 15:15 kill is stored first; a later cause that raises only a soft kill
+         is then not stored, and the stored reason does not tell you of it.
+         AUDIT result: ISSUE.
+
+  RV-01  Every kill of an earlier day, a hard kill included, is cleared by the next start without an operator.
+         This follows your recorded decision of 20-Jun-2026, but the analysis of the cleared kills that was to
+         replace the block was never built, and some causes do not come back by themselves.
+         Effect: After a hard kill the system trades again on the next day although nobody has looked at the
+         cause. The old notes record two clears of this kind: 17-Jul-2026 (a pause set by the operator the day
+         before) and 10-Sep-2026 (an emergency kill of the day before).
+         AUDIT result: ISSUE.
+
+  RV-02  On the same day, a start clears a scheduled kill (for example the 15:15 one) after looking only at the
+         first stored cause and at three trade statuses. An emergency soft kill raised after it, or a position
+         whose entry or exit is still on its way, does not stop the clear.
+         Effect: A start that should halt does not. After 15:15 no entry follows, because the entry window is
+         over; inside a daily-loss stop earlier in the day entries can start again (RV-13).
+         AUDIT result: ISSUE.
+
+  BK-03  The evening check sets a soft kill "for tomorrow", but the next start clears it; on an ordinary day
+         nothing is stored at all, because the 15:15 kill is still active. The check's report says that a kill
+         was triggered and must be cleared by hand.
+         Effect: A violation found in the evening stops nothing on the next day, and the message says something
+         else.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should say in one place what each kind of kill blocks, who may end it and what must be
+    checked first, and should keep every cause of a kill with its time, so that a clear never hides a second
+    cause. How a kill of an earlier day ends stays your decision; Q-02 asks only what you meant in the old
+    system.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G1 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: KE-01, KE-02, KE-03, RV-01, RV-02, BK-03
+
+----------------------------------------------------------------------------------------------------------------
+G2 - Storing and reading a kill
+      5 findings
+----------------------------------------------------------------------------------------------------------------
+  KE-05  If a hard kill cannot be written to the database, the state does not change and the closing run does
+         not start.
+         Effect: Positions stay open; new entries stay allowed too, unless a soft kill was already active.
+         AUDIT result: ISSUE.
+
+  KE-06  A stored kill that cannot be read at a start counts as "no kill". One whose time cannot be read is
+         never cleared by its date.
+         Effect: The system could trade although a kill is stored; in the second case the starts halt until an
+         operator clears it (a scheduled soft kill without an open trade apart).
+         AUDIT result: ISSUE.
+
+  BK-08  When a kill cannot be stored, most of the parts that raised it neither try again nor tell the operator,
+         and one tells the operator that the kill was made.
+         Effect: Entries go on, or an unprotected position stays, and you are not told, or are told that the
+         system has stopped.
+         AUDIT result: ISSUE.
+
+  RV-11  The parts that read the stored kill do not agree on what an unreadable one means: the start, the clear
+         script and the metrics take it for "no kill"; the others report "unknown", "not ok" or a warning.
+         Effect: The one reader whose answer decides about trading, the start, reads it as "no kill".
+         AUDIT result: ISSUE.
+
+  RV-12  The documented steps to restore the database, and the new empty database of the recovery guide, replace
+         or remove a stored kill, and no text says so.
+         Effect: After such a restore on the day of a hard kill, trading can start again without a clear or a
+         record.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should treat a kill that cannot be stored or read as a kill in force: block entries at
+    once, tell you, and keep trying. All readers should follow one rule, and a restored database must not remove
+    a kill without a record.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G2 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: KE-05, KE-06, BK-08, RV-11, RV-12
+
+----------------------------------------------------------------------------------------------------------------
+G3 - The closing run of a hard kill: does it really close everything
+      8 findings
+----------------------------------------------------------------------------------------------------------------
+  KE-07  A hard kill neither cancels nor marks an entry order that is still working at the broker, although the
+         sources say that it cancels the open orders. A stop or target that cannot be cancelled gives no alert.
+         Effect: A new position can arise after a hard kill.
+         AUDIT result: ISSUE.
+
+  KE-08  If the system's own open trades cannot be read, the whole closing run ends; if the broker's positions
+         cannot be read, its last step, the sweep, ends. Neither is repeated, and after a failed sweep the log
+         can still say that all positions are flat.
+         Effect: Positions stay open under a hard kill with a log line only.
+         AUDIT result: ISSUE.
+
+  KE-09  Three texts say that a closing run also covers positions that appear while it works. The code never
+         looks for new positions again; a run can last up to two hours.
+         Effect: An intraday position that appears in that time can stay open under a hard kill.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-2].
+
+  KE-10  The closing run takes the broker's acceptance of an exit order for the exit itself: it removes the stop
+         and the target first, does not follow the order until it fills, and reports the position as flat.
+         Effect: If the exit does not fill, a live position has no protection and is reported as flat.
+         AUDIT result: ISSUE.
+
+  KE-11  The closing run sends its exit without looking for another closing order that is still open for the
+         same position.
+         Effect: If both orders fill, the position is reversed. The old notes record one such case, on
+         19-Jun-2026; two guards were added after it, and this finding is what they leave open.
+         AUDIT result: ISSUE.
+
+  KE-12  A trade whose filled quantity is not recorded yet is skipped, and its symbol is then left out of the
+         sweep as well.
+         Effect: A position of that symbol stays open under a hard kill and no line says so. The state lasts for
+         one step of each new order, or longer after a failed write.
+         AUDIT result: ISSUE.
+
+  KE-13  An empty or missing position list is read as "flat": the run then sends no exit and marks the trade as
+         closing, although its stop and target are already cancelled.
+         Effect: If such an answer came, an open position would be left without protection.
+         AUDIT result: ISSUE (latent).
+
+  KE-16  Without a last price the closing run sends a market order without a protection band. The broker's
+         published rule says that such an order is refused; the run then tries again, with a new price read each
+         time, for up to two hours.
+         Effect: An emergency exit can be refused after the stop and the target are already gone.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    When everything must be closed, the future system should also cancel the entries that still work, look at
+    the broker again until nothing is left, count an exit as done only when it has filled, send no second exit
+    while one is open, and never read a failed or empty answer as "flat".
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G3 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: KE-07, KE-08, KE-09, KE-10, KE-11, KE-12, KE-13, KE-16
+
+----------------------------------------------------------------------------------------------------------------
+G4 - Delivery and other products at a hard kill
+      3 findings
+----------------------------------------------------------------------------------------------------------------
+  KE-15  A position under the product NRML would be "closed" with a delivery order, which does not offset it.
+         The log line names the intraday fallback, and the message says only that the position is being closed.
+         Effect: The position would stay open, with a delivery sale beside it. No order of this system uses the
+         product.
+         AUDIT result: ISSUE (latent).
+
+  KE-21  A hard kill leaves delivery positions open, by your recorded decision of 30-Jul-2026. The same decision
+         asks for a check that such a position has a live stop trigger at the broker, and for a CRITICAL if not;
+         this was not built.
+         Effect: A delivery position without protection can stay open under a hard kill, while the log says only
+         that it was spared.
+         AUDIT result: ISSUE.
+
+  KE-22  The code that would recover an interrupted entry would answer a filled delivery entry under a hard kill
+         with an intraday sale. The old system does not connect this code.
+         Effect: Where it ran, the intraday sale would stand beside the delivery position and leave that
+         position open.
+         AUDIT result: ISSUE (latent).
+
+  Claude's recommendation (for the new system only)
+    The future system should have one rule for each product that says what a hard kill closes and what it
+    leaves, and should check that every position it leaves has live protection at the broker, with an alert to
+    you if not.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G4 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: KE-15, KE-21, KE-22
+
+----------------------------------------------------------------------------------------------------------------
+G5 - What raises a kill, and which kind
+      4 findings
+----------------------------------------------------------------------------------------------------------------
+  KE-04  The counter of "consecutive" API failures is never set back by a success, so three counted failures
+         (the number in the committed settings) at any time in the life of the process raise the soft kill.
+         Effect: New entries are blocked for the rest of the day.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-1].
+
+  BK-01  When the broker rejects the login session, a hard kill follows if the order monitor is watching an
+         order, and a soft kill otherwise. The hard kill starts a closing run that must use the same rejected
+         session.
+         Effect: By the code, such a closing run changes nothing at the broker and retries for two hours; the
+         same day then needs an operator. The old notes record two kills by failed order checks before the
+         market opened (16 and 18-Jun-2026), by the code of that time.
+         AUDIT result: ISSUE.
+
+  BK-06  Three failed order checks in a row raise the hard kill and end the order monitor for good. With it end
+         the only parts that would record a late entry fill, protect it or cancel the entry.
+         Effect: An entry that is working at that moment can fill without a stop. (Two kills by failed order
+         checks in June 2026: see BK-01.)
+         AUDIT result: ISSUE.
+
+  BK-11  When the connection of the live price feed is lost and does not come back, every new entry stops,
+         although nothing is subscribed to the feed until an exit retry needs a price.
+         Effect: A connection that carries nothing can end the day's entries, and also stop a restart on the
+         same day.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should give each cause a stated kind of kill that still can do its work in that situation,
+    count what the counter's name says, not let a stop end the parts that protect open positions, and not stop
+    trading for a part that is not in use.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G5 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: KE-04, BK-01, BK-06, BK-11
+
+----------------------------------------------------------------------------------------------------------------
+G6 - The daily-loss stop
+      2 findings
+----------------------------------------------------------------------------------------------------------------
+  BK-12  The daily-loss stop adds up the results of both books, intraday and delivery. When the limit is
+         reached, the intraday positions are closed and new entries of both books stop, also when the loss came
+         from delivery. The old notes record your requirement of 06-Aug-2026 that a halt should apply to the
+         affected book only.
+         Effect: Positions are closed and entries stop in a book that made no loss.
+         AUDIT result: ISSUE.
+
+  RV-13  The daily-loss kill is stored last, after the square-off. If the process ends before that, the halt can
+         be lost. The square-off also sets the day's loss back to zero, so after a clear on the same day the
+         loss counts from zero.
+         Effect: Trading can go on after the daily loss limit was reached.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should state for which book a loss counts and which book stops, store the halt before it
+    starts to close, and keep the day's loss until the day ends. How far the stop reaches is your decision.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G6 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: BK-12, RV-13
+
+----------------------------------------------------------------------------------------------------------------
+G7 - The operator's controls: stop and resume
+      4 findings; question Q-03
+----------------------------------------------------------------------------------------------------------------
+  BK-04  The running system has no control with which an operator can raise a kill, although a locked decision,
+         the operator documents and a control screen speak of one.
+         Effect: A person cannot make an emergency stop without giving up the management of open positions.
+         AUDIT result: ISSUE.
+
+  RV-14  The only halt that an operator has is to stop the service. It ends the management of open positions,
+         stores no halt, and the next start trades without a question.
+         Effect: Open positions are then not managed, and the runbook's words "HARD" and "NUCLEAR" for a stop
+         can be taken for the states of the kill switch.
+         AUDIT result: ISSUE.
+
+  RV-03  The two ways in which an operator clears a kill do not ask about the cause, open positions or an
+         unfinished closing run. One of them (`--resume`) clears a hard kill without a second step; the other
+         asks for `--force`.
+         Effect: A hard kill can be lifted while positions are open and its cause still exists.
+         AUDIT result: ISSUE.
+
+  RV-08  The resume script stops the service before it looks at the kill, and reports success whatever the start
+         does.
+         Effect: The stop cuts off a closing run that still works, and if the word `--force` was forgotten the
+         service then stays down; even a trial run can take the service down; and the script can report success
+         while nothing runs.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should have one written procedure for stop and resume that shows the cause, the open
+    positions and any unfinished exit before anything is cleared, and reports what the start really did. Whether
+    an operator's stop inside the running system is wanted is your decision; Q-03 asks what you wanted in the
+    old one.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G7 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: BK-04, RV-14, RV-03, RV-08
+
+----------------------------------------------------------------------------------------------------------------
+G8 - Stops, restarts and halts while positions are open
+      4 findings; question Q-01
+----------------------------------------------------------------------------------------------------------------
+  RV-04  A kill that the start itself raises ends in three different ways. In one case the start can fail, begin
+         again ten seconds later and fail again as long as the cause lasts, although the recovery is meant not
+         to loop.
+         Effect: The operator gets three pictures of one state; in the repeating case each repeated run sends a
+         CRITICAL message. The old notes record one start that a kill ended, on 10-Aug-2026.
+         AUDIT result: ISSUE.
+
+  RV-05  A stop leaves no trace of an unfinished closing run except a log line, and in four cases the process or
+         its connection ends without waiting for the run (the old notes record one of them for 10-Aug-2026).
+         Effect: Positions can stay open after a hard kill with a log line as the only sign.
+         AUDIT result: ISSUE.
+
+  RV-06  A closing run that was cut off is never taken up again.
+         Effect: Positions whose stop and target were already cancelled stay without protection until a start
+         gets past the halt and the reconciler places a new stop.
+         AUDIT result: ISSUE.
+
+  RV-07  After an emergency kill, a restart on the same day ends in a halt. Nothing then manages the open
+         positions, and an entry order that still works at the broker can fill without a stop.
+         Effect: Open positions depend on the orders that rest at the broker, on the broker's own square-off for
+         intraday positions, and on you.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should know after any stop or crash, from stored facts, which exits were not finished, and
+    should say for every halt who looks after the open positions and their protection. Q-01 asks what was meant
+    in the old system.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G8 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: RV-04, RV-05, RV-06, RV-07
+
+----------------------------------------------------------------------------------------------------------------
+G9 - Telling the operator: messages, records and the alarm
+      7 findings; question Q-02 (for RV-15)
+----------------------------------------------------------------------------------------------------------------
+  BK-07  For five of the six causes of a hard kill the trading process sends no message when the kill is raised.
+         Only a position that the closing run cannot close brings a message that names it.
+         Effect: Entries stop and positions are closed; for a kill after 09:14 the first message that is certain
+         to name it comes with the evening report.
+         AUDIT result: ISSUE.
+
+  BK-02  In eight cases the stored reason, the name of the part or the message is wrong or leaves out what an
+         operator needs. Examples: the trade is not named, or the text says "Closing all positions" while
+         delivery stays.
+         Effect: Before a clear, an operator has to search the logs for the cause or the trade.
+         AUDIT result: ISSUE.
+
+  KE-17  The ways in which a kill ends leave unequal traces: an automatic clear is stored but publishes no event
+         and sends no message, and an operator's clear leaves no record of the cause that it cleared.
+         Effect: The cleared kill is counted and shown as routine; after the resume script its cause is found in
+         the log files only.
+         AUDIT result: ISSUE.
+
+  KE-18  When several positions without a trade of their own still cannot be closed after two hours, only the
+         first one is reported, because all of them share one alert key.
+         Effect: A CRITICAL message about an open position is lost.
+         AUDIT result: ISSUE.
+
+  KE-20  The closing run writes no order row and no closing reason for its exits, although two texts name it as
+         the writer of that reason. Its closes are later booked as somebody else's.
+         Effect: The records point to an operator or the broker, not to the kill; no order changes.
+         AUDIT result: ISSUE (minor).
+
+  RV-10  The check that raises the alarm when the system is down reads any stored kill as "parked by operator"
+         and stays silent.
+         Effect: It gives no alarm after an emergency halt, and none when the service does not start in the
+         morning while the kill of the day before is still stored. Two other messages remain (the watcher's
+         warning and the 09:14 check).
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-3].
+
+  RV-15  The daily report's line "Kill Switch Events" counts only the automatic clears and never a raised kill.
+         Effect: The report gives no sign of a hard kill of the day under its own heading for it.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should send one clear message for every kill, every kill that failed and every clear, with
+    the cause, the trade or symbol and what is still open; record its own closes as its own; and keep the alarm
+    for a system that is down independent of an old or automatic kill.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G9 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: BK-07, BK-02, KE-17, KE-18, KE-20, RV-10, RV-15
+
+----------------------------------------------------------------------------------------------------------------
+G10 - What the operator documents say
+      2 findings
+----------------------------------------------------------------------------------------------------------------
+  BK-09  The operator documents describe causes and effects of the kills that the code does not have. Examples:
+         that a hard kill closes all positions (delivery stays open), or that a stopped order monitor raises a
+         kill (it does not).
+         Effect: An operator who relies on them can take open delivery positions for closed, or follow an
+         emergency procedure that raises no kill.
+         AUDIT result: ISSUE.
+
+  RV-09  The operator texts give four different ways out of a kill. One does not work, one leaves no trace, and
+         one ends in a paper process.
+         Effect: After a hard kill the documents can lead to a service that does not come up, or to a process
+         that does not trade live.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should have one short operator guide that is checked against the running system, with one
+    way out for each kind of halt.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G10 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: BK-09, RV-09
+
+----------------------------------------------------------------------------------------------------------------
+G11 - Old texts in the code, fixed limits and one start check
+      3 findings
+----------------------------------------------------------------------------------------------------------------
+  KE-14  Ten texts of the kill switch's own code do not describe what the code does.
+         Effect: Texts only; no order, exit, state or alert changes.
+         AUDIT result: ISSUE (minor).
+
+  BK-05  Several limits are written in the code only and have no setting: the closing run's retry times and its
+         two-hour end, the pauses between two alerts, the 15 seconds that a stop waits for the run, and the 30
+         minutes of the token check.
+         Effect: No effect at the present values.
+         AUDIT result: ISSUE (minor).
+
+  KE-23  The live start's check for a missing kill switch looks at the main program's object, not at the risk
+         engine that is built after it, so the missing connection it names would pass.
+         Effect: None with the committed set-up; five other checks before an order would still refuse an entry.
+         AUDIT result: ISSUE (latent).
+
+  Claude's recommendation (for the new system only)
+    The old texts need no work of their own. The future system should make limits that matter visible as
+    settings, and a start check should test the part that is really used.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G11 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: KE-14, BK-05, KE-23
+
+================================================================================================================
+4. THE LABEL "KNOWN DEFECT": THREE CONTESTED READINGS
+================================================================================================================
+
+The label is given only when four conditions of the A01 AUDIT (section 1.6) all hold. It changes neither the
+finding nor its treatment. The AUDIT gives it to no A13 record. For three records the rule can be read in two
+ways; the AUDIT states both and takes no side, and no recommendation is made.
+
+  KD-1  KE-04 (G5): the counter of "consecutive" API failures that no success sets back.
+        Reading 1 (no label): The step that sets the counter back was written but never connected. The rule does
+           not call a part that is not connected a known defect.
+        Reading 2 (label): The counter as it is connected is the mechanism. It ignores every success for
+           certain, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-2  KE-09 (G3): a closing run that does not see a position that appears while it works.
+        Reading 1 (no label): Such a position is a second event that has to fall into the time of the run
+           (seconds, or up to two hours), so the fault does not show each time the run works, and it is not a
+           known defect.
+        Reading 2 (label): The three texts name exactly this case, a position that appears while a run works,
+           and the code misses it every time, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-3  RV-10 (G9): the alarm that stays silent under any stored kill.
+        Reading 1 (no label): The check's own table, its comment and its design note say that it stays silent
+           under an active kill. It does what they say, so it is not a known defect.
+        Reading 2 (label): Its purpose, its words "operator ... parked it" and the operator documents want an
+           alarm when nobody has parked the system, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+================================================================================================================
+5. THE THREE ITEMS THAT CANNOT BE ESTABLISHED (not findings; no treatment; nothing to answer)
+================================================================================================================
+
+  KE-19  whether a kill, a clear by an operator, a failed write or an unfilled order of a closing run ever
+         happened in live use. The old notes name several kills and clears of June to August 2026, but they do
+         not all agree.
+  BK-10  which causes ever raised a kill, and whether the counter of KE-04 ever reached three without an outage.
+         The old notes name causes for some days of June to September 2026.
+  RV-16  whether a start ever ended in a halt, whether a hard kill was ever cleared and by which way, what was
+         installed, which settings were in force, and whether the watcher can start the service inside the
+         resume script.
+
+They stay UNKNOWN / NOT ESTABLISHED, because no log, database or machine state of that time survives.
+
+================================================================================================================
+6. NOT ASKED HERE
+================================================================================================================
+
+  - 41 entries of the Open Issues Register that touch the same code stand in the register from earlier topics
+    and are not asked again; each keeps its status and owner: A01-05, A01-11, A01-12, A01-13, A01-14, A01-19,
+    A03-32, A03-34, A04-04, A04-09, A04-15, A04-17, A04-18, A04-20, A04-23, A04-25, A04-27, A04-29, A04-30,
+    A04-32, A04-33, A05-09, A05-10, A05-15, A06-16, A09-12, A09-57, A09-60, A10-40, A11-04, A11-09, A11-13,
+    A11-14, A11-18, A11-33, A11-58, A11-68, A12-03, A12-05, A12-07, A12-10. The AUDIT, section 10.3, names the
+    A13 record beside each.
+  - A12's group TG10 (EQ-01, EQ-02, AR-13, AR-42, EJ-08 and EJ-10) stays an input to Phase 2, as you decided on
+    22-Dec-2026.
+  - The 52 matches, the inherited items and the points handed to other topics keep their records and owners.
+  - The notes on the STUDY (AUDIT, section 8) wait for the reconciled topic record.
+
+================================================================================================================
+7. WHAT HAPPENS WITH YOUR ANSWERS
+================================================================================================================
+
+  - Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.
+  - Then the register change is prepared: in the Audit Findings Register one line for each of the 51 records,
+    with the group's treatment repeated for each finding; in the Open Issues Register one entry for each
+    question or reading you leave OPEN and each finding or group you leave T3. ChatGPT reviews its exact diff
+    and you approve the commit separately.
+  - Any effect of an answer on a record is settled in the reconciled topic record, after ChatGPT's review.
+
+================================================================================================================
+8. SHORT ANSWER FORM (copy, fill in, send)
+================================================================================================================
+
+Q-01 ____________     Q-02 ____________     Q-03 ____________
+Treatments: T1 / T2 / T3 for all 11 groups: ____     Different for: ________________
+KD-1 ____     KD-2 ____     KD-3 ____
+
+END

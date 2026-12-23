@@ -31,3 +31,18 @@ R2-A14 | YES | UL:55; ST:202 | -
 R2-A15 | YES | PI:75 (agrees with UL:60) | -
 R2-A16 | YES | FI:185 | -
 R2-A17 | YES | HD:113; ST:140 | -
+R2-A05 | YES | ST:44, ST:88, ST:348 (running commit up to 03-Sep-2026; the readings of 10-Sep-2026 name none) | - (the words that were added in ST:348 on the "state of the trading unit" are R3-A01)
+R2-A06 | NO | UL:112 is carried in full; UL:116, ST:348 and PI:127 are not | the last reading before the baseline (the trading service inactive in the night of 11-Sep-2026) is missing there: R3-A01
+R2-A08 | YES | HD:121; PI:193 (every commit number counted again with git log 7d4970a..970aabf3) | -
+R2-A18 | YES | HD:44; ST:44, ST:150; FI:96 | -
+R2-A19 | YES | FI:43 | -
+R2-A22 | YES | ST:191 (three places; agrees with UL:80, PI:74) | -
+R2-A26 | YES | UL:90, UL:127; ST:44, ST:243; PI:53, PI:247; FI:77, FI:94 (four rules at each place) | -
+R2-A33 | YES | FI:59 | -
+R2-A34 | YES | HD:46; ST:148; FI:117, FI:134 | -
+R2-A35 | YES | HD:43; ST:149 | -
+R2-A36 | YES | UL:105 (audit_05jul L169, ROLLBACK L763, L776-777, telegram_token_shadow L18, BOOT_PROOF L363 read again) | -
+R2-A37 | YES | HD:44 | -
+R2-A38 | YES | FI:113 | -
+R2-A39 | YES | FI:125 | -
+R2-A40 | YES | HD:43 | -

@@ -1,0 +1,4 @@
+A02-09|the monitor's list of watched files holds `config/accounts.csv` and `system_config.yaml`, but no strategy file and not `config/security.yaml` itself|SG-S017, SG-S031
+A06-07|the guide's web server in front of the webhook, the firewall rule of the installer|DK-S047, UL-S038
+A09-62|each start of the process empties the pause; the unit restarts without a limit|UL-S011, UL-S013
+A16-06|the hook's file is A17's; as it stands it would reject every push|HD-S016, HD-S017

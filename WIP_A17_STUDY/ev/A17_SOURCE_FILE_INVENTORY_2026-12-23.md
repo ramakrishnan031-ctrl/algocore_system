@@ -56,7 +56,7 @@
 
 ## 2. Files of other topics: the fragments read and why (question 9)
 
-- FI-S010 FACT: the UL, HD, SG and DK files cite 42 files that other topics own. No file changes its owner (D-70). "Lines cited" joins the line ranges that those four files cite (ranges with at most eight lines between them are joined). Owners are those of the index and its Appendix A.
+- FI-S010 FACT: the UL, HD, SG and DK files cite 47 files that other topics own. No file changes its owner (D-70). "Lines cited" joins the line ranges that those four files cite (ranges with at most eight lines between them are joined). Owners are those of the index and its Appendix A.
 
 | File | Length | Blob | Owner | Lines cited | Why it matters for A17 | Main statements |
 |---|---|---|---|---|---|---|
@@ -68,8 +68,8 @@
 | `scripts/ist_now.sh` | 39 | `32a5d192` | A01 | named, no line cited | the operator's clock (named) | HD-S060; DK-S055 |
 | `.env.example` | not opened | — | A02 | named, no line cited | not opened; its use by SSC and its counts from A02's records | HD-S045; DK-S022 |
 | `config/accounts.csv` | not opened | — | A02 | named, no line cited | not opened; named in the watched list | SG-S031 |
-| `config/security.yaml` | 155 | `db5a2867` | A02 | L8, L30-69, L108-112, L125-149 | the input of SMN, CPG and RCP: limits, watched files, allowed `sudo` commands, copy rules (key values that identify a key or an address not copied) | SG-S002, S003, S011, S017, S018, S025, S026, S031, S052, S084, U04 |
-| `config/system_config.yaml` | 753 | `bf742ae5` | A02 | L328-335, L466 | the webhook's address and port; the least free disk space | UL-S038; DK-S014, S047 |
+| `config/security.yaml` | 155 | `db5a2867` | A02 | L8, L30-69, L108-112, L121-149 | the input of SMN, CPG and RCP: limits, watched files, allowed `sudo` commands, copy rules (key values that identify a key or an address not copied) | SG-S002, S003, S011, S017, S018, S025, S026, S027, S031, S052, S084, U04 |
+| `config/system_config.yaml` | 753 | `bf742ae5` | A02 | L328-335, L381, L466 | the webhook's address and port; the least free disk space | UL-S038; SG-S027; DK-S014, S047 |
 | `core/config_loader.py` | 2516 | `8635bca7` | A02 | L49-52 | imports two pinned packages | DK-S001 |
 | `strategies/loader.py` | 213 | `99e83b19` | A02 | L17 | imports a pinned package | DK-S001 |
 | `strategies/schema.py` | 375 | `22530161` | A02 | L17-18 | imports a pinned package | DK-S001 |
@@ -91,7 +91,7 @@
 | `scripts/capture_metrics_baseline.py` | 359 | `e926cc4a` | A15 | L69-113 | imports a package that no list holds | DK-S002 |
 | `scripts/healthcheck_server.py` | 326 | `c094b5eb` | A15 | L24, L301, L315 | the second `/health` server, against UPT | UL-S051; DK-S001 |
 | `scripts/system_manager.py` | 1355 | `04e776e6` | A15 | L756, L780-790, L801-880, L1045-1073, L1114-1160 | reads the copy record, counts audit rules, checks the deployed tree | HD-S024; SG-S040, S068, S070, S071 |
-| `config/cron_registry.yaml` | 767 | `42ff6381` | A16 | L8-21 | the lines on the log folder and retention next to LRT | UL-S043 |
+| `config/cron_registry.yaml` | 767 | `42ff6381` | A16 | L8-21, L33, L48 | the lines on the log folder and retention next to LRT | UL-S043; DK-S013 |
 | `core/cron_registry.py` | 314 | `0f804da5` | A16 | L31 | imports a pinned package | DK-S001 |
 | `deploy/cron/trading-system.cron` | 151 | `f8399b40` | A16 | named, no line cited | holds none of the lines that TRD describes | HD-S067 |
 | `scripts/cron_officer.py` | 952 | `40532012` | A16 | L74-79 | the age of the monitor's state file | SG-S070 |
@@ -102,6 +102,11 @@
 | `scripts/preflight/checks/vm_health.py` | 147 | `6f0098c6` | A20 | L47 | imports a package that no list holds | DK-S002 |
 | `scripts/premarket_healthcheck.py` | 252 | `c81fc21e` | A20 | L122 | the same, in the older program | DK-S002 |
 | `scripts/test_webhook.py` | 13 | `048ac3c0` | A19 | L2 | imports the web package | DK-S001 |
+| `capital/kill_switch.py` | 2151 | `3eb2ece0` | A13 | named, no line cited | changed between the last recorded deployment and the baseline (named) | HD-S075 |
+| `deploy/resume.sh` | 41 | `7954c2d8` | A13 | named, no line cited | the way of clearing a HALT that the unit's comment does not name (named) | UL-S011 |
+| `orders/mis_autosquareoff.py` | 1324 | `d654fd9a` | A12 | named, no line cited | changed between the last recorded deployment and the baseline (named) | HD-S075 |
+| `orders/order_reconciler.py` | 4621 | `beef3e15` | A12 | named, no line cited | changed between the last recorded deployment and the baseline (named) | HD-S075 |
+| `.gitignore` | 96 | `b9b49fc3` | no topic (index, rule 11) | L35-39 | why the instrument file is no longer tracked | HD-S028 |
 
 - FI-S011 FACT, the meeting points with the topics that ChatGPT's question 9 names:
 
@@ -135,7 +140,7 @@
 | `tests/unit/test_secret_scan.py` | 15 | patterns and exceptions of SSC |
 | `tests/unit/test_fix065_market_hours_guard.py` | 10 | MHG and its use in PRE |
 | `tests/unit/test_fix136_batch9.py` | 39 | the start check of the package version, among other things |
-| `tests/unit/test_system_manager_deployed_tree.py` | 11 | left-over compiled files in the running folder (A15) |
+| `tests/unit/test_system_manager_deployed_tree.py` | 11 | whether the running folder equals the commit (A15) |
 
 - FI-S021 FACT: no test of the baseline names INS, LRT, UPT, ICP, JAIL, SSHD, AUD, ASK, DEP or the AI-tool files. The hooks POST and PCM are not run by any test; MHG is tested by its text and by its decision for given times (HD-S013).
 

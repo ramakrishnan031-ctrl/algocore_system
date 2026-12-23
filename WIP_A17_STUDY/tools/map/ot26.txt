@@ -1,0 +1,26 @@
+A01|C14|for the unit|A stop signal during the start: the unit sends SIGINT; an end by it counts as clean and is not restarted.|UL-S012, UL-S016|R
+A02|F-06|the readers|Re-read: the same file sets the monitor, which stops nothing, and the gate, which stops a copy.|SG-S001, SG-S002, SG-S051|R
+A02|F-26|the environment files|Two units name `.env`; no other environment file is named by A17; what was there is UNKNOWN.|UL-S002, DK-S022, DK-U04|R
+A02|K-15|callers' owner|Monitor, gate and key approval take the notifier from the environment only.|SG-S027, SG-S048, SG-S057|R
+A03|H-18|security set-up|No file of A17 protects the database by rights, by encryption or by an audit rule.|SG-S067, SG-S068, UL-S035|R
+A03|N-08|the unit's `PrivateTmp`|Re-read.|UL-S017|R
+A03|N-13|the unit|Codes 1 and 2 are restarted.|UL-S011|R
+A03|E-15|deployment|No A17 file installs the dashboard; its unit and guide are A15's.|UL-S035, HD-S070, DK-S006|C
+A03|E-16|deployment|Which commit ran is UNKNOWN.|HD-S075, HD-U04|C
+A03|G-03|deploy assertion|Re-read: the marker gives a warning that never holds a deploy.|HD-S056|R
+A03|G-16|copy audit|Re-read: two programs add one line each to the same file; it only grows.|SG-S029, SG-S040|R
+A03|G-28|machine set-up|The files are renamed into place without being forced to the disk; no file describes the file system.|SG-S040, DK-S014|R
+A03|G-29|part owner|The copy record grows without a limit; no rule of A17 shortens it.|SG-S040, UL-S040|A
+A03|Z-25|environment|The version of SQLite is that of the Python environment, or of the tool `sqlite3`: both UNKNOWN.|DK-S012, DK-S013, DK-U01|R
+A04|CL-02|the dependency installation|The pin is exact and the start compares it; no route installs it.|DK-S001, DK-S007, HD-S032|A
+A04|TT-01|runbooks (operator documents)|The deployment guide of April knows no token job.|DK-S043|C
+A04|TT-12|the unit|The service that the watcher starts ends with 3 and is not restarted by the unit.|UL-S011, UL-S014|R
+A04|TT-13|the unit's enablement|The boot start before 08:00 comes from the installer, which enables the unit.|UL-S019, UL-S036|R
+A04|TT-14|the unit|SIGINT and 30 seconds; a stop by hand counts as clean for the manager.|UL-S012, UL-S016|R
+A05|IN-12|invocation and deployment|The file is not in git since 21-Jun-2026; its content on the machine is UNKNOWN.|HD-S028, HD-U04|R
+A05|IR-14|the deployment|As IN-12.|HD-S028, HD-U04, DK-U01|C
+A05|XC-09|the machines|Which commit and packages were there is UNKNOWN.|HD-U04, DK-U01|C
+A06|WI-24|deployment|Whether a commit after `7d4970a` was deployed is UNKNOWN; the record's own statement is confirmed from the history.|HD-S075, HD-U04|R
+A06|XA-05|installed packages, hosts|UNKNOWN.|DK-U01, DK-U02, UL-U01|C
+A08|FC-03|the process's restarts|Declared: at boot, by the watcher, after a failure.|UL-S011, UL-S014, UL-S019|C
+A12|EJ-04|the host zone (joint row "A01 and A17" of the record)|The zone comes from one line of one guide and is compared by nothing.|DK-S050, DK-S051, DK-U03|R

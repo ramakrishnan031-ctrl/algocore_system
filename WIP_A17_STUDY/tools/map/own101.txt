@@ -1,0 +1,101 @@
+A01|C4|Re-read: no restart after 3, 4 and 5; every other code that is not 0 is restarted after ten seconds, without a limit. The comment explains 0 to 4 only. A second starter, the token watcher, treats 5 as a crash.|UL-S011, UL-S013, UL-S014, UL-S015|A
+A01|C10c|A code 2 that comes before the log exists is restarted by the unit every ten seconds; the only trace is the journal, to which the unit sends the output.|UL-S011, UL-S007|R
+A01|C18|Re-read: SIGINT, then 30 seconds, then the manager kills the process.|UL-S016|R
+A01|C24a|The unit sets no longest running time and no restart by the clock; a process that stays alive past midnight is left alone by the manager.|UL-S003, UL-S019|R
+A01|C31|Re-read: the unit has its own `/tmp`; no unit or installer names the port of the lock.|UL-S017|R
+A01|B-41|The time zone is set by one line of one guide and compared by nothing; no file installs a time service or fixes the Python version. The state of the machine stays UNKNOWN.|DK-S010, DK-S011, DK-S012, DK-S051, DK-S052, DK-U02, DK-U03|A
+A01|W-24|The versions of the two packages that start such threads are pinned by name; what was installed is UNKNOWN.|DK-S001, DK-S007, DK-U01|R
+A01|B-40|Later legacy texts quote the installed unit in July and August 2026; the state at the baseline stays UNKNOWN.|UL-S055, UL-S056, UL-S058, UL-U01|A
+A01|M-24|Both errors end with 2, which the unit restarts.|UL-S011|R
+A01|B-38|The deploy check on the PC runs the script and only shows its result; nothing runs it on the machine.|HD-S051, DK-S055|R
+A01|R19|The unit's comment for code 4 also names "manual --resume required" and not `deploy/resume.sh`.|UL-S011|A
+A02|F-07|Both readers belong to A17: a missing file, an error or an unknown key gives the values written in the program, with a line in the log at most.|SG-S011, SG-S053|A
+A02|F-15|Two of A17's units load `.env` through the manager, one through its script, one through the program; a missing file is an error for the first kind.|UL-S004, UL-S005, DK-S022|A
+A02|K-20|Monitor and gate read a key of their own in `config/security.yaml`; the deploy check has a fixed folder. All give the same folder at the committed values.|SG-S027, HD-S056|R
+A03|D-02|The trading unit and the monitor's unit set the working folder; the token watcher's unit sets none. The deploy check finds the database from its own place.|UL-S002, HD-S056|R
+A03|D-16|The unit runs as `ubuntu`; nothing in A17 sets or checks owners or rights of the data folder.|UL-S002, UL-S035, SG-S040|R
+A03|N-14|Re-read: ten seconds, no limit; code 2 is not excepted.|UL-S011, UL-S013|R
+A03|N-17|Re-read: code 1 is restarted at any time of the day; the unit knows no market hours.|UL-S011, UL-S018|R
+A03|N-18|Neither hook nor script makes a copy before a push or looks at the version; the runbooks of single deploys do.|HD-S023, HD-S026, HD-S074|A
+A03|N-36|Re-read: the check opens read-only and compares the stored version with that of the tree in which it lies; the moment of its run decides what the answer means.|HD-S055, HD-S056, HD-S057|A
+A03|Y-04|Re-read: the deploy check looks at the main file only.|HD-S058|A
+A03|E-05|Re-read: the text names a handler that the logger no longer has; by the manual the stanza would empty every log each day.|UL-S040, UL-S041, UL-S042|A
+A03|E-06|The log rotation file and the cron line are two rules for one folder; the first is installed by hand only.|UL-S043, UL-S044|A
+A03|E-13|The unit runs as root and sets no umask; what root creates below `logs/` belongs to root.|UL-S020, UL-S022, UL-U01|R
+A03|E-14|Declared: `PROJ` in three of the four units, none in the token watcher's; what was installed is UNKNOWN.|UL-S002, UL-U01|R
+A03|E-36|The markers use the zone of the machine, which no file of A17 sets or compares.|DK-S051|C
+A03|G-08|Re-read: a state that cannot be read starts anew; the approval of a key runs the monitor a second time beside the unit's pass.|SG-S016, SG-S040, SG-S046, SG-S047|A
+A03|G-09|Re-read: the state is stored after the sending, without a handler; the pass ends with an error and the next one sends again.|SG-S028, SG-S032, UL-S026|A
+A03|G-19|A17's part: the state file holds addresses and fingerprints, the record of copies users, addresses and reasons, and the messages name them too (types only are written here).|SG-S019, SG-S040, SG-S057|R
+A03|G-30|No unit sets an umask, no program of A17 sets rights; one guide sets those of `.env`.|UL-S003, SG-S040, DK-S025|A
+A03|J-01|No unit, hook or installer mounts, names or copies to a second place.|UL-S035, HD-S070|R
+A03|J-05|A push installs the crontab of the commit when it equals its source; whether that happened for this line is A16 SD-15.|HD-S020, HD-U04|C
+A03|J-17|The running folder has no `.git`; a report that the machine writes below `docs/` is an untracked file there, which no push removes and no one collects.|HD-S024|R
+A03|J-19|No file of A17 restores a database; the guide's table for taking back has no line for it.|HD-S073, DK-S046|R
+A03|J-20|The guides of the deploy side say it; no A17 program enforces a cadence.|DK-S049|C
+A03|J-22|Two guides install the tool; no installer or check does.|DK-S013|R
+A03|J-45|No deploy route saves settings; a push overwrites tracked settings that were changed on the machine, without keeping them.|HD-S023, HD-S024, HD-S028, UL-S035|A
+A04|CL-12|Only the units and the crontab lines hand over `.env`; no unit sets an account.|UL-S004, DK-S022|C
+A04|CL-13|The units' part of the environment is declared; what a script started by hand had is UNKNOWN.|UL-S002, UL-S004, DK-S022|C
+A04|CL-18|The version is pinned and is the only one that the start compares; what was installed is UNKNOWN.|DK-S001, DK-S007, DK-U01|R
+A04|TT-16|The zone of the machine comes from one line of one guide; no unit hands a zone over.|DK-S051, UL-S002|R
+A04|TT-17|The watcher's unit has no `PrivateTmp`, so its folder lies in the common `/tmp`; no A17 file keeps it from being cleared.|UL-S002, UL-S020|R
+A04|TT-19|As A01 R19: the unit's own comment says the same.|UL-S011|A
+A04|TT-25|Re-read: three services are enabled, while two lines of the same file say that the trading service waits for the watcher.|UL-S019, UL-S036|A
+A04|TT-44|Re-read: the two names agree with the script; five more names are not set.|UL-S020|R
+A04|TT-45|Re-read: always, ten seconds.|UL-S020|R
+A04|OA-01|Versions of the broker package and of `requests` as pinned; installed versions UNKNOWN; the packages below them are in no list.|DK-S001, DK-S004, DK-U01|R
+A04|OA-15|As CL-18.|DK-S001, DK-S007, DK-U01|R
+A04|OA-27|As CL-18.|DK-S001, DK-S004, DK-S007, DK-U01|R
+A04|RL-11|As CL-18.|DK-S001, DK-S004, DK-U01|R
+A04|MO-35|What a thread prints goes to the journal by the unit; how long the journal keeps it is set by no file.|UL-S007|R
+A05|LF-20|As CL-18; the packages that the broker package brings with it are in no list.|DK-S001, DK-S004, DK-U01|R
+A05|CA-03|No file fixes the time service; one guide's chrony line lets the clock jump at run time.|DK-S052, DK-S053, DK-U03|A
+A05|CA-16|Python version and clock as DK-S010 and DK-S052; the state UNKNOWN.|DK-S010, DK-S052, DK-U02, DK-U03|R
+A05|HA-06|As CA-03.|DK-S052, DK-S053, DK-U03|A
+A05|HA-10|As CL-18.|DK-S001, DK-S004, DK-U01|R
+A05|IN-05|The process starts at the boot of the machine or by the watcher; restarts in the day are possible, and each of them reads the file again.|UL-S013, UL-S014, UL-S019|C
+A05|IN-10|The unit and the crontab lines name the same folder `PROJ`; what was installed is UNKNOWN.|UL-S002, UL-U01|R
+A05|IR-11|Re-read: the push set the file back until 21-Jun-2026; since then git ignores it.|HD-S020, HD-S028|R
+A05|XC-02|Two of A17's units hand over folder and `.env`; the installer does not look for `.env`.|UL-S002, UL-S004, UL-S037|R
+A05|XC-08|Declared environments only; the packages installed are UNKNOWN.|UL-S002, DK-S022, DK-U01, DK-U04|R
+A06|WI-09|A17's side is contradictory in itself: the installer opens the port to every address, the guide says that the program listens on the loopback address behind a web server that no file sets up; a hand-made rule for one address is HISTORICAL.|UL-S038, UL-S060, DK-S047, DK-U05|A
+A06|WI-10|The unit sets the working folder on which the relative path depends.|UL-S002|R
+A06|WI-22|Pinned versions as DK-S001; the start compares only that of the broker package.|DK-S001, DK-S007, DK-U01|R
+A06|WI-23|As WI-22.|DK-S001, DK-U01|R
+A06|WA-03|As WI-22; Python version in no file that a program reads.|DK-S001, DK-S010, DK-U01, DK-U02|R
+A06|WA-08|As WI-22.|DK-S001, DK-U01|R
+A06|WA-11|As WI-22; the version of SQLite is that of the Python environment, UNKNOWN.|DK-S001, DK-U01, DK-U02|R
+A06|WD-15|The unit sets the working folder on which the relative path of the heartbeat depends.|UL-S002|R
+A06|WD-16|As WI-22, for `cachetools`.|DK-S001, DK-U01|R
+A06|PQ-02|Re-read: 30 seconds; longer drains are cut off by the manager.|UL-S016|R
+A06|PQ-09|Versions as WI-22; the clock as DK-S052.|DK-S001, DK-S052, DK-U01, DK-U03|R
+A06|PQ-17|The unit starts Python without an option, so the assertion is active.|UL-S010|R
+A06|EV-09|Whether the commits of the recorder ran is the question which commit was deployed.|HD-U04|C
+A06|EV-14|As EV-09; versions as WI-22.|HD-U04, DK-U01|C
+A06|ET-07|Restarts by unit and watcher as declared; what happened is UNKNOWN.|UL-S011, UL-S013, UL-S014, HD-U04|R
+A06|ET-14|Every restart by unit or watcher empties the memory; their number is not limited by the unit.|UL-S013, UL-S014|R
+A06|CK-08|No file of A17 sets the import path for a person's shell; the units do it only for the monitor.|UL-S024|C
+A06|CK-11|As WI-22.|DK-S001, DK-U01|R
+A06|CK-19|As WI-22.|DK-S001, DK-S004, DK-U01|R
+A07|HG-14|No file fixes the build of Python; the guides name three versions.|DK-S010, DK-S011, DK-U02|R
+A07|HG-17|Version 3.12.3 is stated by legacy texts of July 2026; pydantic is pinned at 2.13.0; the state at the baseline is UNKNOWN.|DK-S001, DK-S012, DK-U01, DK-U02|A
+A07|XS-04|A push overwrites tracked settings changed on the machine and leaves other files; folders of additions to the unit, which once overrode `.env`, are HISTORICAL.|HD-S024, UL-S056, HD-U04, DK-U04|A
+A08|FC-02|As A05 CA-03.|DK-S052, DK-S053, DK-U03|A
+A08|FC-15|Versions as WI-22.|DK-S001, DK-U01, DK-U02|C
+A08|FC-17|Life of the process between restarts as declared in unit and watcher; what happened is UNKNOWN.|UL-S013, UL-S014, UL-S019, UL-U01|R
+A08|RT-36|As A05 CA-03.|DK-S052, DK-S053, DK-U03|A
+A08|XW-04|Which commit ran and which settings were in force: UNKNOWN.|HD-U04, DK-U04|R
+A09|GA-01|Re-read: the unit starts the process again in the middle of the day after 1, 2 and 6 to 9; each start begins with an empty set.|UL-S011, UL-S012, UL-S013|R
+A09|XC-03|Which commit ran: UNKNOWN; a check compares folder and commit each evening since August 2026, without a surviving result.|HD-S024, HD-U04|R
+A13|RV-04|Re-read: code 1 is restarted ten seconds later, without a limit; 3 and 4 are not.|UL-S011, UL-S013|R
+A13|RV-16|What was installed is UNKNOWN. By the unit and the watcher together, a service that failed with a code other than 3 or 4 can be started by either.|UL-S014, UL-U01|A
+A16|SD-01|All three hooks call the generator; none checks the registry by itself.|HD-S015, HD-S020, HD-S040|A
+A16|SD-06|Re-read: "Deployment complete." is printed in every case, also after a failed checkout.|HD-S020, HD-S021, HD-S022|A
+A16|SD-07|Re-read: the hook is not installed by default, and its comparison can never be equal.|HD-S002, HD-S016, HD-S017|A
+A16|SD-08|A unit whose `.env` is missing does not start and leaves the reason in the journal; the crontab line is A16's.|UL-S005, UL-S007|C
+A16|SD-15|No copy of an installed file survives; the last legacy statements are of 26-Aug-2026 for the units and of 01-Aug-2026 for the hook.|HD-S002, HD-U01, UL-S055, UL-U01, FI-S031|A
+A16|CW-13|Re-read: the watchdog's unit has no `OnFailure=`, and no other unit reacts.|UL-S003, UL-S032|R
+A16|CW-14|Re-read: `Persistent=true`, once a day at 19:30 of the machine's zone.|UL-S030|R
+A16|CW-15|The two units are installed by hand only, by the commands in their header.|UL-S031, UL-S035|R
+A16|CW-32|Re-read from the writer's side: the sign is the age of the state file, which is written in every pass, also when calls inside it fail.|SG-S040, SG-S070, SG-S072|A

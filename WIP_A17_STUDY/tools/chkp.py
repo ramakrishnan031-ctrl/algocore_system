@@ -1,7 +1,7 @@
 """chkp.py STUDYDIR LEGACY RECORDS: files named in backticks exist; line references behind them are in range."""
 import re,sys,glob,os,subprocess
 root,leg,rec=sys.argv[1:4]
-tr=set(subprocess.run(["git","-C",leg,"ls-files"],capture_output=True,text=True).stdout.split("\n"))
+tr=set(subprocess.run(["git","-C","/home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot","ls-tree","-r","--name-only","970aabf3"],capture_output=True,text=True).stdout.split("\n"))
 base={}
 for p in tr: base.setdefault(os.path.basename(p),[]).append(p)
 recf={os.path.basename(p):p for p in glob.glob(rec+"/00_EXISTING*/*.md")}
@@ -15,7 +15,7 @@ for f in sorted(glob.glob(root+"/*.md")+glob.glob(root+"/ev/*.md")):
     for i,l in enumerate(open(f,encoding="utf-8"),1):
         for m in re.finditer(r"`([\w./-]+\.(?:py|md|yaml|txt|sh|sql|service|timer|html|cron|csv|js))`(?:,? \(?((?:L\d+(?:-\d+)?(?:, |; | and )?)+))?",l):
             p,x=m.group(1),m.group(2)
-            if p.startswith("A16_"): continue
+            if re.match(r"A1[67]_",p) or re.search(r"^/|^PROJ/|\.env",p): continue
             named+=1
             if p in tr: q=os.path.join(leg,p)
             elif "/" not in p and p in recf: q=recf[p]

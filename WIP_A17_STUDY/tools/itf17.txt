@@ -40,3 +40,8 @@ scripts/preflight/checks/services.py|A20|the state of six services; the start of
 scripts/preflight/checks/vm_health.py|A20|imports a package that no list holds
 scripts/premarket_healthcheck.py|A20|the same, in the older program
 scripts/test_webhook.py|A19|imports the web package
+capital/kill_switch.py|A13|changed between the last recorded deployment and the baseline (named)
+deploy/resume.sh|A13|the way of clearing a HALT that the unit's comment does not name (named)
+orders/mis_autosquareoff.py|A12|changed between the last recorded deployment and the baseline (named)
+orders/order_reconciler.py|A12|changed between the last recorded deployment and the baseline (named)
+.gitignore|no topic (index, rule 11)|why the instrument file is no longer tracked

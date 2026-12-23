@@ -9,13 +9,13 @@ Short forms: AU = the final AUDIT (AU:n = line n); IF = the final intent-sources
 path of the legacy checkout. "-" = nothing to state.
 
 PART 1. MY FINDINGS OF ROUND 2: ID | CONFIRMED or OPEN | places read | what is open, or "-"
-G-A01 | CONFIRMED | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433), word for word as proposed (the evidence line in the form of AU:894, AU:907); opened again: PS/security_monitor.py L746-764 (a changed hash gives the finding with the severity of the settings; a missing or unreadable file is only noted), config/security.yaml L125, L132 (`.env`, CRITICAL), deploy/systemd/security-watcher.service L2-6, L12-22; compared with CW-11 (AU:970), CW-15 (AU:1023), SD-01 (AU:339), SD-15, the row of A17 (AU:1169) | -
-G-A02 | CONFIRMED | AU SD-06, behaviour (AU:404), word for word as proposed; opened again: PS/cron_officer.py L391-422, L488-500, L627-641, L682-722, L874-879, L911-945; config/cron_registry.yaml L766 (grace 2 minutes: due at 09:17 is MISSED at 09:20, due at 09:18 still PENDING); PS/check_cron_drift.py L103-129, L185-189, L226-240; CRON L46, L139, L142; deploy/hooks/market_hours_guard.sh L32-46; compared with AU:402, AU:407, SD-01, CW-09 (AU:945), CW-11 (AU:970) | -
+G-A01 | OPEN | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433), word for word as proposed (the evidence line in the form of AU:894, AU:907); opened again: PS/security_monitor.py L746-764, L1298-1334, L1384-1391 (a changed hash gives the finding with the severity of the settings, the first one is sent as it is; a missing or unreadable file is only noted), config/security.yaml L11 (switched on), L125, L132 (`.env`, CRITICAL), deploy/systemd/security-watcher.service L2-6, L12-22; WDG L19-29, WSV L7-15; compared with CW-11 (AU:970), CW-15 (AU:1023), SD-01 (AU:339), SD-15, the row of A17 (AU:1169) | everything that is new in it is right; an older clause of the same sentences, which my proposal kept, leaves out a condition: H-A01 (minor). (This line said CONFIRMED in the pushes of 18:36 and 18:38 IST.)
+G-A02 | OPEN | AU SD-06, behaviour (AU:404), word for word as proposed; opened again: PS/cron_officer.py L391-422, L488-500, L627-645, L682-722, L874-879, L911-945; config/cron_registry.yaml L766 (grace 2 minutes: due at 09:17 is MISSED at 09:20, due at 09:18 still PENDING); PS/check_cron_drift.py L103-129, L185-212, L226-240; GEN L72-88, L313-332; CRG L65-92, L199-235; CRON L46, L139, L142; deploy/hooks/market_hours_guard.sh L32-46; compared with AU:402, AU:407, SD-01, CW-09 (AU:945), CW-11 (AU:970) | order, times and conditions are right; the words "if it loads" are too narrow for one of the three ways: H-A02 (minor). (This line said CONFIRMED in the pushes of 18:36 and 18:38 IST.)
 
 PART 2. THE CHANGED LINES (own comparison of both versions: the same 14 lines as CHANGES_AUDIT_R3.diff; the intent-sources file is byte for byte that of round 2)
 AU line | what is new or changed in it, and where it was tested | result
-AU:404 (SD-06, behaviour) | G-A02, see part 1 | right; AU:407 ("at the latest on the next evening of a trading day") agrees
-AU:430, 431, 433 (SD-08) | G-A01, see part 1 | right; no other sentence of the two files on `.env` or the folder stands against it
+AU:404 (SD-06, behaviour) | G-A02, see part 1 | right, apart from the case of H-A02; AU:407 ("at the latest on the next evening of a trading day") agrees
+AU:430, 431, 433 (SD-08) | G-A01, see part 1 | right, apart from the condition of H-A01; no other sentence of the two files on `.env` or the folder stands against it
 AU:584 (JR-02, code path) | PS/fetch_daily_candles.py L229-240; PS/reconcile_positions.py L356-365; both entries (L345-346, L453-454) go through `_cron_main` first | right: the check stands in L233-240 and L361-365
 AU:587 (JR-02, result) | own reading of the entries of all 23 callers (22 in scripts/, ops/control_tower/runner.py L103-104): 13 guard texts make the promise, two programs in their own weekend check, 8 none; 13 - 2 (token refresh, shadow recorder) + 2 = 13; tests/unit/test_s1_market_day_guard.py L133, L179; PS/auto_refresh_token.py L409-410; A08 AUDIT L1833 (reading A), A04 AUDIT L1500, A03 AUDIT L5183; the rule for the shadow recorder: docs/MASTER_PENDING_01-Aug-2026.md L1995 | right; AU:49, 583, 585, 590, IF:264, 267, 327, 350, 359, 380 agree
 AU:193 (4.1, A08 VO-08) | the same count; the script of VO-08 (`sr_detector_backfill`, L138-139) and that of A03 Z-17 (`wal_checkpoint`, L56; AU:208 "as A08 VO-08") are among the 13 | right
@@ -26,7 +26,7 @@ AU:893 (CW-05, behaviour) | the same lines; PS/preflight/report.py L397-421, orc
 AU:1104 (CW-21, severity) | OFF L144-151 (the newest row since the midnight of the day asked for), L359-371, L391-403, L881-885; core/state_store.py L3327-3340; no line of REG or CRON has the option; docs/decisions/ACTIONS_not_decisions.md L251; AU:1101, 1200 | right: "can", because a later run may have failed too and a job judged by its marker shows "No signal"
 AU:1291 (13.2, disclosures) | helper B's file of round 2 (part 1, F-B10: two in the check, one in round 1) | right
 
-PART 3. REMAINING FINDINGS (written when found; the test of the proposal stands at the end of the line)
+PART 3. REMAINING FINDINGS
 H-A01 | MINOR | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:433); the sentences that G-A01 changed (their older part is my own wording too: A-005)
   What is wrong: "a lasting fault of `.env` is noticed, of the three watchers, by the watchdog alone, if it is installed" (AU:433) leaves out a condition. The loading fails in
     three ways: the file is missing, its text ends with an error, or it is there and cannot be read. In the third way the watchdog stops too: it loads the same file before its work,
@@ -48,4 +48,17 @@ H-A01 | MINOR | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:43
     of them when the file is there and cannot be read; a lasting fault of the folder is noticed by none of them; the security watcher reports a changed content of `.env`, not the jobs
     that do not start. The fault concerns all Python jobs at once, because all use the same folder and load the same file."
   Other places: none. CW-11 (AU:970) and OF-S040 agree; CW-15 (AU:1023) speaks of a dead cron, not of `.env`; title, result, owner, cross-reference, section 11 and the counts stay.
-H-A02 | MINOR | AU SD-06: behaviour (AU:404), evidence (AU:405); the new words "if it loads (if not: SD-01, CW-11)" (my own proposal, G-A02) | [first note; full text follows] In the second of the three ways, a generator that fails, the drift check never speaks, also when the registry loads: it makes the lines with the generator's own functions outside every `except` (DRF L106-109, L192-212) and breaks off there.
+H-A02 | MINOR | AU SD-06: behaviour (AU:404), evidence (AU:405); the new words "if it loads (if not: SD-01, CW-11)" (my own proposal, G-A02)
+  What is wrong: the condition is too narrow for the second of the three ways that the cell names, a generator that fails. There the drift check never speaks, also when the registry
+    loads. The validating loader accepts an enabled job without `cron_expression` or `command`; the generator stops on it; the drift check makes the lines with the generator's own
+    functions, outside every `except`, so it breaks off at the same place: no message and no heartbeat. A reader of AU:404 takes the drift check at 18:00 to be one of the next to
+    speak there. What is left is the evening report: its part (a) says "UNKNOWN" and its part (d) that the drift check is missing (a WARN, in the e-mail only).
+  Evidence: scripts/generate_crontab.py L79-80, L313-332; core/cron_registry.py L65-92 (both fields optional), L199-235; scripts/check_cron_drift.py L45-47, L106-109, L192-212 (`try`
+    with `finally` only), L216-221 (the row comes after it); scripts/cron_officer.py L627-645, L665-675; DG-S012, DG-S013, OF-S020, OF-S021.
+  Proposed text, AU:404; after "INTERPRETATION: from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11)." add:
+    "When the generator failed although the registry loads (an enabled job without `cron_expression` or `command`), the drift check sends nothing: it makes the lines with the same
+    function and breaks off there, without a row; on a trading day the e-mail of the evening report then says "UNKNOWN" for the comparison and that the drift check is missing."
+    (the next sentence, "The next to speak is the one of these ...", stays)
+  Proposed text, AU:405: "DG-S012, DG-S013, DG-S041, DG-S042; OF-S020, OF-S021, OF-S031. Read for this AUDIT: DRF L106-109, L192-221."
+  Other places: none. AU:407 speaks of the case "where the comparison sees the difference" and stays; SD-01, SD-35 (AU:538), CW-09 and CW-11 agree; title, result, owner, section 11
+    and the counts stay (all named statements are cited in the AUDIT already, so section 2.5 stays too).

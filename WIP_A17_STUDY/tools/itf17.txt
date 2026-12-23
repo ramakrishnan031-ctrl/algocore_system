@@ -45,3 +45,5 @@ deploy/resume.sh|A13|the way of clearing a HALT that the unit's comment does not
 orders/mis_autosquareoff.py|A12|changed between the last recorded deployment and the baseline (named)
 orders/order_reconciler.py|A12|changed between the last recorded deployment and the baseline (named)
 .gitignore|no topic (index, rule 11)|why the instrument file is no longer tracked
+scripts/zerodha_login.py|A04|loads `.env` without naming a path
+scripts/refresh_instruments.py|A05|loads `.env` without naming a path

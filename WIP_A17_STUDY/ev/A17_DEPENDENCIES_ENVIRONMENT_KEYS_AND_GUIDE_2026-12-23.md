@@ -30,7 +30,7 @@
 | python-dotenv | 1.2.2 | loading of `.env` | 22 scripts (A02's F-15) |
 | pyotp | 2.9.0 | one-time codes for the token job | `scripts/auto_refresh_token.py` L87 |
 
-- DK-S002 FACT: every one of the ten is used. Two more packages are imported and stand in no list, `ntplib` and `psutil` (`scripts/premarket_healthcheck.py` L122, `scripts/preflight/checks/vm_health.py` L47; `scripts/capture_metrics_baseline.py` L69-113). Each import is inside a `try`; without the package the check is skipped or the value is missing.
+- DK-S002 FACT: every one of the ten is used, and none stands twice; RQD takes them over by naming the file and repeats none. Two more packages are imported and stand in no list, `ntplib` and `psutil` (`scripts/premarket_healthcheck.py` L122, `scripts/preflight/checks/vm_health.py` L47; `scripts/capture_metrics_baseline.py` L69-113). Each import is inside a `try`; without the package the check is skipped or the value is missing.
 - DK-S003 HISTORICAL: `docs/approvals/preflight/21-Jun-2026/AUTHENTIC/README.md` L25 says that `ntplib` was not installed on the machine, so the clock check of the preflight was skipped there; `docs/SYSTEM_MAP.md` L306 says that `psutil` was absent.
 - DK-S004 FACT: the lists hold only the packages that the project names itself. The packages that those bring with them are not listed, there are no checksums, and no lock file of any tool exists. Two installations of the same list at different times can therefore differ in the packages below the first level.
 - DK-S005 FACT, RQD: takes REQ and adds `pytest` 9.0.3 and `pytest-cov` 7.1.0, "PINNED AND CAPPED", because an open lower limit once brought another version unseen (header, 03-Aug-2026). It says "Production VMs should NOT install this file".
@@ -43,7 +43,7 @@
 - DK-S010 FACT: no file that a program reads states the Python version: REQ, RQD and the units name none, and the baseline has no `pyproject.toml`, `setup.py`, `setup.cfg`, `.python-version` or similar file. The units and the crontab name the folder of the environment, `VENV`, and no file says how that environment is built except the guides below.
 - DK-S011 FACT, the guides disagree: 3.14.3 (`docs/web_claude/05_deployment/step2_vm_venv_and_first_run.txt` L14, L77-87, April 2026); 3.11 (`docs/06_deployment_guide.md` L26, L33; `docs/disaster_recovery.md` L192, L195, which also names Ubuntu 22.04, L190).
 - DK-S012 HISTORICAL, the machine: Python 3.12.3, stated on 3 July 2026 after a check on the machine (`docs/SYSTEM_MAP.md` L316) and in `PATHS.md` L232 and `docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md` L221; 2 processors and 11 GiB of memory (the same line of SYSTEM_MAP). Neither guide would build that environment.
-- DK-S013 FACT: no file lists the system packages that the baseline's files call. By reading, A17's own files need: `git`, `bash`, `systemd`, `sudo`, `iptables` and `netfilter-persistent` (INS L40-47), `logrotate`, `cron`, `rsync`, `scp` and `sftp`, `ssh-keygen`, `ss`, `ps`, the audit tools (`auditctl`, `augenrules`, `ausearch`) and the ban service. Two guides list system packages (`docs/06_deployment_guide.md` L26; `docs/disaster_recovery.md` L192): Python with its environment package, `sqlite3` and, in the first only, `git`; none of the others stands in a list. The tool `sqlite3` is called by the nightly backup lines (`config/cron_registry.yaml` L33, L48; A03, A16), and no installer puts it on the machine. HISTORICAL: `docs/SYSTEM_MAP.md` L1821 says that the ban and audit services were installed by hand on 19-Jun-2026.
+- DK-S013 FACT: no file lists the system packages that the baseline's files call. By reading, A17's own files need: `git`, `bash`, `systemd`, `sudo`, `iptables` and `netfilter-persistent` (INS L40-47), `logrotate`, `cron`, `rsync`, `scp` and `sftp`, `ssh-keygen`, `ss`, `ps`, the audit tools (`auditctl`, `augenrules`, `ausearch`) and the ban service. Two guides list system packages (`docs/06_deployment_guide.md` L26; `docs/disaster_recovery.md` L192): Python with its environment package, `sqlite3` and, in the first only, `git`; none of the others stands in a list. The tool `sqlite3` is called by the nightly backup lines (`config/cron_registry.yaml` L33, L48; A03, A16), and no installer puts it on the machine. No file sets up a mail program either, to which cron hands the output that a line does not redirect (A16 SD-08). HISTORICAL: `docs/SYSTEM_MAP.md` L1821 says that the ban and audit services were installed by hand on 19-Jun-2026.
 - DK-S014 FACT, room on disk: the trading program needs 2 GB free at its start (`config/system_config.yaml` L466, A02). The guides name "2 vCPU / 2 GB / 20 GB" as the least size (SYSTEM_MAP L306, HISTORICAL).
 
 ## 3. Names of environment variables at A17's files (question 7)
@@ -70,6 +70,8 @@
 - DK-S024 FACT: `TRADING_VM` is the only name that points at the machine from the PC side; its built-in value is the name of an entry in the operator's own SSH settings, which are not in the baseline.
 - DK-S025 FACT, rights of `.env`: only guides speak of them, with `chmod 600` (DEP L128; `docs/06_deployment_guide.md`, below L58). No program sets or checks the rights. HISTORICAL: found as 600 on 5 and 14 July 2026 (`docs/audit/audit_05jul2026.md` L235; the forensics report L26).
 
+- DK-S026 INTERPRETATION, how the pinned `python-dotenv` finds `.env` (the open library question of the A01 record, L446): the published package 1.2.2, read as text (section 6), searches without a given path from the folder of the calling file upwards; it takes the working folder only in an interactive session, under a debugger or in a frozen program. FACT: 20 of the 22 calls name the path; two do not, `scripts/zerodha_login.py` L36 and `scripts/refresh_instruments.py` L45. By this reading both find `PROJ/.env` from any working folder, unless a file of that name lies in `scripts/`. Whether 1.2.2 was installed is DK-U01; whether the file was there is DK-U04. The question itself stays with the A01 record.
+
 ## 4. The guide DEPLOYMENT.md (question 2)
 
 - DK-S040 FACT, what it is: written in April 2026 for the first deploy ("F.1") and the trial of 21-Apr-2026, 403 lines, last changed on 16-Jul-2026 for two paths (67850b8). It calls itself "the single point of truth for the post-F.1 deploy story" (L4-5).
@@ -95,6 +97,7 @@
 ## 6. External sources used for INTERPRETATION (read on 23-Dec-2026)
 
 - systemd.exec(5), `EnvironmentFile=`: "optionally prefixed with "-", which indicates that if the file does not exist, it will not be read and no error or warning message is logged". The page read does not say in words what happens without the sign.
+- python-dotenv 1.2.2, the published wheel (PyPI; SHA-256 `1d8214789a24de45…`), `dotenv/main.py` L332-380 and L382-430, read as text and not installed.
 - chrony.conf(5), Ubuntu 24.04 manual page, `makestep`: "A negative value disables the limit."
 
 ## 7. UNKNOWN / NOT ESTABLISHED

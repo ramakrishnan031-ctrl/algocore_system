@@ -63,6 +63,8 @@ A MATCH record has no register entry. The AUDIT reads it beside its own result f
 
 | From | Point handed over | A17's side at the baseline | D |
 |---|---|---|---|
+| A01 record L193, L446 (OPEN QUESTION) | how the pinned `python-dotenv` searches for `.env`; the module that calls it is A04's | the published source of the pinned version searches from the folder of the calling file (DK-S026, INTERPRETATION); what was installed is UNKNOWN / NOT ESTABLISHED. The question keeps its status | A |
+| A06 record L658-659, L735 (treatment groups TG2, TG3) | design of authentication and of the network route in the new system, "with security design at A17" | a Phase 2 input that stays in A06's record; nothing is designed in Phase 1 | C |
 | A03 L3897, L4457, L4869 | umask, users, root-made files, mounts, the tool `sqlite3`, whether the running folder is a git folder | in section 2 under E-13, G-30, J-01, J-22 and J-17 | R |
 | A03 L3576, L3600; A05 L3281 | what the log rotation stanza does to files that a program holds open; the stanza for the cron logs | UL-S040 to UL-S044: the third pattern adds nothing to the first; without `create`, `copytruncate` or a signal to the program, a program that keeps its file open goes on writing into the removed one until it opens it anew (INTERPRETATION, by the manual). No output of such a run survives | A |
 | A04 L1408, L1950, L1982 | owners and rights of the files after each write or copy; the users of cron, SSH and the service | declared: `ubuntu` for three units, root for the token watcher (UL-S002, UL-S021); rights: DK-S025, SG-S040. The state is UNKNOWN / NOT ESTABLISHED | R |
@@ -77,7 +79,7 @@ A MATCH record has no register entry. The AUDIT reads it beside its own result f
 | A08 L1536, L2559, L3433 | the synchronisation of the machine's clock | DK-S052 to DK-S054: no file sets it up; the start of the trading program compares the clock once with a public server | A |
 | A09 L3822 | which files under `capital/` and `orders/` changed after `7d4970a` | HD-S075 names them; whether they were deployed is UNKNOWN / NOT ESTABLISHED | R |
 | A13 L1174 | the unit's restarts; what was installed | in section 2 under RV-04 and RV-16 | R |
-| A16 L557, L1135, L1169 | hooks as files, their installation, the watchdog's units, the security watcher | in section 2 under A16's nine items | A |
+| A16 L557, L1135, L1169; A16 record L345 | hooks as files, their installation, the watchdog's units, the security watcher; the market-hours part of the hook, "A17's and … not examined" there | in section 2 under A16's nine items; the market-hours part: HD-S010 to HD-S014 | A |
 | A02 L542 | the text of Python that DPF runs on the machine | HD-S051; it loads the settings with the deployed loader and prints one word | R |
 
 ## 7. Points for the AUDIT (no classification)

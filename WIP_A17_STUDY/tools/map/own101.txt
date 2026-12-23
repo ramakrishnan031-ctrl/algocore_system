@@ -93,7 +93,7 @@ A13|RV-16|What was installed is UNKNOWN. By the unit and the watcher together, a
 A16|SD-01|All three hooks call the generator; none checks the registry by itself.|HD-S015, HD-S020, HD-S040|A
 A16|SD-06|Re-read: "Deployment complete." is printed in every case, also after a failed checkout.|HD-S020, HD-S021, HD-S022|A
 A16|SD-07|Re-read: the hook is not installed by default, and its comparison can never be equal.|HD-S002, HD-S016, HD-S017|A
-A16|SD-08|A unit whose `.env` is missing does not start and leaves the reason in the journal; the crontab line is A16's.|UL-S005, UL-S007|C
+A16|SD-08|No file of A17 sets up a mail program, so cron's own mail has no declared reader. For a unit the case differs: without `.env` it does not start, and the reason is in the journal.|DK-S013, UL-S005, UL-S007|A
 A16|SD-15|No copy of an installed file survives; the last legacy statements are of 26-Aug-2026 for the units and of 01-Aug-2026 for the hook.|HD-S002, HD-U01, UL-S055, UL-U01, FI-S031|A
 A16|CW-13|Re-read: the watchdog's unit has no `OnFailure=`, and no other unit reacts.|UL-S003, UL-S032|R
 A16|CW-14|Re-read: `Persistent=true`, once a day at 19:30 of the machine's zone.|UL-S030|R

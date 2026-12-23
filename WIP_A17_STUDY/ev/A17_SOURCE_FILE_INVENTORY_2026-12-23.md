@@ -56,7 +56,7 @@
 
 ## 2. Files of other topics: the fragments read and why (question 9)
 
-- FI-S010 FACT: the UL, HD, SG and DK files cite 47 files that other topics own. No file changes its owner (D-70). "Lines cited" joins the line ranges that those four files cite (ranges with at most eight lines between them are joined). Owners are those of the index and its Appendix A.
+- FI-S010 FACT: the UL, HD, SG and DK files cite 49 files that other topics own. No file changes its owner (D-70). "Lines cited" joins the line ranges that those four files cite (ranges with at most eight lines between them are joined). Owners are those of the index and its Appendix A.
 
 | File | Length | Blob | Owner | Lines cited | Why it matters for A17 | Main statements |
 |---|---|---|---|---|---|---|
@@ -107,6 +107,8 @@
 | `orders/mis_autosquareoff.py` | 1324 | `d654fd9a` | A12 | named, no line cited | changed between the last recorded deployment and the baseline (named) | HD-S075 |
 | `orders/order_reconciler.py` | 4621 | `beef3e15` | A12 | named, no line cited | changed between the last recorded deployment and the baseline (named) | HD-S075 |
 | `.gitignore` | 96 | `b9b49fc3` | no topic (index, rule 11) | L35-39 | why the instrument file is no longer tracked | HD-S028 |
+| `scripts/zerodha_login.py` | 288 | `ff6e8745` | A04 | L36 | loads `.env` without naming a path | DK-S026 |
+| `scripts/refresh_instruments.py` | 446 | `2002a24b` | A05 | L45 | loads `.env` without naming a path | DK-S026 |
 
 - FI-S011 FACT, the meeting points with the topics that ChatGPT's question 9 names:
 

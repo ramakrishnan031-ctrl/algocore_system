@@ -1,0 +1,15 @@
+A16 AUDIT, REVISION 1: INDEPENDENT READ-ONLY CHECK, ROUND 3 (D-67, D3)
+Date of work (IST): 23-Dec-2026. Start: 21:35 IST.
+Helper: Claude Opus 5.6, effort max, one helper. Lead: Claude (Opus 5.6, xhigh).
+AUDIT read (Revision 1, corrected): SHA-256 e898867305001d851fa3a22714a1b948df71ce116a7abcfe7543f9a1821ec237
+Input: the four SHA-256 values of SHA256_LIST_ROUND_3.txt match (the list lies in check/, the four files in check/input3/).
+Legacy baseline at 970aabf3c78d777d9d34549e021f7c8e756c7bdb and algocore_system at ef0e4e97cbc57daa739e1dd5b60f5d045d0feb9c: confirmed with git log -1.
+Short names: RND = scripts/cron_report_render.py, OFF = scripts/cron_officer.py; samples in docs/approvals/cron_officer/20-Jun-2026/:
+  BRI = sample_morning_briefing.html, CLN = sample_clean_eod.html, FRI = dryrun_friday_19jun.html.
+
+a. THE FINDINGS S-01 TO S-04 (ID | CONFIRMED or OPEN | what is open, or "-")
+S-01 | CONFIRMED | - (13.2, "Revision 1", L1292: "the text as it stands here" is now "the text committed at `4e488a30`, with its 100 records", and the "first version" of the point "Results before and after" is "the text before their check, with 98 records"; "by a further helper in each round" stands. Source: the AUDIT at 4e488a30, 23-Dec-2026 19:21 IST, has 52 / 2 / 46 / 100 in L1274 and the same L1289. The words "first version" stand in L5, L1289 and L1292 only, and no longer against each other)
+S-02 | CONFIRMED | - (13.4, second point, L1315: "the form of a run time of a minute or more" and "L167-168" stand in the list. RND L162-168, L505; the same text at f8babfb, L143-149; the column "Run" of CLN and FRI holds only 0s, 1s, 2s, 4s, 6s, 12s and "—". My own list of the fixed texts of the two HTML functions that stand in no sample has no other case of weight: only the comma between names of added or removed jobs, RND L488-489, and the escapes of special characters, L391-392)
+S-03 | CONFIRMED | - (13.4, last point, L1316: both exceptions stand there and are "named above", in L1314 and L1315. Both evening samples have the yellow row of 16:05 with "⏸ Pending"; OFF L65 is an empty set, L385-388 is the only place that gives the status, and no other program fills the list; dee5fcf, 29-Aug-2026 15:54 IST, emptied it)
+S-04 | CONFIRMED | - (CW-07, L917, and the list in L5. README L3 "email/report layouts", L12-13 "what the approved emails look like"; docs/SYSTEM_MAP.md:1582 "the HTML samples"; the word Telegram stands in none of the four files; the Telegram samples in docs/approvals/preflight/21-Jun-2026/ are the pre-flight's own; no other sample of a Telegram text found in docs, PATHS.md or config. Agrees with 13.1, L1282; IS-073 and IS-250 are the right sources; the result ISSUE (minor), the owner and the severity stand as they were)
+Part a: CONFIRMED 4, OPEN 0.

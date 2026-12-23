@@ -82,6 +82,8 @@ A MATCH record has no register entry. The AUDIT reads it beside its own result f
 - HT-S031 INTERPRETATION (from HT-S030, DG-S015, OF-S011, OF-S012, OF-S016, OF-S034): the numbers fit the rules of the baseline's code. On a Thursday that is the first of a month, 46 of the 47 jobs are due by cadence (all but the weekly one), the disabled `daily_report` included; by the code, three jobs can only show "No signal" (`daily_report`, `db_retention_vacuum`, `liveness_probe`), one is not tracked (`check_cron_drift`), and `evidence_backup` can only show MISSED. This supports the reading of the code. It does not establish which version was installed on that day or whether any job did its work.
 - HT-S032 OPEN FOR RAMA: the A03 record (section 22) leaves it to A16's investigation whether this report may be used as runtime evidence. This STUDY uses it as HISTORICAL background only. The question goes into A16's issue sheet.
 
+- HT-S034 FACT: two earlier records cite lines of the officer's function `build_eod_summary` as the place where a row is counted as completed (A03 J-11; A12 EJ-15). At the baseline only tests call that function (OF-S013). The live report counts by OF-S011; for a SUCCESS row it gives the same result, so what the two records state stands. No record is changed here.
+
 ## 8. Points for the AUDIT (no classification)
 
 - HT-P01: the items with the disposition A are carried into the AUDIT, each with its own result for A16's side; the items with R are used there as evidence.

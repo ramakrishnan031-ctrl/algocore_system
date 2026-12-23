@@ -63,7 +63,7 @@
 | `scripts/eod_broker_reconcile.py` | 478 | `266cac23` | A12 | L354-361, L423-429, L472 | job 27: guard, heartbeat, exit code | DG-S050; HB section 6 |
 | `alerts/cron_alerts.py` | 117 | `66ce4b6b` | A14 | L46-49 | the message of the timer jobs: which status is sent with which severity | DG-S010; HB-S016, S063 |
 | `reports/daily_report.py` | 1946 | `ad40268a` | A15 | L110, L1938 | job 30 (disabled): guard, heartbeat | DG-S052, S074; HB section 6 |
-| `reports/daily_trade_review.py` | 2924 | `c448b797` | A15 | L2859, L2889-2900, L2911-2915 | job 31: guard, heartbeat with functional status | DG-S050, S052; HB section 6 |
+| `reports/daily_trade_review.py` | 2924 | `c448b797` | A15 | L2846-2862, L2889-2900, L2911-2915 | job 31: guard, heartbeat with functional status | DG-S050, S052; HB-S009; HB section 6 |
 | `scripts/capture_metrics_baseline.py` | 359 | `e926cc4a` | A15 | L326-333, L353 | jobs 34 and 46: guard, heartbeat name | DG-S050; HB section 6 |
 | `scripts/disk_monitor.py` | 212 | `054168b0` | A15 | L207 | job 45: exit code | DG-S050; HB section 6 |
 | `scripts/gemini_premarket_brief.py` | 309 | `f1d617c9` | A15 | L281-288, L303 | job 16: guard, heartbeat, exit code | DG-S050; HB section 6 |
@@ -94,7 +94,7 @@
 | `deploy/systemd/cron-watchdog.timer` | 13 | `f73ecfc5` | A17 | L2-10 | the watchdog's time | DG-S004, S005; HB-S038, S039; OF-S040, S046 |
 | `deploy/install_vm_services.sh` | 65 | `16dd4f02` | A17 | named, no line cited | installs other units, not the watchdog's | DG-S045 |
 | `scripts/forward_shadow_record.py` | 306 | `6c57c0e1` | A18 | L185, L266-282, L300 | job 42: guard, heartbeat with functional status, alert on a crash | DG-S050; HB section 6 |
-| `scripts/preflight/orchestrator.py` | 241 | `55b937f8` | A20 | L184 | jobs 14, 18 and 19: guard, exit code | HB section 6 |
+| `scripts/preflight/orchestrator.py` | 241 | `55b937f8` | A20 | L82-89, L184 | jobs 14, 18 and 19: guard, exit code | HB-S009; HB section 6 |
 | `scripts/preflight/startup_hook.py` | 96 | `cea1fc3e` | A20 | L30-33, L51-96 | runs a missed phase after a start | DG-S005, S062 |
 | `scripts/preflight/deliver.py` | 99 | `a34d1879` | A20 | L34-41 | reads the officer settings of the registry | DG-S010 |
 | `scripts/preflight/checks/broker.py` | 427 | `2dbb0c62` | A20 | L101-111 | the repair that starts two scheduled jobs | DG-S061 |

@@ -33,8 +33,8 @@ H-A01 | MINOR | AU SD-08: behaviour (AU:430), evidence (AU:431), severity (AU:43
     as the same user, and nothing catches the error; it ends without an alert. AU:430 leads to the same wrong reading: it sets the fault of the folder, which "stops the watchdog
     too", against that of `.env`, and since this round it names a file that "cannot be read" as a case, so a reader takes the watchdog to be the one that speaks then. CW-11
     (AU:970) and OF-S040 already say that the watchdog shares `.env` with the jobs it watches.
-  Evidence: scripts/cron_watchdog.py L22-23 (`load_dotenv(_ROOT / ".env")` at the top of the script, outside every `try`); deploy/systemd/cron-watchdog.service L13 (User=ubuntu),
-    L7-15 (no OnFailure; CW-13); requirements.txt L14 (python-dotenv==1.2.2). That the loader takes a missing file for an empty one and opens a file that is there without catching an
+  Evidence: scripts/cron_watchdog.py L22-23 (`load_dotenv(_ROOT / ".env")` at the top of the script, outside every `try`); deploy/systemd/cron-watchdog.service L13
+    (the user in whose folder the hook installs the crontab, deploy/hooks/post-receive L23-35), L7-15 (no OnFailure; CW-13); requirements.txt L14 (python-dotenv==1.2.2). That the loader takes a missing file for an empty one and opens a file that is there without catching an
     error is known behaviour of that library; I read the place in the copy of this container (version 1.2.3, not a source of the project; nothing was run). The case can arise: the
     file is readable for its owner only (docs/06_deployment_guide.md L60; DEPLOYMENT.md L128), and a legacy instruction checks it after an edit (docs/audit/security_items_scoped_25jul2026.md L72).
   Proposed text, AU:430; replace
@@ -52,13 +52,39 @@ H-A02 | MINOR | AU SD-06: behaviour (AU:404), evidence (AU:405); the new words "
   What is wrong: the condition is too narrow for the second of the three ways that the cell names, a generator that fails. There the drift check never speaks, also when the registry
     loads. The validating loader accepts an enabled job without `cron_expression` or `command`; the generator stops on it; the drift check makes the lines with the generator's own
     functions, outside every `except`, so it breaks off at the same place: no message and no heartbeat. A reader of AU:404 takes the drift check at 18:00 to be one of the next to
-    speak there. What is left is the evening report: its part (a) says "UNKNOWN" and its part (d) that the drift check is missing (a WARN, in the e-mail only).
+    speak there. What is left is the evening report: its part (a) says "UNKNOWN", and on a day on which the drift check broke off its part (d) names it as missing (a WARN; both in
+    the e-mail only, OF-S028).
   Evidence: scripts/generate_crontab.py L79-80, L313-332; core/cron_registry.py L65-92 (both fields optional), L199-235; scripts/check_cron_drift.py L45-47, L106-109, L192-212 (`try`
     with `finally` only), L216-221 (the row comes after it); scripts/cron_officer.py L627-645, L665-675; DG-S012, DG-S013, OF-S020, OF-S021.
   Proposed text, AU:404; after "INTERPRETATION: from then on the watchers judge the old crontab by the new registry, if it loads (if not: SD-01, CW-11)." add:
-    "When the generator failed although the registry loads (an enabled job without `cron_expression` or `command`), the drift check sends nothing: it makes the lines with the same
-    function and breaks off there, without a row; on a trading day the e-mail of the evening report then says "UNKNOWN" for the comparison and that the drift check is missing."
-    (the next sentence, "The next to speak is the one of these ...", stays)
+    "When the generator failed at an enabled job without `cron_expression` or `command`, which the validating loader accepts, the drift check sends nothing: it makes the lines with
+    the same function and breaks off with the same error, without a row; the e-mail of the evening report then says "UNKNOWN" for the comparison and names the drift check as missing
+    when it broke off on that day."
+    (the next sentence, "The next to speak is the one of these ...", stays. The first wording of this proposal, push of 18:45, said "on a trading day" for both halves; that was not right
+    for the evening of a push made after 18:00, when the drift check has its row already.)
   Proposed text, AU:405: "DG-S012, DG-S013, DG-S041, DG-S042; OF-S020, OF-S021, OF-S031. Read for this AUDIT: DRF L106-109, L192-221."
   Other places: none. AU:407 speaks of the case "where the comparison sees the difference" and stays; SD-01, SD-35 (AU:538), CW-09 and CW-11 agree; title, result, owner, section 11
     and the counts stay (all named statements are cited in the AUDIT already, so section 2.5 stays too).
+
+PART 4. END
+FINDINGS OF ROUND 2: 2; CONFIRMED 0; OPEN 2 (G-A01, G-A02). Both were taken over word for word; they are open only because wording of my own leaves out a condition.
+CHANGED LINES: 14 of 14 tested; 10 right without a remark (AU:193, 584, 587, 661, 888, 893, 1104, 1196, 1249, 1291); in 4 (AU:404, 430, 431, 433) what is new is right, apart from H-A01 and H-A02.
+REMAINING FINDINGS: 2; REQUIRED 0; MINOR 2 (H-A01, H-A02). Neither changes a title, a result, a label, a severity word, an owner or a count. The main statement of both sentences holds; one case is
+  left out in each.
+Own scripts: the 14 lines are the only difference between the two versions; the proposals of G-B01, G-B02, G-C02 and G-C03 stand in the text word for word; the only record numbers that came in
+  are SD-01, CW-11 (AU:404) and CW-37 (AU:893), no IS or IC number came in or went out, so the column "Cited by" still holds; titles and results of the 54 records equal section 11.
+Considered and not raised:
+- AU:404, "only when a job that is judged by its heartbeat and that the new registry sets before 09:18": a job without a readable time that is judged by its heartbeat would be MISSED at 09:20 too
+  (OFF L404-416; DG-S012). The committed registry has none, and the case needs a further departure from it.
+- AU:587 names one of the two conditions of A08 VO-08, reading A, and points to that reading for the other (that the change's sentence on the place of the guard says only where it was put); KD-7 (AU:1196)
+  is a short form of AU:587. No wrong fact follows. A search in docs/, scripts/, tests/ and config/ found a rule against runs by hand for the shadow recorder only, so 13 holds.
+- AU:587, "on a day without trading it does no work": on a weekday holiday with an unreadable calendar the guard goes on; the words did not change and JR-03 (AU:598) has the case.
+NOT CHECKED, and why: nothing was run, so the behaviour of cron, systemd, bash and the settings loader is read, not observed; sentences that did not change and that no finding names (section 2 (c) of the brief);
+  the review request (AU:1290, 1291 point to it; not in the input). Whether any unit was installed or ran is UNKNOWN / NOT ESTABLISHED, as in the AUDIT.
+SLIPS AGAINST SECTION 4: one, of form. Two searches over the legacy clone (18:36 to 18:38 IST: the callers of the common guard; texts on runs by hand in scripts/) had --include='*.py' behind the exclusions.
+  A test on dummy files in my scratch folder shows that the excluded names stay excluded in this form too; no excluded file was opened.
+FOR COMPLETENESS: twice a grep stood behind a pipe outside the legacy clone (a diff of the two input versions; a list of file names of the project records). At the start one git status in each of the two
+  source repositories; both index files are older than my start, so nothing was written. For H-A01 I read one file of the python-dotenv copy of this container, which is no source of the brief, and
+  searched the container for it by file name. The push of 18:45 IST named the general user name of the operating system in one evidence line; it is taken out. No legacy code was run or imported,
+  nothing was written in the two repositories, no web page was opened, no other helper was started.
+Nothing is decided for Rama; HT-S032 stays OPEN FOR RAMA; no treatment, repair or V2 design.

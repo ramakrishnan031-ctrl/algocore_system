@@ -36,3 +36,22 @@ A-026 | FULL | DG-S063; STUDY 4.1 | - | -
 A-027 | FULL | DG-S071; STUDY 7; OF-S048 | - | -
 A-028 | FULL | DG-P09; STUDY 12 (row on the flag `critical`) | - | -
 A-029 | FULL | DG-S047 | - | -
+A-030 | FULL | HB-S003, HB-S004, HB-S044, HB-S045, HB-S060 rows 13, 25, 27, 31, 43, HB-P03; STUDY 2, 4.3 (see the remark on HB-S045 in part 3) | - | -
+A-031 | FULL | HB-S009; STUDY 4.3 | - | -
+A-032 | FULL | HB-S008; STUDY 4.3 | - | -
+A-033 | FULL | HB-S012, HB-P13; STUDY 2 (table, row "sign"), 5.1 (see the remark on the count of HB-S012 in part 3) | - | -
+A-034 | FULL | HB-S018, HB-S050; STUDY 5.1, 5.3 | - | -
+A-035 | FULL | HB-S019 (four groups, the four AI jobs named, wal_checkpoint moved); STUDY 5.1 | - | -
+A-036 | FULL | HB-S021, HB-S060 rows 10, 25, 31; STUDY 5.1 | - | -
+A-037 | FULL | HB-S022, HB-S060 rows 34 and 46; STUDY 7 | - | -
+A-038 | FULL | HB-S023; STUDY 5.1 ("eight of the ten timer jobs") | - | -
+A-039 | FULL | HB-S025 (14 programs named, forward_shadow_record, --no-heartbeat); STUDY 5.1 | - | -
+A-040 | FULL | HB-S034; STUDY 4.4 | - | -
+A-041 | FULL | HB-S036 | - | -
+A-042 | FULL | HB-S037, HB-S038, table of the routes (row "restarted"); STUDY 2, 4.4, 4.5 | - | -
+A-043 | FULL | table of the routes in HB section 3; STUDY 4.5 | - | -
+A-044 | FULL | HB-S040, HB-S050, HB-P09; STUDY 4.1, 5.3 (see the remark on "stored nowhere" in part 3) | - | -
+A-045 | FULL | HB-S060 rows 5, 13, 25, 27, 31, 37, 38, 41, 43, 45: every cell agrees with the source lines | - | -
+A-046 | FULL | HB-S061, HB-S063, HB-P12 | - | -
+A-047 | PART | HB-S007, HB-S015 (both right now); HB-S011 | HB-S011 now names the log clean-up, but with a wrong time: "at 01:00". log_cleanup runs at 00:00 (REG L8-21, `0 0 * * *`; CRON L15-16; DG-S050 row 1); 01:00 is the database copy | "the log clean-up at 00:00"
+A-048 | FULL | HB-S030 (in brackets) | - | -

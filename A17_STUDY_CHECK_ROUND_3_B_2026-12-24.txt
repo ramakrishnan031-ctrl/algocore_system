@@ -74,8 +74,8 @@ DK:89 (DK-S048) | OK | docs/web_claude/README.md L149-151; message of 97b8b23; s
 DK:95 (DK-S051) | OK | docs/06_deployment_guide.md L27; SMAP L396; STOP_PROCEDURE_06-Aug-2026.md L18; BOOT_PROOF_75e637c_26-Aug-2026.md L151
 DK:97 (DK-S053) | OK | DEP L264-272
 DK:109 (DK-U01) | OK | as DK:40
-DK:113 (DK-U05) | OK | docs/crash_test_info_04jun2026.md L323, L763-764; c2_chartink_ip_investigation_03jul2026.md L13; docs/architectural_audit_2026-06-01.md L487; integrity_audit_2026.md L392-394, L4297; own search: the question is not answered later
-DK:124 (DK-P08) | OK | own search in all programs: only scripts/check_tz.sh works with a zone, and it tests the shell's zone data, not the setting of the machine
+DK:113 (DK-U05) | OK | docs/crash_test_info_04jun2026.md L323, L763-764; c2_chartink_ip_investigation_03jul2026.md L13; docs/architectural_audit_2026-06-01.md L487; integrity_audit_2026.md L392-394, L4297; own search: no later text answers the question
+DK:124 (DK-P08) | OK | own search in the programs for a reading of the machine's zone: none; scripts/check_tz.sh tests the zone data of a shell, not the setting of the machine
 STUDY:214 (7.1, time zone) | OK | as DK:95
 STUDY:216 (7.1, firewall) | OK | step3_systemd_and_firewall.txt L44-60, L312; docs/06_deployment_guide.md L11, L174-182; DEP L379-383; UPT L8, L36-40; PATHS.md L262-263; audit_b_phase9_ops_phase10_security_16jul2026.md L134; operator_backup_and_ssh_27jul2026.md L99-101
 STUDY:219 (7.1, ban) | OK | JAIL L17-19, L30; as SG:130
@@ -93,6 +93,7 @@ R3-B02 | MINOR | DK-S025 (DK:75) | "the forensics report L26" cannot be opened f
 Each of the three old texts stands exactly once in its file.
 
 CLOSING
+The seven SHA-256 values were taken again at the end: equal to SHA256_LIST.txt.
 Own points of round 2: 31 YES, 0 NO.
 Changed lines: 36 read; 33 OK, 3 with a remark (SG:105 and STUDY:289 with R3-B01, DK:75 with R3-B02).
 Remarks: 2 (1 REQUIRED, 1 MINOR).

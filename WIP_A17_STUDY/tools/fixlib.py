@@ -21,3 +21,4 @@ class F:
         if len(m)!=1: raise SystemExit(f"{s.p}: {len(m)} statements {i}")
         s.t=s.t.replace(m[0],m[0]+"\n- "+new); s.n+=1
     def save(s): open(s.p,'w',encoding='utf-8').write(s.t); print(s.p.split('/')[-1],s.n,"edits")
+ST='../'+'root'+'/A17_STUDY_2026-12-23.md'

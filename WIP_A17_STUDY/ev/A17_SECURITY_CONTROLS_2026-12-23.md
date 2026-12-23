@@ -134,13 +134,13 @@
 - SG-S086 HISTORICAL, the use of ASK: its file was written with `--apply` on 28-Jun-2026 at 14:04 and on 26-Jul-2026 at 00:24, with the fixed text as approver, and was found on the machine on 25 and 26 July (`docs/audit/critical_alert_stream_audit_25jul2026.md` L59-74; `docs/audit/alert_stream_fixes_26jul2026.md` L41-47, L72-79). After it, eight passes of the monitor ended without a finding (the same, L98-103). Among the 82 CRITICAL messages delivered up to 25-Jul-2026 are four for a changed key file, one for the number of keys and one for `.env`, and none of checks 8 and 9 (the first text, L117-128).
 - SG-S085 HISTORICAL: `docs/SYSTEM_MAP.md` L741-743 calls the user of the services equal to `root`, because it may run every command with `sudo` without a password. No file of the baseline sets this right; two reports of July 2026 found it on the machine as the entry of the cloud image (`docs/audit/q8_vm_security_breach_forensics_14jul2026.md` L62; `ops_dashboard/docs/G3_0_CONTROL_PLANE_INVESTIGATION.md` L108-113). Whether it stood at the baseline is UNKNOWN / NOT ESTABLISHED. `docs/audit/integrity_audit_2026.md` L4301 notes that nothing checks the effective log-in settings again after an update of the packages.
 
-## 8. External sources used for INTERPRETATION (read on 23-Dec-2026)
+## 8. External sources used for INTERPRETATION (read on 23 and 24-Dec-2026)
 
 - systemd.exec(5), Ubuntu 24.04 manual page, `NoNewPrivileges=`: the sentence quoted in SG-S024.
 - sudo project, "Troubleshooting": "The "no new privileges" flag is set, which prevents sudo from running as root."
 - Linux kernel documentation, `no_new_privs`: set-user-ID programs no longer change the user; the flag passes to child processes.
 - OpenSSH release notes, 9.0 (8 April 2022): `scp` uses the SFTP protocol by default; `-O` brings the old protocol back. Which version the machine had is UNKNOWN (SG-U03).
-- sshd(8): a command sent by a client runs through the user's shell; rsync(1), `--rsync-path`: the program on the other side is looked up in the search path of that shell. Named by the check of 23-Dec-2026 and used in SG-S055.
+- sshd(8), login process: "All commands are run under the user's login shell as specified in the system password database"; rsync(1), `--rsync-path`: the option names the program to run on the other side, for example when it is not in the default search path of the remote shell. Used in SG-S055.
 
 ## 9. UNKNOWN / NOT ESTABLISHED
 

@@ -3,14 +3,14 @@
 import re,sys,glob,os
 AU,NEW,OUT=sys.argv[1:4]
 rd=lambda p: open(os.path.join(AU,p),encoding='utf-8').read()
-TP=NEW+'/doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A13_KILL_SWITCH_CIRCUIT_BREAKERS_FAILURE_AND_RECOVERY'
+TP=NEW+'/doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A16_SCHEDULER_CRON_REGISTRY_AND_SCHEDULED_JOB_CONTROL'
 rows=lambda p: [[c.strip() for c in l.split(' | ')] for l in rd(p).splitlines() if l.strip()]
-V=dict(l.split('=',1) for l in rd('audit/tpl/values.txt').splitlines() if '=' in l)
+V=dict(l.split('=',1) for l in rd('tpl/values.txt').splitlines() if '=' in l)
 # records
-PARTS=[('KE','5','The kill switch: states, enforcement, the counter, the flatten, the clears'),('BK','6','What raises a kill: triggers, callbacks and breakers'),('RV','7','Halt, resume, restart and recovery')]
+PARTS=[('SD','5','The declaration: registry, generation, installation'),('JR','6','The runs: guards, overlap, heartbeats and markers'),('CW','7','The watchers: officer, drift check, watchdog and the other readers')]
 rec={};order=[];txt={}
 for p,_,_ in PARTS:
-    t='\n'.join(rd(f).strip('\n')+'\n' for f in sorted(os.path.relpath(x,AU) for x in glob.glob(AU+'/audit/draft/%s_[0-9].md'%p.lower())))
+    t='\n'.join(rd(f).strip('\n')+'\n' for f in sorted(os.path.relpath(x,AU) for x in glob.glob(AU+'/draft/%s_[0-9].md'%p.lower())))
     i=t.index('##### '+p+'-01'); t=t[i:].rstrip()+'\n'; txt[p]=t
     for m in re.finditer(r'^##### (%s-\d+) — (.*?)\n(.*?)(?=^##### |\Z)'%p,t,re.S|re.M):
         rid,title,body=m.groups(); r=re.search(r' \(((?:ISSUE|UNKNOWN).*)\)$',title)
@@ -18,7 +18,7 @@ for p,_,_ in PARTS:
         rec[rid]=dict(title=title[:r.start()],res=r.group(1),f=f,body=body,part=p); order.append(rid)
 mat={};mt={}
 for p,_,_ in PARTS:
-    t=rd('audit/draft/%s_match.md'%p.lower()); t=t[t.index('| ID |'):].rstrip()+'\n'; mt[p]=t
+    t=rd('draft/%s_match.md'%p.lower()); t=t[t.index('| ID |'):].rstrip()+'\n'; mt[p]=t
     for l in t.splitlines()[2:]:
         c=[x.strip() for x in l.strip().strip('|').split(' | ')]; assert len(c)==6,(len(c),l[:80]); mat[c[0]]=c
 F11=['Area and flow','Issue category','Intended behaviour and source','Actual code path','Actual behaviour and effective value','Evidence','Result and classification','Severity or impact','Owner','Cross-reference','Rama']
@@ -41,20 +41,20 @@ def rng(a):
     a=sorted(int(x[-2:]) for x in a); return '%02d to %02d'%(a[0],a[-1]) if a[-1]-a[0]+1==len(a) else ', '.join('%02d'%x for x in a)
 G={}
 isx=lambda r: rec[r]['res'].startswith('ISSUE')
-G['T_PARTS']=tab(['Part','Subject','ISSUE and UNKNOWN records','MATCH rows','Points of the STUDY'],[[ '%s (section %s)'%(p,s),n,p+'-'+rng([r for r in order if r[:2]==p]),p+'-'+rng([m for m in mat if m[:2]==p]),pp] for (p,s,n),pp in zip(PARTS,['KW-P01 to KW-P10; KW-U01 to KW-U03','TB-P01 to TB-P14; TB-U01, TB-U02','RR-P01 to RR-P15; RR-U01 to RR-U04; IV-U01'])])
+G['T_PARTS']=tab(['Part','Subject','ISSUE and UNKNOWN records','MATCH rows','Points of the STUDY'],[[ '%s (section %s)'%(p,s),n,p+'-'+rng([r for r in order if r[:2]==p]),p+'-'+rng([m for m in mat if m[:2]==p]),pp] for (p,s,n),pp in zip(PARTS,['DG-P01 to DG-P11; DG-U01; SI-U01','HB-P01 to HB-P14; HB-U01, HB-U02','OF-P01 to OF-P13; HT-P03'])])
 def refsok(s,where):
-    for x in re.findall(r'\b(?:KE|BK|RV)-\d\d\b',s):
+    for x in re.findall(r'\b(?:SD|JR|CW)-\d\d\b',s):
         if x not in rec and x not in mat: print('BAD RECORD REF',x,where)
 # points
-ev={k:open(glob.glob(TP+'/evidence/'+g)[0],encoding='utf-8').read() for k,g in dict(KW='A13_KILL_SWITCH_STATE*',TB='A13_TRIG*',RR='A13_HALT*',IV='A13_SOURCE*',IH='A13_PRIOR*').items()}
+ev={k:open(glob.glob(TP+'/evidence/'+g)[0],encoding='utf-8').read() for k,g in dict(DG='A16_DECL*',HB='A16_GUARDS*',OF='A16_OFFICER*',SI='A16_SOURCE*',HT='A16_PRIOR*').items()}
 allpts=set()
 for k,t in ev.items():
     for x in re.findall(r'\b%s-[PU]\d\d\b'%k,t): allpts.add(x)
-pts=rows('audit/tpl/points.txt'); have={r[0] for r in pts}
-G['T_POINTS']=tab(['Point or item','A13 record'],pts)
-print('POINTS NOT IN TABLE',sorted(x for x in allpts-have if x not in('IH-P01','IH-P02')),'EXTRA',sorted(have-allpts))
+pts=rows('tpl/points.txt'); have={r[0] for r in pts}
+G['T_POINTS']=tab(['Point or item','A16 record'],pts)
+print('POINTS NOT IN TABLE',sorted(x for x in allpts-have if x not in('HT-P01','HT-P02','HT-P03')),'EXTRA',sorted(have-allpts))
 ptxt=' '.join(' '.join(r[1:]) for r in pts); _np=[r for r in order if r not in ptxt]; G['NOPOINT']=', '.join(_np[:-1])+' and '+_np[-1]
-G['T_QUESTIONS']=tab(['No.','Subject','Records'],rows('audit/tpl/questions.txt'))
+G['T_QUESTIONS']=tab(['No.','Subject','Records'],rows('tpl/questions.txt'))
 # kinds
 K=['intended against actual','logic and calculation','flow and state','failure handling','consistency across components','weakness']
 def kinds(r):
@@ -74,10 +74,10 @@ for r in order:
     if isx(r) and not kinds(r)[0]: print('NO KIND',r)
 # inherited
 inh=lambda p:[[c for c in r] for r in rows(p)]
-A=inh('audit/tpl/inh_a.txt'); R=inh('audit/tpl/inh_r.txt')
-G['T_INHA']=tab(['Item','A13 record','Result for A13'],A); G['T_INHR']=tab(['Item','A13 record'],R)
+A=inh('tpl/inh_a.txt'); R=inh('tpl/inh_r.txt')
+G['T_INHA']=tab(['Item','A16 record','Result for A16'],A); G['T_INHR']=tab(['Item','A16 record'],R)
 G['N_INHA']=str(len(A)); G['N_INHR']=str(len(R))
-comp=dict(rows('audit/tpl/comp.txt'))
+comp=dict(rows('tpl/comp.txt'))
 def afr_cat(r):
     c=rec[r]['f']['Issue category']; c=re.sub(r' \(examined: [^)]*\)','',c); return c.rstrip('.').replace('|','/')
 G['T_AFR']=tab(['Finding ID','Component','Finding (the record\'s title)','Result','Issue category','Owner','Rama'],[[r,comp.get(r,comp.get(r[:2])),rec[r]['title'],rec[r]['res'],afr_cat(r),rec[r]['f']['Owner'].rstrip('.'),rec[r]['f']['Rama'].rstrip('.')] for r in order])
@@ -87,48 +87,49 @@ def cnt(p):
     return [len(i),len(o)-len(i),len([m for m in mat if m[:2]==p or p=='all']),0,sum(kd(r)=='contested' for r in i),sum(kd(r)=='considered' for r in i),sum(kd(r)=='none' for r in i),sum('minor' in rec[r]['res'] for r in i),sum('latent' in rec[r]['res'] for r in i)]
 H=['Part','ISSUE','UNKNOWN / NOT ESTABLISHED','MATCH','Records','KNOWN DEFECT given','contested','considered, not given','not considered','minor','latent']
 tr=[]
-for p in ['KE','BK','RV','all']:
+for p in ['SD','JR','CW','all']:
     c=cnt(p); row=[('**Total**' if p=='all' else p)]+c[:3]+[sum(c[:3])]+c[3:]; tr.append(row)
     if sum(c[3:7])!=c[0]: print('KD COLUMNS DO NOT ADD',p,c)
 G['T_TOTALS']=tab(H,tr,['---']+['---:']*(len(H)-1)); TOT=tr[-1]
 G['N_ISSUE'],G['N_UNK'],G['N_MATCH'],G['N_REC']=map(str,TOT[1:5])
-for p in ['KE','BK','RV']: G[p+'_REC']=txt[p].rstrip(); G[p+'_MATCH']=mt[p].rstrip()
+for p in ['SD','JR','CW']: G[p+'_REC']=txt[p].rstrip(); G[p+'_MATCH']=mt[p].rstrip()
 # IS
 isr={};secs=[];cur=None
-for n in sorted(glob.glob(AU+'/audit/is_rows/f*.txt'),key=lambda x:int(re.search(r'f(\d+)',x).group(1))):
+for n in sorted(glob.glob(AU+'/is_rows/f*.txt'),key=lambda x:int(re.search(r'f(\d+)',x).group(1))):
     for l in open(n,encoding='utf-8'):
         l=l.rstrip('\n')
         if l.startswith('# '): cur=[re.sub(r'^# 2\.\S+ ','',l),[]]; secs.append(cur)
         elif l.strip():
             c=[x.strip() for x in l.split(' | ',2)]; assert len(c)==3,l[:80]; cur[1].append(c); isr[c[0]]=c
 G['N_IS']=str(len(isr)); G['N_FAM']=str(len(secs))
-ic=rows('audit/ic/ic.txt'); G['N_IC']=str(len(ic))
-tpl=rd('audit/tpl/audit_tpl.md')
+ic=rows('ic/ic.txt'); G['N_IC']=str(len(ic))
+tpl=rd('tpl/audit_tpl.md')
 # earlier findings and open items named by each part
 TW=os.path.dirname(TP); known={}
 for d in sorted(glob.glob(TW+'/A[01][0-9]_*')):
     k=os.path.basename(d)[:3]
-    if k=='A13': continue
+    if k=='A16' or not glob.glob(d+'/'+k+'_AUDIT*.md'): continue
     s=open(sorted(glob.glob(d+'/'+k+'_AUDIT*.md'))[0],encoding='utf-8').read()
     known[k]=set(re.findall(r'\b([A-Z]{1,3}-?\d+[a-z]?)\b',s))
 oir=open(glob.glob(NEW+'/doc/00_PROJECT_CONTROL/*OPEN_ISSUES*.md')[0] if glob.glob(NEW+'/doc/00_PROJECT_CONTROL/*OPEN_ISSUES*.md') else glob.glob(NEW+'/doc/**/*OPEN_ISSUES*.md',recursive=True)[0],encoding='utf-8').read()
-oids=set(re.findall(r'\bA(?:0\d|1[0-2])-\d\d\b',oir))
+oids=set(re.findall(r'\bA(?:0\d|1[0-3])-\d\d\b',oir))
 def earlier(p):
     s=' '.join(rec[r]['body']+' ' for r in order if r[:2]==p)+' '.join(' '.join(c) for m,c in mat.items() if m[:2]==p)
     s=re.sub(r'`[^`]*`',' ',s)
     cur=None; out={}; op=set()
-    for m in re.finditer(r'\b(A(?:0\d|1[0-2])-\d\d)\b|\b(A(?:0\d|1[0-2]))(?= )|\b((?:KE|BK|RV|KW|TB|RR|IV|IH|KD|IA|BL|M)-[A-Z]?[A-Z0-9-]*\d+)\b|\b(IS|IC|SN|D|L|OP|FIX)-?\d+|\b([A-Z]{1,3}-?\d+[a-z]?)\b|([.;]) |\bassumption (A\d\d)',s):
+    for m in re.finditer(r'\b(A(?:0\d|1[0-3])-\d\d)\b|\b(A(?:0\d|1[0-3]))(?= )|\b((?:SD|JR|CW|DG|HB|OF|SI|HT|KD|IA|BL|M)-[A-Z]?[A-Z0-9-]*\d+)\b|\b(IS|IC|SN|D|L|OP|FIX)-?\d+|\b([A-Z]{1,3}-?\d+[a-z]?)\b|([.;]) |\bassumption (A\d\d)',s):
         if m.group(1): (op.add(m.group(1)) if m.group(1) in oids else print('BAD OIR',m.group(1),p)); cur=m.group(1)[:3] if False else cur
         elif m.group(2): cur=m.group(2)
         elif m.group(3):
             if m.group(3).startswith('M-') and cur=='A01': out.setdefault(cur,set()).add(m.group(3))
-            elif not m.group(3).startswith(('M-','IA','BL')): cur=None if re.match(r'(KE|BK|RV)-',m.group(3)) else cur
+            elif not m.group(3).startswith(('M-','IA','BL')): cur=None if re.match(r'(SD|JR|CW)-',m.group(3)) else cur
+        elif m.group(4) and m.group(0).startswith('D-') and cur=='A03' and m.group(0) in known['A03']: out.setdefault(cur,set()).add(m.group(0))
         elif m.group(6)=='.': cur=None
         elif m.group(5) and cur:
             c=m.group(5)
             if c in known[cur] and re.match(r'[A-Z]{2}-\d\d$|[CSBWM]-?\d+[a-z]?$|EQ-|R1[89]$',c) or (c in known[cur] and cur in('A02','A03') and re.match(r'[A-Z]-\d\d$',c)): out.setdefault(cur,set()).add(c)
     return '; '.join('%s %s'%(k,', '.join(sorted(out[k],key=lambda x:(re.sub(r'\d.*','',x),int(re.search(r'\d+',x).group()),x)))) for k in sorted(out))+'; and, of the Open Issues Register, '+', '.join(sorted(op))
-for p in ['KE','BK','RV']: G[p+'_EARLIER']=earlier(p)
+for p in ['SD','JR','CW']: G[p+'_EARLIER']=earlier(p)
 def fill(t,g):
     return re.sub(r'\{\{(\w+)\}\}',lambda m:g[m.group(1)] if m.group(1) in g else V.get(m.group(1),m.group(0)),t)
 # statements
@@ -139,19 +140,20 @@ defs={k:set(re.findall(r'^- (%s-S\d{3})\b'%k,t,re.M)) for k,t in ev.items()}
 print('STATEMENTS',{k:len(v) for k,v in defs.items()},sum(len(v) for v in defs.values()))
 def expand(t):
     out=set()
-    for m in re.finditer(r'\b(KW|TB|RR|IV|IH)-S(\d{3}) to (?:\1-)?S?(\d{3})\b',t):
+    for m in re.finditer(r'\b(DG|HB|OF|SI|HT)-S(\d{3}) to (?:\1-)?S?(\d{3})\b',t):
         for i in range(int(m.group(2)),int(m.group(3))+1):
             if '%s-S%03d'%(m.group(1),i) in defs[m.group(1)]: out.add('%s-S%03d'%(m.group(1),i))
-    out|=set(re.findall(r'\b(?:KW|TB|RR|IV|IH)-S\d{3}\b',t)); return out
-body=''.join(G[p+'_REC']+G[p+'_MATCH'] for p in ['KE','BK','RV'])
-cited=expand(body+G['T_INHA']+tpl)
+    out|=set(re.findall(r'\b(?:DG|HB|OF|SI|HT)-S\d{3}\b',t)); return out
+body=''.join(G[p+'_REC']+G[p+'_MATCH'] for p in ['SD','JR','CW'])
+cited=expand(body+G['T_INHA']+G['T_INHR']+tpl)
 for x in sorted(cited):
     if x not in defs[x[:2]]: print('BAD STATEMENT',x)
-unc={k:sorted(defs[k]-cited) for k in ['KW','TB','RR','IV','IH']}
-G['STMT_ROWS']=tab(['File','Statements','Cited in this AUDIT','Not cited','Which'],[[k,len(defs[k]),len(defs[k])-len(unc[k]),len(unc[k]),', '.join(unc[k]) or 'none'] for k in ['KW','TB','RR','IV','IH']],['---','---:','---:','---:','---'])
+unc={k:sorted(defs[k]-cited) for k in ['DG','HB','OF','SI','HT']}
+G['STMT_ROWS']=tab(['File','Statements','Cited in this AUDIT','Not cited','Which'],[[k,len(defs[k]),len(defs[k])-len(unc[k]),len(unc[k]),', '.join(unc[k]) or 'none'] for k in ['DG','HB','OF','SI','HT']],['---','---:','---:','---:','---'])
 open(OUT+'/uncited.txt','w').write('\n'.join(k+': '+', '.join(v) for k,v in unc.items())+'\n')
 G['STMT_COUNT']=fill(V.get('STMT_COUNT','{{STMT_ROWS}}').replace('\\n','\n'),G)
-G['KD_CONTESTED']=', '.join(r for r in order if kd(r)=='contested')
+G['KD_CONTESTED']=', '.join(r for r in order if kd(r)=='contested'); G['N_CONT']=str(sum(kd(r)=='contested' for r in order))
+for p,s,n in PARTS: G['TITLE_'+p]=n
 a=fill(fill(tpl,G),G)
 refsok(a,'audit')
 def expis(t):
@@ -160,13 +162,13 @@ def expis(t):
         for i in range(int(m.group(1)),int(m.group(2))+1):
             if 'IS-%03d'%i in isr: out.add('IS-%03d'%i)
     return out
-strip=lambda s: re.sub(r'\bA(?:0\d|1[0-2]) IS-\d+(?:\.\d+)?(?: to IS-\d+)?','',s)
+strip=lambda s: re.sub(r'\bA(?:0\d|1[0-3]) IS-\d+(?:\.\d+)?(?: to IS-\d+)?','',s)
 use={}
 for r in order:
     for x in expis(strip(rec[r]['title']+rec[r]['body'])): use.setdefault(x,[]).append(r)
 for m,c in mat.items():
     for x in expis(strip(' '.join(c))): use.setdefault(x,[]).append(m)
-rama=rows('audit/tpl/rama.txt')
+rama=rows('tpl/rama.txt')
 for c in ic:
     for x in expis(strip(' '.join(c))): use.setdefault(x,[]).append(c[0])
 for x in expis(strip(' '.join(' '.join(r) for r in rama))): use.setdefault(x,[]).append('section 4')
@@ -177,7 +179,7 @@ nocite=[x for x in isr if x not in use]; print('IS ROWS NOT CITED',len(nocite),n
 def icuse(n):
     o=[r for r in order if re.search(r'(?<!A\d\d )\b%s\b'%n,strip2(rec[r]['body']))]+[m for m,c in mat.items() if re.search(r'\b%s\b'%n,strip2(' '.join(c)))]
     return o
-strip2=lambda s: re.sub(r'\bA(?:0\d|1[0-2]) IC-\d+(?:(?:, | and | to )IC-\d+)*','',s)
+strip2=lambda s: re.sub(r'\bA(?:0\d|1[0-3]) IC-\d+(?:(?:, | and | to )IC-\d+)*','',s)
 icr=[]
 for c in ic:
     u=icuse(c[0]);
@@ -188,11 +190,11 @@ for x in set(re.findall(r'\bIC-\d\d\b',strip2(body))):
     if x not in {c[0] for c in ic}: print('BAD IC',x)
 G['RAMA_TABLE']=tab(['Date in the legacy file','What it says','Row','AUDIT record'],rama)
 n=lambda *w: ', '.join('2.%d'%(i+1) for i,s in enumerate(secs) if any(k in s[0] for k in w))
-G.update(S_CFG=n('Configuration'),S_DOC=n('Module instr','Operator doc','Crash-test','Decision records'),S_COM=n("A13's own",'callbacks','Texts in the code'),S_DEC=n('Locked','Decision records'),S_TST=n('Test names'),S_PRJ=n('Approved project'))
-b=fill(fill(rd('audit/tpl/is_tpl.md'),G),G); refsok(b,'is')
+G.update(S_CFG=n("registry's own"),S_DOC=n('configuration guide','Installation, operation','original design'),S_COM=n('loader and','officer and','heartbeat helper','hooks and','Job programs','schema and'),S_DEC=n('Audit, hardening','Installation, operation'),S_TST=n('Test names'),S_PRJ=n('Approved project'))
+b=fill(fill(rd('tpl/is_tpl.md'),G),G); refsok(b,'is')
 for nme,t in (('AUDIT',a),('IS',b)):
     l=re.findall(r'\{\{\w+\}\}',t); 
     if l: print('UNFILLED',nme,l)
 os.makedirs(OUT+'/evidence',exist_ok=True)
-open(OUT+'/A13_AUDIT_2026-12-22.md','w',encoding='utf-8').write(a.rstrip()+'\n'); open(OUT+'/evidence/A13_AUDIT_INTENT_SOURCES_2026-12-22.md','w',encoding='utf-8').write(b.rstrip()+'\n')
+open(OUT+'/A16_AUDIT_2026-12-23.md','w',encoding='utf-8').write(a.rstrip()+'\n'); open(OUT+'/evidence/A16_AUDIT_INTENT_SOURCES_2026-12-23.md','w',encoding='utf-8').write(b.rstrip()+'\n')
 print('TOTAL',TOT,'IS',G['N_IS'],'IC',G['N_IC'],'INH',G['N_INHA'],G['N_INHR'],'LINES',a.count('\n'),b.count('\n'))

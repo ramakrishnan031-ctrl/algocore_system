@@ -1,0 +1,9 @@
+1 | the source of truth: loading, validation, further declarations, disabled and malformed jobs | SD-01 to SD-04, SD-10, SD-30, SD-32, SD-35, SD-40, SD-46
+2 | the generated, the committed and the installed schedule | SD-05 to SD-07, SD-15, SD-30, SD-31, SD-33, SD-34, SD-36, SD-37
+3 | how each job is started; scripts without a schedule, jobs without a target | SD-08, SD-11 to SD-13, SD-38, SD-42, SD-45
+4 | what enables or stops a job on a day; the calendar | JR-01 to JR-03, JR-09, JR-30, JR-31, JR-43
+5 | overlap, locks, time limits, retries, order | JR-10, JR-15, JR-39, JR-40; SD-41
+6 | heartbeats and markers: who writes, who reads, what they mean | JR-04 to JR-08, JR-11 to JR-14, JR-16, JR-32 to JR-38, JR-41, JR-42; CW-16
+7 | the officer, the renderer, the drift check, the watchdog | CW-01 to CW-20, CW-30 to CW-44
+8 | the schedule-to-script map | SD-14, SD-30, SD-38, SD-45; the map itself: STUDY, section 7
+9 | the fit with the other topics | section 4; section 9; the interface records above

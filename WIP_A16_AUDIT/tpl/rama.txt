@@ -1,0 +1,6 @@
+20 and 21-Jun-2026 | the layouts of the briefing and of the evening report are approved from the samples | IS-190, IS-250 | CW-44
+24-Jun-2026 | a CRITICAL briefing also goes out by e-mail; INFO and WARN by Telegram only | IS-074, IS-075 | CW-38
+01-Jul-2026 | `daily_review` is removed entirely, not disabled | IS-010 | SD-42
+01-Jul-2026 | the change of the schedule goes out with the push; the runbook says that Rama does not edit the machine's crontab by hand | IS-201 | SD-33, SD-14
+06-Aug-2026 | exit codes for the health of a process, findings into status fields: a design entry that waits for Rama's ruling | IS-247 | JR-05
+no date in the file | the contract of the pre-flight's repairs: a fixed list of permitted repairs, each safe to repeat and with a time limit | IS-156 | SD-11

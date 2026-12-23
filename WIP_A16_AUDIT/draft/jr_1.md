@@ -60,7 +60,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: for `eod_verify` the test was made in A12 EJ-15 ((b) fails, the code has no reader); for the others (d) fails, because the sources differ (IC-13, IC-14). Not given.
 - **Severity or impact:** not minor: the officer's COMPLETED says that a program ended, not that its result was good; a reader cannot tell the two.
 - **Owner:** the owners of the jobs (A03, A05, A12, A15); A16 (the meaning of the status and its readers).
-- **Cross-reference:** HB-P05; HT-P02; A03 J-11, Z-11; A05 DC-02, FB-03; A12 EJ-02, EJ-15 (all kept; none is counted again: this record holds the missing common rule); JR-06, CW-01; A03-45, A05-51 (Rama's inputs for the new system, IS-311, IS-316).
+- **Cross-reference:** HB-P05; HT-P02; A03 J-11, Z-11; A05 DC-02, FB-03; A12 EJ-02, EJ-15; A05 IR-04, A03 Z-07 (exit codes of single jobs) (all kept; none is counted again: this record holds the missing common rule); JR-06, CW-01; A03-45, A05-51 (Rama's inputs for the new system, IS-311, IS-316).
 - **Rama:** a question about the intent (section 10.1); the note of 06-Aug-2026 waits for Rama's ruling (IS-247).
 
 ##### JR-06 — "Every job carries an EXECUTION status AND a FUNCTIONAL status" is the rule; four of the 46 scheduled jobs write one, two of them in one case only (ISSUE)
@@ -125,7 +125,7 @@
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (no mechanism exists).
 - **Severity or impact:** the consequences that were found stand with their owners (A03 G-06, G-08, D-07); a run that hangs is noticed only by its missing sign.
 - **Owner:** A16 (the lines); the owners of the scripts.
-- **Cross-reference:** HB-P08; A03 G-27 (the lock rule, kept and not counted again: this record adds the time limit, the retry and the missed start), D-07; A04 RL-06; SD-11; JR-15.
+- **Cross-reference:** HB-P08; A05 FB-11, A08 VO-07, A03 U-25, A08-20 (one start a day, no later run for the same day; kept); A03 G-20; A03 G-27 (the lock rule, kept and not counted again: this record adds the time limit, the retry and the missed start), D-07; A04 RL-06; SD-11; JR-15.
 - **Rama:** not needed.
 
 ##### JR-11 — For 14 of the 46 lines the exit code is stored nowhere, and `liveness_probe` leaves no sign at all (ISSUE)
@@ -173,7 +173,7 @@
 - **Intended behaviour and source:** the table is the "execution record" (IS-050) that the watchers read to see whether a scheduled job ran (IS-101, IS-020). No source describes a mark for the origin; the texts on dry runs differ (A03 U-17). HISTORICAL.
 - **Actual code path:** HBT L55-95 (name, status, time of the call, duration, message); the entries of DG-S060 to DG-S063; HB-S025 (14 programs write the row in a dry run).
 - **Actual behaviour and effective value:** FACT: no field holds the route, the scheduled time or the day that was worked on. INTERPRETATION: a dry run or a run for an old date at noon makes a missed run of the evening's judgement disappear, because any row of the day satisfies the officer and any row of the last 24 hours the drift check; a FAILED row of a trial by hand makes the report CRITICAL until a later row replaces it.
-- **Evidence:** HB-S012, HB-S014, HB-S024, HB-S025, HB-S035.
+- **Evidence:** HB-S012, HB-S014, HB-S024, HB-S025, HB-S035; OF-S006.
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (no mechanism for the case).
 - **Severity or impact:** not minor: a missed scheduled run can look done.
 - **Owner:** A16 (helper, readers); the owners of the scripts.

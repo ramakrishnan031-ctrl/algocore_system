@@ -134,11 +134,11 @@
 - **Intended behaviour and source:** the officer "must not become its own single point of failure" (IS-067); every process that meets a waiting schema must "FAIL LOUDLY" and a missed day is accepted (IS-236, IS-215); the watchdog runs outside cron "so it cannot fail the same way as the cron jobs it watches" (IS-108); "a dead channel is a visible, machine-readable DEGRADED state, not silence" (IS-227). The evening push that stops the jobs was "Not decided, not built" (IS-243). HISTORICAL.
 - **Actual code path:** OFF L870-876, L903-909; DRF L182-194, L203-212; WDG L41-53; `alerts/telegram_notifier.py` L391-396, L567-591.
 - **Actual behaviour and effective value:** FACT: a missing database or a registry that does not load gives a line on the job's own output and exit code 1, which is stored nowhere for these jobs; no alert, no heartbeat. FACT: a WARNING of the drift check that Telegram refuses leaves neither an alert file nor an entry in the log of failed alerts. FACT: the officer, the drift check and the watchdog open the database through the same store without catching its refusal; while a newer schema waits, all three end with an error, and the alert file that the store writes speaks of the schema, not of the missing reports (OF-S052).
-- **Evidence:** OF-S033, OF-S044, OF-S052; HB-S015.
+- **Evidence:** OF-S002, OF-S033, OF-S044, OF-S050, OF-S052; HB-S015.
 - **Result and classification:** ISSUE, with a MATCH part (the refusal of a waiting schema is loud, as the rule wants: A03 N-38). FACT; HISTORICAL. KNOWN DEFECT considered: (c) fails for the missing database and the registry (no text says that the case is handled); for the schema (d) fails (IS-215, IS-236). Not given.
 - **Severity or impact:** not minor: the watchers fail in silence, and the next in line shares the cause.
 - **Owner:** A16; A03 (the store); A14 (the WARNING).
-- **Cross-reference:** OF-P09; A03 N-38; JR-04, CW-13; SD-01 (a registry that does not load).
+- **Cross-reference:** OF-P09; A03 N-38, D-08, J-18 (kept) and the hand-off row at A03 AUDIT L1492 (which program meets a new schema first: on a weekday after 18:00 the shadow recorder, the system manager, the officer and the watchdog, in this order; HT, section 6); JR-04, CW-13; SD-01 (a registry that does not load).
 - **Rama:** not needed.
 
 ##### CW-12 — For the watchdog any row of the day is enough: an evening report that broke off after its STARTED row counts as done (ISSUE)
@@ -160,7 +160,7 @@
 - **Intended behaviour and source:** "1 = a watcher is down (sentinel written)" (IS-109); "Cron-independent alert" (IS-110); "if either is missing on a market day, it writes a CRITICAL sentinel" (IS-108). HISTORICAL. No source names a watcher of the watchdog.
 - **Actual code path:** WDG L42-45 (return 1), L46 (open, not caught), L70-73; `deploy/systemd/cron-watchdog.service` L7-15 (no `OnFailure`); `tests/` (no test of the file).
 - **Actual behaviour and effective value:** FACT: a missing database gives a log line and exit code 1, the code that is said to mean that the alert was written. FACT: when the alert file cannot be written, the error is logged and the good line follows. FACT: the dashboard shows the state of the timer, not the result of a run; the watchdog leaves no row of its own.
-- **Evidence:** OF-S043 to OF-S045, OF-S047.
+- **Evidence:** OF-S043 to OF-S045, OF-S047, OF-S054.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (c) is not established for the failed write and fails for the missing database (no text says that it is handled). Not given.
 - **Severity or impact:** the last watcher can fail without anyone being told.
 - **Owner:** A16; A17 (the unit); A19 (the missing test); A15 (what the dashboard shows).
@@ -186,7 +186,7 @@
 - **Intended behaviour and source:** "Jobs missed, detected at 18:00" (IS-265); "Cron drift detection catches missing jobs" (IS-267); an ordinary silent job: "Missing heartbeat detected. Telegram alert." (IS-266). Against them the watchdog's texts (IS-108, IS-110, IS-187) and "NOT installed by default" (IS-127). For the trading process a dead cron is no reason to stop, "continue with degraded mode" (IS-264). HISTORICAL.
 - **Actual code path:** CRON (18:00 line of DRF); WDG; WTM; `scripts/preflight/checks/services.py` L44-46, L71-94; `scripts/preflight/startup_hook.py` L51-96.
 - **Actual behaviour and effective value:** FACT: without cron no job of CRON starts, the drift check and the officer included. FACT: outside cron there are the watchdog at 19:30 on weekdays and, when the trading process starts in the morning window, pre-flight phase A, which checks the service `cron` and starts it (DG-S065). Whether the watchdog's unit was installed at the baseline is UNKNOWN (SD-15). FACT, MATCH part: a single job that fails without a word is noticed as IS-266 says, when it is monitored and due before 18:00.
-- **Evidence:** OF-S051, OF-S040; DG-S046, DG-S065.
+- **Evidence:** OF-S050, OF-S051, OF-S040; DG-S046, DG-S065.
 - **Result and classification:** ISSUE, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (d) fails, because the later sources state that only a program outside cron can see it. Not given.
 - **Severity or impact:** without the watchdog a dead scheduler on a day without a start of the trading process is noticed by nobody.
 - **Owner:** A16; A17 (units); A20 (the check of the service).
@@ -199,7 +199,7 @@
 - **Intended behaviour and source:** the drift check follows the officer's way, "MIRRORING the Cron Officer" (IS-104); the registry is to answer for all of them "which jobs should have emitted a heartbeat by now" (IS-020); a job without a heartbeat is MISSED (IS-060, IS-234) or "shows as PENDING" (IS-237) (IC-22). HISTORICAL.
 - **Actual code path:** OFF L374-426; DRF L57-80; `ops/control_tower/aggregator.py` L94-137; `scripts/system_manager.py` L424-434; `ops_dashboard/backend/api/system.py` L28-52.
 - **Actual behaviour and effective value:** FACT: for a FAILED row the officer and the control tower report a failure, the drift check counts it as present, the system manager lists it even after a later success. For a marker with another code than 0 the officer reports FAILED, the drift check and the control tower a run. For no sign the officer says MISSED or "No signal" by the way of detection, the control tower a finding by `critical`, the dashboard's list "PENDING" all day, the system manager nothing. The window is since midnight, 24 hours or the file's date. FACT: the officer looks for a marker under the job's name, the drift check under the marker's (SD-05).
-- **Evidence:** OF-S011, OF-S030, OF-S060 to OF-S063, OF-S067 to OF-S070.
+- **Evidence:** OF-S011, OF-S030, OF-S060 to OF-S063, OF-S067 to OF-S071.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails (no source asks for one judgement by all five). Not given.
 - **Severity or impact:** an operator who compares two of them on one day gets two answers.
 - **Owner:** A16 (officer, drift check); A15 (the other three).
@@ -242,7 +242,7 @@
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT: not considered (texts only).
 - **Severity or impact:** minor.
 - **Owner:** A16; the documents belong to no topic (synthesis item S3).
-- **Cross-reference:** OF-P13; IC-05, IC-22; A03 G-13 (the change log's other weaknesses, kept); SD-02, SD-13, SD-14.
+- **Cross-reference:** OF-P13; IC-05, IC-22; A03 G-13, G-12 (the change log's other weaknesses, kept); SD-02, SD-13, SD-14.
 - **Rama:** not needed.
 
 ##### CW-20 — The briefing's table "will it trade today" is built from a second, raw reading of two switches, and it disappears without a word when an error occurs (ISSUE; KNOWN DEFECT contested)

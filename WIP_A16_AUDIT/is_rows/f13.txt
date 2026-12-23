@@ -1,3 +1,4 @@
+# 2.13 Approved project records and Rama's recorded answers
 IS-310 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L1409 | Rama, 11-Nov-2026 (A03-45): the legacy intent OPEN; input for the new system: "Manual operator runs must not be silently skipped"
 IS-311 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L1409 | Rama's additional input of the same day: an end-of-day operational execution report; "never SUCCESS without a valid completion signal"; "Carried to A16 and A14 as an agreed Phase 2 input, not raised again"
 IS-312 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L1484 | Rama, 11-Nov-2026 (A03-50): the legacy intent OPEN; input for the new system: "one declared completion signal for each scheduled job, actually produced by the job, distinguishing success, failure and missed execution"

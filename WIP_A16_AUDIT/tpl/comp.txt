@@ -1,0 +1,52 @@
+SD-01 | `scripts/generate_crontab.py`; `core/cron_registry.py`
+SD-02 | `config/cron_registry.yaml`; the programs that repeat its times
+SD-03 | `core/cron_registry.py`; `config/cron_registry.yaml`
+SD-04 | `core/cron_registry.py`; `scripts/cron_officer.py`
+SD-05 | `config/cron_registry.yaml`; `scripts/cron_officer.py`; `scripts/check_cron_drift.py`
+SD-06 | `deploy/hooks/post-receive`; `scripts/generate_crontab.py`
+SD-07 | `deploy/hooks/pre-receive`; `scripts/generate_crontab.py` (header)
+SD-08 | `deploy/cron/trading-system.cron`; `scripts/generate_crontab.py`
+SD-09 | `config/cron_registry.yaml` (`critical`); the heartbeat timer; the readers
+SD-10 | `config/cron_registry.yaml`; `core/cron_registry.py`; `scripts/generate_crontab.py`
+SD-11 | `scripts/preflight/checks/broker.py`; `scripts/preflight/autofix.py`
+SD-12 | `scripts/system_manager.py`; `config/cron_registry.yaml`
+SD-13 | the heads of scheduled programs; `core/schema.sql`
+SD-14 | the operator documents
+SD-15 | the installed crontab, hooks and units (runtime evidence)
+JR-01 | `scripts/cron_officer.py`; `scripts/system_manager.py`; the test of S1
+JR-02 | the entries of the scheduled programs; `utils/cron_heartbeat.py`
+JR-03 | `utils/cron_heartbeat.py`; `core/config_loader.py`; `config/nse_holidays_2026.yaml`
+JR-04 | `utils/cron_heartbeat.py`
+JR-05 | the scheduled programs; `utils/cron_heartbeat.py`
+JR-06 | the scheduled programs; `utils/cron_heartbeat.py`
+JR-07 | `config/cron_registry.yaml` (`evidence_backup`); `scripts/backup_evidence.py`
+JR-08 | the scheduled programs that end without a row
+JR-09 | `utils/cron_heartbeat.py`; the programs with an own guard
+JR-10 | `deploy/cron/trading-system.cron`; the scheduled programs
+JR-11 | `deploy/cron/trading-system.cron`; `scripts/liveness_probe.py`
+JR-12 | `scripts/capture_metrics_baseline.py` and three further writers
+JR-13 | `config/cron_registry.yaml` (`db_backup`, `analytics_backup`); `scripts/cron_officer.py`
+JR-14 | `utils/cron_heartbeat.py`; `core/schema.sql` (`cron_heartbeat`)
+JR-15 | `scripts/reconstruct_excursions.py`; `utils/instance_lock.py`
+JR-16 | `utils/cron_heartbeat.py` (`HeartbeatTimer`)
+JR-17 | the runs of the scheduled jobs (runtime evidence)
+CW-01 | `scripts/cron_officer.py`
+CW-02 | `scripts/cron_officer.py`
+CW-03 | `scripts/cron_officer.py`; `scripts/check_cron_drift.py`; `config/cron_registry.yaml`
+CW-04 | `scripts/cron_report_render.py`; `scripts/cron_officer.py`
+CW-05 | `scripts/cron_officer.py`
+CW-06 | `scripts/cron_officer.py`
+CW-07 | `scripts/cron_officer.py`; `alerts/telegram_notifier.py`
+CW-08 | `scripts/check_cron_drift.py`
+CW-09 | `scripts/check_cron_drift.py`; `scripts/generate_crontab.py`
+CW-10 | `scripts/check_cron_drift.py`
+CW-11 | `scripts/cron_officer.py`; `scripts/check_cron_drift.py`; `scripts/cron_watchdog.py`
+CW-12 | `scripts/cron_watchdog.py`; `scripts/cron_officer.py`
+CW-13 | `scripts/cron_watchdog.py`; `deploy/systemd/cron-watchdog.service`
+CW-14 | `deploy/systemd/cron-watchdog.timer`; `scripts/cron_watchdog.py`
+CW-15 | the detection of a dead scheduler; `scripts/check_cron_drift.py`
+CW-16 | the five readers of the signs
+CW-17 | `scripts/cron_officer.py`
+CW-18 | `scripts/cron_officer.py`
+CW-19 | `scripts/cron_officer.py`; `scripts/cron_report_render.py`; the documents about them
+CW-20 | `scripts/cron_officer.py`; `scripts/strategy_status.py` at the interface

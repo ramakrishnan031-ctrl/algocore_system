@@ -4,7 +4,7 @@
 - **Intended behaviour and source:** one "SINGLE EXECUTABLE SOURCE OF TRUTH" (REG L1-3, IS-001; GEN L5-10, IS-035; CRG L4-9, IS-020); the loader refuses a file without `jobs`, a weekly job without `weekday`, a monthly one without `day_of_month` (IS-034); the hook "WARNs + skips — self-protecting" (IS-182) and keeps "a bad canonical off the live crontab" (IS-189). No source names a check of the content before an installation. HISTORICAL.
 - **Actual code path:** GEN L313-332 (`load_jobs`, `generate`), L72-88 (`compose`); CRG L65-113, L199-235; PCM L24-29; POST L34-39.
 - **Actual behaviour and effective value:** FACT: the generator stops only on unreadable YAML, a job that is no mapping, an unknown wrapper and a missing `cron_expression` or `command` of an enabled job. An unknown field, a wrong `cadence` or a misspelt flag does not stop it. The text "false" for `enabled` is enabled for GEN, DRF and the dashboard's reader and disabled for CRG. Without the key `jobs` it writes a header, a `SHELL` line and no job, and ends with 0 (DG-S013). FACT: both sides of the hook's comparison come from this loader, so such a crontab passes it. INTERPRETATION: after that installation the officer, the drift check and the per-job alert refuse the registry; with an empty crontab the two of them do not even start, and the watchdog is the first to speak (CW-15). At the committed file every reader accepts the registry and the lines agree (SD-30).
-- **Evidence:** DG-S010 to DG-S013, DG-S041, DG-S042; own reading of GEN L313-332.
+- **Evidence:** DG-S010 to DG-S013, DG-S041, DG-S042; OF-S064; own reading of GEN L313-332.
 - **Result and classification:** ISSUE (latent: it needs a faulty registry). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) fails (the generator has no mechanism that validates; the hook's comparison does what it says). Not given.
 - **Severity or impact:** not established beyond the case; when it occurs, jobs are missing or the watchers are down until the next change.
 - **Owner:** A16 (loader, generator); A17 (the hooks).
@@ -60,7 +60,7 @@
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) holds for the officer's reading of markers; (d) fails: on the days on which a report exists the job has not run, so "No signal" is no wrong result of the look-up; what is wrong is that the job counts as due. Not given.
 - **Severity or impact:** not minor: a failed Sunday clean-up stays unknown. Whether one failed: UNKNOWN / NOT ESTABLISHED.
 - **Owner:** A16 (declaration, officer); A03 (the job; G-22, whose readers are named there).
-- **Cross-reference:** DG-P04; OF-P04; A03 G-22, Z-33 and the hand-off row at A03 AUDIT L5331 ("02:30 daily" for both); CW-03.
+- **Cross-reference:** DG-P04; OF-P04; A03 G-22, Z-33, Z-02, Z-24 (kept) and the hand-off row at A03 AUDIT L5331 ("02:30 daily" for both); CW-03.
 - **Rama:** not needed.
 
 ##### SD-06 — A refused installation leaves a new registry beside the old crontab; the push ends as "Deployment complete.", and in one of the three ways no warning is printed (ISSUE (latent))
@@ -138,7 +138,7 @@
 - **Result and classification:** ISSUE, with an UNKNOWN part (the interpreter). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (b) fails (the outcome depends on the machine). Not given.
 - **Severity or impact:** the repair is the only second attempt of the day for the token (JR-10); if the name does not resolve, there is none.
 - **Owner:** A20 (the repair); A04, A05 (the two programs); A16 (the declared line).
-- **Cross-reference:** DG-P08; A04 TT-05 (the time limits of the token repair, kept), TT-48; A05 XC-02 (folder and environment); JR-10, JR-14.
+- **Cross-reference:** DG-P08; A04 TT-05 (the time limits of the token repair, kept), TT-48; A05 XC-02 (folder and environment), IN-05, IN-10; A04 CL-13 (all kept); JR-10, JR-14.
 - **Rama:** not needed.
 
 ##### SD-12 — `daily_report` was retired in the registry, but the evening run of the system manager still expects its file and warns every trading day (ISSUE)
@@ -151,7 +151,7 @@
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) fails (no mechanism ties the check to the registry; the step was a manual one). Not given.
 - **Severity or impact:** not minor: a warning that is always there hides a true one, for example a missing trade review.
 - **Owner:** A15 (the script); A16 (the retirement of a job).
-- **Cross-reference:** DG-P11; SD-04; A15 (later topic).
+- **Cross-reference:** DG-P11; SD-04; A04 CG-13 (what the report computes, kept); A15 (later topic).
 - **Rama:** not needed.
 
 ##### SD-13 — Texts in the code name schedules, runs and jobs that the registry does not hold (ISSUE (minor))
@@ -164,7 +164,7 @@
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT: not considered (texts only).
 - **Severity or impact:** minor; a reader who trusts the head of a file looks for a run at the wrong time.
 - **Owner:** the owners of the files (A03, A04, A07, A12, A15, A20); A16 (REG).
-- **Cross-reference:** DG-P11; IC-05; A03 Z-16, Q-22, H-16; A04 TT-01; A05 FB-06; A07 SL-19; A02 T-19 (all kept); CW-19 (the officer's own texts).
+- **Cross-reference:** DG-P11; IC-05; A03 Z-16, Q-22, H-16; A04 TT-01; A05 FB-06; A07 SL-19; A02 T-19; A12 EJ-01 (all kept); CW-19 (the officer's own texts).
 - **Rama:** not needed.
 
 ##### SD-14 — The operator documents give other jobs, times, numbers of lines, tables and ways to install than the baseline (ISSUE (minor))

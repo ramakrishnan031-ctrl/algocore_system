@@ -1,0 +1,48 @@
+A17 STUDY CHECK - FINDINGS OF HELPER C (D-70, D3)
+Work date (IST): 23-Dec-2026. Read-only check. STATUS: WORK IN PROGRESS (not complete until the closing part says COMPLETE).
+Part: evidence files FI and PI, STUDY header and sections 1, 2, 3 and 11 to 16.
+Format: ID | REQUIRED or MINOR | statement or section | what is wrong | evidence (file:line) | proposed text
+Legacy file references are to the baseline 970aabf3. PROJ = project folder of the machine, ACCT = account code. "AFR" Audit Findings
+Register, "OIR" Open Issues Register, "DR" Decision Register. Input lines are written as FI L.., PI L.., STUDY L...
+
+PART 1 - FILE INVENTORY (FI)
+
+C-001 | REQUIRED | FI-S010, row core/state_store.py | "L37-67" are the lines of deploy_assert.py (HD-S056), not of core/state_store.py, where they are the end of the docstring and imports | scripts/deploy_assert.py:37-67; core/state_store.py:102 (EXPECTED_SCHEMA_VERSION = 45) | Lines cited: L102
+
+C-002 | REQUIRED | FI-S010, column "Lines cited", six rows | lines that the evidence files cite are missing: main.py lacks L10-19, L1858, L1946, L2370-2374, L2552, L2572 (UL-S011); deploy/token_watcher.sh lacks L22-28 (UL-S020); utils/startup_checks.py is cited with L1625-1642, not L1630-1642 (DK-S007); config/security.yaml with L121-155, not L121-149 (SG-S027); scripts/preflight/checks/services.py also with L23-28 (SG-S073); signals/webhook_receiver.py with L51-53, not L52-53 (DK-S001: L51 is the import of the YAML package) | the statements named; signals/webhook_receiver.py:51 | complete the six cells from the statements
+
+C-003 | REQUIRED | FI-S010 and the count "49" (also STUDY 1.2 and 16) | four files of other topics that the evidence files name have no row: deploy/systemd/trading-watchman.service (A15; UL-S001, UL-S006, DK-S022), ops_dashboard/deployment/gui-dashboard.service (A15; UL-S001, HD-S070), scripts/copy_token_to_vm.bat (A04; HD-S060, DK-S043), deploy/zerodha_morning.bat (A04; HD-S060; only the .ps1 has a row). One of the 49, .gitignore, belongs to no topic by its own cell, so "files that other topics own" is not true for all rows | the statements named; FI L109; index rule 11 | add four rows and write 53 (52 with an owner, 1 without), or say which kind of naming is left out
+
+C-004 | REQUIRED | FI-S010, FI-S011; HD and SG where the use stands | files that A17's own programs run or import are named nowhere: scripts/generate_crontab.py (A16; run by post-receive L34, pre-receive L49-54 and pre-commit L25-26), alerts/critical.py (A14; imported by security_monitor.py L1216 and copy_gate.py L294), core/market_windows.py (A01; imported by deploy_preflight.py L43-51). A text search of the six evidence files for the three names gives no hit | the lines named; deploy_preflight.py:42-51 also shows core/config_loader.py and core/time_authority.py, whose FI rows give other reasons only | add the three rows with owner and lines; add the use by deploy_preflight.py to the two existing rows
+
+C-005 | REQUIRED | HD-S060 against FI-S010 (owners) | HD-S060 gives scripts/copy_token_to_vm.bat, scripts/check_tz.sh and scripts/ist_now.sh to "A04 and A20"; by the index the two time scripts are A01's (FI-S010 has them right), only the .bat is A04's | index, Appendix A, A01 row | "scripts/copy_token_to_vm.bat belongs to A04, scripts/check_tz.sh and scripts/ist_now.sh to A01"
+
+C-006 | REQUIRED | FI-S011, STUDY 11 (question 9), FI-S010 row deploy/resume.sh | programs of other topics that act on A17's units or ask for their state are not named: deploy/resume.sh (A13) stops, resets and starts the trading service with sudo (L25-26, L38; FI has it as "named, no line cited"); scripts/liveness_probe.py (A15) asks for the state of the trading service every 5 minutes from 09 to 15 h (L82, L211-216; config/cron_registry.yaml L346-358); the dashboard asks for six units, four of them A17's (ops_dashboard/backend/readers/host_reader.py L29-54; ops_dashboard/backend/config/gui_config.yaml L53-59); the PC files of the morning ask over ssh (deploy/zerodha_morning.bat L71, .ps1 L81; A04) | the lines named | add the four uses to FI-S011 and to the A04, A13 and A15 rows of STUDY 11; give resume.sh its lines in FI-S010
+
+C-007 | REQUIRED | SG-S073, FI-S010 row scripts/preflight/checks/security.py, STUDY 11 row A20 | a third A20 check is not named: "time_lock_window" reads the closed hours of the copy protection and fails when they do not cover the market | scripts/preflight/checks/security.py:104-127 | add it; FI lines L17, L54-83, L104-127
+
+C-008 | MINOR | SG-S071, STUDY 11 row A15 | the system manager not only reads the files of the monitor, it also imports a class of security_monitor.py (SecConfig) for its settings | scripts/system_manager.py:822-825 | add "imports SecConfig from the monitor's program"
+
+C-009 | REQUIRED | FI-S040, row "the AI tools' limits on the machine" | docs/disaster_recovery.md L225-231 are the last steps of the rebuild and the heading of section 6; the AI-tool step is L219-225 | docs/disaster_recovery.md:219-231 | L219-225
+
+C-010 | MINOR | FI-S040, row "first set-up and rebuild" (same range in UL-S027, UL-S059, HD-S070) | L185-243 runs into section 6 (test of the backups), which starts at L231 | docs/disaster_recovery.md:185-243 | L185-227
+
+PART 2 - STUDY HEADER, 1, 2, 3 (first findings)
+
+C-011 | REQUIRED | STUDY 2, third bullet (L71); HD-S020; PI row 94 | "Deployment complete." is not printed "in every case": the hook ends with exit 1 when the project folder cannot be entered, and it prints only for a push to main | deploy/hooks/post-receive:32 (cd ... or exit 1), :39 | "is printed also after a checkout that failed and when the crontab was not installed; only when the project folder cannot be entered does the hook stop before it"
+
+C-012 | REQUIRED | STUDY 2, second bullet (L70) | labelled FACT without the conditions that HD-S017 gives (there INTERPRETATION): refused are pushes to main only, without the override text in the newest commit's message and without dry run. The time rule is a file of its own that the second hook calls, not "inside" it | deploy/hooks/pre-receive:21, 26, 39-43, 57-66; HD-S017 | "... in a file of its own that a second hook calls ...; INTERPRETATION: as it stands the comparison refuses every push to main that does not carry the override text (HD-S017)"
+
+C-013 | MINOR | STUDY 2, L81 "five of the units" | the count has no base: DEPLOYMENT.md names two of the eight unit files; not named are five services and the timer | DEPLOYMENT.md:23-24, 47-88; UL-S001, DK-S042 | "six of the eight unit files" (or "five of the seven services and the timer")
+
+C-014 | REQUIRED | STUDY 13, FI-S040 | "the crash-test texts" are said to be listed in FI-S040; the table names none | FI L157-174; docs/web_claude/07_crash_test/ exists | delete the words or add the row
+
+C-015 | MINOR | STUDY header, "Source" | the list of external pages leaves out git, which 1.4 names and HD-S044 uses | STUDY L7, L34 | add git
+
+PART 3 - INHERITED ITEMS (PI) (first findings)
+
+C-016 | REQUIRED | PI row 30 (A03 G-30) | "one guide sets those of .env": two guides do | DEPLOYMENT.md:128; docs/06_deployment_guide.md:60; DK-S025 | "two guides set those of .env"
+
+C-017 | REQUIRED | PI row 81 (A07 HG-14) | "the guides name three versions": the three guides name two; the third comes from a report of July 2026 | DK-S011, DK-P01, STUDY L79 | "the three guides name two versions"
+
+(more follows; PI-S001 to PI-S021 row by row, FI-S020 to FI-S041 and STUDY 11 to 16 are still being checked)

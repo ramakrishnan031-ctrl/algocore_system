@@ -10,12 +10,12 @@ def n(p):
     if p not in nl: nl[p]=sum(1 for _ in open(p,encoding="utf-8",errors="replace"))
     return nl[p]
 bad=refs=named=0
-for f in sorted(glob.glob(root+"/*.md")+glob.glob(root+"/evidence/*.md")):
+for f in sorted(glob.glob(root+"/*.md")+glob.glob(root+"/ev/*.md")):
     last=None
     for i,l in enumerate(open(f,encoding="utf-8"),1):
-        for m in re.finditer(r"`([\w./-]+\.(?:py|md|yaml|txt|sh|sql|service|html|cron|csv|js))`(?:,? \(?((?:L\d+(?:-\d+)?(?:, |; | and )?)+))?",l):
+        for m in re.finditer(r"`([\w./-]+\.(?:py|md|yaml|txt|sh|sql|service|timer|html|cron|csv|js))`(?:,? \(?((?:L\d+(?:-\d+)?(?:, |; | and )?)+))?",l):
             p,x=m.group(1),m.group(2)
-            if p.startswith("A13_"): continue
+            if p.startswith("A16_"): continue
             named+=1
             if p in tr: q=os.path.join(leg,p)
             elif "/" not in p and p in recf: q=recf[p]

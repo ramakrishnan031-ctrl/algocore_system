@@ -1,17 +1,17 @@
 """chk.py STUDYDIR LEGACY : statement refs, abbreviation line bounds, template marks."""
 import re,sys,glob,os
 root,leg=sys.argv[1:3]
-AB={"MSQ":"orders/mis_autosquareoff.py","FEE":"orders/full_entry_engine.py","OMGR":"orders/order_manager.py","FXT":"core/effect_telemetry.py","MIG":"core/migrations.py","OPL":"orders/order_protocol_limit.py","PS":"capital/position_sizer.py","ET":"signals/entry_throttle.py","EG":"screening/entry_gate.py","GTT":"orders/cnc_gtt.py","CTL":"strategies/control.py","MBL":"core/mis_blocklist.py","SCR":"screening/secondary_screener.py","INV":"capital/invariant.py","KS":"capital/kill_switch.py","MAIN":"main.py","SU":"utils/startup_checks.py","RSH":"deploy/resume.sh","CKS":"scripts/clear_kill_switch.py","PH":"broker/position_helpers.py","CON":"core/constants.py","EVT":"core/events.py","EXC":"core/exceptions.py","SS":"core/state_store.py","SCH":"core/schema.sql","CFG":"config/system_config.yaml","ZA":"broker/zerodha_adapter.py","RL":"broker/rate_limiter.py","OP":"orders/order_placer.py","ORC":"orders/order_reconciler.py","EOD":"orders/eod_squareoff.py","TRM":"orders/tgt_retry_manager.py","SP":"signals/signal_processor.py","WHR":"signals/webhook_receiver.py","RE":"capital/risk_engine.py","SM":"scripts/system_manager.py","OM":"broker/order_monitor.py","TM":"broker/token_monitor.py","TA":"core/time_authority.py","CSP":"broker/clock_skew_probe.py","LF":"data/live_feed.py","FM":"capital/fund_manager.py","DH":"capital/drift_handler.py","SG":"capital/strategy_governor.py","CGM":"orders/cnc_gtt_monitor.py","RPL":"scripts/reconcile_pnl.py","BL":"config/broker_limits.yaml","CL":"core/config_loader.py","TW":"deploy/token_watcher.sh","UNIT":"deploy/systemd/trading-system.service","LP":"scripts/liveness_probe.py","HS":"scripts/healthcheck_server.py","PFS":"scripts/preflight/checks/state.py","PFA":"scripts/preflight/autofix.py","DR":"reports/daily_report.py"}
+AB={"REG":"config/cron_registry.yaml","CRG":"core/cron_registry.py","GEN":"scripts/generate_crontab.py","CRON":"deploy/cron/trading-system.cron","HBT":"utils/cron_heartbeat.py","OFF":"scripts/cron_officer.py","RND":"scripts/cron_report_render.py","DRF":"scripts/check_cron_drift.py","WDG":"scripts/cron_watchdog.py","POST":"deploy/hooks/post-receive","PRE":"deploy/hooks/pre-receive","PCM":"deploy/hooks/pre-commit","WSV":"deploy/systemd/cron-watchdog.service","WTM":"deploy/systemd/cron-watchdog.timer"}
 N={k:(sum(1 for _ in open(os.path.join(leg,v),encoding="utf-8",errors="replace")) if os.path.exists(os.path.join(leg,v)) else None) for k,v in AB.items()}
 print("missing files",[k for k,v in N.items() if v is None])
-files=sorted(glob.glob(root+"/*.md")+glob.glob(root+"/evidence/*.md"))
-ID=r"(?:KW|TB|RR|IV|IH|SY)-[SUP]\d{2,3}"
+files=sorted(glob.glob(root+"/*.md")+glob.glob(root+"/ev/*.md"))
+ID=r"(?:DG|HB|OF|SI|HT|SY)-[SUP]\d{2,3}"
 defs={};cites={};uses={};lines=0
 for f in files:
     b=os.path.basename(f)
     for n,l in enumerate(open(f,encoding="utf-8"),1):
         m=re.match(r"^- ("+ID+r")[ :]",l)
-        if m and "/evidence/" in f: defs.setdefault(m.group(1),[]).append(b+":%d"%n)
+        if m and "/ev/" in f: defs.setdefault(m.group(1),[]).append(b+":%d"%n)
         for c in re.findall(ID,l): cites.setdefault(c,set()).add(b+":%d"%n)
         for m in re.finditer(r"\b([A-Z]{2,4}) (L\d+(?:-\d+)?(?:(?:, |; | and )L\d+(?:-\d+)?)*)",l):
             a=m.group(1)

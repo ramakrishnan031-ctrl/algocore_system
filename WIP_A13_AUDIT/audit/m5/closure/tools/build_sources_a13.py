@@ -25,6 +25,10 @@ def git(*a):
 assert len(CF) == 40 and git('rev-parse', 'HEAD').decode().strip() == CF, 'HEAD is not the given commit'
 
 
+# A shallow clone gives wrong 'last changed at' commits: use a full clone.
+assert git('rev-parse', '--is-shallow-repository').decode().strip() == 'false', 'shallow clone: use a full clone'
+
+
 def show(p):
     return git('show', f'{CF}:{p}')
 

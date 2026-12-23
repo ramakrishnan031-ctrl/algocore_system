@@ -1,0 +1,21 @@
+A17 STUDY CHECK, ROUND 3 (CLOSING CHECK) - HELPER C (D-70, D3)
+Work date (IST): 24-Dec-2026. Read-only. Part: own points R2-C01 to R2-C52; every changed line of FI and PI and of the STUDY header and
+sections 1, 2, 3 and 11 to 16; the numbers of STUDY 1.5 on round 2 and the counts that a change touches.
+STATUS: IN WORK
+Short names: UL units, HD hooks, SG security, DK dependencies, FI source inventory, PI ledger, ST the STUDY ("ST L87" is line 87 of the
+present file). PROJ = project folder of the machine, ACCT = account code. "OIR" Open Issues Register, "AFR" Audit Findings Register.
+Legacy lines are at the baseline 970aabf3; project records at 5e79fa42.
+
+SHA-256 of the seven files read (all equal to the list):
+- UL bc6a07fcfe0cdb8c2d6424b61af8faa8e89e5898b2267d9dffafb88018c52590  A17_UNITS_INSTALLATION_AND_LOG_ROTATION_2026-12-23.md
+- HD d27cd3f31e0c1adfe8b2dd31685ac4f4b89f6bad65242372b046b1c8a7169c5e  A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES_2026-12-23.md
+- SG 4b810e92419fe75aca8f8b5a1b1f8c7c1651e55e75320fdb4d6a39d256ea66ed  A17_SECURITY_CONTROLS_2026-12-23.md
+- DK d9528a15521a66e6b4cb3c2c3a256cb8ea0a8ff77036501a9e5c67df21808eb1  A17_DEPENDENCIES_ENVIRONMENT_KEYS_AND_GUIDE_2026-12-23.md
+- FI e40b44d7e54fbdcc8d4151bb8e4e45a3c4f184961d16f9ba41039805b0c73ba2  A17_SOURCE_FILE_INVENTORY_2026-12-23.md
+- PI 355323ac16f26979f9f3c38cace726b8748973128d64525ed4fd5fb42435b6fb  A17_PRIOR_TOPIC_HANDOFFS_2026-12-23.md
+- ST 93b259b681ff3e877480bdb009a3cfc64a45e9c980de1b5680fc77dbea8ce4a4  A17_STUDY_2026-12-23.md
+
+PART 1 - MY POINTS OF ROUND 2, ONE BY ONE
+Format: ID | YES or NO | where | what is open, or "-"
+
+R2-C01 | YES | FI L59, L64, L66, L71, L72, L77, L78, L84, L93, L94, L96, L113, L116, L125 | - (own recount of all 65 rows against UL, HD, SG, DK and FI-S011: length and blob right, every cited line inside its cell, ranges joined with at most seven lines between; the two reasons now say what account_registry.py:265-267 and forward_shadow_record.py:69-85 say)

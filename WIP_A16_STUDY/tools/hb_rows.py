@@ -30,7 +30,7 @@ ROWS={
 'sr_detector_backfill':(S+'L143 (SKIPPED row)','none on a trading day','marker'),
 'eod_broker_reconcile':(S+'L472','SUCCESS (L423) whatever the verdict; none when the configuration or the store fails (L354, L361)','0 whatever the verdict (L429), 1 when the configuration or the store fails; recorded nowhere'),
 'wal_checkpoint':(S+'L63','SUCCESS (L42); none when the database is missing or on failure','0 when the database is missing (L29), 1 on failure (L47); recorded nowhere'),
-'generate_screened_csv':(S+'L339',T+', with functional status (L341)','recorded nowhere else'),
+'generate_screened_csv':(S+'L339',T.replace('timer','timer with functional status',1)+' (L341)','recorded nowhere else'),
 'daily_report':('own, `daily_report.py` L110','SUCCESS or FAILED (L1938)','disabled'),
 'daily_trade_review':('own (L2859, L2889-2900): SUCCESS with functional SKIPPED; without a calendar file it runs on every weekday, a damaged file ends it without a row','SUCCESS (L2911) or FAILED (L2915); none without a database (L2902-2904)','2 without a database, 1 after an exception (the FAILED row holds its text); recorded nowhere else'),
 'trade_journal':(S+'L167',T+' (L169)','recorded nowhere else'),

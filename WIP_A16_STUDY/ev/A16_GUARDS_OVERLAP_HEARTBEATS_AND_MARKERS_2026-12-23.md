@@ -137,7 +137,7 @@ The routes of a run and what each leaves:
 | 26 | `sr_detector_backfill` | –TM | marker* | `skip_if_non_trading_day` L143 (SKIPPED row) | none on a trading day | marker |
 | 27 | `eod_broker_reconcile` | CTM | heartbeat | `skip_if_non_trading_day` L472 | SUCCESS (L423) whatever the verdict; none when the configuration or the store fails (L354, L361) | 0 whatever the verdict (L429), 1 when the configuration or the store fails; recorded nowhere |
 | 28 | `wal_checkpoint` | –TM | heartbeat | `skip_if_non_trading_day` L63 | SUCCESS (L42); none when the database is missing or on failure | 0 when the database is missing (L29), 1 on failure (L47); recorded nowhere |
-| 29 | `generate_screened_csv` | –TM | heartbeat | `skip_if_non_trading_day` L339 | timer; exit ≠ 0 → FAILED; per-job alert, with functional status (L341) | recorded nowhere else |
+| 29 | `generate_screened_csv` | –TM | heartbeat | `skip_if_non_trading_day` L339 | timer with functional status; exit ≠ 0 → FAILED; per-job alert (L341) | recorded nowhere else |
 | 30 | `daily_report` | –T– | marker | own, `daily_report.py` L110 | SUCCESS or FAILED (L1938) | disabled |
 | 31 | `daily_trade_review` | –TM | heartbeat | own (L2859, L2889-2900): SUCCESS with functional SKIPPED; without a calendar file it runs on every weekday, a damaged file ends it without a row | SUCCESS (L2911) or FAILED (L2915); none without a database (L2902-2904) | 2 without a database, 1 after an exception (the FAILED row holds its text); recorded nowhere else |
 | 32 | `trade_journal` | –TM | heartbeat | `skip_if_non_trading_day` L167 | timer; exit ≠ 0 → FAILED; per-job alert (L169) | recorded nowhere else |

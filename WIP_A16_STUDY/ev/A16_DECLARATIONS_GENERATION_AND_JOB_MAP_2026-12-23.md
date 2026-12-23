@@ -37,7 +37,7 @@
 | the per-job alert (`alerts/cron_alerts.py` L46-49) | `CronRegistry.load` | is the job critical |
 | the control tower (`ops/control_tower/aggregator.py` L105-107) | `CronRegistry.load` | expected jobs |
 | the pre-flight run (`scripts/preflight/checks/config_integrity.py` L196-204; `scripts/preflight/deliver.py` L34-41) | `CronRegistry.load` | "the registry loads and has jobs"; the Telegram pause |
-| the dashboard's services page | its own YAML read | the list of jobs |
+| the dashboard's job list (`/api/services`, OF-S063) | its own YAML read | the list of jobs |
 | the officer, evening run | the bytes of the file, read a second time (OFF L545-552) | the first 12 characters of its SHA-256 in the roster line (OFF L678) |
 
 - DG-S011 FACT, what the validating loader refuses: a missing file (`ConfigMissingError`); unreadable YAML, no `jobs` mapping, a job that is not a mapping or lacks `script`, `schedule`, `type` or `cadence`, an unknown field, a wrong type, a `type`, `cadence`, `category`, `detection_method` or `env_wrapper` outside its list, a weekly job without `weekday`, a monthly job without `day_of_month`, a wrong `officer` block (`ConfigSchemaError`) (CRG L65-113, L199-235). One bad job refuses the whole registry. A top level that is not a mapping, or a file that is not UTF-8, ends with an error of another kind than these two. A value that can be converted is accepted, for example the text "false" for `enabled`.
@@ -180,6 +180,6 @@
 - DG-P06: the pre-receive guard: what the crontab's header promises, the comparison, "not installed" (DG-S031, DG-S043, DG-S044).
 - DG-P07: errors before the redirect, no `MAILTO` (DG-S021, DG-S023).
 - DG-P08: the pre-flight repairs that start scheduled scripts by another interpreter name (DG-S061).
-- DG-P09: fields and options without effect: `day_window_*`, `log_marker`, `--check`, `heartbeat_required` (DG-S017, DG-S025); and what `critical` changes: the per-job message (HB-S063), the severity of a missing job in the control tower (`ops/control_tower/aggregator.py` L131) and a sign on the dashboard's list (`ops_dashboard/backend/readers/config_reader.py` L175; `ops_dashboard/backend/api/system.py` L40).
+- DG-P09: fields and options without effect: `day_window_*`, `log_marker`, `--check`, `heartbeat_required` (DG-S017, DG-S025); and what `critical` changes: the per-job message (HB-S063), the severity of a missing job in the control tower (`ops/control_tower/aggregator.py` L131) and a field of the dashboard's job list (`ops_dashboard/backend/readers/config_reader.py` L175; `ops_dashboard/backend/api/system.py` L40).
 - DG-P10: a registry without `jobs` that still gives an installable crontab (DG-S013).
 - DG-P11: a check that still expects the product of the disabled job (DG-S007), and texts that name schedules which do not exist (DG-S076).

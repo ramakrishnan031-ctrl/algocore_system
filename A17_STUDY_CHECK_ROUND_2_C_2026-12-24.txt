@@ -70,3 +70,21 @@ C-049 | FULL | PI L280 | scripts/check_tz.sh:3-20, 28-42; scripts/deploy_preflig
 C-050 | FULL | PI L277, UL-S042 | deploy/logrotate/trading-system:15-28; A03_AUDIT L3576, L3600; A05_AUDIT L3281 | -
 C-051 | PART | SG-S027, SG-S057, ST L289, PI L44 | scripts/copy_gate.py:270-300; alerts/telegram_notifier.py:375-382; alerts/critical.py:91-92, 116; deploy/security/bin/copy-guard:33-37; deploy/security/bin/request-copy:8-9; config/security.yaml:121, 155 | PI row 14 (A02 K-20) still says "All give the same folder at the committed values" without the condition -> see below
 C-052 | PART | SG-S027, SG-S048, SG-S057, DK L66, L68, ST L289, L315, PI L174 | alerts/telegram_notifier.py:81-106, 271-300, 375-382; config/system_config.yaml:386-387; scripts/approve_ssh_keys.py:57-67; A02_AUDIT, K-15 | PI section 4, row 4 (A02 K-15), still says "take the notifier from the environment only" -> see below
+C-053 | FULL | SG-S046, SG-S048, ST L283 | scripts/approve_ssh_keys.py:57-67, 120-139; alerts/telegram_notifier.py:580-592, 700-760 | -
+C-054 | FULL | DK-S020 (rows CPG and RCP; SMN and ASK; DAS) | scripts/deploy_assert.py:17-28; scripts/copy_gate.py:270-300; scripts/security_monitor.py:1214-1219 | -
+C-055 | FULL | PI L187 | A04_AUDIT L1638; main.py:2544-2552; deploy/systemd/trading-system.service:33-35; deploy/token_watcher.sh:140-142; UL-S011 | -
+C-056 | FULL | PI L185 | HD-S032, HD-S070; docs/06_deployment_guide.md:43; docs/disaster_recovery.md:196 | -
+C-057 | FULL | PI L181 | scripts/copy_gate.py:245-263; scripts/request_copy.py:57, 74, 89, 109 | -
+C-058 | PART | DK-S051, ST L86, L214 right; PI L196 (section 4, row 26, which the finding names) unchanged | docs/web_claude/05_deployment/step2_vm_venv_and_first_run.txt:326-327; step3_systemd_and_firewall.txt:195-196, 377-379; docs/06_deployment_guide.md:27; no file of a step 1 in the folder or its history | "compared by nothing" -> see below (MINOR)
+C-059 | FULL | ST L305, L308, L309; FI-S011 | HD-S024, HD-S028, HD-S056 and their lines | -
+C-060 | PART | ST L79, UL-S013, PI L31, L47, L121, L162 right; PI-P02 (L300) not | Open Issues Register A01-04 (Evidence, Impact, Resolution 1), A01-09 (Evidence); deploy/systemd/trading-system.service:33-35 | PI-P02 still says "restarts without a limit" -> see below (MINOR)
+C-061 | FULL | ST L82 | scripts/copy_gate.py:201-242; deploy/security/bin/copy-guard:33-37 | -
+C-062 | FULL | SG-S051, PI L213 | scripts/copy_gate.py:325-342, 345-364; scripts/request_copy.py:120, 129-130; deploy/security/install_copy_protection.sh:65 | -
+C-063 | FULL | PI L294 | scripts/deploy_preflight.py:42-51, 81-95, 124-140 | -
+C-064 | FULL | PI-P02: every item and all three groups of the finding are in it, and "among others" | PI rows of the finding | -
+C-065 | FULL | ST L99 | deploy/token_watcher.sh:47-51, 140-187; UL-S014 | -
+C-066 | PART | HD L90, L91 right; UL-S045 (UL L92) not; the same name of a folder also in HD-S030 (HD L50) and DK-S048 (DK L89) | the seven files, searched for the names of folders of the machine | a part of the machine's path still stands in three statements, against STUDY 1.9 -> see below (MINOR)
+C-067 | FULL | ST L315 (A13, A14, A20 and A15 with their points) | UL-S011, SG-S057, DK-S002, DK-S003; deploy/resume.sh:25-26, 38 | -
+C-068 | FULL | PI L59, SG-S040 (text below its table), SG-S057 | scripts/copy_gate.py:245-263, 304-322; scripts/security_monitor.py:860-864, 1241-1249 | -
+C-069 | FULL | HD-P01 | git log -1 e4c6d3e; docs/decisions/RUNBOOK_e4_w10_deploy.md:44-49 | -
+C-070 | FULL | PI L63, HD-S024 | docs/audit/pyc_orphan_sweep_28jul2026.md:117; docs/audit/BOOT_PROOF_75e637c_26-Aug-2026.md:38; docs/campaign_practices.md:1660-1662; deploy/hooks/post-receive:24, 31 | -

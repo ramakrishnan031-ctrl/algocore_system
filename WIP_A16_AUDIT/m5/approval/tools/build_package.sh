@@ -17,12 +17,13 @@ TREE=$(git write-tree); echo "TREE $TREE" | tee $OUT/tree.txt
 ( python3 -I -B $SCAN $OUT/built > $OUT/scan.txt 2>&1 || true ) &
 ( python3 -I -B $T/check_approval.py $BUILD $CFG $OUT/MESSAGE.txt > $OUT/check.txt 2>&1 || true ) &
 ( A16_REPO=$REPO A16_BASE=$BASE python3 -I -B /home/user/a16_work/m5/tools/check_record.py $OUT/built/$REC > $OUT/check_record.txt 2>&1 || true ) &
-wait
-python3 -I -B $T/reading_copy.py $CFG $W/built $OUT/READING_COPY.md
-# rehearsal of commit and post-push checks on a throwaway local origin
+( python3 -I -B $T/reading_copy.py $CFG $W/built $OUT/READING_COPY.md ) &
+# rehearsal of commit and post-push checks on a throwaway local origin, beside the checks
 mkdir -p $X/out/commit_time $X/out/post_push; git clone -q --bare $REPO $X/origin.git; git clone -q $X/origin.git $X/work
 ( bash $T/commit_and_push_approval.sh $X/work $D "$(sha256sum $D | cut -c1-64)" $BASE $TREE $OUT/MESSAGE.txt $X/out/commit_time
-  bash $T/post_push_verify_approval.sh $X/work "$(git -C $X/work rev-parse HEAD)" $BASE $TREE $D $OUT/MESSAGE.txt $OUT/built $X/out/post_push ) > $OUT/rehearsal.txt 2>&1 || true
+  bash $T/post_push_verify_approval.sh $X/work "$(git -C $X/work rev-parse HEAD)" $BASE $TREE $D $OUT/MESSAGE.txt $OUT/built $X/out/post_push ) > $OUT/rehearsal.txt 2>&1 &
+wait
+[ -s $OUT/READING_COPY.md ]
 echo "validator: $(tail -1 $OUT/validator.txt)"; echo "scan: $(tail -1 $OUT/scan.txt)"; grep -v ^PASS $OUT/check.txt || true; grep -v ^PASS $OUT/check_record.txt || true
 grep -E 'FAIL|^RESULT' $OUT/rehearsal.txt || true; wc $D; sha256sum $D $OUT/MESSAGE.txt
 rm -rf $X $BUILD

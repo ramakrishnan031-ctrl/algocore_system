@@ -116,6 +116,8 @@ AUDIT 9, by topic. The row names what the owner may examine; it changes no recor
 
 The operator documents (SD-14, CW-15, CW-19) belong to no topic (index rule 11); synthesis item S3 collects them.
 
+**Boundaries that stay as they are.** The question that A07 IC-009 carries forward stays with A07 (section 10.1). The failed heartbeat write that is swallowed and the answer that nobody reads stay counted in A03 Q-20; JR-04 adds only what the officer makes of the missing row (AUDIT 4.2 and 6.2). The hooks and the units, and what is installed of them, stay with A17; the delivery of alerts with A14; the reports, the control tower, the dashboard and the canary's own audit with A15; the pre-flight run with A20 (section 2).
+
 ---
 
 ## Part C — Rama's decisions

@@ -110,5 +110,7 @@ Not checked, and why: nothing was run, so the behaviour of cron, systemd and bas
 Slip against section 5: one. At about 18:24 IST one command had a second grep behind a pipe; it filtered the output of a search that carried all exclusions,
   and its own output was thrown away. No excluded file was opened; nothing in the two repositories was written, run or changed.
 Disclosures: every search over the legacy clone was one grep with all exclusions (a wrapper in my scratch folder); file names were listed with ls in a few
-  folders of the clone; read-only git log and git rev-parse there; one search by file name in the project records.
+  folders of the clone; read-only git log and git rev-parse there; one search by file name in the project records; at 18:29 IST one git status in
+  each of the two repositories, which wrote nothing (both index files are older than my start). Both stand at the required commits; at the end all 15 input files
+  were OK again.
 End: 23-Dec-2026 18:29 IST.

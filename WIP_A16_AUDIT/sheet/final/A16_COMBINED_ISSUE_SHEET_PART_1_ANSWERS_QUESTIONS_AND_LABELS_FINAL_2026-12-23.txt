@@ -1,0 +1,305 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A16 (SCHEDULER, CRON REGISTRY AND SCHEDULED-JOB CONTROL): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 1 OF 3: HOW TO ANSWER, THE QUESTIONS, THE LABELS AND THE ANSWER FORM
+Date: 23-Dec-2026, 19:40 IST
+Prepared by: Claude (D-67, M4). Final: ChatGPT passed this sheet on 23-Dec-2026 without a correction; its
+recommendations stand here word for word. The three parts are one sheet and come together; nothing follows
+later.
+Source: A16_AUDIT_2026-12-23.md, as committed in algocore_system main 4e488a30 (SHA-256 228a2412...). It
+describes the old system at 970aabf3. Working material, not committed (D-17).
+
+What the sheet holds: 52 findings in 10 groups (parts 2 and 3), 5 questions, 11 contested labels and 2 items that
+cannot be established (this part).
+
+================================================================================================================
+1. HOW TO ANSWER (this is all you need to do)
+================================================================================================================
+
+A. Parts 2 and 3: ten groups of findings. For each group give one treatment:
+     T1 - Agree, and carry the findings forward as an input to the design of the new system (Phase 2).
+     T2 - Agree, but do not carry them forward.
+     T3 - Leave the treatment OPEN.
+   One answer for all is fine ("T1 for all groups"). To treat one finding differently, write its ID and the
+   treatment you want for it.
+B. Section 2 of this part: five questions. Pick one of the choices, answer in your own words, or say OPEN. You
+   said on 23-Dec-2026 that you prefer to answer the questions of A01 to A20 together in Phase 2; OPEN is a full
+   answer.
+C. Section 3 of this part: the label KNOWN DEFECT. Say Reading 1, Reading 2 or OPEN for each. Leaving all eleven
+   OPEN is a full answer.
+D. Section 4 of this part: nothing to answer.
+Use the short form in section 7. Nothing is preselected.
+
+Nothing here repairs the old system, and nothing becomes a requirement of the new one by your answers. A
+treatment covers the ISSUE part of a finding only; it changes no AUDIT result, label, owner or count, and no
+earlier topic's record.
+
+The ten groups
+  G1  The job list as the one source of the schedule: 7 findings; part 2
+  G2  Installing the crontab and starting a job: 4 findings; part 2
+  G3  Trading days, holidays, the calendar and runs by hand: 4 findings (question Q-02); part 2
+  G4  Time limits, repeats and locks: 2 findings; part 2
+  G5  What a run leaves behind: status, result and signs: 9 findings (question Q-03); part 2
+  G6  Which jobs are watched, and how much each one weighs: 6 findings (questions Q-01 and Q-04); part 3
+  G7  What the officer's reports show: 7 findings; part 3
+  G8  Comparing the installed crontab with the job list: 3 findings; part 3
+  G9  Who watches the watchers: 7 findings; part 3
+  G10 Texts and documents that no longer fit: 3 findings; part 3
+
+Words used in all three parts
+  - job list: what the AUDIT calls the registry: the file with all scheduled jobs (config/cron_registry.yaml).
+  - cron, crontab: cron is the part of the machine that starts jobs at fixed times; the crontab is its list,
+    made from the job list.
+  - officer: the cron officer. It sends a briefing at 09:20 and an evening report at 18:50 on what the jobs did.
+  - drift check: at 18:00 on weekdays it compares the installed crontab with the job list and looks for missing
+    signs of jobs.
+  - watchdog: a small program that is started outside cron at 19:30 on weekdays and looks whether the officer
+    and the drift check have run.
+  - the three watchers: the officer, the drift check and the watchdog.
+  - control tower, system manager: two other programs that look at the jobs as well, at 17:05 and 18:45 (topic
+    A15).
+  - pre-flight check: the checks before the market opens, in three phases A, B and C (topic A20).
+  - heartbeat: a row that a job writes into the database about its run (SUCCESS, FAILED, SKIPPED and so on).
+  - marker: a small file with the exit code and the time of a job's last run. Exit code 0 means "ended without
+    an error".
+  - watched: the job list's mark `monitored: true`: a missing sign of the job is to be reported.
+  - trading-day guard: the check at the start of a script that skips the run on a weekend or a market holiday.
+  - minor, latent: the AUDIT's words (its section 1.6). Minor: the case changes no order, exit, close, stored
+    status, capital figure or alert. Latent: it needs an input, a setting or a wiring other than the committed
+    one.
+
+Each finding is one line in plain words, then its effect, then its result exactly as the AUDIT records it. The
+full record with code lines, sources and owner is in the AUDIT under the same ID (SD: section 5.2, JR: 6.2, CW:
+7.2); where the short line and the AUDIT differ, the AUDIT counts. Whether any of these cases happened in live
+use is UNKNOWN / NOT ESTABLISHED, because no log or database of that time survives in the project.
+
+================================================================================================================
+2. THE FIVE QUESTIONS
+================================================================================================================
+
+The question texts are the AUDIT's (section 10.1), word for word. They ask what was meant in the old system.
+Your answer is recorded as your statement, not as proof of what ran. The suggestion under each question is for
+the new system only (Phase 2 input, not approved) and answers no question about the old one.
+
+Q-01   Records: SD-09, CW-02   Group: G6
+  "What was the mark critical: true of a job meant to do in the old system? The guide and the alert policy say
+  that such a job also sends a message when it succeeds and that its failure weighs more; an older function
+  counts only critical jobs that are missing; the report turns CRITICAL for any missing or failed job."
+  What the old system did: the mark brought a message for two of the nine critical jobs, it weighed more only in
+  the control tower, and the officer's report turned CRITICAL for any missing or failed job.
+  Your choice (or your own words):
+    only these messages  /  also decide when the report is CRITICAL  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Give each job two separate settings: how serious its failure is, and
+    whether it also reports a success. The word at the head of a report should follow the first one only.
+  ChatGPT's suggestion for the new system: Separate a job's operational criticality from its notification
+    policy. Criticality should determine the severity of a failure or missing run. A separate setting should
+    determine whether a successful run sends a message. Derive the report headline from the defined severity
+    rules, not from whether a success notification is enabled.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+
+Q-02   Records: JR-01   Group: G3
+  "On a weekday that is a market holiday, were the evening run of the system manager (18:45) and the officer's
+  evening report (18:50) meant to run? Older texts differ: one says that the officer "doesn't run on holidays",
+  another counts on its evening report on such a day."
+  What the old system did: by the code, both jobs run in full on such a day, and both messages then hold false
+  warnings.
+  Your choice (or your own words):
+    both run  /  both skip  /  only the report runs  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: State for each job in one place whether it runs on a market holiday,
+    and let one common check apply it. If a report is wanted on such a day, a short one that says "holiday,
+    nothing was due" is enough.
+  ChatGPT's suggestion for the new system: Set an explicit holiday/weekend run policy for each job in the
+    authoritative schedule. Apply it through one common calendar check. A job that is not due should be recorded
+    as SKIPPED BY DESIGN, not as SUCCESS or MISSED. A wanted holiday report can state that no run was due. The
+    policy for each job remains a Phase 2 decision.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+
+Q-03   Records: JR-05   Group: G5
+  "A design entry of 06-Aug-2026 waits for your ruling: exit codes only for the health of a program, business
+  findings only in a status field. Was this meant to be the rule for all scheduled jobs of the old system?"
+  What the old system did: SUCCESS meant different things in different jobs, and nothing read the exit code that
+  was to carry a finding.
+  Your choice (or your own words):
+    for all  /  for new jobs only  /  not decided  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Keep two facts apart for every job: whether the program ran to its
+    end, and whether what it found was good. Every reader should see both.
+  ChatGPT's suggestion for the new system: Use two separate outcomes for every scheduled job: execution outcome
+    (whether the program started and completed properly) and functional outcome (whether the work/check produced
+    an acceptable result). Define the allowed values and their meaning once, and make all monitoring and
+    reporting readers interpret them consistently.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+
+Q-04   Records: CW-03   Group: G6
+  "Some jobs run at the weekend, when no watcher checks: the backups, their retention, the daily self-test of
+  the alert paths, the clean-up of the database on Sunday and the weekly review. The registry marks some of them
+  as watched, among them the weekly review, and some not; older texts describe the drift check as a daily run,
+  the weekend included. Were these runs meant to raise an alarm when they fail or do not run?"
+  What the old system did: no watcher ran on a Saturday or a Sunday, and the reports of the following week did
+  not judge the runs of the weekend.
+  Your choice (or your own words):
+    yes, all  /  only those marked as watched  /  no  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Expect every scheduled run on the day on which it is due, weekends
+    included, and report a missing or failed one at the latest in the next report.
+  ChatGPT's suggestion for the new system: Monitor every expected run on the date it is due, including weekends,
+    with the monitoring deadline and severity appropriate to that job. A job marked as monitored must produce a
+    verifiable completion signal. A missing signal, failed run and intentional skip must be distinguishable. The
+    exact criticality and notification policy remains for Phase 2.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+
+Q-05   Records: JR-17   Group: section 5
+  "You supplied the officer's evening report of 01-Oct-2026 for topic A03. May A16 use it as evidence of what
+  ran on that one day?"
+  What the project holds: no log, database or marker of a run of the code that was studied. The AUDIT therefore
+  says UNKNOWN / NOT ESTABLISHED for every run.
+  Your choice (or your own words):
+    yes, for that day  /  as background only  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Keep a lasting record of every scheduled run from the first day, so
+    that such a question does not come up again.
+  ChatGPT's suggestion for the new system: Keep a durable, date-specific record for each scheduled run,
+    including its schedule identity, run origin, timestamps, outcome and evidence source. Historical reports
+    must read only records for the requested date. A supplied old report may be retained as historical context,
+    but should not be treated as proof of execution unless its provenance and meaning are independently
+    established.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+
+================================================================================================================
+3. THE LABEL "KNOWN DEFECT": ELEVEN CONTESTED READINGS
+================================================================================================================
+
+The label is given only when four conditions of the A01 AUDIT (section 1.6) all hold. It changes neither the
+finding nor its treatment. The AUDIT gives it to no A16 record. For eleven records the rule can be read in two
+ways; the AUDIT states both and takes no side, and no recommendation is made here.
+
+  KD-1  SD-07 (G2): the guard before a push that would reject every push.
+        Reading 1 (no label): The documented set-up is a machine without this guard, so it is not a known
+           defect.
+        Reading 2 (label): The header of the installed crontab names the guard as working, and there were plans
+           to arm it after a trial. If these count as the set-up, it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-2  JR-07 (G6): `evidence_backup`, watched for a sign that it never gives.
+        Reading 1 (no label): The declaration is a wiring that was never finished, so it is not a known defect.
+        Reading 2 (label): The judgement of a watched job is the mechanism, and it is wrong at every run, so it
+           is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-3  CW-01 (G7): the checks for a bad result and for a dead e-mail path, which the live report does not make.
+        Reading 1 (no label): They are a separate part that was never connected, written into a function that
+           was already called "legacy", so it is not a known defect.
+        Reading 2 (label): The report as the texts describe it is the mechanism, so it is a known defect
+           (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-4  CW-14 (G9): the missed run of the watchdog that is made up on a later day and judges that day.
+        Reading 1 (no label): The comment speaks only of the start of the run, so it is not a known defect.
+        Reading 2 (label): The comment speaks of the check that was missed, so it is a known defect
+           (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-5  CW-17 (G8): the comparison by hand that reports the disabled job as missing.
+        Reading 1 (no label): The mode compares what stands in the two files. Its line is true as written, so it
+           is not a known defect.
+        Reading 2 (label): The mode says whether the two match, and by the job list's own rule a disabled job
+           has no line, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-6  CW-20 (G7): the claims that the strategy table and the entry gate cannot differ, for the officer's side
+        only.
+        Reading 1 (no label): The claims speak of the shared function, so it is not a known defect.
+        Reading 2 (label): The claims speak of the live behaviour. When the settings file is changed between the
+           start of the day and 09:20, the two can differ, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-7  JR-02 (G3): the promise that a run by hand works on any day. The question is that of A08-02, which you
+        answered OPEN; it is not asked again. Only the label for A16's record is asked here.
+        Reading 1 (no label): "A manual run" is a call of the function `main()` from Python, so it is not a
+           known defect.
+        Reading 2 (label): "A manual run" is a run from the command line, wherever the script's own text does
+           not speak of a run of `main()`. Then it is a known defect (provisional) for 13 scripts; not for the
+           token refresh, whose text does speak of it, and not for the shadow recorder, for which a later rule
+           forbids every run by hand.
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-8  JR-08 (G5): the log review on a clean day, which ends without a row and is reported as missed.
+        Reading 1 (no label): The program alone is judged. It has no sign for this case, so it is not a known
+           defect.
+        Reading 2 (label): The judgement of a watched job is the mechanism (as in KD-2), so it is a known defect
+           (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-9  JR-15 (G4): the lock of the excursions job, which trusts a process number.
+        Reading 1 (no label): The case is a killed run that leaves the lock file. The number may be free again,
+           so the fault is not certain and it is not a known defect.
+        Reading 2 (label): The case is a lock file whose number another process has. Then the job leaves out its
+           work for certain, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+ KD-10  JR-18 (G5): the canary that stores only its second look.
+        Reading 1 (no label): The case is any restart loop. The second look may still see it, so it is not a
+           known defect.
+        Reading 2 (label): The case is a loop whose second look falls while the service runs, so it is a known
+           defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+ KD-11  CW-21 (G7): the report for a past day, which takes the newest sign since that day.
+        Reading 1 (no label): The option is only for a trial of the report, so it is not a known defect.
+        Reading 2 (label): The option is for the report of that day, on which a note of July 2026 counts for a
+           lost evening report. When a job ran again since, it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+================================================================================================================
+4. THE TWO ITEMS THAT CANNOT BE ESTABLISHED (not findings; no treatment; nothing to answer)
+================================================================================================================
+
+  SD-15  what was installed on the machine: the crontab in force, the three deployment hooks, and the units of
+         the watchdog. The old notes name some states of June to August 2026, none of the date of the code
+         studied.
+  JR-17  whether, when and with what result any scheduled job ran, how long it took, and whether two runs met.
+         The old notes name single runs; Q-05 asks only whether one saved report may count for its day.
+
+They stay UNKNOWN / NOT ESTABLISHED, because no log, database or machine state of that time survives in the
+project.
+
+================================================================================================================
+5. NOT ASKED HERE
+================================================================================================================
+
+  - 27 entries of the Open Issues Register that touch the same code stand in the register from earlier topics
+    and are not asked again; each keeps its status and owner: A01-09, A01-18, A01-20, A02-14, A02-16, A03-09,
+    A03-10, A03-11, A03-17, A03-36, A03-37, A03-45, A03-46, A03-48, A03-49, A03-50, A04-01, A04-28, A05-23,
+    A05-46, A05-50, A05-51, A05-53, A06-36, A06-43, A08-02, A08-20. The AUDIT, section 10.3, names the A16
+    record beside each.
+  - A07 IC-009 (can the strategy table differ from the entry gate): A16 has examined the officer's side only
+    (CW-20, KD-6). A07 keeps its record, its result and its status; nothing of it is closed here beyond A16's
+    part.
+  - The deployment hooks and the watchdog's units belong to topic A17, the messages to A14, the control tower,
+    the system manager, the canary and the dashboard to A15, the pre-flight check to A20. A16 records only what
+    they mean for the scheduled jobs.
+  - The 46 matches, the inherited items and the points handed to other topics keep their records and owners.
+  - The notes on the STUDY (AUDIT, section 8) wait for the reconciled topic record.
+
+================================================================================================================
+6. WHAT HAPPENS WITH YOUR ANSWERS
+================================================================================================================
+
+  - Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.
+  - Then the register change is prepared: in the Audit Findings Register one line for each of the 54 records,
+    with the group's treatment repeated for each finding; in the Open Issues Register one entry for each
+    question or reading that you leave OPEN and each finding or group that you leave T3. ChatGPT reviews its
+    exact diff and you approve the commit separately.
+  - Any effect of an answer on a record is settled in the reconciled topic record, after ChatGPT's review.
+
+================================================================================================================
+7. SHORT ANSWER FORM (copy, fill in, send)
+================================================================================================================
+
+Treatments: T1 / T2 / T3 for all 10 groups: ____     Different for: ________________________________
+Q-01 __________   Q-02 __________   Q-03 __________   Q-04 __________   Q-05 __________
+KD-1 ____   KD-2 ____   KD-3 ____   KD-4 ____   KD-5 ____   KD-6 ____
+KD-7 ____   KD-8 ____   KD-9 ____   KD-10 ____  KD-11 ____
+
+END OF PART 1

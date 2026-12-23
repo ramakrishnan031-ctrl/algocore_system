@@ -1,0 +1,260 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A16 (SCHEDULER, CRON REGISTRY AND SCHEDULED-JOB CONTROL): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 2 OF 3: THE FINDINGS OF G1 TO G5 (26 OF 52)
+Date: 23-Dec-2026, 19:40 IST
+Prepared by: Claude (D-67, M4). Final: ChatGPT passed this sheet on 23-Dec-2026 without a correction; its
+recommendations stand here word for word. How to answer, the words used and the answer form: part 1. Each group
+gets one treatment (T1 carry forward, T2 do not carry forward, T3 OPEN); every finding stands on its own line.
+The recommendations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+G1 - The job list as the one source of the schedule
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  SD-01  The job list is read by two loaders. The one that makes and installs the crontab checks almost nothing,
+         so a faulty job list that the other loader refuses can still be installed, in the worst case as a
+         crontab without a single job.
+         Effect: None with the committed list. With a faulty one, jobs are missing or the officer and the drift
+         check stop without a message until the next change; the pre-flight check of the next trading morning
+         names the fault, if its own line is still installed.
+         AUDIT result: ISSUE (latent).
+
+  SD-02  The times of some jobs are written a second time in other programs (for example the control tower and
+         the program that starts the pre-flight check), which do not read the job list.
+         Effect: None today, because the times agree. After a change of such a time in the job list, these
+         programs would judge or act by the old one.
+         AUDIT result: ISSUE (latent).
+
+  SD-03  The field `schedule` is called documentation, but whether a job was due by now is worked out with it.
+         The crontab is made from another field, and nothing compares the two.
+         Effect: If only one of them is changed, a job that ran is reported as missed or a job is never
+         expected, or the watch moves and the run does not.
+         AUDIT result: ISSUE (latent).
+
+  SD-04  A disabled job still counts as due. The retired `daily_report` therefore stands in every trading day's
+         report as a job without a sign, although two documents say that disabled jobs are now left out.
+         Effect: You see a job that no longer exists, and the completion figure is lower.
+         AUDIT result: ISSUE (minor).
+
+  SD-05  The two jobs that clean up the database, one for the weekdays and Saturday and one for Sunday, have the
+         same description, the same "daily" rhythm and the same marker name.
+         Effect: A failed Sunday clean-up can be seen nowhere in the monitoring, and on every trading day the
+         report shows "No signal" for a run that was never due.
+         AUDIT result: ISSUE.
+
+  SD-10  Several settings of the job list, an option of the generator (`--check`) and some texts have no effect.
+         For example, the mark `market_day_only` stops nothing by itself; each job has to skip a holiday on its
+         own.
+         Effect: Whoever changes such a setting changes nothing, and the texts beside it do not say so.
+         AUDIT result: ISSUE (minor).
+
+  SD-12  `daily_report` was retired, but the evening run of the system manager still expects its file, because
+         the last step of the retirement was not made.
+         Effect: By the code it warns every trading day, and a warning that is always there hides a true one.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The future system should keep the schedule in one checked place that the installation, the watchers and the
+    reports all read. A faulty entry should be refused before it is installed, a setting without effect should
+    not exist, and a job that is retired should leave every list in one step.
+  ChatGPT's recommendation (for the new system only)
+    Use one authoritative, validated job registry for schedule, enablement, expected run and monitoring
+    information. The generator, installation process and monitoring readers should use the same validated
+    meaning. Reject an invalid registry before changing the installed schedule. Remove settings that have no
+    effect. Retiring or disabling a job must also remove it from every expected-run and reporting view. Where a
+    separate component needs schedule information, obtain it from the authoritative registry rather than keeping
+    a second copy of the time.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G1 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SD-01, SD-02, SD-03, SD-04, SD-05, SD-10, SD-12
+
+----------------------------------------------------------------------------------------------------------------
+G2 - Installing the crontab and starting a job
+      4 findings
+----------------------------------------------------------------------------------------------------------------
+  SD-06  When a deployment cannot install the new crontab, the new job list stays beside the old crontab and the
+         deployment still ends with "Deployment complete.". In one of the three ways in which this can happen,
+         the deployment prints no warning of its own.
+         Effect: Jobs run by the old schedule until somebody installs the new crontab. Whether a watcher reports
+         it depends on the kind of the difference.
+         AUDIT result: ISSUE (latent).
+
+  SD-07  The crontab's own header says that a guard rejects a crontab that was edited by hand. That guard is not
+         installed by default, and as it is written it would reject every push.
+         Effect: Without the guard such an edit can be pushed; only the installation step then refuses it with a
+         warning. With the guard, no change could be deployed until somebody uses the override word.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-1].
+
+  SD-08  When the change to the project folder or the loading of `.env` fails, a job does not start, and the
+         reason goes neither to the job's log nor to any reader that the declaration names.
+         Effect: The officer shows such a job as failed or missed, never why. While the fault lasts, no Python
+         job starts, the officer and the drift check included; of the three watchers only the watchdog can then
+         speak, if it is installed and can itself start.
+         AUDIT result: ISSUE.
+
+  SD-11  The pre-flight check can start two jobs again (the login token and the instrument list), but it uses
+         the `python` that the machine finds first, not the project's own as the crontab does.
+         Effect: Whether cron finds a program of that name is not established. If it does not, the only second
+         attempt of the day for the token does not work.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    An installation should either succeed as a whole or leave the old state, and say clearly which of the two
+    happened. Every start of a job, a repair included, should use the same way, and a start that fails should
+    tell you its reason.
+  ChatGPT's recommendation (for the new system only)
+    Deployment should be all-or-nothing from the operator's point of view: either the new validated schedule is
+    installed, or the previous working schedule remains and the deployment clearly reports failure. Verify the
+    installed result after deployment. Every job start, including a repair or pre-flight start, should use the
+    same declared interpreter, working directory and environment rules. A failure before the program starts must
+    leave a clear reason that can be reported.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G2 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SD-06, SD-07, SD-08, SD-11
+
+----------------------------------------------------------------------------------------------------------------
+G3 - Trading days, holidays, the calendar and runs by hand
+      4 findings; question Q-02
+----------------------------------------------------------------------------------------------------------------
+  JR-01  Two jobs marked for trading days only, the officer's evening report and the evening run of the system
+         manager, do not check for a holiday. The test that is to prove this check for all 30 jobs passes them,
+         because it finds the searched word in their files where it serves another purpose.
+         Effect: False warnings in two messages on every holiday that falls on a weekday.
+         AUDIT result: ISSUE.
+
+  JR-02  Texts at the trading-day guard promise that a run by hand works on any day. But in every script with
+         the common guard, a run from the command line meets that guard too.
+         Effect: On a weekend or a holiday a repair by hand does nothing and ends without an error; only a row
+         in a table says so.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-7].
+
+  JR-03  The common guard goes on when the calendar file is missing, as its text promises. But five scheduled
+         jobs, three of them critical, cannot work without the calendar file of the year, and the old system
+         holds only that of 2026.
+         Effect: From the first trading day of 2027 without a new file, three critical checks after the close
+         would not run; the trading process would not start either.
+         AUDIT result: ISSUE (latent).
+
+  JR-09  A holiday is recorded in five different ways, and the marker of a skipped run looks like that of a real
+         one.
+         Effect: Some lines of the reports count a skipped run as a run.
+         AUDIT result: ISSUE (minor).
+
+  Claude's recommendation (for the new system only)
+    The future system should have one rule for trading days, holidays and runs by hand, kept in one place. A run
+    that does nothing should say so at once, and a missing calendar of the coming year should be reported long
+    before it is needed. Which jobs run on a holiday stays your decision.
+  ChatGPT's recommendation (for the new system only)
+    Keep the market calendar and trading-day decision in one common, validated place. Each job should have an
+    explicit policy for market holidays and weekends; do not assume every job has the same policy. A skipped run
+    must be recorded distinctly from a successful run. Provide a clear, separately defined operator/manual-run
+    path so that an intended manual recovery is not silently blocked by the scheduled trading-day guard. Check
+    the next calendar period before it is needed and report a missing or invalid calendar early.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G3 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: JR-01, JR-02, JR-03, JR-09
+
+----------------------------------------------------------------------------------------------------------------
+G4 - Time limits, repeats and locks
+      2 findings
+----------------------------------------------------------------------------------------------------------------
+  JR-10  No line of the crontab has a time limit, a repeat after a failure or a way to make up for a missed
+         start. Other programs repeat only the token refresh, the instrument list and the first two pre-flight
+         phases.
+         Effect: A run that hangs is noticed only because its sign is missing, and the end-of-day jobs of a day
+         on which the machine was off are never made up.
+         AUDIT result: ISSUE.
+
+  JR-15  The job that reconstructs the excursions of the trades has a lock that stores a process number. After a
+         killed run, any other program that has this number counts as a run that is still working.
+         Effect: The job ends with code 0 and without work. Its marker says that all is well, the officer says
+         that it was missed.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-9].
+
+  Claude's recommendation (for the new system only)
+    Each job should have a longest permitted time, a rule for a second start while the first run still works,
+    and a rule whether a missed run is made up, repeated or left out. A lock must be able to tell its own job
+    from any other program.
+  ChatGPT's recommendation (for the new system only)
+    Define a sensible maximum run time, overlap rule and failure-retry or missed-run policy for each job
+    category. Do not automatically replay every missed job: replay only where it is safe and useful, with
+    idempotency and business consequences considered. Use a lock that identifies the actual job instance and
+    cannot mistake an unrelated process for the same running job.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G4 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: JR-10, JR-15
+
+----------------------------------------------------------------------------------------------------------------
+G5 - What a run leaves behind: status, result and signs
+      9 findings; question Q-03
+----------------------------------------------------------------------------------------------------------------
+  JR-04  When a job cannot write its heartbeat (for example because the database is locked or full), the helper
+         that writes it leaves no trace of this.
+         Effect: The officer reports a job that did its work as MISSED, and the report turns CRITICAL. The true
+         fault, a database that cannot be written, is not named.
+         AUDIT result: ISSUE.
+
+  JR-05  SUCCESS has no common meaning: in some jobs it says that the program ended, in others that a check ran
+         to its end, whatever it found. The exit code that is to carry a bad result has no reader.
+         Effect: A job can stand as completed although its result was bad. The same kind of finding is FAILED in
+         one job and SUCCESS in two others.
+         AUDIT result: ISSUE.
+
+  JR-06  The rule of July 2026 is that every job gives two states: did it run, and was its result good. Of the
+         46 scheduled jobs, four give the second one, two of them in one case only.
+         Effect: For the other jobs a bad result stands only in their own message, report or log.
+         AUDIT result: ISSUE.
+
+  JR-08  Some watched jobs end without a heartbeat in a case that is no failure, or after a failure that they
+         name themselves. Example: the log review on a day without a warning in the log and without notes.
+         Effect: The officer reports both as missed. In the example, the better the day, the more certain the
+         alarm.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-8].
+
+  JR-11  For 14 of the 46 crontab lines the exit code is stored nowhere, and for two that run many times a day
+         only the last one is kept. `liveness_probe`, the check that is to notice a dead trading process, leaves
+         no sign at all.
+         Effect: If that check does not run, nobody sees it: its silence can mean that all is well or that it
+         does not run.
+         AUDIT result: ISSUE.
+
+  JR-12  Four heartbeat names belong to no job of the job list. The two metrics jobs write SUCCESS under one of
+         these names, and a skipped day under their own.
+         Effect: Whoever counts the runs of a metrics job by its name finds only its holidays.
+         AUDIT result: ISSUE (minor).
+
+  JR-14  A run by hand, a dry run, a repair, a run for another day and a run on a copy of the database leave the
+         same row as the scheduled run.
+         Effect: A scheduled run that was missed can look done.
+         AUDIT result: ISSUE.
+
+  JR-16  The timer that writes the heartbeats counts every exit inside its block as a failure, even a request
+         for help that ends with code 0.
+         Effect: A FAILED row and a false alarm, CRITICAL for two jobs. It needs a start by hand with such an
+         option on a trading day.
+         AUDIT result: ISSUE.
+
+  JR-18  The canary (a daily self-test of five paths of the monitoring) looks twice in one run and stores only
+         the second look.
+         Effect: A restart loop that its own message reports can stand in the stored row as OK. The message
+         itself is sent.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-10].
+
+  Claude's recommendation (for the new system only)
+    Every run should leave one complete record: when it was due, when it really started and ended, who or what
+    started it, whether it ended properly, and whether its result was good. A record that cannot be written
+    should be reported, and a run by hand should never stand for the scheduled one.
+  ChatGPT's recommendation (for the new system only)
+    Keep execution outcome separate from functional/business outcome. Use consistent, documented status meanings
+    across jobs and readers. For each meaningful run, retain a durable record with job identity, scheduled time,
+    actual start/end, duration, run origin (scheduled or manual), execution result, functional result, exit code
+    and the source of its completion signal where available. A manual, dry or test run must not be mistaken for
+    the scheduled run. A failure to write the completion record must itself be visible; it must not silently
+    turn into MISSED or SUCCESS. Store enough history to distinguish repeated runs rather than retaining only
+    the last result.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G5 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: JR-04, JR-05, JR-06, JR-08, JR-11, JR-12, JR-14, JR-16, JR-18
+
+END OF PART 2

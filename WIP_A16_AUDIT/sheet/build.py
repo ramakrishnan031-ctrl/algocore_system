@@ -26,7 +26,7 @@ n1=[g[0] for g in G[:5]]; n2=[g[0] for g in G[5:]]; c1=sum(len(g[3]) for g in G[
 W=112
 def w(t,i='',s=None): return textwrap.fill(t,W,initial_indent=i,subsequent_indent=i if s is None else s,break_long_words=False,break_on_hyphens=False)
 FN=['A16_COMBINED_ISSUE_SHEET_PART_1_ANSWERS_QUESTIONS_AND_LABELS_2026-12-23.txt','A16_COMBINED_ISSUE_SHEET_PART_2_FINDINGS_G1_TO_G5_2026-12-23.txt','A16_COMBINED_ISSUE_SHEET_PART_3_FINDINGS_G6_TO_G10_2026-12-23.txt']
-STATE='Final: passed by ChatGPT. ' if CG else 'First version, for ChatGPT\'s review before Rama answers it. '
+STATE='Final: ChatGPT passed this sheet on 23-Dec-2026 without a correction; its recommendations stand here word for word. ' if CG else 'First version, for ChatGPT\'s review before Rama answers it. '
 def head(o,n,sub):
     p=o.append
     p('TRADING_SYSTEM-v2_redesign (algocore_system)'); p('A16 (SCHEDULER, CRON REGISTRY AND SCHEDULED-JOB CONTROL): THE COMBINED ISSUE SHEET, FOR RAMA'); p(f'PART {n} OF 3: {sub}'); p(f'Date: {DATE}')
@@ -80,6 +80,7 @@ for q in Q:
     p('  Your choice (or your own words):'); p(w(m[3].replace(' / ','  /  '),'    ')); p('  Answer: ______________________________________________')
     p(w('Claude\'s suggestion for the new system: '+sug,'  ','    '))
     p(w('ChatGPT\'s suggestion for the new system: '+(CQ[q] if CQ else '[to be added word for word after ChatGPT\'s review]'),'  ','    '))
+    if CQ: p('    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.')
 H('3. THE LABEL "KNOWN DEFECT": ELEVEN CONTESTED READINGS')
 p(w('The label is given only when four conditions of the A01 AUDIT (section 1.6) all hold. It changes neither the finding nor its treatment. The AUDIT gives it to no A16 record. For eleven records the rule can be read in two ways; the AUDIT states both and takes no side, and no recommendation is made here.'))
 for k,i,t,r1,r2 in KD:

@@ -1,0 +1,10 @@
+A16 STUDY: FULL COMPARISON OF THE FINDINGS WITH THE CORRECTED TEXT (REVISION 1), HELPER B
+Date of work (IST): 23-Dec-2026. Helper B: Claude Opus 5.6, effort max; read-only. State: IN WORK (the closing part says when it is complete).
+Scope: findings B-001 to B-073 and the notes "NOTES FOR HELPER A'S FILES" of findings file B; new or changed text of the OF, SI and HT files and
+of the STUDY's head and sections 1, 6 and 8 to 13.
+Sources: legacy baseline 970aabf3 and algocore_system da2d1328, both confirmed with git rev-parse HEAD; the 14 input files equal the hash list.
+File abbreviations as in the DG file, section 0 (REG, CRG, GEN, CRON, HBT, OFF, RND, DRF, WDG, WSV, WTM).
+
+== PART 1: THE 73 FINDINGS ==
+ID | FULL, PART or MISSING | where in the corrected files | the missing or wrong point, or "-" | proposed text ready to use, or "-"
+

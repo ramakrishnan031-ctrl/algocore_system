@@ -17,7 +17,7 @@ ST = statements()
 ids = set(re.findall(r"\b(?:KW|TB|RR|IV|IH)-S\d{3}\b", S)); ck("R2a statements exist", ids - set(ST), len(ids))
 x = set(re.findall(r"\b(?:KW|TB|RR|IH)-P\d\d\b", S)); ck("R2b the 41 points, all present", x ^ set(PT), len(x))
 x = set(re.findall(r"\b(?:KW|TB|RR|IV)-U\d\d\b", S)); ck("R2c the 10 UNKNOWN items, all present", x ^ set(UN), len(x))
-recs = set(R) | set(M); x = set(re.findall(RX, S)); ck("R2d records exist", x - recs, len(x)); ck("R2d every ISSUE and UNKNOWN record present", set(R) - x)
+recs = set(R) | set(M); x = set(re.findall(RX, S)); ck("R2d records exist (KE-47 only as withdrawn, once)", (x - recs - {"KE-47"}) or S.count("KE-47") != 1 or "KE-47 is not in use: the AUDIT withdrew it" not in S, len(x)); ck("R2d every ISSUE and UNKNOWN record present", set(R) - x)
 x = set(re.findall(r"\bIS-\d{3}\b", S)); ck("R2e intent rows exist", x - set(ISR), len(x))
 own = re.sub(r"\b(?:A\d\d |OIR )IC-\d\d+", "", S)
 x = set(re.findall(r"\bIC-\d\d\b", own)); ck("R2f conflicts: the 21; IC-27 is A01's, in AUDIT 9's words", x ^ set(IC) ^ {"IC-27"}, len(x))
@@ -61,6 +61,7 @@ for i in R:
     if r.startswith("UNKNOWN"): continue
     if row(i, t, r, R[i]['f']['Severity or impact'][1])[:-1] not in S: bad.append(i)
 ck("R6 findings, results, severities word for word", bad, sum(1 for l in LS if re.match(r"^\| (KE|BK|RV)-\d\d \|", l)))
+ck("R6b owners word for word, 51 records", [i for i in R if not any(l.startswith(f"| {i} |") and "| " + esc(R[i]['f']['Owner'][1]) + " |" in l for l in LS)])
 ck("R7 considerations word for word in the register", [g['id'] for g in G if not any(l.startswith(f"| {g['id']} |") and f'"{cells(l)[4].split(" (for BK-05 and KE-23 only")[0]}"' in g['text'] for l in LS)])
 ck("R8 hashes", [k for k in SHA if SHA[k] not in S])
 # R9 quotations of the hand-written text

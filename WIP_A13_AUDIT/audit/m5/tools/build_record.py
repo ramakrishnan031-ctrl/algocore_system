@@ -55,16 +55,16 @@ for p, want in zip(PARTS, (22, 11, 15)):
         t, r = split_title(R[i]['title'])
         if i[:2] != p or r.startswith("UNKNOWN"): continue
         o = sorted(OIRREC.get(i, []))
-        rs.append(row(i, t, r, F(i, "Severity or impact"), ", ".join(o) or "—", f"{GOF[i]}, {TREAT[i]}"))
+        rs.append(row(i, t, r, F(i, "Severity or impact"), F(i, "Owner"), ", ".join(o) or "—", f"{GOF[i]}, {TREAT[i]}"))
     assert len(rs) == want
-    X['T_ISSUE_' + p] = table(["ID", "Finding", "Result", "Severity or impact", "Open", "Group"], rs)
+    X['T_ISSUE_' + p] = table(["ID", "Finding", "Result", "Severity or impact", "Owner", "Open", "Group"], rs)
 
 # 12
 rs = []
 for i in ("KE-19", "BK-10", "RV-16"):
     t, r = split_title(R[i]['title']); assert r.startswith("UNKNOWN")
-    rs.append(row(i, t, r, ", ".join(u for u in sorted(D22) if i in D22[u] and "-U" in u), F(i, "Severity or impact")))
-X['T_UNKREC'] = table(["ID", "Subject", "Result", "STUDY items it holds", "Severity or impact, in the AUDIT's words"], rs)
+    rs.append(row(i, t, r, ", ".join(u for u in sorted(D22) if i in D22[u] and "-U" in u), F(i, "Severity or impact"), F(i, "Owner")))
+X['T_UNKREC'] = table(["ID", "Subject", "Result", "STUDY items it holds", "Severity or impact, in the AUDIT's words", "Owner"], rs)
 
 # 13
 X['T_IC'] = table(["IC", "Sources in conflict", "Subject", "Recorded in"], [row(*IC[k][1]) for k in sorted(IC)])

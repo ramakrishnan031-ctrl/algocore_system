@@ -177,7 +177,7 @@ Rows 1 to 10 are the notes of AUDIT 8. Rows 11 to 14 are further facts that A13'
 
 ## 7. The existing technical records (Document 08, section 9)
 
-The five existing legacy technical records (`00_EXISTING_LEGACY_TECHNICAL_RECORDS/`) stay unchanged. Document 08, section 9 asks each topic to record here, with evidence, any of their statements that Phase 1 finds wrong. The A13 AUDIT did not make this check (STUDY 10 left it to this record, IV-S043), so it was made on 23-Dec-2026; it adds no finding, and each correction rests on an AUDIT record or a STUDY statement.
+The five existing legacy technical records (`00_EXISTING_LEGACY_TECHNICAL_RECORDS/`) stay unchanged. Document 08, section 9 asks each topic to record here, with evidence, any of their statements that Phase 1 finds wrong. The A13 AUDIT did not make this check (STUDY 10 left it to this record, IV-S043), so it was made on 23-Dec-2026; it adds no finding, and each correction rests on an AUDIT record or a STUDY statement. Each row is a difference between a legacy document and the code at the baseline; it is no statement about what the production system did.
 
 **Basis.** The records describe another copy of the system: commit `e7bf477` with one uncommitted change set (record 02, evidence basis), which is not in the baseline clone, and a testing machine. For `capital/kill_switch.py` record 02 gives 2,151 lines, as at the baseline, and the twelve key symbols checked by program stand at the stated lines. `main.py` has 4,329 lines there and 4,293 at the baseline, so its line numbers in the records differ. RSH and CKS have no entry of their own in record 02.
 

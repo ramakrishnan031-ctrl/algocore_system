@@ -8,7 +8,7 @@
 
 - **Comparison.** The AUDIT compared what the STUDY established with the intended behaviour in the legacy sources (docstrings and comments, configuration, module instructions, locked decisions, decision records, investigation notes, operator documents, crash-test documents). Every legacy source is HISTORICAL; where sources conflict, none is chosen (AUDIT 1.5, 1.6, 3).
 - **Results.** MATCH, ISSUE or UNKNOWN / NOT ESTABLISHED, as in the A01 to A12 AUDITs. An item with a MATCH part and an ISSUE part counts as ISSUE. "Minor": the case changes no order, exit, close, stored status, capital figure or alert. "Latent": it needs an input, a configuration or a wiring other than the committed one, or a server answer whose form is not established (AUDIT 1.6).
-- **Check.** Two independent helpers checked the first version (140 findings) and then compared each finding with the corrected text (44 further remarks); Claude read the source of each before it was applied. One record, BK-12, came out of a remark and was read by Claude and by the scripts, not by a helper (AUDIT 13.2). ChatGPT's step-7 review passed Revision 1 on 23-Dec-2026.
+- **Check.** Two independent helpers checked the first version (140 findings) and then compared each finding with the corrected text (44 further remarks); Claude read the source of each before it was applied. One record, BK-12, came out of a remark and was read by Claude and by the scripts, not by a helper (AUDIT 13.2). AUDIT 13.2 also discloses how some of the helpers' searches ran without the full list of exclusions; it says that no file of an excluded kind was printed or opened, and nothing is concluded here about such files. ChatGPT's step-7 review passed Revision 1 on 23-Dec-2026.
 
 ### 9.2 Totals
 
@@ -58,7 +58,7 @@ Each ISSUE record states the condition that fails, or that no mechanism exists t
 
 ## 11. The ISSUEs by part
 
-All 48, with the finding and the severity text in the AUDIT's own words and the result as its record states it. "Group" is the treatment group of section 18; "Open" is an Open Issues Register entry of A13 that bears on the record. Section numbers and cross-references inside the quoted texts are the AUDIT's.
+All 48, with the finding, the severity text and the owner in the AUDIT's own words and the result as its record states it. The word "unchanged" in an owner's cell means that the earlier topic keeps the item it names. "Group" is the treatment group of section 18; "Open" is an Open Issues Register entry of A13 that bears on the record. Section numbers and cross-references inside the quoted texts are the AUDIT's.
 
 ### 11.1 Part KE: the kill switch, its states, enforcement, counter, flatten and clears (22)
 
@@ -74,7 +74,7 @@ All 48, with the finding and the severity text in the AUDIT's own words and the 
 
 ### 11.4 The 52 MATCH records
 
-They stay in the AUDIT and are not entered in the Audit Findings Register: KE-30 to KE-46, KE-48 and KE-49 (AUDIT 5.3), BK-30 to BK-45 (6.3), RV-30 to RV-46 (7.3).
+They stay in the AUDIT and are not entered in the Audit Findings Register: KE-30 to KE-46, KE-48 and KE-49 (AUDIT 5.3), BK-30 to BK-45 (6.3), RV-30 to RV-46 (7.3). KE-47 is not in use: the AUDIT withdrew it before its Revision 1, and its subject is the ISSUE KE-23 (AUDIT 13.2).
 
 ## 12. The UNKNOWN / NOT ESTABLISHED records
 
@@ -101,6 +101,8 @@ The AUDIT's three questions (AUDIT 10.1), put to Rama with their wording unchang
 A01 to A12 and the Open Issues Register handed items to A13. The ledger lists 153, and the AUDIT gives each a disposition for A13's side: A, a result of its own (AUDIT 4.1); R, the A13 record that concerns the same code (AUDIT 4.2); C, no result here (AUDIT 4.4). Each item keeps its own topic's ID, owner, classification, status and treatment (Document 05, section 5; D-13).
 
 @@T_INH@@
+
+AUDIT 4.1 (A), 4.2 (R) and 4.4 (C) and the ledger name every item by the ID of its own topic. No item changes its ID, its owner or its status here: a disposition A gives A13's side a result of its own, and a disposition R only names the A13 record beside the item.
 
 Read as context and without a disposition: the five register entries that mention A13 only in other fields, fifteen on a shared subject, and the 41 MATCH records of earlier AUDITs whose row names A13 (ledger, sections 6 and 8.1; AUDIT 4.4). 41 open entries of earlier topics touch A13's subject; AUDIT 10.3 names each with the A13 record beside it. They are not asked again, and none changes its status.
 

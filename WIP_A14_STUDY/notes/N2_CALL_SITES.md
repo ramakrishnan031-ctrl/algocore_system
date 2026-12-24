@@ -75,3 +75,54 @@ orders/structure_exit_manager.py|333|A11|notifier.send|WARNING|structure break e
 orders/tgt_retry_manager.py|389 (_notify; 151 INFO, 204 CRITICAL, 336 INFO, 366 WARNING)|A11|notifier.send|INFO/WARNING/CRITICAL|crash loop, recovery, placed, gave up|text|ERROR log|crash alert at most once per crash_realert_interval_sec
 signals/signal_processor.py|545|A06/A10|notifier.send|INFO|intraday signal accepted|strategy, score, prices, qty; "SIP: NO", "Priority rank: #1 of 1", "Smart TGT: enabled | Timeout: 10 min" are fixed text|ERROR log|per signal
 signals/signal_processor.py|1227|A06|notifier.send_warning (method does not exist)|-|signal expired|symbol, age|passed silently: never sent|limiter 60 s
+
+## Corrections and additions to the rows above (read again 24-Dec, after the first save)
+- eod_squareoff 682/703: exceptions ARE caught by the caller (_fire L560-565, ERROR log).
+- order_reconciler _check5_position_grew (L2545-2593): no message at all; ERROR log + CapitalDriftDetected; drift_handler logs order_reconciler events at INFO only (L149-162).
+- order_reconciler _recovery_ambiguous (L4528) called from _adopt_or_fail (L4284-4285) every recovery cycle, no limiter: CRITICAL each cycle. CHECK9 the same (bypass_backoff=True, L2873-2875).
+- cnc_gtt_monitor _soft_kill (L720-728): kill-switch alert plus its own CRITICAL, each cycle while more than one ACTIVE GTT.
+- Send BEFORE the act: main daily-loss callback (send L782, fire_now L797); sl_breach_monitor (send L185, place_order L221); order_placer _handle_placement_failure (send L4427, cancel L4440-4445); token_monitor (send L203, on_expiry/soft_kill L218).
+- Limiters stamped BEFORE the send: kill_switch L1495 and L909; capital drift L612; signal_processor L1225; token_monitor latch L199; sector latch L742; liveness_probe L243; tgt_retry L195.
+- Two or more messages for one cause: critical-failure callback (soft_kill alert + own CRITICAL); token expiry (TOKEN EXPIRED + soft_kill); live feed exhausted (callback CRITICAL + soft_kill + ERROR).
+- hard_kill sends no alert of its own: A13 (KW-S034, TB-S070, BK-07). Refer only. Callers: main L736; order_placer L1545/L3803; drift_handler L243; fund_manager L1025/L2495 (the last followed by on_critical).
+- main.py wires notifier= at L859, 2731, 2952, 3078, 3115, 3129, 3147, 3313, 3376, 3398, 3600, 3827, 4105, 4116, 4137, 4244, 4260.
+
+## scripts/ (scheduled jobs and tools)
+scripts/auto_refresh_token.py|280-290 (343,362,379 CRITICAL; 385 INFO)|A04|from_env()+send_alert|CRITICAL/INFO|account not resolved, credentials missing (names of keys), refresh failed (raw error), success|account id in the text|None: INFO log telegram_unconfigured; error: WARNING log|once per run (08:15 Mon-Fri)
+scripts/backup_retention.py|234-243 (285 abort, 302 result)|A03|from_env+send|WARNING|something deleted/skipped, or aborted|counts|DEBUG log only|once per run; never in dry-run
+scripts/capture_metrics_baseline.py|298-311 (295)|A15|from_env+send|WARNING|metrics drift|summary|DEBUG log|once per run (16:16); disk branch off by "if False" L287
+scripts/check_cron_drift.py|203-210|A16|from_config(config_dir)+send_alert|CRITICAL/WARNING|crontab drift, missing heartbeats|names|ERROR log|once per run (18:00 Mon-Fri)
+scripts/compute_strategy_metrics.py|215-229|A07|notifier.send|ERROR|strategy demoted|name, reasons|main passes notifier=None (L322): never sent in the scheduled run; CRITICAL log L206-214|-
+scripts/copy_gate.py|270-300 (319)|A17|from_env+send, then own sentinel if neither sentinel_path nor success|WARNING/INFO|copy token events|reason, login name|ERROR logs|switched off = success True: neither message nor sentinel, although the docstring says "disabled"
+scripts/request_copy.py|58,75 WARNING; 91,110 INFO|A17|copy_gate.send_alert|as said|denied, issued, revoked|reason text, issuer login name|as copy_gate|per event
+scripts/approve_ssh_keys.py|57-67|A17|from_env+send|WARNING|SSH keys approved|counts|returns "sent" without reading the result|per run
+scripts/cron_watchdog.py|58-73|A16|write_critical_sentinel(ROOT/data_store)|context CRITICAL|cron_officer_eod or check_cron_drift without heartbeat|names|ERROR log; prints "written" even if it failed|once per timer run
+scripts/cron_officer.py|154-170 marker; 586-617 _alert_path_health; 656-663 roster line; 752-766 _send WARNING; 777-783 sentinel dir; 786-807 _send_telegram_md; 810-856 deliver_report|A16|send + sentinel|by report|briefings|jobs, health|ERROR logs|09:20 and 18:50; first call with parse_mode always TypeError (CW-07)
+scripts/disk_monitor.py|157-181 (203-204)|A15|from_env+send|WARNING/CRITICAL|disk thresholds|numbers|WARNING log|none: every hourly run; CRITICAL writes a sentinel each time
+scripts/eod_broker_reconcile.py|411-420|A12|from_env()+send_alert CRITICAL / send_info|-|EOD certificate|result|WARNING log|once per run (15:58)
+scripts/eod_verify.py|221-227|A12|from_env()+send_info|INFO for all results, "EOD ISSUES FOUND" too|EOD verify|issues|WARNING log|15:55
+scripts/fetch_fno_ban.py|256-270 (295)|A05|from_env()+send_alert|WARNING|ban list fetch failed or stale|reason|WARNING log|08:35; also HeartbeatTimer(alert=True)
+scripts/forward_shadow_record.py|270-282|A18|write_critical_sentinel (default folder)|context|crash|error|swallowed|18:15; comment calls it "Telegram sentinel"
+scripts/gemini_data_integrity_check.py|241-254 (337)|A15|from_env+send|WARNING|AI answer|body[:500]|DEBUG log|17:00
+scripts/gemini_log_review.py|241-258 INFO; 261-291 failure: sentinel(ROOT/data_store, CRITICAL)+send WARN|A15|send + sentinel|as said|AI answer / failure|body[:500]|logs|16:20
+scripts/gemini_premarket_brief.py|168-181 (261)|A15|send|INFO|AI brief|body[:1000]|DEBUG|08:55
+scripts/gemini_trade_coach.py|199-212 (259)|A15|send|INFO|AI text|400 characters|DEBUG|16:40
+scripts/gemini_watchman.py|236-259 (334)|A15|send|ERROR|one of 7 words in the AI text and not "all clear"|400 characters|DEBUG log|none: each batch (300 s or 20 lines); the last batch after the close (L343-352) is written to the log only
+scripts/gemini_weekly_patterns.py|125-138 (178)|A15|send|INFO|AI text|400 characters|DEBUG|Sunday 18:00
+scripts/liveness_probe.py|269-288|A15|send CRITICAL; own sentinel unless success|CRITICAL|service not live|reasons|WARNING log|one per incident; state file written BEFORE delivery (L242-243); after a failed Telegram the notifier's sentinel already exists = two e-mails; switched off = success True: nothing goes out
+scripts/monitoring_canary.py|288-308 (deliver); 75-122 path checks; 139-254 respawn|A15|send WARNING; own sentinel unless success|WARNING|observability probe failed|names|logs|08:20; probes run twice per cron run (L319, L340)
+scripts/premarket_healthcheck.py|235-246|A20|send_alert|CRITICAL|health check failed (deprecated script)|names|RuntimeError caught; prints "sent" without reading the result|-
+scripts/reconcile_pnl.py|256-271 (347)|A12|from_env(log)+send|ERROR/WARNING|P&L difference|numbers|WARNING log|no schedule; failed broker fetch: no alert
+scripts/reconcile_positions.py|300-315 (386)|A12|from_env(log)+send|ERROR|position difference|symbols|WARNING log|15:45; failed broker fetch: no alert, but HeartbeatTimer(alert=True)
+scripts/reconstruct_excursions.py|386-409, 502-511|A15|write_critical_sentinel (default folder)|context|failure|text|ERROR log / swallowed|15:50; docstring "email + Telegram"
+scripts/refresh_instruments.py|274-287 (410)|A05|notifier.send|ERROR|validation failed|errors|only caller L410 passes no notifier: returns at once, never sent; docstring CRITICAL|09:00; HeartbeatTimer(alert=True) sends the FAILED alert instead
+scripts/security_monitor.py|1199-1221 (1388)|A17|from_env(logger)+send; own sentinel(cfg.sentinel_dir) for CRITICAL without sentinel_path|by finding|10 checks each pass|finding text|ERROR log|_dedup ledger: first, then x1, x4, x28 of 6 h, repeats downgraded; reads sentinel_path, so also right when Telegram is switched off; state saved AFTER the sends
+scripts/strategy_registry_officer.py|172-217|A07|from_env(logger, config_dir)+send WARNING/INFO and always a sentinel(ROOT/data_store, subject=title, text/plain, no severity)|-|new or conflicting strategies|names|ERROR logs|16:22
+scripts/system_manager.py|910-935 (1341)|A15|from_env(logger, config_dir)+send(write_sentinel=False), then always write_critical_sentinel(context severity, folder from config)|CRITICAL/INFO|EOD report (12 checks)|whole report|ERROR logs|once per run; comment L1225-1228: the last check is what Telegram's 4096 characters cut first, the full text survives in the e-mail and reports/system_manager
+scripts/preflight/deliver.py|49-99 (called at orchestrator L230)|A20|write_critical_sentinel(text/html, subject, plain_fallback, html_body); Telegram through cron_officer._send_telegram_md outside the ban|by report|phase C or CRITICAL|report|ERROR logs|Telegram part inherits CW-07: first call TypeError, second plain with write_sentinel=False
+## reports/, ops/, utils/
+reports/daily_report.py|1913-1920|A15|from_env()+send_info|INFO|report ready|file name|WARNING log|only with --notify; on failure (L1924-1930) no alert, heartbeat FAILED
+ops/control_tower/reporter.py|51-57 (aggregator L278)|A15|notifier.send|CRITICAL, or WARNING for HIGH|open findings|categories, reasons|not caught in maybe_push or run_aggregation (the push is after the commit, L274; the pull report comes after it): the runner catches, heartbeat FAILED, exit 1|CRITICAL finding every day until acknowledged; HIGH only new or reopened
+ops/control_tower/runner.py|47-55; aggregator.py|309-314|A15|from_env(logger=_log) = notifier factory|-|-|-|ERROR log, None|-
+utils/cron_heartbeat.py|156-171 (HeartbeatTimer alert=True)|A16|alerts/cron_alerts.alert_job_result|FAILED: ERROR or CRITICAL; SUCCESS: INFO if critical|job end|job, times, message|passed silently|10 jobs: strategy_registry_officer L295, reconcile_positions L443, eod_cleanup L313, trade_journal L169, monitoring_canary L332, compute_strategy_metrics L341, fetch_fno_ban L367, refresh_instruments L435, generate_screened_stocks_csv L341, fetch_daily_candles L335
+Notes: system_manager L483 counts critical_alert_*.flag in ROOT/data_store only (literal folder), .failed files not counted. L592 and L618 count kill-switch lines in the log file.

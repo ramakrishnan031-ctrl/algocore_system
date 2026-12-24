@@ -16,12 +16,12 @@
 - **Issue category:** intended against actual; weakness.
 - **Intended behaviour and source:** "The IN-MEMORY state checks (entry throttle / reservation counter / stuck-signal nudge) live in Phase B and are alert-only" (IS-096); "in-memory app state (…) is ALERT-ONLY" (IS-004). Of the two "app-lifecycle services (trading-system, trading-watchman)", which Phase A leaves out: "those are checked in Phase B" (IS-073). Against it: a look into the program's parts "would need an app-side /readyz; not built" (IS-112, IS-174; IC-06). HISTORICAL.
 - **Actual code path:** STA L12-15; ENG L5-17, L333-339; SVC L4-8, L84-94; CKI L42-57.
-- **Actual behaviour and effective value:** FACT: no row of Phase B asks for the entry throttle, the reservations or stuck signals. FACT: of the two services Phase B asks for the trading service alone; no row asks for `trading-watchman.service`, whose unit is in the repository. FACT: no row of any phase looks at the soundness of the database; at `analytics.db`, without which the program does not start (A03 Y-04); at the public tunnel and the way from the scanner to the receiver (A06 CK-10, A06 WI-08); at the names of the broker's credentials; at the timer that watches the scheduler (`cron-watchdog.timer`); or at the broker's own list of permitted addresses. The state of the price feed is in the answer of `/health` and is left out of the verdict on purpose (HCS L110-111). The report gives the number of passed checks and a percentage; it names none of these gaps.
+- **Actual behaviour and effective value:** FACT: no row of Phase B asks for the entry throttle, the reservations or stuck signals. FACT: of the two services Phase B asks for the trading service alone; no row asks for `trading-watchman.service`, whose unit is in the repository. FACT: no row of any phase looks at the soundness of the database; at `analytics.db`, without which the program does not start (A03 Y-04); at the public tunnel and the way from the scanner to the receiver (A06 CK-10, A06 WI-08); at the names of the broker's credentials; at the agreement of the scanner map with the strategy files (A02 T-02); at the timer that watches the scheduler (`cron-watchdog.timer`); or at the broker's own list of permitted addresses. The state of the price feed is in the answer of `/health` and is left out of the verdict on purpose (HCS L110-111). The report gives the number of passed checks and a percentage; it names none of these gaps.
 - **Evidence:** RC-S005 to RC-S007, RC-S017, RC-S027, RC-S031, RC-S035, RC-S037; the lists of the three phases and the unit files, read again for this AUDIT.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails, there is no mechanism. Not given.
 - **Severity or impact:** not minor: a phase without findings can be taken for more than was looked at. That a gap mattered on a day is not established.
 - **Owner:** A20; the owners of the parts: A03 (the database files), A06 (the way of a signal), A04 (the credentials), A15 (the watchman).
-- **Cross-reference:** RC-P05, RC-P07; IC-06; A03 Y-04, A06 CK-10, A06 WI-08, A02 F-12 and F-13 (kept).
+- **Cross-reference:** RC-P05, RC-P07; IC-06; A02 F-12, A02 F-13, A02 T-02, A03 Y-04, A06 CK-10 and A06 WI-08 (all kept).
 - **Rama:** not needed.
 
 ##### CH-08 — The rows on running programs show a sign of life, not a start of today: a trading program left from the day before passes, and so does a service that is started over and over (ISSUE)
@@ -47,7 +47,7 @@
 - **Result and classification:** ISSUE (latent). FACT; HISTORICAL. KNOWN DEFECT considered: (a), (b) and (d) hold; (c) fails for the committed files, which hold the year in question. Not given.
 - **Severity or impact:** latent: it needs a year whose file was not added. On such a day the trading program does not start either (A02 L-01), and the phase that should say why sends nothing.
 - **Owner:** A20; A05 (the calendar file and its reader).
-- **Cross-reference:** NT-02; A02 L-01 (kept); TR-34.
+- **Cross-reference:** NT-02; TR-34; A02 L-01 and A16 JR-03 (both kept; the second counts the pre-flight among the reporters of a missing file, which holds when row 24 is reached).
 - **Rama:** not needed.
 
 ##### CH-10 — Which values the checks met on the machine, and whether the packages they need were there (UNKNOWN / NOT ESTABLISHED)

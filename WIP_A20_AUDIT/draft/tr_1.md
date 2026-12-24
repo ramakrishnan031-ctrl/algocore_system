@@ -34,5 +34,5 @@
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (d) fails, each warning is asked for by its text. Not given.
 - **Severity or impact:** the status of Phase A says either critical or what it says every day. It changes no order. No message carries the warnings (NT-01).
 - **Owner:** A20.
-- **Cross-reference:** RC-P04; A16 (the declared time of the refresh, unchanged); A02 K-11 (numbers kept in the checks, kept); IC-03.
+- **Cross-reference:** RC-P04; A05 IR-12 (the refresh is declared after Phase A, kept); A02 K-11 (numbers kept in the checks, kept); IC-03.
 - **Rama:** not needed.

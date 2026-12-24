@@ -18,7 +18,7 @@ A03 Y-04 | CH-07 | A03's finding stays; no row looks at the second file
 A03 G-06 | TR-01, TR-32, NT-33 | A03's finding stays (phases at the same time); ISSUE for what each phase writes, also when they run one after the other
 A03 G-07 | NT-02, TR-32 | A03's finding stays (an error of the file); ISSUE for two other errors with the same effect
 A03 G-17 | FX-03, FX-34 | A03's finding stays; ISSUE (minor): the reason of a failed repair is only in that file
-A03 G-24 | LG-01, NT-33 | A03's finding stays (runs of the hook); ISSUE for the declared runs, whose log records have no output either
+A03 G-24 | LG-01, NT-33 | A03's finding stays (runs of the hook); ISSUE for the declared runs, which lose the reason of an error
 A03 G-58 | TR-01, TR-35 | A03's finding stays; MATCH for the dry run
 A04 CL-01 | LG-03, CH-01 | A04's finding stays; the package's own text makes the same claim (IC-09)
 A04 CL-12 | CH-01 | A04's finding stays; no value, no session, no failure

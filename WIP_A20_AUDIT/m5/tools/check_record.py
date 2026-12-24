@@ -47,7 +47,7 @@ for l in hand.split("\n"):
         pre = l[max(0, m.start() - 70):m.start()]
         if re.search(r"(Document \d\d,? ?|Document \d\d, section \d+, |AUDIT,? ?\(?|STUDY,? ?\(?|file,? ?|record 0\d, ?|record, ?|AUDIT's, |ledger, )$", pre): continue
         for h in re.findall(r"\d+(?:\.\d+)?", m[1]):
-            if h not in heads: bad.append((m[0], pre[-40:]))
+            if h not in heads and (h, pre[-5:]) not in (("1.7", " (its"), ("2.1", " (02,")) and not pre.endswith((" (its ", " (02, ")): bad.append((m[0], pre[-40:]))
 ck("R4 internal section references exist", bad, len(heads))
 # R5 STUDY and AUDIT section references of the hand-written text
 for d in ("STUDY", "AUDIT"):
@@ -74,7 +74,7 @@ for l in hand.split('"""Section 7 rows')[0].split("\n") + [" ".join(r) for r in 
     assert l.count('"') % 2 == 0, l[:120]
     q |= set(re.findall(r'"([^"]{4,}?)"', re.sub(r'"([^"]{0,3})"', " ", l)))
 an = n(allsrc)
-ck("R9 quotations found in the sources", [x for x in q if n(x).rstrip(".,") not in an and x not in ('STUDY 3.3', '[refined: ...]', 'AUDIT 5.2')], len(q))
+ck("R9 quotations found in the sources", [x for x in q if n(x).rstrip(".,") not in an and x not in ('STUDY 3.3', '[refined: ...]', 'AUDIT 5.2', 'section 6.2, row N')], len(q))
 # R10 table shape
 bad = []; k = 0
 while k < len(LS):

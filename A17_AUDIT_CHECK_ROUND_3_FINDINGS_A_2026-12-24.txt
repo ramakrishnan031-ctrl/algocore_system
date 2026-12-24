@@ -1,0 +1,7 @@
+A17 AUDIT CHECK, ROUND 3, FINDINGS OF HELPER A (AUDIT sections 5, 6, 9, 10; intent sources 2.1 to 2.5, IS-128, IS-134, IC-01 to IC-12, IC-17;
+findings A2-001 to A2-016)
+Date (IST): 24-Dec-2026. Helper: Claude Opus 5.6, effort max. Read-only check of version 3; no drafting.
+SHA-256 of all input files compared with SHA256_LIST.txt before the start: all equal.
+Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence (file:line) | proposed text
+
+FINDINGS

@@ -5,13 +5,81 @@ Part C (brief, section 3): the header, sections 1 to 6 and 8 to 15 of the AUDIT 
 intent-sources file apart from B's rows; section 12 against the records; findings A3-001 to A3-005, B3-007, B3-010, C3-001 of round 3.
 Input: all 18 files and the brief have the SHA-256 values of SHA256_LIST.txt (checked before the start).
 Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence (file:line) | proposed text.
-Status: WORK IN PROGRESS (each finding is written here when it is found)
+Status: COMPLETE. 6 findings: 3 REQUIRED (C4-001, C4-004, C4-005), 3 MINOR (C4-002, C4-003, C4-006)
 
 FINDINGS
 
 C4-001 | REQUIRED | Section 5.1 (AUDIT L380); it follows from A3-004 (= B3-010) | The correction "by name and at the lines cited" is in section 1.3, in section 13.2 and in the intent-sources file (title of 2.16, table of section 5), but section 5.1 still lists "the test names" among the families searched, and sections 6.1, 7.1 and 8.1 refer to it ("Families as in section 5.1"). So the AUDIT says two things of the same source. The text of a test is used in part UN itself: UN-09 with IC-01 rests on IS-219, a sentence in the docstring of a test; in part SE it is used by SE-02, SE-12 and SE-14, the cases of A3-004. | AUDIT L380, L526, L710, L925 against L28 and L1206; AUDIT L480 (UN-09, "The map and a test ... still say "3 4""); intent-sources file, IS-219, IC-01; `tests/unit/test_config_auditor.py` L205-208 | In L380, instead of "the test names": "the tests (names, and the text at the lines cited)"
 C4-002 | MINOR | Section 9, first list, point on SG-S022 (AUDIT L1086, new in version 4) | Taken as it stands, the sentence is not right for a copy inside the time of an issued permission: such a copy is dropped by the second rule of the check, however old the line of the permitted copy is. While the switch is on, the gate lets a copy pass only with a permission, so most copies within three minutes after a permitted one lie in that time. What ends after 180 seconds is only the excuse by the line of the permitted copy. SE-09 (L823) says it rightly ("also excuses"); of the three proposals of round 3 the one of B3-002 did too. The point is meant to be taken over by the RECONCILED TOPIC RECORD. | `scripts/security_monitor.py` L843-856 (L854 or L855), L577, L582-609; SG-S022 (SG file L62: "and those inside the time of an issued permission") | "  - SG-S022: a permitted copy excuses another one within 180 seconds only while its own line in the copy record is not older than 180 seconds when the check runs (SE-09)."
 C4-003 | MINOR | SE-04, behaviour and severity (AUDIT L758, L761, words new in version 4; part of helper B, met while the consistency was checked) | "The evening check of A15 compares those that stand in git" and "for a file in git until the evening check of A15" can be read as if the check also covered the installed units, hooks, ban and audit settings, which stand in the same list and each have a committed file. It compares the project folder with the commit and looks at nothing outside that folder. So a change of the installed unit of the token watcher, the file that starts a program as `root`, is seen by neither program, and the severity says the contrary to a reader who takes "a file in git" for the committed unit. | `scripts/system_manager.py` L1160-1224 (L1173: work tree = the project folder; L1196); HD-S024 ("compares the tracked files with the commit"); INS L18-20, ICP L49-50 (copies outside the folder); AUDIT L758, L761, UN-03 (L405) | Behaviour: "The evening check of A15 compares the tracked files in `PROJ`, among them the script that `root` runs, this settings file, the monitor, the gate and the wrapper, with the deployed commit, from Monday to Friday (IS-052), but not the installed copies of units, hooks, ban and audit settings;" and then as now "a job of A16 compares the crontab with its registry on trading days." Severity: "can go unseen, for a tracked file in `PROJ` until the evening check of A15;"
-C4-004 | REQUIRED | Section 9, first list and last sentence (AUDIT L1080-1091); it follows from B3-006, which is applied in SE-04 | SE-04 now says that the evening check of A15 compares the settings file `config/security.yaml` with the deployed commit. SG-S058, which SE-04 cites, says of a change of the closed hours, of the time of a permission or of the limit of sessions in that file: "only the audit rule on `config/` records it". B3-006 found the same thought wrong in SE-04; in the STUDY it stands on, section 9 does not name it and ends with "No other statement of the STUDY was found to be wrong", so the RECONCILED TOPIC RECORD would take it over. The STUDY itself holds the other fact in HD-S024. | SG file L106 (SG-S058); HD file L42 (HD-S024: "compares the tracked files with the commit"); `scripts/system_manager.py` L1196-1224; AUDIT L758, L759, L1091 | New point after the one on SG-S022: "  - SG-S058 says that only the audit rule on `config/` records a change of the closed hours, of the time of a permission or of the limit of sessions. The evening check of A15 reports the changed file too (HD-S024; SE-04)."
+C4-004 | REQUIRED | Section 9, first list and last sentence (AUDIT L1080-1091); it follows from B3-006, which is applied in SE-04 | SE-04 now says that the evening check of A15 compares the settings file `config/security.yaml`, the monitor, the gate and the wrapper with the deployed commit. Two places of the STUDY that SE-04 rests on say the contrary. SG-S058, on a change of the closed hours, of the time of a permission or of the limit of sessions in that file: "only the audit rule on `config/` records it". SG-P04: "the controls' own programs and files, which nothing watches"; that is right for the files below `data_store/security/`, which git ignores, not for the programs. B3-006 found the same thought wrong in SE-04; section 9 does not name it and ends with "No other statement of the STUDY was found to be wrong", so the RECONCILED TOPIC RECORD would take it over. The STUDY itself holds the other fact in HD-S024. | SG file L106 (SG-S058), L158 (SG-P04); HD file L42 (HD-S024: "compares the tracked files with the commit"); `scripts/system_manager.py` L1160-1224 (L1196); `.gitignore` L17; AUDIT L758, L759, L763, L1091 | New point after the one on SG-S022: "  - SG-S058 says that only the audit rule on `config/` records a change of the closed hours, of the time of a permission or of the limit of sessions, and SG-P04 that nothing watches the controls' own programs. The evening check of A15 reports tracked files that differ from the deployed commit, these too (HD-S024; SE-04)."
 C4-005 | REQUIRED | SE-04, field "Result and classification", last half sentence (AUDIT L760; part of helper B, met while the consistency was checked); it follows from B3-006 | "for the files outside the list no mechanism exists" stands against the sentence that version 4 put into the behaviour of the same record: two programs compare some of these files, the evening check of A15 the tracked ones of the project folder and a job of A16 the crontab. B3-006 is applied in behaviour, evidence and severity, not here. What is true is that the monitor has none. | AUDIT L758 against L760; `scripts/system_manager.py` L1160-1224; `scripts/check_cron_drift.py` L103-129; HD-S024 | "Not given; for the files outside the list the monitor has no mechanism."
 C4-006 | MINOR | SE-11, KNOWN DEFECT sentence (AUDIT L851; part of helper B, the same kind as B3-011 and B3-012) | "(a) fails for the silence (no mechanism reports it)" holds for the monitor only. For the first of the three cases, settings that are missing or damaged, the check before the market of A20 gives a CRITICAL failure ("config/security.yaml missing", "security.yaml parse error") without the monitor, as SG-S073 says, which the record cites; and the evening check of A15 reports the missing or changed tracked file. | `scripts/preflight/checks/security.py` L65-83 (L72-78); `scripts/system_manager.py` L1196-1224; SG-S073; AUDIT L849-851, SE-36 (L906) | "and (a) fails for the silence (no mechanism of the monitor reports it);"
+
+TOTAL: 6 findings: 3 REQUIRED (C4-001, C4-004, C4-005), 3 MINOR (C4-002, C4-003, C4-006). No result, label, grade, owner or count of a record or table
+changes. Five follow from corrections of round 3 that did not reach every place or whose new words can mislead: C4-001 from A3-004 (= B3-010); C4-002 from
+A3-003; C4-003, C4-004 and C4-005 from B3-006. C4-006 is of the kind of B3-011 and B3-012. C4-003, C4-005 and C4-006 lie in section 7 (helper B).
+
+FINDINGS OF ROUND 3 OF THIS PART, AGAINST VERSION 4
+A3-001: in the text (section 9, third bullet)
+A3-002: in the text (sections 7.5 and 8.5; both now agree with section 10)
+A3-003 (= B3-002, C3-002): in the text (section 9); its wording: see C4-002
+A3-004 (= B3-010): not fully: in sections 1.3 and 13.2 and in the intent-sources file (title of 2.16, table of section 5), not in section 5.1: see C4-001
+A3-005: in the text (UN-04, behaviour and evidence; section 5.5)
+B3-007 (= C3-001): in the text (header, field "Source"); it agrees with section 14.1
+Seen beside my part: B3-006 is in the text (SE-04, IS-052), but not in the result field of SE-04 and not in section 9: see C4-005, C4-004.
+
+RE-DERIVED COUNTS (helper C; own scripts on version 4; all equal to the AUDIT)
+- Section 13.1, order as there. UN 8/1/8/17/0/1/2/5/2/1; DH 11/1/7/19/0/1/7/3/1/2; SE 13/1/12/26/0/3/8/2/1/1; DD 9/1/4/14/0/0/2/7/1/2;
+  all 41/4/31/76/0/5/19/17/5/6.
+- 45 ISSUE and UNKNOWN records with the eleven fields in the right order; 31 MATCH rows of six cells. Contested: UN-06, DH-05, SE-01, SE-03, SE-12.
+  Minor: UN-08, UN-09, DH-11, SE-14, DD-09. Latent: UN-05, DH-03, DH-04, SE-11, DD-06, DD-07 (in part: SE-06, SE-09).
+- Section 12: 45 rows in the order of the records; title, result, category, owner and the Rama column equal the records, the changed rows SE-08 and
+  SE-10 included. No difference.
+- Section 2.2: 44 points and 19 UNKNOWN items; records that no point leads to: DH-10, SE-11, SE-12, SE-14, DD-09.
+- Section 2.5: found 23/6/6/13/18/16, examined 9/6/3/12/13/1, with the same lists as the category fields.
+- Section 2.6 (statements/cited): UL 55/52, HD 55/51, SG 64/61, DK 37/35, FI 13/10, PI 9/9, with the same lists of those not cited.
+- Section 4: 4.1 55 rows, 4.2 96 rows. Lists of 5.4, 6.4, 7.4, 8.4: 38, 27, 14, 35 items. Section 11.3: 20 entries. Section 10 agrees, topic by topic,
+  with the hand-offs 5.5 to 8.5 and with the owner fields.
+- Intent-sources file: 194 rows in 17 groups (12, 9, 12, 5, 3, 20, 9, 3, 2, 14, 16, 18, 17, 25, 3, 10, 16), 18 conflicts; "Cited by" and "Recorded in"
+  equal my own derivation, IS-052 and IS-069 included; each record that section 4 names cites the row.
+- Section 14.2: round 1 39, 29 and 38, together 106 (89 and 17); round 2 16, 19 and 12, together 47 (31 and 16): the sums are right, and my own files
+  hold 38 (29 and 9) and 12 (9 and 3). Eleven added rows. "33 rows" fits: 32 in version 3, and IS-069 is the only row whose words changed since
+  (IS-052 changed in the column "Cited by" only).
+
+CHECKED WITHOUT A FINDING
+- Both DIFF files equal my own comparison of versions 3 and 4 (33 and 4 places); there is no change outside them.
+- Every changed line of this part against its source: L7, L28, L170, L178, L415-416, L520, L919, L1074, L1086, L1089, L1172, L1174, L1206, L1222;
+  intent-sources file L99, L263, L352. The changed sentences of section 7 as far as my tables and the consistency use them, with the code behind them.
+- "Two older texts" (UN-04) and "only older texts" (5.5): the unit of the baseline and both texts are of June 2026 (first commits 02-Jun and 03-Jun); the
+  word is right against the baseline, and UL-S059 uses it in the same way.
+- 194 rows with 345 quotations stand in the lines that the rows name (IS-131, a Word file, not read again).
+- Section 14.1: the five hashes equal the files. Each section that the two files name exists.
+- Sections 2.3, 2.4, 3, 11.1, 11.2, 11.3 and 14.3 against the changed records: no row and no question is out of date.
+- The 44 points and the statements of the STUDY on what is noticed, recorded, watched or compared, against the facts that version 4 states: only
+  SG-S058 and SG-P04 stand against them (C4-004). The absolute sentences of all records ("nothing", "no program", "no mechanism") against the evening
+  check of A15, the crontab check of A16 and the check before the market of A20: only SE-04 and SE-11 (C4-005, C4-006).
+- Point (g) of the brief: nothing is decided for Rama; no treatment, repair or design; own patterns found no machine path, address, account code,
+  fingerprint, e-mail address, credential value or session link in the two files.
+
+NOT CHECKED, AND WHY
+- Section 7 only as far as my tables, counts and the consistency use it, and its statement on `requests` and sshd_config(5) only by the hashes (helper B).
+- Unchanged text was not searched through again (brief, 4 d).
+- Nothing was run, so no effect was tested.
+- Version 1 and the files of helpers A and B of rounds 1 and 2 are not in the input of this round, so 39, 29, 16, 19 and "32 rows" were not derived again
+  (those of round 2 I counted in the three files in round 3).
+- The Word file of IS-131 was not read again. The excluded files were not opened; what they hold is not known to me.
+
+SLIPS AGAINST SECTION 5 OF THE BRIEF (nothing was changed by them, no excluded file was opened, searched or shown)
+1. xargs, which is not on the list, was used once on the input folder to compute the SHA-256 values.
+2. Two greps over several named files of the legacy copy ran without the four exclusion options: one over nine programs and scripts of A17, one over
+   four maps and guides and the wildcard docs/01*.md. No excluded file was among them.
+3. awk was used directly on single named files of the legacy copy to print lines with their numbers; the list allows it only as a filter.
+4. Some source lines shown on the screen hold host details; none was written into a file. Type and place are named to the lead in the final answer only.
+   No credential value was met.
+
+SHA-256 VALUES OF THE TWO CHECKED FILES (equal to SHA256_LIST.txt)
+9a6e13d65200593898c9b77e977fb8c62342ea15896714508de6c9140719a04d  A17_AUDIT_2026-12-24.md
+601c6a469810dd5d30c18a601d53dd415c63b684eef975d145c5ddfb43367ea9  A17_AUDIT_INTENT_SOURCES_2026-12-24.md
+
+REMAINING FINDINGS: 6

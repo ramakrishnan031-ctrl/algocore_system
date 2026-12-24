@@ -1,0 +1,11 @@
+# Working notes 4: health surfaces, states, history (24-Dec-2026)
+- /health (healthcheck_server L68-130): 200 only when every sub-check ok: db, token, kill_switch (state INACTIVE), tgt_retry, daemon liveness (main.py). A kill switch that is not INACTIVE makes app_health FAIL at B. Phase B's app_health detail lists the failing names.
+- /metrics L132-261: always 200; a failing query keeps the zero defaults and is only logged -> app_metrics PASS, signals_arrived WARN "no signals". queue_depth/capacity come from metrics_provider? (get_runtime_metrics: check) 
+- /health uptime etc unauthenticated 8080.
+- kill_switch_state table: CHECK INACTIVE/SOFT_KILL/HARD_KILL, triggered_at NOT NULL. So "missing trig_date" branch only for empty text.
+- system_manager L865-872 security file limit 300 s; cron_officer 300 s; preflight 600 s.
+- cron_registry L763-765: debounce of N minutes at the briefing: 09:20 cluster.
+- Commits: 3cb17fe 21-Jun (inert Phase A, "44 checks / 8 groups"), 6e2e0cb B, e825a50 C, c05bb1d send, d1355e8 activation (cron A/B/C, premarket retired, hook), 165c845 schema v33, eb373c4 25-Jun auditor, 2794541 16-Jul, aff5256 21-Jul, a70793b 25-Jul, e45f6b2 + b04c376 10-Aug, 2846988 09-Sep account tag.
+- `git log --all -S'INSERT INTO preflight_runs'` finds only fc992f3 (dashboard test data): no writer ever in this history.
+- Checks per phase by the lists: A 52 (vm 4, services 6, db 4, broker 9, config integrity 9, config sanity 7, state 5, security 4, recovery 4), B 9 (1+5+3), C 3.
+- premarket: created 02-Jun f1dc556 (FIX-146), 7 commits, deprecated d1355e8 21-Jun.

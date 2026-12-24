@@ -70,3 +70,7 @@
    PUSH VERIFIED; effort max for the lead from 14:03 IST; Rama's answer on helpers). DR only if a decision is needed. Next free: D-73, OIR 96th, AFR 87th.
 4. Commit card to Rama only after ChatGPT's PASS. Then commit, push, fresh-clone check, report; ChatGPT's PUSH VERIFIED.
 5. M4: one combined issue sheet, answers asked by a plain message (no card, nothing recommended).
+
+- 24-Dec 18:05 IST CHATGPT PUSH VERIFIED the register commit 35a6c674; M5 may proceed (steps 9 to 11 first). M5 STARTED. Work folder /home/user/a20/m5 (tools, draft, requests, out,
+  package; save with `bash /home/user/a20/m5/ckpt.sh "message"`: branch folder WIP_A20_AUDIT/m5, copy /mnt/project-files/a20/m5/). Pattern: pattern_a17/ there (from a17/m5).
+  Plan: tools/m5lib.py done (parses the commit); then step9.py, tables.py, draft/tpl_a.md, tpl_b.md, ltr_rows.py, build_record.py, check_record.py; then package and request.

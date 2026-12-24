@@ -1,0 +1,19 @@
+# Working notes 3: interfaces read so far (24-Dec-2026)
+- cron_officer L488-501 _read_preflight_summary: missing/stale -> NOT_RUN -> briefing CRITICAL (L728-733); status/counts = overall_* of the last written phase; L68-72 stub: pure time gate; L925 result unused. Briefing job 09:20 (check line): phase C ends about 09:19:45 + run time -> race: banner = phase B's or C's state.
+- cron_report_render L292-294, 380-384, 563-588 banner; NOT_RUN text "did pre-flight run?".
+- alerts/critical.py L52-128 writes critical_alert_<ts>_<uid>.flag; raises OSError; deliver catches.
+- _send_telegram_md L786-807 catches everything itself, title "Cron Officer", source cron_officer; so deliver L97-98 except is nearly unreachable (import only).
+- schema.sql L1144-1194: three tables v33; NO writer in the baseline (orchestrator writes only the JSON file + jsonl). Dashboard reads them: db_reader L1221-1280, 1432-1440, 3413-3444; system_health verdict L451+: no row -> UNKNOWN "no preflight run has been recorded for today".
+- telegram_ban_until: null (cron_registry L767).
+- crontab L57-64: A 08:30, B 09:14, C 09:15 --watch-sec 285, Mon-Fri, all to logs/preflight.log, exit code marker files.
+- main.py L4084-4091 calls the hook after start_healthcheck_server (8080), with default relative paths.
+- auth_recovery.get_public_ip L67-79 never returns empty: after both providers fail it returns the text "unknown — check the VM's public IP manually". So broker.py L113-119 / L262 "could not determine public IP" WARN is not reachable by a network failure: with a baseline -> FAIL CRITICAL "public IP changed <ip> -> unknown ..."; without a baseline -> the text is recorded as the baseline (L276-283) and the next real address then FAILs. Strong point.
+- account: primary_account_tag never raises; fallback "UNKNOWN"; reads the accounts file (not opened, D-07) -> probe env name from the tag.
+- holiday_guard.is_trading_day raises FileNotFoundError without the year's file -> orchestrator runs (fail-open); instruments check _trading_days_behind would raise there -> FAIL by run_phase; hook: weekday test.
+- auto_refresh_token exits 0 on skip paths (L373, L415); path data_store/session/zerodha_token.json (L61).
+- healthcheck_server /health 200 healthy | 503 degraded; /metrics always 200 with zeros by default (L139-154) even when a DB read fails (check).
+- config_auditor: groups A-G; BLOCK only in A (A1, A2, A4, A5) and B5 (scoring order) -> group B row can FAIL with criticality WARN; docstring config_sanity L86 "the only group that can BLOCK".
+- caps 5/10 = committed config (system_config L271-272). ntplib is in no requirements file (A17 DD-02).
+- security_state.json: reader limits differ: preflight 600 s, cron_officer 300 s, system_manager L801-869 (see).
+- system log name: core/logger L394 {stem}_{date}.log.
+- Tests: 14 files under tests/unit name scripts.preflight (list in the plan), ops_dashboard/tests insert the table rows themselves.

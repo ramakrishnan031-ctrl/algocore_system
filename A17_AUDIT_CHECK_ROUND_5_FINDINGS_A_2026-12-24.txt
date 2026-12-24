@@ -9,4 +9,4 @@ Status: IN WORK.
 
 FINDINGS
 
-(none written yet)
+A5-001 | MINOR | UN-03, evidence (AUDIT L403), against its severity (L405); the same gap that B4-001 named for SE-04 | "only the evening check of A15 names it, from Monday to Friday, when it differs from the deployed commit (IS-052)" states two facts, what the check compares and on which days it runs, for which the record names no source. IS-052 is a comment of the program on why the check exists; it holds neither the days nor what is compared. The evidence field names nothing on the check. B4-001 found the days without a line in SE-04; version 5 added the line there, not here. UN-03 is the only record that states a fact on this check without naming HD-S024 (UN-08, DH-03, DH-10 and SE-04 do). | AUDIT L403, L405 against L468, L562, L653, L759; intent-sources file L84 (IS-052); `scripts/system_manager.py` L1117-1120 (IS-052), L1196-1198 (the comparison); `deploy/cron/trading-system.cron` L144-145 (the days); HD-S024 | "- **Evidence:** UL-S002, UL-S020 to UL-S022; HD-S024; SG-S085; own reading of `deploy/cron/trading-system.cron` L144-145."

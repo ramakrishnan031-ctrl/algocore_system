@@ -120,8 +120,8 @@
 | `alert_watcher_smtp_state.json` | AW | AW | set to zero after a pass without a refusal |
 | `alert_watcher_degraded.json` | AW | SW-S036 | AW (SW-S034) |
 | `alert_watcher.lock` | AW | AW | AW at its end |
-| `logs/alert_watcher_<date>.log` | AW | no program evaluates it; the dashboard's log page can show the end of any file of `logs` | newest 7 dates kept (`scripts/output_retention.py` L111-114); files unchanged for 30 days (REG L8-21) |
-| `logs/failed_alerts.log` | TN | the dashboard shows its end | whole file when unchanged for 30 days (REG L8-21) |
+| `logs/alert_watcher_<date>.log` | AW | no program evaluates it; the dashboard's log page can show the end of any file of `logs` | newest 7 dates kept (`scripts/output_retention.py` L111-114); files unchanged for 30 days (REG L8-21); earlier when the disk is nearly full (SR-S007) |
+| `logs/failed_alerts.log` | TN | the dashboard shows its end | whole file when unchanged for 30 days (REG L8-21), or earlier when the disk is nearly full (SR-S007) |
 
   Places of the counts: `scripts/preflight/checks/recovery.py` L91-108; `scripts/monitoring_canary.py` L113-122; `scripts/system_manager.py` L480-486; `ops_dashboard/backend/readers/host_reader.py` L356-369.
 - SW-S063 FACT: `.failed` files are the end state of alerts that were never delivered by e-mail. A search of the production code finds no program that lists, counts, sends again or removes them, and none that tells a person about them. The watcher's own log has an ERROR line "Abandoned" only for mail and network errors of the single way (L661-668). For the digest (L609-614) and for the limit of 30 seconds (L688-696) no line says that a file was given up.

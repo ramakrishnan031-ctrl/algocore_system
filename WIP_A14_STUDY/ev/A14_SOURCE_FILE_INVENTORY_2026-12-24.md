@@ -48,12 +48,12 @@
 | `core/config_loader.py` (CFL) | 2,516 | `8635bca7` | A02 | L217, L884-949, L963-968, L998-1003, L1108-1123, L2441-2516 | classes of the alert settings | NS 8; SW 2, 5, 7, 9; SR 5 |
 | `core/effect_telemetry.py` | 320 | `2e982794` | A15 | L212 | alert call site | CS 2.2 |
 | `core/evidence_contract.py` | 700 | `29fb84bc` | A15 | L342-354 | alert call sites | CS 2.2, 3 |
-| `core/logger.py` (LOG) | 472 | `8b79114a` | A15 | L179-219, L399-421 | log files; hands nothing to the alert code | NS 4; SR 1 |
+| `core/logger.py` (LOG) | 472 | `8b79114a` | A15 | L179-219, L399-421 | log files; hands nothing to the alert code | NS 4; SR 1, 4 |
 | `core/schema.sql` (SCH) | 1,654 | `b46d7489` | A03 | L861-878 | the table `telegram_alerts` | SR 2 |
 | `core/state_store.py` | 3,355 | `11866117` | A03 | L345 | alert call site | CS 2.2, 6 |
 | `core/time_authority.py` (TMA) | 395 | `a29c4f07` | A01 | L68, L128, L245-246 | the clock's steps and their missing alert | SR 5 |
 | `data/live_feed.py` | 790 | `10ebd00e` | A05 | L129, L398, L458, L484-496 | alert call sites | NS 7; CS 2.2, 3, 4, 9; SR 8 |
-| `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L16-31 | removal of traces; folder and variables of the jobs | SW 6; SR 1 |
+| `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L16-31, L48-49 | removal of traces; folder and variables of the jobs | SW 6; SR 1 |
 | `deploy/token_watcher.sh` | 191 | `000a3769` | A04 | L73-98 | alert call sites | NS 1; CS 1, 2.5, 7 |
 | `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L227-232, L264-285, L347-351, L674, L704, L782, L832, L926, L1434, L1459, L1527-1556, L2098-2150, L2178, L2617-2642, L2668, L3323-3327, L3343-3357, L3376-3378, L4039 | makes the notifier, wires its users, own holiday message, alert sites | NS 1, 2, 4, 6, 7; CM 2, 4; CS 1, 4, 5, 6, 7; SR 8 |
 | `ops/control_tower/cli.py` | 64 | `8f490d97` | A15 | L1-8, L48-57 | the operator's mark on a finding | CS 5 |
@@ -93,7 +93,7 @@
 | `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L154-170, L208-266, L588-617, L637, L656-670, L682-745, L764, L800-804, L845-850 | alert call sites | NS 2; SW 4, 5; CS 2.4, 3, 6; SR 4 |
 | `scripts/cron_watchdog.py` | 77 | `adb771fa` | A16 | L60, L72 | alert call sites | CS 2.4, 6, 7 |
 | `scripts/deploy_assert.py` | 99 | `a9bde5f8` | A17 | L70-75 | names the marker of the watcher | SW 4; SR 4 |
-| `scripts/disk_monitor.py` | 212 | `054168b0` | A15 | L174 | alert call site | CS 2.4 |
+| `scripts/disk_monitor.py` | 212 | `054168b0` | A15 | L32-34, L77-87, L104-154, L174 | alert call site; removes old files of `logs/` | CS 2.4; SR 1 |
 | `scripts/eod_broker_reconcile.py` | 478 | `266cac23` | A12 | L416-418 | alert call sites | CS 2.4 |
 | `scripts/eod_cleanup.py` | 324 | `ab658108` | A12 | L313 | a job whose end goes to CRA | CM 1 |
 | `scripts/eod_verify.py` | 261 | `36d774ad` | A12 | L225 | alert call site | CS 2.4 |
@@ -101,10 +101,10 @@
 | `scripts/fetch_fno_ban.py` | 378 | `8416cd9c` | A05 | L268, L367 | alert call sites | CM 1; CS 2.4 |
 | `scripts/forward_shadow_record.py` | 306 | `6c57c0e1` | A18 | L275 | alert call site | CS 2.4, 6 |
 | `scripts/gemini_data_integrity_check.py` | 393 | `c3954120` | A15 | L247 | alert call site | CS 2.4 |
-| `scripts/gemini_log_review.py` | 341 | `6332cfac` | A15 | L251, L269, L284 | alert call sites | NS 2; CS 2.4, 6; SR 8 |
+| `scripts/gemini_log_review.py` | 341 | `6332cfac` | A15 | L251, L269, L284 | alert call sites; reads A14's log records | NS 2; CS 2.4, 6; SR 8 |
 | `scripts/gemini_premarket_brief.py` | 309 | `f1d617c9` | A15 | L174 | alert call site | CS 2.4 |
 | `scripts/gemini_trade_coach.py` | 307 | `6d42f71d` | A15 | L205 | alert call site | CS 2.4 |
-| `scripts/gemini_watchman.py` | 388 | `4e905435` | A15 | L252 | alert call site | CS 2.4 |
+| `scripts/gemini_watchman.py` | 388 | `4e905435` | A15 | L252 | alert call site; reads A14's log records | CS 2.4 |
 | `scripts/gemini_weekly_patterns.py` | 209 | `8f1f5b03` | A15 | L131 | alert call site | CS 2.4 |
 | `scripts/generate_screened_stocks_csv.py` | 357 | `3e6b5896` | A15 | L341 | a job whose end goes to CRA | CM 1 |
 | `scripts/liveness_probe.py` | 313 | `35be05bf` | A15 | L242-243, L276-286 | alert call sites | CS 2.4, 6, 7 |

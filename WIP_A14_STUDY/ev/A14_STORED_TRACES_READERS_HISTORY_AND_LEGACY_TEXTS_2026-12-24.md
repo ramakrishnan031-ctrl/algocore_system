@@ -13,9 +13,9 @@
 
 | Trace | Written by | What it holds | How long it is kept, by the declared jobs | Read in the code by |
 |---|---|---|---|---|
-| record `alert_send` in `logs/system_<date>.log` | TN L430-442, trading program only (NS-S033) | severity, module, title, outcome, targets; not the text | the newest 7 dated files (`scripts/output_retention.py` L96, L101-115); also any `*.log` unchanged for 30 days is removed (CRON L16) | general log viewer of the dashboard; no program evaluates it |
+| record `alert_send` in `logs/system_<date>.log` | TN L430-442, trading program only (NS-S033) | severity, module, title, outcome, targets; not the text | the newest 7 dated files (`scripts/output_retention.py` L96, L101-115); also any `*.log` unchanged for 30 days is removed (CRON L16) | the dashboard's log pages; two programs that hand log lines to a language model (SR-S034) |
 | record `alert_send_caller` | DEL (NS-S060) | outcome as the caller sees it | the same | the same |
-| records `F_NOTIFY`, `F_NOTIFY_DEGRADED` | MSN L361-368 | words of the two ways of a notice | the same; the copies in MSN's memory end with the process | the same |
+| records `F_NOTIFY`, `F_NOTIFY_DEGRADED` | MSN L361-368 | number, occasion and time; state and duration of each way | the same; the copies in MSN's memory end with the process | the dashboard's log pages; the second record also by the two programs of SR-S034 |
 | `logs/failed_alerts.log` | TN L764-791 | whole text of a failed ERROR or CRITICAL alert | whole file removed when unchanged for 30 days (CRON L16) | dashboard, last 50 lines (`ops_dashboard/backend/api/system.py` L125-141) |
 | `critical_alert_*.flag` | CRT | whole text of a waiting CRITICAL alert or report | no limit | AW; counts in section 4 |
 | `critical_alert_*.delivered` | AW | the same, after the e-mail | 7 days (CRON L31; REG L82-96) | nothing |
@@ -29,6 +29,7 @@
 - SR-S004 FACT: no program sends a failed alert again. The failed-alerts log has no reader that sends; an INFO or WARNING that failed is gone (NS-S036); a `.failed` file is not tried again. Only a `.flag` file is tried again, by AW.
 - SR-S005 INTERPRETATION: a few weeks after an event the repository's own jobs have removed nearly all of these traces. What was sent can then be read only in the Telegram channel and in the mailbox, which lie outside the system.
 - SR-S006 FACT: a CRITICAL log line is not an alert. The log set-up has four files and the standard output as targets and none that sends (LOG L399-421; L33 says "Does not send alerts"). CS-S063 names events that end in such a line.
+- SR-S007 FACT, one more program can remove traces: the disk monitor (A15; declared hourly, CRON L48-49). When the disk is 86 percent full or more, it deletes from `logs/` and `reports/output/` the oldest tenth, at least one, of the files that have not changed for two days (`scripts/disk_monitor.py` L32-34, L77-87, L104-154). The trading program's logs, the watcher's logs and the failed-alerts log can be among them; the alert files lie in another folder.
 
 ## 2. The table `telegram_alerts`
 
@@ -61,6 +62,7 @@
 - SR-S031 FACT: none of these programs looks at `.failed` files, at the failed-alerts log or at the records `alert_send`. The officer's check "alert path" tries neither the mail sign-in nor the target of the messages and does not look at the marker, at waiting files or at the watcher's service, so it can say `ALIVE` while the mail way is down. The officer's function that does read the marker is used by tests only (SW-S036).
 - SR-S032 FACT: no program checks the three names of the notifier's own e-mail route (`ALERT_EMAIL_USER`, `ALERT_EMAIL_PASSWORD`, `ALERT_EMAIL_TO`). The watcher's name `ALERT_SMTP_PASSWORD` is tested only by the canary's sign-in; the canary and the cron officer prove the bot's token, not that the target can be reached (`scripts/monitoring_canary.py` L95-110; OFF L595-607).
 - SR-S033 FACT: the sheet "Telegram" of the daily trade review is rebuilt from trades and signals; its delivery and retry columns are fixed words. The code and the sheet say so themselves (`reports/daily_trade_review.py` L2695-2706, L2770-2775).
+- SR-S034 FACT, two programs of A15 read A14's records as text: `scripts/gemini_log_review.py` (L91, L116-153; declared 16:20) and `scripts/gemini_watchman.py` (L48, L124-158, L301-334; in market hours, every five minutes or at 20 lines). From `logs/system_<date>.log` they take each line with the word WARNING, ERROR or CRITICAL and hand it to a language model. The record `alert_send` is an INFO line, but it carries the word of severity as a field (TN L430-442; LOG L186-219), so the record of every WARNING, ERROR or CRITICAL alert is among these lines, also when the alert was delivered. INTERPRETATION: one alert can in this way lead to another, because the watchman sends an ERROR alert when the model's answer holds a word such as "CRITICAL" (L236-257); basis: the places named. Whether it happened is UNKNOWN (CS-U01).
 
 ## 5. Declared, but not connected
 

@@ -106,7 +106,7 @@ PI-P02 names thirteen statements for which the STUDY found no earlier record and
 
 - The intent-sources file holds {{N_IS}} rows in {{N_FAM}} groups, {{N_IC}} conflicts and Rama's recorded intent. Numbers between the groups are not used. The rows take the texts that state an intent, a rule or an expectation; left out are reports that only repeat one.
 - **What the sources agree on:** the pre-flight only reports and never holds back the trading program; it runs in three phases on every trading day; a repair is made only when it stands on a fixed list, and never in a rehearsal; a critical phase is reported at once by e-mail, and by Telegram outside the ban; a missing result file is never "ready"; a missed Phase A or B is started by the hook.
-- **Where they differ, and the code follows one side or none:** what the overall status of the result file is (IC-01); what SKIPPED may stand for (IC-02); whether a warning that comes every day is wanted (IC-03); where the warnings of Phase A are seen (IC-04); what a position or a margin in the morning means (IC-05); whether the checks of the program's memory exist (IC-06); whether Phase A comes before or after the start of the program (IC-07); what the list of repairs may hold (IC-08); how the broker is asked (IC-09).
+- **Where they differ, and the code follows one side or none:** what the overall status of the result file is (IC-01); what SKIPPED may stand for (IC-02); whether a warning that comes on every run is wanted (IC-03); where the warnings of Phase A are seen (IC-04); what a position or a margin in the morning means (IC-05); whether the checks of the program's memory exist (IC-06); whether Phase A comes before or after the start of the program (IC-07); what the list of repairs may hold (IC-08); how the broker is asked (IC-09).
 - **Where no source was found:** a time limit for a check or a phase (PF-S015); how the alarm of a changed address ends (CH-03); what is to happen to the other rows after a repair (FX-02). The texts themselves are listed in the STUDY (FI-S040 to FI-S042). The specification that the code names ("spec", "Fork 1", "Fork 2", "Diary #1") is not in the repository (FI-S043).
 
 ## 4. Inherited items: A20's side
@@ -203,7 +203,7 @@ As in section 5.4, for this part: {{CH_EARLIER}}.
 
 ### 7.5 Hand-offs
 
-A03: the soundness of the database and the second file, which no row looks at (CH-07). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (CH-07). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A14: the log-in for the alert e-mail, which no row tests (CH-07). A15: the metrics answer that is 200 also when its queries fail (CH-06); the watchman, which no phase asks for, and the monitor of the alert channels at 08:20 with its own limit for waiting files (CH-07, CH-08). A17: packages and units (CH-08, CH-10).
+A03: the soundness of the database and the second file, which no row looks at (CH-07). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (CH-07). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A14: the log-in for the alert e-mail, which no row tests (CH-07). A15: the metrics answer that is 200 also when its queries fail (CH-06); the watchman, which no phase asks for, and the monitor of the alert channels declared for 08:20 with its own limit for waiting files (CH-07, CH-08). A17: packages and units (CH-08, CH-10).
 
 ## 8. Part FX — {{TITLE_FX}}
 
@@ -247,7 +247,7 @@ As in section 5.4, for this part: {{LG_EARLIER}}.
 
 ### 9.5 Hand-offs
 
-A15: the logger that prints no added field without an output (LG-01); the dashboard's tables without a writer (LG-31). A16: the declared time of Phase A against the start at about 08:15 (LG-02); the title of the shared sender (LG-03); the wait that the briefing does not have (LG-32). A01 and A04: the start after the token (LG-02).
+A15: the logger that prints no added field without an output (LG-01); the dashboard's tables without a writer (LG-31). A16: the declared time of Phase A against the declared fetch of the token at 08:15 (LG-02); the title of the shared sender (LG-03); the wait that the briefing does not have (LG-32). A01 and A04: the start after the token (LG-02).
 
 ## 10. Notes on the STUDY
 
@@ -283,7 +283,7 @@ The table names, for each topic, what its own files have to do with an A20 recor
 | A12 | the positions that the evening leaves open | CH-04 |
 | A13 | the clearing of a kill in the list of repairs; the warning on a kill of an earlier day | FX-01, CH-37, LG-02 |
 | A14 | the alert files of the pre-flight; the log-in for the e-mail, for which no row asks | NT-30, LG-01, CH-07 |
-| A15 | the logger; the metrics answer; the dashboard's readiness; the watchman; the monitor of the alert channels at 08:20 | LG-01, CH-06, CH-07, CH-08, LG-31 |
+| A15 | the logger; the metrics answer; the dashboard's readiness; the watchman; the monitor of the alert channels declared for 08:20 | LG-01, CH-06, CH-07, CH-08, LG-31 |
 | A16 | the declared time of Phase A; the banner; the shared sender and its title | LG-02, TR-01, NT-01, LG-03, LG-32 |
 | A17 | the clock package; the units; the right to start a service | TR-02, CH-08, CH-10, FX-04 |
 | A19 | the tests, which were read as text only | section 14.2 |
@@ -337,7 +337,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 1. Whether the contested reading (section 12.2) is stated fairly on both sides.
 2. TR-01 stands beside A16 CW-05 and A03 G-06. A16 left "the test of the writer" to A20. Is that the right side of the line?
 3. TR-02: is ISSUE right although the texts and a test want SKIPPED for single rows? The record rests on the definition of the word, on unlike treatment of like cases and on what the result then says.
-4. TR-03: is it one finding (a status that cannot be better than "with warnings" on a normal day), or two notes for the two rows?
+4. TR-03: is it one finding (a status that cannot be better than "with warnings" at its declared time), or two notes for the two rows?
 5. CH-04 rests on the settings that allow delivery positions. Is it right that KNOWN DEFECT fails at (c), because the text of row 41 speaks of intraday positions?
 6. CH-06 joins two rows that cannot turn red as declared and a third that passes on zeros. Only the third, row 55, is given weight in the severity. Is one record right?
 7. LG-01 is what is left beside A03 G-25. Is it still a finding of its own?

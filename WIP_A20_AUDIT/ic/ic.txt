@@ -1,6 +1,6 @@
 IC-01 | IS-034, IS-037 against the second half of IS-037 and IS-051 | the overall status of the result file: the worst of the phases so far, or the view of the present phase | TR-01
 IC-02 | IS-010, IS-155 against IS-070, IS-078, IS-248 | SKIPPED: "not applicable" only, or also "could not look" | TR-02
-IC-03 | IS-082, IS-088, IS-173, IS-212, IS-244 against IS-182, IS-221, IS-225, IS-228 | warnings that come every day: wanted, or the harm that a warning must not do | TR-03
+IC-03 | IS-082, IS-088, IS-173, IS-212, IS-244 against IS-182, IS-221, IS-225, IS-228 | warnings that come on every run: wanted, or the harm that a warning must not do | TR-03
 IC-04 | IS-050, IS-091, IS-158, IS-181, IS-206, IS-207, IS-220, IS-280, IS-281 against IS-051, IS-176, IS-232 | where the result of Phase A, its warnings and the seven configuration rows are seen | NT-01
 IC-05 | IS-095, IS-114, IS-245 against IS-118, IS-134, IS-183 | a position or margin in the morning: a fault, or the normal state of a carried delivery position | CH-04
 IC-06 | IS-004, IS-096 against IS-112, IS-174 | the checks of the program's memory: in Phase B, or not built | CH-07

@@ -1,0 +1,124 @@
+main.py|347|_alert_invalid_strategy_configs|write_critical_sentinel|-|Exception:error
+main.py|1797|_shutdown|send|-|Exception:error
+main.py|4191|_main_locked|send|-|Exception:error
+main.py|333|_alert_invalid_strategy_configs|send|-|Exception:error
+main.py|920|_fire_eod_pre_alert|send|-|Exception:error
+main.py|2668|_main_locked|send|-|Exception:error
+main.py|4039|_main_locked|write_critical_sentinel|-|Exception:error
+main.py|674|_on_critical_failure|send|-|Exception:error
+main.py|704|_on_force_close|send|-|Exception:error
+main.py|744|_on_api_failure|send|-|Exception:error
+main.py|782|_on_daily_loss_breach|send|-|Exception:error
+main.py|832|_on_orphan|send|-|Exception:error
+main.py|1545|_run|send_alert_recorded|-|NOT CAUGHT HERE
+main.py|3270|_main_locked|send|-|Exception:silent
+main.py|3348|_main_locked|send|used|NOT CAUGHT HERE
+main.py|3377|_main_locked|notify_critical|used|NOT CAUGHT HERE
+main.py|1024|_run|send|-|Exception:warning
+main.py|1434|_report_unresolved|send_alert_recorded|-|NOT CAUGHT HERE
+main.py|1459|_report_unresolved|send_alert_recorded|-|NOT CAUGHT HERE
+main.py|1513|_run|send|-|Exception:silent
+broker/token_monitor.py|203|_handle_expiry|send|-|Exception:error
+capital/kill_switch.py|917|_maybe_alert_ip403|send|-|Exception:error
+capital/kill_switch.py|1412|_alert_unknown_product|send|-|Exception:error
+capital/kill_switch.py|1460|_alert_co_refused|send|-|Exception:error
+capital/kill_switch.py|1508|_alert_exit_failed|send_alert_recorded|-|NOT CAUGHT HERE
+capital/kill_switch.py|637|soft_kill|send|-|Exception:error
+capital/strategy_governor.py|175|_pause_strategy|send|-|Exception:error
+core/effect_telemetry.py|212|assert_composition|send_critical|-|Exception:error
+core/evidence_contract.py|354|_sink|send|-|NOT CAUGHT HERE
+core/state_store.py|345|_refuse_migration|write_critical_sentinel|-|Exception:error
+data/live_feed.py|494|_on_noreconnect|send_alert_recorded|-|NOT CAUGHT HERE
+data/live_feed.py|398|_on_reconnect|send|-|Exception:silent
+data/live_feed.py|458|_on_noreconnect|send|-|Exception:silent
+ops/control_tower/reporter.py|55|maybe_push|send|-|NOT CAUGHT HERE
+orders/breakeven_manager.py|365|_advance_sl|send|-|Exception:error
+orders/cnc_gtt_monitor.py|747|_alert|send|-|Exception:error
+orders/eod_squareoff.py|703|_send_daily_summary|send|-|NOT CAUGHT HERE
+orders/eod_squareoff.py|682|_send_daily_summary|send|-|NOT CAUGHT HERE
+orders/eod_squareoff.py|1866|_check_restart_recovery|send|-|Exception:error
+orders/eod_squareoff.py|1802|_check_restart_recovery|send|-|Exception:error
+orders/mis_autosquareoff.py|1318|_emit|send|-|Exception:error
+orders/order_placer.py|4010|_emergency_market_exit|send_alert_recorded|-|NOT CAUGHT HERE
+orders/order_placer.py|750|_track_sector_dq|send|-|Exception:silent
+orders/order_placer.py|1756|place|send|-|Exception:error
+orders/order_placer.py|1906|_on_order_partially_terminated|send|-|Exception:error
+orders/order_placer.py|2416|_handle_exit_fill|send|-|Exception:error
+orders/order_placer.py|4372|_verify_exits_placed|send|-|Exception:error
+orders/order_placer.py|4427|_handle_placement_failure|send|-|Exception:error
+orders/order_placer.py|1978|_on_order_status_changed|send|-|Exception:error
+orders/order_placer.py|4110|_check_liquidity|send|-|Exception:silent
+orders/order_placer.py|4136|_check_liquidity|send|-|Exception:silent
+orders/order_placer.py|1174|place|send|-|Exception:error
+orders/order_reconciler.py|4609|_alert_recovery_adopted|send|-|Exception:error
+orders/order_reconciler.py|1855|_check2_orphan_adoption|send|-|Exception:error
+orders/order_reconciler.py|1968|_flatten_system_oversell|send|-|Exception:error
+orders/order_reconciler.py|2513|_check4_partial_close|send|-|Exception:error
+orders/order_reconciler.py|3597|_dedupe_exit_leg|send|-|Exception:error
+orders/order_reconciler.py|3924|_g3_capital_drift|send|-|Exception:error
+orders/order_reconciler.py|4545|_recovery_ambiguous|send|-|Exception:error
+orders/order_reconciler.py|525|sweep_stale_orders|send|-|Exception:error
+orders/order_reconciler.py|1581|_resume_exiting_to_open|send|-|Exception:error
+orders/order_reconciler.py|801|_check_cnc_overnight_positions|send|-|Exception:error
+orders/order_reconciler.py|2161|_check2_inflight_orphan|send|-|Exception:error
+orders/order_reconciler.py|2931|_check9_missing_exits|send|-|Exception:error
+orders/order_reconciler.py|1441|_check1_manual_close|send|-|Exception:error
+orders/order_reconciler.py|1454|_check1_manual_close|send|-|Exception:error
+orders/order_reconciler.py|3131|_emergency_market_close|send|-|Exception:error
+orders/shadow_tracker.py|737|_send_alert|send|-|Exception:error
+orders/sl_breach_monitor.py|185|_fire_emergency_exit|send|-|Exception:error
+orders/structure_exit_manager.py|333|_exit_on_break|send|-|Exception:silent
+orders/tgt_retry_manager.py|389|_notify|send|-|Exception:error
+reports/daily_report.py|1918|main|send_info|-|Exception:warning
+scripts/approve_ssh_keys.py|64|_telegram|send|-|Exception:silent
+scripts/auto_refresh_token.py|288|_alert|send_alert|-|Exception:warning
+scripts/backup_retention.py|240|_telegram|send|-|Exception:debug
+scripts/capture_metrics_baseline.py|304|_send_telegram|send|-|Exception:debug
+scripts/check_cron_drift.py|208|main|send_alert|-|Exception:error
+scripts/compute_strategy_metrics.py|218|_check_demotion|send|-|Exception:error
+scripts/copy_gate.py|319|_enforce|send_alert|-|NOT CAUGHT HERE
+scripts/copy_gate.py|286|send_alert|send|used|Exception:error
+scripts/copy_gate.py|295|send_alert|write_critical_sentinel|-|Exception:error
+scripts/cron_officer.py|764|_send|send|-|Exception:error
+scripts/cron_officer.py|800|_send_telegram_md|send|-|TypeError:silent
+scripts/cron_officer.py|845|deliver_report|write_critical_sentinel|-|Exception:error
+scripts/cron_officer.py|804|_send_telegram_md|send|-|Exception:error
+scripts/cron_watchdog.py|60|main|write_critical_sentinel|-|Exception:error
+scripts/disk_monitor.py|174|_send_telegram_alert|send|-|Exception:warning
+scripts/eod_broker_reconcile.py|416|main|send_alert|-|Exception:warning
+scripts/eod_broker_reconcile.py|418|main|send_info|-|Exception:warning
+scripts/eod_verify.py|225|main|send_info|-|Exception:warning
+scripts/fetch_fno_ban.py|268|_send_alert|send_alert|-|Exception:warning
+scripts/forward_shadow_record.py|275|main|write_critical_sentinel|-|Exception:silent
+scripts/gemini_data_integrity_check.py|247|_send_telegram|send|-|Exception:debug
+scripts/gemini_log_review.py|251|_send_telegram_summary|send|-|Exception:debug
+scripts/gemini_log_review.py|269|_emit_review_failure_alert|write_critical_sentinel|-|Exception:error
+scripts/gemini_log_review.py|284|_emit_review_failure_alert|send|-|Exception:silent
+scripts/gemini_premarket_brief.py|174|_send_telegram|send|-|Exception:debug
+scripts/gemini_trade_coach.py|205|_send_telegram|send|-|Exception:debug
+scripts/gemini_watchman.py|252|_send_critical_alert|send|-|Exception:debug
+scripts/gemini_weekly_patterns.py|131|_send_telegram|send|-|Exception:debug
+scripts/liveness_probe.py|285|deliver_alarm|write_critical_sentinel|-|OSError:error
+scripts/liveness_probe.py|276|deliver_alarm|send|used|Exception:error
+scripts/monitoring_canary.py|305|_deliver_report|write_critical_sentinel|-|OSError:error
+scripts/monitoring_canary.py|297|_deliver_report|send|used|Exception:error
+scripts/premarket_healthcheck.py|242|main|send_alert|-|Exception:error
+scripts/reconcile_pnl.py|259|run_reconciliation|send|-|Exception:error
+scripts/reconcile_positions.py|308|run_position_reconciliation|send|-|Exception:error
+scripts/reconstruct_excursions.py|402|_alert|write_critical_sentinel|-|Exception:error
+scripts/reconstruct_excursions.py|505|main|write_critical_sentinel|-|Exception:silent
+scripts/refresh_instruments.py|279|_send_refresh_alert|send|-|Exception:silent
+scripts/request_copy.py|91|request|send_alert|-|NOT CAUGHT HERE
+scripts/request_copy.py|110|revoke|send_alert|-|NOT CAUGHT HERE
+scripts/request_copy.py|58|request|send_alert|-|NOT CAUGHT HERE
+scripts/request_copy.py|75|request|send_alert|-|NOT CAUGHT HERE
+scripts/security_monitor.py|1205|_send|send|used|Exception:error
+scripts/security_monitor.py|1217|_send|write_critical_sentinel|-|Exception:error
+scripts/strategy_registry_officer.py|210|_notify|write_critical_sentinel|-|Exception:error
+scripts/strategy_registry_officer.py|201|_notify|send|-|Exception:error
+scripts/system_manager.py|932|_send|write_critical_sentinel|-|Exception:error
+scripts/system_manager.py|926|_send|send|-|Exception:error
+scripts/preflight/deliver.py|78|deliver|write_critical_sentinel|-|Exception:error
+signals/signal_processor.py|545|_emit_signal_alert|send|-|Exception:error
+signals/signal_processor.py|1227|_process_one|send_warning|-|Exception:silent
+utils/cron_heartbeat.py|160|__exit__|alert_job_result|-|Exception:silent

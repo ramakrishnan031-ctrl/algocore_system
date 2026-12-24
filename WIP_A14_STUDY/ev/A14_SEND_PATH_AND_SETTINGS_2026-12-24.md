@@ -107,7 +107,7 @@
 
 - NS-S060 FACT: `send_alert_recorded` calls the notifier's `send()`, lets no error out and always writes one record `alert_send_caller` with outcome, severity, source module and title (DEL L74-125). It returns true when the notifier reported success. The words are `delivered`, `failed` and `suppressed` (no notifier given).
 - NS-S061 FACT, its purpose by its own text: a safety action must never depend on a notification, and a failed notification must always stay visible (L3-23). It adds a record, not a new way to send (L29-30).
-- NS-S062 FACT: seven places use it: KSW L1508, OPL L4010, MAIN L1434, L1459 and L1545, `data/live_feed.py` L494 and AW L419. The text of DEL names the first two only ("PHASE 0 CONVERTS TWO SITES ONLY", L32-37). The other callers of the CS file keep their own handler or none.
+- NS-S062 FACT: seven places use it: KSW L1508, OPL L4010, MAIN L1434, L1459 and L1545, `data/live_feed.py` L494 and AW L419. The live feed is never given a notifier, so its place only writes the record `suppressed` (CS-S040). The text of DEL names the first two only ("PHASE 0 CONVERTS TWO SITES ONLY", L32-37). The other callers of the CS file keep their own handler or none.
 - NS-S063 FACT: for a switched-off notifier the caller's record says `delivered` (the result is success), while the notifier's own line for the same send says `suppressed_disabled` (TN L379-381; DEL L119-124). DEL L43-45 says that both use the same three words; TN has a fourth.
 
 ## 8. The settings (question group 3)

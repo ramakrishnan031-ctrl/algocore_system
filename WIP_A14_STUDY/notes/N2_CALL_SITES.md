@@ -126,3 +126,11 @@ ops/control_tower/reporter.py|51-57 (aggregator L278)|A15|notifier.send|CRITICAL
 ops/control_tower/runner.py|47-55; aggregator.py|309-314|A15|from_env(logger=_log) = notifier factory|-|-|-|ERROR log, None|-
 utils/cron_heartbeat.py|156-171 (HeartbeatTimer alert=True)|A16|alerts/cron_alerts.alert_job_result|FAILED: ERROR or CRITICAL; SUCCESS: INFO if critical|job end|job, times, message|passed silently|10 jobs: strategy_registry_officer L295, reconcile_positions L443, eod_cleanup L313, trade_journal L169, monitoring_canary L332, compute_strategy_metrics L341, fetch_fno_ban L367, refresh_instruments L435, generate_screened_stocks_csv L341, fetch_daily_candles L335
 Notes: system_manager L483 counts critical_alert_*.flag in ROOT/data_store only (literal folder), .failed files not counted. L592 and L618 count kill-switch lines in the log file.
+
+## Corrections (24-Dec-2026, after the check of the constructors and handlers; the evidence file CS holds the corrected text)
+
+- The live feed is never given a notifier (no production call of its set_notifier): its three alerts are never sent; the lost feed reaches the operator by MAIN's critical-failure callback and the soft kill's own alert.
+- BreakevenManager and SlBreachMonitor are built nowhere; shadow tracker and structure exit are off at the committed settings.
+- reconcile_pnl, reconcile_positions and liveness_probe write ERROR log lines after an error of the send, not WARNING.
+- cnc_gtt_monitor L428 belongs to paper only.
+- N2b_HANDLER_ROWS.txt: the 124 calls with their handlers (handlers.py); cs_tablecheck.py compared them with the CS tables: none missing.

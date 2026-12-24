@@ -97,3 +97,7 @@
 - ChatGPT 18:48 IST: Revision 1 PASS, complete package PASS, one MINOR wording (23.2, second condition), P1 (a) and P2 (a) advised.
 - Card to Rama 18:48 IST (cmsg_017NEqp8H71QAt8oUMDxyZhrN3Z9B5EByAf3177cC9Qh85): approve with the wording fix (recommended) / exactly as it stands / not yet.
 - Approval change built in m5/approval (cfg.py with PENDING = True; tools/). After the answer: set HHMM, ANSWER, HOW, PENDING = False; bash tools/build_package.sh ../cfg.py from tools/; python3 -I -B ../requests/approval_request.py ../approval/cfg.py. For "exactly as it stands": take the wording replacement and its mentions out of build_approval.py, check_approval.py, mk_message.py, approval_request.py.
+
+## 24-Dec-2026 19:33 IST - RAMA APPROVED THE PACKAGE (19:30 IST, typed: "OPTION A — Approve, with the small wording fix"); APPROVAL DIFF SENT
+- Package: /mnt/project-files/a20/m5/approval_package/ (5 files; diff 9b59753b, tree 482f995b, message b3c5d60b, request 96c1f3a6). All checks and the rehearsal pass.
+- WAITING for ChatGPT's exact-diff review. After its PASS: card to Rama for the commit; then a run_commit.sh like A17's (tools/commit_and_push_approval.sh, post_push_verify_approval.sh; export A20_RECORD), post-push report, PUSH VERIFIED; then the closure change (TCR 178th).

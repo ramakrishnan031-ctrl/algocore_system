@@ -24,7 +24,8 @@ Date: {DAY}, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
 Basis: your focused review of {C['REVDAY']} (A20 STEP 12, REVISION 1: PASS, no REQUIRED point, one MINOR wording) and Rama's approval in
 the Claude chat, {C['DAY']}, {C['HHMM']} IST, {C['HOW']}
 "{C['CARDQ']}":
-    "{C['OPT_L']}"
+    "{C['WORDS'].replace('—', '-')}"
+The card's first option, "{C['OPT_L']}", said:
     "{C['OPT']}"
 So Rama has approved the package with P1 (a) and P2 (a) and with your minor wording. The commit and the push are NOT approved yet:
 Claude asks Rama again after your PASS of this exact diff. Nothing is committed or pushed.

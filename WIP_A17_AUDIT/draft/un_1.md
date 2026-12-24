@@ -19,7 +19,7 @@
 - **Actual behaviour and effective value:** FACT: user and group are `root`; none of the four restrictions of TSV and SEV is set; the script lies in `PROJ`, which belongs to the user `ubuntu`, and starts that user's Python with the project's code. INTERPRETATION: what the folder holds at the next start of the watcher runs with the rights of `root`, whoever wrote it, a push included; the watcher's own task, a start of one service, needs less. HISTORICAL: reports of July 2026 say that `ubuntu` could use `sudo` without a password anyway (IS-195), so on that machine the step from one user to the other was open without this unit too.
 - **Evidence:** UL-S002, UL-S020 to UL-S022; SG-S085.
 - **Result and classification:** ISSUE (without an established intent: a weakness that the files themselves show). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (no mechanism promises a separation).
-- **Severity or impact:** no wrong result by itself; it removes the last line between the project folder and the rights of `root`. The security monitor does not watch the script (SE-04); only the evening check of A15 names it, on a market day, when it differs from the deployed commit (IS-052).
+- **Severity or impact:** no wrong result by itself; it removes the last line between the project folder and the rights of `root`. The security monitor does not watch the script (SE-04); only the evening check of A15 names it, from Monday to Friday, when it differs from the deployed commit (IS-052).
 - **Owner:** A17 (the unit); A04 (the script).
 - **Cross-reference:** UL-P03; A03 E-13 (files of `root` under `logs/`, UNKNOWN, kept); A04 TT-17, TT-26 (kept); SE-04; UN-36.
 - **Rama:** not needed.
@@ -32,7 +32,7 @@
 - **Actual behaviour and effective value:** FACT: it copies three units, the alert watcher's too, which its header does not name; it does not install SEV, CWS, CWT, the watchman's or the dashboard's unit, and neither log rotation, hooks nor security files. The units of the watchdog and the dashboard have commands in another file; for SEV and for the watchman's unit (A15) none was found in any file of the baseline, the guide for a rebuild included. A rerun writes over the installed units, as the header says, without a comparison or a copy and without a word on what differed, so an edit made on the machine, like the one of 23-Aug-2026 (IS-189), is lost, and it restarts the token watcher at any hour. That the header says "Does NOT start trading-system directly" while the unit is enabled for the boot is A04 TT-25 and stays counted there.
 - **Evidence:** UL-S027, UL-S031, UL-S033 to UL-S037, UL-S055.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT: not considered (the installer does what its steps say; what is missing has no mechanism).
-- **Severity or impact:** after a rebuild by the committed files the security watcher is missing. The premarket check reports it as CRITICAL each weekday morning and tries to start a unit that is not there (`scripts/preflight/checks/services.py` L31-37, L65-94, A16), as do the readers of its state file (SG-S070); nothing installs it.
+- **Severity or impact:** after a rebuild by the committed files the security watcher is missing. The premarket check reports it as CRITICAL each trading morning and tries to start a unit that is not there (`scripts/preflight/checks/services.py` L31-37, L65-94, A20); the readers of its files report it too (SG-S070); nothing installs it.
 - **Owner:** A17.
 - **Cross-reference:** UL-P04, SG-P07; A04 TT-25, A01 B-40 (kept); IC-03; DH-08 (the whole route for a new machine); UN-35.
 - **Rama:** Q-03 (section 11.1).
@@ -50,7 +50,7 @@
 - **Cross-reference:** UL-P04; A06 WI-09, WA-01 and A02 X-01 (kept); OIR A06-06, A06-07, A02-13 (not asked again); IC-05, IC-06.
 - **Rama:** not needed.
 
-##### UN-06 — Read in the tool's source, the log rotation file removes each log at the second daily run that sees it, as A03 E-05 supposed, and its third pattern is an error for the tool (ISSUE; KNOWN DEFECT contested)
+##### UN-06 — Read in the tool's source, the log rotation file removes each log, as A03 E-05 supposed, but only at the second daily run that sees it, and its third pattern is an error for the tool (ISSUE; KNOWN DEFECT contested)
 - **Area and flow:** LRT and the files in `PROJ/logs`.
 - **Issue category:** intended against actual; logic and calculation (examined: consistency across components).
 - **Intended behaviour and source:** "RETENTION-ONLY policy" (IS-026); "deleting files older than 30 days so the logs/ directory does not grow unbounded" (IS-027); the same in the project description (IS-164); an audit of June 2026 expects "old logs accumulate past 30 days" when it matches nothing (IS-190). For the journal, which receives the units' output, a text of April 2026 says "not our scope" (IS-132), and no file limits it. HISTORICAL.
@@ -71,7 +71,7 @@
 - **Actual behaviour and effective value:** FACT: since `dd4f3f4` (08-Jul-2026) the server listens on the loopback address unless a caller names another one, and the only caller names none; UPT was not changed. INTERPRETATION: a service outside the machine cannot reach the page whatever the firewall says. FACT: no other committed file declares a watcher outside the machine; if the machine or its network fails, no program of the baseline reports it by itself; the programs that a person starts on the PC (the morning scripts, DPF) then end with an error (UL-S053).
 - **Evidence:** UL-S050 to UL-S054.
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (UPT is a note for a person; no mechanism fails).
-- **Severity or impact:** whoever relies on the note believes in a watch that cannot see the machine; a stop of the whole machine in market hours, with a position open, is reported by nothing in the baseline.
+- **Severity or impact:** whoever relies on the note believes in a watch that cannot see the machine; a stop of the whole machine in market hours, with a position open, is reported by no program of the baseline by itself.
 - **Owner:** A17 (the note); A15 (the server and its address).
 - **Cross-reference:** UL-P06; UN-10 (whether the monitor existed); IC-05.
 - **Rama:** Q-01 (section 11.1).
@@ -107,7 +107,7 @@
 - **Issue category:** none (a gap of evidence).
 - **Intended behaviour and source:** the files of this part and the map's table of services (IS-148, IS-155). HISTORICAL.
 - **Actual code path:** none; no file taken from the machine is in the baseline (FI-S031).
-- **Actual behaviour and effective value:** UNKNOWN / NOT ESTABLISHED: which units were installed, with which text and which files of additions; the versions of the operating system, systemd and logrotate; whether INS ever ran in its committed form; the order of the firewall rules and the provider's own list of open ports; whether the log rotation file was installed; whether the outside monitor existed. HISTORICAL: legacy texts of July to September 2026 quote parts of this state (UL-S055 to UL-S062); none is of the day of the baseline. Both legacy machines were terminated later (Document 06, section 4.2).
+- **Actual behaviour and effective value:** UNKNOWN / NOT ESTABLISHED: which units were installed, with which text and which files of additions; the versions of the operating system, systemd and logrotate; whether INS ever ran in its committed form; the order of the firewall rules and the provider's own list of open ports; whether the log rotation file was installed; whether the outside monitor existed. HISTORICAL: legacy texts of July to September 2026 quote parts of this state (UL-S055 to UL-S062); the latest on an installed unit file is of 26-Aug-2026, and the last of all, written in the night before the baseline, says of the units only that the trading service was inactive. Both legacy machines were terminated later (Document 06, section 4.2).
 - **Evidence:** UL-U01 to UL-U04; UL-S055 to UL-S062; FI-S031, FI-U01.
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED.
 - **Severity or impact:** the records of this part speak of the committed files only.

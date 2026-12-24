@@ -15,7 +15,7 @@ A03 G-30 | SE-13 | UNKNOWN / NOT ESTABLISHED as before; no unit or program of A1
 A03 J-45 | DH-10 | A03's finding stays; ISSUE for the edit that the next push takes back
 A04 TT-19 | UN-09 | as A01 R19
 A04 TT-25 | UN-04, UN-35 | stays A04's and is not counted again
-A05 CA-03 | DD-06, DD-10 | A05's finding stays; what the machine's clock could do: ISSUE (latent) for the guide's line, UNKNOWN for the machine
+A05 CA-03 | DD-06, DD-10 | A05's finding stays; what the machine's clock could do: ISSUE (latent) for the guide, whose expected service and whose line for chrony both allow steps, UNKNOWN for the machine
 A05 HA-06 | DD-06, DD-10 | as A05 CA-03
 A06 WI-09 | UN-05, DD-05 | the conflict of the documented paths stays A06's; ISSUE (latent) for the installer's rule and ISSUE for the guide
 A07 HG-17 | DD-10, DD-04 | UNKNOWN / NOT ESTABLISHED as before

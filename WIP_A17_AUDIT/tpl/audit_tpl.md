@@ -37,13 +37,13 @@ All lines are at `970aabf3`. A committed unit, hook, setting, package version or
 - The seven steps of Document 08, section 6: from the STUDY's statements to the sources of the intent in every family of Document 04, section 5.1; every route of a flow; defaults, limits and constants; every kind of Document 04, section 5.3; then a result with every field of section 5.4.
 - The intent-sources file was written first; then the 44 points and the texts that differ from each other were compared with the files. Claude did the fieldwork and wrote both files. No helper drafted any part. The drafts were saved to the temporary branch `wip/a17-audit`; that branch is never merged (D-17).
 - The lines on which a record rests were read at the baseline, for the STUDY or for this AUDIT. Read-only scripts checked the {{N_IS}} rows of the intent-sources file against the lines they name and every quotation in the records against the text of the source files, and made the counts, the "Cited by" column and the tables of sections 2, 4, 12 and 13.
-- Where the effect of a declaration depends on an outside program, its published manual (STUDY) or source (section 14) was read as text, and the statement is marked INTERPRETATION.
+- Where the effect of a declaration depends on an outside program, its published manual (STUDY; section 14) or source (section 14) was read as text, and the statement is marked INTERPRETATION.
 - Independent check: section 14.2.
 
 ### 1.6 Results, labels and the KNOWN DEFECT rule
 
 - **MATCH:** the file or program does what the sources intend. **ISSUE:** a difference from the intent; a conflict between sources that the files resolve one way; or, without an established intent, a weakness of a kind of Document 04, section 5.3, that the files themselves show. **UNKNOWN / NOT ESTABLISHED:** the answer needs runtime evidence that does not survive. A missing source alone makes no ISSUE. A record with a MATCH part and an ISSUE part counts as ISSUE.
-- Every legacy source of an intent is HISTORICAL. Where sources conflict, the conflict has a number (IC) and no source is chosen.
+- Every legacy source of an intent is HISTORICAL. Where sources conflict, the conflict has a number (IC) or is named in the record that it concerns; no source is chosen.
 - **"Minor":** the case changes no order, exit, close, stored status, capital figure or alert. **"Latent":** the case needs an input, a configuration, a wiring or a machine other than the committed or documented one. Each word is used only with its basis.
 - **KNOWN DEFECT** (the A01 AUDIT's rule, unchanged) needs all four: (a) the code has a mechanism for the case; (b) by the language semantics it fails for certain whenever the case occurs; (c) the case is one that the code or a source says it handles and it can arise under the documented set-up; (d) the outcome contradicts every source found. The readings of the A09, A12, A13 and A16 AUDITs apply: (b) fails for unwired mechanisms, for mechanisms that work as their sources intend and for outcomes that are not certain; (c) fails for a case outside the documented set-up or one that neither the code nor a source says it handles, and is not established for a failure that is not shown to arise under the documented set-up. A conflict between sources makes (d) fail. For A17 the semantics of a unit or a stanza are those of the published manual and source of the program that reads it.
 - **Contested:** all four conditions hold on one reading and not on another. Both readings are stated and the label is not given.
@@ -71,7 +71,7 @@ FI-P01, FI-P03, FI-U01 and PI-P01 to PI-P03 concern more than one part (section 
 
 {{T_POINTS}}
 
-PI-P01 to PI-P03 (the inherited items, the earlier findings that describe one mechanism from different sides, and the items whose only answer is what was installed) are section 4 and the cross-references of the records. ISSUE records that no point leads to: {{NOPOINT}} (SE-12 names the nearest point as a cross-reference); they come from the texts and the statements (HD-S076, SG-S011, SG-S014, SG-S015, SG-S018, SG-S025, SG-S026, IC-18). The other records that a point does not list are MATCH rows for the rest of the scope.
+PI-P01 to PI-P03 (the inherited items, the earlier findings that describe one mechanism from different sides, and the items whose only answer is what was installed) are section 4 and the cross-references of the records. ISSUE records that no point leads to: {{NOPOINT}}; they come from the texts and the statements (HD-S076, SG-S011, SG-S014, SG-S015, SG-S018, SG-S025, SG-S026, IC-18). The other records that a point does not list are MATCH rows for the rest of the scope.
 
 ### 2.3 The direction's ten questions
 
@@ -136,7 +136,7 @@ Every finding and open item of A01 to A13 and A16 that a record or row of this p
 
 ### 5.5 Hand-offs
 
-A03: the four rules for one folder of logs (UN-06). A01: the comment for code 4 and the end codes beside the unit's rule (UN-09, UN-37). A02: the setting of the listener's address (UN-05). A04: the script that `root` runs (UN-03). A13: `deploy/resume.sh`, which the comment does not name (UN-09). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02); the address of `/health` and that no program watches from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05).
+A03: the four rules for one folder of logs (UN-06). A01: the comment for code 4 and the end codes beside the unit's rule (UN-09, UN-37). A02: the setting of the listener's address (UN-05). A04: the script that `root` runs (UN-03) and its crash branch (UN-37). A13: `deploy/resume.sh`, which the comment does not name (UN-09). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02), which also has no written way onto the machine (UN-04); the logger's plain files (UN-06); the address of `/health` and that no program watches from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05). A20: the check that reports the missing watcher (UN-04).
 
 ## 6. Part DH — {{TITLE_DH}}
 
@@ -158,7 +158,7 @@ As in section 5.4, for this part: {{DH_EARLIER}}.
 
 ### 6.5 Hand-offs
 
-A02: settings that are edited on the machine (DH-10). A03: the store that refuses the older database after a push, the second database that the deploy check leaves out (DH-06, DH-07). A15: the evening check as the only reader of a deployed tree that differs from its commit (DH-03, DH-10). A16: the jobs in the time between a push and the next start; the comparison of the crontab (DH-06, DH-01). A19: the tests of the guard, whose result is not established (HD-P01).
+A02: settings that are edited on the machine (DH-10). A03: the store that refuses the older database after a push, the second database that the deploy check leaves out (DH-06, DH-07). A15: the evening check as the only reader of a deployed tree that differs from its commit (DH-03, DH-10). A16: the jobs in the time between a push and the next start; the comparison of the crontab (DH-06, DH-01). A19: the tests of the guard, whose result is not established (HD-P01). A20: the check that names missing services after a rebuild (DH-08).
 
 ## 7. Part SE — {{TITLE_SE}}
 
@@ -212,10 +212,11 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - UL-S042 says that by the manual a log is emptied at each daily run. By the tool's source a file that it sees for the first time is only noted; it is removed at the run of the following day, if it is not empty then (UN-06).
   - UL-S042 and UL-P05 leave open what the third pattern does. By the source the tool reports a "duplicate log entry", ends with an error code and still handles the files of the first two patterns (UN-06).
   - DK-S045 says that without the file the unit does not start, and names no further effect. By the source the manager tries again by the restart rule, every 10 or 60 seconds (UN-02).
-- **The older technical records (FI-P03).** Four passages of the project's own records of the legacy system do not fit the baseline (FI-S032). They are project records, not legacy files, so they are no finding of this AUDIT; the RECONCILED TOPIC RECORD carries them as a note.
   - SG-S012 and SG-S034 hold for a file that is no JSON; one that is JSON of another form, or a state with bytes that are no UTF-8, ends the pass with an error (SE-11).
   - SG-S020: the two seconds are for the connection and again for each wait on data (SE-10).
-- **Facts that the STUDY does not state are used here;** the evidence field of a record names its own reading. The main ones are the test that fixes the cut form of a condition's name (SE-12), the text of the monitor on the same rule (IS-065), the project's rule on versions (IS-134) and the way in which the expected time service corrects the clock (DD-06).
+  - DK-S047 says that no file sets up the web server and that the guide's commands deny port 5000. No program does; the guide holds a configuration and the commands to type (DEP L312-377), and its step against the port uses `ufw`, which by texts of July 2026 was not active on the machine, or not there (DD-05).
+- **The older technical records (FI-P03).** Four passages of the project's own records of the legacy system do not fit the baseline (FI-S032). They are project records, not legacy files, so they are no finding of this AUDIT; the RECONCILED TOPIC RECORD carries them as a note.
+- **Facts that the STUDY does not state are used here;** the evidence field of a record names its own reading. The main ones are the test that fixes the cut form of a condition's name (SE-12), the text of the monitor on the same rule (IS-065), the project's rule on versions (IS-134), the second key file and the order of the settings files of the log-in service (SE-04, SE-07) and the way in which the expected time service corrects the clock (DD-06).
 
 No other statement of the STUDY was found to be wrong.
 
@@ -233,10 +234,10 @@ The table names, for each topic, what its own files have to do with an A17 recor
 | A06 | the network path: the firewall rule, the guide's web server | UN-05, DD-05 |
 | A13 | `deploy/resume.sh`, which the unit's comment does not name | UN-09 |
 | A14 | its unit without the environment file; the notifier's answer when switched off | UN-02, SE-05, SE-06 |
-| A15 | the watchman's unit; `/health`; the evening check; the control tower's "clean"; the metrics; the dashboard's list | UN-02, UN-06 (the logger), UN-07, UN-08, DH-03, DH-10, SE-01, SE-05, DD-02, DD-09 |
+| A15 | the watchman's unit; `/health`; the evening check; the control tower's "clean"; the metrics; the dashboard's list | UN-02, UN-04, UN-06 (the logger), UN-07, UN-08, DH-03, DH-10, SE-01, SE-05, DD-02, DD-09 |
 | A16 | the comparison before a push; the jobs after a push with a new version | DH-01, DH-06 |
 | A19 | the missing tests of the security scripts; the tests of the market-hours guard, whose result is not established | SG-P11 (section 7.5), HD-P01 (section 6.5) |
-| A20 | two clock checks without their package; the state "activating" | DD-02, SE-01 |
+| A20 | two clock checks without their package; the state "activating"; the report on missing services | DD-02, SE-01, UN-04, DH-08 |
 
 The operator documents other than `DEPLOYMENT.md` belong to no topic (index rule 11); synthesis item S3 collects them.
 
@@ -275,7 +276,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 ### 13.2 Gaps
 
 - Runtime: nothing taken from the production machine is in the baseline, and the machine no longer exists (section 1.4). No occurrence is established; UN-10, DH-12, SE-13 and DD-10 say what stays open.
-- The versions of systemd, logrotate, OpenSSH, chrony, git and the audit tools on the machine are UNKNOWN / NOT ESTABLISHED. The readings of UN-02, UN-05, UN-06, DH-03, DH-05, DH-10, SE-01, SE-02 and DD-06 rest on published manuals, on known behaviour of the tools and on the sources for Ubuntu 24.04, which fits the Python version that legacy texts give; for another version they were not tested.
+- The versions of systemd, logrotate, OpenSSH, chrony, git and the audit tools on the machine are UNKNOWN / NOT ESTABLISHED. The readings that depend on such a tool, among them those of UN-02, UN-05, UN-06, UN-08, UN-31, DH-03, DH-05, DH-10, SE-01, SE-02, SE-04, SE-07 and DD-06, rest on published manuals, on known behaviour of the tools and on the sources for Ubuntu 24.04, which fits the Python version that legacy texts give; for another version they were not tested.
 - Nothing was run, so no effect was observed; the tests of the guard, the monitor and the gate were read by name only.
 - The template of the environment file was not opened; what is said about its names comes from the approved A02 records.
 
@@ -285,6 +286,8 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 
 - systemd 255.4, source package of Ubuntu 24.04 (`systemd_255.4.orig.tar.gz`, SHA-256 `96e75bd08c57ad40…`), read as text: `src/core/execute.c` and `src/core/service.c`, for a missing `EnvironmentFile=` and the restart after it (UN-02); `src/timesync/timesyncd-manager.c` and the manual page of `systemd-timesyncd`, for the way in which the clock is corrected (DD-06).
 - logrotate 3.21.0, source and packaging of Ubuntu 24.04 (`logrotate_3.21.0.orig.tar.gz`, SHA-256 `1680947a9431de1a…`; packaging `90e42eaa5d2cd4c7…`), read as text: `logrotate.c`, `config.c` and the distribution's main file, for `rotate 0`, `maxage`, the first run and a file that two patterns match (UN-06).
+- sshd_config(5) of OpenSSH 9.6p1, the version of Ubuntu 24.04 (`sshd_config.5` of the published source, SHA-256 `d904fec9e2afc780…`), for the default of `AuthorizedKeysFile` (SE-04), the first value found and the order of included files (SE-07).
+- The documentation of the Python library `requests` 2.33.1, the version of REQ (`docs/user/advanced.rst`, "Timeouts", SHA-256 `616a0d2a7cd74306…`), for the time limit (SE-10).
 - The manuals and release notes that the STUDY names (SG section 8, DK section 6, UL and HD at the statements).
 
 ### 14.2 The independent check
@@ -298,7 +301,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 3. The second start after code 5 is counted in A01 C4 and A04 TT-15, so A17 has only the MATCH row UN-37 and, for the unit's words, UN-09. Is that the right side of the line?
 4. DH-01 stands beside A16 SD-07 (contested, OPEN). A16 left the market-hours part of the hook to A17. Is that the right side of the boundary?
 5. DH-08 holds the missing whole route and UN-04 the installer. SG-P07 is answered in both. Is anything counted twice?
-6. SE-04, SE-07, SE-08 and SE-10 are weaknesses without a source that promises more. Is ISSUE the right result for each?
+6. SE-04, SE-07, SE-08 and SE-10 are mainly weaknesses that the files themselves show; where a source says more than the files do, the record names it (IS-202, IS-070, IS-084, IS-077). Is ISSUE the right result for each?
 7. Whether any record goes beyond D-07.
 8. SE-14, UN-08, UN-09, DH-11 and DD-09 are ISSUE (minor). Is that right for each, or does one of them belong in a MATCH row as a note?
 9. Whether any record repeats an earlier finding that section 5.4, 6.4, 7.4 or 8.4 leaves with its owner.

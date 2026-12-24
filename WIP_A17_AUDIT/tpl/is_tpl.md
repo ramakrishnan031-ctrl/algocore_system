@@ -39,9 +39,9 @@ What the Open Issues Register records of Rama's answers on A17's subject in this
 |---|---|---|
 | Configuration (YAML, JSON, CSV, environment variables by key) | `config/security.yaml` and the webhook part of `config/system_config.yaml` with their comments; the package lists; excluded: the files of D-07 | sections {{S_CFG}} |
 | Documents: manuals, legacy technical records, README files | `DEPLOYMENT.md`, the guides for set-up, recovery and configuration, the deployment texts of April 2026, the README, `PATHS.md`, `docs/SYSTEM_MAP.md`, the runbooks, plans and calendars, the campaign practices, the project description, the project's engineering rules | sections {{S_DOC}} |
-| Comments and docstrings | A17's 31 files; the notifier and the evening check at the interface | sections {{S_COM}} |
+| Comments and docstrings | A17's 31 files; the notifier, the evening check and the metrics program at the interface | sections {{S_COM}} |
 | Function and variable names | `NoNewPrivileges`, `RestartPreventExitStatus`, `realert_backoff_multipliers`, `clear_token`: used where a text explains them | sections {{S_COM}} |
 | Log and alert texts | the hooks' output, the installer's closing lines, the texts of the monitor, the gate and the key approval | sections {{S_COM}} |
-| Earlier recorded decisions | `docs/locked_decisions.yaml`, `docs/decisions/`, the audits and investigations of June to September 2026 | sections {{S_DEC}} |
+| Earlier recorded decisions | `docs/locked_decisions.yaml`, `docs/decisions/`, the audits and investigations of April and of June to September 2026 | sections {{S_DEC}} |
 | Tests, read by name | `tests/unit/`: names as stated expectations; none was run | section {{S_TST}} |
 | Rama's answers in this project | the Open Issues Register | section {{S_PRJ}} |

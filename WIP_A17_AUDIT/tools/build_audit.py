@@ -194,7 +194,7 @@ for x in set(re.findall(r'\bIC-\d\d\b',strip2(body))):
     if x not in {c[0] for c in ic}: print('BAD IC',x)
 G['RAMA_TABLE']=tab(['Date in the legacy file','What it says','Row','AUDIT record'],rama)
 n=lambda *w: ', '.join('2.%d'%(i+1) for i,s in enumerate(secs) if any(k in s[0] for k in w))
-G.update(S_CFG=n('security monitor','other topics','package lists'),S_DOC=n('other guides','package lists','README, PATHS','Practices'),S_COM=n("units' own",'installer, the','hooks, their','two deploy','command-line AI','security monitor','copy protection','Log-in, ban','other topics'),S_DEC=n('Audits, inv','Locked'),S_TST=n('Test names'),S_PRJ=n('Approved project'))
+G.update(S_CFG=n('security monitor','copy protection','package lists'),S_DOC=n('other guides','package lists','README, PATHS','Practices'),S_COM=n("units' own",'installer, the','hooks, their','two deploy','command-line AI','security monitor','copy protection','Log-in, ban','other topics','Audits, inv'),S_DEC=n('Audits, inv','Locked'),S_TST=n('Test names'),S_PRJ=n('Approved project'))
 b=fill(fill(rd('tpl/is_tpl.md'),G),G); refsok(b,'is')
 for nme,t in (('AUDIT',a),('IS',b)):
     l=re.findall(r'\{\{\w+\}\}',t); 

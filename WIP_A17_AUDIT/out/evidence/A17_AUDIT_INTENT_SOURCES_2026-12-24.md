@@ -88,10 +88,10 @@
 | IS | File and lines | Subject (short) | Cited by |
 |---|---|---|---|
 | IS-060 | SMN L5-7 | "alert-ONLY VM security watcher. It NEVER blocks access (per Rama's choice — key-only SSH is the gate; this just observes and alerts) and NEVER crashes its caller" | SE-07, SE-11, SE-32, section 4 |
-| IS-061 | SMN L9-24 | the list of ten checks with a severity for each | SE-04, SE-12 |
+| IS-061 | SMN L9-24 | the list of ten checks with a severity for each | SE-02, SE-04, SE-12 |
 | IS-062 | SMN L26 | the log is read through the "group `adm`" | SE-32 |
 | IS-063 | SMN L43-44 | `--report`: "NO alerts, NO state writes"; `--baseline`: "capture current state as known-good (no alerts). Run once at setup." | SE-03, SE-32 |
-| IS-064 | SEC L66-84; SMN L986-990, L1014-1017 | the reason why the holiday check is in this program: "the one process that is always on"; the dates: "only Rama can commit them", in "the window Rama reserves for this"; the number of messages: "so this can raise at most three CRITICALs per file per year"; the messages themselves: "This is the SECOND and LAST escalation"; no "further warning after this one"; "you get at most TWO CRITICAL notices" | UN-04, SE-14, SE-37, section 4 |
+| IS-064 | SEC L66-84; SMN L914-916, L986-990, L1014-1017 | the reason why the holiday check is in this program: "the one process that is always on"; the dates: "only Rama can commit them", in "the window Rama reserves for this"; the number of messages: "so this can raise at most three CRITICALs per file per year"; the messages themselves: "This is the SECOND and LAST escalation"; no "further warning after this one"; "you get at most TWO CRITICAL notices" | UN-04, SE-14, SE-37, section 4 |
 | IS-065 | SMN L1045-1049, L1052, L1117-1119 | the rule for repeated messages: "every Finding.key encodes the IDENTITY of the condition"; "change to what is wrong produces a DIFFERENT key"; "IT DOES NOT GO QUIET"; and in each repeated message: "If anything about the condition changes it"; "gets a new alert identity and fires at full severity again" | SE-05, SE-12, SE-30 |
 | IS-066 | SMN L1211-1212 | "every CRITICAL produces EXACTLY ONE sentinel" | SE-05, SE-31, IC-14 |
 | IS-067 | SMN L1398 | "exit 0 always (watcher must keep running); severity is in the alerts" | SE-32 |
@@ -103,7 +103,7 @@
 | IS-073 | SEC L123-124 | the watched files: "hash, not mtime, so a no-op git deploy does not false-alarm" | SE-04, SE-39 |
 | IS-074 | ASK L10-11 | the approval: "durable across deploys"; "It ALWAYS sends a Telegram so a re-baseline can NEVER happen silently" | SE-03, SE-06, SE-38 |
 | IS-075 | ASK L13-15 | "OPERATOR-RUN ONLY — never invoked by the monitor itself"; without `--apply` "NO change, NO Telegram" | SE-38 |
-| IS-076 | SEC L44-46, L48-63 | repeated messages: "[1, 4, 28] = 6h, then 24h, then 7d forever"; "every repeat after the first is downgraded out of CRITICAL"; a condition that was absent for 300 seconds "counts as a RECURRENCE" | SE-30 |
+| IS-076 | SEC L44-46, L48-63 | repeated messages: "[1, 4, 28] = 6h, then 24h, then 7d forever"; "every repeat after the first is downgraded out of CRITICAL"; a condition that was absent for 300 seconds "counts as a RECURRENCE" | SE-14, SE-30 |
 | IS-077 | SMN L15-16, L367-371 | the place of an address: "per-IP breakdown enriched with best-effort GeoIP"; no list of places is installed, so a free service is asked; "never blocks or delays the alert on lookup failure" | SE-10 |
 | IS-078 | SEC L41-42; SMN L303-306, L534-535 | the monitor's own calls through `sudo`: "needs sudo for the pid column"; "sudo is required for the process/pid column"; "Needs `sudo ausearch`"; an empty answer "on any error" | SE-01 |
 | IS-079 | ASK L4-5, L120-121 | the approval is to make the monitor "accept the current" key file; the second process runs "so the 'NEW SSH KEY DETECTED' (sha-changed) flag clears now" | SE-03 |
@@ -113,8 +113,8 @@
 | IS | File and lines | Subject (short) | Cited by |
 |---|---|---|---|
 | IS-080 | SEC L141-143 | "VM->PC copies are BLOCKED by default"; "A hard TIME-LOCK 18:00-08:00 overrides EVERYTHING" | SE-09, SE-33 |
-| IS-081 | SEC L144-145 | "Disabling `enabled` raises a CRITICAL alert. A raw scp run without a token is caught by the auditd bypass check" | SE-01, SE-36 |
-| IS-082 | CPG L10-11, L19 | "strict priority order"; the night hours "blocked ABSOLUTELY"; the record "append-only" | SE-08, SE-33 |
+| IS-081 | SEC L144-145 | "Disabling `enabled` raises a CRITICAL alert. A raw scp run without a token is caught by the auditd bypass check" | SE-01, SE-02, SE-36 |
+| IS-082 | CPG L10-16, L19 | "strict priority order"; the night hours "blocked ABSOLUTELY"; then the switch, the number of sessions ("-> blocked") and the permission ("must exist -> else blocked"); the record "append-only" | SE-08, SE-33 |
 | IS-083 | CPG L24-26 | "a VM-INITIATED copy is hard-blocked unless a token is live. (A PC-INITIATED pull cannot be intercepted here -- security_monitor's auditd bypass check detects those.)" | SE-01, SE-02, IC-13 |
 | IS-084 | RCP L7-10, L13, L20 | "the ONLY blessed way to copy off the VM"; "every off-box copy leaves a deliberate, attributable trail"; in the closed hours "NO token can be issued"; "revoke (delete) the active token now" | SE-08, SE-09, SE-33 |
 | IS-085 | RQC L4 | "Mint a 15-min VM->PC copy token" | SE-08 |
@@ -126,7 +126,7 @@
 
 | IS | File and lines | Subject (short) | Cited by |
 |---|---|---|---|
-| IS-095 | JAIL L4, L8, L13 | "NOT a security gate — key-only auth already blocks these"; "DO NOT add a static IP allow-list"; "SSH is key-only" | DH-08, SE-07, SE-40 |
+| IS-095 | JAIL L4, L8, L13, L17-19 | "NOT a security gate — key-only auth already blocks these"; "DO NOT add a static IP allow-list"; "SSH is key-only"; five failures within 600 seconds, a ban of 3600 seconds | DH-08, SE-07, SE-40 |
 | IS-096 | SSHD L6, L10 | "#2 ONLY (Rama's decision): disable root login entirely. No root keys exist"; "Deliberately NOT set (Rama)" | SE-07, SE-40, IC-15, section 4 |
 | IS-097 | AUD L3, L12-13, L39-44 | "File-integrity audit trail (the WHO/WHEN)"; ".env is NOT in git, so any env_change is always a manual/out-of-band edit"; the copy rules "flagged by security_monitor.check_copy_bypass()"; the check looks for "source mode / a host:path destination" | SE-02, SE-04, SE-41 |
 
@@ -168,13 +168,13 @@
 | IS-125 | `docs/web_claude/05_deployment/step3_systemd_and_firewall.txt` L348-349, L379 | "Do NOT `systemctl enable` either service (Rama does Monday after first successful manual run)"; the zone "Must show Asia/Kolkata" | DD-07, IC-03 |
 | IS-126 | `docs/web_claude/05_deployment/fixes/fix4_requirements_split.txt` L22-23, L77-81, L101-108 | why the test packages have a list of their own: "tests don't run in production"; its own steps "On VM (after push)" install the list on the machine and run the tests there | DD-09, DD-31, IC-18 |
 | IS-127 | `docs/CONFIG_GUIDE.md` L16-18 | "Changes apply on the next service restart — NOT immediately."; "`git push` deploys code/config to the VM but also does NOT restart." | DH-10, DH-30, DH-36 |
-| IS-128 | `docs/CONFIG_GUIDE.md` L15, L19, L455, L744 | "Edit with"; "Restart to apply: `deploy/resume.sh`"; "Durable: edit `trading-system.service` `ExecStart` to `--mode paper`"; "Tokens/chat IDs live in `.env` + the systemd drop-in, never in this file." | UN-09, DH-10, DD-33, IC-12 |
+| IS-128 | `docs/CONFIG_GUIDE.md` L15, L19, L455, L744, L800-801 | "Edit with"; "Restart to apply: `deploy/resume.sh`"; "(preferred — handles kill switch + systemd)"; "Durable: edit `trading-system.service` `ExecStart` to `--mode paper`"; "Tokens/chat IDs live in `.env` + the systemd drop-in, never in this file." | UN-09, DH-10, DD-33, IC-12 |
 | IS-129 | `docs/web_claude/05_deployment/step2_vm_venv_and_first_run.txt` L14, L77-87 | April 2026: Python 3.14.3 for the environment of the machine of that time | DD-04, IC-16 |
 | IS-130 | `docs/web_claude/05_deployment/step3_systemd_and_firewall.txt` L368-370 | April 2026, among the troubles of a start: "EnvironmentFile=... not found"; "Permissions must allow service user (ubuntu) to read." | UN-02, IC-02 |
 | IS-131 | `docs/web_claude/06_live_operations/monday_paper_playbook.docx` par. 8, par. 146 | April 2026: "Do not push code during market hours. Not even a comment fix."; "NEVER git push during market." | DH-01, IC-08 |
 | IS-132 | `docs/web_claude/05_deployment/step4a_systemd_restart_test.txt` L463-466 | April 2026, on a limit for the journal: "not our scope" | UN-06 |
 | IS-133 | `docs/CONFIG_GUIDE.md` L748-750 | "I want to silence all alerts temporarily"; "CRITICAL email sentinels are a separate path" | SE-06, IC-14 |
-| IS-134 | `docs/foundation_engineering_rules.md` L258, L262; REQ L9; `docs/web_claude/03_audit_responses/full_system_audit_2026-04-26.md` L156-164 | the project's rule "Version Freeze": "Freeze Python version. Pin all dependency versions."; "Everything automated and verified."; a package that is imported and not listed: "HIGH (Foundation Rule 5: Version Freeze)" | DH-08, DD-02, DD-03, DD-04, IC-16 |
+| IS-134 | `docs/foundation_engineering_rules.md` L258, L262; REQ L9; `docs/web_claude/03_audit_responses/full_system_audit_2026-04-26.md` L156-164 | the project's rule "Version Freeze": "Freeze Python version. Pin all dependency versions."; its rule "Zero Manual Intervention": "Everything automated and verified."; a package that is imported and not listed: "HIGH (Foundation Rule 5: Version Freeze)" | DH-08, DD-02, DD-03, DD-04, IC-16 |
 | IS-135 | `docs/CONFIG_GUIDE.md` L605-607, L625-627 | two settings of a strategy file, the target and the switch, are changed by "commit → push → restart" | DH-10, IC-12 |
 
 ### 2.12 README, PATHS and the system map
@@ -198,7 +198,7 @@
 | IS-154 | SMAP L411-421 | the four lines of the private tool are in the "live crontab only" | DH-11, IC-11 |
 | IS-155 | SMAP L1365, L1367 | the audit of 05-Jul-2026: the firewall rule narrowed to one source; no log rotation for the program's logs on the machine; the hook on the machine without a package step ("no venv/pip sync"), an open item rated "[MED]"; difference between units | UN-05, UN-06, UN-10, DD-01 |
 | IS-156 | SMAP L662, L696-725 | the controls as the map lists them: the watcher is a "file-integrity monitor"; the audit rules watch `.env`, `config/`, units, keys and `sudoers`; "git push (ssh) + interactive ssh are NOT wrapped" | SE-04, SE-08, SE-13 |
-| IS-157 | SMAP L1717-1718, L1805-1806 | 20-Jun-2026: the copy protection first as detection only ("Rama's choice"), then the block, with "Rama's go-ahead" | section 4 |
+| IS-157 | SMAP L1717-1718, L1805-1806 | 20-Jun-2026: the copy protection first as detection only ("Rama's choice"), then the block, with "Rama's go-ahead" | SE-35, section 4 |
 
 ### 2.13 Practices, runbooks and calendars
 
@@ -268,9 +268,9 @@
 | IS-211 | `tests/unit/test_deploy_assert.py` L10, L18, L28 | "test_clean_db_has_no_blocker"; "test_monitoring_degraded_warns_but_does_not_block"; "test_missing_db_is_a_blocker" | DH-07, DH-33, IC-09 |
 | IS-212 | `tests/unit/test_t4_deploy_preflight.py` L39, L48, L63, L70 | "test_evaluate_fail_when_market_open_and_gated"; "test_evaluate_market_open_ok_when_not_gated"; "test_evaluate_clock_skew_boundary_inclusive"; "test_evaluate_tz_check_failure_never_blocks" | DH-32 |
 | IS-213 | `tests/unit/test_secret_scan.py` L57, L62, L81, L146 | "test_real_dotenv_file_blocked"; "test_env_example_nonplaceholder_credential_blocked"; "test_xlsx_unparseable_fails_closed"; "test_env_example_nonsecret_default_allowed" | DH-05, DH-34 |
-| IS-214 | `tests/unit/test_security_monitor.py` L95, L259, L326, L344, L369, L394, L438 | "test_authkeys_change_is_critical"; "test_copy_switch_seeds_silently_then_alerts_on_disable"; "test_is_outbound_copy", where a remote source counts as a copy to the outside; "test_copy_bypass_flags_unauthorized_outbound"; "test_copy_bypass_ignores_inbound_sink"; "test_copy_bypass_silent_within_token_window"; "test_send_writes_sentinel_when_telegram_disabled" | SE-02, SE-31, SE-36, IC-14 |
-| IS-215 | `tests/unit/test_security_monitor_realert.py` L82, L185, L201, L214 | "def test_repeat_of_an_unchanged_condition_is_never_critical"; "def test_a_monitoring_gap_is_treated_as_a_clear"; "def test_a_changed_condition_gets_a_new_identity_and_full_severity"; "def test_every_live_finding_key_carries_its_identity" | SE-12, SE-30 |
-| IS-216 | `tests/unit/test_holiday_calendar_reminder.py` L76, L143, L261 | "test_the_current_year_is_always_due_and_next_year_only_in_the_window"; "test_the_check_is_actually_WIRED_into_run_pass"; "test_the_committed_security_yaml_actually_reaches_the_behaviour" | SE-37 |
+| IS-214 | `tests/unit/test_security_monitor.py` L95, L259, L321, L326, L344, L369, L394, L438 | "test_authkeys_change_is_critical"; "test_copy_switch_seeds_silently_then_alerts_on_disable"; "test_is_outbound_copy", where a remote source counts as a copy to the outside; "test_copy_bypass_flags_unauthorized_outbound"; "test_copy_bypass_ignores_inbound_sink"; "test_copy_bypass_silent_within_token_window"; "test_send_writes_sentinel_when_telegram_disabled" | SE-02, SE-31, SE-36, IC-14 |
+| IS-215 | `tests/unit/test_security_monitor_realert.py` L82, L185, L201, L214 | "def test_repeat_of_an_unchanged_condition_is_never_critical"; "def test_a_monitoring_gap_is_treated_as_a_clear"; "def test_a_changed_condition_gets_a_new_identity_and_full_severity"; "def test_every_live_finding_key_carries_its_identity" | SE-12, SE-14, SE-30 |
+| IS-216 | `tests/unit/test_holiday_calendar_reminder.py` L76, L99, L143, L231, L261 | "test_the_current_year_is_always_due_and_next_year_only_in_the_window"; "test_the_phase_vocabulary_is_CLOSED_and_carries_no_date"; "test_the_committed_security_yaml_actually_reaches_the_behaviour"; "test_the_final_escalation_says_it_is_the_last_one"; "test_the_check_is_actually_WIRED_into_run_pass" | SE-14, SE-37 |
 | IS-217 | `tests/unit/test_ni15_baseline_survives_none.py` L51, L141 | "test_delete_then_recreate_with_different_content_alerts"; "test_a_permanently_unreadable_path_never_alerts_and_never_crashes" | SE-39 |
 | IS-218 | `tests/unit/test_copy_gate.py` L69, L79, L91, L97, L160 | "test_timelock_overrides_even_a_valid_token"; "test_timelock_overrides_even_protection_off"; "test_session_limit_blocks"; "test_no_token_blocks"; "test_send_alert_emails_when_telegram_unavailable" | SE-09, SE-33 |
 | IS-219 | `tests/unit/test_config_auditor.py` L208 | the exit codes 3 and 4: "stops cleanly, no restart loop" | IC-01 |
@@ -308,7 +308,7 @@ No source is chosen here. "Recorded in" names the AUDIT records.
 | IC-04 | the log rotation file (the program rotates by size, logrotate only deletes after 30 days) against the project description and the map (a plain file, "a cron deletes") and two locked decisions (the operator's logrotate rotates two files) (IS-026, IS-027; IS-164, IS-147; IS-206, IS-207) | who rotates and who deletes the logs | UN-06 |
 | IC-05 | the installer and PATHS (iptables, kept by `netfilter-persistent`) against `DEPLOYMENT.md`, the older guide and the note on the external monitor (UFW) (IS-020, IS-023, IS-141; IS-110, IS-122, IS-028) | which firewall tool is used | UN-05, UN-07 |
 | IC-06 | `DEPLOYMENT.md` (the program listens on the loopback address behind a web server; port 5000 denied) against the setting's comment, the installer and two reports (all addresses; the firewall is the protection) (IS-110, IS-111; IS-112, IS-023, IS-192, IS-193) | the address of the webhook | UN-05, DD-05 |
-| IC-07 | the guard (09:15 to 15:30 on weekdays, holidays included), the check on the PC (the exchange's session, with holidays), the project description (no "mid-session deploy"; 09:15 to 15:30 is its time for restarts), two runbooks of July 2026 (to 17:05), the README (after 17:05, before 08:15), the standing rule of August 2026 (not before 18:15), a calendar (not from 18:05 to 18:25) and a night report (18:00 to 23:00) (IS-035, IS-038; IS-049; IS-163; IS-165, IS-166; IS-140; IS-161; IS-167; IS-173) | when a push is allowed | DH-02 |
+| IC-07 | the guard (09:15 to 15:30 on weekdays, holidays included), the check on the PC (the exchange's session, with holidays), the project description (no "mid-session deploy"; 09:15 to 15:30 is its time for restarts), a runbook of July 2026 and a plan for one push (to 17:05), the README (after 17:05, before 08:15), the standing rule of August 2026 (not before 18:15), a calendar (not from 18:05 to 18:25) and a night report (18:00 to 23:00, the window of one approval) (IS-035, IS-038; IS-049; IS-163; IS-165, IS-166; IS-140; IS-161; IS-167; IS-173) | when a push is allowed | DH-02 |
 | IC-08 | the rule of April 2026, the guard's own text and its test (no push in market hours) against the notes of July 2026 (the file with this guard is not to be put in place as it stands, because of the crontab check in it); the older header and maps, "by choice", speak of the crontab check only (IS-131, IS-035, IS-210; IS-181, IS-183, IS-184; IS-033, IS-142, IS-146) | whether the closed time is enforced by a program or by discipline | DH-01 |
 | IC-09 | the docstring of the deploy check and a checklist ("trading/capital correctness" is one of the blocking classes) against the report of its making and its tests (integrity, foreign keys, version) (IS-045, IS-169; IS-170, IS-211) | what the deploy check checks | DH-07 |
 | IC-10 | the project description (a new version of the database "at the next boot") against a calendar and an audit (such a push only directly before an off-market start; a "PROCEDURE", not code) and a list of decisions (two ways out, neither decided) (IS-163; IS-167, IS-186; IS-182) | how a push with a new version of the database is to be made | DH-06 |
@@ -330,7 +330,7 @@ The legacy files attribute these statements to Rama or name Rama in them; where 
 | April 2026 | question 2 of the locked decisions: no encryption anywhere in the system (`docs/v2_design_spec.md` L3, L11: the decisions were made "in dialogue with the system owner", Rama) | IS-205 | SE-10 |
 | 19-Jun-2026 | the monitor only alerts; log-in by key only is the barrier | IS-060 | SE-32, SE-07 |
 | 19-Jun-2026 | of the proposed log-in settings only the one against `root`; two others deliberately not set | IS-096 | SE-40, SE-07 |
-| 20-Jun-2026 | the copy protection: detection only first, the block later on the same day | IS-157 | SE-08, SE-35 |
+| 20-Jun-2026 | the copy protection: detection only first, the block later on the same day | IS-157 | SE-35 |
 | 14-Jul-2026 | no closed hours for the log-in, because they are the time in which Rama deploys | IS-150 | SE-40 |
 | 17-Jul-2026 | whether the hook with the market-hours guard is put in place is "Rama's call" | IS-184 | DH-01 |
 | 26-Jul-2026 | only Rama can commit the holiday file of the next year; the time reserved for it | IS-064 | SE-37, SE-14 |
@@ -343,11 +343,11 @@ What the Open Issues Register records of Rama's answers on A17's subject in this
 
 | Family | Searched | Rows |
 |---|---|---|
-| Configuration (YAML, JSON, CSV, environment variables by key) | `config/security.yaml` and the webhook part of `config/system_config.yaml` with their comments; the package lists; excluded: the files of D-07 | sections 2.6, 2.9, 2.10 |
+| Configuration (YAML, JSON, CSV, environment variables by key) | `config/security.yaml` and the webhook part of `config/system_config.yaml` with their comments; the package lists; excluded: the files of D-07 | sections 2.6, 2.7, 2.10 |
 | Documents: manuals, legacy technical records, README files | `DEPLOYMENT.md`, the guides for set-up, recovery and configuration, the deployment texts of April 2026, the README, `PATHS.md`, `docs/SYSTEM_MAP.md`, the runbooks, plans and calendars, the campaign practices, the project description, the project's engineering rules | sections 2.10, 2.11, 2.12, 2.13 |
-| Comments and docstrings | A17's 31 files; the notifier and the evening check at the interface | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9 |
-| Function and variable names | `NoNewPrivileges`, `RestartPreventExitStatus`, `realert_backoff_multipliers`, `clear_token`: used where a text explains them | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9 |
-| Log and alert texts | the hooks' output, the installer's closing lines, the texts of the monitor, the gate and the key approval | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9 |
-| Earlier recorded decisions | `docs/locked_decisions.yaml`, `docs/decisions/`, the audits and investigations of June to September 2026 | sections 2.14, 2.15 |
+| Comments and docstrings | A17's 31 files; the notifier, the evening check and the metrics program at the interface | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.14 |
+| Function and variable names | `NoNewPrivileges`, `RestartPreventExitStatus`, `realert_backoff_multipliers`, `clear_token`: used where a text explains them | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.14 |
+| Log and alert texts | the hooks' output, the installer's closing lines, the texts of the monitor, the gate and the key approval | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.14 |
+| Earlier recorded decisions | `docs/locked_decisions.yaml`, `docs/decisions/`, the audits and investigations of April and of June to September 2026 | sections 2.14, 2.15 |
 | Tests, read by name | `tests/unit/`: names as stated expectations; none was run | section 2.16 |
 | Rama's answers in this project | the Open Issues Register | section 2.17 |

@@ -1,12 +1,12 @@
 A17 AUDIT CHECK, ROUND 2 - FINDINGS OF HELPER C (AUDIT section 8, header, 1 to 4, 9 to 15; intent-sources header, 1, 2.10 to 2.14, 2.17, 5, IS-134, IS-201, IS-204, IC-16, IC-18; C-001 to C-038)
-Date of work (IST): 24-Dec-2026. Read-only check by an independent helper (Claude Opus 5.6). STATUS: IN WORK.
+Date of work (IST): 24-Dec-2026. Read-only check by an independent helper (Claude Opus 5.6). STATUS: COMPLETE.
 Short names as in the AUDIT, section 1.7. AUD = the AUDIT file (version 2), INT = the intent-sources file (version 2), L = line at 970aabf3 (legacy) or in the named project file.
 One line per finding: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence (file:line) | proposed text.
 
 FINDINGS
 
 C2-001 | REQUIRED | DD-01, "Actual behaviour", last sentence (AUD L934) | "in August 2026 five pre-approved commands of the PC's AI tool installed packages on the machine directly, by hand" states an event and a hand that the source does not have. The source is a list of permissions, measured on 04-Aug-2026 without contact to the machine: five of its 533 entries allow such an installation without a question. It does not say that one of them ran, and a pre-approved command of the tool is run by the tool, not by hand. The STUDY has the right words ("names package installs"). The wording came from C-022. | docs/audit/r12_allowlist_enumeration_04aug2026.md:3-8 ("Read-only ... the VM was not contacted"), :71-80 ("pre-authorised capability"; "mutate the production venv" 5 entries); STUDY evidence HD-S076, last sentence | "HISTORICAL: on 04-Aug-2026 the list of pre-approved commands of the PC's AI tool held five that install packages on the machine directly, outside each route; whether one of them was run is not said (`docs/audit/r12_allowlist_enumeration_04aug2026.md` L80)."
-C2-002 | REQUIRED | UN-04, "Severity or impact" (AUD L418); DH-08, "Severity or impact" (AUD L629); section 10, row A20 (AUD L1108) | both records give `scripts/preflight/checks/services.py` to "A16". The file is A20's, by the index and by both inventories, and so say the AUDIT's own section 1.3 (L25), DD-02 and section 10; A16 has only the line of the crontab that starts the check. The label came with the lead's answer to A-008. | algocore_system 04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md:205-212, :356; A17_SOURCE_FILE_INVENTORY_2026-12-23.md:101; A16_SOURCE_FILE_INVENTORY_2026-12-23.md:123 | UN-04: "(`scripts/preflight/checks/services.py` L31-37, L65-94, A20)"; DH-08: "(`scripts/preflight/checks/services.py` L85-94, A20)"; section 10, row A20: "two clock checks without their package; the state "activating"; the report on missing services | DD-02, SE-01, UN-04, DH-08"
+C2-002 | REQUIRED | UN-04, "Severity or impact" (AUD L418); DH-08, "Severity or impact" (AUD L629); section 10, row A20 (AUD L1108) | both records give `scripts/preflight/checks/services.py` to "A16". The file is A20's, by the index and by both inventories, and so say the AUDIT's own section 1.3 (L25), DD-02 and section 10; A16 has only the line of the crontab that starts the check. The label was added by the lead when A-008 and A-009 were applied; neither finding has it. | algocore_system 04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md:205-212, :356; A17_SOURCE_FILE_INVENTORY_2026-12-23.md:101; A16_SOURCE_FILE_INVENTORY_2026-12-23.md:123 | UN-04: "(`scripts/preflight/checks/services.py` L31-37, L65-94, A20)"; DH-08: "(`scripts/preflight/checks/services.py` L85-94, A20)"; section 10, row A20: "two clock checks without their package; the state "activating"; the report on missing services | DD-02, SE-01, UN-04, DH-08"
 C2-003 | REQUIRED | DD-05, "Actual behaviour" (AUD L986) and "Severity or impact" (AUD L989) | (1) "no web server is set up by any file" and "although no file sets up the web server that should take its place" are not right: the guide itself holds the whole configuration of the web server and the commands that install it and load that configuration, before its step for the port (the words come from DK-S047, which can mean only a program: DK-S040 names this part of the guide). (2) "denies the webhook's port" needs a condition: the step uses `ufw` only and holds no command that switches it on; INS opens the port with `iptables`; and texts of July 2026 say that `ufw` was inactive on the machine, or not there at all. So the step can leave the port as open as before. The wording came from C-009. | DEPLOYMENT.md:312-354 (configuration), :356-377 (installation), :379-384 (`ufw`); deploy/install_vm_services.sh:40-47; PATHS.md:263 ("enabled-but-INACTIVE (empty chains)"); docs/audit/audit_b_phase9_ops_phase10_security_16jul2026.md:134 (no `ufw`, "command not found"); docs/audit/operator_backup_and_ssh_27jul2026.md:100 ("There is no `ufw`") | Behaviour: "...; a web server is set up by no program, only by a configuration and commands to type in the guide itself (DEP L312-377)." Severity: "a person who follows it on the present machine installs the log rotation of UN-06 and copies the PC's `.env` over the machine's without a comparison or a way back (HISTORICAL: in August 2026 the PC's file held 5 names, the machine's 24, DK-U04). Its step against port 5000 uses `ufw`, which by texts of July 2026 was not active there (`PATHS.md` L263), so the rule of INS can stay in force; whether the port was protected otherwise is A06's record."
 C2-004 | MINOR | DD-07, "Actual behaviour" (AUD L1012) | the sentence on the two direct readers of the date leaves out the condition of the record that it cites: midnight to 05:30 Indian time lies outside the hours of a start, "so only bypassed starts are affected". Without it the reader takes a wrong holiday decision for a normal case. | A01_AUDIT_2026-11-05.md:760 | "... (A01 C10a, kept): on a machine set to UTC they see the day before from midnight to 05:30 Indian time, which by A01 concerns only a start outside the allowed hours."
 C2-005 | REQUIRED | Section 9 (AUD L1085-1086) | the two lines on SG-S012 with SG-S034 and on SG-S020 stand as sub-points of "The older technical records (FI-P03)", after "Four passages of the project's own records of the legacy system do not fit the baseline". They are no such passages: they are statements of the A17 STUDY that need a condition. So they carry a wrong label, and they are missing in the list to which they belong, "Statements that need a condition or a correction" (L1080). | AUD L1080-1086; A17_SOURCE_FILE_INVENTORY_2026-12-23.md, FI-S032 (the four passages) | move the two lines, unchanged, to the end of the list "Statements that need a condition or a correction", behind the line on DK-S045 (L1083).
@@ -15,4 +15,85 @@ C2-007 | REQUIRED | Intent-sources file, section 5 (INT L342 ff.), rows "Configu
 C2-008 | MINOR | Section 13.2, second point (AUD L1203) | The list of the records whose reading rests on the known behaviour of a tool was widened, but it still leaves out two that say so themselves: UN-08 ("INTERPRETATION, by git's treatment of modes") and UN-31 ("INTERPRETATION: an end by this signal counts as clean", which is a reading of systemd). A reader takes the list as complete. | AUD L467, L506 | "The readings that depend on such a tool, among them those of UN-02, UN-05, UN-06, UN-08, UN-31, DH-03, DH-05, DH-10, SE-01, SE-02 and DD-06, rest on published manuals, on known behaviour of the tools and on the sources for Ubuntu 24.04, which fits the Python version that legacy texts give; for another version they were not tested."
 C2-009 | REQUIRED | UN-04, "Severity or impact" (AUD L418); part UN, found while C2-002 was checked | (1) "each weekday morning" is wrong. The line of the crontab runs from Monday to Friday, but the program ends before its first check on a holiday of the exchange, so nothing is reported and no start is tried on such a day. A-008 had the right words, "each trading morning"; the lead's different answer in the map is not right. (2) By the words put in between, "as do the readers of its state file" now says that these readers try to start the unit too; they only read and report. | scripts/preflight/orchestrator.py:183-187 ("Holiday guard: no deep checks on a non-trading day", then return 0); config/cron_registry.yaml:235 (`market_day_only: true`); deploy/cron/trading-system.cron:58; readers: scripts/cron_officer.py:75-86, scripts/system_manager.py:869-875, scripts/preflight/checks/security.py:45-62, ops/control_tower/aggregator.py:54-91 | "after a rebuild by the committed files the security watcher is missing. The premarket check reports it as CRITICAL each trading morning and tries to start a unit that is not there (`scripts/preflight/checks/services.py` L31-37, L65-94, A20); the readers of its files report it too (SG-S070); nothing installs it."
 C2-010 | REQUIRED | Section 14.3, point 6 (AUD L1230) | "SE-04, SE-07, SE-08 and SE-10 are weaknesses without a source that promises more" contradicts the records as they now stand, and ChatGPT would judge the result on a wrong ground. SE-07 has the category "intended against actual" and three texts that name the key-only log-in as in force; SE-08 quotes "every off-box copy leaves a deliberate, attributable trail"; SE-10 quotes "never blocks or delays the alert on lookup failure"; SE-04 names an audit that asks for one more row of the list. | AUD L794-795 (SE-07), L808 (SE-08), L834 (SE-10), L756 (SE-04); INT rows IS-060, IS-070, IS-095, IS-084, IS-077, IS-202 | "6. SE-04, SE-07, SE-08 and SE-10 are mainly weaknesses that the files themselves show; where a source says more than the files do, the record names it (IS-202, IS-070, IS-084, IS-077). Is ISSUE the right result for each?"
-C2-011 | REQUIRED | SE-10, "Result and classification" (AUD L838); section 13.1, rows SE and Total (AUD L1196, L1198); the words came with the lead's answer to C-024 | "KNOWN DEFECT: not considered (the call works as its comment says; ...)" contradicts the same record. Its FACT says that the look-ups run one after the other before the message is built, "so that a slow service delays the message"; the comment says "never blocks or delays the alert on lookup failure". So the call does not work as its comment says when the look-up fails by its time limit, and a mechanism with a promise exists, which the rule of section 1.6 wants to be tested. | scripts/security_monitor.py:367-372 (the comment, 2.0 seconds), :394-407 (the request), :783-789 (one look-up for each address before the message is built); AUD L48 (the rule), L834, L836; IS-077 | "**Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered, for the comment's "never blocks or delays the alert on lookup failure": (b) fails (a look-up that is refused at once delays nothing that counts, only one that waits for its time limit delays the message, by some seconds for each address). Not given; that the settings do not name the service contradicts no mechanism." Section 13.1: SE considered 8, not considered 2; total considered 19, not considered 17.
+C2-011 | REQUIRED | SE-10, "Result and classification" (AUD L838); section 13.1, rows SE and Total (AUD L1196, L1198); the words came with the lead's answer to C-024 | "KNOWN DEFECT: not considered (the call works as its comment says; ...)" contradicts the same record. Its FACT says that the look-ups run one after the other before the message is built, "so that a slow service delays the message"; the comment says "never blocks or delays the alert on lookup failure". So the call does not work as its comment says when the look-up fails by its time limit, and a mechanism with a promise exists, which the rule of section 1.6 wants to be tested. | scripts/security_monitor.py:367-372 (the comment, 2.0 seconds), :394-407 (the request), :783-789 (one look-up for each address before the message is built); AUD L48 (the rule), L834, L836; IS-077. Helper B's table of round 1 let "not considered" stand for SE-10; that was before this reason was written | "**Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered, for the comment's "never blocks or delays the alert on lookup failure": (b) fails (a look-up that is refused at once delays nothing that counts, only one that waits for its time limit delays the message, by some seconds for each address). Not given; that the settings do not name the service contradicts no mechanism." Section 13.1: SE considered 8, not considered 2; total considered 19, not considered 17.
+
+TOTAL: 11 findings, C2-001 to C2-011: 8 REQUIRED, 3 MINOR (C2-004, C2-006, C2-008).
+Findings that belong together: C2-002 and C2-009 (UN-04; the text of C2-009 holds both); C2-010 and C2-011 (SE-10). Five of the eleven go back to words of round 1 that were taken over and were not strict enough: C2-001 (C-022), C2-002 (the owner that the lead added with A-008 and A-009), C2-003 (C-009), C2-004 (C-013), C2-011 (the reason added with C-024).
+
+FINDINGS OF ROUND 1, PART C, AGAINST VERSION 2
+C-001: in the text (DD-01, path and behaviour)
+C-002: in the text (Q-04; DD-01)
+C-003: in the text (DD-06 whole; IS-109; 14.1; section 12); one row of 4.1 not adapted: see C2-006
+C-004: in the text (DD-06, DD-07, 4.1, 4.2, 8.4)
+C-005: in the text (IS-134; DD-02, DD-03, DD-04; 2.5; section 12; IC-16); that DD-01 does not cite IS-134 is no gap, since the rule speaks of versions and not of a step
+C-006: in the text (DD-04, path and behaviour)
+C-007: in the text (DD-05, title; section 12)
+C-008: in the text (DD-05, behaviour)
+C-009: in the text, but my wording was not right: see C2-003
+C-010: in the text (DD-05, behaviour)
+C-011: in the text (DD-03, DD-31)
+C-012: in the text (DD-33)
+C-013: in the text (DD-07; 8.4), a condition is missing: see C2-004
+C-014: in the text (DD-02; IS-201, IS-204)
+C-015: in the text (IS-104, IS-125; IC-03; DD-05)
+C-016: in the text (IS-163; IC-07; DH-02)
+C-017: in the text (2.6)
+C-018: in the text (2.1)
+C-019: in the text (1.3; DD-32, UN-31, UN-32, SE-08, SE-13; 4.1); the lead's variant is right
+C-020: in the text (4.1, last row)
+C-021: in the text (4.3)
+C-022: in the text, but my wording for DD-01 was not right: see C2-001
+C-023: in the text (IS-180; intent-sources file, section 4)
+C-024: in the text for DD-04, DD-07 and DD-09; of the reasons that the lead added, those of UN-09 and DH-11 are right, that of SE-10 is not: see C2-011
+C-025: in the text (2.2); the lead's variant is right
+C-026: in the text (IS-126; IC-18; DD-09)
+C-027: in the text (section 10); a topic is missing for two records: see C2-002
+C-028: in the text (section 3)
+C-029: in the text (Q-03; UN-04; section 12)
+C-030: in the text (Q-01, Q-05)
+C-031: in the text (11.3)
+C-032: in the text (4.1, four rows); the lead's variant for A16 SD-07 is right
+C-033: in the text (IS-131)
+C-034: in the text (IS-155; DD-01; section 3)
+C-035: in the text in the lead's shorter form (IS-134; DH-08), which is enough
+C-036: in the text (1.4; UN-10), equal to Document 06, section 4.2
+C-037: in the text (DD-03; DD-30 points to it)
+C-038: in the text (1.6, 1.7)
+
+RE-DERIVED COUNTS (own scripts, version 2; all equal to the AUDIT)
+- Section 13.1, order as there. UN 8/1/8/17/0/1/2/5/2/1; DH 11/1/7/19/0/1/7/3/1/2; SE 13/1/12/26/0/3/7/3/1/1; DD 9/1/4/14/0/0/2/7/1/2; all 41/4/31/76/0/5/18/18/5/6. If C2-011 is accepted: SE 8 considered and 2 not considered, all 19 and 17.
+- 45 ISSUE and UNKNOWN records with eleven fields each in the right order, 31 MATCH rows; numbers without a gap except the numbers that section 1.7 explains. UN-01 stands only where its withdrawal is explained.
+- Section 12: 45 rows; title, result, category, owner and the Rama column equal the records, in the same order; the column with the files fits the records.
+- Section 2.1 and 2.2: 44 points and 19 UNKNOWN items, no one left out. Section 2.5: 21/6/6/13/18/16; examined 9/6/3/12/13/1. Section 2.6 (statements/cited): UL 55/52, HD 55/51, SG 64/61, DK 37/35, FI 13/10, PI 9/9, with the same lists of those not cited.
+- Section 4: 4.1 55 rows (49 A items and 6 A rows of the ledger's section 6); 4.2 96 rows for 111 entries (96 R items and 15 R rows of its section 6); 4.3 agrees with the ledger. Lists of 5.4, 6.4, 7.4 and 8.4: 38, 27, 14 and 35 items, equal to the records.
+- Section 11.3: 20 entries, the 14 and 6 of the ledger.
+- Intent-sources file: 194 rows in 17 groups (12, 9, 12, 5, 3, 20, 9, 3, 2, 14, 16, 18, 17, 25, 3, 10, 16), 18 conflicts, no number twice; the columns "Cited by" and "Recorded in" equal my own derivation.
+- Section 14.2 on round 1: 39, 29 and 38 findings, together 106; 89 REQUIRED and 17 MINOR; 11 rows added, 29 rows changed; first version 41/4/30 (75), now 41/4/31 (76). All equal to the files of round 1 and to the two versions.
+
+CHECKED WITHOUT A FINDING
+- Every changed line of my part (both DIFF files, listed by an own script), read against its source: AUDIT header, 1.3 to 1.7, 2.1 to 2.6, 3, 4.1 to 4.3, DD-01 to DD-10, DD-30 to DD-33, 8.3 to 8.5, 9 to 14; intent-sources file, header, 1, 2.10 to 2.14, 2.17, 3 (IC-16, IC-18), 5, IS-134, IS-201 and IS-204, apart from the findings above.
+- The new DD-06 at the source of systemd 255.4 (`src/timesync/timesyncd-manager.c` L46-51, L239-272, L310-359, L563-575; manual L39-42): slow below 0.4 seconds, one step above, also in the running phase. The archive's SHA-256 begins as section 14.1 says.
+- DD-03 (nine programs outside the tests import `requests`; five equal pins; `pytest` 8.3.4 against 9.0.3), DD-04, DD-08 and DD-33 with all their lines.
+- The hand-offs 5.5, 6.5, 7.5 and 8.5 against section 10 (apart from C2-002); the notes on the STUDY in section 9 (apart from C2-005); the questions of 11.1, where OPEN is offered in each and none repeats an entry of the register; the contested readings of 11.2 against their five records.
+- 14.2: the disclosures agree with what the three files of round 1 say. The sentences on the last rounds were left aside, as the brief says.
+- All quotations in quotation marks of both files that name a legacy file (338) stand there word for word; every reference to a section, record, row or conflict has its target.
+- Point (f): nothing is decided for Rama; no treatment, repair or design; own patterns found no machine path, address, e-mail address, account code, fingerprint, credential value or session link in the two files.
+
+NOT CHECKED, AND WHY
+- Parts UN, DH and SE only as far as my sections, tables and counts use them (helpers A and B); C2-009 and C2-011 were found there on the way.
+- Nothing was run, so no effect was tested.
+- The two SHA-256 values of logrotate in 14.1 agree with the note in the folder of the published sources; I did not compute them.
+- That helper B's requests to the manual site were three (14.2) stands in no file that I have.
+- The five excluded kinds of file were not opened; what they hold is not known to me.
+
+SLIPS AGAINST SECTION 5 OF THE BRIEF (nothing was changed by them, no excluded file was opened)
+1. `git show --no-patch` was run for three commits without naming a file; it showed the messages only.
+2. `cut` was used often as an output filter behind an allowed command, also on text of the legacy copy; `sed -E` twice and `tr` once on the input files; `sha256sum` once on the archive of systemd.
+3. Some searches over the whole legacy copy carried the four prescribed exclusions but none for the fifth excluded file, in the folder 05_deployment; no line of it was shown. One search named that file in an exclusion filter, and one own script holds the excluded patterns in a guard that refuses to open such files.
+4. Some source lines shown on the screen hold network addresses of the machine; none was written into a file. No credential value was met.
+
+SHA-256 VALUES OF THE TWO CHECKED FILES (equal to SHA256_LIST.txt)
+275eea83a0b56e2c8d2b82a6e6f761cda6880678f2ca3b3cb2cd7ca11470296d  A17_AUDIT_2026-12-24.md
+c1c01247b3f6fd430a88bac9a1f3943ea2a6738a527757fee1af65abcfd44e81  A17_AUDIT_INTENT_SOURCES_2026-12-24.md
+
+REMAINING FINDINGS: 11

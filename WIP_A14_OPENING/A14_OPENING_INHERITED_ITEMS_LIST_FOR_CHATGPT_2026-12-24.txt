@@ -1,0 +1,662 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A14 OPENING: THE EXACT LIST OF INHERITED ITEMS, FOR CHATGPT
+Date: 24-Dec-2026, 20:54 IST
+From: Claude (Opus 5.6), for ChatGPT (through Rama)
+Source: the approved RECONCILED TOPIC RECORDS, AUDITs and registers of algocore_system at main = 3bca834781b41ec4bb2bbf5c31d18292a0b0c551, read by
+program and checked with a second, independent program and by hand. No old-system file was read for it.
+
+HOW TO READ IT
+- The groups overlap. They are not added into a grand total.
+- Every item keeps its owner, ID, classification, status and treatment. Nothing is reopened, answered, re-classified or transferred.
+- Each line: ID [kind] result | treatment status | title. Then what the AUDIT's own Owner text gives A14, and its line in the AUDIT.
+- [kind] is read from the Owner text's wording only and decides nothing:
+    D  A14 is named first or alone: A14 owns a part directly.
+    S  A14 is named after another topic, with a part of its own: shared; A14 examines its part.
+    P  A14 is named as a pointer, a contract or an interface: a cross-reference only.
+    H  The Owner text does not name A14; only the record's owner row or handoff table does.
+
+1. GROUP (a): THE A14 OWNER ROWS OF THE APPROVED RECORDS: 104 ENTRIES IN 14 RECORDS
+The start count of 93 was too low. The program behind it did not read the A09 and A10 rows, whose IDs stand in another layout, and missed three IDs of
+A01 (C5, C10e, C36d). So the A09 and A10 rows are NOT empty: they hold four entries each. A08 leaves nothing to A14 (its AUDIT, section 12, says so).
+A11 has no owner row of this form; its handoffs are in section 2.
+
+  A01: record line 310: 14 entries (13 AUDIT records: C23 stands twice, whole and for its parts (e) and (g))
+    C5 [S] ISSUE | AGREED | --status and --dry-run are not read-only.
+        A14's part in the Owner text: A03 (migration on open), A13 (kill-state clears and `resume`), A14 (holiday send) (AUDIT L675)
+    C10e [S] ISSUE | AGREED | The holiday Telegram message ignores the master switch and the configured names (latent).
+        A14's part in the Owner text: A14 owns the switch contract (AUDIT L796)
+    C12 [S] ISSUE | AGREED | The list of required credentials is built by naming convention, while the code reads configured names; a missing credential gives 6, 3 or 2, never
+        5; the API secret is required but unused.
+        A14's part in the Owner text: A02 (`bot_token_env`, the schema default), A04 (credential use), A14 (`from_env`), A20 (child environment) (AUDIT L845)
+    C13 [S] ISSUE | AGREED | Workers start before the last checks and the reconciliation.
+        A14's part in the Owner text: A12 (the MIS auto-square-off's behaviour), A14 (the notifier), A06 (the sweeper), A08 and A18 (the optional workers) (AUDIT L856)
+    C19 [S] ISSUE | AGREED | Several workers have no stop method; servers and pools are never stopped; no thread is waited for; the "threads joined" comment is untrue.
+        A14's part in the Owner text: A14 (the MIS notifier) (AUDIT L922)
+    C23 [S] ISSUE | AGREED | Fixed 14:45 and 09:15 times; the warning lists delivery positions and omits part-filled trades.
+        A14's part in the Owner text: A14 (alert texts) (AUDIT L955)
+    C28 [S] ISSUE | AGREED | Nothing detects a failure of the webhook server after start-up.
+        A14's part in the Owner text: A14 for the sentinel) (AUDIT L988)
+    C30 [S] ISSUE | AGREED in part | The clock-skew warning tiers are not wired; a status flag misreports; the NTP check is hard-coded.
+        A14's part in the Owner text: the probe's "Honest Caveat" L19 to L26 predates it), A13 for soft-kill semantics, A14 for alert delivery (AUDIT L1010)
+    C36d [S] ISSUE | AGREED | Modules reach into each other's private parts.
+        A14's part in the Owner text: A04, A14 and A09 for the attributes (AUDIT L1098)
+    B-08 [S] MATCH | not in the Audit Findings Register | `_alert_invalid_strategy_configs`
+        A14's part in the Owner text: A14, A07 (AUDIT L458)
+    M-19 [S] ISSUE | AGREED | Thirteen error types are defined outside the central error module.
+        A14's part in the Owner text: the class owners A02, A03, A12, A14, A04, A06, A15 (AUDIT L1638)
+    M-20 [H] ISSUE | AGREED | Several error types are never raised.
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L573)
+    M-21 [S] ISSUE | AGREED | Error severity is used only for logging, not for alert routing.
+        A14's part in the Owner text: A15 (logger), A14 (alerts) (AUDIT L1660)
+
+  A02: record line 347: 7 entries
+    L-15 [S] ISSUE | AGREED | Credential-name fields accept any string, including an empty one
+        A14's part in the Owner text: A01 and A14 (consumers) (AUDIT L452)
+    V-42 [S] MATCH | not in the Audit Findings Register | Auditor exposure
+        A14's part in the Owner text: A14 (AUDIT L916)
+    F-14 [S] ISSUE | AGREED | `.env.example`, the template for `.env`, omits 20 names that the code reads, among them names that scheduled processes require
+        A14's part in the Owner text: A04 (token refresh), A14 (alert watcher, fallback), A12 and A05 (scripts' fallbacks) for their reads (AUDIT L1573)
+    K-15 [S] ISSUE | AGREED | 33 notifier call sites ignore the YAML alert settings
+        A14's part in the Owner text: A14 (notifier and factories) (AUDIT L2026)
+    K-16 [S] ISSUE | AGREED | `alerts.telegram.enabled` is read two ways, with opposite failure policies
+        A14's part in the Owner text: A14 (AUDIT L2040)
+    K-19 [S] ISSUE | AGREED | SMTP host, port and TLS held twice, with different meanings
+        A14's part in the Owner text: A14 (notifier, watcher) (AUDIT L2082)
+    K-20 [S] ISSUE | AGREED | `alerts.sentinel_dir` bypassed by literals
+        A14's part in the Owner text: A14 (notifier, `critical.py`, watcher) (AUDIT L2096)
+
+  A03: record line 411: 25 entries
+    H-14 [D] ISSUE | AGREED | `telegram_alerts` has no writer, while its comment and the dashboard present it as the alert record
+        A14's part in the Owner text: A14 (alert persistence) (AUDIT L929)
+    N-07 [S] ISSUE | AGREED | Descriptions of the open path that differ from the code
+        A14's part in the Owner text: A14 for the sentinel (AUDIT L1296)
+    N-17 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: a market-hours refusal followed by automatic restarts migrates at the first restart after 15:30
+        A14's part in the Owner text: A14 (repeated sentinels) (AUDIT L1430)
+    N-23 [S] MATCH | not in the Audit Findings Register | Refusal when blocked
+        A14's part in the Owner text: A14 (AUDIT L1467)
+    U-17 [H] ISSUE | AGREED | Dry runs documented as writing nothing to the database record a heartbeat row
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L2975)
+    U-18 [H] ISSUE | AGREED | Other dry runs also record heartbeats
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L2989)
+    E-01 [D] ISSUE | AGREED | Sentinel persistence depends on `alerts.telegram.enabled` and on Telegram credentials, against "CRITICAL ALWAYS writes a sentinel"
+        A14's part in the Owner text: A14 (the switch and the tier rule) (AUDIT L3614)
+    E-02 [S] ISSUE | AGREED | A failed or interrupted sentinel write can leave `critical_alert_<id>.tmp`, against CR5 "never left on disk"
+        A14's part in the Owner text: A14 (sentinel lifecycle) (AUDIT L3628)
+    E-03 [S] ISSUE | AGREED | A non-serialisable `context` raises `TypeError` from the sentinel writer, outside the OSError contract, and stops the CRITICAL send before
+        Telegram
+        A14's part in the Owner text: A14 (the tier handler) (AUDIT L3642)
+    E-04 [S] ISSUE | AGREED | The sentinel folder comes from three sources: the configured key, a code literal and the database's parent folder
+        A14's part in the Owner text: A14 (watcher) (AUDIT L3656)
+    E-12 [D] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the intended retention of `.failed` and `.reason` sentinels, the allocator regret log, Control
+        Tower reports and holiday sentinels
+        A14's part in the Owner text: A14 (sentinels) (AUDIT L3769)
+    E-49 [D] MATCH | not in the Audit Findings Register | CRITICAL sentinel family, notifier route with `write_sentinel=False` (added by the corrector)
+        A14's part in the Owner text: A14 (AUDIT L3887)
+    G-01 [S] ISSUE | AGREED | The alert-watcher lock is check-then-write, its release ignores ownership, and a recycled PID keeps the watcher down
+        A14's part in the Owner text: A14 (watcher code) (AUDIT L3989)
+    G-02 [S] ISSUE | AGREED | `alert_watcher.py --dry-run` still delivers through the Telegram fallback, renames sentinels to `.delivered` and rewrites its state files
+        A14's part in the Owner text: A14 (watcher code) (AUDIT L4003)
+    G-03 [S] ISSUE | AGREED | The degraded marker and the SMTP backoff state are cleared on passes that delivered nothing, and `since` records the last write, not the onset
+        A14's part in the Owner text: A14 (watcher), A16 (officer reader), A17 (deploy assertion) (AUDIT L4017)
+    G-04 [S] ISSUE | AGREED | Under `--loop` the watcher log keeps the start date in its name for the whole run
+        A14's part in the Owner text: A14 (watcher) (AUDIT L4031)
+    G-05 [S] ISSUE | AGREED | The watcher heartbeat file is unconfigured and has no reader
+        A14's part in the Owner text: A14 (watcher), A02 (key) (AUDIT L4045)
+    G-10 [S] ISSUE | AGREED | The liveness alarm leaves two sentinels when Telegram fails, and stores its dedup key before any delivery
+        A14's part in the Owner text: A14 (notifier contract) (AUDIT L4115)
+    G-57 [S] ISSUE | AGREED | An attempts-file write failure stops the alert watcher
+        A14's part in the Owner text: A14 (watcher) (AUDIT L4387)
+    J-11 [S] ISSUE | AGREED | The restore drill records heartbeat SUCCESS whatever its verdict, with no functional status, alert or marker, so a failed drill reads as completed
+        A14's part in the Owner text: A14 (alerts, if any were intended) (AUDIT L4679)
+    J-18 [S] ISSUE | AGREED | The drill's and retention's heartbeats open the live database through `StateStore`, with all its open-time writes and, on a pending migration, a
+        CRITICAL log and sentinel from a backup job
+        A14's part in the Owner text: A14 (sentinel delivery) (AUDIT L4773)
+    J-35 [S] MATCH | not in the Audit Findings Register | Retention sanity cap
+        A14's part in the Owner text: A03 (A14 Telegram) (AUDIT L4851)
+    J-36 [H] MATCH | not in the Audit Findings Register | Retention deletion failures and races
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L4852)
+    J-37 [S] MATCH | not in the Audit Findings Register | Retention alert volume
+        A14's part in the Owner text: A03 (A14) (AUDIT L4853)
+    Z-08 [S] ISSUE | AGREED | The `alert_watcher_*.log` family is not "one file per trading day"
+        A14's part in the Owner text: A14 (the watcher's log naming and unit) (AUDIT L5059)
+
+  A04: record line 420: 5 entries
+    TT-07 [S] ISSUE | AGREED | A failed or missing refresh is signalled only by the refresh itself, and only when its notifier is configured and its run reaches its handlers;
+        the watcher never alerts about a missing token; the sources conflict on whether the failure is observable (IC-26)
+        A14's part in the Owner text: A14 (the notifier's conditions) (AUDIT L1572)
+    TT-49 [S] ISSUE | AGREED | Both morning scripts tell the operator to check Telegram for a "SYSTEM START" alert; since 23-Apr-2026 the start alert the trading process sends
+        is titled "System Active"
+        A14's part in the Owner text: A01 and A14 (the start alert and its title) (AUDIT L1884)
+    TT-43 [S] MATCH | not in the Audit Findings Register | The watcher's alert channel
+        A14's part in the Owner text: A14 (the notifier) (AUDIT L1932)
+    MO-19 [S] ISSUE | AGREED | The orphan callback as wired: the monitor passes `(internal id, broker id)` to a callback that takes `(order_id, reason)`, gives no cause, and
+        calls it before untracking; the H-15 comment describes a reservation release that the wired callback does not make
+        A14's part in the Owner text: A01 (the wiring) and A13, A14 (the factory's action and text), boundary (AUDIT L4025)
+    MO-46 [S] ISSUE | AGREED | The monitor's two fixed thresholds: the authentication breaker's literal 3 (A01 C23 (e)'s A04 side) and the empty-history orphan count's literal
+        3 are not configurable, while the sibling general breaker is
+        A14's part in the Owner text: A04 (A13 and A14 for the alert text, A01 C23 (e), kept) (AUDIT L4151)
+
+  A05: record line 472: 8 entries
+    LF-02 [S] ISSUE | AGREED | The feed's own kill-switch calls and notifier are never wired, although its comments say they are injected from `main.py`
+        A14's part in the Owner text: A13 and A14 (what the kill switch and the notifier do) (AUDIT L451)
+    IR-03 [S] ISSUE | AGREED | The refresh's own failure alert cannot fire: `main` calls `_send_refresh_alert(errors)` without a notifier, so the "[SYSTEM] INSTRUMENT REFRESH
+        FAILED" message is never sent and the cron wrapper's per-job alert is the only alert path
+        A14's part in the Owner text: A14 (the per-job alert's content) (AUDIT L2207)
+    IR-05 [S] ISSUE | AGREED | Run signals that do not describe the run: `--help` and option errors record a FAILED heartbeat and an alert call, `--dry-run` records SUCCESS
+        under the job's name although nothing is written, and a missing Twisted or autobahn is reported as "kiteconnect package not installed"
+        A14's part in the Owner text: A14 (the alert's content) (AUDIT L2235)
+    DC-02 [P] ISSUE | AGREED | A run in which symbols fail, nothing is fetched or nothing is stored ends with exit 0 and a SUCCESS heartbeat; the functional status that the
+        15-Jul-2026 monitoring fix recommends for this job ("candles fetched") is never set
+        A14's part in the Owner text: A16 (the heartbeat helper, the officer), A14 (the per-job alert policy) and A15 (the readers), interface only (AUDIT L2557)
+    DC-15 [S] MATCH | not in the Audit Findings Register | The cron entry: holiday skip, heartbeat and alert (execution status)
+        A14's part in the Owner text: see IR-05), A14 (the per-job alert) (AUDIT L2707)
+    FB-08 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the runtime behaviour of the ban-list script and the state of its outputs
+        A14's part in the Owner text: A14 (alert delivery) (AUDIT L2946)
+    FB-12 [S] MATCH | not in the Audit Findings Register | The soft-failure policy and the exit codes (G3)
+        A14's part in the Owner text: A14 (the notifier, the alert tiers), A16 (the wrapper, including its recording of any `SystemExit` as FAILED (AUDIT L2957)
+    XC-02 [S] ISSUE | AGREED | Working directory and environment: the A05 programs resolve `config`, the heartbeat database and (for the ban list) the Telegram names from
+        whatever launches them, while their own data paths are anchored to the repository; the declared cron lines supply both
+        A14's part in the Owner text: A14 (the notifier's configuration folder) (AUDIT L3141)
+
+  A06: record line 537: 11 entries
+    WI-01 [H] ISSUE | AGREED | The in-flight heartbeat is never connected, so the sweeper evicts every claim older than 60 s and logs it as a stalled worker, against the
+        FIX-011 design
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L592)
+    WI-08 [S] ISSUE | AGREED | Detecting a failed webhook server: the boot self-check works as stated, but a bind failure can be masked and nothing watches the server after
+        boot; the runbook's first check calls `/health` anonymously
+        A14's part in the Owner text: A14 (the sentinel path) (AUDIT L942)
+    WA-03 [H] ISSUE | AGREED | A token or signature text holding a non-ASCII character makes `hmac.compare_digest` raise `TypeError`, so the request is answered 500, with a
+        CRITICAL line, instead of 401
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L1858)
+    WA-16 [S] MATCH | not in the Audit Findings Register | No alert on a rejected request
+        A14's part in the Owner text: whether anything watched the CRITICAL lines is A14's (UNKNOWN / NOT ESTABLISHED) (AUDIT L2259)
+    WD-01 [H] ISSUE | AGREED | Claims kept after an exception inside the `IntegrityError` handler: the store-failure release does not cover the handler's own read and put (the
+        STUDY's provisional KNOWN DEFECT P03-S034 weighed: condition (a) not established; ISSUE)
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L2484)
+    WD-12 [P] ISSUE | AGREED | Back-pressure refusals leave no log line; the request-level 503 is recorded only as an audit row (503, 0, 0) that other 503 answers also write;
+        no alert, as intended
+        A14's part in the Owner text: A14 (alerts) and A15 (reports) at the interface (AUDIT L3047)
+    PQ-03 [S] ISSUE | AGREED | The `EXPIRED` alert: one warning per 60 s for the whole processor, read and written without a lock; its text repeats "age"; the receiver's own
+        `EXPIRED` refusals raise none
+        A14's part in the Owner text: A14 (the notifier) (AUDIT L3637)
+    PQ-06 [S] ISSUE | AGREED | Exceptions raised outside the worker's `try` blocks end in discarded futures, unlogged, with no status and no claim release; a dispatcher that
+        ended would not be noticed or restarted, and nothing reads `is_running()`; several intake handlers swallow errors silently
+        A14's part in the Owner text: A14 (no alert path for a dead dispatcher) (AUDIT L3820)
+    EV-23 [S] MATCH | not in the Audit Findings Register | Optional observers and notices at A06's call sites cannot reject or alter a signal
+        A14's part in the Owner text: A18, A08, A14, A15 (the receiving logic) (AUDIT L4922)
+    ET-03 [S] ISSUE | AGREED | The `INTRADAY SIGNAL` alert, which reads as an entry ticket, is sent before the throttle on all three paths; a signal the throttle then refuses
+        has been announced and is dropped with no alert of the refusal; reserving before the throttle and releasing on a refusal is the stated design
+        A14's part in the Owner text: A14 (the alert and its delivery) (AUDIT L5120)
+    CK-02 [P] ISSUE | AGREED | Severity of a failed scanner check: "CRITICAL" (P17, the URL file, SPEC C.1) against a warning at boot and an exit code with no alarm in the
+        script; the sources conflict (A01 S-44's A06 side)
+        A14's part in the Owner text: A14 (alerts, interface only) (AUDIT L5511)
+
+  A07: record line 548: 6 entries
+    SL-08 [S] ISSUE | AGREED | The metrics script's "demotion" to PAPER_ONLY: the docstring, the alert text and the commit describe an automatic demotion with a CRITICAL alert;
+        the code logs the condition, returns a boolean that nothing reads, changes no strategy state, sends nothing on its declared route and hands nothing to A09
+        A14's part in the Owner text: A14 (the notifier, not passed) (AUDIT L904)
+    SL-10 [S] ISSUE | AGREED | The demotion alert's severity: the docstring says "Telegram CRITICAL alert", the code sends severity "ERROR"
+        A14's part in the Owner text: A14 (how a severity is delivered) (AUDIT L926)
+    SL-15 [H] ISSUE | AGREED | Neither strategy script configures logging, so their INFO lines are never output and the fields they pass (the demoted strategy, its Sharpe
+        values, error texts, the traceback) are dropped
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L986)
+    SL-17 [S] ISSUE | AGREED | An `argparse` exit (`--help` or a mistyped option) inside the heartbeat timer is recorded as a FAILED job and alerted
+        A14's part in the Owner text: A14 (the alert) (AUDIT L1024)
+    SL-23 [S] ISSUE | AGREED | When the officer's notification fails, the registration is committed but never announced; the registry is written first and the failure leaves
+        only an ERROR line without its error text
+        A14's part in the Owner text: A14 (the channels and the sentinel's stated purpose) (AUDIT L1108)
+    RP-01 [H] ISSUE | AGREED | The FIX-069 rate-limit retry re-enters processing from the start and screens the same signal again: up to four screening runs per signal, each
+        writing the screener's status again and adding a `screener_results` row and a P3 record, on a new quote and a later age, so a signal that passed and was reserved can
+        end rejected by the screener; no legacy source states whether re-screening was meant, and Rama states (24-Nov-2026) that the first screening decision was meant to be
+        kept and only the order retried (A07-Q15)
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L3555)
+
+  A09: record line 641: 4 entries
+    PD-27 [S] MATCH | not in the Audit Findings Register | The values A09 hands the alert on the retest path (A09-AP-16, A09 side)
+        A14's part in the Owner text: the fixed "(LIMIT)" label is A06's alert content (CD-512) and its delivery A14's (handoff; A14 (delivery) (AUDIT L1164)
+    RE-16 [P] MATCH | not in the Audit Findings Register | The caps reached: checks 4 and 5 at and near their thresholds, and what the engine returns to A06's handlers (the
+        counts, the verdict and the result contract); LOCKED P4 and P5's warning and alert at A09's side (A09-AP-38's split part) (result changed at Revision 1 from ISSUE
+        (minor), with a MATCH part, to MATCH at A09's side; ChatGPT's step-7 review, finding 1)
+        A14's part in the Owner text: A14 (alert delivery) and A15 (the daily report row and the dashboard's status), interfaces as scoped (AUDIT L2066)
+    GA-01 [H] ISSUE | OPEN QUESTION | The pause lives only in an in-memory set that is never dated or cleared: a restart at or after the cutoff drops a pause that can no longer
+        be re-created, against the module's "for the rest of the trading day" and the later D3 ruling that "the pause should PERSIST" and that the cutoff "should stop doing two
+        jobs"; a process kept alive past midnight carries every pause into the next trading day, against "resets on ... new day"; the interim alert states the two restart
+        branches as the mechanism behaves, except that its "RE-PAUSES (self-heals)" holds only if a check runs before the cutoff with the loss still beyond the threshold
+        (latent in part, with a MATCH part)
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L3369)
+    GA-04 [P] ISSUE | OPEN QUESTION | Concurrency and the pause's side effects: the class has no lock, so two checks of one strategy at the same moment can each make the pause
+        and each log the WARNING and send the alert; the notifier's result is not read (a failed WARNING send is dropped by A14's design, with a send-side audit); `is_paused`
+        has no non-test caller; the comment on the no-pause branch names a "net-positive average" that the losing-dates query cannot produce (minor, with MATCH parts)
+        A14's part in the Owner text: A14 (the notifier's tiers, interface) (AUDIT L3425)
+
+  A10: record line 494: 4 entries
+    AS-08 [S] ISSUE | OPEN QUESTION | `_handle_placement_failure`: the "ORDER REJECTED" alert runs before the broker cancel, against the docstring's "Cancellation is first";
+        the alert is titled "ORDER REJECTED" for every final status and reads "unknown" on five routes; the cancel's outcome is not fed back and no orders-row state is moved,
+        against the adapter's statement that the transition is the caller's (with MATCH parts: cancel, then status, then release, as OP-BL8c orders them; release whatever the
+        cancel outcome, as OP-BL8d intends; the MIS-block record by the broker's phrase; the REJECTED status for a second 16388) (KNOWN DEFECT (provisional) for part (i):
+        Claude's independent check, revised after ChatGPT's step-7 review, CD-7)
+        A14's part in the Owner text: A14 (the notifier's timing) (AUDIT L1285)
+    AS-11 [S] ISSUE | OPEN QUESTION | The "ORDER PLACED" alert: sent on acceptance, as OP2's synchronous placement intends, but its body states a "Fill" price and marks the
+        stop and the target as done when nothing has filled and no protective order exists (exits are deferred to the fill), and states the smart-target monitoring as active on
+        configuration alone; the LIMIT protocol logs the entry price for a MARKET order sent at 0.0 (latent)
+        A14's part in the Owner text: A14 (delivery) (AUDIT L1329)
+    AL-04 [P] ISSUE | OPEN QUESTION | The PARTIAL FILL alert is called without the notifier's required `severity` argument, so with the wired TelegramNotifier the call raises
+        `TypeError`, which the handler catches and logs: the FIX-130 partial-fill alert is never sent; its body would in any case assert "SL placed" and "unfilled portion
+        cancelled" whatever the handoff and the reason (ISSUE; KNOWN DEFECT considered for part (i) and not given: Claude's independent check, CD-10) (POINT FOR CLAUDE,
+        resolved at Claude's independent check, section 15.2: the check finds condition (c) not established; see the result field)
+        A14's part in the Owner text: A14 (the notifier's contract, unchanged) (AUDIT L1720)
+    AL-14 [H] MATCH | not in the Audit Findings Register | The zero-fill path and the entry-stage trade status vocabulary (STUDY 5.3; A10-AP-28; A08 VO-12, A04 MO-02, A04
+        MO-03, A09 FL-02: A10 side)
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L1823)
+
+  A12: record line 620: 2 entries
+    AR-21 [S] ISSUE | AGREED | CHECK8 only logs CO_SL_DRIFT_DETECTED and relies on "alert_watcher relays to Telegram", but the alert watcher reads sentinel files written
+        through `alerts/critical.py` and sends e-mail; nothing turns that log line into an alert
+        A14's part in the Owner text: A14 (`scripts/alert_watcher.py`, by the index) (AUDIT L1509)
+    AM-02 [P] ISSUE | AGREED | The unit's Telegram CRITICAL through `notifier.send` uses a keyword the notifier does not accept and omits two required ones, so every call
+        raises and is logged as "notifier failed"; the critical sink is the only working alert route
+        A14's part in the Owner text: A14 (the notifier's signature, unchanged) (AUDIT L498)
+
+  A13: record line 498: 6 entries
+    BK-02 [S] ISSUE | AGREED | The stored reason, the actor or the message of several causes is wrong or leaves out what an operator needs
+        A14's part in the Owner text: A14 (the message texts) (AUDIT L740)
+    BK-07 [S] ISSUE | AGREED | For five of the six HARD_KILL causes the trading process sends no message when the HARD_KILL is raised; only a position that the flatten cannot
+        close brings one that names it
+        A14's part in the Owner text: A14 (delivery) (AUDIT L805)
+    BK-08 [H] ISSUE | AGREED | When a kill cannot be stored, most callers neither try again nor tell the operator, and one tells the operator that the kill was made
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L809)
+    KE-17 [H] ISSUE | AGREED | The ways in which a kill ends leave unequal traces: the automatic clears publish no event and send no message, and `resume` leaves no record of
+        the cause that it cleared
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L587)
+    KE-21 [S] ISSUE | AGREED | Nothing checks at a HARD_KILL that a spared delivery position has a live trigger at the broker, although the decision that spares it asks for
+        this check and for a CRITICAL
+        A14's part in the Owner text: A14 (the message) (AUDIT L648)
+    RV-10 [S] ISSUE | AGREED | The liveness check reads any stored kill as "parked by operator" and stays silent, so it gives no alarm after an emergency HALT, and none when
+        the service does not start in the morning while the kill of the day before is still stored
+        A14's part in the Owner text: A14 (the messages) (AUDIT L1037)
+
+  A16: record line 489: 7 entries
+    CW-01 [S] ISSUE | AGREED | The texts say that the officer shows a bad functional status and a dead e-mail path; both checks stand in a function that only tests call, and
+        the live report shows neither
+        A14's part in the Owner text: A14 (the marker of the e-mail path) (AUDIT L845)
+    CW-06 [S] ISSUE | AGREED | The officer writes SUCCESS when both ways of delivery failed
+        A14's part in the Owner text: A14 (the two ways) (AUDIT L910)
+    CW-07 [S] ISSUE | AGREED | The Telegram form that the officer prepares is never used: the notifier does not accept it, and the text goes out as another form with its marks
+        as plain characters
+        A14's part in the Owner text: A14 (the notifier) (AUDIT L923)
+    CW-11 [S] ISSUE | AGREED | When the officer or the drift check cannot start its work, no message goes out; a WARNING that Telegram does not take reaches nobody; and one
+        waiting schema change stops all three watchers
+        A14's part in the Owner text: A14 (the WARNING) (AUDIT L975)
+    JR-16 [S] ISSUE | AGREED | The timer counts every exit inside its block as FAILED, a request for help with exit code 0 included, and sends the job's alarm for it
+        A14's part in the Owner text: A14 (the message) (AUDIT L771)
+    JR-33 [D] MATCH | not in the Audit Findings Register | the message of a job that uses the timer
+        A14's part in the Owner text: A14 (the policy), A16 (the timer) (AUDIT L808)
+    SD-09 [S] ISSUE | AGREED | `critical: true` promises a message on success and on failure, but the flag brings one for two of the nine critical jobs only; five have a
+        message of their own whatever the flag says, the two backups have none, and the watchers do not ask for the flag
+        A14's part in the Owner text: A14 (the policy) (AUDIT L447)
+
+  A17: record line 503: 3 entries
+    UN-02 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Without the environment file the two units never reach their program, and what remains is an entry in the
+        manager's journal and, for a start by the token watcher, a line in that watcher's log, while the guide promises a running service whose calls fail
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L384)
+    SE-05 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A changed file is reported in one pass only and, for WARNING and INFO, handed to the sender once; when nothing
+        else is found, the monitor calls itself clean a minute later
+        A14's part in the Owner text: A14 (the sender) (AUDIT L776)
+    SE-06 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | With Telegram switched off in the settings the copy gate's messages can be neither sent nor written for the mail,
+        and the approval of a key prints "sent" for a message that was not
+        A14's part in the Owner text: A14 (the notifier's answer and its switch) (AUDIT L789)
+
+  A20: record line 441: 2 entries (and a pointer to AUDIT section 7.6)
+    NT-30 [S] MATCH | not in the Audit Findings Register | a critical phase
+        A14's part in the Owner text: A14 (the sending) (AUDIT L477)
+    LG-01 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Errors that the pre-flight catches leave a bare word in the log and nowhere their reason, that of an alert that
+        could not be written among them
+        A14's part in the Owner text: does not name A14 (only the owner row does) (AUDIT L742)
+
+2. GROUP (a), A11: THE HANDOFFS OF THE A11 AUDIT, SECTION 13.1: 20 RECORDS
+    FP-13 [P] ISSUE | AGREED | Alert texts against the protective state: the ORDER PLACED body marks the stop and target as done before any protective order exists, and the
+        PARTIAL FILL body says "SL placed" whatever the placement did; the PARTIAL FILL call omits the required `severity`, so it is never sent (ISSUE)
+        A14's part in the Owner text: A14 (delivery, cited) (AUDIT L2090)
+    RQ-22 [P] ISSUE | AGREED | A failed emergency order, and an "already flat" skip, send no alert from P2's code (ISSUE)
+        A14's part in the Owner text: A14 (alert delivery, contract) (AUDIT L3611)
+    RQ-48 [S] MATCH | not in the Audit Findings Register | A11, emergency exit (STUDY 4.5; FH-29): the CRITICAL alert after the order is accepted
+        A14's part in the Owner text: A14 (alerts/delivery.py L74, contract) (AUDIT L4050)
+    SB-16 [P] ISSUE | AGREED | STM's CRITICAL threshold has no wired callback and STM has no notifier: the "alert" is a log line; the no-CO-row failure never reaches the
+        threshold test (ISSUE)
+        A14's part in the Owner text: A14 (alerting, cross-reference only) (AUDIT L5013)
+    SB-01 [P] ISSUE | AGREED | `smart_tgt.enabled` gates nothing: STM is built with a literal True and OP's gate does not read the key (ISSUE)
+        A14's part in the Owner text: A14 for the alert's wording (cross-reference only) (AUDIT L4533)
+    SB-27 [P] ISSUE | AGREED | SBM's emergency exit: the alert says "fired" and "MISSING" at ERROR before anything is placed (docstring: CRITICAL); the marketable LIMIT matches
+        the later FIX-181 text (MATCH with a recorded conflict); the MARKET fallback is unreachable (ISSUE with a MATCH part)
+        A14's part in the Owner text: A14 (alert severity, cross-reference only) (AUDIT L5365)
+    SB-45 [P] ISSUE | AGREED | SBM's throttled pass would hold the live-feed consumer thread and `_lock` through the query, the alert and the placement, with no handler of its
+        own (ISSUE; Latent) (added at check: AU3 check C, proposed SB-45; RESOLUTION 4)
+        A14's part in the Owner text: A14 (the send's duration, interface only) (AUDIT L5691)
+    XF-10 [P] ISSUE | AGREED | The break alert is sent whatever the flatten's outcome, and a failed send leaves no log line (ISSUE, latent)
+        A14's part in the Owner text: A14 (the notifier, call side) (AUDIT L6731)
+    XF-32 [P] ISSUE | AGREED | None of the routes that leave a trade open after its exit leg filled alerts the operator (ISSUE, with MATCH parts)
+        A14's part in the Owner text: A14 (alerting, pointer) (AUDIT L7360)
+    XF-51 [S] MATCH | not in the Audit Findings Register | STUDY 6.5: the exit alert and its TGT/SL-only gate (FH-31)
+        A14's part in the Owner text: A10 (the file), A11 (the exit alert), A14 (the notifier) (AUDIT L7618)
+    XF-60 [H] ISSUE | AGREED | A raise inside the flatten, after the EXITING mark and the cancels, ends the break exit with no flatten order and no alert; the trade stays
+        EXITING with its resting exits cancelled (ISSUE, latent; KNOWN DEFECT considered, not given) (added at check: AU4 check C, proposed XF-60; RESOLUTION 4)
+        A14's part in the Owner text: does not name A14 (only the handoff table does) (AUDIT L7510)
+    XF-61 [H] ISSUE | AGREED | A raise in close_trade's read-back after its commit is logged "close_trade_failed" and skips the OCO cancel, release_used and PositionClosed for
+        a trade that is CLOSED (ISSUE; runtime part UNKNOWN; KNOWN DEFECT considered, not given) (added at check: AU4 check C, proposed XF-61; RESOLUTION 4)
+        A14's part in the Owner text: does not name A14 (only the handoff table does) (AUDIT L7561)
+    GT-40 [S] MATCH | not in the Audit Findings Register | STUDY 7.4: the order of a reconcile pass, Y4 and alerting (F21, F23)
+        A14's part in the Owner text: A14 (notifier) (AUDIT L9302)
+    GT-50 [S] MATCH | not in the Audit Findings Register | STUDY 7.10: threads, locks and blocking calls of P5 code (H30, H32)
+        A14's part in the Owner text: A14 (notifier) (AUDIT L9312)
+    GT-13 [P] ISSUE | AGREED | An external close with a resting GTT is finalised as "GTT_EXIT", announced as "closed via GTT", after a delete whose outcome is not checked
+        (ISSUE; KNOWN DEFECT contested)
+        A14's part in the Owner text: A14 (alert delivery, pointer) (AUDIT L8658)
+    GT-16 [H] ISSUE | AGREED | The GTT close commits its CLOSED gate first and the release, financials, publication and CLEANED write separately; no path completes a trade left
+        after the gate, and "Capital released." is sent whatever happened (ISSUE, with MATCH parts)
+        A14's part in the Owner text: does not name A14 (only the handoff table does) (AUDIT L8727)
+    GT-21 [H] ISSUE | AGREED | A quantity mismatch deletes the GTT, latches the row and keeps it ACTIVE, as designed; the alert says "Wrong-qty GTT cancelled" whether or not a
+        GTT was present or deleted (ISSUE, with MATCH parts)
+        A14's part in the Owner text: does not name A14 (only the handoff table does) (AUDIT L8893)
+    GT-24 [P] ISSUE | AGREED | The M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no latch; the M2 trade's rows are never
+        reconciled while the condition lasts (ISSUE, latent)
+        A14's part in the Owner text: A14 (alert delivery, pointer) (AUDIT L9015)
+    SH-15 [P] ISSUE | AGREED | The inning alert omits the entry price that the spec and the test's docstring require (ISSUE, latent)
+        A14's part in the Owner text: A14 (the notifier, pointer only) (AUDIT L9963)
+    LC-08 [P] ISSUE | AGREED | The final handlers of the A11 escaping-exception routes write log records only; no log line raises an operator alert in-process, while one A12
+        comment says CRITICAL log lines are relayed (ISSUE, with a MATCH part; KNOWN DEFECT not considered: (a) fails (no mechanism))
+        A14's part in the Owner text: A14 (alerting and the relay, pointer) (AUDIT L11271)
+
+3. GROUP (b): THE 15 OPEN ISSUES REGISTER ENTRIES WHOSE OWNER FIELD NAMES A14
+All 15 IDs of the request are confirmed. In all 15 the history question is OPEN, by Rama's own answer or for want of one; the treatment is agreed in
+three (A01-05, A01-10 and A02-14) and agreed in part in the other twelve. None is asked again.
+    A01-05 — C5 (R5 part 3)
+        Question: Were `--status` and `--dry-run` meant to be usable while the service is running?
+        Status: History: OPEN QUESTION (Rama does not remember; confirmed on 05-Nov-2026). Treatment: AGREED (05-Nov-2026).
+        Owner: Rama; Claude records it (A01). A03 (migration on open), A13 (the kill-state clears) and A14 (the holiday send) own the side effects' internals.
+    A01-10 — C13 (R12)
+        Question: Was starting the MIS units and the optional workers before the last guards and the reconcile, and leaving them running after a failed start, deliberate?
+        Status: History: OPEN QUESTION (no historical answer; recorded OPEN at Rama's direction; confirmed on 05-Nov-2026). Treatment: AGREED (06-Nov-2026).
+        Owner: Rama; Claude records it (A01; A14 for the content of the MIS notice).
+    A02-14 — K-15 (STUDY question 5; IC-39)
+        Question: Were the Telegram alert settings of `system_config.yaml` (retries, rate limit, deadline, channels, e-mail fallback) meant to apply to the notifiers built
+        through `from_env` or `from_config` (scripts, cron jobs, the control tower, the daily report and the boot-abort alert), or was TASK-10's Option A meant to leave every
+        setting except the on/off switch out of them?
+        Status: History: OPEN QUESTION (Rama answered OPEN on 09-Nov-2026). Treatment: AGREED, with K-15 (batch T5, group G2, 09-Nov-2026). Not an approved V2 design decision.
+        Owner: Rama answers; Claude records. Topic: A02 (the keys); A14 (the notifier and its factories); the callers' owners (AUDIT 9.3, K-15).
+    A03-04 — N-17 (STUDY question 11): A migration after a market-hours refusal
+        Question: Was an automatic restart by the service manager after 15:30 meant to count as "the next off-market boot" at which a migration refused in market hours is
+        applied?
+        Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an
+        accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.
+        Owner: Rama answers; Claude records. Topic: A03 (the migration gate); A17 (the restart policy); A14 (the repeated sentinels); A01 (S-03, C4).
+    A03-08 — E-12 (STUDY question 23, part 2): Retention of four file families
+        Question: Were these four file families meant to be retained indefinitely in normal operation (for the holiday notice files, with the emergency disk-space clean-up as
+        an accepted exception), never deleted, or pruned after a period: (a) the ".failed" and ".reason" alert files; (b) the allocator regret log; (c) the Control Tower
+        reports; (d) the holiday notice files in `logs/`?
+        Status: History: OPEN QUESTION for each of (a), (b), (c) and (d) (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input,
+        confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.
+        Owner: Rama answers; Claude records. Topic: A14 (the sentinels); A18 (the allocator log); A15 (the Control Tower reports); A01 (the holiday sentinels); A03 (retention
+        coverage).
+    A03-11 — D-05, D-08, D-01, H-19, Y-02, J-18, Z-04, Q-13 (STUDY question 2, except --status and --dry-run): "Read-only" processes
+        Question: History: what was "read-only" meant to mean for these processes? (You may answer per class of process: reports, checks, cron jobs, research tools, dry runs.)
+        A: No database writes of any kind. B: No writes except their own heartbeat or status row. C: No writes to trading or business data and no schema or version writes;
+        other writes acceptable. D: Write-capable opens were acceptable, schema re-application included. Other / qualify (per process class). OPEN.
+        Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an
+        accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.
+        Owner: Rama answers; Claude records. AUDIT Owner fields: D-05: A03 (open modes and open-time writes); A15 (`check_vm_state.py`, reports, Control Tower,
+        `system_manager.py`), A19 (`replay_signals.py`), A07 (`strategy_registry_officer.py`), A20 (pre-flight), A18 (`forward_shadow_record.py`); D-08: A16 (the helper); A06
+        (the EOD webhook call site); A15 (`capture_metrics_baseline.py`); A03 (the open cost); D-01: A03 (the claims); the openers' owners (STUDY 3.5); H-19: A03; part N (gates
+        and migrations; N-08 for the diagnostic commands, A01-05); part D (which processes open write-capable); Y-02: A03; J-18: A03 (parts D and N for the mechanism); A16
+        (heartbeat helper); A14 (sentinel delivery); Z-04: A03 (this script); D and N (open-time behaviour of `StateStore`); Q-13: A03.
+    A03-45 — Z-17 (STUDY question 6, part 3): A manual checkpoint run on a weekend or holiday; end-of-day operational execution report
+        Question: History: was a manual command-line run of `wal_checkpoint.py` meant to be skipped on a non-trading day? A: No; a manual run was meant to work on any day. B:
+        Yes; skipping was intended for every run. Other / qualify. OPEN.
+        Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an
+        accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.
+        Owner: Rama answers; Claude records. AUDIT Owner fields: Z-17: A03; A16 (the guard helper). Rama's additional input concerns mainly A16 (cron and the Cron Officer) and
+        A14 (alerts).
+    A03-49 — J-11, J-12, Y-09, J-13, J-14, J-17 (STUDY question 26): The monthly restore drill
+        Question: History, for each part separately: (a) should a failed drill, or one finding no backup, record a FAILED status or raise an alert? A: Yes. B: No; the report
+        file was enough. (b) was the documented exit code 2 meant to exist? A: Yes. B: No; the docstring was wrong. (c) were analytics and `pre_*` backups, and all 45 main
+        tables, meant to be drilled? A: Yes, all. B: No; the newest main backup and its listed tables were enough. (d) was the report meant to go into `docs/` on the production
+        machine? A: Yes. B: No. For each: Other / qualify. OPEN.
+        Status: History: OPEN QUESTION for each of (a), (b), (c) and (d) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input,
+        confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.
+        Owner: Rama answers; Claude records. AUDIT Owner fields: J-11: A03 (the drill); A16 (the heartbeat reading); A14 (alerts, if any were intended); J-12: A03; Y-09: A03;
+        J-13: A03 (drill); part Y counts the analytics coverage gap; J-14: A03; J-17: A03 (the drill); A17 (whether the deployed tree was a git working tree).
+    A04-23 — MO-17 (STUDY question 23): The force close again after a late restart
+        Question: After a restart later than the force-close time on the same day, was the force close (the cancel of pending entries and the soft kill) meant to run again at
+        once?
+        Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an
+        accurately recorded Phase 2 input, in its full wording); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision, treatment,
+        architecture or implementation.
+        Owner: Rama answers; Claude records. Topic: A04 (the order monitor); A02 (the comment and the schema docstring); A13 and A14 (the callback); A01 (special sessions,
+        C35).
+    A05-03 — IN-09, part b (STUDY question 26): An alert on a cache miss
+        Question: Was a cache miss meant to raise an alert? (Asked on its own; it does not follow from A05-02.)
+        Status: History: OPEN QUESTION (Rama answered OPEN on 15-Nov-2026). Treatment: AGREED in part (15-Nov-2026: Rama's new-system input, confirmed in the read-back as an
+        accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.
+        Owner: Rama answers; Claude records. Topic: A05 (the cache contract); A14 (alerts); the consumers' owners.
+    A05-09 — LF-02 (STUDY question 1): How the live feed raises a serious failure
+        Question: Was the feed meant to receive the kill switch and the notifier directly, or was the critical-failure callback meant to be its only route?
+        Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input
+        and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design
+        decision.
+        Owner: Rama answers; Claude records. Topic: LF-02: A05 (the feed's arguments and texts); A01 (the wiring); A13 and A14 (what the kill switch and the notifier do).
+    A05-46 — IR-03 (STUDY question 31): The refresh's own failure message
+        Question: Was a failed refresh meant to send its own message ("INSTRUMENT REFRESH FAILED") from the scheduled run, in addition to the scheduled job's alert?
+        Status: History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input
+        and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design
+        decision.
+        Owner: Rama answers; Claude records. Topic: IR-03: A05 (the refresh); A14 (the per-job alert's content); A16 (the cron wrapper).
+    A05-50 — DC-02 (STUDY question 35, part a): A run where some symbols fail
+        Question: When some symbols failed but others were fetched, was the run meant to be reported as a failure (exit status or heartbeat), or was a printed failure list
+        enough?
+        Status: History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input
+        and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design
+        decision.
+        Owner: Rama answers; Claude records. Topic: DC-02: A05 (the script's outcomes); A16 (the heartbeat helper, the officer), A14 (the per-job alert policy) and A15 (the
+        readers), interface only.
+    A05-51 — DC-02 (STUDY question 35, part b): A run where nothing is fetched
+        Question: When no symbols were fetched successfully, was the run meant to be reported as a failure (exit status or heartbeat), or was a printed failure list enough?
+        (Answered on its own; A05-50 does not settle it.)
+        Status: History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input
+        and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design
+        decision.
+        Owner: Rama answers; Claude records. Topic: DC-02: A05 (the script's outcomes); A16 (the heartbeat helper, the officer), A14 (the per-job alert policy) and A15 (the
+        readers), interface only.
+    A05-53 — XC-05, DC-02 (STUDY question 37): The signal that the after-close fetch completed
+        Question: Which signal was meant to show that the after-close candle fetch had completed: the heartbeat row, the marker file or the table's contents?
+        Status: History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input
+        and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design
+        decision.
+        Owner: Rama answers; Claude records. Topic: XC-05: A05 (the daily script's and the live writer's signals and rows); A15 (the Control Tower, `ensure_candles`,
+        `reconstruct_excursions.py`); A16 (the drift check, the cron officer, the registry, the markers); A03 (the table); DC-02: A05 (the script's outcomes); A16 (the
+        heartbeat helper, the officer), A14 (the per-job alert policy) and A15 (the readers), interface only.
+
+4. GROUP (c): THE 15 AUDIT FINDINGS REGISTER ROWS THAT NAME A14
+    A02 T-16 (register line 269; also in group (d)) | A14 stands in: Severity or impact | status: AGREED | `_describe_config_error` is documented as "path-free" but returns the
+        file path for three failure kinds
+    A03 H-14 (register line 396; also in group (a)) | A14 stands in: Area and flow | status: AGREED | `telegram_alerts` has no writer, while its comment and the dashboard
+        present it as the alert record
+    A03 U-17 (register line 491; also in group (a)) | A14 stands in: Severity or impact | status: AGREED | Dry runs documented as writing nothing to the database record a
+        heartbeat row
+    A04 TT-07 (register line 740; also in group (a)) | A14 stands in: Code path | status: AGREED | A failed or missing refresh is signalled only by the refresh itself, and only
+        when its notifier is configured and its run reaches its handlers; the watcher never alerts about a missing token; the sources conflict on whether the failure is
+        observable (IC-26)
+    A04 TT-49 (register line 762; also in group (a)) | A14 stands in: Code path | status: AGREED | Both morning scripts tell the operator to check Telegram for a "SYSTEM START"
+        alert; since 23-Apr-2026 the start alert the trading process sends is titled "System Active"
+    A05 FB-03 (register line 1056; also in group (d)) | A14 stands in: Actual behaviour | status: AGREED | Every soft failure ends with exit 0 and a SUCCESS heartbeat, as the
+        22-Jun-2026 policy states; the later F2 list (15-Jul-2026) recommends for this job the functional criterion "ban list fetched (not the 404 fail-open fallback)", which
+        the script never sets, and a day with no ban, a failed day and a day not run look the same in the table
+    A09 GA-04 (register line 1750; also in group (a)) | A14 stands in: Finding | status: OPEN QUESTION | Concurrency and the pause's side effects: the class has no lock, so two
+        checks of one strategy at the same moment can each make the pause and each log the WARNING and send the alert; the notifier's result is not read (a failed WARNING send
+        is dropped by A14's design, with a send-side audit); `is_paused` has no non-test caller; the comment on the no-pause branch names a "net-positive average" that the
+        losing-dates query cannot produce (minor, with MATCH parts)
+    A10 AS-11 (register line 1874; also in group (a)) | A14 stands in: Area and flow | status: OPEN QUESTION | The "ORDER PLACED" alert: sent on acceptance, as OP2's
+        synchronous placement intends, but its body states a "Fill" price and marks the stop and the target as done when nothing has filled and no protective order exists
+        (exits are deferred to the fill), and states the smart-target monitoring as active on configuration alone; the LIMIT protocol logs the entry price for a MARKET order
+        sent at 0.0 (latent)
+    A10 AL-04 (register line 1882; also in group (a)) | A14 stands in: Area and flow | status: OPEN QUESTION | The PARTIAL FILL alert is called without the notifier's required
+        `severity` argument, so with the wired TelegramNotifier the call raises `TypeError`, which the handler catches and logs: the FIX-130 partial-fill alert is never sent;
+        its body would in any case assert "SL placed" and "unfilled portion cancelled" whatever the handoff and the reason (ISSUE; KNOWN DEFECT considered for part (i) and not
+        given: Claude's independent check, CD-10) (POINT FOR CLAUDE, resolved at Claude's independent check, section 15.2: the check finds condition (c) not established; see
+        the result field)
+    A11 RQ-22 (register line 2180; also in A11 handoff) | A14 stands in: Area and flow | status: AGREED | A failed emergency order, and an "already flat" skip, send no alert
+        from P2's code (ISSUE)
+    A11 SB-16 (register line 2206; also in A11 handoff) | A14 stands in: Actual behaviour | status: AGREED | STM's CRITICAL threshold has no wired callback and STM has no
+        notifier: the "alert" is a log line; the no-CO-row failure never reaches the threshold test (ISSUE)
+    A11 XF-10 (register line 2235; also in A11 handoff) | A14 stands in: Area and flow | status: AGREED | The break alert is sent whatever the flatten's outcome, and a failed
+        send leaves no log line (ISSUE, latent)
+    A11 LC-08 (register line 2336; also in A11 handoff) | A14 stands in: Area and flow; Intended behaviour; Evidence | status: AGREED | The final handlers of the A11 escaping-
+        exception routes write log records only; no log line raises an operator alert in-process, while one A12 comment says CRITICAL log lines are relayed (ISSUE, with a MATCH
+        part; KNOWN DEFECT not considered: (a) fails (no mechanism))
+    A16 CW-07 (register line 2654; also in group (a)) | A14 stands in: Area and flow | status: AGREED | The Telegram form that the officer prepares is never used: the notifier
+        does not accept it, and the text goes out as another form with its marks as plain characters
+    A17 SE-06 (register line 2736; also in group (a)) | A14 stands in: Area and flow; Code path | status: T1 AGREED — CARRIED FORWARD TO PHASE 2 | With Telegram switched off in
+        the settings the copy gate's messages can be neither sent nor written for the mail, and the approval of a key prints "sent" for a message that was not
+    Besides these rows, the register's treatment-decision paragraphs name A14 in several places; the STUDY's ledger lists them.
+
+5. GROUP (d): AUDIT RECORDS WHOSE OWNER TEXT NAMES A14, WITH NO SUCH HANDOFF: 46 ON THE COUNT AT THIS OPENING
+
+  A01: 7
+    C10d [S] MATCH | not in the Audit Findings Register | The holiday sentinel is written whatever the send result
+        A14's part in the Owner text: A14 (AUDIT L378)
+    S-08 [S] MATCH | not in the Audit Findings Register | First hash check; the deferred CONFIG_DIFF event and alert
+        A14's part in the Owner text: A02, A14 (AUDIT L465)
+    S-18 [S] MATCH | not in the Audit Findings Register | The abort on blocking failures and the strategy alert
+        A14's part in the Owner text: A14, A02 (AUDIT L472)
+    W-18 [S] MATCH | not in the Audit Findings Register | Phase 0h against MAIN12
+        A14's part in the Owner text: A03, A14, A15 (AUDIT L494)
+    S-26 [S] MATCH | not in the Audit Findings Register | The notifier and the kill switch's late binding
+        A14's part in the Owner text: A14, A13 (AUDIT L519)
+    S-31 [S] MATCH | not in the Audit Findings Register | The EOD object and the MIS units
+        A14's part in the Owner text: A12, A14 (AUDIT L524)
+    W-05 [S] MERGED into C19 and C20 | not in the Audit Findings Register | Flow 9: shutdown order, unjoined workers, activity after the close, the "threads joined" comment
+        A14's part in the Owner text: A12, A14, A03 (AUDIT L545)
+
+  A02: 9
+    L-32 [S] MATCH | not in the Audit Findings Register | `alerts`, `smtp`, `telegram`, `email_fallback`; `resolved_password`
+        A14's part in the Owner text: A02 (A14, A15 callers) (AUDIT L514)
+    T-03 [S] ISSUE | AGREED | A missing or empty strategy directory blocks the boot without the invalid-strategy alert
+        A14's part in the Owner text: the abort path is A01's and the alert A14's (AUDIT L1012)
+    T-16 [S] ISSUE | AGREED | `_describe_config_error` is documented as "path-free" but returns the file path for three failure kinds
+        A14's part in the Owner text: A14 for the alert (AUDIT L1194)
+    T-35 [S] MATCH | not in the Audit Findings Register | `scan_strategy_errors` for invalid files
+        A14's part in the Owner text: A01, A14 (AUDIT L1282)
+    F-43 [S] MATCH | not in the Audit Findings Register | Environment: `TELEGRAM_PERSONAL_CHAT_ID` declared and never read; `TELEGRAM_CHANNEL_SECONDARY` read only when enabled
+        A14's part in the Owner text: A14 (AUDIT L1742)
+    K-18 [S] ISSUE | AGREED | `alerts.telegram.whitelist_only` has no consumer
+        A14's part in the Owner text: A14 (AUDIT L2068)
+    K-36 [S] MATCH | not in the Audit Findings Register | `trading_hours` (L27; 11 leaves)
+        A14's part in the Owner text: A01, A12, A14, A04, A15 (AUDIT L2303)
+    K-53 [S] MATCH | not in the Audit Findings Register | `eod_squareoff` (L359; 8)
+        A14's part in the Owner text: A12, A14 (AUDIT L2320)
+    K-54 [D] MATCH | not in the Audit Findings Register | `alerts` (L379; 36)
+        A14's part in the Owner text: A14, A15 (AUDIT L2321)
+
+  A03: 13
+    E-06 [S] ISSUE | AGREED | Undated append-mode logs have no effective age-based retention in code or in the declared shell rule
+        A14's part in the Owner text: A14 (failed-alerts log content) (AUDIT L3685)
+    E-07 [S] ISSUE | AGREED | Several runtime writers write directly to the final file name, against FRULES 3.2
+        A14's part in the Owner text: A14 (`.reason`) (AUDIT L3699)
+    E-23 [D] MATCH | not in the Audit Findings Register | `logs/failed_alerts.log`
+        A14's part in the Owner text: A14 (AUDIT L3863)
+    E-24 [D] MATCH | not in the Audit Findings Register | Sentinel write
+        A14's part in the Owner text: A14 (AUDIT L3864)
+    E-25 [D] MATCH | not in the Audit Findings Register | Sentinel lifecycle helpers
+        A14's part in the Owner text: A14 (AUDIT L3865)
+    E-26 [S] MATCH | not in the Audit Findings Register | Delivered-sentinel retention
+        A14's part in the Owner text: A14 (AUDIT L3866)
+    E-27 [S] MATCH | not in the Audit Findings Register | Migration-refused sentinel
+        A14's part in the Owner text: A14 (AUDIT L3867)
+    E-37 [S] MATCH | not in the Audit Findings Register | Holiday sentinel
+        A14's part in the Owner text: A14 (AUDIT L3877)
+    E-41 [S] MATCH | not in the Audit Findings Register | Heartbeat and cron-alert file side
+        A14's part in the Owner text: A14 (AUDIT L3881)
+    G-12 [S] ISSUE | AGREED | Other final files written in place: candle CSV, W8 receipt, cron job list, the watcher lock
+        A14's part in the Owner text: A05 (candle CSV), A12 (receipt), A16 (job list), A14 (lock) (AUDIT L4143)
+    G-33 [D] MATCH | not in the Audit Findings Register | Alert-watcher attempts file
+        A14's part in the Owner text: A14 (AUDIT L4425)
+    G-34 [D] MATCH | not in the Audit Findings Register | Alert-watcher SMTP state
+        A14's part in the Owner text: A14 (AUDIT L4426)
+    G-35 [D] MATCH | not in the Audit Findings Register | Alert-watcher corrupt sentinel
+        A14's part in the Owner text: A14 (AUDIT L4427)
+
+  A04: 2
+    TT-08 [S] ISSUE | AGREED | The refresh anchors its token and accounts paths to the repository root but finds its heartbeat database, its holiday calendar and its Telegram
+        switch relative to the working directory
+        A14's part in the Owner text: A14 (the switch reader) (AUDIT L1586)
+    MO-17 [S] ISSUE | AGREED | The force close's "once per calendar day" lives only in memory and fires again after a restart past the configured time; three texts still
+        promise that it closes positions; it cancels without reading each order's status
+        A14's part in the Owner text: A13 and A14 for the callback (AUDIT L4007)
+
+  A05: 4
+    IR-14 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the refresh and the alias tool at runtime, the dump and the files of the legacy period, and each
+        run's environment
+        A14's part in the Owner text: A14 (the alert), A16 (the declaration and the heartbeat), A17 (the deployment), A20 (the pre-flight's launch) (AUDIT L2361)
+    IR-26 [S] MATCH | not in the Audit Findings Register | The cron entry: holiday skip, heartbeat and per-job alert
+        A14's part in the Owner text: A14 (the alert) (AUDIT L2380)
+    FB-03 [P] ISSUE | AGREED | Every soft failure ends with exit 0 and a SUCCESS heartbeat, as the 22-Jun-2026 policy states; the later F2 list (15-Jul-2026) recommends for
+        this job the functional criterion "ban list fetched (not the 404 fail-open fallback)", which the script never sets, and a day with no ban, a failed day and a day not
+        run look the same in the table
+        A14's part in the Owner text: A16 (the heartbeat helper, the officer), A14 (the notifier, the per-job alert policy) and A15 (monitoring), interface only (AUDIT L2876)
+    XC-12 [S] MATCH | not in the Audit Findings Register | Observability hand-offs: A05 code produces raw signals; the scheduled scripts report through the shared heartbeat
+        wrapper; the reporting is A15's and A16's
+        A14's part in the Owner text: A14 (the alerts) (AUDIT L3263)
+
+  A06: 1
+    PQ-09 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | the runtime and environment facts of the processor's intake (alerts sent, clock, versions, effective
+        settings, backlogs, call durations)
+        A14's part in the Owner text: A14 (the notifier) (AUDIT L3978)
+
+  A10: 1
+    AS-14 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Runtime of the protocols, the submission loop, persistence and the failure handler that does not survive
+        (A10-U-06 to A10-U-14)
+        A14's part in the Owner text: A14 (point 8) (AUDIT L1372)
+
+  A11: 3
+    RQ-50 [P] ISSUE | AGREED | After an accepted emergency order, a failure in the persist, registration or track step logs ERROR only and leaves the closing order partly or
+        wholly unrecorded while the trade is EXITING (ISSUE) (added at check: AU2 check C, proposed RQ-50; RESOLUTION 4)
+        A14's part in the Owner text: A14 (alert delivery, contract) (AUDIT L3986)
+    GT-51 [P] ISSUE | AGREED | The adoption prepass defers on a broker failure with an ERROR log and no alert, and the reconciler discards its result, while the module's Y4
+        text says a gather failure defers and alerts (ISSUE, with a MATCH part, latent) (added at check: AU5 check C, proposed GT-51; RESOLUTION 4)
+        A14's part in the Owner text: A14 (alert delivery: none here) (AUDIT L9278)
+    SH-57 [P] ISSUE | AGREED | The tracker's synchronous close runs on the live feed's single consumer thread, which also runs OP's exit-retry tick callback, so a slow close
+        delays the retry of a failed exit for every symbol (ISSUE, latent) (added at check: AU6 check C, proposed SH-57; RESOLUTION 4, 5.3)
+        A14's part in the Owner text: A14 (`notifier.send`, pointer only) (AUDIT L10191)
+
+  A12: 1
+    EQ-25 [P] ISSUE | AGREED | EOD's failed cancels, exits, promotions and position reads raise no alert of their own, and the daily summary names neither them nor the
+        positions left open
+        A14's part in the Owner text: A14 (the notifier, unchanged) (AUDIT L1089)
+
+  A13: 1
+    KE-45 [S] MATCH | not in the Audit Findings Register | The alert of a soft kill
+        A14's part in the Owner text: A14 (AUDIT L697)
+
+  A16: 2
+    CW-38 [S] MATCH | not in the Audit Findings Register | the ways out of a report
+        A14's part in the Owner text: A14 (both ways; with more than three waiting alert files the e-mail is a digest without the report's content (A14 (AUDIT L1121)
+    CW-40 [S] MATCH | not in the Audit Findings Register | the watchdog's place and time
+        A14's part in the Owner text: A17 (the units), A14 (the sending) (AUDIT L1123)
+
+  A17: 1
+    SE-31 [S] MATCH | not in the Audit Findings Register | one alert file for each CRITICAL of the monitor
+        A14's part in the Owner text: A14 (what the sender writes) (AUDIT L902)
+
+  A20: 1
+    NT-03 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Whether, when and with what result the phases ran, how long they took and which messages went out
+        A14's part in the Owner text: A14 (the sending) (AUDIT L469)
+    Checked and left out, because the Owner text is not theirs: A01 B-34 (a limits paragraph near it), A11 B-093 (a quotation of A10 AS-11).
+
+6. OTHER MENTIONS OF A14 (CROSS-REFERENCES ONLY)
+    - Open Issues Register, fields other than Owner: A09-62, A09-63 and A11-58 (Evidence); A03-45, already in section 3 (Next action and Resolution too);
+      A13-01 to A13-06 only by the range "A01 to A20".
+    - Two of the five mentions that the start count gave are not mentions of the topic: A08-36 does not name A14, and in A09-12 "item A14" is an item of a
+      question batch.
+    - A03-45: Rama's agreed Phase 2 input on an end-of-day operational report is carried to A16 and A14 and is "not to be raised again" (A03 record).
+    - A03 record: the question on Telegram and the alert files is A14's (P08a-S177 of the A03 STUDY). A05 record: the notifier belongs to A14, not to A15.
+    - The STUDY's inherited-items ledger completes this section by reading every line of the approved records that names A14 or its files.
+
+END

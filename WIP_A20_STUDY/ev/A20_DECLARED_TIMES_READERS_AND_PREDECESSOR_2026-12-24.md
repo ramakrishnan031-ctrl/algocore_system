@@ -41,7 +41,7 @@
 ## 3. The three tables without a writer (question 5)
 
 - PD-S016 FACT: SCH L1144-1194 creates `preflight_runs`, `preflight_check_results` and `preflight_autofix_log` (schema version 33; commit `165c845`, 21-Jun-2026). No code at the baseline writes them. A search through the whole history for an insert into each of the three tables finds test data of the dashboard only. This is recorded in A03 H-15.
-- PD-S017 FACT: the dashboard reads them as its source of readiness: DBR L1221-1280 (text L1224: "THIS IS THE AUTHORITATIVE READINESS SOURCE … written by the orchestrator"), L1432-1440, L3413-3426, L3444; SYH L451-475. With empty tables the readiness is shown as unknown: "no preflight run has been recorded for today" (SYH L465-474). The dashboard is A15's.
+- PD-S017 FACT: the dashboard reads them as its source of readiness: DBR L1221-1280, L1432-1440, L3413-3426, L3444; SYH L451-475. The text at DBR L1224-1226 says: "THIS IS THE AUTHORITATIVE READINESS SOURCE" and "written by the orchestrator". With empty tables the readiness is shown as unknown: "no preflight run has been recorded for today" (SYH L465-474). The dashboard is A15's.
 - PD-S018 FACT: so two records of the same thing were planned, and only the file was built: ORC writes the file, the dashboard reads the tables, and no program reads both.
 
 ## 4. The predecessor (question 10)

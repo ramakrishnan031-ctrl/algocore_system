@@ -1,0 +1,65 @@
+A01|C11|A|A20 holds copies of its own: the phase times and the window of HOOK, two ways to act without a calendar (ORC runs the phase, HOOK takes any weekday), its own path of the token file, and two limits for the clock.|PF-S004, PF-S005, PF-S048; RC-S004, RC-S009
+A01|C12|A|A phase started by HOOK inherits the environment of the trading program. Row 25 asks for three names, none of them the broker's; the broker session builds a name from the account label and answers "no session" when it is absent.|PF-S053; RC-S010, RC-S011, RC-S017
+A01|C32|R|HOOK adds no waiting time: it starts processes and does not wait for them.|PF-S047, PF-S049
+A01|S-44|C|No A20 file asks a scanner address; the operator script that the item names is A06's.|RC-S037; FI-S003
+A01|W-14|R|Re-read: started without waiting, output thrown away, not tracked; the list that HOOK returns is not used.|PF-S049, PF-S054
+A02|L-09|A|Row 26 reads the files with the ordinary call, which lets a repeated key pass; no row looks for repeated scanner names.|RC-S022
+A02|V-05|A|A block in group B becomes a FAIL in a row of weight WARN, so a warning; the comment in CSN says that only group A can block.|RC-S020
+A02|V-06|A|CSN adds one silent case of its own: strategies that cannot be loaded are left out without a word. A group without a finding is PASS.|RC-S020, RC-S021
+A02|V-07|A|Re-read: the call passes no list of symbols.|RC-S020
+A02|V-41|R|Re-read: one run of the auditor, seven rows.|RC-S020
+A02|V-42|R|The texts go into the report, the result file and the messages; Telegram shows the text of critical rows and only the names of warnings.|RC-S021; PF-S031, PF-S039
+A02|V-54|R|Row 28 and the seven rows show the loader's message.|RC-S020
+A02|F-07|A|Rows 46 and 48 read the file by themselves: a missing switch is a failure, missing hours fall back to fixed ones.|RC-S029
+A02|F-12|A|Row 24 is one of the lists: seven fixed names and the holiday file, copied from the predecessor.|RC-S017; PD-S020
+A02|F-13|A|Row 25 is one of the lists: three names.|RC-S017
+A02|F-16|A|The session reads the broker's key under a name built from the account label, not under the name that the accounts file holds.|RC-S010, RC-S011
+A02|K-11|A|Ports and the 90 % rule are fixed in the code; the rule can never act, because the capacity it needs is not supplied.|RC-S038, RC-S040
+A03|D-03|A|Two places of A20: the repair of the journal mode, and the queries of the state rows, which leave an empty file, in a dry run too.|RC-S006, RC-S008
+A03|D-05|A|Re-read: the database, state and engine rows open the file with write access and write no data; row 14 takes the write lock.|RC-S006, RC-S044
+A03|D-15|A|Re-read: the name is on the list of permitted repairs, and no check uses it; two more names are in the same position.|PF-S016
+A03|D-28|R|Re-read: no store is built and nothing migrates.|RC-S006
+A03|H-15|A|Re-read: no writer in the baseline or in its history; AFX says that ORC would write one of the tables.|PF-S022; PD-S016, PD-S017, PD-S018
+A03|N-36|R|Row 12 answers WARN when the database is older than the code, FAIL when it is newer.|RC-S006; PD-S024
+A03|U-05|A|Row 42 counts six states without a limit of date, so leftovers of the clean-up are critical every morning; the sets inside A20 differ too.|RC-S024, RC-S025
+A03|Y-04|A|No A20 row looks at the second database file.|RC-S006
+A03|G-06|A|Re-read: read, change and write without a lock; RUNNING is defined and never written.|PF-S032, PF-S037, PF-S051
+A03|G-07|A|Re-read: reading and writing of the file stand before the delivery and outside a try block.|PF-S035
+A03|G-17|A|Re-read: one line for each attempt; no reader, no removal.|PF-S022; PD-S014
+A03|G-24|A|Re-read: the screen text of a phase started by HOOK is thrown away; the other outputs remain.|PF-S053
+A03|G-58|A|Re-read: only a dry run leaves the file alone.|PF-S037
+A03|Z-50|R|Re-read: the name only.|PF-S016
+A04|CL-01|A|The package text says that broker calls go through the adapter only; BRK builds the library's client itself.|RC-S016
+A04|CL-12|A|A20's rule: the account label of the run and a key name built from it; without a value there is no session and four rows are skipped.|RC-S010, RC-S011
+A04|AU-30|A|A20 takes the sentence that the function returns after a failure as an address: a false change, or a false stored address.|RC-S012, RC-S013
+A04|TT-05|A|Re-read: 30 seconds in AFX, 120 seconds in BRK; the started program can work on after the second look.|PF-S019, PF-S021
+A04|TT-11|A|Row 16 compares the date of the file only.|RC-S009
+A04|TT-26|A|The token watcher is on the list of repairable services; a stopped one is started at the next Phase A.|PF-S024
+A04|CS-26|R|Re-read: profile, margins and orders are called directly.|RC-S010, RC-S045
+A04|RL-05|C|No A20 file asks for historical data.|RC-S045
+A04|RL-06|A|Four broker calls in one Phase A, without a limiter.|RC-S045
+A04|MO-25|A|Row 42 has a set of its own for active orders, rows 41 and 43 for trades.|RC-S025
+A05|IN-05|A|Row 17 looks at the file's date once a morning, before the declared refresh; it says nothing about what the running program holds.|RC-S015
+A05|IR-11|A|Row 17 looks at the date only; a new but wrong file is PASS.|RC-S015
+A05|IR-14|R|The repair starts the refresh under the name `python` from the current folder and drops its output; what happened on the machine is UNKNOWN.|PF-S021, PF-U02
+A05|IR-22|R|Row 17 reads the date of the finished file; a refresh in progress leaves the old one in place.|RC-S015
+A05|XC-02|A|The two started programs get the folder and the environment of the phase: of the declared line, or of the trading program.|PF-S021, PF-S053; PD-S002
+A06|WI-08|A|Row 62 asks the receiver once a morning and accepts 401; nothing of A20 asks later in the day.|RC-S037, RC-S041
+A06|WD-13|A|Re-read: both queue fields stay 0 and row 64 can never warn; the row is skipped when the page does not answer.|RC-S038
+A06|CK-10|A|Row 62 shows an answer on the machine itself and says "signals can arrive".|RC-S037
+A09|LR-09|A|Rows 56 and 57 take the first INIT line as the day's opening amount; with a carried position it holds the cash only.|RC-S033
+A09|LR-38|C|The capital rows take the day by the text of the run's date; they use neither the floor nor the carry of the start.|RC-S033, RC-S034
+A13|RV-01|A|Row 40 answers WARN for a kill of an earlier day and trusts the clearing at the start; its text says so.|RC-S026
+A13|RV-11|A|Row 40 answers WARN for an unreadable row and PASS for a missing one; the health page asked by row 54 counts an unreadable row as not in order.|RC-S026, RC-S031
+A16|SD-02|A|HOOK holds the times of Phases A and B and the end of the window as numbers of its own; row 17 and DLV name 09:00 and 09:20 in texts.|PF-S048, PF-S041; RC-S015; PD-S001
+A16|SD-11|A|Re-read: token and instrument program, by the name `python`.|PF-S021; RC-S036
+A16|SD-13|A|The predecessor still prints a declared line for itself; CSN and DLV speak of one report at 09:20.|PD-S022, PD-S023; PF-S041
+A16|JR-09|A|ORC ends with 0 on a holiday and writes nothing; the marker is that of a full run.|PF-S005; PD-S004
+A16|JR-12|R|The heartbeat name belongs to the predecessor, which writes it on success; the phases write none.|PD-S020, PD-S024
+A16|JR-14|A|The two programs started as repairs write their own rows as if the declared line had run; a phase leaves no trace of its starter.|PF-S021, PF-S053
+A16|CW-05|A|Re-read on A20's side: the overall fields hold the last phase; the three phase entries stay right and nobody reads them.|PF-S034; PD-S006, PD-S011, PD-S012
+A16|CW-15|A|Row 8 asks for `cron` from a program that `cron` starts; only HOOK can run it otherwise.|RC-S003
+A17|DD-02|A|Rows 4 and 58 are SKIPPED without the package, and SKIPPED counts as ready.|RC-S004; PF-S027
+A17|SE-01|A|Row 45 looks at the age of the state file only; a monitor whose questions get no answer is "fresh".|RC-S028
+A17|UN-04|A|A service that is not installed is a failure in rows 5 to 10, and the repair tries to start it.|RC-S002; PF-S024
+A17|DH-08|A|The same rows name missing services each morning; no row names a missing firewall rule, log-in setting or link.|RC-S002, RC-S005

@@ -46,7 +46,7 @@
 - PF-S021 FACT: the token and instrument repairs start `python` by name with a script path relative to the current folder (BRK L101-110), not the interpreter of the running program (`sys.executable`, which HOOK L63 uses). Which program that name finds on the machine is UNKNOWN (PF-U02).
 - PF-S022 FACT, audit: each attempt is one JSON line in `logs/preflight_autofix_<day>.jsonl`, relative to the current folder (AFX L46, L67-86); an error while writing is swallowed. The header says that the database table of version 33 "is written by the orchestrator once schema v33 lands" (L12-13); the table exists in SCH (L1183-1194) and no code writes it (PD-S016).
 - PF-S023 FACT: the run goes on after a failed, refused or timed-out repair; the next check follows (ORC L112-134). The one exception is PF-S018.
-- PF-S024 FACT: the repair of a service runs `sudo -n systemctl start <name>` (SVC L44-46) and judges by a second state query; "activating" counts as success (L28, L74). `sudo -n` never asks for a password; whether the account had that right on the machine is UNKNOWN (PF-U02).
+- PF-S024 FACT: the repair of a service runs `sudo -n systemctl start <name>` (SVC L44-46) and judges by a second state query; "activating" counts as success (L28, L74). `sudo -n` never asks for a password; whether the account had that right on the machine is UNKNOWN (PF-U02). The list holds the token watcher (SVC L85-92): a watcher that an operator has stopped is started again by the next Phase A (recorded in A04 TT-26).
 
 ## 4. How results are combined (question 4)
 

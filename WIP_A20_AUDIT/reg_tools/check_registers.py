@@ -33,7 +33,7 @@ heads = {m[1]: (k, m[2]) for k, l in enumerate(AUD) if (m := re.match(rf"##### (
 rows = [[c.strip() for c in re.split(r"(?<!\\)\|", l)[1:-1]] for l in a.split("\n") if re.match(rf"\| {X} \|", l)]
 chk("2 22 rows, 15 cells each, in the AUDIT's order", [r[0] for r in rows] == list(heads) == order11 and all(len(r) == 15 for r in rows) and len(rows) == 22)
 names = ["Intended behaviour and source", "Actual code path", "Actual behaviour and effective value", "Evidence", "Result and classification", "Severity or impact"]
-full = short = 0; e = []
+full = short = 0; e = []; eb = []
 for r in rows:
     k0, title = heads[r[0]]
     k1 = next(k for k in range(k0 + 1, len(AUD)) if AUD[k].startswith("#"))
@@ -49,14 +49,24 @@ for r in rows:
         else:
             full += 1
             if t != src: e.append((r[0], nm, "differs"))
-    for c, nm in ((r[2], "Area and flow"), (r[4], "Issue category")):
+    for c, nm in ((r[2], "Area and flow"), (r[4], "Issue category")):   # origin (b)
         src = next(l for l in AUD[k0:k1] if l.startswith(f"- **{nm}:** "))[len(f"- **{nm}:** "):].strip()
-        if un(c) != un(src): e.append((r[0], nm, "differs"))
-    if not un(title).startswith(un(r[3]) + " ("): e.append((r[0], "finding"))
+        if un(c) != un(src): eb.append((r[0], nm, "differs"))
+    if not un(title).startswith(un(r[3]) + " ("): eb.append((r[0], "finding"))
     t11 = next(l for l in AUD[s11:] if l.startswith(f"| {r[0]} | "))
-    if un([c.strip() for c in re.split(r"(?<!\\)\|", t11)[1:-1]][1]) != un(r[1]): e.append((r[0], "component", r[1]))
+    c11 = [un(c.strip()) for c in re.split(r"(?<!\\)\|", t11)[1:-1]]
+    if c11[1] != un(r[1]): eb.append((r[0], "component", r[1]))
+    if c11[2] != un(r[3]): eb.append((r[0], "finding, section 13", r[3]))
+    h = next(l for l in reversed(AUD[:k0]) if re.match(r"#{2,3} \d", l))
+    if r[5] != f"{re.match(r'#+ ([0-9]+(?:[.][0-9]+)?)', h)[1]}, {r[0]}": eb.append((r[0], "AUDIT record", r[5], h[:30]))
 chk("2 the \"actual behaviour\" cells of CH-06 and CH-07 are given in full", all(" (…) (AUDIT line" not in r[8] for r in rows if r[0] in ("CH-06", "CH-07")))
-chk(f"2 every field cell is the AUDIT's own words at its AUDIT line ({full} in full, {short} openings)", not e, e[:6])
+chk(f"2 (a) AUDIT text with its line: the 6 cells \"Intended behaviour and its source\" to \"Severity or impact\" of each of the 22 rows are the AUDIT's own words at the AUDIT line they give: {full + short} cells ({full} in full, {short} openings)", not e and full + short == 132, e[:6])
+chk("2 (b) from the AUDIT without a line: \"Finding ID\", \"AUDIT record\", \"Component\", \"Finding\", \"Area and flow\" and \"Issue category\" of each row equal the AUDIT's record and its section 13; none gives an AUDIT line", not eb and not any("AUDIT line" in c for r in rows for c in r[:6]), eb[:6])
+chk("2 (c) not AUDIT text: \"Raised with Rama\", \"Agreed treatment\" and \"Status\" of each row give no AUDIT line; their content is checked against the issue sheet, Rama's answers and the read-back in checks 3, 4 and 6", not any("AUDIT line" in c for r in rows for c in r[12:]) and all(ANS["DAY"] in r[12] and "read-back confirmed by Rama on " in r[12] for r in rows))
+hd = [c.strip() for c in next(l for l in a.split("\n") if l.startswith("| Finding ID |")).strip("|").split("|")]
+hb = next(l for l in a.split("\n") if l.startswith("**How this section is built:**")); pa, pb, pc = (hb[hb.index(x):hb.index(y)] for x, y in (("(a) ", "(b) "), ("(b) From", "(c) Not"), ("(c) Not", "The section is added")))
+org = ["a" if all(re.search(r"\(AUDIT line \d+\)$", r[k]) for r in rows) else "b" if k < 6 else "c" for k in range(15)]
+chk("2 the section's own description puts each of the 15 columns under the origin that its cells show: 6 (a), 6 (b), 3 (c)", "".join(org) == "b" * 6 + "a" * 6 + "c" * 3 and all((f"\"{h}\"" in {"a": pa, "b": pb, "c": pc}[o1]) and sum(f"\"{h}\"" in p for p in (pa, pb, pc)) == 1 for h, o1 in zip(hd, org)) and "every field cell" not in a, list(zip(hd, org)))
 # 3 treatments against the sheet and Rama's answers
 cov = {m[1]: re.findall(X, m[2]) for m in re.finditer(r"Rama's treatment for (G\d+) .*\n  Covers: ((?:.*\n)+?)(?=\n|-{20}|={20}|END|\Z)", S2 + "\n" + S3)}
 chk("3 the sheet's 6 groups hold 19 findings, each once; the answers name every group", len(cov) == 6 and sum(map(len, cov.values())) == 19 and len({i for v in cov.values() for i in v}) == 19 and set(ANS["TREAT"]) == set(cov), {g: len(v) for g, v in cov.items()})

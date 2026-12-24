@@ -3,7 +3,7 @@ import sys, hashlib, re
 K, F, NEW, CD, AT, HM, OUT = sys.argv[1:8]
 rd = lambda p: open(p, encoding="utf-8").read(); sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 C = "/home/user/a20/reg/commit/"; P = C + "package/"; k, f = rd(K), rd(F)
-D = P + "A20_REGISTERS_COMMIT_EXACT_DIFF_FROM_2a64280b_2026-12-24.txt"
+D = P + "A20_REGISTERS_COMMIT_EXACT_DIFF_REV1_FROM_2a64280b_2026-12-24.txt"
 RV = "/mnt/project-files/a20/registers/chatgpt/" + sys.argv[8]
 assert k.strip().endswith("RESULT: PASS") and f.strip().endswith("RESULT: PASS") and "FAIL" not in k + f
 assert all(f"K{n} PASS" in k for n in range(10)) and all(f"F{n} PASS" in f for n in range(7)) and NEW in k and NEW in f

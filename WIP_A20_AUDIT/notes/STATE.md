@@ -51,6 +51,10 @@
   validator PASS, rehearsal PASS. Four files with Rama for ChatGPT (a20/registers/review_v1/). WAITING for ChatGPT's PASS; then a card to Rama; then
   bash /home/user/a20/reg/tools/run_commit.sh <full diff sha>; then mk_post_push_report.py.
 
+- 24-Dec 17:51 IST CHATGPT: register diff NOT PASS, one wording correction (origin of the table cells). REVISION 1 SENT 17:55 IST: diff 331a27e2, tree 83e07069, message unchanged
+  (625f51b4); own check 46 of 46; files a20/registers/review_rev1/. Next as before: PASS, card, run_commit.sh <full diff sha>, report.
+- LATER (proposed to ChatGPT, not decided): the same sentence in the committed AFR sections of A12, A13, A16, A17 (lines 2361, 2500, 2590, 2684), a similar one in A06 to A11.
+
 ## What is left
 1. Rama's answer to the helpers card: NONE (24-Dec-2026, 16:29 IST). The package was built with it (diff 253a114d, tree f9c3581b) and sent to Rama at 16:31 IST:
    five files in /mnt/project-files/a20/audit/chatgpt_package/. WAITING for ChatGPT's step-7 review (two verdicts), which Rama brings.

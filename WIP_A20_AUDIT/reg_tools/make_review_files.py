@@ -6,8 +6,8 @@ AF,OF,TF="AUDIT_FINDINGS_REGISTER_2026-11-06.md","OPEN_ISSUES_REGISTER_2026-11-0
 rd=lambda p: open(p,encoding="utf-8").read()
 sha=lambda p: hashlib.sha256(open(p,"rb").read()).hexdigest()
 TREE=rd(C+"TREE.txt").strip()
-D="A20_REGISTERS_COMMIT_EXACT_DIFF_FROM_2a64280b_2026-12-24.txt"; N="A20_REGISTERS_NEW_TEXT_READING_COPY_2026-12-24.md"
-V="A20_REGISTERS_VALIDATION_RESULTS_2026-12-24.txt"; Q="A20_REGISTERS_COMMIT_REVIEW_REQUEST_2026-12-24.txt"
+D="A20_REGISTERS_COMMIT_EXACT_DIFF_REV1_FROM_2a64280b_2026-12-24.txt"; N="A20_REGISTERS_NEW_TEXT_READING_COPY_REV1_2026-12-24.md"
+V="A20_REGISTERS_VALIDATION_RESULTS_REV1_2026-12-24.txt"; Q="A20_REGISTERS_COMMIT_REVIEW_REQUEST_REV1_2026-12-24.txt"
 d=rd(P+D); open(O+D,"w",encoding="utf-8").write(d); assert sha(O+D)==sha(P+D)
 out=["# READING COPY OF THE NEW TEXT (not a repository file)","","The same new text as in the exact diff, without the long revision-history lines, each part with its place. The exact diff governs.",""]
 for f,tag in ((AF,"Eighty-seventh version"),(OF,"Ninety-sixth version")):
@@ -37,9 +37,10 @@ open(O+N,"w",encoding="utf-8").write("\n".join(out))
 cl=lambda s: s.replace(C+"scratch","<REPO>").replace(C+"package","<PACKAGE>")
 chk=rd(P+"check_registers.txt"); np=chk.count("PASS ")-0
 reh=rd(P+"rehearsal.txt")
-vt=("VALIDATION RESULTS FOR THE A20 REGISTER CHANGE, 24-Dec-2026 (run on the exact tree "+TREE[:8]+"; 3 files changed, all modified)\n\n"
+vt=("VALIDATION RESULTS FOR THE A20 REGISTER CHANGE, REVISION 1, 24-Dec-2026 (run on the exact tree "+TREE[:8]+"; 3 files changed, all modified)\n\n"
   "=== 1. CLAUDE'S CHECK OF THE CHANGE (check_registers.py; it does not use the builder's code)\n"+cl(chk)+
-  "\n=== 2. IDENTIFIER SCAN OF THE REGISTER FOLDER\n"+cl(rd(P+"scan_registers.txt"))+"\n=== 3. PROJECT VALIDATOR (95 checks)\n"+cl(rd(P+"validator.txt")))
+  "\n=== 2. IDENTIFIER SCAN OF THE REGISTER FOLDER\n"+cl(rd(P+"scan_registers.txt"))+"\n=== 3. REVISION 1 AGAINST THE VERSION YOU REVIEWED (compare_v1.py)\n"+rd(P+"compare_v1.txt")+"\n=== 4. PROJECT VALIDATOR (95 checks)\n"+cl(rd(P+"validator.txt")))
+assert "RESULT: PASS" in rd(P+"compare_v1.txt")
 assert "/home/" not in vt, [l for l in vt.split("\n") if "/home/" in l][:3]
 open(O+V,"w",encoding="utf-8").write(vt)
 assert reh.count("RESULT: PASS")==2 and "FAIL" not in reh
@@ -49,11 +50,32 @@ msg=rd(C+"MESSAGE.txt")
 import re, runpy
 ANS=runpy.run_path(sys.argv[3]); SPLIT=runpy.run_path("/home/user/a20/reg/tools/split.py")["split"](ANS); RB=sys.argv[4]
 full,short=re.search(r"\((\d+) in full, (\d+) openings\)",chk).groups()
-req=f"""A20 STEP 8 REGISTER COMMIT - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND SHA-256 LIST
+req=f"""A20 STEP 8 REGISTER COMMIT, REVISION 1 - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND SHA-256 LIST
 Date: {ANS['DAY']}, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
-Basis: your review of 24-Dec-2026 (PUSH VERIFIED for 2a64280b; issue sheet PASS; your P7 on the sequence) and D-72, M4.
+Basis: your exact-diff review of 24-Dec-2026 (NOT PASS, one required correction; sha256 47f16ced...) and D-72, M4.
 Nothing is committed or pushed; algocore_system main stands at
 {BASE}.
+
+0. YOUR REQUIRED CORRECTION, AND WHAT CHANGED
+You are right: the sentence "every field cell gives the AUDIT's own words, with its AUDIT line" held for 6 of the 15 columns only.
+Corrected in all three places that you name, with the distinction that you ask for:
+- Register, "How this section is built": the cells now stand under three origins, (a) AUDIT text with its line, (b) from the AUDIT
+  without a line number, (c) not AUDIT text. One difference from your example wording: it says that each AUDIT-derived cell gives
+  its AUDIT line. Component, Finding, Area and flow and Issue category come from the AUDIT too but give no line, so they
+  stand apart as (b). The last sentence now says that the AUDIT record governs the cells of (a) and (b).
+- This request, section 3, and the validation results, check 2: the same distinction.
+- The check itself: before, one check compared the (a) and (b) cells with the AUDIT and called them "every field cell"; it never
+  tested the (c) cells as AUDIT text. Now (a), (b) and (c) are checked and named apart, and a new check compares the section's
+  own description with what the 15 columns really hold. The (c) cells are compared with the sheet and Rama's answers, as before.
+- The revision-history sentence of the same register said that the entries were taken "by program from its record blocks"; it now
+  says this of the cells of AUDIT text only.
+Nothing else changed: two lines of the Audit Findings Register differ from the version you reviewed; the Open Issues Register, the
+Topic Completion Register and the commit message are byte-identical to it (validation results, part 3).
+For your decision, not changed here: the same sentence stands word for word in the committed sections of A12, A13, A16 and A17 of
+this register (lines 2361, 2500, 2590 and 2684 at 2a64280b), whose tables have the same 6, 6 and 3 columns; the sections of
+A06 to A11 have a similar sentence ("each field cell"), which Claude has not examined further. Claude's proposal:
+leave them out of this commit, which changes no earlier topic's entry, and correct those sentences later in one separate,
+reviewed change, if you and Rama agree.
 
 1. FILES (four with this one; SHA-256)
 {sha(O+D)}  {D}
@@ -79,9 +101,14 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
 - 22 rows, in the AUDIT's order: 19 ISSUE rows with the status "T1 AGREED — CARRIED FORWARD TO PHASE 2"; 3 UNKNOWN / NOT
   ESTABLISHED rows without treatment (NT-03, CH-10, FX-04). The 42 MATCH items and the ten observations of the AUDIT's
   section 7.6 are not entered.
-- Every field cell is the AUDIT's own text with its AUDIT line at 2a64280b: {full} cells in full; {short} long
-  intended-behaviour or actual-behaviour cells give the opening, marked "(...)", as in the A17 section. For CH-06 and CH-07,
-  which your first review narrowed, the actual-behaviour cell is given in full.
+- Where the cells of the 22 rows come from (15 columns):
+  (a) AUDIT text with its AUDIT line at 2a64280b, 6 columns, 132 cells: intended behaviour, code path, actual behaviour,
+      evidence, classification and severity. {full} cells in full; {short} long intended- or actual-behaviour cells give the opening,
+      marked "(...)". For CH-06 and CH-07, which your first AUDIT review narrowed, the actual-behaviour cell is given in full.
+  (b) From the AUDIT without a line number, 6 columns: finding ID, AUDIT record, component, finding, area and flow, issue
+      category; equal to the record and to the AUDIT's section 13.
+  (c) Not AUDIT text, 3 columns: "Raised with Rama", "Agreed treatment (Phase 2 input), or OPEN" and "Status"; from the combined
+      issue sheet, Rama's answers and the confirmed read-back.
 - T1 has the wording that you gave for A17 (REQUIRED-01 of that review); on what the agreement means, the treatment text quotes
   Rama's own sentences (section 1 of the answers file, read back and confirmed).
 - "A20 treatment decisions" holds the 6 groups and your 6 recommendations word for word, marked CARRIED FORWARD - NOT APPROVED.
@@ -107,7 +134,7 @@ changes; the ten inherited entries keep their IDs, owners and statuses.
 ----------------------------------------------------------------------
 {msg}----------------------------------------------------------------------
 
-7. CHECKS ON THE EXACT TREE {TREE[:8]}
+7. CHECKS ON THE EXACT TREE {TREE[:8]} (all run again for Revision 1)
 - Project validator: 95 checks, PASS, 0 failed. Identifier scan of the register folder: 5 files, 0 findings.
 - Claude's own check of the change, written apart from the script that built it: {npass} of {npass} PASS. No helper was used.
 - The commit and the post-push checks were rehearsed on a throwaway local copy: all steps PASS. The real repository was not

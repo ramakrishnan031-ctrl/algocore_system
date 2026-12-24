@@ -93,7 +93,7 @@
 - Package: /mnt/project-files/a20/m5/package_rev1/ (record 3f7b30cf, exact diff 60a3ac30, request). All checks pass. WAITING for ChatGPT's focused review.
 - After its PASS: one card to Rama for P1, P2 and the package approval; then the approval commit (D-73 also records this direction).
 
-## 24-Dec-2026 18:55 IST - STEP 12 PASSED; WAITING FOR RAMA'S PACKAGE APPROVAL CARD
+## 24-Dec-2026 18:52 IST - STEP 12 PASSED; WAITING FOR RAMA'S PACKAGE APPROVAL CARD
 - ChatGPT 18:48 IST: Revision 1 PASS, complete package PASS, one MINOR wording (23.2, second condition), P1 (a) and P2 (a) advised.
 - Card to Rama 18:48 IST (cmsg_017NEqp8H71QAt8oUMDxyZhrN3Z9B5EByAf3177cC9Qh85): approve with the wording fix (recommended) / exactly as it stands / not yet.
 - Approval change built in m5/approval (cfg.py with PENDING = True; tools/). After the answer: set HHMM, ANSWER, HOW, PENDING = False; bash tools/build_package.sh ../cfg.py from tools/; python3 -I -B ../requests/approval_request.py ../approval/cfg.py. For "exactly as it stands": take the wording replacement and its mentions out of build_approval.py, check_approval.py, mk_message.py, approval_request.py.

@@ -216,7 +216,7 @@ The position on the date of this version, for the review and the decision. A17 i
 | Every issue found is raised with Rama, with its agreed treatment or OPEN status recorded | met: 41 with the T1 treatment agreed, none OPEN; five questions and five readings OPEN (sections 14, 18, 19) |
 | Study and audit are reconciled | met: section 9.3; the 23 corrections and additions applied (section 6.2) |
 | Unknown and open questions are recorded | met: sections 8, 12, 19 and 21 |
-| ChatGPT has reviewed every file of the package | not yet: step 12 |
+| ChatGPT has reviewed every file of the package | not yet complete: step 12. The first version was reviewed on 24-Dec-2026 and not passed on one point of this record (M5-01); the nine other files passed. Revision 1 corrects the point and goes back for the review |
 | Rama has approved the final document | not yet: step 13 |
 | The approved document is committed and ChatGPT has verified the commit | not yet |
 | The topic status is updated | not yet: with the approval commit and the closure commit (D-61, clarification 5; D-70, D2) |

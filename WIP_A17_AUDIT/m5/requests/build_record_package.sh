@@ -14,5 +14,5 @@ mkdir -p $B/scan; cp $O/rec.md $B/scan/
 ( python3 -I -B /home/user/a17/apkg/tools/scan.py $B/scan > $O/scan.txt 2>&1 || true ) &
 wait
 tail -1 $O/check.txt; tail -1 $O/labels.txt; tail -1 $O/validator.txt; tail -1 $O/scan.txt; rm -rf "${B:?}"
-python3 -I -B $H/package_request.py $1 $2 $O/rec.md $ISO
+python3 -I -B $H/rev1_request.py $1 $2 $O/rec_v1.md $O/rec.md $ISO </dev/null
 sha256sum $O/rec.md

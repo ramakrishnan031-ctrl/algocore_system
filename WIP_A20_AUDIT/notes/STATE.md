@@ -36,3 +36,19 @@ Prefixes (0 uses before): TR trust of the result; NT hidden or not notified; CH 
   2.7 OFF/CRR/SCH/DBR/SYH/LOG 150-165; 2.8 commit messages 170-195; 2.9 SMAP/PTH/CGU 200-209; 2.10 approval folder 210-214; 2.11 audit notes 220-239; 2.12 tests 240-255; 2.13 Rama 260-275.
 - Source short form `CM:<hash8>` = message of that commit, lines counted from the title (files in /home/user/a20/audit/cm).
 - Notes for AUDIT section 9: FI's "last change" uses author dates; CW-05 handling; RC-U02 (a text names 10-Aug-2026).
+
+## State 24-Dec-2026, 14:21 IST
+- Done and saved: intent sources (186 rows, 0 problems; IS-101 still to add), part TR (TR-01 to TR-03, TR-30 to TR-36), part NT (NT-01, NT-02, NT-03 UNKNOWN, NT-30 to NT-35).
+- UNKNOWN record on runs/messages is NT-03 (the drafts point to it). UNKNOWN record on values and packages is CH-09: renumber if needed (tr drafts name it).
+- Conflicts used in drafts (write ic/ic.txt): IC-01 RPT comment "worst across the phases run so far" against "(this phase's view)" (IS-037, 034, 051);
+  IC-02 SKIPPED "not applicable" (IS-010) against "could not look" (IS-070, 078, 248) and "UNKNOWN NEVER READS AS READY" (IS-155);
+  IC-03 daily warnings wanted (IS-082, 088, 173, 212, 244) against "nag forever"/"alert fatigue"/"permanent WARN" (IS-221, 225, 182, 228);
+  IC-04 where the Config Sanity rows are seen (IS-050, 091, 158, 181, 206, 207, 220) against "sentinel-only" (IS-051, 176, 232).
+  Planned: Phase A "while the app is DOWN" (IS-005, 012, 072, 200) vs 08:15 start (IS-185, 229, 233, 115); "MIS should be flat overnight" (IS-095) vs carried positions
+  (IS-118, 134, 183); memory checks "live in Phase B" (IS-096, 004) vs "not built" (IS-112); broker calls through the adapter only (IS-006) vs own probe (IS-027, 078);
+  whitelist vs "ZERO implementers" (IS-033, 096, 237).
+- Second look (NT-02), facts found at the code: AFX L150 has no try; row 13 db_journal_mode raises for a file that is no database (library alone tried on a scratch file);
+  row 17 kite_instruments_fresh raises when nse_holidays_<year>.yaml is missing (BRK L96 outside the try; holiday_guard raises FileNotFoundError), so the promised
+  fallback to calendar days (BRK L84-86) works only when the module cannot be imported. Record of its own in part CH. A02 L-01 (AUDIT L213-224) has the missing
+  2027 file for load_all (ISSUE, (d) fails there: a required file must stop the boot).
+- Broker, services etc. facts for CH: see STUDY evidence RC; carried positions: SYC L142, L198, L283; eod_squareoff L23, L34 (DELIVERY left open).

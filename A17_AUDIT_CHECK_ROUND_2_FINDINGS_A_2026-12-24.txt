@@ -65,6 +65,8 @@ WHAT WAS CHECKED WITHOUT A FINDING
 - Every changed sentence of sections 5 and 6 and of the intent rows of this part against its source at 970aabf3: the five units, INS, LRT, UPT, POST, PRE, PCM, MHG, SSC, DAS, DPF, TCA, TRD,
   TCS and the token watcher's script read whole; the premarket checks, the evening check, the control tower, the cron officer, the store, the heartbeat module, the end-of-day summary and
   the operator's guide at the cited lines; the history of the two hooks, of the trading unit and of the square-off file by git log and git show on the named file.
+- The sentences of sections 5 and 6 against the UL and HD statements that they cite, with their labels; in every ISSUE record the labels of the result equal those of the body (own script)
+  (except A2-010, A2-013 to A2-015).
 - UN-37: the trading unit's line, the message of 2f67bb8, A01 C4, A04 TT-15. UN-01 is named only where its withdrawal is explained (L54, L1218).
 - The quotations of all 194 intent rows against the cited lines (own script; in IS-049 the sign | is written as /, IS-131 read in the .docx); the column "Cited by" of the 194 rows and "Recorded in" of the 18 conflicts against the AUDIT: no difference.
 - The 21 records of sections 5 and 6: eleven fields each; title, result, category, owner and the field for Rama equal section 12. The lists 5.4 and 6.4 equal the records. The figures of

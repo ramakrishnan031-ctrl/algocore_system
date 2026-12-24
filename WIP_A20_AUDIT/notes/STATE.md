@@ -43,6 +43,10 @@
 - Register tools ready and tried with test words (reg_tools/ here; run from /home/user/a20/reg/tools): answers.py with Rama's words (keys as answers_DRAFT.py, plus RBQ, RBIC, REQ)
   -> readback.py -> his confirmation -> build_register_package.sh answers.py -> make_review_files.py OUTDIR HH:MM ANSWERS READBACK -> ChatGPT -> card -> run_commit.sh SHA.
 
+- 24-Dec 17:40 IST RAMA ANSWERED (file f24033de, a20/issue_sheet/answers/): T1 for G1 to G6; Q-01 to Q-03 OPEN; KD-1 OPEN; ChatGPT's recommendations and suggestions
+  accepted as Phase 2 inputs only; five IC unresolved, no OIR entries. Read-back 2d50cf7b (a20/issue_sheet/readback/) sent with a card; WAITING for the confirmation. The register
+  change may be prepared only AFTER it (Rama's file, section 6). readback.py now quotes the file. To do then: answers.py; MEAN in build_registers.py = Rama's own sentence.
+
 ## What is left
 1. Rama's answer to the helpers card: NONE (24-Dec-2026, 16:29 IST). The package was built with it (diff 253a114d, tree f9c3581b) and sent to Rama at 16:31 IST:
    five files in /mnt/project-files/a20/audit/chatgpt_package/. WAITING for ChatGPT's step-7 review (two verdicts), which Rama brings.

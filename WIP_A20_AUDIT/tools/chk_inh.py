@@ -1,20 +1,23 @@
-# compare inh_a / inh_r with the ledger's dispositions
+# compare inh_a / inh_r with the ledger's dispositions (A20): python3 -I -B tools/chk_inh.py LEDGER
 import re,sys
 H=open(sys.argv[1],encoding='utf-8').read()
-def sec(a,b): 
+def sec(a,b):
     i=H.index(a); return H[i:H.index(b,i)]
 led={}
-for a,b,c in (('## 2.','## 3.',1),('## 3.','### 3.1',0),('## 4.','## 5.',1),('### 5.1','## 6.',1)):
+for a,b in (('## 2. The 65','## 3.'),('## 4. The 19','### 4.1')):
+    k=0
     for l in sec(a,b).splitlines():
-        x=[y.strip() for y in l.strip().strip('|').split(' | ')]
-        if len(x)>5 and x[-1].strip(' |') in 'ARC' and x[-1]: led[x[c]]=x[-1].strip(' |')
-n={k:sum(v==k for v in led.values()) for k in 'ARC'}; print('LEDGER sections 2-4',len(led),n)
+        if not re.match(r'\| \d+ \|',l): continue
+        x=[y.strip() for y in l.strip().strip('|').split(' | ')]; d=x[-1].strip(' |'); assert d in 'ARC',l[:80]
+        assert x[1] not in led,x[1]; led[x[1]]=d; k+=1
+    print(a,k)
+led['A17 SE-11']='A'
+n={k:sum(v==k for v in led.values()) for k in 'ARC'}; print('LEDGER',len(led),n)
 def items(p):
-    o=set()
-    for l in open(p,encoding='utf-8'):
-        k=l.split(' | ')[0].strip(); t=k.split(' ')[0]
-        for m in ([k] if re.match(r'A\d\d-\d\d$',k) else [t+' '+z for z in re.sub(r'^A\d\d ','',k).split(', ')]): o.add(m)
-    return o
+    o=[l.split(' | ')[0].strip() for l in open(p,encoding='utf-8') if l.strip()]
+    d=[x for x in o if o.count(x)>1]
+    if d: print('DOUBLE',p,sorted(set(d)))
+    return set(o)
 A,R=items('tpl/inh_a.txt'),items('tpl/inh_r.txt')
 print('A missing',sorted(k for k,v in led.items() if v=='A' and k not in A)); print('A extra',sorted(k for k in A if led.get(k)!='A'))
 print('R missing',sorted(k for k,v in led.items() if v=='R' and k not in R)); print('R extra',sorted(k for k in R if led.get(k)!='R'))

@@ -17,7 +17,7 @@
 - **Intended behaviour and source:** "After a fix, the SAME check is re-run; the CRITICAL only clears if the re-check returns PASS or WARN" (IS-030); "token file exists/fresh (+auto-refresh fix)" names one repair for both token rows (IS-079). No source speaks of the rows that rest on the same thing. HISTORICAL.
 - **Actual code path:** ORC L102-134; AFX L147-153; BRK L166-205, L417-428.
 - **Actual behaviour and effective value:** FACT: row 15 asks whether the token file is there, row 16 whether it is of today; only row 16 has the repair. The declared clean-up removes the file every day at 05:00, so after a failed refresh of 08:15 it is missing at 08:30, not old. Row 15 is then FAIL with weight CRITICAL; row 16 may bring the file and is AUTOFIXED; row 15 is not asked again. Phase A is `CRITICAL_FAILURE`, and its message says "token file missing" about a file that is there. Rows 20 to 23 stay without a session in the same way (CH-01).
-- **Evidence:** RC-S047, RC-S010; PF-S017; CRON L43; A04 TT-27.
+- **Evidence:** RC-S008, RC-S010, RC-S047; PF-S017; CRON L43; A04 TT-27.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, the contract asks for the same check only. Not given.
 - **Severity or impact:** not minor: a false critical message on the very morning on which the repair worked, and a status that cannot be told from a morning on which it did not. Phase B asks for the token again and can then be clean.
 - **Owner:** A20; A04 (the token's file and its clean-up).
@@ -29,7 +29,7 @@
 - **Issue category:** failure handling (examined: weakness).
 - **Intended behaviour and source:** "Every attempt is audited" (IS-031); a repair that is too slow is reported as "FAILED(timeout)" (IS-032). HISTORICAL.
 - **Actual code path:** ORC L112-134; AFX L67-86, L137-153; RPT L33-42, L146-150, L228-230.
-- **Actual behaviour and effective value:** FACT: after a failed repair the row keeps its first text, with a mark that a repair was tried and failed. The reason, the state after the repair and the text of the second look are in the audit file alone, which no program reads (A03 G-17). FACT: a refusal, in a dry run or for an action that is not on the list, is in no text of the report; the log keeps the bare words "preflight.autofix.refused" (LG-01).
+- **Actual behaviour and effective value:** FACT: after a failed repair the row keeps its first text, with a mark that a repair was tried and failed. The reason and the state after the repair are in the audit file alone, which no program reads (A03 G-17); the text of the second look is kept nowhere. FACT: a refusal, in a dry run or for an action that is not on the list, is in no text of the report; the log keeps the bare words "preflight.autofix.refused" (LG-01).
 - **Evidence:** PF-S020, PF-S022.
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, no source promises the reason in the report. Not given.
 - **Severity or impact:** minor: status and alert are the same; the reader does not see whether the time ran out or the program failed.

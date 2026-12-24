@@ -34,7 +34,7 @@ All lines are at `970aabf3`. A declared line, a check, a permitted repair, the n
 ### 1.5 Method
 
 - The seven steps of Document 08, section 6: from the STUDY's statements to the sources of the intent in every family of Document 04, section 5.1; every route of a phase; limits and constants; every kind of Document 04, section 5.3; then a result with every field of section 5.4.
-- The intent-sources file was written first. Then the parts followed ChatGPT's five priorities, from the trust in the result to logs and texts; the STUDY's twelve groups and its points served as the list of coverage (sections 2.2 and 2.5). A point is not a finding: each was tested against its sources, and four of the 25 gave no ISSUE of their own (PF-P04, PD-P02, PD-P03 and the inherited ones, PI-P01 and PI-P02, apart).
+- The intent-sources file was written first. Then the parts followed ChatGPT's five priorities, from the trust in the result to logs and texts; the STUDY's twelve groups and its points served as the list of coverage (sections 2.2 and 2.5). A point is not a finding: each was tested against its sources. Three of the 25 gave no ISSUE (PF-P04, PD-P02, PD-P03), and two are about the method (PI-P01, PI-P02).
 - The lines on which a record rests were read again at the baseline for this AUDIT. Read-only scripts checked the {{N_IS}} rows of the intent-sources file against the lines they name and every quotation in the records against the text of the source files, and made the counts, the "Cited by" column and the tables of sections 2, 4, 13 and 14.
 - Two small tests of the database library, with files of Claude's own, support NT-02 (a file that is no database makes every question an error; a file with a good head and a damaged later page answers). No code of the legacy system took part in them.
 - Claude did the fieldwork and wrote both files. The drafts were saved to the temporary branch `wip/a20-audit` after each part; that branch is never merged (D-17). The check: section 15.1.
@@ -56,7 +56,7 @@ All lines are at `970aabf3`. A declared line, a check, a permitted repair, the n
 
 ### 1.8 Security
 
-The project's rule, word for word: "Never write passwords, API secrets, tokens, TOTP secrets or other credential values into any file; name the type and location only." No credential value, account label, address or machine path is written. D-07 is in force: no credential or security investigation was made. That some rows carry data of the account and the machine into the report is a fact of the STUDY (RC-S046); no result is given on it here.
+The project's rule, word for word: "Never write passwords, API secrets, tokens, TOTP secrets or other credential values into any file; name the type and location only." No credential value, account label, address or machine path is written. D-07 is in force: no credential or security investigation was made (FI-S030). That some rows carry data of the account and the machine into the report is a fact of the STUDY (RC-S046); no result is given on it here.
 
 ## 2. Coverage
 
@@ -105,9 +105,9 @@ PI-P02 names thirteen statements for which the STUDY found no earlier record and
 ## 3. Sources of the intent (summary)
 
 - The intent-sources file holds {{N_IS}} rows in {{N_FAM}} groups, {{N_IC}} conflicts and Rama's recorded intent. Numbers between the groups are not used. The rows take the texts that state an intent, a rule or an expectation; left out are reports that only repeat one.
-- **What the sources agree on:** the pre-flight only reports and never holds back the trading program; it runs in three phases on every trading day; a repair may touch only the database and the operating system, by a fixed list, and never in a rehearsal; a critical phase is reported at once by e-mail, and by Telegram outside the ban; a missing verdict is never "ready"; a missed phase is started again by the hook.
+- **What the sources agree on:** the pre-flight only reports and never holds back the trading program; it runs in three phases on every trading day; a repair is made only when it stands on a fixed list, and never in a rehearsal; a critical phase is reported at once by e-mail, and by Telegram outside the ban; a missing result file is never "ready"; a missed Phase A or B is started by the hook.
 - **Where they differ, and the code follows one side or none:** what the overall status of the result file is (IC-01); what SKIPPED may stand for (IC-02); whether a warning that comes every day is wanted (IC-03); where the warnings of Phase A are seen (IC-04); what a position or a margin in the morning means (IC-05); whether the checks of the program's memory exist (IC-06); whether Phase A comes before or after the start of the program (IC-07); what the list of repairs may hold (IC-08); how the broker is asked (IC-09).
-- **Where no source was found:** a time limit for a check or a phase (PF-S015); how the alarm of a changed address ends (CH-03); what is to happen to the other rows after a repair (FX-02). The specification that the code names ("spec", "Fork 1", "Fork 2", "Diary #1") is not in the repository (FI-S043).
+- **Where no source was found:** a time limit for a check or a phase (PF-S015); how the alarm of a changed address ends (CH-03); what is to happen to the other rows after a repair (FX-02). The texts themselves are listed in the STUDY (FI-S040 to FI-S042). The specification that the code names ("spec", "Fork 1", "Fork 2", "Diary #1") is not in the repository (FI-S043).
 
 ## 4. Inherited items: A20's side
 

@@ -54,14 +54,15 @@ for k,t in ev.items():
 pts=rows('tpl/points.txt'); have={r[0] for r in pts}
 G['T_POINTS']=tab(['Point or item','A20 record'],pts)
 print('POINTS NOT IN TABLE',sorted(allpts-have),'EXTRA',sorted(have-allpts))
-ptxt=' '.join(' '.join(r[1:]) for r in pts); _np=[r for r in order if r not in ptxt]; G['NOPOINT']=', '.join(_np[:-1])+' and '+_np[-1]
+xr=lambda t: re.sub(r'\b(TR|NT|CH|FX|LG)-(\d\d) to (?:\1-)?(\d\d)\b',lambda m:' '.join('%s-%02d'%(m.group(1),i) for i in range(int(m.group(2)),int(m.group(3))+1)),t)
+ptxt=xr(' '.join(' '.join(r[1:]) for r in pts)); _np=[r for r in order if r not in ptxt]; G['NOPOINT']=', '.join(_np[:-1])+' and '+_np[-1]
 G['T_QUESTIONS']=tab(['No.','Subject','Records'],rows('tpl/questions.txt'))
 rw=rows('tpl/rows.txt'); cov=[]
 for r in rw:
     a,_,b=r[0].partition('-'); cov+=list(range(int(a),int(b or a)+1))
 if cov!=list(range(1,65)): print('ROWS NOT COVERED ONCE',cov)
-G['T_ROWS']=tab(['Rows','What they look at','Records'],[[r[0].replace('-',' to '),r[1],r[2]] for r in rw])
-rtxt=' '.join(r[2] for r in rw); print('CH/other records without a row',[r for r in order+sorted(mat) if r[:2]=='CH' and r not in rtxt])
+G['T_ROWS']=tab(['Rows','What they look at','Records'],[[(r[0].replace('-',' and ') if '-' in r[0] and int(r[0].split('-')[1])==int(r[0].split('-')[0])+1 else r[0].replace('-',' to ')),r[1],r[2]] for r in rw])
+rtxt=xr(' '.join(r[2] for r in rw)); print('CH/other records without a row',[r for r in order+sorted(mat) if r[:2]=='CH' and r not in rtxt])
 oirt=rows('tpl/oir.txt'); G['T_OIR']=tab(['Entry','Row of the sources','What A20\'s files do','A20 record'],oirt); assert len(oirt)==10; G['T_CHECKS']=tab(['To be checked','Records'],rows('tpl/checks.txt'))
 # kinds
 K=['intended against actual','logic and calculation','flow and state','failure handling','consistency across components','weakness']
@@ -156,7 +157,7 @@ def expand(t):
             if '%s-S%03d'%(m.group(1),i) in defs[m.group(1)]: out.add('%s-S%03d'%(m.group(1),i))
     out|=set(re.findall(r'\b(?:PF|RC|PD|FI|PI)-S\d{3}\b',t)); return out
 body=''.join(G[p+'_REC']+G[p+'_MATCH'] for p in PL)
-cited=expand(body+G['T_INHA']+G['T_INHR']+tpl+V['STMT_COUNT'].split('The statements that are not cited')[0])
+cited=expand(body+G['T_INHA']+G['T_INHR']+tpl)
 for x in sorted(cited):
     if x not in defs[x[:2]]: print('BAD STATEMENT',x)
 unc={k:sorted(defs[k]-cited) for k in EV}

@@ -108,3 +108,8 @@
 - Closure (TCR 178th only) is prepared, not built: closure/cfg.py has APPPV = "NOT YET". When PUSH VERIFIED has arrived: set APPPV (and DAY/ISO if the day changed), then
   bash closure/tools/build_package.sh closure/cfg.py; python3 -B requests/closure_request.py closure/cfg.py; send the 2 files. A trial build passed all checks (19 of 19) and was deleted.
 - After the closure is verified: closure/tools/build_sources_a20.py and make_sources_list.py (tried once on a scratch folder), 7 files + list.
+
+## Closure sent for review (24-Dec-2026, 19:49 IST)
+- ChatGPT's PUSH VERIFIED for 0473bc1e reached Claude 19:48 IST. Closure package built from it (diff 57be6606, tree 05055416, message 1bfa326f; 19 of 19 checks, validator, scan, rehearsal PASS);
+  request 20d307c1 and the diff sent to Rama for ChatGPT. Nothing committed. After PASS: card to Rama, then closure/run_commit.sh, closure/authority.txt, requests/post_push_report.py closure.
+- If the commit happens on 25-Dec-2026 or later: the texts say CLOSED on 24-Dec-2026; rebuild with the new day and send again.

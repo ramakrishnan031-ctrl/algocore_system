@@ -5,5 +5,5 @@ REC = "A20_RECONCILED_TOPIC_RECORD_2026-12-24.md"
 DAY, ISO = "24-Dec-2026", "2026-12-24"      # the day of the closure
 APPISO = "2026-12-24"                       # the day of Rama's approval of the package
 APPPASS = "24-Dec-2026"                     # the day of ChatGPT's PASS of the approval diff
-APPPV = "NOT YET"                           # the day of PUSH VERIFIED of the approval commit; set only when it has arrived
+APPPV = "24-Dec-2026"                       # the day of PUSH VERIFIED of the approval commit (reached Claude 19:48 IST)
 NCONS, CONS = 9, "one for each of the six treatment groups and of the three questions"

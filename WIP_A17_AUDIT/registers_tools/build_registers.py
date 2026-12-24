@@ -92,6 +92,7 @@ CONF = f"read-back confirmed by Rama on {DAY}"
 SPLIT = split(ANS)
 SHEETWORD = ANS["SHEETWORD"]                        # how ChatGPT passed the sheet, e.g. " without a correction"
 # ------------------------------------------------------------------ AFR rows
+FULL = {"DH-01", "DH-05", "SE-06"}                    # their "actual behaviour" cell in full: the title is shorter than the text (ChatGPT, R1 to R3)
 LIMIT = {"Intended behaviour and source": 500, "Actual behaviour and effective value": 500}
 rows = []
 for i in R:
@@ -101,7 +102,7 @@ for i in R:
     for k in ["Intended behaviour and source", "Actual code path", "Actual behaviour and effective value", "Evidence",
               "Result and classification", "Severity or impact"]:
         n, x = f[k]
-        c[k] = esc(shorten(x, LIMIT.get(k, 10 ** 6))) + f" (AUDIT line {n})"
+        c[k] = esc(shorten(x, 10 ** 6 if i in FULL and k.startswith("Actual behaviour") else LIMIT.get(k, 10 ** 6))) + f" (AUDIT line {n})"
     if i in GROUP:
         g = GROUP[i]
         raised = f"{DAY}, A17's combined issue sheet (D-70, M4), group {g}; {CONF}"
@@ -151,7 +152,7 @@ A = ["## A17 — Deployment, environment, security controls and dependencies", "
      "without its result, as section 12 gives it; the issue category is the record's own (its \"Issue category\" field, with the "
      "categories it examined); every field cell gives the AUDIT's own words, with its AUDIT line, in full, except that the "
      "intended-behaviour and the actual-behaviour cells give the opening of a long field, shortened at a clause boundary where marked "
-     "\"(…)\"; a vertical bar in the AUDIT's text is escaped with a backslash; the classification gives the record's result and labels. "
+     "\"(…)\"; for DH-01, DH-05 and SE-06, whose titles are shorter than their text, the actual-behaviour cell is given in full; a vertical bar in the AUDIT's text is escaped with a backslash; the classification gives the record's result and labels. "
      f"It is added at A17's issue discussion (Rama's answers of {DAY}, on one combined issue sheet; D-70, M4), for ChatGPT's review. The "
      "AUDIT record governs, its short names (section 1.7) included.", "",
      "### A17 treatment decisions", "",

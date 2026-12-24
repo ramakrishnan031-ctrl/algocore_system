@@ -6,8 +6,8 @@ AF, OF, TF = "AUDIT_FINDINGS_REGISTER_2026-11-06.md", "OPEN_ISSUES_REGISTER_2026
 AUD = Path("/home/user/algocore_system/doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A17_DEPLOYMENT_ENVIRONMENT_SECURITY_CONTROLS_AND_DEPENDENCIES/A17_AUDIT_2026-12-24.md").read_text(encoding="utf-8").split("\n")
 P = Path(sys.argv[4] if len(sys.argv) > 4 else "/mnt/project-files/a17/issue_sheet")
 rd = lambda p: p.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
-S1, S2, S3 = (rd(next((P / "final").glob(f"*PART_{n}_*FINAL*"))) for n in (1, 2, 3))
-REV = rd(next((P / "chatgpt").glob("*COMBINED_ISSUE_SHEET_REVIEW*.txt")))
+S1, S2, S3 = (rd(next((P / "final").glob(f"*PART_{n}_*"))) for n in (1, 2, 3))
+REV = rd(next((P / "chatgpt").glob("*COMBINED_ISSUE_SHEET_REVIEW_2026-12-24.txt")))
 X = r"(?:UN|DH|SE|DD)-\d\d"
 ok = bad = 0
 def chk(name, cond, info=""):
@@ -54,6 +54,7 @@ for r in rows:
     if not un(title).startswith(un(r[3]) + " ("): e.append((r[0], "finding"))
     t11 = next(l for l in AUD[s11:] if l.startswith(f"| {r[0]} | "))
     if un([c.strip() for c in re.split(r"(?<!\\)\|", t11)[1:-1]][1]) != un(r[1]): e.append((r[0], "component", r[1]))
+chk("2 the \"actual behaviour\" cells of DH-01, DH-05 and SE-06 are given in full", all(" (…) (AUDIT line" not in r[8] for r in rows if r[0] in ("DH-01", "DH-05", "SE-06")))
 chk(f"2 every field cell is the AUDIT's own words at its AUDIT line ({full} in full, {short} openings)", not e, e[:6])
 # 3 treatments against the sheet and Rama's answers
 cov = {m[1]: re.findall(X, m[2]) for m in re.finditer(r"Rama's treatment for (G\d+) .*\n  Covers: ((?:.*\n)+?)(?=\n|-{20}|={20}|\Z)", S2 + "\n" + S3)}
@@ -83,7 +84,7 @@ for r in rows:
     if ("KNOWN DEFECT contested" in r[10]) != (r[0] in kd): e.append((r[0], "contested"))
 chk("4 questions and contested readings named in exactly the right rows", len(kd) == 5 and len(q) == 7 and not e, e)
 # 5 recommendations
-rec = {m[1]: (re.findall(X, m[2]), ws(m[3])) for m in re.finditer(r"(?ms)^(G\d+) - IDs: ([^\n]*(?:\n(?!\n)[^\n]*)*)\n\n(.*?)\n\n", REV)}
+rec = {m[1]: (re.findall(X, m[2]), ws(m[3])) for m in re.finditer(r"(?ms)^(G\d+) - IDs: ([^\n]+)\n(.*?)\n\n", REV)}
 bl = {m[1]: m[0] for m in re.finditer(r"(?m)^- \*\*Group (G\d+) — .*$", a)}
 chk("5 11 group lines; each ends with ChatGPT's recommendation word for word", len(rec) == len(bl) == 11 and all(bl[g].endswith(f"\"{rec[g][1]}\"") for g in rec), [g for g in rec if not bl.get(g, "").endswith(f"\"{rec[g][1]}\"")])
 hasT1 = {g for g in cov if any(want_t[i] == "T1" for i in cov[g])}
@@ -100,7 +101,7 @@ chk("6 10 entries A17-01 to A17-10 with the ten fields in order", [x[:6] for x i
 sr = [l for l in o.split("\n") if re.match(r"\| A17-\d\d \|", l)]
 chk("6 10 summary rows, 4 cells each", [l[2:8] for l in sr] == IDS and all(len(re.split(r"(?<!\\)\|", l)) == 6 for l in sr))
 chk("6 every entry line is a two-cell row", all(len(re.split(r"(?<!\\)\|", l)) == 4 for x in ent for l in x.split("\n") if l.startswith("| ")))
-sug = {m[1]: ws(m[2]) for m in re.finditer(r"(?ms)^(Q-0\d) — Legacy answer: OPEN\.\nFuture-system suggestion:\n(.*?)(?:\n\n|\n=)", REV)}
+sug = {m[1]: ws(m[2]) for m in re.finditer(r"(?ms)^(Q-0\d) — [^\n]+\n(.*?)(?:\n\n|\n=)", REV)}
 e = []
 for n in range(1, 6):
     l = next(l for l in AUD if l.startswith(f"- **Q-0{n} ")); m = re.match(r"- \*\*Q-0\d \((.*?)\)\.\*\* (.*) Answers: (.*)\.$", l)

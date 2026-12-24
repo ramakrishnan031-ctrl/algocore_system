@@ -1,0 +1,273 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A17 (DEPLOYMENT, ENVIRONMENT, SECURITY CONTROLS AND DEPENDENCIES): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 2 OF 3: THE FINDINGS OF G1 TO G6 (22 OF 41)
+Date: 24-Dec-2026, 09:38 IST
+Prepared by: Claude (D-70, M4). Revision 1, corrected after ChatGPT's review of 24-Dec-2026, with its
+recommendations and suggestions word for word. To be answered once ChatGPT has passed it. How to answer, the
+words used and the answer form: part 1. Each group gets one treatment (T1 carry forward, T2 do not carry
+forward, T3 OPEN); every finding stands on its own line.
+The recommendations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+G1 - The services, the installer and the way to a new machine
+      6 findings; question Q-03
+----------------------------------------------------------------------------------------------------------------
+  UN-02  The trading service and the security watcher cannot start without the file `.env`. The guide says that
+         the service will start and that only its calls to the broker and to Telegram will fail. By the rules of
+         the service manager the program is never reached.
+         Effect: You look for an error of a program that never started. The only traces are an entry in the
+         machine's own journal and, when the token watcher tried the start, a line in that watcher's log. By
+         their service files, the mail path would be down as well.
+         AUDIT result: ISSUE.
+
+  UN-03  The token watcher is the one service that runs with full rights (`root`). It runs a script and Python
+         code from the project folder, which the ordinary user and every push can change, and it has none of the
+         restrictions that the trading service and the security watcher have.
+         Effect: No wrong result by itself. But whatever is in that folder at the watcher's next start runs with
+         full rights, while its task, the start of one service, needs less.
+         AUDIT result: ISSUE.
+
+  UN-04  The installer sets up three services: trading, token watcher and alert watcher. For the security
+         watcher no file gives a way onto a new machine. A second run of the installer also writes over the
+         installed unit files (service files), those that were changed on the machine included, without a word
+         on the difference.
+         Effect: After a rebuild by the committed files the security watcher is missing. The check before the
+         market reports it as CRITICAL every trading morning and tries to start a service that is not there;
+         nothing installs it.
+         AUDIT result: ISSUE.
+
+  UN-05  The installer opens port 5000, where the signals arrive, for every sender, always at the same place in
+         the firewall's list. It does not recognise a narrower rule that somebody has set, so a second run opens
+         the port again. The package that saves the rules is in no list.
+         Effect: After a second run, an open port instead of a narrowed one, with a line that says success. On
+         another machine the step can fail, or the rule can have no effect.
+         AUDIT result: ISSUE (latent).
+
+  UN-08  The installer gives the token watcher's script the right to be started directly. The service does not
+         need this right and the committed file does not have it, so the evening check sees a changed file.
+         Effect: A false alarm after a run of the installer: until the next push the evening report is CRITICAL
+         ("ACTION REQUIRED"), although the text of the script is the committed one. No order, exit, start or
+         halt depends on it.
+         AUDIT result: ISSUE.
+
+  DH-08  No file describes or performs the whole way from an empty machine to the declared system. The guide for
+         a rebuild leaves out the security files, the security watcher and the firewall. For the setting that
+         bans senders after failed log-ins, no file says how it gets onto the machine.
+         Effect: A machine that is rebuilt by the guide trades, but without its security watcher, its copy
+         protection and its ban and log-in settings. The check before the market names some of the missing
+         parts; no program names the missing copy protection, log-in setting or firewall rule.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The new system should have one written and tested way from an empty machine to the running system, with the
+    security parts included. A second run of it should show what differs before it changes anything. Each
+    service should have only the rights that it needs, and a service that cannot start should tell you so, with
+    the reason.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, define one repeatable and tested route from a clean machine to the declared running
+    state, including the required services and security controls. It should be safe to run again: show
+    configuration differences before changing anything, avoid silently overwriting local changes, and report
+    incomplete installation clearly. Give each service only the rights it needs, and make missing files or
+    failed service starts visible as failures rather than leaving the operator to infer what happened.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G1 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: UN-02, UN-03, UN-04, UN-05, UN-08, DH-08
+
+----------------------------------------------------------------------------------------------------------------
+G2 - The clean-up of the logs, and a watch from outside
+      2 findings; question Q-01
+----------------------------------------------------------------------------------------------------------------
+  UN-06  The file for the log clean-up says that logs are kept for 30 days. By the rules of the tool it removes
+         each log that is not empty at the second daily run that sees it, so after a day or two. Its third name
+         pattern is an error for the tool. (That it removes the logs is already counted in A03 E-05 and stays
+         there; new here are the time and the third pattern.)
+         Effect: If the file was installed: the text logs of a trading day, the first evidence after a fault,
+         are gone about a day later. If it was not: its words mislead whoever installs it.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-1].
+
+  UN-07  A note describes a monitor outside the machine that asks the old system for a sign of life. Since
+         08-Jul-2026 the program gives this sign only inside the machine, so the monitor as described cannot
+         work. No other committed file declares a watch from outside.
+         Effect: If the whole machine stops while the market is open and a position is held, no program of the
+         old system reports it by itself.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    The time for which logs are kept should stand in one place, and the result should be checked, not only the
+    setting. A stop of the whole machine cannot be reported by the machine itself; whether the new system gets a
+    watch from outside is your decision in Phase 2.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, define log retention in one authoritative place and verify the actual files retained,
+    not just the configured setting. Preserve the logs needed to investigate a trading-day fault. Consider an
+    independent external liveness check, because a machine cannot report its own complete failure; whether to
+    use one is Rama's decision in Phase 2. If selected, prefer an outbound heartbeat and alert on a missed
+    heartbeat rather than opening an inbound port solely for monitoring.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G2 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: UN-06, UN-07
+
+----------------------------------------------------------------------------------------------------------------
+G3 - When a push is allowed
+      2 findings; question Q-02
+----------------------------------------------------------------------------------------------------------------
+  DH-01  The rule "no push while the market is open" is as old as April 2026, but by default no program refuses
+         such a push. The only guard is in a hook that, by the old texts, was left out by choice. The
+         market-hours guard is in the same hook as the separate crontab-comparison check (A16 SD-07); the
+         reading of that check remains OPEN under A16-06.
+         Effect: A push at 10:00 replaces the files under the running program: parts that are loaded later, the
+         next scheduled jobs and the security watcher use the new code at once. Whether it ever happened is not
+         established.
+         AUDIT result: ISSUE.
+
+  DH-02  The closed time for a push stands in at least eight texts with different limits, for example 09:15 to
+         15:30, 09:15 to 17:05, or not before 18:15. The two programs that know a closed time differ as well: on
+         a weekday that is a market holiday one refuses and the other lets pass.
+         Effect: Whoever follows an older text pushes into the hours in which the evening jobs run, and at most
+         times nothing would refuse it.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    Write the closed time for a change in one place, and let one program that every change must pass hold it. It
+    should look at the evening jobs too, not only at the hours of the exchange. Which hours are closed, and who
+    may pass in an emergency, is your decision.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, define one authoritative change window and enforce it at the server-side change gate,
+    using the same rule for every deployment route. The rule should account for market hours, holidays and
+    scheduled system jobs. The permitted window and any emergency override remain Rama's decisions; an override
+    should be explicit and leave an audit record.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G3 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: DH-01, DH-02
+
+----------------------------------------------------------------------------------------------------------------
+G4 - The checks before a commit, a push and a deploy
+      3 findings
+----------------------------------------------------------------------------------------------------------------
+  DH-04  The hook before a push runs a program of the pushed commit on the machine before the push is accepted.
+         Its comment says that a push which does not touch the crontab is skipped; in fact the comparison is
+         skipped only when its files cannot be unpacked from the pushed commit, and otherwise runs at every
+         push.
+         Effect: None while this hook is not installed, which is the default.
+         AUDIT result: ISSUE (latent).
+
+  DH-05  The scanner that is to stop a credential before a commit does not look at everything that its text
+         names. It does not read a file that is renamed and changed in the same commit (with git's default
+         setting, as long as at least half of it stays the same), or a line that begins with `#`. A file Git
+         does not hand over to the scanner is not checked; if the changed-file list cannot be made, the commit
+         still passes with a line of text.
+         Effect: A safeguard with known gaps. What may have followed from them is not looked for (D-07).
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-2].
+
+  DH-07  The check that is run by hand before a deploy says that it blocks failures of "trading/capital
+         correctness", but it asks nothing about trades, positions or capital. It compares the version of the
+         database with the code of the folder in which the script lies; before a push that is the old code.
+         Effect: "OK (blockers clear)" can be read as an answer on trading that nobody asked. Run in the usual
+         folder before the push, the version test says nothing about the commit that is to come.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    A check should do what its text says and name what it did not look at. When it cannot do its work, it should
+    refuse and not pass. It should judge the version that is to come, not the one that is already there.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, checks must examine the exact change proposed for acceptance, state clearly what they
+    did and did not inspect, and fail visibly when required inputs cannot be checked. A successful result must
+    not imply that trading, position or capital correctness was tested unless those checks actually ran. Keep
+    the checks proportionate and avoid duplicating controls without a clear purpose.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G4 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: DH-04, DH-05, DH-07
+
+----------------------------------------------------------------------------------------------------------------
+G5 - What a push does on the machine, and the way back
+      4 findings
+----------------------------------------------------------------------------------------------------------------
+  DH-03  When the files of a push cannot be written completely, for example because the disk is full, the hook
+         does not notice it and still ends with "Deployment complete.".
+         Effect: Programs of two versions can start from one folder until somebody reads git's own error text or
+         the evening report.
+         AUDIT result: ISSUE (latent).
+
+  DH-06  A push that raises the version of the database closes the database for every program that opens it
+         through the common module, until the trading program starts again outside market hours. Neither hook
+         looks at the version, at a backup or at the time of that start.
+         Effect: The evening reports and checks of that day that need the database fail together, each refused
+         opening with an alert file of its own. After such a push in market hours the trading program itself
+         cannot start again before 15:30.
+         AUDIT result: ISSUE.
+
+  DH-09  Taking a deploy back rests on texts only. The quick way, by hand on the machine, is undone by the next
+         push; the guide's table for the way back names neither the packages nor the database; and older code
+         refuses a database whose version was raised.
+         Effect: Under time pressure the way back depends on what one person remembers, and the next push,
+         whoever makes it, ends it without a word.
+         AUDIT result: ISSUE.
+
+  DH-10  The operator's guide has settings edited on the machine. The next push sets every edited file that is
+         kept in git back to the committed text, without a word.
+         Effect: A limit or a switch that was changed on the machine, for example to trade less, returns to the
+         committed value with the next unrelated push and applies from the next start.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    A change should arrive as a whole or not at all, and "complete" should be said only after it was proven. The
+    way back, the database and the packages included, should be a step that was tried before it is needed. A
+    setting that was changed on the machine should never be lost without a word. Your accepted input on a
+    verified backup before a change of the database (A03-05) stands and is not asked again.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, a deployment should become active as one verified release, or remain on the previous
+    release; report success only after the deployed files and required services are verified. Treat database
+    changes as a controlled operation with a verified backup and a tested recovery path, including compatibility
+    with the code and packages being restored. Protect machine-specific settings from being silently replaced by
+    an unrelated deployment. The already accepted A03 input on a verified backup before a database migration
+    remains in force and is not being decided again here.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G5 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: DH-03, DH-06, DH-09, DH-10
+
+----------------------------------------------------------------------------------------------------------------
+G6 - The packages and the Python version
+      5 findings; question Q-04
+----------------------------------------------------------------------------------------------------------------
+  DD-01  After a push that changes the list of packages (the Python libraries), no step brings the machine up to
+         that list. At its start the trading program compares only one of the ten versions.
+         Effect: The first start after such a push fails, or it runs on versions that were not tested.
+         AUDIT result: ISSUE.
+
+  DD-02  Two packages that the programs use, `ntplib` and `psutil`, are in no list. Without the first, two clock
+         checks before the market, both marked CRITICAL, are skipped. Without the second, false numbers (-1) for
+         load, memory and open files are stored as if they were measured.
+         Effect: On a machine that is set up by the list, two critical checks test nothing, each day. A wrong
+         clock is then found only by the trading program's own check, at its next start.
+         AUDIT result: ISSUE.
+
+  DD-03  The lists fix the versions of the packages that the project names, but not of the further packages that
+         come with them.
+         Effect: A rebuilt machine, or the PC, can run on other versions than those on which the system was
+         proven, without a sign.
+         AUDIT result: ISSUE.
+
+  DD-04  No file that a program reads fixes the Python version. The guides name two versions, 3.14.3 and 3.11;
+         later texts found 3.12 on the machine.
+         Effect: A rebuild by the guide gives another Python than the one on which the system ran.
+         AUDIT result: ISSUE.
+
+  DD-09  The test packages are not to be on the machine, but old texts show them there, and the dashboard's list
+         for the machine holds one of them (`pytest`).
+         Effect: None on trading. Nothing prevents or notices such an installation.
+         AUDIT result: ISSUE (minor).
+
+  Claude's recommendation (for the new system only)
+    Fix the full list of packages, those that come with others included, and the Python version in files that a
+    program reads. Compare the machine with them after each deploy and at each start. A check that cannot run
+    should be reported as not done, and a value that was not measured should not be stored as a number.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, define and lock the supported Python version and the complete runtime dependency set,
+    including indirect dependencies. Keep development/test packages separate from runtime packages. Deployment
+    and startup checks should verify the required environment; a check that did not run must be reported as NOT
+    RUN or ERROR, and an unavailable measurement must not be stored as a real numeric value.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G6 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: DD-01, DD-02, DD-03, DD-04, DD-09
+
+END OF PART 2

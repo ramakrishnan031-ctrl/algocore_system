@@ -14,8 +14,8 @@ p("A17 STEP 8 (D-70, M4): READ-BACK OF RAMA'S ANSWERS TO THE COMBINED ISSUE SHEE
 p(f"Date: {ANS['DAY']}, {sys.argv[2]} IST"); p("Prepared by: Claude")
 p("Status: working material (D-17: not committed). Nothing is recorded in a register yet.")
 import glob, hashlib
-SH = [hashlib.sha256(open(x, "rb").read()).hexdigest()[:8] for x in sorted(glob.glob((sys.argv[4] if len(sys.argv) > 4 else "/mnt/project-files/a17/issue_sheet") + "/final/*PART_*FINAL*"))]; assert len(SH) == 3
-w("What you answered: the three FINAL parts of the A17 combined issue sheet of 24-Dec-2026 (SHA-256 " + ", ".join(x + "..." for x in SH) + ").", "")
+SH = [hashlib.sha256(open(x, "rb").read()).hexdigest()[:8] for x in sorted(glob.glob((sys.argv[4] if len(sys.argv) > 4 else "/mnt/project-files/a17/issue_sheet") + "/final/*PART_*"))]; assert len(SH) == 3
+w("What you answered: the three parts (Revision 1) of the A17 combined issue sheet of 24-Dec-2026 (SHA-256 " + ", ".join(x + "..." for x in SH) + ").", "")
 H("1. YOUR TREATMENTS")
 w(f"Your words: \"{ANS['RAMA_T']}\""); p("")
 for g, t, _, _ in G:

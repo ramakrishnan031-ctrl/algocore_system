@@ -5,7 +5,7 @@ RAMA_T = "TEST WORDS OF THE TREATMENT ANSWER"      # Rama's words on the treatme
 RAMA_Q = "TEST WORDS OF THE ANSWER ON THE QUESTIONS"  # Rama's words on the questions and readings
 QWHERE = "TEST WORDS OF THE PLACE OF THE ANSWER"   # where and how, e.g. "in the Claude chat on 24-Dec-2026"
 CONFIRM = "TEST WORDS OF THE CONFIRMATION"         # Rama's words on the read-back
-SHEETWORD = " without a correction"                # how ChatGPT passed the sheet
+SHEETWORD = " on its second review of the day, three required corrections having been made after the first"   # check against ChatGPT's final review
 DAY, ISO = "24-Dec-2026", "2026-12-24"
 HOW = (f"Rama answered on {DAY}: TEST WORDS OF HOW, \"{RAMA_Q}\", \"{RAMA_T}\". Claude read all the answers back once, and Rama "
        f"confirmed them (\"{CONFIRM}\"); none of these files kept, D-17.")

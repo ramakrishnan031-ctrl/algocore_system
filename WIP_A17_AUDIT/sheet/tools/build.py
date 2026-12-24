@@ -25,8 +25,8 @@ OPENI=sorted(set(re.findall(r'\bA\d\d-\d\d\b',s103))); OPENI=[i for i in OPENI i
 n1=[g[0] for g in G[:6]]; n2=[g[0] for g in G[6:]]; c1=sum(len(g[3]) for g in G[:6]); c2=41-c1; assert len(G)==11
 W=112
 def w(t,i='',s=None): return textwrap.fill(t,W,initial_indent=i,subsequent_indent=i if s is None else s,break_long_words=False,break_on_hyphens=False)
-FN=['A17_COMBINED_ISSUE_SHEET_PART_1_ANSWERS_QUESTIONS_AND_LABELS_2026-12-24.txt','A17_COMBINED_ISSUE_SHEET_PART_2_FINDINGS_G1_TO_G6_2026-12-24.txt','A17_COMBINED_ISSUE_SHEET_PART_3_FINDINGS_G7_TO_G11_2026-12-24.txt']
-STATE='Final: ChatGPT passed this sheet on 24-Dec-2026; its recommendations stand here word for word. ' if CG else 'First version, for ChatGPT\'s review before Rama answers it. '
+FN=['A17_COMBINED_ISSUE_SHEET_PART_1_ANSWERS_QUESTIONS_AND_LABELS_REV1_2026-12-24.txt','A17_COMBINED_ISSUE_SHEET_PART_2_FINDINGS_G1_TO_G6_REV1_2026-12-24.txt','A17_COMBINED_ISSUE_SHEET_PART_3_FINDINGS_G7_TO_G11_REV1_2026-12-24.txt']
+STATE='Revision 1, corrected after ChatGPT\'s review of 24-Dec-2026, with its recommendations and suggestions word for word. To be answered once ChatGPT has passed it. '
 def head(o,n,sub):
     p=o.append
     p('TRADING_SYSTEM-v2_redesign (algocore_system)'); p('A17 (DEPLOYMENT, ENVIRONMENT, SECURITY CONTROLS AND DEPENDENCIES): THE COMBINED ISSUE SHEET, FOR RAMA'); p(f'PART {n} OF 3: {sub}'); p(f'Date: {DATE}')
@@ -94,7 +94,7 @@ p(''); p(w('They stay UNKNOWN / NOT ESTABLISHED, because nothing taken from the 
 H('5. NOT ASKED HERE')
 for l in [f'{len(OPENI)} entries of the Open Issues Register that touch the same files stand in the register from earlier topics and are not asked again; each keeps its status and owner: '+', '.join(OPENI)+'. The AUDIT, section 11.3, names the A17 record beside each.',
  'UN-06 and A03 E-05 stay two entries: the removal of the logs is counted in A03 E-05, which keeps its result and owner; UN-06 adds the time, the third pattern and the reading in the tool\'s own source.',
- 'The second check in the hook before a push, which would refuse every push, is A16 SD-07; its contested reading (A16-06) stays OPEN there. DH-01 speaks of the market-hours guard only.',
+ 'The separate crontab-comparison check in the hook before a push is A16 SD-07; the reading of that check remains OPEN under A16-06. DH-01 speaks of the market-hours guard only.',
  'The database and its copies belong to topic A03, the token watcher\'s script to A04, the network path to A06, the messages and the mail to A14, the evening check, the control tower, the dashboard and the server for the sign of life to A15, the scheduled jobs to A16, the check before the market to A20, the settings files to A02. A17 records only what its own files have to do with them.',
  'Nothing here asks about an exposed credential, and none was looked for (D-07).',
  'The 31 matches, the inherited items and the points handed to other topics keep their records and owners.',
@@ -135,5 +135,5 @@ for i in REG:
 for l in s102.splitlines():
     if l.startswith('- **KD-'): T.append(w('AUDIT 11.2: '+l[2:].replace('**',''),'  ','         '))
 T.append(''); T.append(w(f'SUMMARY: records {len(REG)}; ISSUE {len(ISS)} (each in exactly one group); UNKNOWN / NOT ESTABLISHED {len(UNK)}; groups {len(G)} ('+', '.join(str(len(g[3])) for g in G)+f'); KNOWN DEFECT given 0, contested {len(con)}; minor {sum("minor" in REG[i]["res"] for i in ISS)}, latent {sum("latent" in REG[i]["res"] for i in ISS)}; questions {len(Q)}; open items not asked again {len(OPENI)}')); T.append('END')
-open(os.path.join(OUTD,'A17_COMBINED_ISSUE_SHEET_TRACE_TABLE_FOR_CHATGPT_2026-12-24.txt'),'w',encoding='utf-8').write('\n'.join(T)+'\n')
+open(os.path.join(OUTD,'A17_COMBINED_ISSUE_SHEET_TRACE_TABLE_FOR_CHATGPT_REV1_2026-12-24.txt'),'w',encoding='utf-8').write('\n'.join(T)+'\n')
 print(T[-2]); print('max width',max(len(y) for z in (P1,P2,P3,T) for x in z for y in x.split('\n')),'lines',len(P1),len(P2),len(P3))

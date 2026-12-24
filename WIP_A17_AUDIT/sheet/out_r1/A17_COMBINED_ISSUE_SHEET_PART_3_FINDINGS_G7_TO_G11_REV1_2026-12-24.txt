@@ -1,0 +1,230 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A17 (DEPLOYMENT, ENVIRONMENT, SECURITY CONTROLS AND DEPENDENCIES): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 3 OF 3: THE FINDINGS OF G7 TO G11 (19 OF 41)
+Date: 24-Dec-2026, 09:38 IST
+Prepared by: Claude (D-70, M4). Revision 1, corrected after ChatGPT's review of 24-Dec-2026, with its
+recommendations and suggestions word for word. To be answered once ChatGPT has passed it. How to answer, the
+words used and the answer form: part 1. Each group gets one treatment (T1 carry forward, T2 do not carry
+forward, T3 OPEN); every finding stands on its own line.
+The recommendations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+G7 - The clock and the time zone
+      2 findings
+----------------------------------------------------------------------------------------------------------------
+  DD-06  The guide forbids that the clock is set in a jump while the system runs. But the time service that it
+         expects sets the clock in one jump when it is off by 0.4 seconds or more, and the line that the guide
+         gives for another service (chrony) allows a jump at any time when the clock is more than a second off.
+         Effect: By the guide's own reason, a jump can disturb the order of the candles and the waiting times of
+         the running program.
+         AUDIT result: ISSUE (latent).
+
+  DD-07  Several parts are right only when the machine is set to Indian time: the crontab, the watchdog's timer,
+         the log clean-up and two checks of the security monitor. One line in one guide sets it; no installer or
+         program sets or checks it.
+         Effect: On a UTC machine (world time), the affected crontab jobs and watchdog timer would run five and
+         a half hours late; the monitor's copy-check window would also be wrong. Nothing would name the time
+         zone as the cause. The old texts show the right zone on the old machine.
+         AUDIT result: ISSUE (latent).
+
+  Claude's recommendation (for the new system only)
+    The installation should set the time zone and the way in which the clock is corrected, and a check before
+    each trading day should prove both. No part should rest on a setting of the machine that nothing checks.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, make the time zone and clock-correction policy explicit, set them as part of machine
+    provisioning, and verify them before trading. The policy should prevent an unexpected clock step during live
+    operation and should make time drift or an incorrect zone visible before scheduled jobs or market-time logic
+    rely on it.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G7 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: DD-06, DD-07
+
+----------------------------------------------------------------------------------------------------------------
+G8 - Guides and texts that no longer fit
+      4 findings; question Q-05
+----------------------------------------------------------------------------------------------------------------
+  UN-09  The text of the trading service is out of date in three places: it speaks of a paper mode, it names an
+         older way out of a HALT, and it does not explain code 5.
+         Effect: Whoever follows the comment uses the way that the later instructions replaced.
+         AUDIT result: ISSUE (minor).
+
+  DH-11  Three files keep the rules for an AI tool whose scheduled lines and folder were taken off the machine
+         on 04-Aug-2026, by the message of a commit. The settings among them do not hold every limit that the
+         tool's charter calls enforced.
+         Effect: A rebuild by these texts sets up rules for a tool that no committed job starts.
+         AUDIT result: ISSUE (minor).
+
+  DD-05  `DEPLOYMENT.md` calls itself the "single point of truth" for the deploy, and the README sends every
+         reader to it. It describes the first deploy of April 2026 and a plan of May 2026. It does not say that
+         a push replaces the running files and the crontab, and several of its commands work against the present
+         files.
+         Effect: Whoever follows it on a machine that already runs installs the log clean-up of UN-06 and copies
+         the PC's `.env` over the machine's, without a comparison or a way back.
+         AUDIT result: ISSUE.
+
+  DD-08  The names that `.env` must hold differ between the guides and the program. A file made by the older
+         guide does not pass the start checks, the guide for a rebuild leaves out a name that the start needs,
+         and nothing checks the rights of the file.
+         Effect: Time is lost in a rebuild. The start stops with a message, so no trading with a wrong file
+         follows.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    Keep one guide with the system, change it together with the system, and mark an older one as replaced. A
+    step that a program can do should be done by the program, so that the guide stays short.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, maintain one current deployment and operations guide that is versioned with the system
+    and tested against the actual supported setup. Mark replaced guides clearly so they cannot be mistaken for
+    current instructions. Keep environment-variable names and required file permissions consistent between the
+    program, template and guide; automate checks where practical so the guide does not become a second source of
+    conflicting rules.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G8 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: UN-09, DH-11, DD-05, DD-08
+
+----------------------------------------------------------------------------------------------------------------
+G9 - What the security monitor looks at, and what it can see
+      5 findings
+----------------------------------------------------------------------------------------------------------------
+  SE-01  The security monitor asks three of its questions with special rights (`sudo`), but its own service file
+         forbids it to gain such rights. Under this file the questions get no answer, and no answer is read as
+         "nothing found".
+         Effect: Two of its ten checks, the one for too many sessions and the one for copies without permission,
+         may never have worked as a service, with every sign of health.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-3].
+
+  SE-04  The list of watched files leaves out most of what decides how the machine runs: among others the files
+         of five services, the hooks, the crontab, the script that runs with full rights, and the monitor's own
+         programs. One entry that is marked CRITICAL cannot be read by the monitor and is skipped.
+         Effect: A change of a file that starts programs with full rights, or that switches a control off, can
+         go unseen; for a file in the project folder that is kept in git, until the evening check.
+         AUDIT result: ISSUE.
+
+  SE-07  Three files call log-in "by key only" the real barrier of the machine. No committed file sets it, and
+         no check proves it.
+         Effect: On a new machine, or after a change of the system's own file, this barrier can be missing
+         without a sign. Old texts found the setting on the machine in July and August 2026.
+         AUDIT result: ISSUE.
+
+  SE-11  When the monitor cannot read its settings, the keys or the log of the log-ins, it goes on with built-in
+         values or an empty list. It sends no message about it and, when nothing else is found, calls the run
+         clean.
+         Effect: The strongest of its tests, or all tests of the log-ins, can be off while it reports itself as
+         clean. With some damaged files it sends nothing at all.
+         AUDIT result: ISSUE (latent).
+
+  SE-12  Some rules of the monitor compare too little of a text: only the beginning of a condition's name, of an
+         IPv6 address and of a `sudo` command. And a line of the log without the expected form of the time
+         counts as recent, however old it is.
+         Effect: A second foreign key, a log-in or a command that should be reported can pass as known. A wave
+         of failed log-ins that lasts sends a new message every hour.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-5].
+
+  Claude's recommendation (for the new system only)
+    The monitor should say for each check whether it really ran and what it could read; "no answer" should never
+    count as "nothing found". Its list should cover its own programs and settings and everything that runs with
+    full rights. Your input on changed settings files ("Need a broader check & alert required", A02-09) stands
+    and is not asked again.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, each security check should report whether it ran, whether it could read its inputs, and
+    whether it passed, failed or could not determine the result. A missing answer must never be treated as a
+    clean result. Define a risk-based list of critical files and controls to monitor, including the monitor's
+    own code and settings and inputs used by privileged services. Make permission failures and malformed inputs
+    visible, with enough detail to diagnose the failed check.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G9 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SE-01, SE-04, SE-07, SE-11, SE-12
+
+----------------------------------------------------------------------------------------------------------------
+G10 - How the monitor reports, and the approval of a key
+      4 findings
+----------------------------------------------------------------------------------------------------------------
+  SE-03  The step that approves a new log-in key also accepts every other change that the monitor has not yet
+         reported. The message to you names the keys only.
+         Effect: A change that should raise a CRITICAL message can pass for good. The time in which this can
+         happen is short while the monitor runs, and long when it had been stopped before.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-4].
+
+  SE-05  A changed file is reported in one run only. A WARNING or INFO message on it is handed over once, and a
+         WARNING that is not delivered is lost, except for a line in the machine's journal. (A CRITICAL one has
+         the mail as a second way, and a condition that lasts is reported again.) When nothing else is found,
+         the monitor calls itself clean a minute later.
+         Effect: Whoever did not read the message at once finds a clean monitor in the control tower.
+         AUDIT result: ISSUE.
+
+  SE-10  When too many sessions are open, the monitor asks a public service on the internet for the place of
+         each public address, without encryption (it keeps an answer for 30 days). No settings file names this
+         service.
+         Effect: No effect on trading. The address of the operator's connection leaves the machine readable for
+         the network, and the answer in the alert is not proven. When the service does not answer, the alert
+         comes some seconds later for each address.
+         AUDIT result: ISSUE.
+
+  SE-14  The reminder for a missing holiday file promises "at most TWO CRITICAL notices" and no further warning,
+         but when the file stays missing, a third one comes on 1 January.
+         Effect: Whoever takes the second message at its word does not expect another one. No message is lost.
+         AUDIT result: ISSUE (minor).
+
+  Claude's recommendation (for the new system only)
+    A change that was found should stay visible until you have confirmed it. An approval should name everything
+    that it accepts and accept nothing else. The screen should say "sent" only when the message was delivered,
+    and each call to a service outside should stand in the settings.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, an approval must apply only to the specific change shown to the operator; it must not
+    silently accept other pending changes. Keep alerts visible until acknowledged or resolved, and distinguish
+    clearly between generated, handed-off and confirmed-delivered messages. Any external lookup should be
+    explicit, configurable and use an appropriately protected connection; its failure must not silently delay or
+    suppress a critical alert. Alert wording and escalation limits must match the actual behaviour.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G10 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SE-03, SE-05, SE-10, SE-14
+
+----------------------------------------------------------------------------------------------------------------
+G11 - Copying files off the machine
+      4 findings
+----------------------------------------------------------------------------------------------------------------
+  SE-02  The texts say that a copy which a PC starts is found afterwards. By the rules as written it is not, for
+         `sftp`, `rsync` and the present form of `scp`. Some copies that are started on the machine are missed
+         as well (`rsync` without a user name, `scp` with a certain letter in an option).
+         Effect: The texts promise more than the machine can see: whoever holds a log-in key can copy without a
+         line in the copy record.
+         AUDIT result: ISSUE.
+
+  SE-06  When Telegram is switched off, and the notifier is configured and the command is run from the project
+         folder, the copy gate takes the notifier's success as delivery and writes no mail file. The approval of
+         a key prints "sent" also for a message that was not sent.
+         Effect: A permission, a refusal or a newly accepted key can pass without any message while the screen
+         says otherwise. The copy record still holds the gate's lines. In the committed settings Telegram is
+         switched on.
+         AUDIT result: ISSUE.
+
+  SE-08  The permission has a 15-minute window but does not restrict the file, destination, direction or number
+         of copies; any user who can run the gate can use it. What leaves by another program (`ssh`, `git`,
+         `curl`, a page of the dashboard) leaves no line in the copy record. The gate and the monitor count the
+         same sessions by different rules.
+         Effect: One permission covers any number of copies, and the record does not show everything that left
+         the machine.
+         AUDIT result: ISSUE.
+
+  SE-09  A withdrawal of a permission that could not be carried out is still reported as done. And for the
+         monitor, a permission that was withdrawn still excuses copies.
+         Effect: For at most 15 minutes after a withdrawal, and for at most three minutes before or after a
+         permitted copy, a copy past the gate raises no message, while you believe that the way is closed.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    What the control of copies is to reach in the new system, a record or a barrier, is your decision in Phase
+    2. In both cases a permission should name what is copied and where to, a withdrawal should count only when
+    it was carried out, and a text should promise only what can be seen.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, first define what copy-control is expected to cover and what is only recorded for audit;
+    do not promise visibility over routes that are not actually observed. Where a permission gate is used, scope
+    each permission to the authorised actor and the permitted transfer as far as the chosen policy requires,
+    with a clear expiry and a withdrawal that is confirmed only after it succeeds. Keep the record of transfers
+    and the operator-facing delivery status truthful.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Rama's treatment for G11 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SE-02, SE-06, SE-08, SE-09
+
+END OF PART 3

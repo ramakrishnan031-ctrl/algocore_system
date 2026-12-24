@@ -1,0 +1,71 @@
+{
+ "checks": 60,
+ "fails": 0,
+ "nref": 132,
+ "nline": 223,
+ "versions": {
+  "AFR": "87th version",
+  "OIR": "96th version",
+  "DR": "54th version",
+  "TCR": "176th version"
+ },
+ "pairs": [
+  [
+   "A02",
+   "CH-01",
+   true
+  ],
+  [
+   "A13",
+   "LG-02",
+   true
+  ],
+  [
+   "A14",
+   "LG-01",
+   false
+  ],
+  [
+   "A15",
+   "CH-08",
+   false
+  ],
+  [
+   "A16",
+   "TR-01",
+   true
+  ],
+  [
+   "A17",
+   "TR-02",
+   true
+  ]
+ ],
+ "back": [
+  [
+   "NT-03",
+   "A14"
+  ],
+  [
+   "NT-03",
+   "A16"
+  ],
+  [
+   "FX-01",
+   "A04"
+  ],
+  [
+   "FX-04",
+   "A16"
+  ],
+  [
+   "LG-02",
+   "A04"
+  ],
+  [
+   "LG-04",
+   "A03"
+  ]
+ ],
+ "isb": []
+}

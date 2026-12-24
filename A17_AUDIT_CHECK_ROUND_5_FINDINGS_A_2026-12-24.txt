@@ -5,10 +5,82 @@ Part (brief, section 3): every changed line of the AUDIT with the whole record o
 fact; findings B4-001 to B4-006 and C4-001 to C4-006; the counts and tables of sections 2.3, 2.5, 12 and 13.1 as far as a change could touch them.
 Input: all 15 files and the brief have the SHA-256 values of SHA256_LIST.txt (checked before the start).
 Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence (file:line) | proposed text.
-Status: IN WORK.
+Status: COMPLETE. Findings: 2 (0 REQUIRED, 2 MINOR). No sentence that version 5 changed was found to be wrong; A5-001 is on unchanged text that a
+finding of round 4 touches, A5-002 on what the new point of section 9 leaves out.
 
 FINDINGS
 
-A5-001 | MINOR | UN-03, evidence (AUDIT L403), against its severity (L405); the same gap that B4-001 named for SE-04 | "only the evening check of A15 names it, from Monday to Friday, when it differs from the deployed commit (IS-052)" states two facts, what the check compares and on which days it runs, for which the record names no source. IS-052 is a comment of the program on why the check exists; it holds neither. The first fact stands in HD-S024, which this record does not name (UN-08, DH-03, DH-10 and SE-04 do). The second stands in no statement of the STUDY; it is an own reading, which by section 9 (L1090) "the record names ... in its evidence field or in the field that uses it". B4-001 found the days without a line in SE-04; version 5 added the line there, not here. | AUDIT L403, L405, L1090 against L468, L562, L653, L759; intent-sources file L84 (IS-052); `scripts/system_manager.py` L1117-1120 (IS-052), L1196-1198 (the comparison); `deploy/cron/trading-system.cron` L144-145 (the days); HD-S024 (HD file L42: "It runs after the trading day") | "- **Evidence:** UL-S002, UL-S020 to UL-S022; HD-S024; SG-S085; own reading of `deploy/cron/trading-system.cron` L144-145."
+A5-001 | MINOR | UN-03, evidence (AUDIT L403), against its severity (L405); the same gap that B4-001 named for SE-04 | "only the evening check of A15 names it, from Monday to Friday, when it differs from the deployed commit (IS-052)" states two facts, what the check compares and on which days it runs, for which the record names no source. IS-052 is a comment of the program on why the check exists; it holds neither. The first fact stands in HD-S024, which this record does not name (UN-08, DH-03, DH-10 and SE-04 do). The second stands in no statement of the STUDY; it is an own reading, which by section 9 (L1090) "the record names ... in its evidence field or in the field that uses it". The words are my own proposal of round 2 (A2-003), which left the evidence field as it was. B4-001 found the days without a line in SE-04; version 5 added the line there, not here. | AUDIT L403, L405, L1090 against L468, L562, L653, L759; intent-sources file L84 (IS-052); `scripts/system_manager.py` L1117-1120 (IS-052), L1196-1198 (the comparison); `deploy/cron/trading-system.cron` L144-145 (the days); HD-S024 (HD file L42: "It runs after the trading day") | "- **Evidence:** UL-S002, UL-S020 to UL-S022; HD-S024; SG-S085; own reading of `deploy/cron/trading-system.cron` L144-145."
 
-A5-002 | MINOR | Section 9, first list, the new point on SG-S058 and SG-P04 (AUDIT L1087), and the last sentence of the section (L1092) | Two places of the STUDY say that the running folder is compared with the commit "each evening": section 11, row A15, and the hand-off ledger, item A09 XC-03. The check runs from Monday to Friday, as UN-03 and SE-04 of the AUDIT say, so a change made late on a Friday is named on Monday evening at the earliest. Section 9 now takes this check up, does not name the difference and ends with "No other statement of the STUDY was found to be wrong", so the RECONCILED TOPIC RECORD would take "each evening" over. | STUDY L309; PI file L120; AUDIT L405, L758, L1087, L1092; `deploy/cron/trading-system.cron` L144-145 (18:45, `1-5`) | At the end of the new point, after "(HD-S024; SE-04).": "Section 11 of the STUDY (row A15) and the hand-off ledger (A09 XC-03) say that it runs "each evening"; it runs from Monday to Friday (`deploy/cron/trading-system.cron` L144-145)."
+A5-002 | MINOR (the same kind as A3-003 and B4-002, of less weight) | Section 9, first list, the new point on SG-S058 and SG-P04 (AUDIT L1087), and the last sentence of the section (L1092) | Two places of the STUDY say that the running folder is compared with the commit "each evening": section 11, row A15, and the hand-off ledger, item A09 XC-03. The check runs from Monday to Friday, as UN-03 and SE-04 of the AUDIT say, so a change made late on a Friday is named on Monday evening at the earliest. Section 9 now takes this check up, does not name the difference and ends with "No other statement of the STUDY was found to be wrong", so the RECONCILED TOPIC RECORD would take "each evening" over. | STUDY L309; PI file L120; AUDIT L405, L758, L1087, L1092; `deploy/cron/trading-system.cron` L144-145 (18:45, `1-5`) | At the end of the new point, after "(HD-S024; SE-04).": "Section 11 of the STUDY (row A15) and the hand-off ledger (A09 XC-03) say that it runs "each evening"; it runs from Monday to Friday (`deploy/cron/trading-system.cron` L144-145)."
+
+FINDINGS OF ROUND 4
+
+ID | version 5
+B4-001 (+ C4-003) | in the text (SE-04: behaviour, evidence, severity); the missing lines for the days have not followed in UN-03: see A5-001
+B4-002 (= C4-004) | in the text (section 9, new point L1087); the days of the same check: see A5-002
+B4-003 (= C4-005) | in the text (SE-04, result)
+B4-004 | in the text (SE-05, severity)
+B4-005 | in the text (section 10, rows A02 and A14)
+B4-006 | in the text (section 2.3, row 2)
+C4-001 | in the text (section 5.1; the same as in 1.3 L28, 13.2 L1207 and the intent-sources file, section 2.16 and L352)
+C4-002 | in the text (section 9, SG-S022)
+C4-003 | in the text, with B4-001
+C4-004 | in the text, with B4-002
+C4-005 | in the text, with B4-003
+C4-006 | in the text (SE-11, result)
+The lead's own wording (map): "the tracked files of the project folder" (SE-04) is right: the check runs git's comparison with HEAD over the project
+folder (`scripts/system_manager.py` L1173, L1196). One point for SG-S058 and SG-P04 with "the controls' own programs" is right: the files below
+`data_store/security/` are not tracked (`.gitignore` L17), so for them "nothing watches" stays true.
+
+COUNTS, RE-DERIVED BY MY OWN SCRIPT FROM THE RECORDS
+
+- Records: 45 ISSUE or UNKNOWN with eleven fields in order, 31 MATCH rows with six cells; together 76.
+- Section 2.3: ten rows; every one of the 76 records stands in a row (with DH-11 and SE-35 since version 5), no ID without a record.
+- Section 2.5 (found / examined): intended against actual 23 / 9; logic and calculation 6 / 6; flow and state 6 / 3; failure handling 13 / 12;
+  consistency across components 18 / 13; weakness 16 / 1. Numbers and lists equal to the category fields.
+- Section 12: 45 rows; order, title, result, category and owner equal to the records.
+- Section 13.1: UN 8, 1, 8, 17, 0, 1, 2, 5, 2, 1; DH 11, 1, 7, 19, 0, 1, 7, 3, 1, 2; SE 13, 1, 12, 26, 0, 3, 8, 2, 1, 1; DD 9, 1, 4, 14, 0, 0, 2,
+  7, 1, 2; total 41, 4, 31, 76, 0, 5, 19, 17, 5, 6. All equal.
+- Section 2.6: UL 55 / 52, HD 55 / 51, SG 64 / 61, DK 37 / 35, FI 13 / 10, PI 9 / 9 (statements / cited); equal, with the same lists of those not cited.
+- Intent-sources file: 194 rows, 18 conflicts; every IS, IC, statement and record that is named exists; the column "Cited by" is equal to the records.
+- Section 14.2: its figures for rounds 1 and 2 fit my own files of these rounds (39: 32 and 7; 16: 9 and 7).
+
+CHECKED WITHOUT A FINDING
+
+- DIFF_AUDIT_V4_V5.txt is complete: my own comparison of versions 4 and 5 gives the same changed lines and no other.
+- SE-04 (all fields): the comparison and its folder (`scripts/system_manager.py` L1143-1252), no test of the day in its `main` (L1295-1355); the script
+  that `root` runs, the settings file, the monitor, the gate, the wrapper, RCP and ASK are tracked at 970aabf3; the installed units, hooks, ban and
+  audit settings are copies elsewhere (INS L18-20; POST L13-20; JAIL L1; ICP L41-50); the job of A16 with its days (`scripts/check_cron_drift.py`
+  L103-140, L226-240; crontab L138-139). By a search over the legacy copy no program compares the installed copies with the commit.
+- SE-05: the last-run file (SMN L1259-1295, L1376-1399) and its reader; the severity agrees with title and behaviour.
+- SE-11: the reports of others on a missing or damaged settings file (`scripts/preflight/checks/security.py` L65-83; the evening check) against "no
+  mechanism of the monitor"; its severity stays right, since the operator's list and the state are not tracked.
+- Section 9: the point on SG-S022 against SMN L555-609 and L843-856 and against SE-09; the new point against SG file L106 and L158 and HD-S024. SG-S031
+  ("files that no check looks at") speaks of the checks of the monitor, so it needs no point of its own.
+- Section 10, every row, against sections 5.5, 6.5, 7.5 and 8.5 and the owner fields of the records named.
+- Section 2.3, row 2, against the table of the routes in the STUDY (section 4.1); DH-11 and SE-35 as they stand.
+- All other places on the evening check: UN-03, UN-08, DH-03, DH-10, SE-36 and sections 5.5, 6.5, 9, 10 and 12. Weighed and left: the check's message
+  names the first lines of the comparison only (L1223); the wrapper's links are in SE-04's list, but not in its half sentence on what lies elsewhere.
+- Forbidden content (machine path, address, account code, fingerprint, e-mail address, session link, credential value): none in the two files. Nothing is
+  decided for Rama; no treatment, repair or design is in the changed text.
+
+NOT CHECKED, AND WHY
+
+- What ran or was installed on the machine: UNKNOWN / NOT ESTABLISHED; nothing was run.
+- sshd_config(5), `requests` and the published sources of systemd and logrotate were not read again: no changed sentence rests on them.
+- Section 14.2: the files of helpers B and C of rounds 1 and 2 are not in the input. My share is counted from my files, C's is taken from C's file of
+  round 4 (section 14.2 there); the numbers of B (29 and 19) could be checked against the sums only.
+- Unchanged text outside my part was not searched through again (brief, section 4 d).
+
+SLIP AGAINST SECTION 5 OF THE BRIEF
+
+- awk was used as a reader with line numbers directly on files of input/ (the AUDIT, the intent-sources file, the STUDY and three of its evidence
+  files), not only as a filter behind an allowed command; never on the legacy copy, the clone or algocore_system. No other slip is known to me.
+
+SHA-256 OF THE TWO CHECKED FILES
+
+d1f9414b21033853c8982923db883aa711830dec813e621a7d66bf7042b1a28b  A17_AUDIT_2026-12-24.md
+601c6a469810dd5d30c18a601d53dd415c63b684eef975d145c5ddfb43367ea9  A17_AUDIT_INTENT_SOURCES_2026-12-24.md
+
+REMAINING FINDINGS: 2

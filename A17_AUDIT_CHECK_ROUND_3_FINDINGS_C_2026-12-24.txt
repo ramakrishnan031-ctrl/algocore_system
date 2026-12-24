@@ -1,5 +1,5 @@
 A17 AUDIT CHECK, ROUND 3 - FINDINGS OF HELPER C (AUDIT section 8, header, 1 to 4, 11 to 15 with all counts and tables; every changed row of section 12; intent-sources header, 1, 5; C2-001 to C2-012)
-Date of work (IST): 24-Dec-2026. Read-only check by an independent helper (Claude Opus 5.6). STATUS: IN PROGRESS.
+Date of work (IST): 24-Dec-2026. Read-only check by an independent helper (Claude Opus 5.6). STATUS: COMPLETE.
 Short names as in the AUDIT, section 1.7. AUD = the AUDIT file (version 3), INT = the intent-sources file (version 3), L = line at 970aabf3 (legacy) or in the named project file.
 One line per finding: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence (file:line) | proposed text.
 The SHA-256 values of all input files were checked first: all equal to SHA256_LIST.txt.
@@ -13,3 +13,53 @@ C3-004 | REQUIRED | SE-04, SE-07 and SE-10, field "Evidence" (AUD L759, L798, L8
 C3-005 | MINOR | SE-10, "Actual code path" (AUD L835); SE-14, "Actual code path" and "Evidence" (L887, L889) | The paths do not lead to the code on which the new facts rest. SE-10: "SMN L376-409" holds neither the limit (L372) nor the loop that asks one address after the other before the message is built (L783-789, in check 7, L772-794); the KNOWN DEFECT test rests on both. SE-14: that the notice comes once more as CRITICAL after a stop of more than five minutes is code of the memory of messages (SMN L1058, L1146-1196) and is stated in SG-S026; neither stands in the record. Round 2 asked the same for SE-04, SE-08 and SE-09 (B2-013, B2-008, B2-010). | scripts/security_monitor.py:372, :783-789, :1058, :1165-1169; A17_SECURITY_CONTROLS_2026-12-23.md:66 (SG-S026) | SE-10: "- **Actual code path:** SMN L372, L376-409, L772-794." SE-14: "- **Actual code path:** SMN L905-954, L986-990, L1002, L1012-1017, L1058, L1146-1196." and "- **Evidence:** SG-S025, SG-S026; own reading of SMN L883-1018 and SEC L66-84."
 C3-006 | MINOR | SE-08, "Area and flow" (AUD L806); section 12, row SE-08, column Component (L1171) | B2-008 widened the title, the behaviour and the path to the wrapper, its installer, the audit rules and check 9; these two places still name the gate, the request and check 7 only. The record itself gives the wrapper, the audit rules and check 9 as the place of the new fact (L810). Same kind as B2-006 for SE-02: its area was widened to fit its title (L728), and its row in section 12 (L1165) names the audit rules. | AUD L806, L809, L810, L1171; L728, L1165 | "- **Area and flow:** RCP; CPG L118-263, L307-315; CGD and ICP; AUD L45-47; SMN L510-528, L772-794, L843-856." and Component "`scripts/copy_gate.py`; `scripts/request_copy.py`; `deploy/security/bin/copy-guard`; `deploy/security/trading-security.rules`; `scripts/security_monitor.py`"
 C3-007 | REQUIRED | SE-02, field "Cross-reference" (AUD L737); unchanged since version 1 | "OIR A02-09 (not asked again)" stands at the wrong record. The entry asks whether the detection of a changed configuration was meant to cover the strategy files and the accounts file; it holds nothing on copies. The STUDY gives "none" for copies started from a PC (SG-P02) and A02-09 for the watched files (SG-P04); section 11.3 (L1135) gives A02-09 to SE-04 only. | OPEN_ISSUES_REGISTER_2026-11-05.md:541-548; A17_STUDY_2026-12-23.md:377-378; AUD L763, L1135 | "- **Cross-reference:** SG-P02; IC-13; SE-01, SE-08."
+
+TOTALS: 7 findings, 4 REQUIRED (C3-001, C3-003, C3-004, C3-007) and 3 MINOR (C3-002, C3-005, C3-006). No statement on the legacy files was found to be wrong. The findings are fields, one note and one header sentence that did not follow the corrections of round 2, and one reference that has stood at the wrong record since version 1. If C3-003 is accepted, section 2.5 changes (21 to 23); section 13.1 does not change by any of the seven.
+
+FINDINGS OF ROUND 2 OF THIS PART, AGAINST VERSION 3
+C2-001: in the text (DD-01)
+C2-002: in the text (UN-04, DH-08; section 10, rows A15 and A20; also the hand-offs 5.5 and 6.5)
+C2-003: in the text (DD-05, behaviour and severity; section 9, DK-S047); the lead's variant ("not active on the machine, or not there") is right: PATHS.md L263 and audit_b L134 say one each
+C2-004: in the text (DD-07)
+C2-005: in the text (section 9, first list)
+C2-006: in the text (section 4.1, row A05 CA-03)
+C2-007: in the text (intent-sources file, section 5); two more rows now name 2.14, which is right (IS-187, IS-189)
+C2-008: in the text (section 13.2); SE-04 and SE-07 were rightly added
+C2-009: in the text (UN-04)
+C2-010: in the text (section 14.3, point 6); the category of SE-08 and SE-10 does not follow it: see C3-003
+C2-011: in the text (SE-10, result; section 13.1, rows SE and Total); category, path and evidence do not follow it: see C3-003, C3-004, C3-005
+C2-012: in the text (DH-07)
+
+RE-DERIVED COUNTS (helper C; own scripts on version 3; all equal to the AUDIT)
+- Section 13.1, order as there. UN 8/1/8/17/0/1/2/5/2/1; DH 11/1/7/19/0/1/7/3/1/2; SE 13/1/12/26/0/3/8/2/1/1; DD 9/1/4/14/0/0/2/7/1/2; all 41/4/31/76/0/5/19/17/5/6.
+- 45 ISSUE and UNKNOWN records with eleven fields each in the right order; 31 MATCH rows of six cells; the label words at the head of each result agree with the labels used in the record.
+- Section 12: 45 rows; title, result, category, owner and the Rama column equal the records, in the same order, the changed rows UN-06 and SE-08 included.
+- Section 2.2: 44 points and 19 UNKNOWN items; records that no point leads to: DH-10, SE-11, SE-12, SE-14, DD-09. Section 2.5: 21/6/6/13/18/16, examined 9/6/3/12/13/1, equal to the fields as they stand (C3-003 changes the first row). Section 2.6 (statements/cited): UL 55/52, HD 55/51, SG 64/61, DK 37/35, FI 13/10, PI 9/9, with the same lists of those not cited.
+- Section 4: 4.1 55 rows, 4.2 96 rows. Lists of 5.4, 6.4, 7.4, 8.4: 38, 27, 14, 35 items. Section 11.3: 20 entries. Section 10 holds every record that the hand-offs 5.5 to 8.5 and the owner fields give to another topic.
+- Intent-sources file: 194 rows in 17 groups (12, 9, 12, 5, 3, 20, 9, 3, 2, 14, 16, 18, 17, 25, 3, 10, 16), 18 conflicts; "Cited by" and "Recorded in" equal my own derivation; each record that section 4 names cites the row.
+- Section 14.2: round 2 has 16 (9 and 7), 19 (13 and 6) and 12 (9 and 3) findings, together 47: 31 REQUIRED and 16 MINOR, counted in the three files. Round 1: my own file has 38 (29 and 9); 39, 29, 106, 89 and 17 are unchanged since version 2, where helpers B and C counted them. Eleven added rows. "32 rows" fits: seven rows changed their content in version 3 (IS-064, IS-082, IS-095, IS-128, IS-134, IS-214, IS-216); IS-134 is an added row, IS-064, IS-128 and IS-214 were by the findings of round 1 among the 29 of version 2, so three are new. "All were applied" agrees with the map.
+
+CHECKED WITHOUT A FINDING
+- Every changed line of this part in both DIFF files against its source: sections 1.5, 1.6, 2.2, 4.1, DD-01 (list of permissions of 04-Aug-2026, L80), DD-05 (DEP L312-384; PATHS.md L263; audit_b L134), DD-07 (A01 C10a), 9, 10, 12, 13.1, 13.2, 14.1 to 14.3; intent-sources file, section 5. Its header and section 1 are unchanged and still true.
+- Both DIFF files equal my own comparison of the two versions; there is no change outside them.
+- Quotations: 194 rows with 346 quotations stand in the lines that the rows name (IS-131, a Word file, was read in round 1). Every quotation and line reference that is new in version 3 was looked up at its source, those of the parts UN, DH and SE too.
+- Section 14.1: the five hashes equal the files; sshd_config(5) and the part "Timeouts" say what SE-04, SE-07 and SE-10 take from them; the pin of REQ is 2.33.1.
+- Sections 2.3, 2.4, 3, 11.1, 11.2 and 11.3 against the changed records: no row and no question is out of date.
+- Point (g) of the brief: nothing is decided for Rama; no treatment, repair or design; own patterns found no machine path, address, e-mail address, account code, fingerprint, credential value or session link in the two files.
+
+NOT CHECKED, AND WHY
+- Parts UN, DH and SE only as far as my tables, counts and the consistency after the changes use them (helpers A and B); C3-003 to C3-007 were found there.
+- Nothing was run, so no effect was tested.
+- Version 1 is not in the input, so the number 29 was not derived again; the round-1 files of helpers A and B are not there either.
+- The Word file of IS-131 was not read again. The excluded files were not opened; what they hold is not known to me.
+
+SLIPS AGAINST SECTION 5 OF THE BRIEF (nothing was changed by them, no excluded file was opened)
+1. xargs, which is not on the list, was used once on the input folder to compute the SHA-256 values.
+2. The lead's short note in the folder of the published sources was shown once; it was not used as a source, the hashes are my own.
+3. Some source lines shown on the screen (PATHS.md, the guide, audits of July 2026) hold an account code, machine paths and mail or host details; none was written into a file. No credential value was met.
+
+SHA-256 VALUES OF THE TWO CHECKED FILES (equal to SHA256_LIST.txt)
+004828c267511a6917d0dd869e0ccd452f4c42dd73cde36338b41fd926cdf666  A17_AUDIT_2026-12-24.md
+1cecd3a2db757e86d55c99a26d52e6f45b1e517bea825e620107e4c4027b1929  A17_AUDIT_INTENT_SOURCES_2026-12-24.md
+
+REMAINING FINDINGS: 7

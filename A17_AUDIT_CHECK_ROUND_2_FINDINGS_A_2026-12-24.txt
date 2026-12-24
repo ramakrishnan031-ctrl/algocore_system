@@ -3,7 +3,7 @@ Part: AUDIT sections 5 (UN) and 6 (DH); intent-sources file sections 2.1 to 2.5,
 of round 1. Files checked: version 2 of A17_AUDIT_2026-12-24.md ("AUDIT") and A17_AUDIT_INTENT_SOURCES_2026-12-24.md ("IS file"). Line numbers of these two files are those of
 version 2. Legacy lines are those of 970aabf3. PROJ = the project folder of the machine. ACCT = an account code. Short names (TSV, INS, PRE, ...) as in AUDIT section 1.7.
 Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence | proposed text
-STATUS: in work.
+STATUS: finished. 12 findings: 6 REQUIRED (A2-001, A2-002, A2-003, A2-005, A2-007, A2-010), 6 MINOR (A2-004, A2-006, A2-008, A2-009, A2-011, A2-012).
 
 A2-001 | REQUIRED | UN-04 (severity, L418); DH-08 (severity, L629) | Wrong owner: `scripts/preflight/checks/services.py` is given as A16's, in both places. The files of the premarket check are A20's; only its schedule is A16's. AUDIT section 1.3 (L25) says it rightly ("the checks before the market A20's"), so the document contradicts itself. | algocore_system, MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md L206-213 ("A20 owns the pre-flight framework and its check implementation"), Appendix A L345-356 (each file of `preflight/`: A20); AUDIT L25, L845, L951 | In both places "A20" for "A16": "(`scripts/preflight/checks/services.py` L31-37, L65-94, A20)" and "(`scripts/preflight/checks/services.py` L85-94, A20)".
 
@@ -20,12 +20,60 @@ A2-006 | MINOR | IS-134 | The row puts "Everything automated and verified." dire
 
 A2-007 | REQUIRED | IS-128; UN-09 (intended behaviour, L478); A-022 of round 1 not fully in the text | UN-09 says that the operator's guide "starts a paused system by `deploy/resume.sh`" and cites IS-128. The words now quoted there, "Restart to apply" (L19), speak of a restart after an edit, not of a paused system. The words that carry the statement stand in the guide's L800-801, which round 1 had named and the row still leaves out. | docs/CONFIG_GUIDE.md L19, L800-801 ("Restart cleanly to apply changes (preferred — handles kill switch + systemd)", then the script) | IS-128, lines: "`docs/CONFIG_GUIDE.md` L15, L19, L455, L744, L800-801"; behind "Restart to apply: `deploy/resume.sh`" the added words: "; "(preferred — handles kill switch + systemd)"". UN-09 stays as it is.
 
-A2-008 | MINOR | Sections 5.5 (L520) and 10 (L1100, L1105); A-026 of round 1 not fully in the text | The two hand-off lists still differ for this part. 5.5 leaves out the crash branch of the token watcher (UN-37), which section 10 gives to A04, and the logger (UN-06), which section 10 and the owner field of UN-06 give to A15. That A15's own unit, the watchman's, has no written way onto the machine (UN-04) is handed over in neither list. | AUDIT L415, L445, L512, L520, L1100, L1105 | 5.5: "A04: the script that `root` runs (UN-03) and its crash branch (UN-37)." and "A15: the same for the watchman's unit (UN-02), which also has no written way onto the machine (UN-04); the logger's plain files (UN-06); the address of `/health` ..." Section 10, row A15, records: "UN-02, UN-04, UN-06 (the logger), UN-07, ..."
+A2-008 | MINOR | Sections 5.5 (L520) and 10 (L1100, L1105); the same kind as A-026 of round 1, whose own text is applied | The two hand-off lists still differ for this part. 5.5 leaves out the crash branch of the token watcher (UN-37), which section 10 gives to A04, and the logger (UN-06), which section 10 and the owner field of UN-06 give to A15. That A15's own unit, the watchman's, has no written way onto the machine (UN-04) is handed over in neither list. | AUDIT L415, L445, L512, L520, L1100, L1105 | 5.5: "A04: the script that `root` runs (UN-03) and its crash branch (UN-37)." and "A15: the same for the watchman's unit (UN-02), which also has no written way onto the machine (UN-04); the logger's plain files (UN-06); the address of `/health` ..." Section 10, row A15, records: "UN-02, UN-04, UN-06 (the logger), UN-07, ..."
 
-A2-009 | MINOR | IC-07; A-039 of round 1 not fully in the text | DH-02, IS-166 and IS-173 now say that two of the closed times belong to one push only; the conflict itself still lists them like standing rules ("two runbooks of July 2026 (to 17:05)", "a night report (18:00 to 23:00)"). | docs/ops/offmarket_deploy_plan_03jul2026.md L18, L49-53; docs/audit/HANDOFF_30-Aug-2026_night.md L49-51; AUDIT L546 | "... a runbook of July 2026 and a plan for one push (to 17:05), the README (after 17:05, before 08:15), ... and a night report (18:00 to 23:00, the window of one approval) ..."
+A2-009 | MINOR | IC-07; A-039 of round 1 (MINOR) named this place too, it is not changed | DH-02, IS-166 and IS-173 now say that two of the closed times belong to one push only; the conflict itself still lists them like standing rules ("two runbooks of July 2026 (to 17:05)", "a night report (18:00 to 23:00)"). | docs/ops/offmarket_deploy_plan_03jul2026.md L18, L49-53; docs/audit/HANDOFF_30-Aug-2026_night.md L49-51; AUDIT L546 | "... a runbook of July 2026 and a plan for one push (to 17:05), the README (after 17:05, before 08:15), ... and a night report (18:00 to 23:00, the window of one approval) ..."
 
-A2-010 | REQUIRED | DH-12 (actual behaviour) | "HISTORICAL: ... by the messages of the last commits production held at least the fourth and at most the sixteenth of the 32 commits before the baseline": source and label are wrong for the first bound. The messages say only what was NOT deployed, so they give the upper bound. The lower bound is an INTERPRETATION of the STUDY from a reading of production of 10-Sep-2026, whose pass times (15:03, 15:06) came with the fourth commit. The start of the count is missing too: the 32 are those after the last recorded deployment (02-Sep-2026), the baseline included. | HD-S075 (evidence file A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES L121); docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md L6-8, L19-25; message of 5455ced ("PASS_1 15:03, PASS_2 15:06") | "UNKNOWN / NOT ESTABLISHED. HISTORICAL: the last statement on the live hook is of 02-Sep-2026; git's own log of the bare repository, which held a line for each push, is not in the repository. INTERPRETATION: of the 32 commits from the last recorded deployment (02-Sep-2026) to the baseline production held at least the fourth, by a reading of 10-Sep-2026, and at most the sixteenth, by the messages of the last commits (HD-S075)."
+A2-010 | REQUIRED | DH-12 (actual behaviour) | "HISTORICAL: ... by the messages of the last commits production held at least the fourth and at most the sixteenth of the 32 commits before the baseline": source and label are wrong for the first bound. For production the messages say what was not there yet, so they give the upper bound only. The lower bound is an INTERPRETATION of the STUDY from a reading of production of 10-Sep-2026, whose pass times (15:03, 15:06) came with the fourth commit. The start of the count is missing too: the 32 are those after the last recorded deployment (02-Sep-2026), the baseline included. | HD-S075 (evidence file A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES L121); docs/audit/MIS_SQUAREOFF_REJECTION_IDEA_10-Sep-2026.md L6-8, L19-25; message of 5455ced ("PASS_1 15:03, PASS_2 15:06") | "UNKNOWN / NOT ESTABLISHED. HISTORICAL: the last statement on the live hook is of 02-Sep-2026; git's own log of the bare repository, which held a line for each push, is not in the repository. INTERPRETATION: of the 32 commits from the last recorded deployment (02-Sep-2026) to the baseline production held at least the fourth, by a reading of 10-Sep-2026, and at most the sixteenth, by the messages of the last commits (HD-S075)."
 
 A2-011 | MINOR | Section 9 (L1084-1086; outside my part, seen while reading) | The two points on SG-S012/SG-S034 and SG-S020 stand below "The older technical records (FI-P03)", of which it is said that they are no legacy files and that four passages do not fit. Both are statements of the STUDY that need a condition and belong to the first list ("Statements that need a condition or a correction"). | AUDIT L1080-1086 | Move the two points, unchanged, directly behind the point on DK-S045.
 
 A2-012 | MINOR | UN-07 (severity, L457) | After the correction of the behaviour field (A-011) the severity still says that a stop of the whole machine "is reported by nothing in the baseline", while the behaviour field of the same record now names the programs on the PC that then end with an error. | AUDIT L454; UL-S053 | "...; a stop of the whole machine in market hours, with a position open, is reported by no program of the baseline by itself."
+
+
+THE ROUND-1 FINDINGS OF THIS PART (A-001 to A-039)
+A-001: in the text              A-014: in the text              A-027: in the text
+A-002: in the text              A-015: in the text              A-028: in the text
+A-003: not right: see A2-003    A-016: in the text              A-029: in the text
+A-004: in the text              A-017: in the text (shorter)    A-030: in the text
+A-005: in the text              A-018: in the text              A-031: in the text
+A-006: in the text              A-019: in the text              A-032: in the text
+A-007: in the text              A-020: in the text              A-033: in the text
+A-008: not fully: see A2-001,   A-021: in the text              A-034: in the text
+       A2-002, A2-004           A-022: not fully: see A2-007    A-035: in the text
+A-009: not fully: see A2-001    A-023: in the text              A-036: in the text
+A-010: in the text              A-024: in the text              A-037: in the text
+A-011: in the text; the         A-025: in the text              A-038: in the text
+       severity field: A2-012   A-026: in the text; more of     A-039: not fully: see A2-009
+A-012: in the text                     the same kind: A2-008
+A-013: in the text; my title was wrong: see A2-005
+Two texts that I had proposed in round 1 were wrong themselves: A-003 ("on a market day") and the title of A-013 ("as A03 E-05 supposed").
+Findings that the lead answered otherwise: A-008 (the weekday instead of the trading day) is not right: A2-002. The others are right: A-013 (UN-06 stays an ISSUE beside A03 E-05, and the
+question is disclosed in 14.3), A-017 (the example is left out, the condition is in the text), A-024 (the title names A-030's point), A-029 (not in 4.1, because that table lists the
+ledger's items only; it stands in DH-36 and 6.4).
+
+WHAT WAS CHECKED WITHOUT A FINDING
+- The 18 input files against SHA256_LIST.txt: all equal.
+- Every changed sentence of sections 5 and 6 and of the intent rows of this part against its source at 970aabf3: the five units, INS, LRT, UPT, POST, PRE, PCM, MHG, SSC, DAS, DPF, TCA, TRD,
+  TCS and the token watcher's script read whole; the premarket checks, the evening check, the control tower, the cron officer, the store, the heartbeat module, the end-of-day summary and
+  the operator's guide at the cited lines; the history of the two hooks, of the trading unit and of the square-off file by git log and git show on the named file.
+- UN-37: the trading unit's line, the message of 2f67bb8, A01 C4, A04 TT-15. UN-01 is named only where its withdrawal is explained (L54, L1218).
+- The quotations of all 194 intent rows against the cited lines (own script; in IS-049 the sign | is written as /, IS-131 read in the .docx); the column "Cited by" of the 194 rows and "Recorded in" of the 18 conflicts against the AUDIT: no difference.
+- The 21 records of sections 5 and 6: eleven fields each; title, result, category, owner and the field for Rama equal section 12. The lists 5.4 and 6.4 equal the records. The figures of
+  sections 2 and 13.1 for UN (8 ISSUE, 1 UNKNOWN, 8 MATCH) and DH (11 ISSUE, 1 UNKNOWN, 7 MATCH) are right.
+- The published source of logrotate 3.21.0 (first run, duplicate entry) and of systemd 255 (missing environment file) for UN-02 and UN-06; git's default for renames for DH-05.
+- Sections 1.7, 2.1 to 2.5, 3, 4.1 (the rows of UN and DH), 9 to 11 and 14.3 for the facts of this part, except the findings above. Of 14.2: 11 new rows, 29 changed rows (40 rows differ, 11 of
+  them in the column "Cited by" only).
+- No machine path, address, e-mail address, account code, fingerprint, credential value or session link stands in the two files (own script). Two general system paths stand there as names
+  of a watched file and of the wrapper. In this part nothing is decided for Rama and no repair or design is proposed.
+
+NOT CHECKED, AND WHY
+- What was installed or in force on the legacy machine, and the versions of systemd, logrotate and git there: no evidence in the baseline (UN-10, DH-12). Nothing was run.
+- The count of 32 commits (DH-12, A2-010): it needs a log of the whole repository; it is taken from the STUDY (HD-S075).
+- Sections 7 and 8 and the intent rows of the other parts: helpers B and C.
+
+SHA-256 OF THE TWO CHECKED FILES
+275eea83a0b56e2c8d2b82a6e6f761cda6880678f2ca3b3cb2cd7ca11470296d  A17_AUDIT_2026-12-24.md
+c1c01247b3f6fd430a88bac9a1f3943ea2a6738a527757fee1af65abcfd44e81  A17_AUDIT_INTENT_SOURCES_2026-12-24.md
+
+REMAINING FINDINGS: 12

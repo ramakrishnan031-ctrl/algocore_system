@@ -136,7 +136,7 @@ Every finding and open item of A01 to A13 and A16 that a record or row of this p
 
 ### 5.5 Hand-offs
 
-A03: the four rules for one folder of logs (UN-06). A01: the comment for code 4 and the end codes beside the unit's rule (UN-09, UN-37). A02: the setting of the listener's address (UN-05). A04: the script that `root` runs (UN-03) and its crash branch (UN-37). A13: `deploy/resume.sh`, which the comment does not name (UN-09). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02), which also has no written way onto the machine, only older texts for a unit of another name (UN-04); the logger's plain files (UN-06); the address of `/health` and that no program watches from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05). A20: the check that reports the missing watcher (UN-04).
+A03: the four rules for one folder of logs (UN-06). A01: the comment for code 4 and the end codes beside the unit's rule (UN-09, UN-37). A02: the setting of the listener's address (UN-05). A04: the script that `root` runs (UN-03) and its crash branch (UN-37). A13: `deploy/resume.sh`, which the comment does not name (UN-09). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02), which also has no written way onto the machine, only older texts for a unit of another name (UN-04); the logger's plain files (UN-06); the address of `/health` and that no other committed file declares a watch from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05). A20: the check that reports the missing watcher (UN-04).
 
 ## 6. Part DH — {{TITLE_DH}}
 
@@ -217,6 +217,7 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - SG-S022: a permitted copy excuses another one within 180 seconds only while its own line in the copy record is not older than 180 seconds when the check runs (SE-09).
   - SG-S058 says that only the audit rule on `config/` records a change of the closed hours, of the time of a permission or of the limit of sessions, and SG-P04 that nothing watches the controls' own programs. The evening check of A15 reports the tracked files of the project folder that differ from the deployed commit, these among them (HD-S024; SE-04). Section 11 of the STUDY (row A15) and the hand-off ledger (A09 XC-03) say that it runs "each evening"; it runs from Monday to Friday (`deploy/cron/trading-system.cron` L144-145).
   - DK-S047 says that no file sets up the web server and that the guide's commands deny port 5000. No program does; the guide holds a configuration and the commands to type (DEP L312-377), and its step against the port uses `ufw`, which by texts of July 2026 was not active on the machine, or not there (DD-05).
+  - DK-S006 calls the dashboard's list "installed on the machine", and HD-S028 says under FACT that each deploy set two files back. For the machine both rest on legacy texts and are HISTORICAL (DD-09, DH-10).
 - **The older technical records (FI-P03).** Four passages of the project's own records of the legacy system do not fit the baseline (FI-S032). They are project records, not legacy files, so they are no finding of this AUDIT; the RECONCILED TOPIC RECORD carries them as a note.
 - **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field or in the field that uses it, and section 14.1 lists the outside sources. The main ones are the test that fixes the cut form of a condition's name (SE-12), the text of the monitor on the same rule (IS-065), the project's rule on versions (IS-134), the second key file and the order of the settings files of the log-in service (SE-04, SE-07) and the way in which the expected time service corrects the clock (DD-06).
 
@@ -298,7 +299,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 
 ### 14.3 Points for ChatGPT's review
 
-ChatGPT answered the points in its review of the first version (24-Dec-2026) and asked for a change of UN-08 only. The points stand as they were asked, except point 8.
+ChatGPT answered the points in its review of the first version (24-Dec-2026) and asked for a change of UN-08 only; the other changes of Revision 1 stand in section 14.2. The points stand as they were asked, except point 8.
 
 1. Whether the {{N_CONT}} contested readings (section 11.2) are stated fairly on both sides.
 2. UN-06 stands beside A03 E-05. The effect of the log rotation file stays counted there; UN-06 adds the first run, the third pattern and the reading in the tool's source, and applies the KNOWN DEFECT test to a subject for which A03 held condition (b) as not established. Is it right to keep UN-06 as an ISSUE of its own with "contested", or is it only a note to A03 E-05?

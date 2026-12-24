@@ -16,7 +16,7 @@
 - **Issue category:** weakness (rights); consistency across components (examined: intended against actual).
 - **Intended behaviour and source:** the trading unit has a part "Security hardening" (IS-007), and SEV has the same four lines; for TKV no source gives a reason for `root` or for the missing lines. HISTORICAL.
 - **Actual code path:** TKV L8-15; `deploy/token_watcher.sh` L57, L76-91 (A04).
-- **Actual behaviour and effective value:** FACT: user and group are `root`; none of the four restrictions of TSV and SEV is set; the script lies in `PROJ`, which belongs to the user `ubuntu`, and starts that user's Python with the project's code. INTERPRETATION: what the folder holds at the next start of the watcher runs with the rights of `root`, whoever wrote it, a push included; the watcher's own task, a start of one service, needs less. HISTORICAL: reports of July 2026 say that `ubuntu` could use `sudo` without a password anyway (IS-195), so on that machine the step from one user to the other was open without this unit too.
+- **Actual behaviour and effective value:** FACT: user and group are `root`; none of the four restrictions of TSV and SEV is set; the script lies in `PROJ`, below the home folder of the user `ubuntu`, and starts that user's Python with the project's code. INTERPRETATION: what the folder holds at the next start of the watcher runs with the rights of `root`, whoever wrote it, a push included; the watcher's own task, a start of one service, needs less. HISTORICAL: reports of July 2026 say that `ubuntu` could use `sudo` without a password anyway (IS-195), so on that machine the step from one user to the other was open without this unit too.
 - **Evidence:** UL-S002, UL-S020 to UL-S022; HD-S024; SG-S085; own reading of `deploy/cron/trading-system.cron` L144-145.
 - **Result and classification:** ISSUE (without an established intent: a weakness that the files themselves show). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (no mechanism promises a separation).
 - **Severity or impact:** no wrong result by itself; it removes the last line between the project folder and the rights of `root`. The security monitor does not watch the script (SE-04); only the evening check of A15 names it, from Monday to Friday, when it differs from the deployed commit (IS-052).
@@ -63,7 +63,7 @@
 - **Cross-reference:** UL-P05; A03 E-05, E-06, E-45, G-20 (the four rules for one folder, kept); IC-04; UN-10 (whether it was installed).
 - **Rama:** the contested reading (section 11.2).
 
-##### UN-07 — The note on a monitor from outside asks for a page that the committed program offers on the loopback address only, so the described monitor cannot work, and nothing else watches the machine from outside (ISSUE)
+##### UN-07 — The note on a monitor from outside asks for a page that the committed program offers on the loopback address only, so the described monitor cannot work, and no other committed file declares a watch from outside (ISSUE)
 - **Area and flow:** UPT; the page `/health` on port 8080 (A15's server).
 - **Issue category:** intended against actual (text against code); consistency across components (examined: failure handling).
 - **Intended behaviour and source:** "External uptime monitoring for the trading system VM via the `/health` endpoint", with the port opened "If not already open" (IS-028); the older guide opens 8080 too (IS-120, IS-122); texts of July 2026 write of the outside monitor as in use (UL-S054). HISTORICAL.

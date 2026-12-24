@@ -120,7 +120,7 @@
 - **Issue category:** consistency across components; flow and state (examined: failure handling).
 - **Intended behaviour and source:** "Edit with" an editor on the machine, the change applies at the next restart (IS-127, IS-128); against it the same guide for two settings of a strategy file (IS-135), "Source of truth for CODE = the PC / `origin`" (IS-175) and no partial deploy (IS-160) (IC-12); after a loss the folder of settings comes back by a copy from a backup (IS-176). Whether files beside the committed ones changed values is OPEN (IS-242). HISTORICAL.
 - **Actual code path:** POST L31; `docs/CONFIG_GUIDE.md` L12-21, L605-607, L625-627, L797-803.
-- **Actual behaviour and effective value:** INTERPRETATION, by git's manual: `checkout -f` writes the committed text over a tracked file that was changed on the machine; the hook neither looks for such files before nor names them after. FACT: two files that programs themselves wrote were set back in this way until June and August 2026; since then the one is no longer in git, and for the other the program writes its state to another place (HD-S028). HISTORICAL: two edits of settings on the machine are dated, on 06-Jul and 29-Aug-2026 (HD-S076). FACT: the general part of the guide does not say that an edit must also be committed or that a push replaces it; only for two settings of a strategy file does the guide itself ask for "commit → push → restart" (IS-135); the evening check of A15 would report the edited file as a difference.
+- **Actual behaviour and effective value:** INTERPRETATION, by git's manual: `checkout -f` writes the committed text over a tracked file that was changed on the machine; the hook neither looks for such files before nor names them after. Until June and August 2026 this also held for two files that programs themselves wrote (HISTORICAL: for the first an incident of 21-Jun-2026 is named). FACT: since then the one is no longer in git, and for the other the program writes its state to another place (HD-S028). HISTORICAL: two edits of settings on the machine are dated, on 06-Jul and 29-Aug-2026 (HD-S076). FACT: the general part of the guide does not say that an edit must also be committed or that a push replaces it; only for two settings of a strategy file does the guide itself ask for "commit → push → restart" (IS-135); the evening check of A15 would report the edited file as a difference.
 - **Evidence:** HD-S024, HD-S028, HD-S076.
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) fails (no mechanism protects an edit), and (d) fails, since one source wants the PC's text to win. Not given.
 - **Severity or impact:** a limit or a switch that was changed on the machine, for example to trade less, returns to the committed value with the next unrelated push and applies from the next start.
@@ -128,15 +128,15 @@
 - **Cross-reference:** HD-S076; A07 XS-04, A03 J-45 (kept); OIR A07-29 (not asked again); IC-12; DH-30.
 - **Rama:** not needed.
 
-##### DH-11 — Three files keep the rules for an AI tool that was taken off the machine on 04-Aug-2026, and the settings among them do not hold every limit that the charter calls enforced (ISSUE (minor))
+##### DH-11 — Three files keep the rules for an AI tool whose cron lines and folder were, by the message of a commit, taken off the machine on 04-Aug-2026, and the settings among them do not hold every limit that the charter calls enforced (ISSUE (minor))
 - **Area and flow:** TCS, TCA, TRD.
 - **Issue category:** intended against actual (texts against the baseline); consistency across components (the charter against the settings).
 - **Intended behaviour and source:** the copies exist "so a VM rebuild restores governance"; the lines stand "in the PERSONAL TOOLING section" of the committed crontab (IS-051); the charter says that its limits "are ENFORCED" by the settings file (IS-050); the map says live crontab only (IS-154); a later text says removed (IS-172) (IC-11). HISTORICAL.
 - **Actual code path:** TRD L3-35; `deploy/cron/trading-system.cron` (A16).
 - **Actual behaviour and effective value:** FACT: the committed crontab has no such section and the registry no such job; that TRD still names them is A16 SD-14 and stays counted there. FACT: the settings do not hold every limit that the charter calls enforced: there is no rule for unit files or for a secret other than `.env`, and for Python files and databases the rules name the tool's own commands and `sqlite3` only; what the tool refuses by default is not in the files (TCA L9-20, TCS L4-19). FACT: TRD's last command writes the user's whole crontab from the committed file, which today equals what a push installs. FACT: no program of the baseline reads the three files; whether the tool applies its charter by itself depends on the tool (HD-S068).
 - **Evidence:** HD-S065 to HD-S068.
-- **Result and classification:** ISSUE (minor: left-over files). FACT; HISTORICAL. KNOWN DEFECT: not considered (texts for a tool that no longer runs, no mechanism of the system).
-- **Severity or impact:** minor; a rebuild by these texts sets up rules for a tool that no longer runs.
+- **Result and classification:** ISSUE (minor: left-over files). FACT; HISTORICAL. KNOWN DEFECT: not considered (texts for a tool that no committed job starts, no mechanism of the system).
+- **Severity or impact:** minor; a rebuild by these texts sets up rules for a tool that no committed job starts.
 - **Owner:** A17.
 - **Cross-reference:** HD-P08; A16 SD-14 (kept); IC-11.
 - **Rama:** not needed.

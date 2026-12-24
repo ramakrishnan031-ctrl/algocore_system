@@ -149,7 +149,7 @@
 
 ## 8. What the checks do with failure and absence
 
-- RC-S042 FACT, by the tables: 26 of the 64 rows do so. In Phase A rows 1, 4, 17 (no date), 18 (error of the call), 19 to 23, 30, 32, 40 to 44, 48, 51 and 52 answer WARN, SKIPPED or PASS when they could not look (19 rows); in Phase B rows 56 to 58, 60 and 61 (five); in Phase C rows 63 and 64. A phase whose inputs are missing is therefore not always critical.
+- RC-S042 FACT, by the tables: 26 of the 64 rows do not answer FAIL when they could not look. In Phase A rows 1, 4, 17 (no date), 18 (error of the call), 19 to 23, 30, 32, 40 to 44, 48, 51 and 52 answer WARN, SKIPPED or PASS (19 rows); in Phase B rows 56 to 58, 60 and 61 (five); in Phase C rows 63 and 64. A phase whose inputs are missing is therefore not always critical.
 - RC-S043 FACT: of these 26, the weight is CRITICAL for 15: rows 1, 4, 17 to 22 and 40 to 42 in Phase A and rows 56, 58, 60 and 61 in Phase B.
 - RC-S044 FACT: the checks change nothing outside their repairs, with two exceptions: row 18 stores the first address, and row 14 takes and releases the write lock. Rows 4, 18 and 20 to 23 contact outside services: a time server, two address services and the broker.
 - RC-S045 FACT: with a session, one Phase A makes four calls to the broker: profile, margins twice (rows 21 and 22), orders. No limiter is used and none is shared with the trading program (A04 RL-06). No row asks for historical data.

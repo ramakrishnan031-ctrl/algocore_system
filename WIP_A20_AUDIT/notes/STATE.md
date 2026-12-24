@@ -55,6 +55,10 @@
   (625f51b4); own check 46 of 46; files a20/registers/review_rev1/. Next as before: PASS, card, run_commit.sh <full diff sha>, report.
 - LATER (proposed to ChatGPT, not decided): the same sentence in the committed AFR sections of A12, A13, A16, A17 (lines 2361, 2500, 2590, 2684), a similar one in A06 to A11.
 
+- 24-Dec 18:01 IST CHATGPT PASS on Revision 1; 18:02 IST Rama's card "Approve and commit". REGISTERS COMMITTED AND PUSHED: 35a6c674c22065b0528e692abdd1e3338f437f2a (K0 to K9, F0 to F6 PASS).
+  Post-push report sent (a20/registers/commit/). WAITING for ChatGPT's PUSH VERIFIED; M5 must not start before it.
+- LATER, separate change, to be put to Rama after A20's closure: the origin wording in the AFR sections of A12, A13, A16, A17; look at the tables of A06 to A11 first.
+
 ## What is left
 1. Rama's answer to the helpers card: NONE (24-Dec-2026, 16:29 IST). The package was built with it (diff 253a114d, tree f9c3581b) and sent to Rama at 16:31 IST:
    five files in /mnt/project-files/a20/audit/chatgpt_package/. WAITING for ChatGPT's step-7 review (two verdicts), which Rama brings.

@@ -35,6 +35,9 @@ Date: 24-Dec-2026, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama
 5. State: the 19 findings read "T1 AGREED — CARRIED FORWARD TO PHASE 2" (the treatment only); A20-01 to A20-04 are recorded
    OPEN; NT-03, CH-10 and FX-04 stay UNKNOWN / NOT ESTABLISHED without treatment; no KNOWN DEFECT label is given. A20
    is IN PROGRESS: neither approved nor closed. M5 has not started. No Phase 2 work is authorised.
+6. Your minor follow-up (section 5 of your review: the wording on the origin of the table cells in the committed sections of A12,
+   A13, A16 and A17, and a look at the tables of A06 to A11): noted, nothing done. Claude will put it to Rama as a separate
+   change, proposed for the time after A20 is closed and before the next topic opens.
 
 ANSWER ASKED FOR
 PUSH VERIFIED or not, for {NEW}.

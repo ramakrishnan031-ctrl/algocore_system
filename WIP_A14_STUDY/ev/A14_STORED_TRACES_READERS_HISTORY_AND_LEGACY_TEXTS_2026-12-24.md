@@ -112,7 +112,7 @@
 | MSN writes ACCEPTED although nothing was sent, because the e-mail function gives false and raises nothing: "it does NOT fix the grading" | commit `0823b759`, 29-Aug | unchanged (CM-S033) |
 | "five stamp-before-send limiters" | commit `58035bfb`, 09-Aug; KSW L1505-1507 | unchanged (CS-S082) |
 | a call of `send_warning`, which does not exist (N9-14) | the same commit | unchanged (CS-S042) |
-| twelve more places that swallow an error of a send, and the watcher's Telegram way without any guard | the same commit | two of the twelve were converted the same day (MAIN L1545, `data/live_feed.py` L494; commit `37336bc6`), and the watcher (AW L419; commit `f62db55d`); places that write nothing remain (CS file, tables) |
+| twelve more places that swallow an error of a send, and the watcher's Telegram way without any guard | the same commit | two of the twelve were converted the same day (MAIN L1545, `data/live_feed.py` L494; commit `37336bc5`), and the watcher (AW L419; commit `f62db55d`); places that write nothing remain (CS file, tables) |
 | any severity word other than CRITICAL and ERROR falls into the quietest way; two places write `WARN` | `docs/audit/ledger_3a_9_5_step1_03aug2026.md` L369-393 | unchanged (NS-S010; MAIN L2668; `scripts/gemini_log_review.py` L284) |
 | the watcher takes CRITICAL when the word is missing | the same text, L391-393; `docs/audit/integrity_audit_2026.md` L3003 | unchanged (SW-S003) |
 | three separate severity vocabularies: log line, alert, alert file (IA-P9-01) | `docs/audit/integrity_audit_2026.md` L2949-2968 | unchanged (SR-S006) |

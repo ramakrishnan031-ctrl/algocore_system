@@ -28,6 +28,8 @@ before every submission to ChatGPT.
 5. `A16_LESSONS_FOR_A17_AND_LATER_2026-12-23.md`
    - Added after A16 closed (89e118ae, PUSH VERIFIED): what was sent back and why, the last helper round on the final text, and the
      newest scripts. Read it before opening A17 and each later topic (order: A17, A20, A18, A14, A15, A19; D-67).
+6. `A17_LESSONS_FOR_A20_AND_LATER_2026-12-24.md`
+   (J-01 to M-04: declarations and machine facts, the meaning of T1, how Rama's answers are asked for, the newest scripts).
 
 ## ChatGPT's practical tips (word for word)
 

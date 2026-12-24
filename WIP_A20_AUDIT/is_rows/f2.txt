@@ -30,6 +30,7 @@ IS-097 | SEC L7, L17 | "watcher runs every ~60s; 10 min => clearly down"; "All a
 IS-098 | SEC L105-106 | "pre-flight at 08:30 should be OUTSIDE the 18:00-08:00 copy time-lock. WARN (informational) if inside -- VM->PC copies would be hard-blocked then"
 IS-099 | REC L92-93 | the alert files: "A pile of undelivered critical_alert_*.flag sentinels => alert-watcher is likely not consuming. WARN (visibility) -- never blocks"
 IS-100 | REC L112-113 | the log of the day before: "Visibility-only: did yesterday's system log get written? SKIP (not WARN) when absent, since a non-trading day legitimately has no prior log"
+IS-101 | BRK L85-86 | the age of the instrument file: "Falls back to calendar days if"; "the holiday calendar is unavailable"
 # 2.5 The checks of Phase B and Phase C
 IS-110 | ENG L4-6 | "Phase B runs at 09:14, by which time token-watcher has started the app"; "it attests readiness via the app's own surfaces"
 IS-111 | ENG L8-9 | the surfaces: "200/healthy (db + token + kill_switch, FIX-188)"; "200 (signal pipeline queryable; surfaces signals/positions)"

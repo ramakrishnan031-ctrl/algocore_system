@@ -41,8 +41,8 @@ chk('longest line at most 112 characters',max(len(l) for s in P+[T] for l in s.s
 chk('no e-mail address, IP address, link or home path',not re.search(r'@\w+\.\w|\b\d{1,3}(?:\.\d{1,3}){3}\b|https?://|/home/|/mnt/',''.join(P)+T))
 chk('no template code left',not re.search(r'\{[a-zA-Z_]+[\[\]\w]*\}|\bNone\b(?! as long)',''.join(P)+T))
 if RV:
-    R=rd(RV); rec={m[1]:(re.findall(X,m[2]),ws(m[3])) for m in re.finditer(r'(?ms)^(G\d) - IDs: ([^\n]+)\n(.*?)(?=\n\n)',R)}
+    R=rd(RV); rec={m[1]:(re.findall(X,m[2]),ws(m[3])) for m in re.finditer(r'(?ms)^(G\d) - IDs: ([^\n]+)\n\n(.*?)(?=\n\n)',R)}
     chk("6 recommendations of ChatGPT word for word under their group, IDs equal",len(rec)==6 and all(rec[g][0]==cov[g] and f"ChatGPT's recommendation (for the new system only) {rec[g][1]} CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only. Rama's treatment for {g} " in W2 for g in cov))
-    sug={m[1]:ws(m[2]) for m in re.finditer(r'(?ms)^(Q-0\d)[^\n]*\n(.*?)(?=\n\n)',R)}; chk('3 suggestions of ChatGPT word for word under their question',len(sug)==3 and all(f"ChatGPT's suggestion for the new system: {v} CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only." in W1 for v in sug.values()))
+    sug={m[1]:ws(m[2]) for m in re.finditer(r'(?ms)^(Q-0\d) \([^\n]*\n\n(.*?)(?=\n\n)',R)}; chk('3 suggestions of ChatGPT word for word under their question',len(sug)==3 and all(f"ChatGPT's suggestion for the new system: {v} CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only." in W1 for v in sug.values()))
     chk('no placeholder left','to be added word for word' not in P[0]+P[1])
 print(f'{n-bad} of {n} PASS')

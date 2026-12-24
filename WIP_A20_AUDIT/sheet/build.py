@@ -25,7 +25,7 @@ s43=A[A.index('### 4.3 '):A.index('### 4.4 ')]; OPENI=re.findall(r'(?m)^\| (A\d\
 W=112
 def w(t,i='',s=None): return textwrap.fill(t,W,initial_indent=i,subsequent_indent=i if s is None else s,break_long_words=False,break_on_hyphens=False)
 FN=['A20_COMBINED_ISSUE_SHEET_PART_1_ANSWERS_QUESTIONS_AND_LABEL_2026-12-24.txt','A20_COMBINED_ISSUE_SHEET_PART_2_FINDINGS_G1_TO_G6_2026-12-24.txt']
-STATE=("Corrected after ChatGPT's review, with its recommendations and suggestions word for word. " if CG else "First version, for ChatGPT's review. ")+'To be answered once ChatGPT has passed it. '
+STATE="ChatGPT passed this sheet on 24-Dec-2026; its recommendations and suggestions are in it word for word. " if CG else "First version, for ChatGPT's review. To be answered once ChatGPT has passed it. "
 def head(o,n,sub):
     p=o.append
     p('TRADING_SYSTEM-v2_redesign (algocore_system)'); p('A20 (PRE-FLIGHT ORCHESTRATION AND READINESS CHECKS): THE COMBINED ISSUE SHEET, FOR RAMA'); p(f'PART {n} OF 2: {sub}'); p(f'Date: {DATE}')

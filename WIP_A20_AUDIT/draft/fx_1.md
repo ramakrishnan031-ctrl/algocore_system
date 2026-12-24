@@ -24,19 +24,6 @@
 - **Cross-reference:** RC-P02, RC-P09; CH-01; A03 D-03 (rows 11 and 13 in the same way, kept).
 - **Rama:** not needed.
 
-##### FX-03 — The report shows that a repair failed, not why, and shows nothing at all when a repair was refused (ISSUE, minor)
-- **Area and flow:** from the result of a repair to the report.
-- **Issue category:** failure handling (examined: weakness).
-- **Intended behaviour and source:** "Every attempt is audited" (IS-031); a repair that is too slow is reported as "FAILED(timeout)" (IS-032). HISTORICAL.
-- **Actual code path:** ORC L112-134; AFX L67-86, L137-153; RPT L33-42, L146-150, L228-234, L268-277, L346-350.
-- **Actual behaviour and effective value:** FACT: after a failed repair the row keeps its first text, with a mark that a repair was tried and failed; the Telegram text has no such mark, the plain text none for a warning. The reason and the state after the repair are in the audit file alone, which no program reads (A03 G-17); the text of the second look is kept nowhere. FACT: a refusal, in a dry run or for an action that is not on the list, is in no text of the report; for the second the log keeps the bare words "preflight.autofix.refused" (LG-01), for a dry run nothing.
-- **Evidence:** PF-S020, PF-S022.
-- **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, no source promises the reason in the report. Not given.
-- **Severity or impact:** minor: status and alert are the same; the reader does not see whether the time ran out or the program failed.
-- **Owner:** A20.
-- **Cross-reference:** LG-01; A03 G-17, A04 TT-05 (kept).
-- **Rama:** not needed.
-
 ##### FX-04 — Whether the repairs could work on the machine, and whether one ever ran (UNKNOWN / NOT ESTABLISHED)
 - **Area and flow:** the five kinds of repair under the declared lines and under HOOK.
 - **Issue category:** not applicable (runtime evidence).

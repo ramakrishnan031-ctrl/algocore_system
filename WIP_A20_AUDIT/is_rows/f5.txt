@@ -24,6 +24,7 @@ IS-235 | `docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` L43-46 | the service r
 IS-236 | `docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` L31, L36 | the trading service: "IT WILL MAKE *ZERO* ATTEMPTS TO START `trading-system.service`"; "is deliberately absent"
 IS-237 | `docs/MASTER_PENDING_01-Aug-2026.md` L850-854 | the permitted repairs: "whitelists **8** fix actions but only **5** are declared by any check"; "have ZERO implementers"; "pre-authorises a kill-switch mutation that nothing performs"; "Inert today"
 IS-238 | `docs/audit/system_health_audit_15jul2026.md` L42 | "preflight_phase_a/b/c markers present today (ran)"
+IS-239 | `docs/audit/audit_05jul2026.md` L487 | a recommendation of the note of 05-Jul-2026 on the scanner map: "Pass scan_webhook_map_path in main.py:2330 (and preflight) so S10 runs"
 # 2.12 The tests, read and not run, as stated expectations
 IS-240 | `tests/unit/test_preflight.py` L372 | "test_run_phase_check_that_raises_becomes_fail": the test's check raises on its first call and is not repairable
 IS-241 | `tests/unit/test_preflight.py` L251, L258, L271, L277, L285 | the repair engine: "test_autofix_success_clears_critical"; "test_autofix_refuses_non_whitelisted"; "test_autofix_dry_run_never_mutates"; "test_autofix_fail_keeps_critical"; "test_autofix_timeout"
@@ -60,3 +61,6 @@ IS-276 | `main.py` L1976; REG L342; `scripts/liveness_probe.py` L104 | another h
 IS-280 | `docs/03_daily_operations_runbook.md` L20, L25 | the operator's morning in the daily runbook (last change 03-Aug-2026): 08:30, "Premarket healthcheck", "Validates secrets, DB, disk, config"; by hand: "Check Telegram for healthcheck result (08:30)"
 IS-281 | `docs/first_day_live_runbook.md` L20, L33 | the morning of the first live day (03-Jun-2026): "Run premarket healthcheck dry-run, all OK"; "Healthcheck cron fires, check Telegram for all-OK message"
 IS-282 | `docs/expected_alarms.md` L469; `docs/03_daily_operations_runbook.md` L5 | the list of the alarms of a healthy day (last change 06-Aug-2026): "An unlisted alarm is an incident until proven otherwise."; the daily runbook sends the reader to it: "ALERT ARRIVED? CHECK"
+# 2.16 Two notes of the project on the watchman service
+IS-290 | `ops_dashboard/docs/G3_0_CONTROL_PLANE_INVESTIGATION.md` L100-101 | a note of 03-Jul-2026 on the watchman service: "Operational note from the 03-Jul boot check: watchman exits 0 at the 08:15 start and nothing re-starts it during market hours"
+IS-291 | `docs/incident/2026-09-03_naked_position_ANANTRAJ.md` L211, L214-215 | a note of 03-Sep-2026 on the same service: "It did not crash"; "it exited cleanly"; "that exits at 08:15:29 is not monitoring"

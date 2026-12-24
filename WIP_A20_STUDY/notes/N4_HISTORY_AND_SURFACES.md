@@ -9,3 +9,6 @@
 - `git log --all -S'INSERT INTO preflight_runs'` finds only fc992f3 (dashboard test data): no writer ever in this history.
 - Checks per phase by the lists: A 52 (vm 4, services 6, db 4, broker 9, config integrity 9, config sanity 7, state 5, security 4, recovery 4), B 9 (1+5+3), C 3.
 - premarket: created 02-Jun f1dc556 (FIX-146), 7 commits, deprecated d1355e8 21-Jun.
+- Inherited list (opening/review_v1): earlier topics already hold: A03 H-15 (tables without writer), G-06 (RUNNING, lost update), G-07 (sentinel failure skips delivery), G-17 (jsonl), G-24 (hook output discarded), G-58 (--as-of-date), D-15 (wal_checkpoint_passive), D-03 (fix opens write-capable), A04 TT-05 (30 s vs 120 s), TT-11, TT-26, A06 WD-13 (queue fields stay 0), A16 CW-05, SD-11, JR-09, JR-14, CW-15, A17 DD-02. The STUDY refers to them and adds A20's own view.
+- NEW on A20's side so far (no earlier ID found yet; verify): IP failure text taken as an address (AU-30 is the A04 MATCH); re-check outside try; AUTOFIXED+WARN hides the warning; probe built before the token fix; IP baseline never replaced; C report not consolidated; docstring statements; log_rotation on Mondays; config_sanity cached; app_up unused.
+- HISTORICAL: SYSTEM_MAP L1561-1579 (built and activated 21-Jun, "55 checks / 10 groups", exit 0 always), PATHS L547-552, SYSTEM_MAP L621, L1412-1413 (live_test caps false CRITICAL).

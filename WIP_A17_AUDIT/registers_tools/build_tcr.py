@@ -15,7 +15,7 @@ EDITS = [
      "The AUDIT, with its intent-sources evidence file, was corrected after ChatGPT's first review of 24-Dec-2026 (step 7) had not passed it, and was committed as DRAFT "
      "on 2026-12-24 (`7b4de24b`), after ChatGPT's second review of the same day had passed it and Rama had approved the commit; ChatGPT verified that commit (PUSH "
      f"VERIFIED, 24-Dec-2026). The issue discussion (step 8; D-70, M4) took place on {DAY}, in one round: after ChatGPT's review of it, Claude's one combined issue sheet "
-     "was put to Rama, whose answers were read back once and confirmed; they are recorded in the fields \"Issues raised with Rama\" and \"Open issues\" below, in the "
+     "was put to Rama, whose answers were read back and confirmed; they are recorded in the fields \"Issues raised with Rama\" and \"Open issues\" below, in the "
      "Audit Findings Register (A17 section) and in the Open Issues Register (A17-01 to A17-10). Next, M5 (D-70; steps 9 to 13), not started. This version of the entry was "
      + SENT + " |"),
     # STUDY
@@ -32,7 +32,7 @@ EDITS = [
     ("| Issues raised with Rama | None yet. |\n| Open issues | No new A17 issue has been raised yet. The 14 entries",
      f"| Issues raised with Rama | Step 8 (D-70, M4), {DAY}, in one round, on one combined issue sheet that ChatGPT had reviewed: the AUDIT's 41 ISSUE findings in 11 "
      "treatment groups (G1 to G11), its five questions (Q-01 to Q-05), its five contested KNOWN DEFECT readings (KD-1 to KD-5; no label is given) and its four "
-     f"UNKNOWN / NOT ESTABLISHED items. Treatments: {SPLIT}; all 41 are agreed (Audit Findings Register, A17 section, 41 entries AGREED); ChatGPT's recommendation for "
+     f"UNKNOWN / NOT ESTABLISHED items. Treatments: {SPLIT}; the T1 treatment of all 41 is agreed (Audit Findings Register, A17 section, 41 entries \"T1 AGREED — CARRIED FORWARD TO PHASE 2\"), which finally accepts or approves no underlying finding, interpretation or proposed future-system treatment; ChatGPT's recommendation for "
      "each group is recorded there, not approved. Questions: Rama answered all five OPEN (Open Issues Register A17-01 to A17-05); ChatGPT's "
      "suggestion for the new system on each is recorded there, not approved. KNOWN DEFECT: Rama answered the five contested readings OPEN, neither reading chosen (A17-06 "
      "to A17-10). The four UNKNOWN / NOT ESTABLISHED items (UN-10, DH-12, SE-13 and DD-10) stay unchanged, with no treatment, and stay on record for Phase 2. Read-back confirmed by Rama. Not asked again: "

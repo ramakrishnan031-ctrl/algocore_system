@@ -90,6 +90,8 @@ def fld(i, name):
 
 CONF = f"read-back confirmed by Rama on {DAY}"
 SPLIT = split(ANS)
+STAT = "T1 AGREED — CARRIED FORWARD TO PHASE 2"         # ChatGPT, REQUIRED-01 on the read-back
+MEAN = "All 41 findings have the T1 treatment AGREED: they are carried forward as Phase 2 inputs for examination and resolution. This does not mean that the underlying findings, interpretations or proposed future-system treatments are finally accepted or approved."
 SHEETWORD = ANS["SHEETWORD"]                        # how ChatGPT passed the sheet, e.g. " without a correction"
 # ------------------------------------------------------------------ AFR rows
 FULL = {"DH-01", "DH-05", "SE-06"}                    # their "actual behaviour" cell in full: the title is shorter than the text (ChatGPT, R1 to R3)
@@ -114,7 +116,7 @@ for i in R:
                  f"A17 group {g}, T2: agreed, not carried forward (\"A17 treatment decisions\", above)")
         if i == "UN-06":
             treat += "; the removal of the logs stays counted in A03 E-05, whose result, owner and treatment are unchanged"
-        status = "AGREED"
+        assert TREAT[i] == "T1"; status = STAT
     else:
         raised = (f"{DAY}, A17's combined issue sheet (D-70, M4), section 4 of its part 1, for information; no recollection was asked for and none "
                   f"given; {CONF}")
@@ -159,7 +161,7 @@ A = ["## A17 — Deployment, environment, security controls and dependencies", "
      "Treatment options, as for A09 to A13 and A16: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree with the "
      "finding but do not carry it forward; T3, leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, "
      "section 5.5): it is not a V2 design decision, it changes no legacy finding, and no legacy behaviour becomes a new-system "
-     "requirement automatically. T3 is not an agreed treatment: the treatment stays OPEN and is kept traceable in the Open Issues "
+     "requirement automatically. For A17 the agreement in T1 is to this treatment only; the read-back that Rama confirmed says so (its words are quoted below). T3 is not an agreed treatment: the treatment stays OPEN and is kept traceable in the Open Issues "
      "Register (Document 05, sections 8, 11.2 and 11.3). A treatment applies only to a record's ISSUE component or components: it "
      "changes no MATCH or UNKNOWN component, no result, classification, severity word, latent label or count, no KNOWN DEFECT "
      "disposition, and no earlier topic's record.", "",
@@ -170,7 +172,7 @@ A = ["## A17 — Deployment, environment, security controls and dependencies", "
      "made none on the historical questions or the contested readings, preselected no answer and left every answer field blank. " + HOWANS
      + f" So {SPLIT}"
      + ("; none is T2 or T3 and none is split out from its group" if not T2S else ("; none is T3" if T1S else "; none is T1 or T3"))
-     + "; all 41 are AGREED. The five questions and the five contested readings stay OPEN (Open Issues Register A17-01 to A17-10), and "
+     + "; the T1 treatment of all 41 is AGREED. The read-back that Rama confirmed says what this means: \"" + MEAN + "\" So the status of these rows reads \"" + STAT + "\": the label AGREED (Document 05, section 3), for the treatment only; the AUDIT's results, classifications, owners and evidence are unchanged, and so are the status words of earlier topics' rows. The five questions and the five contested readings stay OPEN (Open Issues Register A17-01 to A17-10), and "
      "no choice, wish or legacy intent of Rama's is inferred from them; Rama's preference on such questions is recorded with A13's answers (this register, A13 "
      "section): \"" + A13WHY + "\" The four UNKNOWN / NOT ESTABLISHED items receive no treatment; they keep their status and stay on record in this register for Phase 2, with the open entries. With each group ChatGPT's recommendation is quoted below"
      + (" as the group's Phase 2 consideration, carried forward, not approved: Rama accepts it as an input to Phase 2; it is not a requirement, a design decision "
@@ -210,8 +212,8 @@ for g in GI:
     A.append(b)
 A += ["", "### A17 findings", "", H, "|" + "---|" * 15] + rows
 A += ["", "### A17 counts", "", "| Result | Entries |", "|---|---|",
-      f"| ISSUE | 41 (KNOWN DEFECT: none given; 5 contested readings, none given, OPEN: {join_ids(CON)}; treatment AGREED for 41: "
-      + ("; ".join(x for x in [f"T1 for {len(T1S)}" + (" (groups G1 to G11)" if not T2S else "") if T1S else "",
+      f"| ISSUE | 41 (KNOWN DEFECT: none given; 5 contested readings, none given, OPEN: {join_ids(CON)}; T1 treatment AGREED, carried forward to Phase 2: "
+      + ("; ".join(x for x in [f"{len(T1S)}" + (" (groups G1 to G11)" if not T2S else "") if T1S else "",
                                f"T2 for {len(T2S)} ({join_ids(T2S)})" if T2S else ""] if x)) + ") |",
       "| UNKNOWN / NOT ESTABLISHED | 4 |", "| **Entries** | **45** |"]
 
@@ -222,7 +224,7 @@ assert "Eighty-fourth version" in L[k] and "Eighty-fifth version" not in L[k]
 L[k] += (f" Eighty-fifth version, {ISO}: the A17 section added with 45 entries, at A17's issue discussion (Document 04, section 4, step 8; "
          f"D-70, M4): the 41 ISSUE findings and the 4 UNKNOWN / NOT ESTABLISHED items of the A17 AUDIT (DRAFT, committed at {C8}), "
          f"by program from its record blocks; the 41 findings raised with Rama on {DAY} on one combined issue sheet, in 11 treatment groups: "
-         f"{SPLIT}, so the 41 entries are AGREED; the AUDIT's five questions and five contested KNOWN DEFECT readings answered OPEN (Open Issues "
+         f"{SPLIT}, so the 41 entries have the status \"{STAT}\", which agrees the treatment only and finally accepts or approves no finding, interpretation or proposed future-system treatment; the AUDIT's five questions and five contested KNOWN DEFECT readings answered OPEN (Open Issues "
          "Register A17-01 to A17-10); the 4 UNKNOWN / NOT ESTABLISHED items with no treatment, kept on record for Phase 2; ChatGPT's recommendation for each group quoted"
          + (", carried forward, not approved" if T1S else "") + "; after the read-back Rama confirmed; recorded under \"A17 treatment decisions\"; for "
          "ChatGPT's review of its exact diff and Rama's separate approval of its commit; no result, classification, severity word, latent "
@@ -250,7 +252,7 @@ def treat_of(ids):
     gs = {}
     for i in ids:
         gs.setdefault((GROUP[i], TREAT[i]), []).append(i)
-    return "; ".join(f"{join_ids(v)}: {t}, AGREED (group {g})" for (g, t), v in gs.items())
+    return "; ".join(f"{join_ids(v)}: {t} treatment AGREED, carried forward to Phase 2 (group {g})" for (g, t), v in gs.items())
 
 
 SHEET = f"Claude's combined issue sheet (final, in three parts), after ChatGPT's review of it (passed{SHEETWORD}; its recommendation for each group and its suggestion for each question added)"
@@ -348,7 +350,7 @@ O = ["## A17 — Deployment, environment, security controls and dependencies", "
      "five questions, its five contested KNOWN DEFECT readings and its four UNKNOWN / NOT ESTABLISHED items; ChatGPT reviewed it before Rama got "
      "it, and no answer was preselected. Rama left the five questions and the five readings OPEN, so each has one entry here. "
      f"The treatments: {SPLIT}, so no group is T3 and none has an entry here (Audit Findings Register, \"A17 treatment decisions\"). The answers "
-     "were read back to Rama once and confirmed before they were recorded. The four UNKNOWN / NOT ESTABLISHED items stay as the AUDIT records "
+     "were read back to Rama, and confirmed before they were recorded. The four UNKNOWN / NOT ESTABLISHED items stay as the AUDIT records "
      "them. The entries of earlier topics that touch A17's subject (the AUDIT, section 11.3, names 20 of them, most with the A17 record beside it) were not "
      "asked again and keep their IDs, owners and statuses.", "",
      "| Issue ID | AUDIT IDs | Raised with Rama | Status |", "|---|---|---|---|"] + T + [""] + E
@@ -362,7 +364,7 @@ k = next(n for n, l in enumerate(L) if l.startswith("**Revision history:**"))
 assert "Ninety-third version" in L[k] and "Ninety-fourth version" not in L[k]
 L[k] += (f" Ninety-fourth version, {ISO}: the A17 section added with 10 entries at A17's issue discussion (Document 04, section 4, step 8; D-70, M4), put to Rama "
          f"on one combined issue sheet on {DAY}: A17-01 to A17-05, one for each of the AUDIT's five questions (section 11.1), and A17-06 to A17-10, one for "
-         "each of its five contested KNOWN DEFECT readings (section 11.2), each answered OPEN by Rama; the 41 findings have an agreed treatment (Audit "
+         "each of its five contested KNOWN DEFECT readings (section 11.2), each answered OPEN by Rama; the 41 findings have the T1 treatment agreed (Audit "
          "Findings Register, A17 section), so no entry for a treatment group; after the read-back Rama confirmed; for ChatGPT's review of its "
          "exact diff and Rama's separate approval of its commit; every other entry unchanged.")
 (OUTDIR / OIR_F).write_text("\n".join(L[:-1] + [""] + O) + "\n", encoding="utf-8")

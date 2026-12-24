@@ -52,7 +52,8 @@ full,short=re.search(r"\((\d+) in full, (\d+) openings\)",chk).groups()
 req=f"""A17 STEP 8 REGISTER COMMIT - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND THE SHA-256 LIST
 Date: {ANS['DAY']}, {HM} IST. From: Claude. For: ChatGPT (through Rama).
 Follows your final PASS on the combined issue sheet, Revision 1, of 24-Dec-2026. Rama has answered the sheet and confirmed
-Claude's one read-back: "{ANS['CONFIRM']}". Nothing is committed or pushed; algocore_system main stands at
+Claude's read-back, Revision 1, which you had passed: "{ANS['CONFIRM']}".
+Nothing is committed or pushed; algocore_system main stands at
 {BASE}.
 
 1. FILES (four with this one; SHA-256)
@@ -84,13 +85,16 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
 
 3. AUDIT FINDINGS REGISTER (eighty-fifth version)
 - One sentence added to the revision history; one new section, A17, at the end of the file. No other line changes.
-- 45 rows, in the AUDIT's order: 41 ISSUE rows AGREED; 4 UNKNOWN / NOT ESTABLISHED rows without treatment (UN-10,
+- 45 rows, in the AUDIT's order: 41 ISSUE rows with the status
+  "T1 AGREED — CARRIED FORWARD TO PHASE 2"; 4 UNKNOWN / NOT ESTABLISHED rows without treatment (UN-10,
   DH-12, SE-13, DD-10).
   The 31 MATCH items are not entered.
 - Every field cell is the AUDIT's own text with its AUDIT line at 7b4de24b: {full} cells in full; {short} long
   intended-behaviour or actual-behaviour cells give the opening, marked "(...)", as in the A16 section.
-- Your F2: the finding cell is the AUDIT's title as committed; for DH-01, DH-05 and SE-06 the actual-behaviour cell is given in
-  full, with its conditions.
+- Your REQUIRED-01: the treatment text quotes the read-back's sentence on what T1 AGREED means, and says that the label is
+  for the treatment only. The rows of earlier topics keep their status word AGREED, whose meaning the register's own heading gives.
+- Your F2: the finding cell is the AUDIT's title as committed; for DH-01, DH-05 and SE-06 the actual-behaviour cell is
+  given in full, with its conditions.
 - "A17 treatment decisions" holds the 11 groups and your 11 recommendations word for word, marked CARRIED FORWARD - NOT
   APPROVED.
 - Earlier topics keep their entries: UN-06 leaves the removal of the logs counted in A03 E-05; DH-01 leaves A16 SD-07 and
@@ -98,7 +102,8 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
 
 4. OPEN ISSUES REGISTER (ninety-fourth version)
 - One sentence added to the revision history; one new section, A17, at the end of the file. No other line changes.
-- A17-01 to A17-05: Q-01 to Q-05, answered OPEN, each with your suggestion word for word, NOT APPROVED.
+- A17-01 to A17-05: Q-01 to Q-05, answered OPEN, each with the question, its status OPEN and your own suggestion for that
+  question word for word, NOT APPROVED (your REQUIRED-02).
 - A17-06 to A17-10: KD-1 to KD-5, answered OPEN; both readings kept, none chosen, no KNOWN DEFECT label given.
 
 5. TOPIC COMPLETION REGISTER (hundred-and-seventieth version)

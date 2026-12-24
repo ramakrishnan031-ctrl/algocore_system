@@ -7,8 +7,9 @@ AUD = Path("/home/user/algocore_system/doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPI
 P = Path(sys.argv[4] if len(sys.argv) > 4 else "/mnt/project-files/a17/issue_sheet")
 rd = lambda p: p.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
 S1, S2, S3 = (rd(next((P / "final").glob(f"*PART_{n}_*"))) for n in (1, 2, 3))
+RB = next((P / "readback").glob("*REV1*.txt"))
 REV = rd(next((P / "chatgpt").glob("*COMBINED_ISSUE_SHEET_REVIEW_2026-12-24.txt")))
-X = r"(?:UN|DH|SE|DD)-\d\d"
+X = r"(?:UN|DH|SE|DD)-\d\d"; STAT = "T1 AGREED — CARRIED FORWARD TO PHASE 2"
 ok = bad = 0
 def chk(name, cond, info=""):
     global ok, bad
@@ -64,7 +65,7 @@ want_t = {i: ANS["EXC"].get(i, ANS["TREAT"][grp[i]]) for i in grp}
 for r in rows:
     if r[0] in grp:
         w = f"A17 group {grp[r[0]]}, {want_t[r[0]]}: " + {"T1": "carried forward as a Phase 2 input", "T2": "agreed, not carried forward"}[want_t[r[0]]]
-        if not r[13].startswith(w) or r[14] != "AGREED" or f"group {grp[r[0]]};" not in r[12] or not r[10].startswith("ISSUE"): e.append(r[0])
+        if not r[13].startswith(w) or r[14] != STAT or f"group {grp[r[0]]};" not in r[12] or not r[10].startswith("ISSUE"): e.append(r[0])
         if ("A03 E-05" in r[13]) != (r[0] == "UN-06"): e.append((r[0], "E-05"))
     elif r[14] != "UNKNOWN / NOT ESTABLISHED (no treatment)" or not r[13].startswith("Not applicable") or not r[10].startswith("UNKNOWN"): e.append(r[0])
 chk("3 group, treatment and status of all 45 rows match the sheet's groups and Rama's answers", not e, e)
@@ -111,7 +112,7 @@ for n in range(1, 6):
     if "NOT APPROVED" not in x: e.append((n, "mark"))
     if any(i not in x for i in qr[f"Q-0{n}"]): e.append((n, "records"))
     for i in qr[f"Q-0{n}"]:
-        if i in want_t and not re.search(rf"{i}\b[^|]*?: {want_t[i]}, AGREED", x): e.append((n, i, "treatment"))
+        if i in want_t and not re.search(rf"{i}\b[^|]*?: {want_t[i]} treatment AGREED, carried forward to Phase 2", x): e.append((n, i, "treatment"))
 chk("6 the five questions are the AUDIT's words with its choices; ChatGPT's five suggestions word for word, NOT APPROVED", not e, e)
 e = []; S = ws(S1)
 for i, (k, x) in kd.items():
@@ -155,6 +156,9 @@ en = next(l for l in a.split("\n") if l.startswith("**Entries:**"))
 chk("8 Entries line: IDs and counts recomputed from the rows", f"contested readings: 5 ({j(con)}), none given" in en and f"items ({j(unk)})" in en and f"ISSUE {cnt(isu)}; UNKNOWN / NOT ESTABLISHED {cnt(unk)})" in en and "KNOWN DEFECT given: none" in en, en[:400])
 chk("8 counts table", f"5 contested readings, none given, OPEN: {j(con)};" in a and "| ISSUE | 41 (" in a and "| UNKNOWN / NOT ESTABLISHED | 4 |" in a and a.rstrip().endswith("| **Entries** | **45** |") and (("T2" in a[a.index("### A17 counts"):]) == (n2 > 0)))
 chk("8 the treatments in words are the same in all three registers", all(split in x for x in (a, hist[AF], o, prose["TCR"], hist[TF])) and split.split(" (")[0] in o)
+M = "All 41 findings have the T1 treatment AGREED: they are carried forward as Phase 2 inputs for examination and resolution. This does not mean that the underlying findings, interpretations or proposed future-system treatments are finally accepted or approved."
+chk("8 what T1 AGREED means: the read-back's sentence word for word, and the limit named in all three registers' new text on the status", M in a and M in ws(rd(RB)) and "agrees the treatment only and finally accepts or approves no finding" in hist[AF] and "finally accepts or approves no underlying finding" in prose["TCR"])
+chk("8 no unqualified AGREED in the new text", not re.search(r"(?<!T1 )(?<!T1 treatment )(?<!treatment of all 41 is )(?<!the label )(?<!treatment )AGREED", re.sub(re.escape(M), "", a[:a.index("### A17 findings")] + o + prose["TCR"] + "".join(hist.values()))), [m.group() for m in re.finditer(r".{40}(?<!T1 )(?<!treatment of all 41 is )(?<!the label )(?<!treatment )AGREED.{20}", a + o + prose["TCR"])][:4])
 # 9 Topic Completion Register
 s0 = next(k for k, l in enumerate(tb) if l.startswith("## A17 ")); s1 = next(k for k in range(s0 + 1, len(tb)) if tb[k].startswith("## "))
 lab = lambda l: l.split(" | ")[0].strip("| ")
@@ -165,6 +169,6 @@ chk("9 TCR: A17 IN PROGRESS, M5 not started; record, approval and closure rows a
 stale = ["is next", "not asked yet", "has been raised with Rama", "has been raised yet", "has been created yet", "only after that review", "OPEN FOR RAMA at this stage"]
 chk("9 TCR: no stale sentence left in the A17 entry", not any(x in l for x in stale for l in T.values()), [x for x in stale for l in T.values() if x in l])
 ir, oi = T["Issues raised with Rama"], T["Open issues"]
-chk("9 TCR: IDs and counts equal the two registers", all(x in ir for x in ("41 entries AGREED", f"({j(unk)}) stay unchanged, with no treatment", "A17-01 to A17-05", "A17-06 to A17-10", "the 20 entries")) and f"of {j(list(kd))}, in this order, answered OPEN" in oi and f"bear on {j(sum((qr[k] for k in sorted(qr)), []))})" in oi and sum(r[14] == "AGREED" for r in rows) == 41, (ir[:200], oi[:300]))
+chk("9 TCR: IDs and counts equal the two registers", all(x in ir for x in ("41 entries \"" + STAT + "\"", f"({j(unk)}) stay unchanged, with no treatment", "A17-01 to A17-05", "A17-06 to A17-10", "the 20 entries")) and f"of {j(list(kd))}, in this order, answered OPEN" in oi and f"bear on {j(sum((qr[k] for k in sorted(qr)), []))})" in oi and sum(r[14] == STAT for r in rows) == 41, (ir[:200], oi[:300]))
 chk("9 TCR: the list of earlier topics' open issues unchanged", oi.endswith(tb[td[5]].split("No new A17 issue has been raised yet. ")[1]))
 print(f"{ok} PASS, {bad} FAIL")

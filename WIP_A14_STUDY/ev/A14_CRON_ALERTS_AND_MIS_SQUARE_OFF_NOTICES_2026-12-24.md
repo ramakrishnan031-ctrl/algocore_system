@@ -1,6 +1,6 @@
 # A14 evidence: alerts about scheduled jobs, and the notices of the MIS square-off
 
-**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). It awaits ChatGPT's step-5 review.
+**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). ChatGPT's review is recorded in the Topic Completion Register, entry A14.
 **Date:** 2026-12-24
 **Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A14 opening commit was verified (D-74).
 **Purpose and scope:** The two modules of A14 that sit between an event of another topic and the notifier: `alerts/cron_alerts.py`, which tells a person how a scheduled job ended, and `alerts/mis_squareoff_notifier.py`, which carries the critical states of the MIS square-off (question group 6 of the A14 opening direction, with parts of groups 2, 4 and 8). Nothing is judged here; the AUDIT compares it with the intended behaviour.
@@ -86,7 +86,7 @@
 - CM-S040 FACT, for one critical state with everything in order and all variables set: an e-mail by the notifier's route; a Telegram message; and, because the second channel is a CRITICAL `send()`, an alert file and through it an e-mail of the watcher. When Telegram fails, `send()` tries the notifier's e-mail route again: one more e-mail with the same content.
 - CM-S041 FACT, the text of the e-mail comes from TN (L815-822): the subject begins with "[CRITICAL]" and the text with "CRITICAL ALERT -- Telegram delivery failed". This is so for every notice, also for a self-test and also when Telegram works.
 - CM-S042 FACT: with the switch off the Telegram half does nothing and answers success; the e-mail half still goes out (NS-S013).
-- CM-S043 FACT: MSN has no calendar. On a weekend or holiday MAIN ends before it is built (MAIN L2098-2150). INTERPRETATION: in a process that stays up into such a day, the notice "MIS pass due at 15:03; alerting live" would go out although MIS does not run then (MIS L330-331); basis: MSN L209-228, and MAIN L1527-1556, where the service stays up while open positions need it.
+- CM-S043 FACT: MSN has no calendar. On a weekend or holiday MAIN ends before it is built (MAIN L2098-2150). INTERPRETATION: in a process that stays up into such a day, the notice that the MIS pass is due at 15:03 (text: MSN L315-318) would go out although MIS does not run then (MIS L330-331); basis: MSN L209-228, and MAIN L1527-1556, where the service stays up while open positions need it.
 - CM-S044 FACT, texts that name older times: MSN L30-34 (15:05, 15:07), L217-219 (15:05), L376-380 (15:12, a budget of 120 seconds); MAIN L3323-3327 (15:07, 15:10, 15:12). The settings were changed on 03-Sep-2026 by commit `5455ced3` (HISTORICAL).
 
 ## 5. Unknown

@@ -1,6 +1,6 @@
 # A14 evidence: inherited items (prior-topic hand-offs)
 
-**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). It awaits ChatGPT's step-5 review.
+**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). ChatGPT's review is recorded in the Topic Completion Register, entry A14.
 **Date:** 2026-12-24
 **Revision history:** First version, 2026-12-24: written by Claude from the approved project records and the other A14 evidence files. The first four columns of the tables of sections 2 to 4 and all counts were made by read-only scripts from the registers and records; the columns on A14's side are Claude's text.
 **Purpose and scope:** The ledger of the inherited items of D-74, A2 (part C of the A14 opening direction): (a) the 104 entries of the A14 owner rows of the approved records; (b) the 20 items that A11's AUDIT hands over in seven rows; (c) the 15 Open Issues Register entries whose Owner field names A14; (d) the 46 AUDIT records whose Owner text names A14 and which stand in neither (a) nor (b); (e) the 15 rows of the Audit Findings Register that name A14; (f) every other mention of A14 in the approved records and registers, listed and counted. Each item keeps its topic, owner, ID, classification, status and treatment; only A14's own side is recorded here. No item is closed, reopened, transferred or decided again, and no answered question is asked again.

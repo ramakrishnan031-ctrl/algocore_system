@@ -1,6 +1,6 @@
 # A14 evidence: critical alert files, the alert watcher and its service
 
-**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). It awaits ChatGPT's step-5 review.
+**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). ChatGPT's review is recorded in the Topic Completion Register, entry A14.
 **Date:** 2026-12-24
 **Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A14 opening commit was verified (D-74).
 **Purpose and scope:** The file that stands for a CRITICAL alert or a report, the program that turns such files into e-mails, its service, and the files both leave behind (question groups 1, 4, 5, 6 and 8 of the A14 opening direction). Nothing is judged here; the AUDIT compares it with the intended behaviour.

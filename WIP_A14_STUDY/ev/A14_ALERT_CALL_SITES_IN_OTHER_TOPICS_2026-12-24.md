@@ -1,6 +1,6 @@
 # A14 evidence: the alert call sites in the files of other topics
 
-**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). It awaits ChatGPT's step-5 review.
+**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). ChatGPT's review is recorded in the Topic Completion Register, entry A14.
 **Date:** 2026-12-24
 **Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A14 opening commit was verified (D-74).
 **Purpose and scope:** Every place outside A14's own files that hands an alert to A14's code or sends a message by its own way: the producer, the event, the data passed, the entry point, and what the producer does around the call (question group 7 of the A14 opening direction, and the producer side of groups 2, 4 and 6). The events and the decisions behind them stay with the topics that own them; this file records the handoff only.

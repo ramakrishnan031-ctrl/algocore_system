@@ -1,6 +1,6 @@
 # A14 evidence: source file inventory, files of other topics, tests and pointers to intent
 
-**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). It awaits ChatGPT's step-5 review.
+**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). ChatGPT's review is recorded in the Topic Completion Register, entry A14.
 **Date:** 2026-12-24
 **Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A14 opening commit was verified (D-74). The tables of sections 1 to 3 were made by a read-only counting script; "Lines cited" and "Where" of section 2 come from the citations of the other evidence files.
 **Purpose and scope:** The eight files that the Master System Investigation Index gives to A14, with sizes from tool output (question group 1 of the A14 opening direction); the files of other topics whose fragments were read, with owner and reason; the tests as pointers to intent; what was not opened; the legacy texts that can serve as sources of intended behaviour. Nothing is judged here.

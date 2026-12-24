@@ -1,6 +1,6 @@
 # A14 evidence: stored traces of alerts, their readers, the history of A14's files and dated legacy texts
 
-**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). It awaits ChatGPT's step-5 review.
+**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). ChatGPT's review is recorded in the Topic Completion Register, entry A14.
 **Date:** 2026-12-24
 **Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A14 opening commit was verified (D-74).
 **Purpose and scope:** What an alert leaves behind and for how long, who reads it, which alert functions are declared but not connected, the git history of A14's files, and dated legacy texts that speak about real runs (question groups 5, 8 and 9 of the A14 opening direction). The readers belong to other topics; only what they take from A14 is described.

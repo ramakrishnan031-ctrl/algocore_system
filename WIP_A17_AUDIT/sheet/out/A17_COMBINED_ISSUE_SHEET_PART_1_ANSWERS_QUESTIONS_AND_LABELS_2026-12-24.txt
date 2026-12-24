@@ -1,0 +1,254 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A17 (DEPLOYMENT, ENVIRONMENT, SECURITY CONTROLS AND DEPENDENCIES): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 1 OF 3: HOW TO ANSWER, THE QUESTIONS, THE LABELS AND THE ANSWER FORM
+Date: 24-Dec-2026, 09:21 IST
+Prepared by: Claude (D-70, M4). First version, for ChatGPT's review before Rama answers it. The three parts are
+one sheet and come together; nothing follows later.
+Source: A17_AUDIT_2026-12-24.md, as committed in algocore_system main 7b4de24b (SHA-256 38ffeeff...). It
+describes the old system at 970aabf3. Working material, not committed (D-17).
+
+What the sheet holds: 41 findings in 11 groups (parts 2 and 3), 5 questions, 5 contested labels and 4 items that
+cannot be established (this part).
+
+================================================================================================================
+1. HOW TO ANSWER (this is all you need to do)
+================================================================================================================
+
+A. Parts 2 and 3: eleven groups of findings. For each group give one treatment:
+     T1 - Agree, and carry the findings forward as an input to the design of the new system (Phase 2).
+     T2 - Agree, but do not carry them forward.
+     T3 - Leave the treatment OPEN.
+   One answer for all is fine ("T1 for all groups"). To treat one finding differently, write its ID and the
+   treatment you want for it.
+B. Section 2 of this part: five questions. Pick one of the choices, answer in your own words, or say OPEN. You
+   said on 23-Dec-2026 that you prefer to answer the questions of A01 to A20 together in Phase 2; OPEN is a full
+   answer.
+C. Section 3 of this part: the label KNOWN DEFECT. Say Reading 1, Reading 2 or OPEN for each. Leaving all five
+   OPEN is a full answer.
+D. Section 4 of this part: nothing to answer.
+Use the short form in section 7. Nothing is preselected.
+
+Nothing here repairs the old system, and nothing becomes a requirement of the new one by your answers. A
+treatment covers the ISSUE part of a finding only; it changes no AUDIT result, label, owner or count, and no
+earlier topic's record.
+
+The eleven groups
+  G1  The services, the installer and the way to a new machine: 6 findings (question Q-03); part 2
+  G2  The clean-up of the logs, and a watch from outside: 2 findings (question Q-01); part 2
+  G3  When a push is allowed: 2 findings (question Q-02); part 2
+  G4  The checks before a commit, a push and a deploy: 3 findings; part 2
+  G5  What a push does on the machine, and the way back: 4 findings; part 2
+  G6  The packages and the Python version: 5 findings (question Q-04); part 2
+  G7  The clock and the time zone: 2 findings; part 3
+  G8  Guides and texts that no longer fit: 4 findings (question Q-05); part 3
+  G9  What the security monitor looks at, and what it can see: 5 findings; part 3
+  G10 How the monitor reports, and the approval of a key: 4 findings; part 3
+  G11 Copying files off the machine: 4 findings; part 3
+
+Words used in all three parts
+  - push: the way in which a change reaches the machine: the PC sends a commit, and the machine puts its files
+    into the project folder.
+  - hook: a small script that git runs by itself before or after a push, or before a commit.
+  - service, service file: a program that the machine keeps running, and the file that says how (systemd, the
+    service manager). The AUDIT calls the file a unit.
+  - installer: the script `deploy/install_vm_services.sh`.
+  - project folder: the folder on the machine with the running files of the system.
+  - `.env`: the file on the machine with the names and values that the programs need to log in. Only its names
+    are spoken of here.
+  - token watcher: the service that waits for the new login token each morning and then starts the trading
+    service (topic A04).
+  - security monitor, security watcher: the program that looks for changed files, foreign keys, unusual log-ins
+    and copies about once a minute, and the service that keeps it running.
+  - copy gate: the program that lets a copy from the machine pass only with a permission of 15 minutes.
+  - evening check, evening report: the check of topic A15, from Monday to Friday, whether the project folder
+    still equals the deployed commit, and the report in which its result stands.
+  - check before the market: the checks before the market opens (topic A20).
+  - control tower: the overview of topic A15 at 17:05.
+  - alert watcher, alert file: the service that sends an e-mail, and the file that tells it to do so (topic
+    A14).
+  - watchdog: the small program that looks at 19:30 whether the watchers of the scheduled jobs have run (topic
+    A16).
+  - minor, latent: the AUDIT's words (its section 1.6). Minor: the case changes no order, exit, close, stored
+    status, capital figure or alert. Latent: it needs an input, a setting, a wiring or a machine other than the
+    committed or documented one.
+
+Each finding is one line in plain words, then its effect, then its result exactly as the AUDIT records it. The
+full record with code lines, sources and owner is in the AUDIT under the same ID (UN: section 5.2, DH: 6.2, SE:
+7.2, DD: 8.2); where the short line and the AUDIT differ, the AUDIT counts. Whether any of these cases happened
+in live use is UNKNOWN / NOT ESTABLISHED, because nothing taken from the machine is in the project and the
+machine no longer exists.
+
+================================================================================================================
+2. THE FIVE QUESTIONS
+================================================================================================================
+
+The question texts are the AUDIT's (section 11.1), word for word. They ask what was meant in the old system.
+Your answer is recorded as your statement, not as proof of what ran. The suggestion under each question is for
+the new system only (Phase 2 input, not approved) and answers no question about the old one.
+
+Q-01   Records: UN-07   Group: G2
+  "Was a monitor outside the machine meant to be part of the old system? The note describes one that asks the
+  page /health; since 08-Jul-2026 the committed program offers that page inside the machine only. Texts of July
+  2026 write of the monitor as in use."
+  What the old system did: the note asks for a page that the committed program has offered only inside the
+  machine since 08-Jul-2026. Whether the monitor existed is not established.
+  Your choice (or your own words):
+    yes, it was to watch the machine  /  it was only an idea  /  it was given up with the change of July 2026  /
+    something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Let something outside the machine expect a regular sign of life from
+    the new system, and tell you when it stays away. Then no port has to be opened for it.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+Q-02   Records: DH-01, DH-02   Group: G3
+  "Was the rule against a push while the market is open meant to be enforced by a program, or to be kept by you?
+  And which closed time was the rule in the end? The files hold 09:15 to 15:30 in two forms, 09:15 to 17:05, not
+  before 18:15, and others."
+  What the old system did: by default nothing refused a push while the market was open; the one guard stood in a
+  hook that by the old texts was left out by choice.
+  Your choice (or your own words):
+    by a program  /  by discipline only  /  something else  /  OPEN; and the time, or OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Let a program hold the closed time, with one written way for an
+    emergency. Keep the time in one place, to which all other texts point.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+Q-03   Records: UN-04, DH-08   Group: G1
+  "Were the security watcher and the ban setting meant to be put on a machine by a script or a written list of
+  steps, as the trading service and the log rotation are?"
+  What the old system did: the trading service has an installer and the log clean-up has a written command. For
+  the security watcher and the ban setting no file says how they get onto a machine.
+  Your choice (or your own words):
+    yes  /  no, by hand once  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Put every part of the machine, the security parts included, into the
+    one installation, so that nothing depends on a step that somebody did once and nobody wrote down.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+Q-04   Records: DD-01   Group: G6
+  "In April 2026 a hook installed the packages at each push ("every push re-syncs the venv"). By the legacy
+  texts the hook on the machine did so no longer in June 2026, and the left-over file was deleted in July 2026.
+  In the last months: was a push meant to bring the packages up to date, or was that to be done by hand?"
+  What the old system did: at the time of the code studied no step of a push installed packages; the head of the
+  list names the command, for a person to type.
+  Your choice (or your own words):
+    by the push  /  by hand  /  not decided  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Make the packages a part of every deploy: install them from the fixed
+    list, compare, and start the program only then.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+Q-05   Records: DD-05   Group: G8
+  "Which text was meant to be followed for a deploy in the last months: DEPLOYMENT.md, the README, the older
+  guide that the map names (docs/06_deployment_guide.md), the campaign practices, or none of them?"
+  What the old system did: the texts name different guides, and none of the others calls itself the newer one.
+  `DEPLOYMENT.md` calls itself the single point of truth and describes April and May 2026.
+  Your choice (or your own words):
+    one of them  /  none  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Keep one guide with a date, and prove it by using it for a rebuild
+    from time to time.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+================================================================================================================
+3. THE LABEL "KNOWN DEFECT": FIVE CONTESTED READINGS
+================================================================================================================
+
+The label is given only when four conditions of the A01 AUDIT (section 1.6) all hold. It changes neither the
+finding nor its treatment. The AUDIT gives it to no A17 record. For five records the rule can be read in two
+ways; the AUDIT states both and takes no side, and no recommendation is made here. In this sheet Reading 1 is
+always the one without the label, Reading 2 the one with it (the AUDIT's records number three of the five the
+other way round: UN-06, SE-01 and SE-03).
+
+  KD-1  UN-06 (G2): the log clean-up that would remove each log after a day or two instead of after 30 days.
+        Reading 1 (no label): The file was never part of the set-up, as a check of the machine in July 2026
+           suggests, so it is not a known defect.
+        Reading 2 (label): The documented set-up is the guide of April 2026, which has this file installed, so
+           it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-2  DH-05 (G4): the scanner before a commit, which does not read a file that is renamed and changed in one
+        commit as long as half of its content stays the same.
+        Reading 1 (no label): The words "any staged text file" only name the kind of scan, which is meant to be
+           cautious, so it is not a known defect.
+        Reading 2 (label): The words promise that each staged text file is read, so it is a known defect
+           (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-3  SE-01 (G9): the security monitor whose service file takes away the right that two of its ten checks
+        need.
+        Reading 1 (no label): The functions' own words count, by which the answer is empty when the source
+           cannot be asked; or the installed service file differed from the committed one. Then it is not a
+           known defect.
+        Reading 2 (label): The committed service file is the set-up, and the sentence of the settings file
+           counts, by which such a copy "is caught". Then it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-4  SE-03 (G10): the approval of a log-in key that also accepts every other waiting change.
+        Reading 1 (no label): The sentence "a re-baseline can NEVER happen silently" means the keys, which the
+           message names, so it is not a known defect.
+        Reading 2 (label): The sentence covers all that the step accepts, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-5  SE-12 (G9): the cut name of a condition, by which a second foreign key counts as a repetition of the
+        first.
+        Reading 1 (no label): The promise is that a new state is reported at once, and the condition for the
+           changed key file does that, so it is not a known defect.
+        Reading 2 (label): By the promise "every" name must change with what is wrong, so it is a known defect
+           (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+================================================================================================================
+4. THE FOUR ITEMS THAT CANNOT BE ESTABLISHED (not findings; no treatment; nothing to answer)
+================================================================================================================
+
+  UN-10  which services, firewall rules and log clean-up were installed and in force, and whether the monitor
+         outside the machine existed.
+  DH-12  which hooks were installed, which commit was deployed, and whether the checks before a deploy were run.
+  SE-13  which of the security controls were in force on the machine.
+  DD-10  the installed packages, the Python version, the time service and the time zone, the names in `.env`,
+         and whether a web server stood before the port for the signals.
+
+They stay UNKNOWN / NOT ESTABLISHED, because nothing taken from the machine is in the project and the machine no
+longer exists. No recollection is asked for.
+
+================================================================================================================
+5. NOT ASKED HERE
+================================================================================================================
+
+  - 20 entries of the Open Issues Register that touch the same files stand in the register from earlier topics
+    and are not asked again; each keeps its status and owner: A01-02, A01-04, A01-09, A01-16, A01-20, A02-09,
+    A02-13, A03-04, A03-05, A03-09, A03-46, A03-49, A03-51, A04-13, A04-17, A06-06, A06-07, A07-29, A09-62,
+    A16-06. The AUDIT, section 11.3, names the A17 record beside each.
+  - UN-06 and A03 E-05 stay two entries: the removal of the logs is counted in A03 E-05, which keeps its result
+    and owner; UN-06 adds the time, the third pattern and the reading in the tool's own source.
+  - The second check in the hook before a push, which would refuse every push, is A16 SD-07; its contested
+    reading (A16-06) stays OPEN there. DH-01 speaks of the market-hours guard only.
+  - The database and its copies belong to topic A03, the token watcher's script to A04, the network path to A06,
+    the messages and the mail to A14, the evening check, the control tower, the dashboard and the server for the
+    sign of life to A15, the scheduled jobs to A16, the check before the market to A20, the settings files to
+    A02. A17 records only what its own files have to do with them.
+  - Nothing here asks about an exposed credential, and none was looked for (D-07).
+  - The 31 matches, the inherited items and the points handed to other topics keep their records and owners.
+  - The notes on the STUDY (AUDIT, section 9) wait for the reconciled topic record.
+
+================================================================================================================
+6. WHAT HAPPENS WITH YOUR ANSWERS
+================================================================================================================
+
+  - Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.
+  - Then the register change is prepared: in the Audit Findings Register one line for each of the 45 records,
+    with the group's treatment repeated for each finding; in the Open Issues Register one entry for each
+    question or reading that you leave OPEN and each finding or group that you leave T3. ChatGPT reviews its
+    exact diff and you approve the commit separately.
+  - Any effect of an answer on a record is settled in the reconciled topic record, after ChatGPT's review.
+
+================================================================================================================
+7. SHORT ANSWER FORM (copy, fill in, send)
+================================================================================================================
+
+Treatments: T1 / T2 / T3 for all 11 groups: ____     Different for: ________________________________
+Q-01 __________   Q-02 __________   Q-03 __________   Q-04 __________   Q-05 __________
+KD-1 ____   KD-2 ____   KD-3 ____   KD-4 ____   KD-5 ____
+
+END OF PART 1

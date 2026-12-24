@@ -1,0 +1,444 @@
+A17 COMBINED ISSUE SHEET - TRACE TABLE FOR CHATGPT'S REVIEW (not for Rama)
+Date: 24-Dec-2026, 09:21 IST
+For each of the 45 records: the AUDIT's own title, result and owner (section 12, as committed in 7b4de24b) and
+the sheet's plain line, side by side; then the AUDIT's text of the 5 contested readings (section 11.2).
+
+UN-02 | G1 | ISSUE
+  AUDIT: Without the environment file the two units never reach their program, and what remains is an entry in
+         the manager's journal and, for a start by the token watcher, a line in that watcher's log, while the
+         guide promises a running service whose calls fail
+  OWNER: A17
+  SHEET: The trading service and the security watcher cannot start without the file `.env`. The guide says that
+         the service will start and that only its calls to the broker and to Telegram will fail. By the rules of
+         the service manager the program is never reached. // You look for an error of a program that never
+         started. The only traces are an entry in the machine's own journal and, when the token watcher tried
+         the start, a line in that watcher's log. By their service files, the mail path would be down as well.
+
+UN-03 | G1 | ISSUE
+  AUDIT: The one service that runs as root executes a script and the Python code of a folder that an ordinary
+         user and every push can write, and it is the one long-running unit of A17 without any restriction
+  OWNER: A17 (the unit); A04 (the script)
+  SHEET: The token watcher is the one service that runs with full rights (`root`). It runs a script and Python
+         code from the project folder, which the ordinary user and every push can change, and it has none of the
+         restrictions that the trading service and the security watcher have. // No wrong result by itself. But
+         whatever is in that folder at the watcher's next start runs with full rights, while its task, the start
+         of one service, needs less.
+
+UN-04 | G1 | ISSUE
+  AUDIT: The installer covers three of the units; for the security watcher no file of the baseline gives a way
+         onto the machine
+  OWNER: A17
+  SHEET: The installer sets up three services: trading, token watcher and alert watcher. For the security
+         watcher no file gives a way onto a new machine. A second run of the installer also writes over a
+         service file that was changed on the machine, without a word on the difference. // After a rebuild by
+         the committed files the security watcher is missing. The check before the market reports it as CRITICAL
+         every trading morning and tries to start a service that is not there; nothing installs it.
+
+UN-05 | G1 | ISSUE (latent)
+  AUDIT: The installer's firewall step puts an open rule at a fixed place, would undo a narrower rule at the
+         next run, and rests on a package that nothing installs
+  OWNER: A17; A06 (the network path); A02 (the setting's comment)
+  SHEET: The installer opens port 5000, where the signals arrive, for every sender, always at the same place in
+         the firewall's list. It does not recognise a narrower rule that somebody has set, so a second run opens
+         the port again. The package that saves the rules is in no list. // After a second run, an open port
+         instead of a narrowed one, with a line that says success. On another machine the step can fail, or the
+         rule can have no effect.
+
+UN-06 | G2 | ISSUE; KNOWN DEFECT contested
+  AUDIT: Read in the tool's source, the log rotation file removes each log, as A03 E-05 supposed, but only at
+         the second daily run that sees it, and its third pattern is an error for the tool
+  OWNER: A17 (the file); A03 (the retention of the log family); A15 (the logger)
+  SHEET: The file for the log clean-up says that logs are kept for 30 days. By the rules of the tool it removes
+         each log that is not empty at the second daily run that sees it, so after a day or two. Its third name
+         pattern is an error for the tool. (That it removes the logs is already counted in A03 E-05 and stays
+         there; new here are the time and the third pattern.) // If the file was installed: the text logs of a
+         trading day, the first evidence after a fault, are gone about a day later. If it was not: its words
+         mislead whoever installs it.
+
+UN-07 | G2 | ISSUE
+  AUDIT: The note on a monitor from outside asks for a page that the committed program offers on the loopback
+         address only, so the described monitor cannot work, and no other committed file declares a watch from
+         outside
+  OWNER: A17 (the note); A15 (the server and its address)
+  SHEET: A note describes a monitor outside the machine that asks the old system for a sign of life. Since
+         08-Jul-2026 the program gives this sign only inside the machine, so the monitor as described cannot
+         work. No other committed file declares a watch from outside. // If the whole machine stops while the
+         market is open and a position is held, no program of the old system reports it by itself.
+
+UN-08 | G1 | ISSUE
+  AUDIT: The installer gives a script the executable right, which its unit does not need and the commit does not
+         hold; until the next push the evening check then reports the project folder as changed, and the evening
+         report becomes CRITICAL
+  OWNER: A17
+  SHEET: The installer gives the token watcher's script the right to be started directly. The service does not
+         need this right and the committed file does not have it, so the evening check sees a changed file. // A
+         false alarm after a run of the installer: until the next push the evening report is CRITICAL ("ACTION
+         REQUIRED"), although the text of the script is the committed one. No order, exit, start or halt depends
+         on it.
+
+UN-09 | G8 | ISSUE (minor)
+  AUDIT: The trading unit's own words are out of date in three places: a paper mode, the way out of a HALT, and
+         code 5
+  OWNER: A17
+  SHEET: The text of the trading service is out of date in three places: it speaks of a paper mode, it names an
+         older way out of a HALT, and it does not explain code 5. // Whoever follows the comment uses the way
+         that the later instructions replaced.
+
+UN-10 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: What was installed, enabled and in force for units, firewall, log rotation and the outside monitor is
+         not established
+  OWNER: A17
+  SHEET: which services, firewall rules and log clean-up were installed and in force, and whether the monitor
+         outside the machine existed.
+
+DH-01 | G3 | ISSUE
+  AUDIT: No program refuses a push in market hours by default, although the rule is as old as April 2026: the
+         only guard sits in a hook that is left out because of the second check in the same file
+  OWNER: A17 (hooks, guard); A16 (the comparison)
+  SHEET: The rule "no push while the market is open" is as old as April 2026, but by default no program refuses
+         such a push. The only guard is in a hook that is left out, because a second check in the same file
+         would refuse every push. // A push at 10:00 replaces the files under the running program: parts that
+         are loaded later, the next scheduled jobs and the security watcher use the new code at once. Whether it
+         ever happened is not established.
+
+DH-02 | G3 | ISSUE
+  AUDIT: The closed time for a push is written in at least eight texts with different limits, and the two
+         programs that know one use different rules
+  OWNER: A17
+  SHEET: The closed time for a push stands in at least eight texts with different limits, for example 09:15 to
+         15:30, 09:15 to 17:05, or not before 18:15. The two programs that know a closed time differ as well: on
+         a weekday that is a market holiday one refuses and the other lets pass. // Whoever follows an older
+         text pushes into the hours in which the evening jobs run, and at most times nothing would refuse it.
+
+DH-03 | G5 | ISSUE (latent)
+  AUDIT: A checkout that fails is not noticed by the hook: the push ends with "Deployment complete." and the
+         repository and the running folder no longer agree
+  OWNER: A17
+  SHEET: When the files of a push cannot be written completely, for example because the disk is full, the hook
+         does not notice it and still ends with "Deployment complete.". // Programs of two versions can start
+         from one folder until somebody reads git's own error text or the evening report.
+
+DH-04 | G4 | ISSUE (latent)
+  AUDIT: The hook before a push runs the generator of the pushed commit on the machine before the push is
+         accepted, and its short cut "push doesn't touch cron" is not what the line does
+  OWNER: A17
+  SHEET: The hook before a push runs a program of the pushed commit on the machine before the push is accepted.
+         Its comment says that a push which does not touch the crontab is skipped; in fact the comparison runs
+         at every push. // None while this hook is not installed, which is the default.
+
+DH-05 | G4 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The scanner before a commit does not look at everything that its text names: renamed files, comment
+         lines and unreadable files pass, and when the list of files cannot be made the commit goes through
+  OWNER: A17
+  SHEET: The scanner that is to stop a credential before a commit does not look at everything that its text
+         names. It does not read a file that is renamed and changed in the same commit (as long as at least half
+         of it stays the same), or a line that begins with `#`. A text file that cannot be read passes, and when
+         the list of files cannot be made, the commit goes through. // A safeguard with known gaps. What may
+         have followed from them is not looked for (D-07).
+
+DH-06 | G5 | ISSUE
+  AUDIT: A push that raises the version of the database closes it for every program that opens it through the
+         store until the next start of the trading program in the closed hours, and neither hook looks at the
+         version, at a copy or at the time of that start
+  OWNER: A17 (the hooks); A03 (the store and the migration); A16 (the jobs)
+  SHEET: A push that raises the version of the database closes the database for every program that opens it
+         through the common module, until the trading program starts again outside market hours. Neither hook
+         looks at the version, at a backup or at the time of that start. // The evening reports and checks of
+         that day that need the database fail together, each refused opening with an alert file of its own.
+         After such a push in market hours the trading program itself cannot start again before 15:30.
+
+DH-07 | G4 | ISSUE
+  AUDIT: The deploy check says that it blocks failures of "trading/capital correctness", which it does not
+         check, and its answer depends on the tree from which it is started
+  OWNER: A17
+  SHEET: The check that is run by hand before a deploy says that it blocks failures of "trading/capital
+         correctness", but it asks nothing about trades, positions or capital. It compares the version of the
+         database with the code of the folder from which it is started; before a push that is the old code. //
+         "OK (blockers clear)" can be read as an answer on trading that nobody asked. Run in the usual folder
+         before the push, the version test says nothing about the commit that is to come.
+
+DH-08 | G1 | ISSUE
+  AUDIT: No file describes or performs the whole way from an empty machine to the declared state: the rebuild
+         guide leaves out the security files, the security watcher and the firewall, and the ban setting has no
+         written way onto the machine
+  OWNER: A17
+  SHEET: No file describes or performs the whole way from an empty machine to the declared system. The guide for
+         a rebuild leaves out the security files, the security watcher and the firewall. For the setting that
+         bans senders after failed log-ins, no file says how it gets onto the machine. // A machine that is
+         rebuilt by the guide trades, but without its security watcher, its copy protection and its ban and
+         log-in settings. The check before the market names some of the missing parts; no program names the
+         missing copy protection, log-in setting or firewall rule.
+
+DH-09 | G5 | ISSUE
+  AUDIT: Taking a deploy back rests on texts only: the quick way is undone by the next push, the guide's table
+         knows neither packages nor the database, and older code refuses a database that has grown
+  OWNER: A17
+  SHEET: Taking a deploy back rests on texts only. The quick way, by hand on the machine, is undone by the next
+         push; the guide's table for the way back names neither the packages nor the database; and older code
+         refuses a database whose version was raised. // Under time pressure the way back depends on what one
+         person remembers, and the next push, whoever makes it, ends it without a word.
+
+DH-10 | G5 | ISSUE
+  AUDIT: The operator's guide has settings edited on the machine, and the next push sets every edited tracked
+         file back without a word
+  OWNER: A17 (the hook); A02 (the settings and the guide's subject)
+  SHEET: The operator's guide has settings edited on the machine. The next push sets every edited file that is
+         kept in git back to the committed text, without a word. // A limit or a switch that was changed on the
+         machine, for example to trade less, returns to the committed value with the next unrelated push and
+         applies from the next start.
+
+DH-11 | G8 | ISSUE (minor)
+  AUDIT: Three files keep the rules for an AI tool whose cron lines and folder were, by the message of a commit,
+         taken off the machine on 04-Aug-2026, and the settings among them do not hold every limit that the
+         charter calls enforced
+  OWNER: A17
+  SHEET: Three files keep the rules for an AI tool whose scheduled lines and folder were taken off the machine
+         on 04-Aug-2026, by the message of a commit. The settings among them do not hold every limit that the
+         tool's charter calls enforced. // A rebuild by these texts sets up rules for a tool that no committed
+         job starts.
+
+DH-12 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Which hooks were installed, which commit was deployed and whether the deploy checks were run is not
+         established
+  OWNER: A17
+  SHEET: which hooks were installed, which commit was deployed, and whether the checks before a deploy were run.
+
+SE-01 | G9 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The unit of the security watcher forbids new privileges, and three of the watcher's questions are asked
+         through sudo; under the committed unit they get no answer, and no answer is read as "nothing found"
+  OWNER: A17
+  SHEET: The security monitor asks three of its questions with special rights (`sudo`), but its own service file
+         forbids it to gain such rights. Under this file the questions get no answer, and no answer is read as
+         "nothing found". // Two of its ten checks, the one for too many sessions and the one for copies without
+         permission, may never have worked as a service, with every sign of health.
+
+SE-02 | G11 | ISSUE
+  AUDIT: A copy that a PC starts is said to be found afterwards; by the rules and the check as written it is
+         not, for sftp, rsync and the present form of scp; and a copy started on the machine is missed for rsync
+         without a user name and for scp with a certain letter in an option
+  OWNER: A17
+  SHEET: The texts say that a copy which a PC starts is found afterwards. By the rules as written it is not, for
+         `sftp`, `rsync` and the present form of `scp`. Some copies that are started on the machine are missed
+         as well (`rsync` without a user name, `scp` with a certain letter in an option). // The texts promise
+         more than the machine can see: whoever holds a log-in key can copy without a line in the copy record.
+
+SE-03 | G10 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The approval of a log-in key also accepts, without naming them, every other change that the monitor has
+         not yet reported
+  OWNER: A17
+  SHEET: The step that approves a new log-in key also accepts every other change that the monitor has not yet
+         reported. The message to you names the keys only. // A change that should raise a CRITICAL message can
+         pass for good. The time in which this can happen is short while the monitor runs, and long when it had
+         been stopped before.
+
+SE-04 | G9 | ISSUE
+  AUDIT: The watched list leaves out most of what decides how the machine runs, among it the controls' own
+         files, and one of its CRITICAL entries cannot raise a message under the unit's user
+  OWNER: A17 (the program and the rules); A02 (the settings file)
+  SHEET: The list of watched files leaves out most of what decides how the machine runs: among others the files
+         of five services, the hooks, the crontab, the script that runs with full rights, and the monitor's own
+         programs. One entry that is marked CRITICAL cannot be read by the monitor and is skipped. // A change
+         of a file that starts programs with full rights, or that switches a control off, can go unseen; for a
+         file in the project folder that is kept in git, until the evening check.
+
+SE-05 | G10 | ISSUE
+  AUDIT: A changed file is reported in one pass only and, for WARNING and INFO, handed to the sender once; when
+         nothing else is found, the monitor calls itself clean a minute later
+  OWNER: A17; A14 (the sender); A15 (the control tower's reading)
+  SHEET: A changed file is reported in one run only. A message of the level WARNING or INFO is handed over once;
+         if it is not delivered, it is lost. (A CRITICAL one has the mail as a second way.) When nothing else is
+         found, the monitor calls itself clean a minute later. // Whoever did not read the message at once finds
+         a clean monitor in the control tower.
+
+SE-06 | G11 | ISSUE
+  AUDIT: With Telegram switched off in the settings the copy gate's messages can be neither sent nor written for
+         the mail, and the approval of a key prints "sent" for a message that was not
+  OWNER: A17; A14 (the notifier's answer and its switch)
+  SHEET: When Telegram is switched off in the settings, the copy gate takes its message as delivered and writes
+         no file for the mail. The approval of a key prints "sent" also for a message that was not sent. // A
+         permission, a refusal or a newly accepted key can pass without any message while the screen says
+         otherwise. The copy record still holds the gate's lines. In the committed settings Telegram is switched
+         on.
+
+SE-07 | G9 | ISSUE
+  AUDIT: "Key-only" log-in is named in three files as the real barrier, but no file of the baseline sets it and
+         no check proves it
+  OWNER: A17
+  SHEET: Three files call log-in "by key only" the real barrier of the machine. No committed file sets it, and
+         no check proves it. // On a new machine, or after a change of the system's own file, this barrier can
+         be missing without a sign. Old texts found the setting on the machine in July and August 2026.
+
+SE-08 | G11 | ISSUE
+  AUDIT: A copy permission is tied to nothing but time, the copy record holds nothing of what leaves by another
+         program, and the gate and the monitor count the same sessions by different rules
+  OWNER: A17
+  SHEET: A permission to copy is tied to nothing but its 15 minutes: not to a file, a target or a number, and it
+         holds for every user who can run the gate. What leaves by another program (`ssh`, `git`, `curl`, a page
+         of the dashboard) leaves no line in the copy record. The gate and the monitor count the same sessions
+         by different rules. // One permission covers any number of copies, and the record does not show
+         everything that left the machine.
+
+SE-09 | G11 | ISSUE
+  AUDIT: A withdrawal that could not be carried out is reported as done, and a permission that was withdrawn
+         still excuses copies for the monitor
+  OWNER: A17
+  SHEET: A withdrawal of a permission that could not be carried out is still reported as done. And for the
+         monitor, a permission that was withdrawn still excuses copies. // For at most 15 minutes after a
+         withdrawal, and for at most three minutes before or after a permitted copy, a copy past the gate raises
+         no message, while you believe that the way is closed.
+
+SE-10 | G10 | ISSUE
+  AUDIT: When too many sessions are found, the monitor sends the addresses to a public service on the internet
+         without encryption, and the address of that service is in no settings file
+  OWNER: A17; A02 (the register of settings, which does not hold the address)
+  SHEET: When too many sessions are open, the monitor asks a public service on the internet for the place of
+         each address, without encryption. No settings file names this service. // No effect on trading. The
+         address of the operator's connection leaves the machine readable for the network, and the answer in the
+         alert is not proven. When the service does not answer, the alert comes some seconds later for each
+         address.
+
+SE-11 | G9 | ISSUE (latent)
+  AUDIT: When the monitor cannot read its settings, the keys or the log-in log, it goes on with built-in values
+         or an empty list, sends no message about it and, when nothing else is found, calls the pass clean
+  OWNER: A17; A02 (the settings file)
+  SHEET: When the monitor cannot read its settings, the keys or the log of the log-ins, it goes on with built-in
+         values or an empty list. It sends no message about it and, when nothing else is found, calls the run
+         clean. // The strongest of its tests, or all tests of the log-ins, can be off while it reports itself
+         as clean. With some damaged files it sends nothing at all.
+
+SE-12 | G9 | ISSUE; KNOWN DEFECT contested
+  AUDIT: Several of the monitor's rules for reading text cut or widen what they compare: the names of
+         conditions, IPv6 addresses, sudo commands and the time of a line
+  OWNER: A17
+  SHEET: Some rules of the monitor compare too little of a text: only the beginning of a condition's name, of an
+         IPv6 address and of a `sudo` command. And a line of the log without the expected form of the time
+         counts as recent, however old it is. // A second foreign key, a log-in or a command that should be
+         reported can pass as known. A wave of failed log-ins that lasts sends a new message every hour.
+
+SE-13 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Which of the security controls were in force on the machine is not established
+  OWNER: A17
+  SHEET: which of the security controls were in force on the machine.
+
+SE-14 | G10 | ISSUE (minor)
+  AUDIT: The reminder for the holiday file promises "at most TWO CRITICAL notices" and no "further warning after
+         this one", and gives a third on 1 January
+  OWNER: A17
+  SHEET: The reminder for a missing holiday file promises "at most TWO CRITICAL notices" and no further warning,
+         but a third one comes on 1 January. // Whoever takes the second message at its word does not expect
+         another one. No message is lost.
+
+DD-01 | G6 | ISSUE
+  AUDIT: No step of any route brings the machine's packages up to the committed list after a push, and the start
+         compares one of the ten versions only
+  OWNER: A17 (the lists and the route); A01 (the start check); A04 and A05 (the two texts)
+  SHEET: After a push that changes the list of packages (the Python libraries), no step brings the machine up to
+         that list. At its start the trading program compares only one of the ten versions. // The first start
+         after such a push fails, or it runs on versions that were not tested.
+
+DD-02 | G6 | ISSUE
+  AUDIT: Two packages that the programs import stand in no list; without one of them the two clock checks marked
+         CRITICAL are skipped, without the other false numbers are stored
+  OWNER: A17 (the list); A20 (the checks); A15 (the metrics)
+  SHEET: Two packages that the programs use, `ntplib` and `psutil`, are in no list. Without the first, two clock
+         checks before the market, both marked CRITICAL, are skipped. Without the second, false numbers (-1) for
+         load, memory and open files are stored as if they were measured. // On a machine that is set up by the
+         list, two critical checks test nothing, each day. A wrong clock is then found only by the trading
+         program's own check, at its next start.
+
+DD-03 | G6 | ISSUE
+  AUDIT: The lists fix the ten packages that the project names and none of those that come with them, so two
+         installations of the same list can differ
+  OWNER: A17
+  SHEET: The lists fix the versions of the packages that the project names, but not of the further packages that
+         come with them. // A rebuilt machine, or the PC, can run on other versions than those on which the
+         system was proven, without a sign.
+
+DD-04 | G6 | ISSUE
+  AUDIT: The Python version is fixed by no file that a program reads, and the guides name two versions, neither
+         of them the one that later texts found on the machine
+  OWNER: A17
+  SHEET: No file that a program reads fixes the Python version. The guides name two versions, 3.14.3 and 3.11;
+         later texts found 3.12 on the machine. // A rebuild by the guide gives another Python than the one on
+         which the system ran.
+
+DD-05 | G8 | ISSUE
+  AUDIT: The guide that calls itself the "single point of truth" for the deploy, and to which the README sends
+         every reader, describes the first deploy of the second half of April 2026 and a plan of May 2026: it
+         does not say that a push replaces the running files and the crontab, and several of its commands work
+         against the present files
+  OWNER: A17; A06 (the network path); A02 (the listener's setting)
+  SHEET: `DEPLOYMENT.md` calls itself the "single point of truth" for the deploy, and the README sends every
+         reader to it. It describes the first deploy of April 2026 and a plan of May 2026. It does not say that
+         a push replaces the running files and the crontab, and several of its commands work against the present
+         files. // Whoever follows it on a machine that already runs installs the log clean-up of UN-06 and
+         copies the PC's `.env` over the machine's, without a comparison or a way back.
+
+DD-06 | G7 | ISSUE (latent)
+  AUDIT: The guide forbids steps of the clock, but the service that it expects sets the clock in one step from a
+         difference of 0.4 seconds on, and the line that it gives for chrony allows steps at any time
+  OWNER: A17
+  SHEET: The guide forbids that the clock is set in a jump while the system runs. But the time service that it
+         expects sets the clock in one jump when it is off by 0.4 seconds or more, and the line that the guide
+         gives for another service (chrony) allows a jump at any time when the clock is more than a second off.
+         // By the guide's own reason, a jump can disturb the order of the candles and the waiting times of the
+         running program.
+
+DD-07 | G7 | ISSUE (latent)
+  AUDIT: Several parts are right only when the machine is set to Indian time; one line of one guide sets it, no
+         installer or program does or checks it, and a unit states it as a fact
+  OWNER: A17
+  SHEET: Several parts are right only when the machine is set to Indian time: the crontab, the watchdog's timer,
+         the log clean-up and two checks of the security monitor. One line in one guide sets it; no installer or
+         program sets or checks it. // On a new machine that is set to world time (UTC), each scheduled job
+         would run five and a half hours late, and nothing would name the time zone as the cause. The old texts
+         show the right zone on the old machine.
+
+DD-08 | G8 | ISSUE
+  AUDIT: The names of the environment variables differ between the guides and the code: a file made by the older
+         guide does not pass the start checks, the guide for a rebuild leaves out a name that the start needs,
+         and nothing checks the rights of the file
+  OWNER: A17; A02 (the template and the register of names); A01 (the start check)
+  SHEET: The names that `.env` must hold differ between the guides and the program. A file made by the older
+         guide does not pass the start checks, the guide for a rebuild leaves out a name that the start needs,
+         and nothing checks the rights of the file. // Time is lost in a rebuild. The start stops with a
+         message, so no trading with a wrong file follows.
+
+DD-09 | G6 | ISSUE (minor)
+  AUDIT: The test packages are not to be on the machine, but the texts show them there, and the dashboard's list
+         for the machine holds one of them
+  OWNER: A17 (RQD); A15 (the dashboard's list)
+  SHEET: The test packages are not to be on the machine, but old texts show them there, and the dashboard's list
+         for the machine holds one of them (`pytest`). // None on trading. Nothing prevents or notices such an
+         installation.
+
+DD-10 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: The installed packages, the Python version, the time service and the zone, the names in .env and a web
+         server before the webhook are not established for the baseline
+  OWNER: A17
+  SHEET: the installed packages, the Python version, the time service and the time zone, the names in `.env`,
+         and whether a web server stood before the port for the signals.
+
+  AUDIT 11.2: KD-1 (UN-06). The log rotation file that would remove each log after a day or two instead of after
+         30 days. If the documented set-up is the guide of April 2026, which has this file installed: KNOWN
+         DEFECT (provisional). If the file was never part of the set-up, as a check of the machine in July 2026
+         suggests: no label.
+  AUDIT 11.2: KD-2 (DH-05). The scanner before a commit, which does not read a file that is renamed and changed
+         in one commit as long as half of its content stays the same. If "any staged text file" only names the
+         kind of scan, which is meant to be cautious: no label. If it promises that each staged text file is
+         read: KNOWN DEFECT (provisional).
+  AUDIT 11.2: KD-3 (SE-01). The security watcher whose unit takes away the right that two of its ten checks
+         need. If the committed unit is the set-up, and the settings file's sentence that such a copy "is
+         caught" counts: KNOWN DEFECT (provisional). If the functions' own words count, by which the answer is
+         empty when the source cannot be asked, or if the installed unit differed: no label.
+  AUDIT 11.2: KD-4 (SE-03). The approval of a log-in key that also accepts every other waiting change. If "a
+         re-baseline can NEVER happen silently" covers all that the step accepts: KNOWN DEFECT (provisional). If
+         it means the keys, which the message names: no label.
+  AUDIT 11.2: KD-5 (SE-12). The cut name of a condition, by which a second foreign key counts as a repetition of
+         the first. If the promise is that a new state is reported at once, which the condition for the changed
+         key file does: no label. If "every" name must change with what is wrong: KNOWN DEFECT (provisional).
+
+SUMMARY: records 45; ISSUE 41 (each in exactly one group); UNKNOWN / NOT ESTABLISHED 4; groups 11 (6, 2, 2, 3,
+4, 5, 2, 4, 5, 4, 4); KNOWN DEFECT given 0, contested 5; minor 4, latent 6; questions 5; open items not asked
+again 20
+END

@@ -107,7 +107,7 @@ PI-P02 names thirteen statements for which the STUDY found no earlier record and
 - The intent-sources file holds {{N_IS}} rows in {{N_FAM}} groups, {{N_IC}} conflicts and Rama's recorded intent. Numbers between the groups are not used. The rows take the texts that state an intent, a rule or an expectation; left out are reports that only repeat one.
 - **What the sources agree on:** the pre-flight only reports and never holds back the trading program; it runs in three phases on every trading day; a repair is made only when it stands on a fixed list, and never in a rehearsal; a critical phase is reported at once by e-mail, and by Telegram outside the ban; a missing result file is never "ready"; a missed Phase A or B is started by the hook.
 - **Where they differ, and the code follows one side or none:** what the overall status of the result file is (IC-01); what SKIPPED may stand for (IC-02); whether a warning that comes on every run is wanted (IC-03); where the warnings of Phase A are seen (IC-04); what a position or a margin in the morning means (IC-05); whether the checks of the program's memory exist (IC-06); whether Phase A comes before or after the start of the program (IC-07); what the list of repairs may hold (IC-08); how the broker is asked (IC-09).
-- **Where no source was found:** a time limit for a check or a phase (PF-S015); how the alarm of a changed address ends (CH-03); what is to happen to the other rows after a repair (FX-02). The texts themselves are listed in the STUDY (FI-S040 to FI-S042). The specification that the code names ("spec", "Fork 1", "Fork 2", "Diary #1") is not in the repository (FI-S043).
+- **Where no source was found:** a time limit for a check or a phase (PF-S015); how the alarm of a changed address ends (CH-03); what is to happen to the other rows after a repair (FX-02); a look at the log of the last trading day or at the rotation of the logs (CH-46); the ten things of section 7.6, apart from one recommendation. The texts themselves are listed in the STUDY (FI-S040 to FI-S042). The specification that the code names ("spec", "Fork 1", "Fork 2", "Diary #1") is not in the repository (FI-S043).
 
 ## 4. Inherited items: A20's side
 
@@ -211,16 +211,16 @@ None of the 64 rows looks at the following. No source was found that declares on
 
 | No. | What no row looks at | What the rows look at near it | Evidence | Record or topic |
 |---:|---|---|---|---|
-| 1 | whether the content of the database file is in order (the library's `integrity_check`) | rows 11 to 14: the file is there, its version, its journal mode, the write lock. A15's evening report runs that test (`scripts/system_manager.py` L436-446) | RC-S006, RC-S007 | A03, A15 |
+| 1 | whether the content of the database file is in order (the library's `integrity_check`) | rows 11 to 14: the file is there, its version, its journal mode, the write lock. The code of A15's evening report holds that test (`scripts/system_manager.py` L436-446) | RC-S006, RC-S007 | A03, A15 |
 | 2 | the second database file, `analytics.db`, which every start attaches | nothing | RC-S006 | A03 Y-04 (kept) |
 | 3 | the public tunnel and the way from a scanner to the receiver | row 62: the receiver answers on the machine itself (CH-42) | RC-S005, RC-S037 | A06 CK-10, A06 WI-08 (kept) |
 | 4 | the names of the broker's credentials | row 25: three other names (CH-30); rows 20 to 23 are SKIPPED without a session (CH-01) | RC-S010, RC-S011, RC-S017 | A02 F-12, A02 F-13 (kept) |
-| 5 | whether the scanner map names only strategies that exist | rows 28 and 29: the settings and the strategies load, without the map (CIN L145-158; CSN L30-40). The texts place the comparison at the start of the trading program | A02 T-02 | A02 T-02 (kept) |
+| 5 | whether the scanner map names only strategies that exist | rows 28 and 29: the settings and the strategies load, without the map (CIN L145-158; CSN L30-40). The texts place the comparison at the start of the trading program, one of them under the title "Pre-flight scanner check" (`docs/locked_decisions.yaml` L370-376), a check of A01 and A06 | the records named | A02 T-02 (kept) |
 | 6 | the timer that watches the timed programs (`cron-watchdog.timer`) | row 8: the service `cron` | RC-S003; the lists of the phases | A16, A17 |
 | 7 | the broker's own list of permitted addresses | rows 18 and 60: the machine's address against the stored one (CH-02, CH-03) | RC-S013 | A04 |
-| 8 | the log-in for the e-mail that carries the alert files | rows 5 and 51: the alert watcher runs; not more than 50 files wait. A monitor of its own, declared for 08:20 every day, tests the log-in (IS-273) | RC-S002, RC-S028 | A14, A15 |
+| 8 | the log-in for the e-mail that carries the alert files | rows 5 and 51: the alert watcher runs; not more than 50 files wait. A monitor of its own, declared for 08:20 every day, holds a test of the log-in (IS-273) | RC-S002, RC-S028 | A14, A15 |
 | 9 | the state of the price feed | row 54: it is in the answer and is left out of the verdict on purpose (HCS L110-111) | RC-S031, RC-S035 | A05 |
-| 10 | a missing firewall rule, log-in setting or link on the machine | rows 7, 9 and 10: the security watcher, the ban service and the audit service run | RC-S005 | A17 DH-08 (kept) |
+| 10 | a missing firewall rule, log-in setting or link on the machine | rows 7, 9 and 10: the security watcher, the ban service and the audit service run | RC-S002; the lists of the phases | A17 DH-08 (kept) |
 
 HISTORICAL, on no. 8: on 15-Jul-2026 that log-in had failed since 03:20, none of the day's alert files had been delivered when the text was written, Telegram still worked, and the three phases had left their markers (IS-238, IS-270, IS-271).
 
@@ -325,7 +325,7 @@ Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of t
 
 ### 12.3 Conflicts of the sources that stay open
 
-No side is chosen in any of the nine conflicts (IC). Four of them carry the points above: IC-01 the contested reading, IC-04, IC-05 and IC-07 the questions Q-02, Q-03 and Q-01. The other five stay open for Rama without a question of their own, and the issue sheet shows them with their records: IC-02 on the word SKIPPED (TR-02), IC-03 on a warning that comes on every run (TR-03), IC-06 on the checks of the program's memory (CH-07), IC-08 on the list of repairs (FX-01) and IC-09 on the way to the broker (LG-03).
+No side is chosen in any of the nine conflicts (IC). Four of them carry the points above: IC-01 the contested reading, IC-04, IC-05 and IC-07 the questions Q-02, Q-03 and Q-01. The other five stay open for Rama without a question of their own, and are to be shown in the issue sheet with their records: IC-02 on the word SKIPPED (TR-02), IC-03 on a warning that comes on every run (TR-03), IC-06 on the checks of the program's memory (CH-07), IC-08 on the list of repairs (FX-01) and IC-09 on the way to the broker (LG-03).
 
 ### 12.4 Open items that are not asked again
 
@@ -359,7 +359,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 
 ### 15.2 Points for ChatGPT's review
 
-ChatGPT answered the points in its review of the first version (24-Dec-2026). It asked for changes on points 6 and 8 and of CH-07; the changes of Revision 1 stand in section 15.1. The points stand as they were asked, except 6, 8 and 10.
+ChatGPT answered the points in its review of the first version (24-Dec-2026). It asked for changes on the points 6 and 8 and in CH-07; the changes of Revision 1 stand in section 15.1. The points stand as they were asked, except 6, 8 and 10.
 
 1. Whether the contested reading (section 12.2) is stated fairly on both sides.
 2. TR-01 stands beside A16 CW-05 and A03 G-06. A16 left "the test of the writer" to A20. Is that the right side of the line?

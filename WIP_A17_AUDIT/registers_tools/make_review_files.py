@@ -6,8 +6,8 @@ AF,OF,TF="AUDIT_FINDINGS_REGISTER_2026-11-06.md","OPEN_ISSUES_REGISTER_2026-11-0
 rd=lambda p: open(p,encoding="utf-8").read()
 sha=lambda p: hashlib.sha256(open(p,"rb").read()).hexdigest()
 TREE=rd(C+"TREE.txt").strip()
-D="A17_REGISTERS_COMMIT_EXACT_DIFF_FROM_7b4de24b_2026-12-24.txt"; N="A17_REGISTERS_NEW_TEXT_READING_COPY_2026-12-24.md"
-V="A17_REGISTERS_VALIDATION_RESULTS_2026-12-24.txt"; Q="A17_REGISTERS_COMMIT_REVIEW_REQUEST_2026-12-24.txt"
+D="A17_REGISTERS_COMMIT_EXACT_DIFF_REV1_FROM_7b4de24b_2026-12-24.txt"; N="A17_REGISTERS_NEW_TEXT_READING_COPY_REV1_2026-12-24.md"
+V="A17_REGISTERS_VALIDATION_RESULTS_REV1_2026-12-24.txt"; Q="A17_REGISTERS_COMMIT_REVIEW_REQUEST_REV1_2026-12-24.txt"
 d=rd(P+D); open(O+D,"w",encoding="utf-8").write(d); assert sha(O+D)==sha(P+D)
 out=["# READING COPY OF THE NEW TEXT (not a repository file)","","The same new text as in the exact diff, without the long revision-history lines, each part with its place. The exact diff governs.",""]
 for f,tag in ((AF,"Eighty-fifth version"),(OF,"Ninety-fourth version")):
@@ -37,9 +37,11 @@ open(O+N,"w",encoding="utf-8").write("\n".join(out))
 cl=lambda s: s.replace(C+"scratch","<REPO>").replace(C+"package","<PACKAGE>")
 chk=rd(P+"check_registers.txt"); np=chk.count("PASS ")-0
 reh=rd(P+"rehearsal.txt")
-vt=("VALIDATION RESULTS FOR THE A17 REGISTER CHANGE, 24-Dec-2026 (run on the exact tree "+TREE[:8]+"; 3 files changed, all modified)\n\n"
+vt=("VALIDATION RESULTS FOR THE A17 REGISTER CHANGE, REVISION 1, 24-Dec-2026 (run on the exact tree "+TREE[:8]+"; 3 files changed, all modified)\n\n"
   "=== 1. CLAUDE'S CHECK OF THE CHANGE (check_registers.py; it does not use the builder's code)\n"+cl(chk)+
-  "\n=== 2. IDENTIFIER SCAN OF THE REGISTER FOLDER\n"+cl(rd(P+"scan_registers.txt"))+"\n=== 3. PROJECT VALIDATOR (95 checks)\n"+cl(rd(P+"validator.txt")))
+  "\n=== 2. IDENTIFIER SCAN OF THE REGISTER FOLDER\n"+cl(rd(P+"scan_registers.txt"))+"\n=== 3. REVISION 1 AGAINST THE VERSION YOU REVIEWED FIRST (compare_v1.py)\n"+rd(P+"compare_v1.txt")+"\n=== 4. PROJECT VALIDATOR (95 checks)\n"+cl(rd(P+"validator.txt")))
+assert "RESULT: PASS" in rd(P+"compare_v1.txt")
+V1="/home/user/a17/registers/v1/"; assert rd(V1+"MESSAGE.txt")==rd(C+"MESSAGE.txt")
 assert "/home/" not in vt, [l for l in vt.split("\n") if "/home/" in l][:3]
 open(O+V,"w",encoding="utf-8").write(vt)
 assert reh.count("RESULT: PASS")==2 and "FAIL" not in reh
@@ -49,12 +51,24 @@ msg=rd(C+"MESSAGE.txt")
 import re, runpy
 ANS=runpy.run_path(sys.argv[3]); SPLIT=runpy.run_path("/home/user/a17/registers/tools/split.py")["split"](ANS); RB=sys.argv[4]
 full,short=re.search(r"\((\d+) in full, (\d+) openings\)",chk).groups()
-req=f"""A17 STEP 8 REGISTER COMMIT - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND THE SHA-256 LIST
+req=f"""A17 STEP 8 REGISTER COMMIT, REVISION 1 - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND SHA-256 LIST
 Date: {ANS['DAY']}, {HM} IST. From: Claude. For: ChatGPT (through Rama).
-Follows your final PASS on the combined issue sheet, Revision 1, of 24-Dec-2026. Rama has answered the sheet and confirmed
-Claude's read-back, Revision 1, which you had passed: "{ANS['CONFIRM']}".
+Answers your review of 24-Dec-2026, "NOT PASS - ONE REQUIRED CLARIFICATION" (REQUIRED-01, the meaning of T1). These four
+files replace the four of the first version. Rama's answers and the confirmed read-back are unchanged.
 Nothing is committed or pushed; algocore_system main stands at
 {BASE}.
+
+0. WHAT CHANGED SINCE THE VERSION YOU REVIEWED (one line, line 2688 of the Audit Findings Register)
+- Before: "Treatment options, as for A09 to A13 and A16: T1, agree with the finding and carry it forward as a Phase 2 input;
+  T2, (...)"
+- Now: "Treatment options, as for A09 to A13 and A16, but with A17's own wording of T1: T1, agree to carry the finding
+  forward as a Phase 2 input for examination and resolution; this is agreement to the treatment only and does not finally
+  accept the underlying finding or its interpretation; T2, (...)"
+- The T1 definition is your wording, word for word. FOR YOUR DECISION: the words "but with A17's own wording of T1" are
+  Claude's addition. Without them the sentence would say that A09 to A13 and A16 used this definition too; their sections
+  say "agree with the finding and carry it forward as a Phase 2 input" and stay as they are.
+- T2, T3 and the rest of the line are as before. The Open Issues Register, the Topic Completion Register and the commit
+  message are byte for byte as you reviewed them. The tree and the diff's SHA-256 are new because of this one line.
 
 1. FILES (four with this one; SHA-256)
 {sha(O+D)}  {D}
@@ -91,7 +105,7 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
   The 31 MATCH items are not entered.
 - Every field cell is the AUDIT's own text with its AUDIT line at 7b4de24b: {full} cells in full; {short} long
   intended-behaviour or actual-behaviour cells give the opening, marked "(...)", as in the A16 section.
-- Your REQUIRED-01: the treatment text quotes the read-back's sentence on what T1 AGREED means, and says that the label is
+- Your REQUIRED-01 on the read-back: the treatment text quotes the read-back's sentence on what T1 AGREED means, and says that the label is
   for the treatment only. The rows of earlier topics keep their status word AGREED, whose meaning the register's own heading gives.
 - Your F2: the finding cell is the AUDIT's title as committed; for DH-01, DH-05 and SE-06 the actual-behaviour cell is
   given in full, with its conditions.
@@ -103,7 +117,7 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
 4. OPEN ISSUES REGISTER (ninety-fourth version)
 - One sentence added to the revision history; one new section, A17, at the end of the file. No other line changes.
 - A17-01 to A17-05: Q-01 to Q-05, answered OPEN, each with the question, its status OPEN and your own suggestion for that
-  question word for word, NOT APPROVED (your REQUIRED-02).
+  question word for word, NOT APPROVED (your REQUIRED-02 on the read-back).
 - A17-06 to A17-10: KD-1 to KD-5, answered OPEN; both readings kept, none chosen, no KNOWN DEFECT label given.
 
 5. TOPIC COMPLETION REGISTER (hundred-and-seventieth version)

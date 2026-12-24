@@ -158,7 +158,8 @@ A = ["## A17 — Deployment, environment, security controls and dependencies", "
      f"It is added at A17's issue discussion (Rama's answers of {DAY}, on one combined issue sheet; D-70, M4), for ChatGPT's review. The "
      "AUDIT record governs, its short names (section 1.7) included.", "",
      "### A17 treatment decisions", "",
-     "Treatment options, as for A09 to A13 and A16: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree with the "
+     "Treatment options, as for A09 to A13 and A16, but with A17's own wording of T1: T1, agree to carry the finding forward as a Phase 2 input for "
+     "examination and resolution; this is agreement to the treatment only and does not finally accept the underlying finding or its interpretation; T2, agree with the "
      "finding but do not carry it forward; T3, leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, "
      "section 5.5): it is not a V2 design decision, it changes no legacy finding, and no legacy behaviour becomes a new-system "
      "requirement automatically. For A17 the agreement in T1 is to this treatment only; the read-back that Rama confirmed says so (its words are quoted below). T3 is not an agreed treatment: the treatment stays OPEN and is kept traceable in the Open Issues "

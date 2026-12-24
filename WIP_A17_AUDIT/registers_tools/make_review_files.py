@@ -105,8 +105,9 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
   The 31 MATCH items are not entered.
 - Every field cell is the AUDIT's own text with its AUDIT line at 7b4de24b: {full} cells in full; {short} long
   intended-behaviour or actual-behaviour cells give the opening, marked "(...)", as in the A16 section.
-- Your REQUIRED-01 on the read-back: the treatment text quotes the read-back's sentence on what T1 AGREED means, and says that the label is
-  for the treatment only. The rows of earlier topics keep their status word AGREED, whose meaning the register's own heading gives.
+- Your REQUIRED-01 on the read-back: the treatment text quotes the read-back's sentence on what T1 AGREED means, and says
+  that the label is for the treatment only. The rows of earlier topics keep their status word AGREED, whose meaning the
+  register's own heading gives.
 - Your F2: the finding cell is the AUDIT's title as committed; for DH-01, DH-05 and SE-06 the actual-behaviour cell is
   given in full, with its conditions.
 - "A17 treatment decisions" holds the 11 groups and your 11 recommendations word for word, marked CARRIED FORWARD - NOT

@@ -8,7 +8,7 @@ IS-065 | SMN L1045-1049, L1052, L1117-1119 | the rule for repeated messages: "ev
 IS-066 | SMN L1211-1212 | "every CRITICAL produces EXACTLY ONE sentinel"
 IS-067 | SMN L1398 | "exit 0 always (watcher must keep running); severity is in the alerts"
 IS-068 | SMN L830 | the check of copies: "Best-effort: silently no-ops if auditd/ausearch is unavailable"
-IS-069 | SMN L514 | inbound pushes do "NOT false-fire"
+IS-069 | SMN L514, L525 | inbound pushes do "NOT false-fire"; for `rsync`: "any remote endpoint"
 IS-070 | SEC L8 | "Alert-ONLY. Nothing here blocks access — key-only SSH is the gate."
 IS-071 | SEC L13, L25 | sessions: "ALERT (never block) if exceeded"; a new address: "nudge, NOT a block"
 IS-072 | SEC L97, L113-115 | the accepted key: "After ANY legitimate SSH key rotation, run `approve_ssh_keys --apply`"; "It is NOT blanked, because an empty allow-list makes check_authorized_keys skip the unexpected-key test entirely"; "silently disabling the check is worse than a wrong value"

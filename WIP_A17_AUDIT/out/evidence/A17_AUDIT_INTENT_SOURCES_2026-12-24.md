@@ -81,7 +81,7 @@
 |---|---|---|---|
 | IS-050 | TCA L9 | "Hard limits are ENFORCED by `.claude/settings.json`" | DH-11 |
 | IS-051 | TRD L4, L20, L34 | the copies exist "so a VM rebuild restores governance"; the cron lines stand "in the PERSONAL TOOLING section"; "keep these in sync with the live files" | DH-08, DH-11, IC-11 |
-| IS-052 | `scripts/system_manager.py` L1117-1120 | the evening check of the deployed files: "Its integrity was inherited from DISCIPLINE and never from a check"; "a stray .py" | UN-03, UN-08, DH-03 |
+| IS-052 | `scripts/system_manager.py` L1117-1120 | the evening check of the deployed files: "Its integrity was inherited from DISCIPLINE and never from a check"; "a stray .py" | UN-03, UN-08, DH-03, SE-04 |
 
 ### 2.6 The security monitor and the approval of keys
 
@@ -96,7 +96,7 @@
 | IS-066 | SMN L1211-1212 | "every CRITICAL produces EXACTLY ONE sentinel" | SE-05, SE-31, IC-14 |
 | IS-067 | SMN L1398 | "exit 0 always (watcher must keep running); severity is in the alerts" | SE-32 |
 | IS-068 | SMN L830 | the check of copies: "Best-effort: silently no-ops if auditd/ausearch is unavailable" | SE-01 |
-| IS-069 | SMN L514 | inbound pushes do "NOT false-fire" | SE-02 |
+| IS-069 | SMN L514, L525 | inbound pushes do "NOT false-fire"; for `rsync`: "any remote endpoint" | SE-02 |
 | IS-070 | SEC L8 | "Alert-ONLY. Nothing here blocks access — key-only SSH is the gate." | SE-07, SE-32 |
 | IS-071 | SEC L13, L25 | sessions: "ALERT (never block) if exceeded"; a new address: "nudge, NOT a block" | SE-01, SE-08, SE-12 |
 | IS-072 | SEC L97, L113-115 | the accepted key: "After ANY legitimate SSH key rotation, run `approve_ssh_keys --apply`"; "It is NOT blanked, because an empty allow-list makes check_authorized_keys skip the unexpected-key test entirely"; "silently disabling the check is worse than a wrong value" | SE-03, SE-11, SE-38 |
@@ -260,7 +260,7 @@
 | IS-206 | `docs/locked_decisions.yaml` L1971 | a file of failed messages: "operator uses logrotate" | IC-04 |
 | IS-207 | `docs/locked_decisions.yaml` L2151 | a second log: "file rotated by operator/logrotate" | IC-04 |
 
-### 2.16 Test names (read as stated expectations, not run)
+### 2.16 Tests (names, and the text at the lines cited, as stated expectations; not run)
 
 | IS | File and lines | Subject (short) | Cited by |
 |---|---|---|---|
@@ -349,5 +349,5 @@ What the Open Issues Register records of Rama's answers on A17's subject in this
 | Function and variable names | `NoNewPrivileges`, `RestartPreventExitStatus`, `realert_backoff_multipliers`, `clear_token`: used where a text explains them | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.14 |
 | Log and alert texts | the hooks' output, the installer's closing lines, the texts of the monitor, the gate and the key approval | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.14 |
 | Earlier recorded decisions | `docs/locked_decisions.yaml`, `docs/decisions/`, the audits and investigations of April and of June to September 2026 | sections 2.14, 2.15 |
-| Tests, read by name | `tests/unit/`: names as stated expectations; none was run | section 2.16 |
+| Tests, read and not run | `tests/unit/`: names, and the text at the lines cited, as stated expectations | section 2.16 |
 | Rama's answers in this project | the Open Issues Register | section 2.17 |

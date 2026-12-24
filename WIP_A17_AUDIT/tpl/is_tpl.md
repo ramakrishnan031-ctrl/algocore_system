@@ -43,5 +43,5 @@ What the Open Issues Register records of Rama's answers on A17's subject in this
 | Function and variable names | `NoNewPrivileges`, `RestartPreventExitStatus`, `realert_backoff_multipliers`, `clear_token`: used where a text explains them | sections {{S_COM}} |
 | Log and alert texts | the hooks' output, the installer's closing lines, the texts of the monitor, the gate and the key approval | sections {{S_COM}} |
 | Earlier recorded decisions | `docs/locked_decisions.yaml`, `docs/decisions/`, the audits and investigations of April and of June to September 2026 | sections {{S_DEC}} |
-| Tests, read by name | `tests/unit/`: names as stated expectations; none was run | section {{S_TST}} |
+| Tests, read and not run | `tests/unit/`: names, and the text at the lines cited, as stated expectations | section {{S_TST}} |
 | Rama's answers in this project | the Open Issues Register | section {{S_PRJ}} |

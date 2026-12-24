@@ -26,7 +26,7 @@ SE-04 | `config/security.yaml`; `scripts/security_monitor.py`; `deploy/security/
 SE-05 | `scripts/security_monitor.py`
 SE-06 | `scripts/copy_gate.py`; `scripts/request_copy.py`; `scripts/approve_ssh_keys.py`
 SE-07 | the log-in setting; `scripts/security_monitor.py`
-SE-08 | `scripts/copy_gate.py`; `scripts/request_copy.py`; `scripts/security_monitor.py`
+SE-08 | `scripts/copy_gate.py`; `scripts/request_copy.py`; `deploy/security/bin/copy-guard`; `deploy/security/trading-security.rules`; `scripts/security_monitor.py`
 SE-09 | `scripts/request_copy.py`; `scripts/security_monitor.py`
 SE-10 | `scripts/security_monitor.py`
 SE-11 | `scripts/security_monitor.py`; `config/security.yaml`

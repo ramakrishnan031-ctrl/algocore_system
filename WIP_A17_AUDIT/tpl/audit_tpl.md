@@ -4,7 +4,7 @@
 **Date:** 2026-12-24
 **Revision history:** {{REVHIST}}
 **Purpose and scope:** The comparison of what the legacy files and programs of A17 do with what was intended, for the whole A17 scope of the Master System Investigation Index (entry A17; D-70): the units and their installer, the log rotation, the note on an outside monitor, the git hooks, the two deploy checks, the routes onto the machine and back, the security monitor, the approval of log-in keys, the copy protection, the log-in, ban and audit settings, the package lists, the names of environment variables and the deployment guide. It audits all 44 points and 19 UNKNOWN items of the A17 STUDY and A17's side of the items that A01 to A13 and A16 handed over. It records MATCH, ISSUE or UNKNOWN / NOT ESTABLISHED (Document 04, section 5.4). It decides no treatment and no intent.
-**Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; written `970aabf3`), read on 24-Dec-2026 from the local read-only clone and from a plain copy of it without the excluded files, with grep, sed, scripts that read the files as text, and read-only `git` commands; nothing in it was written, run, imported, tested or installed, and no machine, broker, scanner, webhook or other endpoint was contacted; `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` were excluded from every search and none of them was opened (D-07). Project records: algocore_system `main` at `6984ced2845ab90cbd79c9ff7c2c1ac8b51709b6` (written `6984ced2`). Published sources of two outside programs, read on 24-Dec-2026, are named in section 14.
+**Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; written `970aabf3`), read on 24-Dec-2026 from the local read-only clone and from a plain copy of it without the excluded files, with grep, sed, scripts that read the files as text, and read-only `git` commands; nothing in it was written, run, imported, tested or installed, and no machine, broker, scanner, webhook or other endpoint was contacted; `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` were excluded from every search and none of them was opened (D-07). Project records: algocore_system `main` at `6984ced2845ab90cbd79c9ff7c2c1ac8b51709b6` (written `6984ced2`). The published source code of two outside programs and the published documentation of two more, read on 24-Dec-2026, are named in section 14.1.
 **Related documents:** Documents 04 (sections 4 to 6), 05, 06 (section 4.2), 07 and 08 (section 6); the Master System Investigation Index, entry A17 and Appendix A; the Decision Register, D-07, D-12, D-13, D-17, D-21, D-25, D-67 and D-70; ChatGPT's investigation direction for A17 (23-Dec-2026); the A17 STUDY (`A17_STUDY_2026-12-23.md`) and its six evidence files; `evidence/A17_AUDIT_INTENT_SOURCES_2026-12-24.md`; the A01 AUDIT, section 1.6 (the KNOWN DEFECT rule), and the A09, A12, A13 and A16 AUDITs, section 1.6 (its readings); the AUDITs of A01 to A13 and A16 at the records cited; the Open Issues Register and the Audit Findings Register (read only; neither changed).
 
 Record IDs: UN-nn (units, installer, log rotation, outside monitor; section 5), DH-nn (hooks, deploy checks, routes; section 6), SE-nn (security controls; section 7), DD-nn (packages, environment names, guide, clock; section 8). Statement IDs UL-, HD-, SG-, DK-, FI- and PI-Snnn, the points (-Pnn) and the UNKNOWN items (-Unn) are those of the STUDY's evidence files, unchanged. IS-nnn and IC-nn are rows of the intent-sources file. An ID of another topic carries its topic (A03 J-03, OIR A03-50).
@@ -25,7 +25,7 @@ This is the AUDIT of topic A17 (Document 04, section 4, step 6). It classifies; 
 - A17 owns the declaration: the unit, the hook, the installer, the setting, the list, the guide and the six scripts. What a started program does stays with its topic. The crontab is A16's, `deploy/resume.sh` A13's, the alert watcher and its unit, the notifier and the alert files A14's, the watchman's and the dashboard's units, the control tower, the system manager and the page `/health` A15's, the token watcher's script A04's, `config/security.yaml` and the template of `.env` A02's, the network path of the webhook A06's, the checks before the market A20's, the tests A19's. The legacy project's own guides and maps belong to no topic, except `DEPLOYMENT.md` (rule 11 of the Master System Investigation Index); synthesis item S3 collects them.
 - **Findings of A01 to A13 and A16 keep their IDs, classifications, owners and statuses and are not raised again.** Where one of them touches A17, the A17 record or section 4 names it and states A17's side only.
 - The register entries of section 11.3 stay as they are: they are not asked again, not inferred and not settled here.
-- Paper mode is not audited (project rule 9). Tests are read by name as stated expectations and were not run.
+- Paper mode is not audited (project rule 9). Tests are read as stated expectations, by name and at the lines cited, and were not run.
 - Credentials are outside this topic (D-07; section 1.8).
 
 ### 1.4 Baseline and runtime limit
@@ -136,7 +136,7 @@ Every finding and open item of A01 to A13 and A16 that a record or row of this p
 
 ### 5.5 Hand-offs
 
-A03: the four rules for one folder of logs (UN-06). A01: the comment for code 4 and the end codes beside the unit's rule (UN-09, UN-37). A02: the setting of the listener's address (UN-05). A04: the script that `root` runs (UN-03) and its crash branch (UN-37). A13: `deploy/resume.sh`, which the comment does not name (UN-09). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02), which also has no written way onto the machine (UN-04); the logger's plain files (UN-06); the address of `/health` and that no program watches from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05). A20: the check that reports the missing watcher (UN-04).
+A03: the four rules for one folder of logs (UN-06). A01: the comment for code 4 and the end codes beside the unit's rule (UN-09, UN-37). A02: the setting of the listener's address (UN-05). A04: the script that `root` runs (UN-03) and its crash branch (UN-37). A13: `deploy/resume.sh`, which the comment does not name (UN-09). A14: its unit names the same environment file in the same way (UN-02). A15: the same for the watchman's unit (UN-02), which also has no written way onto the machine, only older texts for a unit of another name (UN-04); the logger's plain files (UN-06); the address of `/health` and that no program watches from outside (UN-07); the evening check that reports a changed mode (UN-08). A06: the firewall rule under the webhook (UN-05). A20: the check that reports the missing watcher (UN-04).
 
 ## 6. Part DH — {{TITLE_DH}}
 
@@ -180,7 +180,7 @@ As in section 5.4, for this part: {{SE_EARLIER}}.
 
 ### 7.5 Hand-offs
 
-A02: the list of watched files and the reading without validation (SE-04, SE-11); the address of the outside service, which stands in no register (SE-10). A14: the notifier's answer "success" when it is switched off (SE-06). A15: the readers that take a fresh file for a working monitor, and "clean" after a reported change (SE-01, SE-05). A19: no test covers the scripts and settings under `deploy/security/`, ASK, RCP and the call of CPG by the wrapper, and none reads SEV together with SMN (SG-P11; SG-S075). A20: the check that takes "activating" for healthy (SG-S073; SE-01).
+A02: the list of watched files and the reading without validation (SE-04, SE-11); the address of the outside service, which stands in no register (SE-10). A03: the monitor's own files, for which no program sets the rights (SE-13). A14: the sender, which drops a WARNING or INFO that fails (SE-05); its answer "success" when it is switched off (SE-06). A15: the readers that take a fresh file for a working monitor, and "clean" after a reported change (SE-01, SE-05). A19: no test covers the scripts and settings under `deploy/security/`, ASK, RCP and the call of CPG by the wrapper, and none reads SEV together with SMN (SG-P11; SG-S075). A20: the check that takes "activating" for healthy (SG-S073; SE-01).
 
 ## 8. Part DD — {{TITLE_DD}}
 
@@ -202,7 +202,7 @@ As in section 5.4, for this part: {{DD_EARLIER}}.
 
 ### 8.5 Hand-offs
 
-A01: the start check that compares one package and passes without a list (DD-01). A04 and A05: two error texts that name a package without its version (DD-01). A15: `psutil` and the false numbers; the dashboard's list with a test package (DD-02, DD-09). A20: two clock checks that are skipped without `ntplib` (DD-02). A02: the names in the guides against the template (DD-08). A06: the guide's way of the webhook (DD-05).
+A01: the start check that compares one package and passes without a list (DD-01); the one that ends the program when a name is missing (DD-08). A04 and A05: two error texts that name a package without its version (DD-01). A05: the clock under the candles (DD-06). A15: `psutil` and the false numbers; the dashboard's list with a test package (DD-02, DD-09). A20: two clock checks that are skipped without `ntplib` (DD-02). A02: the names in the guides against the template (DD-08); the listener's setting (DD-05). A06: the guide's way of the webhook (DD-05).
 
 ## 9. Notes on the STUDY
 
@@ -214,9 +214,10 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - DK-S045 says that without the file the unit does not start, and names no further effect. By the source the manager tries again by the restart rule, every 10 or 60 seconds (UN-02).
   - SG-S012 and SG-S034 hold for a file that is no JSON; one that is JSON of another form, or a state with bytes that are no UTF-8, ends the pass with an error (SE-11).
   - SG-S020: the two seconds are for the connection and again for each wait on data (SE-10).
+  - SG-S022: a copy within 180 seconds of a permitted one is dropped only while the line of the permitted one is not older than 180 seconds when the check runs (SE-09).
   - DK-S047 says that no file sets up the web server and that the guide's commands deny port 5000. No program does; the guide holds a configuration and the commands to type (DEP L312-377), and its step against the port uses `ufw`, which by texts of July 2026 was not active on the machine, or not there (DD-05).
 - **The older technical records (FI-P03).** Four passages of the project's own records of the legacy system do not fit the baseline (FI-S032). They are project records, not legacy files, so they are no finding of this AUDIT; the RECONCILED TOPIC RECORD carries them as a note.
-- **Facts that the STUDY does not state are used here;** the evidence field of a record names its own reading. The main ones are the test that fixes the cut form of a condition's name (SE-12), the text of the monitor on the same rule (IS-065), the project's rule on versions (IS-134), the second key file and the order of the settings files of the log-in service (SE-04, SE-07) and the way in which the expected time service corrects the clock (DD-06).
+- **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field or in the field that uses it, and section 14.1 lists the outside sources. The main ones are the test that fixes the cut form of a condition's name (SE-12), the text of the monitor on the same rule (IS-065), the project's rule on versions (IS-134), the second key file and the order of the settings files of the log-in service (SE-04, SE-07) and the way in which the expected time service corrects the clock (DD-06).
 
 No other statement of the STUDY was found to be wrong.
 
@@ -277,7 +278,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 
 - Runtime: nothing taken from the production machine is in the baseline, and the machine no longer exists (section 1.4). No occurrence is established; UN-10, DH-12, SE-13 and DD-10 say what stays open.
 - The versions of systemd, logrotate, OpenSSH, chrony, git and the audit tools on the machine are UNKNOWN / NOT ESTABLISHED. The readings that depend on such a tool, among them those of UN-02, UN-05, UN-06, UN-08, UN-31, DH-03, DH-05, DH-10, SE-01, SE-02, SE-04, SE-07 and DD-06, rest on published manuals, on known behaviour of the tools and on the sources for Ubuntu 24.04, which fits the Python version that legacy texts give; for another version they were not tested.
-- Nothing was run, so no effect was observed; the tests of the guard, the monitor and the gate were read by name only.
+- Nothing was run, so no effect was observed; the tests of the guard, the monitor and the gate were read as text only, by name and at the lines cited.
 - The template of the environment file was not opened; what is said about its names comes from the approved A02 records.
 
 ## 14. Independent check, points for ChatGPT and evidence

@@ -11,7 +11,8 @@
 
 - One IS number stands for one passage, or a group of passages with one subject. Numbers have gaps between the groups. Line numbers are at `970aabf3`. A path that begins with `CM:` is the message of the commit with that short hash, its lines counted from the title; a path that begins with `NEW:` is a file of algocore_system at `10ee3054`.
 - Every legacy source is HISTORICAL as a source of intent: it says what someone intended at the time. A comment or docstring describes intent; the code itself is the actual behaviour. A sentence that a legacy file attributes to Rama is a HISTORICAL legacy attribution, not a decision of this project (section 4).
-- Quoted words stand in the named file at the named lines. A script compared every row with those lines (193 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
+- Quoted words stand in the named file at the named lines. A script compared every row with those lines (196 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
+- The word "pre-flight" also names other things in the legacy texts: A06's scanner script (`scripts/preflight_scanner_check.py`), the first steps that the trading program takes for each signal, its checks at the start, A17's `scripts/deploy_preflight.py`, and the steps before a stop or a deployment. Passages about those were not taken. Texts on A20's subject that do not use the word were looked for by the hours (08:30, 09:14, 09:15, 09:20), by "readiness", "healthcheck", "sentinel" and the name of the result file.
 - "Cited by" lists the AUDIT records that name the row, the conflicts (IC), "AUDIT 4.3" where the AUDIT's table of register entries names it and "section 4" where the table of section 4 of this file does; a script filled it. A row without a record says so.
 - Short names are those of the AUDIT, section 1.7; those that only this file uses: SMAP `docs/SYSTEM_MAP.md`, PTH `PATHS.md`, CGU `docs/CONFIG_GUIDE.md`. No account label, address or machine path is reproduced: where a cited text contains one, the row leaves it out or says only what the passage is about.
 
@@ -280,6 +281,14 @@
 | IS-275 | `docs/audit/monday_post_session_results_20jul2026.md` L297 | the pre-flight's own log for the same day, as this later note quotes it: "webhook unreachable — Connection refused"; "the app was dead" | NT-03, CH-42 |
 | IS-276 | `main.py` L1976; REG L342; `scripts/liveness_probe.py` L104 | another hour for the start of the program: "08:15 token-refresh cron -> 08:30 premarket start"; "~08:30 premarket boot chain"; "08:00-08:30 is a legitimate not-yet-up gap" | LG-02, IC-07 |
 
+### 2.15 The operator's own documents
+
+| IS | File and lines | Subject (short) | Cited by |
+|---|---|---|---|
+| IS-280 | `docs/03_daily_operations_runbook.md` L20, L25 | the operator's morning in the daily runbook (last change 03-Aug-2026): 08:30, "Premarket healthcheck", "Validates secrets, DB, disk, config"; by hand: "Check Telegram for healthcheck result (08:30)" | NT-01, LG-04, IC-04 |
+| IS-281 | `docs/first_day_live_runbook.md` L20, L33 | the morning of the first live day (03-Jun-2026): "Run premarket healthcheck dry-run, all OK"; "Healthcheck cron fires, check Telegram for all-OK message" | NT-01, LG-04, IC-04 |
+| IS-282 | `docs/expected_alarms.md` L469; `docs/03_daily_operations_runbook.md` L5 | the list of the alarms of a healthy day (last change 06-Aug-2026): "An unlisted alarm is an incident until proven otherwise."; the daily runbook sends the reader to it: "ALERT ARRIVED? CHECK" | CH-04 |
+
 ## 3. Conflicts between sources (IC)
 
 No source is chosen here. "Recorded in" names the AUDIT records.
@@ -289,7 +298,7 @@ No source is chosen here. "Recorded in" names the AUDIT records.
 | IC-01 | IS-034, IS-037 against the second half of IS-037 and IS-051 | the overall status of the result file: the worst of the phases so far, or the view of the present phase | TR-01 |
 | IC-02 | IS-010, IS-155 against IS-070, IS-078, IS-248 | SKIPPED: "not applicable" only, or also "could not look" | TR-02 |
 | IC-03 | IS-082, IS-088, IS-173, IS-212, IS-244 against IS-182, IS-221, IS-225, IS-228 | warnings that come every day: wanted, or the harm that a warning must not do | TR-03 |
-| IC-04 | IS-050, IS-091, IS-158, IS-181, IS-206, IS-207, IS-220 against IS-051, IS-176, IS-232 | where the warnings of Phase A and the seven configuration rows are seen | NT-01 |
+| IC-04 | IS-050, IS-091, IS-158, IS-181, IS-206, IS-207, IS-220, IS-280, IS-281 against IS-051, IS-176, IS-232 | where the result of Phase A, its warnings and the seven configuration rows are seen | NT-01 |
 | IC-05 | IS-095, IS-114, IS-245 against IS-118, IS-134, IS-183 | a position or margin in the morning: a fault, or the normal state of a carried delivery position | CH-04 |
 | IC-06 | IS-004, IS-096 against IS-112, IS-174 | the checks of the program's memory: in Phase B, or not built | CH-07 |
 | IC-07 | IS-005, IS-012, IS-072, IS-131, IS-200, IS-276 against IS-115, IS-185, IS-229, IS-233, IS-274 | Phase A: before the start of the program, or after it; the start itself: between 08:15 and 09:00, near 08:30, or within a minute of 08:15 | LG-02 |
@@ -315,7 +324,7 @@ What the Open Issues Register records of Rama's answers on A20's subject in this
 | Family | Searched | Rows |
 |---|---|---|
 | Configuration (YAML, JSON, CSV, environment variables by key) | `config/preflight.yaml` and the three entries of `config/cron_registry.yaml` with their comments; the settings that rows of checks read, at the lines cited in the AUDIT; excluded: the files of D-07 | section 2.6 |
-| Documents: manuals, legacy technical records, README files | `docs/SYSTEM_MAP.md`, `PATHS.md`, `docs/CONFIG_GUIDE.md`, the two README files of the samples of 21-Jun-2026 | sections 2.9, 2.10 |
+| Documents: manuals, legacy technical records, README files | `docs/SYSTEM_MAP.md`, `PATHS.md`, `docs/CONFIG_GUIDE.md`, the two README files of the samples of 21-Jun-2026; the runbooks, the guides for deployment, incidents and recovery and the list of expected alarms, none of which uses the word | sections 2.9, 2.10, 2.15 |
 | Comments and docstrings | A20's 21 files; the readers of the result, the schema, the health answer, the auditor and the logger at the interface; the monitor of 08:20; the messages of the commits that built and changed the package | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
 | Function and variable names | `open_positions_at_start`, `long_strategies_enabled`, `log_rotation`, `overall_status`, `SAFE_FIX_ACTIONS`: used where a text explains them | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
 | Log and alert texts | the texts of the results of the checks, the subjects and the banner | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |

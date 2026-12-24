@@ -47,5 +47,5 @@
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT: not considered.
 - **Severity or impact:** minor: it takes a person to start it.
 - **Owner:** A20; A03 (the way of opening, D-05, kept).
-- **Cross-reference:** PD-P04; A16 SD-13 (its printed crontab line, kept).
+- **Cross-reference:** PD-P04; A02 F-12 (its own list of files, kept); A16 SD-13 (its printed crontab line, kept); A16 SD-14 (the runbooks that still name it at 08:30, kept; IS-280, IS-281); A16 JR-12 (its heartbeat name, kept).
 - **Rama:** not needed.

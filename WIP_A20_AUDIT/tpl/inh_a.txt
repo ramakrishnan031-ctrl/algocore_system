@@ -25,7 +25,7 @@ A04 CL-12 | CH-01 | A04's finding stays; no value, no session, no failure
 A04 AU-30 | CH-02 | the function stays a MATCH for its own text; ISSUE for the check that takes the text for an address
 A04 TT-05 | FX-32, FX-04 | A04's finding stays; MATCH for the wait of 30 seconds as its text describes it; UNKNOWN what a repair could do
 A04 TT-11 | CH-01 | A04's finding stays; row 16 looks at the date alone, and nothing else in the phase tells a token that the broker refuses when the session is missing
-A04 TT-26 | FX-33 | A04's finding stays; MATCH: the trading program itself is never started
+A04 TT-26 | FX-33 | A04's finding stays; MATCH: no check starts the trading program itself; what the watcher does with a repaired token is its own work
 A04 RL-06 | CH-45 | A04's finding stays; the four calls only read
 A04 MO-25 | CH-04 | A04's finding stays; as A03 U-05
 A05 IN-05 | CH-32, TR-03 | A05's finding stays; MATCH for the date; ISSUE for the hour at which it is asked

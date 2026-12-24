@@ -259,6 +259,8 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - RC-S005 says that the text of SVC leaves the trading service and the watchman's out of Phase A on purpose. The same text says that both are checked in Phase B; that holds for the trading service only (CH-07).
   - PI-P02 names PF-S045 among the statements without an earlier record. A03 G-25 is one, for a part of it (section 2.7).
   - PI-P02 leaves out two inherited records near its statements: A04 AU-30 beside RC-S012 stands in the ledger itself, and A16 SD-13 beside PF-S041; no result changes.
+  - RC-S034 names row 56 alone for the missing opening line of 09:14; row 57 warns as well (CH-08).
+  - RC-S032 says that the metrics address answers 200 "always". What the code shows, and what CH-06 rests on, is that it answers 200 also after a failed query.
   - RC-U02 stays as it is for the period; for one day, 10-Aug-2026, legacy texts name row 41 as critical (IS-185, IS-233; CH-04).
   - FI-S001's column "last change" gives the author's date. For two commits, `e45f6b2e` and `b04c3765`, the author's date is 10-Aug-2026 and the date of the commit 13-Aug-2026.
 - **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field. The main ones are the raised error of the journal mode for a file that is no database (NT-02), the promised fallback of row 17 (CH-09), the ten strategies for rising prices among the 16 files (TR-03), the settings and programs that leave delivery positions open (CH-04), the zeros of the metrics answer after a failed query (CH-06), the watchman's unit (CH-07), and two days of July 2026 of which legacy texts speak: the 15th, on which the alert e-mail did not work (CH-07, NT-03), and the 17th, on which the trading program stopped at 08:16 (LG-02, NT-03).
@@ -341,7 +343,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 7. LG-01 is what is left beside A03 G-25. Is it still a finding of its own?
 8. CH-05, FX-01, FX-03, LG-03 and LG-04 are ISSUE (minor). Is that right for each, or does one belong in a MATCH row as a note?
 9. Whether any record repeats an earlier finding that sections 5.4, 6.4, 7.4, 8.4 or 9.4 leave with its owner.
-10. NT-03, CH-07 and LG-02 use notes of July 2026 on days when the alert e-mail or the trading program was down, and NT-01 and CH-04 use the runbooks and the list of expected alarms. The STUDY does not name these texts; they do not use the word "pre-flight" for A20's subject and were found by a second search. They are used as HISTORICAL only. Is the line kept in every sentence?
+10. NT-03, CH-07 and LG-02 use notes of July 2026 on days when the alert e-mail or the trading program was down, and NT-01 and CH-04 use the runbooks and the list of expected alarms. The STUDY does not use these passages; most of them do not name the pre-flight, and a second search for this AUDIT found them. They are used as HISTORICAL only. Is the line kept in every sentence?
 
 ## 16. Evidence index
 

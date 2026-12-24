@@ -40,6 +40,9 @@
 - Final sheet: /mnt/project-files/a20/issue_sheet/final/. Rama answers by a plain message. Then: read back once, he confirms, one register commit
   (AFR 87th: 22 lines; OIR 96th; TCR 176th), ChatGPT reviews the exact diff, commit card.
 
+- Register tools ready and tried with test words (reg_tools/ here; run from /home/user/a20/reg/tools): answers.py with Rama's words (keys as answers_DRAFT.py, plus RBQ, RBIC, REQ)
+  -> readback.py -> his confirmation -> build_register_package.sh answers.py -> make_review_files.py OUTDIR HH:MM ANSWERS READBACK -> ChatGPT -> card -> run_commit.sh SHA.
+
 ## What is left
 1. Rama's answer to the helpers card: NONE (24-Dec-2026, 16:29 IST). The package was built with it (diff 253a114d, tree f9c3581b) and sent to Rama at 16:31 IST:
    five files in /mnt/project-files/a20/audit/chatgpt_package/. WAITING for ChatGPT's step-7 review (two verdicts), which Rama brings.

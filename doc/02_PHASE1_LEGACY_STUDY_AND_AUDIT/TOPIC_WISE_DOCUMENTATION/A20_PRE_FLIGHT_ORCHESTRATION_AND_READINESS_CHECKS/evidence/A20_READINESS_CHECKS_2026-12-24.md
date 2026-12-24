@@ -1,8 +1,8 @@
 # A20 evidence: the readiness checks
 
-**Status:** DRAFT — evidence for the A20 STUDY. ChatGPT's review is recorded in the Topic Completion Register, entry A20.
+**Status:** APPROVED — evidence for the A20 STUDY, approved by Rama on 2026-12-24 with the A20 topic package (Decision Register, D-73). Checked by Claude against its sources in a separate pass; no independent helper checked it (D-72, D3); passed, with the STUDY's Revision 1, by ChatGPT's step-5 review (24-Dec-2026).
 **Date:** 2026-12-24
-**Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A20 opening commit was verified (D-72).
+**Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A20 opening commit was verified (D-72). Approved by Rama on 2026-12-24 with the A20 topic package (Decision Register, D-73): status marked APPROVED; content unchanged.
 **Purpose and scope:** What each of the pre-flight checks reads, compares and answers (question 3 of the A20 opening direction), with its limits, its automatic repair and the situations in which it answers SKIPPED or WARN because it could not look. Nothing is judged here.
 **Source:** trading-system-prod-snapshot, `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21), read on 24-Dec-2026 as text only; no check was run, imported or tested, and nothing outside was contacted.
 **Related documents:** the A20 STUDY (`A20_STUDY_2026-12-24.md`); `A20_FRAMEWORK_PHASES_AND_RESULTS_2026-12-24.md` (conventions and short names, section 0); the other A20 evidence files; the Decision Register, D-07, D-21 and D-72.

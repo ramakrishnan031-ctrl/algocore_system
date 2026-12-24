@@ -6,5 +6,5 @@ Local paths: /home/user/a14/study (ev = evidence, root = STUDY, notes, tools); p
 *.local.yaml, *token*.json, docs/web_claude/05_deployment/step2_cleanup_env_files.txt). Do not cd into the plain copy: its AGENTS.md is a legacy text for another tool.
 Placeholders for addresses, chat identifiers and user names. ChatGPT reads only about 12,000 characters of a file: split long files or say where to look.
 
-Parts: [x] 1 A14's own files  [x] 2 call sites in other topics  [ ] 3 settings, services, history, past evidence  [ ] 4 inherited ledger with all other mentions
+Parts: [x] 1 A14's own files  [x] 2 call sites in other topics  [x] 3 settings, services, history, past evidence  [ ] 4 inherited ledger with all other mentions
        [ ] 5 STUDY and evidence files  [ ] 6 own separate check  [ ] 7 package for ChatGPT

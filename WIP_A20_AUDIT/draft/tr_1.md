@@ -21,7 +21,7 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, for the rows named the texts and a test want SKIPPED. Not given.
 - **Severity or impact:** not minor: `READY` can stand for a morning on which neither the clock nor the broker was looked at. Which package was installed at the baseline is not established (CH-10).
 - **Owner:** A20.
-- **Cross-reference:** PF-P06, RC-P08; A17 DD-02 (the package that no list names, kept); OIR A01-15 (the clock that cannot be reached; stays as answered); CH-01 (the broker rows); IC-02.
+- **Cross-reference:** PF-P06, RC-P08; A17 DD-02 (the package that no list names, kept); OIR A01-15 (the clock that cannot be reached; stays as answered); CH-01 (the broker rows); CH-06 (row 55, which passes on zeros); IC-02.
 - **Rama:** not needed.
 
 ##### TR-03 — By its own rules Phase A cannot be READY on a normal morning: two rows warn every day, one because the refresh it waits for is declared half an hour later, one because strategies for rising prices exist (ISSUE)
@@ -32,7 +32,7 @@
 - **Actual behaviour and effective value:** FACT: at 08:30 the last declared refresh of the instrument file is that of the trading day before; that is one day behind, WARN. FACT: ten of the 16 strategy files have the direction LONG, nine of them switched on; row 30 looks at the direction only and warns at the committed files on every run. So by the declared times and the committed files Phase A ends as `READY_WITH_WARNINGS` at best, with at least two warnings. INTERPRETATION: a third warning is not seen in the status; one has to read the list. HISTORICAL: the README of the dry run expects "the 2 warnings remain" (IS-212; there the second was another one).
 - **Evidence:** RC-S015, RC-S019; the read of the 16 strategy files for this AUDIT.
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (d) fails, each warning is asked for by its text. Not given.
-- **Severity or impact:** the status of Phase A says either critical or what it says every day. It changes no order. No message carries the warnings (NT-01).
+- **Severity or impact:** not minor: the status of Phase A says either critical or what it says every day, so a new warning cannot be told from it. It changes no order. No message carries the warnings (NT-01).
 - **Owner:** A20.
 - **Cross-reference:** RC-P04; A05 IR-12 (the refresh is declared after Phase A, kept); A02 K-11 (numbers kept in the checks, kept); IC-03.
 - **Rama:** not needed.

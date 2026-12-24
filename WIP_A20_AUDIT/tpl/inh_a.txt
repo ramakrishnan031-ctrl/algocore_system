@@ -11,7 +11,7 @@ A02 F-16 | CH-01 | A02's finding stays; the name built from the account label is
 A02 K-11 | CH-42, CH-06 | A02's finding stays; ports and the limit of 90 % are in the code
 A03 D-03 | FX-02, CH-45 | A03's finding stays; a further case, rows 11 and 13, of the order that FX-02 describes
 A03 D-05 | CH-45 | A03's finding stays; the rows write no data
-A03 D-15 | FX-01 | A03's finding stays; ISSUE (minor) for two more names without a check, which are no database or system repairs
+A03 D-15 | FX-01 | A03's finding stays; ISSUE (minor) for two more names without a check, of which the cancel of an order is neither a database nor a system repair
 A03 H-15 | LG-31, FX-34 | A03's finding stays; the file is the one record that is written
 A03 U-05 | CH-04 | A03's finding stays; ISSUE for a case that it does not name: a carried delivery position
 A03 Y-04 | CH-07 | A03's finding stays; no row looks at the second file

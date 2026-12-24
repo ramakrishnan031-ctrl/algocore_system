@@ -11,7 +11,7 @@
 
 - One IS number stands for one passage, or a group of passages with one subject. Numbers have gaps between the groups. Line numbers are at `970aabf3`. A path that begins with `CM:` is the message of the commit with that short hash, its lines counted from the title; a path that begins with `NEW:` is a file of algocore_system at `10ee3054`.
 - Every legacy source is HISTORICAL as a source of intent: it says what someone intended at the time. A comment or docstring describes intent; the code itself is the actual behaviour. A sentence that a legacy file attributes to Rama is a HISTORICAL legacy attribution, not a decision of this project (section 4).
-- Quoted words stand in the named file at the named lines. A script compared every row with those lines (186 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
+- Quoted words stand in the named file at the named lines. A script compared every row with those lines (190 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
 - "Cited by" lists the AUDIT records that name the row, the conflicts (IC), "AUDIT 4.3" where the AUDIT's table of register entries names it and "section 4" where the table of section 4 of this file does; a script filled it. A row without a record says so.
 - Short names are those of the AUDIT, section 1.7; those that only this file uses: SMAP `docs/SYSTEM_MAP.md`, PTH `PATHS.md`, CGU `docs/CONFIG_GUIDE.md`. No account label, address or machine path is reproduced: where a cited text contains one, the row leaves it out or says only what the passage is about.
 
@@ -86,7 +86,7 @@
 | IS-072 | SVC L4-7 | "ONLY the always-on support + OS daemons are checked in Phase A"; "per Fork 1 the app auto-starts on token arrival (~08:15-09:00), so being down at 08:30 is EXPECTED" | LG-02, IC-07 |
 | IS-073 | SVC L4-8, L61-62 | "The app-lifecycle services (trading-system, trading-watchman) are intentionally NOT here"; "those are checked in Phase B and are never auto-started by pre-flight (token-watcher owns that)"; "a down app is alert-only (token-watcher owns the lifecycle; pre-flight must not start trading)" | CH-07, FX-33 |
 | IS-074 | SVC L13-14 | "Auto-fix = `sudo -n systemctl start <svc>` (idempotent; ubuntu has NOPASSWD sudo on the VM)" | CH-10, FX-04 |
-| IS-075 | SVC L23-25 | the security watcher: "spends most of its time in "; "between cycles -- treat that as healthy, else it false-FAILs every few seconds" | CH-08 |
+| IS-075 | SVC L23-27 | the security watcher: "spends most of its time in "; "between cycles -- treat that as healthy, else it false-FAILs every few seconds"; the alert watcher: "the monitoring canary's respawn probe, not this pre-market gate, is what now catches an alert-watcher respawn regression" | CH-08 |
 | IS-076 | DBC L5-7, L141-142 | "it reads the schema_meta row with a raw connection and does NOT construct a StateStore -- so it can never trigger a migration as a side-effect"; "pre-flight must NOT auto-migrate"; row 14: "acquiring the reserved write-lock and rolling back proves the DB is writable WITHOUT touching any row" | CH-31 |
 | IS-077 | DBC L60-64, L69 | the direction: "(NORMAL pre-migration state at Phase A; app migrates at startup -- NOT a CRITICAL, else every migration Monday false-alarms)"; "code older than DB -> likely a code rollback without a DB rollback; dangerous"; "only the DB>code branch is a blocking FAIL" | CH-31 |
 | IS-078 | BRK L10-11 | the broker rows: "PAPER mode or a missing/invalid token => probe is None => those checks SKIP (never crash; the token checks already flag a missing/stale token)" | TR-02, CH-01, CH-10, IC-02, IC-09 |
@@ -234,7 +234,7 @@
 | IS-235 | `docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` L43-46 | the service row of Phase B: "**which cannot tell a fresh Thursday boot from Wednesday's process still running.**"; "**A green pre-flight at 09:14 is NOT evidence a boot happened.**" | CH-08 |
 | IS-236 | `docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` L31, L36 | the trading service: "IT WILL MAKE *ZERO* ATTEMPTS TO START `trading-system.service`"; "is deliberately absent" | FX-33 |
 | IS-237 | `docs/MASTER_PENDING_01-Aug-2026.md` L850-854 | the permitted repairs: "whitelists **8** fix actions but only **5** are declared by any check"; "have ZERO implementers"; "pre-authorises a kill-switch mutation that nothing performs"; "Inert today" | FX-01, IC-08 |
-| IS-238 | `docs/audit/system_health_audit_15jul2026.md` L42 | "preflight_phase_a/b/c markers present today (ran)" | NT-03 |
+| IS-238 | `docs/audit/system_health_audit_15jul2026.md` L42 | "preflight_phase_a/b/c markers present today (ran)" | NT-03, CH-07 |
 
 ### 2.12 The tests, read and not run, as stated expectations
 
@@ -267,6 +267,15 @@
 | IS-267 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L2507 | A05-23, the refreshed instrument file: history OPEN; a Phase 2 input: "Use a controlled, validated and atomic refresh process. Avoid half-loaded instrument data" | AUDIT 4.3 |
 | IS-268 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L3163 | A06-10, the owner of the scanner script: decision OPEN; a Phase 2 input: "identify one accountable owner for each component and define the interfaces between them" | AUDIT 4.3 |
 | IS-269 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L884 | A03-10, heartbeats of a run on a copy: history OPEN; a Phase 2 input: "A run explicitly directed to a copy writes no heartbeat or other record to the live database" | AUDIT 4.3 |
+
+### 2.14 The alert e-mail in July 2026 and the monitor that followed
+
+| IS | File and lines | Subject (short) | Cited by |
+|---|---|---|---|
+| IS-270 | `docs/audit/monitoring_hardening_15jul2026.md` L6, L19-22 | the e-mail of the alert files: "nothing between 19-Jun and 14-Jul"; "broke overnight (first 535 today at 03:20:17)"; the kind of failure: "one dead channel blinds the operator" | NT-03, CH-07 |
+| IS-271 | `docs/audit/system_health_audit_15jul2026.md` L21, L38, L47 | the same day: "8/8 sentinels undelivered; Telegram (direct) works"; "alert-watcher exit-2 loop (SMTP)"; "The monitor reports green while alerts are silently undelivered" | NT-03, CH-07, CH-08 |
+| IS-272 | `docs/audit/alertwatcher_loop_fix_16jul2026.md` L37-38 | the state `activating`: "that tolerance now serves security-watcher; respawn detection moved to the canary" | CH-08 |
+| IS-273 | `scripts/monitoring_canary.py` L8, L11; CRON L54 | a monitor of its own: "monitoring_canary  [08:20 daily]"; "SMTP login (no send)"; "A monitor that can lie needs a monitor" | CH-07 |
 
 ## 3. Conflicts between sources (IC)
 
@@ -304,9 +313,9 @@ What the Open Issues Register records of Rama's answers on A20's subject in this
 |---|---|---|
 | Configuration (YAML, JSON, CSV, environment variables by key) | `config/preflight.yaml` and the three entries of `config/cron_registry.yaml` with their comments; the settings that rows of checks read, at the lines cited in the AUDIT; excluded: the files of D-07 | section 2.6 |
 | Documents: manuals, legacy technical records, README files | `docs/SYSTEM_MAP.md`, `PATHS.md`, `docs/CONFIG_GUIDE.md`, the two README files of the samples of 21-Jun-2026 | sections 2.9, 2.10 |
-| Comments and docstrings | A20's 21 files; the readers of the result, the schema, the health answer, the auditor and the logger at the interface; the messages of the commits that built and changed the package | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8 |
-| Function and variable names | `open_positions_at_start`, `long_strategies_enabled`, `log_rotation`, `overall_status`, `SAFE_FIX_ACTIONS`: used where a text explains them | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8 |
-| Log and alert texts | the texts of the results of the checks, the subjects and the banner | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8 |
-| Earlier recorded decisions | the audit notes, designs and lists of July and August 2026; the samples of 21-Jun-2026 | sections 2.10, 2.11 |
+| Comments and docstrings | A20's 21 files; the readers of the result, the schema, the health answer, the auditor and the logger at the interface; the monitor of 08:20; the messages of the commits that built and changed the package | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
+| Function and variable names | `open_positions_at_start`, `long_strategies_enabled`, `log_rotation`, `overall_status`, `SAFE_FIX_ACTIONS`: used where a text explains them | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
+| Log and alert texts | the texts of the results of the checks, the subjects and the banner | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
+| Earlier recorded decisions | the audit notes, designs and lists of July and August 2026; the samples of 21-Jun-2026 | sections 2.10, 2.11, 2.14 |
 | Tests, read and not run | the test files that name the package: names, and the text at the lines cited, as stated expectations | section 2.12 |
 | Rama's answers in this project | the Open Issues Register | section 2.13 |

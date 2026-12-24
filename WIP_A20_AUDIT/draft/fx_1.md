@@ -3,7 +3,7 @@
 - **Issue category:** intended against actual; weakness.
 - **Intended behaviour and source:** "ONLY a fixed whitelist of DB/OS-level fix actions may run" (IS-028); the list names `cancel_stale_orphan_order` and `kill_switch_prior_day_clear` (IS-033); "The orphan-order CANCEL fix belongs with the broker group" (IS-096). The project's list of 01-Aug-2026 knows it: "have ZERO implementers", "pre-authorises a kill-switch mutation that nothing performs", "Inert today" (IS-237; IC-08). HISTORICAL.
 - **Actual code path:** AFX L34-43, L141-145; STA L14-15, L118-119; BRK L417-428.
-- **Actual behaviour and effective value:** FACT: eight actions are permitted, five are named by a check. An order cancel and the clearing of a kill are neither database nor system repairs, so the list is wider than its own rule. FACT: the text of row 42 tells the operator "orphan? (cancel-fix lands with the broker group)"; the broker group has no such repair. The third name without a check, `wal_checkpoint_passive`, is A03 D-15 (kept).
+- **Actual behaviour and effective value:** FACT: eight actions are permitted, five are named by a check. The cancel of an order goes to the broker and is neither a database nor a system repair, so the list is wider than its own rule. The clearing of a kill would change the program's stored state, which the text of row 40 leaves to the program ("app auto-clears at startup"). FACT: the text of row 42 tells the operator "orphan? (cancel-fix lands with the broker group)"; the broker group has no such repair. The third name without a check, `wal_checkpoint_passive`, is A03 D-15 (kept).
 - **Evidence:** PF-S016; RC-S024.
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails, names without a mechanism. Not given.
 - **Severity or impact:** minor: nothing happens by it. A later check that names one of the two would be allowed to act without a change of the list.
@@ -29,7 +29,7 @@
 - **Issue category:** failure handling (examined: weakness).
 - **Intended behaviour and source:** "Every attempt is audited" (IS-031); a repair that is too slow is reported as "FAILED(timeout)" (IS-032). HISTORICAL.
 - **Actual code path:** ORC L112-134; AFX L67-86, L137-153; RPT L33-42, L146-150, L228-230.
-- **Actual behaviour and effective value:** FACT: after a failed repair the row keeps its first text, with a mark that a repair was tried and failed. The reason and the state after the repair are in the audit file alone, which no program reads (A03 G-17); the text of the second look is kept nowhere. FACT: a refusal, in a dry run or for an action that is not on the list, is in no text of the report; the log keeps the bare words "preflight.autofix.refused" (LG-01).
+- **Actual behaviour and effective value:** FACT: after a failed repair the row keeps its first text, with a mark that a repair was tried and failed. The reason and the state after the repair are in the audit file alone, which no program reads (A03 G-17); the text of the second look is kept nowhere. FACT: a refusal, in a dry run or for an action that is not on the list, is in no text of the report; for the second the log keeps the bare words "preflight.autofix.refused" (LG-01), for a dry run nothing.
 - **Evidence:** PF-S020, PF-S022.
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, no source promises the reason in the report. Not given.
 - **Severity or impact:** minor: status and alert are the same; the reader does not see whether the time ran out or the program failed.

@@ -203,7 +203,7 @@ As in section 5.4, for this part: {{CH_EARLIER}}.
 
 ### 7.5 Hand-offs
 
-A03: the soundness of the database and the second file, which no row looks at (CH-07). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (CH-07). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A15: the metrics answer that is 200 in every case (CH-06); the watchman, which no phase asks for (CH-07). A17: packages and units (CH-08, CH-10).
+A03: the soundness of the database and the second file, which no row looks at (CH-07). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (CH-07). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A14: the log-in for the alert e-mail, which no row tests (CH-07). A15: the metrics answer that is 200 in every case (CH-06); the watchman, which no phase asks for, and the monitor of the alert channels at 08:20 with its own limit for waiting files (CH-07, CH-08). A17: packages and units (CH-08, CH-10).
 
 ## 8. Part FX — {{TITLE_FX}}
 
@@ -261,7 +261,7 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - PI-P02 leaves out two inherited records near its statements: A04 AU-30 beside RC-S012 stands in the ledger itself, and A16 SD-13 beside PF-S041; no result changes.
   - RC-U02 stays as it is for the period; for one day, 10-Aug-2026, legacy texts name row 41 as critical (IS-185, IS-233; CH-04).
   - FI-S001's column "last change" gives the author's date. For two commits, `e45f6b2e` and `b04c3765`, the author's date is 10-Aug-2026 and the date of the commit 13-Aug-2026.
-- **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field. The main ones are the raised error of the journal mode for a file that is no database (NT-02), the promised fallback of row 17 (CH-09), the ten strategies for rising prices among the 16 files (TR-03), the settings and programs that leave delivery positions open (CH-04), the zeros of the metrics answer in every failure (CH-06), and the watchman's unit (CH-07).
+- **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field. The main ones are the raised error of the journal mode for a file that is no database (NT-02), the promised fallback of row 17 (CH-09), the ten strategies for rising prices among the 16 files (TR-03), the settings and programs that leave delivery positions open (CH-04), the zeros of the metrics answer after a failed query (CH-06), the watchman's unit (CH-07), and the day on which the alert e-mail did not work, 15-Jul-2026 (CH-07, NT-03).
 
 No other statement of the STUDY was found to be wrong.
 
@@ -280,8 +280,8 @@ The table names, for each topic, what its own files have to do with an A20 recor
 | A09 | the opening cash and the margin of carried positions | CH-04 |
 | A12 | the positions that the evening leaves open | CH-04 |
 | A13 | the clearing of a kill in the list of repairs; the warning on a kill of an earlier day | FX-01, CH-37, LG-02 |
-| A14 | the alert files of the pre-flight | NT-30, LG-01 |
-| A15 | the logger; the metrics answer; the dashboard's readiness; the watchman | LG-01, CH-06, CH-07, LG-31 |
+| A14 | the alert files of the pre-flight; the log-in for the e-mail, for which no row asks | NT-30, LG-01, CH-07 |
+| A15 | the logger; the metrics answer; the dashboard's readiness; the watchman; the monitor of the alert channels at 08:20 | LG-01, CH-06, CH-07, CH-08, LG-31 |
 | A16 | the declared time of Phase A; the banner; the shared sender and its title | LG-02, TR-01, NT-01, LG-03, LG-32 |
 | A17 | the clock package; the units; the right to start a service | TR-02, CH-08, CH-10, FX-04 |
 | A19 | the tests, which were read as text only | section 14.2 |

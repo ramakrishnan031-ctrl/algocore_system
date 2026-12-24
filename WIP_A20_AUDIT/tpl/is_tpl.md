@@ -39,7 +39,7 @@ What the Open Issues Register records of Rama's answers on A20's subject in this
 |---|---|---|
 | Configuration (YAML, JSON, CSV, environment variables by key) | `config/preflight.yaml` and the three entries of `config/cron_registry.yaml` with their comments; the settings that rows of checks read, at the lines cited in the AUDIT; excluded: the files of D-07 | section {{S_CFG}} |
 | Documents: manuals, legacy technical records, README files | `docs/SYSTEM_MAP.md`, `PATHS.md`, `docs/CONFIG_GUIDE.md`, the two README files of the samples of 21-Jun-2026 | sections {{S_DOC}} |
-| Comments and docstrings | A20's 21 files; the readers of the result, the schema, the health answer, the auditor and the logger at the interface; the messages of the commits that built and changed the package | sections {{S_COM}} |
+| Comments and docstrings | A20's 21 files; the readers of the result, the schema, the health answer, the auditor and the logger at the interface; the monitor of 08:20; the messages of the commits that built and changed the package | sections {{S_COM}} |
 | Function and variable names | `open_positions_at_start`, `long_strategies_enabled`, `log_rotation`, `overall_status`, `SAFE_FIX_ACTIONS`: used where a text explains them | sections {{S_COM}} |
 | Log and alert texts | the texts of the results of the checks, the subjects and the banner | sections {{S_COM}} |
 | Earlier recorded decisions | the audit notes, designs and lists of July and August 2026; the samples of 21-Jun-2026 | sections {{S_DEC}} |

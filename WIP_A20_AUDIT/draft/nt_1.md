@@ -29,10 +29,10 @@
 - **Issue category:** not applicable (runtime evidence).
 - **Intended behaviour and source:** three runs on every trading day (IS-001, IS-002, IS-132, IS-205); a second route after a missed one (IS-054). HISTORICAL.
 - **Actual code path:** CRON L57-64; HOOK L58-96; DLV L76-98.
-- **Actual behaviour and effective value:** UNKNOWN / NOT ESTABLISHED: no log, marker, result file or alert file of the period is in the baseline (FI-S031). HISTORICAL: legacy texts speak of runs: a result "READY" on 24-Jun-2026 (IS-187); the markers of all three phases on 15-Jul-2026 (IS-238); thirteen days of a good answer of the receiver to 16-Jul-2026 and false critical results after it (IS-224, IS-227); Phase A critical on 10-Aug-2026 (IS-185, IS-233); critical messages of "Phase B/C" counted in July (IS-231). They were written from output that does not survive. From the texts no rate, no duration and no complete day can be built.
+- **Actual behaviour and effective value:** UNKNOWN / NOT ESTABLISHED: no log, marker, result file or alert file of the period is in the baseline (FI-S031). HISTORICAL: legacy texts speak of runs: a result "READY" on 24-Jun-2026 (IS-187); the markers of all three phases on 15-Jul-2026 (IS-238); thirteen days of a good answer of the receiver to 16-Jul-2026 and false critical results after it (IS-224, IS-227); Phase A critical on 10-Aug-2026 (IS-185, IS-233); critical messages of "Phase B/C" counted in July (IS-231). They also speak of a day on which the e-mail did not work: on 15-Jul-2026 the log-in at the mail server had failed since 03:20, none of the day's eight alert files had been delivered when the text was written, and Telegram still worked (IS-270, IS-271); the markers of the three phases were there. All this was written from output that does not survive. From the texts no rate, no duration and no complete day can be built.
 - **Evidence:** PF-U01, PF-U03, PD-U01, PD-U02, FI-U01; PD-S008, PD-S030 to PD-S034.
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED. It stays so (Document 06, section 4.2).
 - **Severity or impact:** no statement on how often a finding of this AUDIT took effect is possible.
 - **Owner:** A20; A16 (the installed table); A14 (the sending).
-- **Cross-reference:** TR-01, NT-02, CH-04; A16's records on the installed table (kept).
+- **Cross-reference:** TR-01, NT-02, CH-04, CH-07; A16's records on the installed table (kept).
 - **Rama:** not needed.

@@ -29,17 +29,20 @@ for l in ["Q-01 (whether a monitor outside the machine was meant to be part of t
           "Q-03 (whether the security watcher and the ban setting were meant to be put on a machine by a script or a written list of steps; UN-04, DH-08): OPEN",
           "Q-04 (whether, in the last months, a push was meant to bring the packages up to date, or that was to be done by hand; DD-01): OPEN",
           "Q-05 (which text was meant to be followed for a deploy in the last months; DD-05): OPEN"]: w(l, "  ", "        ")
-p(""); w(f"Your words: \"{ANS['RAMA_Q']}\". No answer, wish or legacy intent of yours is inferred. ChatGPT's suggestion for each question is recorded with it, not approved.")
+p(""); w(f"This is option A, which you chose: \"{ANS['OPT_A']}\" It also follows your words to ChatGPT on the screenshot: \"{ANS['RAMA_Q']}\". No answer, wish or legacy intent of yours is inferred. ChatGPT's suggestion for each question is recorded with it, not approved.")
 H('3. THE FIVE CONTESTED "KNOWN DEFECT" READINGS: ALL OPEN')
 for k in KD: p(f"  {k[0]:<6} ({k[1]}): OPEN")
 p(""); w("Neither reading is chosen and no label is given; the five stay findings.")
 H("4. THE FOUR ITEMS THAT CANNOT BE ESTABLISHED")
-w(join_ids(list(U)) + " stay UNKNOWN / NOT ESTABLISHED, without a treatment.")
-H("5. HOW IT WILL BE RECORDED, AFTER YOUR CONFIRMATION")
+w(join_ids(list(U)) + " keep their status UNKNOWN / NOT ESTABLISHED. They get no treatment, because T1, T2 and T3 are for findings only, but they are not dropped: they stay on record for Phase 2 together with everything that is OPEN.")
+p(""); w("They are: UN-10, which services, firewall rules and log clean-up were installed; DH-12, which hooks were installed and which commit was deployed; SE-13, which security controls were in force; DD-10, which packages, which Python version and which time settings the machine had. As the old machine no longer exists, Phase 2 can take them into account but may not be able to settle them.")
+H("5. WHAT IS NOT DECIDED")
+w("Nothing of the above is resolved, dropped or approved in Phase 1. ChatGPT's recommendations and suggestions stay inputs for the Phase 2 discussion; none of them is an approved requirement or a design decision. The final decisions in Phase 2 are yours.")
+H("6. HOW IT WILL BE RECORDED, AFTER YOUR CONFIRMATION")
 for l in ["Audit Findings Register: a new A17 section with 45 lines (41 findings with their treatment, status AGREED; 4 UNKNOWN / NOT ESTABLISHED), and ChatGPT's 11 recommendations word for word, "
           "not approved.", "Open Issues Register: 10 new entries, all OPEN: A17-01 to A17-05 for Q-01 to Q-05, A17-06 to A17-10 for KD-1 to KD-5.",
           "Topic Completion Register: A17's entry brought up to date; A17 stays IN PROGRESS.",
           "Not changed: every AUDIT result, label, owner and count, every earlier topic's record (A03 E-05 and A16 SD-07 included), and the Decision Register."]: w(l, "  - ", "    ")
-H("6. WHAT HAPPENS NEXT")
+H("7. WHAT HAPPENS NEXT")
 w("After you confirm, ChatGPT reviews the exact register change. Nothing is committed before ChatGPT has passed it and you have separately approved the commit. Main is unchanged at 7b4de24b.")
 p(""); p("END"); t = "\n".join(o) + "\n"; assert max(map(len, t.split("\n"))) <= W; open(sys.argv[3], "w", encoding="utf8").write(t)

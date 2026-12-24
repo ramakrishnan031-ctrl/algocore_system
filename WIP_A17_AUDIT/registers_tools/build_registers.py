@@ -164,7 +164,7 @@ A = ["## A17 — Deployment, environment, security controls and dependencies", "
      "changes no MATCH or UNKNOWN component, no result, classification, severity word, latent label or count, no KNOWN DEFECT "
      "disposition, and no earlier topic's record.", "",
      f"A17's issue discussion (Document 04, section 4, step 8; D-70, M4), {DAY}: Claude put the AUDIT's 41 ISSUE findings to Rama on one "
-     "combined issue sheet (in three parts, given in one go), after ChatGPT's review of it had passed it" + SHEETWORD + ": one line per finding, in 11 "
+     "combined issue sheet (in three parts, given in one go), after ChatGPT had passed it" + SHEETWORD + ": one line per finding, in 11 "
      "treatment groups (G1 to G11), with the AUDIT's five questions (section 11.1), its five contested KNOWN DEFECT readings (section 11.2) and its four "
      "UNKNOWN / NOT ESTABLISHED items. The sheet gave Claude's and ChatGPT's recommendations for each group separately, each for the new system only, "
      "made none on the historical questions or the contested readings, preselected no answer and left every answer field blank. " + HOWANS
@@ -172,7 +172,7 @@ A = ["## A17 — Deployment, environment, security controls and dependencies", "
      + ("; none is T2 or T3 and none is split out from its group" if not T2S else ("; none is T3" if T1S else "; none is T1 or T3"))
      + "; all 41 are AGREED. The five questions and the five contested readings stay OPEN (Open Issues Register A17-01 to A17-10), and "
      "no choice, wish or legacy intent of Rama's is inferred from them; Rama's preference on such questions is recorded with A13's answers (this register, A13 "
-     "section): \"" + A13WHY + "\" The four UNKNOWN / NOT ESTABLISHED items receive no treatment. With each group ChatGPT's recommendation is quoted below"
+     "section): \"" + A13WHY + "\" The four UNKNOWN / NOT ESTABLISHED items receive no treatment; they keep their status and stay on record in this register for Phase 2, with the open entries. With each group ChatGPT's recommendation is quoted below"
      + (" as the group's Phase 2 consideration, carried forward, not approved: Rama accepts it as an input to Phase 2; it is not a requirement, a design decision "
         "or an approval for V2; it establishes no legacy intent, gives or changes no KNOWN DEFECT and answers no question." if T1S else ".")
      + " Claude's recommendations are recorded only as shown.", "",
@@ -223,7 +223,7 @@ L[k] += (f" Eighty-fifth version, {ISO}: the A17 section added with 45 entries, 
          f"D-70, M4): the 41 ISSUE findings and the 4 UNKNOWN / NOT ESTABLISHED items of the A17 AUDIT (DRAFT, committed at {C8}), "
          f"by program from its record blocks; the 41 findings raised with Rama on {DAY} on one combined issue sheet, in 11 treatment groups: "
          f"{SPLIT}, so the 41 entries are AGREED; the AUDIT's five questions and five contested KNOWN DEFECT readings answered OPEN (Open Issues "
-         "Register A17-01 to A17-10); the 4 UNKNOWN / NOT ESTABLISHED items with no treatment; ChatGPT's recommendation for each group quoted"
+         "Register A17-01 to A17-10); the 4 UNKNOWN / NOT ESTABLISHED items with no treatment, kept on record for Phase 2; ChatGPT's recommendation for each group quoted"
          + (", carried forward, not approved" if T1S else "") + "; after the read-back Rama confirmed; recorded under \"A17 treatment decisions\"; for "
          "ChatGPT's review of its exact diff and Rama's separate approval of its commit; no result, classification, severity word, latent "
          "label, KNOWN DEFECT disposition or count of the AUDIT changed; no entry of A01 to A13 or A16 changed.")

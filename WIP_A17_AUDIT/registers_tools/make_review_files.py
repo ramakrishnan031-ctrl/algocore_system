@@ -51,8 +51,8 @@ ANS=runpy.run_path(sys.argv[3]); SPLIT=runpy.run_path("/home/user/a17/registers/
 full,short=re.search(r"\((\d+) in full, (\d+) openings\)",chk).groups()
 req=f"""A17 STEP 8 REGISTER COMMIT - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW, WITH THE COMMIT MESSAGE AND THE SHA-256 LIST
 Date: {ANS['DAY']}, {HM} IST. From: Claude. For: ChatGPT (through Rama).
-Follows your review of the combined issue sheet of 24-Dec-2026 (PASS). Rama has answered the sheet and confirmed Claude's
-one read-back: "{ANS['CONFIRM']}". Nothing is committed or pushed; algocore_system main stands at
+Follows your final PASS on the combined issue sheet, Revision 1, of 24-Dec-2026. Rama has answered the sheet and confirmed
+Claude's one read-back: "{ANS['CONFIRM']}". Nothing is committed or pushed; algocore_system main stands at
 {BASE}.
 
 1. FILES (four with this one; SHA-256)
@@ -74,7 +74,13 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
 2. RAMA'S ANSWERS, AS RECORDED
 - Treatments. Rama's words: "{ANS['RAMA_T']}"
   So: {SPLIT}.
-- Q-01 to Q-05 and KD-1 to KD-5: all OPEN. Rama's words: "{ANS['RAMA_Q']}"
+  Option A read, in Claude's message: "T1 for all 11 groups. All 41 findings go forward as inputs for Phase 2. All 5
+  questions and all 5 label readings stay OPEN."
+- So Q-01 to Q-05 and KD-1 to KD-5: all OPEN. Rama also showed these words of Rama's to you:
+  "{ANS['RAMA_Q']}"
+- The 4 UNKNOWN / NOT ESTABLISHED items: no treatment, status unchanged, kept on record for Phase 2 (in the read-back).
+- For completeness: a first card, which marked one answer as recommended, was withdrawn unanswered; the message that Rama
+  answered recommended none.
 
 3. AUDIT FINDINGS REGISTER (eighty-fifth version)
 - One sentence added to the revision history; one new section, A17, at the end of the file. No other line changes.
@@ -83,6 +89,8 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
   The 31 MATCH items are not entered.
 - Every field cell is the AUDIT's own text with its AUDIT line at 7b4de24b: {full} cells in full; {short} long
   intended-behaviour or actual-behaviour cells give the opening, marked "(...)", as in the A16 section.
+- Your F2: the finding cell is the AUDIT's title as committed; for DH-01, DH-05 and SE-06 the actual-behaviour cell is given in
+  full, with its conditions.
 - "A17 treatment decisions" holds the 11 groups and your 11 recommendations word for word, marked CARRIED FORWARD - NOT
   APPROVED.
 - Earlier topics keep their entries: UN-06 leaves the removal of the logs counted in A03 E-05; DH-01 leaves A16 SD-07 and

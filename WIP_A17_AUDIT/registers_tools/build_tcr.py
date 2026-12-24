@@ -35,7 +35,7 @@ EDITS = [
      f"UNKNOWN / NOT ESTABLISHED items. Treatments: {SPLIT}; all 41 are agreed (Audit Findings Register, A17 section, 41 entries AGREED); ChatGPT's recommendation for "
      "each group is recorded there, not approved. Questions: Rama answered all five OPEN (Open Issues Register A17-01 to A17-05); ChatGPT's "
      "suggestion for the new system on each is recorded there, not approved. KNOWN DEFECT: Rama answered the five contested readings OPEN, neither reading chosen (A17-06 "
-     "to A17-10). The four UNKNOWN / NOT ESTABLISHED items (UN-10, DH-12, SE-13 and DD-10) stay unchanged, with no treatment. Read-back confirmed by Rama. Not asked again: "
+     "to A17-10). The four UNKNOWN / NOT ESTABLISHED items (UN-10, DH-12, SE-13 and DD-10) stay unchanged, with no treatment, and stay on record for Phase 2. Read-back confirmed by Rama. Not asked again: "
      "the 20 entries of earlier topics that the AUDIT's section 11.3 names. |\n"
      "| Open issues | A17-01 to A17-05 (step 8: the AUDIT's five questions, Q-01 to Q-05, answered OPEN; they bear on UN-07, DH-01, DH-02, UN-04, DH-08, DD-01 and DD-05). "
      "A17-06 to A17-10 (step 8: the five contested KNOWN DEFECT readings, KD-1 to KD-5, of UN-06, DH-05, SE-01, SE-03 and SE-12, "

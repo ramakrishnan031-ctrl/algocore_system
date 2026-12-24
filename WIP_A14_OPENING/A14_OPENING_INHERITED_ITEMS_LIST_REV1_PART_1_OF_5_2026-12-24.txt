@@ -1,0 +1,74 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A14 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, REVISION 1, PART 1 OF 5
+Date: 24-Dec-2026, 21:15 IST. From Claude (Opus 5.6), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+3bca834781b41ec4bb2bbf5c31d18292a0b0c551. This part holds 58 item lines and ends with "END OF PART 1 OF 5".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A14 | line in that topic's AUDIT. [kind], from the wording only: D = A14
+first or alone; S = shared; P = pointer, contract or interface only; H = only the owner row or handoff table names A14. "no register row" = a MATCH or merged
+row, not in the Audit Findings Register. Every item keeps its owner, ID, classification, status and treatment.
+
+GROUP (a): THE A14 OWNER ROWS OF THE APPROVED RECORDS: 104 ENTRIES IN 14 RECORDS (A08's record leaves nothing to A14)
+-- A01, record line 310: 14 entries (C23 stands twice in the row, whole and for its parts (e) and (g): 13 AUDIT records)
+C5 [S] ISSUE | AGREED | --status and --dry-run are not read-only. | A14 (holiday send) | AUDIT L675
+C10e [S] ISSUE | AGREED | The holiday Telegram message ignores the master switch and the configured names (latent). | A14 owns the switch contract | AUDIT L796
+C12 [S] ISSUE | AGREED | The list of required credentials is built by naming convention, while the code reads configured names; a missing credential gives 6, 3 or 2, never 5; the API secret is required but unused. | A14 (`from_env`) | AUDIT L845
+C13 [S] ISSUE | AGREED | Workers start before the last checks and the reconciliation. | A14 (the notifier) | AUDIT L856
+C19 [S] ISSUE | AGREED | Several workers have no stop method; servers and pools are never stopped; no thread is waited for; the "threads joined" comment is untrue. | A14 (the MIS notifier) | AUDIT L922
+C23 [S] ISSUE | AGREED | Fixed 14:45 and 09:15 times; the warning lists delivery positions and omits part-filled trades. | A14 (alert texts) | AUDIT L955
+C28 [S] ISSUE | AGREED | Nothing detects a failure of the webhook server after start-up. | A14 for the sentinel | AUDIT L988
+C30 [S] ISSUE | AGREED in part | The clock-skew warning tiers are not wired; a status flag misreports; the NTP check is hard-coded. | A14 for alert delivery | AUDIT L1010
+C36d [S] ISSUE | AGREED | Modules reach into each other's private parts. | A14 and A09 for the attributes | AUDIT L1098
+B-08 [S] MATCH | no register row | `_alert_invalid_strategy_configs` | A14 | AUDIT L458
+M-19 [S] ISSUE | AGREED | Thirteen error types are defined outside the central error module. | A14 | AUDIT L1638
+M-20 [H] ISSUE | AGREED | Several error types are never raised. | A14 not named | AUDIT L573
+M-21 [S] ISSUE | AGREED | Error severity is used only for logging, not for alert routing. | A14 (alerts) | AUDIT L1660
+-- A02, record line 347: 7 entries
+L-15 [S] ISSUE | AGREED | Credential-name fields accept any string, including an empty one | A01 and A14 (consumers) | AUDIT L452
+V-42 [S] MATCH | no register row | Auditor exposure | A14 | AUDIT L916
+F-14 [S] ISSUE | AGREED | `.env.example`, the template for `.env`, omits 20 names that the code reads, among them names that scheduled processes require | A14 (alert watcher, fallback) | AUDIT L1573
+K-15 [S] ISSUE | AGREED | 33 notifier call sites ignore the YAML alert settings | A14 (notifier and factories) | AUDIT L2026
+K-16 [S] ISSUE | AGREED | `alerts.telegram.enabled` is read two ways, with opposite failure policies | A14 | AUDIT L2040
+K-19 [S] ISSUE | AGREED | SMTP host, port and TLS held twice, with different meanings | A14 (notifier, watcher) | AUDIT L2082
+K-20 [S] ISSUE | AGREED | `alerts.sentinel_dir` bypassed by literals | A14 (notifier, `critical.py`, watcher) | AUDIT L2096
+-- A03, record line 411: 25 entries
+H-14 [D] ISSUE | AGREED | `telegram_alerts` has no writer, while its comment and the dashboard present it as the alert record | A14 (alert persistence) | AUDIT L929
+N-07 [S] ISSUE | AGREED | Descriptions of the open path that differ from the code | A14 for the sentinel | AUDIT L1296
+N-17 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: a market-hours refusal followed by automatic restarts migrates at the first restart after 15:30 | A14 (repeated sentinels) | AUDIT L1430
+N-23 [S] MATCH | no register row | Refusal when blocked | A14 | AUDIT L1467
+U-17 [H] ISSUE | AGREED | Dry runs documented as writing nothing to the database record a heartbeat row | A14 not named | AUDIT L2975
+U-18 [H] ISSUE | AGREED | Other dry runs also record heartbeats | A14 not named | AUDIT L2989
+E-01 [D] ISSUE | AGREED | Sentinel persistence depends on `alerts.telegram.enabled` and on Telegram credentials, against "CRITICAL ALWAYS writes a sentinel" | A14 (the switch and the tier rule) | AUDIT L3614
+E-02 [S] ISSUE | AGREED | A failed or interrupted sentinel write can leave `critical_alert_<id>.tmp`, against CR5 "never left on disk" | A14 (sentinel lifecycle) | AUDIT L3628
+E-03 [S] ISSUE | AGREED | A non-serialisable `context` raises `TypeError` from the sentinel writer, outside the OSError contract, and stops the CRITICAL send before Telegram | A14 (the tier handler) | AUDIT L3642
+E-04 [S] ISSUE | AGREED | The sentinel folder comes from three sources: the configured key, a code literal and the database's parent folder | A14 (watcher) | AUDIT L3656
+E-12 [D] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the intended retention of `.failed` and `.reason` sentinels, the allocator regret log, Control Tower reports and holiday sentinels | A14 (sentinels) | AUDIT L3769
+E-49 [D] MATCH | no register row | CRITICAL sentinel family, notifier route with `write_sentinel=False` (added by the corrector) | A14 | AUDIT L3887
+G-01 [S] ISSUE | AGREED | The alert-watcher lock is check-then-write, its release ignores ownership, and a recycled PID keeps the watcher down | A14 (watcher code) | AUDIT L3989
+G-02 [S] ISSUE | AGREED | `alert_watcher.py --dry-run` still delivers through the Telegram fallback, renames sentinels to `.delivered` and rewrites its state files | A14 (watcher code) | AUDIT L4003
+G-03 [S] ISSUE | AGREED | The degraded marker and the SMTP backoff state are cleared on passes that delivered nothing, and `since` records the last write, not the onset | A14 (watcher) | AUDIT L4017
+G-04 [S] ISSUE | AGREED | Under `--loop` the watcher log keeps the start date in its name for the whole run | A14 (watcher) | AUDIT L4031
+G-05 [S] ISSUE | AGREED | The watcher heartbeat file is unconfigured and has no reader | A14 (watcher) | AUDIT L4045
+G-10 [S] ISSUE | AGREED | The liveness alarm leaves two sentinels when Telegram fails, and stores its dedup key before any delivery | A14 (notifier contract) | AUDIT L4115
+G-57 [S] ISSUE | AGREED | An attempts-file write failure stops the alert watcher | A14 (watcher) | AUDIT L4387
+J-11 [S] ISSUE | AGREED | The restore drill records heartbeat SUCCESS whatever its verdict, with no functional status, alert or marker, so a failed drill reads as completed | A14 (alerts, if any were intended) | AUDIT L4679
+J-18 [S] ISSUE | AGREED | The drill's and retention's heartbeats open the live database through `StateStore`, with all its open-time writes and, on a pending migration, a CRITICAL log and sentinel from a backup job | A14 (sentinel delivery) | AUDIT L4773
+J-35 [S] MATCH | no register row | Retention sanity cap | A03 (A14 Telegram) | AUDIT L4851
+J-36 [H] MATCH | no register row | Retention deletion failures and races | A14 not named | AUDIT L4852
+J-37 [S] MATCH | no register row | Retention alert volume | A03 (A14) | AUDIT L4853
+Z-08 [S] ISSUE | AGREED | The `alert_watcher_*.log` family is not "one file per trading day" | A14 (the watcher's log naming and unit) | AUDIT L5059
+-- A04, record line 420: 5 entries
+TT-07 [S] ISSUE | AGREED | A failed or missing refresh is signalled only by the refresh itself, and only when its notifier is configured and its run reaches its handlers; the watcher never alerts about a missing token; the sources conflict on whether the failure is observable (IC-26) | A14 (the notifier's conditions) | AUDIT L1572
+TT-49 [S] ISSUE | AGREED | Both morning scripts tell the operator to check Telegram for a "SYSTEM START" alert; since 23-Apr-2026 the start alert the trading process sends is titled "System Active" | A01 and A14 (the start alert and its title) | AUDIT L1884
+TT-43 [S] MATCH | no register row | The watcher's alert channel | A14 (the notifier) | AUDIT L1932
+MO-19 [S] ISSUE | AGREED | The orphan callback as wired: the monitor passes `(internal id, broker id)` to a callback that takes `(order_id, reason)`, gives no cause, and calls it before untracking; the H-15 comment describes a reservation release that the wired callback does not make | A14 (the factory's action and text), boundary | AUDIT L4025
+MO-46 [S] ISSUE | AGREED | The monitor's two fixed thresholds: the authentication breaker's literal 3 (A01 C23 (e)'s A04 side) and the empty-history orphan count's literal 3 are not configurable, while the sibling general breaker is | A04 (A13 and A14 for the alert text) | AUDIT L4151
+-- A05, record line 472: 8 entries
+LF-02 [S] ISSUE | AGREED | The feed's own kill-switch calls and notifier are never wired, although its comments say they are injected from `main.py` | A13 and A14 (what the kill switch and the notifier do) | AUDIT L451
+IR-03 [S] ISSUE | AGREED | The refresh's own failure alert cannot fire: `main` calls `_send_refresh_alert(errors)` without a notifier, so the "[SYSTEM] INSTRUMENT REFRESH FAILED" message is never sent and the cron wrapper's per-job alert is the only alert path | A14 (the per-job alert's content) | AUDIT L2207
+IR-05 [S] ISSUE | AGREED | Run signals that do not describe the run: `--help` and option errors record a FAILED heartbeat and an alert call, `--dry-run` records SUCCESS under the job's name although nothing is written, and a missing Twisted or autobahn is reported as "kiteconnect package not installed" | A14 (the alert's content) | AUDIT L2235
+DC-02 [P] ISSUE | AGREED | A run in which symbols fail, nothing is fetched or nothing is stored ends with exit 0 and a SUCCESS heartbeat; the functional status that the 15-Jul-2026 monitoring fix recommends for this job ("candles fetched") is never set | A14 (the per-job alert policy) and A15 (the readers), interface only | AUDIT L2557
+DC-15 [S] MATCH | no register row | The cron entry: holiday skip, heartbeat and alert (execution status) | A14 (the per-job alert) | AUDIT L2707
+FB-08 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the runtime behaviour of the ban-list script and the state of its outputs | A14 (alert delivery) | AUDIT L2946
+FB-12 [S] MATCH | no register row | The soft-failure policy and the exit codes (G3) | A14 (the notifier, the alert tiers) | AUDIT L2957
+XC-02 [S] ISSUE | AGREED | Working directory and environment: the A05 programs resolve `config`, the heartbeat database and (for the ban list) the Telegram names from whatever launches them, while their own data paths are anchored to the repository; the declared cron lines supply both | A14 (the notifier's configuration folder) | AUDIT L3141
+
+END OF PART 1 OF 5

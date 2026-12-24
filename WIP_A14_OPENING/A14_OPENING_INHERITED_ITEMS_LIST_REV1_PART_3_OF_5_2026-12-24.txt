@@ -1,0 +1,59 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A14 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, REVISION 1, PART 3 OF 5
+Date: 24-Dec-2026, 21:15 IST. From Claude (Opus 5.6), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+3bca834781b41ec4bb2bbf5c31d18292a0b0c551. This part holds 38 item lines and ends with "END OF PART 3 OF 5".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A14 | line in that topic's AUDIT. [kind], from the wording only: D = A14
+first or alone; S = shared; P = pointer, contract or interface only; H = only the owner row or handoff table names A14. "no register row" = a MATCH or merged
+row, not in the Audit Findings Register. Every item keeps its owner, ID, classification, status and treatment.
+
+GROUP (a): THE A14 OWNER ROWS OF THE APPROVED RECORDS: 104 ENTRIES IN 14 RECORDS (A08's record leaves nothing to A14) (continued)
+-- A13, record line 498: 6 entries (continued)
+KE-17 [H] ISSUE | AGREED | The ways in which a kill ends leave unequal traces: the automatic clears publish no event and send no message, and `resume` leaves no record of the cause that it cleared | A14 not named | AUDIT L587
+KE-21 [S] ISSUE | AGREED | Nothing checks at a HARD_KILL that a spared delivery position has a live trigger at the broker, although the decision that spares it asks for this check and for a CRITICAL | A14 (the message) | AUDIT L648
+RV-10 [S] ISSUE | AGREED | The liveness check reads any stored kill as "parked by operator" and stays silent, so it gives no alarm after an emergency HALT, and none when the service does not start in the morning while the kill of the day before is still stored | A14 (the messages) | AUDIT L1037
+-- A16, record line 489: 7 entries
+CW-01 [S] ISSUE | AGREED | The texts say that the officer shows a bad functional status and a dead e-mail path; both checks stand in a function that only tests call, and the live report shows neither | A14 (the marker of the e-mail path) | AUDIT L845
+CW-06 [S] ISSUE | AGREED | The officer writes SUCCESS when both ways of delivery failed | A14 (the two ways) | AUDIT L910
+CW-07 [S] ISSUE | AGREED | The Telegram form that the officer prepares is never used: the notifier does not accept it, and the text goes out as another form with its marks as plain characters | A14 (the notifier) | AUDIT L923
+CW-11 [S] ISSUE | AGREED | When the officer or the drift check cannot start its work, no message goes out; a WARNING that Telegram does not take reaches nobody; and one waiting schema change stops all three watchers | A14 (the WARNING) | AUDIT L975
+JR-16 [S] ISSUE | AGREED | The timer counts every exit inside its block as FAILED, a request for help with exit code 0 included, and sends the job's alarm for it | A14 (the message) | AUDIT L771
+JR-33 [D] MATCH | no register row | the message of a job that uses the timer | A14 (the policy) | AUDIT L808
+SD-09 [S] ISSUE | AGREED | `critical: true` promises a message on success and on failure, but the flag brings one for two of the nine critical jobs only; five have a message of their own whatever the flag says, the two backups have none, and the watchers do not ask for the flag | A14 (the policy) | AUDIT L447
+-- A17, record line 503: 3 entries
+UN-02 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Without the environment file the two units never reach their program, and what remains is an entry in the manager's journal and, for a start by the token watcher, a line in that watcher's log, while the guide promises a running service whose calls fail | A14 not named | AUDIT L384
+SE-05 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A changed file is reported in one pass only and, for WARNING and INFO, handed to the sender once; when nothing else is found, the monitor calls itself clean a minute later | A14 (the sender) | AUDIT L776
+SE-06 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | With Telegram switched off in the settings the copy gate's messages can be neither sent nor written for the mail, and the approval of a key prints "sent" for a message that was not | A14 (the notifier's answer and its switch) | AUDIT L789
+-- A20, record line 441: 2 entries (the row also points to AUDIT section 7.6)
+NT-30 [S] MATCH | no register row | a critical phase | A14 (the sending) | AUDIT L477
+LG-01 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Errors that the pre-flight catches leave a bare word in the log and nowhere their reason, that of an alert that could not be written among them | A14 not named | AUDIT L742
+
+GROUP (a), A11: THE HANDOFFS OF THE A11 AUDIT: 20 RECORDS
+-- A11 AUDIT, section 13.1 (its lines 12140 to 12146): 20 records
+FP-13 [P] ISSUE | AGREED | Alert texts against the protective state: the ORDER PLACED body marks the stop and target as done before any protective order exists, and the PARTIAL FILL body says "SL placed" whatever the placement did; the PARTIAL FILL call omits the required `severity`, so it is never sent | A14 (delivery, cited) | AUDIT L2090
+RQ-22 [P] ISSUE | AGREED | A failed emergency order, and an "already flat" skip, send no alert from P2's code | A14 (alert delivery, contract) | AUDIT L3611
+RQ-48 [S] MATCH | no register row | A11, emergency exit (STUDY 4.5; FH-29): the CRITICAL alert after the order is accepted | A14 (alerts/delivery.py L74, contract) | AUDIT L4050
+SB-16 [P] ISSUE | AGREED | STM's CRITICAL threshold has no wired callback and STM has no notifier: the "alert" is a log line; the no-CO-row failure never reaches the threshold test | A14 (alerting, cross-reference only) | AUDIT L5013
+SB-01 [P] ISSUE | AGREED | `smart_tgt.enabled` gates nothing: STM is built with a literal True and OP's gate does not read the key | A14 for the alert's wording (cross-reference only) | AUDIT L4533
+SB-27 [P] ISSUE | AGREED | SBM's emergency exit: the alert says "fired" and "MISSING" at ERROR before anything is placed (docstring: CRITICAL); the marketable LIMIT matches the later FIX-181 text (MATCH with a recorded conflict); the MARKET fallback is unreachable (ISSUE with a MATCH part) | A14 (alert severity, cross-reference only) | AUDIT L5365
+SB-45 [P] ISSUE | AGREED | SBM's throttled pass would hold the live-feed consumer thread and `_lock` through the query, the alert and the placement, with no handler of its own (ISSUE; Latent) (added at check: AU3 check C, proposed SB-45; RESOLUTION 4) | A14 (the send's duration, interface only) | AUDIT L5691
+XF-10 [P] ISSUE | AGREED | The break alert is sent whatever the flatten's outcome, and a failed send leaves no log line (ISSUE, latent) | A14 (the notifier, call side) | AUDIT L6731
+XF-32 [P] ISSUE | AGREED | None of the routes that leave a trade open after its exit leg filled alerts the operator (ISSUE, with MATCH parts) | A14 (alerting, pointer) | AUDIT L7360
+XF-51 [S] MATCH | no register row | STUDY 6.5: the exit alert and its TGT/SL-only gate (FH-31) | A14 (the notifier) | AUDIT L7618
+XF-60 [H] ISSUE | AGREED | A raise inside the flatten, after the EXITING mark and the cancels, ends the break exit with no flatten order and no alert; the trade stays EXITING with its resting exits cancelled (ISSUE, latent; KNOWN DEFECT considered, not given) (added at check: AU4 check C, proposed XF-60; RESOLUTION 4) | A14 not named | AUDIT L7510
+XF-61 [H] ISSUE | AGREED | A raise in close_trade's read-back after its commit is logged "close_trade_failed" and skips the OCO cancel, release_used and PositionClosed for a trade that is CLOSED (ISSUE; runtime part UNKNOWN; KNOWN DEFECT considered, not given) (added at check: AU4 check C, proposed XF-61; RESOLUTION 4) | A14 not named | AUDIT L7561
+GT-40 [S] MATCH | no register row | STUDY 7.4: the order of a reconcile pass, Y4 and alerting (F21, F23) | A14 (notifier) | AUDIT L9302
+GT-50 [S] MATCH | no register row | STUDY 7.10: threads, locks and blocking calls of P5 code (H30, H32) | A14 (notifier) | AUDIT L9312
+GT-13 [P] ISSUE | AGREED | An external close with a resting GTT is finalised as "GTT_EXIT", announced as "closed via GTT", after a delete whose outcome is not checked (ISSUE; KNOWN DEFECT contested) | A14 (alert delivery, pointer) | AUDIT L8658
+GT-16 [H] ISSUE | AGREED | The GTT close commits its CLOSED gate first and the release, financials, publication and CLEANED write separately; no path completes a trade left after the gate, and "Capital released." is sent whatever happened (ISSUE, with MATCH parts) | A14 not named | AUDIT L8727
+GT-21 [H] ISSUE | AGREED | A quantity mismatch deletes the GTT, latches the row and keeps it ACTIVE, as designed; the alert says "Wrong-qty GTT cancelled" whether or not a GTT was present or deleted (ISSUE, with MATCH parts) | A14 not named | AUDIT L8893
+GT-24 [P] ISSUE | AGREED | The M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no latch; the M2 trade's rows are never reconciled while the condition lasts (ISSUE, latent) | A14 (alert delivery, pointer) | AUDIT L9015
+SH-15 [P] ISSUE | AGREED | The inning alert omits the entry price that the spec and the test's docstring require (ISSUE, latent) | A14 (the notifier, pointer only) | AUDIT L9963
+LC-08 [P] ISSUE | AGREED | The final handlers of the A11 escaping-exception routes write log records only; no log line raises an operator alert in-process, while one A12 comment says CRITICAL log lines are relayed (ISSUE, with a MATCH part; KNOWN DEFECT not considered: (a) fails (no mechanism)) | A14 (alerting and the relay, pointer) | AUDIT L11271
+
+GROUP (b): THE 15 OPEN ISSUES REGISTER ENTRIES WHOSE OWNER FIELD NAMES A14 (Status S = the register's words: "History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details)"; every Owner field begins: Rama answers or decides, Claude records)
+-- Open Issues Register, Owner field names A14: 15 entries
+A01-05 — C5 (R5 part 3) | Question: Were `--status` and `--dry-run` meant to be usable while the service is running? | Status: History OPEN QUESTION (Rama does not remember); treatment AGREED | Owner: Rama; Claude records it (A01). A03 (migration on open), A13 (the kill-state clears) and A14 (the holiday send) own the side effects' internals.
+A01-10 — C13 (R12) | Question: Was starting the MIS units and the optional workers before the last guards and the reconcile, and leaving them running after a failed start, deliberate? | Status: History OPEN QUESTION (no historical answer); treatment AGREED | Owner: Rama; Claude records it (A01; A14 for the content of the MIS notice).
+A02-14 — K-15 (STUDY question 5; IC-39) | Question: Were the Telegram alert settings of `system_config.yaml` (retries, rate limit, deadline, channels, e-mail fallback) meant to apply to the notifiers built through `from_env` or `from_config` (scripts, cron jobs, the control tower, the daily report and the boot-abort alert), or was TASK-10's Option A meant to leave every setting except the on/off switch out of them? | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED (with K-15: batch T5, group G2) | Owner: Topic: A02 (the keys); A14 (the notifier and its factories); the callers' owners (AUDIT 9.3, K-15).
+
+END OF PART 3 OF 5

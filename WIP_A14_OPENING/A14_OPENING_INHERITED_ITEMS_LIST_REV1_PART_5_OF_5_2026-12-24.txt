@@ -1,0 +1,84 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A14 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, REVISION 1, PART 5 OF 5
+Date: 24-Dec-2026, 21:15 IST. From Claude (Opus 5.6), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+3bca834781b41ec4bb2bbf5c31d18292a0b0c551. This part holds 51 item lines and ends with "END OF PART 5 OF 5".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A14 | line in that topic's AUDIT. [kind], from the wording only: D = A14
+first or alone; S = shared; P = pointer, contract or interface only; H = only the owner row or handoff table names A14. "no register row" = a MATCH or merged
+row, not in the Audit Findings Register. Every item keeps its owner, ID, classification, status and treatment.
+
+GROUP (c): THE 15 AUDIT FINDINGS REGISTER ROWS THAT NAME A14 (continued)
+-- Audit Findings Register rows that name A14: 15 rows (continued)
+A11 SB-16 | ISSUE | AGREED | A14 stands in: Actual behaviour | STM's CRITICAL threshold has no wired callback and STM has no notifier: the "alert" is a log line; the no-CO-row failure never reaches the threshold test | register line 2206 | also in the A11 handoffs
+A11 XF-10 | ISSUE | AGREED | A14 stands in: Area and flow | The break alert is sent whatever the flatten's outcome, and a failed send leaves no log line (ISSUE, latent) | register line 2235 | also in the A11 handoffs
+A11 LC-08 | ISSUE | AGREED | A14 stands in: Area and flow; Intended behaviour; Evidence | The final handlers of the A11 escaping-exception routes write log records only; no log line raises an operator alert in-process, while one A12 comment says CRITICAL log lines are relayed (ISSUE, with a MATCH part; KNOWN DEFECT not considered: (a) fails (no mechanism)) | register line 2336 | also in the A11 handoffs
+A16 CW-07 | ISSUE | AGREED | A14 stands in: Area and flow | The Telegram form that the officer prepares is never used: the notifier does not accept it, and the text goes out as another form with its marks as plain characters | register line 2654 | also in group (a)
+A17 SE-06 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A14 stands in: Area and flow; Code path | With Telegram switched off in the settings the copy gate's messages can be neither sent nor written for the mail, and the approval of a key prints "sent" for a message that was not | register line 2736 | also in group (a)
+
+GROUP (d): THE 46 AUDIT RECORDS WHOSE OWNER TEXT NAMES A14, WITH NO SUCH HANDOFF
+-- A01: 7
+C10d [S] MATCH | no register row | The holiday sentinel is written whatever the send result | A14 | AUDIT L378
+S-08 [S] MATCH | no register row | First hash check; the deferred CONFIG_DIFF event and alert | A14 | AUDIT L465
+S-18 [S] MATCH | no register row | The abort on blocking failures and the strategy alert | A14 | AUDIT L472
+W-18 [S] MATCH | no register row | Phase 0h against MAIN12 | A14 | AUDIT L494
+S-26 [S] MATCH | no register row | The notifier and the kill switch's late binding | A14 | AUDIT L519
+S-31 [S] MATCH | no register row | The EOD object and the MIS units | A14 | AUDIT L524
+W-05 [S] MERGED into C19 and C20 | no register row | Flow 9: shutdown order, unjoined workers, activity after the close, the "threads joined" comment | A14 | AUDIT L545
+-- A02: 9
+L-32 [S] MATCH | no register row | `alerts`, `smtp`, `telegram`, `email_fallback`; `resolved_password` | A02 (A14) | AUDIT L514
+T-03 [S] ISSUE | AGREED | A missing or empty strategy directory blocks the boot without the invalid-strategy alert | the abort path is A01's and the alert A14's | AUDIT L1012
+T-16 [S] ISSUE | AGREED | `_describe_config_error` is documented as "path-free" but returns the file path for three failure kinds | A14 for the alert | AUDIT L1194
+T-35 [S] MATCH | no register row | `scan_strategy_errors` for invalid files | A14 | AUDIT L1282
+F-43 [S] MATCH | no register row | Environment: `TELEGRAM_PERSONAL_CHAT_ID` declared and never read; `TELEGRAM_CHANNEL_SECONDARY` read only when enabled | A14 | AUDIT L1742
+K-18 [S] ISSUE | AGREED | `alerts.telegram.whitelist_only` has no consumer | A14 | AUDIT L2068
+K-36 [S] MATCH | no register row | `trading_hours` (L27; 11 leaves) | A14 | AUDIT L2303
+K-53 [S] MATCH | no register row | `eod_squareoff` (L359; 8) | A14 | AUDIT L2320
+K-54 [D] MATCH | no register row | `alerts` (L379; 36) | A14 | AUDIT L2321
+-- A03: 13
+E-06 [S] ISSUE | AGREED | Undated append-mode logs have no effective age-based retention in code or in the declared shell rule | A14 (failed-alerts log content) | AUDIT L3685
+E-07 [S] ISSUE | AGREED | Several runtime writers write directly to the final file name, against FRULES 3.2 | A14 (`.reason`) | AUDIT L3699
+E-23 [D] MATCH | no register row | `logs/failed_alerts.log` | A14 | AUDIT L3863
+E-24 [D] MATCH | no register row | Sentinel write | A14 | AUDIT L3864
+E-25 [D] MATCH | no register row | Sentinel lifecycle helpers | A14 | AUDIT L3865
+E-26 [S] MATCH | no register row | Delivered-sentinel retention | A14 | AUDIT L3866
+E-27 [S] MATCH | no register row | Migration-refused sentinel | A14 | AUDIT L3867
+E-37 [S] MATCH | no register row | Holiday sentinel | A14 | AUDIT L3877
+E-41 [S] MATCH | no register row | Heartbeat and cron-alert file side | A14 | AUDIT L3881
+G-12 [S] ISSUE | AGREED | Other final files written in place: candle CSV, W8 receipt, cron job list, the watcher lock | A14 (lock) | AUDIT L4143
+G-33 [D] MATCH | no register row | Alert-watcher attempts file | A14 | AUDIT L4425
+G-34 [D] MATCH | no register row | Alert-watcher SMTP state | A14 | AUDIT L4426
+G-35 [D] MATCH | no register row | Alert-watcher corrupt sentinel | A14 | AUDIT L4427
+-- A04: 2
+TT-08 [S] ISSUE | AGREED | The refresh anchors its token and accounts paths to the repository root but finds its heartbeat database, its holiday calendar and its Telegram switch relative to the working directory | A14 (the switch reader) | AUDIT L1586
+MO-17 [S] ISSUE | AGREED | The force close's "once per calendar day" lives only in memory and fires again after a restart past the configured time; three texts still promise that it closes positions; it cancels without reading each order's status | A13 and A14 for the callback | AUDIT L4007
+-- A05: 4
+IR-14 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the refresh and the alias tool at runtime, the dump and the files of the legacy period, and each run's environment | A14 (the alert) | AUDIT L2361
+IR-26 [S] MATCH | no register row | The cron entry: holiday skip, heartbeat and per-job alert | A14 (the alert) | AUDIT L2380
+FB-03 [P] ISSUE | AGREED | Every soft failure ends with exit 0 and a SUCCESS heartbeat, as the 22-Jun-2026 policy states; the later F2 list (15-Jul-2026) recommends for this job the functional criterion "ban list fetched (not the 404 fail-open fallback)", which the script never sets, and a day with no ban, a failed day and a day not run look the same in the table | A14 (the notifier, the per-job alert policy) and A15 (monitoring), interface only | AUDIT L2876
+XC-12 [S] MATCH | no register row | Observability hand-offs: A05 code produces raw signals; the scheduled scripts report through the shared heartbeat wrapper; the reporting is A15's and A16's | A14 (the alerts) | AUDIT L3263
+-- A06: 1
+PQ-09 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | the runtime and environment facts of the processor's intake (alerts sent, clock, versions, effective settings, backlogs, call durations) | A14 (the notifier) | AUDIT L3978
+-- A10: 1
+AS-14 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Runtime of the protocols, the submission loop, persistence and the failure handler that does not survive (A10-U-06 to A10-U-14) | A14 (point 8) | AUDIT L1372
+-- A11: 3
+RQ-50 [P] ISSUE | AGREED | After an accepted emergency order, a failure in the persist, registration or track step logs ERROR only and leaves the closing order partly or wholly unrecorded while the trade is EXITING (added at check: AU2 check C, proposed RQ-50; RESOLUTION 4) | A14 (alert delivery, contract) | AUDIT L3986
+GT-51 [P] ISSUE | AGREED | The adoption prepass defers on a broker failure with an ERROR log and no alert, and the reconciler discards its result, while the module's Y4 text says a gather failure defers and alerts (ISSUE, with a MATCH part, latent) (added at check: AU5 check C, proposed GT-51; RESOLUTION 4) | A14 (alert delivery: none here) | AUDIT L9278
+SH-57 [P] ISSUE | AGREED | The tracker's synchronous close runs on the live feed's single consumer thread, which also runs OP's exit-retry tick callback, so a slow close delays the retry of a failed exit for every symbol (ISSUE, latent) (added at check: AU6 check C, proposed SH-57; RESOLUTION 4, 5.3) | A14 (`notifier.send`, pointer only) | AUDIT L10191
+-- A12: 1
+EQ-25 [P] ISSUE | AGREED | EOD's failed cancels, exits, promotions and position reads raise no alert of their own, and the daily summary names neither them nor the positions left open | A14 (the notifier, unchanged) | AUDIT L1089
+-- A13: 1
+KE-45 [S] MATCH | no register row | The alert of a soft kill | A14 | AUDIT L697
+-- A16: 2
+CW-38 [S] MATCH | no register row | the ways out of a report | A14 (both ways); with more than three waiting alert files the e-mail is a digest without the report's content (A14) | AUDIT L1121
+CW-40 [S] MATCH | no register row | the watchdog's place and time | A14 (the sending) | AUDIT L1123
+-- A17: 1
+SE-31 [S] MATCH | no register row | one alert file for each CRITICAL of the monitor | A14 (what the sender writes) | AUDIT L902
+-- A20: 1
+NT-03 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Whether, when and with what result the phases ran, how long they took and which messages went out | A14 (the sending) | AUDIT L469
+
+OTHER MENTIONS OF A14 (CROSS-REFERENCES ONLY)
+Open Issues Register, other fields: A09-62, A09-63, A11-58 (Evidence); A03-45 also in Next action and Resolution; A13-01 to A13-06 only by the range "A01 to A20".
+Not mentions of the topic: A08-36 does not name A14; in A09-12 "item A14" is a batch item. Left out of (d): A01 B-34 and A11 B-093, whose Owner text is not theirs.
+A03-45: Rama's agreed Phase 2 input on an end-of-day operational report is carried to A16 and A14, "not to be raised again" (A03 record).
+The register's treatment-decision paragraphs and the records' running text also name A14; the STUDY's ledger lists them.
+
+END OF PART 5 OF 5

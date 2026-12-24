@@ -24,7 +24,6 @@ IS-235 | docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md | the service row of Pha
 IS-236 | docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md | the trading service: "IT WILL MAKE *ZERO* ATTEMPTS TO START `trading-system.service`"; "is deliberately absent"
 IS-237 | docs/MASTER_PENDING_01-Aug-2026.md | the permitted repairs: "whitelists **8** fix actions but only **5** are declared by any check"; "have ZERO implementers"; "pre-authorises a kill-switch mutation that nothing performs"; "Inert today"
 IS-238 | docs/audit/system_health_audit_15jul2026.md | "preflight_phase_a/b/c markers present today (ran)"
-IS-239 | docs/audit/alertwatcher_loop_fix_16jul2026.md | "rationale comment (behavior unchanged)"
 # 2.12 The tests, read and not run, as stated expectations
 IS-240 | tests/unit/test_preflight.py | "test_run_phase_check_that_raises_becomes_fail": the test's check raises on its first call and is not repairable
 IS-241 | tests/unit/test_preflight.py | the repair engine: "test_autofix_success_clears_critical"; "test_autofix_refuses_non_whitelisted"; "test_autofix_dry_run_never_mutates"; "test_autofix_fail_keeps_critical"; "test_autofix_timeout"

@@ -20,7 +20,6 @@ IS-187 | `CM:8a7de237` L26-28 | a report of 24-Jun-2026 on the briefing: "transi
 IS-188 | `CM:f1dc5560` L13-14 | the predecessor: "checks config files, secrets, DB schema, disk space, clock skew; Telegram CRITICAL alert on any failure (45 min before market open)"
 IS-189 | `CM:aae15436` L4-5 | the names of the secrets: "are stored separately — not in .env. Updated to check only the three vars that ARE in .env"
 IS-190 | `CM:57d4ead9` L3-5 | the sizing row: "TierMultiplierModeCheck (INFO/visibility)"; "app_config_valid still enforces the OFF-needs-flat rule"
-IS-191 | `CM:72cdfd59` L1 | "autouse conftest sandbox so tests never write real CRITICAL sentinels"
 # 2.9 The map of the system, the paths file and the configuration guide
 IS-200 | SMAP L1562-1565 | "a 3-phase daily pre-market readiness check"; "(infra, app down)"; "(passive signal-warmup watch"; "55 checks / 10 groups"
 IS-201 | SMAP L1565-1566 | "ALERT-ONLY** (exit 0 always — Rama is the gate, never auto-blocks)"; "auto-fix only on a DB/OS SAFE whitelist** (in-memory app state = alert-only)"

@@ -22,7 +22,7 @@
 - **Severity or impact:** not minor: a failed start stays unnamed by the pre-flight for up to an hour, and the two signs of it that Phase A has are written as harmless. Phase A cannot hold back or warn before the start.
 - **Owner:** A20; A16 (the declared times); A01 and A04 (the start after the token).
 - **Cross-reference:** RC-S026; CH-08; A13 RV-01 (kept); TR-30; IC-07. The 08:20 monitor and others are A15's.
-- **Rama:** whether Phase A was meant to come before or after the start bears on treatment.
+- **Rama:** Q-01 (section 12.1).
 
 ##### LG-03 — Texts of the pre-flight that the code has left behind or never followed, names that promise more than the check does, and fields that nobody reads (ISSUE, minor)
 - **Area and flow:** the heads of the files, the names of rows, the check contract.

@@ -5,6 +5,7 @@ IS-132 | REG | the three registry entries: "schedule: 08:30 Mon-Fri"; "schedule:
 IS-133 | PFY | "It is ALERT-ONLY, like every pre-flight check: nothing in the boot chain reads the pre-flight sentinel, so this cannot refuse to start the system"
 IS-134 | PFY | a refuted predicate: "a carried delivery position makes broker cash legitimately LOWER than"; "(the money is in stock), so it would false-alarm every morning a position is held"
 IS-135 | PFY | "A missing or unreadable file DEGRADES to the in-code default rather than failing a check, because its absence is an environment condition"
+IS-136 | PFY | the floor: "DECIDED BY RAMA, 10-Aug-2026, quoted"; "minimum broker cash: Rs 2k or your opinion, but avoid spending time on it"
 # 2.7 The readers of the result: the cron officer, the tables, the dashboard, the health answer
 IS-150 | OFF | "hook STUB: the morning briefing fires once pre-flight is done. For now this is a pure time gate (True at/after the configured briefing time); the pre-flight work (Diary #1) will later wire the real completion signal"
 IS-151 | OFF | "Missing or stale (run_date != today) => NOT_RUN"; "a missing/stale sentinel (pre-flight never ran / crashed) escalates the briefing to CRITICAL (spec)"

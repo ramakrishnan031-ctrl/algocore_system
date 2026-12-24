@@ -9,4 +9,4 @@
 9 | declared times and conditions | LG-02, LG-30, LG-32; TR-03
 10 | the predecessor and its replacement | CH-30; LG-04
 11 | the inherited items on A20's side | section 4
-12 | what cannot be established; what is HISTORICAL | NT-03, CH-10, FX-04; section 13.2
+12 | what cannot be established; what is HISTORICAL | NT-03, CH-10, FX-04; section 14.2

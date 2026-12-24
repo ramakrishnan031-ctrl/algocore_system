@@ -9,7 +9,7 @@
 - **Severity or impact:** not minor: an alert that the guide promises every morning is not sent. A warning about the configuration, a deleted key that came back or an override with a wrong symbol, reaches nobody unless he opens the log.
 - **Owner:** A20; A02 (the guide's passage on the auditor); A16 (the banner).
 - **Cross-reference:** PF-P03, PD-P05; TR-01, TR-03; A16 CW-05 (kept); IC-04.
-- **Rama:** not needed.
+- **Rama:** Q-02 (section 12.1).
 
 ##### NT-02 — "A buggy check can NEVER crash the whole pre-flight" holds for the first look only: an error in the second look after a repair, or while the check files are loaded, ends the phase without report, result file and message (ISSUE)
 - **Area and flow:** `run_phase` and `attempt`: a repairable check whose test raises an error; the loading of the eleven check files.

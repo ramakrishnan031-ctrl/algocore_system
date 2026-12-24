@@ -8,7 +8,7 @@ Priority 2: what the briefing, the e-mail and Telegram say about Phases A and B 
 Priority 2: whether a critical result stops the program, and what was intended | TR-30
 Priority 3: the broker session, skipped broker rows, the names of the credentials | CH-01, CH-07; TR-02
 Priority 3: the public address | CH-02, CH-03
-Priority 3: carried positions and resting orders | CH-04; section 9 (row 42)
+Priority 3: carried positions and resting orders | CH-04; section 10 (row 42)
 Priority 3: inputs that cannot be read; dependencies that no check covers | TR-02, CH-06, CH-07, CH-09
 Priority 3: the dashboard's tables against the writer of the file | LG-31; A03 H-15 (kept)
 Priority 4: permitted repairs without a check | FX-01; A03 D-15 (kept)

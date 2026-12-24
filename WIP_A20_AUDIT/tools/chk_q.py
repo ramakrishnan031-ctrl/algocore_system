@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Quotes in the drafts: each "..." must stand in a tracked legacy or project text file (whitespace, comment marks, markdown and case of the first letter normalised)."""
 import re,sys,subprocess,pathlib
-drafts,legacy,proj=sys.argv[1:4]
+drafts,legacy,proj=sys.argv[1:4]; extra=sys.argv[4] if len(sys.argv)>4 else None
 def norm(s):
     s=re.sub(r'[*`_"\'“”‘’⛔⚠️⭐]','',s); s=s.replace('—','-').replace('–','-').replace('--','-').replace('→','->')
     s=re.sub(r'(?m)^\s*(#|>|\|)+','',s); s=re.sub(r'\s+',' ',s); return s.lower().strip()
@@ -16,12 +16,14 @@ for r in (legacy,proj):
     for f in files(r):
         try: corpus.append((f,norm((pathlib.Path(r)/f).read_text(errors='replace'))))
         except Exception: pass
+if extra:
+    for f in sorted(pathlib.Path(extra).glob('*.txt')): corpus.append((f.name,norm(f.read_text(errors='replace'))))
 big='\n'.join(c for _,c in corpus)
 n=bad=0
 for p in sorted(pathlib.Path(drafts).glob('*.md')):
     for i,l in enumerate(p.read_text().split('\n'),1):
         for q in re.findall(r'"([^"]*)"',l):
-            for part in re.split(r'\s*\.\.\.\s*',q):
+            for part in re.split(r'\s*(?:\.\.\.|…)\s*',q):
                 k=norm(part).strip(' .,;:')
                 if len(k)<6: continue
                 n+=1

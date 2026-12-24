@@ -29,7 +29,7 @@
 - **Issue category:** flow and state; weakness (examined: intended against actual).
 - **Intended behaviour and source:** "Public IP vs the last value pre-flight recorded. A change => Kite's order IP-allowlist will 403 until Rama updates the dev console"; "pre-flight just records the baseline + alerts on change"; "no baseline yet -> record it" (IS-080, IS-081). HISTORICAL.
 - **Actual code path:** BRK L264-283.
-- **Actual behaviour and effective value:** FACT: a value is written only when none is stored. After a change the row answers FAIL, weight CRITICAL, twice every trading day, also after the broker's list has been put right, until the file is changed or removed by hand. The message names the step at the broker and not the file; no file of the repository tells the operator of it. "The last value recorded" is thus the first one.
+- **Actual behaviour and effective value:** FACT: a value is written only when none is stored. After a change the row answers FAIL, weight CRITICAL, twice every trading day, also after the broker's list has been put right, until the file is changed or removed by hand. The message names the step at the broker and not the file; no file of the repository tells the operator of it. "the last value pre-flight recorded" is thus the first one.
 - **Evidence:** RC-S013; a search for the file's name.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, no source says when the alarm ends. Not given.
 - **Severity or impact:** not minor: Phases A and B are critical every day for a cause that may be gone, and a second, real change cannot be told from the first by the status. Whether the address ever changed in the period is not established (CH-10).
@@ -47,8 +47,8 @@
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) and (b) hold for row 41; (c) fails, no text says that the row treats delivery positions, it speaks of intraday ones. Not given.
 - **Severity or impact:** not minor: a critical message on a normal morning. In the project's own words the harm of such messages is "alert fatigue and a corrupted oracle" (IS-225). It stops no trade.
 - **Owner:** A20; A09 (the split and the margin); A12 (what the evening leaves open).
-- **Cross-reference:** RC-P03; IC-05; A03 U-05 and A04 MO-25 (the sets of states, kept). Rows 42 and 61 count order rows; the protection of a delivery position leaves none there (`orders/order_placer.py` L2530-2537), so RC-S024 is narrowed in section 9.
-- **Rama:** not needed.
+- **Cross-reference:** RC-P03; IC-05; A03 U-05 and A04 MO-25 (the sets of states, kept). Rows 42 and 61 count order rows; the protection of a delivery position leaves none there (`orders/order_placer.py` L2530-2537), so RC-S024 is narrowed in section 10.
+- **Rama:** Q-03 (section 12.1).
 
 ##### CH-05 — The check named `log_rotation` asks for the log of the calendar day before, so on a Monday it looks for Sunday's and never for Friday's; about rotation it says nothing (ISSUE, minor)
 - **Area and flow:** row 52.

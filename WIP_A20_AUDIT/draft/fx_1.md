@@ -29,7 +29,7 @@
 - **Issue category:** failure handling (examined: weakness).
 - **Intended behaviour and source:** "Every attempt is audited" (IS-031); a repair that is too slow is reported as "FAILED(timeout)" (IS-032). HISTORICAL.
 - **Actual code path:** ORC L112-134; AFX L67-86, L137-153; RPT L33-42, L146-150, L228-230.
-- **Actual behaviour and effective value:** FACT: after a failed repair the row keeps its first text with the mark "[fix:FAILED]". The reason, the state after the repair and the text of the second look are in the audit file alone, which no program reads (A03 G-17). FACT: a refusal, in a dry run or for an action that is not on the list, is in no text of the report; the log keeps the bare words "preflight.autofix.refused" (LG-01).
+- **Actual behaviour and effective value:** FACT: after a failed repair the row keeps its first text, with a mark that a repair was tried and failed. The reason, the state after the repair and the text of the second look are in the audit file alone, which no program reads (A03 G-17). FACT: a refusal, in a dry run or for an action that is not on the list, is in no text of the report; the log keeps the bare words "preflight.autofix.refused" (LG-01).
 - **Evidence:** PF-S020, PF-S022.
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, no source promises the reason in the report. Not given.
 - **Severity or impact:** minor: status and alert are the same; the reader does not see whether the time ran out or the program failed.

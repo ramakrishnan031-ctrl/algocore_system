@@ -1,7 +1,7 @@
 PF-P01 | NT-02
 PF-P02 | TR-01
 PF-P03 | NT-01
-PF-P04 | FX-31 (MATCH; the point is narrowed in section 9)
+PF-P04 | FX-31 (MATCH; the point is narrowed in section 10)
 PF-P05 | LG-01
 PF-P06 | TR-02
 PF-P07 | TR-01, NT-33; A03 G-06 keeps the state RUNNING that is never written
@@ -9,7 +9,7 @@ PF-P08 | FX-01
 PF-P09 | LG-03
 RC-P01 | CH-02, CH-03
 RC-P02 | CH-01, FX-02
-RC-P03 | CH-04 (rows 41 and 56); for row 42 the point is narrowed in section 9
+RC-P03 | CH-04 (rows 41 and 56); for row 42 the point is narrowed in section 10
 RC-P04 | TR-03
 RC-P05 | CH-05 to CH-08, LG-03; CH-35, CH-42
 RC-P06 | CH-08 (the watcher's file), CH-33 and CH-34 (wanted copies), TR-02 (the missing package); the ports stay A02 K-11

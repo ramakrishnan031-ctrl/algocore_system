@@ -1,7 +1,7 @@
 ##### TR-01 — The result file holds no result of the day: each phase that writes replaces the overall status, the counts and both lists with its own, so a critical failure of an earlier phase is gone from them when a later phase is better (ISSUE; KNOWN DEFECT contested)
 - **Area and flow:** `data_store/preflight/today.json`: what ORC writes after each phase.
 - **Issue category:** intended against actual; flow and state.
-- **Intended behaviour and source:** one file from which "anything can read" whether the system is "ready today" (IS-034); "overall = worst across the phases run so far (this phase's view)" (IS-037); the status of a clean Phase A or B is to "surface in the Cron Officer briefing banner" (IS-051). The comment of IS-037 says two things: the worst of the phases, and the view of this phase (IC-01). HISTORICAL.
+- **Intended behaviour and source:** one file from which "anything can read" whether the system is "ready today" (IS-034); "overall = worst across the phases run so far (this phase's view)" (IS-037); of a clean Phase A or B the text says "their status surfaces in the Cron Officer briefing banner" (IS-051). The comment of IS-037 says two things: the worst of the phases, and the view of this phase (IC-01). HISTORICAL.
 - **Actual code path:** ORC L213-218; RPT L397-421 (comment L414, assignments L415-420); SNT L38-58.
 - **Actual behaviour and effective value:** FACT: the function sets the entry of its own phase and then replaces `overall_status`, `critical_count`, `warning_count`, `autofix_count`, `blocking_failures` and `warnings_summary` with its own values; it compares nothing with what the file held. The entry `phase_a_status` keeps CRITICAL, without a text. When A was critical and C has no finding, the file says `READY`, 0 critical, an empty list. The overall status does not look at a phase that is still NOT_STARTED either. By the declared times C is the last to write, at 09:19 or later (PD-S006), so what the file says from then on is the view of three signal checks. "Last" is the phase that writes last, which need not be the one that started last.
 - **Evidence:** PF-S030, PF-S033, PF-S034, PF-S038; PD-S006, PD-S011; a search for `overall_status` in A20's files.
@@ -9,7 +9,7 @@
 - **Severity or impact:** not minor: the stored status is wrong for the day. The one program that reads the file, the 09:20 briefing, takes these fields only (A16 CW-05). The critical phase's own alert, if it was sent, is not touched. How often it happened is not established (NT-03).
 - **Owner:** A20.
 - **Cross-reference:** PF-P02, PD-P01; A16 CW-05 (the banner's side, kept: "the test of the writer is A20's"); A03 G-06 (two phases at the same time, kept) and A03 G-58 (a run for another date, kept); NT-01.
-- **Rama:** not needed.
+- **Rama:** the contested reading (section 12.2).
 
 ##### TR-02 — "SKIPPED" is defined as "not applicable", but checks also use it for "could not look"; a skipped check changes nothing in the result, and the result file does not say that it was skipped (ISSUE)
 - **Area and flow:** the five results of a check and their way into the phase status, the readiness percentage and the file.
@@ -32,7 +32,7 @@
 - **Actual behaviour and effective value:** FACT: at 08:30 the last declared refresh of the instrument file is that of the trading day before; that is one day behind, WARN. FACT: ten of the 16 strategy files have the direction LONG, nine of them switched on; row 30 looks at the direction only and warns at the committed files on every run. So by the declared times and the committed files Phase A ends as `READY_WITH_WARNINGS` at best, with at least two warnings. INTERPRETATION: a third warning is not seen in the status; one has to read the list. HISTORICAL: the README of the dry run expects "the 2 warnings remain" (IS-212; there the second was another one).
 - **Evidence:** RC-S015, RC-S019; the read of the 16 strategy files for this AUDIT.
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (d) fails, each warning is asked for by its text. Not given.
-- **Severity or impact:** the status of Phase A tells nothing between "critical" and "as every day". It changes no order. No message carries the warnings (NT-01).
+- **Severity or impact:** the status of Phase A says either critical or what it says every day. It changes no order. No message carries the warnings (NT-01).
 - **Owner:** A20.
 - **Cross-reference:** RC-P04; A16 (the declared time of the refresh, unchanged); A02 K-11 (numbers kept in the checks, kept); IC-03.
 - **Rama:** not needed.

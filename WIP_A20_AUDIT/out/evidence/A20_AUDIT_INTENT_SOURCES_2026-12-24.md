@@ -2,7 +2,7 @@
 
 **Status:** DRAFT, not approved — the intent-sources evidence file of the A20 AUDIT (Document 04, section 4, step 6; D-72, M3). ChatGPT's review and the approvals are recorded in the Topic Completion Register, entry A20.
 **Date:** 2026-12-24
-**Revision history:** First version, 24-Dec-2026: written by Claude with the AUDIT.
+**Revision history:** First version, 24-Dec-2026: written by Claude with the AUDIT. Revision 1, 24-Dec-2026, with Revision 1 of the AUDIT: the rows IS-041, IS-239, IS-290 and IS-291 are new; the column "Cited by" and section 5 follow the AUDIT. No other row and no conflict changed.
 **Purpose and scope:** The inventory of the admitted sources that state or imply the intended behaviour of the legacy pre-flight: its three phases, its 64 checks, its repairs, its result file, its reports and their delivery, the hook that starts a missed phase, its declared times and the script that it replaced, as the AUDIT found and cited them; the conflicts between those sources, side by side, none chosen; and Rama's recorded intent on A20 subjects.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (written `970aabf3`), read from the local read-only clone and from a plain copy of it without the excluded files, with text searches, scripts that read the files as text, and read-only `git` commands; `config/accounts.csv`, `.env*`, `*.local.yaml` and `*token*.json` were excluded from every search and none of them was opened (D-07); nothing in the clone was written, run, imported, tested or installed; no machine, broker, scanner, webhook, mail or messaging service was contacted and no web page was read for this file. Project records: algocore_system `main` at `10ee3054d00cd3d2ab1895ae59ee04c49599a4d8` (written `10ee3054`), read only.
 **Related documents:** the A20 STUDY (`A20_STUDY_2026-12-24.md`) and its five evidence files, cited for what they record, never as intent; `A20_AUDIT_2026-12-24.md`, which cites these rows as IS-nnn and IC-nn.
@@ -11,9 +11,9 @@
 
 - One IS number stands for one passage, or a group of passages with one subject. Numbers have gaps between the groups. Line numbers are at `970aabf3`. A path that begins with `CM:` is the message of the commit with that short hash, its lines counted from the title; a path that begins with `NEW:` is a file of algocore_system at `10ee3054`.
 - Every legacy source is HISTORICAL as a source of intent: it says what someone intended at the time. A comment or docstring describes intent; the code itself is the actual behaviour. A sentence that a legacy file attributes to Rama is a HISTORICAL legacy attribution, not a decision of this project (section 4).
-- Quoted words stand in the named file at the named lines. A script compared every row with those lines (196 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
+- Quoted words stand in the named file at the named lines. A script compared every row with those lines (200 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
 - The word "pre-flight" also names other things in the legacy texts: A06's scanner script (`scripts/preflight_scanner_check.py`), the first steps that the trading program takes for each signal, its checks at the start, A17's `scripts/deploy_preflight.py`, and the steps before a stop or a deployment. Passages about those were not taken. Texts on A20's subject that do not use the word were looked for by the hours (08:30, 09:14, 09:15, 09:20), by "readiness", "healthcheck", "sentinel" and the name of the result file.
-- "Cited by" lists the AUDIT records that name the row, the conflicts (IC), "AUDIT 4.3" where the AUDIT's table of register entries names it and "section 4" where the table of section 4 of this file does; a script filled it. A row without a record says so.
+- "Cited by" lists the AUDIT records that name the row, the conflicts (IC), "AUDIT 4.3" where the AUDIT's table of register entries names it, "AUDIT 7.6" where its observations do, and "section 4" where the table of section 4 of this file does; a script filled it. A row without a record says so.
 - Short names are those of the AUDIT, section 1.7; those that only this file uses: SMAP `docs/SYSTEM_MAP.md`, PTH `PATHS.md`, CGU `docs/CONFIG_GUIDE.md`. No account label, address or machine path is reproduced: where a cited text contains one, the row leaves it out or says only what the passage is about.
 
 ## 2. Sources by group
@@ -45,7 +45,7 @@
 | IS-020 | ORC L8-11 | "ALERT-ONLY: a CRITICAL finding never changes the process exit code -- exit is non-zero only if the orchestrator itself crashed, so the Cron Officer's exit-code marker reflects"; it says that the pre-flight ran, "not" that the system passed | TR-31 |
 | IS-021 | ORC L13-14 | "Phase B (engine readiness) + Phase C (signal warmup) check-sets are populated in the next build step (they need the app running)" | LG-03 |
 | IS-022 | ORC L68-69 | "the verdict is the FINAL sample (signals_received is cumulative, so the last read has the most). A transient blip mid-window doesn't decide the verdict" | TR-33 |
-| IS-023 | ORC L83, L183 | the calendar: "Fail-open: if the calendar can't be read, run rather than silently skip"; "Holiday guard: no deep checks on a non-trading day" | CH-09, TR-34 |
+| IS-023 | ORC L83, L183 | the calendar: "Fail-open: if the calendar can't be read, run rather than silently skip"; "Holiday guard: no deep checks on a non-trading day" | CH-09, TR-34, CH-47 |
 | IS-024 | ORC L96-97 | "A check that raises is converted to a FAIL (run() must never crash the whole pre-flight)" | NT-02 |
 | IS-025 | ORC L159, L211-212 | "skipped in dry-run so a rehearsal can't overwrite the real day's state"; "never mutate (no auto-fix) and never send alerts" | TR-35 |
 | IS-026 | ORC L226-227, L235-236 | "email on CRITICAL or the 09:20 final phase; Telegram outside the ban. Best-effort -- a delivery failure must never crash the run (alert-only)"; "success exit even with CRITICAL findings (they go to the report/sentinel/alert, not the exit code)" | LG-01, TR-31, NT-32 |
@@ -53,8 +53,8 @@
 | IS-028 | AFX L4-7 | "Contract (locked with Rama)"; "ONLY a fixed whitelist of DB/OS-level fix actions may run"; "is ALERT-ONLY -- its fix() is never called" | FX-01, FX-30, IC-08, section 4 |
 | IS-029 | AFX L8-9 | "Never mutate in --dry-run"; "Every fix is idempotent + has a timeout (default 30s)" | TR-35, FX-30 |
 | IS-030 | AFX L10-11, L132 | "After a fix, the SAME check is re-run; the CRITICAL only clears if the re-check returns PASS or WARN"; "AUTOFIXED -- fix ran AND the re-check passed/warned" | FX-02, FX-31 |
-| IS-031 | AFX L12-13 | "Every attempt is audited (JSON-lines file now; the v33 preflight_autofix_log DB table is written by the orchestrator once schema v33 lands)" | FX-03, FX-34 |
-| IS-032 | AFX L92-94 | "We do NOT kill the worker (you can't safely kill a Python thread)"; "a stray slow fix finishing late is harmless -- we just stop waiting and report FAILED(timeout) so the CRITICAL is not falsely cleared" | FX-03, FX-32 |
+| IS-031 | AFX L12-13 | "Every attempt is audited (JSON-lines file now; the v33 preflight_autofix_log DB table is written by the orchestrator once schema v33 lands)" | FX-34 |
+| IS-032 | AFX L92-94 | "We do NOT kill the worker (you can't safely kill a Python thread)"; "a stray slow fix finishing late is harmless -- we just stop waiting and report FAILED(timeout) so the CRITICAL is not falsely cleared" | FX-32, FX-35 |
 | IS-033 | AFX L37, L40-42 | the list of permitted actions: "cancel_stale_orphan_order"; "kill_switch_prior_day_clear"; "wal_checkpoint_passive" | FX-01, IC-08 |
 | IS-034 | SNT L4-6 | "Single small JSON file the orchestrator rewrites after EACH phase + after each auto-fix, so anything can read"; the question is whether the system is "ready today"; "without re-running the checks" | TR-01, LG-03, IC-01 |
 | IS-035 | SNT L6-7 | "Read by the Cron Officer morning briefing (embeds a banner) and any future dashboard" | LG-31 |
@@ -63,6 +63,7 @@
 | IS-038 | RPT L126 | "Grouped, human-readable terminal output (also the per-day .log content)" | LG-03, LG-33 |
 | IS-039 | RPT L4, L10-11 | "This first cut provides"; "The HTML email + Telegram MarkdownV2 renderers reuse the Cron Officer cosmetic language and land with the dry-run step (they are snapshot-tested there)" | LG-03, LG-33 |
 | IS-040 | RPT L194-195 | "The ban-window tag is applied to EVERY pre-flight subject INCLUDING CRITICAL" | NT-31 |
+| IS-041 | RPT L42 | the mark of a repair in a row of the report: SUCCESS, FAILED or empty, "(not attempted)" | FX-35 |
 
 ### 2.3 The delivery, the start hook and the trading program's own words
 
@@ -91,7 +92,7 @@
 | IS-076 | DBC L5-7, L141-142 | "it reads the schema_meta row with a raw connection and does NOT construct a StateStore -- so it can never trigger a migration as a side-effect"; "pre-flight must NOT auto-migrate"; row 14: "acquiring the reserved write-lock and rolling back proves the DB is writable WITHOUT touching any row" | CH-31 |
 | IS-077 | DBC L60-64, L69 | the direction: "(NORMAL pre-migration state at Phase A; app migrates at startup -- NOT a CRITICAL, else every migration Monday false-alarms)"; "code older than DB -> likely a code rollback without a DB rollback; dangerous"; "only the DB>code branch is a blocking FAIL" | CH-31 |
 | IS-078 | BRK L10-11 | the broker rows: "PAPER mode or a missing/invalid token => probe is None => those checks SKIP (never crash; the token checks already flag a missing/stale token)" | TR-02, CH-01, CH-10, IC-02, IC-09 |
-| IS-079 | BRK L5-6, L13 | "token file exists/fresh (+auto-refresh fix), instruments fresh (+refresh fix), public-IP unchanged, holiday"; "All alert-only. Live calls are reads (safe even in --dry-run)" | CH-01, CH-06, FX-02, CH-45 |
+| IS-079 | BRK L5-6, L13 | "token file exists/fresh (+auto-refresh fix), instruments fresh (+refresh fix), public-IP unchanged, holiday"; "All alert-only. Live calls are reads (safe even in --dry-run)" | CH-01, FX-02, CH-45, CH-47 |
 | IS-080 | BRK L251-253 | the public address: "Public IP vs the last value pre-flight recorded. A change => Kite's order IP-allowlist will 403 until Rama updates the dev console"; "pre-flight just records the baseline + alerts on change" | CH-02, CH-03 |
 | IS-081 | BRK L276 | "no baseline yet -> record it (unless dry-run) and pass" | CH-03, CH-10 |
 | IS-082 | BRK L220-223 | the instrument file: "td 0 = refreshed today PASS; td 1 = last trading day, today's 09:00 refresh pending -> WARN (no false-CRITICAL at Phase A 08:30 / on Mondays); td >= 2 = a refresh was actually missed -> CRITICAL" | TR-03, CH-32, IC-03 |
@@ -110,9 +111,9 @@
 | IS-095 | STA L7-10 | the positions and orders: "MIS should be flat overnight"; "resting/orphan broker orders pre-market"; "trades wedged in EXITING"; "TGT placements still owed" | CH-04, CH-37, IC-05 |
 | IS-096 | STA L12-15 | "The IN-MEMORY state checks (entry throttle / reservation counter / stuck-signal nudge) live in Phase B and are alert-only"; "The orphan-order CANCEL fix belongs with the broker group (Group 4, needs the adapter)" | CH-07, FX-01, IC-06, IC-08 |
 | IS-097 | SEC L7, L17 | "watcher runs every ~60s; 10 min => clearly down"; "All alert-only (security != trading-safety; never blocks trading)" | CH-08, CH-44 |
-| IS-098 | SEC L105-106 | "pre-flight at 08:30 should be OUTSIDE the 18:00-08:00 copy time-lock. WARN (informational) if inside -- VM->PC copies would be hard-blocked then" | CH-06 |
+| IS-098 | SEC L105-106 | "pre-flight at 08:30 should be OUTSIDE the 18:00-08:00 copy time-lock. WARN (informational) if inside -- VM->PC copies would be hard-blocked then" | CH-48 |
 | IS-099 | REC L92-93 | the alert files: "A pile of undelivered critical_alert_*.flag sentinels => alert-watcher is likely not consuming. WARN (visibility) -- never blocks" | CH-44 |
-| IS-100 | REC L112-113 | the log of the day before: "Visibility-only: did yesterday's system log get written? SKIP (not WARN) when absent, since a non-trading day legitimately has no prior log" | CH-05 |
+| IS-100 | REC L112-113 | the log of the day before: "Visibility-only: did yesterday's system log get written? SKIP (not WARN) when absent, since a non-trading day legitimately has no prior log" | CH-46 |
 | IS-101 | BRK L85-86 | the age of the instrument file: "Falls back to calendar days if"; "the holiday calendar is unavailable" | CH-09 |
 
 ### 2.5 The checks of Phase B and Phase C
@@ -235,7 +236,8 @@
 | IS-235 | `docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` L43-46 | the service row of Phase B: "**which cannot tell a fresh Thursday boot from Wednesday's process still running.**"; "**A green pre-flight at 09:14 is NOT evidence a boot happened.**" | CH-08 |
 | IS-236 | `docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` L31, L36 | the trading service: "IT WILL MAKE *ZERO* ATTEMPTS TO START `trading-system.service`"; "is deliberately absent" | FX-33 |
 | IS-237 | `docs/MASTER_PENDING_01-Aug-2026.md` L850-854 | the permitted repairs: "whitelists **8** fix actions but only **5** are declared by any check"; "have ZERO implementers"; "pre-authorises a kill-switch mutation that nothing performs"; "Inert today" | FX-01, IC-08 |
-| IS-238 | `docs/audit/system_health_audit_15jul2026.md` L42 | "preflight_phase_a/b/c markers present today (ran)" | NT-03, CH-07 |
+| IS-238 | `docs/audit/system_health_audit_15jul2026.md` L42 | "preflight_phase_a/b/c markers present today (ran)" | NT-03, AUDIT 7.6 |
+| IS-239 | `docs/audit/audit_05jul2026.md` L487 | a recommendation of the note of 05-Jul-2026 on the scanner map: "Pass scan_webhook_map_path in main.py:2330 (and preflight) so S10 runs" | AUDIT 7.6 |
 
 ### 2.12 The tests, read and not run, as stated expectations
 
@@ -248,7 +250,7 @@
 | IS-244 | `tests/unit/test_preflight_config_rest.py` L40 | "the repo ships LONG strategy configs -> WARN (visibility, non-blocking)" | TR-03, IC-03 |
 | IS-245 | `tests/unit/test_preflight_state_security.py` L58, L66, L73 | "test_open_positions"; "test_open_orders": one trade with the status "OPEN" is a failure; "test_kill_prior_day_warns" | CH-04, CH-37, IC-05 |
 | IS-246 | `tests/unit/test_preflight_startup_hook.py` L38, L45, L56 | "test_both_missed_launches_a_and_b"; "test_already_run_no_launch"; "stale -> today's run didn't happen" | NT-33 |
-| IS-247 | `tests/unit/test_preflight_groups.py` L86, L92 | "test_log_rotation_pass_and_skip"; "yesterday of 22nd" | CH-05 |
+| IS-247 | `tests/unit/test_preflight_groups.py` L86, L92 | "test_log_rotation_pass_and_skip"; "yesterday of 22nd" | CH-46 |
 | IS-248 | `tests/unit/test_preflight_engine.py` L277, L286 | the strict clock: a reading that is not available is "SKIPPED" in "test_ntp_strict" | TR-02, CH-41, IC-02 |
 | IS-249 | `tests/unit/test_preflight_engine.py` L100, L146, L296 | "test_capital_deployment_is_alert_only_never_critical"; "test_fund_manager_no_init_row_warns_rather_than_failing"; "trading-system service check must NOT auto-start the app (token-watcher owns it)" | CH-39, CH-40, FX-33 |
 | IS-250 | `tests/unit/test_preflight_signals.py` L70-71 | "test_watch_phase_c_single_sample"; "watch_sec=0 -> exactly one sample, no sleep" | TR-33 |
@@ -273,10 +275,10 @@
 
 | IS | File and lines | Subject (short) | Cited by |
 |---|---|---|---|
-| IS-270 | `docs/audit/monitoring_hardening_15jul2026.md` L6, L19-22 | the e-mail of the alert files: "nothing between 19-Jun and 14-Jul"; "broke overnight (first 535 today at 03:20:17)"; the kind of failure: "one dead channel blinds the operator" | NT-03, CH-07 |
-| IS-271 | `docs/audit/system_health_audit_15jul2026.md` L21, L38, L47 | the same day: "8/8 sentinels undelivered; Telegram (direct) works"; "alert-watcher exit-2 loop (SMTP)"; "The monitor reports green while alerts are silently undelivered" | NT-03, CH-07, CH-08 |
+| IS-270 | `docs/audit/monitoring_hardening_15jul2026.md` L6, L19-22 | the e-mail of the alert files: "nothing between 19-Jun and 14-Jul"; "broke overnight (first 535 today at 03:20:17)"; the kind of failure: "one dead channel blinds the operator" | NT-03, AUDIT 7.6 |
+| IS-271 | `docs/audit/system_health_audit_15jul2026.md` L21, L38, L47 | the same day: "8/8 sentinels undelivered; Telegram (direct) works"; "alert-watcher exit-2 loop (SMTP)"; "The monitor reports green while alerts are silently undelivered" | NT-03, CH-08, AUDIT 7.6 |
 | IS-272 | `docs/audit/alertwatcher_loop_fix_16jul2026.md` L37-38 | the state `activating`: "that tolerance now serves security-watcher; respawn detection moved to the canary" | CH-08 |
-| IS-273 | `scripts/monitoring_canary.py` L8, L11; CRON L54 | a monitor of its own: "monitoring_canary  [08:20 daily]"; "SMTP login (no send)"; "A monitor that can lie needs a monitor" | CH-07 |
+| IS-273 | `scripts/monitoring_canary.py` L8, L11; CRON L54 | a monitor of its own: "monitoring_canary  [08:20 daily]"; "SMTP login (no send)"; "A monitor that can lie needs a monitor" | AUDIT 7.6 |
 | IS-274 | `docs/audit/s4_boot_outage_17jul2026.md` L20, L23-24, L160-161, L167-168, L171 | 17-Jul-2026, the trading program: "first boot after S4. Service starts" at 08:15:51, the kill of the day before cleared at 08:15:52, "Deactivated successfully" at 08:16:09, "market open and closed with the system down"; the alerts: "none of them mentions the boot or the webhook"; "no monitor has ever watched trading-system's liveness"; "monitor read green for the rest of the day" | NT-03, LG-02, IC-07 |
 | IS-275 | `docs/audit/monday_post_session_results_20jul2026.md` L297 | the pre-flight's own log for the same day, as this later note quotes it: "webhook unreachable — Connection refused"; "the app was dead" | NT-03, CH-42 |
 | IS-276 | `main.py` L1976; REG L342; `scripts/liveness_probe.py` L104 | another hour for the start of the program: "08:15 token-refresh cron -> 08:30 premarket start"; "~08:30 premarket boot chain"; "08:00-08:30 is a legitimate not-yet-up gap" | LG-02, IC-07 |
@@ -288,6 +290,13 @@
 | IS-280 | `docs/03_daily_operations_runbook.md` L20, L25 | the operator's morning in the daily runbook (last change 03-Aug-2026): 08:30, "Premarket healthcheck", "Validates secrets, DB, disk, config"; by hand: "Check Telegram for healthcheck result (08:30)" | NT-01, LG-04, IC-04 |
 | IS-281 | `docs/first_day_live_runbook.md` L20, L33 | the morning of the first live day (03-Jun-2026): "Run premarket healthcheck dry-run, all OK"; "Healthcheck cron fires, check Telegram for all-OK message" | NT-01, LG-04, IC-04 |
 | IS-282 | `docs/expected_alarms.md` L469; `docs/03_daily_operations_runbook.md` L5 | the list of the alarms of a healthy day (last change 06-Aug-2026): "An unlisted alarm is an incident until proven otherwise."; the daily runbook sends the reader to it: "ALERT ARRIVED? CHECK" | CH-04 |
+
+### 2.16 Two notes of the project on the watchman service
+
+| IS | File and lines | Subject (short) | Cited by |
+|---|---|---|---|
+| IS-290 | `ops_dashboard/docs/G3_0_CONTROL_PLANE_INVESTIGATION.md` L100-101 | a note of 03-Jul-2026 on the watchman service: "Operational note from the 03-Jul boot check: watchman exits 0 at the 08:15 start and nothing re-starts it during market hours" | CH-07 |
+| IS-291 | `docs/incident/2026-09-03_naked_position_ANANTRAJ.md` L211, L214-215 | a note of 03-Sep-2026 on the same service: "It did not crash"; "it exited cleanly"; "that exits at 08:15:29 is not monitoring" | CH-07 |
 
 ## 3. Conflicts between sources (IC)
 
@@ -328,6 +337,6 @@ What the Open Issues Register records of Rama's answers on A20's subject in this
 | Comments and docstrings | A20's 21 files; the readers of the result, the schema, the health answer, the auditor and the logger at the interface; the monitor of 08:20; the messages of the commits that built and changed the package | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
 | Function and variable names | `open_positions_at_start`, `long_strategies_enabled`, `log_rotation`, `overall_status`, `SAFE_FIX_ACTIONS`: used where a text explains them | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
 | Log and alert texts | the texts of the results of the checks, the subjects and the banner | sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.14 |
-| Earlier recorded decisions | the audit notes, designs and lists of July and August 2026; the samples of 21-Jun-2026 | sections 2.10, 2.11, 2.14 |
+| Earlier recorded decisions | the audit notes, designs and lists of July and August 2026; two notes on the watchman service, of 03-Jul and 03-Sep-2026; the samples of 21-Jun-2026 | sections 2.10, 2.11, 2.14, 2.16 |
 | Tests, read and not run | the test files that name the package: names, and the text at the lines cited, as stated expectations | section 2.12 |
 | Rama's answers in this project | the Open Issues Register | section 2.13 |

@@ -2,7 +2,7 @@
 - **Area and flow:** the warning and error records of ORC, AFX and DLV in a declared run.
 - **Issue category:** failure handling.
 - **Intended behaviour and source:** the pre-flight's own text wants an error of the delivery caught: "a delivery failure must never crash the run" (IS-026); that its reason may be lost is said nowhere. The logger wants "setup_logging() at startup first" (IS-159). For the repair engine logging "is best-effort" (AFX L26). HISTORICAL.
-- **Actual code path:** ORC L34-39, L82-89, L228-233; AFX L26-31, L141-145; DLV L76-98; LOG L266-274; MAIN L2178.
+- **Actual code path:** ORC L34-39, L82-89, L228-233; AFX L26-31, L141-145; DLV L76-98; LOG L266-274.
 - **Actual behaviour and effective value:** FACT: a declared run attaches no output to the logger; what that drops is counted in A03 G-25 (kept) and is not raised again. Left for A20 is what remains of its warnings and errors. FACT: A20 writes the reason, the path and the action into added fields of the record. By the rules of Python's logging library such a record is then printed as its message alone. So when a declared run cannot write the alert file of a critical phase, its log `logs/preflight.log` gets the words "preflight.deliver.email_failed" and not the cause; the exit code is 0, and the result file does not say that no alert went out. The same holds for Telegram, for a calendar that could not be read and for a repair that was refused.
 - **Evidence:** PF-S042, PF-S045, PF-S046.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) and (b) hold; (d) fails, no source promises the reason, and one calls logging best-effort. Not given.

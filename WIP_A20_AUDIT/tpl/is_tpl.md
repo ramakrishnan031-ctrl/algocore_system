@@ -13,7 +13,7 @@
 - Every legacy source is HISTORICAL as a source of intent: it says what someone intended at the time. A comment or docstring describes intent; the code itself is the actual behaviour. A sentence that a legacy file attributes to Rama is a HISTORICAL legacy attribution, not a decision of this project (section 4).
 - Quoted words stand in the named file at the named lines. A script compared every row with those lines ({{N_IS}} rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
 - The word "pre-flight" also names other things in the legacy texts: A06's scanner script (`scripts/preflight_scanner_check.py`), the first steps that the trading program takes for each signal, its checks at the start, A17's `scripts/deploy_preflight.py`, and the steps before a stop or a deployment. Passages about those were not taken. Texts on A20's subject that do not use the word were looked for by the hours (08:30, 09:14, 09:15, 09:20), by "readiness", "healthcheck", "sentinel" and the name of the result file.
-- "Cited by" lists the AUDIT records that name the row, the conflicts (IC), "AUDIT 4.3" where the AUDIT's table of register entries names it and "section 4" where the table of section 4 of this file does; a script filled it. A row without a record says so.
+- "Cited by" lists the AUDIT records that name the row, the conflicts (IC), "AUDIT 4.3" where the AUDIT's table of register entries names it, "AUDIT 7.6" where its observations do, and "section 4" where the table of section 4 of this file does; a script filled it. A row without a record says so.
 - Short names are those of the AUDIT, section 1.7; those that only this file uses: SMAP `docs/SYSTEM_MAP.md`, PTH `PATHS.md`, CGU `docs/CONFIG_GUIDE.md`. No account label, address or machine path is reproduced: where a cited text contains one, the row leaves it out or says only what the passage is about.
 
 ## 2. Sources by group
@@ -43,6 +43,6 @@ What the Open Issues Register records of Rama's answers on A20's subject in this
 | Comments and docstrings | A20's 21 files; the readers of the result, the schema, the health answer, the auditor and the logger at the interface; the monitor of 08:20; the messages of the commits that built and changed the package | sections {{S_COM}} |
 | Function and variable names | `open_positions_at_start`, `long_strategies_enabled`, `log_rotation`, `overall_status`, `SAFE_FIX_ACTIONS`: used where a text explains them | sections {{S_COM}} |
 | Log and alert texts | the texts of the results of the checks, the subjects and the banner | sections {{S_COM}} |
-| Earlier recorded decisions | the audit notes, designs and lists of July and August 2026; the samples of 21-Jun-2026 | sections {{S_DEC}} |
+| Earlier recorded decisions | the audit notes, designs and lists of July and August 2026; two notes on the watchman service, of 03-Jul and 03-Sep-2026; the samples of 21-Jun-2026 | sections {{S_DEC}} |
 | Tests, read and not run | the test files that name the package: names, and the text at the lines cited, as stated expectations | section {{S_TST}} |
 | Rama's answers in this project | the Open Issues Register | section {{S_PRJ}} |

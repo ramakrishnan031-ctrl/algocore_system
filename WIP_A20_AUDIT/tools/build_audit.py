@@ -45,6 +45,7 @@ isx=lambda r: rec[r]['res'].startswith('ISSUE')
 G['T_PARTS']=tab(['Part','Subject','ISSUE and UNKNOWN records','MATCH rows','Points of the STUDY'],[[ '%s (section %s)'%(p,s),n,p+'-'+rng([r for r in order if r[:2]==p]),p+'-'+rng([m for m in mat if m[:2]==p]),pp] for (p,s,n),pp in zip(PARTS,['PF-P02, PF-P06, PF-P07; RC-P04, RC-P08; PD-P01, PD-P02','PF-P01, PF-P03; PD-P05; PF-U01, PF-U03, PD-U01, PD-U02','RC-P01 to RC-P03, RC-P05 to RC-P07; RC-U01 to RC-U03','PF-P04, PF-P08; RC-P09; PF-U02','PF-P05, PF-P09; PD-P03, PD-P04'])])
 def refsok(s,where):
     for x in re.findall(r'\b(?:TR|NT|CH|FX|LG)-\d\d\b',s):
+        if x in ('CH-05','FX-03') and all(re.search(r'Revision 1|the first version|are the MATCH rows',l) for l in s.split('\n') if x in l): continue
         if x not in rec and x not in mat: print('BAD RECORD REF',x,where)
 # points
 ev={k:open(glob.glob(TP+'/evidence/'+g)[0],encoding='utf-8').read() for k,g in dict(PF='A20_FRAMEWORK*',RC='A20_READINESS*',PD='A20_DECLARED*',FI='A20_SOURCE*',PI='A20_PRIOR*').items()}
@@ -185,6 +186,7 @@ for c in ic:
     for x in expis(strip(' '.join(c))): use.setdefault(x,[]).append(c[0])
 for x in expis(strip(' '.join(' '.join(r) for r in rama))): use.setdefault(x,[]).append('section 4')
 for r in oirt: use.setdefault(r[1],[]).append('AUDIT 4.3')
+for x in expis(strip(tpl[tpl.index('### 7.6 '):tpl.index('## 8. Part FX')])): use.setdefault(x,[]).append('AUDIT 7.6')
 for x in use:
     if x not in isr: print('BAD IS',x,use[x])
 G['IS_TABLES']='\n\n'.join('### 2.%d %s\n\n'%(i+1,s[0])+tab(['IS','File and lines','Subject (short)','Cited by'],[[c[0],c[1],c[2].replace('|','/'),', '.join(use.get(c[0],[])) or 'context; no record'] for c in s[1]]) for i,s in enumerate(secs))
@@ -203,7 +205,7 @@ for x in set(re.findall(r'\bIC-\d\d\b',strip2(body))):
     if x not in {c[0] for c in ic}: print('BAD IC',x)
 G['RAMA_TABLE']=tab(['Date in the legacy file','What it says','Row','AUDIT record'],rama)
 n=lambda *w: ', '.join('2.%d'%(i+1) for i,s in enumerate(secs) if any(k in s[0] for k in w))
-G.update(S_CFG=n('The predecessor'),S_DOC=n('The map','approval folder',"The operator's own documents"),S_COM=n('The package','The entry point','The delivery','The checks of Phase A','The checks of Phase B','The predecessor','The readers','The messages','Two days of July 2026'),S_DEC=n('approval folder','The audit notes','Two days of July 2026'),S_TST=n('The tests'),S_PRJ=n("Rama's answers"))
+G.update(S_CFG=n('The predecessor'),S_DOC=n('The map','approval folder',"The operator's own documents"),S_COM=n('The package','The entry point','The delivery','The checks of Phase A','The checks of Phase B','The predecessor','The readers','The messages','Two days of July 2026'),S_DEC=n('approval folder','The audit notes','Two days of July 2026','Two notes of the project'),S_TST=n('The tests'),S_PRJ=n("Rama's answers"))
 b=fill(fill(rd('tpl/is_tpl.md'),G),G); refsok(b,'is')
 for nme,t in (('AUDIT',a),('IS',b)):
     l=re.findall(r'\{\{\w+\}\}',t); 

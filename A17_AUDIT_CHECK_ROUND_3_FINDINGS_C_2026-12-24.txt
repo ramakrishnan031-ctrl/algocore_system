@@ -1,0 +1,9 @@
+A17 AUDIT CHECK, ROUND 3 - FINDINGS OF HELPER C (AUDIT section 8, header, 1 to 4, 11 to 15 with all counts and tables; every changed row of section 12; intent-sources header, 1, 5; C2-001 to C2-012)
+Date of work (IST): 24-Dec-2026. Read-only check by an independent helper (Claude Opus 5.6). STATUS: IN PROGRESS.
+Short names as in the AUDIT, section 1.7. AUD = the AUDIT file (version 3), INT = the intent-sources file (version 3), L = line at 970aabf3 (legacy) or in the named project file.
+One line per finding: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence (file:line) | proposed text.
+The SHA-256 values of all input files were checked first: all equal to SHA256_LIST.txt.
+
+FINDINGS
+
+(none so far)

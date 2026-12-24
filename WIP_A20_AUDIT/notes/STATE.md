@@ -89,6 +89,11 @@
 - IF option 1: python3 -I -B tools/apply_rev1.py HH:MM; bash requests/build_record_package_r1.sh REPO BASE 2026-12-24 24-Dec-2026 -> /mnt/project-files/a20/m5/package_rev1/ (3 files); read the result; send.
 - IF option 2: register change first (OIR 97th: A20-05 to A20-09; TCR 177th; AFR line on the five), exact diff, ChatGPT PASS, card, commit, PUSH VERIFIED; then the record is rebuilt on the new base.
 
-## 24-Dec-2026 18:45 IST - RAMA: "OPTION A — NO SEPARATE ENTRIES" (18:42 IST); REVISION 1 OF THE RECORD BUILT AND SENT
+## 24-Dec-2026 18:43 IST - RAMA: "OPTION A — NO SEPARATE ENTRIES" (18:42 IST); REVISION 1 OF THE RECORD BUILT AND SENT
 - Package: /mnt/project-files/a20/m5/package_rev1/ (record 3f7b30cf, exact diff 60a3ac30, request). All checks pass. WAITING for ChatGPT's focused review.
 - After its PASS: one card to Rama for P1, P2 and the package approval; then the approval commit (D-73 also records this direction).
+
+## 24-Dec-2026 18:55 IST - STEP 12 PASSED; WAITING FOR RAMA'S PACKAGE APPROVAL CARD
+- ChatGPT 18:48 IST: Revision 1 PASS, complete package PASS, one MINOR wording (23.2, second condition), P1 (a) and P2 (a) advised.
+- Card to Rama 18:48 IST (cmsg_017NEqp8H71QAt8oUMDxyZhrN3Z9B5EByAf3177cC9Qh85): approve with the wording fix (recommended) / exactly as it stands / not yet.
+- Approval change built in m5/approval (cfg.py with PENDING = True; tools/). After the answer: set HHMM, ANSWER, HOW, PENDING = False; bash tools/build_package.sh ../cfg.py from tools/; python3 -I -B ../requests/approval_request.py ../approval/cfg.py. For "exactly as it stands": take the wording replacement and its mentions out of build_approval.py, check_approval.py, mk_message.py, approval_request.py.

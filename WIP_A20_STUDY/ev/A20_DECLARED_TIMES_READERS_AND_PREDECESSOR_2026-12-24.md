@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A20 STUDY. ChatGPT's review is recorded in the Topic Completion Register, entry A20.
 **Date:** 2026-12-24
-**Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A20 opening commit was verified (D-72).
+**Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A20 opening commit was verified (D-72). Revision 1, 2026-12-24, after ChatGPT's first review of the STUDY: PD-S006 (the result that the briefing can show), PD-S007 and PD-P01 (the phase that writes last, not the phase that finishes last).
 **Purpose and scope:** What the repository declares about the times of the phases, who reads the results, the three database tables without a writer, the deprecated predecessor, and dated legacy texts that speak about real runs (questions 5, 9, 10 and 12 of the A20 opening direction). Nothing is judged here.
 **Source:** trading-system-prod-snapshot, `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21), read on 24-Dec-2026 as text only, with its git history; nothing was run, imported or contacted.
 **Related documents:** the A20 STUDY (`A20_STUDY_2026-12-24.md`); `A20_FRAMEWORK_PHASES_AND_RESULTS_2026-12-24.md` (conventions and short names, section 0); the other A20 evidence files; the Decision Register, D-07, D-21 and D-72.
@@ -25,8 +25,8 @@
 - PD-S003 FACT: the second route is HOOK, called at the start of the trading program (PF-S047). No other starter was found in the repository: a search for the module name gives only REG, CRON, HOOK, texts and tests.
 - PD-S004 FACT: "market day only" in REG is a field for the monitors; the declared line itself runs on every weekday, and ORC's own calendar test ends the run on a holiday with code 0 (PF-S005). The marker of a holiday is therefore the same as that of a full run.
 - PD-S005 FACT: neighbouring declared times: the removal of the token file 05:00 daily, the token program 08:15, a monitor 08:20, the ban list 08:35, a brief 08:55, the instrument file 09:00, the briefing 09:20 daily (CRON L43, L45-46, L51-55, L66-73; REG L169-182, L198-212, L306-319). Phase A runs before the instrument refresh (RC-S015).
-- PD-S006 FACT: Phase C starts at 09:15 and watches for 285 seconds, to 09:19:45 at the earliest; then the last sample, the result file and the message follow. The briefing is declared for 09:20. No code makes the briefing wait: `get_preflight_complete_signal` compares the clock only, its text calls itself a "STUB", and its answer is not used (OFF L68-72, L925). So the banner can show Phase B's or Phase C's result (recorded in A16 CW-05).
-- PD-S007 FACT: Phase B at 09:14 and Phase C at 09:15 are separate processes. When Phase B lasts longer than a minute, both are alive, and the one that ends last sets the overall fields (PF-S034, PF-S037).
+- PD-S006 FACT: Phase C starts at 09:15 and watches for 285 seconds, to 09:19:45 at the earliest; then the last sample, the result file and the message follow. The briefing is declared for 09:20. No code makes the briefing wait: `get_preflight_complete_signal` compares the clock only, its text calls itself a "STUB", and its answer is not used (OFF L68-72, L925). Nothing makes sure either that Phase B has written by then. So the banner shows the result that was last successfully written when the briefing reads the file; depending on when each phase completes and writes, that can be Phase A's, Phase B's or Phase C's (A16 CW-05 records it as the phase that wrote last). Which one it was on any day is UNKNOWN / NOT ESTABLISHED (PD-U01).
+- PD-S007 FACT: Phase B at 09:14 and Phase C at 09:15 are separate processes. When Phase B lasts longer than a minute, both are alive. Each writes its own update when it reaches the write operation. The overall fields then show the phase whose write is the last; that need not be the phase whose checks or whose process finish last (PF-S034, PF-S037).
 - PD-S008 UNKNOWN / NOT ESTABLISHED: a declared line, a marker name or the call in MAIN proves no run. Whether these lines were in the machine's table at the baseline is UNKNOWN (A16's records hold what is known of the installed table).
 
 ## 2. Readers of the result file, the markers and the log (question 5)
@@ -74,7 +74,7 @@
 
 ## 8. Points for the AUDIT
 
-- PD-P01: the briefing takes the last phase's overall fields and does not become critical for `CRITICAL_FAILURE` (PD-S011, PD-S012), with PF-P02.
+- PD-P01: the briefing takes the overall fields, which are those of the phase that wrote last, and does not become critical for `CRITICAL_FAILURE` (PD-S011, PD-S012), with PF-P02.
 - PD-P02: a phase with critical results and a holiday look the same in the marker (PD-S004, PD-S013), against the stated purpose of the exit code (PF-S006).
 - PD-P03: the dashboard's readiness has no source (PD-S017, PD-S018); with A03 H-15.
 - PD-P04: the predecessor's stated deletion date (PD-S022, PD-S025).

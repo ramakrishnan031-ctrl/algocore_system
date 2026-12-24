@@ -57,7 +57,7 @@ A16|SD-13|A|The predecessor still prints a declared line for itself; CSN and DLV
 A16|JR-09|A|ORC ends with 0 on a holiday and writes nothing; the marker is that of a full run.|PF-S005; PD-S004
 A16|JR-12|R|The heartbeat name belongs to the predecessor, which writes it on success; the phases write none.|PD-S020, PD-S024
 A16|JR-14|A|The two programs started as repairs write their own rows as if the declared line had run; a phase leaves no trace of its starter.|PF-S021, PF-S053
-A16|CW-05|A|Re-read on A20's side: the overall fields hold the last phase; the three phase entries stay right and nobody reads them.|PF-S034; PD-S006, PD-S011, PD-S012
+A16|CW-05|A|Re-read on A20's side: the overall fields hold the phase that wrote last; the briefing does not read the three phase entries.|PF-S034; PD-S006, PD-S011, PD-S012
 A16|CW-15|A|Row 8 asks for `cron` from a program that `cron` starts; only HOOK can run it otherwise.|RC-S003
 A17|DD-02|A|Rows 4 and 58 are SKIPPED without the package, and SKIPPED counts as ready.|RC-S004; PF-S027
 A17|SE-01|A|Row 45 looks at the age of the state file only; a monitor whose questions get no answer is "fresh".|RC-S028

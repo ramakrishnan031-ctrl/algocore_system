@@ -1,0 +1,2 @@
+your exact-diff PASS (CHATGPT_A17_CLOSURE_EXACT_DIFF_REVIEW_PASS_2026-12-24.txt), which reached Claude on 24-Dec-2026 at
+   11:17 IST; with it, in the same message of the Claude chat (24-Dec-2026, 11:17 IST), Rama's go-ahead for the commit, typed: "Go".

@@ -5,22 +5,37 @@ h=lambda p: hashlib.sha256(open(p,'rb').read()).hexdigest()
 E=[('A20_FRAMEWORK_PHASES_AND_RESULTS_2026-12-24.md','PF'),('A20_READINESS_CHECKS_2026-12-24.md','RC'),('A20_DECLARED_TIMES_READERS_AND_PREDECESSOR_2026-12-24.md','PD'),('A20_SOURCE_FILE_INVENTORY_2026-12-24.md','FI'),('A20_PRIOR_TOPIC_HANDOFFS_2026-12-24.md','PI')]
 L=['1. this request',f"2. A20_STUDY_2026-12-24.md\n   {h(B+'A20_STUDY_2026-12-24.md')}"]
 for n,(f,s) in enumerate(E,3): L.append(f"{n}. {f} ({s})\n   {h(B+f)}")
-D='A20_STUDY_COMMIT_EXACT_DIFF_FROM_d003bb94_2026-12-24.txt'; assert h(P+D)==v['DSHA']
+D='A20_STUDY_COMMIT_EXACT_DIFF_FROM_d003bb94_REV1_2026-12-24.txt'; assert h(P+D)==v['DSHA']
 L.append(f"8. {D}\n   {v['DSHA']}")
-f='A20_STUDY_OWN_CHECK_CHANGES_2026-12-24.txt'; L.append(f"9. {f}\n   {h(P+f)}")
+f='A20_STUDY_CHANGES_REV1_2026-12-24.txt'; L.append(f"9. {f}\n   {h(P+f)}")
 files='\n'.join(L); msg=open('/home/user/a20/pkg/tools/MESSAGE.txt',encoding='utf-8').read().rstrip()
 tcr=h(B+'TOPIC_COMPLETION_REGISTER_2026-11-04.md')
 t=f"""TRADING_SYSTEM-v2_redesign (algocore_system)
-A20 STUDY: COMPLETE PACKAGE FOR CHATGPT'S REVIEW, WITH THE EXACT DIFF OF ITS COMMIT
+A20 STUDY, REVISION 1: COMPLETE PACKAGE FOR CHATGPT'S FRESH REVIEW, WITH THE EXACT DIFF OF ITS COMMIT
 Date of work (IST): 24-Dec-2026. From: Claude (Opus 5.6). For: ChatGPT. Decision: Rama.
 Topic: A20, Pre-flight orchestration and readiness checks. main is at d003bb94 (the A20 opening, PUSH VERIFIED by you).
-Basis: your A20 investigation direction of 24-Dec-2026, D-72, and your authorisation of the STUDY in the post-push verification of 24-Dec-2026.
+Basis: your A20 investigation direction of 24-Dec-2026, D-72, and your review of 24-Dec-2026 (CHATGPT_A20_STUDY_REVIEW_2026-12-24.txt: NOT PASS,
+two REQUIRED corrections). This request is complete in itself; the first diff (SHA-256 49875bad...) is withdrawn.
 
 1. WHAT IS ASKED: TWO SEPARATE VERDICTS
 Verdict 1: the complete STUDY with its five evidence files (files 2 to 7). PASS or NOT PASS, each point marked REQUIRED or MINOR.
 Verdict 2 (only if verdict 1 passes without a change to the files): the exact diff of the DRAFT commit (file 8). PASS or NOT PASS.
 Please give all points in one reply. Nothing of the STUDY has been committed to main. The AUDIT has not started.
 Rama gets the approval card for the commit only after your PASS.
+
+1A. YOUR TWO REQUIRED CORRECTIONS: BOTH MADE (file 9, part 1, shows every changed line, before and now)
+REQUIRED 1 (what the briefing can show). PD-S006 now says: the banner shows the result that was last successfully written when the briefing reads
+  the file; depending on when each phase completes and writes, that can be Phase A's, B's or C's; which one it was on any day is UNKNOWN / NOT
+  ESTABLISHED. The summary in file 2, section 11, says the same.
+REQUIRED 2 (last to write, not last to finish). PD-S007, PF-S034, PF-S037 and file 2, section 7, now say: each phase writes its own update when it
+  reaches the write operation; the overall fields show the phase whose write is the last, which need not be the phase that finishes last; when
+  two phases overlap, the later write can replace the other's update.
+Texts that rest on these two, brought in line: PD-P01; PF-S030, PF-S031, PF-S038 and PF-P02; entry 60 of file 7 (A16 CW-05).
+  Two of them were wrong in themselves: PF-S031 called the time in the file "the time of the last write", but it is the end time that the phase
+  carries in its report; and entry 60 said that nobody reads the three phase entries, but the start-up hook reads those of A and B (PF-S048), so
+  it now says only that the briefing does not read them.
+Records: the revision history of files 2, 3, 5 and 7, and one sentence in the STUDY field of the Topic Completion Register. Files 4 and 6 are
+  unchanged, byte for byte. No finding, no recommendation and no other text was added.
 
 2. WHAT THE STUDY IS
 - The factual study of A20's 21 files (3,648 lines, all read in full) at the baseline 970aabf3: the program and its three phases, the 64 checks,
@@ -42,12 +57,9 @@ Rama gets the approval card for the commit only after your PASS.
 - No independent helper checked this STUDY. Rama named none for it in the Claude chat of 24-Dec-2026, 12:59 IST: "No helpers, please do it
   independently". The register entry records it.
 - Claude checked it alone, in a separate pass after the first assembled text: all 21 files and the cited places of the other files read a second
-  time against the statements. 19 statements and two points were changed, two statements and one point added. File 9 shows each of them, before
-  and now.
-- A check by the writer finds fewer errors than one by a second reader. Your review is therefore the first by another reader. The places where a
-  second look helps most: PF-S018 (which errors end a phase), PF-S034 and PF-S037 (what the result file shows after three phases), RC-S042 and
-  RC-S043 (rows that do not answer FAIL when they could not look), RC-S047 (a repair that does not clear the phase), PD-S023 (the evidence that
-  the old script was replaced).
+  time against the statements. 19 statements and two points were changed, two statements and one point added. File 9, part 2, shows each of them,
+  before and now.
+- A check by the writer finds fewer errors than one by a second reader. Your first review was the first by another reader.
 
 4. FILES
 {files}
@@ -64,7 +76,8 @@ File 9 is working material and does not go to main (D-17).
   finding.
 
 6. CHECKS (from tool output)
-- 189 IDs defined, none twice; every cited ID exists. 297 line citations of the evidence files: each cited line exists in its file.
+- Run again on Revision 1: 189 IDs defined, none twice; every cited ID exists. 299 line citations of the evidence files:
+  each cited line exists in its file.
 - Every table row has the number of columns of its header (357 table lines). Identifier scan of files 2 to 9: 0 findings.
 - Validator on the tree of the proposed commit: 95 checks, PASS (0 failed). The commit was rehearsed on a throwaway local origin: K0 to K9 and
   F0 to F6 PASS. The legacy clone and the main clone are unchanged.
@@ -87,4 +100,4 @@ Please reply to Rama with a .txt file for Claude.
 END
 """
 bad=[l for l in t.split('\n') if len(l)>152]; print(len(bad),bad[:3])
-open(P+'A20_STUDY_REVIEW_REQUEST_FOR_CHATGPT_2026-12-24.txt','w',encoding='utf-8').write(t)
+open(P+'A20_STUDY_REVIEW_REQUEST_FOR_CHATGPT_REV1_2026-12-24.txt','w',encoding='utf-8').write(t)

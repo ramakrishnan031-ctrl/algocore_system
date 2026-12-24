@@ -5,7 +5,7 @@ W=/home/user/a20; RD=$W/study/root; C=$W/pkg; OUT=$C/package; S=$C/scratch
 BASE=d003bb941fac80e3abc15bf8715bf4e686a8d5b2
 R=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
 T=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A20_PRE_FLIGHT_ORCHESTRATION_AND_READINESS_CHECKS
-D=$OUT/A20_STUDY_COMMIT_EXACT_DIFF_FROM_d003bb94_2026-12-24.txt
+D=$OUT/A20_STUDY_COMMIT_EXACT_DIFF_FROM_d003bb94_REV1_2026-12-24.txt
 rm -rf $S $OUT; mkdir -p $OUT/built; git clone -q /home/user/algocore_system $S; cd $S; git checkout -q $BASE
 python3 -I -B $C/tools/edit.py $R/TOPIC_COMPLETION_REGISTER_2026-11-04.md $C/tools/edits_tcr.py
 mkdir -p $T/evidence; cp $RD/A20_STUDY_2026-12-24.md $T/; cp $W/study/ev/A20_*.md $T/evidence/

@@ -4,8 +4,15 @@ A20: Pre-flight orchestration and readiness checks. **Nothing is started, drafte
 A17 is CLOSED: closure commit `98a73c92d71d6ededa187d1f087f1c072b25da5f` = algocore_system main, PUSH VERIFIED by ChatGPT (24-Dec-2026, 11:26 IST).
 Order fixed by D-67: A20, A18, A14, A15, A19. Rama's $100 plan ends on 24-Dec-2026: work fast, save often.
 
-**A20 waits for two things:** ChatGPT's A20 opening investigation direction (a .txt that Rama brings), and Rama's explicit instruction to
-start. ChatGPT (24-Dec-2026): "Do not start A20 fieldwork or change any other project source/register until the A20 opening gate is followed."
+**ChatGPT's A20 direction ARRIVED 24-Dec-2026, 11:39 IST:** `chatgpt/CHATGPT_A17_SOURCES_VERIFIED_AND_A20_OPENING_DIRECTION_2026-12-24.txt`
+(sha256 735d07af; read Parts 2 and 3 in full first). Compared with the approved index: its 21 files are the 21 of Appendix A, and its order,
+prerequisites and boundaries agree with the A20 entry; its handoff lists of A13, A16 and A17 equal those that `inherited.py` gives. It does not
+list the other topics' handoffs (see "Inherited"). Part 1 confirms the 7 replaced Sources files (7 of 7 hashes, 25 files).
+Not checked yet, for the opening: the 21 paths in the baseline's own tree; the proposed folder name against Document 07.
+
+**A20 still waits for Rama's explicit instruction to start, with the method and the helpers.** A card asks for it in "Discussion - 28" (posted
+24-Dec-2026, 11:41 IST: two helpers, three helpers, or not yet). Use the answer that is given there; do not ask it again. ChatGPT: no
+fieldwork, topic folder, STUDY or evidence file, or helper before it.
 
 ## Steps
 1. Read ChatGPT's direction in full, then the A20 entry of the index (section "### A20"), Document 04 and Document 10.

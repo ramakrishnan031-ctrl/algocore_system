@@ -7,7 +7,7 @@ exec('import re\n'+[l for l in c.split('\n') if l.startswith('AB=')][0]+'\n'+c[c
 cache={}
 def load(f):
     if f in cache: return cache[f]
-    p=os.path.join(new,f[4:]) if f.startswith('NEW:') else os.path.join(leg,f)
+    p=os.path.join(new,f[4:]) if f.startswith('NEW:') else '/home/user/a20/audit/cm/'+f[3:]+'.txt' if f.startswith('CM:') else os.path.join(leg,f)
     L=open(p,encoding='utf-8',errors='replace').read().split('\n'); s='';m=[]
     for i,l in enumerate(L,1):
         n=norm(l); s+=n; m+= [i]*len(n)

@@ -24,7 +24,7 @@ for f in sorted(glob.glob(os.path.join(rows,'f*.txt'))):
         for path,rg in seg:
             base=leg
             if path.startswith('NEW:'): path=path[4:]; base=new
-            fp=os.path.join(base,path)
+            fp=os.path.join(base,path) if not path.startswith('CM:') else '/home/user/a20/audit/cm/'+path[3:]+'.txt'
             if not os.path.exists(fp): print('MISSING',i,path); bad+=1; continue
             if path.endswith('.docx'):
                 x=zipfile.ZipFile(fp).read('word/document.xml').decode('utf8')

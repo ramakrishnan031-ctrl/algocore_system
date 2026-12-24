@@ -341,6 +341,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 7. LG-01 is what is left beside A03 G-25. Is it still a finding of its own?
 8. CH-05, FX-01, FX-03, LG-03 and LG-04 are ISSUE (minor). Is that right for each, or does one belong in a MATCH row as a note?
 9. Whether any record repeats an earlier finding that sections 5.4, 6.4, 7.4, 8.4 or 9.4 leave with its owner.
+10. NT-03, CH-07 and LG-02 use notes of July 2026 on days when the alert e-mail or the trading program was down, and NT-01 and CH-04 use the runbooks and the list of expected alarms. The STUDY does not name these texts; they do not use the word "pre-flight" for A20's subject and were found by a second search. They are used as HISTORICAL only. Is the line kept in every sentence?
 
 ## 16. Evidence index
 

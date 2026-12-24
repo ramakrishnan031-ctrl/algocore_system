@@ -92,7 +92,7 @@ SPLIT = split(ANS)
 ICS = data.IC                                        # the five conflicts that stay open without a question (AUDIT, section 12.3)
 assert sorted(v[0] for v in ICS.values()) == ["IC-02", "IC-03", "IC-06", "IC-08", "IC-09"]
 STAT = "T1 AGREED — CARRIED FORWARD TO PHASE 2"         # as for A17
-MEAN = "All 19 findings have the T1 treatment AGREED: they are carried forward as Phase 2 inputs for examination and resolution. This does not mean that the underlying findings, interpretations or proposed future-system treatments are finally accepted or approved."
+MEAN = ANS["MEAN"]                                  # Rama's own sentence, read back and confirmed
 SHEETWORD = ANS["SHEETWORD"]                        # how ChatGPT passed the sheet, e.g. " without a correction"
 # ------------------------------------------------------------------ AFR rows
 FULL = {"CH-06", "CH-07"}                             # their "actual behaviour" cell in full: the records that ChatGPT's first review narrowed (R2, R3)
@@ -174,7 +174,7 @@ A = ["## A20 — Pre-flight orchestration and readiness checks", "",
      "made none on the historical questions or the contested reading, preselected no answer and left every answer field blank. " + HOWANS
      + f" So {SPLIT}"
      + ("; none is T2 or T3 and none is split out from its group" if not T2S else ("; none is T3" if T1S else "; none is T1 or T3"))
-     + "; the T1 treatment of all 19 is AGREED. The read-back that Rama confirmed says what this means: \"" + MEAN + "\" So the status of these rows reads \"" + STAT + "\": the label AGREED (Document 05, section 3), for the treatment only; the AUDIT's results, classifications, owners and evidence are unchanged, and so are the status words of earlier topics' rows. The three questions and the contested reading stay OPEN (Open Issues Register A20-01 to A20-04), and "
+     + "; the T1 treatment of all 19 is AGREED. Rama's answer, read back and confirmed, says what this means: \"" + MEAN + "\" So the status of these rows reads \"" + STAT + "\": the label AGREED (Document 05, section 3), for the treatment only; the AUDIT's results, classifications, owners and evidence are unchanged, and so are the status words of earlier topics' rows. The three questions and the contested reading stay OPEN (Open Issues Register A20-01 to A20-04), and "
      "no choice, wish or legacy intent of Rama's is inferred from them; Rama's preference on such questions is recorded with A13's answers (this register, A13 "
      "section): \"" + A13WHY + "\" The three UNKNOWN / NOT ESTABLISHED items receive no treatment; they keep their status and stay on record in this register for Phase 2, with the open entries. With each group ChatGPT's recommendation is quoted below"
      + (" as the group's Phase 2 consideration, carried forward, not approved: Rama accepts it as an input to Phase 2; it is not a requirement, a design decision "
@@ -258,8 +258,8 @@ def treat_of(ids):
 
 
 SHEET = f"Claude's combined issue sheet (final, in two parts), after ChatGPT's review of it (passed{SHEETWORD}; its recommendation for each group and its suggestion for each question added)"
-ANSW = (f" Rama's answer: OPEN, {ANS['QWHERE']} (\"{OPENW}\"). Claude's "
-        f"read-back was confirmed by Rama in the Claude chat on {DAY} (\"{ANS['CONFIRM']}\"); none of these files kept, D-17.")
+ANSWQ, ANSWK = (f" Rama's answer: OPEN, {ANS['QWHERE']} (\"{wo}\"). Claude's "
+        f"read-back was confirmed by Rama in the Claude chat on {DAY} (\"{ANS['CONFIRM']}\"); none of these files kept, D-17." for wo in (OPENW, ANS["RAMA_K"]))
 NEXT = ("None in the discussion; {what} is carried into the RECONCILED TOPIC RECORD (step 10; D-72, M5) as unresolved (Document 05, sections 8, "
         "11.2 and 11.3) and into Phase 2{ph2}; any effect of a "
         "later answer on a record is settled after ChatGPT's review; it changes only by Rama's later decision, recorded in the Decision "
@@ -298,12 +298,12 @@ for q, ids in QREC.items():
                   f"4.2). Record IDs covered by this answer: {join_ids(ids)}.",
         "Owner": "Rama answers; Claude records. Topic: A20.",
         "Raised with Rama": f"{DAY}, on {SHEET}; the sheet gave the AUDIT's question unchanged, with the records it covers and the choices, made no "
-                            "recommendation on the answer, preselected none and left the answer field blank." + ANSW,
+                            "recommendation on the answer, preselected none and left the answer field blank." + ANSWQ,
         "Next action": NEXT.format(what="the OPEN question", ph2=PREF),
         "Status": f"OPEN QUESTION, OPEN FOR RAMA (Rama answered OPEN, {DAY}). " + f"{tr}. " + "Not a V2 design decision.",
         "Resolution": f"(1) FACT / HISTORICAL as in Evidence and the AUDIT records, unchanged. (2) Rama's answer: OPEN; no choice, wish or legacy "
                       f"intent is inferred. (3) Treatment: {tr}. Phase 2 consideration for this question (ChatGPT's suggestion in its review of Claude's issue "
-                      "sheet, 24-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; it is no answer to the question about the old system and no design "
+                      "sheet, 24-Dec-2026, word for word; CARRIED FORWARD - NOT APPROVED; Rama accepts it as an input for consideration in Phase 2 only; it is no answer to the question about the old system and no design "
                       f"decision): \"{CQ[q]}\"",
     }, f"AUDIT question {q} (section 12.1); records: {', '.join(ids)}", f"{DAY}, A20's combined issue sheet; read-back confirmed",
         f"OPEN QUESTION, OPEN FOR RAMA (Rama answered OPEN, {DAY}); treatment: "
@@ -312,6 +312,7 @@ for q, ids in QREC.items():
 KH = {"TR-01": "the overall status in the result file, which each phase replaces with its own"}
 A102 = {k: re.search(r"(?m)^- \*\*" + k + r" \([A-Z]{2}-\d\d\)\.\*\* (.*)$", AUD)[1] for k, *_ in data.KD}
 OWN = {"TR-01": " What the briefing does with the file is A16 CW-05, which keeps its result, owner and treatment; the answer concerns A20's record only."}
+KIC = {"TR-01": "IC-01"}                              # the conflict of the sources behind the contested reading (AUDIT, section 12.3)
 TURN = {"TR-01"}                                    # the AUDIT's section 12.2 names the reading with the label first
 for kd, i, line, r1, r2 in data.KD:
     oid, g = KDS[i][1], GROUP[i]
@@ -322,14 +323,14 @@ for kd, i, line, r1, r2 in data.KD:
                                    f"it: {line} Reading 1 (no label): {r1} Reading 2 (label): {r2} " + ("(The AUDIT names the reading with the label first.) " if i in TURN else "") + "Which reading holds for the record; a question about the "
                                    "legacy system's record, not V2 design.",
         "Evidence": f"AUDIT record {i} (section {SEC[i[:2]]}; group {g}), as committed at {C8}: \"{S11[i]['finding']}\" Result and classification as "
-                    f"recorded: \"{fld(i, 'Result and classification')}\" Severity as recorded: \"{fld(i, 'Severity or impact')}\"",
+                    f"recorded: \"{fld(i, 'Result and classification')}\" Severity as recorded: \"{fld(i, 'Severity or impact')}\" The sources on it: {KIC[i]} (the AUDIT, section 12.3, and its evidence file, its conflicts between sources); none is chosen.",
         "Impact": "No result, classification, severity word, latent label, owner, status or MATCH / ISSUE / UNKNOWN / NOT ESTABLISHED count changes on "
                   f"the answer. {i} is a finding on either reading; its KNOWN DEFECT position stays as the AUDIT records it (contested, none given), and "
                   f"its treatment is decided separately: {t1} (Audit Findings Register, A20 section).{OWN.get(i, '')} Rama's answer is a "
                   f"statement of Rama's, not evidence of what ran (Document 06, section 4.2). Record IDs covered by this answer: {i}.",
         "Owner": "Rama answers; Claude records. Topic: A20.",
         "Raised with Rama": f"{DAY}, on {SHEET}; the sheet gave both readings, made no recommendation between them, preselected none and left the answer "
-                            "field blank. (ChatGPT's review of the sheet had advised to leave the reading OPEN for Rama; the sheet did not repeat it.)" + ANSW,
+                            "field blank. (ChatGPT's review of the sheet had advised to leave the reading OPEN for Rama; the sheet did not repeat it.)" + ANSWK,
         "Next action": NEXT.format(what="the OPEN reading", ph2=""),
         "Status": f"Reading: OPEN QUESTION (Rama answered OPEN, {DAY}; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT "
                   f"records). Treatment of {i}: {t1}. Not a V2 design decision.",
@@ -350,7 +351,7 @@ O = ["## A20 — Pre-flight orchestration and readiness checks", "",
      f"The treatments: {SPLIT}, so no group is T3 and none has an entry here (Audit Findings Register, \"A20 treatment decisions\"). The answers "
      "were read back to Rama, and confirmed before they were recorded. The three UNKNOWN / NOT ESTABLISHED items stay as the AUDIT records "
      "them. The five conflicts of the sources without a question ("
-     + join_ids(sorted(v[0] for v in ICS.values())) + "; the AUDIT, section 12.3) have no entry here: they stand with their records and are carried into the RECONCILED TOPIC RECORD, as ChatGPT's "
+     + join_ids(sorted(v[0] for v in ICS.values())) + "; the AUDIT, section 12.3) have no entry here: they stand with their records and are carried into the RECONCILED TOPIC RECORD, as Rama's answers ask and ChatGPT's "
      "review of the sheet agreed. The ten entries of earlier topics whose Owner field names A20 (the AUDIT, section 4.3, with the A20 record beside each) were not "
      "asked again and keep their IDs, owners and statuses.", "",
      "| Issue ID | AUDIT IDs | Raised with Rama | Status |", "|---|---|---|---|"] + T + [""] + E

@@ -82,11 +82,11 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
 - Every field cell is the AUDIT's own text with its AUDIT line at 2a64280b: {full} cells in full; {short} long
   intended-behaviour or actual-behaviour cells give the opening, marked "(...)", as in the A17 section. For CH-06 and CH-07,
   which your first review narrowed, the actual-behaviour cell is given in full.
-- T1 has the wording that you gave for A17 (REQUIRED-01 of that review); the treatment text quotes the read-back's sentence on
-  what T1 AGREED means.
+- T1 has the wording that you gave for A17 (REQUIRED-01 of that review); on what the agreement means, the treatment text quotes
+  Rama's own sentences (section 1 of the answers file, read back and confirmed).
 - "A20 treatment decisions" holds the 6 groups and your 6 recommendations word for word, marked CARRIED FORWARD - NOT APPROVED.
 - The five conflicts without a question (IC-02, IC-03, IC-06, IC-08, IC-09) are named with their records there; they get no
-  Open Issues Register entry, as you agreed (P5).
+  Open Issues Register entry, as Rama's answers ask and you agreed (P5).
 - Earlier topics keep their entries: A16 CW-05, A03 G-06, G-25 and H-15 and A06 WD-13 are named and not counted again.
 
 4. OPEN ISSUES REGISTER (ninety-sixth version)
@@ -95,6 +95,7 @@ Read-back that Rama confirmed: {sha(RB)[:16]}...
   question word for word, NOT APPROVED.
 - A20-04: KD-1 (TR-01), answered OPEN; both readings kept, none chosen, no KNOWN DEFECT label given. It also says that your
   review had advised to leave it OPEN and that the sheet did not repeat that advice to Rama.
+- The other four conflicts stand with them: IC-07 (A20-01), IC-04 (A20-02), IC-05 (A20-03) and IC-01 (A20-04); none is chosen.
 
 5. TOPIC COMPLETION REGISTER (hundred-and-seventy-sixth version)
 - The revision-history line and five fields of the A20 entry (Status, STUDY, AUDIT, Issues raised with Rama, Open issues).

@@ -1,0 +1,24 @@
+TR-01 | `scripts/preflight/report.py`, `scripts/preflight/orchestrator.py`
+TR-02 | `scripts/preflight/base.py`, `scripts/preflight/report.py`; the check files `vm_health.py`, `engine.py`, `broker.py`, `signals.py`, `recovery.py`
+TR-03 | `scripts/preflight/checks/broker.py`, `scripts/preflight/checks/config_integrity.py`
+NT-01 | `scripts/preflight/deliver.py`, `scripts/preflight/report.py`
+NT-02 | `scripts/preflight/orchestrator.py`, `scripts/preflight/autofix.py`; the check files `database.py` and `broker.py`
+NT-03 | runtime evidence
+CH-01 | `scripts/preflight/checks/broker.py`, `scripts/preflight/orchestrator.py`
+CH-02 | `scripts/preflight/checks/broker.py`; `broker/auth_recovery.py` at the interface
+CH-03 | `scripts/preflight/checks/broker.py`
+CH-04 | `scripts/preflight/checks/state.py`, `scripts/preflight/checks/engine.py`
+CH-05 | `scripts/preflight/checks/recovery.py`
+CH-06 | the check files `broker.py`, `security.py`, `engine.py`, `signals.py`; `scripts/healthcheck_server.py` at the interface
+CH-07 | `scripts/preflight/checks/__init__.py`; the check files `state.py`, `engine.py`, `services.py`
+CH-08 | the check files `services.py`, `engine.py`, `security.py`
+CH-09 | `scripts/preflight/checks/broker.py`; `utils/holiday_guard.py` at the interface
+CH-10 | runtime evidence
+FX-01 | `scripts/preflight/autofix.py`, `scripts/preflight/checks/state.py`
+FX-02 | `scripts/preflight/autofix.py`, `scripts/preflight/orchestrator.py`, `scripts/preflight/checks/broker.py`
+FX-03 | `scripts/preflight/report.py`, `scripts/preflight/orchestrator.py`
+FX-04 | runtime evidence
+LG-01 | `scripts/preflight/orchestrator.py`, `autofix.py`, `deliver.py`; `core/logger.py` at the interface
+LG-02 | the declared lines of the phases; the check files `__init__.py`, `database.py`, `state.py`
+LG-03 | the texts of `scripts/preflight/`
+LG-04 | `scripts/premarket_healthcheck.py`

@@ -35,9 +35,63 @@ B2-015 | MINOR | Intent-sources file, section 4, row 20-Jun-2026, and IS-157 | T
 
 B2-016 | REQUIRED | SE-10, KNOWN DEFECT sentence and label of the behaviour; sections 13.1 and 14.1 | (1) "the call works as its comment says" contradicts the record itself. The comment promises that the look-up "never blocks or delays the alert on lookup failure" (IS-077); a look-up that fails by time delays the message, as the behaviour says. B-007 gave the delay as "against the comment". (2) The code holds one number (`timeout`, 2.0). That it counts for the connection and again for each wait comes from the documentation of the library `requests`. By section 1.5 such a statement is an INTERPRETATION with a named source; the record gives it as FACT, and neither section 14.1 nor the STUDY's lists name the source. | SMN L367-373, L396-409, L779-793; AUDIT, sections 1.5 and 14.1; SG evidence file, section 8 | Behaviour, first sentence: "FACT: a plain request carries the address of the connected side, one address after the other before the message is built, with a limit of two seconds, so that a service that does not answer delays the message, against the comment. INTERPRETATION, by the documentation of the library `requests`: the limit counts for the connection and again for each wait on data. FACT: one answer is kept for 30 days, an empty one too; private addresses are not asked for." Result: "ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: for the delay, (c) is not established (no source shows a look-up that failed, and under the committed unit check 7 counts no session, SE-01); that the settings do not name the call contradicts no mechanism. Not given." Section 13.1, row SE: considered, not given 8; not considered 2; totals 19 and 17. Section 14.1, third point, add: "; for the time limit in SE-10, the documentation of the Python library `requests`".
 
-B2-017 | REQUIRED | SE-04, behaviour and result (missed issue; the point that round 1 left open because the manual could not be opened) | By the manual of the log-in service the keys of a user are read from two files by default, `.ssh/authorized_keys` and `.ssh/authorized_keys2`. No file of the baseline sets another list. Check 1, the watched list and the audit rule look at the first file only. A key in the second file therefore opens the log-in without a CRITICAL message and without a record; only a first log-in from a new address gives a WARNING. SE-04 names the key files of other users, not this one. | SMN L139-140, L634-668; SEC L126; AUD L28; SSHD L6-13; sshd_config(5), `AuthorizedKeysFile`, "The default is ".ssh/authorized_keys .ssh/authorized_keys2"" (man7.org, read on 24-Dec-2026) | Behaviour, instead of "the key files of other users;": "the key files of other users, and the second key file that the log-in service reads for each user by default (INTERPRETATION, by its manual; no file of the baseline sets another list);". Result: "ISSUE. FACT; INTERPRETATION; HISTORICAL." Section 14.1, third point, add: "; for the key files in SE-04, sshd_config(5)".
+B2-017 | REQUIRED | SE-04, behaviour and result (missed issue; the point that round 1 left open because the manual could not be opened) | By the manual of the log-in service the keys of a user are read from two files by default, `.ssh/authorized_keys` and `.ssh/authorized_keys2`. No file of the baseline sets another list. Check 1, the watched list and the audit rule look at the first file only. A key in the second file therefore opens the log-in without a CRITICAL message and without a record; only a first log-in from a new address gives a WARNING. SE-04 names the key files of other users, not this one. | SMN L142, L634-668; SEC L126; AUD L28; SSHD L6-13; sshd_config(5), `AuthorizedKeysFile`, "The default is ".ssh/authorized_keys .ssh/authorized_keys2"" (man7.org, read on 24-Dec-2026) | Behaviour, instead of "the key files of other users;": "the key files of other users, and the second key file that the log-in service reads for each user by default (INTERPRETATION, by its manual; no file of the baseline sets another list);". Result: "ISSUE. FACT; INTERPRETATION; HISTORICAL." Section 14.1, third point, add: "; for the key files in SE-04, sshd_config(5)".
 
 B2-018 | MINOR | SE-07, behaviour (the other point that round 1 left open) | By the manual "for each keyword, the first obtained value will be used", and the files of the folder are read in the order of their names. The name of the committed file begins with 99, so a file with an earlier name that sets `PermitRootLogin` too wins over it. The record says only that a setting from another file "would not be seen". | SSHD L1-4, L13; SMN L721-769; sshd_config(5), first part and `Include` ("processed in lexical order"; man7.org, read on 24-Dec-2026) | Behaviour, after "... would not be seen.": "INTERPRETATION, by the manual of the log-in service: the first value found counts and the files of the folder are read in the order of their names, so SSHD, whose name begins with 99, gives way to a file with an earlier name that sets the same word." Result: "ISSUE. FACT; INTERPRETATION; HISTORICAL."
 
 B2-019 | MINOR | SE-12, cross-reference | SG-P05 is the change that is reported once and the messages that are shown as sent; nothing of it is in SE-12. Section 2.2 gives SG-P05 to SE-05 and SE-06 only. No point of the STUDY asks for the subject of SE-12; its statements stand in the evidence field. | SG evidence file, SG-P05; AUDIT, section 2.2, row SG-P05 | "- **Cross-reference:** SE-05, SE-30."
 
+CLOSING PART
+
+Findings: 19 (REQUIRED 13, MINOR 6). Two of them are missed issues: B2-013 (the monitor's own main switch) and B2-017 (the second key file). Two correct my own text of round 1: B2-010 (B-020) and B2-012 (B-013).
+
+Round-1 findings of this part (ID: state in version 2):
+  B-001: in the text (title, behaviour, section 12); the fields that were to follow the wider title: see B2-006
+  B-002: in the text
+  B-003: not fully, point 3 is missing: see B2-001
+  B-004: in the text
+  B-005: in the text
+  B-006: in the text
+  B-007: not fully, the delay "against the comment" is missing and the KNOWN DEFECT sentence says the opposite: see B2-016
+  B-008: in the text
+  B-009: in the text (new row IS-156)
+  B-010: in the text
+  B-011: in the text (new row IS-076)
+  B-012: in the text
+  B-013: in the text; my wording was too wide: see B2-012
+  B-014: in the text
+  B-015: in the text
+  B-016: in the text (new row IS-079)
+  B-017: in the text
+  B-018: in the text (new row IS-202)
+  B-019: in the text (new row IS-078)
+  B-020: in the text; my wording on the three minutes was wrong: see B2-010, B2-011
+  B-021: in the text (new rows IS-156, IS-203); the fields that were to follow: see B2-008
+  B-022: in the text
+  B-023: in the text
+  B-024: in the text (new row IS-157); its two records do not name it: see B2-015
+  B-025: in the text
+  B-026: in the text, as the new record SE-14. A record of its own beside the MATCH row SE-37 is right by section 1.6; its sources: see B2-004, B2-014
+  B-027: not fully, the line L321 is missing: see B2-003
+  B-028: in the text
+  B-029: not fully, the two lines stand under the wrong point: see B2-002
+
+Checked without a finding:
+  AUDIT: SE-01, SE-03, SE-06 and SE-13 in all fields; the MATCH rows SE-30 to SE-32, SE-34, SE-36 to SE-39, SE-41; sections 7.1, 7.4 and 7.5; what the sections 2.2 to 2.5, 3, 4.1 to 4.3, 10, 11.2 and 11.3 say on a record of this part; section 12, rows SE-01 to SE-14 (titles compared by an own script, the other cells read); section 13.1, row SE, as it stands (ISSUE 13, UNKNOWN 1, MATCH 12, records 26, contested 3, considered 7, not considered 3, minor 1, latent 1).
+  Section 14.2: 39, 29 and 38 findings, together 106, 89 REQUIRED and 17 MINOR, counted again in the three files of round 1; eleven new rows.
+  Intent-sources file: the rows IS-060 to IS-063, IS-065 to IS-081, IS-083 to IS-088, IS-096 to IS-099, IS-156, IS-202, IS-203, IS-205 to IS-207, IS-215, IS-217 and IS-218; IC-14 and IC-15; the other eight rows of section 4.
+  By own scripts: "Cited by" of all 194 rows equals the records (0 differences; no cited row is undefined); 117 quotations of the rows of this part and of section 4 stand in the named lines (0 missing).
+  Point 4 f of the brief: an own search of both files for addresses, e-mail addresses, key fingerprints, account codes, machine paths and session links found none; no sentence of this part decides for Rama or proposes a treatment.
+
+Not checked, and why:
+  - The number of requests to a manual site that section 14.2 names for helper B stands in no file of mine (round 1 notes only that the host refused the connection).
+  - How the log-in service of the machine was set up beyond the committed file, and its version, are UNKNOWN; B2-017 and B2-018 rest on the published manual.
+  - The STUDY's reading of the manuals on copies that a PC starts (SG-S055) was not repeated.
+  - Records of the parts UN, DH and DD: only where they name a record of this part.
+  - Nothing was run: no test, program, unit or script of the legacy system.
+
+SHA-256 of the two checked files (all 18 files of SHA256_LIST.txt were equal at the start):
+  A17_AUDIT_2026-12-24.md 275eea83a0b56e2c8d2b82a6e6f761cda6880678f2ca3b3cb2cd7ca11470296d
+  A17_AUDIT_INTENT_SOURCES_2026-12-24.md c1c01247b3f6fd430a88bac9a1f3943ea2a6738a527757fee1af65abcfd44e81
+
+REMAINING FINDINGS: 19

@@ -1,7 +1,7 @@
 """Checks of the built A17 reconciled record against the committed files at A17_BASE."""
 import sys; sys.path[:0] = ['/home/user/a17/m5/tools', '/home/user/a17/m5/draft']
 from tables import *
-import glob
+import glob, os
 FN = sys.argv[1]
 S = open(FN, encoding="utf-8").read(); LS = S.split("\n"); F_ = 0
 D = '/home/user/a17/m5/draft/'
@@ -23,7 +23,7 @@ own = re.sub(r"\b(?:A\d\d |A\d\d's |OIR )IC-\d\d\d", "", S)
 x = set(re.findall(r"\bIC-\d\d\b", own)); ck("R2f conflicts: the 18", x ^ set(IC), len(x))
 x = set(re.findall(r"\bA17-\d\d\b", S)); ck("R2g A17 entries", x ^ set(ENT), len(x))
 x = set(re.findall(r"\bG\d+\b", S)); ck("R2h groups G1 to G11", x ^ {f"G{n}" for n in range(1, 12)}, sorted(x))
-x = set(re.findall(r"\bD-\d\d\b", hand)); ck("R2i decisions exist", [d for d in x if not re.search(r"^#+ .*\b%s\b" % d, T['DR'], re.M)], sorted(x))
+x = set(re.findall(r"\bD-\d\d\b", hand + S)) - set(os.environ.get("A17_NEW_DECISIONS", "").split()); ck("R2i decisions exist", [d for d in x if not re.search(r"^#+ .*\b%s\b" % d, T['DR'], re.M)], sorted(x))
 oth = set(re.findall(r"\bA(?:0\d|1[0-36])-\d\d\b", S)); ck("R2j other register entries exist", [o for o in oth if f"### {o} " not in T['OIR']], sorted(oth))
 # R3 refined markers against 6.2
 C = {int(c[0]): c for c in (cells(l) for l in LS if re.match(r"^\| \d+ \| .* \| 4\.\d \|$", l)) if len(c) == 5}

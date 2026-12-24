@@ -16,7 +16,7 @@ TREE=$(git write-tree); echo "TREE $TREE" | tee $OUT/tree.txt
 ( python3 -I -B doc/00_PROJECT_CONTROL/02_REVISION_AND_VALIDATION_HISTORY/validate_algocore_workspace_2026-11-04.py $BUILD > $OUT/validator.txt 2>&1 || true ) &
 ( python3 -I -B $SCAN $OUT/built > $OUT/scan.txt 2>&1 || true ) &
 ( python3 -I -B $T/check_approval.py $BUILD $CFG $OUT/MESSAGE.txt > $OUT/check.txt 2>&1 || true ) &
-( A17_REPO=$REPO A17_BASE=$BASE python3 -I -B /home/user/a17/m5/tools/check_record.py $OUT/built/$REC > $OUT/check_record.txt 2>&1 || true ) &
+( A17_REPO=$REPO A17_BASE=$BASE A17_NEW_DECISIONS=D-71 python3 -I -B /home/user/a17/m5/tools/check_record.py $OUT/built/$REC > $OUT/check_record.txt 2>&1 || true ) &
 ( python3 -I -B $T/reading_copy.py $CFG $W/built $OUT/READING_COPY.md ) &
 # rehearsal of commit and post-push checks on a throwaway local origin, beside the checks
 mkdir -p $X/out/commit_time $X/out/post_push; git clone -q --bare $REPO $X/origin.git; git clone -q $X/origin.git $X/work

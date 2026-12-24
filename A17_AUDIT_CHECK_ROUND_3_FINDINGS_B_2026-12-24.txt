@@ -11,7 +11,7 @@ B3-003 | REQUIRED | SE-08, area and category; section 12, row SE-08 (category, c
 
 B3-004 | REQUIRED | SE-10, category, code path, evidence and severity; section 12, row SE-10; section 2.5 | The behaviour now says that a service that does not answer delays the message "against the comment", and the result tests the KNOWN DEFECT rule for it. The other fields have not followed. (1) The category is "weakness" only; for the same kind of difference DH-04 has "intended against actual (a comment)". (2) The path begins at L376; the limit of two seconds (L372) and the look-up of one address after the other before the message is built (L779-793) are outside it. (3) SG-S019 and SG-S020 do not state the delay, and no own reading is named. (4) The severity does not mention the delay. | SMN L367-373, L396-400, L779-793; SG-S019, SG-S020; AUDIT, DH-04 (category), SE-10, section 2.5 | Category (record and section 12): "weakness (a call to the outside that the settings do not declare); intended against actual (a comment)", in the record with "(examined: failure handling, consistency across components)". Path: "SMN L367-409, L779-793." Evidence: "SG-S019, SG-S020; own reading of SMN L367-409, L779-793." Severity, add at the end: "; when the service does not answer, the alert comes later by some seconds for each address." Section 2.5: see B3-003. Section 2.4, row "documents, comments, names, configuration and code against each other": add SE-10, as DH-04 stands there for the same kind.
 
-B3-005 | REQUIRED | SE-05 and SE-14, code path and evidence | The facts that version 3 added have no line in the path. SE-14: "after a stop of the monitor of more than five minutes the notice of the current phase comes once more as CRITICAL" rests on the memory of messages, SMN L1165-1169; path and evidence end with L1018, and the rows that the sentence names (IS-076, IS-215) are sources of intent, not of behaviour. SE-05: "for a new address ... nothing follows it" rests on L671-683 (evidence SG-S015) and "failed log-ins under the name of the next hour" on L688; none of them is named. | SMN L671-683, L688, L789, L1158, L1165-1169; SG-S015, SG-S026; Document 04, section 5.4 ("The code path that produces the actual behaviour") | SE-14: path "SMN L905-954, L986-990, L1002, L1012-1017, L1165-1169."; evidence "SG-S025, SG-S026; own reading of SMN L883-1018 and SEC L66-84." SE-05: path "SMN L639, L671-692, L759, L789, L1146-1196, L1199-1221, L1279-1288, L1387-1394."; evidence "SG-S013, SG-S015, SG-S016, SG-S026 to SG-S028, SG-S030."
+B3-005 | REQUIRED | SE-05 and SE-14, code path and evidence | The facts that version 3 added have no line in the path. SE-14: "after a stop of the monitor of more than five minutes the notice of the current phase comes once more as CRITICAL" rests on the memory of messages, SMN L1165-1169; path and evidence end with L1018, and the rows that the sentence names (IS-076, IS-215) are sources of intent, not of behaviour. SE-05: "For a new address ... nothing follows it" rests on L671-683 (evidence SG-S015) and "failed log-ins under the name of the next hour" on L688; none of them is named. | SMN L671-683, L688, L789, L1158, L1165-1169; SG-S015, SG-S026; Document 04, section 5.4 ("The code path that produces the actual behaviour") | SE-14: path "SMN L905-954, L986-990, L1002, L1012-1017, L1165-1169."; evidence "SG-S025, SG-S026; own reading of SMN L883-1018 and SEC L66-84." SE-05: path "SMN L639, L671-692, L759, L789, L1146-1196, L1199-1221, L1279-1288, L1387-1394."; evidence "SG-S013, SG-S015, SG-S016, SG-S026 to SG-S028, SG-S030."
 
 B3-006 | REQUIRED | SE-04, behaviour, evidence and severity; IS-052, "Cited by" | On the files outside the list the record says only that the audit rules record some of them and that "no program reads those records"; it ends with "a change of a file that starts programs as `root` or that switches a control off can go unseen". For those that stand in git this is not so: the evening check of A15 compares every tracked file with the deployed commit, Monday to Friday at 18:45, and a difference makes its report CRITICAL. Among them are the script that `root` runs, `config/security.yaml` with the main switch, the monitor, the gate and the wrapper (its links lead to the file in the project folder). UN-03 says so for the first of them, DH-10 for the settings; SE-04 contradicts both. The crontab, too, is compared, by a job of A16 at 18:00 on trading days. | scripts/system_manager.py L1160-1224 (L1196-1198, L1218-1224), L1337-1341; scripts/check_cron_drift.py L103-129, L226-240; deploy/cron/trading-system.cron L138-139, L144-145; ICP L40-45; AUDIT, UN-03 (severity), DH-10 (behaviour), section 6.5; HD-S024; IS-052 | Behaviour, after "no program reads those records.": "The evening check of A15 compares those that stand in git, among them the script that `root` runs, this settings file, the monitor, the gate and the wrapper, with the deployed commit, from Monday to Friday (IS-052); a job of A16 compares the crontab with its registry on trading days." Evidence: add "HD-S024; own reading of `scripts/check_cron_drift.py` L103-129". Severity, first half: "a change of a file that starts programs as `root` or that switches a control off can go unseen, for a file in git until the evening check of A15;". IS-052, "Cited by": "UN-03, UN-08, DH-03, SE-04".
 
@@ -27,3 +27,48 @@ B3-011 | REQUIRED | SE-36, evidence and last cell | "it is seen only when the wa
 
 B3-012 | MINOR | SE-03, behaviour; SE-05, behaviour (from my own B2-001) and severity | Three absolute words hold for the monitor only. `config/system_config.yaml` is in git, so the evening check of A15 reports a change made on the machine each time as long as the file differs from the deployed commit (B3-006). SE-03 says of such a change that it "is then never reported", SE-05 that "nothing follows it" and that it "leaves no standing sign". | scripts/system_manager.py L1160-1224; SEC L133; HD-S024; AUDIT, DH-10 (behaviour) | SE-03: "that fell into the time since the last pass is then never reported by the monitor." SE-05, behaviour: "For a new address and for changed settings of lower rank the monitor sends nothing more;". SE-05, severity: "a change that nobody read at once leaves no standing sign in the monitor's files; the reader of the control tower sees a clean monitor."
 
+TOTALS: 12 findings: 9 REQUIRED (B3-001 to B3-007, B3-010, B3-011), 3 MINOR (B3-008, B3-009, B3-012). No result, label or owner changes; section 13.1 stays as it is.
+
+ROUND 2, FINDINGS OF THIS PART
+B2-001: in the text; its own words were too wide: see B3-008 and B3-012.
+B2-002: in the text (section 9; one more line is needed there: see B3-002).
+B2-003: in the text.
+B2-004: in the text.
+B2-005: in the text.
+B2-006: in the text; its own words in brackets were wrong: see B3-001.
+B2-007: in the text.
+B2-008: in the text; section 14.3, point 6, by C2-010, which is right; area, category and component have not followed: see B3-003.
+B2-009: in the text.
+B2-010: in the text; the case before a permitted copy is gone: see B3-009.
+B2-011: in the text.
+B2-012: in the text, with SG-S070 added, which is right.
+B2-013: in the text; the last half sentence by the lead is right (scripts/cron_officer.py L75-86, scripts/system_manager.py L801-808 and L869-875, scripts/preflight/checks/security.py L17 and L54-62, ops/control_tower/aggregator.py L40 and L54-79 were read); the evening check is missing: see B3-006.
+B2-014: in the text; path and evidence have not followed: see B3-005.
+B2-015: in the text.
+B2-016: in the text; condition (b) by C2-011, which is right; category, path, evidence and severity have not followed: see B3-004.
+B2-017: in the text; the header still counts two programs: see B3-007.
+B2-018: in the text.
+B2-019: in the text, also in section 2.2.
+
+CHECKED WITHOUT A FINDING
+- The two DIFF files hold every changed line (129 and 38 lines, compared with an own diff of versions 2 and 3). Every changed sentence of part SE was read against its source.
+- 76 records, 26 of them SE; each ISSUE and UNKNOWN record of section 7 has the eleven fields. Every statement ID (72) and every record that section 7 names exists. Section 12: title, result, category and owner of the SE rows equal the records. The table of section 2.5 equals the category fields as they stand.
+- 113 quotations in the 46 rows of this part of the intent-sources file stand in the named lines. "Cited by" of all 194 rows equals the records.
+- Section 13.1, row SE, counted by hand: 13, 1, 12, 26, 0, 3, 8, 2, 1, 1: right, and the totals follow. Section 13.2, the list of readings: SE-01, SE-02, SE-04, SE-07: right.
+- Section 14.1: the hash, the version and the content of sshd_config(5) and of the documentation of `requests` agree with the texts in the folder of outside sources; SE-04, SE-07 and SE-10 say what they say. No file of the legacy copy names `AuthorizedKeysFile`.
+- Section 14.2: round 1, helper B: 29 findings (28 and 1); round 2: 16, 19 and 12, together 47, 31 required and 16 minor: right.
+- Section 14.3, points 1, 6, 7, 8 and 9 for SE records; section 11.2, KD-3 to KD-5; sections 2.2 to 2.4, 4.1, 4.2, 7.4, 7.5 and 10 for the rows that name an SE record.
+- IS-214 to IS-216, IC-13 to IC-15, section 4 of the intent-sources file (IS-157 with SE-35).
+- D-07: the changed text holds no value, address, fingerprint, account code or path of the machine.
+
+NOT CHECKED, AND WHY
+- Nothing was run; the state of the machine and the versions on it are UNKNOWN.
+- The manuals on copies that a PC starts (SG-S055) and on `sudo` and the kernel (SE-01) were read by the STUDY and not again.
+- The parts UN, DH and DD only where they name an SE record or where a finding needed it.
+- "32 rows were corrected or widened" (section 14.2): version 1 of the intent-sources file is not in the input.
+
+SHA-256 OF THE CHECKED FILES
+A17_AUDIT_2026-12-24.md: 004828c267511a6917d0dd869e0ccd452f4c42dd73cde36338b41fd926cdf666
+A17_AUDIT_INTENT_SOURCES_2026-12-24.md: 1cecd3a2db757e86d55c99a26d52e6f45b1e517bea825e620107e4c4027b1929
+
+REMAINING FINDINGS: 12

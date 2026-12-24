@@ -1,0 +1,11 @@
+A17 AUDIT: INDEPENDENT CHECK, ROUND 4, FINDINGS OF HELPER C
+Date of work (IST): 24-Dec-2026. Helper C: Claude Opus 5.6, effort max. Read-only check; no drafting in the two files.
+Checked: version 4 of A17_AUDIT_2026-12-24.md and A17_AUDIT_INTENT_SOURCES_2026-12-24.md (SHA-256 values at the end).
+Part C (brief, section 3): the header, sections 1 to 6 and 8 to 15 of the AUDIT with all counts and tables; the header and sections 1 to 5 of the
+intent-sources file apart from B's rows; section 12 against the records; findings A3-001 to A3-005, B3-007, B3-010, C3-001 of round 3.
+Input: all 18 files and the brief have the SHA-256 values of SHA256_LIST.txt (checked before the start).
+Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence (file:line) | proposed text.
+Status: WORK IN PROGRESS (each finding is written here when it is found)
+
+FINDINGS
+

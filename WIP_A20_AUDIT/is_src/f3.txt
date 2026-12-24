@@ -1,0 +1,18 @@
+# 2.6 The predecessor, the schedule and the pre-flight settings file
+IS-130 | PMH | the predecessor's header: "DEPRECATED: subsumed by scripts/preflight (Phase A). Its 5 checks were ported"; "Kept (NOT cron'd) as a 2-day rollback safety net; delete after the Monday 22-Jun + Tuesday 23-Jun live proof"
+IS-131 | PMH | its purpose: "runs at 08:30 IST (45 min before market open). Catches problems early — before token arrives and main system starts"; "Sends Telegram alert on any failure. Exit 0 = all OK, exit 1 = problems found"
+IS-132 | REG | the three registry entries: "schedule: 08:30 Mon-Fri"; "schedule: 09:14 Mon-Fri"; "schedule: 09:15 Mon-Fri"; "critical: false"; "detection_method: exit_code_file"; "log_target: '>> logs/preflight.log 2>&1'"
+IS-133 | PFY | "It is ALERT-ONLY, like every pre-flight check: nothing in the boot chain reads the pre-flight sentinel, so this cannot refuse to start the system"
+IS-134 | PFY | a refuted predicate: "a carried delivery position makes broker cash legitimately LOWER than"; "(the money is in stock), so it would false-alarm every morning a position is held"
+IS-135 | PFY | "A missing or unreadable file DEGRADES to the in-code default rather than failing a check, because its absence is an environment condition"
+# 2.7 The readers of the result: the cron officer, the tables, the dashboard, the health answer
+IS-150 | OFF | "hook STUB: the morning briefing fires once pre-flight is done. For now this is a pure time gate (True at/after the configured briefing time); the pre-flight work (Diary #1) will later wire the real completion signal"
+IS-151 | OFF | "Missing or stale (run_date != today) => NOT_RUN"; "a missing/stale sentinel (pre-flight never ran / crashed) escalates the briefing to CRITICAL (spec)"
+IS-152 | CRR | the banner: "NOT RUN — investigate"; "pre-flight sentinel missing or stale — did pre-flight run?"
+IS-153 | SCH | the tables: "one row per pre-flight phase run (A/B/C/FINAL)"; "one row per check per run"; "one row per auto-fix attempt (audit trail)"
+IS-154 | DBR | the dashboard: "THIS IS THE AUTHORITATIVE READINESS SOURCE"; "is written by the orchestrator as READY | READY_WITH_WARNINGS | CRITICAL_FAILURE"; "a Phase-A pass says nothing about Phase B"
+IS-155 | SYH | the dashboard's rule: "UNKNOWN NEVER READS AS READY. If a required service cannot be evaluated"; "the verdict is NOT CONFIRMED"; "absence of a verdict is not a READY verdict"
+IS-156 | SYH | "Worst-wins, the same rollup as everywhere else"; "a missing holiday calendar stays missing"
+IS-157 | HCS | the health answer: "a silently-dead/crash-looping worker turns /health 503 (and shows up as a pre-flight Phase-B failing check), not just a CRITICAL email"; "a silently-dead order_monitor / order_reconciler / eod_scheduler turns /health 503 (and a pre-flight Phase-B failure)"
+IS-158 | CAU | "is a periodic nudge that belongs in the 09:20 pre-flight email, not every process boot"
+IS-159 | LOG | "Handlers are NOT attached here; call setup_logging() at startup first"

@@ -1,6 +1,6 @@
 # A20 AUDIT: state (read this first after a restart)
 
-- 24-Dec-2026, 16:33 IST (work was cut off by the usage limit from 15:12 to 16:12 IST; nothing was lost). M3 AUDIT, permitted by ChatGPT's PUSH VERIFIED for the STUDY commit 10ee3054 (sent by Rama 14:00 IST).
+- 24-Dec-2026, 16:32 IST (work was cut off by the usage limit from 15:12 to 16:12 IST; nothing was lost). M3 AUDIT, permitted by ChatGPT's PUSH VERIFIED for the STUDY commit 10ee3054 (sent by Rama 14:00 IST).
 - Model Opus 5.6, effort max (Rama, 14:03 IST). No helper so far. Rama is asked for the number of helpers, or none, for the check of the assembled AUDIT.
 - Save after every small part (Rama, 12:59, 13:02 and 14:03 IST): `cd /home/user/a20/audit/au && bash tools/ckpt.sh "message"` (scan first, push, compare with the remote).
 - The alarm of 24-Dec-2026 16:15 IST rang; the next one is set for 21:15 IST (Rama's rule: never remove it; ignore it quietly when nothing is open).
@@ -20,8 +20,9 @@
 - Checks: tools/chk_q.py (quotations in the records), tools/chk_inh.py LEDGER (inherited items), builder's own lines (points, statements, rows not cited).
 
 ## What is left
-1. Rama's answer to the helpers card (asked 15:01 IST; options none / one / two). Nothing is sent to ChatGPT before it: D-72 (D3) wants it in the register.
-   Rama was reminded by a message at 16:32 IST. Everything else is ready: /home/user/a20/pkga/tools (copy /mnt/project-files/a20/audit/pkg_tools).
+1. Rama's answer to the helpers card: NONE (24-Dec-2026, 16:29 IST). The package was built with it (diff 253a114d, tree f9c3581b) and sent to Rama at 16:31 IST:
+   five files in /mnt/project-files/a20/audit/chatgpt_package/. WAITING for ChatGPT's step-7 review (two verdicts), which Rama brings.
+   Scripts: /home/user/a20/pkga/tools (copy /mnt/project-files/a20/audit/pkg_tools).
 2. If none: write /home/user/a20/pkga/answer.txt (OPTION=none, TIME=hh:mm IST of the answer), run `bash /home/user/a20/pkga/tools/finish_package.sh`, send the
    five files of /mnt/project-files/a20/audit/chatgpt_package/. If one or two: write the briefs, one fixed SHA-256 list, own temporary branches, and
    rewrite check_none.txt, edits_tcr.py, make_request.py and MESSAGE.txt.

@@ -1,0 +1,36 @@
+== build
+POINTS NOT IN TABLE [] EXTRA []
+CH/other records without a row ['CH-10']
+STATEMENTS {'PF': 54, 'RC': 47, 'PD': 31, 'FI': 13, 'PI': 10} 155
+IS ROWS NOT CITED 0 []
+TOTAL ['**Total**', 21, 3, 38, 62, 0, 1, 18, 2, 5, 1] IS 196 IC 9 INH 59 12 LINES 959 333
+== is
+BAD 0
+ROWS 196 QUOTES 377 DUPLICATES [] PROBLEMS 0
+== q
+QUOTE PARTS 182 NOT FOUND 0
+== inh
+LEDGER 85 {'A': 59, 'R': 12, 'C': 14}
+A missing []
+A extra []
+R missing []
+R extra []
+C ['A01 S-44', 'A03 H-03', 'A03 H-10', 'A04 RL-05', 'A06 CK-01', 'A06 CK-02', 'A06 CK-03', 'A06 CK-04', 'A06 CK-05', 'A06 CK-07', 'A06 CK-08', 'A06 CK-09', 'A06 CK-19', 'A09 LR-38']
+== lines
+LINE NUMBERS 400 BAD 0 FILES 30
+== tables
+TABLE ROWS 577 BAD 0
+== changes
+RECORDS 62 62 62 62
+SECOND READING 24 ['TR-01', 'TR-02', 'TR-03', 'NT-01', 'NT-02', 'NT-03', 'CH-01', 'CH-03', 'CH-04', 'CH-06', 'CH-07', 'CH-08', 'FX-01', 'FX-02', 'FX-03', 'LG-02', 'LG-04', 'NT-30', 'NT-32', 'NT-33', 'NT-35', 'CH-36', 'CH-42', 'LG-30']
+THIRD READING 11 ['TR-01', 'TR-03', 'CH-01', 'CH-06', 'CH-08', 'CH-09', 'FX-03', 'TR-30', 'TR-31', 'FX-32', 'FX-33']
+FOURTH READING 18 ['TR-01', 'TR-02', 'TR-03', 'NT-01', 'NT-02', 'CH-01', 'CH-02', 'CH-03', 'CH-04', 'CH-07', 'CH-08', 'CH-09', 'FX-02', 'LG-01', 'LG-02', 'CH-32', 'CH-37', 'CH-41']
+ANY 34
+NEW [] GONE []
+IS 186 196 196 new ['IS-270', 'IS-271', 'IS-272', 'IS-273', 'IS-274', 'IS-275', 'IS-276', 'IS-280', 'IS-281', 'IS-282'] gone [] changed ['IS-075']
+IC 9 9 changed ['IC-03', 'IC-04', 'IC-07']
+RESULTS CHANGED []
+LINES 643 LONG 0
+== size
+   959 out/A20_AUDIT_2026-12-24.md
+   333 out/evidence/A20_AUDIT_INTENT_SOURCES_2026-12-24.md

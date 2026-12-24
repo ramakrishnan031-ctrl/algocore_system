@@ -17,7 +17,7 @@
 - **Intended behaviour and source:** the trading unit has a part "Security hardening" (IS-007), and SEV has the same four lines; for TKV no source gives a reason for `root` or for the missing lines. HISTORICAL.
 - **Actual code path:** TKV L8-15; `deploy/token_watcher.sh` L57, L76-91 (A04).
 - **Actual behaviour and effective value:** FACT: user and group are `root`; none of the four restrictions of TSV and SEV is set; the script lies in `PROJ`, which belongs to the user `ubuntu`, and starts that user's Python with the project's code. INTERPRETATION: what the folder holds at the next start of the watcher runs with the rights of `root`, whoever wrote it, a push included; the watcher's own task, a start of one service, needs less. HISTORICAL: reports of July 2026 say that `ubuntu` could use `sudo` without a password anyway (IS-195), so on that machine the step from one user to the other was open without this unit too.
-- **Evidence:** UL-S002, UL-S020 to UL-S022; SG-S085.
+- **Evidence:** UL-S002, UL-S020 to UL-S022; HD-S024; SG-S085; own reading of `deploy/cron/trading-system.cron` L144-145.
 - **Result and classification:** ISSUE (without an established intent: a weakness that the files themselves show). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (no mechanism promises a separation).
 - **Severity or impact:** no wrong result by itself; it removes the last line between the project folder and the rights of `root`. The security monitor does not watch the script (SE-04); only the evening check of A15 names it, from Monday to Friday, when it differs from the deployed commit (IS-052).
 - **Owner:** A17 (the unit); A04 (the script).

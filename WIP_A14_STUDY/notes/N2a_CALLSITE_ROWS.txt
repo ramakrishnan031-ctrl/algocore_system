@@ -1,0 +1,185 @@
+main.py|2628|_main_locked|TelegramNotifier|sev=|title=|no
+main.py|3343|_main_locked|MisSquareoffNotifier|sev=|title=|no
+main.py|3355|_main_locked|mis_notifier.run_boot_self_test|sev=|title=|no
+main.py|3357|_main_locked|mis_notifier.start_polling|sev=|title=|no
+main.py|3380|_main_locked|mis_autosq.start_polling|sev=|title=|no
+main.py|331|_alert_invalid_strategy_configs|TelegramNotifier.from_env|sev=|title=|try:Exception
+main.py|347|_alert_invalid_strategy_configs|write_critical_sentinel|sev=|title=title|try:Exception
+main.py|1797|_shutdown|notifier.send|sev="INFO"|title=f"[{mode}] 🛑 System Stopping"|try:Exception
+main.py|4191|_main_locked|notifier.send|sev="INFO"|title=f"[{mode_label}] 🚀 System Active | {mode_label} Mode"|try:Exception
+main.py|333|_alert_invalid_strategy_configs|notifier.send|sev="CRITICAL"|title=title|try:Exception
+main.py|920|_fire_eod_pre_alert|notifier.send|sev="WARNING"|title=f"[{mode}] EOD SQUAREOFF IN ~30 MIN"|try:Exception
+main.py|2668|_main_locked|notifier.send|sev="WARN"|title=f"[{mode_label}] ⚠️ Config Changed Since Last Session"|try:Exception
+main.py|4039|_main_locked|write_critical_sentinel|sev=|title="Webhook endpoint unreachable at boot -- DEGRADED, still running"|try:Exception
+main.py|674|_make_critical_failure_cb._on_critical_failure|notifier.send|sev="CRITICAL"|title=f"[{mode}] 🚨 Critical Failure"|try:Exception
+main.py|704|_make_force_close_cb._on_force_close|notifier.send|sev="WARNING"|title=f"[{mode}] CIRCUIT BREAKER — Force Close"|try:Exception
+main.py|744|_make_api_failure_hard_kill_cb._on_api_failure|notifier.send|sev="CRITICAL"|title=f"[{mode}] CIRCUIT BREAKER — API Failure Hard Kill"|try:Exception
+main.py|782|_make_daily_loss_cb._on_daily_loss_breach|notifier.send|sev="CRITICAL"|title=f"[{mode}] DAILY LOSS LIMIT HIT"|try:Exception
+main.py|832|_make_orphan_cb._on_orphan|notifier.send|sev="CRITICAL"|title=f"[{mode}] 🚨 Orphan Order Detected"|try:Exception
+main.py|1545|_start_eod_self_exit_thread._run|send_alert_recorded|sev="WARNING"|title=f"[{mode}] EOD shutdown deferred"|no
+main.py|3270|_main_locked|notifier.send|sev="CRITICAL"|title="[EVIDENCE] RECORDER_NOT_BUILT"|try:Exception
+main.py|3348|_main_locked.lambda|notifier.send|sev="INFO" if "SELF_TEST" in subject else "CRITICAL"|title=subject|no
+main.py|3377|_main_locked.lambda|mis_notifier.notify_critical|sev=state|title=detail|no
+main.py|1024|_start_market_open_margin_sync_thread._run|notifier.send|sev="INFO"|title=f"[{mode}] Capital Updated at Market Open"|try:Exception
+main.py|1434|_start_eod_self_exit_thread._run._report_unresolved|send_alert_recorded|sev="CRITICAL"|title=f"[{mode}] EOD identity {str(pipeline).lower()} — {n.get('symbol')}"|no
+main.py|1459|_start_eod_self_exit_thread._run._report_unresolved|send_alert_recorded|sev="CRITICAL"|title=f"[{mode}] Delivery position without protection — {n.get('symbol')}"|no
+main.py|1513|_start_eod_self_exit_thread._run|notifier.send|sev="INFO"|title=f"[{mode}] EOD Clean Shutdown"|try:Exception
+alerts/cron_alerts.py|111|alert_job_result|TelegramNotifier.from_env|sev=|title=|try:Exception
+alerts/cron_alerts.py|115|alert_job_result|notifier.send|sev=severity|title=title|try:Exception
+alerts/delivery.py|104|send_alert_recorded|notifier.send|sev=severity|title=title|try:Exception
+alerts/mis_squareoff_notifier.py|269|MisSquareoffNotifier.start_polling._poll_loop|self.check_and_fire_pre_pass|sev=|title=|try:Exception
+alerts/telegram_notifier.py|311|TelegramNotifier.from_config|cls.from_env|sev=|title=|no
+alerts/telegram_notifier.py|319|TelegramNotifier.send_alert|self.send|sev=level.upper()|title=f"[{level.upper()}] Alert"|no
+alerts/telegram_notifier.py|328|TelegramNotifier.send_critical|self.send|sev="CRITICAL"|title="CRITICAL Alert"|no
+alerts/telegram_notifier.py|337|TelegramNotifier.send_info|self.send|sev="INFO"|title="Info"|no
+alerts/telegram_notifier.py|495|TelegramNotifier._handle_critical|write_critical_sentinel|sev=|title=title|try:OSError
+alerts/telegram_notifier.py|472|TelegramNotifier._handle_critical|write_critical_sentinel|sev=|title=title|try:OSError
+broker/token_monitor.py|203|TokenMonitor._handle_expiry|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] TOKEN EXPIRED"|try:Exception
+capital/kill_switch.py|917|KillSwitch._maybe_alert_ip403|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] 🚫 KITE IP NOT ALLOWLISTED"|try:Exception
+capital/kill_switch.py|1412|KillSwitch._alert_unknown_product|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] HARD_KILL UNKNOWN PRODUCT -- {symbol}"|try:Exception
+capital/kill_switch.py|1460|KillSwitch._alert_co_refused|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] HARD_KILL CO NOT CLOSED -- {symbol}"|try:Exception
+capital/kill_switch.py|1508|KillSwitch._alert_exit_failed|send_alert_recorded|sev="CRITICAL"|title=f"[{self._mode}] HARD_KILL EXIT FAILED -- {symbol}"|no
+capital/kill_switch.py|637|KillSwitch.soft_kill|self._notifier.send|sev="WARNING" if scheduled else "CRITICAL"|title=f"[{self._mode}] SOFT KILL — scheduled ({reason})" if scheduled else f"[{self._mode}] ⚠️ SOFT KILL ACTIVATED"|try:Exception
+capital/strategy_governor.py|175|StrategyGovernor._pause_strategy|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] STRATEGY PAUSED -- {strategy_name}"|try:Exception
+core/effect_telemetry.py|212|assert_composition|notifier.send_critical|sev=f"EFFECT-TELEMETRY: {msg}"|title=|try:Exception
+core/evidence_contract.py|354|notifier_critical_sink._sink|notifier.send|sev="CRITICAL"|title=f"[EVIDENCE] {state}"|no
+core/state_store.py|345|StateStore._refuse_migration|write_critical_sentinel|sev=|title="Schema migration refused (non-boot process)"|try:Exception
+data/live_feed.py|494|LiveFeedManager._on_noreconnect|send_alert_recorded|sev="ERROR"|title=f"[{self._mode_label}] WebSocket DEAD -- Max Reconnects Exhausted"|no
+data/live_feed.py|398|LiveFeedManager._on_reconnect|self._notifier.send|sev="WARNING"|title=f"[{self._mode_label}] WebSocket Reconnecting"|try:Exception
+data/live_feed.py|458|LiveFeedManager._on_noreconnect|self._notifier.send|sev="WARNING"|title=f"[{self._mode_label}] WebSocket idle off-hours"|try:Exception
+ops/control_tower/aggregator.py|312|main|TelegramNotifier.from_env|sev=|title=|try:Exception
+ops/control_tower/reporter.py|55|maybe_push|notifier.send|sev=tier|title=f"[{primary_account_tag()}] {title}"|no
+ops/control_tower/runner.py|52|_build_notifier|TelegramNotifier.from_env|sev=|title=|try:Exception
+orders/breakeven_manager.py|365|BreakevenManager._advance_sl|self._notifier.send|sev="WARNING"|title=f"Breakeven SL modify failed -- {info.symbol}"|try:Exception
+orders/cnc_gtt_monitor.py|747|CncGttMonitor._alert|self._notifier.send|sev=severity|title=f"[{self._mode}] {title}"|try:Exception
+orders/eod_squareoff.py|703|EodSquareoff._send_daily_summary|self._notifier.send|sev="INFO"|title=f"[{self._mode}] 📊 DAILY SUMMARY — {date_str}"|no
+orders/eod_squareoff.py|682|EodSquareoff._send_daily_summary|self._notifier.send|sev="INFO"|title=f"[{self._mode}] 📊 DAILY SUMMARY — {date_str}"|no
+orders/eod_squareoff.py|1866|EodSquareoff._check_restart_recovery|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] 🚨 EOD Squareoff Missed — " "Open Positions Remain"|try:Exception
+orders/eod_squareoff.py|1802|EodSquareoff._check_restart_recovery|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] 🚨 EOD Recovery Failed"|try:Exception
+orders/mis_autosquareoff.py|1318|MisAutoSquareoff._emit|self._notifier.send|sev="CRITICAL"|title=f"MIS AUTO-SQUAREOFF — {state}"|try:Exception
+orders/order_placer.py|4010|OrderPlacer._emergency_market_exit|send_alert_recorded|sev="CRITICAL"|title=f"[{self._mode}] EMERGENCY EXIT -- {symbol}"|no
+orders/order_placer.py|750|OrderPlacer._track_sector_dq|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] Sector data-quality: high UNKNOWN rate"|try:Exception
+orders/order_placer.py|1756|OrderPlacer.place|self._notifier.send|sev="INFO"|title=f"[{self._mode}] ✅ ORDER PLACED — {symbol}"|try:Exception
+orders/order_placer.py|1906|OrderPlacer._on_order_partially_terminated|self._notifier.send|sev=|title=f"[{self._mode}] PARTIAL FILL -- {event.symbol}"|try:Exception
+orders/order_placer.py|2416|OrderPlacer._handle_exit_fill|self._notifier.send|sev="INFO"|title=title|try:Exception
+orders/order_placer.py|4372|OrderPlacer._verify_exits_placed|self._notifier.send|sev=severity|title=f"[{self._mode}] EXIT CHECK — {symbol}"|try:Exception
+orders/order_placer.py|4427|OrderPlacer._handle_placement_failure|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] ORDER REJECTED — {symbol or 'unknown'}"|try:Exception
+orders/order_placer.py|1978|OrderPlacer._on_order_status_changed|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] ORDER REJECTED — {fill_entry.symbol}"|try:Exception
+orders/order_placer.py|4110|OrderPlacer._check_liquidity|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] LOW LIQUIDITY -- {symbol}"|try:Exception
+orders/order_placer.py|4136|OrderPlacer._check_liquidity|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] LOW LIQUIDITY -- {symbol}"|try:Exception
+orders/order_placer.py|1174|OrderPlacer.place|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] SLIPPAGE GUARD — {symbol}"|try:Exception
+orders/order_reconciler.py|4609|OrderReconciler._alert_recovery_adopted|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] Recovered in-flight entry — {symbol}"|try:Exception
+orders/order_reconciler.py|1855|OrderReconciler._check2_orphan_adoption|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] Naked untracked position — {symbol}"|try:Exception
+orders/order_reconciler.py|1968|OrderReconciler._flatten_system_oversell|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] SYSTEM OVER-SELL flattened — {symbol}"|try:Exception
+orders/order_reconciler.py|2513|OrderReconciler._check4_partial_close|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] PARTIAL CLOSE -- {symbol}"|try:Exception
+orders/order_reconciler.py|3597|OrderReconciler._dedupe_exit_leg|self._notifier.send|sev=severity|title=f"[{self._mode}] Duplicate {leg} cancelled — {symbol}"|try:Exception
+orders/order_reconciler.py|3924|OrderReconciler._g3_capital_drift|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] ⚠️ Capital Drift Detected"|try:Exception
+orders/order_reconciler.py|4545|OrderReconciler._recovery_ambiguous|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] Recovery AMBIGUOUS — {symbol}"|try:Exception
+orders/order_reconciler.py|525|OrderReconciler.sweep_stale_orders|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] Stale orders swept"|try:Exception
+orders/order_reconciler.py|1581|OrderReconciler._resume_exiting_to_open|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] Stuck EXITING resumed -> OPEN"|try:Exception
+orders/order_reconciler.py|801|OrderReconciler._check_cnc_overnight_positions|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] CNC overnight position detected"|try:Exception
+orders/order_reconciler.py|2161|OrderReconciler._check2_inflight_orphan|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] HARD_KILL could NOT flatten CO " f"position — {symbol}"|try:Exception
+orders/order_reconciler.py|2931|OrderReconciler._check9_missing_exits|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] NAKED POSITION -- {symbol}"|try:Exception
+orders/order_reconciler.py|1441|OrderReconciler._check1_manual_close|self._notifier.send|sev="INFO"|title=f"[{self._mode}] {_leg} EXIT -- {symbol}"|try:Exception
+orders/order_reconciler.py|1454|OrderReconciler._check1_manual_close|self._notifier.send|sev="CRITICAL"|title=f"[{self._mode}] RMS/MANUAL CLOSE -- {symbol}"|try:Exception
+orders/order_reconciler.py|3131|OrderReconciler._emergency_market_close|self._notifier.send|sev="CRITICAL"|title="[RECONCILER] EMERGENCY EXIT " f"{verdict} - MANUAL ACTION REQUIRED"|try:Exception
+orders/shadow_tracker.py|737|ShadowTracker._send_alert|self._notifier.send|sev="INFO"|title=title|try:Exception
+orders/sl_breach_monitor.py|185|SlBreachMonitor._fire_emergency_exit|self._notifier.send|sev="ERROR"|title=f"[{self._mode}] EMERGENCY SL -- {symbol}"|try:Exception
+orders/structure_exit_manager.py|333|StructureExitManager._exit_on_break|self._notifier.send|sev="WARNING"|title=f"[{self._mode}] STRUCTURE BREAK EXIT — {symbol}"|try:Exception
+orders/tgt_retry_manager.py|389|TGTRetryManager._notify|self._notifier.send|sev=severity|title=title|try:Exception
+reports/daily_report.py|1916|main|TelegramNotifier.from_env|sev=|title=|try:Exception
+reports/daily_report.py|1918|main|notifier.send_info|sev=f"Daily report ready: {output_path.name}"|title=|try:Exception
+scripts/alert_watcher.py|510|run_once|list_pending_sentinels|sev=sentinel_dir|title=|no
+scripts/alert_watcher.py|382|_telegram_notifier|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/alert_watcher.py|419|_telegram_fallback_batch|send_alert_recorded|sev=sev if sev in ("CRITICAL", "ERROR", "WARNING", "INFO") else "CRITICAL"|title=data.get("title", "(no title)")|no
+scripts/alert_watcher.py|705|run_once|list_pending_sentinels|sev=sentinel_dir|title=|no
+scripts/alert_watcher.py|163|_prune_attempts|list_pending_sentinels|sev=sentinel_dir|title=|no
+scripts/alert_watcher.py|396|_telegram_fallback_batch|read_sentinel|sev=sp|title=|try:(OSError, ValueError)
+scripts/alert_watcher.py|536|run_once|read_sentinel|sev=sentinel_path|title=|try:(OSError, ValueError)
+scripts/alert_watcher.py|429|_telegram_fallback_batch|mark_delivered|sev=sp|title=|try:OSError
+scripts/alert_watcher.py|591|run_once|mark_delivered|sev=sentinel_path|title=|try:smtplib.SMTPAuthenticationError,(smtplib.SMTPException, OSError)
+scripts/alert_watcher.py|541|run_once|mark_failed|sev=sentinel_path|title=f"corrupt: {exc}"|try:OSError
+scripts/alert_watcher.py|642|run_once|mark_delivered|sev=sentinel_path|title=|try:SmtpAuthError,SmtpError
+scripts/alert_watcher.py|690|run_once|mark_failed|sev=sentinel_path|title=f"timeout after {max_attempts} attempts"|try:OSError
+scripts/alert_watcher.py|611|run_once|mark_failed|sev=sentinel_path|title=f"digest failed: {exc}"|try:OSError
+scripts/alert_watcher.py|663|run_once|mark_failed|sev=sentinel_path|title=str(exc)|try:OSError
+scripts/approve_ssh_keys.py|61|_telegram|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/approve_ssh_keys.py|64|_telegram|n.send|sev="WARNING"|title=title|try:Exception
+scripts/auto_refresh_token.py|284|_alert|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/auto_refresh_token.py|288|_alert|notifier.send_alert|sev=level|title=|try:Exception
+scripts/backup_retention.py|237|_telegram|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/backup_retention.py|240|_telegram|notifier.send|sev="WARNING"|title=title|try:Exception
+scripts/capture_metrics_baseline.py|301|_send_telegram|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/capture_metrics_baseline.py|304|_send_telegram|notifier.send|sev="WARNING"|title="System Metrics Drift"|try:Exception
+scripts/check_cron_drift.py|206|main|TelegramNotifier.from_config|sev=args.config_dir|title=|try:Exception
+scripts/check_cron_drift.py|208|main|notifier.send_alert|sev="CRITICAL" if severity == "CRITICAL" else "WARNING"|title=|try:Exception
+scripts/compute_strategy_metrics.py|218|_check_demotion|notifier.send|sev="ERROR"|title=f"[{mode_label}] STRATEGY DEMOTED -- {strategy_name}"|try:Exception
+scripts/copy_gate.py|284|send_alert|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/copy_gate.py|319|_enforce|send_alert|sev=cfg|title="WARNING"|no
+scripts/copy_gate.py|286|send_alert|n.send|sev=severity|title=f"🔒 {title}"|try:Exception
+scripts/copy_gate.py|295|send_alert|write_critical_sentinel|sev=|title=title|try:Exception
+scripts/cron_officer.py|760|_send|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/cron_officer.py|764|_send|notifier.send|sev=severity|title=title|try:Exception
+scripts/cron_officer.py|795|_send_telegram_md|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/cron_officer.py|800|_send_telegram_md|notifier.send|sev=severity|title="Cron Officer"|try:TypeError
+scripts/cron_officer.py|845|deliver_report|write_critical_sentinel|sev=|title=f"Cron {'EOD' if report.is_eod else 'Briefing'} {report.day.isoformat()}"|try:Exception
+scripts/cron_officer.py|804|_send_telegram_md|notifier.send|sev=severity|title="Cron Officer"|try:Exception
+scripts/cron_watchdog.py|60|main|write_critical_sentinel|sev=|title=f"[{primary_account_tag()}] CRON WATCHDOG — watcher down ({', '.join(missing)})"|try:Exception
+scripts/disk_monitor.py|161|_send_telegram_alert|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/disk_monitor.py|174|_send_telegram_alert|notifier.send|sev=level|title=f"Disk {level}"|try:Exception
+scripts/eod_broker_reconcile.py|413|main|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/eod_broker_reconcile.py|416|main|n.send_alert|sev="CRITICAL"|title=|try:Exception
+scripts/eod_broker_reconcile.py|418|main|n.send_info|sev=summary|title=|try:Exception
+scripts/eod_verify.py|223|main|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/eod_verify.py|225|main|notifier.send_info|sev=summary|title=|try:Exception
+scripts/fetch_fno_ban.py|266|_send_alert|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/fetch_fno_ban.py|268|_send_alert|notifier.send_alert|sev=level|title=|try:Exception
+scripts/forward_shadow_record.py|275|main|write_critical_sentinel|sev=|title="FORWARD SHADOW recorder FAILED (research job; no trading impact)"|try:Exception
+scripts/gemini_data_integrity_check.py|244|_send_telegram|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/gemini_data_integrity_check.py|247|_send_telegram|notifier.send|sev="WARNING"|title="Data Integrity: DIVERGENCE_DETECTED"|try:Exception
+scripts/gemini_log_review.py|245|_send_telegram_summary|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/gemini_log_review.py|251|_send_telegram_summary|notifier.send|sev="INFO"|title=f"AI EOD Review {date_iso}"|try:Exception
+scripts/gemini_log_review.py|269|_emit_review_failure_alert|write_critical_sentinel|sev=|title=f"[{primary_account_tag()}] gemini_log_review FAILED -- no AI EOD review for {date_iso}"|try:Exception
+scripts/gemini_log_review.py|282|_emit_review_failure_alert|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/gemini_log_review.py|284|_emit_review_failure_alert|notifier.send|sev="WARN"|title=f"gemini_log_review FAILED {date_iso}"|try:Exception
+scripts/gemini_premarket_brief.py|171|_send_telegram|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/gemini_premarket_brief.py|174|_send_telegram|notifier.send|sev="INFO"|title=f"Pre-Market Briefing {date_iso}"|try:Exception
+scripts/gemini_trade_coach.py|202|_send_telegram|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/gemini_trade_coach.py|205|_send_telegram|notifier.send|sev="INFO"|title=f"Trade Coach {date_iso}"|try:Exception
+scripts/gemini_watchman.py|248|_send_critical_alert|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/gemini_watchman.py|252|_send_critical_alert|notifier.send|sev="ERROR"|title=f"Watchman Alert {date_iso}"|try:Exception
+scripts/gemini_weekly_patterns.py|128|_send_telegram|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/gemini_weekly_patterns.py|131|_send_telegram|notifier.send|sev="INFO"|title="Weekly Patterns Report"|try:Exception
+scripts/liveness_probe.py|274|deliver_alarm|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/liveness_probe.py|285|deliver_alarm|write_critical_sentinel|sev=|title=f"LIVENESS: {_UNIT} is DOWN"|try:OSError
+scripts/liveness_probe.py|276|deliver_alarm|notifier.send|sev="CRITICAL"|title=f"LIVENESS: {_UNIT} is DOWN"|try:Exception
+scripts/monitoring_canary.py|117|check_sentinel_ingestion|list_pending_sentinels|sev=sentinel_dir|title=|no
+scripts/monitoring_canary.py|295|_deliver_report|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/monitoring_canary.py|305|_deliver_report|write_critical_sentinel|sev=|title="Monitoring canary: alert channels DOWN"|try:OSError
+scripts/monitoring_canary.py|297|_deliver_report|notifier.send|sev="WARNING"|title="Monitoring canary: path(s) DOWN"|try:Exception
+scripts/premarket_healthcheck.py|239|main|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/premarket_healthcheck.py|242|main|notifier.send_alert|sev="CRITICAL"|title=|try:Exception
+scripts/reconcile_pnl.py|347|main|TelegramNotifier.from_env|sev=log|title=|no
+scripts/reconcile_pnl.py|259|run_reconciliation|notifier.send|sev=severity|title=f"[{mode_label}] P&L RECONCILIATION — {status}"|try:Exception
+scripts/reconcile_positions.py|386|main|TelegramNotifier.from_env|sev=log|title=|no
+scripts/reconcile_positions.py|308|run_position_reconciliation|notifier.send|sev="ERROR"|title=f"[{mode_label}] POSITION RECONCILIATION MISMATCH"|try:Exception
+scripts/reconstruct_excursions.py|402|_alert|write_critical_sentinel|sev=|title=title|try:Exception
+scripts/reconstruct_excursions.py|505|main|write_critical_sentinel|sev=|title="MFE/MAE reconstruction CRASHED"|try:Exception
+scripts/refresh_instruments.py|279|_send_refresh_alert|notifier.send|sev="ERROR"|title="[SYSTEM] INSTRUMENT REFRESH FAILED"|try:Exception
+scripts/request_copy.py|91|request|send_alert|sev=cfg|title="INFO"|no
+scripts/request_copy.py|110|revoke|send_alert|sev=cfg|title="INFO"|no
+scripts/request_copy.py|58|request|send_alert|sev=cfg|title="WARNING"|no
+scripts/request_copy.py|75|request|send_alert|sev=cfg|title="WARNING"|no
+scripts/security_monitor.py|1203|_send|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/security_monitor.py|1205|_send|n.send|sev=f.severity|title=f"🔒 {f.title}"|try:Exception
+scripts/security_monitor.py|1217|_send|write_critical_sentinel|sev=|title=f.title|try:Exception
+scripts/strategy_registry_officer.py|199|_notify|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/strategy_registry_officer.py|210|_notify|write_critical_sentinel|sev=|title="Strategy-Direction Registry update"|try:Exception
+scripts/strategy_registry_officer.py|201|_notify|notifier.send|sev=sev|title=title|try:Exception
+scripts/system_manager.py|922|_send|TelegramNotifier.from_env|sev=|title=|try:Exception
+scripts/system_manager.py|932|_send|write_critical_sentinel|sev=|title=title|try:Exception
+scripts/system_manager.py|926|_send|notifier.send|sev=severity|title=title|try:Exception
+scripts/preflight/deliver.py|78|deliver|write_critical_sentinel|sev=|title=f"Pre-flight Phase {report.phase} {report.run_date.isoformat()}"|try:Exception
+signals/signal_processor.py|545|SignalProcessor._emit_signal_alert|self._notifier.send|sev="INFO"|title=f"[{self._mode}] 🟢 INTRADAY SIGNAL — {symbol}"|try:Exception
+signals/signal_processor.py|1227|SignalProcessor._process_one|self._notifier.send_warning|sev=f"[{self._mode}] Signal EXPIRED: {symbol} age={rej.reason}"|title=|try:Exception
+utils/cron_heartbeat.py|160|HeartbeatTimer.__exit__|alert_job_result|sev=self.job_name|title=self.status|try:Exception

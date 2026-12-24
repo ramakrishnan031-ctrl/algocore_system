@@ -19,6 +19,14 @@
 - Fourth reading, wording (declared time against real run, last writer against last finisher): finished 16:27 IST, 18 records; together 34 of 62 changed.
 - Checks: tools/chk_q.py (quotations in the records), tools/chk_inh.py LEDGER (inherited items), builder's own lines (points, statements, rows not cited).
 
+## Revision 1 (after ChatGPT's review of 16:43 IST: NOT PASS, R1 CH-05, R2 CH-06, R3 CH-07; FX-03 better MATCH)
+- Done 24-Dec-2026, 17:00 IST, at xhigh effort (Rama 16:50/16:51 IST: max only for study and audit fieldwork in the legacy repo; no helpers any more).
+- 64 records: ISSUE 19, UNKNOWN 3, MATCH 42; CH-05 -> CH-46, FX-03 -> FX-35, rows 19 and 48 -> CH-47, CH-48; sections 7.6 and 12.3 new; 200 source rows.
+- Tools and package: /home/user/a20/pkgr1 (copy /mnt/project-files/a20/audit/pkg_tools_rev1); new diff bab87df6, tree 935f7c0f, base 10ee3054.
+  Five files in /mnt/project-files/a20/audit/chatgpt_package_rev1/. The reviewed first version stays in chatgpt_package/ (diff 253a114d, not used any more).
+- Next: ChatGPT's fresh review (two verdicts) -> commit card to Rama -> in /home/user/a20/pkgr1: bash tools/commit_all_audit.sh APPROVAL_FILE -> report ->
+  PUSH VERIFIED -> M4 sheet (au/sheet, to be adapted: 19 issues, no CH-05 and FX-03, CH-06 and CH-07 narrowed, IC conflicts of section 12.3 shown).
+
 ## What is left
 1. Rama's answer to the helpers card: NONE (24-Dec-2026, 16:29 IST). The package was built with it (diff 253a114d, tree f9c3581b) and sent to Rama at 16:31 IST:
    five files in /mnt/project-files/a20/audit/chatgpt_package/. WAITING for ChatGPT's step-7 review (two verdicts), which Rama brings.

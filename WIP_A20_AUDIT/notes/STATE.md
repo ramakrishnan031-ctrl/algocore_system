@@ -27,6 +27,13 @@
 - Next: ChatGPT's fresh review (two verdicts) -> commit card to Rama -> in /home/user/a20/pkgr1: bash tools/commit_all_audit.sh APPROVAL_FILE -> report ->
   PUSH VERIFIED -> M4 sheet (au/sheet, to be adapted: 19 issues, no CH-05 and FX-03, CH-06 and CH-07 narrowed, IC conflicts of section 12.3 shown).
 
+## AUDIT COMMITTED (24-Dec-2026, 17:17:18 IST): 2a64280ba5afad87c965a2b8f96e40edd185176e
+- ChatGPT PASS on both verdicts of Revision 1; Rama's message of 17:17 IST: "Option A - Approve and commit". K0 to K9 and F0 to F6 PASS.
+- Report and logs: /mnt/project-files/a20/audit/commit/. M4 sheet, first version, sent with the report: /mnt/project-files/a20/issue_sheet/review_v1/
+  (built from sheet/ with commit 2a64280b; checker 20 of 20).
+- Next: ChatGPT's PUSH VERIFIED and its review of the sheet (six recommendations, three suggestions) -> insert word for word -> the sheet to Rama, answers by a
+  plain message -> read-back -> register commit (AFR 87th with 22 lines, OIR 96th, TCR 176th) -> M5.
+
 ## What is left
 1. Rama's answer to the helpers card: NONE (24-Dec-2026, 16:29 IST). The package was built with it (diff 253a114d, tree f9c3581b) and sent to Rama at 16:31 IST:
    five files in /mnt/project-files/a20/audit/chatgpt_package/. WAITING for ChatGPT's step-7 review (two verdicts), which Rama brings.

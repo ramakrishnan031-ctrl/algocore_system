@@ -1,0 +1,28 @@
+K0 PASS: reviewed diff sha256 = 2cb94b940713d70aa5373c5e421ad59a0e569c3c419bf65c97630d6a9b4ccf7b
+K1 PASS: origin main = HEAD = ccf600178d8a9da8c9f4e8d5e6f2a8b5754b8b19; working tree and index clean
+K2 PASS: git apply --check, git apply, git add of exactly the 1 files
+K3 PASS: staged diff byte-identical to the reviewed diff (2cb94b940713d70a); exactly 1 files staged (1 modified); nothing unstaged or untracked
+K4 PASS: write-tree = ec1d82c5a32eff7fd79c37310e3a4850f405f2de
+K5 PASS: validator on the staged state: exit 0, 95 checks, PASS (0 failed); status unchanged
+K6 PASS: committed 7958b9479f466fb5397324e9c74f78bf31d5a29e (2026-12-24 11:10:46 +0530)
+K7 PASS: parent ccf600178d8a9da8c9f4e8d5e6f2a8b5754b8b19; tree ec1d82c5a32eff7fd79c37310e3a4850f405f2de; committed diff = reviewed diff; raw message = message file; identity = base commit's
+K8 PASS: git push -u origin main (1 attempt(s))
+K9 PASS: git ls-remote origin main = 7958b9479f466fb5397324e9c74f78bf31d5a29e; working clone clean
+RESULT: PASS
+F0 PASS: fresh clone of origin made in a new temporary folder (branch main)
+F1 PASS: HEAD = origin/main = 7958b9479f466fb5397324e9c74f78bf31d5a29e; tree ec1d82c5a32eff7fd79c37310e3a4850f405f2de; parent ccf600178d8a9da8c9f4e8d5e6f2a8b5754b8b19
+   7958b947 2026-12-24 11:10:46 +0530 A17 closed: approval commit ccf60017 verified by ChatGPT
+   ccf60017 2026-12-24 11:03:41 +0530 A17 topic package approved by Rama (D-71)
+   761e58ae 2026-12-24 10:16:57 +0530 A17: issue discussion (step 8) recorded; 45 entries; A17-01 to A17-10
+   F2 numstat: 4	4	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+F2 PASS: git diff ccf600178d8a9da8c9f4e8d5e6f2a8b5754b8b19 HEAD: sha256 2cb94b940713d70a, byte-identical to the reviewed diff
+   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  1d02ff5f6aa113237c000d109bb4f60a842f99daca9481233a525b447929695e  295 lines  = built file
+   F3 unchanged register: AUDIT_FINDINGS_REGISTER_2026-11-06.md  6ec9b1597d6d28fec80f19e716b18a77b0f9a4d556b88a3492883cc8c04fe5af
+   F3 unchanged register: DECISION_REGISTER_2026-11-04.md  643f6d67f9c8e1ea78db7964e5d163e6db2879345bdeb3fd6396d0a401f4e860
+   F3 unchanged register: OPEN_ISSUES_REGISTER_2026-11-05.md  6794d7ab3f8df50a885d8fd12136bc1a94980969d7e6624c290aeeaa48f093c5
+   F3 unchanged register: SOURCE_INVENTORY_2026-11-04.md  9f76c4d6dfd29210068731098b1d9450d6035c2648a203333d846278d8568e8f
+F3 PASS: exactly the 1 files changed, each equal to its built file; every other file unchanged
+F4 PASS: raw message = message file; ends with the Co-Authored-By line; no session link; author and committer identity = base commit's; signature header present: new 1, base 1
+F5 PASS: validator on the fresh clone: exit 0, 95 checks, PASS (0 failed); identical to the commit-time output except the repository path
+F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = 7958b947, clean
+RESULT: PASS

@@ -1,0 +1,18 @@
+PASS same number of lines; exactly 4 lines changed: revision history, A17 Status, Publication reference, Closure date
+PASS the three fields are A17's
+PASS the revision history is extended only (old text kept word for word)
+PASS version number: 172nd follows 171st, once
+PASS OIR: A17 has exactly the entries A17-01 to A17-10, and each has an OPEN status
+PASS AFR: its A17 entries line names exactly UN-10, DH-12, SE-13 and DD-10 as UNKNOWN / NOT ESTABLISHED
+PASS the record: 19 UNKNOWN items of the STUDY, each held by at least one of the four records, and each record holds one; 11 + 5 = 16 Phase 2 considerations; 41 findings T1; Part D exists
+PASS all ten entries and the four UNKNOWN records named in Status, Closure date and message
+PASS the full commit ID stands in Publication reference; every short ID is its beginning
+PASS no sentence says that the closure commit is already verified, or that A20 may start at the approval commit's verification
+PASS Status, revision history and message each name ChatGPT's verification of the pushed closure commit before A20
+PASS no 'not closed' or 'to be verified' left in A17's Status, Publication reference and Closure date
+PASS open items: none said to be resolved
+PASS the Status field's history from UNDER REVIEW on is kept word for word up to its last sentences
+PASS dates in the new version entry are 24-Dec-2026 only
+PASS no template code in the changed lines
+PASS message: lines up to 78 characters, Co-Authored-By last, no session link
+17 PASS, 0 FAIL

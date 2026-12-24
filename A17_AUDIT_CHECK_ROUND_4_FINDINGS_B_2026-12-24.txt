@@ -15,18 +15,18 @@ B4-004 | REQUIRED (a wrong fact, from my own words of B3-012) | SE-05, severity 
 
 B4-005 | MINOR | Section 10, rows A14 and A02, against section 7.5 | Since version 4, section 7.5 hands over two points to A14: the sender that drops a WARNING or INFO that fails (SE-05), and its answer when it is switched off (SE-06). Section 10 lists SE-05 as well, but its words name only the answer when switched off, which is not the subject of SE-05. Row A02 is alike: it lists SE-10, and its words do not name what 7.5 and the owner field of SE-10 hand over, the address of the outside service that stands in no register. | AUDIT L1106 and L1100 against L919; L771, L775 (SE-05, behaviour and owner); L840 (SE-10, owner) | "| A14 | its unit without the environment file; the sender, which drops a WARNING or INFO that fails, and its answer when switched off | UN-02, SE-05, SE-06 |" and "| A02 | `config/security.yaml` and its readers; the address of the outside service, which stands in no register; settings edited on the machine; the listener's setting; the names of variables | SE-04, SE-10, SE-11, DH-10, UN-05, DD-05, DD-08 |"
 
-B4-006 | MINOR (unchanged text, met while the tables were compared; not seen in the rounds before, by me neither) | Section 2.3, row 2 (routes) | The table "shows where the AUDIT compares the answer with the intent". The STUDY's answer to question 2 is its table of the routes (section 4.1); two of them are "copy protection", with its way back, and "AI-tool settings". The records that compare them, SE-35 (installing and taking back the copy protection) and DH-11, stand in no row of section 2.3; all other 74 records do. Section 2.4 has SE-35 under the "install and deployment routes". | AUDIT L149, against L164, L660-672 and L905; STUDY, section 4.1 (rows "copy protection" and "AI-tool settings"); HD-S070, HD-S072 | "| 2 | the routes of deployment, installation, update and rollback | DH-03, DH-06, DH-08 to DH-11, DH-30, DH-36; UN-04, UN-05, UN-35; SE-35; DD-01, DD-05 |"
+B4-006 | MINOR (unchanged text, met while the tables were compared; not seen in the rounds before, nor by me) | Section 2.3, row 2 (routes) | The table "shows where the AUDIT compares the answer with the intent". The STUDY's answer to question 2 is its table of the routes (section 4.1); two of them are "copy protection", with its way back, and "AI-tool settings". The records that compare them, SE-35 (installing and taking back the copy protection) and DH-11, stand in no row of section 2.3; all other 74 records do. Section 2.4 has SE-35 under the "install and deployment routes". | AUDIT L149, against L164, L660-672 and L905; STUDY, section 4.1 (rows "copy protection" and "AI-tool settings"); HD-S070, HD-S072 | "| 2 | the routes of deployment, installation, update and rollback | DH-03, DH-06, DH-08 to DH-11, DH-30, DH-36; UN-04, UN-05, UN-35; SE-35; DD-01, DD-05 |"
 
 TOTALS: 6 findings: 4 REQUIRED (B4-001 to B4-004), 2 MINOR (B4-005, B4-006). B4-001, B4-003 and B4-004 correct words that came in, or were left over, with my own findings B3-006 and B3-012. No result, label, owner or figure changes; section 13.1 stays as it is.
 
 ROUND 3, FINDINGS OF THIS PART
-B3-001: in the text (SE-02; IS-069 and its place in SE-02). The search was made again over the whole copy: no `rsync` without a user name and no `scp` started on the machine for a copy to it.
+B3-001: in the text (SE-02, intent and KNOWN DEFECT sentence; IS-069). The search was made again over the whole copy: the two forms stand only in the texts of the test and in the lines that explain the rule; no text shows such a copy started on the machine.
 B3-002 (= A3-003, C3-002): in the text (section 9, point on SG-S022).
 B3-003: in the text, area and component by C3-006, which is right; sections 2.4, 2.5 and 12 have followed.
 B3-004: in the text (SE-10: category, path, evidence, severity); the wider path is right; sections 2.4, 2.5 and 12 have followed.
-B3-005: in the text (SE-07, SE-14); the path of SE-14 by C3-005, which is right.
+B3-005: in the text (SE-05 and SE-14, path and evidence); the path of SE-14 by C3-005, which is right.
 B3-006: in the text (SE-04, IS-052); its own words were too wide: see B4-001; section 9 and the result of SE-04 have not followed: see B4-002, B4-003.
-B3-007 (= C3-001): in the text, by the wording of C3-001, which is right (section 9, "in its evidence field or in the field that uses it, and section 14.1 lists the outside sources").
+B3-007 (= C3-001): in the text (header, field "Source"), by the wording of C3-001 with "section 14.1", which is right: two sources and two documentations stand there.
 B3-008: in the text (SE-05).
 B3-009: in the text (SE-09, behaviour and severity).
 B3-010 (= A3-004): in the text in sections 1.3 and 13.2 and in the table of the intent-sources file; the title of its section 2.16 says the same.
@@ -35,19 +35,19 @@ B3-012: in the text (SE-03, SE-05); its own words on the severity of SE-05 were 
 C3-002: in the text (see B3-002).
 C3-003: in the text (categories of SE-08 and SE-10; sections 2.4, 2.5 and 12).
 C3-004: in the text (evidence fields of SE-04, SE-07 and SE-10).
-C3-005: in the text (paths of SE-05, SE-10 and SE-14).
+C3-005: in the text (paths of SE-10 and SE-14, evidence of SE-14).
 C3-006: in the text (SE-08, area and component; section 12).
 C3-007: in the text (OIR A02-09 stands at SE-04 only; sections 7.4 and 11.3 agree).
 The lead's own choices in the map were read and are right. A3-002 is in section 7.5; section 10 has not followed for SE-05: see B4-005.
 
 CHECKED WITHOUT A FINDING
-- The two DIFF files hold every changed line (37 and 38 lines of the AUDIT, 4 and 4 of the intent-sources file, compared with an own comparison of versions 3 and 4). Every changed sentence of this part was read against its source: SE-02, SE-03, SE-05 (path, behaviour, evidence), SE-07 to SE-10, SE-14, SE-36, section 7.5, section 9 (SG-S022; own readings), IS-052, IS-069, the title of section 2.16 and the table of section 5 of the intent-sources file.
+- The two DIFF files hold every changed line (37 and 38 lines of the AUDIT, 4 and 4 of the intent-sources file, compared with an own comparison of versions 3 and 4). Every changed sentence of this part was read against its source: SE-02, SE-03, SE-05 (path, behaviour, evidence), SE-07 to SE-10, SE-14, SE-36, the header's sentence on the outside sources, section 7.5, section 9 (SG-S022; own readings), IS-052, IS-069, the title of section 2.16 and the table of section 5 of the intent-sources file.
 - The evening check runs from Monday to Friday, holidays included (deploy/cron/trading-system.cron L144-145; the program has no holiday test of its own for its start); the job on the crontab leaves holidays out (scripts/check_cron_drift.py L226-240). No program of the baseline compares installed units, hooks, ban or audit settings with the commit; no unit is installed as a link.
 - 76 records, 26 of them SE. The 45 ISSUE and UNKNOWN records have the eleven fields in order. Section 12: 45 rows; title, result, category and owner equal the records. Section 2.5: numbers and lists, found and examined, equal the category fields (23, 6, 6, 13, 18, 16). Section 2.2 leads each SG point and SG item to a record that holds it. Every record, statement and IS number that section 7 names exists.
 - Intent-sources file: 194 rows and 18 conflicts; "Cited by" of all rows equals the records.
 - Section 13.1, row SE: 13, 1, 12, 26, 0, 3, 8, 2, 1, 1: unchanged and right. Section 13.2, readings that depend on a tool: SE-01, SE-02, SE-04, SE-07: right.
 - Section 14.2: "33 rows" with IS-069 is right for the rows of this part; the figures on rounds 1 and 2 are unchanged and right. Section 14.3, points 6 to 9 for SE records. Sections 1.3, 2.4, 4, 7.4, 11.2 (KD-3 to KD-5) and 11.3 for the rows that name an SE record.
-- SG-S031 ("files that no check looks at") speaks of the monitor's own checks and needs no correction; the STUDY's section 7 names the audit rules and the monitor's list only.
+- SG-S031 ("files that no check looks at") speaks of the monitor's own checks and needs no correction; the STUDY's section 7.3 names the audit rules and the monitor's list only.
 - D-07: the changed text holds no value, address, fingerprint, account code or path of the machine.
 
 NOT CHECKED, AND WHY

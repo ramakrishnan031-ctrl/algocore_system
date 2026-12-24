@@ -1,6 +1,6 @@
 # A20 AUDIT: state (read this first after a restart)
 
-- 24-Dec-2026, 15:01 IST. M3 AUDIT, permitted by ChatGPT's PUSH VERIFIED for the STUDY commit 10ee3054 (sent by Rama 14:00 IST).
+- 24-Dec-2026, 16:16 IST (work was cut off by the usage limit from 15:12 to 16:12 IST; nothing was lost). M3 AUDIT, permitted by ChatGPT's PUSH VERIFIED for the STUDY commit 10ee3054 (sent by Rama 14:00 IST).
 - Model Opus 5.6, effort max (Rama, 14:03 IST). No helper so far. Rama is asked for the number of helpers, or none, for the check of the assembled AUDIT.
 - Save after every small part (Rama, 12:59, 13:02 and 14:03 IST): `cd /home/user/a20/audit/au && bash tools/ckpt.sh "message"` (scan first, push, compare with the remote).
 - Alarm 24-Dec-2026 16:15 IST stays set, never removed. During long work set the next one for the following 5-hour window.
@@ -15,11 +15,13 @@
   (IS-270 to IS-276) and the operator's documents (IS-280 to IS-282; A16 SD-14 keeps the finding on them).
 - Assembly: tools/build_audit.py WORK NEWREPO OUT -> out/A20_AUDIT_2026-12-24.md and out/evidence/A20_AUDIT_INTENT_SOURCES_2026-12-24.md.
   Templates in tpl/. Section 15.1 (the check) is still "TO BE WRITTEN after the check" (tpl/values.txt, CHECK).
+- Third check of all 62 records against the old code: finished 15:11 IST, 11 records made more exact, saved (0b9911f5).
 - Checks: tools/chk_q.py (quotations in the records), tools/chk_inh.py LEDGER (inherited items), builder's own lines (points, statements, rows not cited).
 
 ## What is left
-1. The check of the assembled AUDIT as Rama names it (helpers or none). If none: read the text again from the code to the text, not from the drafts.
-2. Write section 15.1. Rebuild, run all checks, scan.
+1. Rama's answer to the helpers card (asked 15:01 IST; options none / one / two). Nothing is sent to ChatGPT before it: D-72 (D3) wants it in the register.
+   Meanwhile everything that does not depend on it is prepared: the TCR 175th edits (pkg/tools/edits_tcr.py), the package and commit scripts, the request.
+2. If none: write section 15.1 (tpl/values.txt, CHECK) as Claude's own check. If one or two: write the briefs, one fixed SHA-256 list, own temporary branches.
 3. Package for ChatGPT's step-7 review: exact diff = AUDIT + sources file + TCR 175th (A20 Status up to date: STUDY commit approved by Rama 24-Dec-2026 13:56 IST,
    PUSH VERIFIED; effort max for the lead from 14:03 IST; Rama's answer on helpers). DR only if a decision is needed. Next free: D-73, OIR 96th, AFR 87th.
 4. Commit card to Rama only after ChatGPT's PASS. Then commit, push, fresh-clone check, report; ChatGPT's PUSH VERIFIED.

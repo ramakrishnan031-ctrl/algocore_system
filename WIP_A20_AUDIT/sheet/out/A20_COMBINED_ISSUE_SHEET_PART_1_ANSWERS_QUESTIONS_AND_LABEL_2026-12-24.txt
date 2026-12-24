@@ -1,0 +1,199 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A20 (PRE-FLIGHT ORCHESTRATION AND READINESS CHECKS): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 1 OF 2: HOW TO ANSWER, THE QUESTIONS, THE LABEL AND THE ANSWER FORM
+Date: 24-Dec-2026, DRAFT
+Prepared by: Claude (D-72, M4). First version, for ChatGPT's review. To be answered once ChatGPT has passed it.
+The two parts are one sheet and come together; nothing follows later.
+Source: A20_AUDIT_2026-12-24.md, as committed in algocore_system main (commit follows) (SHA-256 10925836...). It
+describes the old system at 970aabf3. Working material, not committed (D-17).
+
+What the sheet holds: 19 findings in 6 groups (part 2), 3 questions, 1 contested label and 3 items that cannot
+be established (this part).
+
+================================================================================================================
+1. HOW TO ANSWER (this is all you need to do)
+================================================================================================================
+
+A. Part 2: six groups of findings. For each group give one treatment:
+     T1 - Agree, and carry the findings forward as an input to the design of the new system (Phase 2).
+     T2 - Agree, but do not carry them forward.
+     T3 - Leave the treatment OPEN.
+   One answer for all is fine ("T1 for all groups"). To treat one finding differently, write its ID and the
+   treatment you want for it.
+B. Section 2 of this part: three questions. Pick one of the choices, answer in your own words, or say OPEN. You
+   said on 23-Dec-2026 that you prefer to answer the questions of A01 to A20 together in Phase 2; OPEN is a full
+   answer.
+C. Section 3 of this part: the label KNOWN DEFECT. Say Reading 1, Reading 2 or OPEN. OPEN is a full answer.
+D. Section 4 of this part: nothing to answer.
+Use the short form in section 7. Nothing is preselected.
+
+Nothing here repairs the old system, and nothing becomes a requirement of the new one by your answers. A
+treatment is your agreement on what happens with the finding; it does not finally accept the finding or its
+interpretation, and it changes no AUDIT result, label, owner or count, and no earlier topic's record.
+
+The six groups
+  G1  What the result of the morning check says: 3 findings
+  G2  What reaches you, and what stays hidden: 3 findings (question Q-02)
+  G3  The public address, a carried position, and the checks after a repair: 4 findings (question Q-03)
+  G4  What the checks look at, and what they leave out: 4 findings
+  G5  Whether the trading program has started today: 2 findings (question Q-01)
+  G6  The list of permitted repairs, texts that no longer fit, and the old script: 3 findings
+
+Words used in both parts
+  - morning check: the programs in `scripts/preflight/`, which look before the market opens whether the system
+    is ready. The old texts call them pre-flight.
+  - phase A, B, C: the three parts of the morning check, declared for 08:30, 09:14 and 09:15, Monday to Friday.
+    A declared time is no proof that something ran.
+  - check: one of the 64 questions that the phases ask. The AUDIT calls it a row and gives it a number.
+  - result of a check: PASS, WARN (a warning), FAIL, SKIPPED, or AUTOFIXED (repaired, and good when it was asked
+    again).
+  - critical: a check with the highest weight has failed; then the phase is critical.
+  - result file: the small file in which the morning check keeps the result of the day.
+  - report, message: what a phase writes about its own checks, and the e-mail or Telegram text that is made from
+    it.
+  - briefing: the report that is declared for 09:20 and shows one line on the morning check (topic A16).
+  - token: the broker's log-in permission of the day, kept in a file (topic A04).
+  - trading program: the main program of the old system, which takes the signals and places the orders.
+  - receiver: the part of the trading program that takes the signals from the scanner (topic A06).
+  - watchman: a service of the old system that watches the trading program (topic A15).
+  - delivery position, intraday position: one that may be held overnight, and one that is to be closed on the
+    same day.
+  - minor, latent: the AUDIT's words (its section 1.6). Minor: the case changes no order, exit, close, stored
+    status, capital figure or alert. Latent: it needs an input, a configuration, a wiring or a machine other
+    than the committed or documented one.
+
+Each finding is a short text in plain words, then its effect, then its result exactly as the AUDIT records it.
+The full record with code lines, sources and owner is in the AUDIT under the same ID (TR: section 5.2, NT: 6.2,
+CH: 7.2, FX: 8.2, LG: 9.2); where the short text and the AUDIT differ, the AUDIT counts. Whether any of these
+cases happened in live use is UNKNOWN / NOT ESTABLISHED, because nothing taken from the machine is in the
+project and the machine no longer exists.
+
+================================================================================================================
+2. THE THREE QUESTIONS
+================================================================================================================
+
+The question texts are the AUDIT's (section 12.1), word for word. They ask what was meant in the old system.
+Your answer is recorded as your statement, not as proof of what ran. The suggestion under each question is for
+the new system only (Phase 2 input, not approved) and answers no question about the old one.
+
+Q-01   Record: LG-02   Group: G5
+  "Phase A at 08:30: was it meant as the look before the trading program starts, as its texts of June 2026 say
+  ("while the trading app is DOWN"), or as a look at a machine on which the program already runs, as the
+  declared times give it and as texts of July and August 2026 know it?"
+  What the old system did: by the declared times the token is fetched at 08:15, a fresh token starts the trading
+  program, and phase A follows at 08:30. Which of these ran on a given day is not established.
+  Your choice (or your own words):
+    before the start  /  on a machine on which the program already runs  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Do both: one look at the machine before the program starts, and one at
+    the program after its planned start, each named for what it is.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+Q-02   Record: NT-01   Group: G2
+  "The message of 09:20: was it meant to hold the results of all three phases, as the word "consolidated", the
+  guide and the texts on the seven configuration rows say, or those of Phase C only, as the code sends it?"
+  What the old system did: the message of phase C holds its own three checks. Phases A and B send a message only
+  when they are critical.
+  Your choice (or your own words):
+    all three phases  /  phase C only  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Send one message before the market opens, with everything that was
+    looked at that morning and with what was not looked at.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+Q-03   Record: CH-04   Group: G3
+  "A delivery position that is carried overnight: was it meant to make the morning check critical, or was the
+  row meant for intraday positions only?"
+  What the old system did: the check counts every open trade, delivery or intraday, and fails when there is one.
+  Your choice (or your own words):
+    critical for a delivery position too  /  meant for intraday positions only  /  something else  /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Compare the positions held with those that the system expects to hold.
+    An expected delivery position is then normal, and an unexpected position is critical.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+================================================================================================================
+3. THE LABEL "KNOWN DEFECT": ONE CONTESTED READING
+================================================================================================================
+
+The label is given only when four conditions of the A01 AUDIT (section 1.6) all hold. It changes neither the
+finding nor its treatment. The AUDIT gives it to no A20 record. For one record the rule can be read in two ways;
+the AUDIT states both and takes no side, and no recommendation is made here. Reading 1 is the one without the
+label, Reading 2 the one with it.
+
+  KD-1  TR-01 (G1): the overall result in the result file, which each phase replaces with its own.
+        Reading 1 (no label): The second half of the comment in the code counts, "this phase's view". The code
+           does what is written, so it is not a known defect.
+        Reading 2 (label): The first half counts, "overall = worst across the phases run so far", together with
+           the question that the file is to answer, whether the system is "ready today". The code never
+           compares, so it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+================================================================================================================
+4. THE THREE ITEMS THAT CANNOT BE ESTABLISHED (not findings; no treatment; nothing to answer)
+================================================================================================================
+
+  NT-03  whether, when and with what result the phases ran, how long they took, and which messages went out.
+  CH-10  which values the checks met on the machine, and whether the packages that they need were there.
+  FX-04  whether the repairs could work on the machine, and whether one ever ran.
+
+They stay UNKNOWN / NOT ESTABLISHED, because nothing taken from the machine is in the project and the machine no
+longer exists. No recollection is asked for.
+
+================================================================================================================
+5. LEFT OPEN OR NOT ASKED HERE
+================================================================================================================
+
+  - Five conflicts of the old texts stay open without a question of their own. The AUDIT chooses no side (its
+    section 12.3). Each stands under its finding in part 2 with the words "Left open". There is nothing to
+    answer; if you want to say something on one of them, write its number (IC-..) and your words, and they are
+    recorded as your statement.
+      IC-02 (TR-02): what SKIPPED may stand for: "not applicable" only, or also "could not look".
+      IC-03 (TR-03): a warning that comes on every run: wanted, or a harm of its own (one stops reading it).
+      IC-06 (CH-07): the checks of the program's memory: one text places them in phase B, another says that they
+             were not built.
+      IC-08 (FX-01): the permitted repairs: on the database and the machine only, or also the cancelling of an
+             order and the clearing of a kill.
+      IC-09 (LG-03): the way to the broker: through the system's one broker file only, or also with a log-in of
+             the morning check's own.
+  - 10 entries of the Open Issues Register whose owner field names A20 stand there from earlier topics and are
+    not asked again; each keeps its status and owner: A01-15, A01-22, A03-10, A03-11, A03-17, A04-11, A04-13,
+    A04-28, A05-23, A06-10. The AUDIT, section 4.3, says what A20's files do and names the A20 record beside
+    each. The same holds for A03-04 to A03-06.
+  - What the briefing does with the result file is A16 CW-05 and stays there; TR-01 speaks of the program that
+    writes the file only.
+  - Two phases that write at the same time (A03 G-06), records that are dropped from the log (A03 G-25) and the
+    tables that the dashboard reads and nobody writes (A03 H-15) keep their results and owners.
+  - What the checks look at belongs to its own topic: the settings to A02, the database to A03, the token and
+    the broker to A04, the instrument list and the calendar to A05, the receiver to A06, the kill switch to A13,
+    the sending of the e-mail to A14, the dashboard and the watchman to A15, the declared times and the briefing
+    to A16, the services and packages to A17.
+  - Ten things that no check looks at, without an old text that asks the morning check for them (AUDIT, section
+    7.6), are observations and no findings: they get no treatment and no register entry. Among them are the
+    inner order of the database, the way from the scanner to the receiver, the names of the broker's credentials
+    and the log-in for the e-mail that carries the alerts. Each stays with its earlier record or its topic.
+  - Nothing here asks about an exposed credential, and none was looked for (D-07).
+  - The 42 matches, the inherited items and the points handed to other topics keep their records and owners.
+  - The notes on the STUDY (AUDIT, section 10) wait for the reconciled topic record.
+
+================================================================================================================
+6. WHAT HAPPENS WITH YOUR ANSWERS
+================================================================================================================
+
+  - Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.
+  - Then the register change is prepared: in the Audit Findings Register one line for each of the 22 records,
+    with the group's treatment repeated for each finding; in the Open Issues Register one entry for each
+    question or reading that you leave OPEN and each finding or group that you leave T3. The five conflicts of
+    section 5 get no entry; they go into the reconciled topic record as they stand. ChatGPT reviews its exact
+    diff and you approve the commit separately.
+  - Any effect of an answer on a record is settled in the reconciled topic record, after ChatGPT's review.
+
+================================================================================================================
+7. SHORT ANSWER FORM (copy, fill in, send)
+================================================================================================================
+
+Treatments: T1 / T2 / T3 for all 6 groups: ____     Different for: ________________________________
+Q-01 __________   Q-02 __________   Q-03 __________
+KD-1 ____
+
+END OF PART 1

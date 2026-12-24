@@ -2,7 +2,7 @@
 RECS defines CG = {"G1": text} (ChatGPT's recommendations) and CQ = {"Q-01": text} (its suggestions), word for word."""
 import re,sys,textwrap,collections,os,hashlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from data import G,REC,Q,KD,U
+from data import G,REC,Q,KD,U,IC
 DATE,OUTD,AP,SHA8,COMMIT=sys.argv[1:6]; CG={}; CQ={}
 if len(sys.argv)>6: exec(open(sys.argv[6],encoding='utf-8').read())
 raw=open(AP,'rb').read(); assert hashlib.sha256(raw).hexdigest().startswith(SHA8); A=raw.decode()
@@ -14,10 +14,12 @@ for l in s13.splitlines():
         c=[x.strip() for x in re.split(r'(?<!\\)\|',l)[1:-1]]; assert len(c)==7,c[0]; REG[c[0]]=dict(comp=c[1],title=c[2],res=c[3],cat=c[4],own=c[5],rama=c[6])
 ISS=[i for i in REG if REG[i]['res'].startswith('ISSUE')]; UNK=[i for i in REG if REG[i]['res'].startswith('UNKNOWN')]
 ids=[f[0] for g in G for f in g[3]]
-assert (len(REG),len(ISS),len(UNK))==(24,21,3) and sorted(ids)==sorted(ISS) and len(set(ids))==21 and sorted(U)==sorted(UNK),(len(REG),len(ISS),len(UNK),set(ISS)^set(ids))
+assert (len(REG),len(ISS),len(UNK))==(22,19,3) and sorted(ids)==sorted(ISS) and len(set(ids))==19 and sorted(U)==sorted(UNK),(len(REG),len(ISS),len(UNK),set(ISS)^set(ids))
 con=[i for i in ISS if 'contested' in REG[i]['res']]; assert sorted(con)==sorted(k[1] for k in KD) and len(con)==1
 grp={f[0]:g[0] for g in G for f in g[3]}; kdn={k[1]:k[0] for k in KD}
-s121=A[A.index('### 12.1 '):A.index('### 12.2 ')]; s122=A[A.index('### 12.2 '):A.index('### 12.3 ')]; s123=A[A.index('### 12.3 '):A.index('\n## 13. ')]
+s121=A[A.index('### 12.1 '):A.index('### 12.2 ')]; s122=A[A.index('### 12.2 '):A.index('### 12.3 ')]; s123=A[A.index('### 12.3 '):A.index('### 12.4 ')]
+for i,(c,x) in IC.items(): assert f'({i})' in s123 and c in s123 and c in REG[i]['rama'],i
+assert len(IC)==5 and sorted(i for i in REG if 'section 12.3' in REG[i]['rama'])==sorted(IC)
 for k in KD: assert f'**{k[0]} ({k[1]}).**' in s122,k[0]
 s43=A[A.index('### 4.3 '):A.index('### 4.4 ')]; OPENI=re.findall(r'(?m)^\| (A\d\d-\d\d) \|',s43); assert len(OPENI)==10
 W=112
@@ -85,17 +87,20 @@ for k,i,t,r1,r2 in KD:
 H('4. THE THREE ITEMS THAT CANNOT BE ESTABLISHED (not findings; no treatment; nothing to answer)')
 for i in UNK: p(w(f'{i}  {U[i]}','  ','         '))
 p(''); p(w('They stay UNKNOWN / NOT ESTABLISHED, because nothing taken from the machine is in the project and the machine no longer exists. No recollection is asked for.'))
-H('5. NOT ASKED HERE')
+H('5. LEFT OPEN OR NOT ASKED HERE')
+p(w('Five conflicts of the old texts stay open without a question of their own. The AUDIT chooses no side (its section 12.3). Each stands under its finding in part 2 with the words "Left open". There is nothing to answer; if you want to say something on one of them, write its number (IC-..) and your words, and they are recorded as your statement.','  - ','    '))
+for i in IC: p(w(f'{IC[i][0]} ({i}): {IC[i][1]}','      ','             '))
 for l in [f'{len(OPENI)} entries of the Open Issues Register whose owner field names A20 stand there from earlier topics and are not asked again; each keeps its status and owner: '+', '.join(OPENI)+'. The AUDIT, section 4.3, says what A20\'s files do and names the A20 record beside each. The same holds for A03-04 to A03-06.',
  'What the briefing does with the result file is A16 CW-05 and stays there; TR-01 speaks of the program that writes the file only.',
  'Two phases that write at the same time (A03 G-06), records that are dropped from the log (A03 G-25) and the tables that the dashboard reads and nobody writes (A03 H-15) keep their results and owners.',
  'What the checks look at belongs to its own topic: the settings to A02, the database to A03, the token and the broker to A04, the instrument list and the calendar to A05, the receiver to A06, the kill switch to A13, the sending of the e-mail to A14, the dashboard and the watchman to A15, the declared times and the briefing to A16, the services and packages to A17.',
+ 'Ten things that no check looks at, without an old text that asks the morning check for them (AUDIT, section 7.6), are observations and no findings: they get no treatment and no register entry. Among them are the inner order of the database, the way from the scanner to the receiver, the names of the broker\'s credentials and the log-in for the e-mail that carries the alerts. Each stays with its earlier record or its topic.',
  'Nothing here asks about an exposed credential, and none was looked for (D-07).',
- 'The 38 matches, the inherited items and the points handed to other topics keep their records and owners.',
+ 'The 42 matches, the inherited items and the points handed to other topics keep their records and owners.',
  'The notes on the STUDY (AUDIT, section 10) wait for the reconciled topic record.']: p(w(l,'  - ','    '))
 H('6. WHAT HAPPENS WITH YOUR ANSWERS')
 for l in ['Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.',
- f'Then the register change is prepared: in the Audit Findings Register one line for each of the {len(REG)} records, with the group\'s treatment repeated for each finding; in the Open Issues Register one entry for each question or reading that you leave OPEN and each finding or group that you leave T3. ChatGPT reviews its exact diff and you approve the commit separately.',
+ f'Then the register change is prepared: in the Audit Findings Register one line for each of the {len(REG)} records, with the group\'s treatment repeated for each finding; in the Open Issues Register one entry for each question or reading that you leave OPEN and each finding or group that you leave T3. The five conflicts of section 5 get no entry; they go into the reconciled topic record as they stand. ChatGPT reviews its exact diff and you approve the commit separately.',
  'Any effect of an answer on a record is settled in the reconciled topic record, after ChatGPT\'s review.']: p(w(l,'  - ','    '))
 H('7. SHORT ANSWER FORM (copy, fill in, send)')
 p('Treatments: T1 / T2 / T3 for all 6 groups: ____     Different for: ________________________________')
@@ -108,7 +113,9 @@ for g,t,q,F in G:
     p(''); p('-'*W); p(f'{g} - {t}'); p(f'      {len(F)} findings'+(f'; question {q}' if q else '')); p('-'*W)
     for i,a,b in F:
         r=REG[i]['res']+(f' [{kdn[i]}]' if i in kdn else '')
-        p(w(f'{i}  {a}','  ','         ')); p(w(f'Effect: {b}','         ')); p(w(f'AUDIT result: {r}.','         ')); p('')
+        p(w(f'{i}  {a}','  ','         ')); p(w(f'Effect: {b}','         ')); 
+        if i in IC: p(w(f'Left open ({IC[i][0]}): {IC[i][1]}','         '))
+        p(w(f'AUDIT result: {r}.','         ')); p('')
     p('  Claude\'s recommendation (for the new system only)'); p(w(REC[g],'    '))
     p('  ChatGPT\'s recommendation (for the new system only)')
     if CG: p(w(CG[g],'    ')); p('    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.')
@@ -122,9 +129,11 @@ pl={f[0]:(f[1],f[2]) for g in G for f in g[3]}
 T=['A20 COMBINED ISSUE SHEET - TRACE TABLE FOR CHATGPT\'S REVIEW (not for Rama)',f'Date: {DATE}',w(f'For each of the {len(REG)} records: the AUDIT\'s own title, result and owner (section 13, as committed in {COMMIT}) and the sheet\'s plain text, side by side; then the AUDIT\'s text of the contested reading (section 12.2).'),'']
 for i in REG:
     T.append(f'{i} | {grp.get(i,"part 1, section 4")} | {REG[i]["res"]}'); T.append(w(REG[i]['title'].replace('`',''),'  AUDIT: ','         ')); T.append(w(REG[i]['own'].replace('`',''),'  OWNER: ','         '))
-    T.append(w((pl[i][0]+' // '+pl[i][1]) if i in pl else U[i],'  SHEET: ','         ')); T.append('')
+    T.append(w((pl[i][0]+' // '+pl[i][1]) if i in pl else U[i],'  SHEET: ','         '))
+    if i in IC: T.append(w(f'{IC[i][0]}: {IC[i][1]}','  LEFT OPEN: ','         '))
+    T.append('')
 for l in s122.splitlines():
     if l.startswith('- **KD-'): T.append(w('AUDIT 12.2: '+l[2:].replace('**',''),'  ','         '))
-T.append(''); T.append(w(f'SUMMARY: records {len(REG)}; ISSUE {len(ISS)} (each in exactly one group); UNKNOWN / NOT ESTABLISHED {len(UNK)}; groups {len(G)} ('+', '.join(str(len(g[3])) for g in G)+f'); KNOWN DEFECT given 0, contested {len(con)}; minor {sum("minor" in REG[i]["res"] for i in ISS)}, latent {sum("latent" in REG[i]["res"] for i in ISS)}; questions {len(Q)}; open items not asked again {len(OPENI)}')); T.append('END')
+T.append(''); T.append(w(f'SUMMARY: records {len(REG)}; ISSUE {len(ISS)} (each in exactly one group); UNKNOWN / NOT ESTABLISHED {len(UNK)}; groups {len(G)} ('+', '.join(str(len(g[3])) for g in G)+f'); KNOWN DEFECT given 0, contested {len(con)}; minor {sum("minor" in REG[i]["res"] for i in ISS)}, latent {sum("latent" in REG[i]["res"] for i in ISS)}; questions {len(Q)}; open items not asked again {len(OPENI)}; conflicts shown as left open {len(IC)}')); T.append('END')
 open(os.path.join(OUTD,'A20_COMBINED_ISSUE_SHEET_TRACE_TABLE_FOR_CHATGPT_2026-12-24.txt'),'w',encoding='utf-8').write('\n'.join(T)+'\n')
 print(T[-2]); print('max width',max(len(y) for z in (P1,P2,T) for x in z for y in x.split('\n')),'lines',len(P1),len(P2),len(T))

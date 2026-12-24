@@ -1,0 +1,236 @@
+A20 COMBINED ISSUE SHEET - TRACE TABLE FOR CHATGPT'S REVIEW (not for Rama)
+Date: 24-Dec-2026, DRAFT
+For each of the 22 records: the AUDIT's own title, result and owner (section 13, as committed in (commit
+follows)) and the sheet's plain text, side by side; then the AUDIT's text of the contested reading (section
+12.2).
+
+TR-01 | G1 | ISSUE; KNOWN DEFECT contested
+  AUDIT: The result file holds no result of the day: each phase that writes replaces the overall status, the
+         counts and both lists with its own, so a critical failure of one phase is gone from them once another
+         phase has written a better result
+  OWNER: A20
+  SHEET: Each phase writes the overall result, the counts and the two lists into one file and replaces what
+         stood there; it compares nothing. When phase A was critical and a phase without a finding writes after
+         it, the file says READY with 0 critical. An entry for each phase remains, without a text. // The stored
+         result can be better than the morning was. The briefing, declared for 09:20, shows the values of
+         whichever phase wrote last before it read the file. The critical phase's own alert, if it was sent, is
+         not touched.
+
+TR-02 | G1 | ISSUE
+  AUDIT: "SKIPPED" is defined as "not applicable", but checks also use it for "could not look"; a skipped check
+         changes nothing in the result, and the result file does not say that it was skipped
+  OWNER: A20
+  SHEET: The result SKIPPED is defined as "not applicable", but checks also give it when they could not look,
+         for example when the clock or the broker could not be asked. For the checks named here the old texts
+         want it so; the finding is not that they answer SKIPPED, but that it does not show in the overall
+         result or in the result file. A phase in which every check was skipped counts as READY. // READY can
+         stand for a morning on which neither the clock nor the broker was looked at. The number of skipped
+         checks stands in the report only.
+  LEFT OPEN: IC-02: what SKIPPED may stand for: "not applicable" only, or also "could not look".
+
+TR-03 | G1 | ISSUE
+  AUDIT: At its declared time and with the committed files Phase A cannot be READY: two rows warn on every run,
+         one because the refresh it waits for is declared half an hour later, one because strategies for rising
+         prices exist
+  OWNER: A20
+  SHEET: At its declared time and with the committed files phase A cannot be better than READY WITH WARNINGS:
+         one check warns because the refresh of the instrument list is declared half an hour later, another
+         because strategies for rising prices exist. Each warning by itself is wanted by the old texts, and
+         neither alone is called a fault; the finding is what the two do together. // By the status a new
+         warning cannot be told from these two; one has to read the list. On a morning without a critical check
+         no message carries the warnings.
+  LEFT OPEN: IC-03: a warning that comes on every run: wanted, or a harm of its own (one stops reading it).
+
+NT-01 | G2 | ISSUE
+  AUDIT: The "09:20 final consolidated report" consolidates nothing: it holds the three signal checks of Phase
+         C, so warnings of Phases A and B, the seven Config Sanity rows among them, stand in no message unless
+         their own phase is critical
+  OWNER: A20; A02 (the guide's passage on the auditor); A16 (the banner)
+  SHEET: The guide says that the message of 09:20 shows the seven rows on the settings ("Config Sanity") every
+         morning. By the code each message holds only the checks of its own phase, and the message of phase C
+         holds three checks on the signals. The seven rows belong to phase A, which sends a message only when it
+         is critical. // On a morning on which phase A is not critical, a warning on a setting, for example a
+         deleted name that came back, reaches nobody who does not open the log. The message of phase C can say
+         READY also when phase A was critical that morning.
+
+NT-02 | G2 | ISSUE
+  AUDIT: "A buggy check can NEVER crash the whole pre-flight" holds for the first look only: an error in the
+         second look after a repair, or while the check files are loaded, ends the phase without report, result
+         file and message
+  OWNER: A20
+  SHEET: The old texts say that a check with a fault in it can never stop the whole morning check. That holds
+         for the first look only. When a check that has a repair ends with an error again in the second look,
+         after the repair, the phase ends there: no result file, no report, no message. When one of the check
+         files cannot be loaded, every phase ends in this way before its first check. // By the code a database
+         file that is damaged so far that it is no longer taken for a database is such a case: phase A then
+         reports nothing of what it found. Of a declared run the error text in the log and the end code are
+         left, of a phase that the trading program started nothing.
+
+NT-03 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Whether, when and with what result the phases ran, how long they took and which messages went out
+  OWNER: A20; A16 (the installed table); A14 (the sending)
+  SHEET: whether, when and with what result the phases ran, how long they took, and which messages went out.
+
+CH-01 | G4 | ISSUE
+  AUDIT: The four questions to the broker are skipped when the session could not be made, also on a morning on
+         which the token is good; after a repaired token no row asks the broker with the new one
+  OWNER: A20; A04 (the token and the names of the credentials)
+  SHEET: The four questions to the broker (profile, margin, funds, orders) are skipped whenever no session could
+         be made, and the text always blames the token. The session is made once, at the start; after a repaired
+         token no check asks the broker with the new one. // The only checks that show that the broker accepts
+         the log-in, and that money is there, can be absent for the whole day. When the token file is of today
+         but holds no token, or the broker's key is not set on the machine, nothing in phase A fails; four
+         checks are skipped. (By the committed files the name of the key is right.)
+
+CH-02 | G3 | ISSUE
+  AUDIT: When the public address cannot be found out, the function answers with a sentence, and the check takes
+         the sentence for an address: it reports a change, or stores the sentence as the known address
+  OWNER: A20; A04 (the function, which is a MATCH for its own text)
+  SHEET: When the public address of the machine cannot be found out, the function answers with a sentence, and
+         the check takes this sentence for an address. With a stored address it reports a change, which is
+         critical; without one it stores the sentence as the known address. // A false critical message that
+         tells you to put a sentence into the broker's list. Once the sentence is stored, every later run that
+         finds an address is critical.
+
+CH-03 | G3 | ISSUE
+  AUDIT: After a real change of the public address the check fails on every later run, because the new address
+         is never stored and no text says how the alarm ends
+  OWNER: A20
+  SHEET: The check on the public address stores the first address that it finds and never a later one. After a
+         real change it fails on every run of phases A and B, also after the broker's list has been corrected,
+         until the old address is back or somebody changes or removes the stored file. No text tells you so. //
+         Critical messages for a cause that may be gone; and by the status a second, real change cannot be told
+         from the first.
+
+CH-04 | G3 | ISSUE
+  AUDIT: A delivery position carried overnight, which the system trades by design, makes every run of Phase A
+         critical and can make the cash check of Phase B critical
+  OWNER: A20; A09 (the split and the margin); A12 (what the evening leaves open)
+  SHEET: By the committed settings the old system may carry up to three delivery positions overnight. The check
+         of phase A counts every open trade and does not ask whether it is a delivery position, so one of them
+         makes every run of phase A critical until it is sold. The check of the opening cash in phase B can fail
+         too, when the cash of the morning is not larger than the money in such a position. // A critical
+         message on a normal morning. It stops no trade; the harm is that one gets used to false alarms.
+
+CH-06 | G4 | ISSUE
+  AUDIT: The check of the program's numbers passes with zeros when the program could not read them
+  OWNER: A20; A15 (the metrics answer)
+  SHEET: A check of phase B asks the running program for its numbers of the day. The program answers "good" also
+         when it could not read them, and leaves the numbers at zero. The check looks at nothing but that
+         "good", so it passes and can report 0 signals and 0 open positions that nobody read. // A check with
+         the highest weight stays green although the numbers could not be read. The check beside it, on the
+         program's health, turns red when the database cannot be read at all, but not when only one of the other
+         questions to it fails.
+
+CH-07 | G4 | ISSUE
+  AUDIT: Checks that the texts place in Phase B do not exist: those of the program's memory and that of the
+         watchman service
+  OWNER: A20; A15 (the watchman)
+  SHEET: The old texts place two things in phase B that no check does: a look at the program's memory (the brake
+         on entries, the money set aside, stuck signals), and a look at the watchman service. Phase B asks for
+         the trading service alone. // A watchman that is not running gives no line and no warning in the report
+         of 09:14, although the text says that it is checked there. Two old notes, of 03-Jul and 03-Sep-2026,
+         say that this service ended without an error at its start at 08:15; they are no proof of what ran.
+  LEFT OPEN: IC-06: the checks of the program's memory: one text places them in phase B, another says that they
+         were not built.
+
+CH-08 | G5 | ISSUE
+  AUDIT: The rows on running programs show a sign of life, not a start of today: a trading program left from the
+         day before passes, and a service that is started over and over can pass
+  OWNER: A20; A01 (the start and its opening line); A17 (the units)
+  SHEET: The checks on running programs ask whether a program is alive, not whether it was started today. A
+         trading program left from the day before passes, and a service that is started over and over can pass.
+         When the program of the day before is still running, only the two checks that need the opening line of
+         today give a warning. // On such a morning the checks on the service, on its health and on its numbers
+         can be green, and the only signs are two warnings, the first of which gives another reason.
+
+CH-09 | G4 | ISSUE, latent
+  AUDIT: When the calendar file of the year is missing, the check of the instrument file raises an error instead
+         of falling back to calendar days as its text says
+  OWNER: A20; A05 (the calendar file and its reader)
+  SHEET: When the calendar file of the year is missing and the instrument list is of an earlier day, the check
+         of that list ends with an error, although its text says that it then counts calendar days. // Phase A
+         then ends without a message (NT-02), unless its repair brings a list of today within 30 seconds. It
+         takes a year whose file was not added; the old system holds the file of 2026. Without it the trading
+         program does not start either (A02 L-01).
+
+CH-10 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Which values the checks met on the machine, and whether the packages they need were there
+  OWNER: A20; A17 (the packages)
+  SHEET: which values the checks met on the machine, and whether the packages that they need were there.
+
+FX-01 | G6 | ISSUE, minor
+  AUDIT: The list of permitted repairs allows the cancelling of an order and the clearing of a kill, which no
+         check carries out, and a critical message promises the first
+  OWNER: A20; A13 (the clearing of a kill); A04 (the cancel)
+  SHEET: The fixed list of permitted repairs also allows the cancelling of an order and the clearing of a kill,
+         which no check carries out. The text of one critical check points to the first of them as if it were to
+         come. // Nothing happens by it. A later check that names one of the two would be allowed to act without
+         a change of the list.
+  LEFT OPEN: IC-08: the permitted repairs: on the database and the machine only, or also the cancelling of an
+         order and the clearing of a kill.
+
+FX-02 | G3 | ISSUE
+  AUDIT: After a repair only the repaired check is asked again; the rows before and after it keep their first
+         answer, so a phase stays critical for a fault that was put right
+  OWNER: A20; A04 (the token's file and its clean-up)
+  SHEET: After a repair only the repaired check is asked again. By the declared lines the token file is removed
+         at 05:00 and fetched anew at 08:15; when that fetch fails, the file is missing at 08:30. The repair of
+         phase A may then bring it, but the check before it, whether the file is there, keeps its first answer.
+         // Phase A stays critical, and its message says that the token file is missing although it is there by
+         then. The status is the same as on a morning on which the repair failed. Phase B asks for the token
+         again.
+
+FX-04 | part 1, section 4 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Whether the repairs could work on the machine, and whether one ever ran
+  OWNER: A20; A17 (the account's rights); A16 (the lines)
+  SHEET: whether the repairs could work on the machine, and whether one ever ran.
+
+LG-01 | G2 | ISSUE
+  AUDIT: Errors that the pre-flight catches leave a bare word in the log and nowhere their reason, that of an
+         alert that could not be written among them
+  OWNER: A20; A15 (the logger)
+  SHEET: When the morning check meets an error of its own, for example when the alert file of a critical phase
+         cannot be written, its log gets one bare word for it and not the reason. (That records below the level
+         of a warning are dropped is already counted in A03 G-25 and stays there.) // That a critical alert was
+         not written shows only in one word of a log that no program reads. The program ends with the code for
+         success, and the result file does not say it.
+
+LG-02 | G5 | ISSUE
+  AUDIT: Phase A is written as the look before the program starts, but it is declared for 08:30, after the fetch
+         of the token that is declared for 08:15 and starts the program; it does not ask whether that start took
+         place, and two of its texts speak of a start still to come
+  OWNER: A20; A16 (the declared times); A01 and A04 (the start after the token)
+  SHEET: Phase A was written as the look before the trading program starts, but it is declared for 08:30, after
+         the fetch of the token that is declared for 08:15 and starts the program. It does not ask whether that
+         start took place, and two of its texts speak of a start still to come. // By the declared times the
+         morning check does not name a failed start for about an hour, until phase B at 09:14. The two signs of
+         it that phase A has are written as harmless.
+
+LG-03 | G6 | ISSUE, minor
+  AUDIT: Texts of the pre-flight that the code has left behind or never followed, names that promise more than
+         the check does, and fields that nobody reads
+  OWNER: A20; A16 (the sender's title)
+  SHEET: Some texts in the files of the morning check do not fit the code any more or never did; some names
+         promise more than the check does; and some fields are read by nothing. // No result changes. Whoever
+         reads the head of a file or the name of a check learns something that is not so.
+  LEFT OPEN: IC-09: the way to the broker: through the system's one broker file only, or also with a log-in of
+         the morning check's own.
+
+LG-04 | G6 | ISSUE, minor
+  AUDIT: The predecessor script was to be deleted after 23-Jun-2026 and is still in the repository; if it is
+         started, it opens the database in the way that the new check was written to avoid
+  OWNER: A20; A03 (the way of opening, D-05, kept)
+  SHEET: The older script that the morning check replaced was to be deleted after 23-Jun-2026 and is still in
+         the repository. No declared time, program or service starts it. If a person starts it, it opens the
+         database in the way that the new check was written to avoid. // None as long as nobody starts it.
+
+  AUDIT 12.2: KD-1 (TR-01). The overall status in the result file, which each phase replaces with its own. If
+         the comment's first half counts ("overall = worst across the phases run so far"), together with the
+         question that the file is to answer, whether the system is "ready today": KNOWN DEFECT (provisional).
+         If its second half counts ("this phase's view"): no label.
+
+SUMMARY: records 22; ISSUE 19 (each in exactly one group); UNKNOWN / NOT ESTABLISHED 3; groups 6 (3, 3, 4, 4, 2,
+3); KNOWN DEFECT given 0, contested 1; minor 3, latent 1; questions 3; open items not asked again 10; conflicts
+shown as left open 5
+END

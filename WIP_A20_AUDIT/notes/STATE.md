@@ -117,3 +117,7 @@
 ## Closure pushed (24-Dec-2026, 20:07 IST)
 - ChatGPT's PASS and Rama's go-ahead 20:06 IST; closure commit 3bca834781b41ec4bb2bbf5c31d18292a0b0c551 pushed 20:06 IST, K0 to K9 and F0 to F6 PASS; report 0da02181 sent. Waiting for PUSH VERIFIED (then A20 is CLOSED).
 - Sources refresh built in m5/sources_refresh/ of the project folder (7 files and the list); send only after PUSH VERIFIED. Lessons: /home/user/a20/lessons.
+
+## A20 CLOSED (24-Dec-2026, 20:20 IST)
+- ChatGPT's PUSH VERIFIED for 3bca8347 arrived 20:20 IST (picture). Sources refresh sent in two messages 20:21 IST. Start note for A18: /mnt/project-files/a18/opening/. Lessons branch 419ffadc.
+- Open: Rama's confirmation of the swap; the side point on the provenance sentence (A12, A13, A16, A17).

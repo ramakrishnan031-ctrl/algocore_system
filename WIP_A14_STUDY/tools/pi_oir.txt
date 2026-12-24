@@ -1,0 +1,15 @@
+A01-05|The message on a holiday is MAIN's own request and passes neither A14's code nor the switch.|CS 2.1 (L264-285); NS-S013
+A01-10|The self-test goes out in a thread of its own, once per start, and not again after a failure.|CM-S021, CM-S023
+A02-14|The same 33 places, and a table of what a factory notifier lacks.|NS-S003, NS-S005, NS-S007
+A03-04|Each refusal writes a new file; more than three waiting files go out as one digest.|SW-S001, SW-S023
+A03-08|No declared job and no program removes `.failed` and `.reason` files.|SW-S062, SW-S063
+A03-11|The J-18 part: the store writes the file, in the folder of the database; the watcher mails it.|CS 2.2 (L345); CS-S070
+A03-45|The two evening reports of today go by alert file (e-mail) and by Telegram. The agreed input on a new report is for Phase 2 and is not raised again.|CS 2.4 (OFF; `system_manager.py`)
+A03-49|The drill gives no job alert.|CM-S002, CM-S012
+A04-23|The message of the force close: a WARNING, after the soft kill.|CS 2.1 (L704)
+A05-03|No call site for a symbol that is missing in the cache.|CS 2.2
+A05-09|The feed has no notifier; its loss reaches the operator through MAIN's callback.|CS-S040, CS-S061
+A05-46|The alert of the job's end is the only one.|CS-S041; CM-S005
+A05-50|The job is not critical: its SUCCESS gives no alert.|CM-S002, CM-S008
+A05-51|As A05-50.|CM-S002, CM-S008
+A05-53|The job alert speaks of a failed fetch only, never of a finished one.|CM-S002, CM-S003

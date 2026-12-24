@@ -43,7 +43,7 @@
 | `capital/strategy_governor.py` | 196 | `d17193c5` | A09 | L175-181 | alert call sites | CS 2.2, 3 |
 | `config/cron_registry.yaml` (REG) | 767 | `42ff6381` | A16 | L8-21, L82-96, L212-229 | which jobs are critical or alert on their own | NS 8; SW 6, 7; SR 1 |
 | `config/system_config.yaml` (SYC) | 753 | `bf742ae5` | A02 | L59, L90-96, L361, L387, L396-409, L419-447 | the alert settings and the MIS times | NS 3, 6; CM 2; CS 4; SR 3, 8 |
-| `core/config_loader.py` (CFL) | 2,516 | `8635bca7` | A02 | L217, L902-949, L963-968, L998-1003, L1108-1123, L2441-2516 | classes of the alert settings | NS 8; SW 2, 5, 7; SR 5 |
+| `core/config_loader.py` (CFL) | 2,516 | `8635bca7` | A02 | L217, L902-949, L963-968, L998-1003, L1108-1123, L2441-2516 | classes of the alert settings | NS 8; SW 2, 5, 7, 9; SR 5 |
 | `core/effect_telemetry.py` | 320 | `2e982794` | A15 | L212 | alert call site | CS 2.2 |
 | `core/evidence_contract.py` | 700 | `29fb84bc` | A15 | L342-354 | alert call sites | CS 2.2, 3 |
 | `core/logger.py` (LOG) | 472 | `8b79114a` | A15 | L179-219, L399-421 | log files; hands nothing to the alert code | NS 4; SR 1 |
@@ -53,7 +53,7 @@
 | `data/live_feed.py` | 790 | `10ebd00e` | A05 | L129, L398, L458, L484-496 | alert call sites | NS 7; CS 2.2, 3, 4, 9; SR 8 |
 | `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L16-31 | removal of traces; folder and variables of the jobs | SW 6; SR 1 |
 | `deploy/token_watcher.sh` | 191 | `000a3769` | A04 | L73-98 | alert call sites | NS 1; CS 1, 2.5, 7 |
-| `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L227-232, L264-285, L347, L674, L704, L782, L832, L926, L1434, L1459, L1527-1556, L2098-2150, L2178, L2617-2642, L2668, L3323-3327, L3343-3357, L3376-3378, L4039 | makes the notifier, wires its users, own holiday message, alert sites | NS 1, 2, 4, 6, 7; CM 2, 4; CS 1, 4, 5, 6, 7; SR 8 |
+| `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L227-232, L264-285, L347-351, L674, L704, L782, L832, L926, L1434, L1459, L1527-1556, L2098-2150, L2178, L2617-2642, L2668, L3323-3327, L3343-3357, L3376-3378, L4039 | makes the notifier, wires its users, own holiday message, alert sites | NS 1, 2, 4, 6, 7; CM 2, 4; CS 1, 4, 5, 6, 7; SR 8 |
 | `ops/control_tower/reporter.py` | 165 | `18ab774e` | A15 | L55 | alert call site | CS 2.5 |
 | `ops/control_tower/runner.py` | 137 | `4fac8c1f` | A15 | L92 | its log set-up writes no fields | NS 4 |
 | `ops_dashboard/backend/api/system.py` | 141 | `893c1ac7` | A15 | L70-99, L125-141 | the alerts page's data | SR 1, 2, 3 |
@@ -87,7 +87,7 @@
 | `scripts/check_cron_drift.py` | 244 | `ef206bb1` | A16 | L206-208 | alert call sites | NS 1; CS 2.4 |
 | `scripts/compute_strategy_metrics.py` | 352 | `c081a0a8` | A07 | L8-9, L218-219, L322, L341 | alert call sites | CM 1; CS 2.4, 3, 9 |
 | `scripts/copy_gate.py` | 364 | `e2aad00a` | A17 | L286-299, L355 | alert call sites | NS 4; CS 2.4, 6, 7 |
-| `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L154-170, L764, L800-804, L845-850 | alert call sites | SW 4, 5; CS 2.4, 3, 6; SR 4 |
+| `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L154-170, L208-266, L588-617, L656-663, L682-745, L764, L800-804, L845-850 | alert call sites | SW 4, 5; CS 2.4, 3, 6; SR 4 |
 | `scripts/cron_watchdog.py` | 77 | `adb771fa` | A16 | L60, L72 | alert call sites | CS 2.4, 6, 7 |
 | `scripts/deploy_assert.py` | 99 | `a9bde5f8` | A17 | L70-75 | names the marker of the watcher | SW 4; SR 4 |
 | `scripts/disk_monitor.py` | 212 | `054168b0` | A15 | L174 | alert call site | CS 2.4 |
@@ -118,7 +118,7 @@
 | `scripts/refresh_instruments.py` | 446 | `2002a24b` | A05 | L275-280, L410, L435 | alert call sites | CM 1; CS 2.4, 3, 9 |
 | `scripts/request_copy.py` | 137 | `cfa08823` | A17 | L58, L75, L91, L110 | alert call sites | CS 2.4 |
 | `scripts/security_monitor.py` | 1,403 | `42ebed04` | A17 | L1205-1219, L1347 | alert call sites | NS 4; CS 2.4, 6, 7 |
-| `scripts/strategy_registry_officer.py` | 305 | `c013518b` | A07 | L201, L210, L295 | alert call sites | CM 1; CS 2.4, 6 |
+| `scripts/strategy_registry_officer.py` | 305 | `c013518b` | A07 | L201, L210-213, L295 | alert call sites | CM 1; CS 2.4, 6 |
 | `scripts/system_manager.py` | 1,355 | `04e776e6` | A15 | L480-486, L926-932 | counts pending files; own alert site | SW 7; CS 2.4, 6 |
 | `scripts/trade_journal.py` | 180 | `59309f9a` | A15 | L169 | a job whose end goes to CRA | CM 1 |
 | `signals/signal_processor.py` | 2,703 | `7fab0a02` | A06 | L545, L1225-1227 | alert call sites | CS 2.3, 3, 4, 7 |

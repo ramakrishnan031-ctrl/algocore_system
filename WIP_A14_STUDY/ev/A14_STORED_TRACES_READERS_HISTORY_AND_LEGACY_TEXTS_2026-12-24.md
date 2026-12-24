@@ -20,7 +20,7 @@
 | `critical_alert_*.flag` | CRT | whole text of a waiting CRITICAL alert or report | no limit | AW; counts in section 4 |
 | `critical_alert_*.delivered` | AW | the same, after the e-mail | 7 days (CRON L31; REG L82-96) | nothing |
 | `critical_alert_*.failed` and `.reason` | AW | the same, given up; the reason | no limit, no job | nothing (SW-S063) |
-| marker `alert_watcher_degraded.json` | AW | mail way refused since the latest pass | removed by AW | three programs (SW-S036) |
+| marker `alert_watcher_degraded.json` | AW | mail way refused in the latest pass | removed by AW | two programs (SW-S036) |
 | `logs/alert_watcher_<date>.log` | AW | one line per action, without fields | the newest 7 dated files | general log viewer |
 | table `telegram_alerts` | nothing (section 2) | – | – | dashboard |
 
@@ -40,7 +40,7 @@
 ## 3. What the dashboard shows of alerts
 
 - SR-S020 FACT, the Alerts page: the empty table, the last 50 lines of the failed-alerts log, and the number of `.flag` files as a banner (`api/system.py` L125-141; `readers/host_reader.py` L356-369). It does not show `.failed` files, the marker of the mail way or the records `alert_send`.
-- SR-S021 FACT, a setting that does not exist: the Controls page and the Operations data read `alerts.telegram_enabled` (`services/controls.py` L293, L327-329; `services/operations.py` L53; `templates/controls.html` L163-164). The committed key is `alerts.telegram.enabled` (SYC L387). The value is therefore always empty and the page shows "UNKNOWN" for the alert state. A test of the dashboard expects this ("honest -- not in snapshot", `ops_dashboard/tests/test_g5d_operations.py` L26).
+- SR-S021 FACT, a setting that does not exist: the Controls page and the Operations data read `alerts.telegram_enabled` (`services/controls.py` L293, L327-329; `services/operations.py` L53; `templates/controls.html` L163-164). The committed key is `alerts.telegram.enabled` (SYC L387). The value is therefore always empty and the page shows "UNKNOWN" for the alert state (A02, K-17). A test of the dashboard expects this ("honest -- not in snapshot", `ops_dashboard/tests/test_g5d_operations.py` L26).
 - SR-S022 FACT: the general log viewer opens any file directly in `logs/` and can filter by words (`readers/log_reader.py` L30-57; `api/system.py` L70-99). The System Logs screen reads only `system_`, `reconciler_` and `trades_` files and leaves out the failed-alerts log on purpose (`readers/log_reader.py` L128-175).
 - SR-S023 FACT: the unit `alert-watcher.service` is in the dashboard's list of units (`ops_dashboard/backend/config/gui_config.yaml` L53-59). What the dashboard does with these data is A15's.
 
@@ -55,11 +55,11 @@
 | pre-flight, `checks/config_integrity.py` L27-63 | names `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHANNEL_PRIMARY` set | missing | CRITICAL |
 | monitoring canary (A15), L75-122 | sign-in at the mail server with the watcher's settings; the bot's token; the marker; number of `.flag` files | more than 20 files | a path counts as failed |
 | system manager (A15), L480-486 | number of `.flag` files | more than 0 | warning line in the evening report |
-| briefing of the cron officer (A16), OFF L154-170 | the marker | present | line in the report |
+| evening report of the cron officer (A16), OFF L588-617, L656-663 | whether the Telegram service knows the bot's token; a test file that the officer writes into the alert folder and removes | either fails | the line "alert path: DEAD", and the report becomes CRITICAL |
 | deployment test (A17), `scripts/deploy_assert.py` L70-75 | the marker | present | warning, never stops |
 
-- SR-S031 FACT: none of these programs looks at `.failed` files, at the failed-alerts log or at the records `alert_send`.
-- SR-S032 FACT: no program checks the three names of the notifier's own e-mail route (`ALERT_EMAIL_USER`, `ALERT_EMAIL_PASSWORD`, `ALERT_EMAIL_TO`). The watcher's name `ALERT_SMTP_PASSWORD` is tested only by the canary's sign-in; the canary proves the bot's token, not that the target can be reached (`scripts/monitoring_canary.py` L95-110).
+- SR-S031 FACT: none of these programs looks at `.failed` files, at the failed-alerts log or at the records `alert_send`. The officer's check "alert path" tries neither the mail sign-in nor the target of the messages and does not look at the marker, at waiting files or at the watcher's service, so it can say `ALIVE` while the mail way is down. The officer's function that does read the marker is used by tests only (SW-S036).
+- SR-S032 FACT: no program checks the three names of the notifier's own e-mail route (`ALERT_EMAIL_USER`, `ALERT_EMAIL_PASSWORD`, `ALERT_EMAIL_TO`). The watcher's name `ALERT_SMTP_PASSWORD` is tested only by the canary's sign-in; the canary and the cron officer prove the bot's token, not that the target can be reached (`scripts/monitoring_canary.py` L95-110; OFF L595-607).
 - SR-S033 FACT: the sheet "Telegram" of the daily trade review is rebuilt from trades and signals; its delivery and retry columns are fixed words. The code and the sheet say so themselves (`reports/daily_trade_review.py` L2695-2706, L2770-2775).
 
 ## 5. Declared, but not connected
@@ -133,7 +133,7 @@
 ## 10. Points for the AUDIT
 
 - SR-P01: a table and two screens that present themselves as the alert record and hold nothing (SR-S010 to SR-S013; with A03 H-14).
-- SR-P02: the alert state on the Controls page read from a key that does not exist (SR-S021).
+- SR-P02: the alert state on the Controls page read from a key that does not exist (SR-S021; with A02 K-17).
 - SR-P03: no way from an alert to its trade, order or signal, and no lasting record (SR-S002 to SR-S005), against the sources that ask for them.
 - SR-P04: `.failed` files and the failed-alerts log, which no watching program looks at (SR-S031; SW-S063).
 - SR-P05: the clock's alert step without a message (SR-S040; with A01 C30).

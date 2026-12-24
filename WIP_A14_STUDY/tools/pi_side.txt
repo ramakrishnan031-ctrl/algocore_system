@@ -1,0 +1,104 @@
+A01|C5|R|The message of a holiday start is MAIN's own request; A14's code and the switch have no part in it. Once per date, by a marker file.|CS 2.1 (L264-285); NS-S013
+A01|C10e|A|Re-read. The switch is tested in `send()` only. Three kinds of way do not pass it: this message, every direct alert file, and the e-mail half of MSN. TN says that it silences all alerts "with no exceptions", CRA "fully silent".|NS-S012, NS-S013
+A01|C12|A|MAIN's notifier takes the names from the settings, `from_env` two fixed names. The start check asks for the token's name only, for no target and for no mail password.|NS-S004, NS-S005, NS-S008, NS-S074
+A01|C13|A|Re-read: MSN's self-test and its polling begin at MAIN L3355-3357, before the reconciliation of the start, so a start that is broken off later can already have sent its self-test.|CM-S021, CM-S023
+A01|C19|R|Re-read: MSN has no stop function; its threads are daemon threads.|CM-S036
+A01|C23|R|The texts are MAIN's. MAIN logs "sent" for the 14:45 message without reading the result.|CS 2.1 (L920, L1024); CS-S081
+A01|C23|R|The parts (e) and (g), named apart in the owner row: fixed texts at MAIN L704, L744 and L782; the one of the daily loss goes out before the closing.|CS 2.1; CS-S050
+A01|C28|R|One alert file after the start, no Telegram message, no word of severity, so the e-mail says CRITICAL; nothing later.|CS 2.1 (L4039); CS-S070
+A01|C30|A|Nobody gives the function that would send the alert of the middle step; that step leaves neither an alert nor a log line.|SR-S040
+A01|C36d|A|MAIN calls the notifier's private e-mail function for MSN; by this way a message passes neither `send()` nor the switch.|NS-S013, NS-S054; CM-S021
+A01|B-08|R|Re-read: one `send` without alert file, then a file that MAIN writes itself, both CRITICAL.|CS 2.1 (L333, L347); NS-S015
+A01|M-19|C|Two of the thirteen are the watcher's own mail errors (AW L171-176).|SW-S027
+A01|M-20|C|No A14 file uses the list of error classes.|FI-S003
+A01|M-21|A|Re-read: the tier follows the word that the caller gives; no A14 file reads the SEVERITY of an error class, and a CRITICAL log line is no alert.|NS-S010; SR-S006
+A02|L-15|A|An empty name of the token's variable ends the start; that of a target gives a warning at each send; an empty name for the watcher's mail password is refused by the model; for the three names of the notifier's own e-mail route nothing is tested.|NS-S008, NS-S051, NS-S071, NS-S073
+A02|V-42|C|The notifier and the watcher pass a text on as it is; they shorten it and filter nothing.|NS-S041, NS-S043; SW-S024
+A02|F-14|A|Four of the 20 names are read by A14's code: `ALERT_SMTP_PASSWORD` and the three of the notifier's e-mail route.|NS-S051, NS-S073, NS-S074
+A02|K-15|A|The same 33 places, counted again: 30 `from_env` and 1 `from_config` in files of other topics, 2 in A14's own. What such a notifier lacks stands in the table of NS-S007.|NS-S003, NS-S005, NS-S007
+A02|K-16|A|Re-read: validated settings in MAIN; an own reading without validation in `from_env`, which counts every error as "on".|NS-S005, NS-S006
+A02|K-19|A|Re-read: a fixed 15 s against 30 s from the settings; without `use_tls` the notifier's route would sign in without encryption, the watcher with it.|NS-S026, NS-S051, NS-S070
+A02|K-20|A|Re-read: five ways to name the folder among the 16 direct writers; the watcher reads the setting only.|CS-S070, CS-S071; SW-S005
+A03|H-14|A|Re-read: no code outside tests writes a row; the readers show an empty record.|SR-S010 to SR-S013
+A03|N-07|R|The file of a refused version change comes from the store itself. Each refusal writes a new file with a new name; nothing prevents a repetition.|SW-S001; CS 2.2 (L345)
+A03|N-17|R|As N-07. More than three waiting files go out as one digest.|SW-S001, SW-S023, SW-S025
+A03|N-23|R|One alert file in the folder of the database file, without a word of severity.|CS 2.2 (L345); CS-S070
+A03|U-17|A|The job alert gets no sign of a dry run: SUCCESS of a critical job gives INFO, FAILED gives ERROR or CRITICAL, as in a real run.|CM-S001 to CM-S005
+A03|U-18|A|As U-17.|CM-S001 to CM-S005
+A03|E-01|A|Re-read: no alert file with the switch off, and none in a program whose notifier was not made because a variable is missing.|NS-S005, NS-S012; CM-S009
+A03|E-02|A|Re-read: an error after the opening leaves the `.tmp` file; nothing lists or removes it.|SW-S004, SW-S062
+A03|E-03|A|Re-read: the type error leaves `send()` before the file and before the request. One notifier call gives a `context` (ORR L3924).|NS-S014; SW-S004
+A03|E-04|A|Re-read: the setting, the word `data_store` in the code or under the current folder, and the folder of the database file.|CS-S070, CS-S071; SW-S005
+A03|E-12|A|`.failed` and `.reason` files: no declared job removes them and no program lists them.|SW-S062, SW-S063; SR-S001
+A03|E-49|R|Re-read: `write_sentinel=False` leaves out the file and the e-mail route; four programs use it, the watcher among them.|NS-S015; CS 2.1, CS 2.4
+A03|G-01|A|Re-read: test and writing are two steps; an unrelated process with the old number keeps the watcher out.|SW-S012, SW-S013
+A03|G-02|A|Re-read: the same.|SW-S038
+A03|G-03|A|Re-read: cleared also after another mail error, kept after a recovery until the next alert; `since` is the latest pass. Two programs read the marker.|SW-S034 to SW-S036
+A03|G-04|A|Re-read: the name of the log keeps the date of the start.|SW-S060
+A03|G-05|A|Re-read: the path is not set and nothing reads such a file.|SW-S064
+A03|G-10|A|Re-read: two files when Telegram fails; the mark against repetition is stored before the send.|CS-S080, CS-S082
+A03|G-57|A|Re-read: the error leaves the pass after the sending.|SW-S040, SW-S041
+A03|J-11|R|The drill does not use the timer with `alert=True`, so no job alert can come from it.|CM-S002, CM-S012
+A03|J-18|R|The file is written by the store, not by the job; its e-mail says CRITICAL.|CS 2.2 (L345); CS-S070
+A03|J-35|R|A WARNING of `backup_retention.py`: when Telegram fails, A14's code leaves nothing of it; the script's own printed report stays.|CS 2.4; NS-S033, NS-S036
+A03|J-36|R|As J-35.|CS 2.4; NS-S036
+A03|J-37|R|As J-35.|CS 2.4; NS-S036
+A03|Z-08|A|As G-04.|SW-S060
+A04|TT-07|A|Re-read: without one of the two variables the refresh has no notifier, so neither message nor alert file. The token watcher sends only about a stopped service.|NS-S005; CS 2.4 (`auto_refresh_token.py`), CS 2.5
+A04|TT-49|C|The title at the baseline is "System Active" (MAIN L4193).|CS 2.1 (L4191)
+A04|TT-43|R|A WARNING by `send_alert` with a fixed title; when it fails the lines of the token watcher's own log remain.|CS 2.5; NS-S036, NS-S042
+A04|MO-19|R|The text is MAIN's and names two order identifiers; it goes out after the soft kill.|CS 2.1 (L832)
+A04|MO-46|R|The text is MAIN's; it goes out after the hard kill.|CS 2.1 (L744)
+A05|LF-02|A|Re-read: no notifier reaches the feed. Its recorded call leaves the word `suppressed`, its two warnings nothing.|CS-S040; NS-S062
+A05|IR-03|A|The only alert is that of the job's end: CRITICAL, because the registry calls the job critical.|CS-S041; CM-S002, CM-S005
+A05|IR-05|A|FAILED by an option error or by `--help` gives CRITICAL for this job, SUCCESS of a dry run INFO; the weight is read from the registry at that moment.|CM-S002 to CM-S005
+A05|DC-02|A|The job is not critical, so its SUCCESS gives no alert; the functional status is not passed on.|CM-S002, CM-S008
+A05|DC-15|R|Re-read: FAILED gives ERROR, SUCCESS nothing.|CM-S002, CM-S003
+A05|FB-08|C|What was set and delivered is UNKNOWN on A14's side too.|NS-U01, NS-U03; CM-U03
+A05|FB-12|R|Re-read: a WARNING by `send_alert` with a fixed title; the script has written the reason into its own WARNING line before (L285).|CS 2.4; NS-S036, NS-S042
+A05|XC-02|A|`from_env` looks for the switch in `config` under the current folder; from another folder the file is missing and the switch counts as on. Token and target come from the environment.|NS-S005, NS-S006
+A06|WI-01|R|A CRITICAL log line is no alert; no A14 program reads log lines.|SR-S006; CS-S063
+A06|WI-08|R|As A01 C28.|CS 2.1 (L4039); CS-S070
+A06|WA-03|C|As WI-01.|SR-S006
+A06|WA-16|R|Re-read: the receiver has no call site.|CS 2.3
+A06|WD-01|C|As WI-01.|SR-S006
+A06|WD-12|C|The receiver has no call site.|CS 2.3
+A06|PQ-03|A|A fact that the item does not name: the notifier has no `send_warning`, and the error is swallowed, so this message cannot go out; the 60-second mark is set before the call.|CS-S042, CS-S082; NS-S018
+A06|PQ-06|R|No call site for a dispatcher that ended.|CS 2.3
+A06|EV-23|A|The notice cannot refuse a signal, but the worker waits for it before the order, with the limit of 8 seconds.|CS-S050; NS-S023, NS-S024
+A06|ET-03|A|Re-read: at all three calls the message stands before the throttle and the order; a refusal sends nothing.|CS-S050; CS 2.3 (L545)
+A06|CK-02|C|No call site: neither the start nor the script hands an alert over for a failed scanner check.|CS 2.1, CS 2.4
+A07|SL-08|A|Re-read: the caller gives no notifier; a log line is all that remains.|CS-S041
+A07|SL-10|A|The call names ERROR: no alert file, no e-mail, only the failed-alerts line. It is never made (SL-08).|NS-S011; CS-S041
+A07|SL-15|A|The same holds for the notifier in these programs: INFO lines have no output, warnings and errors appear as bare words.|NS-S033
+A07|SL-17|A|FAILED gives ERROR for these jobs.|CM-S002, CM-S005
+A07|SL-23|A|When Telegram fails A14's code leaves nothing of that message. The same text stands in an alert file that is written at every notice; it has no word of severity, so the line under the text of its e-mail says CRITICAL.|NS-S033, NS-S036; CS-S070
+A07|RP-01|R|The notifier has no memory of earlier messages: each passing run sends again.|NS-S001; CS 2.3 (L545)
+A09|PD-27|R|The values are passed on as given; three lines of the text hold fixed words.|CS 2.3 (L545)
+A09|RE-16|C|No call site for a message at 80 % or at 100 % of the cap.|CS 2.3
+A09|GA-01|C|One WARNING for each pause; the pause itself has no A14 part.|CS 2.2 (L175)
+A09|GA-04|R|A failed WARNING leaves the audit line with `failed` and no text, and no program evaluates that line; this answers A14's half of the open point in A09's AUDIT, L3558.|NS-S011, NS-S030, NS-S036; SR-S001
+A10|AS-08|A|Re-read: the message stands before the cancellation; the wait is up to 8 seconds and what lies outside them.|CS-S050; NS-S023, NS-S024
+A10|AS-11|C|The text is A10's; INFO, one for each order.|CS 2.3 (L1756)
+A10|AL-04|A|Re-read: without the severity the call raises a type error before anything is written.|CS-S042; NS-S040
+A10|AL-14|R|Re-read: "ORDER REJECTED" is a WARNING here; when it fails only the audit line remains.|CS 2.3 (L1978); NS-S036
+A12|AR-21|A|Re-read: the watcher reads alert files only and sends e-mails; nothing turns a log line into an alert.|SW-S006, SW-S020; SR-S006
+A12|AM-02|A|Re-read: the second call fails each time; MSN has had the event before.|CS-S042; CM-S026
+A13|BK-02|R|The texts are the producer's; A14 sends them unchanged.|CS 2.1, CS 2.2; NS-S041
+A13|BK-07|A|Re-read: no call site for a hard kill as such; only a position that cannot be closed brings a message.|CS-S063
+A13|BK-08|R|No call site for a kill that could not be stored.|CS 2.2
+A13|KE-17|R|No call site for a clear or a resume.|CS 2.2
+A13|KE-21|R|No call site; log lines only.|CS 2.2; SR-S006
+A13|RV-10|C|The check has a message and a file of its own; under a stored kill it does not come to them.|CS 2.4 (`liveness_probe.py`); CS-S080
+A16|CW-01|A|The marker is written by A14's watcher; two programs read it, the officer's report that is really sent does not.|SW-S034 to SW-S036; SR-S030, SR-S031
+A16|CW-06|R|Re-read: a file whose error is logged, and a `send` whose result is not read.|CS 2.4 (OFF L845, L804); CS-S080
+A16|CW-07|A|Re-read: `send()` knows no `parse_mode`; the second call sends the text with its marks made safe.|CS-S042; NS-S041
+A16|CW-11|A|A14's code leaves nothing of a WARNING that fails in these programs, not even the audit line.|NS-S033, NS-S036
+A16|JR-16|A|CRA takes the word FAILED as given: ERROR or CRITICAL.|CM-S003, CM-S005
+A16|JR-33|R|Re-read: the same rule.|CM-S003, CM-S009
+A16|SD-09|A|Re-read: two of the nine critical jobs use the timer with `alert=True`.|CM-S012
+A17|UN-02|A|The watcher's unit names the environment file in the same way; without it no alert e-mail goes out.|SW-S050, SW-S051
+A17|SE-05|A|A14's code leaves nothing of a failed WARNING or INFO in this program.|NS-S033, NS-S036
+A17|SE-06|A|Re-read: with the switch off `send()` answers success, and the gate writes its own file after a failure only.|CS-S080; NS-S012, NS-S016
+A20|NT-30|R|The file is mailed at the watcher's next pass, alone or as one line of a digest.|SW-S023 to SW-S026
+A20|LG-01|A|The notifier's warnings and errors lose their fields in the same way in every program without the log set-up of the trading program.|NS-S033

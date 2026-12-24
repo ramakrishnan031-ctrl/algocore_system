@@ -46,7 +46,7 @@
 | Other mail or network error | counter + 1; at 5 `.failed` (L654-670) | counter + 1 for every file; at 5 `.failed` (L602-614) |
 | Not finished after 30 seconds | counter + 1; at 5 `.failed` (L677-696) | no such limit; the mail limits of 30 s per step apply |
 
-- SW-S027 FACT: one try per pass and 60 seconds between passes: after five failed passes, by the numbers about four minutes and the length of the passes, a file is `.failed` for good. The way by Telegram is not used for these errors (L701). The text above the function promises it for "a DELIVERY failure" (L315-318), the comment at L698 for "a dead SMTP".
+- SW-S027 FACT: the two kinds of error in the table are classes of the watcher itself (L171-176), outside the project's list of error classes (A01, M-19). One try per pass and 60 seconds between passes: after five failed passes, by the numbers about four minutes and the length of the passes, a file is `.failed` for good. The way by Telegram is not used for these errors (L701). The text above the function promises it for "a DELIVERY failure" (L315-318), the comment at L698 for "a dead SMTP".
 - SW-S028 FACT, the limit of 30 seconds (L45-50, L633-636, L677-687): it ends the waiting for the results, not the pass. The thread pool is left through a `with` block, and Python's documentation says that this waits until all threads are finished ("waiting as if `Executor.shutdown()` were called with *wait* set to `True`"). The pass therefore lasts until the mail library gives up by its own limit, 30 seconds for each step.
 - SW-S029 FACT, a message that was sent can be sent again: (a) a thread that finishes after the 30 seconds has sent its mail while the file was counted as failed and stays `.flag`; (b) an error while saying goodbye to the mail server, after the message was accepted, counts as a mail error (L289-306); (c) in the digest, an error while renaming a file is logged as "SMTP error (digest)" and counted for all files (L590-603).
 
@@ -58,7 +58,7 @@
 - SW-S033 FACT: when the token or the target is not set there is no notifier; the files stay `.flag` and are tried in the next pass (L391-392). Files that Telegram does not take also stay, without a counter and without an end.
 - SW-S034 FACT, the marker `alert_watcher_degraded.json` (L439-455): reason, time, number sent by Telegram, number left. Its field `since` is the time of the latest such pass, not the beginning. It is removed in the first pass that has a waiting file and no refused sign-in (L711-715, L510-513). After the mail works again it therefore stays until the next alert.
 - SW-S035 FACT: that same branch also runs after a pass that failed with another mail or network error, and then removes the marker and the state too; its comment says "Email healthy this pass (or nothing to send)" (L711-715).
-- SW-S036 FACT, three readers of the marker: the briefing of the cron officer (OFF L154-170), the monitoring canary (`scripts/monitoring_canary.py` L113-122) and the deployment test as a warning (`scripts/deploy_assert.py` L70-75).
+- SW-S036 FACT, two programs read the marker: the monitoring canary, which then counts its path as failed (`scripts/monitoring_canary.py` L113-122), and the deployment test, as a warning that never stops (`scripts/deploy_assert.py` L70-75). The comments at AW L409-411 and L441-442 name the cron officer as a reader. Its function for this line (OFF L154-170) is called only from `build_eod_summary` (OFF L208-266, call at L262), which only tests call (A16, CW-01); the report that the officer really sends does not read the marker (OFF L682-745).
 - SW-S037 FACT, with the switch off: `from_env` still returns a notifier, whose `send()` answers success without sending (NS-S012). The watcher takes this as delivered and renames the file (L419-431). The text of L376-379 says that a disabled Telegram leaves the file for the next pass.
 - SW-S038 FACT, `--dry-run` (L546-548, L701-715): no e-mail. During a pause of the mail way it still sends by Telegram and renames files; otherwise it removes marker and state.
 
@@ -72,9 +72,11 @@
 | An HTML file without a plain text | value error (L200-204) | L641 |
 | A file whose JSON is not an object, or whose `context` is null | attribute error (L192, L253, L400) | L641, L568, L400 |
 | Renaming a delivered file fails | file error, single way only (L642) | L641 |
+| The marker cannot be removed, or the file of the counters cannot be written | file error (L153-158, L454-455) | L715, L719 |
+| The counters or the sign-in state are JSON but not an object (the program itself writes only objects) | attribute error (L148, L335) | L354, L592-L718 |
 
   The comment at L290-294 says of the first case that the outer clauses turn it into a mail error; they catch mail errors and file errors only (L301-306).
-- SW-S041 FACT: after such an error the counters and the marks are not written, the lock is removed, the program ends with code 1, and the service starts it again after 10 seconds. The cause is still there, so after five starts within 300 seconds the service stays in the state `failed` (AWU L6-10, L32-33). From then on no waiting file is sent until someone starts the service. One bad file is enough, and it holds up all others. Mails of other files that went out in the same pass can still be unmarked when the error leaves the loop over the results (L637-641); they are then sent again at each new start.
+- SW-S041 FACT: after such an error the counters and the marks are not written, the lock is removed, the program ends with code 1, and the service starts it again after 10 seconds. The cause is still there, so after five starts within 300 seconds the service stays in the state `failed` (AWU L6-10, L32-33). From then on no waiting file is sent until someone starts the service. One bad file is enough, and it holds up all others. Mails of other files that went out in the same pass can still be unmarked when the error leaves the loop over the results (L637-641); they are then sent again at each new start. The error at L715 or L719 comes after the sending: the sent files are marked by then, a start with no waiting file goes on normally (L510-513), and the limit of five tries does not work while the counters cannot be written.
 - SW-S042 FACT: the only writer of alert files in the repository is CRT, which always writes an object and never a null `context` (CRT L98-107). An HTML file without a plain text can come from a caller; the two callers that write HTML files give a plain text (OFF L845-850; `scripts/preflight/deliver.py` L78-87).
 
 ## 6. The service (question group 5)
@@ -84,7 +86,7 @@
 | Subject | Declaration | Lines |
 |---|---|---|
 | Kind and program | simple; the watcher with `--loop` | L13, L24-25 |
-| Account, folder, environment | one ordinary account of the machine, the project folder, the environment file of the project | L14-18 |
+| Account, folder, environment | one ordinary account of the machine, the project folder, the environment file of the project, named without the sign that would make it optional | L14-18 |
 | Order | after the network is up; no tie to the trading program | L3-4 |
 | Restart | on failure, after 10 s; at most 5 starts in 300 s | L9-10, L32-33 |
 | Stop | the interrupt signal, then 35 s | L27, L30 |
@@ -92,7 +94,7 @@
 | Protection | no new rights, system folders read-only, own temporary folder | L39-42 |
 | Start with the machine | yes, when enabled | L44-45 |
 
-- SW-S051 FACT: "on failure" means a code other than 0, a signal or a time limit; the documentation of the service manager counts code 0 as a clean end. The watcher ends with 0 when another process holds its lock (SW-S012) and after a stop signal; it is then not started again.
+- SW-S051 FACT: "on failure" means a code other than 0, a signal or a time limit; the documentation of the service manager counts code 0 as a clean end. The watcher ends with 0 when another process holds its lock (SW-S012) and after a stop signal; it is then not started again. A start without the environment file does not reach the program, so the alert e-mails are down as well; what follows from it for this and the other units stands in A17's record UN-02.
 - SW-S052 FACT, stop: 35 seconds are meant to cover one batch of 30 (L28-30). A pass can take longer: single mails and the digest have 30 seconds for each step (SW-S028), and the way by Telegram has up to 8 seconds and more for each file (NS-S023, NS-S024). INTERPRETATION: a stop during such a pass can end with a kill, and the lock file then remains (SW-S013).
 - SW-S053 FACT, history (L5-8, HISTORICAL): before 16-Jul-2026 the program ran one pass and was started again every 10 seconds, more than 101,570 times. The present form came with commit `27945413`.
 - SW-S054 FACT, boundary with A16: the watcher has no line in the crontab and no entry in the job registry. A16's registry holds only the daily removal of delivered files (REG L82-96; CRON L30-31). AW L6-7 and the locked decisions still speak of a timer.
@@ -131,7 +133,7 @@
 
 ## 9. Points for the AUDIT
 
-- SW-P01: errors that end the watcher, five starts, then silence (SW-S040, SW-S041); the comment at L290-294.
+- SW-P01: errors that end the watcher, five starts, then silence (SW-S040, SW-S041); the comment at L290-294, and the text at CFL L936-938 that promises the error at the start (NS-S073).
 - SW-P02: mail or network errors lead to `.failed` in minutes, without the way by Telegram, and nobody sees `.failed` files (SW-S027, SW-S063).
 - SW-P03: the switch off makes files `.delivered` (SW-S037).
 - SW-P04: the lock (SW-S012, SW-S013) and an end with 0 that is not restarted (SW-S051).

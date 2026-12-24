@@ -1,0 +1,46 @@
+A01|C10d|R|Re-read: the marker is written whatever the result.|CS 2.1 (L264-285)
+A01|S-08|R|The call gives the word `WARN`, which takes the quietest way.|CS 2.1 (L2668); NS-S010
+A01|S-18|R|As B-08.|CS 2.1 (L333, L347)
+A01|W-18|R|The start message is INFO: when it fails, only the audit line remains.|CS 2.1 (L4191); NS-S036
+A01|S-26|R|Re-read: one notifier, made from the validated settings and handed to the parts.|NS-S004; CS-S003
+A01|S-31|R|Re-read: MSN is built before MIS and given to it as its critical sink.|CM-S021
+A01|W-05|R|As C19.|CM-S036
+A02|L-32|R|Re-read: what the models test and what they do not.|NS-S070, NS-S071
+A02|T-03|R|No call site for this case.|CS 2.1 (L333)
+A02|T-16|C|The reason is part of the alert's text and goes out unfiltered (as V-42).|CS 2.1 (L333, L347); NS-S041
+A02|T-35|R|The list is the text of the alert at MAIN L333 and L347.|CS 2.1
+A02|F-43|R|Re-read: the first name has no reader; the second is read only when its channel is on.|NS-S070, NS-S072
+A02|K-18|A|Re-read: no reader.|NS-S072
+A02|K-36|R|MSN builds its times from six of these keys.|CM-S022
+A02|K-53|R|MSN takes the pause between two looks from here.|CM-S022
+A02|K-54|R|The keys, their values and their readers.|NS-S070
+A03|E-06|R|`failed_alerts.log` has no date in its name.|NS-S034; SR-S001
+A03|E-07|R|Re-read: the `.reason` file is written in place (CRT L197-198).|SW-S006
+A03|E-23|R|Re-read: one line for each failed ERROR or CRITICAL alert.|NS-S034
+A03|E-24|R|Re-read.|SW-S001
+A03|E-25|R|Re-read.|SW-S006
+A03|E-26|R|Re-read: 7 days, by a declared job.|SR-S001; SW-S062
+A03|E-27|R|As N-23.|CS 2.2 (L345)
+A03|E-37|R|As A01 C10d.|CS 2.1 (L264-285)
+A03|E-41|R|Re-read: default paths under the current folder; errors swallowed.|CM-S001, CM-S009; NS-S007
+A03|G-12|A|The lock file is written in place, after the test.|SW-S012
+A03|G-33|R|Re-read: counters of the waiting files.|SW-S020, SW-S062
+A03|G-34|R|Re-read: count and time of the refused sign-ins.|SW-S031, SW-S062
+A03|G-35|R|Re-read: `.failed` in the same pass.|SW-S022
+A04|TT-08|A|The switch is looked for under the current folder unless the caller gives another.|NS-S005, NS-S006
+A04|MO-17|R|A WARNING of MAIN, after the soft kill; each new run of the force close sends it again.|CS 2.1 (L704); NS-S001
+A05|IR-14|C|What the job alert sent is UNKNOWN on A14's side too.|CM-U03
+A05|IR-26|R|Re-read: FAILED gives CRITICAL, SUCCESS INFO.|CM-S002
+A05|FB-03|A|SUCCESS of a job that is not critical gives no alert, and the functional status is not passed on.|CM-S003, CM-S008
+A05|XC-12|R|The job alert is the way of the three scheduled scripts.|CM-S002
+A06|PQ-09|C|Which alerts went out is UNKNOWN on A14's side too.|CS-U01
+A10|AS-14|C|How long a send held the order path is UNKNOWN on A14's side too.|NS-U02; CS-U02
+A11|RQ-50|C|ERROR log lines; no call site.|CS 2.3; SR-S006
+A11|GT-51|C|ERROR log line; no call site.|CS 2.3; SR-S006
+A11|SH-57|R|The part is switched off; its message would run in the thread of the feed.|CS-S043; NS-S028
+A12|EQ-25|R|Re-read: the daily summary is INFO, and the only CRITICAL messages of the file stand on the way of the recovery at a start.|CS 2.3 (`orders/eod_squareoff.py`)
+A13|KE-45|R|Re-read: WARNING for the two scheduled reasons, else CRITICAL.|CS 2.2 (L637)
+A16|CW-38|A|Re-read: with more than three waiting files the report becomes one line of a digest.|SW-S025
+A16|CW-40|R|Re-read: one alert file, mailed by the watcher.|CS 2.4 (`cron_watchdog.py`)
+A17|SE-31|R|Re-read: an own file only when the notifier names none.|CS-S080
+A20|NT-03|C|Which messages went out is UNKNOWN on A14's side too.|CS-U01

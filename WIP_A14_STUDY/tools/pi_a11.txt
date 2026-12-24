@@ -1,0 +1,20 @@
+A11|FP-13|A|Of the two texts, that of the partial fill never goes out (A10 AL-04); that of the placed order goes out with its fixed words.|CS-S042; CS 2.3 (L1756); SR-S070
+A11|RQ-22|R|Re-read: the recorded call stands behind the accepted order; the failure and the "already flat" branch have none.|CS 2.3 (L4010)
+A11|RQ-48|R|Re-read: the exit is sent first, then the message by DEL, whose result is not read.|NS-S060, NS-S062; CS-S051
+A11|SB-16|A|Re-read: log lines only; MAIN gives no callback.|CS-S063
+A11|SB-01|C|The words "Smart TGT monitoring: ACTIVE" are OPL's.|SR-S070
+A11|SB-27|R|The call names ERROR, so no alert file; it stands before the order. The part is built by no production code.|CS 2.3 (L185); CS-S043; NS-S011
+A11|SB-45|R|A send holds its caller up to 8 seconds and longer; the part is not built.|NS-S023, NS-S024; CS-S043
+A11|XF-10|R|Re-read: a WARNING whose errors are swallowed; the part is switched off.|CS 2.3 (L333); CS-S043
+A11|XF-32|R|No call site on these routes.|CS 2.3
+A11|XF-51|R|Re-read: INFO, for target and stop only; the message stands before the cancellation of the other exit order.|CS 2.3 (L2416); CS-S050
+A11|XF-60|C|No call site; the part is switched off.|CS-S043
+A11|XF-61|C|The exit message stands behind the close; an error before it leaves none.|CS 2.3 (L2416)
+A11|GT-40|R|Re-read: the send runs in the thread of the pass.|NS-S001, NS-S028; CS 2.3 (L747)
+A11|GT-50|R|Re-read: as GT-40; without a notifier the function returns without a word (L744-745).|CS 2.3 (L747); NS-S028
+A11|GT-13|C|The text is A11's.|CS 2.3 (L747)
+A11|GT-16|C|The text is A11's.|CS 2.3 (L747)
+A11|GT-21|C|The text is A11's.|CS 2.3 (L747)
+A11|GT-24|A|Re-read: these messages repeat in each cycle; all share the one limiter of 20 requests a minute.|CS-S060, CS-S054; NS-S025
+A11|SH-15|C|The text is A11's; the part is switched off.|CS-S043
+A11|LC-08|A|Re-read: no log line becomes an alert; the watcher reads alert files only.|SR-S006; SW-S006

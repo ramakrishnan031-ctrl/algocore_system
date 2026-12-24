@@ -213,7 +213,7 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 
 ## 6. Direct use of the alert file
 
-- CS-S070 FACT, 16 calls write an alert file without the notifier (table 2, "file"). AW reads the word of severity from `context.severity` and takes CRITICAL when it is missing (AW L192, L253). Six calls give it: `copy_gate.py`, OFF, `cron_watchdog.py`, `gemini_log_review.py`, `system_manager.py` and `preflight/deliver.py`. Ten do not: three give a `context` without it (MAIN L4039, `core/state_store.py`, `reconstruct_excursions.py` L402), seven give no `context`. So the e-mail calls these ten CRITICAL. That differs from the place's own word at two of them: the Telegram message of `monitoring_canary.py` is a WARNING (L297), that of `strategy_registry_officer.py` a WARNING or INFO (L201).
+- CS-S070 FACT, 16 calls write an alert file without the notifier (table 2, "file"). AW reads the word of severity from `context.severity` and takes CRITICAL when it is missing (AW L192, L253). Six calls give it: `copy_gate.py`, OFF, `cron_watchdog.py`, `gemini_log_review.py`, `system_manager.py` and `preflight/deliver.py`. Ten do not: three give a `context` without it (MAIN L4039, `core/state_store.py`, `reconstruct_excursions.py` L402), seven give no `context`. So the e-mail calls these ten CRITICAL: in the subject and in the line under the text, or, where the caller gives a subject of its own (MAIN L351, `strategy_registry_officer.py` L213), in that line. That differs from the place's own word at two of them: the Telegram message of `monitoring_canary.py` is a WARNING (L297), that of `strategy_registry_officer.py` a WARNING or INFO (L201).
 
 | Folder given | Places |
 |---|---|
@@ -255,4 +255,4 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 - CS-P05: several messages for one event, and messages without a limit (CS-S060 to CS-S062).
 - CS-P06: events without an alert (CS-S063; with A13 BK-07), and faults reported as INFO (CS-S064).
 - CS-P07: the severity words of direct alert files, and their folders (CS-S070, CS-S071; with A02 K-20 and A03 E-04).
-- CS-P08: the words `WARN`, and ERROR where the text says CRITICAL: `data/live_feed.py` L484-496, `refresh_instruments.py` L275-280, `compute_strategy_metrics.py` L8-9 and L219.
+- CS-P08: the words `WARN`, and ERROR where the text says CRITICAL: `data/live_feed.py` L484-496, `refresh_instruments.py` L275-280 (with A05 IR-02), `compute_strategy_metrics.py` L8-9 and L219 (with A07 SL-10).

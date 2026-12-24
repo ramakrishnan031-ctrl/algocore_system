@@ -33,7 +33,7 @@
 
 ## 2. Files of other topics: the fragments read and why
 
-- FI-S010 FACT: the table lists the 87 program, settings, unit and database files of other topics that the NS, SW, CM, CS and SR files cite by line. No file changes its owner. "Lines cited" joins ranges with at most seven lines between them. Owners are those of the index and its Appendix A. "Where" names the evidence file, with its section.
+- FI-S010 FACT: the table lists the 90 program, settings, unit and database files of other topics that the NS, SW, CM, CS and SR files cite by line. No file changes its owner. "Lines cited" joins ranges with at most seven lines between them. Owners are those of the index and its Appendix A. "Where" names the evidence file, with its section.
 
 | File | Lines | Blob | Owner | Lines cited | Why it matters for A14 | Where |
 |---|---|---|---|---|---|---|
@@ -44,6 +44,7 @@
 | `capital/strategy_governor.py` | 196 | `d17193c5` | A09 | L175-181 | alert call sites | CS 2.2, 3 |
 | `config/cron_registry.yaml` (REG) | 767 | `42ff6381` | A16 | L8-21, L82-96, L212-229 | which jobs are critical or alert on their own | NS 8; SW 6, 7; SR 1 |
 | `config/system_config.yaml` (SYC) | 753 | `bf742ae5` | A02 | L59, L90-96, L361, L387, L396-409, L419-447 | the alert settings and the MIS times | NS 3, 6; CM 2; CS 4; SR 3, 8 |
+| `core/account_registry.py` (ACR) | 360 | `d2bdc836` | A01 | L277-299 | the account label in subjects | SW 3 |
 | `core/config_loader.py` (CFL) | 2,516 | `8635bca7` | A02 | L217, L884-949, L963-968, L998-1003, L1108-1123, L2441-2516 | classes of the alert settings | NS 8; SW 2, 5, 7, 9; SR 5 |
 | `core/effect_telemetry.py` | 320 | `2e982794` | A15 | L212 | alert call site | CS 2.2 |
 | `core/evidence_contract.py` | 700 | `29fb84bc` | A15 | L342-354 | alert call sites | CS 2.2, 3 |
@@ -55,7 +56,8 @@
 | `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L16-31 | removal of traces; folder and variables of the jobs | SW 6; SR 1 |
 | `deploy/token_watcher.sh` | 191 | `000a3769` | A04 | L73-98 | alert call sites | NS 1; CS 1, 2.5, 7 |
 | `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L227-232, L264-285, L347-351, L674, L704, L782, L832, L926, L1434, L1459, L1527-1556, L2098-2150, L2178, L2617-2642, L2668, L3323-3327, L3343-3357, L3376-3378, L4039 | makes the notifier, wires its users, own holiday message, alert sites | NS 1, 2, 4, 6, 7; CM 2, 4; CS 1, 4, 5, 6, 7; SR 8 |
-| `ops/control_tower/reporter.py` | 165 | `18ab774e` | A15 | L55 | alert call site | CS 2.5 |
+| `ops/control_tower/cli.py` | 64 | `8f490d97` | A15 | L1-8, L48-57 | the operator's mark on a finding | CS 5 |
+| `ops/control_tower/reporter.py` | 165 | `18ab774e` | A15 | L25-37, L55 | alert call sites | CS 2.5, 5 |
 | `ops/control_tower/runner.py` | 137 | `4fac8c1f` | A15 | L92 | its log set-up writes no fields | NS 4 |
 | `ops_dashboard/backend/api/system.py` | 141 | `893c1ac7` | A15 | L70-99, L125-141 | the alerts page's data | SR 1, 2, 3 |
 | `ops_dashboard/backend/config/gui_config.yaml` | 109 | `e33333dd` | A15 | L52-59 | lists the watcher's unit | SW 6; SR 3 |
@@ -88,7 +90,7 @@
 | `scripts/check_cron_drift.py` | 244 | `ef206bb1` | A16 | L206-208 | alert call sites | NS 1; CS 2.4 |
 | `scripts/compute_strategy_metrics.py` | 352 | `c081a0a8` | A07 | L8-9, L218-219, L322, L341 | alert call sites | CM 1; CS 2.4, 3, 9 |
 | `scripts/copy_gate.py` | 364 | `e2aad00a` | A17 | L286-299, L355 | alert call sites | NS 4; CS 2.4, 6, 7 |
-| `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L154-170, L208-266, L588-617, L656-663, L682-745, L764, L800-804, L845-850 | alert call sites | SW 4, 5; CS 2.4, 3, 6; SR 4 |
+| `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L154-170, L208-266, L588-617, L637, L656-670, L682-745, L764, L800-804, L845-850 | alert call sites | NS 2; SW 4, 5; CS 2.4, 3, 6; SR 4 |
 | `scripts/cron_watchdog.py` | 77 | `adb771fa` | A16 | L60, L72 | alert call sites | CS 2.4, 6, 7 |
 | `scripts/deploy_assert.py` | 99 | `a9bde5f8` | A17 | L70-75 | names the marker of the watcher | SW 4; SR 4 |
 | `scripts/disk_monitor.py` | 212 | `054168b0` | A15 | L174 | alert call site | CS 2.4 |
@@ -112,6 +114,7 @@
 | `scripts/preflight/checks/recovery.py` | 134 | `b14bdc8e` | A20 | L91-108 | counts pending alert files | SW 7; SR 4 |
 | `scripts/preflight/checks/services.py` | 94 | `f73a2630` | A20 | L85-94 | checks the state of the watcher's unit | SW 6; SR 4 |
 | `scripts/preflight/deliver.py` | 99 | `a34d1879` | A20 | L78-87 | alert call sites | SW 5; CS 2.4, 6 |
+| `scripts/preflight/report.py` | 421 | `e1b2b1f9` | A20 | L99-105 | the severity words of the pre-flight report | NS 2 |
 | `scripts/premarket_healthcheck.py` | 252 | `c81fc21e` | A20 | L235-246 | alert call sites | CS 2.4, 7 |
 | `scripts/reconcile_pnl.py` | 397 | `5d7ee4e8` | A12 | L259 | alert call site | CS 2.4 |
 | `scripts/reconcile_positions.py` | 454 | `a790550c` | A12 | L308, L443-449 | alert call sites | CM 1; CS 2.4, 5 |

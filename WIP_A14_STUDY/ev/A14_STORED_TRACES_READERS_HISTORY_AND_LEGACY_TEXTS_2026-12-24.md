@@ -118,7 +118,7 @@
 | three separate severity vocabularies: log line, alert, alert file (IA-P9-01) | `docs/audit/integrity_audit_2026.md` L2949-2968 | unchanged (SR-S006) |
 | an ERROR alert during a Telegram outage reaches nobody (IA-P9-03 b) | the same text, L3000-3002 | unchanged (NS file, section 2) |
 | mail errors other than a refused sign-in do not use the Telegram way | `docs/audit/monitoring_hardening_15jul2026.md` L146-147 | unchanged (SW-S027) |
-| the job alert calls a correct job FAILED when its code 2 means "differences found" (AD-2) | `docs/expected_alarms.md` L459 | unchanged (CM-S005) |
+| the job alert calls a correct job FAILED when its code 2 means that it has found differences (AD-2) | `docs/expected_alarms.md` L459 | unchanged (CM-S005) |
 | the signal message stands before the order | commit `488e7e3f`, 25-Jul: "a QUEUED OPTION, not a todo" | unchanged (CS-S050, CS-S052) |
 | the message of a placed order says "Smart TGT monitoring: ACTIVE" although that part never acted | `docs/audit/integrity_audit_2026.md` L2897 | text unchanged (OPL L861); the part is A11's |
 

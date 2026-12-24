@@ -71,9 +71,9 @@
 | `broker/token_monitor.py` L203 | A04 | `send`; CRITICAL | broker session no longer valid; error text | before the soft kill (L218); once per episode, marked before the send (L199) |
 | `data/live_feed.py` L398, L458 | A05 | `send`; WARNING | feed connects again; tries used up outside market hours; counts | never sent: no notifier (CS-S040); errors swallowed |
 | `data/live_feed.py` L494 | A05 | recorded; ERROR | tries used up in market hours; counts | never sent (CS-S040); the record says `suppressed` |
-| `core/effect_telemetry.py` L212 | A15 | `send_critical` | a part that should exist was not built; one line | once per start |
+| `core/effect_telemetry.py` L212 | A15 | `send_critical` | the parts built at the start differ from the expected list (missing, unexpected or unknown); one line | once per start |
 | `core/evidence_contract.py` L354 | A15 | `send`; CRITICAL | first evidence failure of a day; state, detail | the error goes to the recorder, which swallows it |
-| `core/state_store.py` L345 | A03 | file | change of the database version refused; versions, two flags | folder of the database file; the program then ends |
+| `core/state_store.py` L345 | A03 | file | change of the database version refused; versions, two flags | folder of the database file; the error then goes up to the program (L355) |
 
 ### 2.3 `orders/`, `signals/`
 
@@ -94,7 +94,7 @@
 | ORR L1441, L1454 | A12 | `send`; INFO for an own leg, CRITICAL for an outside close | position found closed; leg, trade, prices, quantity, result, evidence | per close |
 | ORR L1581 | A12 | `send`; WARNING | position stuck in closing set back to open; symbol, trade, quantity | per event |
 | ORR L1855 | A12 | `send`; WARNING | position without local trade and without a stop; symbol, quantity, price | once per symbol and day |
-| ORR L1968 | A12 | `send`; CRITICAL | too much sold by the system, covered; text | once per symbol and process |
+| ORR L1968 | A12 | `send`; CRITICAL | too much sold by the system, covered; text | once per symbol and day (the list is emptied daily, L1788-1794) |
 | ORR L2161 | A12 | `send`; CRITICAL | cover position that cannot be closed; text | no limit at the place; the code's own comment expects about three, or an unlimited row for a trade still pending (L2135-2145) |
 | ORR L2513 | A12 | `send`; WARNING | position partly closed outside; trade, quantities | per event |
 | ORR L2931 | A12 | `send`; CRITICAL | stop missing at the broker; order, trade, result of the emergency exit | every cycle, by decision (`bypass_backoff`, L2872-2875) |
@@ -106,7 +106,7 @@
 | `orders/eod_squareoff.py` L682, L703 | A12 (A15) | `send`; INFO | daily summary; trades, results, symbols | the caller catches (L560-565) |
 | `orders/eod_squareoff.py` L1802, L1866 | A12 | `send`; CRITICAL | recovery at the start failed; square-off missed with open positions; date, error, symbols | once per start |
 | MIS L1318 | A12 | `send` with `message`; CRITICAL | critical square-off states; state, detail | cannot be sent (CS-S042); the same event goes to MSN first (L1309-1315) |
-| `orders/cnc_gtt_monitor.py` L747 | A11 | `send`; WARNING or CRITICAL | twelve places call it: orders at the broker that protect delivery positions; symbol, trade, order identifier, quantity | one kind once per order (L310), one once a day (L428), others in each cycle while the state lasts (L332, L443, L536, L727) |
+| `orders/cnc_gtt_monitor.py` L747 | A11 | `send`; WARNING or CRITICAL | twelve places call it: orders at the broker that protect delivery positions; symbol, trade, order identifier, quantity | one kind once per order (L310), one once a day and only in paper mode (L393-407, L428), others in each cycle while the state lasts (L332, L443, L536, L727) |
 | `orders/tgt_retry_manager.py` L389 | A11 | `send`; INFO, WARNING or CRITICAL | four places call it: target placed, given up, loop fails, loop works again; text | loop failure at most once per setting, marked before the send (L195) |
 | `orders/shadow_tracker.py` L737 | A11 | `send`; INFO | a simulated round ended; price, result | off at the baseline (`shadow_tracker.enabled: false`) |
 | `orders/structure_exit_manager.py` L333 | A11 | `send`; WARNING | exit on a break of structure; trade, prices | not built at the baseline (`structure_exit_enabled: false`); errors swallowed |
@@ -126,11 +126,11 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 | `capture_metrics_baseline.py` L304 | A15 | `send`; WARNING | measured values moved; summary | 16:16; DEBUG |
 | `check_cron_drift.py` L208 | A16 | `send_alert`; CRITICAL or WARNING | schedule differs or a job gave no sign; names | 18:00 |
 | `compute_strategy_metrics.py` L218 | A07 | `send`; ERROR | strategy taken out of trading; name, reasons | never sent: the caller gives no notifier (CS-S041) |
-| `copy_gate.py` L286, L295 (L319); `request_copy.py` L58, L75, L91, L110 | A17 | `send`, then a file; WARNING or INFO | copy pass denied, given, withdrawn, used; reason, sign-in name | reads the result (CS-S080) |
-| `approve_ssh_keys.py` L64 | A17 | `send`; WARNING | keys approved; counts | errors swallowed; reports "sent" without reading the result |
+| `copy_gate.py` L286, L295 (L319); `request_copy.py` L58, L75, L91, L110 | A17 | `send`, then a file; WARNING or INFO | copy pass denied, given or withdrawn, a copy blocked; reason, sign-in name, arguments of the command | reads the result (CS-S080) |
+| `approve_ssh_keys.py` L64 | A17 | `send`; WARNING | keys approved; number and fingerprints | an error becomes a line of its output; reports "sent" without reading the result |
 | `cron_watchdog.py` L60 | A16 | file | one of two watching jobs gave no sign today; names | prints "written" also after an error |
-| OFF L764 | A16 | `send`; severity of its caller | text of one kind of report | |
-| OFF L800, L804, L845 | A16 | `send` without alert file, twice; file | briefing and evening report; jobs, health | L800 cannot be sent, L804 follows (CS-S042); 09:20 and 18:50 |
+| OFF L764 | A16 | `send`; WARNING | the machine's schedule differs from the registry; the differences | only with the option `--check-change` (L888-898), which no declared job, unit or script gives |
+| OFF L800, L804, L845 | A16 | `send` without alert file, twice; file; INFO, `WARN` or CRITICAL | briefing and evening report; jobs, health | L800 cannot be sent, L804 follows (CS-S042); 09:20 and 18:50 |
 | `disk_monitor.py` L174 | A15 | `send`; WARNING or CRITICAL | disk space; numbers | each hourly run while the state lasts; WARNING log line after an error |
 | `eod_broker_reconcile.py` L416, L418 | A12 | `send_alert` CRITICAL; `send_info` | evening comparison with the broker; summary | 15:58; WARNING log line after an error |
 | `eod_verify.py` L225 | A12 | `send_info` | evening check; summary, also when it lists faults | 15:55; WARNING log line after an error |
@@ -143,21 +143,21 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 | `monitoring_canary.py` L297, L305 | A15 | `send` WARNING, then a file | a watching path failed; names | 08:20; reads the result; for the file only file errors are caught |
 | `premarket_healthcheck.py` L242 | A20 | `send_alert`; CRITICAL | check failed; names | no schedule |
 | `reconcile_pnl.py` L259; `reconcile_positions.py` L308 | A12 | `send`; ERROR or WARNING; ERROR | difference to the broker; numbers, symbols | the first has no schedule; 15:45 |
-| `reconstruct_excursions.py` L402, L505 | A15 | file | reconstruction failed, or ended by an error; counts, error | 15:50; default folder; L505 swallows errors |
+| `reconstruct_excursions.py` L402, L505 | A15 | file | reconstruction failed, a trade vanished, or more than five windows shorter than a minute (L81, L389-401); ended by an error; counts, error | 15:50; default folder; L505 swallows errors |
 | `refresh_instruments.py` L279 | A05 | `send`; ERROR | instrument list not valid; errors | never sent: the caller gives no notifier (CS-S041); errors swallowed |
 | `security_monitor.py` L1205, L1217 | A17 | `send` by finding; file for CRITICAL | ten checks; finding | own list of repeats; reads the path of the alert file (CS-S080) |
 | `strategy_registry_officer.py` L201, L210 | A07 | `send` WARNING or INFO; file always | new or conflicting strategies; names | 16:22 |
-| `system_manager.py` L926, L932 | A15 | `send` without alert file; file always | evening report; whole report | 18:45 |
-| `preflight/deliver.py` L78 | A20 | file (HTML) | pre-flight report; report | its Telegram half uses OFF's function (CS-S042) |
+| `system_manager.py` L926, L932 | A15 | `send` without alert file; file always; INFO or CRITICAL (L1337) | evening report; whole report | 18:45 |
+| `preflight/deliver.py` L78 | A20 | file (HTML); INFO, `WARN` or CRITICAL | pre-flight report; report | its Telegram half uses OFF's function (CS-S042) |
 
 ### 2.5 `reports/`, `ops/`, `utils/`, `deploy/`
 
 | File, lines | Owner | Way; severity | Event; data passed | Remark |
 |---|---|---|---|---|
 | `reports/daily_report.py` L1918 | A15 | `send_info` | report written; file name | only with an option; WARNING log line after an error; nothing on failure |
-| `ops/control_tower/reporter.py` L55 | A15 | `send`; CRITICAL or WARNING | open findings; groups, reasons | errors go up to the runner, which ends with 1 |
+| `ops/control_tower/reporter.py` L55 | A15 | `send`; CRITICAL or WARNING | open findings: a CRITICAL at every daily run, a HIGH only when it is new or came back (L25-37); groups, reasons | 17:05; a finding that the operator has marked is left out (CS-S065); errors go up to the runner, which ends with 1 |
 | HBT L160 | A16 | `alert_job_result` | end of a job with `alert=True`; job, times, error text | CM file, section 1; errors swallowed |
-| `deploy/token_watcher.sh` L85 | A04 | `send_alert`; WARNING | service stopped after 3 kinds of exit; fixed text | once per kind and day, marked before the send (L97-98) |
+| `deploy/token_watcher.sh` L85 | A04 | `send_alert`; WARNING | service stopped after 3 kinds of exit; fixed text | once per kind and day, marked before the send (L97-98); the marks are removed as soon as the service runs (L103, L140-141) |
 
 ## 3. Calls that send nothing at the baseline
 
@@ -198,7 +198,7 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 
 ## 5. Several messages for one event, and events without one
 
-- CS-S060 FACT, repeated by design or without a limit: ORR L2931 and L4545 each cycle; `orders/cnc_gtt_monitor.py` L332, L443, L536 and L727 each cycle; ORR L2161 for a trade still pending; `disk_monitor.py` and `gemini_watchman.py` each run.
+- CS-S060 FACT, repeated by design or without a limit: ORR L2931 and L4545 each cycle; `orders/cnc_gtt_monitor.py` L332, L443, L536 and L727 each cycle; ORR L2161 for a trade still pending; `disk_monitor.py` and `gemini_watchman.py` each run; `ops/control_tower/reporter.py` at each daily run while a CRITICAL finding is open and not marked (CS-S065).
 - CS-S061 FACT, two or three messages for one event:
 
 | Event | Messages |
@@ -217,10 +217,11 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 - CS-S062 FACT, one CRITICAL alert can also reach the operator twice: by Telegram, and by e-mail from its alert file (SW file).
 - CS-S063 FACT, events that write a CRITICAL log line and hand no alert over: a hard kill as such (KSW L690-754; A13 BK-07), and so a capital error that ends in one (`capital/fund_manager.py` L1010-1034, L2490-2503), whose second route, a callback, MAIN does not give (L2718-2736); three failed changes of a stop, or a price past it, in `orders/smart_tgt_manager.py` (L772-783, L876-890), whose callback MAIN does not give either (L2973-2988). Production code outside A14's files holds 237 calls that write a CRITICAL log line (counted with the syntax reader). The project's log set-up hands none of them to the alert code (LOG; SR file).
 - CS-S064 FACT, a fault sent as INFO: `eod_verify.py` sends its summary with `send_info` for every result, also for "EOD ISSUES FOUND" (L208-227), so it is dropped without a trace when Telegram is down (NS-S011). `eod_broker_reconcile.py` chooses between CRITICAL and INFO (L415-418).
+- CS-S065 FACT, a mark set by a person: only one producer was found that has one (word search "acknowledg", "acked" and reading). With a command of the control tower (A15) the operator marks a finding (`ops/control_tower/cli.py` L1-8, L48-57), and `ops/control_tower/reporter.py` L25-37 then leaves this finding out of its messages. The mark belongs to the finding, not to a message, and nothing asks whether a message was read.
 
 ## 6. Direct use of the alert file
 
-- CS-S070 FACT, 16 calls write an alert file without the notifier (table 2, "file"). AW reads the word of severity from `context.severity` and takes CRITICAL when it is missing (AW L192, L253). Six calls give it: `copy_gate.py`, OFF, `cron_watchdog.py`, `gemini_log_review.py`, `system_manager.py` and `preflight/deliver.py`. Ten do not: three give a `context` without it (MAIN L4039, `core/state_store.py`, `reconstruct_excursions.py` L402), seven give no `context`. So the e-mail calls these ten CRITICAL: in the subject and in the line under the text, or, where the caller gives a subject of its own (MAIN L351, `strategy_registry_officer.py` L213), in that line. That differs from the place's own word at two of them: the Telegram message of `monitoring_canary.py` is a WARNING (L297), that of `strategy_registry_officer.py` a WARNING or INFO (L201).
+- CS-S070 FACT, 16 calls write an alert file without the notifier (table 2, "file"). AW reads the word of severity from `context.severity` and takes CRITICAL when it is missing (AW L192, L253). Six calls give it: `copy_gate.py`, OFF, `cron_watchdog.py`, `gemini_log_review.py`, `system_manager.py` and `preflight/deliver.py`. Ten do not: three give a `context` without it (MAIN L4039, `core/state_store.py`, `reconstruct_excursions.py` L402), seven give no `context`. So the e-mail calls these ten CRITICAL: in the subject and in the line under the text, or, where the caller gives a subject of its own (MAIN L351, `strategy_registry_officer.py` L213), in that line. That differs from the place's own word at two of them: the Telegram message of `monitoring_canary.py` is a WARNING (L297), that of `strategy_registry_officer.py` a WARNING or INFO (L201). `gemini_log_review.py` gives its file CRITICAL (L276) and its Telegram message `WARN` (L285) on purpose (L261-266).
 
 | Folder given | Places |
 |---|---|
@@ -232,7 +233,7 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 
 - CS-S071 FACT: AW looks in one folder, `alerts.sentinel_dir` (NS-S070). All of these name `data_store` at the committed settings; if the setting changed, the places of the first, second and fourth row would go on writing elsewhere (A02 K-20, A03 E-04).
 - CS-S072 FACT: direct writers do not pass the switch (NS-S013) and give no failed-alerts line. When the file cannot be written, a log line remains, or nothing (`forward_shadow_record.py`, `reconstruct_excursions.py` L505).
-- CS-S073 FACT: at six of the 16 places the file is the only message of the event: MAIN L4039, `core/state_store.py` L345, `cron_watchdog.py` L60, `forward_shadow_record.py` L275, `reconstruct_excursions.py` L402 and L505. At the other ten the same event also has a Telegram message; four programs write the file only under the condition of CS-S080.
+- CS-S073 FACT: at six of the 16 places the file is the only message of the event: MAIN L4039, `core/state_store.py` L345, `cron_watchdog.py` L60, `forward_shadow_record.py` L275, `reconstruct_excursions.py` L402 and L505 (whose text at L387 names Telegram as well). At the other ten the same event also has a Telegram message; four programs write the file only under the condition of CS-S080.
 
 ## 7. How the callers learn the result
 
@@ -260,7 +261,7 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 - CS-P02: calls that never fit the notifier, and parts without a notifier (CS-S040 to CS-S044); with A05 LF-02 and IR-03, A06 PQ-03, A07 SL-08, A10 AL-04, A12 AM-02, A16 CW-07.
 - CS-P03: marks against repetition set before the result (CS-S082).
 - CS-P04: results that nobody reads, texts that say "sent", and the switch that looks like success to two programs that watch the system (CS-S080, CS-S081).
-- CS-P05: several messages for one event, and messages without a limit (CS-S060 to CS-S062).
+- CS-P05: several messages for one event, and messages without a limit (CS-S060 to CS-S062); the only mark with which a person can stop a repetition (CS-S065).
 - CS-P06: events without an alert (CS-S063; with A13 BK-07), and faults reported as INFO (CS-S064).
 - CS-P07: the severity words of direct alert files, and their folders (CS-S070, CS-S071; with A02 K-20 and A03 E-04).
-- CS-P08: the words `WARN`, and ERROR where the text says CRITICAL: `data/live_feed.py` L484-496, `refresh_instruments.py` L275-280 (with A05 IR-02), `compute_strategy_metrics.py` L8-9 and L219 (with A07 SL-10).
+- CS-P08: the word `WARN` (NS-S010; SW-S032), and ERROR where the text says CRITICAL: `data/live_feed.py` L484-496, `refresh_instruments.py` L275-280 (with A05 IR-02), `compute_strategy_metrics.py` L8-9 and L219 (with A07 SL-10).

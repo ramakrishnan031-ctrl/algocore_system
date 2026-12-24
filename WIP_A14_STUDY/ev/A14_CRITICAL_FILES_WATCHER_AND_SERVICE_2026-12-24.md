@@ -35,7 +35,7 @@
 - SW-S021 FACT: with no file waiting the pass logs one line and returns at once (L510-513). Marker, sign-in state and counters are not touched then.
 - SW-S022 FACT: a file that cannot be read or is not JSON becomes `.failed` in the same pass (L535-544).
 - SW-S023 FACT, up to three waiting files: one e-mail each, at the same time in worker threads (L615-624). More than three: one digest for all (L554-594; limit `alert_digest_threshold`).
-- SW-S024 FACT, the single e-mail (L179-225): subject as given in the file, otherwise "[account label] <severity> — <title>"; body: the text, then severity, module, time, identifier and the context. Name of the machine and process number are not shown. With content type HTML a plain text is required; without it a value error is raised (L200-204).
+- SW-S024 FACT, the single e-mail (L179-225): subject as given in the file, otherwise "[account label] <severity> — <title>"; body: the text, then severity, module, time, identifier and the context. The label is that of the primary account in `config/accounts.csv` (not opened), read once at the start, or the word UNKNOWN when it cannot be read (AW L72-75; `core/account_registry.py` L277-299). Name of the machine and process number are not shown. With content type HTML a plain text is required; without it a value error is raised (L200-204).
 - SW-S025 FACT, the digest (L228-267): subject "[account label] CRITICAL — DIGEST: <n> alerts", for each file one line with severity, title and time and the first line of the body, 160 characters. Reports with an HTML text are treated the same way, so their content does not reach the reader; all files of the digest become `.delivered`.
 - SW-S026 FACT, results of the sending:
 
@@ -48,17 +48,17 @@
 
 - SW-S027 FACT: the two kinds of error in the table are classes of the watcher itself (L171-176), outside the project's list of error classes (A01, M-19). One try per pass and 60 seconds between passes: after five failed passes, by the numbers about four minutes and the length of the passes, a file is `.failed` for good. The way by Telegram is not used for these errors (L701). The text above the function promises it for "a DELIVERY failure" (L315-318), the comment at L698 for "a dead SMTP".
 - SW-S028 FACT, the limit of 30 seconds (L45-50, L633-636, L677-687): it ends the waiting for the results, not the pass. The thread pool is left through a `with` block, and Python's documentation says that this waits until all threads are finished ("waiting as if `Executor.shutdown()` were called with *wait* set to `True`"). The pass therefore lasts until the mail library gives up by its own limit, 30 seconds for each step.
-- SW-S029 FACT, a message that was sent can be sent again: (a) a thread that finishes after the 30 seconds has sent its mail while the file was counted as failed and stays `.flag`; (b) an error while saying goodbye to the mail server, after the message was accepted, counts as a mail error (L289-306); (c) in the digest, an error while renaming a file is logged as "SMTP error (digest)" and counted for all files (L590-603).
+- SW-S029 FACT, a message that was sent can be sent again: (a) a thread that finishes after the 30 seconds has sent its mail while the file was counted as failed and stays `.flag`; (b) an error while saying goodbye to the mail server, after the message was accepted, counts as a mail error, for a single mail (L289-306) and for the digest (L586-587, L602); (c) in the digest, an error while renaming a file is logged as "SMTP error (digest)" and counted for all files (L590-603).
 
 ## 4. After a refused sign-in: the way by Telegram (question group 4)
 
 - SW-S030 FACT, history in the code: until 15-Jul-2026 a refused sign-in ended the pass with 2 and the service started the program again and again (HISTORICAL, L313-318). Since then the pass goes on: the failure is counted, every waiting file is offered to Telegram, a marker is written, the counters are kept, the code is 0 (L698-724).
 - SW-S031 FACT, pause of the mail way (L324-363): after the n-th refusal in a row the mail server is not tried for 60 seconds times 2 to the power n-1, at most 1,800 seconds. During the pause new files go to Telegram directly (L521-525, L701-710). Only refused sign-ins count; other errors cause no pause.
-- SW-S032 FACT, the Telegram message (L388-436): a notifier of `from_env`, one message per file with title and the first 3,500 characters of the body, the file's severity when it is one of four words and CRITICAL otherwise, through the recorder of DEL. A success makes the file `.delivered`.
+- SW-S032 FACT, the Telegram message (L388-436): a notifier of `from_env`, one message per file with title and the first 3,500 characters of the body, the file's severity when it is one of four words and CRITICAL otherwise (L421), through the recorder of DEL. The word `WARN` is not among the four, so a report of the cron officer or of pre-flight that carries it (NS-S010) goes out as CRITICAL on this way. A success makes the file `.delivered`.
 - SW-S033 FACT: when the token or the target is not set there is no notifier; the files stay `.flag` and are tried in the next pass (L391-392). Files that Telegram does not take also stay, without a counter and without an end.
 - SW-S034 FACT, the marker `alert_watcher_degraded.json` (L439-455): reason, time, number sent by Telegram, number left. Its field `since` is the time of the latest such pass, not the beginning. It is removed in the first pass that has a waiting file and no refused sign-in (L711-715, L510-513). After the mail works again it therefore stays until the next alert.
 - SW-S035 FACT: that same branch also runs after a pass that failed with another mail or network error, and then removes the marker and the state too; its comment says "Email healthy this pass (or nothing to send)" (L711-715).
-- SW-S036 FACT, two programs read the marker: the monitoring canary, which then counts its path as failed (`scripts/monitoring_canary.py` L113-122), and the deployment test, as a warning that never stops (`scripts/deploy_assert.py` L70-75). The comments at AW L409-411 and L441-442 name the cron officer as a reader. Its function for this line (OFF L154-170) is called only from `build_eod_summary` (OFF L208-266, call at L262), which only tests call (A16, CW-01); the report that the officer really sends does not read the marker (OFF L682-745).
+- SW-S036 FACT, two programs read the marker: the monitoring canary, which then counts its path as failed (`scripts/monitoring_canary.py` L113-122), and the deployment test, as a warning that never stops (`scripts/deploy_assert.py` L70-75). Both test only whether the file exists. The comments at AW L409-411 and L441-442 name the cron officer as a reader. Its function for this line (OFF L154-170) is called only from `build_eod_summary` (OFF L208-266, call at L262), which only tests call (A16, CW-01); the report that the officer really sends does not read the marker (OFF L682-745).
 - SW-S037 FACT, with the switch off: `from_env` still returns a notifier, whose `send()` answers success without sending (NS-S012). The watcher takes this as delivered and renames the file (L419-431). The text of L376-379 says that a disabled Telegram leaves the file for the next pass.
 - SW-S038 FACT, `--dry-run` (L546-548, L701-715): no e-mail. During a pause of the mail way it still sends by Telegram and renames files; otherwise it removes marker and state.
 
@@ -70,13 +70,15 @@
 |---|---|---|
 | The variable of the mail password is empty | value error of `resolved_password()` (CFL L935-949), after the connection is made | single: L295, L641; digest: L582 |
 | An HTML file without a plain text | value error (L200-204) | L641 |
-| A file whose JSON is not an object, or whose `context` is null | attribute error (L192, L253, L400) | L641, L568, L400 |
-| Renaming a delivered file fails | file error, single way only (L642) | L641 |
+| A file whose JSON is not an object, or whose `context` is null | attribute error (L192, L253, L400, L562) | single: L641; digest: L562 (not an object), L568 (`context` null); way by Telegram: L400 |
+| Renaming a delivered file fails | file error, single way only | L642 |
 | The marker cannot be removed, or the file of the counters cannot be written | file error (L153-158, L454-455) | L715, L719 |
-| The counters or the sign-in state are JSON but not an object (the program itself writes only objects) | attribute error (L148, L335) | L354, L592-L718 |
+| The counters or the sign-in state are JSON but not an object (the program itself writes only objects) | attribute or type error (L148, L335) | L354, L592-L718 |
+| The folder of the alert files cannot be listed, or a file is gone while the list is made | file error (CRT L142-147) | L510, L705, L718 |
+| The mail server has refused 1,025 sign-ins in a row (by the pauses of SW-S031 at least 21 days) | the calculation of the pause gets a number that is too large (L362; the arithmetic was repeated with own numbers, without the legacy code) | L521, at each start with a waiting file |
 
   The comment at L290-294 says of the first case that the outer clauses turn it into a mail error; they catch mail errors and file errors only (L301-306).
-- SW-S041 FACT: after such an error the counters and the marks are not written, the lock is removed, the program ends with code 1, and the service starts it again after 10 seconds. The cause is still there, so after five starts within 300 seconds the service stays in the state `failed` (AWU L6-10, L32-33). From then on no waiting file is sent until someone starts the service. One bad file is enough, and it holds up all others. Mails of other files that went out in the same pass can still be unmarked when the error leaves the loop over the results (L637-641); they are then sent again at each new start. The error at L715 or L719 comes after the sending: the sent files are marked by then, a start with no waiting file goes on normally (L510-513), and the limit of five tries does not work while the counters cannot be written.
+- SW-S041 FACT: after such an error the counters and the marks are not written, the lock is removed, the program ends with code 1, and the service starts it again after 10 seconds. If the cause is still there, the service stays in the state `failed` after five starts within 300 seconds (AWU L6-10, L32-33). From then on no waiting file is sent until the service is started again, by a person or by the pre-flight check (SW-S056); with the cause still there it then ends in the same way. One bad file is enough, and it holds up all others. Mails of other files that went out in the same pass can still be unmarked when the error leaves the loop over the results (L637-641); they are then sent again at each new start. The error at L715 or L719 comes after the sending: the sent files are marked by then, a start with no waiting file goes on normally (L510-513), and the limit of five tries does not work while the counters cannot be written.
 - SW-S042 FACT: the only writer of alert files in the repository is CRT, which always writes an object and never a null `context` (CRT L98-107). An HTML file without a plain text can come from a caller; the two callers that write HTML files give a plain text (OFF L845-850; `scripts/preflight/deliver.py` L78-87).
 
 ## 6. The service (question group 5)
@@ -122,7 +124,7 @@
 | `logs/failed_alerts.log` | TN | the dashboard shows its end | whole file when unchanged for 30 days (REG L8-21) |
 
   Places of the counts: `scripts/preflight/checks/recovery.py` L91-108; `scripts/monitoring_canary.py` L113-122; `scripts/system_manager.py` L480-486; `ops_dashboard/backend/readers/host_reader.py` L356-369.
-- SW-S063 FACT: `.failed` files are the end state of alerts that were never delivered by e-mail. A search of the production code finds no program that lists, counts, sends again or removes them, and none that tells a person about them. The watcher's own log has one ERROR line "Abandoned" for the single way and none for the digest (L665-668, L609-614).
+- SW-S063 FACT: `.failed` files are the end state of alerts that were never delivered by e-mail. A search of the production code finds no program that lists, counts, sends again or removes them, and none that tells a person about them. The watcher's own log has an ERROR line "Abandoned" only for mail and network errors of the single way (L661-668). For the digest (L609-614) and for the limit of 30 seconds (L688-696) no line says that a file was given up.
 - SW-S064 FACT: the heartbeat of the loop exists in the code (L731-743) and is switched off, because its path is not set (CFL L1109). A watcher that hangs is therefore seen only through waiting files.
 
 ## 8. Unknown
@@ -140,8 +142,8 @@
 - SW-P05: marker and state: cleared after another error, kept after recovery, `since` (SW-S034, SW-S035).
 - SW-P06: the 30-second limit that does not hold, the stop limit built on it, and mails sent twice (SW-S028, SW-S029, SW-S052).
 - SW-P07: the digest: reports without their content, one error for all files, no limit (SW-S025, SW-S026).
-- SW-P08: CRITICAL as the assumed severity of every file without one (SW-S003).
+- SW-P08: CRITICAL as the assumed severity of every file without one (SW-S003), and of a `WARN` report on the way by Telegram (SW-S032).
 - SW-P09: the watcher needs all eight configuration files (SW-S011).
 - SW-P10: a failed service that the canary calls stable; no heartbeat (SW-S057, SW-S064).
 - SW-P11: `--dry-run` that sends and changes marks (SW-S038).
-- SW-P12: texts that no longer fit: timer, exit code 2, subject form, log name (AW L5-30, L494-495, L756-760; SW-S014, SW-S054).
+- SW-P12: texts that no longer fit: timer, exit code 2, subject form, log name (AW L5-30, L494-495, L756-760; SW-S014, SW-S054); CRT L10-22, which calls the file a pure writer that never reads or changes existing files, while L135-199 list, read and rename them.

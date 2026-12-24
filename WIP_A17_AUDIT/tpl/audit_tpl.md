@@ -298,6 +298,8 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 
 ### 14.3 Points for ChatGPT's review
 
+ChatGPT answered the points in its review of the first version (24-Dec-2026) and asked for a change of UN-08 only. The points stand as they were asked, except point 8.
+
 1. Whether the {{N_CONT}} contested readings (section 11.2) are stated fairly on both sides.
 2. UN-06 stands beside A03 E-05. The effect of the log rotation file stays counted there; UN-06 adds the first run, the third pattern and the reading in the tool's source, and applies the KNOWN DEFECT test to a subject for which A03 held condition (b) as not established. Is it right to keep UN-06 as an ISSUE of its own with "contested", or is it only a note to A03 E-05?
 3. The second start after code 5 is counted in A01 C4 and A04 TT-15, so A17 has only the MATCH row UN-37 and, for the unit's words, UN-09. Is that the right side of the line?
@@ -305,7 +307,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 5. DH-08 holds the missing whole route and UN-04 the installer. SG-P07 is answered in both. Is anything counted twice?
 6. SE-04, SE-07, SE-08 and SE-10 are mainly weaknesses that the files themselves show; where a source says more than the files do, the record names it (IS-202, IS-070, IS-084, IS-077). Is ISSUE the right result for each?
 7. Whether any record goes beyond D-07.
-8. SE-14, UN-08, UN-09, DH-11 and DD-09 are ISSUE (minor). Is that right for each, or does one of them belong in a MATCH row as a note?
+8. SE-14, UN-09, DH-11 and DD-09 are ISSUE (minor). Is that right for each, or does one of them belong in a MATCH row as a note? UN-08 was a fifth; since Revision 1 it is an ISSUE without this word, for the reason in its result. Is that right?
 9. Whether any record repeats an earlier finding that section 5.4, 6.4, 7.4 or 8.4 leaves with its owner.
 
 ## 15. Evidence index

@@ -4,7 +4,7 @@ UN-04 | `deploy/install_vm_services.sh`; the units without an installer
 UN-05 | `deploy/install_vm_services.sh` (firewall rule)
 UN-06 | `deploy/logrotate/trading-system`
 UN-07 | `deploy/setup_uptimerobot.md`; `scripts/healthcheck_server.py` at the interface
-UN-08 | the modes of hooks, guard, installer and watcher script in git
+UN-08 | `deploy/install_vm_services.sh` (the mode of `deploy/token_watcher.sh`)
 UN-09 | `deploy/systemd/trading-system.service` (texts)
 UN-10 | the installed units, firewall, log rotation and monitor (runtime evidence)
 DH-01 | `deploy/hooks/pre-receive`; `deploy/hooks/market_hours_guard.sh`; `deploy/hooks/post-receive`

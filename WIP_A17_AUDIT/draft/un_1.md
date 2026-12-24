@@ -76,17 +76,18 @@
 - **Cross-reference:** UL-P06; UN-10 (whether the monitor existed); IC-05.
 - **Rama:** Q-01 (section 11.1).
 
-##### UN-08 — The hooks, which git runs only when they are executable, are committed without that right, and the installer gives it to a script that does not need it, which the evening check then reports as changed until the next push (ISSUE (minor))
-- **Area and flow:** the modes in git of the hooks, of MHG, INS and `deploy/token_watcher.sh`; INS L23; the checkout of a push.
+##### UN-08 — The installer gives a script the executable right, which its unit does not need and the commit does not hold; until the next push the evening check then reports the project folder as changed, and the evening report becomes CRITICAL (ISSUE)
+- **Area and flow:** INS L22-23; the mode of `deploy/token_watcher.sh` in git and in the project folder; the evening check of the deployed files. Beside it, and no part of the ISSUE: the mode of the source copies in `deploy/hooks/`.
 - **Issue category:** consistency across components; flow and state (examined: failure handling).
-- **Intended behaviour and source:** the hooks' headers name `chmod +x` for the copy that is installed (IS-031, IS-033, IS-039); the evening check is to find a tree that differs from the commit (IS-052). HISTORICAL.
-- **Actual code path:** the committed modes; INS L22-23; TKV L12; PRE L39-40; POST L31; `scripts/system_manager.py` L1112-1252 (A15).
-- **Actual behaviour and effective value:** FACT: only CGD, RQC, ICP and DPF are committed as executable. TKV starts its script through `/bin/bash` and needs no such right, so INS L23 has no use. INTERPRETATION, by git's treatment of modes: the change makes the script a changed tracked file, which the evening check reports until the next push sets it back. FACT: PRE uses MHG from the deployed tree also when it is only readable, so the missing right does not stop the guard.
-- **Evidence:** FI-S004; UL-S033; HD-S011, HD-S024.
-- **Result and classification:** ISSUE (minor: a report line). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (no mechanism depends on the right).
-- **Severity or impact:** minor; a hook copied by hand without the right is not run by git, with a hint at most.
+- **Intended behaviour and source:** no source says why INS sets the right; its own line only names the step (INS L22). The evening check is to find a tree that differs from the commit (IS-052). For the hooks, the headers have `chmod +x` done on the copy that is installed (IS-031, IS-033, IS-039). HISTORICAL.
+- **Actual code path:** INS L22-23; TKV L12; POST L31; `scripts/system_manager.py` L1112-1252, L1337-1349 (A15). For the hooks: PRE L39-44.
+- **Actual behaviour and effective value:** FACT: the script is committed without the right (100644), and TKV starts it through `/bin/bash`, for which the file needs no such right, so INS L23 has no use. INTERPRETATION, by git's treatment of modes: the change makes the script a changed tracked file, although its text is the committed one, and the checkout of the next push to `main` sets the mode back. Until then the evening check, from Monday to Friday, reports that the tree "DIFFERS from HEAD" and that "the running code is NOT the audited code". FACT: when nothing else is found, this one report turns the title of the evening report from "clean" to "ACTION REQUIRED", its level from INFO to CRITICAL and the stored status of the job from SUCCESS to PARTIAL; it halts nothing.
+  The hooks' files, separately: FACT: they are source copies, committed as 100644. INTERPRETATION, by git's manual: git runs a hook only from the `hooks` folder of a repository, unless a setting names another one, and no file of the baseline names such a setting (HD-S001). So git does not run the source copies, and their mode says nothing on an installed hook. The headers have the right set on the installed copy: file and header agree, and no difference is recorded. What was installed, and with which mode, is UNKNOWN / NOT ESTABLISHED (DH-12); that INS installs no hook stands in UN-04. When no executable copy of the guard MHG lies beside the installed hook, PRE runs the one in the deployed tree through `bash`, for which it needs only to be readable (HD-S011).
+- **Evidence:** FI-S004; UL-S033; HD-S001, HD-S011, HD-S024; own reading of `scripts/system_manager.py` L1337-1349 and `deploy/cron/trading-system.cron` L144-145.
+- **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT: not considered (INS L23 and the evening check each do what they say). Not "minor", because the level of a message and a stored status change (section 1.6).
+- **Severity or impact:** a false alarm: after a run of INS the evening report is CRITICAL until the next push, for a script whose text is the committed one. No order, exit, start or halt depends on it.
 - **Owner:** A17.
-- **Cross-reference:** FI-P02; DH-08.
+- **Cross-reference:** FI-P02; UN-04, DH-08, DH-12.
 - **Rama:** not needed.
 
 ##### UN-09 — The trading unit's own words are out of date in three places: a paper mode, the way out of a HALT, and code 5 (ISSUE (minor))

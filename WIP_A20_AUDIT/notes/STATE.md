@@ -1,6 +1,6 @@
 # A20 AUDIT: state (read this first after a restart)
 
-- 24-Dec-2026, 16:16 IST (work was cut off by the usage limit from 15:12 to 16:12 IST; nothing was lost). M3 AUDIT, permitted by ChatGPT's PUSH VERIFIED for the STUDY commit 10ee3054 (sent by Rama 14:00 IST).
+- 24-Dec-2026, 16:14 IST (work was cut off by the usage limit from 15:12 to 16:12 IST; nothing was lost). M3 AUDIT, permitted by ChatGPT's PUSH VERIFIED for the STUDY commit 10ee3054 (sent by Rama 14:00 IST).
 - Model Opus 5.6, effort max (Rama, 14:03 IST). No helper so far. Rama is asked for the number of helpers, or none, for the check of the assembled AUDIT.
 - Save after every small part (Rama, 12:59, 13:02 and 14:03 IST): `cd /home/user/a20/audit/au && bash tools/ckpt.sh "message"` (scan first, push, compare with the remote).
 - Alarm 24-Dec-2026 16:15 IST stays set, never removed. During long work set the next one for the following 5-hour window.

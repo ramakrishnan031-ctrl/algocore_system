@@ -3,7 +3,7 @@ Part: AUDIT sections 5 (UN) and 6 (DH); intent-sources file sections 2.1 to 2.5,
 of round 1. Files checked: version 2 of A17_AUDIT_2026-12-24.md ("AUDIT") and A17_AUDIT_INTENT_SOURCES_2026-12-24.md ("IS file"). Line numbers of these two files are those of
 version 2. Legacy lines are those of 970aabf3. PROJ = the project folder of the machine. ACCT = an account code. Short names (TSV, INS, PRE, ...) as in AUDIT section 1.7.
 Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence | proposed text
-STATUS: finished. 15 findings: 9 REQUIRED (A2-001, A2-002, A2-003, A2-005, A2-007, A2-010, A2-013, A2-014, A2-015), 6 MINOR (A2-004, A2-006, A2-008, A2-009, A2-011, A2-012).
+STATUS: finished. 16 findings: 9 REQUIRED (A2-001, A2-002, A2-003, A2-005, A2-007, A2-010, A2-013, A2-014, A2-015), 7 MINOR (A2-004, A2-006, A2-008, A2-009, A2-011, A2-012, A2-016).
 
 A2-001 | REQUIRED | UN-04 (severity, L418); DH-08 (severity, L629) | Wrong owner: `scripts/preflight/checks/services.py` is given as A16's, in both places. The files of the premarket check are A20's; only its schedule is A16's. AUDIT section 1.3 (L25) says it rightly ("the checks before the market A20's"), so the document contradicts itself. | algocore_system, MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md L206-213 ("A20 owns the pre-flight framework and its check implementation"), Appendix A L345-356 (each file of `preflight/`: A20); AUDIT L25, L845, L951 | In both places "A20" for "A16": "(`scripts/preflight/checks/services.py` L31-37, L65-94, A20)" and "(`scripts/preflight/checks/services.py` L85-94, A20)".
 
@@ -36,6 +36,8 @@ A2-014 | REQUIRED | DH-10 (actual behaviour, L652) | "two files that programs th
 
 A2-015 | REQUIRED | DH-07 (actual behaviour, L613; result) | Wrong label. "FACT: a database without the table for its version, or a file that is no database, ends the script with an error text and code 1": for the second case the STUDY says INTERPRETATION, and rightly, because it rests on how SQLite answers at the first question, not on the script's text, and nothing was run (AUDIT 1.5, fourth point). The record's result names no INTERPRETATION at all. | HD-S059 (evidence file A17_HOOKS_DEPLOY_CHECKS_AND_ROUTES: "INTERPRETATION: the same happens for a file that is no database"); scripts/deploy_assert.py L37-42, L50-66 | "FACT: a database without the table for its version ends the script with an error text and code 1, which the text does not list; INTERPRETATION: so does a file that is no database." Result: "ISSUE. FACT; INTERPRETATION; HISTORICAL. ..."
 
+A2-016 | MINOR | Section 13.2, second gap (A-037 of round 1; my own list there was not complete) | The list of readings that rest on a manual or on the known behaviour of a tool leaves out two of this part: UN-08 ("INTERPRETATION, by git's treatment of modes") and the row UN-31 (an end by SIGINT counts as clean: the manual of systemd). | AUDIT L467, L506; UL-S012, UL-S033 | "The readings of UN-02, UN-05, UN-06, UN-08, UN-31, DH-03, DH-05, DH-10, SE-01, SE-02 and DD-06 rest on published manuals, ..."
+
 
 THE ROUND-1 FINDINGS OF THIS PART (A-001 to A-039)
 A-001: in the text              A-014: in the text              A-027: in the text
@@ -48,7 +50,7 @@ A-007: in the text              A-020: in the text              A-033: in the te
 A-008: not fully: see A2-001,   A-021: in the text              A-034: in the text
        A2-002, A2-004           A-022: not fully: see A2-007    A-035: in the text
 A-009: not fully: see A2-001    A-023: in the text              A-036: in the text
-A-010: in the text              A-024: in the text              A-037: in the text
+A-010: in the text              A-024: in the text              A-037: in the text; see A2-016
 A-011: in the text; the         A-025: in the text              A-038: in the text
        severity field: A2-012   A-026: in the text; more of     A-039: not fully: see A2-009
 A-012: in the text                     the same kind: A2-008
@@ -82,4 +84,4 @@ SHA-256 OF THE TWO CHECKED FILES
 275eea83a0b56e2c8d2b82a6e6f761cda6880678f2ca3b3cb2cd7ca11470296d  A17_AUDIT_2026-12-24.md
 c1c01247b3f6fd430a88bac9a1f3943ea2a6738a527757fee1af65abcfd44e81  A17_AUDIT_INTENT_SOURCES_2026-12-24.md
 
-REMAINING FINDINGS: 15
+REMAINING FINDINGS: 16

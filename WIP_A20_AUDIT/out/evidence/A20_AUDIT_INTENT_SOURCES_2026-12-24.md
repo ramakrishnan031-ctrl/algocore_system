@@ -11,7 +11,7 @@
 
 - One IS number stands for one passage, or a group of passages with one subject. Numbers have gaps between the groups. Line numbers are at `970aabf3`. A path that begins with `CM:` is the message of the commit with that short hash, its lines counted from the title; a path that begins with `NEW:` is a file of algocore_system at `10ee3054`.
 - Every legacy source is HISTORICAL as a source of intent: it says what someone intended at the time. A comment or docstring describes intent; the code itself is the actual behaviour. A sentence that a legacy file attributes to Rama is a HISTORICAL legacy attribution, not a decision of this project (section 4).
-- Quoted words stand in the named file at the named lines. A script compared every row with those lines (190 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
+- Quoted words stand in the named file at the named lines. A script compared every row with those lines (193 rows, no difference left). In quotations long dashes, arrows and line breaks can be written in a simpler form, and markup is left out.
 - "Cited by" lists the AUDIT records that name the row, the conflicts (IC), "AUDIT 4.3" where the AUDIT's table of register entries names it and "section 4" where the table of section 4 of this file does; a script filled it. A row without a record says so.
 - Short names are those of the AUDIT, section 1.7; those that only this file uses: SMAP `docs/SYSTEM_MAP.md`, PTH `PATHS.md`, CGU `docs/CONFIG_GUIDE.md`. No account label, address or machine path is reproduced: where a cited text contains one, the row leaves it out or says only what the passage is about.
 
@@ -268,7 +268,7 @@
 | IS-268 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L3163 | A06-10, the owner of the scanner script: decision OPEN; a Phase 2 input: "identify one accountable owner for each component and define the interfaces between them" | AUDIT 4.3 |
 | IS-269 | `NEW:doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md` L884 | A03-10, heartbeats of a run on a copy: history OPEN; a Phase 2 input: "A run explicitly directed to a copy writes no heartbeat or other record to the live database" | AUDIT 4.3 |
 
-### 2.14 The alert e-mail in July 2026 and the monitor that followed
+### 2.14 Two days of July 2026 on which the alert e-mail or the program was down, and the monitors that followed
 
 | IS | File and lines | Subject (short) | Cited by |
 |---|---|---|---|
@@ -276,6 +276,9 @@
 | IS-271 | `docs/audit/system_health_audit_15jul2026.md` L21, L38, L47 | the same day: "8/8 sentinels undelivered; Telegram (direct) works"; "alert-watcher exit-2 loop (SMTP)"; "The monitor reports green while alerts are silently undelivered" | NT-03, CH-07, CH-08 |
 | IS-272 | `docs/audit/alertwatcher_loop_fix_16jul2026.md` L37-38 | the state `activating`: "that tolerance now serves security-watcher; respawn detection moved to the canary" | CH-08 |
 | IS-273 | `scripts/monitoring_canary.py` L8, L11; CRON L54 | a monitor of its own: "monitoring_canary  [08:20 daily]"; "SMTP login (no send)"; "A monitor that can lie needs a monitor" | CH-07 |
+| IS-274 | `docs/audit/s4_boot_outage_17jul2026.md` L20, L23-24, L160-161, L167-168, L171 | 17-Jul-2026, the trading program: "first boot after S4. Service starts" at 08:15:51, the kill of the day before cleared at 08:15:52, "Deactivated successfully" at 08:16:09, "market open and closed with the system down"; the alerts: "none of them mentions the boot or the webhook"; "no monitor has ever watched trading-system's liveness"; "monitor read green for the rest of the day" | NT-03, LG-02, IC-07 |
+| IS-275 | `docs/audit/monday_post_session_results_20jul2026.md` L297 | the pre-flight's own log for the same day, as this later note quotes it: "webhook unreachable — Connection refused"; "the app was dead" | NT-03, CH-42 |
+| IS-276 | `main.py` L1976; REG L342; `scripts/liveness_probe.py` L104 | another hour for the start of the program: "08:15 token-refresh cron -> 08:30 premarket start"; "~08:30 premarket boot chain"; "08:00-08:30 is a legitimate not-yet-up gap" | LG-02, IC-07 |
 
 ## 3. Conflicts between sources (IC)
 
@@ -289,7 +292,7 @@ No source is chosen here. "Recorded in" names the AUDIT records.
 | IC-04 | IS-050, IS-091, IS-158, IS-181, IS-206, IS-207, IS-220 against IS-051, IS-176, IS-232 | where the warnings of Phase A and the seven configuration rows are seen | NT-01 |
 | IC-05 | IS-095, IS-114, IS-245 against IS-118, IS-134, IS-183 | a position or margin in the morning: a fault, or the normal state of a carried delivery position | CH-04 |
 | IC-06 | IS-004, IS-096 against IS-112, IS-174 | the checks of the program's memory: in Phase B, or not built | CH-07 |
-| IC-07 | IS-005, IS-012, IS-072, IS-131, IS-200 against IS-115, IS-185, IS-229, IS-233 | Phase A: before the start of the program, or after it | LG-02 |
+| IC-07 | IS-005, IS-012, IS-072, IS-131, IS-200, IS-276 against IS-115, IS-185, IS-229, IS-233, IS-274 | Phase A: before the start of the program, or after it; the start itself: between 08:15 and 09:00, near 08:30, or within a minute of 08:15 | LG-02 |
 | IC-08 | IS-028 against IS-033, IS-096, IS-237 | the permitted repairs: database and system only, or also an order cancel and the clearing of a kill | FX-01 |
 | IC-09 | IS-006 against IS-027, IS-078 | the broker calls of the pre-flight: through the adapter only, or with a session of its own | LG-03 |
 

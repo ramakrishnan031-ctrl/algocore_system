@@ -203,7 +203,7 @@ for x in set(re.findall(r'\bIC-\d\d\b',strip2(body))):
     if x not in {c[0] for c in ic}: print('BAD IC',x)
 G['RAMA_TABLE']=tab(['Date in the legacy file','What it says','Row','AUDIT record'],rama)
 n=lambda *w: ', '.join('2.%d'%(i+1) for i,s in enumerate(secs) if any(k in s[0] for k in w))
-G.update(S_CFG=n('The predecessor'),S_DOC=n('The map','approval folder'),S_COM=n('The package','The entry point','The delivery','The checks of Phase A','The checks of Phase B','The predecessor','The readers','The messages','The alert e-mail'),S_DEC=n('approval folder','The audit notes','The alert e-mail'),S_TST=n('The tests'),S_PRJ=n("Rama's answers"))
+G.update(S_CFG=n('The predecessor'),S_DOC=n('The map','approval folder'),S_COM=n('The package','The entry point','The delivery','The checks of Phase A','The checks of Phase B','The predecessor','The readers','The messages','Two days of July 2026'),S_DEC=n('approval folder','The audit notes','Two days of July 2026'),S_TST=n('The tests'),S_PRJ=n("Rama's answers"))
 b=fill(fill(rd('tpl/is_tpl.md'),G),G); refsok(b,'is')
 for nme,t in (('AUDIT',a),('IS',b)):
     l=re.findall(r'\{\{\w+\}\}',t); 

@@ -232,6 +232,7 @@ All of these make their own notifier. The times are the declared ones of REG (A1
 
 - CS-S071 FACT: AW looks in one folder, `alerts.sentinel_dir` (NS-S070). All of these name `data_store` at the committed settings; if the setting changed, the places of the first, second and fourth row would go on writing elsewhere (A02 K-20, A03 E-04).
 - CS-S072 FACT: direct writers do not pass the switch (NS-S013) and give no failed-alerts line. When the file cannot be written, a log line remains, or nothing (`forward_shadow_record.py`, `reconstruct_excursions.py` L505).
+- CS-S073 FACT: at six of the 16 places the file is the only message of the event: MAIN L4039, `core/state_store.py` L345, `cron_watchdog.py` L60, `forward_shadow_record.py` L275, `reconstruct_excursions.py` L402 and L505. At the other ten the same event also has a Telegram message; four programs write the file only under the condition of CS-S080.
 
 ## 7. How the callers learn the result
 

@@ -41,9 +41,9 @@
 - **Area and flow:** row 17, the count of trading days since the last refresh.
 - **Issue category:** intended against actual; failure handling.
 - **Intended behaviour and source:** "Falls back to calendar days if the holiday calendar is unavailable" (IS-101). The other two readers of the calendar in A20 do handle the case: ORC runs the phase (IS-023) and row 19 warns "holiday calendar unavailable". HISTORICAL.
-- **Actual code path:** BRK L83-98, L219-247; `utils/holiday_guard.py` L44-62, L83-94; ORC L82-113; AFX L147-153.
+- **Actual code path:** BRK L83-98, L219-247; `utils/holiday_guard.py` L25-49, L85-95; ORC L82-113; AFX L147-153.
 - **Actual behaviour and effective value:** FACT: the fallback covers a failed import only. The calendar function raises an error when the file of the year is absent, and it is called outside the try block. With an instrument file of an earlier day the row is then FAIL "check raised"; its repair starts the instrument program; if that brings a file of today within 30 seconds, the row is AUTOFIXED, otherwise the second look raises again and Phase A ends without a result (NT-02), before row 24, which would name the missing file. FACT: the repository holds the calendar of 2026 only.
-- **Evidence:** the code read for this AUDIT; the list of the committed files; the STUDY did not state it (section 9).
+- **Evidence:** PF-S005, PF-S018 (the error); the sentence on the fallback and the list of the committed files, read for this AUDIT.
 - **Result and classification:** ISSUE (latent). FACT; HISTORICAL. KNOWN DEFECT considered: (a), (b) and (d) hold; (c) fails for the committed files, which hold the year in question. Not given.
 - **Severity or impact:** latent: it needs a year whose file was not added. On such a day the trading program does not start either (A02 L-01), and the phase that should say why sends nothing.
 - **Owner:** A20; A05 (the calendar file and its reader).

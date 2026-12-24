@@ -9,7 +9,7 @@
 - **Severity or impact:** minor: nothing happens by it. A later check that names one of the two would be allowed to act without a change of the list.
 - **Owner:** A20; A13 (the clearing of a kill); A04 (the cancel).
 - **Cross-reference:** PF-P08; A03 D-15, A13 RV-01 (kept); IC-08.
-- **Rama:** not needed.
+- **Rama:** not needed; IC-08 stays open (section 12.3).
 
 ##### FX-02 — After a repair only the repaired check is asked again; the rows before and after it keep their first answer, so a phase stays critical for a fault that was put right (ISSUE)
 - **Area and flow:** `attempt` and the order of the rows; the token rows 15 and 16; the broker rows 20 to 23.

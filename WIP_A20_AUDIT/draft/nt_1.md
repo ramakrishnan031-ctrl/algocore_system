@@ -34,5 +34,5 @@
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED. It stays so (Document 06, section 4.2).
 - **Severity or impact:** no statement on how often a finding of this AUDIT took effect is possible.
 - **Owner:** A20; A16 (the installed table); A14 (the sending).
-- **Cross-reference:** TR-01, NT-02, CH-04, CH-07; A16's records on the installed table (kept).
+- **Cross-reference:** TR-01, NT-02, CH-04; section 7.6 (the log-in for the e-mail); A16's records on the installed table (kept).
 - **Rama:** not needed.

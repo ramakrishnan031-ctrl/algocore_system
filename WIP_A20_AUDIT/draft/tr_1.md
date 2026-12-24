@@ -18,11 +18,11 @@
 - **Actual code path:** BAS L28-35; RPT L44-52, L91-97, L207-212, L397-421; VMH L118-139; ENG L309-330; BRK L303-414; SIG L66-82; REC L111-126.
 - **Actual behaviour and effective value:** FACT: SKIPPED is neither blocking nor a warning; a phase in which every check is skipped is `READY` and counts as 100 % ready. The number of skipped checks stands in the report; the result file has no field for it. Of the 64 rows 26 do not answer FAIL when they could not look: some answer SKIPPED, the others WARN or PASS (RC-S042); 15 of the 26 have the weight CRITICAL (RC-S043). Those that answer SKIPPED or PASS leave no trace in the status; with weight CRITICAL these are the clock in both phases (rows 4 and 58) and the broker's profile, margin and funds (rows 20 to 22). The rule is not the same for like cases: a database that cannot be read is FAIL in rows 12 and 14 and WARN in rows 40 to 44 (row 13: NT-02); a clock or a broker that cannot be asked is SKIPPED; a token file that is not there, a receiver or a program that gives no answer is FAIL. HISTORICAL: the dry run on the machine of 21-Jun-2026 had six skipped rows, among them the clock, because its package was "not installed on the VM (optional install to enable)" (IS-171, IS-211, IS-213).
 - **Evidence:** PF-S011, PF-S025 to PF-S027, PF-S029; RC-S004, RC-S010, RC-S042, RC-S043; the code of the rows named.
-- **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, for the rows named the texts and a test want SKIPPED. Not given.
+- **Result and classification:** ISSUE. FACT; HISTORICAL. The finding is that a row that could not look counts as neutral and that the result file does not keep it. It is not that single rows answer SKIPPED: for the rows named their texts want that, and what the word may stand for is left open (IC-02). KNOWN DEFECT considered: (d) fails, for the rows named the texts and a test want SKIPPED. Not given.
 - **Severity or impact:** not minor: `READY` can stand for a morning on which neither the clock nor the broker was looked at. Which package was installed at the baseline is not established (CH-10).
 - **Owner:** A20.
 - **Cross-reference:** PF-P06, RC-P08; A17 DD-02 (the package that no list names, kept); OIR A01-15 (the clock that cannot be reached; stays as answered); CH-01 (the broker rows); CH-06 (row 55, which passes on zeros); IC-02.
-- **Rama:** not needed.
+- **Rama:** not needed; IC-02 stays open (section 12.3).
 
 ##### TR-03 — At its declared time and with the committed files Phase A cannot be READY: two rows warn on every run, one because the refresh it waits for is declared half an hour later, one because strategies for rising prices exist (ISSUE)
 - **Area and flow:** the status of Phase A at 08:30; row 17 (`kite_instruments_fresh`) and row 30 (`long_strategies_enabled`).
@@ -31,8 +31,8 @@
 - **Actual code path:** BRK L83-98, L208-247; REG L306-319 and CRON L72-73 (09:00); CIN L161-182; `config/strategies/*.yaml` (`direction`, `enabled`).
 - **Actual behaviour and effective value:** FACT: at 08:30 the last declared refresh of the instrument file is that of the trading day before; that is one day behind, WARN. FACT: ten of the 16 strategy files have the direction LONG, nine of them switched on; row 30 looks at the direction only and warns at the committed files on every run. So by the declared times and the committed files Phase A ends as `READY_WITH_WARNINGS` at best, with at least two warnings. INTERPRETATION: a third warning is not seen in the status; one has to read the list. HISTORICAL: the README of the dry run expects "the 2 warnings remain" (IS-212; there the second was another one).
 - **Evidence:** RC-S015, RC-S019; the read of the 16 strategy files for this AUDIT.
-- **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (d) fails, each warning is asked for by its text. Not given.
+- **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. The finding is the status that the two rows together make unreachable, each for its own cause. Neither warning alone is called a defect: each does what its text wants, and whether a warning may come on every run is left open (IC-03). KNOWN DEFECT considered: (d) fails, each warning is asked for by its text. Not given.
 - **Severity or impact:** not minor: at the declared time the status of Phase A is either critical or the same `READY_WITH_WARNINGS`, so a new warning cannot be told from it. It changes no order. On a morning without a critical row no message carries the warnings (NT-01).
 - **Owner:** A20.
 - **Cross-reference:** RC-P04; A05 IR-12 (the refresh is declared after Phase A, kept); A02 K-11 (numbers kept in the checks, kept); IC-03.
-- **Rama:** not needed.
+- **Rama:** not needed; IC-03 stays open (section 12.3).

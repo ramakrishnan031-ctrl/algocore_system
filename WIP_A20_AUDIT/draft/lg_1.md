@@ -1,14 +1,14 @@
 ##### LG-01 — Errors that the pre-flight catches leave a bare word in the log and nowhere their reason, that of an alert that could not be written among them (ISSUE)
 - **Area and flow:** the warning and error records of ORC, AFX and DLV in a declared run.
 - **Issue category:** failure handling.
-- **Intended behaviour and source:** "Handlers are NOT attached here; call setup_logging() at startup first" (IS-159). The pre-flight's own text wants an error of the delivery caught: "a delivery failure must never crash the run" (IS-026); that it may be lost is said nowhere. For the repair engine logging "is best-effort" (AFX L26). HISTORICAL.
+- **Intended behaviour and source:** the pre-flight's own text wants an error of the delivery caught: "a delivery failure must never crash the run" (IS-026); that its reason may be lost is said nowhere. The logger wants "setup_logging() at startup first" (IS-159). For the repair engine logging "is best-effort" (AFX L26). HISTORICAL.
 - **Actual code path:** ORC L34-39, L82-89, L228-233; AFX L26-31, L141-145; DLV L76-98; LOG L266-274; MAIN L2178.
-- **Actual behaviour and effective value:** FACT: in the whole repository without the tests only MAIN calls `setup_logging`; a declared run attaches no output. FACT: A20 writes the reason, the path and the action into added fields of the record. By the rules of Python's logging library a warning or an error is then printed as its message alone. So when a declared run cannot write the alert file of a critical phase, its log `logs/preflight.log` gets the words "preflight.deliver.email_failed" and not the cause; the exit code is 0, and the result file does not say that no alert went out. The same holds for Telegram, for a calendar that could not be read and for a repair that was refused. The records below the level WARNING, the end of a phase and each repair among them, are dropped; that is A03 G-25 (kept).
+- **Actual behaviour and effective value:** FACT: a declared run attaches no output to the logger; what that drops is counted in A03 G-25 (kept) and is not raised again. Left for A20 is what remains of its warnings and errors. FACT: A20 writes the reason, the path and the action into added fields of the record. By the rules of Python's logging library such a record is then printed as its message alone. So when a declared run cannot write the alert file of a critical phase, its log `logs/preflight.log` gets the words "preflight.deliver.email_failed" and not the cause; the exit code is 0, and the result file does not say that no alert went out. The same holds for Telegram, for a calendar that could not be read and for a repair that was refused.
 - **Evidence:** PF-S042, PF-S045, PF-S046.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) and (b) hold; (d) fails, no source promises the reason, and one calls logging best-effort. Not given.
 - **Severity or impact:** not minor: that a critical alert was not written shows only in one word of a log that no program reads (PD-S014). The banner of the briefing is not touched.
 - **Owner:** A20; A15 (the logger).
-- **Cross-reference:** PF-P05; NT-01, NT-32, FX-03; A03 G-25 (the dropped records) and A03 G-24 (phases that the hook started), both kept.
+- **Cross-reference:** PF-P05; NT-01, NT-32, FX-35; A03 G-25 (the dropped records) and A03 G-24 (phases that the hook started), both kept.
 - **Rama:** not needed.
 
 ##### LG-02 — Phase A is written as the look before the program starts, but it is declared for 08:30, after the fetch of the token that is declared for 08:15 and starts the program; it does not ask whether that start took place, and two of its texts speak of a start still to come (ISSUE)
@@ -16,7 +16,7 @@
 - **Issue category:** flow and state (steps in another order than the texts); consistency across components.
 - **Intended behaviour and source:** Phase A is "everything testable while the trading app is DOWN" (IS-005, IS-012, IS-200); the program "auto-starts on token arrival (~08:15-09:00), so being down at 08:30 is EXPECTED" (IS-072); the predecessor "Catches problems early — before token arrives and main system starts" (IS-131); three texts outside A20 put the start near 08:30 (IS-276). Against it: the opening line of the day is written at "08:15:2x–08:15:36" on five measured days (IS-229), and Phase A is "fifteen minutes AFTER the 08:15 boot" (IS-185, IS-233; IC-07). HISTORICAL.
 - **Actual code path:** CRON L52, L58, L61; CKI L28-55; SVC L4-8, L85-92; DBC L85-88; STA L73-78.
-- **Actual behaviour and effective value:** FACT: by the declared times the token is fetched fifteen minutes before Phase A, and a fresh token starts the program. HISTORICAL: it did so within a minute. INTERPRETATION: on a morning on which these lines ran and the fetch succeeded, Phase A looks at a machine on which the program already runs. FACT: no row of Phase A asks for the trading service or the opening line of the day; in the pre-flight a start that failed is first asked for in Phase B, by the declared times at 09:14, one minute before the market opens. HISTORICAL: on 17-Jul-2026 the program started at 08:15:51 and stopped itself at 08:16:09 (IS-274); Phase A had no row that could say so. FACT: two texts then mislead: a kill of an earlier day "app auto-clears at startup" and "app will migrate … at startup" are warnings about a start to come, while on such a morning they mean that the start did not clear, did not migrate or did not take place. A repair of Phase A and the write lock of row 14 then meet a database in use.
+- **Actual behaviour and effective value:** FACT: by the declared times the token is fetched fifteen minutes before Phase A, and a fresh token starts the program. HISTORICAL: it did so within a minute. INTERPRETATION: on a morning on which these lines ran and the fetch succeeded, Phase A looks at a machine on which the program already runs. FACT: no row of Phase A asks for the trading service or the opening line of the day; in the pre-flight a start that failed is first asked for in Phase B, by the declared times at 09:14, one minute before the market opens. HISTORICAL: by the note of 17-Jul-2026 the program started that day at 08:15:51 and stopped itself at 08:16:09 (IS-274); Phase A had no row that could say so. FACT: two texts then mislead: a kill of an earlier day "app auto-clears at startup" and "app will migrate … at startup" are warnings about a start to come, while on such a morning they mean that the start did not clear, did not migrate or did not take place. A repair of Phase A and the write lock of row 14 then meet a database in use.
 - **Evidence:** PD-S005, PD-S015; RC-S005, RC-S026, RC-S036; `docs/audit/fix2_preflight_capital_checks_10aug2026.md` L139-143.
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails, no mechanism orders the two. Not given.
 - **Severity or impact:** not minor: by the declared times a failed start stays unnamed by the pre-flight for about an hour, and the two signs of it that Phase A has are written as harmless. By these times Phase A comes too late to warn before the start.
@@ -35,7 +35,7 @@
 - **Severity or impact:** minor: no result changes; a reader of the head of a file or of a row's name learns something that is not so.
 - **Owner:** A20; A16 (the sender's title).
 - **Cross-reference:** PF-P09, RC-P05; IC-09; A03 G-06, A03 H-15, A03 E-06 (the log without a limit), A04 CL-01, A06 CK-10, A16 SD-13 (all kept).
-- **Rama:** not needed.
+- **Rama:** not needed; IC-09 stays open (section 12.3).
 
 ##### LG-04 — The predecessor script was to be deleted after 23-Jun-2026 and is still in the repository; if it is started, it opens the database in the way that the new check was written to avoid (ISSUE, minor)
 - **Area and flow:** `scripts/premarket_healthcheck.py`.
@@ -45,7 +45,7 @@
 - **Actual behaviour and effective value:** FACT: no declaration, program or unit starts it; one test imports it to compare the two lists. FACT: its database test opens the program's own store, which writes when it is opened; it still sends its own Telegram message and ends with code 1 on a failure, against the rule of its successor. Its last change is of 21-Jun-2026.
 - **Evidence:** PD-S020 to PD-S025.
 - **Result and classification:** ISSUE (minor). FACT; HISTORICAL. KNOWN DEFECT: not considered.
-- **Severity or impact:** minor: it takes a person to start it.
+- **Severity or impact:** minor: no active route leads to it and it is no phase of the pre-flight; it takes a person to start it.
 - **Owner:** A20; A03 (the way of opening, D-05, kept).
 - **Cross-reference:** PD-P04; A02 F-12 (its own list of files, kept); A16 SD-13 (its printed crontab line, kept); A16 SD-14 (the runbooks that still name it at 08:30, kept; IS-280, IS-281); A16 JR-12 (its heartbeat name, kept).
 - **Rama:** not needed.

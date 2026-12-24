@@ -9,9 +9,9 @@
 16 | the token file is of today | CH-01, FX-02, FX-32
 17 | the instrument file | CH-32; TR-03, CH-09, NT-02
 18 | the public address | CH-02, CH-03
-19 | the holiday | CH-06
+19 | the holiday | CH-47
 20-23 | the broker: profile, margins, funds, orders | CH-01, TR-02, CH-45; for the funds CH-33
-24-25 | the settings files; three names in the environment | CH-30; CH-07
+24-25 | the settings files; three names in the environment | CH-30; section 7.6
 26 | every settings file can be read | CH-36
 27 | the two limits of risk | CH-34
 28-29 | the program's settings load; the strategies load | CH-36
@@ -25,10 +25,10 @@
 45 | the security watcher's file | CH-44; CH-08
 46 | the copy switch | CH-44
 47 | the token recovery can be imported | LG-03
-48 | the copy hours | CH-06
+48 | the copy hours | CH-48
 49-51 | folders and waiting alerts | CH-44
-52 | the log of the day before | CH-05
-53 | the trading service in Phase B | CH-08; FX-33
+52 | the log of the day before | CH-46
+53 | the trading service in Phase B | CH-08; CH-07 (the second service); FX-33
 54 | the health question | CH-38; CH-08
 55 | the metrics question | CH-06
 56 | the opening cash | CH-39; CH-04, CH-08
@@ -39,4 +39,4 @@
 61 | open orders in Phase B | CH-37; FX-01, section 10
 62 | the receiver answers | CH-42
 63 | the first signals | CH-43; CH-06
-64 | the load of the receiver | CH-06
+64 | the load of the receiver | A06 WD-13 (kept), named in CH-06

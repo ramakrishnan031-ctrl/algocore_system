@@ -24,7 +24,7 @@ This is the AUDIT of topic A20 (Document 04, section 4, step 6). It classifies; 
 
 - A20 owns the program, its checks, its repairs, its result file and its own report and delivery code. What a check looks at stays with its topic: the settings and `config/preflight.yaml` with A02, the database with A03, the broker and the token with A04, the instrument file and the calendar file with A05, the receiver and `scripts/preflight_scanner_check.py` with A06, the kill switch with A13, the alert files on their way with A14, the logger, the health server and the dashboard with A15, the declared times, the briefing and its sender with A16, the units, the packages and `scripts/deploy_preflight.py` with A17, the tests with A19, the start of the trading program and its own start checks with A01 (FI-S003, FI-S010).
 - **Findings of A01 to A13, A16 and A17 keep their IDs, classifications, owners and statuses and are not raised again.** Where one of them touches A20, the A20 record or section 4 names it and states A20's side only.
-- The register entries of sections 4.3 and 12.3 stay as they are: they are not asked again, not inferred and not settled here.
+- The register entries of sections 4.3 and 12.4 stay as they are: they are not asked again, not inferred and not settled here.
 - Paper mode is not audited (project rule 9). Tests are read as stated expectations, by name and at the lines cited, and were not run.
 
 ### 1.4 Baseline and runtime limit
@@ -50,7 +50,7 @@ All lines are at `970aabf3`. A declared line, a check, a permitted repair, the n
 
 ### 1.7 Record fields and short names
 
-- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A13, A16 and A17 AUDITs used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between are not used.
+- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A13, A16 and A17 AUDITs used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between are not used. CH-05 and FX-03 are not used any more: by ChatGPT's review of the first version both checks do what their texts want, and since Revision 1 they are the MATCH rows CH-46 and FX-35.
 - Short names are those of the STUDY's evidence files. A20's files: PKG `scripts/preflight/__init__.py`; BAS `scripts/preflight/base.py`; ORC `scripts/preflight/orchestrator.py`; AFX `scripts/preflight/autofix.py`; SNT `scripts/preflight/sentinel.py`; RPT `scripts/preflight/report.py`; DLV `scripts/preflight/deliver.py`; HOOK `scripts/preflight/startup_hook.py`; CKI `scripts/preflight/checks/__init__.py`; VMH `scripts/preflight/checks/vm_health.py`; SVC `scripts/preflight/checks/services.py`; DBC `scripts/preflight/checks/database.py`; BRK `scripts/preflight/checks/broker.py`; CIN `scripts/preflight/checks/config_integrity.py`; CSN `scripts/preflight/checks/config_sanity.py`; STA `scripts/preflight/checks/state.py`; SEC `scripts/preflight/checks/security.py`; REC `scripts/preflight/checks/recovery.py`; ENG `scripts/preflight/checks/engine.py`; SIG `scripts/preflight/checks/signals.py`; PMH `scripts/premarket_healthcheck.py`. Files of other topics: OFF `scripts/cron_officer.py`; CRR `scripts/cron_report_render.py`; REG `config/cron_registry.yaml`; CRON `deploy/cron/trading-system.cron`; HCS `scripts/healthcheck_server.py`; HG `utils/holiday_guard.py`; ARV `broker/auth_recovery.py`; MAIN `main.py`; LOG `core/logger.py`; ACR `core/account_registry.py`; CAU `core/config_auditor.py`; SCH `core/schema.sql`; CRT `alerts/critical.py`; SPR `signals/signal_processor.py`; DBR `ops_dashboard/backend/readers/db_reader.py`; SYH `ops_dashboard/backend/services/system_health.py`; PFY `config/preflight.yaml`; SYC `config/system_config.yaml`; SCY `config/security.yaml`. OIR is the Open Issues Register and AFR the Audit Findings Register of the project.
 - "The machine" is the production server; "the result file" is `data_store/preflight/today.json`; "the briefing" is the 09:20 report of A16's cron officer; "the banner" is the pre-flight's line in it; "alert file" is the file from which the alert watcher (A14) sends an e-mail.
 
@@ -96,7 +96,7 @@ PI-P02 names thirteen statements for which the STUDY found no earlier record and
 
 - **One statement has an earlier record.** PF-S045: A03 G-25 already holds that records below the level WARNING are dropped in scripts without an output, with two of the pre-flight's as examples, and gives it to "each script's owner". It stays counted there; LG-01 holds only what A03 G-25 does not: the lost reason of an error.
 - **Twelve have none for the same mechanism.** Near them stand: A03 D-03 (PF-S028, RC-S047), A17 DD-02 (PF-S027), A16 SD-13 (PF-S041), A04 AU-30 (RC-S012), A03 U-05 and A04 MO-25 (RC-S023), A09 LR-09 (RC-S033). Each is named in the record concerned; A09 LR-09 stands in section 4.1, beside CH-04.
-- **Of the other passages, seven are named as context:** A02 T-02 (CH-07), A03 E-06 (LG-03), A05 IR-12 (TR-03), A13 RV-10 (LG-02), A16 CW-04 (NT-02), A16 CW-07 (NT-31) and A16 JR-03 (CH-09).
+- **Of the other passages, seven are named as context:** A02 T-02 (section 7.6), A03 E-06 (LG-03), A05 IR-12 (TR-03), A13 RV-10 (LG-02), A16 CW-04 (NT-02), A16 CW-07 (NT-31) and A16 JR-03 (CH-09).
 
 ### 2.8 The statements of the STUDY
 
@@ -187,7 +187,7 @@ A02: the guide's sentence on where the configuration rows are seen (NT-01). A14:
 
 ### 7.1 Scope and search
 
-The RC evidence file with its 64 rows; the eleven check files and CKI whole; at the interface HCS, ARV, HG, SYC, SCY, PFY, the strategy files, the units, and the places that leave positions open overnight. Families as in section 5.1.
+The RC evidence file with its 64 rows; the eleven check files and CKI whole; at the interface HCS, ARV, HG, SYC, SCY, PFY, the strategy files, the units, and the places that leave positions open overnight. Families as in section 5.1. What no row looks at, and no source asks for, stands in section 7.6 without a result.
 
 ### 7.2 ISSUE and UNKNOWN records
 
@@ -203,7 +203,26 @@ As in section 5.4, for this part: {{CH_EARLIER}}.
 
 ### 7.5 Hand-offs
 
-A03: the soundness of the database and the second file, which no row looks at (CH-07). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (CH-07). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A14: the log-in for the alert e-mail, which no row tests (CH-07). A15: the metrics answer that is 200 also when its queries fail (CH-06); the watchman, which no phase asks for, and the monitor of the alert channels declared for 08:20 with its own limit for waiting files (CH-07, CH-08). A17: packages and units (CH-08, CH-10).
+A03: the content of the database file and the second file, which no row looks at (section 7.6). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (section 7.6). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A14: the log-in for the alert e-mail, which no row tests (section 7.6). A15: the metrics answer that is 200 also when its queries fail (CH-06); the watchman, which no phase asks for (CH-07); the monitor of the alert channels declared for 08:20 with its own limit for waiting files (CH-08). A17: packages and units (CH-08, CH-10).
+
+### 7.6 Coverage observations, without a result
+
+None of the 64 rows looks at the following. No source was found that declares one of them as a check of the pre-flight; one note recommends no. 5 (IS-239). So they are no findings of A20: they stand in no count and are not proposed for the register. Each stays with the record or the topic in the last column.
+
+| No. | What no row looks at | What the rows look at near it | Evidence | Record or topic |
+|---:|---|---|---|---|
+| 1 | whether the content of the database file is in order (the library's `integrity_check`) | rows 11 to 14: the file is there, its version, its journal mode, the write lock. A15's evening report runs that test (`scripts/system_manager.py` L436-446) | RC-S006, RC-S007 | A03, A15 |
+| 2 | the second database file, `analytics.db`, which every start attaches | nothing | RC-S006 | A03 Y-04 (kept) |
+| 3 | the public tunnel and the way from a scanner to the receiver | row 62: the receiver answers on the machine itself (CH-42) | RC-S005, RC-S037 | A06 CK-10, A06 WI-08 (kept) |
+| 4 | the names of the broker's credentials | row 25: three other names (CH-30); rows 20 to 23 are SKIPPED without a session (CH-01) | RC-S010, RC-S011, RC-S017 | A02 F-12, A02 F-13 (kept) |
+| 5 | whether the scanner map names only strategies that exist | rows 28 and 29: the settings and the strategies load, without the map (CIN L145-158; CSN L30-40). The texts place the comparison at the start of the trading program | A02 T-02 | A02 T-02 (kept) |
+| 6 | the timer that watches the timed programs (`cron-watchdog.timer`) | row 8: the service `cron` | RC-S003; the lists of the phases | A16, A17 |
+| 7 | the broker's own list of permitted addresses | rows 18 and 60: the machine's address against the stored one (CH-02, CH-03) | RC-S013 | A04 |
+| 8 | the log-in for the e-mail that carries the alert files | rows 5 and 51: the alert watcher runs; not more than 50 files wait. A monitor of its own, declared for 08:20 every day, tests the log-in (IS-273) | RC-S002, RC-S028 | A14, A15 |
+| 9 | the state of the price feed | row 54: it is in the answer and is left out of the verdict on purpose (HCS L110-111) | RC-S031, RC-S035 | A05 |
+| 10 | a missing firewall rule, log-in setting or link on the machine | rows 7, 9 and 10: the security watcher, the ban service and the audit service run | RC-S005 | A17 DH-08 (kept) |
+
+HISTORICAL, on no. 8: on 15-Jul-2026 that log-in had failed since 03:20, none of the day's alert files had been delivered when the text was written, Telegram still worked, and the three phases had left their markers (IS-238, IS-270, IS-271).
 
 ## 8. Part FX — {{TITLE_FX}}
 
@@ -257,13 +276,15 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - RC-S024 and RC-P03 say that row 42 in Phase B can meet resting orders for carried positions. For delivery positions this does not hold: their protection stands at the broker, and by the program's own text there are "NO day-leg order rows to persist" (`orders/order_placer.py` L2530-2537); row 42 counts rows of the database. Orders that the evening's clean-up leaves are counted, as A03 U-05 holds.
   - PF-S028 and PF-P04 say that a warning after a repair disappears from the status. The code would do so, and the text wants it; but no repairable check of the baseline can end in a warning after a repair that succeeded (FX-31).
   - RC-S005 says that the text of SVC leaves the trading service and the watchman's out of Phase A on purpose. The same text says that both are checked in Phase B; that holds for the trading service only (CH-07).
+  - RC-P05 counts the names of rows 48 and 52 among those that promise more than the check does (RC-S029, RC-S030). By their texts both rows do what is asked (CH-48, CH-46).
+  - RC-P07 speaks of "the soundness of the database". Rows 11 to 14 do look at the file; what none of them looks at is whether its content is in order (section 7.6, no. 1).
   - PI-P02 names PF-S045 among the statements without an earlier record. A03 G-25 is one, for a part of it (section 2.7).
   - PI-P02 leaves out two inherited records near its statements: A04 AU-30 beside RC-S012 stands in the ledger itself, and A16 SD-13 beside PF-S041; no result changes.
   - RC-S034 names row 56 alone for the missing opening line of 09:14; row 57 warns as well (CH-08).
   - RC-S032 says that the metrics address answers 200 "always". What the code shows, and what CH-06 rests on, is that it answers 200 also after a failed query.
   - RC-U02 stays as it is for the period; for one day, 10-Aug-2026, legacy texts name row 41 as critical (IS-185, IS-233; CH-04).
   - FI-S001's column "last change" gives the author's date. For two commits, `e45f6b2e` and `b04c3765`, the author's date is 10-Aug-2026 and the date of the commit 13-Aug-2026.
-- **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field. The main ones are the raised error of the journal mode for a file that is no database (NT-02), the promised fallback of row 17 (CH-09), the ten strategies for rising prices among the 16 files (TR-03), the settings and programs that leave delivery positions open (CH-04), the zeros of the metrics answer after a failed query (CH-06), the watchman's unit (CH-07), and two days of July 2026 of which legacy texts speak: the 15th, on which the alert e-mail did not work (CH-07, NT-03), and the 17th, on which the trading program stopped at 08:16 (LG-02, NT-03).
+- **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field. The main ones are the raised error of the journal mode for a file that is no database (NT-02), the promised fallback of row 17 (CH-09), the ten strategies for rising prices among the 16 files (TR-03), the settings and programs that leave delivery positions open (CH-04), the zeros of the metrics answer after a failed query (CH-06), the watchman's unit and two notes on it (CH-07), and two days of July 2026 of which legacy texts speak: the 15th, on which the alert e-mail did not work (section 7.6, NT-03), and the 17th, on which the trading program stopped at 08:16 (LG-02, NT-03).
 
 No other statement of the STUDY was found to be wrong.
 
@@ -275,14 +296,14 @@ The table names, for each topic, what its own files have to do with an A20 recor
 |---|---|---|
 | A01 | the start of the day and its opening line, which no row of Phase A asks for; the call of the hook | CH-08, LG-02, NT-33 |
 | A02 | the guide's passage on the configuration rows; the names of the credentials | NT-01, CH-01 |
-| A03 | the soundness of the database; the second file; the tables without a writer | CH-07, LG-31 |
+| A03 | the content of the database file; the second file; the tables without a writer | section 7.6; LG-31 |
 | A04 | the sentence of the address function; the key's name; the token file after a failed refresh | CH-01, CH-02, FX-02 |
 | A05 | the calendar reader that raises when the file of the year is missing | CH-09 |
-| A06 | the way from outside to the receiver | CH-07, CH-42 |
+| A06 | the way from outside to the receiver | section 7.6; CH-42 |
 | A09 | the opening cash and the margin of carried positions | CH-04 |
 | A12 | the positions that the evening leaves open | CH-04 |
 | A13 | the clearing of a kill in the list of repairs; the warning on a kill of an earlier day | FX-01, CH-37, LG-02 |
-| A14 | the alert files of the pre-flight; the log-in for the e-mail, for which no row asks | NT-30, LG-01, CH-07 |
+| A14 | the alert files of the pre-flight; the log-in for the e-mail, for which no row asks | NT-30, LG-01; section 7.6 |
 | A15 | the logger; the metrics answer; the dashboard's readiness; the watchman; the monitor of the alert channels declared for 08:20 | LG-01, CH-06, CH-07, CH-08, LG-31 |
 | A16 | the declared time of Phase A; the banner; the shared sender and its title | LG-02, TR-01, NT-01, LG-03, LG-32 |
 | A17 | the clock package; the units; the right to start a service | TR-02, CH-08, CH-10, FX-04 |
@@ -302,13 +323,17 @@ Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of t
 
 {{KD_LIST}}
 
-### 12.3 Open items that are not asked again
+### 12.3 Conflicts of the sources that stay open
+
+No side is chosen in any of the nine conflicts (IC). Four of them carry the points above: IC-01 the contested reading, IC-04, IC-05 and IC-07 the questions Q-02, Q-03 and Q-01. The other five stay open for Rama without a question of their own, and the issue sheet shows them with their records: IC-02 on the word SKIPPED (TR-02), IC-03 on a warning that comes on every run (TR-03), IC-06 on the checks of the program's memory (CH-07), IC-08 on the list of repairs (FX-01) and IC-09 on the way to the broker (LG-03).
+
+### 12.4 Open items that are not asked again
 
 The ten entries of section 4.3, and A03-04 to A03-06 as far as A03's records on the database rest on them. Where a record stands beside such an entry, it holds what this AUDIT found on the subject; no status changes.
 
 ## 13. Proposal for the Audit Findings Register
 
-One line for each ISSUE and UNKNOWN record. MATCH records have no register entry. The register's fields on the treatment are not shown here; they are filled only after the discussion with Rama.
+One line for each ISSUE and UNKNOWN record. MATCH records have no register entry, nor have the observations of section 7.6. The register's fields on the treatment are not shown here; they are filled only after the discussion with Rama.
 
 {{T_AFR}}
 
@@ -334,16 +359,19 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 
 ### 15.2 Points for ChatGPT's review
 
+ChatGPT answered the points in its review of the first version (24-Dec-2026). It asked for changes on points 6 and 8 and of CH-07; the changes of Revision 1 stand in section 15.1. The points stand as they were asked, except 6, 8 and 10.
+
 1. Whether the contested reading (section 12.2) is stated fairly on both sides.
 2. TR-01 stands beside A16 CW-05 and A03 G-06. A16 left "the test of the writer" to A20. Is that the right side of the line?
 3. TR-02: is ISSUE right although the texts and a test want SKIPPED for single rows? The record rests on the definition of the word, on unlike treatment of like cases and on what the result then says.
 4. TR-03: is it one finding (a status that cannot be better than "with warnings" at its declared time), or two notes for the two rows?
 5. CH-04 rests on the settings that allow delivery positions. Is it right that KNOWN DEFECT fails at (c), because the text of row 41 speaks of intraday positions?
-6. CH-06 joins two rows that cannot turn red as declared and a third that passes on zeros. Only the third, row 55, is given weight in the severity. Is one record right?
+6. CH-06 joined rows 19 and 48 with row 55. Since Revision 1 it holds row 55 alone, and the two others are the MATCH rows CH-47 and CH-48. Is that right?
 7. LG-01 is what is left beside A03 G-25. Is it still a finding of its own?
-8. CH-05, FX-01, FX-03, LG-03 and LG-04 are ISSUE (minor). Is that right for each, or does one belong in a MATCH row as a note?
+8. CH-05, FX-01, FX-03, LG-03 and LG-04 were ISSUE (minor). Since Revision 1 CH-05 and FX-03 are the MATCH rows CH-46 and FX-35, each with a note. Is that right?
 9. Whether any record repeats an earlier finding that sections 5.4, 6.4, 7.4, 8.4 or 9.4 leave with its owner.
-10. NT-03, CH-07 and LG-02 use notes of July 2026 on days when the alert e-mail or the trading program was down, and NT-01 and CH-04 use the runbooks and the list of expected alarms. The STUDY does not use these passages; most of them do not name the pre-flight, and a second search for this AUDIT found them. They are used as HISTORICAL only. Is the line kept in every sentence?
+10. NT-03, LG-02 and section 7.6 use notes of July 2026 on days when the alert e-mail or the trading program was down, CH-07 uses two notes on the watchman, and NT-01 and CH-04 use the runbooks and the list of expected alarms. The STUDY does not use these passages; most of them do not name the pre-flight, and a second search for this AUDIT found them. They are used as HISTORICAL only. Is the line kept in every sentence?
+11. CH-07 holds only the two checks that the texts promise; the ten items of section 7.6 have no result. Is the line right?
 
 ## 16. Evidence index
 

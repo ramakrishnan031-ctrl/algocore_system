@@ -11,9 +11,9 @@ RC-P01 | CH-02, CH-03
 RC-P02 | CH-01, FX-02
 RC-P03 | CH-04 (rows 41 and 56); for row 42 the point is narrowed in section 10
 RC-P04 | TR-03
-RC-P05 | CH-05 to CH-08, LG-03; CH-35, CH-42
+RC-P05 | CH-06 to CH-08, LG-03; CH-35, CH-42, CH-46, CH-48
 RC-P06 | CH-08 (the watcher's file), CH-33 and CH-34 (wanted copies), TR-02 (the missing package); the ports stay A02 K-11
-RC-P07 | CH-07
+RC-P07 | CH-07; section 7.6
 RC-P08 | TR-02
 RC-P09 | FX-02
 PD-P01 | TR-01; the briefing's side stays A16 CW-05

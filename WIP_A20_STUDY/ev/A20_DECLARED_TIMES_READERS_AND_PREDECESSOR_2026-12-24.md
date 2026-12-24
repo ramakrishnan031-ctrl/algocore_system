@@ -49,7 +49,7 @@
 - PD-S020 FACT: PMH (252 lines) has five tests: eight configuration files present, three environment names set, database there and its version equal to the code's, 2 GB free disk, clock difference below 30 seconds (PMH L46-139). It ended with code 0 when all was well and 1 when not (L183-248), wrote a heartbeat only on success (L213-218) and sent one Telegram message itself (L235-246).
 - PD-S021 FACT: its database test opens the `StateStore` of the trading program (PMH L89-94), which by A03's records can write and migrate; the check that replaced it reads the version directly (DBC L4-8).
 - PD-S022 FACT, header: "DEPRECATED 2026-06-21 … subsumed by scripts/preflight (Phase A) … Kept (NOT cron'd) as a 2-day rollback safety net; delete after the Monday 22-Jun + Tuesday 23-Jun live proof" (PMH L3-9). The file is still there at the baseline of September 2026.
-- PD-S023 FACT, evidence for the replacement in the repository: commit `d1355e8d` (21-Jun-2026) takes the job out of REG and CRON and puts the three phases in; no declaration of it is left at the baseline (search in REG and CRON); the five tests have a counterpart in Phase A (rows 24, 25, 12, 3 and 4 of the RC file). That the machine's table was changed too is a report of its day (HISTORICAL, PD-S030). No file, import or program at the baseline starts PMH; two tests import it for comparison (`tests/unit/test_preflight.py`, `tests/unit/test_preflight_parity.py`).
+- PD-S023 FACT, evidence for the replacement in the repository: commit `d1355e8d` (21-Jun-2026) takes the job out of REG and CRON and puts the three phases in; no declaration of it is left at the baseline (search in REG and CRON); the five tests have a counterpart in Phase A (rows 24, 25, 12, 3 and 4 of the RC file). That the machine's table was changed too is a report of its day (HISTORICAL, PD-S030). No file, import or program at the baseline starts PMH; one test imports it for comparison (`tests/unit/test_preflight_parity.py` L20).
 - PD-S024 FACT, differences that remain: a pending migration was a failure in PMH and is a warning now; a failure had exit code 1 and now has 0; a clean run left a heartbeat and now a marker; PMH measured the disk of the current folder, Phase A the disk of the project folder.
 - PD-S025 HISTORICAL: a legacy audit of 05-Jul-2026 calls the deletion "12 days overdue" (`docs/audit/audit_05jul2026.md` L104).
 
@@ -65,7 +65,7 @@
 ## 6. History of the files
 
 - PD-S040 FACT: the package began with commit `3cb17fe2` of 21-Jun-2026; eighteen commits touch it up to the baseline, and seven touch PMH from 02-Jun-2026 (`f1dc5560`) to `d1355e8d` (git log over the files; `d1355e8d` counts in both). The last change of the package is `28469888` of 09-Sep-2026 (BAS, ORC, RPT, SNT: the account label is read from the accounts file). It lies after the last deployment that the repository records (`686df1c8`, 02-Sep-2026; A17's records), so whether it was on the machine is UNKNOWN.
-- PD-S041 FACT: eleven of the 20 files of the package are unchanged since 21-Jun-2026 or changed only on that day (FI file, section 1).
+- PD-S041 FACT: eight of the 20 files of the package have their last change on 21-Jun-2026, the first day (FI file, section 1).
 
 ## 7. Unknown
 

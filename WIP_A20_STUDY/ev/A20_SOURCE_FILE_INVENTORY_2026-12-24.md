@@ -40,7 +40,7 @@
 | PMH | `scripts/premarket_healthcheck.py` | 252 | 7,743 | 7 | 0 | 21-Jun-2026 `d1355e8d` | `c81fc21e` | `1fc7a56d3d3a66f6` | the deprecated predecessor | PD |
 
 - FI-S002 FACT: these are the files that the index entry A20 names: `scripts/preflight/` with 20 files and `scripts/premarket_healthcheck.py`. All 21 were read in full for this STUDY. The folder holds no other file at the baseline.
-- FI-S003 FACT, names that sound alike and are not A20's: `scripts/preflight_scanner_check.py` (A06), `scripts/deploy_preflight.py` (A17), `config/preflight.yaml` (A02), and the start checks of the trading program in `utils/startup_checks.py` (A01), which legacy texts also call "pre-flight". They were not taken into A20 (D-72).
+- FI-S003 FACT, names that sound alike and are not A20's: `scripts/preflight_scanner_check.py` (A06 by the index and D-36; the owner field in A06's own record is the open entry A06-10; no A20 file names, imports or starts it), `scripts/deploy_preflight.py` (A17), `config/preflight.yaml` (A02), and the start checks of the trading program in `utils/startup_checks.py` (A01), which legacy texts also call "pre-flight". They were not taken into A20 (D-72).
 
 ## 2. Files of other topics: the fragments read and why
 
@@ -60,7 +60,7 @@
 | `core/schema.sql` (SCH) | 1,654 | `b46d7489` | A03 | L1144-1194 | the three tables without a writer | PD-S016 |
 | `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L45-73 | the three declared lines | PD-S001, S002, S005; PF-S046; RC-S003, S015 |
 | `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L2178, L4066-4091 | calls HOOK; starts the health server | PF-S012, S045, S047; RC-S031, S038 |
-| `ops_dashboard/backend/readers/db_reader.py` (DBR) | 4,205 | `f59e4f58` | A15 | L1221-1280 | reads the three tables | PD-S017 |
+| `ops_dashboard/backend/readers/db_reader.py` (DBR) | 4,205 | `f59e4f58` | A15 | L1221-1280, L1432-1440, L3413-3426, L3444 | reads the three tables | PD-S017 |
 | `ops_dashboard/backend/services/system_health.py` (SYH) | 1,124 | `b15f5dff` | A15 | L451-475 | readiness from the tables | PD-S017 |
 | `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L68-97, L418-434, L488-501, L726-733, L786-807, L925 | reads the result file and the markers; sends A20's Telegram text | PD-S006, S011, S012, S013; PF-S036, S043; RC-S028 |
 | `scripts/cron_report_render.py` (CRR) | 634 | `2a7d7f15` | A16 | L555-583 | the banner; two text helpers that RPT uses | PD-S011 |

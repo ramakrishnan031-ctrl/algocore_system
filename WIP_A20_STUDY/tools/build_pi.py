@@ -40,7 +40,7 @@ def stat(s):
     for lab,tx in re.findall(r"(History(?: \([^)]*\))?|Decision|Treatment|New-system input): (.*?)(?=(?:\. (?:Treatment|New-system input)[ :])|$)",s):
         v=re.findall(r"AGREED in part|OPEN QUESTION in part|OPEN QUESTION|AGREED",re.sub(r"\([^()]*\)","",tx)); p.append(re.sub(r" \(.*","",lab)+": "+"; ".join(dict.fromkeys(v)))
     return "; ".join(p)
-TO=[f"| {k} | {cut(E[k][0],130)} | {stat(E[k][1]['Status'])} | {side} | {s} |" for k,side,s in oi]
+TO=[f"| {k} | {cut(E[k][0] if len(E[k][0])>40 else E[k][0]+': '+E[k][1]['Question or discrepancy'],170)} | {stat(E[k][1]['Status'])} | {side} | {s} |" for k,side,s in oi]
 mo=rd("pi_more.txt"); MO=[]
 for k,(t,i,txt,s) in enumerate(mo,1):
     fl=glob.glob(TW+t+"_*/"+t+"_AUDIT_20*.md")[0]

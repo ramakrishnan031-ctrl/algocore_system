@@ -20,7 +20,7 @@
 @@FILES@@
 
 - FI-S002 FACT: these are the files that the index entry A20 names: `scripts/preflight/` with 20 files and `scripts/premarket_healthcheck.py`. All 21 were read in full for this STUDY. The folder holds no other file at the baseline.
-- FI-S003 FACT, names that sound alike and are not A20's: `scripts/preflight_scanner_check.py` (A06), `scripts/deploy_preflight.py` (A17), `config/preflight.yaml` (A02), and the start checks of the trading program in `utils/startup_checks.py` (A01), which legacy texts also call "pre-flight". They were not taken into A20 (D-72).
+- FI-S003 FACT, names that sound alike and are not A20's: `scripts/preflight_scanner_check.py` (A06 by the index and D-36; the owner field in A06's own record is the open entry A06-10; no A20 file names, imports or starts it), `scripts/deploy_preflight.py` (A17), `config/preflight.yaml` (A02), and the start checks of the trading program in `utils/startup_checks.py` (A01), which legacy texts also call "pre-flight". They were not taken into A20 (D-72).
 
 ## 2. Files of other topics: the fragments read and why
 

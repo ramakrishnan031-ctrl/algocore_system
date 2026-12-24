@@ -42,7 +42,7 @@ A04|MO-25|A|Row 42 has a set of its own for active orders, rows 41 and 43 for tr
 A05|IN-05|A|Row 17 looks at the file's date once a morning, before the declared refresh; it says nothing about what the running program holds.|RC-S015
 A05|IR-11|A|Row 17 looks at the date only; a new but wrong file is PASS.|RC-S015
 A05|IR-14|R|The repair starts the refresh under the name `python` from the current folder and drops its output; what happened on the machine is UNKNOWN.|PF-S021, PF-U02
-A05|IR-22|R|Row 17 reads the date of the finished file; a refresh in progress leaves the old one in place.|RC-S015
+A05|IR-22|R|Row 17 reads the date of the finished file only.|RC-S015
 A05|XC-02|A|The two started programs get the folder and the environment of the phase: of the declared line, or of the trading program.|PF-S021, PF-S053; PD-S002
 A06|WI-08|A|Row 62 asks the receiver once a morning and accepts 401; nothing of A20 asks later in the day.|RC-S037, RC-S041
 A06|WD-13|A|Re-read: both queue fields stay 0 and row 64 can never warn; the row is skipped when the page does not answer.|RC-S038

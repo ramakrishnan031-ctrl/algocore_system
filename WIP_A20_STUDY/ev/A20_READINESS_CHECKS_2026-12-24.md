@@ -40,7 +40,7 @@
 
 - RC-S006 FACT: the four checks open the file with the plain library call, not read-only, after an existence test; they build no `StateStore` and do not migrate (A03 D-28 records this for the `run` methods). STA and ENG open the file in the same way and only read (STA L34-58; ENG L105-137; A03 D-05); STA has no existence test: with a missing database its first query leaves an empty file behind, in a dry run too (the behaviour of the library is recorded in A03 D-03). Only the main file is looked at; the second database file `analytics.db`, which every start attaches (A03 Y-04), is named in no A20 file.
 - RC-S007 FACT: no check tests the content or the soundness of the database (no integrity statement of the library, no backup, no size).
-- RC-S008 FACT: the repair of D3 writes the journal mode into the file without an existence test of its own (DBC L112-126); the case of a file that vanishes in between is recorded in A03 D-03.
+- RC-S008 FACT: the repair of row 13 opens the file without an existence test of its own (DBC L112-126). With a missing database row 11 is FAIL, the repair of row 13 creates an empty database file and row 13 becomes AUTOFIXED (recorded in A03 D-03). Row 14 comes after it and finds a file; the same statements of the database library, tried on a file of Claude's own, took the lock. At the next run of Phase A row 11 finds a file as well.
 
 ## 3. Phase A: broker
 

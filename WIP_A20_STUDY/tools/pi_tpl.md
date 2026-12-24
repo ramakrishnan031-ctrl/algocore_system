@@ -21,7 +21,8 @@
 - PI-S003 FACT: @@NOT@@ AUDIT records name A20 in their owner text without an entry in an owner row (section 4). Dispositions: @@COT@@. Nine of them are A06's records on `scripts/preflight_scanner_check.py`.
 - PI-S004 FACT: @@NAFR@@ rows of the AFR name A20: @@AFRL@@. Ten of them are in section 2; the eleventh is A17 SE-11 (section 4.1).
 - PI-S005 FACT: the AUDITs of the closed topics name A20 in @@AROW@@ table rows and @@APRO@@ lines of prose. @@A20R@@ rows are the AUDITs' own hand-off rows, with A20 as topic; what they add is in section 6. The other rows are rows of the records in sections 2 to 5, index rows of A11, rows that quote an earlier item, and rows that name A20 beside other topics. The lines of prose were read by their passages: 139 of the 161 belong to a known item or to a list of topics; the other 22 set boundaries (whose file a line is) and hand over nothing more.
-- PI-S006 FACT, counted and not listed: lines that name A20 in the approved records (82), the STUDIES (73) and the evidence files (320) of the closed topics.
+- PI-S006 FACT: 24 rows of the AFR name a file of A20 by its path, whether or not they name the topic. 22 of them are items of sections 2 and 4. The other two are context: A03 Q-19 (ENG reads the day's opening capital in the same order, by time only, ENG L117-121) and A16 SD-01 (row 31 uses the loader that validates the job list; the program that installs the crontab uses another).
+- PI-S007 FACT, counted and not listed: lines that name A20 in the approved records (82), the STUDIES (73) and the evidence files (320) of the closed topics.
 
 ## 2. The @@NOWN@@ entries of the owner rows
 
@@ -64,4 +65,4 @@ All are MATCH records of the topic named, or rows with a MATCH part; they are li
 ## 7. Points for the AUDIT (no classification)
 
 - PI-P01: the items with disposition A are examined on A20's side together with the points PF-P01 to P09, RC-P01 to P08 and PD-P01 to P05. Where an A20 point has the same mechanism as an inherited item, the inherited ID stays and no second finding is made (A03 G-06, G-07, G-17, G-24, G-58, D-03, D-05, D-15, H-15, U-05; A04 TT-05; A06 WD-13; A16 CW-05, SD-02, SD-11).
-- PI-P02: no earlier record was found for these points of A20 (search of the AFR rows that name an A20 file): PF-S018, PF-S027, PF-S028, PF-S040, PF-S041, PF-S045, RC-S010 to S013, RC-S014, RC-S019, RC-S023, RC-S030, RC-S033. The AUDIT repeats this search before it opens a finding.
+- PI-P02: no earlier record was found for these points of A20 (read-only search of the 24 rows of PI-S006, and of the AUDITs and approved records for the names of the checks and texts concerned): PF-S018, PF-S027, PF-S028, PF-S040, PF-S041, PF-S045, RC-S012, RC-S013, RC-S019, RC-S023, RC-S030, RC-S033. The session that is not built again after a token repair (RC-S010) is a hand-off of A04 without an ID (section 6, point 2). The AUDIT repeats the search before it opens a finding.

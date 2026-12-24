@@ -155,7 +155,7 @@
 - RC-S045 FACT: with a session, one Phase A makes four calls to the broker: profile, margins twice (rows 21 and 22), orders. No limiter is used and none is shared with the trading program (A04 RL-06). No row asks for historical data.
 
 - RC-S046 FACT: some texts carry data of the account or the machine: row 18 the public address, row 20 the broker's user identifier, row 22 the cash, rows 56 and 57 the opening amount and the margin (BRK L271-283, L319, L383-393; ENG L180-189, L292-306). They stand in the screen text and so in the log, and in the messages of a phase that is sent. No value is written here.
-- RC-S047 FACT, order and repair: only the check that was repaired is run again (AFX L150). Row 15 stands before row 16, and row 11 before row 13. When the token file is missing, row 15 is FAIL with weight CRITICAL, row 16 may create the file and be AUTOFIXED, and Phase A is `CRITICAL_FAILURE` all the same. The declared clean-up removes the token file every day at 05:00 (CRON L43), so after a failed refresh of 08:15 the file is missing, not old. For row 11 see RC-S008.
+- RC-S047 FACT, order and repair: only the check that was repaired is run again (AFX L150). Row 15 stands before row 16, and row 11 before row 13. When the token file is missing, row 15 is FAIL with weight CRITICAL, row 16 may create the file and be AUTOFIXED, and Phase A is `CRITICAL_FAILURE` all the same. The declared clean-up removes the token file every day at 05:00 (CRON L43; A04 TT-27), so after a failed refresh of 08:15 the file is missing, not old. For row 11 see RC-S008.
 
 ## 9. Unknown
 
@@ -172,5 +172,5 @@
 - RC-P05: texts and names that promise more than the check does (RC-S005, RC-S016, RC-S019, RC-S020, RC-S027, RC-S029, RC-S030, RC-S032, RC-S037).
 - RC-P06: limits written in the code and again elsewhere (rows 22, 27, 45; ports), and SKIPPED for a missing package (RC-S004).
 - RC-P07: what no check covers: the soundness of the database, `analytics.db`, the tunnel, the price feed, the broker's own list of permitted addresses, the credential names of the broker (RC-S005, RC-S006, RC-S007, RC-S017, RC-S035).
-- RC-P09: a repair that succeeds and a phase that stays critical, because the check before it is not run again (RC-S047).
 - RC-P08: "could not look" as WARN or SKIPPED in checks of weight CRITICAL (RC-S043).
+- RC-P09: a repair that succeeds and a phase that stays critical, because the check before it is not run again (RC-S047).

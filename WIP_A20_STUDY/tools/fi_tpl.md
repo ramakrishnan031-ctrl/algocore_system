@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|---|
 @@IFACE@@
 
-- FI-S011 FACT: further files that A20's programs import or start, without a line cited here: `core/config_loader.py`, `strategies/loader.py` (A02), `core/state_store.py` (A03), `core/cron_registry.py`, `utils/cron_heartbeat.py` (A16), `core/time_authority.py`, `core/market_windows.py` (A01), `alerts/telegram_notifier.py` (A14), `scripts/auto_refresh_token.py` (A04), `scripts/refresh_instruments.py` (A05).
+- FI-S011 FACT: further files that A20's programs import or start, without a line cited here: `core/config_loader.py`, `strategies/loader.py` (A02), `core/cron_registry.py`, `utils/cron_heartbeat.py` (A16), `core/time_authority.py`, `core/market_windows.py` (A01), `alerts/telegram_notifier.py` (A14), `scripts/auto_refresh_token.py` (A04), `scripts/refresh_instruments.py` (A05).
 - FI-S012 FACT: files that A20's programs read or write when they are run, none of which is in the repository: the database, the token file, `config/instruments.csv`, the result file, the stored address, the security monitor's state, the folders `logs` and `data_store/cron_marks`, and the alert files. The token file was not opened or looked for (D-07).
 
 ## 3. Tests: pointers to intent only (A19)

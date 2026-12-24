@@ -40,7 +40,7 @@ def short(ids):
     ids=sorted(set(ids)); g={}
     for i in ids: g.setdefault(i[:4],[]).append(i[4:])
     return "; ".join(f"{k}{v[0]}"+("".join(", S"[:2]+k[3]+x for x in v[1:])) for k,v in g.items())
-OWNX={"signals/webhook_receiver.py":("A06","the receiver's own queue numbers")}
+OWNX={"core/state_store.py":("A03","how the predecessor's database test ends on an older database"),"signals/webhook_receiver.py":("A06","the receiver's own queue numbers")}
 io=[]
 for p in sorted(x for x in got if x not in paths and not x.startswith("docs/") and not x.startswith("tests/")):
     k=INV.get(p); ow,why=(OWN[k],WHY[k]) if k else OWNX[p]

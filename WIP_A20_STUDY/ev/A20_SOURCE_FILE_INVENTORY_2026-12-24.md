@@ -44,7 +44,7 @@
 
 ## 2. Files of other topics: the fragments read and why
 
-- FI-S010 FACT: the table lists the 20 files of other topics that the PF, RC and PD files cite by line. No file changes its owner. "Lines cited" joins ranges with at most seven lines between them. Owners are those of the index and its Appendix A.
+- FI-S010 FACT: the table lists the 21 files of other topics that the PF, RC and PD files cite by line. No file changes its owner. "Lines cited" joins ranges with at most seven lines between them. Owners are those of the index and its Appendix A.
 
 | File | Lines | Blob | Owner | Lines cited | Why it matters for A20 | Statements |
 |---|---|---|---|---|---|---|
@@ -54,22 +54,23 @@
 | `config/preflight.yaml` (PFY) | 38 | `b56ea0d4` | A02 | L36-38 | the floor for the cash | PD-S015 |
 | `config/security.yaml` (SCY) | 155 | `db5a2867` | A02 | L150-151 | copy lock and its hours | RC-S029 |
 | `config/system_config.yaml` (SYC) | 753 | `bf742ae5` | A02 | L271-272, L335 | the two limits; the receiver's port | RC-S018, S040 |
-| `core/account_registry.py` (ACR) | 360 | `d2bdc836` | A01 | L277-299 | the account label | PF-S001 |
+| `core/account_registry.py` (ACR) | 360 | `d2bdc836` | A01 | L273-299 | the account label | PF-S001 |
 | `core/config_auditor.py` (CAU) | 858 | `054d5829` | A02 | L379 | the seven groups of rows 33 to 39 | RC-S020 |
 | `core/logger.py` (LOG) | 472 | `8b79114a` | A15 | L266-274 | the log records of A20 | PF-S045 |
 | `core/schema.sql` (SCH) | 1,654 | `b46d7489` | A03 | L1144-1194 | the three tables without a writer | PD-S016 |
-| `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L45-73 | the three declared lines | PD-S001, S002, S005; PF-S046; RC-S003, S015 |
+| `core/state_store.py` | 3,355 | `11866117` | A03 | L172-186, L420-427 | how the predecessor's database test ends on an older database | PD-S021 |
+| `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L43-73 | the three declared lines | PD-S001, S002, S005; PF-S046; RC-S003, S015, S047 |
 | `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L2178, L4066-4091 | calls HOOK; starts the health server | PF-S012, S045, S047; RC-S031, S038 |
 | `ops_dashboard/backend/readers/db_reader.py` (DBR) | 4,205 | `f59e4f58` | A15 | L1221-1280, L1432-1440, L3413-3426, L3444 | reads the three tables | PD-S017 |
 | `ops_dashboard/backend/services/system_health.py` (SYH) | 1,124 | `b15f5dff` | A15 | L451-475 | readiness from the tables | PD-S017 |
-| `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L68-97, L418-434, L488-501, L726-733, L786-807, L925 | reads the result file and the markers; sends A20's Telegram text | PD-S006, S011, S012, S013; PF-S036, S043; RC-S028 |
+| `scripts/cron_officer.py` (OFF) | 952 | `40532012` | A16 | L68-97, L418-434, L488-501, L726-733, L786-807, L925 | reads the result file and the markers; sends A20's Telegram text | PD-S006, S011, S012, S013; PF-S035, S036, S043; RC-S028 |
 | `scripts/cron_report_render.py` (CRR) | 634 | `2a7d7f15` | A16 | L555-583 | the banner; two text helpers that RPT uses | PD-S011 |
 | `scripts/healthcheck_server.py` (HCS) | 326 | `c094b5eb` | A15 | L69-261 | the two pages that Phases B and C ask | RC-S031, S032, S038 |
 | `signals/signal_processor.py` (SPR) | 2,703 | `7fab0a02` | A06 | L683-738 | what it gives to the number page | RC-S038 |
 | `signals/webhook_receiver.py` | 1,207 | `0f15a0ab` | A06 | L394-404 | the receiver's own queue numbers | RC-S038 |
 | `utils/holiday_guard.py` (HG) | 131 | `68867925` | A01 | L44-49, L85-95 | the calendar | PF-S005, S018 |
 
-- FI-S011 FACT: further files that A20's programs import or start, without a line cited here: `core/config_loader.py`, `strategies/loader.py` (A02), `core/state_store.py` (A03), `core/cron_registry.py`, `utils/cron_heartbeat.py` (A16), `core/time_authority.py`, `core/market_windows.py` (A01), `alerts/telegram_notifier.py` (A14), `scripts/auto_refresh_token.py` (A04), `scripts/refresh_instruments.py` (A05).
+- FI-S011 FACT: further files that A20's programs import or start, without a line cited here: `core/config_loader.py`, `strategies/loader.py` (A02), `core/cron_registry.py`, `utils/cron_heartbeat.py` (A16), `core/time_authority.py`, `core/market_windows.py` (A01), `alerts/telegram_notifier.py` (A14), `scripts/auto_refresh_token.py` (A04), `scripts/refresh_instruments.py` (A05).
 - FI-S012 FACT: files that A20's programs read or write when they are run, none of which is in the repository: the database, the token file, `config/instruments.csv`, the result file, the stored address, the security monitor's state, the folders `logs` and `data_store/cron_marks`, and the alert files. The token file was not opened or looked for (D-07).
 
 ## 3. Tests: pointers to intent only (A19)

@@ -1,0 +1,60 @@
+C1a PASS record blocks and MATCH rows against AUDIT 13.1, by part: {'UN': (8, 1, 8), 'DH': (11, 1, 7), 'SE': (13, 1, 12), 'DD': (9, 1, 4)}
+C1b PASS no ID both a record and a MATCH row; 76 distinct IDs
+C1c PASS every record has the eleven fields: []
+C1d PASS KNOWN DEFECT positions against AUDIT 13.1, by part: {'UN': (0, 1, 2, 5), 'DH': (0, 1, 7, 3), 'SE': (0, 3, 8, 2), 'DD': (0, 0, 2, 7)}[]
+C1e PASS severity words 'minor' and 'latent' against AUDIT 13.1: {'UN': (1, 1), 'DH': (1, 2), 'SE': (1, 1), 'DD': (1, 2)}
+C1f PASS the result in the title opens the record's result field: []
+C2a PASS AUDIT 12 rows = record blocks (IDs, finding, result): []
+C2b PASS AFR rows = record blocks, one to one: 45 rows
+C2c PASS AFR component and finding cells = AUDIT 12: []
+C2d PASS AFR field cells word for word = the AUDIT fields (or their marked opening); the actual behaviour of DH-01, DH-05 and SE-06 in full: [] n=0
+C2e PASS each AFR 'AUDIT line N' is the line of that field: 270 references; []
+C3a PASS 11 groups divide the 41 ISSUE records, each once
+C3b PASS treatment, discussion and status cells of the 45 rows are complete, name the right group and never say plain AGREED: []
+C3c PASS each group line gives T1 and one consideration, not approved: []
+C3d PASS treatments: T1 for 41, none T2 or T3
+C3e PASS the Topic Completion Register gives the same treatments and the limit of T1
+C4a PASS OIR: 10 summary rows and 10 entries, A17-01 to A17-10
+C4b PASS each entry has question, evidence, impact, owner, next action and status (Document 05, 11.2): []
+C4c PASS A17-01 to A17-05 quote the AUDIT's five questions word for word: []
+C4d PASS A17-06 to A17-10 quote the AUDIT's five contested readings word for word: []
+C4e PASS records of the entries = the records of AUDIT 11.1 and 11.2; the contested five = the AUDIT titles: {'A17-01': ['UN-07'], 'A17-02': ['DH-01', 'DH-02'], 'A17-03': ['UN-04', 'DH-08'], 'A17-04': ['DD-01'], 'A17-05': ['DD-05'], 'A17-06': ['UN-06'], 'A17-07': ['DH-05'], 'A17-08': ['SE-01'], 'A17-09': ['SE-03'], 'A17-10': ['SE-12']}
+C4f PASS all ten entries are open; the treatment of their records agrees with the rows
+C4g PASS each entry's status names its records and the entry their groups: []
+C4h PASS TCR entry A17 lists A17-01 to A17-10; status IN PROGRESS; record not started: 10
+C4i PASS TCR's figures of the STUDY and the AUDIT = the counted figures
+C5a PASS 44 points and 19 UNKNOWN items defined in the evidence files
+C5b PASS each has a row in AUDIT 2.2 (PI-P01 to PI-P03 are named below the table; SG-P11, FI-P01 and FI-P03 name a section, no record): ['PI-P01', 'PI-P02', 'PI-P03']
+C5c PASS every record named there exists: []
+C5d PASS every UNKNOWN item is held by an UNKNOWN record: []
+C5e PASS ISSUE records that no point names = the list of AUDIT 2.2: ['DD-09', 'DH-10', 'SE-11', 'SE-12', 'SE-14']
+C5f PASS the direction's ten questions; records named exist: []
+C6a PASS ledger rows by section 2, 3, 4, 6: 101, 14, 26, 25; section 5: 19; 5.1: 36 (A 10, C 26); 3.1: 6: {'2': {'A': 31, 'R': 66, 'C': 4}, '3': {'A': 6, 'R': 8}, '4': {'R': 22, 'C': 2, 'A': 2}, '6': {'A': 6, 'C': 4, 'R': 15}}
+C6b PASS each ledger item stands in the AUDIT section of its disposition (4.1, 4.2, 4.3): [] []
+C6d PASS each row of the ledger's section 6 with A or R stands in AUDIT 4.1 or 4.2; the four with C are named in 4.3: [] C 4
+    rows of AUDIT 4.1: 55  of 4.2: 96
+C6c PASS every record named in AUDIT 4.1 and 4.2 exists: []
+C7a PASS every STUDY statement ID named in the AUDIT and the intent-sources file exists: []
+C7b PASS every IS and IC number named exists: IS []; IC []
+C7c PASS every statement, point and UNKNOWN ID named in the STUDY exists: []
+C7d PASS every record named in the intent-sources file exists: []
+C7e PASS every record named in the AUDIT exists, UN-01 apart, which AUDIT 1.7 and 14.2 give as not used: ['UN-01']
+C8a PASS 18 conflicts; each record named in a conflict row names the conflict: []
+C8b PASS each record named in an IS row cites that row: 0 []
+C9 PASS AUDIT 9 names the statements to correct, complete or condition; all exist: ['DK-S006', 'DK-S045', 'DK-S047', 'FI-S032', 'HD-S024', 'HD-S028', 'SG-S012', 'SG-S020', 'SG-S022', 'SG-S034', 'SG-S058', 'UL-S042']
+C10 STUDY PASS unchanged since 6984ced2: 0714e3e6
+C10 UL PASS unchanged since 6984ced2: d42107d0
+C10 HD PASS unchanged since 6984ced2: 74d38b7e
+C10 SG PASS unchanged since 6984ced2: 5a4206d9
+C10 DK PASS unchanged since 6984ced2: d7b730a0
+C10 FI PASS unchanged since 6984ced2: 43ec746e
+C10 PI PASS unchanged since 6984ced2: 2c7d68e4
+C10 AUDIT PASS unchanged since 7b4de24b: 38ffeeff
+C10 IS PASS unchanged since 7b4de24b: 55accf13
+C11 PASS every statement is cited in the AUDIT, ranges expanded, but the 14 that AUDIT 2.6 names; 55, 55, 64, 37, 13, 9: ['DK-S014', 'DK-S055', 'FI-S020', 'FI-S021', 'FI-S041', 'HD-S027', 'HD-S048', 'HD-S060', 'SG-S001', 'SG-S002', 'SG-S004', 'UL-S001', 'UL-S006', 'UL-S024']
+C12 PASS hand-off rows of AUDIT 10; records named exist: 12 rows
+    C12 pairs whose Owner field does not name the topic (last: the record names it elsewhere): 15 [('A01', 'UN-09', True), ('A03', 'DH-07', True), ('A03', 'SE-13', True), ('A05', 'DD-06', True), ('A13', 'UN-09', False), ('A14', 'UN-02', True), ('A15', 'UN-02', True), ('A15', 'UN-04', True), ('A15', 'UN-08', True), ('A15', 'DH-03', True), ('A15', 'DH-10', True), ('A15', 'SE-01', False), ('A20', 'SE-01', False), ('A20', 'UN-04', True), ('A20', 'DH-08', True)]
+    Owner names a topic that the hand-off row does not give: 0 []
+C13 PASS line references of the 76 records lie inside the baseline files: 291 references in 60 files; []
+    versions: {'AFR': '85th version', 'OIR': '94th version', 'DR': '52nd version', 'TCR': '170th version'}
+CHECKS 55 FAILS 0

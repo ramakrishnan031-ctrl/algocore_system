@@ -1,0 +1,91 @@
+{
+ "checks": 55,
+ "fails": 0,
+ "nref": 270,
+ "nline": 291,
+ "versions": {
+  "AFR": "85th version",
+  "OIR": "94th version",
+  "DR": "52nd version",
+  "TCR": "170th version"
+ },
+ "pairs": [
+  [
+   "A01",
+   "UN-09",
+   true
+  ],
+  [
+   "A03",
+   "DH-07",
+   true
+  ],
+  [
+   "A03",
+   "SE-13",
+   true
+  ],
+  [
+   "A05",
+   "DD-06",
+   true
+  ],
+  [
+   "A13",
+   "UN-09",
+   false
+  ],
+  [
+   "A14",
+   "UN-02",
+   true
+  ],
+  [
+   "A15",
+   "UN-02",
+   true
+  ],
+  [
+   "A15",
+   "UN-04",
+   true
+  ],
+  [
+   "A15",
+   "UN-08",
+   true
+  ],
+  [
+   "A15",
+   "DH-03",
+   true
+  ],
+  [
+   "A15",
+   "DH-10",
+   true
+  ],
+  [
+   "A15",
+   "SE-01",
+   false
+  ],
+  [
+   "A20",
+   "SE-01",
+   false
+  ],
+  [
+   "A20",
+   "UN-04",
+   true
+  ],
+  [
+   "A20",
+   "DH-08",
+   true
+  ]
+ ],
+ "back": [],
+ "isb": []
+}

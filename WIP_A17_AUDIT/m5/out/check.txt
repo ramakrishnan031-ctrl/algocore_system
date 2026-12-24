@@ -1,0 +1,39 @@
+PASS R1 no template or code residue  
+PASS R2a statements exist 138 
+PASS R2b the 44 points, all present 44 
+PASS R2c the 19 UNKNOWN items, all present 19 
+PASS R2d records exist 58 
+PASS R2d every ISSUE and UNKNOWN record present  
+PASS R2e intent rows exist 83 
+PASS R2f conflicts: the 18 18 
+PASS R2g A17 entries 10 
+PASS R2h groups G1 to G11 ['G1', 'G10', 'G11', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9'] 
+PASS R2i decisions exist ['D-07', 'D-12', 'D-13', 'D-17', 'D-21', 'D-23', 'D-24', 'D-25', 'D-61', 'D-64', 'D-66', 'D-67', 'D-69', 'D-70'] 
+PASS R2j other register entries exist ['A01-04', 'A01-20', 'A16-06'] 
+PASS R3 rows of 6.2  
+PASS R3a all 23 rows applied  
+PASS R3b sections as in 6.2  
+PASS R3c record IDs = those of the row  
+PASS R3e number of markers 23 
+PASS R4 internal section references exist 52 
+PASS R5 STUDY sections exist ['1.2', '1.5', '1.8', '1.9', '10', '11', '14', '2', '4', '4.2', '4.3', '4.5', '5', '6', '7', '7.1', '7.3', '8', '9'] 
+PASS R5 AUDIT sections exist ['1.3', '1.5', '1.6', '1.8', '10', '11.1', '11.3', '12', '13.1', '13.2', '14.1', '14.2', '2', '2.2', '2.6', '3', '4', '4.1', '4.2', '4.3', '5.2', '5.3', '6.2', '7.2', '8.2', '9'] 
+PASS R6 findings, results, severities word for word 45 
+PASS R6b owners word for word, 45 records  
+PASS R7 considerations word for word in the register  
+PASS R8 hashes  
+PASS R9 quotations found in the sources 40 
+PASS R10 tables rectangular  
+PASS R11 no trailing blanks, tabs, CR  
+PASS R11 final newline  
+PASS R12 gendered pronouns in hand text  
+PASS R13 no session link, address or machine path  
+PASS R15 233 numbered statements  
+PASS R15 194 intent-source rows  
+PASS R15 18 conflicts  
+PASS R15 76 records: ISSUE 41, UNKNOWN / NOT ESTABLISHED 4, MATCH 31  
+PASS R15 44 points and 19 UNKNOWN items  
+PASS R15 (UL 55, HD 55, SG 64, DK 37, FI 13, PI 9)  
+PASS R16 20 entries of AUDIT 11.3  
+PASS R17 T1 wording  
+FAILS 0

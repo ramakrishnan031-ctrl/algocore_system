@@ -101,3 +101,10 @@
 ## 24-Dec-2026 19:33 IST - RAMA APPROVED THE PACKAGE (19:30 IST, typed: "OPTION A — Approve, with the small wording fix"); APPROVAL DIFF SENT
 - Package: /mnt/project-files/a20/m5/approval_package/ (5 files; diff 9b59753b, tree 482f995b, message b3c5d60b, request 96c1f3a6). All checks and the rehearsal pass.
 - WAITING for ChatGPT's exact-diff review. After its PASS: card to Rama for the commit; then a run_commit.sh like A17's (tools/commit_and_push_approval.sh, post_push_verify_approval.sh; export A20_RECORD), post-push report, PUSH VERIFIED; then the closure change (TCR 178th).
+
+## Approval committed; closure prepared (24-Dec-2026, 19:42 IST)
+- ChatGPT's exact-diff PASS and Rama's go-ahead ("Approve and commit") both reached Claude at 19:37 IST. Approval commit 0473bc1e2a6ecccf22e878a5d136d93957585490 (tree 482f995b)
+  pushed 19:38 IST; fresh-clone checks F0 to F6 PASS. Post-push report cc919f03 (m5/approval_report/) sent to Rama; waiting for ChatGPT's PUSH VERIFIED.
+- Closure (TCR 178th only) is prepared, not built: closure/cfg.py has APPPV = "NOT YET". When PUSH VERIFIED has arrived: set APPPV (and DAY/ISO if the day changed), then
+  bash closure/tools/build_package.sh closure/cfg.py; python3 -B requests/closure_request.py closure/cfg.py; send the 2 files. A trial build passed all checks (19 of 19) and was deleted.
+- After the closure is verified: closure/tools/build_sources_a20.py and make_sources_list.py (tried once on a scratch folder), 7 files + list.

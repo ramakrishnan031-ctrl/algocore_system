@@ -1,5 +1,5 @@
 1 | the complete inventory of files and owners | no comparison needed; the files without a way onto the machine: UN-04, DH-08; the modes in git: UN-08
-2 | the routes of deployment, installation, update and rollback | DH-03, DH-06, DH-08 to DH-10, DH-30, DH-36; UN-04, UN-05, UN-35; DD-01, DD-05
+2 | the routes of deployment, installation, update and rollback | DH-03, DH-06, DH-08 to DH-11, DH-30, DH-36; UN-04, UN-05, UN-35; SE-35; DD-01, DD-05
 3 | the units: type, user, folder, environment file, order, restart, hardening | UN-02, UN-03, UN-09, UN-30 to UN-34, UN-36, UN-37; SE-01
 4 | the hooks: order, checks, success and failure | DH-01 to DH-05, DH-30, DH-31, DH-34, DH-35
 5 | machine, clock, zone, security and log settings | UN-05 to UN-07; SE-04, SE-07, SE-40, SE-41; DD-06, DD-07

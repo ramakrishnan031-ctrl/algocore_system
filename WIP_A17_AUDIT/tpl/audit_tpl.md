@@ -120,7 +120,7 @@ A03 J-20, A04 CL-12, A04 CL-13 and A06 CK-08; A03 E-15 and A04 TT-01; four rows 
 
 ### 5.1 Scope and search
 
-The UL evidence file; the five unit files, INS, LRT and UPT whole; the token watcher's script, the logger and the page `/health` at the interface. Families searched: the files' own texts, the guides, the maps, the project description, the audits of June to August 2026, the test names, Rama's answers in this project. The published sources of systemd 255 and logrotate 3.21.0 were read for UN-02 and UN-06.
+The UL evidence file; the five unit files, INS, LRT and UPT whole; the token watcher's script, the logger and the page `/health` at the interface. Families searched: the files' own texts, the guides, the maps, the project description, the audits of June to August 2026, the tests (names, and the text at the lines cited), Rama's answers in this project. The published sources of systemd 255 and logrotate 3.21.0 were read for UN-02 and UN-06.
 
 ### 5.2 ISSUE and UNKNOWN records
 
@@ -214,7 +214,8 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - DK-S045 says that without the file the unit does not start, and names no further effect. By the source the manager tries again by the restart rule, every 10 or 60 seconds (UN-02).
   - SG-S012 and SG-S034 hold for a file that is no JSON; one that is JSON of another form, or a state with bytes that are no UTF-8, ends the pass with an error (SE-11).
   - SG-S020: the two seconds are for the connection and again for each wait on data (SE-10).
-  - SG-S022: a copy within 180 seconds of a permitted one is dropped only while the line of the permitted one is not older than 180 seconds when the check runs (SE-09).
+  - SG-S022: a permitted copy excuses another one within 180 seconds only while its own line in the copy record is not older than 180 seconds when the check runs (SE-09).
+  - SG-S058 says that only the audit rule on `config/` records a change of the closed hours, of the time of a permission or of the limit of sessions, and SG-P04 that nothing watches the controls' own programs. The evening check of A15 reports the tracked files of the project folder that differ from the deployed commit, these among them (HD-S024; SE-04).
   - DK-S047 says that no file sets up the web server and that the guide's commands deny port 5000. No program does; the guide holds a configuration and the commands to type (DEP L312-377), and its step against the port uses `ufw`, which by texts of July 2026 was not active on the machine, or not there (DD-05).
 - **The older technical records (FI-P03).** Four passages of the project's own records of the legacy system do not fit the baseline (FI-S032). They are project records, not legacy files, so they are no finding of this AUDIT; the RECONCILED TOPIC RECORD carries them as a note.
 - **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field or in the field that uses it, and section 14.1 lists the outside sources. The main ones are the test that fixes the cut form of a condition's name (SE-12), the text of the monitor on the same rule (IS-065), the project's rule on versions (IS-134), the second key file and the order of the settings files of the log-in service (SE-04, SE-07) and the way in which the expected time service corrects the clock (DD-06).
@@ -228,13 +229,13 @@ The table names, for each topic, what its own files have to do with an A17 recor
 | Topic | What its owner may examine | A17 record |
 |---|---|---|
 | A01 | the exit codes and the start checks behind the unit's rule; one compared package | UN-09, UN-37, DD-01, DD-08 |
-| A02 | `config/security.yaml` and its readers; settings edited on the machine; the listener's setting; the names of variables | SE-04, SE-10, SE-11, DH-10, UN-05, DD-05, DD-08 |
+| A02 | `config/security.yaml` and its readers; the address of the outside service, which stands in no register; settings edited on the machine; the listener's setting; the names of variables | SE-04, SE-10, SE-11, DH-10, UN-05, DD-05, DD-08 |
 | A03 | the store after a push with a new version; the second database; the logs' retention; files without rights set | DH-06, DH-07, UN-06, SE-13 |
 | A04 | the token watcher's script as `root`; its crash branch; one error text | UN-03, UN-37, DD-01 |
 | A05 | one error text; the clock under the candles | DD-01, DD-06 |
 | A06 | the network path: the firewall rule, the guide's web server | UN-05, DD-05 |
 | A13 | `deploy/resume.sh`, which the unit's comment does not name | UN-09 |
-| A14 | its unit without the environment file; the notifier's answer when switched off | UN-02, SE-05, SE-06 |
+| A14 | its unit without the environment file; the sender, which drops a WARNING or INFO that fails, and its answer when switched off | UN-02, SE-05, SE-06 |
 | A15 | the watchman's unit; `/health`; the evening check; the control tower's "clean"; the metrics; the dashboard's list | UN-02, UN-04, UN-06 (the logger), UN-07, UN-08, DH-03, DH-10, SE-01, SE-05, DD-02, DD-09 |
 | A16 | the comparison before a push; the jobs after a push with a new version | DH-01, DH-06 |
 | A19 | the missing tests of the security scripts; the tests of the market-hours guard, whose result is not established | SG-P11 (section 7.5), HD-P01 (section 6.5) |

@@ -32,7 +32,7 @@
 54 | the health question | CH-38; CH-08
 55 | the metrics question | CH-06
 56 | the opening cash | CH-39; CH-04, CH-08
-57 | the deployed share | CH-40
+57 | the deployed share | CH-40; CH-08
 58 | the clock at 09:14 | CH-41; TR-02
 59 | the token again | FX-02, CH-01
 60 | the public address again | CH-02, CH-03

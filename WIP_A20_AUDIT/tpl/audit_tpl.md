@@ -337,7 +337,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 3. TR-02: is ISSUE right although the texts and a test want SKIPPED for single rows? The record rests on the definition of the word, on unlike treatment of like cases and on what the result then says.
 4. TR-03: is it one finding (a status that cannot be better than "with warnings" on a normal day), or two notes for the two rows?
 5. CH-04 rests on the settings that allow delivery positions. Is it right that KNOWN DEFECT fails at (c), because the text of row 41 speaks of intraday positions?
-6. CH-06 joins three rows that cannot turn red. Only row 55 is given weight in the severity. Is one record right?
+6. CH-06 joins two rows that cannot turn red as declared and a third that passes on zeros. Only the third, row 55, is given weight in the severity. Is one record right?
 7. LG-01 is what is left beside A03 G-25. Is it still a finding of its own?
 8. CH-05, FX-01, FX-03, LG-03 and LG-04 are ISSUE (minor). Is that right for each, or does one belong in a MATCH row as a note?
 9. Whether any record repeats an earlier finding that sections 5.4, 6.4, 7.4, 8.4 or 9.4 leave with its owner.

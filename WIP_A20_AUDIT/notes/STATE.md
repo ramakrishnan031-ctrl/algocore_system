@@ -80,3 +80,11 @@
 - Checks: step 9 60/60; check_record 0 fails; validator 95 PASS with the record in a copy; scan 0.
 - Nothing of M5 is on main (35a6c674). NEXT: ChatGPT's review. After PASS: Rama's P1, P2 and approval; approval commit D-73 (DR 55th), TCR 177th.
 - Rebuild: requests/build_record_package.sh REPO BASE 2026-12-24 24-Dec-2026.
+
+## 24-Dec-2026 18:42 IST - STEP 12: NOT PASS (one point, REQUIRED-01), WAITING FOR RAMA'S CARD
+- ChatGPT's review 18:36 IST: eight files PASS; the record NOT PASS, section 23.2, second condition: are the five conflicts IC-02, 03, 06, 08, 09 unresolved issues under Document 05, 11.2/11.3 (then OPEN entries) or not (then explain)? Rama's direction is needed.
+- Card to Rama 18:39 IST (cmsg_017NEqp8H71QAt8oUMDxyZhrRM2SxFYGhE9PgWAjE8Lvey): "No separate entries, as you said before" (recommended) / "Add five OPEN entries". NOT ANSWERED YET.
+- Precedent: A12 28 conflicts/8 with a question, A13 21/2, A16 24/5, A17 18/3; 73 of 91 closed without question and without an entry.
+- Prepared, not applied: tools/apply_rev1.py (changes draft/tpl_a.md and tpl_b.md from draft/v1/), requests/build_record_package_r1.sh, requests/rev1_request.py. The trial build passed every check. The drafts are back at the first version.
+- IF option 1: python3 -I -B tools/apply_rev1.py HH:MM; bash requests/build_record_package_r1.sh REPO BASE 2026-12-24 24-Dec-2026 -> /mnt/project-files/a20/m5/package_rev1/ (3 files); read the result; send.
+- IF option 2: register change first (OIR 97th: A20-05 to A20-09; TCR 177th; AFR line on the five), exact diff, ChatGPT PASS, card, commit, PUSH VERIFIED; then the record is rebuilt on the new base.

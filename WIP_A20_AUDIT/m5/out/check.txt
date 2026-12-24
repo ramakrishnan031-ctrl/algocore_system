@@ -22,7 +22,7 @@ PASS R6 findings, results, severities word for word 22
 PASS R6b owners word for word, 22 records  
 PASS R7 considerations word for word in the register  
 PASS R8 hashes  
-PASS R9 quotations found in the sources 50 
+PASS R9 quotations found in the sources 52 
 PASS R10 tables rectangular  
 PASS R11 no trailing blanks, tabs, CR  
 PASS R11 final newline  

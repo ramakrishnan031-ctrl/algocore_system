@@ -1,0 +1,19 @@
+A01|S-57|The callers of the start checks; functions of the same name stand in the predecessor|FI-S003; PD-S020
+A01|W-07|The list of threads and child processes; HOOK's processes are in it|PF-S049
+A02|F-31|The head of `config/preflight.yaml` (not loaded by the application's loader; falls back to a number in the code)|RC-S022
+A02|F-41|The two risk limits written in the check: "the duplicate is the guard"|RC-S018
+A02|K-38|The queue settings; the 90 % of row 64 is K-11|RC-S038, RC-S040
+A02|K-48|The size settings; row 32 reads `enabled` by itself, with the same default as the loader|RC row 32
+A02|K-49|The risk settings; row 27 holds an intended second copy of two of them|RC-S018
+A03|U-35|The state and engine rows read the database directly, without a `StateStore`|RC-S006
+A03|U-36|The database rows build no `StateStore` and never migrate|RC-S006, RC-S008
+A03|G-31|The result file is written to a temporary file and moved into place|PF-S031
+A03|G-32|A dry run repairs nothing, writes no result file and sends nothing|PF-S002, PF-S017
+A03|G-54|The folder repair makes the folder and sets owner-only rights|RC-S030
+A04|TT-33|Exit code 0 for a refresh and for a skip; the repair also asks for the file's date|PF-S021
+A04|TT-48|A second automatic attempt after a failed refresh exists by design|PF-S016, PF-S021; RC-S036
+A05|IR-25|The instrument refresh is not run at the start of the trading program; row 17's repair is its other starter|PF-S021
+A06|CK-12|The interface of A06's script|FI-S003
+A06|CK-18|The success rule of the scanner check; the comment in SIG explains why row 62 accepts 401|RC-S037
+A16|CW-34|A day without a readable result is NOT_RUN and critical in the briefing|PD-S011
+A17|SE-36|The switch of the copy protection; row 46 reports it as well|RC-S029

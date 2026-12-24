@@ -1,0 +1,10 @@
+A01-15|Rows 4 and 58 have limits of their own (30 s and 0.5 s; 2 s and 0.5 s) and one server name in the code.|RC-S004
+A01-22|No A20 row asks a scanner address.|RC-S037
+A03-10|The predecessor alone took a database path and recorded a heartbeat.|PD-S020
+A03-11|A20's rows open the live database with write access and write no data; row 13's repair writes the journal mode, row 14 takes the write lock.|RC-S006, RC-S008, RC-S044
+A03-17|The status words that rows 40 to 44 look for are written in STA itself.|RC-S025, RC-S026
+A04-11|The repair of row 16 runs only when the file is not of the day.|PF-S021; RC-S009
+A04-13|Row 16 uses the date alone.|RC-S009
+A04-28|Four broker calls in one Phase A, not paced and not shared.|RC-S045
+A05-23|Row 17 comes before the declared refresh and looks at the file, not at the running program.|RC-S015
+A06-10|Not touched: A20 has read the script at its interface only and gives no answer on its owner.|FI-S003

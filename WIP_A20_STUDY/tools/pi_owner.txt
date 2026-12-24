@@ -1,0 +1,19 @@
+A02|F-08|A|BRK is the reader of the file: a missing or wrong value falls back to the number in the code without a word in the result.|RC-S022
+A02|K-15|A|Only the predecessor builds a notifier itself, from the environment alone; the phases use the sender of the briefing.|PD-S020, PF-S043
+A02|K-32|A|BRK builds the broker client without a time limit.|PF-S015
+A03|D-09|A|The predecessor takes a database path and records its heartbeat without passing it on; the phases record none.|PD-S020, PD-S024
+A03|H-03|C|No A20 file writes or reads the three tables.|PD-S016
+A03|H-10|C|As H-03. The banner's fourth phase name, FINAL, has no counterpart in A20: there are three phases and no result over all of them.|PD-S016; PF-S030
+A03|G-16|A|The audit file of the repairs is one of the writers.|PF-S022
+A04|AU-05|A|Re-read: BRK takes the token text alone from the file; account label and date in it are not compared.|RC-S010
+A04|TT-28|A|The repair of row 16 is one of the producers; what it does to a token in use is outside A20.|PF-S021; RC-S036
+A06|CK-01|C|The script of A06; no A20 file calls it (A06-10 stays open).|FI-S003
+A06|CK-02|C|As CK-01.|FI-S003
+A06|CK-03|C|As CK-01.|FI-S003
+A06|CK-04|C|As CK-01.|FI-S003
+A06|CK-05|C|As CK-01.|FI-S003
+A06|CK-07|C|As CK-01.|FI-S003
+A06|CK-08|C|As CK-01.|FI-S003
+A06|CK-09|C|As CK-01.|FI-S003
+A06|CK-19|C|As CK-01.|FI-S003
+A10|AE-14|A|A20's side is that of A02 V-07: the call passes no symbols.|RC-S020

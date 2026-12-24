@@ -3,7 +3,7 @@ Part: AUDIT sections 5 (UN) and 6 (DH); intent-sources file sections 2.1 to 2.5,
 of round 1. Files checked: version 2 of A17_AUDIT_2026-12-24.md ("AUDIT") and A17_AUDIT_INTENT_SOURCES_2026-12-24.md ("IS file"). Line numbers of these two files are those of
 version 2. Legacy lines are those of 970aabf3. PROJ = the project folder of the machine. ACCT = an account code. Short names (TSV, INS, PRE, ...) as in AUDIT section 1.7.
 Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence | proposed text
-STATUS: finished. 12 findings: 6 REQUIRED (A2-001, A2-002, A2-003, A2-005, A2-007, A2-010), 6 MINOR (A2-004, A2-006, A2-008, A2-009, A2-011, A2-012).
+STATUS: finished. 13 findings: 7 REQUIRED (A2-001, A2-002, A2-003, A2-005, A2-007, A2-010, A2-013), 6 MINOR (A2-004, A2-006, A2-008, A2-009, A2-011, A2-012).
 
 A2-001 | REQUIRED | UN-04 (severity, L418); DH-08 (severity, L629) | Wrong owner: `scripts/preflight/checks/services.py` is given as A16's, in both places. The files of the premarket check are A20's; only its schedule is A16's. AUDIT section 1.3 (L25) says it rightly ("the checks before the market A20's"), so the document contradicts itself. | algocore_system, MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md L206-213 ("A20 owns the pre-flight framework and its check implementation"), Appendix A L345-356 (each file of `preflight/`: A20); AUDIT L25, L845, L951 | In both places "A20" for "A16": "(`scripts/preflight/checks/services.py` L31-37, L65-94, A20)" and "(`scripts/preflight/checks/services.py` L85-94, A20)".
 
@@ -29,6 +29,8 @@ A2-010 | REQUIRED | DH-12 (actual behaviour) | "HISTORICAL: ... by the messages 
 A2-011 | MINOR | Section 9 (L1084-1086; outside my part, seen while reading) | The two points on SG-S012/SG-S034 and SG-S020 stand below "The older technical records (FI-P03)", of which it is said that they are no legacy files and that four passages do not fit. Both are statements of the STUDY that need a condition and belong to the first list ("Statements that need a condition or a correction"). | AUDIT L1080-1086 | Move the two points, unchanged, directly behind the point on DK-S045.
 
 A2-012 | MINOR | UN-07 (severity, L457) | After the correction of the behaviour field (A-011) the severity still says that a stop of the whole machine "is reported by nothing in the baseline", while the behaviour field of the same record now names the programs on the PC that then end with an error. | AUDIT L454; UL-S053 | "...; a stop of the whole machine in market hours, with a position open, is reported by no program of the baseline by itself."
+
+A2-013 | REQUIRED | UN-10 (actual behaviour, L493) | "legacy texts of July to September 2026 quote parts of this state (UL-S055 to UL-S062); none is of the day of the baseline" is not right. UL-S062, which is cited, holds one of that day: the message of `056905b` (11-Sep-2026, 01:45) tells that production was read while the trading service was inactive; the baseline is a commit of 11-Sep-2026 (UL-U01). What is true is that none of the last texts tells of an installed file. | message of 056905b (git show on core/evidence_contract.py: "service inactive"); UL-S056, UL-S062, UL-U01 (evidence file A17_UNITS_INSTALLATION_AND_LOG_ROTATION L105, L112, L116) | "HISTORICAL: legacy texts of July to September 2026 quote parts of this state (UL-S055 to UL-S062); the latest on an installed unit file is of 26-Aug-2026, and the last of all, of the night before the baseline, says of the units only that the trading service was inactive."
 
 
 THE ROUND-1 FINDINGS OF THIS PART (A-001 to A-039)
@@ -76,4 +78,4 @@ SHA-256 OF THE TWO CHECKED FILES
 275eea83a0b56e2c8d2b82a6e6f761cda6880678f2ca3b3cb2cd7ca11470296d  A17_AUDIT_2026-12-24.md
 c1c01247b3f6fd430a88bac9a1f3943ea2a6738a527757fee1af65abcfd44e81  A17_AUDIT_INTENT_SOURCES_2026-12-24.md
 
-REMAINING FINDINGS: 12
+REMAINING FINDINGS: 13

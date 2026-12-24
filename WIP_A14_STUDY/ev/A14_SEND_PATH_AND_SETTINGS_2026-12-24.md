@@ -100,7 +100,7 @@
 - NS-S050 FACT, when: a CRITICAL alert, with alert file, for which every tried target failed (L519-523). It then sends one e-mail with "[CRITICAL]" and the title as subject and a text that begins "CRITICAL ALERT -- Telegram delivery failed" (L815-822).
 - NS-S051 FACT, conditions: settings given and `enabled` (L801-803); sender, password and recipient from the three variables whose names stand in the settings: `ALERT_EMAIL_USER`, `ALERT_EMAIL_PASSWORD`, `ALERT_EMAIL_TO` (L805-807; SYC L441-447). When one is empty, a warning `email_fallback.missing_credentials` and false (L809-813). Any error of the mail exchange: an ERROR record and false (L846-851). It never raises.
 - NS-S052 FACT, who can use it: MAIN's notifier only (NS-S005). The same alert file is also sent by the watcher, so with all variables set one CRITICAL alert would give two e-mails.
-- NS-S053 HISTORICAL: the comment in the settings file, dated 25-Jul-2026, says that this route "IS INERT IN PRODUCTION", because the three variables are absent on the machine, that the warning had been logged seven times, and that `enabled: true` was left on purpose (SYC L425-440). Whether the variables were set later is UNKNOWN (NS-U01).
+- NS-S053 HISTORICAL: the comment in the settings file, dated 25-Jul-2026, says that this route "IS INERT IN PRODUCTION", because the three variables are absent on the machine, that the warning had been logged seven times, and that `enabled: true` was left on purpose (SYC L425-440). The text of commit `0823b759` of 29-Aug-2026 says the opposite for its own day: the three variables were added on the machine and one e-mail by this route arrived. The comment in the settings file was not changed. Which state held at the baseline is UNKNOWN (NS-U01).
 - NS-S054 FACT: MSN calls the same function directly for its notices (MAIN L3346-3347), also for a self-test and also when Telegram works; the text then still says that the Telegram delivery failed (CM file).
 
 ## 7. The record of `alerts/delivery.py` (question groups 1 and 8)
@@ -153,6 +153,6 @@
 - NS-P07: the time a caller can be held: the 8 seconds and what lies outside them (NS-S023 to NS-S026); one limiter for all tiers (NS-S025).
 - NS-P08: the waiting time after 429 (NS-S027).
 - NS-P09: the audit line exists for the trading program only; it holds no identifier, a wrong flag for CRITICAL, and other words than DEL's record (NS-S031 to NS-S033, NS-S063).
-- NS-P10: the e-mail route: two e-mails, a text that is not true for a self-test, inert by the settings file's own words (NS-S052 to NS-S054).
+- NS-P10: the e-mail route: two e-mails, a text that is not true for a self-test, inert by the words of the settings file and working by a later commit text (NS-S052 to NS-S054).
 - NS-P11: settings without a reader, and variables that no check names (NS-S072, NS-S074).
 - NS-P12: texts of TN and DEL that no longer fit: retry rules, constructor list, six result fields, two converted sites (NS-S022, NS-S062; TN L10-27).

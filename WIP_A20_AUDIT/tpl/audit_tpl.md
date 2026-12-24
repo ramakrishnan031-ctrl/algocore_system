@@ -95,7 +95,7 @@ The STUDY answers them as facts. This table shows where the AUDIT compares the a
 PI-P02 names thirteen statements for which the STUDY found no earlier record and asks for a second search before a finding is opened. It was made on 24-Dec-2026, by the names of the checks, functions, files and texts concerned, in the AUDITs and RECONCILED TOPIC RECORDS of A01 to A13, A16 and A17 and in the registers; and every AUDIT record that names a pre-flight file or the word and stands in no list of the hand-off ledger ({{N_OTHER}} records) was read at that passage.
 
 - **One statement has an earlier record.** PF-S045: A03 G-25 already holds that records below the level WARNING are dropped in scripts without an output, with two of the pre-flight's as examples, and gives it to "each script's owner". It stays counted there; LG-01 holds only what A03 G-25 does not: the lost reason of an error.
-- **Twelve have none for the same mechanism.** Near them stand: A03 D-03 (PF-S028, RC-S047), A17 DD-02 (PF-S027), A16 SD-13 (PF-S041), A04 AU-30 (RC-S012), A03 U-05 and A04 MO-25 (RC-S023), A09 LR-09 (RC-S033). Each is named in the record concerned.
+- **Twelve have none for the same mechanism.** Near them stand: A03 D-03 (PF-S028, RC-S047), A17 DD-02 (PF-S027), A16 SD-13 (PF-S041), A04 AU-30 (RC-S012), A03 U-05 and A04 MO-25 (RC-S023), A09 LR-09 (RC-S033). Each is named in the record concerned; A09 LR-09 stands in section 4.1, beside CH-04.
 - **Of the other passages, seven are named as context:** A02 T-02 (CH-07), A03 E-06 (LG-03), A05 IR-12 (TR-03), A13 RV-10 (LG-02), A16 CW-04 (NT-02), A16 CW-07 (NT-31) and A16 JR-03 (CH-09).
 
 ### 2.8 The statements of the STUDY
@@ -203,7 +203,7 @@ As in section 5.4, for this part: {{CH_EARLIER}}.
 
 ### 7.5 Hand-offs
 
-A03: the soundness of the database and the second file, which no row looks at (CH-07). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (CH-07). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A14: the log-in for the alert e-mail, which no row tests (CH-07). A15: the metrics answer that is 200 in every case (CH-06); the watchman, which no phase asks for, and the monitor of the alert channels at 08:20 with its own limit for waiting files (CH-07, CH-08). A17: packages and units (CH-08, CH-10).
+A03: the soundness of the database and the second file, which no row looks at (CH-07). A04: the sentence that the address function returns (CH-02); the names under which the broker's key is looked for (CH-01). A05: the calendar reader that raises (CH-09). A06: the way from outside to the receiver (CH-07). A09 and A12: carried positions against the opening cash and the morning's checks (CH-04). A14: the log-in for the alert e-mail, which no row tests (CH-07). A15: the metrics answer that is 200 also when its queries fail (CH-06); the watchman, which no phase asks for, and the monitor of the alert channels at 08:20 with its own limit for waiting files (CH-07, CH-08). A17: packages and units (CH-08, CH-10).
 
 ## 8. Part FX — {{TITLE_FX}}
 

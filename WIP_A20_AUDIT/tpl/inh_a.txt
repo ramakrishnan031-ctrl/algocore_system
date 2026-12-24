@@ -35,7 +35,7 @@ A06 WI-08 | CH-42, CH-07 | A06's finding stays; one question in the morning, as 
 A06 WD-13 | CH-06 | A06's finding stays; row 64 cannot warn
 A06 CK-10 | CH-42, CH-07 | A06's finding stays; an answer on the machine itself says nothing about the way from outside
 A09 LR-09 | CH-04, CH-39 | the answer stays OPEN; with a carried position the opening line holds the cash only, which is the case of CH-04
-A13 RV-01 | CH-37, FX-01, LG-02 | A13's finding stays; MATCH for the warning; at 08:30 the start on which the warning rests has normally taken place
+A13 RV-01 | CH-37, FX-01, LG-02 | A13's finding stays; MATCH for the warning; by the declared times the start on which the warning rests comes before Phase A
 A13 RV-11 | CH-37, CH-38 | A13's finding stays; the two rows read an unreadable kill differently, each as its text says
 A16 SD-02 | LG-30, NT-33 | A16's finding stays; the hook's numbers agree with the declared times today
 A16 SD-11 | FX-04 | A16's finding stays; the name `python` is UNKNOWN / NOT ESTABLISHED for the machine

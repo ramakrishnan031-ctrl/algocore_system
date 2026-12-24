@@ -1,0 +1,7 @@
+A17 AUDIT CHECK, ROUND 4, HELPER B: AUDIT SECTION 7 (PART SE), EVERY POINT OUTSIDE IT THAT NAMES AN SE RECORD, AND THE SE ROWS OF THE INTENT-SOURCES FILE
+Date of work (IST): 24-Dec-2026. Helper: Claude Opus 5.6. Read-only check; nothing of the legacy system was run. STATUS: IN WORK.
+Format: ID | REQUIRED or MINOR | record, row or section | what is wrong | evidence | proposed text
+Short names as in the AUDIT, section 1.7. The SHA-256 values of all 18 input files and of the brief were equal to the list at the start.
+
+FINDINGS
+

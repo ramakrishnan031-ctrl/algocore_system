@@ -101,6 +101,15 @@ The AUDIT recorded nine conflicts and resolved none (AUDIT 12.3; intent-sources 
 
 @@T_IC@@
 
+**The five conflicts and the closing rule (Document 05, sections 11.2 and 11.3).** The rule asks for an OPEN entry in the Open Issues Register for each unresolved issue. By Rama's direction of 24-Dec-2026 (section 16) these five are not separate unresolved issues for that rule, for these reasons:
+
+- Each belongs to one finding: IC-02 to TR-02 (G1), IC-03 to TR-03 (G1), IC-06 to CH-07 (G4), IC-08 to FX-01 (G6) and IC-09 to LG-03 (G6). The finding is the issue. It was raised with Rama, its T1 treatment is agreed, and it goes into Phase 2 with the conflict recorded in it.
+- The conflict has no question and no treatment of its own. The AUDIT's words "stay open for Rama without a question of their own" (12.3) say that no side is chosen; they put no question, and the issue sheet asked none.
+- They stay visible and traceable by number: in this section, in AUDIT 12.3 and the record of each finding, in the Audit Findings Register (the A20 section and the row of each finding), in the introduction of the A20 section of the Open Issues Register, and in the A20 entry of the Topic Completion Register.
+- Rama approved the closure of A12, A13, A16 and A17 with conflicts in the same position (D-64, D-66, D-69 and D-71): 73 of their 91 recorded conflicts bear on no question to Rama; they stand in section 13 of those records, and no entry of the Open Issues Register was made for them.
+
+The direction resolves none of the five. What the old sources meant stays unresolved, and neither the T1 treatment nor this direction answers it. The four conflicts that carry a question or a reading have it OPEN in the register (A20-01 to A20-04).
+
 ## 14. The questions about intent
 
 The AUDIT's three questions (AUDIT 12.1), put to Rama with their wording unchanged. Rama left all three OPEN on %%RDAY%%; no choice, wish or legacy intent is inferred.
@@ -139,11 +148,12 @@ The operator documents of the legacy project belong to no topic (index rule 11);
 - **Opening (24-Dec-2026, D-72):** A20 after A17, in the order of D-67; A17's working method; no helper unless Rama names the number for a check. Rama had first chosen three helpers and withdrew them the same day, before the entry was committed; for the check of the STUDY and again of the AUDIT Rama named none.
 - **The STUDY and the AUDIT (24-Dec-2026):** committed as DRAFT after ChatGPT's reviews, each commit on Rama's approval (Topic Completion Register, entry A20).
 - **The issue discussion (24-Dec-2026; step 8, D-72 M4):** one combined issue sheet in two parts, one line per finding, in 6 groups, reviewed by ChatGPT before Rama answered, with no answer preselected. %%ANSWERS%% The registers hold the result, committed at `%%N%%`, which ChatGPT verified (PUSH VERIFIED). The sheet, the reviews, the answers and the read-back are not kept (D-17).
+- **The direction on the closing rule (24-Dec-2026, after ChatGPT's step-12 review of the first version of this record).** The review asked for Rama's direction on whether the five conflicts without a question need OPEN entries of their own under Document 05, sections 11.2 and 11.3. Claude put both readings to Rama in the Claude chat, with what each would mean, and recommended the first, "No separate entries, as you said before", with this meaning beside it: "They count as part of their findings, which have your T1, not as separate issues. They stay shown as unresolved." Rama answered there: "OPTION A — NO SEPARATE ENTRIES", and showed ChatGPT's advice for the same option with the answer. It confirms Rama's earlier answer (section 13) and changes no rule of Document 05. It is to be recorded in the Decision Register with the entry on the package. The review itself is not kept (D-17).
 
 ## 17. Rama's statements about the legacy system
 
 - **On what was meant: none was given for A20.** The three questions and the contested reading were answered OPEN: "I prefer to consider and answer these A01–A20 legacy questions together in Phase 2. Do not infer or select an answer for any of them now. Keep each question OPEN." This agrees with the preference recorded with A13's answers: "I prefer to answer the historical questions across A01 to A20 together during Phase 2, when the full system context is available." (Audit Findings Register, A13 section). No legacy intent, event or preference is inferred from these answers.
-- **On the five conflicts without a question:** no statement; Rama asked that they stay unresolved (section 13).
+- **On the five conflicts without a question:** no statement on what was meant; Rama asked that they stay unresolved, without entries of their own (sections 13 and 16).
 - **Statements that legacy files attribute to Rama** are HISTORICAL legacy texts, not decisions of this project (intent-sources file, section 4).
 
 ## 18. The treatments
@@ -183,7 +193,7 @@ Each entry of the Open Issues Register that A20 raised, with the fields that Doc
 
 ## 20. Treatments OPEN
 
-None. Rama chose no T3 for A20: all 19 treatments are agreed (T1), so every open item of A20 is in section 19, and the five unresolved conflicts without an entry are in section 13.
+None. Rama chose no T3 for A20: all 19 treatments are agreed (T1), so every open item of A20 is in section 19. The five unresolved conflicts without a question belong to findings whose treatment is agreed; they are in section 13.
 
 ## 21. UNKNOWN items carried forward
 
@@ -198,7 +208,7 @@ None. Rama chose no T3 for A20: all 19 treatments are agreed (T1), so every open
 Each with the evidence and the options. None is decided here.
 
 - **P1. The 32 corrections and additions to the STUDY.** *Evidence:* section 6.2 lists them; 19 come from AUDIT 10, and 13 are further facts of the AUDIT that the STUDY does not give, gives without the condition, or leaves out in one of two statements, as this record's preparation found; 16 of the 32 (rows 1 to 11, 20, 22, 25, 28 and 30) correct a part of a STUDY statement or give its condition. AUDIT 10 leaves them to this record. For A12, A13, A16 and A17 Rama approved the same way of working (D-64, D-66, D-69 and D-71). *Options:* (a) keep the STUDY as committed; this record applies all 32, marked "[refined: ...]", and governs where the two differ, as section 1.1 and Part A already do; (b) also issue a revised STUDY, which needs another review of the document and changes no finding. *Claude's suggestion:* (a).
-- **P2. Closing A20 with open items.** *Evidence:* four entries stay open (A20-01 to A20-04), five conflicts between sources stay unresolved without an entry, as Rama asked, and three records stay UNKNOWN / NOT ESTABLISHED. Document 05, section 11.2 allows a closure with open items when its four conditions hold (section 23.2). *Options:* (a) A20 closes with these items open and visible; (b) A20 stays open until some of them are settled. *Claude's suggestion:* (a), because none of them hides a gap in the evidence that work on the baseline could still fill.
+- **P2. Closing A20 with open items.** *Evidence:* four entries stay open (A20-01 to A20-04), three records stay UNKNOWN / NOT ESTABLISHED, and five conflicts between sources stay unresolved with their findings; by Rama's direction these five are not separate issues that need an entry (section 13). Document 05, section 11.2 allows a closure with open items when its four conditions hold (section 23.2). *Options:* (a) A20 closes with these items open and visible; (b) A20 stays open until some of them are settled. *Claude's suggestion:* (a), because none of them hides a gap in the evidence that work on the baseline could still fill.
 
 ### 22.2 Other points
 
@@ -219,7 +229,7 @@ The position on the date of this version, for the review and the decision. A20 i
 | Every issue found is raised with Rama, with its agreed treatment or OPEN status recorded | met: 19 with the T1 treatment agreed, none OPEN; three questions and one reading OPEN (sections 14, 18, 19) |
 | Study and audit are reconciled | met: section 9.3; the 32 corrections and additions applied (section 6.2) |
 | Unknown and open questions are recorded | met: sections 8, 12, 13, 19 and 21 |
-| ChatGPT has reviewed every file of the package | not yet: step 12 |
+| ChatGPT has reviewed every file of the package | the review of 24-Dec-2026 covered all nine files and passed the other eight; this record did not pass, on one point, which Revision 1 corrects. Not yet: the focused review of Revision 1 (step 12) |
 | Rama has approved the final document | not yet: step 13 |
 | The approved document is committed and ChatGPT has verified the commit | not yet |
 | The topic status is updated | not yet: with the approval commit and the separate closure commit (D-61, clarification 5; D-72, D2) |
@@ -228,10 +238,10 @@ The position on the date of this version, for the review and the decision. A20 i
 
 | Condition | Position |
 |---|---|
-| Every issue was raised and discussed with Rama, and Rama explicitly agrees that each unresolved one stays open | A20-01 to A20-04: answered OPEN on %%RDAY%%, with the read-back confirmed; the five conflicts without a question: "unresolved", in the same answer. The three UNKNOWN / NOT ESTABLISHED records were on the sheet the same day and stay unchanged. The closure as a whole: with Rama's decision on point P2 |
-| Each is recorded OPEN in the Open Issues Register with its question, impact, evidence, owner and next action, and shown in this record | met for A20-01 to A20-04: section 19. The five conflicts have no register entry, by Rama's answer; they are shown in section 13 and in the Audit Findings Register's A20 section |
-| The Topic Completion Register lists them | met: its A20 entry at `%%N%%` |
-| Evidence and coverage are otherwise complete, and no material gap is bypassed | For ChatGPT's review of the package. Claude's assessment: met. No independent helper checked the STUDY or the AUDIT (sections 2 and 9.1). What is missing is evidence from the production machine, which is not known to survive (sections 8 and 21) |
+| Every issue was raised and discussed with Rama, and Rama explicitly agrees that each unresolved one stays open | A20-01 to A20-04: answered OPEN on %%RDAY%%, with the read-back confirmed. These four are A20's unresolved issues. The five conflicts without a question were shown with their findings on the same sheet, and Rama asked that they stay unresolved; by Rama's direction they are not separate unresolved issues for these conditions (section 13). The three UNKNOWN / NOT ESTABLISHED records were on the sheet the same day and stay unchanged. The closure as a whole: with Rama's decision on point P2 |
+| Each is recorded OPEN in the Open Issues Register with its question, impact, evidence, owner and next action, and shown in this record | met: each of the four unresolved issues, A20-01 to A20-04, has its OPEN entry with these fields (section 19). The condition asks for no entries for the five conflicts without a question, because they are not separate issues on which something is to be asked, decided or done. They are historical texts that disagree, and each is attached to one finding: IC-02 to TR-02, IC-03 to TR-03, IC-06 to CH-07, IC-08 to FX-01 and IC-09 to LG-03. The finding is the issue: it was raised with Rama, its T1 treatment is agreed, and it goes into Phase 2 with its conflict. An entry for the conflict would repeat it. Rama asked for no separate entries when answering the issue sheet, and confirmed it on 24-Dec-2026 for this condition (section 16). All five stay unresolved and visible; section 13 gives the reasons and the places |
+| The Topic Completion Register lists them | met: its A20 entry at `%%N%%` lists A20-01 to A20-04 as the open issues, and names the five conflicts |
+| Evidence and coverage are otherwise complete, and no material gap is bypassed | ChatGPT's review of 24-Dec-2026 passed the STUDY, the AUDIT and the six evidence files. Claude's assessment: met. The nine conflicts between sources are recorded, no side is chosen and none is hidden (section 13). No independent helper checked the STUDY or the AUDIT (sections 2 and 9.1). What is missing is evidence from the production machine, which is not known to survive (sections 8 and 21) |
 
 ## 24. Evidence index
 

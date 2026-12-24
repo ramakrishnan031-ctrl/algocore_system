@@ -57,7 +57,7 @@ C10 IS PASS unchanged since 2a64280b: b7af9fc7
 C11 PASS every statement is cited in the AUDIT, ranges expanded, but the two that AUDIT 2.8 names; 54, 47, 31, 13, 10: ['PD-S041', 'PF-S001']
 C12 PASS hand-off rows of AUDIT 11; records named exist: 14 rows
     C12 pairs whose Owner field does not name the topic (last: the record names it elsewhere): 6 [('A02', 'CH-01', True), ('A13', 'LG-02', True), ('A14', 'LG-01', False), ('A15', 'CH-08', False), ('A16', 'TR-01', True), ('A17', 'TR-02', True)]
-    Owner names a topic that the hand-off row does not give: 6 [('NT-03', 'A16'), ('NT-03', 'A14'), ('FX-01', 'A04'), ('FX-04', 'A16'), ('LG-02', 'A04'), ('LG-04', 'A03')]
+    Owner names a topic that the hand-off row does not give: 6 [('NT-03', 'A14'), ('NT-03', 'A16'), ('FX-01', 'A04'), ('FX-04', 'A16'), ('LG-02', 'A04'), ('LG-04', 'A03')]
 C13 PASS line references of the 64 records lie inside the baseline files: 223 references in 40 files, 39 short names; []
 V PASS register versions read from the files: {'AFR': '87th version', 'OIR': '96th version', 'DR': '54th version', 'TCR': '176th version'}
 CHECKS 60 FAILS 0

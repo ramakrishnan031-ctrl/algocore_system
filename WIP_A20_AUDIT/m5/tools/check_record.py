@@ -69,7 +69,7 @@ allsrc = "\n".join(T.values()) + "\n".join(open(f, encoding="utf-8").read() for 
 allsrc += "\n".join(open(f, encoding="utf-8").read() for f in glob.glob('/home/user/algocore_system/doc/0*/**/0[1-9]_*.md', recursive=True))
 n = lambda s: re.sub(r"[\s*`]+", " ", s).strip()
 from ltr_rows import LTR
-CARDQ = {n(x) for x in ("No separate entries, as you said before", "They count as part of their findings, which have your T1, not as separate issues. They stay shown as unresolved.")}  # Rama's direction of 24-Dec-2026, the card's words
+CARDQ = {n(x) for x in ("OPTION A — NO SEPARATE ENTRIES", "No separate entries, as you said before", "They count as part of their findings, which have your T1, not as separate issues. They stay shown as unresolved.")}  # Rama's direction of 24-Dec-2026, the card's words
 q = set()
 for l in hand.split('"""Section 7 rows')[0].split("\n") + [" ".join(r) for r in LTR]:
     assert l.count('"') % 2 == 0, l[:120]

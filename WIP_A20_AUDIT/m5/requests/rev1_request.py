@@ -29,7 +29,8 @@ Claude put both readings of your REQUIRED-01 to Rama on a decision card in the C
   stay shown as unresolved. I explain this in the record and send it for review."
 - "Add five OPEN entries": "This changes your earlier answer. I add A20-05 to A20-09 to the Open Issues Register, with one more ChatGPT
   review and commit first."
-Claude recommended the first, with the precedent of section 3, point c. Rama chose the first. No register entry was made or changed.
+Claude recommended the first, with the precedent of section 3, point c. Rama answered in the Claude chat at 18:42 IST: "OPTION A - NO
+SEPARATE ENTRIES", and showed your advice for the same option with it. No register entry was made or changed.
 
 3. REQUIRED-01: HOW THE RECORD NOW EXPLAINS THE DISTINCTION
 a) Section 13 has a new part, "The five conflicts and the closing rule". IC-02, IC-03, IC-06, IC-08 and IC-09 each belong to one
@@ -40,7 +41,9 @@ b) They stay visible by number in the record, the AUDIT, the Audit Findings Regi
 c) Precedent, counted by Claude in the approved records: A12 28 conflicts, 8 with a question; A13 21 and 2; A16 24 and 5; A17 18 and 3.
    So 73 of 91 had no question and no entry in the Open Issues Register when these topics were closed (D-64, D-66, D-69, D-71).
 d) Section 23.2 now gives the position for each of the four conditions. The second row no longer says "met" beside an exception: it
-   says what the condition covers (A20-01 to A20-04), why the five are not separate issues for it, and by whose direction.
+   says what the condition covers (A20-01 to A20-04) and why the five are not separate issues for it. Points 1 to 4 of your
+   advice, shown with Rama's answer, are in it: all five stay unresolved; why they need no entries; the link of each to its finding;
+   Rama's instruction against separate entries. Point 5 is kept: no finding, classification, T1 treatment or register entry changed.
 e) The direction resolves none of the five and chooses no side. It changes no rule of Document 05.
 
 4. WHAT CHANGED, AND NOTHING ELSE

@@ -29,6 +29,7 @@
 - FI-S002 FACT: the index entry A14 names five files in `alerts/`, the unit file and one script; these are seven of the eight. The eighth, `alerts/__init__.py`, holds one comment line and no code. No index entry names it: it is recorded as a package marker without an owner and is left to S1 (D-74, A1). The folder `alerts/` holds no other file at the baseline. All eight were read in full.
 - FI-S003 FACT, imports from the project: TN takes CRT, one JSON class of LOG, and TMA; CRT takes TMA; DEL takes nothing; CRA takes LOG and ACR, and inside functions `core/cron_registry.py` and TN; MSN takes MST, while its clock and its two channels are given to it by MAIN; AW takes CRT, DEL, CFL, TMA and ACR, and TN inside its Telegram way.
 - FI-S004 FACT, names that sound alike and are not A14's: the unit `deploy/systemd/trading-watchman.service` and `scripts/gemini_watchman.py`, the canary and the liveness probe (A15); `deploy/systemd/cron-watchdog.service` and `scripts/cron_watchdog.py`, a timer unit and a job that watch other jobs (A17's unit, A16's script); `core/logger.py`, the log set-up of the trading program (A15).
+- FI-S005 FACT, use: each of the seven files other than INI has a user in the production code: TN by MAIN, the jobs, CRA and AW; CRT by TN, AW and 16 direct callers; DEL at seven places; CRA by the timer of ten jobs; MSN by MAIN; AW by AWU (NS-S003, NS-S062; CS-S002; CM-S002, CM-S021; SW-S050). No text in the eight files calls one of them replaced or out of use (word search: "deprecat", "obsolete", "superseded", "legacy"); "legacy" stands only for one form of naming the target in TN (NS-S005).
 
 ## 2. Files of other topics: the fragments read and why
 
@@ -43,7 +44,7 @@
 | `capital/strategy_governor.py` | 196 | `d17193c5` | A09 | L175-181 | alert call sites | CS 2.2, 3 |
 | `config/cron_registry.yaml` (REG) | 767 | `42ff6381` | A16 | L8-21, L82-96, L212-229 | which jobs are critical or alert on their own | NS 8; SW 6, 7; SR 1 |
 | `config/system_config.yaml` (SYC) | 753 | `bf742ae5` | A02 | L59, L90-96, L361, L387, L396-409, L419-447 | the alert settings and the MIS times | NS 3, 6; CM 2; CS 4; SR 3, 8 |
-| `core/config_loader.py` (CFL) | 2,516 | `8635bca7` | A02 | L217, L902-949, L963-968, L998-1003, L1108-1123, L2441-2516 | classes of the alert settings | NS 8; SW 2, 5, 7, 9; SR 5 |
+| `core/config_loader.py` (CFL) | 2,516 | `8635bca7` | A02 | L217, L884-949, L963-968, L998-1003, L1108-1123, L2441-2516 | classes of the alert settings | NS 8; SW 2, 5, 7, 9; SR 5 |
 | `core/effect_telemetry.py` | 320 | `2e982794` | A15 | L212 | alert call site | CS 2.2 |
 | `core/evidence_contract.py` | 700 | `29fb84bc` | A15 | L342-354 | alert call sites | CS 2.2, 3 |
 | `core/logger.py` (LOG) | 472 | `8b79114a` | A15 | L179-219, L399-421 | log files; hands nothing to the alert code | NS 4; SR 1 |
@@ -69,7 +70,7 @@
 | `orders/breakeven_manager.py` | 419 | `947a6667` | A11 | L365 | alert call site | CS 2.3 |
 | `orders/cnc_gtt_monitor.py` | 753 | `b08eaaae` | A11 | L332, L353, L443, L536, L618, L727, L747 | alert call sites | CS 2.3, 4, 5 |
 | `orders/eod_squareoff.py` | 1,887 | `54f6cd62` | A12 | L382-387, L682, L703, L1802, L1866 | alert call sites | CS 2.3, 4 |
-| `orders/mis_autosquareoff.py` (MIS) | 1,324 | `d654fd9a` | A12 | L330-331, L354-355, L372-374, L406-407, L1308-1322 | the producer of MSN's notices | CM 2, 3, 4; CS 2.3, 3 |
+| `orders/mis_autosquareoff.py` (MIS) | 1,324 | `d654fd9a` | A12 | L330-331, L354-355, L372-374, L406-407, L1250-1256, L1308-1322 | the producer of MSN's notices | CM 2, 3, 4; CS 2.3, 3 |
 | `orders/order_placer.py` (OPL) | 4,706 | `e3a60290` | A10 | L742-750, L861, L1174, L1756, L1906-1910, L1978, L2416, L4002-4010, L4110, L4136, L4372, L4427 | alert call sites | NS 7; CS 2.3, 3, 4, 5, 7; SR 8 |
 | `orders/order_reconciler.py` (ORR) | 4,621 | `beef3e15` | A12 | L525, L612, L801, L1441, L1454, L1581, L1855, L1968, L2161, L2192, L2513, L2931, L3131, L3597, L3924, L3962, L4545, L4609 | alert call sites | NS 2; CS 2.3, 4, 5, 7 |
 | `orders/shadow_tracker.py` | 896 | `85072254` | A11 | L737 | alert call site | CS 2.3 |

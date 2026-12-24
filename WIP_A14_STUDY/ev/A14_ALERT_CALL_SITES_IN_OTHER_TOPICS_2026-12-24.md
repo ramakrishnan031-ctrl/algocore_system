@@ -26,6 +26,13 @@
 
 - CS-S003 FACT: the parts of the trading program share the one notifier that MAIN makes (L2628) and hands over. The programs of the tables 2.4 and 2.5 make their own by `from_env` (30 places) or `from_config` (1 place).
 - CS-S004 FACT, reading of the tables. "Owner" is the topic to which the index gives the file; for MAIN it is A01, and A13 for the failure callbacks (L657-843). In brackets stands the topic of the event when it is another one. Unless the remark says otherwise: the part has a notifier, the caller catches every error of the call, writes an ERROR log line and goes on, and it does not read the result of the send. The six calls of `send_alert_recorded` stand without a guard, because that function raises nothing (DEL).
+- CS-S005 FACT, the 118 calls of the first six rows of CS-S002 by the owner of the place, counted by a script over the tables of section 2; they stand in 53 Python files:
+
+| A01 | A03 | A04 | A05 | A06 | A07 | A09 | A10 | A11 | A12 | A13 | A15 | A16 | A17 | A18 | A20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 14 | 2 | 2 | 5 | 2 | 3 | 1 | 11 | 6 | 25 | 10 | 22 | 7 | 5 | 1 | 2 |
+
+  A01's 14 include the `send` inside MSN's wiring (MAIN L3348). With the 118 come MSN itself and MAIN's own request (A01) and the inline program of `deploy/token_watcher.sh` (A04). A02 and A08 hold no call; the tests (A19) were left out.
 
 ## 2. The places
 

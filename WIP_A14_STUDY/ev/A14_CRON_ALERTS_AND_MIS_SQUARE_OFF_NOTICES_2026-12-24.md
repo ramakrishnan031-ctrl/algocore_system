@@ -56,6 +56,19 @@
 - CM-S024 FACT, the critical states: ten places in MIS (L453, L492, L773, L790, L819, L852, L907, L1230, L1242, L1255) with seven words: `BROKER_STATE_UNAVAILABLE`, `DEADLINE_BREACH_ANTICIPATED`, `CANCEL_FAILED`, `RECONCILIATION_UNKNOWN`, `EXIT_REJECTED`, `MIS_REMAINS`, `DEADLINE_BREACH`. MSN passes on every word. Its own list `CRITICAL_CONDITIONS` (L65-70) and its texts (L7-8, L327-328) name four; no production code uses the list.
 - CM-S025 FACT, no notice: an exception that leaves a pass or the loop of MIS gives a CRITICAL log line only (MIS L354-355, L372-374, L406-407), and the states `PASS_1_ABANDONED_FOR_PASS_2` and `PASS_1_DEGRADED_TO_MARKET` an INFO line (L347, L1281).
 - CM-S026 FACT, order inside MIS (L1295-1324): the log line first, then MSN in a guard of its own, then a second call to the notifier with the argument name `message`, which `send()` does not have, and without body and source module. That second call raises an error every time and leaves "notifier failed" in the log (A12, AM-02). MSN is therefore the only working way.
+- CM-S027 FACT, what each word stands for and what MSN gets, by reading MIS (the decisions are A12's):
+
+| Word | Raised when | Text passed | Lines | How often |
+|---|---|---|---|---|
+| `BROKER_STATE_UNAVAILABLE` | the broker's positions cannot be read at the start of a pass; the pass ends | pass, error | L453 | once a pass |
+| `DEADLINE_BREACH_ANTICIPATED` | the time left is shorter than the estimate for the positions found; the pass goes on | pass, two times, number of symbols | L492 | once a pass |
+| `CANCEL_FAILED` | what the first pass left at the broker is not settled; the protective orders cannot be read; a cancellation is not confirmed. No exit is placed for that symbol | pass, symbol, reason; in the last case what was restored | L773, L819, L852 | each symbol |
+| `RECONCILIATION_UNKNOWN` | the position cannot be read again, before the second exit or after the exits | pass, symbol (only in the first case), error | L790, L1230 | each symbol; once a pass |
+| `EXIT_REJECTED` | placing the exit order raises an error | pass, symbol, error, what was restored | L907 | each symbol |
+| `MIS_REMAINS` | positions are open after the pass, before the cut-off | pass, number, symbols | L1242 | once a pass |
+| `DEADLINE_BREACH` | the same at or after the cut-off; or flat, but only after the cut-off | pass, number, symbols; or a fixed text | L1242, L1255 | once a pass |
+
+- CM-S028 FACT: MSN looks at no position and no order; a notice repeats the word and the text that MIS gave it. A pass that ends well gives no notice (MIS L1250-1256), so silence can mean that all is well or that the notice did not go out. Whether the square-off was done and right is in A12's records, not in a notice.
 
 ## 3. How MSN sends and what it writes down
 

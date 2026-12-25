@@ -10,7 +10,7 @@ IC-09 | IS-002, IS-037, IS-056, IS-145, IS-146 against IS-168, IS-255, IS-292 | 
 IC-10 | IS-003 against IS-095, IS-120, IS-180, IS-183, IS-271, IS-330 against IS-181, IS-303, IS-308, IS-310 against IS-263 | the notifier's own way by mail: not wanted, or wanted and working, or without effect at the committed settings, or put right | TE-04
 IC-11 | IS-263, IS-314 against IS-303, IS-313 | whether an alert mail was received by a person | DV-10
 IC-12 | IS-076, IS-177, IS-187 against IS-245 | the limit of one `send()`: over the whole call, or without the way by mail | OW-02
-IC-13 | IS-091, IS-179, IS-246, IS-247, IS-304 against IS-028, IS-088, IS-277, IS-305, IS-320 | a send that is given up: costs no alert, or an INFO or WARNING is lost | OW-02
+IC-13 | IS-091, IS-179, IS-246, IS-247, IS-304 against IS-028, IS-088, IS-277, IS-305, IS-320 | a send that is given up: costs no alert, or an INFO or WARNING is lost | TE-04
 IC-14 | IS-198, IS-199, IS-247 against IS-107, IS-137, IS-200, IS-202, IS-220, IS-256 | the message before the trading action, or never in its way | OW-01
 IC-15 | IS-028, IS-188, IS-284 against IS-086, IS-240, IS-331 | the failed-alerts log: for ERROR only, or for CRITICAL too | SV-33
 IC-16 | IS-233, IS-240, IS-331 against IS-288 | the table `telegram_alerts`: the record of every attempt, or a remnant that nothing writes | section 11.4

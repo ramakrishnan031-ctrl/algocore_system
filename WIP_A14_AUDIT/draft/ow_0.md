@@ -1,0 +1,21 @@
+The 13 calls that stand before an action of the trading program (FACT, by reading: the places of CS-S050, read again for this AUDIT, one row for each call; the last but one column is INTERPRETATION, from the code that follows the call):
+
+| No. | Call; severity | Guard; what an error leaves | What follows in the same thread | What a longer wait means | Held by |
+|---|---|---|---|---|---|
+| 1 | MAIN L782-790, daily loss limit; CRITICAL | L791-792; an ERROR line | the square-off of the positions (L797), then the soft kill (L811) | the positions stay open longer; the capital lock is held meanwhile | OW-01; A09 FL-10 (the lock) |
+| 2 | `signals/signal_processor.py` L545-550, signal accepted (called at L1371, L2192 and L2514; the last two are not at work, L2236-2239, L2539-2541); INFO | L551-555; an ERROR line | tests for a kill and for a stop of the program, the throttle, then the entry order (L1446) | the order goes out later at the price worked out before, with the capital reserved; a kill, a stop or a moved price can end the entry meanwhile | OW-01; A06 ET-03 (the throttle) |
+| 3 | OPL L2416-2421, exit by target or stop; INFO | L2422-2425; an ERROR line | the cancellation of the other exit order (L2434), the release of the capital (L2449) | the other exit order stays live although the position is closed; the capital stays bound | OW-01 |
+| 4 | KSW L1412-1423, hard kill, unknown product (from L1841, L1971 and ORR L2192); CRITICAL | L1424-1427; an ERROR line | the closing order for this position, then the next positions | the position stays open; each further one adds a wait of its own | OW-01 |
+| 5 | KSW L1460-1472, hard kill, cover order that could not be closed; CRITICAL | L1473-1476; an ERROR line | the next positions of the pass | they are closed later | OW-01 |
+| 6 | `broker/token_monitor.py` L203-213, broker session not valid; CRITICAL | L214-215; an ERROR line | the soft kill (L218) | new entries are not yet blocked | OW-01 |
+| 7 | OPL L4427-4435, placing failed; WARNING | L4436-4437; an ERROR line | the cancellation of live orders (L4442), the status (L4448), the release (L4452), the list of blocked symbols (L4464) | an order that should be withdrawn stays live | A10 AS-08 (kept) |
+| 8 | OPL L4110-4115, low liquidity (spread); WARNING | L4116-4117; nothing | the call of no. 7 as a second message (L1300), then the status and the release | the capital stays reserved; two waits, one after the other | OW-01 |
+| 9 | OPL L4136-4141, low liquidity (depth); WARNING | L4142-4143; nothing | as no. 8 | as no. 8 | OW-01 |
+| 10 | OPL L1174-1183, slippage; WARNING | L1184-1185; an ERROR line | the status and the release (L1186, without a second message) | the capital stays reserved | OW-01 |
+| 11 | OPL L1978-1987, the broker refused the entry; WARNING | L1988-1989; an ERROR line | the release (L1991) | the capital stays reserved | OW-01 |
+| 12 | `orders/cnc_gtt_monitor.py` L618 (sent in L747), delivery position whose protection must be renewed; CRITICAL | L749-750; an ERROR line | the new protective order (L621) | the position stays without its protective order | OW-01 |
+| 13 | the same file L353 (sent in L747), protective order left over at the broker; WARNING | as no. 12 | its deletion (L356) | the order stays live, while the message already says "deleted" | OW-01 |
+
+At all 13 calls the same holds: the result is not read, the call sets no limit of its own, and an error is caught before the next step. So a message that fails, is refused or is given up stops and changes no action; what counts is its length alone. At the committed settings the request part takes up to 8 seconds (the wait at the limiter, the requests, the pauses between tries). A CRITICAL (nos. 1, 4, 5, 6 and 12) also writes its alert file before it, and after a failure the line in the failed-alerts log and, when its three variables are set, an e-mail with up to 15 seconds for each step (OW-02). The worker threads of the square-off notices are another way; they stand in OW-04.
+
+A coverage observation without a result: one limiter counts the requests of all steps, so a CRITICAL waits, and can be given up, behind earlier INFO messages (NS-S025). No source asks for an order of preference, and the alert file of the CRITICAL stands by then.

@@ -1,0 +1,13 @@
+IS-005 | the event belongs to A05
+IS-038 | the option `--dry-run`: A03 G-02 holds it
+IS-067 | the reconciler's own policy, A12
+IS-073 | A02 K-16 holds it
+IS-163 | A03 G-03 holds it
+IS-167 | the option `--dry-run`: A03 G-02 holds it
+IS-201 | it names two events; the owner's records are A10 AL-04 and A10 AL-14
+IS-213 | A17 SE-05 and A17 SE-06 hold it
+IS-214 | the owner's rule for its report, A12
+IS-230 | the officer's own check of the ways: A16 CW-01 and A16 CW-04 hold it
+IS-273 | a policy for the list of alarms, without a part of A14's code
+IS-285 | messages at the start: A01 C12, A01 C13 and A01 C36d hold them
+IS-291 | a general assumption; the steps themselves stand in SV-30 and SV-31

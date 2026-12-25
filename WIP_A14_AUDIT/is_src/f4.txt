@@ -94,3 +94,4 @@ IS-337 | `tests/unit/test_sentinel_retention_scope.py`~48 | "test_sentinel_reten
 IS-338 | `tests/unit/test_alert_delivery_contract.py`~108 | "test_helper_NEVER_raises_when_the_notifier_raises__and_records_failed"; "test_helper_reuses_the_audit_send_vocabulary__no_second_vocabulary"; "test_no_alert_is_emitted_about_the_failed_alert"
 IS-339 | `tests/unit/test_alert_delivery_phase1.py`~122 | "test_feed_death_soft_kill_is_ordered_BEFORE_the_alert"
 IS-340 | `tests/integration/test_alerts_pipeline.py`~129 | "test_no_double_send_on_second_watcher_run"
+IS-341 | `tests/unit/test_alert_watcher.py`~462 | the words of the test for the limit of 30 seconds: "is treated like an SmtpError and increments"; "the retry counter rather than hanging the watcher pass"

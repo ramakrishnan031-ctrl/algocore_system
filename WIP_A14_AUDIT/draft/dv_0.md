@@ -10,7 +10,7 @@ Five steps lie between an event and a person, and they are kept apart here: (1) 
 | the file name `.delivered` and the watcher's lines with this word | the mail server took the message, or the notifier reported success (AW L427-431, L589-594, L641-644) | steps 2 and 3; with the switch off step 3 only (DV-02) | steps 4 and 5, although an audit of 01-Aug-2026 takes the mark for the arrival in the mailbox (IS-319) |
 | the file name `.failed` | the watcher gave up, or the file could not be read | step 3 | that no mail went out (WT-04, WT-05) |
 | `ACCEPTED_BY_PROVIDER`, `BOTH_ACCEPTED` in the square-off notices | the function came back without an error (MSN L386-387, L352-354) | step 1 | step 2, although the word says so (DV-01) |
-| `email_fallback.sent` | the mail server took the message and the leave (TN L838-844) | step 2 | steps 4 and 5 |
+| `email_fallback.sent` | the mail server took the message and the closing command (TN L838-844) | step 2 | steps 4 and 5 |
 | "sent" in the text of a caller | the line after the call was reached | step 1 | step 2 (NC-04) |
 | SUCCESS in the heartbeat of a job | the job ended without an error | nothing about its alert | whether an alert went out or arrived, as a text of July 2026 says itself (IS-312); A16 CW-06, A16 JR-05 (kept) |
 | the canary's and the officer's good word on the ways | the Telegram service knows the token; for the canary also: the mail server takes the sign-in | that step 2 is possible as far as the sign-in goes | that the target can be reached (TE-03) |

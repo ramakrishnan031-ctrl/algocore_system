@@ -24,4 +24,4 @@ What each way makes of the word of severity (FACT, by reading):
 | square-off notices | none: the subject decides, INFO for a self-test and CRITICAL for the rest; the text of the mail always says critical | – | JN-02, DV-33 |
 | job alerts | the status of the job and its criticality | no alert for an unknown status; CRITICAL for a failure whose criticality cannot be read | JN-30, JN-31 |
 
-The alert files that a program writes itself are a separate way (ChatGPT's review of the opening): they do not pass `send()`, so its four steps, its switch, its limit of time, its failed-alerts line and its audit line do not apply to them (CS-S070, CS-S072).
+The alert files that a program writes itself are a separate way (ChatGPT's review of the STUDY, 25-Dec-2026): they do not pass `send()`, so its four steps, its switch, its limit of time, its failed-alerts line and its audit line do not apply to them (CS-S070, CS-S072).

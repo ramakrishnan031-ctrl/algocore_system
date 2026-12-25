@@ -1,0 +1,20 @@
+SV-03 | A07 SL-23 | the word CRITICAL that the mail of the watcher puts on this report
+SV-04 | A03 E-01, A01 C10e, A02 K-16 | the two rules side by side: silence for what goes through the notifier, and what goes out beside it
+DV-02 | A17 SE-06, A03 E-01 | what the watcher and two watching programs make of the answer "success" with the switch off
+DV-03 | A03 E-03 | the other values, besides the context, with which `send()` ends as an error
+DV-06 | A02 L-15, A01 C12 | what `send()` does when a channel stands in the settings and its variable is not set
+DV-07 | A03 G-25, A07 SL-15, A20 LG-01, A16 CW-11, A17 SE-05 | that the audit line of the alerts themselves exists for the trading program only
+WT-01 | A17 UN-02, A02 F-14, A02 L-15 | what the watcher does when only its password is missing
+WT-02 | A03 G-57 | the other errors that end the watcher, and the files that they hold up
+WT-03 | A03 E-12 | how files come to be given up while the mail way is down, and that nobody is told
+WT-08 | A03 G-05 | that nobody is told when the service has given up
+OW-01 | A10 AS-08, A06 ET-03, A09 FL-10, A11 SB-27 | the waiting itself, at all places
+NC-01 | A06 PQ-03 | that the message cannot be sent at all (section 14.4)
+NC-03 | A03 G-10, A17 SE-05, A04 AU-09, A11 SB-29 | the same order at eleven places of the trading program
+NC-04 | A12 AR-50, A16 CW-13, A17 SE-06 | three further texts that say "sent" without a look at the result
+JN-01 | A03 E-01, A02 K-15, A04 TT-06, A16 CW-11 | that nine of the ten jobs write no word when there is no notifier
+JN-04 | A12 AM-13, A01 C25 | the stored events and the state of the notices' own threads
+JN-06 | A12 AM-02, A12 AM-07, A12 AM-13 | that a pass which breaks off gives no notice
+TE-01 | A12 AM-05 | the three numbers in the alerts of all parts
+TE-03 | A01 C12, A02 F-13, A02 F-14, A16 CW-01 | that no check before trading asks for what the switched-on ways need
+TE-04 | A12 AM-09 | the texts in A14's own files and settings

@@ -1,0 +1,25 @@
+A01 L2157 | other direct sends beside the holiday message; the scope that the switch was meant to have | no other place sends by a request of its own (CS-S002); the scope: SV-04, Q-01
+A01 L2160 | the self-test of a start that is broken off afterwards | JN-34
+A01 L2165 | a stop function for the threads of the notices | none is written (CM-S036); A01 C19 holds it
+A01 L2183 | the private mail function of the notifier, used from outside | JN-02, SV-04
+A02 L539 | every error of the settings ends the watcher with one line and code 1 | WT-09, WT-36
+A02 L2365 | the factory's notifiers: fixed names, the constructor's values, no mail route | JN-01, DV-07
+A02 L2368 | the fixed 15 seconds of the notifier's mail route; what `use_tls` means | OW-02; WT-37
+A02 L2369 | the working folders of the units and the cron lines | none: A02 K-20 and A03 E-04 hold it
+A03 L1490 | the alerts of a loop of refused starts | WT-06, NC-32
+A03 L3894 | which source governs the alert file when Telegram is off; whether each caller of `write_sentinel=False` has a mail of its own | SV-04, Q-01; SV-32
+A03 L4454 | texts of the watcher that describe a timer and one pass | TE-04
+A03 L4867 | whether a failed restore drill was meant to alert | none is written (JN-30, section 10.1); A03-49 stays open
+A04 L1286 | the delivery of "TOKEN EXPIRED" and "KITE IP NOT ALLOWLISTED" | NC-03; OW-01 (place 6)
+A06 L5218; A09 L1181, L1188, L3915 | fixed words in the message about a signal | none: the producer's text, which A14 sends unchanged
+A07 L1211 | the registrations of strategies go out by the alert file | SV-03, NC-32
+A07 L1243 | how an ERROR is delivered compared with a CRITICAL | SV-30, SV-33
+A07 L3803 | a signal that is processed again is announced again | none: observation in section 9.1
+A09 L2098 | a warning at 80 % and an alert at 100 % of the daily limit of trades | none: no call is written; A09 RE-16 holds it
+A09 L3558 | what remains of a failed WARNING beside the audit line | SV-31, DV-30
+A10 L1442 | how long a send can hold back the cancellation at the broker | OW-01 (place 7), OW-02
+A11 L12144, L12146 | sending in the thread of the caller; whether log lines reach the operator | OW-01; TE-30
+A13 L708 | messages for a cleared kill and a spared position, "if wanted" | none: no call is written, and A13's record says whether one was wanted
+A16 L826, L1135 | the policy of the job messages; the marker of the mail way; a WARNING that reaches nobody | JN-30; WT-31; SV-31
+A17 L521, L920 | the watcher's unit and the environment file; "success" with the switch off | WT-01; DV-02
+A20 L647, L662, L846 | no check of the morning asks for the sign-in of the alert mail | TE-03

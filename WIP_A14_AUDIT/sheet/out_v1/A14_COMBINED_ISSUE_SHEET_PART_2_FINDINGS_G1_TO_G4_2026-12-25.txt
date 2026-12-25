@@ -1,0 +1,247 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A14 (ALERTS AND NOTIFICATIONS): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 2 OF 3: FINDINGS, GROUPS G1 TO G4 (25 OF THE 42)
+Date: 25-Dec-2026, 18:17 IST
+Prepared by: Claude (D-74, M4). First version, for ChatGPT's review. To be answered once ChatGPT has passed it.
+How to answer, the words used and the answer form: part 1. Each group gets one treatment (T1 carry forward, T2
+do not carry forward, T3 OPEN); every finding stands on its own.
+The recommendations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+G1 - What a message says about itself
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  SV-01  When the watcher sends a waiting alert file by Telegram, it knows four words for the severity:
+         CRITICAL, ERROR, WARNING and INFO. A file with the word WARN, which the locked decision itself uses,
+         goes out as CRITICAL. Two programs write that word: the cron officer for its evening report, and the
+         morning check when its last phase has warnings only. The e-mail of the same file says WARN.
+         Effect: On Telegram the report then looks like an alarm, at a time when the way by e-mail is down and
+         the word is all that tells the two apart. No order or position is touched.
+         Left open (IC-01): the word of the second step: WARN, by the decisions and the build instruction, or
+         WARNING, at the calls and in the lists.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional).
+
+  SV-02  The notifier compares the word for the severity letter by letter with CRITICAL and ERROR. Every other
+         word, a misspelt one too, is sent in the weakest way: no alert file, no line in the failed-alerts log,
+         no e-mail, and no sign that the word is unknown.
+         Effect: None with the calls in the repository: all were read, and none loses anything by it. A new call
+         with a misspelt CRITICAL would lose all that makes a critical alert last.
+         AUDIT result: ISSUE, latent.
+
+  SV-03  The report of the strategy registry calls itself INFO or WARNING on Telegram, but its alert file holds
+         no word for the severity. A file without the word counts as CRITICAL, so the e-mail of the same report
+         says CRITICAL.
+         Effect: Each such report is an e-mail marked CRITICAL for an event that its own program calls ordinary.
+         Left open (IC-02): an alert file without a severity: it counts as CRITICAL, or the writer has to give
+         the word; and an unknown word at the notifier (SV-02): the quietest step.
+         AUDIT result: ISSUE.
+
+  JN-02  The e-mail of every square-off notice has the word CRITICAL in its subject and begins with a sentence
+         that the delivery by Telegram has failed. The daily self-tests, which are ordinary messages (INFO) on
+         Telegram, get the same form. The e-mail goes first and Telegram after it, so at that moment nothing is
+         known about Telegram.
+         Effect: When this way by e-mail works, every trading day on which the program runs until 15:01 brings
+         at least two e-mails that call a good self-test a critical alert. A real one begins with the same
+         words; only the rest of the subject and the text tell them apart.
+         AUDIT result: ISSUE.
+
+  JN-07  The square-off notices do not know the trading calendar. When the trading program stays up past its
+         closing time because a position needs it, and the next day is a weekend or a holiday, the message of
+         15:01 says that the round of 15:03 is due, although no round runs on that day.
+         Effect: An untrue message on a day without trading. No round and no order is touched.
+         AUDIT result: ISSUE, latent.
+
+  TE-01  A locked rule of the old system asks for the numbers of the signal, the trade and the order in every
+         alert about a trade, where they apply. No alert carries the number of the signal. 27 messages name the
+         number of the trade; the seven messages of an ordinary trade (signal accepted, order placed, exit and
+         so on) name the symbol only.
+         Effect: When a symbol is traded more than once on a day, the message about an entry or an exit can be
+         joined to its trade by the time only.
+         AUDIT result: ISSUE.
+
+  TE-02  The three short forms of an alert give a fixed heading that names neither the event nor the program,
+         for example "[WARNING] [WARNING] Alert". The event stands in the text only. Ten programs use these
+         forms, one of them a start check of the trading program.
+         Effect: You have to open the message to see what it is about. Two such e-mails cannot be told apart by
+         their subjects, and the records of the notifier name such an alert by the fixed heading only.
+         AUDIT result: ISSUE, minor.
+
+  Claude's recommendation (for the new system only)
+    One fixed list of severities for the whole system, and a refusal of any other word when the message is made.
+    The same event should have the same severity on every way. Each message should name the event, the program,
+    the time and, for a trade, its numbers. A self-test should look different from an alarm.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G1 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SV-01, SV-02, SV-03, JN-02, JN-07, TE-01, TE-02
+
+----------------------------------------------------------------------------------------------------------------
+G2 - The switch that turns Telegram off
+      2 findings; question Q-01
+----------------------------------------------------------------------------------------------------------------
+  SV-04  The switch `alerts.telegram.enabled` (on in the committed settings) stops everything that goes through
+         the notifier; the critical alerts of the trading program then leave no alert file and no e-mail either
+         (this half is A03 E-01 and is not counted again). What stands beside the notifier goes on: alert files
+         that programs write themselves, with their e-mails, the e-mail of the square-off notices, and the
+         message at a start on a holiday. Some old texts promise complete silence, others the opposite.
+         Effect: None with the committed setting. With the switch off, who expects silence still gets e-mails,
+         and who relies on the alert files gets none for the critical events of the trading program.
+         AUDIT result: ISSUE, latent.
+
+  DV-02  With the switch off the notifier answers "success" for a message that nobody sent. After a refused
+         sign-in at the mail server the watcher therefore marks the waiting alert files as delivered, and seven
+         days later a declared job deletes them. The canary and the liveness probe also take the answer as sent
+         and write no alert file.
+         Effect: None with the committed setting. With the switch off and a refused sign-in, alerts are lost for
+         good under the name "delivered"; with the switch off alone, an alarm of these two programs goes out on
+         no way.
+         AUDIT result: ISSUE, latent; KNOWN DEFECT contested [KD-1].
+
+  Claude's recommendation (for the new system only)
+    One clear rule for "off", written down and the same for every way. What was not sent because it is switched
+    off should be recorded as "not sent", never as success or delivered. Whether critical alerts can be switched
+    off at all is your decision.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G2 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: SV-04, DV-02
+
+----------------------------------------------------------------------------------------------------------------
+G3 - What the system writes down about its messages
+      9 findings
+----------------------------------------------------------------------------------------------------------------
+  DV-01  The square-off notices are recorded as accepted by the provider whenever the sending function ends
+         without an error. But these functions report a failure by their answer, and nobody looks at the answer.
+         So an e-mail that was never tried and a Telegram message that was refused both count as accepted.
+         Effect: The line was made to say whether a warning about open positions at the square-off was taken by
+         a provider, and it says yes when it was not. A self-test that nobody could receive is recorded as a
+         good one. The notifier's own lines of the same moment say the opposite. No order or position is
+         touched.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional).
+
+  DV-04  When the alert file of a critical alert cannot be written, the locked decision wants the answer
+         "failed", also when Telegram took the message. The notifier answers "success"; that the file is missing
+         shows only in an empty field of the answer and in the log.
+         Effect: The message went out by Telegram; the lasting copy and the e-mail are missing, and the answer
+         does not say so. The liveness probe looks at this answer only and then writes no file of its own.
+         AUDIT result: ISSUE, latent.
+
+  DV-05  When an ERROR or a critical message fails, the failed-alerts log says who was not reached, but for most
+         causes not why. For a refused connection, a name that is not found and the last of several tries no
+         reason is kept.
+         Effect: After a failure the records do not tell whether the network, Telegram or the settings were the
+         cause.
+         AUDIT result: ISSUE, minor.
+
+  DV-07  The notifier writes a line for each message, to show afterwards what was sent and with what result.
+         Only the trading program prints this line in full. In the watcher it is a bare word, and in nearly all
+         scripts a bare word or nothing.
+         Effect: Whether the alert of a script went out cannot be answered from the system's records.
+         AUDIT result: ISSUE, minor.
+
+  DV-08  For a critical alert the notifier's record always says that no line was written in the failed-alerts
+         log, also when one was written.
+         Effect: Who follows a lost critical alert by this record is told that the failed-alerts log does not
+         hold it. No program reads the field.
+         AUDIT result: ISSUE, minor.
+
+  NC-04  Five texts of the trading program say that an alert was sent, although the answer of the notifier was
+         not read: one of the kill switch, one before the evening square-off, and three that the reconciler
+         stores in the database (a difference in capital, a position without a stop, an entry that fits more
+         than one order at the broker).
+         Effect: A stored row can be untrue. Who looks later whether you were told reads a yes that the code did
+         not check. The notifier's own line of the same moment has the result.
+         AUDIT result: ISSUE.
+
+  JN-03  One number was to prove that a critical state of the square-off, its notice and the two sendings of the
+         notice belong together. The number is never handed over; it joins only the two sendings of one notice.
+         Effect: When a round reports several states one after the other, the log cannot prove which notice
+         belongs to which.
+         AUDIT result: ISSUE, minor.
+
+  JN-04  The square-off notices keep lists of their self-tests and results for a reader. No part of the program
+         reads them, and they end with the program. The reason of a failure that is noted there stands in
+         neither of the two log lines that the notices write.
+         Effect: That a way was dead in the morning is known only to who reads the log before 15:03.
+         AUDIT result: ISSUE, minor.
+
+  TE-05  The notifier's record of a message is an ordinary line (INFO) that also holds the severity of the
+         alert. Two programs that look for bad lines take every line in which WARNING, ERROR or CRITICAL stands.
+         So they also take up the records of alerts that were delivered, and hand them to a language model.
+         Effect: One of the two programs, the log watchman, can then send a second message, as ERROR, about an
+         event that was already reported. No order is touched.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    One record for each message: what was asked for, which way was tried, what the provider answered, and why it
+    failed. A text or a stored row should say "sent" only after the answer was read. The record should not be
+    mistaken for a new alarm.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G3 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: DV-01, DV-04, DV-05, DV-07, DV-08, NC-04, JN-03, JN-04, TE-05
+
+----------------------------------------------------------------------------------------------------------------
+G4 - Messages that can be lost without a sign
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  NC-01  When a signal is dropped because it is too old, the trading program tries to send a warning with a
+         function that the notifier does not have. The warning cannot be sent, and the error leaves no trace.
+         The old project noticed it in August 2026 and left the repair for later.
+         Effect: You are not told by a message that a signal was not traded because of its age. A line in the
+         log and the stored status of the signal remain; no order or position is touched.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional).
+
+  NC-02  At 23 calls an error while an alert is being sent leaves nothing (15 calls) or only a line that is not
+         printed (8 calls), although the contract of August 2026 wants every failure to stay visible. Of the 23
+         only NC-01 has such an error in the committed code; two of them stand in earlier records too (A11
+         XF-10, A01 C37), which stay as they are.
+         Effect: A further mistake of the kind of NC-01 would again stay unseen.
+         AUDIT result: ISSUE, latent.
+
+  NC-03  At fourteen places of the trading program a mark keeps the same alert from being repeated. The mark is
+         set before the message is sent, and it stays when the message fails.
+         Effect: A lost message about a state that lasts is made good only when the mark has run out: after a
+         minute up to a day, when the state ends, when the program ends, or not at all. Nine of the fourteen are
+         critical and keep their alert file and its e-mail; four warnings leave a line in the log only; the last
+         is the warning of NC-01.
+         AUDIT result: ISSUE.
+
+  DV-03  The locked decision says that sending an alert never ends in an error for its caller. For INFO and
+         WARNING the code keeps to it. For CRITICAL and ERROR, the two that matter most, a title, a text or an
+         added value of an unsuitable kind still ends in an error.
+         Effect: None known with the calls in the repository. In such a case the alert and the notifier's record
+         of it are lost; the trading program itself goes on, because every call there is guarded.
+         AUDIT result: ISSUE, latent.
+
+  DV-06  When no target is set for an ERROR alert, because the variable for the channel is missing, the alert is
+         lost with its text. It gets no line in the failed-alerts log, although the locked decision made this
+         log for failed ERROR alerts.
+         Effect: None in the documented set-up. Otherwise the log that is meant for lost ERROR alerts stays
+         empty just then; only the title and a warning about the variable are left.
+         AUDIT result: ISSUE, latent.
+
+  JN-01  When the variable for the bot's token or for the channel is missing, the message about a failed job is
+         dropped, and nine of the ten jobs write no word about it. The 33 places that prepare a notifier in this
+         way do not agree on what to do then.
+         Effect: None in the documented set-up. When a variable is lost, the messages of all jobs stop together,
+         and only the result that each job stores about itself still tells of a failed job.
+         AUDIT result: ISSUE, latent.
+
+  JN-06  When a round of the square-off of the intraday positions breaks off by an error, only the log says so.
+         The square-off notices report what a round finds, not that the round itself failed.
+         Effect: While the second round keeps breaking off, the intraday positions stay open, up to the evening
+         square-off at 15:17, and this part of the program tells you nothing.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    A message that cannot be sent should always leave a trace that somebody sees. A mark against repetition
+    should count only a message that was accepted. When a part of the trading breaks off, that itself should be
+    reported.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G4 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: NC-01, NC-02, NC-03, DV-03, DV-06, JN-01, JN-06
+
+END OF PART 2

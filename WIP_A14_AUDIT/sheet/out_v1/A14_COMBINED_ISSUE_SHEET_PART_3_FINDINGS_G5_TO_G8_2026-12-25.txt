@@ -1,0 +1,208 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A14 (ALERTS AND NOTIFICATIONS): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 3 OF 3: FINDINGS, GROUPS G5 TO G8 (17 OF THE 42)
+Date: 25-Dec-2026, 18:17 IST
+Prepared by: Claude (D-74, M4). First version, for ChatGPT's review. To be answered once ChatGPT has passed it.
+How to answer, the words used and the answer form: part 1. Each group gets one treatment (T1 carry forward, T2
+do not carry forward, T3 OPEN); every finding stands on its own.
+The recommendations are for the new system only (Phase 2 inputs, carried forward, not approved). They choose no
+history and no design.
+
+----------------------------------------------------------------------------------------------------------------
+G5 - Whether the watcher stays at work
+      5 findings
+----------------------------------------------------------------------------------------------------------------
+  WT-01  The watcher asks for the mail password only at the first e-mail, not at its start. When the password is
+         missing, an error that nothing catches ends the watcher; the service starts it again, it breaks off
+         again at the same alert file, and after about a minute it stays down. This holds when the closing
+         command of the mail session, which still runs after the error, completes; when that command ends in an
+         error of its own, the case counts as a mail error instead (WT-04).
+         Effect: One missing line in the environment file takes away all alert e-mails, and the first sign is an
+         alert that is not sent. The watcher's own log does not name the cause. The daily canary, which signs in
+         with the same settings, would name it in its report on Telegram.
+         Left open (IC-08): a missing mail password: refused when the watcher starts, or a mail error like
+         others, or a fault of the settings with its own end code.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional).
+
+  WT-02  An error that the watcher does not expect ends it, and the alert file that causes it holds up the
+         others: for example a file whose content has the wrong form, or a disk that refuses to rename a file.
+         After five such ends the watcher stays down.
+         Effect: A single file or a fault of the disk can stop all alert e-mails that follow. No program in the
+         repository writes such a file; what the committed set-up can bring is a fault of the disk. E-mails that
+         went out just before can go out again at each new start.
+         Left open (IC-18): an alert file that can be read but not sent: stop loudly, or set it aside and go on
+         with the others.
+         AUDIT result: ISSUE.
+
+  WT-08  After five quick failures the service leaves the watcher down. The old texts say that the daily canary
+         reports this. But the canary looks for a service that is started over and over, not for one that has
+         stopped, and says "stable".
+         Effect: The e-mail is the second way of every critical alert, and it can be down for hours or days
+         without an alert about it. By the declared times the morning check (08:30) and the system manager's
+         report (18:45) notice it from Monday to Friday, and the dashboard shows the state; over a weekend
+         nothing tells you.
+         AUDIT result: ISSUE.
+
+  WT-09  At its start the watcher loads all eight settings files of the system, although it uses one section of
+         one of them. An error in any of the eight keeps it from starting.
+         Effect: None with valid files. With one invalid file the next restart takes away the trading program
+         and, with it, the way by e-mail that would tell you. A watcher that already runs is not touched.
+         AUDIT result: ISSUE, latent.
+
+  WT-10  The watcher keeps a lock file so that only one watcher runs. When it finds a lock file left over from
+         an earlier watcher, it replaces it without a word, although the locked decision wants a line of
+         CRITICAL in the log.
+         Effect: No alert is changed. What is lost is the trace that an earlier watcher was killed or that the
+         machine stopped suddenly.
+         AUDIT result: ISSUE, minor.
+
+  Claude's recommendation (for the new system only)
+    The part that sends the alerts should check at its start whether it can work, and say at once when it
+    cannot. One bad file should never stop the others. When this part is down, something that does not depend on
+    it should tell you.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G5 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: WT-01, WT-02, WT-08, WT-09, WT-10
+
+----------------------------------------------------------------------------------------------------------------
+G6 - What the watcher does with the waiting alerts
+      5 findings
+----------------------------------------------------------------------------------------------------------------
+  WT-03  When the mail server refuses the sign-in, the watcher uses Telegram instead. At any other lasting mail
+         or network error it does not: each waiting alert gets five tries, one a minute, and is then set aside
+         for good. No program looks at it again.
+         Effect: An outage of little more than four minutes is enough: an alert can end without having reached
+         anyone, and nothing that somebody reads says so. The number of waiting files, which other programs
+         count, even gets better.
+         Left open (IC-07): any other mail error that lasts: set the alert aside after five rounds, or hand it
+         to Telegram.
+         AUDIT result: ISSUE.
+
+  WT-04  When the closing command of a mail session ends in an error, this error takes the place of the real
+         result. An e-mail that was accepted then counts as failed and goes out again in the next rounds, until
+         its five tries are used up; a refused sign-in is no longer seen as one, so Telegram is not used.
+         Effect: An e-mail can go out more than once and its alert still end as "failed", or the way by Telegram
+         is missed. Whether the case ever arose is not established.
+         AUDIT result: ISSUE.
+
+  WT-05  The limit of 30 seconds for the e-mails of a round does not end the round. The watcher goes on waiting
+         until its last e-mail is finished, which can take minutes, and looks at no other alert in that time. An
+         e-mail that gets through after the limit is sent again.
+         Effect: Waiting alerts come later by minutes. None is lost by this alone, but the alert whose e-mail
+         hangs loses one of its five tries.
+         AUDIT result: ISSUE; KNOWN DEFECT contested [KD-2].
+
+  WT-06  When more than three alerts wait, the watcher sends one e-mail with one line for each: severity, title,
+         time and the first line of the text, cut at 160 characters. The mail does not say that the rest is
+         missing, and all the files are marked as delivered.
+         Effect: The details are missing just when many alerts come at once. The files are deleted after seven
+         days; when an alert was not sent by Telegram as well, its full text is then in no message.
+         Left open (IC-17): what the e-mail is: the lasting record, or a reserve way.
+         AUDIT result: ISSUE.
+
+  WT-07  An alert that the watcher sends by Telegram shows the time of this sending, not the time of the alert.
+         Nothing says that it is an older alert, or one that you may already have.
+         Effect: After a long outage, alerts of hours or days ago look as if they were of this minute. For an
+         alert about a position the time decides what a person does.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    An alert should stay open until one way has taken it, and one that was given up should stay visible until
+    somebody has looked at it. A later message should show the time of the event and say that it is a
+    repetition. A summary should say what it leaves out and where the full text is.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G6 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: WT-03, WT-04, WT-05, WT-06, WT-07
+
+----------------------------------------------------------------------------------------------------------------
+G7 - Trading steps that wait for a message
+      4 findings; question Q-02
+----------------------------------------------------------------------------------------------------------------
+  OW-01  At 22 places of the trading program a message is sent before a further step of trading, and that step
+         waits until the message is sent or given up. At 15 of them a closing, a kill, a cancellation, a
+         deletion or a protective order waits; at the other seven an entry order or the release of capital. (One
+         of the 22 stays with its earlier record, A10 AS-08, and is not counted again.)
+         Effect: Up to 8 seconds for each message when Telegram does not answer, and more for a critical one
+         (OW-02); the waits of one part of the program add up. Whether the message succeeds or fails changes no
+         step; what counts is the time that it takes.
+         AUDIT result: ISSUE.
+
+  OW-02  The limit of 8 seconds "for a whole send" does not cover all of it. Outside it are the writing of the
+         alert file, the line in the failed-alerts log, the e-mail after a critical message that Telegram did
+         not take (up to 15 seconds for each step of the mail exchange) and part of the time of a single
+         request.
+         Effect: A critical alert can hold its caller longer than 8 seconds. Eight of the 22 places of OW-01
+         send a critical alert, and a ninth does from 50 protective orders on. Behind them wait, among others,
+         the closing at the daily loss limit and the closing in a hard kill.
+         Left open (IC-12): the limit for one message: over the whole call, or without the way by e-mail.
+         AUDIT result: ISSUE.
+
+  OW-03  When Telegram answers that there are too many requests, the notifier tries up to three more times; the
+         locked decision allows one more try.
+         Effect: The message has more chances, but the tries use up places of the notifier's own limit of 20
+         requests a minute, which is short just then.
+         Left open (IC-05): a refused or failed request: one more try after "too many requests", or the three
+         more tries of the settings; and how long to wait between tries.
+         AUDIT result: ISSUE, minor.
+
+  OW-04  When the square-off of the intraday positions meets a critical state, it waits for its own notice, up
+         to 10 seconds for each state, also before the exits. Its texts call the notices non-blocking, and its
+         estimate of the time that it needs leaves these waits out.
+         Effect: What waits is the closing of the remaining intraday positions, just when something has already
+         gone wrong. By the AUDIT's reckoning, with both ways slow and five open positions, up to about 40
+         seconds can pass before the fifth exit, of the 180 seconds between the second round (15:06) and the end
+         (15:09).
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    No trading step should wait for a message: the step comes first, and another part of the program sends the
+    message. The time from the event to the sending should be recorded. Which messages, if any, must come before
+    a step is your decision.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G7 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: OW-01, OW-02, OW-03, OW-04
+
+----------------------------------------------------------------------------------------------------------------
+G8 - Checks, limits and texts
+      3 findings
+----------------------------------------------------------------------------------------------------------------
+  TE-03  No check before trading says whether the ways of alerting that are switched on can be used. The three
+         mail names of the notifier's own way by e-mail are asked for by no check. The watcher's mail password
+         is tried by the canary only, once a day (declared for 08:20). Whether the bot may write to the channel
+         is not checked; the old texts leave this out on purpose, to keep test messages away from the channel.
+         Effect: A trading day can begin with one or both ways by e-mail dead. For the watcher's way only the
+         canary's message says so before trading; for the notifier's own way nothing but a WARNING line in the
+         log does.
+         AUDIT result: ISSUE.
+
+  TE-04  At 17 points a text in the files or the settings of this part describes something that the program no
+         longer does, or never did. One example: two texts say that giving up a message costs no alert, although
+         an INFO or a WARNING is then lost.
+         Effect: Who relies on these texts expects a code, a time, a file name or a mail subject that is no
+         longer so, or takes a lost warning as saved.
+         Left open (IC-10): the notifier's own way by e-mail: not wanted, or wanted and working, or without
+         effect at the committed settings, or put right.
+         Left open (IC-13): a message that is given up: it costs no alert, or an INFO or a WARNING is lost.
+         AUDIT result: ISSUE, minor.
+
+  TE-06  A locked principle asks for an alert and a row in the daily report whenever a limit of the settings is
+         reached. For the limits of the alert settings themselves, such as the 8 seconds or the five tries of
+         the watcher, there is neither.
+         Effect: How often messages were held back or given up on a day can be learned from the log only.
+         Left open (IC-19): a limit of the alert settings that is reached: an alert and a row in the daily
+         report, or a line in the log only.
+         AUDIT result: ISSUE, minor.
+
+  Claude's recommendation (for the new system only)
+    Before trading starts, every way that is switched on should be tried or checked, and you should see the
+    result. When messages are held back or given up, a daily count should show it. Texts should change together
+    with the program.
+  ChatGPT's recommendation (for the new system only)
+    [to be added word for word after ChatGPT's review]
+  Rama's treatment for G8 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+  Covers: TE-03, TE-04, TE-06
+
+END OF PART 3

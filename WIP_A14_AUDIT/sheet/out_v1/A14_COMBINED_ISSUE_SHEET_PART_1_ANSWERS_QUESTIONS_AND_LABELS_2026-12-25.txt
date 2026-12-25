@@ -1,0 +1,254 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A14 (ALERTS AND NOTIFICATIONS): THE COMBINED ISSUE SHEET, FOR RAMA
+PART 1 OF 3: HOW TO ANSWER, THE QUESTIONS, THE LABELS AND THE ANSWER FORM
+Date: 25-Dec-2026, 18:17 IST
+Prepared by: Claude (D-74, M4). First version, for ChatGPT's review. To be answered once ChatGPT has passed it.
+The three parts are one sheet and come together; nothing follows later.
+Source: A14_AUDIT_2026-12-25.md, as committed in algocore_system main 48c7d8ea (SHA-256 4c945ae6...). It
+describes the old system at 970aabf3. Working material, not committed (D-17).
+
+What the sheet holds: 42 findings in 8 groups (parts 2 and 3), 2 questions, 2 contested labels, 5 items that
+cannot be established and 2 points about the records (this part).
+
+================================================================================================================
+1. HOW TO ANSWER (this is all you need to do)
+================================================================================================================
+
+A. Parts 2 and 3: eight groups of findings. For each group give one treatment:
+     T1 - Agree, and carry the findings forward as an input to the design of the new system (Phase 2).
+     T2 - Agree, but do not carry them forward.
+     T3 - Leave the treatment OPEN.
+   One answer for all is fine ("T1 for all groups"). To treat one finding differently, write its ID and the
+   treatment you want for it.
+B. Section 2 of this part: two questions. Pick one of the choices, answer in your own words, or say OPEN. You
+   said on 23-Dec-2026 that you prefer to answer the questions of A01 to A20 together in Phase 2; OPEN is a full
+   answer.
+C. Section 3 of this part: the label KNOWN DEFECT, twice. Say Reading 1, Reading 2 or OPEN. OPEN is a full
+   answer.
+D. Section 4 of this part: nothing to answer.
+E. Section 5 of this part: two points about our own records. Pick one of the choices, or say OPEN.
+Use the short form in section 8. Nothing is preselected.
+
+Nothing here repairs the old system, and nothing becomes a requirement of the new one by your answers. A
+treatment is your agreement on what happens with the finding; it does not finally accept the finding or its
+interpretation, and it changes no AUDIT result, label, owner or count, and no earlier topic's record.
+
+The eight groups
+  G1  What a message says about itself: 7 findings; part 2
+  G2  The switch that turns Telegram off: 2 findings (question Q-01); part 2
+  G3  What the system writes down about its messages: 9 findings; part 2
+  G4  Messages that can be lost without a sign: 7 findings; part 2
+  G5  Whether the watcher stays at work: 5 findings; part 3
+  G6  What the watcher does with the waiting alerts: 5 findings; part 3
+  G7  Trading steps that wait for a message: 4 findings (question Q-02); part 3
+  G8  Checks, limits and texts: 3 findings; part 3
+
+Words used in all parts
+  - severity: how serious an alert is. The old system has four steps: INFO, WARNING (or WARN), ERROR and
+    CRITICAL.
+  - notifier: the part of the old system that sends a message by Telegram (`alerts/telegram_notifier.py`). For a
+    critical alert it first writes an alert file. When Telegram does not take a critical alert of the trading
+    program, it also tries an e-mail of its own.
+  - alert file: a small file with one alert, kept for the watcher. The old texts call it a sentinel. The watcher
+    marks it as delivered or as failed.
+  - watcher: a program of its own (`scripts/alert_watcher.py`) that looks for waiting alert files about once a
+    minute and sends them by e-mail; after a refused sign-in at the mail server it uses Telegram.
+  - round: one such look of the watcher; for the square-off, one of its runs of 15:03 and 15:06.
+  - failed-alerts log: the file in which the notifier notes the text of an ERROR or CRITICAL alert that Telegram
+    did not take.
+  - accepted: a provider (Telegram or the mail server) took the message. Whether a person received or read it is
+    another matter and is not known for the old system.
+  - square-off: the closing of the intraday positions, declared for 15:03 to 15:09; the evening square-off of
+    15:17 comes after it (topic A12).
+  - square-off notices: the messages about the square-off, by e-mail and Telegram, with a self-test at the start
+    of the trading program and one at 15:01 (`alerts/mis_squareoff_notifier.py`).
+  - trading program: the main program of the old system, which takes the signals and places the orders.
+  - kill: the brake of the old system: a soft kill blocks new entries, a hard kill also closes the positions
+    (topic A13).
+  - protective order: the standing order at the broker that guards a position (topic A11).
+  - reconciler: the part that compares the system's trades with the broker's (topic A12).
+  - job: a program that is declared for a fixed time (topic A16). A declared time is no proof that something
+    ran.
+  - canary, liveness probe, log watchman: three programs that watch the system: a daily test of the ways of
+    alerting, a check that the trading program runs during market hours, and a reader of the log that asks a
+    language model (topic A15).
+  - cron officer, system manager, morning check: programs that report on the jobs, on the whole system and,
+    before the market opens, on the readiness (topics A16, A15 and A20).
+  - locked decision, locked rule: a decision that the old project wrote down as fixed. Like every text of the
+    old system it is HISTORICAL.
+  - minor, latent: the AUDIT's words (its section 1.6). Minor: the case changes no order, exit, close, stored
+    status, capital figure or alert. Latent: it needs an input, a configuration, a wiring or a machine other
+    than the committed or documented one.
+
+Each finding is a short text in plain words, then its effect, then its result exactly as the AUDIT records it.
+The full record with code lines, sources and owner is in the AUDIT under the same ID (SV: section 5.2, DV: 6.2,
+WT: 7.2, OW: 8.2, NC: 9.2, JN: 10.2, TE: 11.2); where the short text and the AUDIT differ, the AUDIT counts.
+Whether any of these cases happened in live use is UNKNOWN / NOT ESTABLISHED, because no log, alert file or
+mailbox of the machine is in the project and the machine no longer exists.
+
+================================================================================================================
+2. THE TWO QUESTIONS
+================================================================================================================
+
+The question texts are the AUDIT's (section 14.1), word for word. They ask what was meant in the old system.
+Your answer is recorded as your statement, not as proof of what ran. The suggestions under each question are for
+the new system only (Phase 2 input, not approved) and answer no question about the old one.
+
+Q-01   Record: SV-04, DV-02   Group: G2
+  "The switch alerts.telegram.enabled: was it meant to stop every kind of alert, the alert files and their
+  e-mails for CRITICAL events included, or the messages to Telegram only?"
+  What the old system did: with the switch off the notifier sends nothing, writes no alert file and answers
+  "success"; alert files that programs write themselves, and their e-mails, go on. In the committed settings the
+  switch is on.
+  Your choice (or your own words):
+    every kind of alert, alert files and e-mails included  /  the messages to Telegram only  /  something else
+    /  OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Give each way its own switch, show every morning which ways are off,
+    and record what was not sent as not sent.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+Q-02   Record: OW-01   Group: G7
+  "The 22 places of the trading program at which a message stands before a further step of trading (section
+  8.1): was the message meant to go out first, also when that step then waits for it, or was no step to wait for
+  a message?"
+  What the old system did: at the 22 places the next step begins only when the message is sent or given up; by
+  the committed settings that is up to about 8 seconds, and longer for a critical alert.
+  Your choice (or your own words):
+    the message first, also when the step then waits  /  no step was to wait for a message  /  something else  /
+    OPEN
+  Answer: ______________________________________________
+  Claude's suggestion for the new system: Do the trading step first and hand the message to another part of the
+    program, so that a slow Telegram or mail server never holds up an order.
+  ChatGPT's suggestion for the new system: [to be added word for word after ChatGPT's review]
+
+  Section 8.1 of the AUDIT lists the 22 places one by one.
+
+================================================================================================================
+3. THE LABEL "KNOWN DEFECT": TWO CONTESTED READINGS
+================================================================================================================
+
+The label is given only when four conditions of the A01 AUDIT (section 1.6) all hold. It changes neither the
+finding nor its treatment. The AUDIT gives it provisionally to 4 records (SV-01, DV-01, WT-01, NC-01); there is
+nothing to answer on these. For two other records the rule can be read in two ways; the AUDIT states both and
+takes no side, and no recommendation is made here. Reading 1 is the one without the label, Reading 2 the one
+with it.
+
+  KD-1  DV-02 (G2): with the switch off, a waiting alert that nobody sent is marked as delivered.
+        Reading 1 (no label): The texts of the switch count, which want that nothing goes out at all, and the
+           test that wants the answer "success". The code does what they say, so it is not a known defect.
+        Reading 2 (label): The watcher's own text counts, which names a Telegram that is "disabled" and wants
+           the alert file kept for the next round. The code does the opposite, so it is a known defect
+           (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+  KD-2  WT-05 (G6): the limit of 30 seconds does not end the round while an e-mail is still being sent.
+        Reading 1 (no label): The case must be shown to arise under the documented set-up, as the A09 AUDIT read
+           the rule. That is not shown, so there is no label.
+        Reading 2 (label): It is enough that the code names the case and that a network can always stand still.
+           Then it is a known defect (provisional).
+        Your answer (Reading 1 / Reading 2 / OPEN): ______
+
+================================================================================================================
+4. THE FIVE ITEMS THAT CANNOT BE ESTABLISHED (not findings; no treatment; nothing to answer)
+================================================================================================================
+
+  DV-10  whether any alert, by whatever way, reached a person.
+  WT-14  whether the committed service was the installed one, which alert files the watcher handled, and whether
+         any of the cases of G5 and G6 arose.
+  OW-10  how long callers really waited for a message, and how often a message was given up.
+  JN-10  which messages about jobs and which square-off notices were sent, and with what result.
+  TE-10  what the machine, the mail account and the channel held: the variables that were set, what was sent,
+         delivered or lost.
+
+They stay UNKNOWN / NOT ESTABLISHED, because no log, alert file or mailbox of the machine is in the project and
+the machine no longer exists. No recollection is asked for.
+
+================================================================================================================
+5. TWO POINTS ABOUT OUR OWN RECORDS
+================================================================================================================
+
+R-1   The eleven conflicts of the old texts that stay open without a question of their own (section 6). For A20
+      you decided that such conflicts get no entries of their own in the Open Issues Register, because each
+      belongs to a finding with an agreed treatment (D-73). Does that hold for A14 too?
+      Your choice: no entries of their own, as for A20  /  one entry for each  /  OPEN
+      Answer: ______________________________________________
+      ChatGPT's advice: [to be added word for word after ChatGPT's review]
+
+R-2   A note in an approved record. A06's records say that the program sends a warning about signals that are
+      too old, at most one in 60 seconds (A06 AUDIT, PQ-03; A06 RECONCILED TOPIC RECORD, section 4.4). NC-01
+      (G4) shows that this warning cannot be sent. A14 changes neither text. Shall a note that points to NC-01
+      be added to A06's record?
+      Your choice: add a note  /  leave A06's record as it is, because A14's record says it  /  OPEN
+      Answer: ______________________________________________
+      ChatGPT's advice: [to be added word for word after ChatGPT's review]
+
+================================================================================================================
+6. LEFT OPEN OR NOT ASKED HERE
+================================================================================================================
+
+  - Eleven conflicts of the old texts stay open without a question of their own. The AUDIT chooses no side (its
+    section 14.3). Each stands under its finding in part 2 or 3 with the words "Left open". There is nothing to
+    answer on the conflicts themselves (R-1 asks only how they are kept); if you want to say something on one of
+    them, write its number (IC-..) and your words, and they are recorded as your statement.
+      IC-01 (SV-01): the word of the second step: WARN, by the decisions and the build instruction, or WARNING,
+             at the calls and in the lists.
+      IC-02 (SV-03): an alert file without a severity: it counts as CRITICAL, or the writer has to give the
+             word; and an unknown word at the notifier (SV-02): the quietest step.
+      IC-05 (OW-03): a refused or failed request: one more try after "too many requests", or the three more
+             tries of the settings; and how long to wait between tries.
+      IC-07 (WT-03): any other mail error that lasts: set the alert aside after five rounds, or hand it to
+             Telegram.
+      IC-08 (WT-01): a missing mail password: refused when the watcher starts, or a mail error like others, or a
+             fault of the settings with its own end code.
+      IC-10 (TE-04): the notifier's own way by e-mail: not wanted, or wanted and working, or without effect at
+             the committed settings, or put right.
+      IC-12 (OW-02): the limit for one message: over the whole call, or without the way by e-mail.
+      IC-13 (TE-04): a message that is given up: it costs no alert, or an INFO or a WARNING is lost.
+      IC-17 (WT-06): what the e-mail is: the lasting record, or a reserve way.
+      IC-18 (WT-02): an alert file that can be read but not sent: stop loudly, or set it aside and go on with
+             the others.
+      IC-19 (TE-06): a limit of the alert settings that is reached: an alert and a row in the daily report, or a
+             line in the log only.
+  - 15 entries of the Open Issues Register whose owner field names A14 stand there from earlier topics and are
+    not asked again; each keeps its status and owner: A01-05, A01-10, A02-14, A03-04, A03-08, A03-11, A03-45,
+    A03-49, A04-23, A05-03, A05-09, A05-46, A05-50, A05-51, A05-53. The AUDIT, section 4.3, says what A14's
+    files do on each.
+  - Of the 20 conflicts the other nine are not put to you as open: two carry the questions Q-01 and Q-02 (IC-03
+    and IC-14), in five a later text names the change itself and the code follows it (IC-04, IC-06, IC-09, IC-15
+    and IC-20), and two stand with other records (IC-11 with DV-10, IC-16 with A03 H-14).
+  - What the switch does to the critical alerts of the notifier (A03 E-01) and place 7 of the 22 places (A10
+    AS-08) keep their records; SV-04 and OW-01 name them and do not count them again.
+  - The programs that send the messages belong to their own topics: among others the signal to A06, the orders
+    to A10, the protective orders to A11, the square-off and the reconciler to A12, the kill to A13, the canary
+    and the other watching programs to A15, the jobs to A16, the morning check to A20. A14 holds how a message
+    is sent, recorded and kept.
+  - Whether a person received any alert is not decided here: the old texts contradict each other (IC-11), and
+    the item stands in section 4 (DV-10).
+  - Nothing here asks about an exposed credential, and none was looked for (D-07). No address, chat number or
+    name stands in the sheet.
+  - The 50 matches, the inherited items and the points handed to other topics keep their records and owners.
+  - The notes on the STUDY (AUDIT, section 12) wait for the reconciled topic record.
+
+================================================================================================================
+7. WHAT HAPPENS WITH YOUR ANSWERS
+================================================================================================================
+
+  - Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.
+  - Then the register change is prepared: in the Audit Findings Register one line for each of the 47 records,
+    with the group's treatment repeated for each finding; in the Open Issues Register one entry for each
+    question or reading that you leave OPEN and each finding or group that you leave T3, and entries for the
+    eleven conflicts only if you choose so in R-1. ChatGPT reviews its exact diff and you approve the commit
+    separately.
+  - Any effect of an answer on a record is settled in the reconciled topic record, after ChatGPT's review.
+
+================================================================================================================
+8. SHORT ANSWER FORM (copy, fill in, send)
+================================================================================================================
+
+Treatments: T1 / T2 / T3 for all 8 groups: ____     Different for: ________________________________
+Q-01 __________   Q-02 __________
+KD-1 ____   KD-2 ____
+R-1 __________   R-2 __________
+
+END OF PART 1

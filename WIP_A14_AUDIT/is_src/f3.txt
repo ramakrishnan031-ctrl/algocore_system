@@ -43,6 +43,9 @@ IS-218 | `core/evidence_contract.py`~342 | "source_module is a REQUIRED position
 IS-219 | `capital/strategy_governor.py`~176 | "a single-strategy daily-loss pause is a protective action working as designed"; "matching the convention (kill_switch HALT = CRITICAL; degraded-but-operating = WARNING)"; "Without this REQUIRED arg the call raised TypeError every trip and the circuit-breaker alert was silently lost"
 IS-220 | `data/live_feed.py`~485 | "FIX-134: CRITICAL Telegram alert"; "A notification failure therefore cannot skip, delay or alter the SOFT_KILL (INVARIANT 1)"; "Return value ignored on purpose: nothing here may branch on delivery"
 IS-221 | MAIN~1536 | "an escaping exception would kill the eod-self-exit THREAD and the service would then never self-exit at all"; "the failure is now recorded rather than lost (INVARIANT 2)"
+IS-222 | signals/signal_processor.py~295 | "rate-limit expired alerts"
+IS-223 | MAIN~4030 | the web service not reachable at the start: the alarm goes "on the path that is verified to reach a human: sentinel -> alert_watcher -> email"; "A bare _log.critical() would NOT have reached anyone"
+IS-224 | scripts/reconstruct_excursions.py~387; core/state_store.py~340 | "Raise a CRITICAL sentinel (alert-watcher → email + Telegram)"; "matching where alert_watcher looks"
 # 2.10 Readers of the traces, schema, list of jobs
 IS-225 | CAN~5 | "it proves the alerting/observability plumbing actually works and FAILS LOUDLY — via the surviving channel — when it does not"; "QUIET when healthy"; "a CRITICAL sentinel is written so the failure escalates through the F1 fallback"
 IS-226 | CAN~15 | "alert_watcher ingestion is healthy (no F1 'degraded' marker; no large backlog of undelivered .flag sentinels)"; "alert-watcher is a stable --loop daemon, NOT a systemd respawn loop (NRestarts rate + SubState)"
@@ -55,3 +58,4 @@ IS-232 | OFF~812 | "EOD report ... clean HTML email (always) + Telegram (post-ba
 IS-233 | SCH~864 | "Tracks every Telegram alert attempt for audit + startup retry of CRITICAL"; "status: SENT | FAILED | PENDING"
 IS-234 | REG~83 | "critical_alert_*.delivered -mtime +7 -delete (never *.flag)"; "DAILY self-test of the alert plumbing (email / telegram / sentinel ingestion / dashboard)"
 IS-235 | `ops_dashboard/backend/services/system_health.py`~730 | the dashboard on an alert file that waits: "Critical sentinel flag present"
+IS-236 | SCH~657 | the stored action of the reconciler: "what reconciler did"

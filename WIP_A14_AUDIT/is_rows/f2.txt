@@ -44,6 +44,7 @@ IS-112 | DEL L43-44 | "The SAME three words TelegramNotifier._audit_send already
 IS-113 | DEL L48-49 | "a grep alert_send finds BOTH, and the suffix says which side of the boundary wrote it"
 IS-114 | DEL L84-87 | "Send an alert, NEVER raise, and ALWAYS leave a machine-readable record"; "Callers on a safety path are expected to IGNORE the return value"
 IS-115 | DEL L92-94 | the words: "delivered — send() returned and reported success"; "failed — send() returned failure, OR did not return at all"; "suppressed — there was no notifier to call"
+IS-116 | DEL L11-13, L35-36 | on the calls that an earlier look had found: "has been calling a method that DOES NOT EXIST since it was written"; "nothing anywhere records that an alert was meant to be sent"; why the rest was left: "turning several never-fired alerts on at once produces a wall of first-ever alerts on a trading day"
 # 2.6 The job alerts and the MIS square-off notices (CRA, MSN)
 IS-120 | CRA L4-8 | "Maps a job's heartbeat outcome to a TelegramNotifier severity and sends it; the existing tiered delivery then does the rest"; "writes a sentinel FIRST (alert_watcher emails it) + Telegram + direct SMTP fallback (FIX-132). This IS the Telegram->Email fallback"
 IS-121 | CRA L13-17 | the policy: "FAILED + critical job -> CRITICAL (escalates to email)"; "FAILED + non-critical -> ERROR"; "SUCCESS + critical job -> INFO (confirmation)"; "SUCCESS + non-critical -> silent (noise reduction)"; "SKIPPED / PARTIAL -> silent"

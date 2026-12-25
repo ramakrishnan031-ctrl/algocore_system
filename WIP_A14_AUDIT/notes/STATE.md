@@ -1,5 +1,5 @@
 # A14 AUDIT, state of work (own temporary notes; branch wip/a14-audit, never merged)
-- 25-Dec-2026 09:12 IST. Baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21, D-74); main = 8c7fcaa09e99034b4bfea082ab860d86d216f700.
+- 25-Dec-2026 09:07 IST. Baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21, D-74); main = 8c7fcaa09e99034b4bfea082ab860d86d216f700.
 - Intent sources: is_src f1 to f5 written and checked (316 rows, 645 quotes; IS-065 to IS-067 added, IS-245 extended). ic/ic.txt: 18 conflicts written (last column = record that holds it).
 - Records part by part in draft/ (<part>_1.md and <part>_match.md). DONE: SV (4 ISSUE, 9 MATCH), DV (8 ISSUE, 1 UNKNOWN, 6 MATCH), WT (10 ISSUE, 1 UNKNOWN, 12 MATCH; wt_0.md = table of section 7.1), OW (4 ISSUE, 1 UNKNOWN, 7 MATCH; ow_0.md = table of section 8.1). NEXT: NC, JN, TE; then sv_0.md and dv_0.md.
 - KNOWN DEFECT: given (provisional) for SV-01, DV-01 and WT-01; contested: DV-02 (KD-1, switch taken as delivered) and WT-05 (KD-2, 30-second limit).

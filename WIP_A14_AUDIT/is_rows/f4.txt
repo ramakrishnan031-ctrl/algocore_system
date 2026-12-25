@@ -27,6 +27,7 @@ IS-264 | `MSG:0823b759` L33-37 | "STILL OPEN, deliberately not fixed here: F gra
 IS-265 | `MSG:28469888` L4-5 | "The comment above the hardcode in alert_watcher.py already stated the intent exactly"
 IS-266 | `MSG:3dd72b07` L25-26 | "Sentinel + alert_watcher extended for content_type=text/html (multipart; fail-fast without plain_fallback) + verbatim subject"
 IS-267 | `MSG:72b4ab01` L7-8 | FIX-158: "Fix 9 scripts with broken TelegramNotifier constructors (no chat_ids) to use from_env() factory"
+IS-268 | `MSG:6ee105b6` L10-12 | 18-Jun-2026, the new form of the mails: "one metadata line + compact context (no hostname/PID walls)"; the digest: "CRITICAL — DIGEST: <N> alerts"; "numbered one-line-per-alert list (title + first body line)"
 # 2.12 Documents of the old project (HISTORICAL)
 IS-270 | CGU L447-448 | "Master ON/OFF for ALL Telegram alerts. Set false for total silence (TASK-10). Honored by every send path"
 IS-271 | CGU L470 | "Emails CRITICAL alerts when Telegram delivery fails"

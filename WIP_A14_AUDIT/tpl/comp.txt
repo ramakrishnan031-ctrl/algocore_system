@@ -1,22 +1,47 @@
-TR-01 | `scripts/preflight/report.py`, `scripts/preflight/orchestrator.py`
-TR-02 | `scripts/preflight/base.py`, `scripts/preflight/report.py`; the check files `vm_health.py`, `engine.py`, `broker.py`, `signals.py`, `recovery.py`
-TR-03 | `scripts/preflight/checks/broker.py`, `scripts/preflight/checks/config_integrity.py`
-NT-01 | `scripts/preflight/deliver.py`, `scripts/preflight/report.py`
-NT-02 | `scripts/preflight/orchestrator.py`, `scripts/preflight/autofix.py`; the check files `database.py` and `broker.py`
-NT-03 | runtime evidence
-CH-01 | `scripts/preflight/checks/broker.py`, `scripts/preflight/orchestrator.py`
-CH-02 | `scripts/preflight/checks/broker.py`; `broker/auth_recovery.py` at the interface
-CH-03 | `scripts/preflight/checks/broker.py`
-CH-04 | `scripts/preflight/checks/state.py`, `scripts/preflight/checks/engine.py`
-CH-06 | `scripts/preflight/checks/engine.py`; `scripts/healthcheck_server.py` at the interface
-CH-07 | `scripts/preflight/checks/__init__.py`; the check files `state.py`, `engine.py`, `services.py`
-CH-08 | the check files `services.py`, `engine.py`, `security.py`
-CH-09 | `scripts/preflight/checks/broker.py`; `utils/holiday_guard.py` at the interface
-CH-10 | runtime evidence
-FX-01 | `scripts/preflight/autofix.py`, `scripts/preflight/checks/state.py`
-FX-02 | `scripts/preflight/autofix.py`, `scripts/preflight/orchestrator.py`, `scripts/preflight/checks/broker.py`
-FX-04 | runtime evidence
-LG-01 | `scripts/preflight/orchestrator.py`, `autofix.py`, `deliver.py`; `core/logger.py` at the interface
-LG-02 | the declared lines of the phases; the check files `__init__.py`, `database.py`, `state.py`
-LG-03 | the texts of `scripts/preflight/`
-LG-04 | `scripts/premarket_healthcheck.py`
+SV-01 | `scripts/alert_watcher.py`; `scripts/cron_officer.py` and `scripts/preflight/report.py` for the word
+SV-02 | `alerts/telegram_notifier.py`
+SV-03 | `scripts/strategy_registry_officer.py`; `scripts/alert_watcher.py`, `alerts/critical.py`
+SV-04 | `alerts/telegram_notifier.py`; the 16 places that write an alert file themselves; `main.py`; `scripts/alert_watcher.py`
+DV-01 | `alerts/mis_squareoff_notifier.py`; `main.py` (the wiring)
+DV-02 | `alerts/telegram_notifier.py`, `alerts/delivery.py`, `scripts/alert_watcher.py`; `scripts/monitoring_canary.py`, `scripts/liveness_probe.py`
+DV-03 | `alerts/telegram_notifier.py`, `alerts/critical.py`
+DV-04 | `alerts/telegram_notifier.py`; `scripts/liveness_probe.py`
+DV-05 | `alerts/telegram_notifier.py`
+DV-06 | `alerts/telegram_notifier.py`
+DV-07 | `alerts/telegram_notifier.py`, `alerts/delivery.py`, `scripts/alert_watcher.py`; `core/logger.py` at the interface
+DV-08 | `alerts/telegram_notifier.py`
+DV-10 | runtime evidence
+WT-01 | `scripts/alert_watcher.py`, `deploy/systemd/alert-watcher.service`; `core/config_loader.py`
+WT-02 | `scripts/alert_watcher.py`, `alerts/critical.py`
+WT-03 | `scripts/alert_watcher.py`, `alerts/critical.py`
+WT-04 | `scripts/alert_watcher.py`; `alerts/telegram_notifier.py` (the same order of steps)
+WT-05 | `scripts/alert_watcher.py`, `deploy/systemd/alert-watcher.service`
+WT-06 | `scripts/alert_watcher.py`
+WT-07 | `scripts/alert_watcher.py`, `alerts/telegram_notifier.py`
+WT-08 | `deploy/systemd/alert-watcher.service`, `scripts/monitoring_canary.py`
+WT-09 | `scripts/alert_watcher.py`; `core/config_loader.py`
+WT-10 | `scripts/alert_watcher.py`
+WT-14 | runtime evidence
+OW-01 | the 13 places of section 8.1; `alerts/telegram_notifier.py`, `alerts/delivery.py`
+OW-02 | `alerts/telegram_notifier.py`; `config/system_config.yaml`
+OW-03 | `alerts/telegram_notifier.py`; `config/system_config.yaml`
+OW-04 | `alerts/mis_squareoff_notifier.py`; `orders/mis_autosquareoff.py`
+OW-10 | runtime evidence
+NC-01 | `signals/signal_processor.py`; `alerts/telegram_notifier.py`
+NC-02 | the 22 places named in the record; `alerts/delivery.py` (the contract)
+NC-03 | the eleven places named in the record; `alerts/delivery.py` (the contract)
+NC-04 | `capital/kill_switch.py`, `main.py`, `orders/order_reconciler.py`
+JN-01 | `alerts/cron_alerts.py`, `alerts/telegram_notifier.py`; `utils/cron_heartbeat.py`
+JN-02 | `alerts/mis_squareoff_notifier.py`, `main.py` (the wiring), `alerts/telegram_notifier.py`
+JN-03 | `alerts/mis_squareoff_notifier.py`, `main.py` (the wiring), `orders/mis_autosquareoff.py`
+JN-04 | `alerts/mis_squareoff_notifier.py`
+JN-06 | `orders/mis_autosquareoff.py`; `alerts/mis_squareoff_notifier.py`
+JN-07 | `alerts/mis_squareoff_notifier.py`; `main.py` (the wiring)
+JN-10 | runtime evidence
+TE-01 | `alerts/telegram_notifier.py`; the programs that write the texts of alerts
+TE-02 | `alerts/telegram_notifier.py`; the programs that use the short forms
+TE-03 | `main.py` (the start's list), `scripts/preflight/checks/config_integrity.py`, `scripts/monitoring_canary.py`, `scripts/cron_officer.py`; `core/config_loader.py`
+TE-04 | the texts of A14's files, of `config/system_config.yaml` and of `core/config_loader.py`
+TE-05 | `scripts/gemini_watchman.py`, `scripts/gemini_log_review.py`; `alerts/telegram_notifier.py` (the form of the line)
+TE-06 | `alerts/telegram_notifier.py`, `scripts/alert_watcher.py`
+TE-10 | runtime evidence

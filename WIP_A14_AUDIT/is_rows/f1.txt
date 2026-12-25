@@ -57,7 +57,7 @@ IS-058 | M24 L321-322, L325-327 | AW4: "except SmtpError: counter[sentinel] += 1
 IS-059 | M24 L358, L364 | AW8 and AW9: "CRITICAL for stale lock conflicts"; "Used by systemd to alert operator on persistent issues"
 IS-060 | M24 L421-423 | the test that was to prove the whole chain: "telegram failure + watcher email success: CRITICAL delivered via fallback path (G8 design verified)"; "Re-run watcher: no .flag files left, no double-send"
 IS-061 | M24 L17 | P2 as the instruction names it: "Config Honor Principle (limits get telegram alert at threshold)"
-IS-062 | TWL L9, L12-14 | "receives ALL alerts (signals, trades, kills, EOD, etc.)"; the second channel: "System must NOT send here unless explicitly enabled"; the personal chat: "system sends ZERO messages to this ID"
+IS-062 | TWL L5, L9, L12-14 | "Rama wants STRICT control over where Telegram sends messages"; "receives ALL alerts (signals, trades, kills, EOD, etc.)"; the second channel: "System must NOT send here unless explicitly enabled"; the personal chat: "system sends ZERO messages to this ID"
 IS-063 | TWL L45, L70 | a channel without its variable: "Skipping {channel.label}: env var not set"; "Missing env var for enabled channel: WARNING logged, skipped"
 IS-064 | TWL L83-85 | "whitelist_only=true means: system ONLY sends to channels listed in config with enabled=true. Any other chat_id in code (typo, debug leftover, etc.) would have no send path"
 IS-065 | `docs/web_claude/01_module_instructions/module_34_main.txt` L340-342, L345 | MAIN18, the callbacks of the main program, first the halt and then the message: "kill_switch.soft_kill(reason="; "notifier.send(CRITICAL, ...)"; for a left-over order: "Same path — CRITICAL alert + kill_switch.soft_kill"

@@ -56,7 +56,7 @@ IS-228 | OFF~7 | "Does NOT poll — per-job alerts are emitted by the jobs thems
 IS-229 | OFF~154 | "read the alert_watcher 'delivery degraded' marker so a dead email channel (SMTP 535) is VISIBLE in the Officer even when every job's execution heartbeat is green"; "This closes the CLASS-1 gap where the 15-Jul EOD emails were undelivered while the monitor reported clean"
 IS-230 | OFF~588 | "a DEAD path escalates severity and rides the EOD email (the FIX-191 fallback)"
 IS-231 | OFF~786 | "write_sentinel=False: even a CRITICAL report must NOT make the notifier write a bare sentinel here"; "The clean HTML email backup is written separately by deliver_report"
-IS-232 | OFF~812 | "EOD report ... clean HTML email (always) + Telegram (post-ban)"; "a critical briefing is never missed even if Telegram is down"
+IS-232 | OFF~812 | "EOD report ... clean HTML email (always) + Telegram (post-ban)"; "a critical briefing is never missed even if Telegram is down"; "Telegram + clean HTML email backup (Rama 24-Jun)"
 IS-233 | SCH~864 | "Tracks every Telegram alert attempt for audit + startup retry of CRITICAL"; "status: SENT | FAILED | PENDING"
 IS-234 | REG~83 | "critical_alert_*.delivered -mtime +7 -delete (never *.flag)"; "DAILY self-test of the alert plumbing (email / telegram / sentinel ingestion / dashboard)"
 IS-235 | `ops_dashboard/backend/services/system_health.py`~730 | the dashboard on an alert file that waits: "Critical sentinel flag present"

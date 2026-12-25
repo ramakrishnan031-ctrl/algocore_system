@@ -8,7 +8,7 @@ IC-07 | IS-019, IS-040, IS-041, IS-047, IS-058, IS-188, IS-300, IS-328 against I
 IC-08 | IS-184 against IS-151 against IS-045, IS-164, IS-169 | the mail password is missing: refused when the watcher starts, or a mail error like others, or a fault of the configuration with code 1 | WT-01
 IC-09 | IS-002, IS-037, IS-056, IS-145, IS-146 against IS-168, IS-255, IS-292 | the watcher: started by a timer for one pass, or a lasting process with a loop | WT-30
 IC-10 | IS-003 against IS-095, IS-120, IS-180, IS-183, IS-271, IS-330 against IS-181, IS-303, IS-308, IS-310 against IS-263 | the notifier's own way by mail: not wanted, or wanted and working, or without effect at the committed settings, or put right | TE-04
-IC-11 | IS-263, IS-314 against IS-303, IS-313 | whether an alert mail was received by a person | DV-10
+IC-11 | IS-263, IS-314, IS-317, IS-319 against IS-303, IS-313 | whether alerts reached a person, by mail or by Telegram: received and confirmed, or only accepted by the provider and not to be seen from the machine, or none at all | DV-10
 IC-12 | IS-076, IS-177, IS-187 against IS-245 | the limit of one `send()`: over the whole call, or without the way by mail | OW-02
 IC-13 | IS-091, IS-179, IS-246, IS-247, IS-304 against IS-028, IS-088, IS-277, IS-305, IS-320 | a send that is given up: costs no alert, or an INFO or WARNING is lost | TE-04
 IC-14 | IS-198, IS-199, IS-247 against IS-107, IS-137, IS-200, IS-202, IS-220, IS-256 | the message before the trading action, or never in its way | OW-01

@@ -7,7 +7,7 @@ Five steps lie between an event and a person, and they are kept apart here: (1) 
 | `delivered` in the line `alert_send` | at least one target answered 200 (TN L426-427) | step 2 | steps 4 and 5 |
 | `delivered` in the line `alert_send_caller` | `success` was true (DEL L119-124) | step 2, but not with the switch off | DV-02 |
 | `failed` in both lines | no target answered 200, or an error came out of the call | that nobody confirmed step 2 | that the message did not go out: after a time limit the interface may have taken it, and the next try sends it again (note below) |
-| the file name `.delivered` and the watcher's lines with this word | the mail server took the message, or the notifier reported success (AW L427-431, L589-594, L641-644) | steps 2 and 3 | with the switch off step 3 only (DV-02) |
+| the file name `.delivered` and the watcher's lines with this word | the mail server took the message, or the notifier reported success (AW L427-431, L589-594, L641-644) | steps 2 and 3; with the switch off step 3 only (DV-02) | steps 4 and 5, although an audit of 01-Aug-2026 takes the mark for the arrival in the mailbox (IS-319) |
 | the file name `.failed` | the watcher gave up, or the file could not be read | step 3 | that no mail went out (WT-04, WT-05) |
 | `ACCEPTED_BY_PROVIDER`, `BOTH_ACCEPTED` in the square-off notices | the function came back without an error (MSN L386-387, L352-354) | step 1 | step 2, although the word says so (DV-01) |
 | `email_fallback.sent` | the mail server took the message and the leave (TN L838-844) | step 2 | steps 4 and 5 |

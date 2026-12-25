@@ -1,34 +1,68 @@
-PF-P01 | NT-02
-PF-P02 | TR-01
-PF-P03 | NT-01
-PF-P04 | FX-31 (MATCH; the point is narrowed in section 10)
-PF-P05 | LG-01
-PF-P06 | TR-02
-PF-P07 | TR-01, NT-33; A03 G-06 keeps the state RUNNING that is never written
-PF-P08 | FX-01
-PF-P09 | LG-03
-RC-P01 | CH-02, CH-03
-RC-P02 | CH-01, FX-02
-RC-P03 | CH-04 (rows 41 and 56); for row 42 the point is narrowed in section 10
-RC-P04 | TR-03
-RC-P05 | CH-06 to CH-08, LG-03; CH-35, CH-42, CH-46, CH-48
-RC-P06 | CH-08 (the watcher's file), CH-33 and CH-34 (wanted copies), TR-02 (the missing package); the ports stay A02 K-11
-RC-P07 | CH-07; section 7.6
-RC-P08 | TR-02
-RC-P09 | FX-02
-PD-P01 | TR-01; the briefing's side stays A16 CW-05
-PD-P02 | TR-31; the marker of a holiday stays A16 JR-09
-PD-P03 | LG-31; the tables without a writer stay A03 H-15
-PD-P04 | LG-04
-PD-P05 | NT-01
+NS-P01 | SV-04; A03 E-01 and A02 K-16 keep their parts
+NS-P02 | JN-01, DV-07; the settings that do not reach these notifiers stay A02 K-15
+NS-P03 | SV-01, SV-02
+NS-P04 | DV-03, DV-04; the context that JSON cannot hold stays A03 E-03
+NS-P05 | DV-06
+NS-P06 | DV-05, OW-32
+NS-P07 | OW-02, OW-31; the one limiter without a preference: observation in section 8.1
+NS-P08 | OW-03, OW-33
+NS-P09 | DV-07, DV-08, DV-30; no identifier in it: TE-01; its words beside those of DEL: TE-04 (row 7 of section 11.1)
+NS-P10 | OW-02, WT-04; its text in a self-test: JN-02; at work or not: TE-04; two e-mails for one event: observation in section 10.1
+NS-P11 | TE-03, WT-01, SV-36; the settings without a reader stay A02 K-18 and A02 F-43
+NS-P12 | TE-04, OW-03, DV-05; one of its four texts does fit (section 12)
+SW-P01 | WT-01, WT-02; the counters that cannot be written stay A03 G-57
+SW-P02 | WT-03
+SW-P03 | DV-02
+SW-P04 | WT-10, WT-36, WT-38, WT-40; the lock itself stays A03 G-01 and A03 G-12
+SW-P05 | WT-31; A03 G-03, A03 G-04 and A03 G-05 keep their parts
+SW-P06 | WT-04, WT-05
+SW-P07 | WT-06; one error for all its files: WT-03, WT-04; no limit for the pass: WT-05
+SW-P08 | SV-01, SV-03, WT-07
+SW-P09 | WT-09
+SW-P10 | WT-08; the heartbeat that is off stays A03 G-05
+SW-P11 | none: A03 G-02 holds it
+SW-P12 | TE-04, SV-34
+CM-P01 | DV-01, DV-34
+CM-P02 | OW-04
+CM-P03 | JN-02; the number of messages: observation in section 10.1
+CM-P04 | JN-04, JN-34
+CM-P05 | JN-06; the four states against seven: TE-04 (row 13 of section 11.1)
+CM-P06 | JN-03
+CM-P07 | JN-07, TE-04
+CM-P08 | JN-01, TE-04 (the header of CRA); A02 K-15 and A03 E-01 keep their parts
+CM-P09 | JN-30; section 10.1; A12 EJ-02, A16 JR-05, A16 JR-06 and A16 CW-01 keep their parts
+CM-P10 | none: A16 SD-09 holds it; section 10.1
+CS-P01 | OW-01; A10 AS-08 and A06 ET-03 keep their parts
+CS-P02 | NC-01, NC-02; the other calls and parts: section 9.1, with the records that hold them
+CS-P03 | NC-03
+CS-P04 | NC-04, DV-02
+CS-P05 | observation in section 9.1, without a result
+CS-P06 | section 9.1, with the owners' records; TE-30
+CS-P07 | SV-03; the ways to name the folder stay A03 E-04 and A02 K-20
+CS-P08 | SV-01, SV-02; ERROR where a text says CRITICAL: note in section 9.1 (the feed); A05 IR-02 and A07 SL-10 keep their parts
+SR-P01 | section 11.4; A03 H-14 holds it
+SR-P02 | none: A02 K-17 holds it
+SR-P03 | TE-01, WT-06; section 11.4
+SR-P04 | WT-03, SV-33
+SR-P05 | none: A01 C30 holds it; section 9.1
+SR-P06 | section 2.6
+SR-P07 | TE-03
 PI-P01 | section 4
-PI-P02 | section 2.7
-PF-U01 | NT-03
-PF-U02 | FX-04
-PF-U03 | NT-03
-RC-U01 | CH-10
-RC-U02 | CH-10, CH-04
-RC-U03 | CH-10, TR-02
-PD-U01 | NT-03
-PD-U02 | NT-03
-FI-U01 | NT-03, CH-10, FX-04
+PI-P02 | section 2.8
+PI-P03 | sections 4.3 and 14.4
+NS-U01 | TE-10; TE-03
+NS-U02 | OW-10
+NS-U03 | DV-10
+SW-U01 | WT-14
+SW-U02 | WT-14, DV-10
+SW-U03 | WT-14
+CM-U01 | DV-10
+CM-U02 | JN-10
+CM-U03 | JN-10, DV-10
+CS-U01 | TE-10
+CS-U02 | OW-10
+CS-U03 | TE-10
+SR-U01 | TE-10, DV-10
+SR-U02 | TE-10
+SR-U03 | TE-10
+FI-U01 | TE-10

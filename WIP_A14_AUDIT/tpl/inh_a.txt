@@ -1,59 +1,65 @@
-A01 C11 | TR-34, NT-33, CH-09, CH-41 | the rules kept in several places stay counted in A01; MATCH for the hook's own times and for the run without a calendar; ISSUE (latent) for row 17, which has a third way to act without one
-A01 C12 | CH-01 | the lists of names stay A01's; ISSUE: without a value under the broker key's name four rows are skipped and nothing fails
-A02 L-09 | CH-36 | A02's finding stays; row 26 passes a file with a repeated key; no result of its own
-A02 V-05 | CH-35 | A02's finding stays; by the weight of its row a block of group B is a warning in the pre-flight
-A02 V-06 | CH-35 | A02's finding stays; strategies that cannot be loaded are left out in silence here too (RC-S021)
-A02 V-07 | CH-35, NT-01 | A02's finding stays; the call passes no symbols
-A02 F-07 | CH-44, CH-48 | the reading without validation stays A02's; MATCH for row 46, which fails without the switch, and for row 48, which falls back to 18 and 8 in silence (RC-S029)
-A02 F-12 | CH-30; section 7.6 | A02's finding stays; MATCH for the list as the predecessor had it
-A02 F-13 | CH-30; section 7.6 | A02's finding stays; the list does not hold the broker's names
-A02 F-16 | CH-01 | A02's finding stays; the name built from the account label is one of the reasons for "no session"
-A02 K-11 | CH-42, CH-06 | A02's finding stays; ports and the limit of 90 % are in the code
-A03 D-03 | FX-02, CH-45 | A03's finding stays; a further case, rows 11 and 13, of the order that FX-02 describes
-A03 D-05 | CH-45 | A03's finding stays; the rows write no data
-A03 D-15 | FX-01 | A03's finding stays; ISSUE (minor) for two more names without a check, of which the cancel of an order is neither a database nor a system repair
-A03 H-15 | LG-31, FX-34 | A03's finding stays; the file is the one record that is written
-A03 U-05 | CH-04 | A03's finding stays; ISSUE for a case that it does not name: a carried delivery position
-A03 Y-04 | section 7.6 | A03's finding stays; no row looks at the second file
-A03 G-06 | TR-01, TR-32, NT-33 | A03's finding stays (phases at the same time); ISSUE for what each phase writes, also when they run one after the other
-A03 G-07 | NT-02, TR-32 | A03's finding stays (an error of the file); ISSUE for two other errors with the same effect
-A03 G-17 | FX-34, FX-35 | A03's finding stays; MATCH with a note: the reason of a failed repair is only in that file
-A03 G-24 | LG-01, NT-33 | A03's finding stays (runs of the hook); ISSUE for the declared runs, which lose the reason of an error
-A03 G-58 | TR-01, TR-35 | A03's finding stays; MATCH for the dry run
-A04 CL-01 | LG-03, CH-01 | A04's finding stays; the package's own text makes the same claim (IC-09)
-A04 CL-12 | CH-01 | A04's finding stays; no value, no session, no failure
-A04 AU-30 | CH-02 | the function stays a MATCH for its own text; ISSUE for the check that takes the text for an address
-A04 TT-05 | FX-32, FX-04 | A04's finding stays; MATCH for the wait of 30 seconds as its text describes it; UNKNOWN what a repair could do
-A04 TT-11 | CH-01 | A04's finding stays; row 16 looks at the date alone, and nothing else in the phase tells a token that the broker refuses when the session is missing
-A04 TT-26 | FX-33 | A04's finding stays; MATCH: no check starts the trading program itself; what the watcher does with a repaired token is its own work
-A04 RL-06 | CH-45 | A04's finding stays; the four calls only read
-A04 MO-25 | CH-04 | A04's finding stays; as A03 U-05
-A05 IN-05 | CH-32, TR-03 | A05's finding stays; MATCH for the date; ISSUE for the hour at which it is asked
-A05 IR-11 | CH-32 | A05's finding stays; the row does not promise the content
-A05 XC-02 | FX-04 | A05's finding stays; what the two programs find in the folder and environment of a phase is UNKNOWN / NOT ESTABLISHED
-A06 WI-08 | CH-42; section 7.6 | A06's finding stays; one question, in Phase C, as the texts want it
-A06 WD-13 | CH-06 (cross-reference) | A06's finding stays and is not counted again; row 64 can never warn
-A06 CK-10 | CH-42; section 7.6 | A06's finding stays; an answer on the machine itself says nothing about the way from outside
-A09 LR-09 | CH-04, CH-39 | the answer stays OPEN; with a carried position the opening line holds the cash only, which is the case of CH-04
-A13 RV-01 | CH-37, FX-01, LG-02 | A13's finding stays; MATCH for the warning; by the declared times the start on which the warning rests comes before Phase A
-A13 RV-11 | CH-37, CH-38 | A13's finding stays; the two rows read an unreadable kill differently, each as its text says
-A16 SD-02 | LG-30, NT-33 | A16's finding stays; the hook's numbers agree with the declared times at `970aabf3`
-A16 SD-11 | FX-04 | A16's finding stays; the name `python` is UNKNOWN / NOT ESTABLISHED for the machine
-A16 SD-13 | LG-04, NT-01 | A16's finding stays; the predecessor's printed line, and the texts on one report at 09:20
-A16 JR-09 | TR-31 | A16's finding stays; MATCH for the code 0 on a holiday
-A16 JR-14 | FX-04 | A16's finding stays; a repair leaves an audit line of its own, a phase no trace of who started it (PF-S053)
-A16 CW-05 | TR-01, NT-01, NT-35, LG-32 | the banner's side stays A16's; ISSUE for the writer, which it left to A20, with KNOWN DEFECT contested
-A16 CW-15 | CH-08 | A16's finding stays; in the declared arrangement `cron` or the hook starts the phase in which this row asks for `cron` (RC-S003)
-A17 DD-02 | TR-02, CH-10 | A17's finding stays; ISSUE for what SKIPPED does with the result; UNKNOWN whether the package was there
-A17 SE-01 | CH-08, CH-44 | A17's finding stays; the row looks at the age of the file, not at what the watcher could ask
-A17 UN-04 | FX-04, CH-08 | A17's finding stays; a service that is not installed is a failure, which a repair cannot heal
-A17 DH-08 | section 7.6 | A17's finding stays; no row names a missing firewall rule, log-in setting or link
-A02 F-08 | CH-33 | A02's finding stays; MATCH for the fallback to the number in the code
-A02 K-15 | NT-31, LG-04 | A02's finding stays; the phases use the officer's sender, the predecessor one of its own
-A02 K-32 | CH-45, NT-02 | A02's finding stays; the four calls have no limit of A20's own, and no phase has one (PF-S015)
-A03 D-09 | LG-04 | A03's finding stays; it concerns the predecessor alone, the phases record no heartbeat
-A03 G-16 | FX-34 | A03's finding stays; the audit file is one of its writers
-A04 AU-05 | CH-01 | A04's finding stays; the session takes the text of the token whatever its date
-A04 TT-28 | FX-32, FX-04 | UNKNOWN / NOT ESTABLISHED as before; no record shows that the repair ever ran
-A10 AE-14 | CH-35 | as A02 V-07
-A17 SE-11 | CH-44, CH-48 | as A02 F-07; the case is A17's (latent)
+A01 C10e | SV-04 | A01's finding stays; ISSUE (latent) for the other ways that go out with the switch off
+A01 C12 | DV-06, TE-03 | A01's finding stays (names of tokens and passwords); ISSUE (latent) for an ERROR without a target, ISSUE for what no check asks before trading
+A01 C13 | JN-34, OW-36 | A01's finding stays; MATCH: one self-test for each start, in a thread of its own; it also goes out at a start that is broken off afterwards
+A01 C30 | section 9.1 | A01's finding stays (partly OPEN QUESTION, A01-15); no A14 file has a part in it
+A01 C36d | JN-02, SV-04 | A01's finding stays (a private function used from outside); ISSUE for the words that this function writes, and for the way beside the switch
+A01 M-21 | SV-30, SV-02, TE-30 | A01's finding stays; MATCH for the step by the caller's word and for a log that sends nothing; ISSUE (latent) for an unknown word
+A02 L-15 | DV-06, TE-03, WT-01 | A02's finding stays (names); the three records concern a name whose variable has no value
+A02 F-14 | TE-03, WT-01 | A02's finding stays (the template); its four names of A14's code are the watcher's password (WT-01) and the three of the notifier's own mail route (TE-03)
+A02 K-15 | JN-01, DV-07 | A02's finding stays; ISSUE for what else such a notifier brings: silence when a variable is missing, and records without content
+A02 K-16 | SV-04 (cross-reference) | A02's finding stays; the rule for a setting that cannot be read has no result here
+A02 K-19 | WT-37 | A02's finding stays; MATCH for the watcher's side of the two meanings
+A02 K-20 | section 5.1 (cross-reference) | A02's finding stays; at the committed settings all writers name the folder that the watcher reads (CS-S071)
+A03 H-14 | section 11.4; TE-01 | A03's finding stays, with A14 as owner of the missing writer; not counted again; ISSUE for the numbers that the alerts themselves lack
+A03 U-17 | JN-30 | A03's finding stays; MATCH: the job alert follows the end of the job alone, in a dry run too
+A03 U-18 | JN-30 | as A03 U-17
+A03 E-01 | SV-04, JN-01; Q-01 | A03's finding stays; ISSUE (latent) for the two rules on the switch, and for the silence of a notifier that cannot be made; its question on the source that governs goes to Rama
+A03 E-02 | WT-33, DV-04 | A03's finding stays; MATCH for the rest of the writing; ISSUE (latent) for the answer after a failed writing
+A03 E-03 | DV-03 | A03's finding stays (the context); ISSUE (latent) for the other values that leave `send()` as an error
+A03 E-04 | section 5.1 (cross-reference) | A03's finding stays; as A02 K-20
+A03 E-12 | WT-03; section 11.4 | the time that such files were meant to stay is UNKNOWN / NOT ESTABLISHED as before; ISSUE for how files come to be given up unseen
+A03 G-01 | WT-40, WT-10, WT-05 | A03's finding stays; MATCH for the lock as its text describes it; ISSUE (minor) for the missing log line
+A03 G-02 | none | A03's finding stays; it holds the whole point
+A03 G-03 | WT-31, WT-03 | A03's finding stays; MATCH for the marker's writing and the pauses
+A03 G-04 | TE-04; section 11.4 | A03's finding stays; the header's fixed name of the log is row 10 of section 11.1
+A03 G-05 | WT-41, WT-08 | A03's finding stays; MATCH: the sign of life is an option that is off by its text
+A03 G-10 | NC-03 | A03's finding stays; ISSUE for the same order at eleven places of the trading program
+A03 G-57 | WT-02, WT-34 | A03's finding stays (the counters); ISSUE for the other errors that end the watcher
+A03 Z-08 | TE-04; section 11.4 | as A03 G-04
+A04 TT-07 | JN-01 | A04's finding stays; ISSUE (latent) for the factory that says nothing
+A05 LF-02 | section 9.1; OW-35 | A05's finding stays (its question OPEN, A05-09); not counted again; the lost feed itself is reported by MAIN's callback
+A05 IR-03 | section 9.1; JN-30 | A05's finding stays (its question OPEN, A05-46); not counted again; MATCH for the message about the failed job
+A05 IR-05 | JN-30 | A05's finding stays; MATCH: the job alert takes the word that it gets
+A05 DC-02 | JN-30; section 10.1 | A05's finding stays (its questions OPEN); a SUCCESS of a job that is not critical sends nothing, as the policy says
+A05 XC-02 | none | A05's finding stays; that the factory looks for the switch under the current folder is part of it and of A02 K-16
+A06 PQ-03 | NC-01; section 14.4 | A06's finding stays; ISSUE with KNOWN DEFECT (provisional) for the call that cannot be sent; one point of A06's record differs from this
+A06 EV-23 | OW-30, OW-01 | A06's MATCH stays: the notice cannot refuse a signal; ISSUE for the wait before the order
+A06 ET-03 | OW-01 | A06's finding stays (the throttle; the word "(LIMIT)" is the producer's text, and A14 sends it unchanged); ISSUE for the kill, the stop and the moved price after the message
+A07 SL-08 | section 9.1 | A07's finding stays; not counted again
+A07 SL-10 | SV-30 | A07's finding stays; MATCH for the way of an ERROR; the call is never made (A07 SL-08)
+A07 SL-15 | DV-07 | A07's finding stays (two programs); ISSUE for the record of the alerts in all programs outside the trading program
+A07 SL-17 | JN-30 | as A05 IR-05
+A07 SL-23 | SV-03 | A07's finding stays (the failed message); ISSUE for the word CRITICAL in the mail of the same report
+A10 AS-08 | OW-01 (place 7), OW-02 | A10's finding and its label stay (label and treatment OPEN, A10-28); ISSUE for the other places and for the length of a send
+A10 AL-04 | section 9.1 | A10's finding stays (its treatment OPEN, A10-38); not counted again
+A12 AR-21 | TE-30; section 9.1 | A12's finding stays; MATCH: a log line sends nothing, and the watcher reads alert files only
+A12 AM-02 | section 9.1; DV-01 | A12's finding and label stay; not counted again; the notice that goes out before it: ISSUE for its recorded result
+A13 BK-07 | section 9.1; TE-30 | A13's finding stays; not counted again
+A16 CW-01 | WT-31, TE-03; section 11.4 | A16's finding stays; MATCH for the writing of the marker
+A16 CW-07 | section 9.1 | A16's finding stays; not counted again
+A16 CW-11 | DV-07, JN-01 | A16's finding stays; ISSUE for the same loss in the other programs
+A16 JR-16 | JN-30 | as A05 IR-05
+A16 SD-09 | JN-30; section 10.1 | A16's finding stays; not counted again
+A17 UN-02 | WT-01 | A17's finding stays (no environment file); ISSUE with KNOWN DEFECT (provisional) when only the one variable is missing
+A17 SE-05 | NC-03, DV-07 | A17's finding stays; as A03 G-10 and A16 CW-11
+A17 SE-06 | DV-02, NC-04 | A17's finding stays (the copy gate); ISSUE (latent) for the other readers of the same answer
+A20 LG-01 | DV-07 | A20's finding stays; as A16 CW-11
+A11 FP-13 | section 9.1; NC-30 | A11's finding stays; the text of the partial fill never goes out (A10 AL-04); not counted again
+A11 SB-16 | section 9.1 | A11's finding stays; not counted again
+A11 GT-24 | section 9.1 (observation); OW-31 | A11's finding stays; MATCH for the one limiter that all messages share
+A11 LC-08 | TE-30; section 9.1 | A11's finding stays; as A12 AR-21
+A02 K-18 | SV-36 | A02's finding stays; MATCH for the targets that are used
+A03 G-12 | WT-40 | A03's finding stays (the lock file is written in place)
+A04 TT-08 | none | A04's finding stays; as A05 XC-02
+A05 FB-03 | JN-30; section 10.1 | A05's finding stays; as A05 DC-02
+A16 CW-38 | WT-06, WT-42 | A16's MATCH stays; ISSUE for a report that becomes one line of a digest

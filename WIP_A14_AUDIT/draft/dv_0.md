@@ -12,7 +12,7 @@ Five steps lie between an event and a person, and they are kept apart here: (1) 
 | `ACCEPTED_BY_PROVIDER`, `BOTH_ACCEPTED` in the square-off notices | the function came back without an error (MSN L386-387, L352-354) | step 1 | step 2, although the word says so (DV-01) |
 | `email_fallback.sent` | the mail server took the message and the leave (TN L838-844) | step 2 | steps 4 and 5 |
 | "sent" in the text of a caller | the line after the call was reached | step 1 | step 2 (NC-04) |
-| SUCCESS in the heartbeat of a job | the job ended without an error | nothing about its alert | A16 CW-06, A16 JR-05 (kept) |
+| SUCCESS in the heartbeat of a job | the job ended without an error | nothing about its alert | whether an alert went out or arrived, as a text of July 2026 says itself (IS-312); A16 CW-06, A16 JR-05 (kept) |
 | the canary's and the officer's good word on the ways | the Telegram service knows the token; for the canary also: the mail server takes the sign-in | that step 2 is possible as far as the sign-in goes | that the target can be reached (TE-03) |
 
 Nothing in the baseline proves step 4 or step 5, and nothing asks for them (NS-S019). In the control tower (A15) a person can mark a finding, which then is not reported again; the mark belongs to the finding and is no receipt of a message (CS-S065).

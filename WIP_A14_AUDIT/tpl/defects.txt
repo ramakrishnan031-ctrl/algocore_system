@@ -1,0 +1,12 @@
+1 | the square-off notices are written down as accepted although nothing was sent | commit `0823b759`, 29-Aug-2026 | unchanged | DV-01
+2 | five marks against repetition that are set before the sending | commit `58035bfb`, 09-Aug-2026; KSW L1505-1507 | unchanged | NC-03
+3 | a call of the function `send_warning`, which does not exist | the same commit | unchanged | NC-01
+4 | twelve more places that swallow an error of a send, and the watcher's way by Telegram without a guard | the same commit | two of the twelve and the watcher were converted; the others stand | NC-02
+5 | every severity word but CRITICAL and ERROR falls into the quietest way; two places write `WARN` | `docs/audit/ledger_3a_9_5_step1_03aug2026.md` L369-393 | unchanged | SV-02; SV-01 for the same word in alert files
+6 | the watcher takes CRITICAL when the word is missing | the same text, L391-393; `docs/audit/integrity_audit_2026.md` L3003 | unchanged | SV-03, SV-38
+7 | three separate vocabularies of severity: log line, alert, alert file (IA-P9-01) | `docs/audit/integrity_audit_2026.md` L2949-2968 | unchanged | SV-03 for the alert files; TE-30 for the log line
+8 | an ERROR alert reaches nobody while Telegram is down (IA-P9-03 b) | the same text, L3000-3002 | unchanged | SV-30, SV-33: so decided (IS-001, IS-029); DV-06 for the case without a target
+9 | mail errors other than a refused sign-in do not use the way by Telegram | `docs/audit/monitoring_hardening_15jul2026.md` L146-147 | unchanged | WT-03
+10 | the job alert calls a correct job FAILED when its code 2 means that it has found differences (AD-2) | EXA L459 | unchanged | none here: A12 EJ-02 and A16 JR-05 hold it (section 10.1)
+11 | the signal's message stands before the order | commit `488e7e3f`, 25-Jul-2026 | unchanged | OW-01
+12 | the message of a placed order says that Smart TGT is active although that part never acted | `docs/audit/integrity_audit_2026.md` L2897 | unchanged (OPL L861) | none here: A10 AS-11 and A11 SB-01 hold it

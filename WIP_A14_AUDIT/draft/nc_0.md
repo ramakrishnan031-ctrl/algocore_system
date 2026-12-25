@@ -12,6 +12,7 @@ The calls and events for which nothing is sent at the baseline, read again. For 
 | `scripts/refresh_instruments.py` L279; the list of instruments is not valid | its caller gives no notifier (L410) | the call is passed over | the message about the failed job, without the reason | A05 IR-03 |
 | `orders/smart_tgt_manager.py` L772-783, L876-890; a stop that cannot be moved | no callback and no notifier are given | a CRITICAL line in the log | nothing | A11 SB-16 |
 | KSW L690-754; a hard kill as such | no call is written | a CRITICAL line in the log | messages about single positions only, when one cannot be closed | A13 BK-07 |
+| `core/time_authority.py` L245-246; a clock that is wrong by more than the alert limit and less than the limit that halts | the function that would send is not given (MAIN L370-378), although a locked decision asks for the alert (IS-004; IS-190) | the step is passed over; not even a log line (SR-S040) | nothing | A01 C30 |
 
 No program of A14 reads log lines, so a CRITICAL line in the log alerts nobody by itself (SR-S006). The places that rely on such an "alerter" are counted by their owners: A11 LC-08, A12 AR-21, A13 BK-07. A fault that goes out as INFO (`scripts/eod_verify.py` L225) is counted in A12 EJ-09 and A12 EJ-15; events of A12 without a message in A12 AR-51 and A12 EQ-25.
 

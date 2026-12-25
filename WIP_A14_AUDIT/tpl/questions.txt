@@ -1,12 +1,10 @@
-1 | the complete inventory of files, with exclusions | no comparison needed; the predecessor: LG-04
-2 | selection and dispatch of the phases | TR-31, TR-33, TR-34; NT-33, NT-34; LG-02, LG-30
-3 | what each group of checks inspects | part CH whole; TR-03; FX-02 (section 2.3 names the record for each row)
-4 | how results are represented and combined | TR-01, TR-02, TR-36; NT-02; FX-31
-5 | the result file | TR-01, TR-32, TR-35; NT-35; LG-31
-6 | the automatic repair | part FX whole; CH-01, NT-02
-7 | the hook at the start of the trading program | NT-33, NT-34; LG-01
-8 | reports and delivery | NT-01, NT-30 to NT-32; FX-35; LG-01, LG-33
-9 | declared times and conditions | LG-02, LG-30, LG-32; TR-03
-10 | the predecessor and its replacement | CH-30; LG-04
-11 | the inherited items on A20's side | section 4
-12 | what cannot be established; what is HISTORICAL | NT-03, CH-10, FX-04; section 14.2
+1 | what each file does; the life of an alert; the ways in use, the second ways, the replaced and the only declared ones | sections 5.1 and 6.1; NC-30, WT-30, WT-35, JN-32, TE-31; declared and never used: sections 9.1 and 11.4
+2 | severity; required and assumed data; form, preference and way; repetition, limits, several alerts at once | SV-01 to SV-03, SV-30 to SV-35, SV-38; NC-03, NC-30; TE-01, TE-02; WT-06, WT-07, WT-42; OW-31; observations in sections 8.1 and 9.1
+3 | Telegram and e-mail: settings, choice, names of targets and credentials, separate ways, a channel that is off, not configured or not reachable | SV-04, SV-36, SV-37; DV-02, DV-06; JN-01; NC-35; TE-03, TE-06; WT-01, WT-09, WT-37; section 5.1
+4 | limits, tries, waiting; errors and partial delivery; what is logged, stored, told or lost; can a send hold up the trading program or a job | OW-01 to OW-04, OW-30 to OW-33; DV-03 to DV-08; SV-31, SV-33; WT-03 to WT-05, WT-31, WT-34, WT-39
+5 | the watcher, its service, the relation to the scheduler | part WT whole
+6 | alerts of the MIS square-off, of the scheduled jobs and of critical events | part JN whole; DV-01, DV-33, DV-34; OW-04, OW-34, OW-35; SV-30
+7 | producers and consumers: event, data, entry point | part NC whole; OW-01; TE-05; section 13
+8 | stored state, identifiers, records; A14's part and A15's | DV-07, DV-30, DV-31; TE-01, TE-04; section 11.4
+9 | what is established and what is not | DV-10, WT-14, OW-10, JN-10, TE-10; section 16.2
+C | the inherited items | section 4

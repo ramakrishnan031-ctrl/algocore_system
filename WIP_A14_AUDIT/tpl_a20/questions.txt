@@ -1,0 +1,12 @@
+1 | the complete inventory of files, with exclusions | no comparison needed; the predecessor: LG-04
+2 | selection and dispatch of the phases | TR-31, TR-33, TR-34; NT-33, NT-34; LG-02, LG-30
+3 | what each group of checks inspects | part CH whole; TR-03; FX-02 (section 2.3 names the record for each row)
+4 | how results are represented and combined | TR-01, TR-02, TR-36; NT-02; FX-31
+5 | the result file | TR-01, TR-32, TR-35; NT-35; LG-31
+6 | the automatic repair | part FX whole; CH-01, NT-02
+7 | the hook at the start of the trading program | NT-33, NT-34; LG-01
+8 | reports and delivery | NT-01, NT-30 to NT-32; FX-35; LG-01, LG-33
+9 | declared times and conditions | LG-02, LG-30, LG-32; TR-03
+10 | the predecessor and its replacement | CH-30; LG-04
+11 | the inherited items on A20's side | section 4
+12 | what cannot be established; what is HISTORICAL | NT-03, CH-10, FX-04; section 14.2

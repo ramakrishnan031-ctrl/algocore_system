@@ -1,0 +1,27 @@
+A01 M-19 | none
+A01 M-20 | none
+A02 V-42 | none
+A04 TT-49 | none
+A05 FB-08 | JN-10, DV-10
+A06 WA-03 | TE-30
+A06 WD-01 | TE-30
+A06 WD-12 | none
+A06 CK-02 | none
+A09 RE-16 | none
+A09 GA-01 | NC-34
+A10 AS-11 | section 2.6
+A13 RV-10 | none
+A11 SB-01 | section 2.6
+A11 XF-60 | none
+A11 XF-61 | none
+A11 GT-13 | none
+A11 GT-16 | none
+A11 GT-21 | none
+A11 SH-15 | none
+A02 T-16 | none
+A05 IR-14 | JN-10, DV-10
+A06 PQ-09 | TE-10
+A10 AS-14 | OW-10
+A11 RQ-50 | TE-30
+A11 GT-51 | TE-30
+A20 NT-03 | DV-10, TE-10

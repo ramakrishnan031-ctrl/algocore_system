@@ -1,0 +1,5 @@
+21-Jun-2026 (the package; the first commit; the README of the samples) | the pre-flight reports and never blocks: "pre-flight is the eyes, Rama is the gate" | IS-003, IS-170, IS-201 | TR-30
+21-Jun-2026 (the repair engine) | repairs of the database and the operating system only, by a fixed list | IS-004, IS-028 | FX-30, FX-01
+21-Jun-2026 (the commit of Phase C) | no signal of its own is put in, "Rama's correction" | IS-175 | CH-43
+undated (the text of the row on the caps) | the two hard limits of risk; a change needs Rama | IS-087 | CH-34
+10-Aug-2026 (the pre-flight settings file, "quoted") | the floor for the broker's cash, 2,000 rupees | IS-136 | CH-33

@@ -1,20 +1,32 @@
-Priority 1: the overwriting of the result file; last writer against last finisher | TR-01; A03 G-06 (kept)
-Priority 1: the overall result and what the briefing reads | TR-01, NT-35; A16 CW-05 (kept)
-Priority 1: SKIPPED, AUTOFIXED and "could not look" | TR-02, FX-31, CH-06
-Priority 1: a missing check or a phase that ended early | NT-02, TR-01, CH-07
-Priority 2: errors before the result file, the report or the delivery | NT-02, LG-01; A03 G-07 (kept)
-Priority 2: the hook, a running or missed phase, an unreadable file | NT-33, NT-34; A03 G-06, A03 G-07 (kept)
-Priority 2: what the briefing, the e-mail and Telegram say about Phases A and B | NT-01, NT-30, NT-31, TR-01; NT-03 (what legacy texts tell of 15-Jul and 17-Jul-2026)
-Priority 2: whether a critical result stops the program, and what was intended | TR-30
-Priority 3: the broker session, skipped broker rows, the names of the credentials | CH-01, TR-02; section 7.6
-Priority 3: the public address | CH-02, CH-03
-Priority 3: carried positions and resting orders | CH-04, CH-37; section 10 (row 42)
-Priority 3: inputs that cannot be read; dependencies that no check covers | TR-02, CH-06, CH-07, CH-09; section 7.6
-Priority 3: the dashboard's tables against the writer of the file | LG-31; A03 H-15 (kept)
-Priority 4: permitted repairs without a check | FX-01; A03 D-15 (kept)
-Priority 4: a repair that does not clear the phase; time limits; the second look; what is shown | FX-02, FX-31, FX-32, FX-35, NT-02
-Priority 4: repairs that start services or scheduled programs | FX-04, FX-32, FX-33; A16 SD-11, A04 TT-26 (kept)
-Priority 5: log records without an output or a reason | LG-01, FX-35
-Priority 5: an old result file; the meaning of the marker | NT-35, TR-31, TR-35
-Priority 5: the declared times against the code and the hook's window | LG-02, LG-30, LG-32, NT-33
-Priority 5: the predecessor as a historical boundary | LG-04, CH-30
+A: the steps at `send()` | SV-30, SV-31, SV-33, SV-02; sections 5.1 and 6.1
+A: the programs that write alert files themselves, kept apart from `send()` | SV-03, SV-38, NC-32; both tables of section 5.1
+A: the watcher: its mail, its digest and its way by Telegram; what becomes of the severity, of a word that is not known and of a missing one | SV-01, SV-03, SV-38, WT-06, WT-07
+A: the two ways of the square-off notices | JN-02, DV-33; sections 5.1 and 10.1
+A: a channel that is switched off, not configured, not reachable, partly successful or refused | the first table of section 5.1; SV-04, SV-37, DV-02, DV-06, JN-01, WT-01, WT-03, WT-31
+B: what success, accepted and delivered prove on each way | section 6.1; DV-01, DV-02, DV-04, DV-30, DV-33, DV-35
+B: the switch | DV-02, SV-04
+B: the recorded results of the square-off notices | DV-01, DV-34, JN-04
+B: the watcher's renaming of files | DV-35, DV-02, WT-04
+B: handing over, acceptance, the watcher's work, arrival, reading | section 6.1; DV-10
+C: every error that ends a pass or the program | WT-01, WT-02; section 7.1; A03 G-57 (kept)
+C: damaged alert files; whether one can hold up the others, and when | WT-02, WT-32; section 7.1
+C: file errors | WT-02, WT-10, WT-33, WT-40; section 7.1
+C: mail: a refused sign-in, other errors, the limit of 30 seconds | WT-31, WT-03, WT-04, WT-05
+C: the way by Telegram | WT-39, WT-07, SV-01, DV-02
+C: the limits of the service | WT-08, WT-38, WT-05
+C: the counters, the most tries, the files `.failed`, and whether anything looks at them again | WT-03, WT-34; section 11.4
+D: the 13 calls: call, guard, limit, use of the result, what follows | section 8.1; OW-01, OW-30
+D: the limit of a send, apart from the wait at the limiter, the mail route and the threads of the notices | OW-02, OW-31, OW-04, OW-36
+D: whether a failure or a wait can prevent, delay or change the action | a failure: OW-30; a wait: OW-01, OW-04; A10 AS-08, A06 ET-03 (kept)
+E: the four calls that do not fit | section 9.1; NC-01; A12 AM-02, A10 AL-04, A16 CW-07 (kept)
+E: places without a notifier | section 9.1; JN-01; A05 LF-02, A05 IR-03, A07 SL-08, A11 SB-16 (kept)
+E: swallowed errors and results that nobody reads | NC-02, NC-04, NC-31, OW-30
+E: ways that only write to a log or a file | section 9.1; NC-32, TE-30, JN-06
+F: what is written, by whom, who reads it, how long it stays, the disk monitor among it | section 11.4; SV-33, DV-07, WT-08
+F: the table `telegram_alerts` | section 11.4; A03 H-14 (kept)
+F: the two programs with a language model, and a second alert | TE-05, DV-32
+F: the mark that a person sets in the control tower | sections 6.1 and 9.1
+F: what legacy texts say about arrival | DV-10, WT-14; IC-11
+G: the source of each intent, the locked decision first | the field "Intended behaviour and source" of each record; section 3
+G: the inherited items against the owner's record and the registers | section 4
+G: what stays open, and the questions for Rama | sections 14.1 to 14.4

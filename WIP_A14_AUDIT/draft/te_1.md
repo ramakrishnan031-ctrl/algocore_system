@@ -60,7 +60,7 @@
 - **Result and classification:** ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (b) fails, the second message depends on the model's answer. Not given.
 - **Severity or impact:** not minor by the definition of section 1.6: an extra message can go out, in the step ERROR, for something that was already reported. No order is touched.
 - **Owner:** A15 (the two readers and what they send); A14 (the form of the line).
-- **Cross-reference:** SR-P03; DV-07, DV-30; A03 G-21 (which file the two programs take when the system log is missing, kept).
+- **Cross-reference:** DV-07, DV-30; A03 G-21 (which file the two programs take when the system log is missing, kept).
 - **Rama:** not needed.
 
 ##### TE-06 — When a limit of the alert settings itself is reached, no alert says so and no row of the daily report shows it, although the principle for all limits asks for both (ISSUE, minor)

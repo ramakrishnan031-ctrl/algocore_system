@@ -11,7 +11,7 @@ What each way does in each state of its channel, at the committed settings (FACT
 | the watcher's way by Telegram | the files become `.delivered`, nothing is sent (DV-02) | the files stay | the files stay, without a count and without a limit | the same | it has one target only |
 | square-off notice, mail half | goes out (SV-04) | recorded as accepted (DV-01) | recorded as `TIMEOUT` after 5 seconds, or as accepted when the function comes back earlier (DV-01) | recorded as accepted (DV-01) | it has one recipient only |
 | square-off notice, Telegram half | recorded as accepted (DV-01) | the same | the same as the mail half; for a critical state the alert file is written | the same | the same: as `send()` |
-| message at a start on a holiday (A01) | goes out (A01 C10e) | nothing, no line | nothing, no line | nothing, no line | it has one target only |
+| message at a start on a holiday (A01), "Silent on failure" (IS-196) | goes out (A01 C10e) | nothing, no line | nothing, no line | nothing, no line | it has one target only |
 
 What each way makes of the word of severity (FACT, by reading):
 

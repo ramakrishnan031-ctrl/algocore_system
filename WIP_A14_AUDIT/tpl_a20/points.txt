@@ -1,0 +1,34 @@
+PF-P01 | NT-02
+PF-P02 | TR-01
+PF-P03 | NT-01
+PF-P04 | FX-31 (MATCH; the point is narrowed in section 10)
+PF-P05 | LG-01
+PF-P06 | TR-02
+PF-P07 | TR-01, NT-33; A03 G-06 keeps the state RUNNING that is never written
+PF-P08 | FX-01
+PF-P09 | LG-03
+RC-P01 | CH-02, CH-03
+RC-P02 | CH-01, FX-02
+RC-P03 | CH-04 (rows 41 and 56); for row 42 the point is narrowed in section 10
+RC-P04 | TR-03
+RC-P05 | CH-06 to CH-08, LG-03; CH-35, CH-42, CH-46, CH-48
+RC-P06 | CH-08 (the watcher's file), CH-33 and CH-34 (wanted copies), TR-02 (the missing package); the ports stay A02 K-11
+RC-P07 | CH-07; section 7.6
+RC-P08 | TR-02
+RC-P09 | FX-02
+PD-P01 | TR-01; the briefing's side stays A16 CW-05
+PD-P02 | TR-31; the marker of a holiday stays A16 JR-09
+PD-P03 | LG-31; the tables without a writer stay A03 H-15
+PD-P04 | LG-04
+PD-P05 | NT-01
+PI-P01 | section 4
+PI-P02 | section 2.7
+PF-U01 | NT-03
+PF-U02 | FX-04
+PF-U03 | NT-03
+RC-U01 | CH-10
+RC-U02 | CH-10, CH-04
+RC-U03 | CH-10, TR-02
+PD-U01 | NT-03
+PD-U02 | NT-03
+FI-U01 | NT-03, CH-10, FX-04

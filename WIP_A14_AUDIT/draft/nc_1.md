@@ -34,13 +34,13 @@
 - **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, the texts want one message only, and the decision accepts a lost WARNING. Not given.
 - **Severity or impact:** a lost message about a state that lasts is not made good while it lasts: for the three WARNING messages not at all by any way, for the CRITICAL ones by Telegram only.
 - **Owner:** the owners of the places (A13, A12, A04, A11, A01, A05, A10, A06); A14 (the contract that names the limiters).
-- **Cross-reference:** CS-P03; NC-01; A03 G-10 and A17 SE-05 (the same order in two monitoring programs, counted there); A01 C10d and A04 TT-42 (the holiday message and the token watcher: once a day by design, MATCH, kept).
+- **Cross-reference:** CS-P03; NC-01; A03 G-10 and A17 SE-05 (the same order in two monitoring programs, counted there); A04 AU-09 (the mark of the token monitor and the soft kill behind it) and A11 SB-29 (the same order in a part that nothing builds), both kept; A01 C10d and A04 TT-42 (the holiday message and the token watcher: once a day by design, MATCH, kept).
 - **Rama:** not needed.
 
 ##### NC-04 — Three texts of the trading program say that an alert was sent without a look at the result; one of them is stored in the database (ISSUE)
 - **Area and flow:** what the callers write down after a send.
 - **Issue category:** flow and state (a record that can be untrue); failure handling.
-- **Intended behaviour and source:** "A notification failure must ALWAYS remain observable" (IS-107); the table of the reconciler keeps "what reconciler did" (IS-236). HISTORICAL.
+- **Intended behaviour and source:** for a difference in capital a locked decision asks for the message itself: "Send CRITICAL alert via TelegramNotifier (sentinel + Telegram)" (IS-011); on what is to be written about it no locked decision speaks. "A notification failure must ALWAYS remain observable" (IS-107); the table of the reconciler keeps "what reconciler did" (IS-236). HISTORICAL.
 - **Actual code path:** KSW L917-926; MAIN L919-926; ORR L3923-3962, L3979-3990.
 - **Actual behaviour and effective value:** FACT: the kill switch writes the CRITICAL line "actionable alert sent", the warning before the evening square-off writes "sent for" and the number of positions, and the reconciler stores "CRITICAL alert sent" as its action. All three come after a call whose answer is not read; the last also after a call that ended in an error (ORR L3959-3962). FACT: `send()` answers a failure with a result and not with an error (NS-S014), so all three texts also stand when no target took the message or the switch was off. The dashboard shows the stored one (`ops_dashboard/backend/services/audit.py` L285).
 - **Evidence:** CS-S081; the places read again. Sufficient.

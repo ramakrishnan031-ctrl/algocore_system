@@ -1,4 +1,4 @@
-What remains of an alert, and for how long (FACT, by the declarations and the code; that the jobs ran is not established, SR-U02). The findings on it belong to earlier topics and stay with them:
+What remains of an alert, and for how long (FACT, by the declarations and the code; SR-S007, SR-S022, SW-S036; that the jobs ran is not established, SR-U02). No declared backup copies any of these traces (SR-S003). The findings on them belong to earlier topics and stay with them:
 
 | Trace | What removes it | Who looks at it | Held by |
 |---|---|---|---|
@@ -7,7 +7,7 @@ What remains of an alert, and for how long (FACT, by the declarations and the co
 | `.failed` with `.reason` | nothing | nobody | A03 E-12 (UNKNOWN: how long they were meant to stay); WT-03 |
 | the failed-alerts log | the 30-day rule, once nothing was added for 30 days; the disk monitor when the disk is nearly full | the dashboard, its last 50 lines | A03 E-06; SV-33 |
 | the lines `alert_send` and `F_NOTIFY` in the trading program's log | only the newest seven of these files stay; the disk monitor | the dashboard's log pages; two programs of A15 (TE-05) | A03 E-45 (MATCH), A03 G-20; TE-01, DV-07 |
-| the watcher's own log, by its text "one file per day" (IS-157, IS-253) | the same rule; one file for each start of the watcher | the dashboard's log viewer | A03 G-04, A03 Z-08 |
+| the watcher's own log, by its text "one file per day" (IS-157, IS-253) | the same rule; one file for each start of the watcher, with a line for each pass (SW-S061) | the dashboard's log viewer | A03 G-04, A03 Z-08 |
 | the marker of the mail way | the watcher | the canary, the deployment test; not the officer's report, although two texts say so (IS-156, IS-229) | A03 G-03, A16 CW-01 |
 
 After a few weeks only the channel and the mailbox can say what was sent, and both lie outside the repository (SR-S005). No source asks for more than that by name, except for the table below; a mail is called the lasting record (WT-06).

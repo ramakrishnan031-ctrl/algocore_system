@@ -14,7 +14,7 @@ The calls and events for which nothing is sent at the baseline, read again. For 
 | KSW L690-754; a hard kill as such | no call is written | a CRITICAL line in the log | messages about single positions only, when one cannot be closed | A13 BK-07 |
 | `core/time_authority.py` L245-246; a clock that is wrong by more than the alert limit and less than the limit that halts | the function that would send is not given (MAIN L370-378), although a locked decision asks for the alert (IS-004; IS-190) | the step is passed over; not even a log line (SR-S040) | nothing | A01 C30 |
 
-No program of A14 reads log lines, so a CRITICAL line in the log alerts nobody by itself (SR-S006). The places that rely on such an "alerter" are counted by their owners: A11 LC-08, A12 AR-21, A13 BK-07. A fault that goes out as INFO (`scripts/eod_verify.py` L225) is counted in A12 EJ-09 and A12 EJ-15; events of A12 without a message in A12 AR-51 and A12 EQ-25.
+No program of A14 reads log lines, so a CRITICAL line in the log alerts nobody by itself (SR-S006, CS-S063). The places that rely on such an "alerter" are counted by their owners: A11 LC-08, A12 AR-21, A13 BK-07. A fault that goes out as INFO (`scripts/eod_verify.py` L225; CS-S064) is counted in A12 EJ-09 and A12 EJ-15; events of A12 without a message in A12 AR-51 and A12 EQ-25.
 
 One difference is noted for A05 and not counted: the comment at `data/live_feed.py` L484 calls the message of L494 CRITICAL, the call gives it as ERROR (L496). It is never sent; MAIN's callback sends the event as CRITICAL.
 

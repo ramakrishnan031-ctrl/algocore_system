@@ -17,4 +17,4 @@ Five steps lie between an event and a person, and they are kept apart here: (1) 
 
 Nothing in the baseline proves step 4 or step 5, and nothing asks for them (NS-S019). In the control tower (A15) a person can mark a finding, which then is not reported again; the mark belongs to the finding and is no receipt of a message (CS-S065).
 
-Note on a time limit (INTERPRETATION, from the code and the way of such requests): when the interface takes a message but its answer comes after 5 seconds, the notifier counts a failure and tries again (TN L706-713), so the same message can appear twice. No source speaks of the case, and it is not counted.
+Note on a time limit (INTERPRETATION, from the code and the way of such requests; NS-S020): when the interface takes a message but its answer comes after 5 seconds, the notifier counts a failure and tries again (TN L706-713), so the same message can appear twice. No source speaks of the case, and it is not counted.

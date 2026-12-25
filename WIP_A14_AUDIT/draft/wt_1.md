@@ -134,7 +134,7 @@
 - **Intended behaviour and source:** one lasting watcher under the committed unit (IS-168, IS-169). HISTORICAL.
 - **Actual code path:** AWU; AW; `deploy/install_vm_services.sh` L20, L31 (A17).
 - **Actual behaviour and effective value:** UNKNOWN / NOT ESTABLISHED: whether the unit was installed and running at the baseline and how often it restarted; how many alert files there were and how many became `.failed`; how long passes took. The baseline holds no log, no journal and no alert file. HISTORICAL: a text of 25-Jul-2026 reports the unit as active and enabled in this form since 16-Jul-2026, without a restart, and 82 files marked delivered, none waiting (`docs/audit/out_of_band_alert_path_verified_25jul2026.md` L43-49, L86). It proves nothing for the time after.
-- **Evidence:** SW-U01, SW-U02, SW-U03; SR-S060.
+- **Evidence:** SW-U01, SW-U02, SW-U03; SW-S055, SR-S060.
 - **Result and classification:** UNKNOWN / NOT ESTABLISHED. It stays so (Document 06, section 4.2).
 - **Severity or impact:** the frequency of WT-01 to WT-08 cannot be stated.
 - **Owner:** A14; A17 (the installation).

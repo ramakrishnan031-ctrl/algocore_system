@@ -20,7 +20,7 @@ SW-P07 | WT-06; one error for all its files: WT-03, WT-04; no limit for the pass
 SW-P08 | SV-01, SV-03, WT-07
 SW-P09 | WT-09
 SW-P10 | WT-08; the heartbeat that is off stays A03 G-05
-SW-P11 | none: A03 G-02 holds it
+SW-P11 | none: A03 G-02 holds it (SW-S038)
 SW-P12 | TE-04, SV-34
 CM-P01 | DV-01, DV-34
 CM-P02 | OW-04
@@ -41,7 +41,7 @@ CS-P06 | section 9.1, with the owners' records; TE-30
 CS-P07 | SV-03; the ways to name the folder stay A03 E-04 and A02 K-20
 CS-P08 | SV-01, SV-02; ERROR where a text says CRITICAL: note in section 9.1 (the feed); A05 IR-02 and A07 SL-10 keep their parts
 SR-P01 | section 11.4; A03 H-14 holds it
-SR-P02 | none: A02 K-17 holds it
+SR-P02 | none: A02 K-17 holds it (NS-S075, SR-S021)
 SR-P03 | TE-01, WT-06; section 11.4
 SR-P04 | WT-03, SV-33
 SR-P05 | none: A01 C30 holds it; section 9.1

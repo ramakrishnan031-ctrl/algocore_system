@@ -10,6 +10,6 @@ What ends a pass and what holds up other files (FACT, by reading; the places wer
 | The marker cannot be removed, or the counters cannot be written | leaves at L715 or L719, after the sending | the same | the counters: the same | the files not sent in this pass (A03 G-57 for the counters) |
 | The folder cannot be listed, or a file disappears while the list is made | leaves at L510, L705 or L718 | the same | the same | yes, while it lasts |
 | The files of the counters or of the sign-in state hold JSON that is no object | leaves at L354, or at the first use of a counter | the same | the same | yes |
-| 1,025 refused sign-ins in a row (by the pauses written in the code three weeks without a success) | leaves at L521, at each start with a waiting file | the same | not reached | yes |
+| 1,025 refused sign-ins in a row (by the pauses written in the code at least three weeks without a success) | leaves at L521, at each start with a waiting file | the same | not reached | yes |
 
 "Leaves" means: no clause of the pass, of the loop or of the main function catches it (AW L762-773, L812-835); the program ends with code 1, the service starts it again after 10 seconds, and after five starts within 300 seconds the unit stays in the state `failed` (AWU L6-10, L32-33). So one bad file can block all other alerts: always when its content is no object, and for an HTML file without a plain text exactly when at most three files wait.

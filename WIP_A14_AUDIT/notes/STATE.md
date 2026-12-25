@@ -1,5 +1,5 @@
 # A14 AUDIT, state of work (own temporary notes; branch wip/a14-audit, never merged)
-- 25-Dec-2026 14:08 IST: package SENT to Rama for ChatGPT's step-7 review (a14/audit/chatgpt_package/, 5 files). Tools: a14/audit/pkg_tools/ (make_report_audit.py adapted to A14 and tested on the rehearsal logs). NEXT: ChatGPT's PASS on both verdicts, then Rama's commit card, then commit_all_audit.sh.
+- 25-Dec-2026 14:05 IST: package SENT to Rama for ChatGPT's step-7 review (a14/audit/chatgpt_package/, 5 files). Tools: a14/audit/pkg_tools/ (make_report_audit.py adapted to A14 and tested on the rehearsal logs). NEXT: ChatGPT's PASS on both verdicts, then Rama's commit card, then commit_all_audit.sh.
 - 25-Dec-2026 14:00 IST: self-check passes 1 to 3 DONE, section 17.1 written, build clean (332 rows, 695 quotes). Effort xhigh (Rama, 13:57 IST). NEXT: package in /home/user/a14/pkg_audit (TCR 181st, exact diff, request, own-check list).
 - Older note, 13:17 IST. Baseline 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21, D-74); main = 8c7fcaa09e99034b4bfea082ab860d86d216f700.
 - Intent sources: is_src f1 to f5 written and checked (332 rows, 695 quotes). ic/ic.txt: 20 conflicts (last column = record that holds it).

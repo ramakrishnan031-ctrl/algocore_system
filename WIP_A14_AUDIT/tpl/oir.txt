@@ -1,0 +1,10 @@
+A01-15 | IS-260 | Rows 4 and 58 ask a time server with limits of their own; without the package or an answer they are SKIPPED, so an unreachable source is not reported as a wrong clock, and it is not reported as a problem either | TR-02, CH-30, CH-41
+A01-22 | IS-261 | No row asks an address of the scanners; row 62 asks the receiver on the machine itself | CH-42; section 7.6
+A03-10 | IS-269 | The three phases record no heartbeat, on a copy or on the live database; the predecessor would record one | LG-04
+A03-11 | IS-262 | The rows open the live database in the ordinary way, not read-only; they write no data | CH-45
+A03-17 | IS-263 | Rows 40 to 44 look for status words that are written down in the check file itself | CH-37, CH-04
+A04-11 | IS-264 | The repair of row 16 starts the token program: one more way to a token | FX-32, FX-04
+A04-13 | IS-265 | Row 16 takes the date of the file as the only test of freshness; the program and the watcher have rules of their own | CH-01
+A04-28 | IS-266 | Four calls to the broker for one Phase A, without the shared limiter | CH-45
+A05-23 | IS-267 | Row 17 looks at the date of the file, not at its content nor at what the running program has loaded | CH-32
+A06-10 | IS-268 | A20 read `scripts/preflight_scanner_check.py` at its interface only and takes no ownership | none

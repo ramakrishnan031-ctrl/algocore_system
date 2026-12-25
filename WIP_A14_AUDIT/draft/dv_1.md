@@ -76,15 +76,15 @@
 - **Cross-reference:** NS-P05; TE-03; A01 C12 and A02 L-15 (kept).
 - **Rama:** not needed.
 
-##### DV-07 — The record of what was sent exists for the trading program only; in the watcher and in the scripts the same lines are bare words or nothing (ISSUE)
+##### DV-07 — The record of what was sent exists for the trading program only; in the watcher and in the scripts the same lines are bare words or nothing (ISSUE, minor)
 - **Area and flow:** the lines `alert_send` and `alert_send_caller` outside the trading program.
 - **Issue category:** consistency across components; failure handling.
 - **Intended behaviour and source:** "ALWAYS leave a machine-readable record" (IS-114); "A notification failure must ALWAYS remain observable" (IS-107, IS-256); "The alert stream could not be audited below CRITICAL" (IS-248), which the audit line was to end (IS-083, IS-084). The place that the texts name for the record is the log of the trading program (IS-110). HISTORICAL.
 - **Actual code path:** TN L398-444; DEL L74-125; LOG L179-219, L399-402; AW L462-480; the log set-ups named in NS-S033.
 - **Actual behaviour and effective value:** FACT: both lines carry all they know in added fields. Only the trading program's log set-up prints such fields. The watcher's own set-up prints time, level and the bare word (AW L478), so for its way by Telegram the record says neither which alert nor which result, apart from the level. In the scripts, 31 of the 33 places that make a notifier in this way, the line is a bare word or is not written at all; a WARNING or INFO that Telegram did not take then leaves no trace in A14's records.
 - **Evidence:** NS-S003, NS-S033, NS-S036, SW-S060. Sufficient.
-- **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) is not established: the texts that want the record name the trading program's log as its place, and no source was found that names the watcher's or the scripts' output. Not given.
-- **Severity or impact:** minor in itself, since no message is changed; but the question whether a script's alert went out cannot be answered from the system's records.
+- **Result and classification:** ISSUE (minor: no message is changed). FACT; HISTORICAL. KNOWN DEFECT considered: (d) is not established: the texts that want the record name the trading program's log as its place, and no source was found that names the watcher's or the scripts' output. Not given.
+- **Severity or impact:** the question whether a script's alert went out cannot be answered from the system's records.
 - **Owner:** A14; A15 (the logger).
 - **Cross-reference:** NS-P09; A03 G-25, A07 SL-15, A20 LG-01, A16 CW-11, A17 SE-05 (the same loss in single programs, all kept); TE-01.
 - **Rama:** not needed.

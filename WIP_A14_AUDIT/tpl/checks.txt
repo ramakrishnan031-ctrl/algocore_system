@@ -22,6 +22,7 @@ E: the four calls that do not fit | section 9.1; NC-01; A12 AM-02, A10 AL-04, A1
 E: places without a notifier | section 9.1; JN-01; A05 LF-02, A05 IR-03, A07 SL-08, A11 SB-16 (kept)
 E: swallowed errors and results that nobody reads | NC-02, NC-04, NC-31, OW-30
 E: ways that only write to a log or a file | section 9.1; NC-32, TE-30, JN-06
+E: an event that is reported by another way as well; no fault counted twice | the last two columns of the table in section 9.1; section 2.8
 F: what is written, by whom, who reads it, how long it stays, the disk monitor among it | section 11.4; SV-33, DV-07, WT-08
 F: the table `telegram_alerts` | section 11.4; A03 H-14 (kept)
 F: the two programs with a language model, and a second alert | TE-05, DV-32

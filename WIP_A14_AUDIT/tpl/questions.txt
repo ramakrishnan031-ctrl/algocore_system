@@ -1,5 +1,5 @@
 1 | what each file does; the life of an alert; the ways in use, the second ways, the replaced and the only declared ones | sections 5.1 and 6.1; NC-30, WT-30, WT-35, JN-32, TE-31; declared and never used: sections 9.1 and 11.4
-2 | severity; required and assumed data; form, preference and way; repetition, limits, several alerts at once | SV-01 to SV-03, SV-30 to SV-35, SV-38; NC-03, NC-30; TE-01, TE-02; WT-06, WT-07, WT-42; OW-31; observations in sections 8.1 and 9.1
+2 | severity; required and assumed data; form, preference and way; repetition, limits, several alerts at once, escalation | SV-01 to SV-03, SV-30 to SV-35, SV-38; NC-03, NC-30; TE-01, TE-02; WT-06, WT-07, WT-42; OW-31; observations in sections 8.1 and 9.1; escalation: section 6.1
 3 | Telegram and e-mail: settings, choice, names of targets and credentials, separate ways, a channel that is off, not configured or not reachable | SV-04, SV-36, SV-37; DV-02, DV-06; JN-01; NC-35; TE-03, TE-06; WT-01, WT-09, WT-37; section 5.1
 4 | limits, tries, waiting; errors and partial delivery; what is logged, stored, told or lost; can a send hold up the trading program or a job | OW-01 to OW-04, OW-30 to OW-33; DV-03 to DV-08; SV-31, SV-33; WT-03 to WT-05, WT-31, WT-34, WT-39
 5 | the watcher, its service, the relation to the scheduler | part WT whole

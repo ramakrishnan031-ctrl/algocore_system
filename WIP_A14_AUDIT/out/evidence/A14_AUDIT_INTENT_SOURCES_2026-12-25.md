@@ -479,6 +479,6 @@ What the Open Issues Register records of Rama's answers on A14's subject in this
 | Comments and docstrings | A14's eight files; the places of other files that call them, start them or read what they leave | sections 2.4, 2.5, 2.6, 2.7, 2.9, 2.10 |
 | Function and variable names | `write_sentinel`, `email_fallback`, `from_env`, `delivered`: used where a text explains them | sections 2.4, 2.5, 2.6, 2.7, 2.9, 2.10 |
 | Log and alert texts | the texts of the calls, of the alert files and of the mails; the lines that record a send | sections 2.4, 2.6, 2.7, 2.9 |
-| Earlier recorded decisions | the locked decisions G8, CR1 to CR10, TG1 to TG12 and AW1 to AW11; the messages of 25 commits; the audit notes, designs, hand-overs and lists of July and August 2026 | sections 2.1, 2.2, 2.11, 2.13 |
+| Earlier recorded decisions | the locked decisions G8, CR1 to CR10, TG1 to TG8, TG10 to TG12 and AW1 to AW11 (TG9 is on the paper mode, which this project does not study); the messages of 25 commits; the audit notes, designs, hand-overs and lists of July and August 2026 | sections 2.1, 2.2, 2.11, 2.13 |
 | Tests, read and not run | the test files on A14's files, by name and at the lines cited, as stated expectations | section 2.14 |
 | Rama's answers in this project | the Open Issues Register | section 2.15 |

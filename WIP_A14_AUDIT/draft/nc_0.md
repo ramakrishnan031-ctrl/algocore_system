@@ -1,4 +1,4 @@
-The calls and events for which nothing is sent at the baseline, read again. For this AUDIT every call was compared, with Python's own syntax reader, with the parameters of the function that it names: four do not fit, the four of CS-S042 (FACT). "Held by" names the record that counts the point; what an earlier topic holds is not counted again.
+The calls that do not work as they are written, and the events for which a message is missing, read again. For this AUDIT every call was compared, with Python's own syntax reader, with the parameters of the function that it names: four do not fit, the four of CS-S042 (FACT). "Held by" names the record that counts the point; what an earlier topic holds is not counted again.
 
 | Place; event | What does not fit or is missing | What happens each time | What the operator gets for the event | Held by |
 |---|---|---|---|---|

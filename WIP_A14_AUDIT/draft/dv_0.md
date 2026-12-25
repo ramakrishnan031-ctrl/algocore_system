@@ -15,6 +15,6 @@ Five steps lie between an event and a person, and they are kept apart here: (1) 
 | SUCCESS in the heartbeat of a job | the job ended without an error | nothing about its alert | whether an alert went out or arrived, as a text of July 2026 says itself (IS-312); A16 CW-06, A16 JR-05 (kept) |
 | the canary's and the officer's good word on the ways | the Telegram service knows the token; for the canary also: the mail server takes the sign-in | that step 2 is possible as far as the sign-in goes | that the target can be reached (TE-03) |
 
-Nothing in the baseline proves step 4 or step 5, and nothing asks for them (NS-S019). In the control tower (A15) a person can mark a finding, which then is not reported again; the mark belongs to the finding and is no receipt of a message (CS-S065).
+Nothing in the baseline proves step 4 or step 5, and nothing asks for them (NS-S019). No program repeats or raises an alert because nobody has answered, and no text was found that wants it. In the control tower (A15) a person can mark a finding, which then is not reported again; the mark belongs to the finding and is no receipt of a message (CS-S065).
 
 Note on a time limit (INTERPRETATION, from the code and the way of such requests; NS-S020): when the interface takes a message but its answer comes after 5 seconds, the notifier counts a failure and tries again (TN L706-713), so the same message can appear twice. No source speaks of the case, and it is not counted.

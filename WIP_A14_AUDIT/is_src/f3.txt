@@ -15,6 +15,7 @@ IS-187 | CFL~989 | "Sends are synchronous on live threads, so this is what stops
 IS-188 | CFL~1102 | "path for ERROR-tier fallback log"; "max SMTP retry attempts before .failed"; "liveness heartbeat file written each --loop pass"
 IS-189 | CFL~1110 | "monitoring-canary respawn-guard thresholds"; "restarts/hr above which that jump is a respawn loop"
 IS-190 | CFL~216 | the two warning steps of the clock check: "G4 tier: log warning only"; "G4 tier: Telegram alert, continue trading"
+IS-191 | SYC~3 | the head of the settings file: "Every numeric and boolean limit here has a corresponding runtime check, Telegram alert, and daily report row (P2)"
 # 2.9 Words at the calls
 IS-194 | scripts/reconcile_positions.py~383; ops/control_tower/runner.py~48 | no notifier because a variable is missing, two readings: "from_env() returns None if the token/chat env vars are missing — log a WARNING but do not crash (run-without-alerts)"; "Returns None when tokens are absent (e.g. a PC run) -> the reporter silently skips the push"
 IS-195 | MAIN~220 | "Env-var names that MUST be set before startup, in BOTH paper and live"
@@ -60,3 +61,5 @@ IS-233 | SCH~864 | "Tracks every Telegram alert attempt for audit + startup retr
 IS-234 | REG~83 | "critical_alert_*.delivered -mtime +7 -delete (never *.flag)"; "DAILY self-test of the alert plumbing (email / telegram / sentinel ingestion / dashboard)"
 IS-235 | `ops_dashboard/backend/services/system_health.py`~730 | the dashboard on an alert file that waits: "Critical sentinel flag present"
 IS-236 | SCH~657 | the stored action of the reconciler: "what reconciler did"
+IS-237 | `scripts/gemini_watchman.py`~5; `scripts/gemini_log_review.py`~116 | the two programs that read the log for a language model: "batches WARNING+ entries every 5 minutes"; "Extract WARNING/ERROR/CRITICAL lines"; "If agy flags something critical, send Telegram alert"
+IS-238 | LOG~33 | what the log set-up does not do: "Does not send alerts (handled by alerts/telegram_notifier.py)"

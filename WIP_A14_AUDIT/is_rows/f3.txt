@@ -15,6 +15,7 @@ IS-187 | CFL L990-992 | "Sends are synchronous on live threads, so this is what 
 IS-188 | CFL L1102-1104, L1109 | "path for ERROR-tier fallback log"; "max SMTP retry attempts before .failed"; "liveness heartbeat file written each --loop pass"
 IS-189 | CFL L1110, L1113 | "monitoring-canary respawn-guard thresholds"; "restarts/hr above which that jump is a respawn loop"
 IS-190 | CFL L216-217 | the two warning steps of the clock check: "G4 tier: log warning only"; "G4 tier: Telegram alert, continue trading"
+IS-191 | SYC L3-4 | the head of the settings file: "Every numeric and boolean limit here has a corresponding runtime check, Telegram alert, and daily report row (P2)"
 # 2.9 Words at the calls
 IS-194 | `scripts/reconcile_positions.py` L384-385; `ops/control_tower/runner.py` L48-49 | no notifier because a variable is missing, two readings: "from_env() returns None if the token/chat env vars are missing — log a WARNING but do not crash (run-without-alerts)"; "Returns None when tokens are absent (e.g. a PC run) -> the reporter silently skips the push"
 IS-195 | MAIN L220 | "Env-var names that MUST be set before startup, in BOTH paper and live"
@@ -60,3 +61,5 @@ IS-233 | SCH L864-865 | "Tracks every Telegram alert attempt for audit + startup
 IS-234 | REG L83, L213-214 | "critical_alert_*.delivered -mtime +7 -delete (never *.flag)"; "DAILY self-test of the alert plumbing (email / telegram / sentinel ingestion / dashboard)"
 IS-235 | `ops_dashboard/backend/services/system_health.py` L732 | the dashboard on an alert file that waits: "Critical sentinel flag present"
 IS-236 | SCH L657 | the stored action of the reconciler: "what reconciler did"
+IS-237 | `scripts/gemini_watchman.py` L6, L237; `scripts/gemini_log_review.py` L117 | the two programs that read the log for a language model: "batches WARNING+ entries every 5 minutes"; "Extract WARNING/ERROR/CRITICAL lines"; "If agy flags something critical, send Telegram alert"
+IS-238 | LOG L33 | what the log set-up does not do: "Does not send alerts (handled by alerts/telegram_notifier.py)"

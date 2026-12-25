@@ -16,3 +16,5 @@ IC-15 | IS-028, IS-188, IS-284 against IS-086, IS-240, IS-331 | the failed-alert
 IC-16 | IS-233, IS-240, IS-331 against IS-288 | the table `telegram_alerts`: the record of every attempt, or a remnant that nothing writes | section 11.4
 IC-17 | IS-286, IS-289 against IS-162, IS-249, IS-301 | what the mail is: the lasting record, or a reserve way | WT-06
 IC-18 | IS-103, IS-149, IS-266 against IS-021, IS-040, IS-058, IS-155, IS-254 | an alert file that can be read but not sent: stop loudly, or set it aside and go on with the others | WT-02
+IC-19 | IS-006, IS-007, IS-061, IS-191, IS-283 against IS-110 | a limit of the alert settings that is reached: an alert and a row in the daily report, or a log line only | TE-06
+IC-20 | IS-066 against IS-205, IS-223, IS-238 | a CRITICAL line in the log: a part elsewhere turns it into an alert, or it reaches nobody | TE-30

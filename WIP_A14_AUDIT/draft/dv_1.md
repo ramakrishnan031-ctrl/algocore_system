@@ -34,7 +34,7 @@
 - **Result and classification:** ISSUE (latent). FACT; HISTORICAL. KNOWN DEFECT considered: (c) is not established, no call was found that brings such a value under the documented set-up. Not given.
 - **Severity or impact:** none known at the baseline; the two steps that matter most are the two without the protection.
 - **Owner:** A14.
-- **Cross-reference:** NS-P04; A03 E-03 (the context, kept); calls that do not fit the function at all: NC-01.
+- **Cross-reference:** NS-P04; A03 E-03 (the context, kept); calls that do not fit the function at all: section 9.1, NC-01.
 - **Rama:** not needed.
 
 ##### DV-04 — When the alert file of a CRITICAL cannot be written, the answer is success if Telegram took the message; the decision asks for the opposite (ISSUE, latent)

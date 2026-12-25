@@ -16,6 +16,7 @@ IS-188 | CFL L1102-1104, L1109 | "path for ERROR-tier fallback log"; "max SMTP r
 IS-189 | CFL L1110, L1113 | "monitoring-canary respawn-guard thresholds"; "restarts/hr above which that jump is a respawn loop"
 IS-190 | CFL L216-217 | the two warning steps of the clock check: "G4 tier: log warning only"; "G4 tier: Telegram alert, continue trading"
 # 2.9 Words at the calls
+IS-194 | `scripts/reconcile_positions.py` L384-385; `ops/control_tower/runner.py` L48-49 | no notifier because a variable is missing, two readings: "from_env() returns None if the token/chat env vars are missing — log a WARNING but do not crash (run-without-alerts)"; "Returns None when tokens are absent (e.g. a PC run) -> the reporter silently skips the push"
 IS-195 | MAIN L220 | "Env-var names that MUST be set before startup, in BOTH paper and live"
 IS-196 | MAIN L265-267 | "Best-effort Telegram notification for holiday/weekend shutdown. Uses direct HTTP POST before logger setup. Silent on failure"
 IS-197 | MAIN L328-329, L344 | the startup alert: "write_sentinel=False because we write the one email sentinel ourselves below (avoids a duplicate email)"; "Guarantees an inbox record even if Telegram is unset"

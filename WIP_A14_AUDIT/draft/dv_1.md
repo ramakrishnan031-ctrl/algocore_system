@@ -60,7 +60,7 @@
 - **Result and classification:** ISSUE (minor: no alert is changed, only what is known of its loss). FACT; HISTORICAL. KNOWN DEFECT considered: (d) is not certain, because the decision names the field and not its content. Not given.
 - **Severity or impact:** after a failure one cannot tell from the records whether the network, the interface or the settings were the cause.
 - **Owner:** A14.
-- **Cross-reference:** NS-P06; SV-33; DV-07.
+- **Cross-reference:** NS-P06; SV-33; DV-07; A16 CW-06 and A16 CW-11 (which lines stand after a sending that failed; both kept).
 - **Rama:** not needed.
 
 ##### DV-06 — An ERROR alert for which no target is set is lost with its text: no line in the failed-alerts log (ISSUE, latent)

@@ -2,11 +2,11 @@ A01 C10e | SV-04 | A01's finding stays; ISSUE (latent) for the other ways that g
 A01 C12 | DV-06, TE-03 | A01's finding stays (names of tokens and passwords); ISSUE (latent) for an ERROR without a target, ISSUE for what no check asks before trading
 A01 C13 | JN-34, OW-36 | A01's finding stays; MATCH: one self-test for each start, in a thread of its own; it also goes out at a start that is broken off afterwards
 A01 C30 | section 9.1 | A01's finding stays (partly OPEN QUESTION, A01-15); no A14 file has a part in it
-A01 C36d | JN-02, SV-04 | A01's finding stays (a private function used from outside); ISSUE for the words that this function writes, and for the way beside the switch
+A01 C36d | JN-02, SV-04 | A01's finding stays (a private function used from outside); ISSUE for the words that this function writes, ISSUE (latent) for the way beside the switch
 A01 M-21 | SV-30, SV-02, TE-30 | A01's finding stays; MATCH for the step by the caller's word and for a log that sends nothing; ISSUE (latent) for an unknown word
 A02 L-15 | DV-06, TE-03, WT-01 | A02's finding stays (names); the three records concern a name whose variable has no value
 A02 F-14 | TE-03, WT-01 | A02's finding stays (the template); its four names of A14's code are the watcher's password (WT-01) and the three of the notifier's own mail route (TE-03)
-A02 K-15 | JN-01, DV-07 | A02's finding stays; ISSUE for what else such a notifier brings: silence when a variable is missing, and records without content
+A02 K-15 | JN-01, DV-07 | A02's finding stays; ISSUE (latent) for the silence when a variable is missing, ISSUE for the records without content
 A02 K-16 | SV-04 (cross-reference) | A02's finding stays; the rule for a setting that cannot be read has no result here
 A02 K-19 | WT-37 | A02's finding stays; MATCH for the watcher's side of the two meanings
 A02 K-20 | section 5.1 (cross-reference) | A02's finding stays; at the committed settings all writers name the folder that the watcher reads (CS-S071)
@@ -23,7 +23,7 @@ A03 G-02 | none | A03's finding stays; it holds the whole point
 A03 G-03 | WT-31, WT-03 | A03's finding stays; MATCH for the marker's writing and the pauses
 A03 G-04 | TE-04; section 11.4 | A03's finding stays; the header's fixed name of the log is row 10 of section 11.1
 A03 G-05 | WT-41, WT-08 | A03's finding stays; MATCH: the sign of life is an option that is off by its text
-A03 G-10 | NC-03 | A03's finding stays; ISSUE for the same order at eleven places of the trading program
+A03 G-10 | NC-03 | A03's finding stays; ISSUE for the same order at fourteen places of the trading program
 A03 G-57 | WT-02, WT-34 | A03's finding stays (the counters); ISSUE for the other errors that end the watcher
 A03 Z-08 | TE-04; section 11.4 | as A03 G-04
 A04 TT-07 | JN-01 | A04's finding stays; ISSUE (latent) for the factory that says nothing
@@ -45,14 +45,14 @@ A10 AL-04 | section 9.1 | A10's finding stays (its treatment OPEN, A10-38); not 
 A12 AR-21 | TE-30; section 9.1 | A12's finding stays; MATCH: a log line sends nothing, and the watcher reads alert files only
 A12 AM-02 | section 9.1; DV-01 | A12's finding and label stay; not counted again; the notice that goes out before it: ISSUE for its recorded result
 A13 BK-07 | section 9.1; TE-30 | A13's finding stays; not counted again
-A16 CW-01 | WT-31, TE-03; section 11.4 | A16's finding stays; MATCH for the writing of the marker
+A16 CW-01 | WT-31, TE-03; section 11.4 | A16's finding stays; MATCH for the writing of the marker; ISSUE for the checks that do not ask for what the ways need
 A16 CW-07 | section 9.1 | A16's finding stays; not counted again
 A16 CW-11 | DV-07, JN-01 | A16's finding stays; ISSUE for the same loss in the other programs
 A16 JR-16 | JN-30 | as A05 IR-05
 A16 SD-09 | JN-30; section 10.1 | A16's finding stays; not counted again
 A17 UN-02 | WT-01 | A17's finding stays (no environment file); ISSUE with KNOWN DEFECT (provisional) when only the one variable is missing
 A17 SE-05 | NC-03, DV-07 | A17's finding stays; as A03 G-10 and A16 CW-11
-A17 SE-06 | DV-02, NC-04 | A17's finding stays (the copy gate); ISSUE (latent) for the other readers of the same answer
+A17 SE-06 | DV-02, NC-04 | A17's finding stays (the copy gate); ISSUE (latent) for the other readers of the same answer, ISSUE for five texts of the trading program that call an alert sent without a look at the result
 A20 LG-01 | DV-07 | A20's finding stays; as A16 CW-11
 A11 FP-13 | section 9.1; NC-30 | A11's finding stays; the text of the partial fill never goes out (A10 AL-04); not counted again
 A11 SB-16 | section 9.1 | A11's finding stays; not counted again

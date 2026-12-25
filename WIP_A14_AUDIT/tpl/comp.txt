@@ -22,14 +22,14 @@ WT-08 | `deploy/systemd/alert-watcher.service`, `scripts/monitoring_canary.py`
 WT-09 | `scripts/alert_watcher.py`; `core/config_loader.py`
 WT-10 | `scripts/alert_watcher.py`
 WT-14 | runtime evidence
-OW-01 | the 13 places of section 8.1; `alerts/telegram_notifier.py`, `alerts/delivery.py`
+OW-01 | the 22 places of section 8.1; `alerts/telegram_notifier.py`, `alerts/delivery.py`
 OW-02 | `alerts/telegram_notifier.py`; `config/system_config.yaml`
 OW-03 | `alerts/telegram_notifier.py`; `config/system_config.yaml`
 OW-04 | `alerts/mis_squareoff_notifier.py`; `orders/mis_autosquareoff.py`
 OW-10 | runtime evidence
 NC-01 | `signals/signal_processor.py`; `alerts/telegram_notifier.py`
-NC-02 | the 22 places named in the record; `alerts/delivery.py` (the contract)
-NC-03 | the eleven places named in the record; `alerts/delivery.py` (the contract)
+NC-02 | the 23 places named in the record; `alerts/delivery.py` (the contract)
+NC-03 | the fourteen places named in the record; `alerts/delivery.py` (the contract)
 NC-04 | `capital/kill_switch.py`, `main.py`, `orders/order_reconciler.py`
 JN-01 | `alerts/cron_alerts.py`, `alerts/telegram_notifier.py`; `utils/cron_heartbeat.py`
 JN-02 | `alerts/mis_squareoff_notifier.py`, `main.py` (the wiring), `alerts/telegram_notifier.py`

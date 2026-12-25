@@ -5,7 +5,7 @@
 **Revision history:** {{REVHIST}}
 **Purpose and scope:** The comparison of how the legacy system makes and delivers its alerts with what was intended, for the whole A14 scope of the Master System Investigation Index (entry A14; D-74): the notifier for Telegram, the alert files, the recorder of delivery results, the alerts about scheduled jobs, the notices of the MIS square-off, the watcher that turns alert files into e-mails, and its service; and, for the sending, its result and its failure only, the places in the files of other topics that hand an alert over. It examines the 52 points and the 16 UNKNOWN items of the A14 STUDY, which stand beside its 222 statements as groups of their own, and A14's side of the items that the closed topics and the Open Issues Register leave with this topic. It records MATCH, ISSUE or UNKNOWN / NOT ESTABLISHED (Document 04, section 5.4). It decides no treatment and no intent.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; written `970aabf3`), read on 25-Dec-2026 from the local read-only clone and from a plain copy of it without the excluded files, with text searches, scripts that read the files as text, and read-only `git` commands; nothing in it was written, run, imported, tested or installed, and no messaging, mail, broker, machine or other service was contacted; `config/accounts.csv`, `.env*`, `*.local.yaml`, `*token*.json` and `docs/web_claude/05_deployment/step2_cleanup_env_files.txt` were excluded from every search and none of them was opened (D-07). Project records: algocore_system `main` at `8c7fcaa09e99034b4bfea082ab860d86d216f700` (written `8c7fcaa0`), read only.
-**Related documents:** Documents 04 (sections 4 to 6), 05, 06 (section 4.2), 07 and 08 (section 6); the Master System Investigation Index, entry A14 and Appendix A; the Decision Register, D-07, D-12, D-13, D-17, D-21, D-25, D-36, D-73 and D-74; the A14 opening direction (ChatGPT, 24-Dec-2026) and its priorities for this AUDIT (25-Dec-2026); the A14 STUDY (`A14_STUDY_2026-12-24.md`) and its seven evidence files; `evidence/A14_AUDIT_INTENT_SOURCES_2026-12-25.md`; the A01 AUDIT, section 1.6 (the KNOWN DEFECT rule), and the A09, A12, A13, A16, A17 and A20 AUDITs, section 1.6 (its readings); the AUDITs and approved records of A01 to A13, A16, A17 and A20 at the records cited; the Open Issues Register and the Audit Findings Register (read only; neither changed).
+**Related documents:** Documents 04 (sections 4 to 6), 05, 06 (section 4.2), 07 and 08 (section 6); the Master System Investigation Index, entry A14 and Appendix A; the Decision Register, D-07, D-12, D-13, D-17, D-21, D-25, D-36, D-73 and D-74; the A14 opening direction (ChatGPT, 24-Dec-2026) and ChatGPT's priorities for this AUDIT (25-Dec-2026); the A14 STUDY (`A14_STUDY_2026-12-24.md`) and its seven evidence files; `evidence/A14_AUDIT_INTENT_SOURCES_2026-12-25.md`; the A01 AUDIT, section 1.6 (the KNOWN DEFECT rule), and the A09, A12, A13, A16, A17 and A20 AUDITs, section 1.6 (its readings); the AUDITs and approved records of A01 to A13, A16, A17 and A20 at the records cited; the Open Issues Register and the Audit Findings Register (read only; neither changed).
 
 Record IDs: SV-nn (severity and channels; section 5), DV-nn (results and delivery state; section 6), WT-nn (the watcher; section 7), OW-nn (order and waiting; section 8), NC-nn (calls that cannot send or that nobody checks; section 9), JN-nn (job alerts and square-off notices; section 10), TE-nn (traces, readers and texts; section 11). Statement IDs NS-, SW-, CM-, CS-, SR-, FI- and PI-Snnn, the points (-Pnn) and the UNKNOWN items (-Unn) are those of the STUDY's evidence files, unchanged. IS-nnn and IC-nn are rows of the intent-sources file. "Place" with a number is a row of the table in section 8.1. An ID of another topic carries its topic (A03 E-01, OIR A01-15).
 
@@ -36,8 +36,8 @@ All lines are at `970aabf3`. A call, a setting, a unit file, a declared job, a l
 ### 1.5 Method
 
 - The seven steps of Document 08, section 6: from the STUDY's statements to the sources of the intent in every family of Document 04, section 5.1; every route of an alert, from the call to the last place where the program knows of it; limits and constants; every kind of Document 04, section 5.3; then a result with every field of section 5.4.
-- The intent-sources file was written first. Then the seven parts followed the priorities A to G of ChatGPT's direction of 25-Dec-2026 (section 2.5). A point of the STUDY is not a finding: each was tested against its sources. {{N_NOISSUE}} of the 52 points lead to no ISSUE of A14 ({{NOISSUE}}).
-- The lines on which a record rests were read again at the baseline for this AUDIT. So were the 13 calls before an action, one by one, with their guards and with what follows them (section 8.1), and every way that ends a pass of the watcher (section 7.1). All calls of a notifier outside the tests were compared, with Python's own syntax reader, with the parameters of the function that they name (section 9.1).
+- The intent-sources file was written first. Then the seven parts followed the priorities A to G of ChatGPT's direction of 25-Dec-2026 (section 2.5). A point of the STUDY is not a finding: each was tested against its sources. {{N_NOISSUE}} of the 52 points bring no ISSUE of their own ({{NOISSUE}}).
+- The lines on which a record rests were read again at the baseline for this AUDIT. So were the 13 calls before an action, one by one, with their guards and with what follows them, and every way that ends a pass of the watcher (section 7.1). All 69 direct alert calls of the trading program were then read for what follows them in the same thread; nine more stand before a further step of trading (section 8.1). All calls of a notifier outside the tests were compared, with Python's own syntax reader, with the parameters of the function that they name (section 9.1).
 - Rules of the tools underneath come from published texts, named at their place: the text of Python's library in the versions 3.12 and 3.13, which agree at the places used (WT-01, WT-04, WT-05; a legacy text of July 2026 gives version 3.12.3 for the machine, A17 DK-S012), the texts that the STUDY cites (NS-S024, SW-S028, SW-S051), and the published program of the Telegram interface's server (OW-33).
 - Read-only scripts checked the {{N_IS}} rows of the intent-sources file against the lines that they name and every quotation in the records against the text of the source files, and made the counts, the "Cited by" column and the tables of sections 2, 4, 15 and 16.
 - Claude did the fieldwork and wrote both files alone (D-74, D3). The drafts were saved to the temporary branch `wip/a14-audit` after each part; that branch is never merged (D-17). The check: section 17.1.
@@ -53,7 +53,7 @@ All lines are at `970aabf3`. A call, a setting, a unit file, a declared job, a l
 
 ### 1.7 Record fields and short names
 
-- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A13, A16, A17 and A20 AUDITs used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; the numbers between, and JN-05, are not used.
+- Each ISSUE or UNKNOWN record has the eleven fields of Document 04, section 5.4, as the A13, A16, A17 and A20 AUDITs used them. MATCH records are table rows with the same content in short form. In each part the ISSUE and UNKNOWN records come first; MATCH rows begin at 30; numbers that do not appear, JN-05 among them, are not used.
 - Short names are those of the STUDY's evidence files. A14's files: TN `alerts/telegram_notifier.py`; CRT `alerts/critical.py`; DEL `alerts/delivery.py`; CRA `alerts/cron_alerts.py`; MSN `alerts/mis_squareoff_notifier.py`; AW `scripts/alert_watcher.py`; AWU `deploy/systemd/alert-watcher.service`. Files of other topics: MAIN `main.py`; OPL `orders/order_placer.py`; ORR `orders/order_reconciler.py`; MIS `orders/mis_autosquareoff.py`; KSW `capital/kill_switch.py`; OFF `scripts/cron_officer.py`; CAN `scripts/monitoring_canary.py`; HBT `utils/cron_heartbeat.py`; LOG `core/logger.py`; CFL `core/config_loader.py`; SYC `config/system_config.yaml`; CRON `deploy/cron/trading-system.cron`. OIR is the Open Issues Register and AFR the Audit Findings Register of the project.
 - "The machine" is the production server; "the notifier" the code that sends to Telegram; "the factory" its two functions that make a notifier for a script from two fixed names, while the trading program makes its own from the settings; "alert file" the file that stands for a CRITICAL alert or a report (the code says "sentinel"); "the watcher" the program that sends alert files by e-mail; "the switch" the setting `alerts.telegram.enabled`; "the target" the Telegram chat; "the failed-alerts log" the file for alerts that Telegram did not take; "a producer" the part of another topic in which the event happens; "a job" a program that the declared times start. The way of the watcher is the mail way; the notifier's own way by mail, which stands beside it, is called its own mail, its own route or the mail route.
 
@@ -78,7 +78,7 @@ ISSUE records that no point leads to: {{NOPOINT}}. They come from the intent sou
 
 ### 2.3 The 13 calls before an action and the four calls that do not fit
 
-- **13 calls** (CS-S050): every one stands in the table of section 8.1 with its guard, its limit, the use of its result and what follows it. No. 7 is held by A10 AS-08; the other twelve are counted in OW-01, as one finding.
+- **13 calls** (CS-S050): every one stands in the table of section 8.1 with its guard, its limit, the use of its result and what follows it. No. 7 is held by A10 AS-08. The other twelve are counted in OW-01 as one finding, together with nine more calls that the second reading found (nos. 14 to 22).
 - **Four calls** (CS-S042): the first four rows of the table in section 9.1. One is a finding of A14 (NC-01). The other three are held by A12 AM-02, A10 AL-04 (with A11 FP-13) and A16 CW-07 and are not counted again.
 
 ### 2.4 The direction's nine groups of questions
@@ -103,9 +103,11 @@ Such a text makes no KNOWN DEFECT: the label follows from the four conditions of
 
 ### 2.8 The repeated search for earlier records
 
-PI-P02 asks for a search before a finding of A14 is opened. It was made on 25-Dec-2026 in two ways. The 117 rows of PI-S016 and the 42 rows of PI-S015 were read again by their titles: 38 of the 42 stand in the hand-off ledger, and the other four (A03 G-21, A03 G-27, A03 G-59 and A16 SD-01) are context. Then the names of the functions, states, settings and files behind each new record were searched, by a script, in the AUDITs of the sixteen closed topics, in the lines that speak of an alert, a message, an alert file, a mail or the watcher, and the records found were read. No earlier record holds the mechanism of a new one. Those nearest to it are named in the record itself:
+PI-P02 asks for a search before a finding of A14 is opened. It was made on 25-Dec-2026 in two ways. The 117 rows of PI-S016 and the 42 rows of PI-S015 were read again by their titles: 38 of the 42 stand in the hand-off ledger, and the other four (A03 G-21, A03 G-27, A03 G-59 and A16 SD-01) are context. Then the names of the functions, states, settings and files behind each new record were searched, by a script, in the AUDITs of the sixteen closed topics, in the lines that speak of an alert, a message, an alert file, a mail or the watcher, and the records found were read. In the check of this AUDIT the search was made once more, by the way in which each fault comes about and by the line numbers of its places. No earlier record holds a new one as a whole. Where one holds a part of it, one of its places or the event behind it, the A14 record names it and leaves it as it is:
 
 {{T_NEAR}}
+
+For the other seven ISSUE records (DV-08, WT-04, WT-07, OW-03, JN-03, TE-02 and TE-06) no near earlier record was found.
 
 ### 2.9 The statements of the STUDY and the intent sources that no record cites
 
@@ -231,7 +233,7 @@ A02: the settings class that asks for the name of the password's variable and no
 
 ### 8.1 Scope and search
 
-Read for this part: the CS evidence file, sections 4 and 5; the NS file, sections 3 and 6; the CM file, section 3; each of the 13 calls with the lines before and after it, and the function behind it; the limits of TN, DEL and MSN. Families of sources as in section 5.1; besides, the texts at the 13 places and the commit messages that placed the calls.
+Read for this part: the CS evidence file, sections 4 and 5; the NS file, sections 3 and 6; the CM file, section 3; all 69 direct alert calls of the trading program with what follows them, and each call of the table with the lines before it and the function behind it; the limits of TN, DEL and MSN. Families of sources as in section 5.1; besides, the texts at the places of the table and the commit messages on the order of message and action.
 
 {{OW_0}}
 
@@ -249,7 +251,7 @@ As in section 5.4, for this part: {{OW_EARLIER}}.
 
 ### 8.5 Hand-offs
 
-The order at each place belongs to its owner: A13 (places 1, 4 and 5), A06 (place 2), A10 (places 3 and 7 to 11), A04 (place 6) and A11 (places 12 and 13); A14's side is the length of a send (OW-01, OW-02). A12: the pass of the square-off, which waits for its notices (OW-04).
+The order at each place belongs to its owner: A13 (places 1, 4 and 5), A06 (place 2), A10 (places 3, 7 to 11, 14 and 20), A04 (place 6), A11 (places 12, 13, 14 and 19), A12 (places 15 to 18 and 22) and A15 (place 21); A14's side is the length of a send (OW-01, OW-02). A12: the pass of the square-off, which waits for its notices (OW-04).
 
 ## 9. Part NC — {{TITLE_NC}}
 
@@ -273,7 +275,7 @@ As in section 5.4, for this part: {{NC_EARLIER}}.
 
 ### 9.5 Hand-offs
 
-A06: the call of a function that does not exist (NC-01). The owners of the eleven places whose mark is set before the send: A01, A04, A05, A06, A10, A11, A12 and A13 (NC-03). A01, A12 and A13: texts that say "sent" (NC-04). A05: the comment that calls the feed's message CRITICAL (section 9.1). The calls for which nothing is sent stay with the owners named in section 9.1.
+A06: the call of a function that does not exist (NC-01). The owners of the fourteen places whose mark is set before the send: A01, A04, A05, A06, A10, A11, A12, A13 and A15 (NC-03). A15: the evidence recorder, whose error in a message leaves nothing (NC-02). A01, A12 and A13: texts that say "sent" (NC-04). A05: the comment that calls the feed's message CRITICAL (section 9.1). The calls for which nothing is sent stay with the owners named in section 9.1.
 
 ## 10. Part JN — {{TITLE_JN}}
 
@@ -336,12 +338,14 @@ The STUDY is not changed here. For the RECONCILED TOPIC RECORD:
   - SW-S029 (b) says that an error while saying goodbye to the mail server counts as a mail error after the message was accepted. It does the same after a refused sign-in, and then hides the refusal (WT-04).
   - SW-S032 lists what the watcher hands to Telegram. The time of the alert is not among it (WT-07).
   - SW-S040 lists what ends a pass. A body that is not a text does so too (section 7.1).
-  - CS-S082 names ten marks that are set before the result is known. Four more were found: MAIN L1422 and L1528, `data/live_feed.py` L767 and `orders/cnc_gtt_monitor.py` L309 (NC-03).
+  - CS-S050 names the 13 calls that stand before an action. When all 69 direct alert calls of the trading program were read for what follows them, nine more were found that stand before a further step of trading (section 8.1, nos. 14 to 22). Where such a call announces an action, that action has come first, as CS-S051 says; what waits is another step.
+  - CS-S081 names three texts of the trading program that say that an alert was sent. The reconciler stores two more: ORR L1878-1882 and L4563 (NC-04).
+  - CS-S082 names ten marks that are set before the result is known. Seven more were found: MAIN L1422 and L1528, `data/live_feed.py` L767, `orders/cnc_gtt_monitor.py` L309 and L661, ORR L1839 and `core/evidence_contract.py` L638 (NC-03).
   - CM-S009 says that INFO lines have no output in the ten jobs. In one, `trade_journal`, they have (`scripts/trade_journal.py` L153; JN-01).
   - CM-S025 says that the state `PASS_1_DEGRADED_TO_MARKET` leaves an INFO line. The function that would write it is called nowhere (A12 AM-01), so the line cannot come.
   - CM-S031 says that one critical state can hold a pass for up to about 10 seconds. One of these states is reported before the first exit, when the time is already short (MIS L490-497; OW-04).
   - SR-S061 finds two texts that contradict each other about whether a mail arrived. More texts speak of it: the head of the text of 25-Jul-2026, which SR-S060 reports as not observed (IS-303), and the passages IS-248, IS-317 and IS-319 (IC-11, DV-10).
-- **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field. The main ones are: which error a missing password raises and that no clause catches it (WT-01); that a CRITICAL message of the notifier bears the time of its sending, also when the watcher sends an older alert (WT-07); what follows each of the 13 calls, and the tests between the signal's message and the entry order (OW-01); the pass of the square-off that breaks off and is tried again (JN-06); the search of the history for the function that does not exist (NC-01); the calls whose error leaves nothing or an unprinted line, 14 and 8 (NC-02); that none of the 131 calls hands over the signal's number (TE-01); the two programs that take up the audit line (TE-05); and the commit that gave the mails their present form (`6ee105b6`; SV-34).
+- **Facts that the STUDY does not state are used here;** the record names its own reading in its evidence field. The main ones are: which error a missing password raises and that no clause catches it (WT-01); that a CRITICAL message of the notifier bears the time of its sending, also when the watcher sends an older alert (WT-07); what follows each direct call of the trading program, and the tests between the signal's message and the entry order (OW-01); the pass of the square-off that breaks off and is tried again (JN-06); the search of the history for the function that does not exist (NC-01); the calls whose error leaves nothing or an unprinted line, 15 and 8 (NC-02); that none of the 118 calls of CS-S002, nor a call of the parts' own functions that lead to them, hands over the signal's number (TE-01); the two programs that take up the audit line (TE-05); and the commit that gave the mails their present form (`6ee105b6`; SV-34).
 
 No other statement of the STUDY was found to be wrong.
 
@@ -351,22 +355,22 @@ The table names, for each topic, what its own files have to do with an A14 recor
 
 | Topic | What its owner may examine | A14 record |
 |---|---|---|
-| A01 | the wiring of the square-off notices and of the link between their channels; the holiday message; the start's list of names; a text that says "sent"; the marks in MAIN | SV-04, DV-01, JN-02, JN-03, JN-04, JN-07, NC-03, NC-04, TE-01, TE-03 |
+| A01 | the wiring of the square-off notices and of the link between their channels; the message on a day without trading; the start's list of names; a text that says "sent"; the marks in MAIN; two calls after whose error nothing is written | SV-04, DV-01, JN-02, JN-03, JN-04, JN-07, NC-02, NC-03, NC-04, TE-01, TE-03 |
 | A02 | the settings class that asks for the name of the password's variable only; the loader that refuses all eight files together; the comments of the settings file | WT-01, WT-09, TE-04 |
-| A03 | the state files of the watcher; the alert table without a writer | WT-02; section 11.4 |
-| A04 | the token monitor's message before the soft kill, its mark and its heading | OW-01 (place 6), NC-03, TE-02 |
-| A05 | the feed's message, which has no way out, its mark and the comment on it; the heading of a feed alert | OW-35, NC-03, TE-02; section 9.1 |
-| A06 | the call of a function that does not exist; the signal's message before the entry order; the signal's number | NC-01, OW-01 (place 2), NC-03, TE-01 |
+| A03 | the state files of the watcher; the alert table without a writer; a script whose alert error goes to a DEBUG line | WT-02, NC-02; section 11.4 |
+| A04 | the token monitor's message before the soft kill and its mark; the headings of the messages of the two token scripts | OW-01 (place 6), NC-03, TE-02 |
+| A05 | the feed's message, which has no way out, its mark and the comment on it; the heading of the ban list's message; three calls after whose error nothing is written | OW-35, NC-02, NC-03, TE-02; section 9.1 |
+| A06 | the call of a function that does not exist; the signal's message before the entry order; the signal's number | NC-01, NC-02, OW-01 (place 2), NC-03, TE-01 |
 | A07 | the registry's report without a word of severity | SV-03 |
-| A09 | the notices of its own files | NC-34 |
-| A10 | the order of message and action in the order placer; the numbers in its messages; the mark for a stop that could not be placed | OW-01 (places 3 and 7 to 11), OW-35, NC-03, TE-01 |
-| A11 | the protective orders that wait for a message; the task that places missing targets | OW-01 (places 12 and 13), OW-35, NC-03, TE-01 |
-| A12 | the pass of the square-off, which waits for its notices and can break off without one; the event's number; the reconciler's mark and its text "alerted" | OW-04, JN-03, JN-06, JN-10, JN-35, NC-03, NC-04, TE-01, TE-02 |
-| A13 | the messages of the daily loss limit and of the hard kill before the closing orders; the stored word | OW-01 (places 1, 4 and 5), OW-34, NC-03, NC-04, TE-01 |
-| A15 | the canary and the liveness probe; the logger; the counts of waiting files; the two programs that hand log lines to a language model; the daily report; the dashboard | DV-02, DV-07, WT-03, WT-08, TE-02, TE-03, TE-05, TE-06, TE-10, SV-38, NC-33, TE-30; sections 11.1 and 11.4 |
-| A16 | the word `WARN` in the officer's report; the officer's check of the ways; the deletion of delivered files; the results of the jobs | SV-01, WT-06, JN-10, TE-02, TE-03, TE-10; section 10.1 |
+| A09 | the message about a paused strategy | NC-34 |
+| A10 | the order of message and action in the order placer; the numbers in its messages; the mark of the message about unknown sectors; three calls after whose error nothing is written | OW-01 (places 3, 7 to 11, 14 and 20), OW-35, NC-02, NC-03, TE-01 |
+| A11 | the protective orders that wait for a message, and their stored mark; the emergency exit, whose hard kill waits for its message; the task that places missing targets; the exit by structure, where nothing is written after an error | OW-01 (places 12, 13, 14 and 19), OW-35, NC-02, NC-03, TE-01 |
+| A12 | the messages of the reconciler before a protective stop or a soft kill, its marks and its stored texts that say an alert was sent; the daily summary; the pass of the square-off, which waits for its notices and can break off without one; the event's number | OW-01 (places 15 to 18 and 22), OW-04, JN-03, JN-06, JN-10, JN-35, NC-03, NC-04, TE-01, TE-02 |
+| A13 | the messages of the daily loss limit and of the hard kill before the closing orders; the marks in the kill switch and its log line that says an alert was sent | OW-01 (places 1, 4 and 5), OW-34, NC-03, NC-04, TE-01 |
+| A15 | the evidence recorder: its message before the entry order, its mark for the day, an error after which nothing is written; the canary and the liveness probe; the logger; the counts of waiting files; the two programs that hand log lines to a language model; the daily report; the dashboard; the scripts whose alert error leaves nothing or a DEBUG line | OW-01 (place 21), DV-02, DV-07, NC-02, NC-03, WT-03, WT-08, TE-02, TE-03, TE-05, TE-06, TE-10, SV-38, NC-33, TE-30; sections 11.1 and 11.4 |
+| A16 | the word `WARN` in the officer's report; the officer's check of the ways; the deletion of delivered files; the results of the jobs; the wrapper of the jobs, where nothing is written after an error | SV-01, WT-06, NC-02, JN-10, TE-02, TE-03, TE-10; section 10.1 |
 | A17 | the installation of the watcher's unit | WT-14, TE-10 |
-| A18 | the text on the way of an alert file | section 11.1 |
+| A18 | the text on the way of an alert file; the recorder of scored signals, where nothing is written after an error | NC-02; section 11.1 |
 | A19 | the tests, which were read as text only | section 16.2 |
 | A20 | the word `WARN` in the pre-flight's report; its checks of the ways and of waiting files | SV-01, WT-03, TE-02, TE-03 |
 
@@ -379,7 +383,7 @@ Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of t
 ### 14.1 Questions about the intent (2)
 
 - **Q-01 (SV-04, DV-02; IC-03).** The switch `alerts.telegram.enabled`: was it meant to stop every kind of alert, the alert files and their e-mails for CRITICAL events included, or the messages to Telegram only?
-- **Q-02 (OW-01; IC-14).** The 13 places of the trading program at which a message stands before an action (section 8.1): was the message meant to go out first, also when the action then waits for it, or was no action to wait for a message?
+- **Q-02 (OW-01; IC-14).** The 22 places of the trading program at which a message stands before a further step of trading (section 8.1): was the message meant to go out first, also when that step then waits for it, or was no step to wait for a message?
 
 ### 14.2 Contested readings ({{N_CONT}})
 
@@ -433,7 +437,7 @@ One line for each ISSUE and UNKNOWN record. MATCH records have no register entry
 1. Whether the four provisional labels are right: SV-01, DV-01, WT-01 and NC-01. For three of them another reading was weighed and not followed: at DV-01, that (a) fails where a result is not looked at, as A17 SE-06 was read (here the call looks at a result, and at the wrong one); at WT-01, that the documented set-up has the variable set, so that (c) fails; at NC-01, that the receiver refuses older signals first, so that (c) is not established, and that the words "DELIBERATELY untouched" in DEL accept the fault, so that (d) fails.
 2. Whether the two contested readings (section 14.2) are stated fairly on both sides.
 3. SV-04 and DV-02 stand beside A03 E-01 and A17 SE-06. A03 left to A14 the question which source governs the switch. Is that the right side of the line?
-4. OW-01 joins twelve places in one finding and leaves the thirteenth with A10 AS-08. Is one finding right, or should the places stay with their owners alone?
+4. OW-01 joins 21 places in one finding and leaves one, no. 7, with A10 AS-08. Nine of the 21 (nos. 14 to 22) are not in the STUDY; the second reading found them. Is one finding right, or should the places stay with their owners alone?
 5. SV-03, WT-08 and TE-05: the program behind them belongs to another topic, and A14's side is the missing word, the unit's text and the form of the line. Is it right that A14 opens them?
 6. NC-03 rests on open work that the old project had named, against texts that want one message only. Is ISSUE right for the CRITICAL places, whose alert file remains?
 7. TE-04 joins the texts of 17 places as one minor finding; "Held by" names where the behaviour stands. Is that the right form?

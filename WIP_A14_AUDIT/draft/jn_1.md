@@ -8,7 +8,7 @@
 - **Result and classification:** ISSUE (latent: it needs a missing variable). FACT; HISTORICAL. KNOWN DEFECT considered: (c) fails, the documented set-up has both variables. Not given.
 - **Severity or impact:** none in the documented set-up. When a variable is lost, the messages of all jobs stop together, and only what reads the heartbeats later still tells of a failed job (A16).
 - **Owner:** A14; the owners of the other places.
-- **Cross-reference:** CM-P08; NC-02, DV-07; A03 E-01 (the missing alert file) and A02 K-15 (no mail route), A04 TT-06 and A16 CW-11 (the same silence in the token refresh and in the drift check), all kept; TE-04 (the header of CRA, which promises a direct mail).
+- **Cross-reference:** CM-P08; NC-02, DV-07; A03 E-01 (the missing alert file) and A02 K-15 (no mail route), A04 TT-06, A04 TT-07, A16 CW-06 and A16 CW-11 (the same silence in the token refresh, in the officer and in the drift check), all kept; TE-04 (the header of CRA, which promises a direct mail).
 - **Rama:** not needed.
 
 ##### JN-02 — Each e-mail of the square-off notices says that it is a critical alert and that Telegram failed, the daily self-tests included; at that moment Telegram has not been tried (ISSUE)
@@ -73,7 +73,7 @@
 - **Result and classification:** ISSUE (latent: it needs a process that runs on into such a day). FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) fails, nothing was written for such a day. Not given.
 - **Severity or impact:** small: an untrue message; no pass and no order is touched.
 - **Owner:** A14; A01 (the wiring).
-- **Cross-reference:** CM-P07; JN-33; TE-04 (older times in the texts).
+- **Cross-reference:** CM-P07; JN-33; TE-04 (older times in the texts); A12 AM-29 (the pass itself, which keeps the days without trading; kept).
 - **Rama:** not needed.
 
 ##### JN-10 — Which job alerts and which square-off notices were sent, and with what result (UNKNOWN / NOT ESTABLISHED)

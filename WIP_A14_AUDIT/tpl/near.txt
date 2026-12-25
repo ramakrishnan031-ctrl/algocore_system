@@ -1,20 +1,35 @@
+SV-01 | A16 CW-02, A20 TR-03 | what the watcher's way by Telegram makes of the word `WARN` of these two reports
+SV-02 | A01 M-21 | what `send()` does with a word that it does not know
 SV-03 | A07 SL-23 | the word CRITICAL that the mail of the watcher puts on this report
-SV-04 | A03 E-01, A01 C10e, A02 K-16 | the two rules side by side: silence for what goes through the notifier, and what goes out beside it
+SV-04 | A03 E-01, A01 C10e, A01 C36d, A02 K-16 | the two rules side by side: silence for what goes through the notifier, and what goes out beside it
+DV-01 | A12 AM-02, A12 AM-12 | that the stored result of a notice says accepted although nothing was sent
 DV-02 | A17 SE-06, A03 E-01 | what the watcher and two watching programs make of the answer "success" with the switch off
 DV-03 | A03 E-03 | the other values, besides the context, with which `send()` ends as an error
+DV-04 | A03 E-02 | what `send()` answers after the writing has failed
+DV-05 | A16 CW-06, A16 CW-11 | that the answer itself carries no cause, for every caller
 DV-06 | A02 L-15, A01 C12 | what `send()` does when a channel stands in the settings and its variable is not set
 DV-07 | A03 G-25, A07 SL-15, A20 LG-01, A16 CW-11, A17 SE-05 | that the audit line of the alerts themselves exists for the trading program only
 WT-01 | A17 UN-02, A02 F-14, A02 L-15 | what the watcher does when only its password is missing
 WT-02 | A03 G-57 | the other errors that end the watcher, and the files that they hold up
 WT-03 | A03 E-12 | how files come to be given up while the mail way is down, and that nobody is told
+WT-05 | A03 G-01 | the limit of 30 seconds itself; that record holds the lock file that a kill leaves
+WT-06 | A03 E-12 | what a digest shows of each alert; that record asks how long the files were to stay
 WT-08 | A03 G-05 | that nobody is told when the service has given up
-OW-01 | A10 AS-08, A06 ET-03, A09 FL-10, A11 SB-27 | the waiting itself, at all places
+WT-09 | A02 L-01, A02 K-20 | the whole load as a condition of the mail way; those records hold one of its files and the name of the folder
+WT-10 | A03 G-01 | the missing line in the log; that record holds the lock itself
+OW-01 | A10 AS-08, A12 EQ-07, A06 ET-03, A06 EV-09, A09 FL-10, A04 MO-21, A11 SB-27 | the waiting for a message itself, at all places
+OW-02 | A10 AS-08, A10 AS-14, A01 C18 | what the 8 seconds, which those records take as the longest wait, leave out
+OW-04 | A12 AM-02, A12 AM-12 | the time that the pass loses at each notice
 NC-01 | A06 PQ-03 | that the message cannot be sent at all (section 14.4)
-NC-03 | A03 G-10, A17 SE-05, A04 AU-09, A11 SB-29 | the same order at eleven places of the trading program
-NC-04 | A12 AR-50, A16 CW-13, A17 SE-06 | three further texts that say "sent" without a look at the result
-JN-01 | A03 E-01, A02 K-15, A04 TT-06, A16 CW-11 | that nine of the ten jobs write no word when there is no notifier
+NC-02 | A11 XF-10, A01 C37 | the same at 21 other calls, and the contract that names them
+NC-03 | A03 G-10, A17 SE-05, A04 AU-09, A04 AU-29, A13 KE-18, A11 GT-20, A11 SB-29 | the same order at fourteen places of the trading program
+NC-04 | A12 AR-50, A16 CW-13, A17 SE-06 | five texts of the trading program that say "sent" without a look at the result
+JN-01 | A03 E-01, A02 K-15, A04 TT-06, A04 TT-07, A16 CW-06, A16 CW-11 | that nine of the ten jobs write no word when there is no notifier
+JN-02 | A01 C36d | the words that the borrowed function writes into the mail
 JN-04 | A12 AM-13, A01 C25 | the stored events and the state of the notices' own threads
 JN-06 | A12 AM-02, A12 AM-07, A12 AM-13 | that a pass which breaks off gives no notice
+JN-07 | A12 AM-29 | that the notices keep no calendar, while the pass does
 TE-01 | A12 AM-05 | the three numbers in the alerts of all parts
 TE-03 | A01 C12, A02 F-13, A02 F-14, A16 CW-01 | that no check before trading asks for what the switched-on ways need
 TE-04 | A12 AM-09 | the texts in A14's own files and settings
+TE-05 | A03 G-21 | that the lines of the alerts themselves are taken up as findings

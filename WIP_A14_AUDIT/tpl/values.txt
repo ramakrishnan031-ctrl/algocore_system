@@ -2,6 +2,6 @@ STATUS=DRAFT, not approved — the AUDIT of topic A14 (Document 04, section 4, s
 REVHIST=First version, 25-Dec-2026: written by Claude alone, checked by Claude in separate passes (section 17.1) and submitted to ChatGPT.
 STATUS_IS=DRAFT, not approved — the intent-sources evidence file of the A14 AUDIT (Document 04, section 4, step 6; D-74, M3). ChatGPT's review and the approvals are recorded in the Topic Completion Register, entry A14.
 REVHIST_IS=First version, 25-Dec-2026: written by Claude with the AUDIT.
-STMT_COUNT={{STMT_ROWS}}\n\nThe statements that are not cited were read beside the records of their subject; none of them asks for a comparison that no record makes.
+STMT_COUNT={{STMT_ROWS}}\n\nThe 22 statements that are not cited state no behaviour that a record would have to compare with a source. SR-S041 only points to other statements, and SR-S050 heads a table of dates. The twelve of the FI file (S004, S005, S011, S020, S021, S030, S031, S040 to S044) name what is not A14's, which file is used where, what the programs write, which tests exist, what was not opened and which texts exist; they are the basis of the list of sources. The eight of the PI file (S003, S005, S006, S010 to S014) count and sort the mentions of A14; they are the basis of section 4.
 UNCITED_IS=Of the {{N_IS}} rows of the intent-sources file {{N_NOUSE}} are cited nowhere in this AUDIT ({{NOUSE}}); the last column of that file gives the reason for each.
 CHECK=(to be written after the check)

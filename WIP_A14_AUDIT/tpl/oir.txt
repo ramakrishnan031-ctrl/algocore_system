@@ -1,4 +1,4 @@
-A01-05 | IS-345 | The message at a start on a holiday is MAIN's own request; it passes neither A14's code nor the switch | SV-04
+A01-05 | IS-345 | The message at a start on a day without trading is MAIN's own request; it passes neither A14's code nor the switch. The check of the day (MAIN L2098-2152) stands before `--status` and `--dry-run` are looked at (L2158, L2299, L2476), so a start with one of them can send it as well, once a day | SV-04
 A01-10 | IS-346 | The self-test of the square-off notices goes out at the start, before the last checks, once, in a thread of its own | JN-34, OW-36
 A02-14 | IS-347 | The notifiers of the scripts and of the watcher take the switch alone from the settings; for the rest they have the values of the constructor, one target and no mail route | JN-01, DV-07
 A03-04 | IS-348 | Each refused change of the database writes a new alert file; nothing compares it with an earlier one; more than three waiting files go out as one digest | NC-32, WT-06
@@ -7,9 +7,9 @@ A03-11 | IS-350 | Its J-18 part: the store writes the alert file into the folder
 A03-45 | IS-351 | The two evening reports go out by alert file and by Telegram; A14's code knows nothing of a run that was left out | none
 A03-49 | IS-352 | The restore drill gives no job alert | JN-30; section 10.1
 A04-23 | IS-353 | The message of the force close is a WARNING after the soft kill; each new run of the force close sends it again | OW-34
-A05-03 | IS-354 | No call sends an alert for a symbol that is missing in the cache | none
+A05-03 | IS-354 | A14's files have no part in it. One message can follow from missing symbols: the order placer's single WARNING when too many trades have no known sector (OPL L730-755) | none
 A05-09 | IS-355 | The feed has no notifier; its loss goes out by MAIN's callback | OW-35; section 9.1
-A05-46 | IS-356 | The message about the failed job is the only one, and it does not give the reason | JN-30; section 9.1
+A05-46 | IS-356 | The message about the failed job is the only one. For a list that is not valid it gives the exit code, not the reason (`scripts/refresh_instruments.py` L406-412, L439-441; CRA L105-106) | JN-30; section 9.1
 A05-50 | IS-357 | A job that is not critical and ends as SUCCESS sends nothing, whatever part of its work failed | JN-30; section 10.1
 A05-51 | IS-357 | As A05-50 | JN-30; section 10.1
-A05-53 | IS-358 | The job alert can tell of a failed fetch, never of a finished one | JN-30
+A05-53 | IS-358 | The job alert can tell of a run that failed, never of one that is finished: the job is not marked as critical, so its SUCCESS sends nothing | JN-30

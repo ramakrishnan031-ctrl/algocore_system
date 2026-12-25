@@ -15,7 +15,7 @@ C: mail: a refused sign-in, other errors, the limit of 30 seconds | WT-31, WT-03
 C: the way by Telegram | WT-39, WT-07, SV-01, DV-02
 C: the limits of the service | WT-08, WT-38, WT-05
 C: the counters, the most tries, the files `.failed`, and whether anything looks at them again | WT-03, WT-34; section 11.4
-D: the 13 calls: call, guard, limit, use of the result, what follows | section 8.1; OW-01, OW-30
+D: the 13 calls: call, guard, limit, use of the result, what follows | section 8.1, nos. 1 to 13, and nine more calls found by the second reading, nos. 14 to 22; OW-01, OW-30
 D: the limit of a send, apart from the wait at the limiter, the mail route and the threads of the notices | OW-02, OW-31, OW-04, OW-36
 D: whether a failure or a wait can prevent, delay or change the action | a failure: OW-30; a wait: OW-01, OW-04; A10 AS-08, A06 ET-03 (kept)
 E: the four calls that do not fit | section 9.1; NC-01; A12 AM-02, A10 AL-04, A16 CW-07 (kept)

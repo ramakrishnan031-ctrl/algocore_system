@@ -16,7 +16,10 @@ def nl(s): return ''.join(re.findall(r'\n\d+\x01', s))
 def drop(pat, t, flags=re.S): return re.sub(pat, lambda m: nl(m.group(0)), t, flags=flags)
 txt = re.sub(r'src="data:[^"]*"', 'src="[DATA-URI]"', txt)
 txt = drop(r'\s(?:class|style|d|viewBox|xmlns|stroke|stroke-width|stroke-linecap|stroke-linejoin|fill|cx|cy|r|x1|x2|y1|y2|points|aria-hidden|width|height|rx|ry|colspan|transform|tabindex|role)="[^"]*"', txt)
-txt = drop(r'</?(?:svg|path|circle|rect|line|polyline|polygon|g|defs|linearGradient|stop|i|b|small|em|strong)\b[^>]*>', txt)
+def drop_tag(m):
+    g = m.group(0)
+    return g if re.search(r'\s(?:x-|:|@)', g) else nl(g)
+txt = re.sub(r'</?(?:svg|path|circle|rect|line|polyline|polygon|g|defs|linearGradient|stop|i|b|small|em|strong)\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>', drop_tag, txt, flags=re.S)
 out = []
 for ln in txt.split('\n'):
     n, _, s = ln.partition('\x01')

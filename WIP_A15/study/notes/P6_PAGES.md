@@ -143,3 +143,46 @@ test quality); the rest is inventory. Line numbers are those of the snapshot fil
   non-zero; "Rama's ruling still owed". FACT in code: order_result Partial Fill needs 0 < qty_filled < requested (db_reader L2378).
 - DP-P001 SOURCES TO USE IN THE AUDIT: UNPUSHED_LEDGER.md and docs/audit/VISUAL_APPROVAL_LEDGER_19-Aug-2026.md record known dashboard defects and
   rulings of Rama for each screen (not A15 files by the index; owner to be looked up). Read them for intent.
+## positions.html (1011), screen 06
+- DP-S044 FACT: six KPI cards (open, long, short, capital used, MTM "n/a", today's realized P&L), filters, status strip, 20-column table with
+  System / Filled / Broker pairs, four summary panels, a details drawer with four tabs, a full-details window, and a Close Position dialog.
+  LTP, current value, unrealised, MTM and current R:R are shown as unavailable with the reason (no live price in the dashboard).
+- DP-S045 FACT: the Close button opens a dialog that estimates value and P&L from a typed price only; its action button is disabled ("No broker
+  order path exists in this dashboard", L596-608). The comment "its only POST route is /login" (L547-549) is out of date: POST
+  /api/controls/action and POST /logout exist (DB-S109, DP-S002).
+- DP-S046 FACT + INTERPRETATION (points for AUDIT), answer to DB-S126: the filters work only in the browser (L861-868), while the KPI cards,
+  capital, long / short split come from the server for the day or all open positions, and the status breakdown counts the loaded rows; no text
+  says that filtering leaves the cards unchanged. The card "Open Positions" says "Live · all dates", but the table holds only trades dated on the
+  chosen day (db_reader L2578-2604), so an older open delivery position is counted in the card and has no row in the table.
+- DP-S047 FACT + INTERPRETATION (point for AUDIT): like screen 05, boot() runs on every refresh and calls applyFilters(), which sets page 1 and
+  applies half-entered filters (L688-698, L849); the second date box is unused (L686). A comment still says R:R "is deliberately NOT a table
+  column" (L669-672) while the column is back (L664).
+## holdings.html (829), screen 22
+- DP-S048 FACT: six KPI cards, server-side filters that reset the page, 15-column table (three price columns always "—" with the reason),
+  product split, health tiles with stated bases, delivery value at cost, orphan detector, side-by-side, categories, signal rejections, delta
+  sum, broker snapshot, timeline, export. "Sync Now" is a disabled button with its reason (L470-476).
+- DP-S049 FACT, answer to the check on the run's age: times of the last run are printed with the date when it is not today (L655-672). The
+  comment records a HISTORICAL measurement: on 01-Sep-2026 the last run shown was 14 days old. No warning or age limit is drawn, and the
+  KPI cards and "Matched" keep that run's result (with DB-S206).
+- DP-S050 INTERPRETATION (point for AUDIT): the message "The last run could not reach the broker" depends on broker_reachable = false
+  (L481-483, L616-618), which the script's early return keeps from ever being stored (DB-S205). "Last Correction" can only say "none recorded"
+  (DB-S207).
+- DP-S051 FACT: the page itself states its limit three times: the broker side is positions() only and is blind to delivery that settled into
+  the holdings book on T+1 (L15-20, L734-739).
+## trade_explorer.html (1146), screen 07
+- DP-S052 FACT: six KPI cards with a stated base, a scope line ("... Every card, chart and count below describes this filtered set"),
+  server-side filters, result chips, 23-column table, coverage line, four panels, details drawer and window, export with the same filters.
+- DP-S053 FACT: the refresh calls refresh() and not boot(), and the comment gives the reason: boot() "would throw the operator back to page 1 with
+  an empty filter set every five seconds" (L48-53). Screens 05 and 06 still have that shape (DP-S041, DP-S047).
+- DP-S054 INTERPRETATION (points for AUDIT): (a) the scope line says "all N trades in range", but N is counted after the 2,000-row cap (DB-S128);
+  (b) the lifecycle tab gives a time for "Trade created — capital reserved" and, in the next lines, says capital timing is "not captured (G-2)"
+  (L422-440); (c) one comment still says the other filters are "client-side" (L765-768) against L727-731.
+- DP-S055 FACT, HISTORICAL measurement quoted in the page (14-Aug-2026): signals.scanner equals trades.strategy on all 603 trades and 127,246
+  signals (L672-679), the reason why the scanner column and filter were removed from screens 03 to 07.
+## Findings over several pages
+- DP-S056 FACT + INTERPRETATION (important, point for AUDIT): only execution, services and slippage print loadError (execution.html L462,
+  services.html L481, slippage.html L453). On every other page a failed or refused page request leaves empty tables or the previous numbers
+  without a word; the bar reports only failures of /api/dashboard.
+- DP-S057 FACT + INTERPRETATION (point for AUDIT): "Live data connected" with a green dot is fixed text on holdings (L515), scanner_attribution
+  (L478), strategy_health (L480) and strategy_ranking (L306); on live_activity it follows only the page's own live / paused switch (L517).
+  It is shown whether or not data arrived.

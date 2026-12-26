@@ -197,3 +197,5 @@
 | DB-P016 | The six live stages count signals that were rejected for other reasons as passed. | DB-S100, DB-S101 |
 | DB-P017 | Comments that no longer hold: limit of the explorer, name of the score, missing file names, stated limit of the live list. | DB-S042, DB-S075, DB-S089, DB-S094, DB-S098, DB-S214 |
 | DB-P018 | Two programs contradict each other about which value of the metrics table is broken. | DB-S068, CT-S013 |
+| DB-P051 | A day-end check that still waits (PENDING) is shown as CRITICAL. | DB-S225 |
+| DB-P052 | The address text of the databases: no coding of special characters, no test that the analytics file belongs to the main one, a silent failure to add it. | DB-S227 |

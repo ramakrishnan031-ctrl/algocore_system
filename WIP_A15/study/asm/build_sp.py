@@ -142,7 +142,7 @@ a.st("SP-S120..123")
 # ---- 4
 a.h("## 4. Metrics and disk (question groups B and C)")
 a.h("### 4.1 The metrics (CMB)")
-N("SP-S130", "FACT: every 5 minutes a sample, at 16:16 the summary of the day (CRON L75-76, L123-124; REG L320-334, L603-617). It uses both databases (L44).")
+N("SP-S130", "FACT: every 5 minutes a sample, at 16:16 the summary of the day (CRON L75-76, L123-124; REG L320-334, L603-617); its docstring names 16:00 for the summary (L25; A16 SD-13). It uses both databases (L44).")
 N("SP-S131", "FACT, a sample (L67-170): load of the whole machine; memory, threads and open files of the script's own process (L78, L105, L114); sizes of the trading database and of the log files; share of the disk in use. HISTORICAL, a comment: the needed library was missing on the machine, so that load, memory and files stayed at -1. INTERPRETATION: no value describes the trading program.")
 N("SP-S132", "FACT, the summary (L173-254): lowest, highest, mean and 95 % value of each column over the values from 0 up; when there are none, zeros; one row for the day in `system_metrics_daily`.")
 N("SP-S133", "FACT, the drift (L257-311): today's highest value against 80 % of the highest value of all earlier days, for load, memory and the size of the database; the test of the disk is switched off in the code (L281-288). Any drift gives a warning in the log and Telegram WARNING. INTERPRETATION: a database that grows is above 80 % of its earlier highest size on almost every day.")
@@ -214,7 +214,7 @@ N("SP-S177", "FACT, check 6: a hard kill found in the log or in force now is a v
 N("SP-S178", "FACT, check 7: a value above twice that of the day before adds a warning to the count without a line in the report.")
 N("SP-S179", "FACT, check 8: a kill of an earlier day is reported as cleared at the next start, with the words that the resume script is not to be run (L662-749).")
 N("SP-S180", "FACT, check 9: reads `config/security.yaml` through `scripts/security_monitor.py` (A17) and tests the names of events, a number of rules, a folder and the age of a file. Not assessed (D-07).")
-N("SP-S181", "FACT, checks 10 to 12: the last compares the deployed files with the latest commit through a copy of git's index; changed or unknown Python files are a violation without a soft kill.")
+N("SP-S181", "FACT, checks 10 to 12: the last compares the deployed files with the latest commit through a copy of git's index; a changed file of any kind that git tracks and an unknown Python file are each a violation without a soft kill (L1196-1234).")
 N("SP-S183", "FACT, the results (L883-1351): a report on the screen and in `reports/system_manager/<date>.txt`; a soft kill when a check asks for it, unless a flag forbids it; a Telegram message and, always, an alert file, which A14's watcher turns into an e-mail. The severity is CRITICAL with a violation, otherwise INFO with the title \"System Manager EOD — clean\", also when there were warnings (L1337-1339). Codes: 0, 2 with warnings, 3 with violations, 1 without a database or settings, then also without a heartbeat. There is no test for a holiday.")
 N("SP-S184", "FACT, files of other topics: the start of the trading program clears every kill of an earlier day, whatever its cause (`capital/kill_switch.py` L315-328, called at MAIN L2260). INTERPRETATION: the soft kill \"for tomorrow\" (L901) is gone at the next start; and the sentence in the report that the resume script is required contradicts check 8 of the same report.")
 N("SP-S185", "INTERPRETATION of SP-S174 with SP-S183: on a day without a violation the title says \"clean\" while the code is 2.")
@@ -238,7 +238,12 @@ P = ["the watchman: its start before the window (SP-S020), lines before the star
  "a tool called read-only that writes (SP-S121), and a count of ten minutes that counts the day (SP-S123).",
  "CLOSED without CLOSED_MANUAL in TRJ, GPB, GTC and HCS, against DTR, RXC and SYM (SP-S052, SP-S061, SP-S092, SP-S151); a break-even as a loss (SP-S052).",
  "the soft kill that is cleared before it can act, the contradiction inside the report, the title \"clean\" with warnings, the warning for a retired file, the order against the Cron Officer (SP-S170, SP-S174, SP-S183 to SP-S185).",
- "outputs that nobody reads (SP-S145, SP-S153) and heads that promise a retention that no job carries out (SP-S016, SP-S043; CL, section 7)."]
+ "outputs that nobody reads (SP-S145, SP-S153) and heads that promise a retention that no job carries out (SP-S016, SP-S043; CL, section 7).",
+ "three values of `/metrics` that stay at 0 (SP-S196), next to the 0 for a value that cannot be read (SP-S092); the pre-flight reads them (SP-S094; A20 CH-06).",
+ "the start of the health server is logged as done without a test (SP-S188; A01 W-13).",
+ "dry runs that leave a heartbeat, a report or an alert file (SP-S054, SP-S191, SP-S193; A03 G-15, G-59, U-17).",
+ "one incident with two alert files (SP-S192; A03 G-10); a lock that trusts a process number (SP-S189; A03 G-26, A16 JR-15); a file size read outside the guard (SP-S190; A03 G-20).",
+ "readers that open the trading database for writing (SP-S194; A03 D-05, Y-03), and the choice of a day by SQLite's date of a time with a zone (SP-S195; A03 Y-07)."]
 for i, t in enumerate(P, 1): A(f"SP-P{i:03d}", "POINT: " + t)
-a.st("SP-P001..013")
+a.st("SP-P001..018")
 a.write("/home/user/a15/study/ev/A15_MONITORING_AND_REPORT_SCRIPTS_2026-12-27.md")

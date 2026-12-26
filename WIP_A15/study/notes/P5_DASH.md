@@ -613,3 +613,70 @@
   history = the first 12 rows of audit.build_audit(cfg) with no category filter (L246-252), and "last control change" = the newest of
   them (L35-46, L325). POINT TO CHECK in audit.py: whether these are control actions or any audit events. Export: 5 sheets, None exported
   as "UNAVAILABLE" (L341-403).
+### audit.py (732, FULL READ)
+- DB-S147 FACT: screen 13 merges seven sources over a date window (default = the last 7 dates ending today): system_events, field-level diffs
+  of consecutive config_snapshots (including the snapshot before the window, db_reader L3324-3349), reconciliation_log, webhook_audit,
+  control_tower_findings (time = scan_time, which the Control Tower updates on every re-detection, ops/control_tower/db.py L39-40),
+  preflight_runs, and the single kill-switch row when not INACTIVE; newest first with ref_id as tie-break; filters applied after the merge
+  (L370-434). Every record names no human actor: "auth.py persists nothing"; the recorded actors are "system" and the kill switch's
+  triggered_by (L29-43, L249-250, L273). Gaps for user, authentication, source, timeline (only "Applied" real), retention period and
+  control history are returned as measured False with reasons (L479-496).
+- DB-S148 FACT, answer to the point in DB-S132: the ref_ids are built from database keys (SYSEVT / RECON / WHK / CTF row ids, PREFLT run
+  id, KILL triggered_at, CFG snapshot id + field ordinal), so a detail request resolves to the same record as long as the row exists.
+- DB-S149 FACT + INTERPRETATION (point for AUDIT), answer to DB-S146: controls.py takes the first 12 of build_audit(cfg)["records"] with
+  no category filter, so the controls screen's "Control History" and "Last Control Change" show the newest audit records of any kind
+  (webhook receipts, preflight runs, findings), although audit records carry a "Control" category; and control actions sent through
+  POST /api/controls/action are not in any of the seven sources unless the trading process records them (server side not in A15).
+- DB-S150 FACT: KPIs over the filtered population: total, "Today's Changes" = every record of today, configuration changes, control actions,
+  failed = status Failed (webhook response codes >= 400, failed reconciliations, crash, failed preflight), last event (L436-463);
+  critical = Risk, Capital, Control or Failed, newest 8 (L603-619). INTERPRETATION (point for AUDIT): webhook receipts count as "changes".
+- DB-S151 FACT: sparklines cover the first 120 days of a custom range and the over-time chart the first 400 (L510, L559); rows beyond the
+  400-day chart are counted as outside_range; the sparkline has no such count. Distribution percentages and "reconciles" flag (L532-546).
+  The bucket argument is accepted and not used (L374).
+- DB-S152 FACT + INTERPRETATION (cross-topic, not A15's file): core/config_snapshotter.py L189-200 skips a snapshot when ANY earlier
+  snapshot of the same date has the same hash; a change reverted on the same day (A -> B -> A) is not recorded, so the audit diff shows
+  A -> B and the return to A only at the next day's first startup. Owner of the snapshotter: to be looked up in the handoff map.
+### system_health.py (1124, FULL READ)
+- DB-S153 FACT: screen 12 is a live snapshot: six configured units (gui_config units: trading-system, token-watcher, alert-watcher,
+  trading-watchman, security-watcher, cron-watchdog.timer) by systemctl state, the trading engine and its /health component checks, the
+  database (timed query), the dashboard itself (always HEALTHY); status map active HEALTHY, activating / reloading / deactivating
+  WARNING, inactive / failed FAILED, unavailable UNKNOWN; response bands 500 ms WARNING, 2,000 ms FAILED for the engine and the database
+  query (L69-81, L204-307, L876-912). VM figures live from /proc and getloadavg on Linux (cpu, ram %, network rate), disk 80 % WARNING /
+  90 % FAILED; "NO DATA" (instrumented, nothing here) is kept apart from "NOT INSTRUMENTED" (L157-187, L313-365).
+- DB-S154 FACT: the module docstring still lists CPU %, RAM % history and Network as "NOT INSTRUMENTED" (L32-44), while the code reads them
+  live (L333-361); the later note at L989-1006 says the old fixed text "stopped being true". The analytics2 export docstring repeats the
+  old claim (DB-S132). Persisted CPU / RAM history stays a -1.0 sentinel (L757-798).
+- DB-S155 FACT (high importance for screen 12): "Trading readiness" needs preflight's verdict from preflight_runs of today (gate 1) AND the
+  live required services (gate 2) (L451-627); auto-recovery reads preflight_autofix_log; broker, login, token, funds, Chartink and
+  Broker-API states read preflight check rows (L368-445, L630-653). FACT: no tracked program inserts into preflight_runs,
+  preflight_check_results or preflight_autofix_log (masked search of the whole snapshot: only core/schema.sql L1148-1194, core/migrations.py
+  L62, dashboard readers, test fixtures and documents); the orchestrator writes a sentinel file and delivers a report
+  (scripts/preflight/orchestrator.py L211-231). HISTORICAL: docs/audit/audit_05jul2026.md L265, L310 recorded the same gap ("never wired
+  ... 0 rows ever"). INTERPRETATION (point for AUDIT): with no rows, the "authoritative" readiness can only be NOT CONFIRMED or NOT READY,
+  never READY, and pillars, broker / token / login / funds, two dependencies and auto-recovery stay UNKNOWN or empty. Runtime table
+  contents: UNKNOWN / NOT ESTABLISHED.
+- DB-S156 INTERPRETATION (point for AUDIT, only if rows existed): latest_preflight takes the newest run of the day whatever its phase
+  (db_reader L1221-1256); phase C (declared 09:15, checks group "Signals", scripts/preflight/checks/signals.py) belongs to no pillar, so
+  after 09:15 every pillar would read UNKNOWN and the reason would say preflight "recorded NO check results" (L509-522), although the run
+  records its three signal checks.
+- DB-S157 FACT + INTERPRETATION (point for AUDIT): the Core Services pillar note says "the Services group declares ZERO checks in the current
+  build" (L90-92), but preflight phase A runs six ServiceActiveCheck support checks and phase B one for trading-system.service
+  (scripts/preflight/checks/__init__.py L28-55, services.py L84-94). The note is returned to the screen.
+- DB-S158 FACT + INTERPRETATION (point for AUDIT): alert colouring maps CRITICAL, ERROR, WARNING, WARN, INFO, SUCCESS only (L682-683),
+  while Control Tower findings use CRITICAL > HIGH > MEDIUM > LOW > INFO (ops/control_tower/severity.py L7-24), so HIGH, MEDIUM and LOW
+  findings are coloured UNKNOWN (grey). classify_alert promotes a title to HEALTHY when it contains a positive word such as "success" or
+  "healthy" and no negative word (L689-713), so words like "unsuccessful" or "unhealthy" would read green; both branches of the
+  negative-word test return the same value (L709-710). No producer text with those words was found (one code comment only).
+- DB-S159 FACT + INTERPRETATION (point for AUDIT): overall status = worst of ALL listed units, not only the required ones (L912), while
+  the code itself says security-watcher is "activating" by design between beats (L69-71, L115-117); so overall reads WARNING through each
+  such interval. Readiness knows no market phase: when trading-system.service is stopped outside market hours, the screen reads
+  NOT READY (whether and when it is stopped: owner topic / runtime, not established here).
+- DB-S160 FACT: Telegram alerts in the alert list and in /api/alerts come from the telegram_alerts table, which has no tracked writer
+  (A14 STUDY L343; the same 05-Jul document says so, HISTORICAL). Service events use a six-type map that matches the six types tracked
+  code writes: STARTUP, SHUTDOWN, CRASH_DETECTED, CONFIG_DIFF (main.py), EOD_SKIPPED_LATE (orders/eod_squareoff.py L1848),
+  KILL_AUTO_CLEARED (capital/kill_switch.py L470); audit.py's map also names RECOVERY and KILL_SWITCH, which nothing writes (a kill-switch
+  trigger is therefore visible only through the single current-state row). The two maps rate the same event differently (SHUTDOWN:
+  UNKNOWN here, "Success" in audit; CONFIG_DIFF: WARNING here, "Success" there) (point for AUDIT).
+- DB-S161 FACT: throughput = hourly sums of per-minute signals, entry orders and entry fills (L818-873); the export has 8 sheets with
+  "NO DATA" / "NOT INSTRUMENTED" words for gaps (L1032-1124). Disk thresholds differ from the Control Tower's 85 / 95 % (CT notes)
+  (point for AUDIT, with DB-S032).

@@ -431,19 +431,20 @@ Everything below states what a document says (HISTORICAL, or intent). FACT is us
   with the FACT that the only writer passes sentinels for these two (CT and SP notes on capture_metrics_baseline / size_logger) and that screen 12 can draw only the Disk
   chart.
 ## redesign/01_login_asset_spec.md (169), 01_login_gap.md (85), 02_dashboard_asset_spec.md (33), 03_strategies_asset_spec.md (59), 04_signals_asset_spec.md (170), assets/README.md (11)
-- DP-S119 HISTORICAL: picture and icon needs per screen, all solved with inline drawings and two committed .webp files (login art, brand mark); the asset folders hold 29 empty
-  marker files. Two documents of the same screen disagree about what existed before (01_login_asset_spec L36-42 "already ships" the art; 01_login_gap L8-18 "never
+- DP-S119 HISTORICAL: picture and icon needs per screen, all solved with inline drawings and two committed .webp files (login art, brand mark); the asset folders hold 28 empty
+  marker files (.gitkeep; reports/output/.gitkeep is a 29th marker with one line of text). Two documents of the same screen disagree about what existed before (01_login_asset_spec L36-42 "already ships" the art; 01_login_gap L8-18 "never
   existed in any branch"); the snapshot's login.html has it (DP notes on login). No effect on reporting or monitoring.
 - DP-S120 HISTORICAL + DECISION recorded there (04_signals_asset_spec L33-68): Rama, 13-Aug-2026, system-wide: System Score = the achieved score (screener_results.score), Score Threshold =
   the required one (eligible_score, else the configured min_pass_score); the label "Signal Score" is retired. FACT: the pages follow it (signals L340-341, orders L383-384,
   positions L648-649, trade_explorer L694-695, slippage L505-506, execution L500-501, trade_logs L770-771).
 - DP-S121 FACT + INTERPRETATION (point for AUDIT): where eligible_score is missing the threshold shown is today's configured value (api/trading.py L59-60, L128-129, L263-264, L473-474), so an
-  old signal can be shown with a threshold that was not the one applied to it; the page gives no sign of the fallback. trade_logs shows "not captured" instead
-  (services/trade_logs.py L674, L696), so two screens answer differently for the same signal.
+  old signal can be shown with a threshold that was not the one applied to it; the page gives no sign of the fallback. trade_logs prints a dash instead
+  (services/trade_logs.py L674, L696; page L761, L771), so two screens answer differently for the same signal.
 - DP-S122 HISTORICAL: honest gaps stated for screen 04 (L102-109): stage times "not captured", trade type "-" when the entry order row is missing, 500-row limit announced on the page.
 ## reports/crash_test/day5_master_report.md (98), handoff_day5.md (62), day6_ct159_final.md (125)
-- DP-S123 HISTORICAL: written reports of a crash-test exercise on 10 and 11-Jun-2026 in the retired paper mode, on the VM; they name a machine address and stock symbols (not copied). They are hand-made
-  records, not outputs of an A15 program: no writer for them exists in the snapshot (masked search: only the tests folder names the validators they cite). Results they claim
+- DP-S123 HISTORICAL: written reports of a crash-test exercise on 10 and 11-Jun-2026 in the retired paper mode, on the VM; they name a machine address and stock symbols (not copied). They are
+  records, not outputs of a program found in the snapshot: a masked search finds no program that writes these file names, and the validators they cite are in
+  tests/crash_test only. Results they claim
   that touch A15: alert failures recorded in failed_alerts.log and flag files when the messaging service was blocked (day 6 L14, L112; owner A14); end-of-day messages at the
   stated times (L21-26); "Telegram / log / database: 0 discrepancies" of a test-only reconstructor (L60).
 - DP-S124 HISTORICAL: day 5 was closed with pending items ("To be completed after EOD window", L98); day 6 L58-59 lists two failing checks as known (capital_snapshot unused; failed trades have no
@@ -453,3 +454,7 @@ Everything below states what a document says (HISTORICAL, or intent). FACT is us
   text written when the model gives no answer): compared by program, not copied. So the only surviving weekly pattern report holds no analysis: on 03-Jun-2026 (a Wednesday)
   the job wrote its report file and its heartbeat path was open although no analysis was produced (SP-S084, SP-S085). INTERPRETATION (point for AUDIT): a file and a
   heartbeat are not proof that an analysis exists.
+- DP-S126 HISTORICAL (docs/SYSTEM_MAP.md L316, L338; owner of that file outside A15): the system map says the first dashboard was put on the VM on 03-Jul-2026 and the July redesign (G5) on 04-Jul-2026, with
+  "ONLY gui-dashboard restarted", a 61-route sweep and a comparison of several pages with the real database "ALL MATCH"; the soak S1-S8 was to resume on 06-Jul. No
+  filled soak record or final soak verdict was found (masked search of docs/, PATHS.md and the ledger). So the July version was served according to that
+  document; for the August-September versions of the 22 screens see DP-S099 (restart still owed on 02-Sep-2026).

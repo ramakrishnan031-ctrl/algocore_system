@@ -33,6 +33,9 @@ before every submission to ChatGPT.
 7. `A20_LESSONS_FOR_A18_AND_LATER_2026-12-24.md`
    (written by Claude at the end of A20, 24-Dec-2026): what ChatGPT corrected in A20, working without helpers, the
    conflicts of sources at a closure, and the scripts to reuse.
+8. `A14_LESSONS_FOR_A15_AND_LATER_2026-12-26.md`
+   (written by Claude at the end of A14, 26-Dec-2026): files that ChatGPT can read to the end, counting inherited items,
+   a change in a closed topic's record, one approval for each commit, and the scripts to reuse. Order now: A15, A18, A19 (D-74).
 
 ## ChatGPT's practical tips (word for word)
 

@@ -229,7 +229,7 @@ Every page with the frame also asks for `/api/dashboard` (DP-S003) and holds the
 | DP-P002 | After a failed refresh old values stay without an age; one address stops all pages; a missing value becomes ₹0.00 | DP-S004, S012, S023, S065, S067 |
 | DP-P003 | Failed page requests are shown on three pages only; "Live data connected" is fixed text | DP-S056, S057, S075 |
 | DP-P004 | Row limits without a notice on seven pages | DP-S033, S042, S054, S071, S077, S089, S092, S094, S096 |
-| DP-P005 | Default dates and "Yesterday" from universal time | DP-S020, S065, S152 |
+| DP-P005 | Default dates and "Yesterday" from universal time | DP-S020, S065, S151 |
 | DP-P006 | Alerts, recovery and risk events: "none today" from sources without a writer | DP-S016, S019, S065, S071, S073, S078 |
 | DP-P007 | Switched-off and silent strategies counted as active; "Worst" without a trade; negative return shown as missing | DP-S014, S027, S031 |
 | DP-P008 | Controls without effect: date boxes, second date, two filters without choices, a selection that does not exist, a link that does not select | DP-S028, S033, S035, S042, S091 |

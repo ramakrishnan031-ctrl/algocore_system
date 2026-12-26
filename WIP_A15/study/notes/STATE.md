@@ -36,3 +36,6 @@ Corrections found by the new text-only name check (tools/sqlnames.py): DB-S219/S
 Next: inherited items (269 owner rows + 7 A11 handoff rows, 31 OIR, 60 AFR, 114 owner-text records) mapped to the notes; handoff map; coverage ledger; then the STUDY.
 METHOD EVENT (between 03:09 and 03:13 IST): one throwaway check loaded the TEXT of core/schema.sql and core/analytics_schema.sql into an empty in-memory SQLite of my own to test names. It is not used as
 evidence, its script was deleted, and it was replaced by tools/sqlnames.py, which only reads text. To be stated in the package.
+03:50 IST 27-Dec-2026 (pypi.org Date header 22:17:54 GMT): eight evidence files written from the notes (builders in asm/, files in ev/): logging and evidence (CL), reports (RP),
+scripts (SP), Control Tower (CT), dashboard frame and readers (DB), dashboard routes and services (DB), dashboard pages (DP), documents, tests and other files (DP).
+tools/idcheck.py: 780 IDs, none defined twice, none named without a definition. Next: PI (inherited items and handoffs), FI (inventory and coverage ledger), the STUDY.

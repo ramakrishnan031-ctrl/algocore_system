@@ -106,12 +106,12 @@
 - SP-S081 FACT: it takes the last five weekdays; holidays are not left out (L73-80).
 - SP-S082 FACT, inputs (L83-115): for each day the notes of WMN, the review of GLR and `daily_report_<date>.md` or `.txt`, at most 2,000 characters each. No program writes the third file in these forms (RP-S084).
 - SP-S083 FACT: a head line is added for each day before a file is looked for (L99), so the test for too little data (fewer than 50 characters, L153-155) never applies; the model is also called when no file exists.
-- SP-S084 FACT, results (L161-205): `reports/weekly_patterns/patterns_<date>.md` with the answer or a fixed sentence, Telegram INFO with the first 400 characters, a heartbeat after every run without an error. The one file of this kind in the snapshot is dated 03-Jun-2026, a Wednesday (DP file).
+- SP-S084 FACT, results (L161-205): `reports/weekly_patterns/patterns_<date>.md` with the answer or a fixed sentence, Telegram INFO with the first 400 characters, a heartbeat after every run without an error. The one file of this kind in the snapshot is dated 03-Jun-2026, a Wednesday (DP-S125).
 
 ### 2.8 What a model's text can cause
 
 - SP-S187 FACT, for all six programs: an answer of the model is stored in a file and its first part sent as a message. Only WMN reads the words of an answer and decides by them whether an alert goes out (SP-S017). No program of the snapshot changes a trade, a setting or a state because of an answer; the soft kill of SYM rests on its own checks (SP-S172 to SP-S177).
-- SP-U001 UNKNOWN / NOT ESTABLISHED: whether any of the six ran, what a model answered, whether an answer was right, and whether an alert followed. The one dated output in the snapshot is described in the DP file as a historical text.
+- SP-U001 UNKNOWN / NOT ESTABLISHED: whether any of the six ran, what a model answered, whether an answer was right, and whether an alert followed. The one dated output in the snapshot is described in DP-S125 as a historical text.
 
 ## 3. The health endpoint and the probes (question group F)
 

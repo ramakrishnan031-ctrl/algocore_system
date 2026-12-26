@@ -1,0 +1,230 @@
+core/daily_stats.py	core+unit	3446	74
+core/effect_telemetry.py	core+unit	12924	320
+core/evidence_artefact_manifest.txt	core+unit	2650	110
+core/evidence_contract.py	core+unit	35426	700
+core/logger.py	core+unit	21078	472
+deploy/systemd/trading-watchman.service	core+unit	974	34
+ops/__init__.py	ops	354	7
+ops/control_tower/__init__.py	ops	438	8
+ops/control_tower/aggregator.py	ops	16278	323
+ops/control_tower/cli.py	ops	2211	64
+ops/control_tower/db.py	ops	6013	146
+ops/control_tower/disk.py	ops	2526	57
+ops/control_tower/freshness.py	ops	5241	119
+ops/control_tower/health.py	ops	1776	41
+ops/control_tower/model.py	ops	1147	28
+ops/control_tower/reporter.py	ops	7191	165
+ops/control_tower/runner.py	ops	6513	137
+ops/control_tower/severity.py	ops	2999	59
+ops/control_tower/size_logger.py	ops	5075	130
+ops/control_tower/status.py	ops	2186	51
+ops_dashboard/.gitignore	gitignore	733	16
+ops_dashboard/assets/README.md	doc-dash	318	11
+ops_dashboard/assets/animations/.gitkeep	empty marker	0	0
+ops_dashboard/assets/avatars/.gitkeep	empty marker	0	0
+ops_dashboard/assets/backgrounds/dashboard/.gitkeep	empty marker	0	0
+ops_dashboard/assets/backgrounds/login/.gitkeep	empty marker	0	0
+ops_dashboard/assets/backgrounds/patterns/.gitkeep	empty marker	0	0
+ops_dashboard/assets/backgrounds/textures/.gitkeep	empty marker	0	0
+ops_dashboard/assets/badges/broker/.gitkeep	empty marker	0	0
+ops_dashboard/assets/badges/health/.gitkeep	empty marker	0	0
+ops_dashboard/assets/badges/medals/.gitkeep	empty marker	0	0
+ops_dashboard/assets/badges/rankings/.gitkeep	empty marker	0	0
+ops_dashboard/assets/badges/risk/.gitkeep	empty marker	0	0
+ops_dashboard/assets/branding/identity/.gitkeep	empty marker	0	0
+ops_dashboard/assets/branding/logos/.gitkeep	empty marker	0	0
+ops_dashboard/assets/branding/logos/algocore-mark.web.webp	image	8062	0
+ops_dashboard/assets/branding/shields/.gitkeep	empty marker	0	0
+ops_dashboard/assets/branding/wordmarks/.gitkeep	empty marker	0	0
+ops_dashboard/assets/icons/actions/.gitkeep	empty marker	0	0
+ops_dashboard/assets/icons/analytics/.gitkeep	empty marker	0	0
+ops_dashboard/assets/icons/navigation/.gitkeep	empty marker	0	0
+ops_dashboard/assets/icons/operations/.gitkeep	empty marker	0	0
+ops_dashboard/assets/icons/status/.gitkeep	empty marker	0	0
+ops_dashboard/assets/icons/system/.gitkeep	empty marker	0	0
+ops_dashboard/assets/icons/trading/.gitkeep	empty marker	0	0
+ops_dashboard/assets/illustrations/analytics/.gitkeep	empty marker	0	0
+ops_dashboard/assets/illustrations/dashboard/.gitkeep	empty marker	0	0
+ops_dashboard/assets/illustrations/empty_states/.gitkeep	empty marker	0	0
+ops_dashboard/assets/illustrations/login/.gitkeep	empty marker	0	0
+ops_dashboard/assets/illustrations/login/login-chip-eagle.web.webp	image	108860	0
+ops_dashboard/assets/illustrations/operations/.gitkeep	empty marker	0	0
+ops_dashboard/assets/placeholders/.gitkeep	empty marker	0	0
+ops_dashboard/backend/__init__.py	dash backend	241	5
+ops_dashboard/backend/api/__init__.py	dash backend	80	1
+ops_dashboard/backend/api/analytics.py	dash backend	10761	240
+ops_dashboard/backend/api/analytics2.py	dash backend	32447	690
+ops_dashboard/backend/api/capacity.py	dash backend	489	16
+ops_dashboard/backend/api/dashboard.py	dash backend	2467	53
+ops_dashboard/backend/api/operations.py	dash backend	5989	136
+ops_dashboard/backend/api/pipeline.py	dash backend	457	16
+ops_dashboard/backend/api/risk_capital.py	dash backend	16211	341
+ops_dashboard/backend/api/strategies.py	dash backend	2309	57
+ops_dashboard/backend/api/system.py	dash backend	5223	141
+ops_dashboard/backend/api/trading.py	dash backend	26801	613
+ops_dashboard/backend/app.py	dash backend	14580	332
+ops_dashboard/backend/auth.py	dash backend	17018	371
+ops_dashboard/backend/config/gui_config.yaml	dash backend	5072	109
+ops_dashboard/backend/readers/__init__.py	dash backend	243	5
+ops_dashboard/backend/readers/config_reader.py	dash backend	14273	336
+ops_dashboard/backend/readers/control_client.py	dash backend	3928	93
+ops_dashboard/backend/readers/db_reader.py	dash backend	201593	4205
+ops_dashboard/backend/readers/host_reader.py	dash backend	16617	369
+ops_dashboard/backend/readers/log_reader.py	dash backend	9620	232
+ops_dashboard/backend/readers/metrics_client.py	dash backend	3379	79
+ops_dashboard/backend/requirements.txt	dash backend	661	14
+ops_dashboard/backend/services/__init__.py	dash backend	236	5
+ops_dashboard/backend/services/analytics_period.py	dash backend	34860	665
+ops_dashboard/backend/services/audit.py	dash backend	35091	732
+ops_dashboard/backend/services/capacity.py	dash backend	17755	327
+ops_dashboard/backend/services/config_view.py	dash backend	50600	973
+ops_dashboard/backend/services/controls.py	dash backend	19482	403
+ops_dashboard/backend/services/execution_analytics.py	dash backend	48142	929
+ops_dashboard/backend/services/freshness.py	dash backend	6579	187
+ops_dashboard/backend/services/holdings.py	dash backend	37774	770
+ops_dashboard/backend/services/live_activity.py	dash backend	57432	1228
+ops_dashboard/backend/services/operations.py	dash backend	8676	145
+ops_dashboard/backend/services/pipeline_state.py	dash backend	7504	154
+ops_dashboard/backend/services/scanner_attribution.py	dash backend	37345	748
+ops_dashboard/backend/services/slippage_analytics.py	dash backend	32034	638
+ops_dashboard/backend/services/strategy_health.py	dash backend	29054	610
+ops_dashboard/backend/services/strategy_meta.py	dash backend	4783	89
+ops_dashboard/backend/services/strategy_ranking.py	dash backend	20694	435
+ops_dashboard/backend/services/strategy_score.py	dash backend	4785	108
+ops_dashboard/backend/services/strategy_tower.py	dash backend	23047	482
+ops_dashboard/backend/services/summary_bar.py	dash backend	3046	62
+ops_dashboard/backend/services/system_health.py	dash backend	60364	1124
+ops_dashboard/backend/services/system_logs.py	dash backend	28559	632
+ops_dashboard/backend/services/trade_logs.py	dash backend	36152	792
+ops_dashboard/deployment/INSTALL.md	doc-dash	9301	181
+ops_dashboard/deployment/gui-dashboard.service	dash deployment	1088	26
+ops_dashboard/docs/COMPONENTS.md	doc-dash	5713	82
+ops_dashboard/docs/F_BACKLOG.md	doc-dash	2467	46
+ops_dashboard/docs/G2_READINESS_VERDICT.md	doc-dash	4445	96
+ops_dashboard/docs/G2a_capacity_inventory.md	doc-dash	31276	295
+ops_dashboard/docs/G2b1_strategy_attribution.md	doc-dash	7081	42
+ops_dashboard/docs/G3_0_CONTROL_PLANE_INVESTIGATION.md	doc-dash	11481	146
+ops_dashboard/docs/G5_REDESIGN_PHASE_A.md	doc-dash	43447	271
+ops_dashboard/docs/G5_REDESIGN_PHASE_B.md	doc-dash	50777	447
+ops_dashboard/docs/G5_SIGNOFF_EVIDENCE.md	doc-dash	8033	124
+ops_dashboard/docs/G5e_DEPLOYMENT_PLAN.md	doc-dash	24049	391
+ops_dashboard/docs/SEEDING.md	doc-dash	4923	75
+ops_dashboard/docs/SOAK_EVIDENCE_TEMPLATE.md	doc-dash	3804	80
+ops_dashboard/docs/redesign/01_login_asset_spec.md	doc-dash	10487	169
+ops_dashboard/docs/redesign/01_login_gap.md	doc-dash	6042	85
+ops_dashboard/docs/redesign/02_dashboard_asset_spec.md	doc-dash	2668	33
+ops_dashboard/docs/redesign/03_strategies_asset_spec.md	doc-dash	4297	59
+ops_dashboard/docs/redesign/04_signals_asset_spec.md	doc-dash	10518	170
+ops_dashboard/frontend/static/alpine.min.js	js	44659	5
+ops_dashboard/frontend/static/components.js	js	8449	211
+ops_dashboard/frontend/static/htmx.min.js	js	48101	1
+ops_dashboard/frontend/static/style.css	stylesheet	438424	6813
+ops_dashboard/frontend/templates/alerts.html	html	2154	40
+ops_dashboard/frontend/templates/audit.html	html	37837	771
+ops_dashboard/frontend/templates/base.html	html	25131	235
+ops_dashboard/frontend/templates/capacity.html	html	3099	72
+ops_dashboard/frontend/templates/capital.html	html	3034	40
+ops_dashboard/frontend/templates/capital_risk.html	html	57342	1004
+ops_dashboard/frontend/templates/components.html	html	10871	223
+ops_dashboard/frontend/templates/config.html	html	34795	678
+ops_dashboard/frontend/templates/controls.html	html	33718	676
+ops_dashboard/frontend/templates/dashboard.html	html	24692	427
+ops_dashboard/frontend/templates/execution.html	html	46529	903
+ops_dashboard/frontend/templates/exposure.html	html	2175	36
+ops_dashboard/frontend/templates/holdings.html	html	43329	829
+ops_dashboard/frontend/templates/live_activity.html	html	46690	898
+ops_dashboard/frontend/templates/login.html	html	151863	145
+ops_dashboard/frontend/templates/logs.html	html	40386	773
+ops_dashboard/frontend/templates/orders.html	html	33588	650
+ops_dashboard/frontend/templates/pnl.html	html	5200	102
+ops_dashboard/frontend/templates/pnl_analytics.html	html	37949	765
+ops_dashboard/frontend/templates/positions.html	html	54476	1011
+ops_dashboard/frontend/templates/reports.html	html	1646	35
+ops_dashboard/frontend/templates/risk.html	html	2868	51
+ops_dashboard/frontend/templates/scanner_attribution.html	html	44482	814
+ops_dashboard/frontend/templates/services.html	html	40466	796
+ops_dashboard/frontend/templates/signals.html	html	32067	616
+ops_dashboard/frontend/templates/slippage.html	html	38260	729
+ops_dashboard/frontend/templates/statistics.html	html	2440	45
+ops_dashboard/frontend/templates/strategies.html	html	31755	580
+ops_dashboard/frontend/templates/strategy_health.html	html	42888	780
+ops_dashboard/frontend/templates/strategy_ranking.html	html	26271	522
+ops_dashboard/frontend/templates/trade_explorer.html	html	61718	1146
+ops_dashboard/frontend/templates/trade_logs.html	html	41915	839
+ops_dashboard/frontend/templates/vm.html	html	2409	45
+ops_dashboard/tests/_js_syntax.py	dash tests	3468	106
+ops_dashboard/tests/conftest.py	dash tests	58015	933
+ops_dashboard/tests/test_api_contract.py	dash tests	7620	169
+ops_dashboard/tests/test_auth.py	dash tests	6836	155
+ops_dashboard/tests/test_b1_typography_floor.py	dash tests	8395	171
+ops_dashboard/tests/test_b3_b4_spec_decisions.py	dash tests	9648	175
+ops_dashboard/tests/test_capacity.py	dash tests	5162	128
+ops_dashboard/tests/test_closure_screens04_08.py	dash tests	19587	346
+ops_dashboard/tests/test_db_reader.py	dash tests	6224	132
+ops_dashboard/tests/test_family_of_direction.py	dash tests	1610	30
+ops_dashboard/tests/test_freshness.py	dash tests	2558	57
+ops_dashboard/tests/test_g2b2_screens.py	dash tests	16546	345
+ops_dashboard/tests/test_g5a_components.py	dash tests	7675	144
+ops_dashboard/tests/test_g5b_reuse.py	dash tests	7038	133
+ops_dashboard/tests/test_g5c_analytics.py	dash tests	8531	164
+ops_dashboard/tests/test_g5d_operations.py	dash tests	8872	177
+ops_dashboard/tests/test_global_table_rule.py	dash tests	16196	280
+ops_dashboard/tests/test_isolation.py	dash tests	4169	103
+ops_dashboard/tests/test_nav.py	dash tests	3570	79
+ops_dashboard/tests/test_pipeline_state.py	dash tests	3527	89
+ops_dashboard/tests/test_s1011_chart_labels.py	dash tests	11991	232
+ops_dashboard/tests/test_s3_login_throttle.py	dash tests	8993	196
+ops_dashboard/tests/test_screen01_login.py	dash tests	9090	164
+ops_dashboard/tests/test_screen02_dashboard.py	dash tests	39254	722
+ops_dashboard/tests/test_screen03_strategies.py	dash tests	37349	651
+ops_dashboard/tests/test_screen04_signals.py	dash tests	12777	265
+ops_dashboard/tests/test_screen05_orders.py	dash tests	9935	217
+ops_dashboard/tests/test_screen06_positions.py	dash tests	43061	839
+ops_dashboard/tests/test_screen07_trades.py	dash tests	33043	633
+ops_dashboard/tests/test_screen08_capital_risk.py	dash tests	19397	376
+ops_dashboard/tests/test_screen09_pnl_analytics.py	dash tests	26693	530
+ops_dashboard/tests/test_screen10_slippage.py	dash tests	31557	623
+ops_dashboard/tests/test_screen11_execution.py	dash tests	48897	977
+ops_dashboard/tests/test_screen12_system_health.py	dash tests	57891	1151
+ops_dashboard/tests/test_screen13_audit.py	dash tests	33816	682
+ops_dashboard/tests/test_screen14_trade_logs.py	dash tests	34915	719
+ops_dashboard/tests/test_screen15_system_logs.py	dash tests	31671	687
+ops_dashboard/tests/test_screen16_config.py	dash tests	62435	1078
+ops_dashboard/tests/test_screen17_controls.py	dash tests	20215	366
+ops_dashboard/tests/test_screen17_export.py	dash tests	3960	82
+ops_dashboard/tests/test_screen18_live_activity.py	dash tests	51717	1065
+ops_dashboard/tests/test_screen19_strategy_ranking.py	dash tests	25198	559
+ops_dashboard/tests/test_screen20_strategy_health.py	dash tests	36870	805
+ops_dashboard/tests/test_screen21_scanner_attribution.py	dash tests	58277	1133
+ops_dashboard/tests/test_screen22_holdings.py	dash tests	54499	1088
+ops_dashboard/tests/test_strategy_score.py	dash tests	3970	107
+ops_dashboard/tests/test_strategy_tower.py	dash tests	7100	159
+ops_dashboard/tests/test_summary_bar.py	dash tests	1196	29
+ops_dashboard/tests/test_trading_modules.py	dash tests	4159	102
+reports/__init__.py	empty marker	0	0
+reports/crash_test/day5_master_report.md	doc-reports	3961	98
+reports/crash_test/day6_ct159_final.md	doc-reports	4592	125
+reports/crash_test/handoff_day5.md	doc-reports	2994	62
+reports/daily_report.py	reports	84776	1946
+reports/daily_trade_review.py	reports	151981	2924
+reports/output/.gitkeep	reports	36	1
+reports/signal_status.py	reports	7742	156
+reports/style_constants.py	reports	7553	118
+reports/weekly_patterns/patterns_2026-06-03.md	doc-reports	213	8
+scripts/agy_runner.py	scripts	7854	245
+scripts/capture_metrics_baseline.py	scripts	12277	359
+scripts/check_vm_state.py	scripts	8276	202
+scripts/disk_monitor.py	scripts	6418	212
+scripts/gemini_data_integrity_check.py	scripts	13008	393
+scripts/gemini_log_review.py	scripts	12467	341
+scripts/gemini_premarket_brief.py	scripts	10080	309
+scripts/gemini_trade_coach.py	scripts	10322	307
+scripts/gemini_watchman.py	scripts	13764	388
+scripts/gemini_weekly_patterns.py	scripts	6246	209
+scripts/generate_screened_stocks_csv.py	scripts	13497	357
+scripts/healthcheck_server.py	scripts	14364	326
+scripts/liveness_probe.py	scripts	15115	313
+scripts/monitoring_canary.py	scripts	17226	354
+scripts/reconstruct_excursions.py	scripts	24912	538
+scripts/system_manager.py	scripts	65628	1355
+scripts/trade_journal.py	scripts	6461	180

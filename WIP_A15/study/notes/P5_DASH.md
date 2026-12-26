@@ -720,3 +720,31 @@
 - DB-S171 FACT: the detail view has eight stages; Risk and Capital are always gaps; request / decision / output, latencies and all orders of
   the trade (L627-737). The retention gap text (screener_results 90 d, reconciliation_log 180 d, webhook_audit 90 d, fm_ledger 365 d)
   matches scripts/db_retention.py L59-69. Export: ten approved columns, then severity and reference id (L776-792).
+### pipeline_state.py (154), strategy_meta.py (89), FULL READ
+- DB-S172 FACT: pipeline = 13 stages with fixed semantic colours (Received ORANGE, Validated GREEN, Duplicate PURPLE, Rejected RED, risk /
+  capital rejected ORANGE, orders created BLUE, placed / filled GREEN, SL hit ORANGE, TGT hit GREEN, manual exit GRAY, closed GREEN), a
+  zero count is GRAY, the freshest stage within 90 s gets an "active" ring (L39-84, L118-143); rejected = webhook rejects minus stored
+  duplicates (L96); halt rail = kill-switch row (L145-152). FACT + INTERPRETATION (point for AUDIT): the rule "FAILURES STILL WIN ...
+  RED" (L77-81) can never fire, because build_pipeline passes 0 failures for every stage (L102-116).
+- DB-S173 CORRECTION to DB-S138 (a): since 18-Aug the card colour uses no clock (L11-16), so freshness.py's docstring "drives GRAY-vs-RED on
+  pipeline cards" (freshness.py L5) is HISTORICAL; the missing holiday awareness affects the poll cadence, the phase badge, the
+  expected_activity flag and the ring only.
+- DB-S174 FACT: strategy_meta.py documents three different "trade type" functions in the code base (strategy intent; trade product in
+  analytics_period; product label in db_reader) and uses the strategy intent for screens 19 and 20 (L22-34) (compare DB-S079, DB-S135);
+  its measured counts (16 files, 13 INTRADAY, 3 DELIVERY) match the tracked YAML files.
+### strategy_score.py (108), capacity.py (327), FULL READ
+- DB-S175 FACT: scorecard badge per strategy: GRAY when disabled; RED when silent while activity is expected (last signal older than 120 min
+  or none today), failed orders >= 3, trailing losses >= 3, net P&L <= -500; else YELLOW for silence over 90 min in the entry window, win
+  rate below 40 % with at least 3 decided trades, 1 failed order, or position capacity >= 90 %; else GREEN; every non-green badge lists its
+  reasons (L38-108). gui_config.yaml scorecard / silence L17-30 carries the same numbers as the defaults. INTERPRETATION (point for
+  AUDIT): with no holiday awareness (DB-S138) every enabled strategy turns RED on a weekday market holiday; whether infrequent
+  delivery strategies are judged by the same intraday silence limits is checked in strategy_tower.
+- DB-S176 FACT: capacity screen = 8 widget rows + 6 groups (29 rows covering the "30 inventory keys", one row holds two keys): quotas with
+  used / limit / remaining, status OK, WARNING at 80 %, BREACH at used >= limit, AWAITING without opening capital; config-only rows say
+  "live counter in-process only" and never invent a live value; queue depth only from /health; delivery rows INERT when
+  force_intraday_only (L30-86, L134-319). Static check: every system_config key the capacity rows read exists in the tracked file.
+- DB-S177 INTERPRETATION (points for AUDIT): (a) used = limit reads BREACH, although a count equal to the cap is the normal full state (the
+  engine's own comparison belongs to its topic); (b) the "Entry Window" row prints 10:00-15:00 but its INSIDE status runs to 15:17
+  (L209-213 with freshness.in_entry_window), so between 15:00 and 15:17 the row reads INSIDE outside its printed window.
+- DB-S178 FACT: controls.py's "Simulation Mode" uses the live mode, else a top-level "mode" key of system_config, which the tracked file does
+  not have, so it reads UNKNOWN when the control plane does not answer (controls.py L332-336) (adds to DB-S141).

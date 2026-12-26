@@ -304,3 +304,61 @@ test quality); the rest is inventory. Line numbers are those of the snapshot fil
 - DP-S086 HISTORICAL (UNPUSHED_LEDGER.md L3354-3560, 02-Sep-2026): all 22 screens approved on local renders, "NO screen is VERIFIED LIVE"; the redesign was merged and
   pushed 02-Sep 23:39 IST and lies in the deployed work tree; the running gui-dashboard service keeps the old pages until Rama restarts it
   ("OWED"). Whether that restart took place is looked up below; otherwise UNKNOWN / NOT ESTABLISHED.
+- DP-S087 FACT + INTERPRETATION (point for AUDIT, completes DP-S073 b): "Started At" on screen 12 receives the raw systemd text (host_reader.py L166-169, example in its own
+  comment "Fri 2026-08-15 08:15:19 IST") and the page prints characters 11 to 19 of it (services.html L627, L676-677), which gives "-15 08:1" instead of a
+  time. The page's function fits only ISO stamps; the screen-12 tests feed ISO stamps (test_screen12_system_health.py L345, L518, L602, L668, L681).
+## audit.html (771), screen 13
+- DP-S088 FACT: six cards, six filters with Apply (an "applied" copy, so a refresh keeps the applied filters, L469-501), nine-column table with drag and paging,
+  details with OLD / NEW value, four-stage timeline (only "Applied" measured), category donut, events over time with four range buttons that also set the date
+  filter (L507-517), top users ("process" badge), retention overview ("NOT INSTRUMENTED" retention period), critical changes, live export with the applied
+  filters. Cells are escaped (esc, L567-571). User, source and status gaps are printed as NOT INSTRUMENTED with a reason (L574-592).
+- DP-S089 FACT + INTERPRETATION (points for AUDIT): (a) a configuration key that was added or removed has one empty side in the diff (services/audit.py L175-191), and the
+  page then prints "NO OLD/NEW VALUE RECORDED - This record is not a configuration value change, so the system stores no before/after pair for it"
+  (L237-243), which is wrong for such a record and hides the side that is known; (b) the card CONFIGURATION CHANGES counts only the category
+  "Configuration", while a changed setting under system.risk, system.capital, scoring, entry_gate, alerts and others is filed as Risk, Capital, Strategy or
+  Service (services/audit.py L69-108, L453-454), so a changed risk limit does not count as a configuration change; (c) each source is read up to
+  2,000 rows (config 200, oldest first) without a notice, while the header prints "(N matching)" (L117; DB-S092, DB-S170); (d) the range starts and ends on the
+  browser's UTC date (toISOString, L510-513), so from 00:00 to 05:30 IST the default window ends yesterday and today's records are missing; the server's own default
+  (IST date) is overridden; (e) the export link's tooltip counts all records of the window (total_records) although it exports the filtered view (L424);
+  (f) the service's note that a snapshot stamp is "when the system OBSERVED the configuration" says it is stated on the screen (audit.py L24-27, L497-500), but the page
+  prints neither data.note nor kpi_note; it is visible only in the Detail line of a chosen record; loadError is not shown.
+## trade_logs.html (839), screen 14
+- DP-S090 FACT: six cards with a base for every percentage, nine filters, ten-column event table, trade timeline and replay of the measured stages only, details with three
+  tabs (raw = the derived event record itself, L281-285), event-type counts with NOT INSTRUMENTED for Risk / Capital Passed, severity, search, retention,
+  critical changes, auto-recovery, recent errors, live export. Text goes through x-text (no HTML injection of stored text).
+- DP-S091 FACT + INTERPRETATION (point for AUDIT, important): the filters "Event Type" and "Status" offer only "All Event Types" / "All Statuses": the page fills
+  each list from filters.options[key] (L534-541, L605), and the service returns options for strategy, symbol, direction and trade_type only
+  (services/trade_logs.py L417-420), although it accepts both filters (L290-292) and sends the two lists under other names (event_types, statuses, L411, L414). Two of the
+  nine approved filters cannot be used from the page. The screen's test checks that the nine filters exist, not their options
+  (test_screen14_trade_logs.py L387-390).
+- DP-S092 FACT + INTERPRETATION (points for AUDIT), screens 14 and 15: (a) the request is built from the live input fields (this.f, trade_logs L588-592, logs L563-567), so a value
+  typed or chosen but not applied takes effect at the next automatic refresh, without the page number going back to 1, and is in the export link at once;
+  screen 13 keeps an applied copy; (b) default window on the UTC date as in DP-S089 d (trade_logs L581-584, logs L556-559); jobs declared between 00:00 and
+  05:30 IST fall outside the default window until 05:30; (c) no loadError; a failed detail request leaves "Select an event with a Trade ID ..." without a message
+  (trade_logs L663-665, logs L669-672); (d) trade logs: up to 8,000 rows per source are read without a notice (DB-S095), and the over_time series is computed and
+  not drawn; (e) "SUCCESSFUL TRADES" means closed without an error event (DB-S167) and the page gives no definition.
+## logs.html (773), screen 15
+- DP-S093 FACT: six cards with bases, five drop-down filters and five "contains" searches (Error Code disabled with the reason), event-type chips with NOT INSTRUMENTED for the
+  types without a source, eight-column table, details, four-stage timeline ("Duration NOT INSTRUMENTED"), error and recovery panels, services list of ten names
+  with event counts, severity donut, Trading Impact declared NOT INSTRUMENTED, dependencies from screen 12, replay of recorded neighbours, retention, live export.
+- DP-S094 FACT + INTERPRETATION (points for AUDIT): (a) the scan line prints "N log file(s) read, N lines parsed" with the skipped counts (L609-616) but not that only the last 2,000 lines
+  of each file are read (DB-S036, DB-S165), so counts, percentages and "Total events" look like whole-day figures; (b) after a severity or event type is chosen
+  its list offers only that value, because these two option lists come from the filtered rows (services/system_logs.py L322-324, L356-357), while the others come from
+  all rows; (c) "Broker Connector" and "VM" stay without a status even when screen 12 has values (DB-S164).
+## Checks across the pages
+- DP-S095 FACT: escaping of stored text in HTML-built cells: execution, services, audit and logs use an esc() function; orders (L478-496), positions (L913-956), trade
+  explorer (L1052-1089) and slippage (DP-S067) put symbols, strategy names, ids and statuses into the cell HTML unchanged. Recorded as a program fact
+  only; its effect is not assessed (D-07 and the direction's limits).
+- DP-S096 FACT: rows are capped on more screens than say so: a notice exists on signals (500), slippage, execution and P&L analytics; positions (trading.py L294), trade
+  explorer (L521), audit, trade logs, system logs, capital and live activity cap rows without one (DP-S016, DP-S071 b, DP-S077 a, DP-S089 c, DP-S092 d, DP-S094 a).
+  Point for AUDIT.
+- DP-S097 FACT: live pipeline on screen 18: Validation = signals received today less duplicated and expired; Risk = validated less risk rejections; Capital = that less capital
+  rejections (db_reader L3865-3943). So "Risk" and "Capital" count signals not rejected there; signals rejected for other reasons (score,
+  gate, queue) and signals still waiting stay in both numbers. The page shows the names only.
+- DP-S098 FACT, template inventory (answers DB-S008): 33 files = 29 mapped screens + dashboard, login, base and components (macros). FACT: htmx.min.js is loaded by
+  base.html L149, but no template contains an hx- attribute; the pages work with Alpine and fetch. The library facts for the inventory: htmx version string 1.9.12, 48,101
+  bytes; Alpine version string 3.14.1, 44,659 bytes. Third-party status is stated by the repository itself (test_isolation.py L80 "minified libs"; G5 documents
+  "self-hosted Alpine+htmx, no CDN"); where they were downloaded from is UNKNOWN / NOT ESTABLISHED. Their implementation was not studied.
+- DP-S099 FACT, answer to DP-S086: no later record of a gui-dashboard restart was found in PATHS.md, docs/SYSTEM_MAP.md, UNPUSHED_LEDGER.md or the files of docs/audit that name the
+  unit; the newest status line still says "RAMA OWES sudo systemctl restart gui-dashboard" (PATHS.md L14, 02-Sep-2026). Whether the redesigned pages were ever served
+  is UNKNOWN / NOT ESTABLISHED. HISTORICAL: the ledger's own statement "Every approval to date was a LOCAL render".

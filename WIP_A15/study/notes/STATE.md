@@ -22,3 +22,10 @@
 - 14:05 IST: part 4 complete (ops/ 14 of 14, CT-S001..S043, CT-P001), checkpoint f3d1f8e7.
 - Next: part 5, dashboard backend (46 files, 20,692 lines) + ops_dashboard/deployment/gui-dashboard.service (26). Notes in
   notes/P5_DASH.md, prefix DB. Order: small files, app.py, auth.py (mechanism names/locations only), config, readers, api, services.
+About 14:16 IST (first written as 14:25 without a time check; corrected 02:35 IST 27-Dec): part 5 api complete (14 of 14 api files; DB-S105..S135), checkpoint a58547cf. Next: 22 services files (order: freshness,
+summary_bar, operations, pipeline_state, strategy_meta, strategy_score, capacity, controls, audit, system_health, system_logs, trade_logs,
+then analytics_period, config_view, execution_analytics, holdings, live_activity, scanner_attribution, slippage_analytics, strategy_health,
+strategy_ranking, strategy_tower). Part-6 checks noted: screen 06 filtering (DB-S126), audit ref_id stability (DB-S132).
+02:31 IST 27-Dec-2026 (checked against the pypi.org Date header): resumed after an API error stopped the turn at about 14:18 IST 26-Dec.
+Model switched to Opus 5.6 as Rama's 26-Dec 13:04 IST rule says (5.5 only until midnight IST); tools/ckpt.sh now writes the Opus 5.6
+co-author line. Continuing with the services files, notes from DB-S136.

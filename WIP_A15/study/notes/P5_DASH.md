@@ -558,3 +558,58 @@
   compute it differently: trade type (strategy intent vs order product, DB-S079), strategy health score (G5c 5-value vs screen 20
   composite), scanner quality score (G5c three-factor vs screen 21 four-component), slippage tolerance (DB-S114), and today-scoped vs
   period-scoped P&L, slippage, execution and trades.
+## services/ (22 files)
+### freshness.py (187, FULL READ)
+- DB-S136 FACT: IST = UTC + fixed 05:30 (no zoneinfo; reason given: the Windows dev box) (L8-17); weekday = gui_config market_clock
+  active_weekdays, default 0-4 (L49-52); market open 09:15-15:30 inclusive, entry window for "activity expected" = entry_start 10:00 to
+  eod_squareoff 15:17 inclusive (L55-68); phase() labels WEEKEND, PRE_OPEN, OPEN_PRE_ENTRY, ENTRY_WINDOW (10:00 to entry_end 15:00),
+  POST_ENTRY (15:00-15:17), SQUAREOFF (15:17-15:30), POST_CLOSE (L71-92); poll interval 5 s while the market is open, else 60 s (L100-102,
+  defaults); naive timestamps are read as IST (L117-136); age never below 0 (L139-145).
+- DB-S137 FACT: resolve_period: today = one day, week = trailing 7 days (today-6 .. today), month = trailing 30 days (today-29 .. today),
+  custom = the two dates when both have the YYYY-MM-DD shape (swapped if reversed), anything else = today (L148-174). Compare DB-S128:
+  the trade-explorer default covers 31 calendar dates.
+- DB-S138 INTERPRETATION (points for AUDIT): (a) no exchange-holiday awareness: on a weekday market holiday the GUI treats the market as
+  open and entry stages as expected (the engine has utils/holiday_guard.py, the Control Tower skips non-trading days, CT notes); (b) "entry
+  window" has two meanings in one file (10:00-15:17 for expected activity, 10:00-15:00 for the phase label); (c) at 15:30 exactly the
+  market is open by market_is_open but the phase is POST_CLOSE, and at 15:17 the entry window is open while the phase is SQUAREOFF.
+### summary_bar.py (62, FULL READ)
+- DB-S139 FACT: header bar = session mode (PAPER / LIVE shown as data), broker / account identity from the account roster file (type and place
+  only: config/accounts.csv) with fallback to the session row, trader liveness, kill switch (halted = SOFT_KILL or HARD_KILL), phase, counters
+  (received, validated, trades today, open positions, net P&L = capital_usage realized_pnl_today, realized loss, opening capital, profit
+  factor) (L17-62). Its docstring says the bar "cannot disagree" with the detail views because the sources are the same (L5-7).
+  INTERPRETATION (point for AUDIT): the P&L screen uses pnl_summary_today, a different basis (DB-S060, DB-S087), so equality is not
+  guaranteed by construction.
+### operations.py (145, FULL READ)
+- DB-S140 FACT, build_controls_summary: "read_only": True, and "future_controls": available False, "no write path exists (L4)" (L45-70),
+  while api/operations.py accepts POST /api/controls/action since 17-Aug (DB-S109): the summary's statement is out of date (point for AUDIT).
+  Trade-type label: force_intraday_only True -> "Intraday Only", else from trade_type (L37-43; system_config L142 force_intraday_only
+  false, L149 trade_type BOTH, so "Both" at the snapshot).
+- DB-S141 FACT + INTERPRETATION (point for AUDIT): the Telegram switch shown is alerts.telegram_enabled (operations.py L53; controls.py L293,
+  L327-329), but the tracked system_config.yaml has alerts.telegram.enabled (L386-387, true) and the engine reads that key
+  (alerts/telegram_notifier.py L81-100). The key the GUI reads is absent, so the summary shows None and the controls screen's alert_status
+  is "UNKNOWN" whatever the switch says.
+- DB-S142 FACT: build_trade_logs (period default week; trades_in_range filtered by strategy, then scanner and exit_reason in Python; system
+  score, reconciliation actions; drill note to /api/logs?id=<trade_id>) (L77-101); build_activity merges up to 30 signals, 30 orders, all
+  closed trades of today, the 15 newest system events of ANY day (recent_events has no date filter, db_reader L644-652), RELEASE_USED
+  ledger rows among the 25 newest, and an active kill switch; rows without a time are dropped and the merge is sorted by the time text
+  (L111-145). INTERPRETATION (point for AUDIT): "today" feed can carry older system events; text sorting needs one time format across
+  five sources (not verified).
+### controls.py (403, FULL READ)
+- DB-S143 FACT: screen 17 payload = configuration (always) + live runtime from the control plane (control_client.get_status); live only when
+  available and HTTP 200; "never fall back to the config value as though it were runtime truth" (L8-20). Strategy rows: configured_enabled
+  = YAML value, live_enabled = live state, order intraday, delivery, shadow last (Rama, 01-Sep), label = display_name (L49-96). FACT
+  (static check of config/strategies/*.yaml): 16 files, 13 intraday (one of them the shadow pb01_breakout_retest, enabled false) and 3
+  delivery; 3 display names differ from the title-cased key, as the comment says.
+- DB-S144 INTERPRETATION (points for AUDIT): (a) live_states.get(name, cfg_enabled) shows the configured value as live when the running
+  process does not report that strategy (L71), against the rule in L17-20; (b) enabled_count mixes live and configured values when the
+  plane is unreachable (L243-244), while the tile is labelled active strategies.
+- DB-S145 FACT: limits (L144-209): three mode-specific (max_concentration_pct, max_position_value_pct, daily_loss_limit_pct with delivery_*
+  siblings), two global (max_daily_trades, max_open_positions), "Minimum Eligible Score" from v3_chain.min_pass_score, "Max Qty (Lots)"
+  NOT INSTRUMENTED. INTERPRETATION (point for AUDIT): v3_chain is the shadow chain whose thresholds "do NOT gate" (system_config.yaml
+  L573-574, L608-609), while the live threshold is config/scoring_weights.yaml L22 min_pass_score, which screens 04 to 07 use first
+  (config_reader L118-147); both are 60 at the snapshot, so the display is right today and could diverge without warning.
+- DB-S146 FACT: readiness tiles: Broker always UNKNOWN (isolation), Database READY when a read works, Services READY when the control plane
+  answered, Capital READY when live limits carry a daily-loss limit, Risk READY only with the kill switch INACTIVE (L99-141). Control
+  history = the first 12 rows of audit.build_audit(cfg) with no category filter (L246-252), and "last control change" = the newest of
+  them (L35-46, L325). POINT TO CHECK in audit.py: whether these are control actions or any audit events. Export: 5 sheets, None exported
+  as "UNAVAILABLE" (L341-403).

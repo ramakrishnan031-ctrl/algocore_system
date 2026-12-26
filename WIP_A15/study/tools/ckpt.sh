@@ -12,7 +12,7 @@ cd $C; git pull -q --ff-only origin wip/a15-topic
 mkdir -p $D/tools; cp -r $W/ev $W/root $W/notes $D/; cp $W/tools/*.py $W/tools/*.sh $W/tools/*.txt $W/tools/*.tsv $D/tools/ 2>/dev/null || true
 git add -A $D
 if git diff --cached --quiet; then echo "NOTHING NEW"; else
-git -c user.name=ramakrishnan031-ctrl -c user.email=262713732+ramakrishnan031-ctrl@users.noreply.github.com commit -q -m "$1" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git -c user.name=ramakrishnan031-ctrl -c user.email=262713732+ramakrishnan031-ctrl@users.noreply.github.com commit -q -m "$1" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 git push -q origin wip/a15-topic; fi
 echo "REMOTE $(git ls-remote origin refs/heads/wip/a15-topic | cut -c1-40) LOCAL $(git rev-parse HEAD)"
 mkdir -p $P; cp -r $W/ev $W/root $W/notes $W/tools $P/

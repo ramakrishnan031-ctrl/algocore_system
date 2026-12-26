@@ -15,3 +15,7 @@
   output/.gitkeep (1) read in full: notes/P2_REPORTS.md (RP-S001..S082). Cross-checks cited: core/state_store.py get_today_closed_pnl
   (exit-date basis), cron line L114-115, cron_registry L530-574. Checkpoint e2298097 (DTR notes).
 - Next: part 3, the 17 scripts (list from tools/a15_paths_from_index.txt + cat.tsv).
+- Part 3 complete: the 17 scripts (6,388 lines) read in full: notes/P3_SCRIPTS.md (SP-S001..S185, corrections SP-S095, SP-S165).
+  Checkpoint c05f91e4. Cross-checks cited outside A15: core/market_windows.py L263-266, capital/kill_switch.py L315-328, main.py L2180,
+  L2260, L3930, L4074; core/schema.sql strategy_metrics; core/analytics_schema.sql candles.
+- Next: part 4, ops/ (14 files).

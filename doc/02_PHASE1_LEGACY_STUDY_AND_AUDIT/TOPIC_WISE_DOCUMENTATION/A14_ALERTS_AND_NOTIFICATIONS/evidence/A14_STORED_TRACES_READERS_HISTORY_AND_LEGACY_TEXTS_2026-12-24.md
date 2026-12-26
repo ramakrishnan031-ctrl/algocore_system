@@ -1,8 +1,8 @@
 # A14 evidence: stored traces of alerts, their readers, the history of A14's files and dated legacy texts
 
-**Status:** DRAFT — evidence for the A14 STUDY. Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3). ChatGPT's review is recorded in the Topic Completion Register, entry A14.
+**Status:** APPROVED — evidence for the A14 STUDY, approved by Rama on 2026-12-26 with the A14 topic package (Decision Register, D-75). Checked by Claude against its sources in a separate pass; no independent helper checked it (D-74, D3); passed, with the STUDY, by ChatGPT's step-5 review (25-Dec-2026).
 **Date:** 2026-12-24
-**Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A14 opening commit was verified (D-74).
+**Revision history:** First version, 2026-12-24: written by Claude from static reading of the fixed baseline after the A14 opening commit was verified (D-74). Approved by Rama on 2026-12-26 with the A14 topic package (Decision Register, D-75): status marked APPROVED; content unchanged.
 **Purpose and scope:** What an alert leaves behind and for how long, who reads it, which alert functions are declared but not connected, the git history of A14's files, and dated legacy texts that speak about real runs (question groups 5, 8 and 9 of the A14 opening direction). The readers belong to other topics; only what they take from A14 is described.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, read on 24-Dec-2026 as text only, with its git history. No file was run, imported or tested; no service was contacted.
 **Related documents:** `A14_SEND_PATH_AND_SETTINGS_2026-12-24.md` (section 0: labels, short names, placeholders); the other A14 evidence files; the approved records of A02, A03, A12, A15's index entry, A16, A17 and A20, named where they already hold a point.

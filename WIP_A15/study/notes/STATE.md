@@ -31,3 +31,8 @@ Model switched to Opus 5.6 as Rama's 26-Dec 13:04 IST rule says (5.5 only until 
 co-author line. Continuing with the services files, notes from DB-S136.
 02:44 IST 27-Dec-2026: part 5 complete (backend 46 files + gui-dashboard.service; DB-S001..S214). Next: part 6 (33 pages + components.js functional read;
 19 dashboard docs + 4 dated reports historical read; 49 tests intent read; inventory items; 2 third-party JS files). Notes in notes/P6_PAGES.md, prefix DP.
+03:13 IST 27-Dec-2026: part 6 complete (DP-S001..S150): 33 pages + components.js, 23 documents, 49 tests (intent), inventory items. All 230 files are read or inventoried.
+Corrections found by the new text-only name check (tools/sqlnames.py): DB-S219/S220 (last successful order always empty) and SP-S154/S155 (trade journal MFE always empty).
+Next: inherited items (269 owner rows + 7 A11 handoff rows, 31 OIR, 60 AFR, 114 owner-text records) mapped to the notes; handoff map; coverage ledger; then the STUDY.
+METHOD EVENT (between 03:09 and 03:13 IST): one throwaway check loaded the TEXT of core/schema.sql and core/analytics_schema.sql into an empty in-memory SQLite of my own to test names. It is not used as
+evidence, its script was deleted, and it was replaced by tools/sqlnames.py, which only reads text. To be stated in the package.

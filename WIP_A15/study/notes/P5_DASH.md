@@ -680,3 +680,43 @@
 - DB-S161 FACT: throughput = hourly sums of per-minute signals, entry orders and entry fills (L818-873); the export has 8 sheets with
   "NO DATA" / "NOT INSTRUMENTED" words for gaps (L1032-1124). Disk thresholds differ from the Control Tower's 85 / 95 % (CT notes)
   (point for AUDIT, with DB-S032).
+### system_logs.py (632, FULL READ)
+- DB-S162 FACT: screen 15 merges four sources over a date window (default last 7 dates): the dated JSON logs through log_reader (level,
+  logger, message), system_events (event type), cron_heartbeat (status), reconciliation_log (recovery) (L281-302). Service = a documented
+  prefix mapping of the logger name onto the ten approved service names, else "—" (L71-106); level map DEBUG and INFO -> Info. Error code,
+  resolution and trading impact are declared not instrumented; the debug log (plain text) is not parsed (L360-389).
+- DB-S163 FACT + INTERPRETATION (point for AUDIT): the type list calls five event types instrumented (three from system_events, two from
+  reconciliation_log), so six are not (L46-59), while the gap text says "eight of the eleven approved types have no source" (L366-370) and
+  the header says only three are evidenced (L14-17). "RECOVERY" is mapped but never written (DB-S160).
+- DB-S164 FACT + INTERPRETATION (point for AUDIT): the panel reads health["broker"]["status"] for "Broker Connector" and vm["status"] for the
+  VM dependency (L403, L435-438, L454-460), but system_health returns no "status" key in either block (its _broker_health keys are
+  broker_status, login_status, token_status, ...; _vm_health has only per-metric dicts), so both are always shown as not instrumented /
+  UNKNOWN even when the values exist.
+- DB-S165 INTERPRETATION (point for AUDIT): because log_reader returns only the last 2,000 lines of each day file (DB-S036), the KPI counts,
+  severity percentages and donut describe those tails, not the days, with no truncation notice in log_scan; and the detail and replay
+  routes rebuild the list, so a log row's ref_id (its position in the tail) can point at another line once today's file grows, against
+  the comment "always addresses the row the operator actually clicked" (L529-535, L594-610).
+- DB-S166 FACT: every screen-15 build also runs the whole screen-12 build for its health panel (L329, L443-463), including the engine
+  probe and the systemctl calls. Export: eight approved columns + reference id, gaps written as NOT INSTRUMENTED (L617-632).
+### trade_logs.py (792, FULL READ)
+- DB-S167 FACT: screen 14 derives events from stored timestamps on signals, screener_results, trades and orders, because no trade-event table
+  exists; thirteen approved event types, of which "Risk Passed" and "Capital Passed" are declared unmeasurable (a passing gate writes no
+  row) (L8-46, L422-448). Severity: rejection Error (kill switch Critical), SL hit Warning, TGT hit Info, order failed / rejected Error,
+  partial fill Warning (L148-282). KPI: "successful" = closed trades without an error event, "failed" = trades with an error event;
+  warnings / errors count events (L358-388). INTERPRETATION (point for AUDIT): "successful" includes losing trades (an SL hit is only a
+  Warning), so the card can be read as a win rate.
+- DB-S168 FACT (static check of literal extra={...} dicts in non-test code): 14 modules (12 in orders/, broker/order_monitor.py,
+  capital/fund_manager.py) put a signal_id, trade_id or order_id into log calls, and none under signals/, screening/ or v3_chain/ does, as
+  the module docstring says; so signal-path lines do not reach trades_<date>.log.
+- DB-S169 FACT + INTERPRETATION (point for AUDIT): every signal status beginning with GATE_ is emitted as "Signal Rejected" / Error (L178-182),
+  while the engine's GATE statuses are GATE_WAITING and GATE_RELEASED_PRICE_HIT / _TIMEOUT / _QUOTE_UNAVAILABLE
+  (screening/entry_gate.py L295-312, L501-506) and the dashboard's own funnel counts GATE_* as accepted (db_reader L666-680); the detail
+  panel's verdict (L678-681) does not list GATE_ as rejected either. Also: QUEUE_FULL, PLACEMENT_FAILED, TIMEOUT, DUPLICATE and EXPIRED
+  are not shown as rejections here, but are "rejected" / "duplicated" / "expired" on the other screens.
+- DB-S170 FACT + INTERPRETATION (point for AUDIT): the pinned "Critical Changes" takes audit._config_changes, which returns changes oldest
+  first (snapshots ordered ascending, db_reader L3344), and stops at the first 8 risk / capital / control / strategy changes (L553-582),
+  so with more than 8 changes in the window the newest are left out; screen 13 sorts newest first before cutting. Also the reader reads
+  at most 200 snapshots in ascending order (db_reader L3325, L3344), so a very long window loses its newest ones.
+- DB-S171 FACT: the detail view has eight stages; Risk and Capital are always gaps; request / decision / output, latencies and all orders of
+  the trade (L627-737). The retention gap text (screener_results 90 d, reconciliation_log 180 d, webhook_audit 90 d, fm_ledger 365 d)
+  matches scripts/db_retention.py L59-69. Export: ten approved columns, then severity and reference id (L776-792).

@@ -186,3 +186,121 @@ test quality); the rest is inventory. Line numbers are those of the snapshot fil
 - DP-S057 FACT + INTERPRETATION (point for AUDIT): "Live data connected" with a green dot is fixed text on holdings (L515), scanner_attribution
   (L478), strategy_health (L480) and strategy_ranking (L306); on live_activity it follows only the page's own live / paused switch (L517).
   It is shown whether or not data arrived.
+## strategy_ranking.html (522), screen 19
+- DP-S058 FACT: six KPI cards, five ranking modes, filters (range today / week / month / custom, trade type = the strategy YAML's intent,
+  direction), 16-column table, score weights, trend counts, winners / losers, insights, export with the same parameters.
+- DP-S059 FACT + INTERPRETATION (point for AUDIT): the lists are headed "TOP WINNERS TODAY" and "TOP LOSERS TODAY" (L267, L278), but their data
+  is "net P&L over the filtered window" (strategy_ranking.py L346-357), so for week, month or custom the heading is wrong.
+## strategy_health.html (780), screen 20
+- DP-S060 FACT: six clickable KPI cards, 12-column table with a serial number (01-Sep-2026 ruling), status guide, score weights, trend, two
+  panels declared without a source (health timeline, recent health events), silence setting, rejection donut, signal and trade activity,
+  warnings, export. The silence choice changes only the view, and the page says so when it differs from the configured rule (L332-365).
+- DP-S061 INTERPRETATION (point for AUDIT, with DP-S029): this page states the real rule ("no signal for more than" 2 hours, from
+  gui_config.silence), while the legends of screens 03 and 04 say "No signal entire day".
+## scanner_attribution.html (814), screen 21
+- DP-S062 FACT: six KPI cards, 15-column table with the Scanner column back since Rama's ruling of 01-Sep-2026 (it replaced his 16-Aug
+  ruling, L11-25), activity, ranking tabs, trend, quality gauge, funnel with a carry-over note, rejection donut, profit cards, mapping
+  panel with links that open each scanner's outside web page in a new tab (L437-440), export. No filters by design.
+- DP-S063 FACT (minor points for AUDIT): two comments still describe the earlier arrangement ("Scanner REMOVED", L511; "the whole reason the
+  duplicate Scanner column was removed", L645-646); "Signals Last 7d" (L199) counts eight calendar days (DB-S209 a).
+## pnl_analytics.html (765), screen 09
+- DP-S064 FACT: period buttons, compare with the previous period, filters (strategy, symbol, trade type, direction), KPI row, summary table with
+  totals (page kept at refresh), equity curve gross / net labelled realized only, drawdown with "Reported as unavailable rather than as
+  ₹0.00", best / worst, two heat maps, attribution pie of absolute shares, three rankings, recent risk events, row-cap warning (L376).
+- DP-S065 FACT + INTERPRETATION (points for AUDIT): (a) the "Yesterday" button takes the browser's UTC date minus 24 hours
+  (Date.now() - 86400000, toISOString, L527-529), so between 00:00 and 05:30 IST it selects the day before yesterday, although the comment says it goes
+  "through the SAME IST resolver" (L42-44, L477-478); the same code stands in screens 10 (L533) and 11 (L608); on a Monday it selects Sunday;
+  (b) the panel "Recent Risk Events" reads /api/alerts (L442-454, L497-506), a source without a tracked writer (DB-S160, DP-S016), so it can only
+  read "No risk events recorded", and its "View all" link opens /audit, another source (L443);
+  (c) five export buttons are closed (DP-S006) while the line beside them reads "exports the N filtered trade(s) in view" (L464, L519-522);
+  (d) missing values shown with the shared money() print ₹0.00 (Gross, Charges, Net before the first load or after a failed one, L62-64; DP-S004).
+## slippage.html (729), screen 10
+- DP-S066 FACT: budget line (mode, fraction, cap, ceiling, source), KPI counts whose unmeasured part is named, filters, 14-column drag table,
+  rankings, five price buckets always listed, trend line that breaks at gaps, R:R panel with two measures under their own names, impact
+  panel labelled as a counterfactual with its number of rows, donut, status guide, five live export buttons, row-cap warning, loadError shown.
+- DP-S067 FACT + INTERPRETATION (points for AUDIT): (a) the comment says "A missing value is a DASH, never 0.00" (L569), but Potential / Actual P&L and
+  P&L lost use the shared money() (L386-390) and "Impact on P&L" uses "|| 0" (L371), so a missing value prints ₹0.00;
+  (b) table cells go in as HTML without escaping (cell() returns r[k] as text for x-html, L184, L484-497), while screens 11, 12 and 15 escape (esc());
+  strategy and symbol names come from the database; (c) "Total Orders" counts completed trades (DB-S198 b) and no text on the page says so.
+## execution.html (903), screen 11
+- DP-S068 FACT: bands printed ("fast up to 2 s, moderate up to 5 s, slow above" of the TOTAL delay, fixed text L57 and fixed limits L632-633, equal to the
+  service's constants), KPI row with the measured count and basis, filters with delay band and trade state kept apart, 17-column table in six groups,
+  three rankings (UNKNOWN trade type shown as its own row), donut over measured rows, delay summary with "not instrumented" rows, seven newest
+  warnings, throughput and delay charts, live exports, row-cap warning, loadError shown; the poll keeps page, sort and filters (L537-541).
+- DP-S069 INTERPRETATION (points for AUDIT): the page prints the texts judged in part 5 without change: signals basis (L98), instrumentation note (L348,
+  DB-S194), throughput note (L425, DB-S195 c), "Total Orders" (L76, DB-S195 d); "Yesterday" as in DP-S065 (a).
+## live_activity.html (898), screen 18
+- DP-S070 FACT: feed with nine chips and the same filter as tiles, pause = the page's own polling (L41, L486-501), six-stage pipeline, strategy table with a
+  note for orders that cannot be attributed (L645-654), winners / losers, system events "showing 4 of N" with the two types nothing writes named
+  (L299-301), open positions with n/a for LTP and MTM, capital ring, alerts banner, market pulse, export.
+- DP-S071 FACT + INTERPRETATION (points for AUDIT): (a) important: the alerts banner states "No critical alerts or warnings today." (L450-451) and "0 critical ·
+  0 warning" although its source has no tracked writer (DB-S202 a); every other gap on this page is declared, this one is not;
+  (b) the feed line "Showing 1 to N of N events (T today, all categories)" (L831-837) gives the capped numbers as the day's total (DB-S201) and carries
+  no cap warning; (c) "Live data connected" and "Currently connected to live data stream" (L516-518, L813-819) follow the page's own LIVE button, not
+  the result of the last request; (d) the tiles have no Risk or Capital entry while the chips have both (L545-571), as the design asks.
+## services.html (796), screen 12
+- DP-S072 FACT: overall status with counts and percentages of the whole fleet, uptime card with resource strip (each gap shown as NOT INSTRUMENTED, grey, or
+  NO DATA, amber, L639-655), database and broker health, service table with drag columns and filters (page kept at refresh, L519-522), five
+  dependencies, events, alerts, auto-recovery, readiness (computed now) with preflight as history under it, trends, throughput, status guide,
+  two live exports, loadError shown.
+- DP-S073 FACT + INTERPRETATION (points for AUDIT): (a) the panels "Alerts" ("No alerts.", L297-311) and "Auto-Recovery" ("0 triggered ... No recovery attempts
+  today.", L316-337) read telegram_alerts and preflight_autofix_log, which no tracked program writes (DB-S155, DB-S160), so the page states a
+  quiet day for things that are not recorded, although it separates NOT INSTRUMENTED from NO DATA elsewhere; (b) Started At, Last Heartbeat
+  and the three "Last health check" times print only the clock time (hhmmss, L627, L676-677), so a stamp of an earlier day reads as today's.
+## capital_risk.html (1,004), screen 08
+- DP-S074 FACT: ten numbered panels from seven requests; own money() and pct() that print a dash for a missing value, with the reason written down
+  ("OVERRIDES pageBase.money(), WHICH IS WRONG FOR THIS SCREEN", L734-745); a pinned simulation marked as hypothetical; limits table in a fixed
+  order with "NO CAP" and "PRE-TRADE" rows explained; engine belief time printed when a sync row exists; export closed (L354).
+- DP-S075 FACT + INTERPRETATION (point for AUDIT): own load() ignores the HTTP status, uses Promise.all, so one failed request leaves every panel at its old
+  values (L702-712), no error is shown, and "● Live" is fixed text (L212); /api/pnl is requested at each refresh and not used (L706, L711).
+- DP-S076 FACT + INTERPRETATION (point for AUDIT): one limit, two amounts on one page: panel 2 takes the daily-loss limit from /api/risk (percent of the
+  day's first INIT row, risk_capital.py L31-33) and panel 4 computes percent x total_live (latest INIT / SYNC row, page L809-813), so limit, remaining
+  and usage differ once a SYNC row has moved the total. The page also prints "Real Cash = Opening + cash adjustments - Consumed" (L242), while the
+  API's formula is "opening + pay-in - pay-out" and consumed is taken off only for "available" (risk_capital.py L244-252).
+- DP-S077 FACT + INTERPRETATION (point for AUDIT, important): panel 9 "Capital usage through day" adds up margin_delta from zero over the rows of
+  /api/capital (L924-937). (a) That reader returns at most the 500 newest rows of the day (db_reader L1105-1114), without a notice, so on a longer day
+  the sum starts in the middle; (b) margin reserved on earlier days (open delivery positions) is not in the start value, and its release today
+  pulls the line below zero, where it is cut to 0; (c) a COMMIT row carries margin_delta 0 although the actual margin differs from the reserved
+  margin (capital/fund_manager.py L941-968), so the difference of every fill stays in the sum. The figure beside the curve comes from
+  trades.margin_reserved, so the two can disagree; the note says "real capital committed vs available" (L955). Points are spaced by row, not by time.
+- DP-S078 FACT (minor points for AUDIT): the TOTAL rows print "100%" for a segment even when its total is zero and the rows show a dash (L541-543); panel 8 lists
+  six strategies under a TOTAL of all, without saying so (L901-903, L595-597); "No risk events recorded today." reads the alerts source without a
+  writer (L565; DB-S160).
+## config.html (678), screen 16
+- DP-S079 FACT: information only; source badge (TODAY'S SNAPSHOT / YAML ON DISK - no snapshot for today / UNAVAILABLE), KPI strip with "intraday /
+  delivery" values, ten category tabs, scoring weights, slippage panel, Mode-Specific and Global Limits panels with reasons, broker costs,
+  comparison and history (six rows, "View all"), one search applied to every table and to the export. It says "Change author is not captured
+  anywhere in the system (G-5, single operator)" (L505).
+- DP-S080 FACT + INTERPRETATION (points for AUDIT): (a) the badge reads "TODAY'S SNAPSHOT" whenever the source is config_snapshot (L61-64), also when the reader
+  returned an older one (DB-S191 a); only the printed snapshot time shows it; (b) important: the slippage table lists the four price bands of the
+  flat_tiers mode with "Allowed Slippage (₹)" 1.00 / 1.25 / 2.00 / 3.00 (config_view.py L496-510; system_config.yaml L675-681 "flat_tiers mode ... kept
+  for A/B"), while the deployed mode is sl_fraction, which never reads them (orders/order_placer.py L345-361); the page says "Enforced by
+  entry_gate.slippage_control (mode: sl_fraction)" (L290-292), so limits that are not applied are shown as enforced.
+## controls.html (676), screen 17
+- DP-S081 FACT (cross-check of the whole snapshot): the server side of the control plane does not exist: no program outside ops_dashboard names a control
+  plane, /control/ path, port 8600 or its token; the trading process's own HTTP routes are /health and /webhook/<scanner>
+  (signals/webhook_receiver.py L364, L406) and /health, /metrics, /metrics/prometheus (scripts/healthcheck_server.py L69, L133, L263). The
+  "design authority" CONTROL_PLANE_DESIGN_17-Aug-2026.md, named by controls.html L11 and control_client.py L5, is not in the snapshot.
+  HISTORICAL: UNPUSHED_LEDGER.md L2909-2929 (Entry 32, 01-Sep-2026): "designed on 17-Aug and never built on the trading side"; "S17 is truthfully
+  100% VIEW"; building it is a separate decision. CORRECTION to DB-S019: there is no server side in the trading process at the snapshot; the
+  dashboard can send control actions only if such a server exists. So the page always reads "CONTROL PLANE UNAVAILABLE" and every
+  control stays disabled (L38-44, L141, L247, L265, L459); it does say so.
+- DP-S082 FACT + INTERPRETATION (point for AUDIT, important): panel 11 "Configuration comparison" reads drift.changed_keys or drift.keys (L618-622), but the
+  payload's key is drift.changed (config_view.py L144-155), so it always reads "No configuration change detected.", also after a change.
+- DP-S083 FACT + INTERPRETATION (point for AUDIT): panel 10 "Broker costs" looks for a group whose name contains "broker" (L611-617); the eight groups are
+  System, Risk, Capital, Strategies, Scanners, Execution, Smart Target, Slippage (config_view.py L52-53), so it always reads "No broker-cost
+  snapshot available."
+- DP-S084 FACT + INTERPRETATION (point for AUDIT, important): the card and the rail line "Trading Status" print the kill-switch state (controls.py L326), whose normal
+  value is INACTIVE, so in normal trading the page reads "Trading Status: INACTIVE".
+- DP-S085 FACT + INTERPRETATION (points for AUDIT): (a) the GLOBAL table says "one value governs BOTH modes - the config has no delivery variant" over Max Trades
+  and Max Positions, although max_daily_delivery_trades and max_open_delivery_positions exist; HISTORICAL: this and the score source
+  (DB-S145) are recorded as two known truth defects, "reported and not touched" (UNPUSHED_LEDGER.md L3087-3099, L3451); (b) "Paused Strategies" counts
+  every strategy that is not enabled, the shadow one included (controls.py L287, L317), against the page's own rule "A SHADOW IS NOT A PAUSED STRATEGY"
+  (L125); (c) that a pause of new entries clears at a restart is in the payload note (controls.py L310) but not on the page; (d) the percent
+  limits are shown as percent and typed as a fraction (placeholder "3.00%", input 0.03, step 0.01, L197-200, L577-598) without a hint; (e) three texts
+  send the operator to "Configuration" to change a value (L100-103, L200, L452), which is an information screen (DP-S079); (f) both history
+  panels show audit records of any kind (DB-S149) under "No control actions recorded." / "No audit rows for today." when empty; the alert switch
+  shows a dash (DB-S141).
+- DP-S086 HISTORICAL (UNPUSHED_LEDGER.md L3354-3560, 02-Sep-2026): all 22 screens approved on local renders, "NO screen is VERIFIED LIVE"; the redesign was merged and
+  pushed 02-Sep 23:39 IST and lies in the deployed work tree; the running gui-dashboard service keeps the old pages until Rama restarts it
+  ("OWED"). Whether that restart took place is looked up below; otherwise UNKNOWN / NOT ESTABLISHED.

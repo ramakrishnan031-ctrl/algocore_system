@@ -83,3 +83,63 @@ test quality); the rest is inventory. Line numbers are those of the snapshot fil
 - DP-S024 FACT, statistics.html: per direction net, closed, wins / losses, win rate, average R, expectancy; excursion list with "blank =
   excursion not reconstructed". capacity.html: all limit groups with configured, used, remaining, status, note.
 - DP-S025 FACT, vm.html: RAM available, load average, two disks, the note on missing CPU / RAM history, disk history table.
+## strategies.html (580), screen 03
+- DP-S026 FACT: 8 KPI cards (total, active, quiet, silent, signals, trades, P&L, win rate; two sparklines), filters, family cards (every
+  family since Rama's ruling of 19-Aug, L116-123), an 18-column table with drag order, paging, seven link cards, a status legend.
+- DP-S027 FACT + INTERPRETATION (point for AUDIT, important): a negative ROI is printed as "—": column roi has kind "pct" and pctFmt returns
+  "—" for any value below 0 (L308, L476, L546). The page's own comment says "no margin reserved" and "0% return" are different states
+  (L354-356), but a losing strategy looks the same as one without data.
+- DP-S028 FACT + INTERPRETATION (points for AUDIT): (a) the date box and its "Reload for this date" button do nothing: qs() is not
+  overridden, the value of f.date is sent nowhere, and /api/strategies takes no date (L44-53, L271-275; DB-S107); (b) the alert banner
+  is bound to this page's alerts list, which nothing fills (L8-9, L274); (c) the link cards promise "for selected strategy", but the page
+  has no selection and the links carry none (L319-326); "Performance / Deep performance analytics" opens the older /pnl page.
+- DP-S029 FACT + INTERPRETATION (point for AUDIT): the legend says QUIET = 30 min to 1.5 h and SILENT = "No signal entire day" (L260-265;
+  the same text on signals.html L289-293), while the rule in use is yellow up to 120 min and red above 120 min or none (gui_config.yaml
+  L28-30; DB notes). A strategy with a signal 3 hours old is SILENT against the legend.
+- DP-S030 FACT: the export link applies the four filters and ignores the export flag; the comment gives the reason (L138-143): "RULED
+  19-Aug-2026 ... EXPORT: Download XLSX", and turning the flag on "would also un-disable S04/S08/S09, which have no export route".
+- DP-S031 FACT: statusOf turns every colour that is not RED or YELLOW into ACTIVE (L330-335; with DP-S014, DB-S180). "Allocated" = used +
+  remaining of the shared intraday bucket, as its comment says (L338-344).
+## signals.html (616), screen 04
+- DP-S032 FACT: nine KPI cards from day-wide counts, filters, 14-column table (trading date to trade duration; no scanner by decision,
+  L325-329), pages of 50 to 500, right-hand details with a stage list, three legends. System Score = achieved score, Score Threshold =
+  required score (canonical names, 13-Aug, L11-16).
+- DP-S033 FACT + INTERPRETATION (points for AUDIT): (a) "Date Range" has two boxes but only the first is sent (?date=from; L50-56, L355);
+  the second changes nothing; (b) the KPI card says "Today" for any chosen date (L492); (c) the row-cap warning says "Narrow the filters to
+  see the rest" (L198-201), but every other filter works in the browser on the loaded rows (L353-354), so the older rows of a day with
+  more than 500 stored signals cannot be reached on this page.
+- DP-S034 FACT + INTERPRETATION (points for AUDIT): (a) for a rejected, duplicate or expired signal the final stage prints received_at as its
+  time (L545-548), so the receipt time stands for the rejection or expiry time while the page says times are "never invented"; (b) the
+  stages Validated, Risk Passed, Capital Passed always read "not captured" (G-2), also for a signal that was rejected before them; an
+  fm_ledger RESERVE row does carry time and signal id (DB-S194); (c) the legend ACTIVE / QUIET / SILENT belongs to screen 03; the status
+  column here shows ACCEPTED, REJECTED, DUPLICATE, EXPIRED.
+- DP-S035 FACT + INTERPRETATION (point for AUDIT): "View Full Details" links to /trades?trade=<id> (L269); no template reads the address (masked
+  search for location.search / searchParams: none), so the trades page opens without that trade selected.
+- DP-S036 FACT: the export button is the flag-closed macro (L123); no /api/export/signals route exists.
+## orders.html (650), screen 05
+- DP-S037 FACT: 8 KPI cards, filters, 18-column table (grain = ENTRY order), slippage and result donuts, delays, order values, details with
+  three tabs. KPI cards come from the server for the day; the bottom panels are computed in the browser from the loaded rows.
+- DP-S038 FACT (important, point for AUDIT): "Export XLSX" opens /api/export/orders (L614-617); no such route exists among the backend's 16
+  export routes. HISTORICAL confirmation: UNPUSHED_LEDGER.md L1592-1596 and docs/audit/VISUAL_APPROVAL_LEDGER_19-Aug-2026.md L520-524 say it
+  "returns 404 live ... Rama's ruling still owed".
+- DP-S039 FACT (important, point for AUDIT): the execution details never match by construction: the page's rows use orders.order_id = the
+  broker's id (core/schema.sql L316), while order_execution_log.order_id is the internal id carried by OrderFilled (core/events.py L94;
+  broker/order_monitor.py L1000-1003; orders/slippage_recorder.py L119, L128); db_reader.order_exec_context joins the two (L2426-2445;
+  api/trading.py L116-125). So timing, slippage, the slippage donut, "Avg Slippage" and three delays show "not captured" for every order,
+  though the data exists under parent_trade_id. HISTORICAL: UNPUSHED_LEDGER.md L1580-1586 states the same finding and "NOT fixed here".
+- DP-S040 FACT + INTERPRETATION (point for AUDIT, hidden while DP-S039 stands): the slippage donut compares |slippage_pct| (percent of the
+  price, broker/order_monitor.py L138-140) with tolerance_fraction_used x 100 (a fraction of the stop-loss distance, e.g. 0.22 -> 22)
+  (L561-577): two different bases, so almost every order would read "within".
+- DP-S041 FACT + INTERPRETATION (point for AUDIT): boot() runs on every refresh and ends with applyFilters(), which sets page 1 and copies
+  half-entered filters (L401-409, L438); in market hours that is every 5 seconds, so later pages cannot be kept open. HISTORICAL:
+  UNPUSHED_LEDGER.md L1587-1591 names the suspicion for screens 04 to 06, "not inspected". Screen 04 does not reset the page (signals.html
+  L401-416).
+- DP-S042 FACT + INTERPRETATION (points for AUDIT): (a) "Apply Filters" and the date reload button do not load data (L438); a new date takes
+  effect at the next poll, up to 60 s later outside market hours; the second date box is unused (L399); (b) row_cap is delivered but not
+  shown, so a cut list has no notice; (c) "Order Created" and "Order Submitted" print the same stored time (L286-287); (d) the status
+  filter lists raw order states while the Status column shows the derived result (L436, L490-493).
+- DP-S043 FACT: "Total Orders" with the note "Filled only" equals "Filled Orders" by Rama's rule of 12-Aug (db_reader L2396-2402). HISTORICAL
+  (VISUAL_APPROVAL_LEDGER L510-518): on production orders.qty_filled was 0 on all orders, so Fill % reads 0 and "Partial Fills" cannot be
+  non-zero; "Rama's ruling still owed". FACT in code: order_result Partial Fill needs 0 < qty_filled < requested (db_reader L2378).
+- DP-P001 SOURCES TO USE IN THE AUDIT: UNPUSHED_LEDGER.md and docs/audit/VISUAL_APPROVAL_LEDGER_19-Aug-2026.md record known dashboard defects and
+  rulings of Rama for each screen (not A15 files by the index; owner to be looked up). Read them for intent.

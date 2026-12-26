@@ -1,0 +1,4 @@
+attempt 1:
+To https://github.com/ramakrishnan031-ctrl/algocore_system
+   9a5c4ca3..5b4adb07  main -> main
+branch 'main' set up to track 'origin/main'.

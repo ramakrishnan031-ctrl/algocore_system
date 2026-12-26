@@ -1,0 +1,329 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 — OPENING INVESTIGATION DIRECTION
+For Claude (Opus 5.6), through Rama
+Date: 26-Dec-2026
+Status: CHATGPT OPENING DIRECTION — NOT A PROJECT DECISION OR COMMIT AUTHORISATION
+
+1. PURPOSE AND GOVERNING POSITION
+
+Rama has instructed: “Open A15 in a new thread.”
+
+A15 is the next Phase 1 topic: REPORTS, LOGS, MONITORING AND EVIDENCE.
+The approved remaining order is A15 → A18 → A19 (Decision Register, D-74, D1).
+A03 and A14, A15's approved prerequisites, are CLOSED. A15 must be completed before A18 begins. A18 may start only on Rama's later instruction and after A15 is CLOSED.
+
+The project remains in Phase 1. This direction authorises preparation of A15's opening package only. It does not authorise legacy fieldwork, a commit, a push, a V2 design, or development.
+
+Governing sources:
+- Document 04, Revision 6 — mandatory topic-opening and investigation workflow.
+- Document 05 — decision control and issue-closure rules.
+- Document 06 — technical environment, source restrictions and runtime-evidence limitations.
+- Document 07 — repository, document, commit and retention rules.
+- Document 08, Revision 6 — governing legacy study and audit methodology.
+- The approved Master System Investigation Index, A15 entry and Appendix A.
+- Decision Register through D-75 and the approved Topic Completion Register at algocore_system main 9a5c4ca3.
+- A15's request dated 26-Dec-2026 and Handover 13.
+
+The Master System Investigation Index already has the approved A15 order and scope. Do not change it for the opening commit.
+
+2. A15 SCOPE — APPLY THE APPROVED INDEX
+
+Topic: Reports, logs, monitoring and evidence.
+Document 08 coverage: item 15.
+Study prerequisites: A03 and A14 — both CLOSED.
+
+A15 owns the observability and reporting outputs within its approved index scope:
+- Daily reports, daily trade review and signal-status reporting.
+- Structured logging and the A15-owned logging components.
+- Evidence contracts, evidence artefact manifest and evidence outputs.
+- Telemetry and daily statistics.
+- Control Tower (`ops/`).
+- Dashboard application (`ops_dashboard/`), within the ownership boundaries below.
+- The A15-owned Gemini jobs and watchman.
+- Monitoring canary, liveness probe and other A15-owned monitoring scripts.
+- The A15-owned service declaration `deploy/systemd/trading-watchman.service`.
+- The A15-owned scripts listed in Appendix A of the approved index.
+
+Use the index's exact path ownership. Its A15 paths are:
+`reports/`;
+`core/logger.py`;
+`core/evidence_contract.py`;
+`core/effect_telemetry.py`;
+`core/daily_stats.py`;
+`core/evidence_artefact_manifest.txt`;
+`ops/`;
+`ops_dashboard/`;
+`deploy/systemd/trading-watchman.service`;
+and the 17 `scripts/` files assigned to A15 in Appendix A:
+`agy_runner.py`; `capture_metrics_baseline.py`; `check_vm_state.py`; `disk_monitor.py`;
+`gemini_data_integrity_check.py`; `gemini_log_review.py`; `gemini_premarket_brief.py`;
+`gemini_trade_coach.py`; `gemini_watchman.py`; `gemini_weekly_patterns.py`;
+`generate_screened_stocks_csv.py`; `healthcheck_server.py`; `liveness_probe.py`;
+`monitoring_canary.py`; `reconstruct_excursions.py`; `system_manager.py`;
+`trade_journal.py`.
+
+Do not expand this scope merely because another topic's code writes data that A15 later displays or reports. Do not change file ownership.
+
+3. OPENING QUESTIONS FOR THE STUDY
+
+The STUDY should answer the following questions with exact source paths, function/class names and line references at baseline `970aabf3c78d777d9d34549e021f7c8e756c7bdb`.
+
+A. Reports and trade review
+1. What reports and review outputs are implemented? Identify each output, its trigger/invocation boundary, inputs, calculations or transformations, validation, output format, storage and next consumer.
+2. For the daily report, trade review, signal-status reporting and journal outputs, where does every displayed or calculated field come from? Trace the source to the final output. Distinguish source values from labels, defaults, derived values and placeholders.
+3. What is written when inputs are absent, stale, incomplete, inconsistent or fail to load? Trace normal, empty, partial, rejection and error paths.
+4. Which report outputs are files, database records, dashboard views, e-mails or other handoffs? State only what the code establishes; do not infer delivery or human receipt.
+
+B. Logging and evidence
+5. Trace the logger from configuration/setup through logger creation, handlers, queues, levels, formatting, rotation/retention, write failures and consumers.
+6. Trace the evidence contract and artefact manifest end to end: producer, required fields/schema, validation, append/write behaviour, atomicity/fsync where applicable, naming, storage, retention and readers.
+7. Identify which components write logs/evidence, which components read them, and whether the writer and reader agree on schema, event identity, severity, timestamps, status and meaning.
+8. Record missing, dropped, duplicate, misleading, overwritten, truncated, unparseable or unconsumed records where the code establishes them. Do not call an observation an ISSUE unless an applicable intended source asks for the missing behaviour.
+9. Identify what survives cleanup and retention, and what cannot be established about historical records or production retention because runtime evidence is unavailable.
+
+C. Telemetry, metrics and Control Tower
+10. Trace each metric and statistic from its source, calculation and update frequency through persistence and its final display/report consumer.
+11. For the Control Tower, establish each health/control indicator's source, query, calculation, thresholds, freshness, fallback, status mapping and displayed result.
+12. Establish how the system handles stale, missing, conflicting or failed metrics and whether a displayed healthy/green state can coexist with a failed or unknown underlying check.
+13. Distinguish an actual event/result from a declaration, heartbeat, marker, last-known value, inferred status or cached display.
+
+D. Dashboard
+14. Inventory the dashboard's pages, routes, backend services, data sources, API handlers, templates, first-party scripts and user-triggerable actions.
+15. For each displayed value, identify its source, query/calculation, refresh/cache behaviour, fallback and display transformation.
+16. Identify what a user can view, request, trigger, acknowledge, change or export from the dashboard. Do not infer that a button or route was used.
+17. Record the names and source locations of dashboard access-protection mechanisms only, under the strict limit in section 6 below. Do not conduct a security assessment.
+
+E. Gemini jobs and watchman
+18. Identify the A15-owned Gemini-related programs, their static input/output paths, triggers as declared elsewhere, processing stages, error handling and resulting files/messages.
+19. Trace the watchman's log-reading and escalation flow statically, including its selection criteria, batching, invocation boundary, interpretation of returned status and any subsequent alert handoff.
+20. Establish which outputs are consumed by other A15 components and which are not read by any in-scope component.
+21. Do not claim that a model ran, returned a particular answer, or caused a real-world alert without surviving evidence.
+
+F. Monitoring probes and health endpoints
+22. Trace the canary, liveness probe, disk/health monitoring and other A15-owned probes: input checks, thresholds, external dependencies, success/failure interpretation, state written, alert/report handoffs and error paths.
+23. Distinguish process liveness from business/system correctness. Identify what each probe actually proves and what it does not prove.
+24. Trace A15's health-endpoint boundary with A01 only to the extent needed to establish the A15-owned endpoint implementation and its startup/import handoff. A01 retains orchestration ownership.
+
+G. Whole-topic completeness
+25. Produce a complete A15 file inventory and ownership crosswalk. Account for every item in the approved index and Appendix A, plus the files and inherited records identified in the opening checkpoint.
+26. Reconcile the STUDY against all relevant earlier approved records, handoffs and register entries. Preserve each prior ID, owner, classification, status and treatment.
+27. For every in-scope component, follow Document 08's chain:
+SOURCE / CONFIGURATION → INPUT → CALCULATION / LOGIC / OVERRIDE → VALIDATION / GUARD → EFFECTIVE VALUE → OUTPUT → STORAGE / HANDOFF → NEXT CONSUMER.
+28. The AUDIT must compare actual against intended behaviour across every applicable area and flow, including normal, empty, rejection, error, retry, restart and mode branches. It is not limited to configuration or selected examples.
+
+4. CROSS-TOPIC OWNERSHIP BOUNDARIES
+
+A15 reports, logs, monitors or displays data produced by other topics. Displaying or recording another topic's data does not transfer ownership of the underlying business logic, decision, calculation or record.
+
+Apply these boundaries:
+
+- A01: orchestration, startup, runtime and shutdown. A15 may record the startup/import boundary of the health endpoint; it does not re-audit general orchestration.
+- A02: configuration sources, intended settings, schemas, defaults and precedence. A15 traces only its own consumers and the effective values they use; A02 retains configuration ownership.
+- A03: database schema, migrations, storage contracts and database-level behaviour. A15 traces its own readers/writers and reporting queries; it does not re-own the schema, migration or database subsystem.
+- A04: broker interface, authentication and broker state. A15 may report broker-derived values but does not re-audit broker truth or authentication.
+- A05: market data and instruments. A15 traces how a report or display consumes them; A05 owns their production and meaning.
+- A06: signal intake and webhook lifecycle. A15 owns signal-status reporting outputs only; A06 owns the signal and its intake.
+- A07: strategies, screening, filtering and trade decisions. A15 does not reinterpret or re-audit strategy decisions.
+- A08: technical analysis, S&R and retest context. A15 reports such data only at its display/report boundary.
+- A09: entry price, R:R, sizing, risk and capital allocation. A15 does not re-calculate or re-own those decisions.
+- A10: order creation, placement and entry protocols. A15 reports order-related information only at its own output boundary.
+- A11: position management, protection and exits. Preserve the A11-to-A15 handoffs, including the MFE/MAE reconstruction data boundary. A15 examines its reporting/observability side; A11 retains trade-management logic and source records.
+- A12: end-of-day, square-off, closure and reconciliation. A15 owns its reports and monitoring outputs, not the underlying EOD or reconciliation decisions.
+- A13: kill switch, circuit breakers, failure and recovery. A15 may display/log those states; A13 owns the control and recovery behaviour.
+- A14: alert creation, delivery contracts and alert lifecycle. A15 owns its log readers, reports, monitoring and dashboard presentation. Preserve A14's findings and unresolved items; do not reopen A14 or alter its approved record.
+- A16: schedule declarations, registry, invocation, locks and heartbeat control. A15 owns what its functional jobs do and the outputs they create; A16 owns when/how they are declared and invoked. A declared schedule is not proof a job ran.
+- A17: deployment, environment and security controls. A15 owns its dashboard/application and the A15-assigned service file; A17 retains its approved deployment/security findings and boundaries. Do not reopen A17.
+- A18: V3, shadow and allocation extensions. A15 may report their outputs where the index assigns them; A18 owns the underlying extensions.
+- A19: testing, test infrastructure and validation. Dashboard test files under `ops_dashboard/tests/` are to be inventoried and read only for the intent of the A15 parts they test, then left to A19 as tests. Do not perform A19's test investigation.
+- A20: pre-flight orchestration, checks and pre-flight-specific report/delivery implementation. A15 does not take ownership of A20's pre-flight reports or checks.
+
+A mention in an earlier record is not automatically a handoff. The explicit Owner field and approved owner rows govern. Do not duplicate a finding or transfer its ID.
+
+5. INHERITED ITEMS — CHECKPOINT AND PRESERVATION
+
+The opening checkpoint must give the complete, exact inherited-item list, not counts alone.
+
+Claude's first counts in the request are:
+- 269 entries in A15 owner rows of the approved records: A01 16; A02 23; A03 58; A04 11; A05 22; A06 14; A07 28; A08 14; A09 18; A10 6; A12 3; A13 8; A14 15; A16 17; A17 11; A20 5.
+- In addition, seven A15 handoff rows in A11's AUDIT.
+- 31 Open Issues Register entries whose Owner field names A15:
+  A01-17, A01-21, A03-08, A03-10, A03-11, A03-12, A03-17, A03-19, A03-20, A03-22, A03-40, A03-41, A03-42, A03-48, A03-51, A04-01, A04-28, A04-35, A05-11, A05-15, A05-17, A05-18, A05-19, A05-50, A05-51, A05-53, A05-54, A05-55, A06-04 and A07-30 and A08-03.
+- 60 Audit Findings Register rows that name A15.
+
+These groups overlap. Do not add them into a grand total. Confirm every count against the actual current register and approved records at `9a5c4ca3`; if a count or list differs, report the exact discrepancy to Rama rather than silently correcting the source.
+
+For every inherited item:
+- Keep its original topic ID, owner, classification, status, treatment and source.
+- Record A15's side and the exact evidence/pointer.
+- Do not reopen a question already answered by Rama.
+- Do not change another topic's approved record or register entry.
+- Do not turn a mention into an ownership transfer.
+- If a new A15 issue is found, use a new A15 ID and the governing register process.
+- Keep all unresolved questions and UNKNOWN / NOT ESTABLISHED items visible.
+
+6. STRICT HANDLING LIMITS
+
+A. Baseline and execution
+- Use only `trading-system-prod-snapshot` at the fixed study baseline `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, through a local read-only clone.
+- Do not open, clone, inspect or use any other legacy repository. Do not use later commits as the study baseline.
+- Do not run, import, install, test, execute or deploy any legacy program, script, unit, job, hook or dashboard.
+- Do not contact any broker, VM, database service, dashboard, network address, webhook, Telegram, SMTP/mailbox, Gemini/model service or other endpoint.
+- No browser access to the legacy dashboard and no login attempt.
+- A test, service, schedule, unit, hook, job declaration, marker or code path is not proof it ran, was installed, passed, sent, arrived or was acted upon.
+- The legacy VMs were terminated and no known runtime database/log backup survives. Runtime facts not established by admitted evidence remain UNKNOWN / NOT ESTABLISHED.
+
+B. D-07 and credential/privacy protection
+- D-07 remains in force. Do not start a credential-leak or security-leak investigation; do not create security warnings, issues or register entries about suspected leaks before Phase 1 is complete.
+- Do not open or search `config/accounts.csv`, any `.env*`, `*.local.yaml`, `*token*.json`, or `docs/web_claude/05_deployment/step2_cleanup_env_files.txt`.
+- Never copy or reproduce credential values, tokens, passwords, keys, authentication headers, secret material, account identifiers, personal addresses, phone numbers, chat IDs, usernames, IP addresses, private hostnames or absolute machine paths.
+- Where a configuration or credential reference is relevant, record only the key/variable name, type and source location, subject to the exclusions above. Use neutral placeholders where necessary.
+- Do not copy raw logs, sample messages or report contents containing identifiers into project records.
+
+C. Two specific sensitive boundaries
+
+1. Programs handing log lines to a language model
+A14's approved record identifies `scripts/gemini_watchman.py` and `scripts/gemini_log_review.py` as the two A15 readers that hand selected log lines to a language model. A14's TE-05 records that notifier log lines about WARNING, ERROR and CRITICAL alerts can be selected, including an INFO-level alert record whose severity is held in a field; the model's answer may lead to a further alert. What a model actually answered is UNKNOWN / NOT ESTABLISHED.
+
+For A15:
+- Study the two programs statically as A15-owned source files, but keep the model-facing handoff description to program names, file paths, line references, high-level input categories/selection rules and destination/tool name.
+- Do not reproduce or retain raw log lines, prompt text, model instructions, model responses, transcripts, sample payloads, credentials or identifiers.
+- Do not invoke the Gemini CLI or any model; do not contact the model service; do not test model responses or alert escalation.
+- Do not infer what a model answered or whether a second alert was sent. Preserve A14 TE-05 and its owner split: A14 owns the alert log record; A15 owns the readers and what they hand over.
+- If a source file contains sensitive prompt or payload material, do not quote it in the report. Record its location and a neutral description only.
+
+2. Dashboard access protection
+- For the dashboard, identify only the names and source locations of the declared access-protection mechanisms and the relevant application entry points/routes.
+- Do not assess the strength or adequacy of the protection; do not perform penetration testing, scanning, probing, login attempts, bypass attempts or external verification.
+- Do not contact Tailscale, the dashboard, a reverse proxy or any network service.
+- Treat a service description such as “loopback behind Tailscale” as a repository declaration only, not proof of installation, configuration or actual access restriction.
+- A17 retains its approved deployment/security ownership. A15 records the application-side names and locations only; no A17 investigation is reopened.
+
+D. Evidence classification
+Use only the governing labels: FACT; UNKNOWN / NOT ESTABLISHED; INTERPRETATION; HISTORICAL; KNOWN DEFECT; OPEN QUESTION.
+Do not silently resolve conflicting sources. Distinguish code facts from comments/docstrings, historical documents, declared settings and runtime claims.
+Do not label a condition KNOWN DEFECT outside the rule in A01 AUDIT section 1.6(a)-(d), as required by the current project control.
+Do not classify or raise an ISSUE merely because something appears undesirable. The intended-behaviour source must be identified under Document 04 and Document 08.
+
+7. RECOMMENDED READING DEPTH — CHATGPT VIEW FOR RAMA
+
+A15 is large: 230 files and 82,867 text lines. I do not recommend reading every byte of all 230 files with equal depth. I recommend Claude's selective, complete-by-purpose method, with explicit coverage and limits, because it preserves full technical coverage of the actual programs while avoiding low-value reading of assets and third-party material.
+
+Recommended scope:
+
+1. Read in full the 89 first-party programs and service declarations identified in the request:
+   - the six core files and watchman's unit;
+   - all 17 A15-owned scripts;
+   - all five `reports/` Python files;
+   - all 14 `ops/` files;
+   - the 46 dashboard backend files;
+   - the dashboard's own `gui-dashboard.service`.
+   This is the executable/business-logic and service-declaration core of A15. Trace every relevant route and flow, not just the obvious caller.
+
+2. Read all 33 HTML pages and the one first-party JavaScript file for:
+   - what each page displays;
+   - the source of every displayed value;
+   - refresh, cache and fallback behaviour;
+   - what a user can trigger, change, acknowledge, request or export.
+   Inventory the two third-party JavaScript libraries by name/path and provenance only; do not study their implementation. If their third-party status is not established from repository evidence, label it UNKNOWN rather than infer it from a filename.
+
+3. Read the 23 text documents (19 dashboard documents and four dated reports) as HISTORICAL/intent sources. They do not govern this project and do not override the code at the fixed baseline or the ten foundation documents.
+
+4. Inventory the stylesheet, two images, `.gitignore` and 29 empty folder markers, but do not study their content. Record their names, types and paths only. If a visual asset is directly necessary to establish a page's displayed meaning, describe that limited dependency without turning the asset into a separate investigation.
+
+5. Inventory all 49 files under `ops_dashboard/tests/`. Read them only to identify the A15 behaviour/intent they test and the source areas they cover. Do not run them, audit their correctness or treat them as passed tests. Leave the test investigation to A19.
+
+6. For all 230 files, keep a file-by-file coverage ledger showing one of:
+   FULL READ; PAGE/FUNCTIONAL READ; HISTORICAL/INTENT READ; TEST-INTENT READ; INVENTORY ONLY; THIRD-PARTY INVENTORY ONLY.
+   State the reason and limits for each category. Reconcile the ledger to the total file count and the path ownership in the index.
+
+This method is preferable to a blanket full read of all 230 files. It is not permission to omit any A15-owned program, report, backend route, page, relevant document or inherited handoff. The STUDY and AUDIT must disclose every reading limit. If the inventory reveals an in-scope first-party executable file not covered above, bring it to Rama before excluding it.
+
+Rama's 23-Dec statement that A14/A15 are not core to system operation does not reduce the approved Phase 1 scope or audit standard. It is a reason to avoid cosmetic or low-value effort, not to omit evidence or weaken coverage.
+
+8. RECOMMENDED METHOD AND WORK STAGING
+
+I recommend the A14/A20 M1–M5 gate sequence for A15, subject to Rama's approval in D-76. Do not treat this recommendation as an approved decision.
+
+M1 — Opening:
+- Prepare the exact opening diff for the Decision Register (58th version, D-76) and Topic Completion Register (185th version).
+- Include A15's agreed index scope, prerequisites, fixed baseline, folder name, opening method, depth-of-reading proposal, limits, inherited-item checkpoint and expected deliverables.
+- Do not change the Master System Investigation Index.
+- Submit the exact diff and checkpoint to ChatGPT. No fieldwork starts before ChatGPT PASS, Rama's explicit approval, the authorised commit and push, and ChatGPT's PUSH VERIFIED.
+
+M2 — STUDY:
+- Claude works alone.
+- Use six work parts to stage and save progress: (1) core and watchman unit; (2) reports; (3) scripts; (4) Control Tower; (5) dashboard backend; (6) dashboard pages, documents and tests.
+- These are six parts of one A15 STUDY, not six separate topics or six separate approvals. Consolidate them into the one authoritative STUDY and its evidence package.
+- Keep working material on a temporary `wip/` branch; do not push intermediate material to `main`.
+- ChatGPT reviews the complete STUDY package. Rama approves the exact changes before commit/push. ChatGPT verifies the push before AUDIT begins.
+
+M3 — AUDIT:
+- Start only after the STUDY gate is PUSH VERIFIED.
+- Claude works alone and audits every applicable A15 area and flow against intended sources, using Document 04 and Document 08.
+- Use the same six-part staging, but consolidate into one authoritative AUDIT and its evidence.
+- ChatGPT reviews the complete AUDIT package; Rama approves the exact changes before commit/push; ChatGPT verifies the push before issue discussion.
+
+M4 — Issue discussion and register:
+- Prepare one combined A15 issue sheet that brings every required question/finding to Rama in one overall discussion. The sheet may be split into files if needed for readability.
+- Do not ask Rama again about matters he has already answered. Keep historical intent questions OPEN where Rama has directed that they remain OPEN for Phase 2.
+- Update the Audit Findings Register and Open Issues Register only through their governing process. Preserve all prior owners, IDs, statuses, classifications and treatments.
+- Submit the exact register diff for ChatGPT review; Rama separately approves the commit and push; ChatGPT verifies it.
+
+M5 — Reconciliation, package approval and closure:
+- Prepare one RECONCILED TOPIC RECORD with distinct STUDY and AUDIT sections and the required evidence/ folder.
+- ChatGPT reviews every file of the complete package and reports REQUIRED and MINOR points in one review. Rama decides and approves or rejects.
+- The approval commit requires ChatGPT's exact-diff PASS and Rama's separate authorisation; ChatGPT verifies the push.
+- A separate closure commit follows, changing the Topic Completion Register only. It receives its own ChatGPT review, Rama's explicit approval, commit, push and PUSH VERIFIED.
+- A15 is CLOSED only after that closure commit is verified. A18 may start only on Rama's instruction.
+
+Working model and effort:
+- No helpers for A15.
+- Claude works alone on Opus 5.6.
+- Max effort for STUDY and AUDIT fieldwork in the legacy repository; xhigh for the other work, consistent with Handover 13.
+- Claude performs separate self-check passes and reports exactly what was checked.
+- No intermediate records, prompts, instructions, discussions or reviews are added to the repository (D-17). The repository retains project knowledge and evidence only.
+
+9. REQUIRED A15 DELIVERABLES
+
+Follow Document 07, section 5 and Document 08, section 8:
+- A15 STUDY, dated file name, with complete file inventory, evidence references and disclosed reading limits.
+- A15 AUDIT, dated file name, with full intended-versus-actual audit coverage and classifications.
+- A15 RECONCILED TOPIC RECORD, dated file name, with distinct study and audit sections and all reconciliations.
+- `evidence/` subfolder containing the evidence files required to support the STUDY and AUDIT.
+- A15 inherited-items ledger and exact cross-topic handoff map within the topic package.
+- The A15 issue sheet and the A15 entries in the governing registers, prepared at M4.
+- The opening checkpoint must show the exact source file count, line count, inherited-item lists and all discrepancies against the request's initial counts.
+
+Use the topic folder name derived from the approved title and D-28 naming rule:
+`A15_REPORTS_LOGS_MONITORING_AND_EVIDENCE`
+Create the topic folder with its first evidence file, not as an extra opening-commit change.
+
+10. OPENING CHECKPOINT REQUIRED BEFORE THE FIRST A15 FIELDWORK
+
+After Rama approves this direction, Claude should send the exact opening package for review:
+1. Exact Decision Register diff: 58th version, adding D-76.
+2. Exact Topic Completion Register diff: 185th version, opening A15.
+3. Opening checkpoint confirming:
+   - remote base `9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8`;
+   - A03 and A14 are CLOSED;
+   - A15 index scope, paths, prerequisites and boundaries;
+   - proposed six-part staged reading method and all reading limits;
+   - complete 269 owner-row item list, the seven A11 handoff rows, all 31 Open Issues Register entries and all 60 Audit Findings Register rows;
+   - confirmation that overlapping groups are not added;
+   - the current source counts and the file-by-file inventory plan;
+   - D-07 and all specific limits in section 6;
+   - no A15 folder, evidence, STUDY, AUDIT, fieldwork or other commit has begun.
+
+ChatGPT will review the exact diffs and checkpoint. A PASS is only a review result; it is not Rama's approval or commit authorisation.
+
+11. FINAL CONTROL
+
+Do not start A15 fieldwork until all four conditions are satisfied:
+- ChatGPT has passed the exact opening diff and checkpoint.
+- Rama has explicitly approved the opening decision and commit.
+- Claude has committed and pushed the authorised changes.
+- ChatGPT has verified the pushed commit (PUSH VERIFIED).
+
+No change to any closed topic, no expansion of scope, no helper use, no security/credential investigation, no execution or external contact, and no Phase 2 design is authorised by this direction.
+
+END OF CHATGPT A15 OPENING INVESTIGATION DIRECTION

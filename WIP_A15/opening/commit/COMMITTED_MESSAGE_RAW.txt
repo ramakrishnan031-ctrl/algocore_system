@@ -1,0 +1,12 @@
+A15 opened: Topic Completion Register and D-76
+
+Decision Register, fifty-eighth version: D-76, Rama's decisions that A15 is
+opened after A14 in the order of D-74 and follows A14's working method,
+without helpers and in six parts, with its depth of reading; and the reading
+of A15's scope, inherited items, safety limits and topic folder. Topic
+Completion Register, hundred-and-eighty-fifth version: the A15 entry (IN
+PROGRESS, the STUDY stage), and the list of topics not yet opened (A18 and
+A19). Rama's approval of this commit after ChatGPT's review of the exact
+diff. No other file changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

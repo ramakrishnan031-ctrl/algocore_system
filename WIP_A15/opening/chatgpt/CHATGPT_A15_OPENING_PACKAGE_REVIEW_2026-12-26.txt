@@ -1,0 +1,153 @@
+TRADING_SYSTEM-v2_redesign (algocore_system) A15 OPENING PACKAGE —
+CHATGPT INDEPENDENT REVIEW Date: 26-Dec-2026 For: Rama Review scope: 12
+files supplied for the A15 opening review
+
+VERDICT: PASS REQUIRED POINTS: NONE MINOR POINTS: ONE OBSERVATION, NO
+CORRECTION REQUIRED
+
+1.  FILES REVIEWED
+
+I reviewed all 12 supplied files: 1. A15 opening checkpoint and review
+request. 2. A15 exact diff from base 9a5c4ca3. 3–12. All ten parts of
+the inherited-items list, Parts 1 to 10.
+
+All ten list parts are present, have their stated line counts and end
+markers, and their SHA-256 prefixes match the values recorded in the
+checkpoint. The exact diff’s full SHA-256 also matches the checkpoint.
+
+2.  EXACT DIFF — INDEPENDENT PATCH CHECK
+
+The diff changes only: - DECISION_REGISTER_2026-11-04.md -
+TOPIC_COMPLETION_REGISTER_2026-11-04.md
+
+The reported change size is correct: 36 added lines and 3 removed lines.
+
+I independently checked the patch against the supplied register
+snapshots: - Both supplied source files have the exact Git blob hashes
+named as the diff’s pre-image. - git apply --check passed. - The patch
+applied successfully to a temporary copy. - Both resulting files have
+the exact Git blob hashes named as the diff’s post-image.
+
+I also checked the repository’s GitHub main reference. It points to
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8, the stated base commit.
+
+Result: the exact diff is technically consistent with the stated base
+and produces the stated two output blobs. No unexpected file change is
+present in the supplied diff.
+
+3.  DECISION REGISTER — D-76
+
+D-76 accurately records Rama’s decisions: - A15 follows A14 in the
+approved remaining topic order. - A15 follows the approved M1–M5 working
+sequence. - Six commits are a target, not a quota; no gate may be
+combined or omitted. - The STUDY and AUDIT are each assembled from six
+parts, with evidence, and remain one document and one topic each. -
+Claude works alone, with no independent helpers. - The model/effort
+instruction correctly records Opus 5.5 until midnight IST on
+26-Dec-2026, with the stated max/xhigh distinction. - The
+depth-of-reading plan, coverage categories, ownership boundaries,
+inherited items and D-07 safety limits are recorded. - A15’s topic
+folder name follows D-28.
+
+The D-76 status correctly distinguishes Rama’s approval of the opening
+decisions from ChatGPT’s pending review of the exact commit and Rama’s
+separate approval of that commit.
+
+No new project design decision is introduced. The index is not changed,
+and closed topics are not reopened.
+
+4.  TOPIC COMPLETION REGISTER
+
+The proposed A15 entry is consistent with the current project
+position: - A15 is IN PROGRESS at the STUDY stage. - The STUDY, AUDIT
+and RECONCILED TOPIC RECORD are not falsely shown as committed or
+completed. - The A15 folder is correctly described as not yet created. -
+The 31 earlier Open Issues Register entries remain under their original
+topic IDs and owners. - The entry states that fieldwork starts only
+after ChatGPT verifies the opening commit. - The remaining topic order
+is correctly reduced to A18 and A19. - The Master System Investigation
+Index is left unchanged.
+
+The entry does not imply that the A15 approval commit itself closes A15.
+A separate closure commit and verification remain necessary.
+
+5.  INHERITED-ITEMS LIST — COUNT AND COVERAGE CHECK
+
+I checked the ten parts as one continuous list. The group counts
+reconcile:
+
+(a) A15 owner-row entries in 16 approved records: 269. The
+    topic-by-topic breakdown sums to 269. The A01 section explicitly
+    identifies IS-9.14 as an intent-source handoff item; it is not
+    presented as a new finding.
+
+A11 handoffs to A15: 7 handoff rows naming 14 A11 records.
+
+(b) Open Issues Register entries whose Owner field names A15: 31. The 31
+    IDs match the list recorded in the checkpoint and the proposed A15
+    Topic Completion Register entry. Seven further entries that mention
+    A15 only in other fields are separately identified and are not
+    incorrectly added to the 31.
+
+(c) Audit Findings Register rows naming A15: 60. The stated overlap
+    breakdown reconciles: 42 also appear in group (a), 5 in the A11
+    handoffs, 4 in group (d), and 9 in no other group.
+
+(d) Additional AUDIT records whose Owner text names A15 and which are
+    not covered by an owner-row entry or handoff: 114. All 114 entries
+    are listed. The 15 excluded records from the program’s initial 129
+    are identified with reasons in Part 10.
+
+The groups overlap and are correctly not added into a grand total. The
+list preserves original IDs, classifications, statuses and treatments
+rather than converting inherited material into new A15 findings.
+
+6.  SCOPE, BOUNDARIES AND SAFETY
+
+The opening scope follows the approved Master System Investigation Index
+and Appendix A. The A03 and A14 prerequisites are closed. The six-part
+reading plan is consistent with the agreed A15 direction and the
+approved reading-depth choice.
+
+The boundaries correctly keep: - configuration with A02; - database
+schema and storage implementation with A03; - broker and market-data
+production with A04/A05; - signal intake and trading decisions with
+A06/A07; - risk, orders, positions and exits with A09/A10/A11; - EOD and
+recovery ownership with A12/A13; - alert creation and delivery with
+A14; - schedule declarations and invocation with A16; -
+deployment/security with A17; - tests with A19; and - pre-flight checks
+and reports with A20.
+
+The D-07 restrictions are carried forward. The package does not
+authorise opening credential files, executing legacy files, contacting
+endpoints, investigating suspected credential leaks, assessing dashboard
+security, or using model services. It preserves the required UNKNOWN /
+NOT ESTABLISHED treatment where runtime evidence is unavailable.
+
+7.  MINOR OBSERVATION — NOT A BLOCKER
+
+The checkpoint reports that the validator passed 95 checks and that the
+throwaway-copy commit and fresh-clone rehearsals passed. Those results
+are recorded as Claude’s reported checks; I did not independently rerun
+the validator or rehearsal because their execution environment and
+throwaway repository were not part of the supplied package.
+
+This does not block the review: I independently validated the exact
+patch application and both resulting Git blob hashes, and confirmed the
+stated main-branch base commit.
+
+8.  FINAL REVIEW RESULT
+
+PASS.
+
+No REQUIRED correction. No change to D-76 is requested. No change to the
+Topic Completion Register diff is requested. No inherited-item count or
+list correction is required.
+
+This is ChatGPT’s review result only. It is not commit authorisation,
+push verification, approval of A15’s future STUDY/AUDIT, or permission
+to begin fieldwork.
+
+Next gate: Rama may separately authorise the opening commit. After it is
+committed and pushed, ChatGPT must verify that exact commit before A15
+fieldwork begins.

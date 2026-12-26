@@ -1,0 +1,18 @@
+F0 PASS: fresh clone of origin made in a new temporary folder (branch main)
+F1 PASS: HEAD = origin/main = 5b4adb0786bc7de0d2babd0859d24e00bbe0837c; tree 10064db5b0329467f93f9ee572091edba9b3d6e9; parent 9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8
+   5b4adb07 2026-12-26 13:29:02 +0530 A15 opened: Topic Completion Register and D-76
+   9a5c4ca3 2026-12-26 12:04:37 +0530 A14 closed: approval commit 3b49c3f4 verified by ChatGPT
+   2ca17e13 2026-12-26 11:45:58 +0530 A06 record: cross-topic note on the EXPIRED alert (A14 NC-01; D-75, R-2)
+   F2 numstat: 15	1	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md
+   F2 numstat: 21	2	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+F2 PASS: git diff 9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8 HEAD: sha256 045c02d16e7d9420, byte-identical to the reviewed diff
+   F3 file: DECISION_REGISTER_2026-11-04.md  192174daae8a7f8a01fc5b61e31c4d621205c1bbccd13d6eec73df2ea2e9cda7  1073 lines  = built file
+   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  82a5ce5095e4702294aa7b9d4a3975084b1284c0cca767fd28fc4760b4f5d76a  352 lines  = built file
+   F3 unchanged register: AUDIT_FINDINGS_REGISTER_2026-11-06.md  65f5892e90df037b5646f36a603b83dab0149bfaedb0bd0427b3d6a1b2b9510c
+   F3 unchanged register: OPEN_ISSUES_REGISTER_2026-11-05.md  7c33bd02e141029687e5733e1a1275617daab106afb25796a239646078bf9d8c
+   F3 unchanged register: SOURCE_INVENTORY_2026-11-04.md  9f76c4d6dfd29210068731098b1d9450d6035c2648a203333d846278d8568e8f
+F3 PASS: exactly the 2 files changed, each equal to its built file; every other file unchanged
+F4 PASS: raw message = message file; ends with the Co-Authored-By line; no session link; author and committer identity = base commit's; signature header present: new 1, base 1
+F5 PASS: validator on the fresh clone: exit 0, 95 checks, PASS (0 failed); differs from the commit-time output beyond the repository path
+F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = 5b4adb0, clean
+RESULT: PASS

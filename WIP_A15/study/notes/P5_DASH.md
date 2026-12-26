@@ -886,3 +886,29 @@
 - DB-S207 FACT + INTERPRETATION (points for AUDIT): (a) position_reconciliation.resolved_at has no tracked writer, so "last correction" and "Resolved At"
   can only be filled by hand in the database (L600-611); (b) a CO product is shown as "Other" (L97-102, L150-155), though the other screens
   call it Intraday (DB-S055); (c) the broker panel shows the account id and broker name from the session row (L576-597).
+### scanner_attribution.py (748, FULL READ)
+- DB-S208 FACT: screen 21 is built from one strategy_tower build plus today's rejected signals by status and the scanner map: columns signals, accepted,
+  rejected (one base: signals stored today), orders, trades, win rate, profit factor, net, quality score (four parts of 25 %: accepted / stored,
+  trades / accepted, win rate, share of profit), trend, health; funnel with a note when a later stage is larger; rejection donut in four named
+  buckets with every status family listed; ROI and profit factor of the fleet from sums, not from averages; mapping panel with five rows shown
+  and all rows exported; health timeline declared as having no source (L275-748). CHECKED: scan_webhook_map.yaml holds 16 scanners for 16
+  different strategies, each scanner name equal to its strategy name, each with a URL (scanmap.py).
+- DB-S209 FACT + INTERPRETATION (points for AUDIT): (a) "Signals This Week" adds eight calendar days, today and the seven before it (L270-272,
+  L301-303, L361), while screen 20's "This Week" adds seven (strategy_health L481-482, L529-531), although the comment says one shared
+  constant keeps both equal (L125-128); (b) the "Active Scanners" card counts every scanner whose strategy is not Disabled, not those that
+  sent something (L482-495; stated in the comment).
+### strategy_health.py (610, FULL READ)
+- DB-S210 FACT: screen 20 shows per strategy state (Disabled, Silent, Warning, Quiet, Healthy), counts, a weighted score (activity 30, signal
+  quality 25, acceptance 20, trade activity 15, errors 10), trend against its own recent daily average, silence settings (view only, the two
+  configured limits), rejection donut on one base, activity series, five warning counts, two panels declared without a source, export
+  (L112-610). A disabled strategy has no score.
+- DB-S211 FACT + INTERPRETATION (points for AUDIT): (a) the trend baseline divides the preceding seven calendar days by seven, weekends and holidays
+  included (L152-172, L208-210), so the average is below a normal trading day; and today's count is a part of a day until the close, so a
+  normal strategy reads Declining in the morning and Improving later; the panel then says "Strategy performance is improving / declining"
+  although only signal counts are compared (L562-574); (b) a part of the score without evidence counts as zero, so an enabled strategy
+  without orders loses the 10 points for errors, and before the first signals every enabled strategy scores 0 (L122-149).
+- DB-S212 FACT + INTERPRETATION (points for AUDIT): "No Trades" counts every enabled strategy without a trade today at any hour, weekends included
+  (L548-549), while "Scanner Offline" is limited to market hours (L550-552); outside market hours the silence tier is GREEN, so every enabled
+  strategy without order problems reads Healthy and is counted in the "Active" card (L345-362; see DB-S180 c).
+- DB-S213 INTERPRETATION (summary of the services): the 22 services are read-only builders (no write call found in them); they carry explicit
+  "gap" records for values without a source; the points above are differences between what a label or comment says and what is computed.

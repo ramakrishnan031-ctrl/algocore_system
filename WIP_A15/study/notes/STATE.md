@@ -8,6 +8,10 @@
 - Parts: 1 core+watchman unit; 2 reports; 3 17 scripts; 4 ops/; 5 dashboard backend + gui-dashboard.service; 6 pages, docs, tests.
 
 ## Progress
-- 14:10 IST: Part 1 read in full (LOG 472, EVC 700, ETL 320, DST 74, MAN 110, WMU 34 = 1,710 lines): notes/P1_CORE.md (CL-S001..S080).
+- 13:43 IST: Part 1 read in full (LOG 472, EVC 700, ETL 320, DST 74, MAN 110, WMU 34 = 1,710 lines): notes/P1_CORE.md (CL-S001..S080).
   Open: cite stdlib rules (CL-P001); confirm owners of forward_shadow_record.py, output_retention.py, backup_retention.py, db_retention.py.
   Masking: account ids look like 2-4 capitals + 3-6 digits (now masked); names of people appear in account_registry comments: never copy.
+- Part 2 complete: daily_report.py (1,946), daily_trade_review.py (2,924), signal_status.py (156), style_constants.py (118), __init__.py (0),
+  output/.gitkeep (1) read in full: notes/P2_REPORTS.md (RP-S001..S082). Cross-checks cited: core/state_store.py get_today_closed_pnl
+  (exit-date basis), cron line L114-115, cron_registry L530-574. Checkpoint e2298097 (DTR notes).
+- Next: part 3, the 17 scripts (list from tools/a15_paths_from_index.txt + cat.tsv).

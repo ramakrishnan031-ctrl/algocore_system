@@ -226,3 +226,15 @@
   (owner to confirm; Cron Officer = A13/A04 area per index).
 - RP-S079 INTERPRETATION: DTR's own guardrail text says DB-only, and every sheet reads StateStore; the only filesystem reads are the
   holiday YAML (through utils.holiday_guard) and the DB file itself.
+- RP-S080 FACT, cross-check outside A15 (cited, not owned): core/state_store.py L3194-3215 get_today_closed_pnl sums net_pnl of
+  CLOSED/CLOSED_MANUAL trades by the EXIT date = first 10 chars of COALESCE(exit_time, updated_at). So Reconciliation CAPITAL compares
+  the ledger with trades by exit date, while the Dashboard drift (RP-S067) uses trades by entry (created_at) date. Two bases. -> AUDIT.
+- RP-S081 FACT, schedule (cited): deploy/cron/trading-system.cron L114-115 "7 16 * * 1-5" runs reports/daily_trade_review.py with .env
+  sourced, output appended to logs/cron-daily-trade-review.log; config/cron_registry.yaml L556-574 daily_trade_review: 16:07 Mon-Fri,
+  critical false, market_day_only true, monitored true, enabled true; comment L556-560 (01-Jul-2026) places it after excursion
+  reconstruction 15:50, eod_verify 15:55, wal_checkpoint 16:00 and daily_report 16:05 (daily_report since retired). A declared schedule
+  is not proof of a run: runtime UNKNOWN / NOT ESTABLISHED (RP-U00x).
+- RP-S082 FACT: reports/output/.gitkeep = one line "# Placeholder for reports output", starts with a UTF-8 byte-order mark.
+- Part 6 holds the other reports/ files: reports/crash_test/day5_master_report.md, day6_ct159_final.md, handoff_day5.md,
+  reports/weekly_patterns/patterns_2026-06-03.md (dated reports: HISTORICAL/intent read).
+- PART 2 COMPLETE (programs): daily_report.py, daily_trade_review.py, signal_status.py, style_constants.py, __init__.py, output/.gitkeep.

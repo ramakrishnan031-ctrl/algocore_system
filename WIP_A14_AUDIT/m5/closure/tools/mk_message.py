@@ -17,7 +17,7 @@ The closure is complete when ChatGPT has verified this pushed commit; A15 is
 not opened and may start only after that, on Rama's instruction (D-23;
 D-74, D1; D-75). Reviewed by ChatGPT (PASS); Rama's go-ahead given.
 
-Co-Authored-By: Claude Opus 5.6 <noreply""" + """@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply""" + """""" + """@anthropic.com>
 """
 assert max(map(len, t.split("\n"))) <= 78, max(map(len, t.split("\n")))
 open(sys.argv[2], "w", encoding="utf-8").write(t)

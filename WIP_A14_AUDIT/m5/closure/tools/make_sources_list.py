@@ -29,7 +29,7 @@ OPERATIONAL_WORKFLOWS, PHASE1_METHODOLOGY_APPLICATION, BASE_FILES_REVISION_5_REP
 GITHUB_ALGOCORE_SYSTEM_SETUP_RECORD. The index stays as the copy at db6a338 (its order of topics, D-74); no later commit
 changed it.
 
-ChatGPT: after the replacement, please confirm that the 7 added files match the SHA-256 values above. You may not see the total count;
+Rama makes the replacement; it does not open A15. ChatGPT: after it, please confirm that the 7 added files match the SHA-256 values above. You may not see the total count;
 Rama can check in the Sources panel that it shows 25.
 """
 q=os.path.join(O,f"A14_CLOSURE_CHATGPT_SOURCES_REFRESH_LIST_{ISO}.txt"); open(q,"w",encoding="utf-8").write(t); print(sha(q)[:8])

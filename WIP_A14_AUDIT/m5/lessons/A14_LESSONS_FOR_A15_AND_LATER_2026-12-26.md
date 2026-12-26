@@ -1,13 +1,13 @@
 # A14 lessons for A15 and the later topics
 
-Written by Claude, @@DAY@@ (IST). Working note, not a project record; never merged into main. Read it with the A11 lessons
+Written by Claude, 26-Dec-2026 (IST). Working note, not a project record; never merged into main. Read it with the A11 lessons
 (L-01 to L-12), the A12 lessons, the A13 lessons (D-01 to F-02), the A16 lessons (G-01 to I-02), the A17 lessons (J-01 to M-04), the A20
 lessons (N-01 to P-04) and the README in this folder.
 
-**Result:** A14 ran from 24-Dec-2026 (evening) to @@DAY@@, without helpers, in seven commits on main: opening db6a3384, STUDY
-8c7fcaa0, AUDIT 48c7d8ea, registers 0ed7ac69, approval 3b49c3f4, the separate note in A06's record 2ca17e13, closure @@CLOSURE@@.
+**Result:** A14 ran from 24-Dec-2026 (evening) to 26-Dec-2026, without helpers, in seven commits on main: opening db6a3384, STUDY
+8c7fcaa0, AUDIT 48c7d8ea, registers 0ed7ac69, approval 3b49c3f4, the separate note in A06's record 2ca17e13, closure 9a5c4ca3.
 ChatGPT asked for one correction in the whole topic: the opening (its view of the list of inherited items ended part-way). The STUDY, the
-AUDIT, the issue sheet, the registers, the topic package, the approval, the A06 note@@CLOSUREPASS@@ passed the first time.
+AUDIT, the issue sheet, the registers, the topic package, the approval, the A06 note and the closure passed the first time.
 
 ## Files for ChatGPT
 

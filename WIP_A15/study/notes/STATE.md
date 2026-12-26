@@ -8,3 +8,6 @@
 - Parts: 1 core+watchman unit; 2 reports; 3 17 scripts; 4 ops/; 5 dashboard backend + gui-dashboard.service; 6 pages, docs, tests.
 
 ## Progress
+- 14:10 IST: Part 1 read in full (LOG 472, EVC 700, ETL 320, DST 74, MAN 110, WMU 34 = 1,710 lines): notes/P1_CORE.md (CL-S001..S080).
+  Open: cite stdlib rules (CL-P001); confirm owners of forward_shadow_record.py, output_retention.py, backup_retention.py, db_retention.py.
+  Masking: account ids look like 2-4 capitals + 3-6 digits (now masked); names of people appear in account_registry comments: never copy.

@@ -14,6 +14,7 @@ R = [
     (re.compile(r'/Users/[A-Za-z0-9._-]+'), '/Users/[USER]'),
     (re.compile(r'-100\d{6,}'), '[CHAT-ID]'),
     (re.compile(r'(?<![\w.])\d{9,}(?![\w.])'), '[DIGITS]'),
+    (re.compile(r'\b(?!(?:SHA(?:224|256|384|512)|ISO8601|RFC\d+|AES(?:128|192|256))\b)[A-Z]{2,4}\d{3,6}\b'), '[ACCOUNT-ID?]'),
     (re.compile(r'\b[A-Fa-f0-9]{32,}\b'), '[HEX32+]'),
     (re.compile(r'\b[A-Za-z0-9+/_-]{40,}={0,2}'), '[LONG-STRING]'),
 ]

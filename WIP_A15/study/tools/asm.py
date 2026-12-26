@@ -60,6 +60,12 @@ class Asm:
         for i in ids:
             assert i in s.d, i
             s.used.add(i)
+    def other(s, name, *ids):
+        """statements that stand in another evidence file built from the same notes"""
+        for i in ids:
+            for k in s.span(i):
+                assert k in s.d and k not in s.used, k
+                s.used.add(k)
     def write(s, path):
         left = [k for k in s.d if k not in s.used]
         assert not left, "not placed: " + ", ".join(left)

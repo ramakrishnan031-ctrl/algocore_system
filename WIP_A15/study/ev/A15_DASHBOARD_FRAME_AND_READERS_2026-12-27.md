@@ -76,6 +76,7 @@
 ### 4.1 Access and groups of states
 
 - DB-S037 FACT (L1-107): one short connection for each question, opened for reading only, 30 seconds waiting time, the analytics database added for reading when it can be reached.
+- DB-S227 FACT (L60-82): the path of a database is put into the address text without coding its special characters (A03 D-06); the analytics database has a settings key of its own, nothing tests that it belongs to the main one (A03 Y-12), and a failure to add it is passed over without a word.
 - DB-S104 FACT: the file holds no statement that writes (text search for the writing words of SQL).
 - DB-S038 FACT, groups of trade states (L20-57): open = OPEN, PARTIAL, PENDING_FILL, EXITING; open positions = the same without PENDING_FILL; closed = CLOSED, CLOSED_MANUAL; executed = all of these. Rejected by risk = ten named REJECTED states of a signal, by capital = REJECTED_CAPITAL, REJECTED_RESERVE_FAILED, REJECTED_SIZING_VALID.
 - DB-S051 FACT, families of a signal (L659-681): expired; duplicate; rejected = every REJECTED, DROPPED and SKIPPED state, QUEUE_FULL, PLACEMENT_FAILED and TIMEOUT; accepted = everything else, so also waiting and gate states.
@@ -150,6 +151,7 @@
 - DB-S220 FACT, the test of this field: the test database has filled orders and, like the real one, no column `symbol`; the test expects the empty answer (`test_screen12_system_health.py` L312-320). It accepts the state of DB-S219 as the right one.
 - DB-S063 FACT (L1369-1379): from the Control Tower only the OPEN findings, newest 100; acknowledged ones are not shown.
 - DB-S064 FACT, the older audit list (L1382-1454): six sources of the day, newest first, at most 500: system events (all INFO), corrections, received calls (WARN from code 400), day-end check, pre-flight, Control Tower findings with their own five words; a filter by the exact word.
+- DB-S225 FACT: in this list only the word VERIFIED of the day-end check is INFO; every other word is CRITICAL (L1424-1425), also PENDING, which the writer uses as a third word (A03 H-06).
 - DB-S065 INTERPRETATION: two vocabularies of severity stand in one list, so a filter for WARN leaves out the tower's HIGH and MEDIUM findings. The tower's rows of today exist only after its run at 17:05.
 - DB-S066 FACT (L1457-1513): alerts from `telegram_alerts` (which no tracked program writes, DB-S160), slippage, execution and delay rows of the day.
 - DB-S067 FACT (L1516-1567): figures per direction over the trades closed today, the newest 200 closed trades with their best and worst moves, innings totals over all dates; the newest 30 settings copies.

@@ -152,7 +152,8 @@ N("DB-S180", "INTERPRETATION: (a) silence is judged whenever the market is open 
 N("DB-S181", "FACT: the download of screen 03 has 18 columns and the same four filters; \"Allocated\" is used plus remaining of the intraday share (L394-472).")
 N("DB-S182", "FACT, ranking (VSR, screen 19): every configured strategy, closed trades of the period, a score of four parts (35 % share of the profit, 25 % win rate, 20 % average win, 20 % number of trades), a trend against the period before with a band of 5 points; without trades no score.")
 N("DB-S183", "INTERPRETATION: (a) \"This Week\" and \"This Month\" (L70-71) are the last 7 and 30 dates (DB-S137); (b) for \"today\" the period before is the calendar day before, so on a Monday no trend can be calculated; (c) a line \"N strategies need immediate review\" appears for any falling trend, although a comment says that no advice is given (L366-384); (d) the average win rate and profit factor are plain averages over strategies, whatever their number of trades (L391-398).")
-a.st("DB-S172", "DB-S174..177", "DB-S179..183")
+A("DB-S226", "FACT, two settings that the pages describe as in use: the multipliers by performance (\"applied per-trade at sizing\", VCA L270-275; \"performance weights applied after the tier multiplier\", VCV L825-832) and the extra margin for stop orders (VCV L804-805; ARC L268). The approved records say that the weight is always 1.0 and that the engine takes the margin value from its own default (A02 K-08, K-09; A09 GA-05, FL-02). INTERPRETATION: the pages show what is set, not what acts.")
+a.st("DB-S172", "DB-S174..177", "DB-S226", "DB-S179..183")
 # ---------------- 7
 a.h("## 7. Analysis over a period")
 a.h("### 7.1 Results (VAP, screen 09)")

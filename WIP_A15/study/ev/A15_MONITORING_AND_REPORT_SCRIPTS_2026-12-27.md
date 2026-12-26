@@ -123,6 +123,7 @@
 - SP-S093 FACT: "today" is the date of the machine's own clock and zone (L79, L136, L267), not the project's India clock. The docstring says "CLOSED+OPEN trade count"; the query counts every trade created today (L80-83).
 - SP-S094 FACT, readers (text search): the pre-flight of 09:14 reads `/health` and `/metrics` (`scripts/preflight/checks/engine.py` L29-77; for it, anything but 200 with "healthy" is a failed critical check) and the counters of `/metrics` once more after the opening (`scripts/preflight/checks/signals.py` L45-82); both belong to A20. The dashboard reads `/health`; its function for `/metrics` has no caller (DB-S221). `/metrics/prometheus` has no reader in the snapshot. None of the other probes of this section asks the endpoint. A guide for an outside monitor stands in `deploy/setup_uptimerobot.md` (A17); whether such a monitor existed is UNKNOWN.
 - SP-S095 FACT: HCS, LVP and SYM read the kill switch by the row number 1, GPB reads the last row. LVP calls the table a "single-row table" (L138-141); with one row both ways give the same state.
+- SP-S188 FACT, the start of the server: the line `healthcheck_server.started` is written directly after the thread was started (L315-326). The thread is a daemon, MAIN keeps no hold of it (MAIN L4074-4082), and nothing tests whether the port could be opened. INTERPRETATION: when the port is taken, the log says started and no endpoint answers. The approved A01 record has the unchecked start as W-13.
 
 ### 3.2 The liveness probe (LVP)
 
@@ -131,6 +132,7 @@
 - SP-S102 FACT, a comment (L86-109): the trading service now ends at 17:35, the probe at 16:00: "The 16:00-17:35 tail is genuinely UNWATCHED".
 - SP-S103 FACT, the test (L195-244): the state of `trading-system.service` from the service manager; an answer that cannot be read counts as not active. The incident is written into `liveness_alarm_state.json` before the alarm is sent (L242-243). INTERPRETATION: when both ways of the alarm fail, the same incident is not alarmed again.
 - SP-S104 FACT, the alarm (L247-309): a line for the log, Telegram CRITICAL, and when that is not accepted an alert file. The code is always 0; the docstring names a code 1 that no path gives. The line that says all is well has no place to go (CL-S094).
+- SP-S192 FACT, from the approved A03 record (G-10): a message of the level CRITICAL writes an alert file before Telegram is tried. So when Telegram does not accept the alarm, the probe's own alert file (L283-286) is the second one for the same incident.
 - SP-S105 FACT, what it proves: "active" is the service manager's word that the main process exists. The probe does not ask the health endpoint, the database or the feed, so a program that hangs, or whose threads have ended, is "active" for it.
 
 ### 3.3 The daily self-test of the alert ways (CAN)
@@ -161,8 +163,9 @@
 
 ### 4.2 The disk monitor (DSK)
 
-- SP-S001 FACT: hourly; warning from 75 %, critical from 86 % (L32-34); the share comes from the library's total and used space, cut to a whole number (L63-66). `df` calculates its share otherwise (CL-S099), and so does the Control Tower (CT file).
+- SP-S001 FACT: hourly; warning from 75 %, critical from 86 % (L32-34); the share comes from the library's total and used space, cut to a whole number (L63-66). `df` calculates its share otherwise (CL-S099), and so does the Control Tower (CT-S006).
 - SP-S002 FACT, the clean-up, only when critical (L77-154): files directly in `logs/` and `reports/output/` that are older than two days, the oldest first, a tenth of them in each run, at least one; database files are left out. No name is protected.
+- SP-S190 FACT: the size of a file is read outside the guarded part of the clean-up (L141-142). INTERPRETATION: a file that another job removes in the same moment ends the run before its alert; the approved A03 record has this as G-20.
 - SP-S003 FACT, the alert (L157-181): a Telegram message of the level found, with use and number of files removed; a missing notifier or an error leaves a log line only.
 - SP-S004 FACT, codes (L184-208): 0 in order or warning, 1 the check failed, 2 critical.
 - SP-S005 FACT: only `get_logger`; so the line of a normal reading and the names of removed files go nowhere (CL-S094).
@@ -196,6 +199,8 @@
 - SP-S162 FACT, for each trade (L94-205): the candles of its days from the database; when a day has none, one-minute candles from the broker, which are also stored; the store calculates the prices (`compute_trade_excursions`, A03), and one row for the trade is written or replaced. A trade that lasted less than a minute can have no value and is counted as such.
 - SP-S163 FACT, the broker (L276-327): only in a real run and only when candles are missing; it needs the session token and the API key (type and place only); any failure switches the fetching off with a warning.
 - SP-S164 FACT, guards and traces (L330-419, L448-449, L515): a note when the candle job of 15:40 has left no end mark; a lock file, and a second run ends with 0 and without a heartbeat; an alert file when the run failed, when the classes do not add up, or for more than five trades without a value; one record for each run; a heartbeat with the summary.
+- SP-S189 FACT, the lock (L348-383): a file is made that must not exist yet and gets the number of the process. When it exists, a living process of that number ends the new run; otherwise, also when the file is still empty, it is removed and made anew. The release removes the file without a look at whose it is. The approved records have this as A03 G-26 and A16 JR-15.
+- SP-S193 FACT: a dry run stores no candle, no price and no run record, but its heartbeat and, on a failure, its alert file are written all the same (L483-496, L386-409; A03 G-59, U-17).
 
 ## 6. The System Manager (SYM)
 
@@ -226,6 +231,7 @@
 - SP-S180 FACT, check 9: reads `config/security.yaml` through `scripts/security_monitor.py` (A17) and tests the names of events, a number of rules, a folder and the age of a file. Not assessed (D-07).
 - SP-S181 FACT, checks 10 to 12: the last compares the deployed files with the latest commit through a copy of git's index; changed or unknown Python files are a violation without a soft kill.
 - SP-S183 FACT, the results (L883-1351): a report on the screen and in `reports/system_manager/<date>.txt`; a soft kill when a check asks for it, unless a flag forbids it; a Telegram message and, always, an alert file, which A14's watcher turns into an e-mail. The severity is CRITICAL with a violation, otherwise INFO with the title "System Manager EOD — clean", also when there were warnings (L1337-1339). Codes: 0, 2 with warnings, 3 with violations, 1 without a database or settings, then also without a heartbeat. There is no test for a holiday.
+- SP-S191 FACT: a dry run leaves out the message, the alert file and the soft kill, but saves the report under the name of the day and writes the heartbeat (L1329-1348, L917-919; A03 G-15).
 - SP-S184 FACT, files of other topics: the start of the trading program clears every kill of an earlier day, whatever its cause (`capital/kill_switch.py` L315-328, called at MAIN L2260). INTERPRETATION: the soft kill "for tomorrow" (L901) is gone at the next start; and the sentence in the report that the resume script is required contradicts check 8 of the same report.
 - SP-S185 INTERPRETATION of SP-S174 with SP-S183: on a day without a violation the title says "clean" while the code is 2.
 

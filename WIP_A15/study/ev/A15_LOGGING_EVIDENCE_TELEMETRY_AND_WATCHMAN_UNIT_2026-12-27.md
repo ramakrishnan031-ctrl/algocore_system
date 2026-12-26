@@ -69,7 +69,7 @@
 
 ## 4. The daily statistics function (DST)
 
-- CL-S050 FACT: one function computes four values for a symbol from its daily candles before a given date: the previous close, the mean volume of 20 days, ATR and RSI over 14 days (L34-74). Where the history is too short the value is empty (L58-60, L64-67). It reads and writes nothing (L10-13). Its header says "NONE consumes this on the live path yet" (L14-15).
+- CL-S050 FACT: one function computes four values for a symbol from its daily candles before a given date: the previous close, the mean volume of 20 days, ATR and RSI over 14 days (L34-74). Where the history is too short the value is empty (L58-60, L64-67). It reads and writes nothing (L10-13). Its header says "NONE consumes this on the live path yet" (L14-15). A helper's text says that a candle without a time is left out (L28-29); the comparison lets it through, because an empty text sorts before every date (L31, L58).
 - CL-S051 FACT: the header names `scripts/build_daily_symbol_stats.py` as a user (L7); that file does not exist at the baseline. The only production caller is `scripts/forward_shadow_record.py` L132 and L213 (A18). So DST is a calculation for A18's records, not a report or a metric that A15 shows.
 
 ## 5. The frozen list of files (MAN)

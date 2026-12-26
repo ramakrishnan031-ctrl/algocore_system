@@ -55,7 +55,7 @@
 - DB-S025 FACT, the pass score (L118-147): `min_pass_score` of `config/scoring_weights.yaml`, else the same name in the system settings, else nothing. The system settings are asked for with an empty date, which always gives the newest copy (DB-S050).
 - DB-S026 FACT, jobs (L150-177): switch, monitored, schedule, end mark and critical of each job from `config/cron_registry.yaml`. Used by one address only, which no page asks for (DB-S221).
 - DB-S027 FACT, type and place only (L180-216): the account list file is read as a whole and the row of the running session, else the primary, else an enabled, else the first row is used for the header of the pages. The file was not opened in this study.
-- DB-S028 FACT (L290-336): scoring weights and broker costs are handed on as they stand in their files; for the costs the block of the session's broker, or the only block.
+- DB-S028 FACT (L290-336): scoring weights and broker costs are handed on as they stand in their files; for the costs the block of the session's broker, or the only block. A comment says that neither stands in the stored settings copy (L292-294); the copy holds both (DB-S190).
 
 ### 3.2 readers/host_reader.py (DHR)
 
@@ -78,7 +78,7 @@
 - DB-S037 FACT (L1-107): one short connection for each question, opened for reading only, 30 seconds waiting time, the analytics database added for reading when it can be reached.
 - DB-S227 FACT (L60-82): the path of a database is put into the address text without coding its special characters (A03 D-06); the analytics database has a settings key of its own, nothing tests that it belongs to the main one (A03 Y-12), and a failure to add it is passed over without a word.
 - DB-S104 FACT: the file holds no statement that writes (text search for the writing words of SQL).
-- DB-S038 FACT, groups of trade states (L20-57): open = OPEN, PARTIAL, PENDING_FILL, EXITING; open positions = the same without PENDING_FILL; closed = CLOSED, CLOSED_MANUAL; executed = all of these. Rejected by risk = ten named REJECTED states of a signal, by capital = REJECTED_CAPITAL, REJECTED_RESERVE_FAILED, REJECTED_SIZING_VALID.
+- DB-S038 FACT, groups of trade states (L20-57): open = OPEN, PARTIAL, PENDING_FILL, EXITING; open positions = the same without PENDING_FILL; closed = CLOSED, CLOSED_MANUAL; executed = all of these. Rejected by risk = ten named REJECTED states of a signal, by capital = REJECTED_CAPITAL, REJECTED_RESERVE_FAILED, REJECTED_SIZING_VALID. Three comments name `capital/state_store.py` as the source of these words (L33, L279, L431); the file is `core/state_store.py`.
 - DB-S051 FACT, families of a signal (L659-681): expired; duplicate; rejected = every REJECTED, DROPPED and SKIPPED state, QUEUE_FULL, PLACEMENT_FAILED and TIMEOUT; accepted = everything else, so also waiting and gate states.
 
 ### 4.2 Header and day counts

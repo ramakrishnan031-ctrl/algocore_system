@@ -7,6 +7,7 @@ import re, sys
 P = '/home/user/a15/plain/'
 EXCL = re.compile(r'(^|/)\.env[^/]*$|\.local\.yaml$|token[^/]*\.json$|^config/accounts\.csv$|step2_cleanup_env_files\.txt$')
 R = [
+    (re.compile(r'data:(?:image|font)/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+'), '[DATA-URI]'),
     (re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'), '[EMAIL]'),
     (re.compile(r'\b\d{8,10}:[A-Za-z0-9_-]{30,}\b'), '[BOT-TOKEN]'),
     (re.compile(r'(?<![\d.])(?!127\.)(?!0\.0\.0\.0)(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}(?![\d.])'), '[IP]'),

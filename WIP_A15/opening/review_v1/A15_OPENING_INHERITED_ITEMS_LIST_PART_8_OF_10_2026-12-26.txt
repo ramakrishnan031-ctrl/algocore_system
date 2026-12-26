@@ -1,0 +1,72 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 8 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 54 item lines and ends with "END OF PART 8 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (c): THE 60 AUDIT FINDINGS REGISTER ROWS THAT NAME A15 (continued)
+-- Audit Findings Register rows that name A15: 60 rows (also in group (a) 42, in the A11 handoffs 5, in group (d) 4, in no other group 9) (continued)
+A07 HG-14 | ISSUE | AGREED | A15 stands in: Area and flow | The HardGate's verdict counter is an unlocked read-modify-write incremented from several processor threads … | register line 1395 | also in group (a)
+A07 RP-03 | ISSUE | AGREED | A15 stands in: Finding | The step pool shared by every screening: at a timeout's rotation, steps that other signals have already … | register line 1422 | also in group (a)
+A07 RP-10 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | A15 stands in: Finding | UNKNOWN: with the allocator in enforce mode the processor returns while `signals.status` still reads the … | register line 1429 | also in group (a)
+A08 VO-07 | ISSUE | AGREED | A15 stands in: Severity or impact | "A still-open trade is left NULL so a later run picks it up": every run selects only its own date's rows and … | register line 1540 | also in no other group
+A08 VO-10 | ISSUE | AGREED | A15 stands in: Area and flow; Finding | The backfill and the V2 divert's rows (latent: the V2 path is off at the committed values): the selection … | register line 1543 | also in group (a)
+A08 VO-12 | ISSUE | AGREED | A15 stands in: Severity or impact | The outcome values written by the backfill: `NO_FILL` beside the fill price and P&L that a cancelled, failed … | register line 1545 | also in no other group
+A08 VO-14 | ISSUE | AGREED | A15 stands in: Area and flow; Finding; Intended behaviour; Code path | The nearest zones and distances in the row: the recorded "nearest resistance" can lie below the entry (the … | register line 1547 | also in group (a)
+A08 VO-16 | ISSUE | AGREED | A15 stands in: Severity or impact | The row's contract points and the residue: the JSON columns can hold the non-standard tokens `NaN` and … | register line 1549 | also in no other group
+A08 RT-14 | ISSUE | AGREED | A15 stands in: Area and flow | The monitor writes its final rejections and its confirmation in the `RETEST_*` family, which the schema's … | register line 1565 | also in group (a)
+A08 XW-02 | ISSUE | AGREED | A15 stands in: Area and flow | The four A08 V2 objects never register with the effect telemetry, so the census would print … | register line 1585 | also in group (a)
+A08 XW-04 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | A15 stands in: Area and flow | Runtime facts at A08's boundary that do not survive: the switches and keys in force, whether any A08 … | register line 1587 | also in group (a)
+A09 FL-02 | ISSUE | OPEN QUESTION | A15 stands in: Intended behaviour | The SL-M buffer: 5 % is added to every reservation for an SL-M margin that no order uses since stop legs … | register line 1709 | also in group (a)
+A10 AS-06 | ISSUE | OPEN QUESTION | A15 stands in: Severity or impact | The entry `orders` row: no price or trigger price, order type "LIMIT" for a MARKET entry, first status … | register line 1869 | also in group (a)
+A10 AL-07 | ISSUE | OPEN QUESTION | A15 stands in: Severity or impact | On every entry fill A10 holds two records of the same fill that can disagree: OrderManager's subscriber … | register line 1885 | also in group (a)
+A11 RQ-21 | ISSUE | AGREED | A15 stands in: Severity or impact | The emergency order is recorded with leg "EOD", whose exit reason is "EOD_SQUAREOFF" | register line 2179 | also in the A11 handoffs
+A11 XF-02 | ISSUE | AGREED | A15 stands in: Area and flow | The census line for the structure exit reads "NEVER-CONSTRUCTED [expected]" whether or not it is built … | register line 2227 | also in the A11 handoffs
+A11 GT-07 | ISSUE | AGREED | A15 stands in: Code path | FH-34: `_finalize_cnc_gtt` swallows a failed verification write with no log, writes "verified" without regard … | register line 2271 | also in the A11 handoffs
+A11 SH-12 | ISSUE | AGREED | A15 stands in: Area and flow | The effect-telemetry registry entry carries line numbers and a key name that do not match the baseline … | register line 2309 | also in the A11 handoffs
+A11 LC-08 | ISSUE | AGREED | A15 stands in: Actual behaviour | The final handlers of the A11 escaping-exception routes write log records only; no log line raises an … | register line 2336 | also in the A11 handoffs
+A16 CW-20 | ISSUE for the missing line and for the evening's sizing line | AGREED | A15 stands in: Classification | When the strategy table of the briefing cannot be built, no line says so, and the evening's line on the … | register line 2667 | also in group (a)
+A17 UN-03 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Severity or impact | The one service that runs as `root` executes a script and the Python code of a folder that an ordinary user … | register line 2711 | also in no other group
+A17 UN-04 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Actual behaviour | The installer covers three of the units; for the security watcher no file of the baseline gives a way onto … | register line 2712 | also in group (a)
+A17 UN-07 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Area and flow; Code path | The note on a monitor from outside asks for a page that the committed program offers on the loopback address … | register line 2715 | also in group (a)
+A17 UN-08 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Code path | The installer gives a script the executable right, which its unit does not need and the commit does not hold … | register line 2716 | also in group (a)
+A17 SE-04 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Severity or impact | The watched list leaves out most of what decides how the machine runs, among it the controls' own files, and … | register line 2734 | also in no other group
+A17 SE-11 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Area and flow | When the monitor cannot read its settings, the keys or the log-in log, it goes on with built-in values or an … | register line 2741 | also in no other group
+A17 DD-02 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Area and flow | Two packages that the programs import stand in no list; without one of them the two clock checks marked … | register line 2746 | also in group (a)
+A17 DD-03 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Actual behaviour | The lists fix the ten packages that the project names and none of those that come with them, so two … | register line 2747 | also in no other group
+A17 DD-09 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Area and flow | The test packages are not to be on the machine, but the texts show them there, and the dashboard's list for … | register line 2753 | also in group (a)
+A14 WT-01 | ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A15 stands in: Severity or impact | Without the mail password the watcher neither refuses to start nor counts a mail error: it breaks off at the … | register line 2872 | also in no other group
+
+GROUP (d): THE 114 AUDIT RECORDS WHOSE OWNER TEXT NAMES A15, WITH NO OWNER-ROW ENTRY OR HANDOFF
+-- A01: 4
+B-26 [S] ISSUE | AGREED | Which step comes first (logging, holiday check or lock). | A15 for `setup_logging` | AUDIT L1285
+W-18 [S] MATCH | no register row | Phase 0h against MAIN12 | A15 | AUDIT L494
+S-30 [S] MATCH | no register row | Strategies, screening and the evidence recorder | A15 | AUDIT L523
+W-20 [S] MERGED into C34 (the same finding | no register row | Logging inside the signal handler | A15 | AUDIT L547
+-- A02: 14
+L-32 [P] MATCH | no register row | `alerts`, `smtp`, `telegram`, `email_fallback`; `resolved_password` | A02 (A14, A15 callers) | AUDIT L514
+V-10 [P] ISSUE | AGREED | The W0 snapshot omits the strategy configuration (pending W0.1) and every file outside the registry | A15 (the readers) | AUDIT L761
+V-12 [P] MATCH | no register row | The redaction is a key-substring rule and, on the baseline configuration, a no-op, as intended | A15 (readers that display `config_json`) | AUDIT L789
+T-44 [S] MATCH | no register row | `description` and `display_name` | A15 | AUDIT L1291
+F-45 [S] MATCH | no register row | Credential-related keys by type and location | A15 | AUDIT L1744
+K-01 [P] ISSUE | AGREED | The `broker` section governs nothing at runtime | A15 (display, `ops_dashboard/backend/services/config_view.py` L408, L449, L721 to L722) | AUDIT L1830
+K-15 [S] ISSUE | AGREED | 33 notifier call sites ignore the YAML alert settings | A15 | AUDIT L2026
+K-32 [S] ISSUE | AGREED | `broker_limits.yaml`: the 429 sequence and the connect timeout are never read; the read timeout reaches one client | script owners (A12, A05, A18, A20, A19, A15) | AUDIT L2264
+K-34 [P] ISSUE | AGREED in part | `slippage_model.yaml` has no Live consumer, and its sources disagree on its role | A15 (display) | AUDIT L2292
+K-36 [S] MATCH | no register row | `trading_hours` (L27; 11 leaves) | A15 | AUDIT L2303
+K-39 [S] NO MATCH PART: K-04 | no register row | `excluded_symbols` (L131; 1) | A15 | AUDIT L2306
+K-54 [S] MATCH | no register row | `alerts` (L379; 36) | A15 | AUDIT L2321
+K-69 [S] MATCH | no register row | `slippage_bands` (L712; 1) | A15 | AUDIT L2336
+K-78 [D] MATCH | no register row | `broker_costs.yaml` (15) | the dashboard's direct display read (`config_reader.py` L311 to L335) is a handoff to A15 | AUDIT L2345
+-- A03: 57
+D-07 [S] ISSUE | AGREED | The single-writer assumption against the many processes that write the live database, during market hours included | A15 (capture metrics) | AUDIT L444
+D-09 [S] ISSUE | AGREED | A script run with `--db` records its heartbeat to the default relative path, not to that database | the scripts' owners (A07, A12, A05, A08, A15, A18, A20) | AUDIT L472
+D-25 [P] MATCH | no register row | `connect_readonly` | A15 (caller) | AUDIT L612
+D-26 [D] MATCH | no register row | Dashboard reader | A15 | AUDIT L613
+D-30 [D] MATCH | no register row | `check_vm_state.py` path | A15 | AUDIT L617
+H-10 [S] ISSUE | AGREED | Comments, banners and defaults that differ from the DDL or from what the writers do | A15 (items 6 and 7) | AUDIT L873
+
+END OF PART 8 OF 10

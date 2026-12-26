@@ -1,0 +1,75 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 2 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 60 item lines and ends with "END OF PART 2 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (a): THE A15 OWNER ROWS OF THE APPROVED RECORDS: 269 ENTRIES IN 16 RECORDS (the A11 record points instead to the 7 handoff rows of its AUDIT, which follow) (continued)
+-- A03, record line 412: 58 entries (continued)
+U-13 [D] ISSUE | AGREED | Dashboard `last_successful_order` selects `orders.symbol`, a column no committed schema has | A15 | AUDIT L2933
+U-14 [D] ISSUE | AGREED | `gemini_premarket_brief.py`: the strategy-state query names three columns `strategy_metrics` does not have | A15 | AUDIT L2947
+U-15 [D] ISSUE | AGREED | `gemini_data_integrity_check.py`: the token lookup queries an `instruments` table that no schema defines | A15 (A05 for candle data) | AUDIT L2961
+U-26 [D] ISSUE | AGREED | `healthcheck_server.py` and `trade_journal.py` choose "today" from the host date | A15 | AUDIT L3105
+Y-03 [P] ISSUE | AGREED | `db_connect.connect` attaches `analytics.db` without creating its tables | caller consequences A15 | AUDIT L3310
+Y-04 [S] ISSUE | AGREED | The unconditional ATTACH makes the "non-critical" file a hard dependency of every `StateStore` opener | A15 (`db_health`) for their checks (section 5) | AUDIT L3324
+Y-07 [P] ISSUE | AGREED | The O4 comment "== DATE(...)" does not hold for offset time stamps before 05:30 IST | A15 (readers) | AUDIT L3366
+Y-12 [D] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | The dashboard's `paths.analytics_db` is configured apart from `paths.main_db` | A15 (relation and readers) | AUDIT L3436
+Y-29 [D] MATCH | no register row | Dashboard reads | A15 | AUDIT L3500
+Y-40 [S] ISSUE | AGREED | A `--db` copy beside the live database still opens and writes the live `analytics.db` | A15 (`capture_metrics_baseline.py`) for their scripts (section 5) | AUDIT L3477
+E-07 [S] ISSUE | AGREED | Several runtime writers write directly to the final file name, against FRULES 3.2 | A15 (reports, dashboard) | AUDIT L3699
+E-10 [D] ISSUE | AGREED | The Control Tower labels the log-growth finding `data_store/logs` while it measures `<root>/logs` | A15 | AUDIT L3741
+E-15 [D] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the dashboard's production paths | A15 | AUDIT L3808
+E-16 [D] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: whether the evidence-file code was ever in force | A15 (evidence) | AUDIT L3821
+E-35 [D] MATCH | no register row | Control Tower report | A15 | AUDIT L3875
+E-39 [D] MATCH | no register row | Dashboard log and sentinel readers | A15 | AUDIT L3879
+E-48 [D] ISSUE | AGREED | The Control Tower cron check counts any marker written today as "seen", so a monitored job that exits non-zero without a … | A15 (the Control Tower reader) | AUDIT L3849
+E-50 [D] MATCH | no register row | `data_store/security/last_run.json` read by the Control Tower (written by `scripts/security_monitor.py`, part G) (added by … | A15 (Control Tower) | AUDIT L3888
+G-10 [S] ISSUE | AGREED | The liveness alarm leaves two sentinels when Telegram fails, and stores its dedup key before any delivery | A15 (probe) | AUDIT L4115
+G-15 [D] ISSUE | AGREED | `system_manager.py --dry-run` ("Print only") saves the day's report file and records a heartbeat | A15 (script and report file) | AUDIT L4175
+G-20 [S] ISSUE | AGREED | `disk_monitor.py`: a file removed by another deleter ends the critical run without its alert; deletions are not logged … | A15 (script) | AUDIT L4236
+G-21 [D] ISSUE | AGREED | Log readers fall back to the first file whose name contains the date | A15 (readers) | AUDIT L4250
+G-25 [D] ISSUE | AGREED | Scripts that log only through `get_logger` lose their INFO records | A15 (logger and log content) | AUDIT L4306
+G-26 [S] ISSUE | AGREED | The reconstruction lock treats a just-created empty lock as stale, and its release ignores ownership | A15 (script) | AUDIT L4320
+G-59 [S] ISSUE | AGREED | `reconstruct_excursions.py --dry-run` ("write nothing") can write a CRITICAL sentinel | A15 (script) | AUDIT L4415
+J-06 [S] ISSUE | AGREED | `backup_retention.py`: the report log lines and every audit line are emitted at INFO with no handler configured, against … | A15 (logging set-up conventions) | AUDIT L4611
+J-22 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: whether a failed nightly `sqlite3 .backup` is signalled | A15 (artefact check) | AUDIT L4817
+J-24 [S] MATCH | no register row | Evidence backup source set | A03 (A15 producer) | AUDIT L4840
+J-28 [H] MATCH | no register row | Evidence backup with no source folder | A15 not named in the Owner text | AUDIT L4844
+J-45 [S] ISSUE | AGREED | The weekly backup of configuration and logs stated by the foundation rules, and the `config_backup/` folder the RUNBOOK … | A15 (logs) | AUDIT L4831
+Z-02 [S] ISSUE | AGREED | `db_retention.py` logs through an unconfigured logger: the dry run reports nothing, and the cron log carries only undated … | A15 (logging set-up) | AUDIT L4975
+Z-26 [H] MATCH | no register row | `db_retention.py` policy | A15 not named in the Owner text | AUDIT L5301
+-- A04, record line 421: 11 entries
+CL-12 [S] ISSUE | AGREED | The eleven script clients choose the account and its credentials by at least eight different rules | A15 | AUDIT L672
+CL-28 [D] MATCH | no register row | No broker client in the dashboard | A15 | AUDIT L786
+AU-33 [D] MATCH | no register row | The in-process health endpoint's token check (A04 side of P07-S224; A15 owns the endpoint) | A15 | AUDIT L1274
+OA-26 [S] ISSUE | AGREED | The logging contract (ZA9): the GTT actions write no entry line and two of them no exit line; the 429 path raises without … | A04 (A15 for `core/logger.py`) | AUDIT L2433
+RD-15 [S] ISSUE | AGREED | ZA9's logging contract: four reads write no `call_start` or `call_end`, and a margin-cache hit returns with no log | A15 for logging generally | AUDIT L2820
+RL-05 [H] ISSUE | AGREED | The historical closure: the `historical` bucket is the only one with no 429 freeze path, and the closure's broker failures … | A15 not named in the Owner text | AUDIT L3435
+RL-06 [S] ISSUE | AGREED | No request limit is shared across processes: nine script clients use no limiter, three scripts build limiters of their own … | the script owners for their calls (A05 `fetch_daily_candles.py`, `refresh_instruments.py`; A08 `sr_level_export.py`, `sr_corp_action_spotcheck.py` … | AUDIT L3459
+MO-34 [S] MATCH | no register row | Lifecycle, liveness and the self-stop (A01 C25 and W-13's A04 side) | A04 (A01, A15 for supervision and `/health`) | AUDIT L4179
+MO-41 [P] MATCH | no register row | `_safe_transition`'s guards, its publish and its telemetry | A04 (A15 for the counter's readers) | AUDIT L4186
+CG-10 [P] ISSUE | AGREED | The slippage model has no Live consumer and the calculator applies no slippage; its sources disagree on its role, with two … | A15 (display) | AUDIT L4864
+CG-13 [D] ISSUE | AGREED | A second, private cost computation in the daily report recomputes the calculator's round trip with different rules … | A15 (the report) | AUDIT L4906
+-- A05, record line 473: 22 entries
+LF-05 [S] ISSUE | AGREED | After reconnects run out the feed stays down for the rest of the process, while the health readout is non-gating because "a … | A15 (the health server) | AUDIT L493
+LF-16 [S] ISSUE | AGREED | The feed's operating values are code literals with no key; the three `live_feed` keys reach no feed code (A02 K-30's A05 … | A15 (the dashboard row) | AUDIT L647
+LF-17 [S] ISSUE | AGREED | The "deliberately dormant" tick-feed decision against a live code path that can subscribe a token; the tripwire that … | A15 (the census) | AUDIT L661
+LF-18 [S] ISSUE | AGREED | Documents, comments and tests about the feed that do not describe the code: the LF8 import list, stale line references, and … | A15 (the registry's references) | AUDIT L675
+CA-04 [S] ISSUE | AGREED | The live `ts` is a close-time stamp, as LF13, the store's field comment and the schema comment intend, but it is the moment … | A15 (the reports' `ts[11:16]` keys) | AUDIT L908
+CA-07 [S] ISSUE | AGREED | The candle timer thread has no exception guard, health check or restart; if it ended, ticks would keep accumulating with no … | A15 (health signals) | AUDIT L950
+CA-08 [S] ISSUE | AGREED | Failures of the close callbacks and of the live writer are nearly invisible: callback errors without a traceback, insert … | A15 (log levels and reports) | AUDIT L964
+CA-09 [S] ISSUE | AGREED | The live candle writer is registered unconditionally, while the later sources say it "must stay dark even if the tick feed … | A15 (the census and registry) | AUDIT L978
+CA-14 [S] ISSUE | AGREED | Documents and comments about the candle store that do not describe the code: LF11 to LF14, the "always 0" comments, the … | A15 (the registry's references) | AUDIT L1048
+CM-04 [S] ISSUE | AGREED | Period defaults: `atr` and the EMA have none "baked in", while `adx` and `rsi` default to 14 in the module, and the periods … | A15 (`core/daily_stats.py`'s literals) | AUDIT L1263
+CM-22 [S] MATCH | no register row | Wiring statements that agree with the code: the V3 gap maps and the M-S4 records | A15 | AUDIT L1379
+IN-11 [S] ISSUE | AGREED | Documents and comments about the cache that do not describe the code: two IC1 to IC15 lists, the "fail-fast via BL-20" … | A15 (the registry line) | AUDIT L1966
+DC-02 [P] ISSUE | AGREED | A run in which symbols fail, nothing is fetched or nothing is stored ends with exit 0 and a SUCCESS heartbeat; the … | A14 (the per-job alert policy) and A15 (the readers), interface only | AUDIT L2557
+DC-03 [P] ISSUE | AGREED | The stored `ts` of the daily script is the broker's label written as naive wall-clock digits, the form a later source … | A15 (the readers' `HH:MM` keys) | AUDIT L2571
+DC-05 [H] ISSUE | AGREED | No check of the time of day: a run started before the session ends asks for a window that ends in the future, and any candle … | A15 not named in the Owner text | AUDIT L2589
+DC-06 [S] ISSUE | AGREED | Since 17-Jul-2026 index rows are stored in the same table under the date, so the daily report's CSV fallback, taken only … | A15 (the report's fallback condition) | AUDIT L2613
+DC-07 [S] ISSUE | AGREED | Documents and comments about the daily script that do not describe the code: the `--candle-dir` option, the CSV as a "live … | A15 (the report) | AUDIT L2627
+
+END OF PART 2 OF 10

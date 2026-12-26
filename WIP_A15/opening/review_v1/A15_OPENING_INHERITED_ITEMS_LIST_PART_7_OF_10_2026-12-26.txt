@@ -1,0 +1,56 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 7 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 40 item lines and ends with "END OF PART 7 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (b): THE 31 OPEN ISSUES REGISTER ENTRIES WHOSE OWNER FIELD NAMES A15 (status as in the register's index table) (continued)
+-- Open Issues Register, Owner field names A15: 31 entries (continued)
+A05-18 — DC-03, CA-04, HA-03 (STUDY question 8, part b): One time meaning for all candle kinds | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A15 (the readers' `HH:MM` keys); A15 (the reports' `ts[11:16]` keys)
+A05-19 — CA-04 (STUDY question 8, part c): The exact stamp of a live candle | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A15 (the reports' `ts[11:16]` keys)
+A05-50 — DC-02 (STUDY question 35, part a): A run where some symbols fail | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A16 (the heartbeat helper, the officer), A14 (the per-job alert policy) and A15 (the readers), interface only
+A05-51 — DC-02 (STUDY question 35, part b): A run where nothing is fetched | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A16 (the heartbeat helper, the officer), A14 (the per-job alert policy) and A15 (the readers), interface only
+A05-53 — XC-05, DC-02 (STUDY question 37): The signal that the after-close fetch completed | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A15 (the Control Tower, `ensure_candles`, `reconstruct_excursions.py`); A16 (the heartbeat helper, the officer), A14 (the per-job alert policy) and A15 (the readers), interface only
+A05-54 — XC-03, DC-18 (STUDY question 38): Where scripts get tokens | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A15 (`reconstruct_excursions.py`, the integrity check), A18 (the shadow recorder, the regime token), A08 (the spot check)
+A05-55 — XC-06 (STUDY question 39, part a): The shadow engine in the Live system | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A15 (the registry)
+A06-04 — XA-04 (STUDY question 36): A link between a stored signal and its webhook request | Status: History: OPEN QUESTION (Rama answered OPEN); treatment: AGREED in part (the Phase 2 input as recorded); OPEN QUESTION in part (its design details) | Owner, A15's part: A15 (the readers that reconcile the two tables, WI-18)
+A07-30 — SR-28, ISB-R3: whether the ledger's quotation of Rama's "System Score" ruling is his and accurate | Status: History: OPEN QUESTION (Rama answered OPEN / not recalled); SR-28 a MATCH, no treatment | Owner, A15's part: A15 (the readers)
+A08-03 — XW-02, reading (3): a wired census whose input is never registered: "a value that never matches" or "an unwired feed" | Status: KNOWN DEFECT reading: OPEN QUESTION (Rama answered C, leave open until the RECONCILED TOPIC RECORD, on 29-Nov-2026); new-system input: AGREED in part (the Phase | Owner, A15's part: the telemetry mechanism is A15's, the registry text A02's and A15's (interface only)
+
+GROUP (c): THE 60 AUDIT FINDINGS REGISTER ROWS THAT NAME A15
+-- Audit Findings Register rows that name A15: 60 rows (also in group (a) 42, in the A11 handoffs 5, in group (d) 4, in no other group 9)
+A02 V-05 | ISSUE | AGREED | A15 stands in: Area and flow | B5 is a BLOCK in a group documented as WARN-only, and it can fire only on raw values that the schema has … | register line 243 | also in group (a)
+A02 V-10 | ISSUE | AGREED | A15 stands in: Area and flow | The W0 snapshot omits the strategy configuration (pending W0.1) and every file outside the registry | register line 248 | also in group (d)
+A02 V-11 | ISSUE | AGREED | A15 stands in: Area and flow | The W0 duplicate check keys on date and hash only | register line 249 | also in group (a)
+A03 D-07 | ISSUE | AGREED | A15 stands in: Intended behaviour | The single-writer assumption against the many processes that write the live database, during market hours … | register line 371 | also in group (d)
+A03 H-06 | ISSUE | AGREED | A15 stands in: Severity or impact | `eod_verification.status`: PENDING is written, the schema comment and a later store docstring list two values | register line 388 | also in group (a)
+A03 H-10 | ISSUE | AGREED | A15 stands in: Severity or impact | Comments, banners and defaults that differ from the DDL or from what the writers do | register line 392 | also in group (d)
+A03 H-14 | ISSUE | AGREED | A15 stands in: Area and flow | `telegram_alerts` has no writer, while its comment and the dashboard present it as the alert record | register line 396 | also in group (a)
+A03 H-15 | ISSUE | AGREED | A15 stands in: Area and flow | The three pre-flight tables have never had a writer, while the dashboard reads them as the readiness source | register line 397 | also in group (a)
+A03 Q-03 | ISSUE | AGREED | A15 stands in: Severity or impact | `system_events` vocabulary: two required types are never written, two written types are undocumented, and … | register line 438 | also in group (a)
+A03 Q-14 | ISSUE | AGREED | A15 stands in: Severity or impact | Date filters and time stamps: eight `DATE()` filters against the store's own M-K1 rule, comments that call … | register line 449 | also in group (a)
+A03 Q-19 | ISSUE | AGREED | A15 stands in: Severity or impact | `get_day_opening_capital` orders INIT rows by `ts` only, while the sibling reader makes the order total with … | register line 453 | also in group (a)
+A03 G-15 | ISSUE | AGREED | A15 stands in: Actual behaviour | `system_manager.py --dry-run` ("Print only") saves the day's report file and records a heartbeat | register line 548 | also in group (a)
+A03 J-22 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | A15 stands in: Code path | UNKNOWN: whether a failed nightly `sqlite3 .backup` is signalled | register line 586 | also in group (a)
+A04 AU-04 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | A15 stands in: Code path | UNKNOWN: `expires_at` is written and reported but used for no decision, while validity is judged by the … | register line 718 | also in no other group
+A04 CG-13 | ISSUE | AGREED | A15 stands in: Area and flow | A second, private cost computation in the daily report recomputes the calculator's round trip with different … | register line 890 | also in group (a)
+A05 LF-16 | ISSUE | AGREED | A15 stands in: Code path | The feed's operating values are code literals with no key; the three `live_feed` keys reach no feed code (A02 … | register line 974 | also in group (a)
+A05 XC-05 | ISSUE | AGREED | A15 stands in: Code path; Severity or impact | The `candles` table and its completion signals: three programs write one-minute rows with no column naming … | register line 1066 | also in group (a)
+A06 WI-18 | ISSUE | AGREED | A15 stands in: Intended behaviour; Severity or impact | The audit row's counts do not match the rows stored on several routes, while a report states an identity … | register line 1148 | also in group (a)
+A06 WA-10 | ISSUE | AGREED | A15 stands in: Area and flow; Severity or impact | Two expiry notions with different start times stand side by side: both age checks measure from … | register line 1164 | also in group (a)
+A06 WD-13 | ISSUE | AGREED | A15 stands in: Finding | The queue settings carry different meanings at different consumers, and no A06 code supplies the live depth … | register line 1178 | also in group (a)
+A06 EV-07 | ISSUE | AGREED | A15 stands in: Intended behaviour; Severity or impact | Status vocabulary: no code writes `TRADED`, which P16, the schema and readers expect (IC-28 resolved for … | register line 1197 | also in group (a)
+A06 EV-09 | ISSUE | AGREED | A15 stands in: Area and flow | The evidence recorder adds a synchronous `fsync` under one process-wide lock on the worker before every … | register line 1199 | also in group (a)
+A06 ET-04 | ISSUE | AGREED | A15 stands in: Severity or impact | Which gate refused is kept only in the free-text reason and in counters that last for the life of the … | register line 1207 | also in group (a)
+A06 CK-06 | ISSUE | AGREED | A15 stands in: Code path | The 32 committed URL values: the repository's own note still calls them placeholders to be replaced "once … | register line 1217 | also in group (a)
+A06 XA-01 | ISSUE | AGREED | A15 stands in: Area and flow; Finding | Which refusals leave a `signals` row, and the status names readers expect: the receiver's refusals other than … | register line 1224 | also in group (a)
+A06 XA-05 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | A15 stands in: Actual behaviour | the runtime and other-owner facts on which part XA's items depend | register line 1228 | also in group (a)
+A07 SL-12 | ISSUE | AGREED | A15 stands in: Intended behaviour | The per-strategy metrics count only `CLOSED` trades, while A09's governor and allocator and several store … | register line 1319 | also in group (a)
+A07 SR-03 | ISSUE | AGREED | A15 stands in: Severity or impact | The statuses are not the "REJECTED_<step>" family that P18, the result's comment, module 29 and module 30 … | register line 1337 | also in group (a)
+A07 SR-14 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | A15 stands in: Intended behaviour | `screen()` has no overall time limit, and the evidence capture appends synchronously on the caller's thread … | register line 1347 | also in group (d)
+A07 SR-17 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | A15 stands in: Code path | Runtime facts of the screener's records that do not survive: exceptions out of `screen()` in production, the … | register line 1350 | also in group (a)
+
+END OF PART 7 OF 10

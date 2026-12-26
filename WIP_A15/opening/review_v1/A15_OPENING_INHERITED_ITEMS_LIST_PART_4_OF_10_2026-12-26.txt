@@ -1,0 +1,60 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 4 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 43 item lines and ends with "END OF PART 4 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (a): THE A15 OWNER ROWS OF THE APPROVED RECORDS: 269 ENTRIES IN 16 RECORDS (the A11 record points instead to the 7 handoff rows of its AUDIT, which follow) (continued)
+-- A08, record line 513: 14 entries (continued)
+VO-01 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | The observer's indirect use of objects it shares with the order path (the live broker client and the limiter, the database's … | A15 (the logging) | AUDIT L1737
+VO-10 [P] ISSUE | AGREED | The backfill and the V2 divert's rows (latent: the V2 path is off at the committed values): the selection takes `snr-v2` … | A15 (the report's choice of row, interface) | AUDIT L1863
+VO-14 [P] ISSUE | AGREED | The nearest zones and distances in the row: the recorded "nearest resistance" can lie below the entry (the "nearest support" … | A15 (the report's display, interface) | AUDIT L1919
+VO-29 [S] MATCH | no register row | The effect-telemetry counter and the registry entry (A08-AP-47's A08 side) | A02 and A15 (the registry's text, its line references and the census, handed off, section 5) | AUDIT L2000
+RT-08 [P] ISSUE | AGREED | The end-of-day clear writes no status: the cleared signals keep `RETEST_WAITING` with no final status, outside the prune and … | A15 (the readers, interface) | AUDIT L2340
+RT-14 [P] ISSUE | AGREED | The monitor writes its final rejections and its confirmation in the `RETEST_*` family, which the schema's comment calls … | A15 (the readers, interface) | AUDIT L2424
+RT-15 [P] ISSUE | AGREED | The retest path stores its times as naive IST texts, while the schema's header states the offset form; a failing clock … | part VO and A15 (the readers of `sr_detector_results`) | AUDIT L2438
+SC-21 [S] MATCH | no register row | The V1 detector's fetcher and the fetcher count (A08-AP-83; A05 XC-03's handoff-row point) | The registry's count and the build record's "five fetcher ctor sites", which leave out this sixth construction in the trading process, are A15's … | AUDIT L2951
+XW-02 [P] ISSUE | AGREED | The four A08 V2 objects never register with the effect telemetry, so the census would print "NEVER-CONSTRUCTED [expected]" … | A15 (the telemetry mechanism, interface) | AUDIT L3174
+XW-04 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Runtime facts at A08's boundary that do not survive: the switches and keys in force, whether any A08 construction failed … | A15 (the dashboard, by the index) | AUDIT L3202
+XW-22 [P] MATCH | no register row | The consumer interfaces of A08 code as a whole: the importers, the consumers that receive A08 objects or values, and the … | Owner the consumers' topics (A01, A03, A05, A06, A07, A10, A11, A12, A15, A16, A18) | AUDIT L3282
+-- A09, record line 642: 18 entries
+PD-15 [P] ISSUE | OPEN QUESTION | The ATR HALT reject is raised with the check name "REJECTED_NO_ATR_DATA", which already carries the prefix that A06's … | A15 (the readers) and A19 (the tests), interface | AUDIT L1111
+PS-02 [S] ISSUE | OPEN QUESTION | The registry's `sizer.risk_bind` entry says the risk term "cannot bind for any legal config (ratio >=2 structurally)" and … | A02 and A15 (the registry entry's text, its acted meaning and its line references, in A02's file and A15's mechanism, as the A08 AUDIT assigned them … | AUDIT L1382
+PS-06 [H] ISSUE | OPEN QUESTION | Size reporting: when the tier weight lowers the size, the result and the stored `binding_constraint` still name the rung … | A15 not named in the Owner text | AUDIT L1431
+PS-13 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Comment claims of the sizer and its registry entries that no surviving evidence verifies: "20 of 20" construction sites … | A15 (the registry's mechanism and census) | AUDIT L1547
+PS-15 [H] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Runtime and history of the sizer that do not survive: the production capital, lot sizes and the distribution of tiers … | A15 not named in the Owner text | AUDIT L1566
+PS-27 [P] MATCH | no register row | Logging and the verdict telemetry: NI-1's `extra` keys, the log level by outcome, and `calculate`'s count of every returned … | A02 and A15 (the registry entry's text and line references, in A02's file and A15's mechanism; the census and the telemetry's consumers) | AUDIT L1610
+RE-07 [S] ISSUE | OPEN QUESTION | The sector figure: check 8 sums margins in two rupee bases (live reservations with the 5 % SL-M buffer, trade rows and the … | A02 and A15 (the registry entry's text, as the approved A08 AUDIT assigns it, VO-29) | AUDIT L1919
+RE-16 [P] MATCH | no register row | The caps reached: checks 4 and 5 at and near their thresholds, and what the engine returns to A06's handlers (the counts … | A14 (alert delivery) and A15 (the daily report row and the dashboard's status), interfaces as scoped | AUDIT L2066
+RE-21 [S] MATCH | no register row | Check 6 (CONSECUTIVE_LOSSES), the streak's scope and threshold (FIX-183; RE10); A03 P-25's A09 side | A15 (the dashboard document's different streak, IC-522; handed off, section 5) | AUDIT L2071
+RE-22 [S] MATCH | no register row | Check 7 (DAILY_LOSS): the net realized figure, the per-book percentage, a non-positive total, and the effect of RESET_PNL … | The dashboard's loss-only figure (A15's decision D2; P03-S056): handed off (section 5) | AUDIT L2072
+RE-31 [P] MATCH | no register row | The check names that become signal statuses (A06 XA-01's A09 side) | A15 (the readers that match "DUPLICATE" by substring) | AUDIT L2081
+FL-02 [S] ISSUE | OPEN QUESTION | The SL-M buffer: 5 % is added to every reservation for an SL-M margin that no order uses since stop legs became stop-limit … | A10 (the top-up computation) and A15 (the dashboard docstring), handed off | AUDIT L2318
+LR-09 [S] ISSUE | OPEN QUESTION | What the ledger records against what the boot rebuilds: the replay's scope follows the later rule of 04-Aug-2026 (trade … | A15 and the script owners (the reports, the dashboard and the threshold script) | AUDIT L2965
+LR-38 [S] MATCH | no register row | The day floor's text comparison and the carryover's read before `initialize` (part's own) | A15 for the dashboard's docstring (handoff) | AUDIT L3166
+GA-01 [H] ISSUE | OPEN QUESTION | The pause lives only in an in-memory set that is never dated or cleared: a restart at or after the cutoff drops a pause that … | A15 not named in the Owner text | AUDIT L3369
+GA-05 [S] ISSUE | OPEN QUESTION | The performance allocator is never constructed, while the configuration ("PerformanceAllocator weights applied to sizing") … | A15 (the dashboard's note and inventory) | AUDIT L3440
+GA-11 [P] MATCH | no register row | The configuration path of the four keys (L35 to L38; MAIN L849, L856 to L862; CFGLOADER L1838 to L1844, L2023); the A09 side … | MATCH (A09 side of A02 K-72, which keeps A02's record, its A15 handoff on the display default unchanged) | AUDIT L3503
+GA-15 [S] MATCH | no register row | The effect registry's entry for the governor (`config/expected_managers.yaml` L380; A02's file, A15's mechanism); the … | A02's file and A15's mechanism (the approved A08 AUDIT, VO-29), handed off with A01, whose builder line it cites (section 5), and not counted here … | AUDIT L3507
+-- A10, record line 495: 6 entries (in part AS, by the row)
+AS-01 [H] ISSUE | OPEN QUESTION | Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code … | A15 not named in the Owner text | AUDIT L1175
+AS-06 [H] ISSUE | OPEN QUESTION | The entry `orders` row: no price or trigger price, order type "LIMIT" for a MARKET entry, first status 'PENDING' written … | A15 not named in the Owner text | AUDIT L1246
+AS-11 [H] ISSUE | OPEN QUESTION | The "ORDER PLACED" alert: sent on acceptance, as OP2's synchronous placement intends, but its body states a "Fill" price and … | A15 not named in the Owner text | AUDIT L1319
+AL-07 [H] ISSUE | OPEN QUESTION | On every entry fill A10 holds two records of the same fill that can disagree: OrderManager's subscriber writes the orders … | A15 not named in the Owner text | AUDIT L1752
+AL-08 [H] ISSUE | OPEN QUESTION | A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry_actual_price`), the protective handoff and … | A15 not named in the Owner text | AUDIT L1767
+AL-20 [H] MATCH | no register row | Caller-side facts at the seven carve-out calls (STUDY 5.9; D-44 P4; D-49 carve-out (ii)); A09 PD-02, PD-06, PD-07, PD-10 … | A15 not named in the Owner text | AUDIT L1829
+-- A12, record line 621: 3 entries (the row's text also names A01, which is not an item)
+AR-05 [H] ISSUE | AGREED | CHECK1 never writes `exit_mechanism` (it stays NULL, not UNKNOWN) and leaves `exit_reason` 'MANUAL' whatever the verdict, so … | A15 not named in the Owner text | AUDIT L1292
+AR-50 [P] ISSUE | AGREED | `reconciliation_log.success` is 1 for actions that failed: CHECK9's emergency exit, CHECK6, CHECK1 after a failed capital … | A15 (the dashboard readers) | AUDIT L1704
+AM-13 [S] ISSUE | AGREED | The MIS unit says that a dead MIS scheduler "must be visible to /health like the EOD one", but nothing calls its `is_alive` … | A01 and A15 (the liveness set, as A01 C25, unchanged) | AUDIT L641
+-- A13, record line 499: 8 entries
+KE-17 [S] ISSUE | AGREED | The ways in which a kill ends leave unequal traces: the automatic clears publish no event and send no message, and `resume` … | A15 (an evaluation of the rows, if one is wanted) | AUDIT L596
+KE-48 [D] MATCH | no register row | A change of the row by another process | MATCH for the kill switch (what the health page shows goes to A15, section 5.5); A15 | AUDIT L699
+BK-03 [S] ISSUE | AGREED | The evening script's SOFT_KILL "for tomorrow" is cleared by the next start, so a violation found in the evening stops … | A15 (the script) | AUDIT L753
+BK-04 [S] ISSUE | AGREED | The running system has no control with which an operator can raise a kill, although a locked decision, the operator … | A15 (the control screen) | AUDIT L766
+BK-07 [P] ISSUE | AGREED | For five of the six HARD_KILL causes the trading process sends no message when the HARD_KILL is raised; only a position that … | A15 (the three later readers) | AUDIT L805
+
+END OF PART 4 OF 10

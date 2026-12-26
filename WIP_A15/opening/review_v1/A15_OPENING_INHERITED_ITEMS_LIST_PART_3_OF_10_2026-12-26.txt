@@ -1,0 +1,66 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 3 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 50 item lines and ends with "END OF PART 3 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (a): THE A15 OWNER ROWS OF THE APPROVED RECORDS: 269 ENTRIES IN 16 RECORDS (the A11 record points instead to the 7 handoff rows of its AUDIT, which follow) (continued)
+-- A05, record line 473: 22 entries (continued)
+FB-03 [P] ISSUE | AGREED | Every soft failure ends with exit 0 and a SUCCESS heartbeat, as the 22-Jun-2026 policy states; the later F2 list … | A14 (the notifier, the per-job alert policy) and A15 (monitoring), interface only | AUDIT L2876
+FB-04 [P] ISSUE | AGREED | The script never sets up logging, so its INFO records, including `fetch_fno_ban.complete` with the date, the count and the … | A15 (logging and observability, interface only) | AUDIT L2890
+XC-03 [S] ISSUE | AGREED | Four separate symbol-to-token lookups, with different segment rules and different handling of a repeated symbol, and a fifth … | A15 (`reconstruct_excursions.py`, the integrity check) | AUDIT L3155
+XC-05 [S] ISSUE | AGREED | The `candles` table and its completion signals: three programs write one-minute rows with no column naming the producer, and … | A15 (the Control Tower, `ensure_candles`, `reconstruct_excursions.py`) | AUDIT L3183
+XC-06 [S] ISSUE | AGREED | Three consumers are documented as fed by the live feed or its candles, but nothing constructs them: the shadow engine's and … | A15 (the registry) | AUDIT L3197
+-- A06, record line 538: 14 entries
+WI-17 [P] ISSUE | AGREED | The receiver writes the scanner name into the `signals.strategy` column; nothing later writes the strategy the scanner map … | A15 (readers) | AUDIT L1259
+WI-18 [P] ISSUE | AGREED | The audit row's counts do not match the rows stored on several routes, while a report states an identity between them | A15 (the report's identity, interface only) | AUDIT L1295
+WA-10 [P] ISSUE | AGREED | Two expiry notions with different start times stand side by side: both age checks measure from `triggered_at`, while the … | A15 (the reader) | AUDIT L2198
+WD-12 [P] ISSUE | AGREED | Back-pressure refusals leave no log line; the request-level 503 is recorded only as an audit row (503, 0, 0) that other 503 … | A14 (alerts) and A15 (reports) at the interface | AUDIT L3047
+WD-13 [S] ISSUE | AGREED | The queue settings carry different meanings at different consumers, and no A06 code supplies the live depth to the port-8080 … | A15 (health server, dashboard) | AUDIT L3093
+WD-15 [P] ISSUE | AGREED | The EOD heartbeat, meant to make the 17:00 capture visible, can itself fail with no record of the failure: the receiver … | A15 (Control Tower, readers) | AUDIT L3170
+EV-07 [P] ISSUE | AGREED | Status vocabulary: no code writes `TRADED`, which P16, the schema and readers expect (IC-28 resolved for `PROCESSED`); a … | A15 (the readers) | AUDIT L4592
+EV-09 [S] ISSUE | AGREED | The evidence recorder adds a synchronous `fsync` under one process-wide lock on the worker before every placement and in … | A15 (the recorder) | AUDIT L4670
+ET-04 [S] ISSUE | AGREED | Which gate refused is kept only in the free-text reason and in counters that last for the life of the process; the … | A15 (the review's stages, `/metrics`) | AUDIT L5134
+ET-14 [H] MATCH | no register row | State scope: one throttle per process, in memory only, lost on restart, no daily reset; the key is the received symbol text … | A15 not named in the Owner text | AUDIT L5203
+CK-06 [P] ISSUE | AGREED | The 32 committed URL values: the repository's own note still calls them placeholders to be replaced "once scanners are … | A15 (the dashboard docstring and template, interface only) | AUDIT L5686
+XA-01 [S] ISSUE | AGREED | Which refusals leave a `signals` row, and the status names readers expect: the receiver's refusals other than layer 1 store … | A15 (classifier, dashboard, reports) | AUDIT L6350
+XA-05 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | the runtime and other-owner facts on which part XA's items depend | A15 | AUDIT L6516
+XA-06 [P] MATCH | no register row | The date of a stored signal and of an audit row, at the A03 boundary (STUDY 18.1 point 75; question 39) | A15 (the readers) | AUDIT L6536
+-- A07, record line 549: 28 entries
+SL-12 [P] ISSUE | AGREED | The per-strategy metrics count only `CLOSED` trades, while A09's governor and allocator and several store helpers also count … | A15 (the readers) | AUDIT L954
+SL-15 [S] ISSUE | AGREED | Neither strategy script configures logging, so their INFO lines are never output and the fields they pass (the demoted … | A15 (`core/logger.py`) | AUDIT L996
+SL-35 [S] MATCH | no register row | The control vocabulary and its mapping to statuses, tallies, the boot summary and the table (Q16) | A15 (the dashboard's families: `REJECTED_TRADE_TYPE` among the risk rejects, `REJECTED_STRATEGY_CONTROL` in neither, P02-S096; handed, section 5) | AUDIT L1181
+SL-39 [S] MATCH | no register row | Changing a strategy's on/off state (no run-time switch on the trading side) | A15 (the dashboard's client, handed, section 5) | AUDIT L1185
+SL-42 [S] MATCH | no register row | `strategies/taxonomy.py` (Q2) | A15 (the report) | AUDIT L1188
+SL-45 [S] MATCH | no register row | The script's side of `strategy_metrics` and the table's readers | Not A07's (section 5): the pre-market brief's three columns that the table does not have (A15; A03 U-14, Open Issues Register A03-41 (c)); the system … | AUDIT L1191
+SR-03 [P] ISSUE | AGREED | The statuses are not the "REJECTED_<step>" family that P18, the result's comment, module 29 and module 30 describe, nor … | A15 (the funnel and report readers) | AUDIT L1407
+SR-06 [H] ISSUE | Covered by A06 EV-02's agreed treatment | A failed store write is logged and swallowed, as SS5 and SS10 state; after a reject or skip whose status write failed the … | A15 not named in the Owner text | AUDIT L1439
+SR-17 [P] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Runtime facts of the screener's records that do not survive: exceptions out of `screen()` in production, the "68.99 % of the … | A15 and A19 (the readers) | AUDIT L1596
+SR-25 [S] MATCH | no register row | Two mechanisms behind `REJECTED_SIGNAL_AGE` and `REJECTED_CIRCUIT_PROXIMITY`, by mode | A15 (the classifier) | AUDIT L1613
+SR-28 [P] MATCH | no register row | `screener_results.eligible_score`: what is written, against its description and its readers' stated meaning | A15 (the readers) | AUDIT L1616
+SR-30 [P] MATCH | no register row | Several `screener_results` rows for one signal: the writer's side | A15 and A19 (the readers) | AUDIT L1618
+SX-02 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | The intended meaning of `avg_volume_20d` in the April step design is not established; the July M-S4 sources define it as a … | A15 (`core/daily_stats.py`) | AUDIT L1842
+SX-11 [H] ISSUE | AGREED | A timed-out step is recorded `TIMEOUT` with the neutral 0.5 and is not an error step, for every step, the circuit and age … | A15 not named in the Owner text | AUDIT L1958
+SX-13 [H] ISSUE | AGREED | `rejected_at` is computed on every screening and read by nothing; the other observability points of A07-SP-72 (no timeout … | A15 not named in the Owner text | AUDIT L1986
+QS-01 [P] ISSUE | AGREED | The 65-point ceiling holds only when no step times out: a timed-out step raises the reachable total to 78 on the default … | A15 (the manifest's and the counters' consumer) | AUDIT L2328
+QS-04 [H] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | Rounding at the pass and tier boundaries: half to even, on binary floating-point values; the legacy parity record names and … | A15 not named in the Owner text | AUDIT L2360
+QS-10 [P] ISSUE | AGREED | The effect-telemetry manifest's line pointers for the scorer and the HardGate are stale: they matched the code at the … | A15 (its consumer) | AUDIT L2454
+QS-19 [S] MATCH | no register row | Failure behaviour and side effects (Q13 for the scorer) | A15 (the counters) | AUDIT L2511
+HG-01 [H] ISSUE | AGREED | "evaluate() never raises" is true of the inputs the screener passes, not guarded by the code; on the enforce path, and on … | A15 not named in the Owner text | AUDIT L2672
+HG-14 [P] ISSUE | AGREED | The HardGate's verdict counter is an unlocked read-modify-write incremented from several processor threads; its comment … | A15 (the counter class and its readers) | AUDIT L2864
+EG-12 [P] ISSUE | AGREED | Telemetry: the gate's counter counts only `add()`, as its comment states, but the processor's comment relies on "the gate … | A15 (effect telemetry and its reader) | AUDIT L3324
+EG-27 [P] MATCH | no register row | The gate's status writes (writer side) and their readers (interface) | A15 and A19 (the readers) | AUDIT L3421
+RP-01 [P] ISSUE | AGREED | The FIX-069 rate-limit retry re-enters processing from the start and screens the same signal again: up to four screening … | A15 (the readers of repeated rows) | AUDIT L3565
+RP-03 [P] ISSUE | AGREED | The step pool shared by every screening: at a timeout's rotation, steps that other signals have already queued are cancelled … | A15 (the latency readers, handed) | AUDIT L3593
+RP-07 [P] ISSUE | AGREED | The screener's and the scorer's effect counters are unlocked read-modify-writes incremented from up to five processor … | A15 (the counter class, the census and the readers) | AUDIT L3649
+RP-10 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: with the allocator in enforce mode the processor returns while `signals.status` still reads the screener's … | A15 (the classifier) | AUDIT L3691
+XS-24 [S] MATCH | no register row | The 30 further test files that name A07 data (24 under `tests/`, six under `ops_dashboard/tests/`; P10-S076), and … | Owner A19 and A15 (the tests) | AUDIT L4310
+-- A08, record line 513: 14 entries
+CZ-13 [H] ISSUE | AGREED | The logged evidence: `SRAnalysis.evidence` is commented "full per-zone breakdown" and the scorer's docstring says "V1 logs … | A15 not named in the Owner text | AUDIT L991
+CZ-22 [P] MATCH | no register row | `ScoredZone.to_dict` and the stored zone | A15 and A18 (the consumers, interface) | AUDIT L1043
+FC-16 [S] ISSUE | AGREED | Documentation and residue points in the four files: the zone cache's "Phase B will read support", the fetch docstring's "the … | A02 and A15 (the texts in their files, handed off) | AUDIT L1482
+
+END OF PART 3 OF 10

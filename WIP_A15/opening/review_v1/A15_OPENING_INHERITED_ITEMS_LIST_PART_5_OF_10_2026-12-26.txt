@@ -1,0 +1,66 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 5 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 49 item lines and ends with "END OF PART 5 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (a): THE A15 OWNER ROWS OF THE APPROVED RECORDS: 269 ENTRIES IN 16 RECORDS (the A11 record points instead to the 7 handoff rows of its AUDIT, which follow) (continued)
+-- A13, record line 499: 8 entries (continued)
+RV-10 [S] ISSUE | AGREED | The liveness check reads any stored kill as "parked by operator" and stays silent, so it gives no alarm after an emergency … | A15 (the check) | AUDIT L1037
+RV-11 [S] ISSUE | AGREED | The readers of the stored kill do not agree on what an unreadable row means | A15 (the health server, the metrics, the liveness check, the morning brief) | AUDIT L1050
+RV-15 [S] ISSUE | AGREED | The daily report's "Kill Switch Events" counts the automatic clears only and never a raised kill | A15 (the reports, the evening script, the dashboard) | AUDIT L1102
+-- A14, record line 571: 15 entries (the row also points to AUDIT sections 11.1 and 11.4)
+OW-01 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | At 22 places of the trading program the message stands before a further step of trading, so that step waits until the … | A12 (the reconciler, the daily summary) and A15 (the evidence recorder) | AUDIT L1010
+DV-02 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | With the switch off a message that nobody sent counts as delivered: the watcher marks waiting files as delivered, and two … | A15 (the canary and the probe) | AUDIT L645
+DV-07 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The record of what was sent exists for the trading program only; in the watcher and in the scripts the same lines are bare … | A15 (the logger) | AUDIT L710
+NC-02 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | At fifteen calls an error of the alert leaves nothing, and at eight more only a DEBUG line that is not printed, although the … | the owners of the places (A01, A03, A05, A06, A10, A11, A15, A16, A18) | AUDIT L1140
+NC-03 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The marks that stop a repetition are set before the message is sent and stay when it fails | the owners of the places (A13, A12, A04, A11, A01, A05, A10, A15, A06) | AUDIT L1153
+WT-03 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Any other mail or network error sets the waiting alerts aside for good after five passes, without the way by Telegram, and … | A15 and A20 (the counts of waiting files) | AUDIT L818
+WT-08 [D] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | After five quick failures the watcher stays down, and the daily canary, which the texts name as the one to say so, calls it … | A15 (the canary) | AUDIT L883
+TE-02 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The three short forms of an alert give a heading that names neither the event nor the program, and repeat the severity in it | A15 | AUDIT L1376
+TE-03 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | No check before trading says whether the ways of alerting that are switched on can be used: none asks for the three mail … | A15 (the canary) | AUDIT L1389
+TE-05 [D] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The INFO line that records an alert is taken up by two programs that look for bad lines, so a delivered alert can be … | A15 (the two readers and what they send) | AUDIT L1415
+TE-06 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | When a limit of the alert settings itself is reached, no alert says so and no row of the daily report shows it, although the … | A15 (the daily report) | AUDIT L1428
+TE-10 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | What the machine, the mail account and the channel held | A15 | AUDIT L1441
+SV-38 [D] MATCH | no register row | the canary's alert file | A15 | AUDIT L584
+NC-33 [D] MATCH | no register row | the message about lost evidence | A15 (the recorder) | AUDIT L1177
+TE-30 [D] MATCH | no register row | what the log itself sends | A15 (LOG) | AUDIT L1449
+-- A16, record line 490: 17 entries
+CW-13 [S] ISSUE | AGREED | The watchdog's own failures raise nothing: without a database it ends with 1 and no alert, after a failed write it still … | A15 (what the dashboard shows) | AUDIT L1001
+CW-16 [S] ISSUE | AGREED | Five readers judge the same signs by five sets of rules, so one job can be done for one of them, missing or failed for … | A15 (the other three) | AUDIT L1040
+CW-20 [S] ISSUE for the missing line and for the evening's sizing line | AGREED | When the strategy table of the briefing cannot be built, no line says so, and the evening's line on the sizing mode names … | A15 (the dashboard's side) | AUDIT L1092
+SD-02 [S] ISSUE | AGREED | Times of scheduled jobs are written a second time in other programs, which would not follow a change of the registry | A15 | AUDIT L356
+SD-09 [S] ISSUE | AGREED | `critical: true` promises a message on success and on failure, but the flag brings one for two of the nine critical jobs … | A15 (the seven jobs) | AUDIT L447
+SD-12 [D] ISSUE | AGREED | `daily_report` was retired in the registry, but the evening run of the system manager still expects its file and warns every … | A15 (the script) | AUDIT L486
+SD-13 [S] ISSUE | AGREED | Texts in the code name schedules, runs and jobs that the registry does not hold | the owners of the files (A03, A04, A07, A12, A15, A20) | AUDIT L499
+JR-01 [S] ISSUE | AGREED | Two jobs marked `market_day_only` have no holiday guard, and the test that is to prove "30/30" passes them because their … | A15 (the system manager) | AUDIT L576
+JR-03 [S] ISSUE | AGREED | "A missing calendar can never starve the token" holds for the common guard, but five scheduled jobs, three of them critical … | A15 | AUDIT L602
+JR-05 [S] ISSUE | AGREED | SUCCESS has no common meaning, a bad result is a SUCCESS row in many jobs, and the exit code that is to carry the finding … | the owners of the jobs (A03, A05, A12, A15) | AUDIT L628
+JR-08 [D] ISSUE | AGREED | Monitored jobs end without a heartbeat in cases that are no failure or that are a named failure, so the watchers report … | A15 (the log review, the reports) | AUDIT L667
+JR-09 [S] ISSUE | AGREED | A holiday is recorded in five different ways, and by its marker a skipped run cannot be told from a real one | A15 | AUDIT L680
+JR-11 [S] ISSUE | AGREED | For 14 of the 46 lines the exit code is stored nowhere, for two that run many times a day only that of the last run, and … | A15 (the probe) | AUDIT L706
+JR-12 [D] ISSUE | AGREED | Four heartbeat names belong to no job of the registry; the two metrics jobs write SUCCESS under one of them and SKIPPED … | A15 (the metrics script, the size step) | AUDIT L719
+JR-13 [S] ISSUE | AGREED | A nightly database backup that did not run raises no alarm in A16, although both backups are `critical: true` | A15 (the evening check) | AUDIT L732
+JR-15 [D] ISSUE | AGREED | The lock of `reconstruct_excursions` trusts a process number: after a killed run another program with that number counts as … | A15 (the script) | AUDIT L758
+JR-18 [D] ISSUE | AGREED | The canary looks at its five paths twice in one run and stores only the second look: a restart loop that its own message … | A15 (the program) | AUDIT L797
+-- A17, record line 504: 11 entries
+UN-02 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Without the environment file the two units never reach their program, and what remains is an entry in the manager's journal … | A15 not named in the Owner text | AUDIT L384
+UN-04 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The installer covers three of the units; for the security watcher no file of the baseline gives a way onto the machine | A15 not named in the Owner text | AUDIT L410
+UN-06 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Read in the tool's source, the log rotation file removes each log, as A03 E-05 supposed, but only at the second daily run … | A15 (the logger) | AUDIT L445
+UN-07 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The note on a monitor from outside asks for a page that the committed program offers on the loopback address only, so the … | A15 (the server and its address) | AUDIT L458
+UN-08 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The installer gives a script the executable right, which its unit does not need and the commit does not hold; until the next … | A15 not named in the Owner text | AUDIT L462
+DH-03 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A checkout that fails is not noticed by the hook: the push ends with "Deployment complete." and the repository and the … | A15 not named in the Owner text | AUDIT L557
+DH-10 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The operator's guide has settings edited on the machine, and the next push sets every edited tracked file back without a word | A15 not named in the Owner text | AUDIT L648
+SE-01 [H] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The unit of the security watcher forbids new privileges, and three of the watcher's questions are asked through `sudo` … | A15 not named in the Owner text | AUDIT L715
+SE-05 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | A changed file is reported in one pass only and, for WARNING and INFO, handed to the sender once; when nothing else is … | A15 (the control tower's reading) | AUDIT L776
+DD-02 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Two packages that the programs import stand in no list; without one of them the two clock checks marked CRITICAL are … | A15 (the metrics) | AUDIT L952
+DD-09 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The test packages are not to be on the machine, but the texts show them there, and the dashboard's list for the machine … | A15 (the dashboard's list) | AUDIT L1043
+-- A20, record line 442: 5 entries
+LG-01 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Errors that the pre-flight catches leave a bare word in the log and nowhere their reason, that of an alert that could not be … | A15 (the logger) | AUDIT L751
+CH-06 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | The check of the program's numbers passes with zeros when the program could not read them | A15 (the metrics answer) | AUDIT L561
+CH-07 [S] ISSUE | T1 AGREED — CARRIED FORWARD TO PHASE 2 | Checks that the texts place in Phase B do not exist: those of the program's memory and that of the watchman service | A15 (the watchman) | AUDIT L574
+
+END OF PART 5 OF 10

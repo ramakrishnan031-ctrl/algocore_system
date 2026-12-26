@@ -1,0 +1,80 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 1 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 65 item lines and ends with "END OF PART 1 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (a): THE A15 OWNER ROWS OF THE APPROVED RECORDS: 269 ENTRIES IN 16 RECORDS (the A11 record points instead to the 7 handoff rows of its AUDIT, which follow)
+-- A01, record line 311: 16 entries (IS-9.14 is an intent source named in a row of the AUDIT's section 8 handoff table)
+C10a [S] ISSUE | AGREED in part | The holiday decision uses the VM's local date; the rest uses IST. | A15 for the log-file names | AUDIT L763
+C11 [S] ISSUE | AGREED in part | Market-open, holiday, time, token and path rules are repeated with different rules. | A15 (dashboard, watchman) | AUDIT L834
+C14 [S] ISSUE | AGREED | The stop-signal handlers are set only after 7 to 12 threads have started; no failed start runs the shutdown routine. | A15 | AUDIT L2161
+C15 [S] ISSUE | AGREED | The late start-up steps are unguarded; a failure there leaves the workers and the webhook server running. | A11 and A15 | AUDIT L878
+C25 [S] ISSUE | AGREED in part | Only a few workers are watched; many can die unnoticed. | A01 (A15 for `/health`; A04 for the order monitor's self-stop) | AUDIT L977
+W-13 [S] ISSUE | AGREED | The health server's start is not checked; if it fails, nothing reports liveness. | A15 for the server | AUDIT L1483
+C33 [S] ISSUE | AGREED | The session record always says "default" / "INTRADAY". | A15 (the report and the dashboard) | AUDIT L1043
+C34 [S] ISSUE | AGREED | Logs are not flushed at exit; the "Graceful shutdown initiated" line the April procedures tell you to wait for does not … | A15 owns the logger | AUDIT L1054
+B-33 [P] ISSUE | AGREED in part | The guard's "next trading day" has no limit; an empty holiday file silently means "no holidays". | A16 and A15 for the consumers | AUDIT L1197
+M-19 [S] ISSUE | AGREED | Thirteen error types are defined outside the central error module. | A15 | AUDIT L1638
+M-20 [H] ISSUE | AGREED | Several error types are never raised. | A15 not named in the Owner text | AUDIT L573
+M-21 [S] ISSUE | AGREED | Error severity is used only for logging, not for alert routing. | A15 (logger) | AUDIT L1660
+M-29 [S] ISSUE | AGREED | The emergency close-out's product list is copied in several places. | A15 (the copies) | AUDIT L1704
+M-37 [P] ISSUE | AGREED | A cached account read survives a failed first read; ignores --config. | A15 (consumers) | AUDIT L1792
+M-39 [S] ISSUE | AGREED | Different programs read and choose accounts differently (latent). | A15 | AUDIT L1814
+IS-9.14 [S] handoff row, no result | no register row | the kill routes in the April operations documents (intent source IS-9.14, in the AUDIT's section 8 handoff table) | A15 | AUDIT L2234
+-- A02, record line 348: 23 entries
+V-05 [S] ISSUE | AGREED | B5 is a BLOCK in a group documented as WARN-only, and it can fire only on raw values that the schema has already accepted | A20 and A15 (the rendering and handling) | AUDIT L689
+V-07 [S] ISSUE | AGREED | The pre-flight and control-tower audits never check slippage-override symbols, although the guide and the docstring say they … | A20 and A15 (the calls) | AUDIT L717
+V-11 [P] ISSUE | AGREED | The W0 duplicate check keys on date and hash only | A15 (the readers' latest-row choice; only the dashboard diffs rows) | AUDIT L775
+V-41 [S] MATCH | no register row | Pre-flight and control-tower use of the auditor | A15 | AUDIT L879
+V-54 [S] MATCH | no register row | Exposure through loader exceptions | A15 | AUDIT L892
+T-15 [S] ISSUE | AGREED | Three raw readers and one text scanner read the strategy files without the schema | A15 (daily report, system manager, dashboard) and A01 (TEMP scan), handoff | AUDIT L1180
+T-20 [S] ISSUE | AGREED | `scoring_weights.yaml` is "the single source", while copies and fallbacks exist elsewhere | A15 (daily report, dashboard) | AUDIT L1250
+F-04 [S] ISSUE | AGREED | `expected_managers.yaml`: a stale header, and a file the live boot needs in effect although no list declares it | A15 (`core/effect_telemetry.py`) | AUDIT L1433
+F-07 [S] ISSUE | AGREED | `security.yaml` is read without validation, by readers that treat a missing or misspelt key differently | A15 (system manager) | AUDIT L1475
+F-11 [S] ISSUE | AGREED | `main.py --config` overrides the configuration directory only for some readers | A15 | AUDIT L1769
+F-34 [S] MATCH | no register row | `accounts.csv`'s columns as configuration | A15 | AUDIT L1733
+F-40 [D] MATCH | no register row | The dashboard's own configuration tree | A15 | AUDIT L1739
+K-02 [S] ISSUE | AGREED | Trading-hour values held as literals and in the dashboard's own copy | A15 (dashboard, control tower, watchman, execution analytics, liveness probe) | AUDIT L1844
+K-04 [S] ISSUE | AGREED | `excluded_symbols` is read two ways | A15 (report) | AUDIT L1872
+K-05 [S] ISSUE | AGREED | The three delivery-gate flags are read with different predicates and defaults | A15 (dashboard) | AUDIT L1886
+K-08 [P] ISSUE | AGREED | Four keys validated or configured but not passed: the constructor default applies | A15 (display) | AUDIT L1928
+K-09 [S] ISSUE | AGREED | `dynamic_by_winrate`, `min_multiplier` and `max_multiplier` have no behavioural effect | A15 (dashboard note) | AUDIT L1942
+K-17 [D] ISSUE | AGREED | The dashboard reads `alerts.telegram_enabled`, which does not exist | A15 (the code) | AUDIT L2054
+K-19 [S] ISSUE | AGREED | SMTP host, port and TLS held twice, with different meanings | A15 (canary) | AUDIT L2082
+K-20 [S] ISSUE | AGREED | `alerts.sentinel_dir` bypassed by literals | A15 and A16 (scripts) | AUDIT L2096
+K-27 [S] ISSUE | AGREED | The `v3_chain` thresholds share names and values with `scoring_weights.yaml`, and the dashboard presents one as the … | A15 (labels) | AUDIT L2194
+K-33 [S] ISSUE | AGREED | Broker cost rates repeated as literal defaults in the daily report's own computation | A15 (report) | AUDIT L2278
+K-72 [D] MATCH | no register row | `strategy_circuit_breaker` (L732; 4) | the dashboard's display default False (`capacity.py` L259) is a handoff to A15 | AUDIT L2339
+-- A03, record line 412: 58 entries
+D-05 [S] ISSUE | AGREED | Processes documented or commented as read-only open the live database write-capable, and every gate-passing `StateStore` … | A15 (`check_vm_state.py`, reports, Control Tower, `system_manager.py`) | AUDIT L416
+D-06 [D] ISSUE | AGREED | Three read-only URIs are built without percent-encoding | A15 (dashboard) | AUDIT L430
+D-08 [S] ISSUE | AGREED | Every heartbeat constructs a full `StateStore`, also inside the trading process, while the heartbeat is described as a light … | A15 (`capture_metrics_baseline.py`) | AUDIT L458
+D-13 [S] ISSUE | AGREED | Stores left unclosed: the two early returns (A01 S-25), the exception exits (A01 C14) and several scripts | A15 (`daily_report.py`) | AUDIT L528
+H-06 [S] ISSUE | AGREED | `eod_verification.status`: PENDING is written, the schema comment and a later store docstring list two values | A15 (dashboard mapping) | AUDIT L808
+H-11 [S] ISSUE | AGREED | Time stamps are stored in five forms against the header's single convention | A15 | AUDIT L887
+H-14 [P] ISSUE | AGREED | `telegram_alerts` has no writer, while its comment and the dashboard present it as the alert record | A15 (readers) | AUDIT L929
+H-15 [P] ISSUE | AGREED | The three pre-flight tables have never had a writer, while the dashboard reads them as the readiness source | A15 (readers) | AUDIT L943
+H-17 [S] ISSUE | AGREED | Tables written but never read in non-test code | A15 (`trade_journal`, Control Tower) | AUDIT L971
+H-39 [D] MATCH | no register row | `control_tower_findings` de-duplication | A15 | AUDIT L1067
+N-16 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: whether any database held the earlier `control_tower_findings` definition | A03 (with A15 for the Control Tower) | AUDIT L1417
+N-36 [S] MATCH | no register row | Readers that never migrate | A15 | AUDIT L1480
+P-01 [S] ISSUE | AGREED | `update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback cannot run on the route it … | A15 (freshness) | AUDIT L1587
+Q-01 [P] ISSUE | AGREED | The single `session` row: whole-row replacement, no history, and readers for any date | A15 (daily report reader) | AUDIT L1916
+Q-03 [P] ISSUE | AGREED | `system_events` vocabulary: two required types are never written, two written types are undocumented, and nothing enforces a … | A15 (dashboard readers) | AUDIT L1937
+Q-14 [S] ISSUE | AGREED | Date filters and time stamps: eight `DATE()` filters against the store's own M-K1 rule, comments that call `substr` … | A15 | AUDIT L2091
+Q-19 [S] ISSUE | AGREED | `get_day_opening_capital` orders INIT rows by `ts` only, while the sibling reader makes the order total with `ledger_id` | A15 (meaning) | AUDIT L2151
+Q-40 [D] MATCH | no register row | Daily-report helpers | A15 | AUDIT L2267
+R-04 [P] ISSUE | AGREED | The EventBus order-status writer overwrites every completed order's fill quantity and price with the watch entry's stale … | A15 (the dashboard readers and the daily trade review's Filled SL / Filled TGT) | AUDIT L2458
+R-08 [H] ISSUE | AGREED | Webhook re-queue route: the queue push precedes the unconditional QUEUED flip, the reverse of its comment, so the flip can … | A15 not named in the Owner text | AUDIT L2504
+R-10 [D] ISSUE | AGREED | `control_tower_runs` never holds RUNNING or FAILED, as its schema comment says it does | A15 | AUDIT L2542
+U-02 [D] ISSUE | AGREED | `check_vm_state.py`: the cleanup modes print counts taken from a separate, wider preview | A15 (script) | AUDIT L2780
+U-03 [S] ISSUE | AGREED | `check_vm_state.py --health`: "Signals (last 10 min)" compares IST offset text with UTC SQLite text | the meaning and treatment of the diagnostic count stay with A15 | AUDIT L2794
+U-05 [S] ISSUE | AGREED | Order and trade status sets in this part's scripts differ from each other and from the schema's terminal set | A15 (diagnostic) | AUDIT L2821
+U-11 [D] ISSUE | AGREED | `trade_journal.py`: the per-date rebuild runs in autocommit, deletes only when trades exist, and leaves its store open | A15 | AUDIT L2905
+U-12 [D] ISSUE | AGREED | `trade_journal.py`: the MFE query names `trade_excursions.created_at`, a column no committed schema has | A15 (consequence) | AUDIT L2919
+
+END OF PART 1 OF 10

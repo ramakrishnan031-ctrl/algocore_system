@@ -1,0 +1,93 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 9 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 75 item lines and ends with "END OF PART 9 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (d): THE 114 AUDIT RECORDS WHOSE OWNER TEXT NAMES A15, WITH NO OWNER-ROW ENTRY OR HANDOFF (continued)
+-- A03: 57 (continued)
+H-13 [S] ISSUE | AGREED | `position_reconciliation` has no uniqueness per date and symbol; re-runs append, and two readers treat the rows differently | A15 (dashboard) | AUDIT L915
+H-41 [D] MATCH | no register row | `trade_journal` one set per date | A15 | AUDIT L1069
+H-42 [D] MATCH | no register row | `excursion_reconstruction_runs` identity | A15 | AUDIT L1070
+Q-31 [D] MATCH | no register row | Excursions | A15 | AUDIT L2258
+Q-41 [D] MATCH | no register row | Ledger rows for a date | A15 | AUDIT L2268
+R-11 [S] ISSUE | AGREED | On the interactive route the first session write stores the mode and broker chosen before the operator's mode selection | A15 (report) | AUDIT L2556
+R-26 [D] MATCH | no register row | Control Tower connection | A15 | AUDIT L2632
+R-27 [D] MATCH | no register row | Control Tower index DDL | A15 | AUDIT L2633
+R-28 [D] MATCH | no register row | Aggregator write phase | A15 | AUDIT L2634
+R-29 [D] MATCH | no register row | Findings DAO | A15 | AUDIT L2635
+R-30 [D] MATCH | no register row | Trends, status and freshness rows | A15 | AUDIT L2636
+R-31 [D] MATCH | no register row | Control Tower reads | A15 | AUDIT L2637
+U-01 [D] ISSUE | AGREED | `check_vm_state.py`: "read-only diagnostics only", but two modes mass-update `trades` and `orders` with raw SQL | A15 (the script) | AUDIT L2766
+U-17 [S] ISSUE | AGREED | Dry runs documented as writing nothing to the database record a heartbeat row | A16 (heartbeat placement), the script owners (A07, A12, A15) | AUDIT L2985
+U-18 [S] ISSUE | AGREED | Other dry runs also record heartbeats | script owners (A12, A05, A15, A07, A18) | AUDIT L2998
+U-29 [D] MATCH | no register row | Dashboard read-only opener | A15 | AUDIT L3141
+U-30 [D] MATCH | no register row | Dashboard schema | A15 | AUDIT L3142
+U-33 [D] MATCH | no register row | `generate_screened_stocks_csv.py` reads | A15 | AUDIT L3145
+U-37 [D] MATCH | no register row | `daily_trade_review.py` open and heartbeats | A15 | AUDIT L3149
+U-39 [D] MATCH | no register row | `healthcheck_server.py` access | A15 | AUDIT L3151
+U-40 [D] MATCH | no register row | `liveness_probe.py` heartbeat avoidance | A15 | AUDIT L3152
+U-41 [D] MATCH | no register row | `system_manager.py` SOFT_KILL write | A15 | AUDIT L3153
+U-42 [D] MATCH | no register row | `reconstruct_excursions.py` writes | A15 | AUDIT L3154
+U-56 [D] MATCH | no register row | `check_vm_state.py` `--reset` removal and path | A15 | AUDIT L3168
+U-57 [D] MATCH | no register row | `check_vm_state.py` diagnostic modes | A15 | AUDIT L3169
+U-58 [D] MATCH | no register row | Read-only scripts on raw or `db_connect` connections | A15 | AUDIT L3170
+Y-08 [S] ISSUE | AGREED | `system_metrics_daily` stores no minimum, although the writer's docstring promises one | A15 (the summary's content) | AUDIT L3380
+Y-25 [D] MATCH | no register row | `system_metrics` and daily writes | A15 (script) | AUDIT L3496
+Y-27 [P] MATCH | no register row | Date-filtered reads use the stored `date` | callers A15 | AUDIT L3498
+Y-37 [D] MATCH | no register row | Candle freshness monitoring | A15 | AUDIT L3508
+E-05 [S] ISSUE | AGREED | The logrotate file describes a `RotatingFileHandler` that the code no longer uses, and its `daily` with `rotate 0` stanza … | A15 (the logger) | AUDIT L3670
+E-09 [S] ISSUE | AGREED | The MIS blocklist counts a learned block as persisted even when the persist failed | A15 (effect telemetry) | AUDIT L3727
+E-12 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the intended retention of `.failed` and `.reason` sentinels, the allocator regret log, Control Tower reports and … | A15 (reports) | AUDIT L3769
+E-17 [D] MATCH | no register row | Logger files and routing | A15 | AUDIT L3857
+E-18 [D] MATCH | no register row | Logger file names and mode | A15 | AUDIT L3858
+E-19 [D] MATCH | no register row | Log folder creation and handler replacement | A15 | AUDIT L3859
+E-20 [D] MATCH | no register row | Asynchronous file logging | A15 | AUDIT L3860
+E-21 [D] MATCH | no register row | Credential URLs kept out of the debug file | A15 | AUDIT L3861
+E-22 [D] MATCH | no register row | Logging in other entry points | A15 | AUDIT L3862
+E-28 [D] MATCH | no register row | Evidence naming, arm and retention | A15 | AUDIT L3868
+E-29 [D] MATCH | no register row | Evidence write discipline | A15 | AUDIT L3869
+E-36 [S] MATCH | no register row | Cron markers | A15 | AUDIT L3876
+E-38 [D] MATCH | no register row | Dashboard secret key | A15 | AUDIT L3878
+E-40 [D] MATCH | no register row | Dashboard committed paths | A15 | AUDIT L3880
+E-46 [D] MATCH | no register row | Candle CSV read by the daily report | A15 | AUDIT L3886
+G-19 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: identifier content reaches cron logs and sentinel files (types only) | A15 (log content) | AUDIT L4222
+G-23 [S] ISSUE | AGREED | Host-clock dates in file names and marker checks, against the single IST time source | A15 | AUDIT L4278
+G-37 [D] MATCH | no register row | System Manager e-mail | A15 | AUDIT L4429
+G-51 [D] MATCH | no register row | Liveness alarm state | A15 | AUDIT L4443
+G-52 [D] MATCH | no register row | Watchman tail position | A15 | AUDIT L4444
+G-53 [D] MATCH | no register row | Disk-monitor deletion scope | A15 | AUDIT L4445
+-- A04: 4
+CL-16 [P] ISSUE | AGREED | The AngelOne stub against its own docstring, the legacy audit's "fully built" sentence and the unread `broker` block | A15 (the dashboard display) | AUDIT L728
+AU-01 [P] ISSUE | AGREED | `load_token` and `is_token_valid` against their contract: a non-UTF-8 file raises, non-object JSON is returned, and the … | A12 and A15 (their callers) | AUDIT L1001
+AU-05 [S] ISSUE | AGREED | Eight scripts read the token file themselves, outside `load_token` and `is_token_valid`, and use its token with no account … | the scripts' owners for their reads (A05, A08, A12, A15, A19, A20 as the Master Index assigns them) | AUDIT L1057
+CG-14 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: whether the 15 configured rates and the brokerage rules (a CNC sell charged, a CNC buy free) matched the broker's … | A15 (the report rows that P12 names) | AUDIT L4920
+-- A05: 4
+CA-06 [S] ISSUE | AGREED | The synthetic-only guard meant to make "a starved/misconfigured feed" loud stays silent for a feed that never delivers a … | A15 (telemetry and reports that might watch it) | AUDIT L936
+CM-11 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: whether any calculation call site ran in production, and whether any computed value was stored | A08 and A15 (their paths and records) | AUDIT L1361
+XC-09 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: which producers and readers of the A05 artefacts ran, what data existed, and whether the records' tree held the … | A15 | AUDIT L3239
+XC-12 [S] MATCH | no register row | Observability hand-offs: A05 code produces raw signals; the scheduled scripts report through the shared heartbeat wrapper … | A15 | AUDIT L3263
+-- A06: 6
+WI-19 [P] ISSUE | AGREED | The expected-manager registry's receiver entry and the `main.py` census comment carry line references from an older commit | A15 (its consumer, `core/effect_telemetry.py`) | AUDIT L1319
+WI-25 [S] ISSUE | AGREED | The receiver has exactly the two routes WR2 names; the operator procedures of 18-Apr-2026 send kill requests to routes on … | A15 (the dashboard's kill controls) | AUDIT L1495
+WD-22 [S] MATCH | no register row | The census read of `webhook_audit` (18.1 point 72) | A15 (the census itself, `core/effect_telemetry.py` `emit_census`) | AUDIT L3220
+EV-23 [S] MATCH | no register row | Optional observers and notices at A06's call sites cannot reject or alter a signal | A15 (the receiving logic) | AUDIT L4922
+XA-04 [P] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | no stored link between a `signals` row and the HTTP request (`webhook_audit` row) that produced it; no admitted source … | A15 (the readers that reconcile the two tables, WI-18) | AUDIT L6486
+XA-07 [P] MATCH | no register row | The two `signals_processed` counters (STUDY 18.1 point 76) | A15 (the reader) | AUDIT L6537
+-- A07: 9
+SR-08 [P] ISSUE | AGREED | Line pointers into the screener in the configuration comment and the effect-telemetry manifest are stale; the shadow … | A15 (the manifest's consumer) | AUDIT L1477
+SR-14 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | `screen()` has no overall time limit, and the evidence capture appends synchronously on the caller's thread; no source … | A15 (the recorder) | AUDIT L1554
+SR-27 [P] MATCH | no register row | What the result, the row and the P3 record carry: fixed values for unscored outcomes, the stored reason of a pass, and what … | the readers A15 (section 5) | AUDIT L1615
+SR-34 [S] MATCH | no register row | The P3 evidence capture in `_persist` | A15 (the recorder) | AUDIT L1622
+SR-35 [S] MATCH | no register row | The screener's side of the unused `daily_symbol_stats` table (INH A03 Q-22; Open Issues Register A03-36) | A15 (the module) | AUDIT L1623
+SX-01 [S] ISSUE | AGREED | Four step inputs are always `None` on the live route: steps 1 and 3 always score 0.0 and steps 4 and 6 always 0.5, as SE4 … | A15 (`core/daily_stats.py`) | AUDIT L1828
+EG-16 [P] ISSUE | AGREED | Documentation points: the integrator EG14 names, EG2's two release reasons, EG7's step numbers, EG8's "main thread", the … | A02 (the manifest file; its consumer A15) | AUDIT L3378
+RP-04 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the order in which concurrent approved signals reach A06's entry throttle depends on A07's screening duration … | A15 (the recorder) | AUDIT L3607
+XS-05 [S] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | The unused, unreachable, partially wired, test-only and planned components across A07 (Q25): presence and code reachability … | A15 (row 30's client) | AUDIT L4170
+-- A08: 3
+VO-31 [S] MATCH | no register row | The terminal set and the outcome writes (A03 U-05's and U-59's A08 side) | The differences U-05 records are between other scripts' sets (A12's, A15's, A20's) | AUDIT L2002
+
+END OF PART 9 OF 10

@@ -1,0 +1,43 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 OPENING: THE COMPLETE LIST OF INHERITED ITEMS, PART 10 OF 10
+Date: 26-Dec-2026, 13:18 IST. From Claude (Opus 5.5), for ChatGPT (through Rama). Source: the approved records, AUDITs and registers at
+9a5c4ca3cb1c973f3ec0cf4971b55cd19fe5b7e8. This part holds 15 item lines and ends with "END OF PART 10 OF 10".
+Line: ID [kind] result | treatment status | title | what the AUDIT's Owner text gives A15 | line in that topic's AUDIT. [kind], from the wording only:
+D = A15 first or alone; S = shared; P = pointer, reader, display, caller or interface; H = only the owner row or handoff table names A15.
+"no register row" = a MATCH, merged or other row that is not in the Audit Findings Register. Every item keeps its owner, ID, classification,
+status and treatment. The groups overlap and are not added together.
+
+GROUP (d): THE 114 AUDIT RECORDS WHOSE OWNER TEXT NAMES A15, WITH NO OWNER-ROW ENTRY OR HANDOFF (continued)
+-- A08: 3 (continued)
+VO-34 [S] MATCH | no register row | The table's readers: the prune (A03 U-10's A08 side), no A07 reader (A07 XS-12), and what the rows hold for the calibration … | A15 (the report, VO-10) | AUDIT L2005
+XW-16 [P] MATCH | no register row | A01 C37's remaining A08 side: the V1 block's failure route, and the V2 infrastructure block's fetcher registration before … | A15 (the telemetry, interface) | AUDIT L3276
+-- A09: 3
+RE-01 [S] ISSUE | OPEN QUESTION | Code-carried descriptions of the engine and the two rules that their code does not match: RE2's `risk_amount`, RE3's … | the registry's line references to `297b587` (`config/expected_managers.yaml` L240 to L253; IS-632; A02's file, A15's mechanism) | AUDIT L1829
+FL-12 [S] ISSUE | OPEN QUESTION | Reservations can stay held with no holder: after a violation in `reserve`, a failing status write, an exception in the EOD … | A03 (P-11, R-05, U-01; A15 for U-01's script) and A01 (the wiring, A04 CS-08), each keeping its record | AUDIT L2468
+GA-07 [P] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED | UNKNOWN: the capital-metrics populations of the governor, the allocator and A07's metrics script differ in status set, money … | A15 (the readers of `strategy_metrics`, SL-12's owners) | AUDIT L3470
+-- A10: 2
+AE-14 [P] ISSUE | OPEN QUESTION | A10's slippage-override validator and resolver: the validator warns on `by_symbol` and `by_strategy` keys and extreme … | A15 (the auditor callers) | AUDIT L865
+AS-30 [P] MATCH | no register row | The signal-to-trade link (A06 EV-07's A10 side) | A15 (readers) | AUDIT L1421
+-- A11: 1
+SH-39 [P] MATCH | no register row | STUDY 8.5, 8.8 (Q8); `slippage_bands` (R-25, A11 side) | A15 (display readers, pointer) | AUDIT L10300
+-- A14: 1
+DV-32 [S] MATCH | no register row | no alert about a failed alert | A program of A15 can make an alert from such a line: TE-05 | AUDIT L746
+-- A16: 3
+SD-42 [S] MATCH | no register row | the deleted and the retired report | A15 (the reports) | AUDIT L545
+JR-37 [S] MATCH | no register row | the jobs that run every five minutes | A15 (the program) | AUDIT L812
+JR-40 [D] MATCH | no register row | the one job that looks at another job's marker | A15 (the program) | AUDIT L815
+-- A17: 1
+SE-36 [S] MATCH | no register row | the switch of the copy protection | the check before the market (A20) and the evening check (A15) report a switched-off protection by themselves | AUDIT L907
+-- A20: 2
+CH-38 [S] MATCH | no register row | the health question | A15 (the answer) | AUDIT L629
+CH-46 [S] MATCH | no register row | the log of the day before | A15 (the program's log) | AUDIT L637
+
+OTHER MENTIONS OF A15 (CROSS-REFERENCES ONLY, NOT IN THE GROUPS)
+Open Issues Register, other fields: A03-33, A09-42, A10-24, A11-76 (Evidence); A07-12 and A16-15 (Impact); A16-11 (Evidence and Impact).
+Entries that name A15 only by a range such as "A01 to A20" are not listed. The register's treatment-decision paragraphs and the records'
+running text also name A15; the STUDY's ledger lists them.
+Left out of group (d), with the reason: A01 IS-9 (the counting program's cut of IS-9.14, which the owner row holds); A01 B-34 (its Owner text is a scope note, not the record's own); A07 SX-18 (a part's scope-and-method bullet (section 8.1), not a record's Owner field); A08 FC-18 (a part's scope-and-method bullet (section 7.1), not a record's Owner field); A08 SC-14 (a part's scope-and-method bullet (section 10.1), not a record's Owner field); A09 LR-22 (a part's scope-and-method bullet (section 10.1), not a record's Owner field); A11 B-001 (an inherited-items ledger row quoting another topic's Owner text); A11 B-109 (an inherited-items ledger row quoting another topic's Owner text); A11 B-068 (an inherited-items ledger row quoting another topic's Owner text); A11 B-122 (an inherited-items ledger row quoting another topic's Owner text); A11 B-079 (an inherited-items ledger row quoting another topic's Owner text); A11 B-017 (an inherited-items ledger row quoting another topic's Owner text); A11 B-018 (an inherited-items ledger row quoting another topic's Owner text); A11 B-019 (an inherited-items ledger row quoting another topic's Owner text); A11 B-134 (an inherited-items ledger row quoting another topic's Owner text).
+In the A11 AUDIT's A15 rows, SH-24 is named only (the IS-367 note is cited as consistent with it; counted among the 14 records), and OIR
+A03-36 and A03-37 are named as pointers.
+
+END OF PART 10 OF 10

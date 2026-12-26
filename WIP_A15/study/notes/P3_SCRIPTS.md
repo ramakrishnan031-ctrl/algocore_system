@@ -355,3 +355,76 @@
   integrity check formats the same way, so keys CAN match for candles written by this program; the main.py live writer (isoformat) is
   marked dormant. The format written by scripts/fetch_daily_candles.py (row["datetime"], outside A15) is not established. SP-S073's
   "no key matches" stays only a conditional INTERPRETATION; SP-S072 (no instruments table) is unaffected.
+- SP-S055 FACT (adds to premarket brief): core/schema.sql L933-943 defines strategy_metrics with columns id, strategy, date, sharpe,
+  win_rate, avg_pnl, total_trades, computed_at; no sharpe_ratio, trade_count or status column exists in any non-test .py/.sql file
+  (masked grep). gemini_premarket_brief L111-112 selects sharpe_ratio, trade_count and status; the OperationalError is caught and the
+  list returned empty (L118-119). INTERPRETATION: the briefing never receives strategy state with the committed schema -> AUDIT point.
+## scripts/system_manager.py (1,355; reading in parts)
+- SP-S170 FACT: "TASK #5 / System Manager EOD" (docstring L1-32): nine checks (config_vs_actual, order_quality, report_integrity,
+  system_health, strategy_health, risk_events, vs_yesterday, tomorrow_ready, security); SOFT_KILL for tomorrow only on a config violation,
+  DB integrity failure or a HARD_KILL today; security violation escalates to CRITICAL without SOFT_KILL; exits 0 clean, 2 warnings, 3
+  violations/soft-kill, 1 error. Docstring says it runs 18:45 "after the Cron Officer EOD at 18:30"; the registry has system_manager_eod
+  at 18:45 (critical TRUE, monitored true, L713-726) and cron_officer_eod at 18:50 (L699-712), so it runs BEFORE the officer's EOD.
+  Cron line trading-system.cron L144-145 >> logs/system-manager.log. Loads .env at import; primary account tag held in _ACCOUNT (L61).
+- SP-S171 FACT, helpers (L101-211): executed statuses OPEN, PARTIAL, EXITING, CLOSED, CLOSED_MANUAL; previous trading day via
+  utils.holiday_guard (weekday fallback, 15-day limit); caps from config system.risk max_open_positions / max_daily_trades (comment: the
+  live_test_mode override deleted 24-Jun); day capital = store.get_day_opening_capital(day) else the first enabled account's
+  paper_capital from config/accounts.csv via AccountRegistry (file not opened in this study) else 0.0 (L149-168); peak concurrency sweep
+  with OPENS before closes at equal times (L187) - the opposite tie rule to DTR's _max_concurrent (RP-S066); kill activations counted
+  from lines of logs/system_<day>.log containing "HARD_KILL ACTIVATED" / "SOFT_KILL ACTIVATED" (comment: not written to any queryable
+  table, L195-211).
+- SP-S172 FACT, check 1 (L218-297): violations with SOFT_KILL reason when peak concurrency > cap, executed trades created today > cap,
+  realized loss (SUM net_pnl of CLOSED/CLOSED_MANUAL trades by created_at date) < -(daily_loss_limit_pct x day capital), max
+  qty_filled x entry price > max_position_value_pct x capital (+0.01); max risk_amount informational.
+- SP-S173 FACT, check 2 (L304-378): per closed trade a line (strategy, symbol, direction, exit reason, planned/actual entry, exit, net);
+  entry slip vs entry_target_price; exit slip only for exit_reason exactly SL_HIT or TGT_HIT (DTR also accepts SL/TGT, RP-S074); gross,
+  charges, net line (comment 03-Jul: broker page shows GROSS); partial fills (orders placed today with 0 < filled < requested) warn;
+  orphan SL/TGT legs on closed trades not in CANCELLED/FAILED/EXPIRED/COMPLETE warn.
+- SP-S174 FACT, check 3 (L385-414): expected files with minimum sizes and today's mtime (host-local date): reports/output/daily_report_
+  <day>.xlsx (2,000 B) although daily_report is retired since 29-Aug-2026 (comment L405-407 says the check is removed "when daily_report
+  is retired"), daily_trade_review_report_<day>.xlsx, reports/watchman/watchman_<day>.md (200 B), reports/flow_trace/trace_<day>.md
+  (100 B), logs/system_<day>.log (500 B), data_store/backups/trading_system-<day>.db (10,000 B). Missing = warning. INTERPRETATION: from
+  29-Aug-2026 the daily_report line is a warning on every run, so the exit code is at least 2. Not checked: eod_review, briefing, coach,
+  integrity, screened CSV, weekly patterns.
+- SP-S175 FACT, check 4 (L421-495): cron_heartbeat rows of today (any FAILED -> warn); PRAGMA integrity_check (not "ok" -> violation
+  with SOFT_KILL reason); disk free < 20 % -> warn; token validity via scripts.zerodha_login.is_token_valid(primary account tag, token
+  file) with the account tag printed in the line (value not reproduced); system_events STARTUP > 2 -> warn, CRASH_DETECTED counted;
+  data_store/critical_alert_*.flag pending -> warn (fixed folder, not the configured sentinel_dir); kill switch id = 1 not INACTIVE -> warn.
+- SP-S176 FACT, check 5 (L502-573): enabled strategy names from config/strategies/*.yaml (enabled defaults to true); per strategy
+  closed trades by created_at date, warn at >= 2 trades and 0 % win; LONG/SHORT split; strategy_metrics rows of the day with
+  total_trades >= 3 and win_rate < 0.35 -> warn (columns match the schema, unlike the premarket brief, SP-S055).
+- SP-S177 FACT, check 6 (L580-620): HARD_KILL from the log count or kill_switch_state = HARD_KILL now -> violation with SOFT_KILL reason;
+  reconciliation_log rows of the day with check_name CAPITAL_DRIFT and MANUAL_CLOSE, and orphan rows (description or check_name) -> warn;
+  SOFT_KILL activations from the log, informational.
+- SP-S178 FACT, check 7 (L627-655): today vs previous trading day: closed trades, P&L, signals received, signals rejected; a value more
+  than twice the previous one adds a warning (no check line, only the counter).
+- SP-S179 FACT, check 8 (L662-749): next trading day (utils.holiday_guard); "DB clean" = PROCESSING signals older than 15 min, trades in
+  PENDING/PENDING_FILL/EXITING, orphan SL/TGT legs on closed trades (any date); kill switch row id = 1: a kill dated before the next
+  trading day is reported as auto-cleared at the next boot ("HEADLESS GUARANTEE ... do NOT run deploy/resume.sh", ledger #8c
+  03-Aug-2026, comment cites main.py:1902; in the snapshot the call is main.py L2260); caps line.
+- SP-S180 FACT, check 9 security (L756-876, neutral description only, no assessment): reads config/security.yaml through
+  scripts.security_monitor.SecConfig (copy_audit_log_path, copy_protection_enabled), tallies today's copy-audit events by name, marks
+  two event names as violations (no SOFT_KILL), runs "sudo -n auditctl -l" and counts rules containing copy_attempt (expects >= 3), checks
+  the audit-log folder is writable and the age of data_store/security_state.json (<= 300 s).
+- SP-S181 FACT, checks 10-12 (L967-1253): 10 slippage tolerance overrides, visibility only (config system.entry_gate.slippage_control,
+  trades.tolerance_source by status); 11 stray .pyc outside __pycache__ under the project root (venv and sats excluded): without a
+  sibling .py -> violation, beside it -> warning (L1041-1110); 12 deployed tree vs HEAD: git --git-dir (~/trading-system.git, else
+  root/.git) --work-tree=root with a COPY of the index, "diff --stat HEAD" and untracked *.py; drift or untracked .py -> violation, never
+  SOFT_KILL (L1114-1253). Checks 10-12 never set a SOFT_KILL reason.
+- SP-S182 FACT: the docstring names 9 checks (L13-16); run() executes 12, each isolated (an exception -> a warning entry, L1259-1292).
+- SP-S183 FACT, output (L883-947, L1295-1351): report text with the primary account tag (not reproduced), per-check lines, SUMMARY; if
+  any SOFT_KILL reason: "SOFT_KILL triggered for tomorrow — manual deploy/resume.sh required" (L901); printed and saved to
+  reports/system_manager/<day>.txt (overwritten); unless --no-soft-kill/--dry-run, KillSwitch(store, EventBus(), ...).soft_kill(reason
+  cut to 240, triggered_by "system_manager_eod") (L950-964; already active -> skipped, counted as set). Severity CRITICAL when any
+  violation or reason, else INFO with title "System Manager EOD — clean" (also on warning-only days, L1337-1339); _send always tries
+  Telegram with write_sentinel=False AND always writes a critical sentinel (so every EOD report is also e-mailed through the
+  alert-watcher, docstring L912-916) into config system.alerts.sentinel_dir. Heartbeat "system_manager_eod" SUCCESS (0 violations) or
+  PARTIAL; exit 3 / 2 / 0; DB missing or config failure -> exit 1 without heartbeat. No holiday guard in this program.
+- SP-S184 FACT (cited, outside A15): capital/kill_switch.py L315-328 clear_stale_state clears EVERY kill triggered on an earlier
+  calendar day "regardless of type (... System Manager EOD)", called at boot (main.py L2260); docstring calls it Rama's 2026-06-20
+  decision (HISTORICAL claim, not verified). INTERPRETATION: the SOFT_KILL "for tomorrow" set at 18:45 is cleared at the next boot,
+  so it does not stop the next day's trading, and the report's "manual deploy/resume.sh required" line contradicts check 8's own
+  guidance in the same report -> AUDIT point.
+- SP-S185 INTERPRETATION: because check 3 still expects daily_report_<day>.xlsx (SP-S174), every run from 29-Aug-2026 has at least one
+  warning; combined with SP-S183 the e-mailed title says "clean" while the exit code is 2.
+- PART 3 COMPLETE: 17 of 17 scripts read in full.

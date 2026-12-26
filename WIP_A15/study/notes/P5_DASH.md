@@ -748,3 +748,70 @@
   (L209-213 with freshness.in_entry_window), so between 15:00 and 15:17 the row reads INSIDE outside its printed window.
 - DB-S178 FACT: controls.py's "Simulation Mode" uses the live mode, else a top-level "mode" key of system_config, which the tracked file does
   not have, so it reads UNKNOWN when the control plane does not answer (controls.py L332-336) (adds to DB-S141).
+### strategy_tower.py (482, FULL READ)
+- DB-S179 FACT: per strategy (every name found in the YAML, the signal funnel, order stats, performance or open capital): webhook receipts
+  summed over its scanners from the scanner map, stored-signal buckets, order counts, P&L, ROI = net / Σ margin_reserved of today's
+  trades, expectancy, profit factor, SL / TGT hits, health times, the scorecard badge, open margin and position count against
+  max_concurrent_positions (GUI default 2 = strategies/schema.py L127; all 16 YAML files set it) (L91-300); four rankings, net P&L
+  the default (L302-320); webhook rows whose scanner is not in the map are listed apart as "scanner-level (shared)" (L322-330).
+- DB-S180 FACT + INTERPRETATION (points for AUDIT): (a) the silence tier uses expected_activity("received") = market open 09:15-15:30
+  (freshness L105-114), not the entry window named in gui_config.yaml L27 ("entry-window gated"); with "none today" = RED, every
+  enabled strategy without a signal yet reads RED "silent while activity expected (no signal today)" from 09:15, before the 10:00
+  entry start, and the three delivery strategies are judged by the same intraday limits; (b) capital remaining for every strategy is
+  taken from the intraday bucket (L160-169), although the three delivery strategies use the positional bucket; (c) the win-rate sparkline
+  divides by all closes, the table by decided trades only (L58-60, L373-383).
+- DB-S181 FACT: screen 03 export: 18 columns, status SILENT / QUIET / ACTIVE from the silence colour, the same four filters server-side;
+  "Allocated" = used + remaining (intraday bucket) (L394-472).
+### strategy_ranking.py (435, FULL READ)
+- DB-S182 FACT: screen 19 ranks every configured strategy from closed trades in the window (dated by exit_time) with the analytics_period
+  aggregator; score = 35 % profit share + 25 % win rate + 20 % average-win share + 20 % trades relative to the busiest strategy; trend =
+  score change of more than 5 points against the preceding window of equal length; no trades -> score None, sorted last; trade type
+  filters strategies (YAML intent), direction filters trades (L5-37, L93-168, L200-256).
+- DB-S183 FACT + INTERPRETATION (points for AUDIT): (a) the range choices are labelled "This Week" / "This Month" (L70-71), but
+  resolve_period gives trailing 7 and 30 days (DB-S137); (b) for period "today" the preceding window is the previous calendar date, so on
+  Mondays (and after holidays) it is a day without trading and every trend reads unavailable; (c) the insight line "N strategies need
+  immediate review" appears for any Declining trend although the comment says no advice is generated (L366-384); (d) average win rate and
+  profit factor in the insights are unweighted means over strategies (L391-398).
+### analytics_period.py (665, FULL READ)
+- DB-S184 FACT: shared period engine over closed trades (dated by exit_time) or trades created in the window: win rate over decided trades
+  (a net P&L of exactly zero counts as a trade, neither win nor loss), expectancy, profit factor (None without a losing trade), ROI on
+  Σ margin_reserved, best / worst (L9-90); screen 09: one filtered list feeds KPIs, table, curves, drawdown, weekday and time-of-day panels,
+  attribution in one dimension at a time, the previous equal-length window as the only comparison (L139-494); derived charges are counted
+  and labelled (L431-462); older builders for ranking, scanner attribution, health and explorer are still served by analytics2.py
+  L85-109 beside the newer screen builders (cf. DB-S135).
+- DB-S185 FACT + INTERPRETATION (points for AUDIT, screen 09): (a) _tod_bucket says exits outside 09:15-15:30 are "counted separately" but
+  _heatmap skips them and publishes no count, so they leave the panel unseen (L177-187, L291-304); (b) the drawdown peak starts at the first
+  trade's cumulative value, not at zero, so an opening loss is not part of any drawdown and a period of losses only is understated by its
+  first loss (L243-271); (c) the drawdown duration uses day-of-month x 1440, so a drawdown over a month end is shown as unavailable or too
+  short (L274-288).
+- DB-S186 FACT: scanner attribution (older builder): quality score = 100 x accept rate x trade conversion x win rate; open trades count for the
+  conversion; "orders" repeats the trade count with a note (L500-549). Strategy health (older builder): state precedence Disabled, Silent,
+  Warning, Quiet, Healthy, each with a fixed score 90/70/40/20/none; the chosen period only changes the signal count (L555-599).
+- DB-S187 FACT: a trade story has seven stages; Validation, Risk and Capital are always "not captured (G-2)"; it returns the stored webhook
+  payload as it is (L605-640). NOTE: DB-S133's stage times (api) must be compared with this in the STUDY.
+### config_view.py (973, FULL READ)
+- DB-S188 FACT: two read-only builders. (1) /api/config: the latest snapshot's `system` tree in eight groups, strategies and scanners from the files,
+  a drift banner today vs the previous calendar date by hash, changed top-level keys (L111-156). (2) screen 16 "Configuration Center": six KPI
+  cards, ten category tabs with every leaf ("Advanced" = remainder), four cards of shared parameters, a Mode-Specific panel (nine pairs
+  intraday / delivery, both key names printed), Global Limits (four, each with the reason why it is shared), scoring weights, slippage
+  tiers, broker costs, comparison with the last snapshot of another hash, parameter history over the last 40 snapshots, "Changed By"
+  always unavailable (no source) (L225-894); no strategy or scanner rows since 02-Sep (L189-222); the export filters by the search word
+  (L897-973). All 38 config keys read here exist in the tracked files (check cfgkeys2.py).
+- DB-S189 FACT (claims checked in code): a delivery entry is gated on the four delivery limits and never borrows the global ones
+  (capital/risk_engine.py L327-336); the delivery count and daily caps are separate and delivery positions still count toward the intraday
+  cap (L545-585, L652-671); the consecutive-loss breaker is shared (L673-682); the three sizing limits are separate
+  (capital/position_sizer.py L374-384). The screen's text agrees with the code.
+- DB-S190 FACT + INTERPRETATION (points for AUDIT): (a) the stored JSON is the whole AppConfig: system, broker_costs, broker_limits, slippage,
+  scoring, scan_webhook_map, chartink_scanners, nse_holidays and file_hashes (core/config_loader.py L2420-2450; config_snapshotter.py L107-141),
+  but both diffs compare only `system` (L56-62, L147, L747, L758), so a changed pass score, broker cost, scanner map or holiday list gives a hash
+  change with no parameter row and no note; (b) the hash moves on a comment-only edit (config_snapshotter.py L115-133), so "last change"
+  and "previous" can name a day on which no value changed; (c) the note that scanners are not in the snapshot (L13-14, L130-139) is
+  wrong for the scan map; (d) the pass score, weights and broker costs come from the files on disk while the header names the
+  snapshot as the source (L720-722, L775-784).
+- DB-S191 FACT + INTERPRETATION (points for AUDIT): (a) without a snapshot for today the reader returns the newest older one (db_reader
+  L627-641), labelled "config_snapshot" with its own date; the "yaml_fallback" label is reached only when no usable snapshot exists at all,
+  although the comment says "without today's snapshot the screen reads the YAML" (L712-718); (b) the drift banner compares with the
+  previous calendar date, so on Mondays and after holidays it says "not evaluable" (L141-149); (c) the panel shows only the intraday STT and
+  stamp duty although broker_costs.yaml holds separate delivery values (stt_cnc_pct, stamp_duty_cnc_buy_pct), against the screen's own
+  rule to show both (L198-200, L865-875); they are reachable in the Broker tab; (d) keys without a group (regime, portfolio_allocator,
+  v3_chain, watchlist, eod_cleanup) are called "System" in the history (L25-51, L357-361).

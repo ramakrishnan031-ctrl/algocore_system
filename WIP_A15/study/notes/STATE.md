@@ -19,3 +19,6 @@
   Checkpoint c05f91e4. Cross-checks cited outside A15: core/market_windows.py L263-266, capital/kill_switch.py L315-328, main.py L2180,
   L2260, L3930, L4074; core/schema.sql strategy_metrics; core/analytics_schema.sql candles.
 - Next: part 4, ops/ (14 files).
+- 14:05 IST: part 4 complete (ops/ 14 of 14, CT-S001..S043, CT-P001), checkpoint f3d1f8e7.
+- Next: part 5, dashboard backend (46 files, 20,692 lines) + ops_dashboard/deployment/gui-dashboard.service (26). Notes in
+  notes/P5_DASH.md, prefix DB. Order: small files, app.py, auth.py (mechanism names/locations only), config, readers, api, services.

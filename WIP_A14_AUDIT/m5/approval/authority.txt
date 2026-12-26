@@ -1,0 +1,3 @@
+your exact-diff PASS (CHATGPT_A14_APPROVAL_AND_A06_EXACT_DIFF_REVIEW_2026-12-26.txt, review 1 of 2), sent with Rama's message
+   in the Claude chat of 26-Dec-2026, 11:43 IST: "Please kindly proceed/authorised". Because Rama asked for a separate authorisation of
+   each commit, Claude took this message for the approval commit only, and asked for the A06 note's commit on a card of its own.

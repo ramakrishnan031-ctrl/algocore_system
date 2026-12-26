@@ -1,0 +1,3 @@
+your exact-diff PASS (CHATGPT_A14_APPROVAL_AND_A06_EXACT_DIFF_REVIEW_2026-12-26.txt, review 2 of 2) and Rama's own
+   authorisation of this commit, given on a card in the Claude chat of 26-Dec-2026, 11:45 IST: "Approve the A06 note commit", in answer to
+   "Commit and push the separate A06 note that ChatGPT passed?". It was given after the A14 approval commit 3b49c3f4 was pushed.

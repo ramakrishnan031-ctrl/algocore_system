@@ -409,4 +409,152 @@
   max 500 (fan-out risk as DB-S084) (L4157-4186); config_snapshot_trail = newest 40 snapshots with config_json for leaf diffs
   (L4189-4205).
 - DB-S104 FACT (whole file): every function opens its own read-only connection; no INSERT / UPDATE / DELETE statement appears in
-  db_reader.py (masked grep to confirm in the self-check).
+  db_reader.py (masked grep at 14:5x IST found no executed write statement).
+## api/ blueprints
+### capacity.py (16), pipeline.py (16), dashboard.py (53), strategies.py (57), FULL READ
+- DB-S105 FACT: GET /api/capacity -> services.capacity.build_capacity; GET /api/pipeline -> services.pipeline_state.build_pipeline ("13
+  stage cards + halt rail"); both login_required.
+- DB-S106 FACT: GET /api/dashboard: IST now/today from services.freshness; one trader-health probe (metrics_client) shared with
+  summary_bar.build_summary; events = live_activity.build_recent_events (today's trading events, comment: system_events holds only
+  STARTUP / SHUTDOWN / KILL_AUTO_CLEARED / CONFIG_DIFF "measured on production", HISTORICAL); signals sparkline; service_health =
+  host_reader.all_units_with_change; freshness = freshness.freshness_state.
+- DB-S107 FACT: GET /api/strategies (strategy_tower.build_strategy_tower), GET /api/strategies/<name> (404 for an unknown name), GET
+  /api/export/strategies = XLSX of the same tower rows through four filters, via analytics2._xlsx ("Replaces G2a /api/strategy_panel").
+- DB-S108 FACT + INTERPRETATION (point for AUDIT; templates in part 6): the export route checks login only; the table_export_enabled /
+  reports_download_enabled flags (default off, DB-S007) are template flags, and no server-side check of them appears in these routes.
+### operations.py (136), system.py (141), FULL READ
+- DB-S109 FACT, operations.py: GET /api/controls-summary (operations.build_controls_summary; docstring "read-only Controls, L4 — ZERO write
+  path"); GET /api/controls/screen (controls.build_controls_screen); POST /api/controls/action with an allowlist of five actions:
+  entries.pause -> /control/entries/pause, entries.resume -> /control/entries/resume, trading.stop -> /control/full-stop,
+  strategy.toggle -> /control/strategy, limits.update -> /control/limits; the request's payload is forwarded with actor = session
+  user (default "dashboard") through control_client.post_action; unreachable -> 503 {applied False, reachable False}; reply ->
+  applied = (upstream status 200), ok = upstream ok and 200, state / error passed through (L28-87). Section comment: "Rama, 17-Aug:
+  Screen 17 is the operational control surface. L4's read-only interpretation is superseded" (design document
+  docs/decisions/CONTROL_PLANE_DESIGN_17-Aug-2026.md); "THE DASHBOARD STILL WRITES NOTHING ITSELF" (no DB write, no production import).
+- DB-S110 FACT: GET /api/export/controls-screen = XLSX of the same controls payload (does not contact the control plane); GET
+  /api/trade-logs (period today / week / month / custom, default week, filters from, to, strategy, scanner, exit_reason); GET
+  /api/activity (limit, default 100) (L90-136).
+- DB-S111 FACT, system.py: GET /api/services = enabled registry jobs with today's latest heartbeat; status = heartbeat status, else
+  "PENDING" when monitored, else "UNMONITORED" (comment: "expected-vs-actual is visual"); plus units (systemctl is-active), trader
+  health, Control Tower OPEN findings (L28-52). INTERPRETATION (point for AUDIT): no due-time, weekday or holiday logic here, so a
+  missed job, a job not yet due, a weekly job and a market-day job on a holiday all read "PENDING".
+- DB-S112 FACT: GET /api/vm = vm_stats + system_metrics disk history + "cpu_ram_history": collected False with the note "psutil absent
+  on the VM — system_metrics cpu/mem are -1.0 sentinels" (L55-67; compare DB-S068 / CT-S013); GET /api/logs = file list, or a tail
+  (n default 200) with level / q / id filters, 403 on a forbidden name, 404 when absent, "download": "disabled (read-only viewer)"
+  (L70-99); GET /api/audit = audit_feed for a given or today's date (limit 500), page / size (<= 200) (L102-122); GET /api/alerts =
+  today's telegram_alerts, last 50 lines of logs/failed_alerts.log, critical_alert_*.flag sentinels, note "Telegram is OUTBOUND-ONLY —
+  no inbound command channel exists (G0 §3)" (L125-141).
+### analytics.py (240, FULL READ)
+- DB-S113 FACT, GET /api/slippage (M16, today): tolerance per trade = min(max_slippage_fraction x planned_sl_distance, absolute_cap_rs)
+  with values from the system config's entry_gate.slippage_control (GUI defaults 0.22 and 5.0 when absent); breach = entry_slippage_rs
+  above the tolerance (entry leg only, "judgement call" comment); per-strategy totals, breaches, average rr_damage_pct; worst 10;
+  rankings per scanner (unattributed when no signal link), symbol, price band; through-day trend (L31-100).
+- DB-S114 FACT (cross-check config/system_config.yaml L648-700): slippage_control mode sl_fraction, max_slippage_fraction 0.22,
+  absolute_cap_rs 5.00, hard_max_slippage_rs 10.0 "ALWAYS applied", override hierarchy by_symbol > by_strategy > by_price_band > global
+  (enabled; maps empty at the snapshot), recorded per trade as tolerance_source. INTERPRETATION (point for AUDIT): /api/slippage
+  ignores mode, overrides and the hard maximum, so it matches the engine's tolerance only in sl_fraction mode without overrides; screen
+  10 uses the per-trade recorded fraction instead (DB-S070): two tolerance computations in one GUI.
+- DB-S115 FACT: GET /api/execution = latency buckets 0-100 / 100-250 / 250-500 / 500-1000 / 1000-2000 / 2000+ ms for the three trade
+  latencies of today's trades (status NOT GLOB 'REJECTED*'), today's order_execution_log, reconciliation rows via audit_feed (L103-127);
+  GET /api/statistics = per direction win rate, average win / loss, expectancy = p(win) x avg win - p(loss) x avg loss, avg R, zero rows
+  for a missing side, MFE/MAE list, innings totals (L130-161).
+- DB-S116 FACT: GET /api/reports lists *.xlsx in paths.reports_dir with sizes and returns "retention_note": "reports/output has NO
+  retention — grows unbounded (G0 §4.4)" and download_enabled from reports_download_enabled ("Q3 (copy-protection bypass acceptance)
+  pending with Rama") (L164-185); GET /api/reports/download returns 403 while the flag is false, else sends a bare *.xlsx basename from
+  reports_dir (L188-197; a server-side gate, unlike the table exports, DB-S108).
+- DB-S117 FACT + INTERPRETATION (point for AUDIT): scripts/output_retention.py is a keep-N reaper for reports/output/ scheduled daily at
+  02:10 with --apply (trading-system.cron L33-34) and says it exists because "the ops_dashboard says so in as many words" (L5-7); the
+  GUI's "NO retention" note was not updated (HISTORICAL text; whether the reaper ran: UNKNOWN / NOT ESTABLISHED).
+- DB-S118 FACT: GET /api/config (config_view.build_config_view, contract-tested), GET /api/config/screen (build_config_center, screen 16,
+  GET only) and GET /api/export/config-screen (XLSX via _xlsx with an optional q filter) (L200-240).
+### risk_capital.py (341, FULL READ)
+- DB-S119 FACT, GET /api/risk: daily-loss limit = risk.daily_loss_limit_pct x opening capital (today's first INIT row); "used" =
+  realized_loss_today from fm_ledger RELEASE_USED losses (comment "D2 approved permanent"; get_daily_realized_net_pnl avoided because it
+  also sums the EOD RESET_PNL counter-entry, 25-Jul re-label); consecutive-loss streak vs risk.max_consecutive_losses; kill switch state,
+  reason, since, by, halted = SOFT_KILL or HARD_KILL; open positions vs risk.max_open_positions; open risk sum (L25-65). Config at the
+  snapshot (system_config.yaml L261-317): daily_loss_limit_pct 0.03 ("SOLE daily-loss authority (3% of capital)"), delivery twin 0.03
+  ("PRE-TRADE gate only"), max_consecutive_losses 4, max_open_positions 5. UNKNOWN / NOT ESTABLISHED in A15: whether the engine's own
+  3 % base is the day's first INIT (not compared here; risk code belongs to its own topic).
+- DB-S120 FACT, GET /api/capital: allocated = intraday_bucket_pct x opening; used = margin_used; pending = margin_reserved; remaining =
+  allocated - used; deployed_pct = used / opening; realized P&L today; fm_ledger entries newest first (L68-93). GET
+  /api/capital/segments (screen 08): real allocation = bucket pct x total_live (latest INIT / SYNC row), capacity = allocation x leverage,
+  committed = trades.margin_reserved, order notional derived as committed x leverage, remaining; pay-in / pay-out returned as
+  "not observed" (_UNOBSERVED, isolation rule I4 forbids a broker call); basis note "the engine re-reads broker cash once per day"
+  (comment claim, not checked in A15); scope note: delivery loss limit is pre-trade only, the post-close breaker is global (L174-302).
+  INTERPRETATION (point for AUDIT): two allocation bases in one GUI: /api/capital uses the day's opening, /api/capital/segments the
+  latest INIT / SYNC; they differ once a SYNC row moves the total.
+- DB-S121 FACT: _PINNED simulation constants (Rama's scenario, 14-Aug-2026: cash 10,000, pay-in 5,000, MIS 6,000 / GTT 2,000 notional,
+  0.70 / 0.30, 5x / 1x) are kept apart from live figures under "simulation" (L108-171); they match system_config capital L196-210 at the
+  snapshot (intraday 0.70, positional 0.30, INTRADAY 5.0, DELIVERY 1.0, slm_margin_buffer_pct 0.05) as the comment says.
+- DB-S122 FACT: GET /api/exposure = exposure_breakdown top 10 + margin vs opening % + long / short / net (L305-321); GET /api/pnl = session
+  mode with "single-mode DB: trades are not mode-tagged", pnl_summary_today, equity curve = cumulative RELEASE_USED pnl_delta (realized
+  only), closed trades today (L324-341).
+### trading.py (613, FULL READ)
+- DB-S123 FACT, GET /api/signals (M2): date param accepted when it has the YYYY-MM-DD shape (positions 4 and 7 are "-"), else today, with
+  no calendar check (L24-29); family filter accepted / rejected / duplicated / expired; system_score = screener_results.score,
+  score_threshold = eligible_score else configured min_pass_score ("CANONICAL, system-wide (Rama, 13-Aug-2026)", "Signal Score" retired);
+  rejected rows also carry reject_score and required_score; denominator strip from webhook_audit (received, accepted = validated, rejected
+  total, with pre-insert duplicates inside rejected) + stored duplicates and stored count; KPI counts over every stored signal, not the
+  capped rows; row cap _LIST_CAP 500 (db_reader L808) (L32-85).
+- DB-S124 FACT: GET /api/orders (M3) with a leg allowlist ENTRY / SL / TGT / EOD / CO / CANCEL and status / strategy / symbol filters
+  (L88-102); GET /api/orders/screen (screen 05): row grain = ENTRY order, execution context, the same two score quantities, order_kpis,
+  and "row_cap" taken from list_signals_cap (the signals cap reused for orders) (L105-136).
+- DB-S125 FACT: GET /api/positions (M4): open set (OPEN_STATES), scanner attribution added (G5d), max_open_positions from config,
+  "unavailable" ltp / mtm / unrealized / current_rr, "Pending Broker Source (G4)" (L139-169); GET /api/holdings (M5): gtt_state mirror with
+  the banner "Broker is authority — local mirror; delivery parked (Slice 2.5)" (L172-181).
+- DB-S126 FACT, GET /api/positions/screen (screen 06, 12-Aug): rows + broker-standing SL / TGT (position_broker_exits) + MFE / MAE + scores
+  + "rr_configured" = tgt_risk_reward from config/strategies/*.yaml (no price-derived fallback, not reversed for SHORT) (L223-271); "NO
+  SCANNER" on screen 06 although the older /api/positions in the same file adds a scanner column (L146-150, L191-192); the endpoint
+  applies no filter: kpis and summary are day-wide (position_kpis, position_summary), and the filter twin _apply_position_filters is used
+  only by the export (L203-220, L274-302, L349-350). INTERPRETATION (point for AUDIT, check the page in part 6): screen 07's comment of
+  14-Aug says browser-only filtering left "the cards and the table silently describing different populations" and moved filtering to the
+  server (L488-494); screen 06 still has that shape.
+- DB-S127 FACT: the positions export docstring says LTP / Current Value / Unrealized / MTM / Current RR "are NOT columns here" (L338-340),
+  but _POS_EXPORT_COLS contains ("LTP", "ltp") and ("Unrealised", "unrealised") (L320); comment and code disagree (point for AUDIT).
+  Both trading.py exports build their own openpyxl Workbook (L352, L597), while analytics.py calls analytics2._xlsx "the one shared
+  workbook writer" with "no second export architecture" (analytics.py L226-234): three Workbook() builds in the backend (analytics2 L49,
+  trading L352, L597).
+- DB-S128 FACT, GET /api/trades/screen (screen 07, 14-Aug): range from / to, default to = IST today and from = to minus 30 days, swapped if
+  reversed (L378-402); the reader's BETWEEN is inclusive (db_reader L3104), so the default covers 31 calendar dates; rows capped at
+  _EXPLORER_CAP 2000 newest (db_reader L2897, L3105-3110) and the KPIs, summary and chip counts are computed from that capped, filtered list
+  (L500-526); filters applied server-side before KPIs (Rama, 14-Aug; the "46 rows ... all 271" example is HISTORICAL); chip counts ignore
+  only the result filter; options from the unfiltered range. "unavailable" sl_filled / tgt_filled with the reason "orders.avg_fill_price is
+  NULL on every order ever placed" (L536-541; db_reader comments "MEASURED 12-Aug ... ALL 927 orders", later "977", L2466, L2882).
+  FACT: a writer exists in code (orders/order_manager.py L726-755 update_order_status sets avg_fill_price); whether it is NULL at runtime
+  is UNKNOWN / NOT ESTABLISHED (the measurement is HISTORICAL; caller behaviour belongs to the order topic). Export columns add slippage
+  source, closure source, exit mechanism, sector (L545-574).
+### analytics2.py (690, FULL READ)
+- DB-S129 FACT: 26 GET routes, each login_required (docstring list L1-25); _xlsx(sheets, name) writes [(title, header, rows)] with a frozen
+  header row (L44-64) and serves every analytics2 export plus the controls and configuration exports; period = today / week / month /
+  custom, default today, from / to passed on as given (L68-77).
+- DB-S130 FACT: G5c routes /api/strategy-ranking, /api/strategy-health, /api/scanner-attribution, /api/trades (period + strategy / direction
+  / symbol), /api/trade-story/<trade_id> (404 when unknown), /api/analytics/pnl (screen 09: strategy, symbol, trade_type, direction,
+  attribution dimension default strategy, compare) (L80-148). Screens 09, 10, 11 carry "No scanner filter — strategy IS the scanner
+  identity in this system (Rama, 14-Aug)" (L131-132, L159-160, L214-215); compare DB-S094, DB-S114 (today's /api/slippage still ranks per
+  scanner) and screen 21 (scanner attribution).
+- DB-S131 FACT: screen 10 /api/analytics/slippage (filters strategy, symbol, trade_type, direction, price_bucket, status) and screen 11
+  /api/analytics/execution (same plus trade_state CLOSED / OPEN / PENDING / REJECTED / UNKNOWN, a lifecycle axis apart from status = delay
+  band); each export calls the same builder with the same arguments; the execution export keeps the NOT-INSTRUMENTED delay rows (L157-260).
+- DB-S132 FACT: screen 12 /api/system-health (live snapshot, no period; status / kind filters) + export with "NOT INSTRUMENTED" CPU / RAM /
+  Network (L263-302); screen 13 /api/audit-screen (start, end, category, action, status, module, user, q, bucket default 7d),
+  /api/audit-detail (ref_id resolved from a fresh build of the same filtered payload; 404) and export (L305-360). The comment calls
+  system.py's /api/audit "a today-only 4-field feed" (L307-308), but that route accepts a date parameter (system.py L106-107): comment
+  inaccurate (minor point). Point to check in services/audit.py: whether its ref_id is stable between the table build and the detail
+  build (compare DB-S036).
+- DB-S133 FACT: screen 14 /api/trade-logs/screen (start, end, trade_id, order_id, symbol, strategy, trade_type, direction, event_type,
+  status, q), /api/trade-logs/detail (trade_id or signal_id; 404), export of one sheet with no Scanner column (L363-420); screen 15
+  /api/system-logs/screen (exact filters service, module, severity, event_type, status, q; contains-search service_q, module_q, message_q,
+  ref_q), /api/system-logs/detail (same build + replay; 404), export (L423-479).
+- DB-S134 FACT: screen 18 /api/live-activity/screen (category only; KPI strip, pipeline, strategy table, pulse and capital ring describe
+  the day, the feed is filtered) + export (L482-519); screen 19 /api/strategy-ranking/screen (period, from, to, trade_type = the strategy
+  YAML's intent, "NOT the order product (MIS/CNC)", direction, mode default net_pnl) + export (L522-563); screen 20
+  /api/strategy-health/screen (state, trade_type, silent_min read-time view limited to configured thresholds) + export, not using G5c's
+  5-value state score (L566-606); screen 21 /api/scanner-attribution/screen (health, trade_type, "(TODAY)"), not using G5c's three-factor
+  quality_score, export with the scanner identity only on a mapping sheet (L609-651); screen 22 /api/holdings/screen (symbol, product,
+  status, source, trade_type) + export with Current Price, Market Value, Unrealized P&L as NOT INSTRUMENTED (L654-690). The broker side is
+  said to be "whatever the most recent 15:45 reconciliation run measured" (L658-659); the cron declares reconcile_positions at 15:45
+  Mon-Fri (trading-system.cron L96-97).
+- DB-S135 INTERPRETATION (point for AUDIT): the backend keeps older and newer endpoints side by side that name the same quantity but
+  compute it differently: trade type (strategy intent vs order product, DB-S079), strategy health score (G5c 5-value vs screen 20
+  composite), scanner quality score (G5c three-factor vs screen 21 four-component), slippage tolerance (DB-S114), and today-scoped vs
+  period-scoped P&L, slippage, execution and trades.

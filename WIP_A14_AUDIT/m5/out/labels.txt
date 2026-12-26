@@ -1,0 +1,4 @@
+UNKNOWN / NOT ESTABLISHED cites NS-S053 HISTORICAL (LABEL NOT IN STATEMENT) | : whether the three variables were set at the baseline; the settings file and a later commit text contradict e
+INTERPRETATION cites SR-S034 FACT (the statement also holds this label) | : its answer can lead to a further alert (SR-S034).  
+UNKNOWN / NOT ESTABLISHED cites SR-S051 HISTORICAL (LABEL NOT IN STATEMENT) |  (SR-S051). 
+citations compared 182

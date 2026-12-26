@@ -1,7 +1,7 @@
-"""Shared helpers of the A20 M5 request and report generators."""
+"""Shared helpers of the A14 M5 request and report generators."""
 import hashlib, os, re, runpy, shutil, subprocess, sys
-W = "/home/user/a20/m5/"; OUTROOT = os.environ.get("A20_OUT", "/mnt/project-files/a20/m5/")
-TOP = "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A20_PRE_FLIGHT_ORCHESTRATION_AND_READINESS_CHECKS/"
+W = "/home/user/a14/m5/"; OUTROOT = os.environ.get("A14_OUT", "/mnt/project-files/a14/m5/")
+TOP = "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A14_ALERTS_AND_NOTIFICATIONS/"
 REG = "doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/"
 LINE = "-" * 91
 rd = lambda p: open(p, encoding="utf-8").read()
@@ -13,6 +13,6 @@ def now():
     return subprocess.run(["date", "+%d-%b-%Y|%H:%M"], env=e, capture_output=True, text=True).stdout.strip().split("|")
 def write(path, t, width=140):
     assert not re.search(r"/(?:home|tmp|mnt)/", t), re.search(r".{0,40}/(?:home|tmp|mnt)/.{0,40}", t).group(0)
-    assert not re.search(r"\bTEST\b(?! VALUES)|\{[a-zA-Z_]+\}|\bNone\b(?! [a-z])", t) or os.environ.get("A20_TEST"), "test or template text left"
+    assert not re.search(r"\bTEST\b(?! VALUES)|\{[a-zA-Z_]+\}|\bNone\b(?! [a-z])", t) or os.environ.get("A14_TEST"), "test or template text left"
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "w", encoding="utf-8", newline="\n").write(t)
     print(sha(path)[:8], t.count("\n"), "lines, longest", max(map(len, t.split("\n"))), path)

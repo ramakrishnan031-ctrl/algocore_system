@@ -1,0 +1,88 @@
+TRADING_SYSTEM-V2_REDESIGN (algocore_system)
+A14 - ALERTS AND NOTIFICATIONS: POINTS R-1 AND R-2 FOR RAMA'S DECISION
+Date: 26-Dec-2026, 10:47 IST
+From: Claude          To: Rama (and ChatGPT for information)
+GitHub main: 0ed7ac69 (A14 register commit, PUSH VERIFIED). Nothing in GitHub is changed by this file.
+
+You left both points OPEN on 26-Dec-2026 and asked to see them again. They need your word before the A14 topic
+package can be approved. Everything else of A14 is answered. Nothing is preselected here.
+
+
+=====================================================================================================
+R-1   HOW THE REGISTERS KEEP ELEVEN CONFLICTS BETWEEN OLD TEXTS
+=====================================================================================================
+
+What they are. In eleven places the old project's own texts contradict each other. No side is chosen, and none has
+a question to you. Each belongs to one finding, and all these findings have your T1:
+
+  IC-01  SV-01  the second severity word: WARN or WARNING
+  IC-02  SV-03  an alert file without a severity: it counts as CRITICAL, or the writer has to give the word
+  IC-05  OW-03  after "too many requests": one more try, or three
+  IC-07  WT-03  a mail error that lasts: set the alert aside after five rounds, or hand it to Telegram
+  IC-08  WT-01  a missing mail password: refused at the start, or a mail error, or a fault of the settings
+  IC-10  TE-04  the notifier's own e-mail route: not wanted, or wanted and working, or without effect, or put right
+  IC-12  OW-02  the time limit of one send: over the whole call, or without the e-mail
+  IC-13  TE-04  a send that is given up: costs no alert, or an INFO or WARNING is lost
+  IC-17  WT-06  what the e-mail is: the lasting record, or a reserve way
+  IC-18  WT-02  an alert file that cannot be sent: stop loudly, or set it aside and go on
+  IC-19  TE-06  a limit that is reached: an alert and a row in the daily report, or a log line only
+
+What you decide. The project's closing rule (Document 05, sections 11.2 and 11.3) asks for an OPEN entry in the Open
+Issues Register for each unresolved issue. Are these eleven such issues of their own?
+
+  A  NO SEPARATE ENTRIES. Each conflict stays part of its finding, which has your T1 and goes into Phase 2 with the
+     conflict in it. All eleven stay visible as unresolved, by number: in the AUDIT, with their findings in the Audit
+     Findings Register, and in the RECONCILED TOPIC RECORD. This is what you decided for A20 (D-73).
+  B  ELEVEN SEPARATE ENTRIES. Each conflict gets its own OPEN entry (A14-05 to A14-15). Nothing new would be asked in
+     them; they would repeat what stands with the findings. This needs one more register change, with ChatGPT's review
+     and your approval.
+
+  ChatGPT's advice (25-Dec-2026): A.     Claude's suggestion: A, because an entry would hold no question, no owner's
+  task and no next step that the finding does not already have. A and B both choose no side in any conflict.
+
+
+=====================================================================================================
+R-2   A SHORT NOTE IN A06'S APPROVED RECORD
+=====================================================================================================
+
+What it is about. A06's approved RECONCILED TOPIC RECORD (section 4.4) says that the program sends a warning about
+signals that are too old, "at most one `send_warning` per 60 s". A14's finding NC-01 shows that this warning cannot be
+sent at all: the function that the call names does not exist. Without a note, a reader of A06's record alone can believe
+that the warning went out. A06's AUDIT says the same in its finding PQ-03; it is not changed, because by its own status
+line A06's record governs where the two differ.
+
+  A  ADD THE NOTE below. Two places of A06's record change, both only by added words: the note at the end of that
+     statement, and one sentence in the revision history that says what was added, when and why. No word of A06 is
+     removed or replaced; no finding, count, treatment or status changes; no line number moves.
+  B  LEAVE A06 AS IT IS. The discrepancy then stands in A14's record only.
+
+  The note, word for word as ChatGPT proposed it on 25-Dec-2026, set in square brackets:
+
+  [Cross-topic clarification (A14, NC-01): At the A14 study baseline, the expired-signal warning call names
+  `send_warning`, which the notifier does not implement. The call therefore cannot send the warning; the error is
+  swallowed, and the 60-second limiter is set before the call. A06's statement records the behaviour described in its
+  own scope, but should not be read as evidence that this warning was successfully delivered. See A14 NC-01.]
+
+  The sentence in the revision history:
+
+  Cross-topic note, 2026-12-26: on Rama's decision of that day (point R-2 of topic A14) and after ChatGPT's review of the
+  exact change, one clarification in square brackets added at the end of the statement on the `EXPIRED` alert in section
+  4.4 (A14 NC-01). No statement, finding, count, classification, treatment or status of A06 changed; the A06 STUDY, AUDIT
+  and evidence files are unchanged.
+
+  The exact diff is the second file: A06_CROSS_TOPIC_NOTE_PROPOSED_2026-12-26.diff (1 file, 2 lines changed).
+  Claude read the old code again for it today (signals/signal_processor.py, lines 1221 to 1231): the note is right.
+  If your answer comes on a later day, only the date in the revision sentence changes.
+
+  ChatGPT's advice (25-Dec-2026): A.     Claude's suggestion: A.
+  If you choose A, the change goes into GitHub only after ChatGPT has passed this exact diff, as a separately named
+  change, and with your approval of the commit.
+
+
+=====================================================================================================
+HOW TO ANSWER
+=====================================================================================================
+
+One line in the Claude chat is enough, for example:   R-1: A or B      R-2: A or B
+
+The A14 topic package can go to ChatGPT with your answers already in it.

@@ -32,7 +32,8 @@ a.raw("""| Script | Declared start (CRON, REG) | Reads | Writes | Tells a person
 A("SP-S186", "FACT: \"by a declared job\" means a line in CRON that is generated from REG (A16). Each line of the table was read in both files. All of these jobs write their output to a `logs/cron-….log` or `logs/….log` file of their own by the CRON line.")
 A("SP-S194", "FACT, how the programs of A15 open the trading database (text search over all of them). Through the store, which applies the schema text at each opening (A03 D-05): DRP, DTR, TRJ, RXC, SYM. Through `core/db_connect.py` `connect`, which can write and adds or creates the analytics file beside it (A03 Y-03): the Control Tower, CMB, GTC, GDI, LVP. Through the plain library call, which can write: CVS, GPB. For reading only: SCV (`connect_readonly`) and the dashboard (DB-S037). HCS uses the store of the trading program.")
 A("SP-S195", "FACT, choosing the rows of a day: HCS (L81, L158-186, L237, L277-286), GPB (L148), GTC (L83, L102), GDI (L90, L105), TRJ (L51, L72, L83) and CMB (L183) filter with SQLite's `DATE(...)` on the stored time. INTERPRETATION by CL-S096: a row stamped before 05:30 India time counts for the day before; rows of market hours are not affected.")
-a.st("SP-S186", "SP-S194", "SP-S195")
+A("SP-S197", "FACT, a run on another database: CMB, GPB, GTC, GDI and TRJ accept `--db`, but their heartbeat goes to the usual database all the same (CMB L326; GPB L281; GTC L279; GDI L365; TRJ L169); SYM (L1343-1347), both programs of the tower and both reports hand the given path on. The approved A03 record has this as D-09, with the open question A03-10.")
+a.st("SP-S186", "SP-S194", "SP-S195", "SP-S197")
 # ---- 2
 a.h("## 2. The programs that hand data to a language model (question group E)")
 a.h("### 2.1 The common runner (AGY)")
@@ -241,7 +242,7 @@ P = ["the watchman: its start before the window (SP-S020), lines before the star
  "outputs that nobody reads (SP-S145, SP-S153) and heads that promise a retention that no job carries out (SP-S016, SP-S043; CL, section 7).",
  "three values of `/metrics` that stay at 0 (SP-S196), next to the 0 for a value that cannot be read (SP-S092); the pre-flight reads them (SP-S094; A20 CH-06).",
  "the start of the health server is logged as done without a test (SP-S188; A01 W-13).",
- "dry runs that leave a heartbeat, a report or an alert file (SP-S054, SP-S191, SP-S193; A03 G-15, G-59, U-17).",
+ "dry runs that leave a heartbeat, a report or an alert file (SP-S054, SP-S191, SP-S193; A03 G-15, G-59, U-17), and heartbeats of a run on another database in the usual one (SP-S197; A03 D-09).",
  "one incident with two alert files (SP-S192; A03 G-10); a lock that trusts a process number (SP-S189; A03 G-26, A16 JR-15); a file size read outside the guard (SP-S190; A03 G-20).",
  "readers that open the trading database for writing (SP-S194; A03 D-05, Y-03), and the choice of a day by SQLite's date of a time with a zone (SP-S195; A03 Y-07)."]
 for i, t in enumerate(P, 1): A(f"SP-P{i:03d}", "POINT: " + t)

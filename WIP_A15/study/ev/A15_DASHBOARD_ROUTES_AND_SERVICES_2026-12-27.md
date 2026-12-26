@@ -246,7 +246,7 @@ The column "Built by" names the functions that the address calls itself (without
 
 ### 7.4 Slippage (VSA, screen 10)
 
-- DB-S196 FACT: the rows of `trade_slippage_log` (one per completed trade): allowed = the smaller of stop distance × fraction and the cap, then the hard maximum, with the fraction stored at the trade when there is one; below 60 % of it "within", up to 100 % "near", above "exceeded"; without a measured slippage "unmeasured", never a pass.
+- DB-S196 FACT: the rows of `trade_slippage_log` (one per completed trade): allowed = the smaller of stop distance × fraction and the cap, then the hard maximum, with the fraction stored at the trade when there is one; below 60 % of it "within", up to 100 % "near", above "exceeded"; without a measured slippage "unmeasured", never a pass. The panel by price has five groups of its own, made from the price of the system; the settings and the stored column have six bands, and the file and the answer say so (VSL L78-91).
 - DB-S197 FACT (compared): for the mode in the settings (`sl_fraction`) this is the order path's own calculation (`orders/order_placer.py` L325-361), exceptions and hard maximum included.
 - DB-S198 INTERPRETATION: (a) the order path stops an entry also on a flat percentage (`also_apply_pct_check`, on; `orders/order_placer.py` L387-389); the screen neither uses nor names this second limit (L134-173), so a fill above it can read "within"; (b) "Total Orders" and the "share of the filtered order population" count completed trades (L468-482); open positions and refused entries are missing without a word. FACT: orders outside the market hours are counted and named here (L493-497), unlike in DB-S185.
 

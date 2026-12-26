@@ -29,3 +29,5 @@ strategy_ranking, strategy_tower). Part-6 checks noted: screen 06 filtering (DB-
 02:31 IST 27-Dec-2026 (checked against the pypi.org Date header): resumed after an API error stopped the turn at about 14:18 IST 26-Dec.
 Model switched to Opus 5.6 as Rama's 26-Dec 13:04 IST rule says (5.5 only until midnight IST); tools/ckpt.sh now writes the Opus 5.6
 co-author line. Continuing with the services files, notes from DB-S136.
+02:44 IST 27-Dec-2026: part 5 complete (backend 46 files + gui-dashboard.service; DB-S001..S214). Next: part 6 (33 pages + components.js functional read;
+19 dashboard docs + 4 dated reports historical read; 49 tests intent read; inventory items; 2 third-party JS files). Notes in notes/P6_PAGES.md, prefix DP.

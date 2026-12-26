@@ -912,3 +912,10 @@
   strategy without order problems reads Healthy and is counted in the "Active" card (L345-362; see DB-S180 c).
 - DB-S213 INTERPRETATION (summary of the services): the 22 services are read-only builders (no write call found in them); they carry explicit
   "gap" records for values without a source; the points above are differences between what a label or comment says and what is computed.
+### Part 5 closing checks
+- DB-S214 FACT (answers to the open checks of part 5): (a) services/strategy_panel.py is not in the snapshot; only comments name it
+  (services/__init__.py L4, db_reader.py L575, api/strategies.py L6); (b) table_export_enabled is read only for the page flag (app.py L218;
+  templates/components.html L166-168): no export route tests it, while reports_download_enabled is tested by the server
+  (api/analytics.py L192); a planning document asked for an "endpoint 403" test for both (docs/G5_REDESIGN_PHASE_B.md L373); (c) file writes in the backend:
+  the session-key file (app.py L123-131) and the login configuration (auth.py L316-330); no write call in readers, services or API files
+  except workbooks built in memory for download.

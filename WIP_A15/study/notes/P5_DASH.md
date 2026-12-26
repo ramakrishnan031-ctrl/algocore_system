@@ -919,3 +919,21 @@
   (api/analytics.py L192); a planning document asked for an "endpoint 403" test for both (docs/G5_REDESIGN_PHASE_B.md L373); (c) file writes in the backend:
   the session-key file (app.py L123-131) and the login configuration (auth.py L316-330); no write call in readers, services or API files
   except workbooks built in memory for download.
+### Cross-check of the limit figures with the engine (27-Dec-2026; engine code read for comparison only, it belongs to other topics)
+- DB-S215 FACT, answers DB-S044, DB-S048 and the UNKNOWN of DB-S119. Daily loss, engine: realized = SUM(fm_ledger.pnl_delta) of today over all entry types (net of gains, and
+  zeroed by the end-of-day RESET_PNL row) (core/state_store.py get_daily_realized_net_pnl L2647-2680; capital/fund_manager.py L1597-1609), breach when it is
+  negative and its size >= percent x the current in-memory total (capital/risk_engine.py L692-694, L722); the unrealized part is only logged while
+  risk.daily_loss_include_unrealized is false (system_config.yaml L324; risk_engine L697-720). Dashboard: losing closes only, gains not netted, against
+  percent x the day's opening capital (db_reader L331-340; capacity.py L140-145; risk_capital.py L25-65); the choice is recorded as decision D2 of
+  G2a_capacity_inventory.md L278 and "approved permanent" in the code comment. INTERPRETATION (point for AUDIT): the "used" figure can read near or over
+  the limit on a day whose net result is far from it, and after 15:17 the engine's figure is zero while the page keeps the day's losses.
+- DB-S216 FACT: consecutive losses, engine: today's closes only (risk_engine L345-350 "FIX-183: scope the streak to TODAY"; state_store.recent_trade_pnls L972-998), loss =
+  net_pnl < -0.000001. Dashboard: last 200 closes of any day (db_reader L552-571), used by the capacity row (capacity.py L166-167) and by /api/risk
+  (risk_capital.py L51). INTERPRETATION (point for AUDIT, important): on the day after a losing run the page can show the limit as reached (BREACH) while the
+  engine starts the day at zero and refuses nothing.
+- DB-S217 FACT: delivery trades today, engine: executed statuses only, by trades.created_at (state_store.count_daily_delivery_trades L879-893). Dashboard: every CNC ENTRY
+  order placed today whatever became of it (db_reader L321-328). The 14-Aug-2026 correction of the same difference for all trades (DB-S042) was not
+  applied to this row. Point for AUDIT.
+- DB-S218 FACT: open positions, engine: OPEN + PARTIAL + PENDING_FILL plus live reservations and the candidate itself (state_store L639-656; risk_engine L585-618).
+  Dashboard: OPEN + PARTIAL + PENDING_FILL + EXITING, no reservations (db_reader L299-306). Small differences while an exit or a reservation is in flight.
+  An intraday entry counts all positions, a delivery entry only delivery ones (risk_engine L545-570): the row "Open Positions" is the intraday rule.

@@ -362,3 +362,94 @@ test quality); the rest is inventory. Line numbers are those of the snapshot fil
 - DP-S099 FACT, answer to DP-S086: no later record of a gui-dashboard restart was found in PATHS.md, docs/SYSTEM_MAP.md, UNPUSHED_LEDGER.md or the files of docs/audit that name the
   unit; the newest status line still says "RAMA OWES sudo systemctl restart gui-dashboard" (PATHS.md L14, 02-Sep-2026). Whether the redesigned pages were ever served
   is UNKNOWN / NOT ESTABLISHED. HISTORICAL: the ledger's own statement "Every approval to date was a LOCAL render".
+
+# Part 6, documents (19 dashboard documents and 4 dated reports): read in full as HISTORICAL / stated intent, 27-Dec-2026
+Everything below states what a document says (HISTORICAL, or intent). FACT is used only for a comparison with the snapshot's programs.
+## ops_dashboard/deployment/INSTALL.md (181)
+- DP-S100 HISTORICAL (runbook for the VM): own Python environment without the broker library (L14-20); production values and sign-in values in a git-ignored local overlay file
+  made on the PC (L22-79); rotation steps (L81-95); smoke test (L97-102); how the page is reached (L104-154: location only, nothing copied); unit installed by hand, reboot
+  drill, rollback (L156-172); tests on two database fixtures (L181). L9-11: the push hook checks files out and starts nothing, so after an update
+  the dashboard serves the old code until someone restarts the unit (same point as DB-S001 group and DP-S099). L3-6: reports download stays off (Q3 locked 03-Jul-2026).
+## ops_dashboard/docs/COMPONENTS.md (82)
+- DP-S101 HISTORICAL intent: "every later screen composes these" shared components, no hand-made table, filter, KPI or panel (L3-7); one score (L8 rule), export flag default OFF
+  (L7 rule), two-state panels never show a made-up value (L15-19); table standard: sort, rows per page, text at least 13 px (L80-82). FACT: at the snapshot most
+  macros are used by tests only (DP-S005) and the pages carry their own tables and panels. Point for AUDIT (deviation from the stated rule).
+## ops_dashboard/docs/F_BACKLOG.md (46)
+- DP-S102 HISTORICAL: roadmap F1-F9 moved here on 04-Aug-2026 from a retired file; "appending is not scheduling"; F5 = reports download, F7 = CSV exports, F9 =
+  live price and unrealized P&L; findings of the soak go in as F10 onward. FACT: no entry after F9 in the snapshot.
+## G2_READINESS_VERDICT.md (96), G5_SIGNOFF_EVIDENCE.md (124), G5e_DEPLOYMENT_PLAN.md (391), SOAK_EVIDENCE_TEMPLATE.md (80)
+- DP-S103 HISTORICAL: 03-Jul-2026 verdict "GUI ready, display-only confirmed", 240 tests passed, 29 routes, the only POST routes were sign-in and sign-out, no control module (G2
+  verdict). FACT: at the snapshot POST /api/controls/action exists as well (DB-S130 group, DP-S081), so the verdict no longer describes the committed program.
+- DP-S104 HISTORICAL: 04-Jul-2026 local validation of the redesign: 354 tests passed in a clean environment, 61 routes swept (no 404, no 500), the browser check by Rama
+  "PENDING", recommendation "CONDITIONAL GO" (G5_SIGNOFF L30-43, L49-64, L74, L105-121). No later version of this evidence is in the A15 files.
+- DP-S105 HISTORICAL (acceptance rules, useful as intent for the AUDIT): soak contract S1-S8 (SOAK template L8-19; G5e plan L209-223): shown values equal the database (S1), read errors
+  0 (S3), last signal / order / trade match and keep advancing (S5), one drift in the capacity figures = FAIL (S7), silent and active badges match the signals table (S8);
+  3 clean market days; "Never fabricate an entry". FACT: the template is empty; no filled copy is in the snapshot files owned by A15: whether the soak was ever
+  completed is UNKNOWN / NOT ESTABLISHED here.
+- DP-S106 HISTORICAL (G5e plan): the trading units and the dashboard are separate (L186-189, only the dashboard unit is restarted); roll back on any database busy error
+  tied to the dashboard (L191-197); 21 menu screens and 9 pages kept off the menu (L260-273); validation matrix naming the source of truth for each screen (L340-360),
+  to be compared with the fields read at the snapshot in the AUDIT. Its Trade Logs row names reconciliation_log and /api/logs?id= as the raw drill (L357);
+  Live Activity "7-source merged feed" (L350).
+## G2b1_strategy_attribution.md (42), G2a_capacity_inventory.md (295)
+- DP-S107 HISTORICAL intent (G2b1): scanner to strategy is 1:1 (15 pairs, 03-Jul-2026); status families: "accepted" includes GATE_* and RETEST_* states, "rejected" is
+  REJECTED_*; rules R1-R6 (received = webhook receipts over the strategy's scanners, unmapped scanners listed as "shared"; ROI = net P&L / margin of today's trades; last
+  failure = later of a failed order and a losing close). Supports the point that Trade Logs counts GATE_ states as rejected (DB-S169).
+- DP-S108 HISTORICAL + DECISION recorded there: Ruling 1 of Rama (07-Aug-2026) makes G2a the single source of truth for the control inventory (L3-20): row unit, inclusion rule and
+  value provenance (L22-33), 44 rows of which 8 are shown in the capacity widget (L47-58, L286-291); decisions D1-D8 (L277-284). Its location inside the dashboard folder is
+  called "known and accepted" (L35-38).
+- DP-S109 FACT + INTERPRETATION (points for AUDIT), G2a against the programs at the snapshot: row 1 / D1 still count every non-REJECTED trade, the program was changed on 14-Aug-2026 to
+  the executed statuses (DB-S042); row 4 and D4 name capital_snapshot, which the program no longer reads (DB-S045); row 5's formula still says 5 although the value is
+  4; rows 7-8 were marked INERT in July, amended on 07-Aug, and the program shows INERT only while force_intraday_only is true (capacity.py L183-190), which matches the
+  committed value false; D5 (streak over all days) differs from the engine (DB-S216). The document that is declared the authority is therefore not current on
+  rows 1, 4 and 5. Owner of the limits: other topics; owner of the displayed figures: A15.
+- DP-S110 HISTORICAL figures in G2a §F (rejections by reason, July-August 2026) are kept as statements of that document, not as facts of this STUDY; it also names two real
+  positions by symbol (not copied).
+## G3_0_CONTROL_PLANE_INVESTIGATION.md (146)
+- DP-S111 HISTORICAL (03-Jul-2026), relevant to what the page can show: the kill switch in the trader's memory is the authority while it runs and the database row is read once at start,
+  so after clearing the row the page can say INACTIVE while the trader is still halted (L12-47); strategy "enabled" flags are read at start and an automatic pause lives in memory
+  only (L49-66): neither state can be seen in the database the dashboard reads. The control itself is A13's; the display is A15's. Point for AUDIT: which pages show the
+  stored kill-switch row as the current state (DB-S119, DP-S021).
+- DP-S112 HISTORICAL: L98-101 "watchman ... exits 0 at the 08:15 start and nothing re-starts it during market hours - pre-existing": an independent statement of the restart behaviour
+  studied in part 1 (unit) and part 3 (program); compare in the STUDY with the unit's Restart setting and the program's exits.
+## G5_REDESIGN_PHASE_A.md (271), G5_REDESIGN_PHASE_B.md (447)
+- DP-S113 HISTORICAL (04-Jul-2026): the reason for the redesign and its ten locked decisions (Phase B L9-17): preserve existing endpoints, additive fields only; broker / system / difference
+  shown side by side; unavailable data shown as unavailable, never made up; Controls read-only with no writes (L4); Capital & Risk one page; reports endpoint untouched (L6);
+  export behind a flag that is OFF (L7); one System Score (L8); events and alerts merged into other pages (L10).
+- DP-S114 HISTORICAL: named data gaps G-1 to G-6 (Phase A L164-170; Phase B L298-309, L430-432): live price and unrealized P&L, broker holdings, times per processing stage, raw
+  broker answer, author of a change, uptime / processor / memory. Four proposals P-1 to P-4 to store the missing data "NOT scheduled ... need Rama's explicit trigger".
+  FACT: at the snapshot the pages still print these as not captured / not instrumented (P6 notes), except those the later notes name.
+- DP-S115 FACT + INTERPRETATION (points for AUDIT), decisions of July against the snapshot: L7 (export OFF, "endpoint 403" test asked for, Phase B L373) against live XLSX routes on most
+  screens with no server-side flag test (DB-S214 b; a later ruling "EXPORT: Download XLSX" of 19-Aug-2026 is quoted in strategies.html L138-143); L4 (no writes) against
+  POST /api/controls/action (DP-S081); "EXTEND only, no field changed" against the later rebuilt screens. Each needs the later decision looked up before it is
+  called a deviation.
+- DP-S116 HISTORICAL: Phase B's plan lists broker_reconcile_reader and pnl_analytics services (L338-342). FACT: neither file exists at the snapshot; the period figures are
+  built in services/analytics_period.py (P5 notes) and the holdings page takes broker-side values from system tables (DB notes on holdings).
+## SEEDING.md (75)
+- DP-S117 HISTORICAL (19-Aug-2026), important for the value of test evidence: the claim "page overflow 0 on all 21 screens" was made with a harness that is not in the repository; its data
+  seeding was not recorded and "cannot now be recovered"; for 20 screens the document calls the result "unverified" (L17-30). It adds no check to an automatic run (L4-5).
+- DP-S118 HISTORICAL (measured read-only on the VM on 19-Aug-2026, L43-50): system_metrics had 3,651 rows, 3,069 with a real disk_used_pct and none with a real cpu_pct or memory_mb. It agrees
+  with the FACT that the only writer passes sentinels for these two (CT and SP notes on capture_metrics_baseline / size_logger) and that screen 12 can draw only the Disk
+  chart.
+## redesign/01_login_asset_spec.md (169), 01_login_gap.md (85), 02_dashboard_asset_spec.md (33), 03_strategies_asset_spec.md (59), 04_signals_asset_spec.md (170), assets/README.md (11)
+- DP-S119 HISTORICAL: picture and icon needs per screen, all solved with inline drawings and two committed .webp files (login art, brand mark); the asset folders hold 29 empty
+  marker files. Two documents of the same screen disagree about what existed before (01_login_asset_spec L36-42 "already ships" the art; 01_login_gap L8-18 "never
+  existed in any branch"); the snapshot's login.html has it (DP notes on login). No effect on reporting or monitoring.
+- DP-S120 HISTORICAL + DECISION recorded there (04_signals_asset_spec L33-68): Rama, 13-Aug-2026, system-wide: System Score = the achieved score (screener_results.score), Score Threshold =
+  the required one (eligible_score, else the configured min_pass_score); the label "Signal Score" is retired. FACT: the pages follow it (signals L340-341, orders L383-384,
+  positions L648-649, trade_explorer L694-695, slippage L505-506, execution L500-501, trade_logs L770-771).
+- DP-S121 FACT + INTERPRETATION (point for AUDIT): where eligible_score is missing the threshold shown is today's configured value (api/trading.py L59-60, L128-129, L263-264, L473-474), so an
+  old signal can be shown with a threshold that was not the one applied to it; the page gives no sign of the fallback. trade_logs shows "not captured" instead
+  (services/trade_logs.py L674, L696), so two screens answer differently for the same signal.
+- DP-S122 HISTORICAL: honest gaps stated for screen 04 (L102-109): stage times "not captured", trade type "-" when the entry order row is missing, 500-row limit announced on the page.
+## reports/crash_test/day5_master_report.md (98), handoff_day5.md (62), day6_ct159_final.md (125)
+- DP-S123 HISTORICAL: written reports of a crash-test exercise on 10 and 11-Jun-2026 in the retired paper mode, on the VM; they name a machine address and stock symbols (not copied). They are hand-made
+  records, not outputs of an A15 program: no writer for them exists in the snapshot (masked search: only the tests folder names the validators they cite). Results they claim
+  that touch A15: alert failures recorded in failed_alerts.log and flag files when the messaging service was blocked (day 6 L14, L112; owner A14); end-of-day messages at the
+  stated times (L21-26); "Telegram / log / database: 0 discrepancies" of a test-only reconstructor (L60).
+- DP-S124 HISTORICAL: day 5 was closed with pending items ("To be completed after EOD window", L98); day 6 L58-59 lists two failing checks as known (capital_snapshot unused; failed trades have no
+  COMMIT row). Temporary limits used in the test are said to be put back (day 6 L90-100). None of this establishes behaviour at the snapshot.
+## reports/weekly_patterns/patterns_2026-06-03.md (8)
+- DP-S125 FACT: a title, a period line, a time line, a separator and one 84-character sentence. That sentence is a fixed string of the program itself (scripts/gemini_weekly_patterns.py, the
+  text written when the model gives no answer): compared by program, not copied. So the only surviving weekly pattern report holds no analysis: on 03-Jun-2026 (a Wednesday)
+  the job wrote its report file and its heartbeat path was open although no analysis was produced (SP-S084, SP-S085). INTERPRETATION (point for AUDIT): a file and a
+  heartbeat are not proof that an analysis exists.

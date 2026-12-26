@@ -30,7 +30,9 @@ a.raw("""| Script | Declared start (CRON, REG) | Reads | Writes | Tells a person
 | SYM | 18:45 Mon-Fri, monitored, critical | databases, log, settings, files, git, units | `reports/system_manager/<date>.txt`, perhaps a soft kill | Telegram and an e-mail file, always | heartbeat |
 """)
 A("SP-S186", "FACT: \"by a declared job\" means a line in CRON that is generated from REG (A16). Each line of the table was read in both files. All of these jobs write their output to a `logs/cron-….log` or `logs/….log` file of their own by the CRON line.")
-a.st("SP-S186")
+A("SP-S194", "FACT, how the programs of A15 open the trading database (text search over all of them). Through the store, which applies the schema text at each opening (A03 D-05): DRP, DTR, TRJ, RXC, SYM. Through `core/db_connect.py` `connect`, which can write and adds or creates the analytics file beside it (A03 Y-03): the Control Tower, CMB, GTC, GDI, LVP. Through the plain library call, which can write: CVS, GPB. For reading only: SCV (`connect_readonly`) and the dashboard (DB-S037). HCS uses the store of the trading program.")
+A("SP-S195", "FACT, choosing the rows of a day: HCS (L81, L158-186, L237, L277-286), GPB (L148), GTC (L83, L102), GDI (L90, L105), TRJ (L51, L72, L83) and CMB (L183) filter with SQLite's `DATE(...)` on the stored time. INTERPRETATION by CL-S096: a row stamped before 05:30 India time counts for the day before; rows of market hours are not affected.")
+a.st("SP-S186", "SP-S194", "SP-S195")
 # ---- 2
 a.h("## 2. The programs that hand data to a language model (question group E)")
 a.h("### 2.1 The common runner (AGY)")
@@ -112,7 +114,8 @@ N("SP-S093", "FACT: \"today\" is the date of the machine's own clock and zone (L
 N("SP-S094", "FACT, readers (text search): the pre-flight of 09:14 reads `/health` and `/metrics` (`scripts/preflight/checks/engine.py` L29-77; for it, anything but 200 with \"healthy\" is a failed critical check) and the counters of `/metrics` once more after the opening (`scripts/preflight/checks/signals.py` L45-82); both belong to A20. The dashboard reads `/health`; its function for `/metrics` has no caller (DB-S221). `/metrics/prometheus` has no reader in the snapshot. None of the other probes of this section asks the endpoint. A guide for an outside monitor stands in `deploy/setup_uptimerobot.md` (A17); whether such a monitor existed is UNKNOWN.")
 N("SP-S095", "FACT: HCS, LVP and SYM read the kill switch by the row number 1, GPB reads the last row. LVP calls the table a \"single-row table\" (L138-141); with one row both ways give the same state.")
 A("SP-S188", "FACT, the start of the server: the line `healthcheck_server.started` is written directly after the thread was started (L315-326). The thread is a daemon, MAIN keeps no hold of it (MAIN L4074-4082), and nothing tests whether the port could be opened. INTERPRETATION: when the port is taken, the log says started and no endpoint answers. The approved A01 record has the unchecked start as W-13.")
-a.st("SP-S090..095", "SP-S188")
+A("SP-S196", "FACT, three values of `/metrics` that stay at 0: `signals_traded` counts the state TRADED (L172), which no program of the snapshot writes (text search; A06 EV-07); `queue_depth` and `queue_capacity` are set to 0 (L153-154) and then neither by the questions to the database nor by the counters of the signal processor (`signals/signal_processor.py` L683-738; A06 WD-13). `open_positions` counts OPEN and PARTIAL (L179), the margin also EXITING (L209).")
+a.st("SP-S090..092", "SP-S196", "SP-S093..095", "SP-S188")
 a.h("### 3.2 The liveness probe (LVP)")
 N("SP-S100", "FACT: made after an outage of 17-Jul-2026 (HISTORICAL, L1-49). It does not import the trading program on purpose (L23-30). Declared every 5 minutes from 09:00 to 15:55, not monitored (REG L335-358).")
 N("SP-S101", "FACT, when it is silent (L162-190): no trading day; outside 09:00 to 16:00; the unit is active; the kill switch is on SOFT_KILL or HARD_KILL; or the same incident was already alarmed. Otherwise it alarms. An unreadable kill switch does not silence it (L138-157).")

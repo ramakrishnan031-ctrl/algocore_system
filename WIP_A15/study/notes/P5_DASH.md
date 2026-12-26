@@ -815,3 +815,33 @@
   stamp duty although broker_costs.yaml holds separate delivery values (stt_cnc_pct, stamp_duty_cnc_buy_pct), against the screen's own
   rule to show both (L198-200, L865-875); they are reachable in the Broker tab; (d) keys without a group (regime, portfolio_allocator,
   v3_chain, watchlist, eod_cleanup) are called "System" in the history (L25-51, L357-361).
+### execution_analytics.py (929, FULL READ)
+- DB-S192 FACT: screen 11 rows are the trades created in the window, enriched with the persisted signal-to-order, order-to-fill and total times
+  (milliseconds, written on fill by orders/order_manager.py L454-502), ten-step screening time, entry / exit times, a delay band
+  (FAST up to 2 s, MODERATE up to 5 s, SLOW above, UNMEASURED without a total), a separate trade state, delay buckets, a per-minute
+  throughput grid from three clocks, rankings, two warnings (total above 5 s, fill above 3 s), an identity check total = parts per row, and a
+  seven-sheet export (L60-929). Risk, capital and exchange delays are shown as NOT INSTRUMENTED with a reason, never as zero (L91-109).
+- DB-S193 FACT (checked): order_execution_log.exchange_timestamp exists (core/schema.sql L1071) and its only production writer path
+  (orders/slippage_recorder.py L149) is the one the note names; no tracked program stores a risk-evaluation time.
+- DB-S194 FACT + INTERPRETATION (point for AUDIT): the text "no capital-evaluation timestamp is recorded anywhere in the system" (L27, L99-100) is
+  too broad: every reservation writes an fm_ledger row of type RESERVE with a time and the signal_id (core/schema.sql L518-531;
+  capital/fund_manager.py L560-606), so the moment the capital step ended is stored for each reserved signal.
+- DB-S195 FACT + INTERPRETATION (points for AUDIT): (a) an entry cancelled before a fill (trade and order CANCELLED, no exit_time, e.g.
+  orders/eod_squareoff.py L894-898) is given the state PENDING and the remark "entry order still open", because only REJECT and FAIL are
+  tested (L172-192, L352-361); (b) the screening time lies inside signal-to-order, but the composite notes do not name it (L95-96, L758-761),
+  so the listed stages cannot be added up; (c) the throughput grid covers every calendar day of the range, weekends and holidays included,
+  and calls them "session day(s)" with "a quiet minute is a real zero"; for today it also draws zero for minutes still to come
+  (L591-636, L775-784); (d) "Total Orders" is the number of trades in the window, including those without an order row (L732).
+### slippage_analytics.py (638, FULL READ)
+- DB-S196 FACT: screen 10 aggregates trade_slippage_log rows (one row per completed trade, core/schema.sql L1082-1083) in the window: allowed
+  slippage = min(planned stop distance x fraction, cap), then the hard ceiling, with the trade's own persisted fraction when present; status by
+  ratio to the allowed value (below 60 % WITHIN, to 100 % NEAR, above EXCEEDED, no value UNMEASURED); five price buckets derived from the
+  signal price; rankings; two separate R:R measures, each with its own n; the cost of entry slippage as a labelled counterfactual; trend by
+  entry time with the number outside the session stated; a five-sheet export built from the payload (L17-65, L78-638).
+- DB-S197 FACT (checked): for the deployed mode sl_fraction this equals the order path's own tolerance (orders/order_placer.py L325-361),
+  overrides (through the persisted fraction) and hard ceiling included; it is more exact than /api/slippage (DB-S114).
+- DB-S198 FACT + INTERPRETATION (points for AUDIT): (a) the order path also stops an entry on a flat percentage (also_apply_pct_check, true in the
+  tracked file; order_placer.py L387-389); the screen neither applies nor mentions this second limit (L134-173), so a fill above the flat
+  percentage but inside the tolerance reads WITHIN or NEAR; (b) "Total Orders" and "share of the filtered order population" count
+  completed trades, so open positions and rejected entries are absent without a note (L468-482); (c) the module says the last trend bucket
+  and outside rows are stated, which is done here (L494-497), unlike the time-of-day panel of screen 09 (DB-S185 a).

@@ -845,3 +845,44 @@
   percentage but inside the tolerance reads WITHIN or NEAR; (b) "Total Orders" and "share of the filtered order population" count
   completed trades, so open positions and rejected entries are absent without a note (L468-482); (c) the module says the last trend bucket
   and outside rows are stated, which is done here (L494-497), unlike the time-of-day panel of screen 09 (DB-S185 a).
+### live_activity.py (1,228, FULL READ)
+- DB-S199 FACT: screen 18 builds one feed of today's stored events from nine readers in eight categories (signals, ENTRY orders created / filled,
+  positions opened, trades closed, risk rejections and the kill row, fund ledger, system_events + cron_heartbeat, telegram_alerts), sorted by
+  time with a stable tie-break; the only filter is the category and it narrows only the feed; around it KPI strip, six-stage pipeline,
+  strategy table (orders without a trade row are counted as unattributed), winners / losers, four newest system events with the total, alert
+  banner, market pulse (60-minute rate against the 60 minutes before), open positions of all dates, capital ring (L190-976). Live MTM, the
+  open-positions change, a passed risk check and two system-event types are declared gaps (L599-627). Export = the filtered feed (L979-1002).
+- DB-S200 FACT: screen 02's "Recent Events" uses the same builders, keeps only rows dated today, and picks a digest of ten: one signal row at
+  most, four per other category, newest first, with the number suppressed (L1005-1197); the signals sparkline = 30 one-minute counts, not
+  drawn when all are zero (L1206-1228).
+- DB-S201 FACT + INTERPRETATION (point for AUDIT, important): the signal reader returns the newest 400 signals (db_reader L3803-3828) and the risk
+  events are derived from that same list (L313-337, L547, L1145), so on a day with more signals older risk rejections are missing from
+  the wall and the digest, and by_category / total counts stop at the caps, although the text says the payload "carries the whole filtered
+  set" and total_today "is every row the sources produced" (L93-95, L1180-1183). HISTORICAL: the comments measured 24 to 50 signals per
+  minute and 3,568 signals by 13:36 on 18-Aug (L1053-1056), at which 400 rows cover about 8 to 17 minutes.
+- DB-S202 FACT + INTERPRETATION (points for AUDIT): (a) the alert category and the "Critical Alerts" banner read telegram_alerts, which no
+  tracked program writes (DB-S160), so they stay empty and no gap is declared for them; (b) "Recovery Triggered" is listed as
+  instrumented (L38-43, L80-85, L618-622), but no tracked program writes RECOVERY (DB-S160); (c) an "Order Filled" event prints the
+  planned entry price, not the fill price (L233, L248-256; the reader does not select one); (d) "Order Created" stays yellow "in
+  flight" after the order has filled (L236).
+- DB-S203 FACT + INTERPRETATION (points for AUDIT): (a) Trading Status reads ACTIVE from the clock and the kill row alone (L653-664); neither the trading
+  service nor the entry window is checked, so it can read ACTIVE while the service is down; the basis is printed; (b) the kill row on
+  screen 18 has no date test, which the author added only to screen 02 after an old kill had been shown as today's (L338-346, L553,
+  L1151-1159); (c) yesterday = the calendar day before, named on the card (L521-525).
+### holdings.py (770, FULL READ)
+- DB-S204 FACT: screen 22 joins every open system position (all dates, product from the ENTRY order) with the newest run in
+  position_reconciliation; OK = Matched, QTY_MISMATCH = Minor Difference, ORPHAN_AT_BROKER / MISSING_AT_BROKER = Mismatch, no record = "Not
+  Reconciled", never Matched; symbols seen only at the broker get their own row; broker figures per symbol, system figures per position, each
+  with its base printed; value at cost instead of a market value; price fields always unavailable; export with sheets Holdings, Orphans and
+  Not Instrumented (L179-770). It states itself that the 15:45 check reads kite.positions() only, never holdings(), so a delivery position settled into
+  holdings appears as missing at the broker (L22-33, L141-147); checked: scripts/reconcile_positions.py L158 is the only read.
+- DB-S205 FACT + INTERPRETATION (point for AUDIT, important): the screen expects a row with symbol ALL / status ERROR after a failed broker
+  read and derives "broker reachable" from it (L214-227, L261-265), but the script returns that row before the insert
+  (scripts/reconcile_positions.py L244-254; inserts at L296-298), so it never reaches the table: after a failed read the screen shows
+  the previous run and "broker reachable" stays true.
+- DB-S206 FACT + INTERPRETATION (point for AUDIT, important): a run writes one row per symbol held on either side and nothing when both sides are
+  empty (reconcile_positions.py L256-298), so after a flat day the newest stored run is an older one; its mismatches and its stamp stay on
+  the screen as "the most recent 15:45 reconciliation run" (L255-259, L284-288). The run date is shown, its age is not judged.
+- DB-S207 FACT + INTERPRETATION (points for AUDIT): (a) position_reconciliation.resolved_at has no tracked writer, so "last correction" and "Resolved At"
+  can only be filled by hand in the database (L600-611); (b) a CO product is shown as "Other" (L97-102, L150-155), though the other screens
+  call it Intraday (DB-S055); (c) the broker panel shows the account id and broker name from the session row (L576-597).

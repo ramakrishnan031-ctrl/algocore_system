@@ -27,7 +27,8 @@ W=112
 def w(t,i='',s=None): return textwrap.fill(t,W,initial_indent=i,subsequent_indent=i if s is None else s,break_long_words=False,break_on_hyphens=False)
 D='2026-12-25'
 FN=[f'A14_COMBINED_ISSUE_SHEET_PART_1_ANSWERS_QUESTIONS_AND_LABELS_{D}.txt',f'A14_COMBINED_ISSUE_SHEET_PART_2_FINDINGS_G1_TO_G4_{D}.txt',f'A14_COMBINED_ISSUE_SHEET_PART_3_FINDINGS_G5_TO_G8_{D}.txt']
-STATE="ChatGPT has passed this sheet; its recommendations, suggestions and advice are in it word for word. " if CG else "First version, for ChatGPT's review. To be answered once ChatGPT has passed it. "
+if CG: FN=[f.replace('_'+D+'.txt','_FINAL_'+D+'.txt') for f in FN]
+STATE="ChatGPT passed this sheet in its review of 25-Dec-2026; its recommendations, suggestions and advice are in it word for word. " if CG else "First version, for ChatGPT's review. To be answered once ChatGPT has passed it. "
 NW={3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight'}; PH='[to be added word for word after ChatGPT\'s review]'; CF='CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.'
 def head(o,n,sub):
     p=o.append

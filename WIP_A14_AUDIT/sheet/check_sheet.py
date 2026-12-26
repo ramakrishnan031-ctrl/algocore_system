@@ -46,6 +46,19 @@ chk('no template code left',not re.search(r'\{[a-zA-Z_]+[\[\]\w]*\}|\bNone\b(?!\
 if RV:
     R=rd(RV); rec={m[1]:(re.findall(X,m[2]),ws(m[3])) for m in re.finditer(r'(?ms)^(G\d) - IDs: ([^\n]+)\n\n(.*?)(?=\n\n)',R)}
     chk("8 recommendations of ChatGPT word for word under their group, IDs equal",len(rec)==8 and all(rec[g][0]==cov[g] and f"ChatGPT's recommendation (for the new system only) {rec[g][1]} CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only. Rama's treatment for {g} " in W2 for g in cov))
-    sug={m[1]:ws(m[2]) for m in re.finditer(r'(?ms)^(Q-0\d) \([^\n]*\n\n(.*?)(?=\n\n)',R)}; chk('2 suggestions of ChatGPT word for word under their question',len(sug)==2 and all(f"ChatGPT's suggestion for the new system: {v} CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only." in W1 for v in sug.values()))
+    PC=R[R.index('PART D'):R.index('PART F')]; CFX='CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.'
+    sug={}
+    for q0 in ('Q-01','Q-02'): b=PC[PC.index(f'\n{q0} ('):]; b=b[b.index('suggestion for the new system:\n')+31:]; sug[q0]=ws(b[:b.index('\n\n')])
+    chk('2 suggestions of ChatGPT word for word under their question',all(re.search(rf"{q0} Record: (?:(?!Record: ).)*?ChatGPT's suggestion for the new system: {re.escape(v)} {re.escape(CFX)}",W1) for q0,v in sug.items()))
+    a1=ws(PC[PC.index('\nR-1 (conflicts)\n')+17:PC.index('\nR-2 (A06 note)\n')]); a2=ws(PC[PC.index('\nR-2 (A06 note)\n')+16:PC.index('\n=====',PC.index('\nR-2 (A06 note)\n'))])
+    chk('2 pieces of advice of ChatGPT word for word under R-1 and R-2',f"ChatGPT's advice: {a1} R-2 " in W1 and f"ChatGPT's advice: {a2} =====" in W1,(a1[:60],a2[-60:]))
+    V1=[rd(f) for f in sorted(glob.glob(f'{sys.argv[4]}/*PART_*'))]; cut=lambda t:[l for l in t.split('\n')]
+    rm=lambda t:ws(re.sub(r"Date: [^\n]*\n|Prepared by: .*?(?=\n(?:Source|The recommendations|\n))",'',t,flags=re.S))
+    def strip(t):
+        for v in [x[1] for x in rec.values()]: t=t.replace(v+' '+CFX,'@')
+        for v in sug.values(): t=t.replace(v+' '+CFX,'@')
+        for v in (a1,a2): t=t.replace(v,'@')
+        return t.replace("[to be added word for word after ChatGPT's review]",'@')
+    d=[k for k in range(3) if strip(rm(P[k]))!=strip(rm(V1[k]))]; chk('apart from the inserted texts, the date and the state line, the three parts are the reviewed first version',not d,d)
     chk('no placeholder left','to be added word for word' not in ''.join(P))
 print(f'{n-bad} of {n} PASS')

@@ -428,3 +428,11 @@
 - SP-S185 INTERPRETATION: because check 3 still expects daily_report_<day>.xlsx (SP-S174), every run from 29-Aug-2026 has at least one
   warning; combined with SP-S183 the e-mailed title says "clean" while the exit code is 2.
 - PART 3 COMPLETE: 17 of 17 scripts read in full.
+## Corrections and additions from the text-only name check (tools/sqlnames.py), 27-Dec-2026 IST
+- Method: my own checker reads the .py files with ast and the two schema files as text and compares names; no legacy program or SQL was run by it. 26 A15 programs outside the
+  dashboard and ops: 107 SQL texts, 10 with a name to look at; after reading each: 3 real mismatches (premarket brief SP-S055 note, integrity check SP-S072, trade journal below), 6 are
+  short column aliases without AS (daily_trade_review L810, L1045, L2172, L2175, L2179; system_manager L525) and one is SQLite's own sqlite_master (check_vm_state L59).
+- SP-S154 FACT (CORRECTS the mfe part of SP-S152): scripts/trade_journal.py L81-83 filters trade_excursions by DATE(created_at), but that table has no created_at column (core/schema.sql
+  L824-836: ... updated_at; no migration adds one, core/migrations.py L15 "through schema.sql alone"). The error is swallowed by "except Exception: pass" (L88-89, comment "may not
+  exist or be empty"), so mfe_map stays empty and trade_journal.mfe_captured_pct is NULL for every row at the snapshot. Nothing is logged. Point for AUDIT (lost evidence, silent).
+- SP-S155 FACT: tests/unit/test_fix133_trade_journal.py (A19) covers this program; no test there names trade_excursions (masked search), so the loss is not caught by a test.

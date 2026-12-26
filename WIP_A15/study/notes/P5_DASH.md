@@ -937,3 +937,13 @@
 - DB-S218 FACT: open positions, engine: OPEN + PARTIAL + PENDING_FILL plus live reservations and the candidate itself (state_store L639-656; risk_engine L585-618).
   Dashboard: OPEN + PARTIAL + PENDING_FILL + EXITING, no reservations (db_reader L299-306). Small differences while an exit or a reservation is in flight.
   An intraday entry counts all positions, a delivery entry only delivery ones (risk_engine L545-570): the row "Open Positions" is the intraday rule.
+## Addition from the text-only name check (tools/sqlnames.py), 27-Dec-2026 IST
+- Method as in P3 (names compared as text). ops_dashboard/backend + ops: 58 files, 192 SQL texts, 7 with a name to look at: 5 are parser artefacts (ON CONFLICT ... DO, a docstring, a
+  sub-query filter on an alias that exists, db_reader L859), one is a docstring of control_tower/db.py, one is real:
+- DB-S219 FACT (CORRECTS the reading in the db_health/last_successful_order note, L1332-1348): the query asks orders for a column "symbol"; orders has no such column (core/schema.sql L315-368; the
+  symbol lives on trades). The sqlite3.OperationalError is caught and None is returned (L1346-1347), always. system_health L387-402 then shows the "no data" state with the
+  sentence "no order has ever filled in this database" (reason text) in Broker Health and in the export (L1097), whatever the orders table holds. The page prints it through
+  gapCell (services.html L182). Important point for AUDIT: a wrong statement presented as a measured absence.
+- DB-S220 FACT, test side: the shared fixture seeds filled orders (conftest.py L290, L305, L314) and its orders table has no symbol column either (as the real one), so the reader returns None there
+  too; test_screen12_system_health.py L312-320 asserts instrumented True, value None and status UNKNOWN for this field. The test therefore accepts the broken state as the
+  expected one.

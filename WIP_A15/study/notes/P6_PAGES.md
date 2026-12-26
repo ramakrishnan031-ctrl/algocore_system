@@ -458,3 +458,84 @@ Everything below states what a document says (HISTORICAL, or intent). FACT is us
   "ONLY gui-dashboard restarted", a 61-route sweep and a comparison of several pages with the real database "ALL MATCH"; the soak S1-S8 was to resume on 06-Jul. No
   filled soak record or final soak verdict was found (masked search of docs/, PATHS.md and the ledger). So the July version was served according to that
   document; for the August-September versions of the 22 screens see DP-S099 (restart still owed on 02-Sep-2026).
+# TESTS of the dashboard (49 files, 20,153 lines: 47 test modules, conftest.py, _js_syntax.py; 1,391 test functions). READ FOR INTENT ONLY, 27-Dec-2026 IST; not run
+Reader: tools/tread.py (module text, test names, docstrings, assert messages, decision comments; code bodies not judged). Owner of tests in general: A19.
+## Shared facts
+- DP-S127 FACT: no declared automatic run includes these tests. run_tests.py names "tests/" only (L18); no unit, cron line, hook or shell script in the snapshot names ops_dashboard/tests (masked
+  search); only documents and the ledger do (sweep_done_17jul2026.md L244: "pytest tests/ does not cover ops_dashboard/tests; both were run"). No file is skipped or marked as
+  expected to fail (masked search for skip / xfail: none).
+- DP-S128 FACT: every test works on invented data. conftest.py builds SQLite files in a temporary folder by its own CREATE TABLE texts, stamped as schema 41 and 42 (L808-810); the snapshot's schema is 45
+  (core/schema.sql L1610; core/state_store.py L102). Text comparison of the 29 fixture tables with the real ones: 21 have the same columns; extra in the fixture only: screener_results.created_at
+  (declared a "fixture-ism", L170-172) and eod_broker_reconciliation.recon_id; fewer columns: trades (34 of 59), innings (6 of 17), eod_broker_reconciliation, gtt_state, orders,
+  signals, system_metrics (generated date column). The file's own rule: "The fixture's contract is to match schema.sql for every column a reader touches" (L168-169).
+  INTERPRETATION: a green result shows that the code agrees with the fixture, not with the real database (see DB-S220 for a case at the snapshot).
+- DP-S129 HISTORICAL, recorded inside the test files: defects that earlier fixtures hid: system_metrics with invented id and ts columns, so the disk trend was empty in production and shown as
+  "NOT INSTRUMENTED" (conftest L683-692; screen12 L277); two INIT rows split by bucket that hid a doubled opening capital (conftest L463-476; "all 58 production INIT rows" have
+  bucket both); capital_snapshot numbers called "fiction" because the table has 0 rows in production (L487-492); a missing eligible_score and a missing intent that made older tests
+  empty (screen04 L72, L720).
+- DP-S130 FACT: the tests check texts and payloads; "this stack has no JS runner" (test_g5a_components L1), so what a browser does with the pages (clicks, sorting, dragging, refresh) is not tested. Many
+  assertions look for words in templates, scripts and style.css.
+- DP-S131 HISTORICAL: suite results written in documents: 240 (03-Jul), 354 (04-Jul), 357 (17-Jul), then 485 to 583 passed with one failure, 2,081 to 2,159 passed with one failure, and 1 failed / 2,171 passed on
+  02-Sep-2026 (UNPUSHED_LEDGER L502-3489). The one failure is named each time: test_c_venv_has_no_kiteconnect, because the run used an environment that is not the dashboard's own.
+## One line per file (lines / tests): what it covers and the behaviour it wants
+- DP-S132 frame and safety: test_isolation (103/4) no production import, a database write raises, no broker library in the dashboard's environment, no external address in pages; test_nav (79/7) all
+  screens reachable from the menu; test_api_contract (169/14) the routes, their keys and that an anonymous caller is refused outside a named exempt set (test_api_contract L139; names only);
+  test_auth (155/11) and test_s3_login_throttle (196/10) login behaviour (names and locations only, D-07; adequacy not assessed); test_screen01_login (164/14) the login page's texts.
+- DP-S133 shared pieces: test_db_reader (132/13), test_trading_modules (102/13), test_freshness (57/5), test_summary_bar (29/2), test_pipeline_state (89/5: 13 stages; a stage's state comes from
+  counts and time, HARD_KILL wins), test_capacity (128/14), test_strategy_tower (159/12), test_family_of_direction (30/3), test_strategy_score (107/9), test_g5a_components (144/14),
+  test_g5b_reuse (133/14), test_g5c_analytics (164/15), test_g5d_operations (177/13), test_g2b2_screens (345/23), test_global_table_rule (280/12: Rama 02-Sep-2026, one freeze
+  rule; "76 tables measured, 13 bounded"), test_b1_typography_floor (171/6), test_s1011_chart_labels (232/16), _js_syntax.py (106, helper: brace and string balance).
+- DP-S134 OPEN QUESTION recorded there: test_b3_b4_spec_decisions (175/8) L1: the "RR Damage %" of screen 07 is blocked: the label of the specification matches rr_damage_pct, its arithmetic matches
+  rr_degradation_pct; it waits for Rama's ruling and a data join (also test_closure_screens04_08 (346/22) L314). To be listed with the open questions of the topic.
+- DP-S135 test_screen02_dashboard (722/59): recent events must come from the structured trading feed, not from system_events, which on production held only four kinds (HISTORICAL,
+  18-Aug-2026: STARTUP 74, SHUTDOWN 72, KILL_AUTO_CLEARED 40, CONFIG_DIFF 28); at most a few routine rows, so that a burst of signals (HISTORICAL: 3,568 of 3,747 rows that
+  day) cannot fill the panel; the panel says it is a selection; service "last update" is the unit's own state-change time, never the page's clock; unknown stays unavailable; a card reading 0 is
+  neutral, a recorded deviation from the picture (L512).
+- DP-S136 test_screen03_strategies (651/44): 16 configured strategies in 12 families, checked against config/strategies in the repository (FACT: 16 files at the snapshot); all families shown; export
+  "Download XLSX" (Rama 19-Aug-2026) against the shared export button that stays switched off for screens 04, 08 and 09 (L441); capital "remaining" per row uses the shared intraday bucket and is NOT
+  additive across rows (recorded there as known, L521-545); an unset bucket is never shown as zero.
+- DP-S137 test_screen04_signals (265/11), test_screen05_orders (217/13: "Total Orders" = filled orders, ruling of 12-Aug-2026, while the percentages use all orders), test_screen06_positions
+  (839/61: no live price source, so last price, unrealised result, MTM and current ratio must be "unavailable", never zero; second SL/TGT column is the broker's standing order, because
+  avg_fill_price is NULL on every order (HISTORICAL claim, L142); capital used = filled quantity x filled entry; unpriced positions counted, not hidden; the close dialog cannot execute; login, logout and
+  one control forwarder are the only POST routes, L466-506).
+- DP-S138 test_screen07_trades (633/46: ROI on margin, planned and achieved ratio kept apart), test_screen08_capital_risk (376/18: pay-in and pay-out "unavailable", not 0), test_screen09_pnl_analytics
+  (530/47: realised only, unknown trade type visible, no silent row limit), test_screen10_slippage (623/49: each trade against its own tolerance; an unmeasured trade is never a pass),
+  test_screen11_execution (977/83: seven stages, four measured and three declared gaps; an unmeasured stage is never "fast"; a warning only above 5 s total or 3 s fill; the
+  not-instrumented rows travel in the export).
+- DP-S139 test_screen12_system_health (1,151/82), the screen whose rules matter most here: UNKNOWN ranks above HEALTHY in every roll-up and an empty set is UNKNOWN (L57-65); a host without systemctl
+  gives UNKNOWN, not failed (L69); overall status is never fixed as healthy; NOT INSTRUMENTED and NO DATA are two different states and neither shows a number or green (L95-107, L298-320); a
+  failed required service forces NOT READY even when the morning preflight said READY (ruling 15-Aug-2026, L504-548), an unknown required service gives NOT CONFIRMED (L585), a failed optional service does
+  not block (L560); a READY with no check rows is degraded (L664); an attempted recovery is not a success (L692); uptime is the engine's own clock from its health address (L759).
+  HISTORICAL measured claims: system_metrics 3,651 rows, 3,069 with a real disk value, cpu and memory always -1.0, response time never stored (L926).
+- DP-S140 test_screen13_audit (682/48: user, source and stages are declared gaps; "No audit retention policy exists"; the kill-switch row is the present state, not a history; a change needs two
+  snapshots), test_screen14_trade_logs (719/59: events derived from stored times; the nine filters must exist, their content is not tested; see DP-S091), test_screen15_system_logs (687/51: only dated
+  JSON logs; foreign-shaped records skipped and counted; trading impact never inferred; a job's run time is never shown as a recovery time).
+- DP-S141 test_screen16_config (1,078/67): the page shows, never changes; values come from the stored snapshot, scoring and costs from their files, and stay unavailable when the file is missing; each
+  limit that has a delivery twin shows both columns and never borrows the intraday value; exactly seven delivery-scoped limits (FACT: seven at the snapshot, system_config.yaml L253, L254, L259, L283, L284,
+  L314, L317; delivery_enabled L155 is a switch); every key of the snapshot reachable from some tab; "Changed by" is not recorded anywhere (L437).
+- DP-S142 test_screen17_controls (366/26) and test_screen17_export (82/5): "a control may never look applied unless the running system said it was"; an unreachable control address answers 503 with applied
+  False; a named list of actions; limits split only where the configuration splits them; a shadow strategy is marked and cannot be switched. Compare DP-S081: no such server exists in the snapshot.
+- DP-S143 test_screen18_live_activity (1,065/70): every tile is a stored fact or NOT INSTRUMENTED; no "all systems operational" claim; the feed's order events need a fill time; webhook receipts and stored
+  signals are two different bases and are never mixed (L308); orders that cannot be tied to a strategy are counted and named (L484); the list of system events says how many exist (L203).
+- DP-S144 test_screen19_strategy_ranking (559/46), test_screen20_strategy_health (805/62: weights 30/25/20/15/10; "Scanner Offline" derived from webhook receipts; timeline has no source),
+  test_screen21_scanner_attribution (1,133/85: one scanner to one strategy, measured on the real map (FACT at the snapshot: 16 scanners, 16 different strategies); signals = accepted +
+  rejected + duplicate + expired; reasons by stored status, never by free text (HISTORICAL: free text once gave 1,189 capital rejections when the true count was 0, L281);
+  score weights 25 each; no health history is stored), test_screen22_holdings (1,088/80: broker side = latest run of position_reconciliation, compared by run time because the 15:45 job only
+  adds rows; quantities per symbol, not per row; "no record" is never "matched"; no market value, because no price source; a stale broker time must show its date (HISTORICAL,
+  01-Sep-2026: a stamp of 18-Aug was drawn as a bare clock time); holdings of the broker are not read, only positions (L410-420)).
+- DP-S145 INTERPRETATION: the tests are the clearest written statement of what the August-September screens should do (honest gaps, no invented number). As intent sources for the AUDIT they are secondary to Rama's
+  rulings and the screen texts they quote; as proof of behaviour they are limited by DP-S127, S128 and S130.
+# INVENTORY-ONLY FILES (27-Dec-2026 IST)
+- DP-S146 INVENTORY, style.css: 438,424 bytes, 6,813 lines, 3,235 rules, 91 @media blocks, no @import, no @font-face, no url(), no "content:" text (so the style sheet itself prints no words). Only three
+  rules hide content (x-cloak, the collapsed menu labels, one browser picker icon); 50 rules cut long text with an ellipsis. Not read line by line. Limits: how a page looks is not established by
+  this study.
+- DP-S147 INVENTORY, images: assets/branding/logos/algocore-mark.web.webp (8,062 bytes, 128 x 128) and assets/illustrations/login/login-chip-eagle.web.webp (108,860 bytes, 800 x 800). FACT: neither file is
+  loaded at run time: the pages carry the pictures inside the HTML as data (login.html L120, base.html L45; login.html L9 names the file as the source). Pictures not opened.
+- DP-S148 INVENTORY, ops_dashboard/.gitignore (16 lines, read): keeps the environment folder, caches, the local overlay backend/config/gui_config.local.yaml and raw pictures out of the
+  repository. The other listed marker files: 28 empty .gitkeep files under ops_dashboard/assets and reports/output/.gitkeep (one line "Placeholder for reports output"). reports/output is the
+  folder of the generated reports; the snapshot holds no generated report there.
+- DP-S149 INVENTORY, package markers: ops/__init__.py (7 lines), ops/control_tower/__init__.py (8), ops_dashboard/backend/__init__.py (5), api (1), readers (5), services (5), reports/__init__.py (0 lines). Text
+  only, no code beyond a docstring or version text (read with parts 2, 4 and 5).
+- DP-S150 THIRD-PARTY INVENTORY: frontend/static/htmx.min.js (48,101 bytes, SHA-256 starts 449317ad) and alpine.min.js (44,659 bytes, starts 358d9afb): facts in DP-S098; implementation not studied. The third
+  .js file, components.js, is first-party and was read (DP-S001 onward).
+PART 6 COMPLETE: 33 pages + components.js, 23 documents, 49 tests, inventory items.

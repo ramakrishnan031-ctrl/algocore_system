@@ -1,0 +1,11 @@
+PASS one file changed, modified only
+PASS exactly lines 5 and 128 changed; same number of lines
+PASS only words added at the end of each line; nothing removed or replaced
+PASS the note is ChatGPT's text of 25-Dec-2026, word for word, in square brackets
+PASS the note stands at the statement on the EXPIRED alert, in section 4.4
+PASS the revision history names date, decision, place and what is unchanged
+PASS exact diff = the diff that Rama and ChatGPT saw on 26-Dec-2026, except for the full object names in its 'index' line
+PASS no A14 file and no register in this change
+PASS no address, link, machine path or session reference in the new words
+
+9 PASS, 0 FAIL

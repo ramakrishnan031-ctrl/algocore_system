@@ -1,0 +1,65 @@
+PASS 1 A14_STUDY_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_STUDY_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_STUDY_2026-12-24.md: the old revision history kept, text only added
+PASS 1 A14_AUDIT_2026-12-25.md: only lines 3 and 5 changed
+PASS 1 A14_AUDIT_2026-12-25.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_AUDIT_2026-12-25.md: the old revision history kept, text only added
+PASS 1 A14_AUDIT_INTENT_SOURCES_2026-12-25.md: only lines 3 and 5 changed
+PASS 1 A14_AUDIT_INTENT_SOURCES_2026-12-25.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_AUDIT_INTENT_SOURCES_2026-12-25.md: the old revision history kept, text only added
+PASS 1 A14_SEND_PATH_AND_SETTINGS_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_SEND_PATH_AND_SETTINGS_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_SEND_PATH_AND_SETTINGS_2026-12-24.md: the old revision history kept, text only added
+PASS 1 A14_CRITICAL_FILES_WATCHER_AND_SERVICE_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_CRITICAL_FILES_WATCHER_AND_SERVICE_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_CRITICAL_FILES_WATCHER_AND_SERVICE_2026-12-24.md: the old revision history kept, text only added
+PASS 1 A14_CRON_ALERTS_AND_MIS_SQUARE_OFF_NOTICES_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_CRON_ALERTS_AND_MIS_SQUARE_OFF_NOTICES_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_CRON_ALERTS_AND_MIS_SQUARE_OFF_NOTICES_2026-12-24.md: the old revision history kept, text only added
+PASS 1 A14_ALERT_CALL_SITES_IN_OTHER_TOPICS_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_ALERT_CALL_SITES_IN_OTHER_TOPICS_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_ALERT_CALL_SITES_IN_OTHER_TOPICS_2026-12-24.md: the old revision history kept, text only added
+PASS 1 A14_STORED_TRACES_READERS_HISTORY_AND_LEGACY_TEXTS_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_STORED_TRACES_READERS_HISTORY_AND_LEGACY_TEXTS_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_STORED_TRACES_READERS_HISTORY_AND_LEGACY_TEXTS_2026-12-24.md: the old revision history kept, text only added
+PASS 1 A14_SOURCE_FILE_INVENTORY_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_SOURCE_FILE_INVENTORY_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_SOURCE_FILE_INVENTORY_2026-12-24.md: the old revision history kept, text only added
+PASS 1 A14_PRIOR_TOPIC_HANDOFFS_2026-12-24.md: only lines 3 and 5 changed
+PASS 1 A14_PRIOR_TOPIC_HANDOFFS_2026-12-24.md: status APPROVED with D-75; no DRAFT or 'not approved' in it
+PASS 1 A14_PRIOR_TOPIC_HANDOFFS_2026-12-24.md: the old revision history kept, text only added
+PASS 2 the record starts from the version ChatGPT passed (551bc114)
+PASS 2 record: lines changed one for one only in the header, 1.1, 4.5, 6.2, 15.2, 20, 22.1, 22.2, 23, 23.1, 23.2 and 24
+PASS 2 record: three places with more lines: section 13 (1 line became 7), 16 (one bullet added), 24 (table of ten hashes)
+PASS 2 record: no outdated sentence
+PASS 2 record: the table rows of section 13 and all findings, considerations, entries unchanged
+PASS 2 record: 10 new hashes = the files as marked APPROVED
+PASS 2 record: 14 hashes at the base commit unchanged and right
+PASS 2 record: four decisions of Rama: P1 (a), P2 (a), R-1 A, R-2 A
+PASS 3 AUDIT_FINDINGS_REGISTER_2026-11-06.md: only line 5 and the 14 named A14 line(s) changed [5, 2826, 2828, 2838, 2840, 2859, 2861, 2872, 2873, 2874, 2877, 2884, 2885, 2902, 2904]
+PASS 3 AUDIT_FINDINGS_REGISTER_2026-11-06.md: revision history kept, 'Ninetieth version, 2026-12-26' added
+PASS 3 OPEN_ISSUES_REGISTER_2026-11-05.md: only line 5 and the 2 named A14 line(s) changed [5, 8836, 8838]
+PASS 3 OPEN_ISSUES_REGISTER_2026-11-05.md: revision history kept, 'Ninety-ninth version, 2026-12-26' added
+PASS 3 TOPIC_COMPLETION_REGISTER_2026-11-04.md: only line 5 and the 8 named A14 line(s) changed [5, 320, 321, 322, 323, 324, 325, 327, 328]
+PASS 3 TOPIC_COMPLETION_REGISTER_2026-11-04.md: revision history kept, 'Hundred-and-eighty-third version, 2026-12-26' added
+PASS 3 AFR: in the ten rows only the words on R-1 in the cell 'Raised with Rama' changed
+PASS 3 no 'R-1, OPEN' or 'R-2, OPEN' left in the three registers' A14 sections
+PASS 3 Decision Register: line 5 text added, D-75 inserted before the last line, everything else unchanged
+PASS 3 D-75 has the fields of D-73, in the same order
+PASS 3 Rama's words in D-75, word for word
+PASS 4 counts recomputed: 47 entries, 42 T1 AGREED - CARRIED FORWARD, 5 UNKNOWN, 4 open entries
+PASS 4 the four entries, the five UNKNOWN records, the eleven conflicts, their ten findings, D-07 and the T1 wording named in D-75
+PASS 4 section 13's list = its table = the register's pairs
+PASS 4 no plain AGREED status in the new text
+PASS 4 every decision named in the record exists in the changed Decision Register
+PASS 5 no template residue, double blank, tab or double full stop in new text
+PASS 5 no gendered pronoun, link, address or machine path in the new words
+PASS 5 every date in the new text is not later than 26-Dec-2026
+PASS 5 no A20 identifier left from the model
+PASS 7 nowhere in the new text or the message: A14 closes with, or A15 starts after, the approval commit's verification
+PASS 7 the separate closure commit is named in D-75 (twice), the record (twice), the register (twice) and the message
+PASS 7 Topic Completion Register: A14 status APPROVED BY RAMA, closure date 'Not closed.'
+PASS 6 exactly 15 files changed: 14 modified, 1 added
+PASS 8 the A06 clarification is no part of this change: no A06 file changed; D-75, the record, the three registers and the message say it is separate
+
+63 PASS, 0 FAIL

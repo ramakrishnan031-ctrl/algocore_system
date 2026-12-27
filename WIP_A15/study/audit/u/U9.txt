@@ -90,15 +90,15 @@ actual: UNKNOWN / NOT ESTABLISHED: no row of its tables, no page and no log is i
 evid: CT-U001. Missing: the tables, the pages, the log of the job.
 owner: A15
 xref: A03 R-16.
-@@MATCH TW-30 | Sizes first, then checks, life of the findings, score, status, page and message; own job left out; heartbeat at the end, FAILED and code 1 after an error | IS-077, IS-080 | TWN L47-133; TWA L108-113 | as described; the drift check of 18:00 only prints, the officer reports at 18:50 | A16 CW-10
-@@MATCH TW-31 | Jobs due until now without heartbeat or end mark: HIGH when critical, else MEDIUM; FAILED: HIGH | IS-078 | TWA L103-137 | as described; at 17:05 the evening jobs are not due yet | A16 CW-16
-@@MATCH TW-32 | A finding not seen again is closed only when its check ran; seen again after closing it is open again | IS-079, IS-083 | TWD L27-58, L81-94; TWA L202-230 | as described | A03 H-39
+@@MATCH TW-30 | Sizes first, then checks, life of the findings, score, status, page and message; own job left out; heartbeat at the end, FAILED and code 1 after an error | IS-077, IS-080 | TWN L47-133; TWA L108-113, L298-319; TWZ L58-126; TWD L22-24, L116-146; TWH L22-41; TWT L19-51 | as described; the drift check of 18:00 only prints, the officer reports at 18:50 | A16 CW-10
+@@MATCH TW-31 | Jobs due until now without heartbeat or end mark: HIGH when critical, else MEDIUM; FAILED: HIGH | IS-078 | TWA L94-137 | as described; at 17:05 the evening jobs are not due yet | A16 CW-16
+@@MATCH TW-32 | A finding not seen again is closed only when its check ran; seen again after closing it is open again | IS-079, IS-083 | TWD L27-58, L74-94; TWA L202-230 | as described | A03 H-39
 @@MATCH TW-33 | One table of severities; the status of a source follows the severity | IS-084 | TWV L11-59 | as described | -
-@@MATCH TW-34 | CRITICAL is sent on every run unless acknowledged, HIGH when new or open again, the rest never | IS-077, IS-085 | TWR L25-57 | as described | A14 SV-31
+@@MATCH TW-34 | CRITICAL is sent on every run unless acknowledged, HIGH when new or open again, the rest never | IS-077, IS-085 | TWR L21-57 | as described | A14 SV-31
 @@MATCH TW-35 | Disk: HIGH from 85 %, CRITICAL from 95 %; growth of 500 MB (copies) and 300 MB (logs) only against an earlier row | IS-077, IS-078 | TWK L15-57 | as described | A03 E-10
-@@MATCH TW-36 | Excursions: the newest record, whatever its date; none is no error | IS-078 | TWA L171-186; TWF L107-112 | as described; that today's run is missing is seen by the stage check | -
+@@MATCH TW-36 | Excursions: the newest record, whatever its date; none is no error | IS-078 | TWA L171-186; TWF L22-44, L107-112 | as described; that today's run is missing is seen by the stage check | -
 @@MATCH TW-37 | On a day without trading the run is skipped with a SKIPPED heartbeat | IS-080 | TWN L95-109 | as described; when the calendar cannot be read, the run goes on | -
-@@MATCH TW-38 | A person can list, acknowledge and reopen findings by a command | IS-077, IS-079 | TWC L39-60; TWD L97-110 | as described | -
+@@MATCH TW-38 | A person can list, acknowledge and reopen findings by a command | IS-077, IS-079 | TWC L27-60; TWD L97-110 | as described | -
 @@INH A02 K-02 | confirmed, kept | 15:30, 15:40, 15:50 and 16:00 stand in TWF L17-18; the other readers in A15: HP and SM units, the dashboard set aside
 @@INH A03 H-17, E-12 | confirmed, kept | `control_tower_runs`, `_status` and `_freshness` have no reader and nothing removes them; `_trends` is read by the tower itself
 @@INH A03 H-39 | confirmed (MATCH), kept | TW-04
@@ -110,3 +110,4 @@ xref: A03 R-16.
 @@INH A03 H-10, R-10 | confirmed, kept | the comments of the tables of the tower
 @@INH A03 E-10 | confirmed, kept | the finding on the logs names a folder that nobody writes
 @@INH A03 Y-03 | confirmed, kept | TW-01
+@@MATCH TW-39 | The page of the day and its table: band, sources, all findings, stages, trends, largest folders | IS-089 | TWR L61-165 | as described; written after the message, so an error here gives FAILED for a run that is stored (TW-07). Nothing removes old pages (A03 H-17, E-12) | -

@@ -47,12 +47,12 @@ owner: A15
 xref: A13 BK-03 (the kill is cleared by the next start; the sentence on `resume.sh` contradicts check 8; kept).
 rama: not needed
 @@ISSUE SM-05 | - | Several lines of the evening report stay green when their input is missing, or when what was found is not good
-area: checks 1, 2, 4, 6, 7 and 8 (SYM).
+area: checks 1, 2, 4, 6 to 9 and 12 (SYM).
 cat: failure handling; weakness (missing evidence)
 intent: "deep cross-checks across the whole trading system" (IS-068); a missing report is a warning (IS-070). HISTORICAL. No source says what a missing input should give.
-path: SYM L195-211, L264-286, L313-315, L425-434, L472-478, L590-601, L648-654, L681-691.
-actual: FACT: (1) no heartbeat at all gives a green "0 jobs ran, 0 failed"; (2) a missing or unreadable system log gives a green "HARD_KILL: 0 today", unless a hard kill is still stored (that the file is missing is a warning of check 3); (3) when neither the ledger nor the account file gives a capital, the tests of loss and of size are green; (4) crashes found are printed but never lead to a warning; (5) on a day without a closed trade, partial fills and orders left over are not looked at; (6) a fall to nothing, for example no signals after a day with many, has no mark; (7) a trade in the state UNKNOWN_IN_FLIGHT, or one still OPEN from an intraday strategy, is not among the stuck trades, and the line says "DB clean".
-evid: SP-S171 to SP-S175, SP-S178.
+path: SYM L149-168, L195-211, L264-286, L313-315, L425-434, L472-478, L590-601, L648-654, L681-691, L756-778, L1206-1219.
+actual: FACT: (1) no heartbeat at all gives a green "0 jobs ran, 0 failed"; (2) a missing or unreadable system log gives a green "HARD_KILL: 0 today", unless a hard kill is still stored (that the file is missing is a warning of check 3); (3) when neither the ledger nor the account file gives a capital, the tests of loss and of size are green; (4) crashes found are printed but never lead to a warning; (5) on a day without a closed trade, partial fills and orders left over are not looked at; (6) a fall to nothing, for example no signals after a day with many, has no mark; (7) a trade in the state UNKNOWN_IN_FLIGHT, or one still OPEN from an intraday strategy, is not among the stuck trades, and the line says "DB clean"; (8) when git cannot list the unknown files, the line says "no untracked .py"; (9) when the log of check 9 cannot be read, the line says that there were no such events.
+evid: SP-S171 to SP-S175, SP-S178, SP-S181; own reading for (9).
 result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, no source states the outcome.
 impact: the evening on which the system did not work at all can look like a quiet day. The officer's report five minutes later names missing jobs.
 owner: A15
@@ -70,13 +70,13 @@ impact: the operator has to list the files by hand.
 owner: A15
 xref: A17 DH-03 (kept)
 rama: not needed
-@@MATCH SM-30 | Twelve checks, each by itself; one that breaks off gives a warning and the rest go on | IS-068 | SYM L1259-1292 | as described; the docstring still names nine and the live test mode | -
+@@MATCH SM-30 | Twelve checks, each by itself; one that breaks off gives a warning and the rest go on | IS-068 | SYM L69-94, L1259-1292 | as described; the docstring still names nine and the live test mode | -
 @@MATCH SM-31 | Violation: CRITICAL, code 3, heartbeat PARTIAL. Otherwise INFO, code 2 or 0, SUCCESS. An e-mail goes out every evening, one only | IS-068, IS-072, IS-074 | SYM L910-935, L1337-1349 | as described | A03 G-37, A16 JR-05
 @@MATCH SM-32 | A soft kill is asked for only by a broken cap, a damaged database or a hard kill of the day; security and deployment findings never ask for one | IS-068, IS-076 | SYM L234-283, L443, L596-599, L1072, L1135 | as described | A03 U-41, A13 BK-03
 @@MATCH SM-33 | A stored kill is judged by its date; an unreadable or later date gives a warning | IS-073 | SYM L693-744 | as described; the text takes the start of the next day for granted | A13 BK-03
-@@MATCH SM-34 | The comparison of the deployed files with the commit works on a copy of git's index and changes nothing | IS-076 | SYM L1123-1133, L1171-1253 | as described | A17 DH-03, DH-10, UN-08
+@@MATCH SM-34 | The comparison of the deployed files with the commit works on a copy of git's index and changes nothing | IS-076 | SYM L1123-1253 | as described | A17 DH-03, DH-10, UN-08
 @@MATCH SM-35 | A run that cannot start (no database, settings refused) ends with 1 without message or heartbeat; the officer, five minutes later, reports the job as missed | IS-068 | SYM L1311-1322; REG L699-726, L766 | as described | A16 JR-03, JR-08
-@@MATCH SM-36 | The day is compared with the trading day before; more than twice the value gets a mark | IS-070 | SYM L111-130, L627-655 | as described for a rise; for a fall see SM-05 | -
+@@MATCH SM-36 | The day is compared with the trading day before; more than twice the value gets a mark | IS-070 | SYM L107-138, L627-655 | as described for a rise; for a fall see SM-05 | -
 @@INH A02 T-15 | mixed; re-read | the evening check reads name and `enabled` of the strategies without the schema, for a list of lines only (SYM L502-519); the other two readers are set aside
 @@INH A02 K-20 | confirmed; latent | the waiting alerts are looked for in `data_store` by name, the script's own alert file goes to the folder of the settings (SYM L482, L1340); the two are the same at the committed value
 @@INH A13 BK-03 | confirmed, kept | SM-04 adds the case in which nothing is set
@@ -86,3 +86,6 @@ rama: not needed
 @@INH A03 U-41 | confirmed (MATCH), kept | SM-32
 @@INH A09 GA-07 | the evening check asks for columns that exist | SYM L564-572; the morning brief is set aside
 @@INH A03 P-14 | answered | SM-02
+@@MATCH SM-37 | Check 10 shows how the slippage exceptions were used and never judges | IS-087 | SYM L966-1018 | as described; also an error of the check stays without a warning | -
+@@MATCH SM-38 | Check 11: a compiled file without its source is a violation without a soft kill; one beside its source is a warning | IS-076 | SYM L1085-1111 | as described | A17 DH-03
+@@MATCH SM-39 | Check 9 sums up the events and states of the copy protection; none of them sets a kill | IS-088 | SYM L756-875 | as described. What the protection is worth was not assessed (D-07; A17). For its log see SM-05 | A17 SE-05

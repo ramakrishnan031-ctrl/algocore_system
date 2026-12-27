@@ -14,7 +14,7 @@ rama: not needed
 area: the daily summary (CMB).
 cat: logic and calculation; weakness (an alarm that does not separate)
 intent: a Telegram alert "if any metric exceeds 80% of historical max (drift detection)" (IS-057, IS-058). HISTORICAL.
-path: CMB L257-295.
+path: CMB L257-311.
 actual: FACT: today's highest value is compared with 80 % of the highest value of all earlier days. INTERPRETATION: a database that grows, stays the same or shrinks by less than a fifth is above that line every day, so the warning comes each evening. FACT: the other three tests give nothing: the disk's is switched off in the code on purpose, load and memory stay at 0 without `psutil`.
 evid: SP-S133.
 result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, the text itself sets the line at 80 %.
@@ -46,10 +46,10 @@ impact: 0 % load reads like a measured value; five-minute samples that failed fo
 owner: A15
 xref: A17 DD-02 (-1 stored as if measured); A16 JR-05, JR-12.
 rama: not needed
-@@MATCH MD-30 | A sample every five minutes with a time stamp of India, and one summary row for each day | IS-057, IS-058 | CMB L131-170, L226-250; REG L320-334, L603-617 | as described; the declared time of the summary is 16:16, the docstring names 16:00 | A03 Y-25, A16 SD-13
+@@MATCH MD-30 | A sample every five minutes with a time stamp of India, and one summary row for each day | IS-057, IS-058 | CMB L67-72, L95-99, L131-170, L226-250; REG L320-334, L603-617 | as described; the declared time of the summary is 16:16, the docstring names 16:00 | A03 Y-25, A16 SD-13
 @@MATCH MD-31 | The share of the disk comes from the standard library, and its drift test stays switched off because the disk monitor owns that alarm | IS-060 | CMB L120-128, L281-288 | as described | -
 @@MATCH MD-32 | A holiday is skipped under the name of the job that ran; a run by hand is not skipped | IS-061 | CMB L336-355 | as described; real runs write a third name (A16 JR-12) | A16 JR-12
-@@MATCH MD-33 | The disk monitor warns from 75 % and is critical from 86 %, each hour, and cleans only when critical | IS-062 | DSK L32-34, L63-101, L203-208 | as described; the alert is repeated each hour, and its figure is the one before the cleaning | -
+@@MATCH MD-33 | The disk monitor warns from 75 % and is critical from 86 %, each hour, and cleans only when critical | IS-062 | DSK L32-47, L63-101, L157-181, L203-208 | as described; the alert is repeated each hour, and its figure is the one before the cleaning | -
 @@MATCH MD-34 | The cleaning takes no database and no file of the last two days | IS-062 | DSK L104-135 | as described; the oldest tenth goes each hour as long as the disk stays critical, whatever fills it | A03 G-53, G-20
 @@INH A03 G-20 | confirmed: a file that vanishes ends the run without its alert, and no name of a removed file is kept | DSK L141-152, L190-201
 @@INH A03 D-07 | confirmed: the sample writes into both databases every five minutes of the trading day | CMB L153-168, L326

@@ -84,3 +84,8 @@ IS-083	ops/control_tower/aggregator.py	L202-204	"must not falsely resolve its ca
 IS-084	ops/control_tower/severity.py	L1-7, L36-46	"THE single reviewable place"; "panel status follows SEVERITY, never mere existence"
 IS-085	ops/control_tower/reporter.py	L3-6	"Nothing qualifies -> NO push (clean days are silent;"
 IS-086	config/cron_registry.yaml	L365-438, L603-730	"schedule: 17:05 Mon-Fri"; "schedule: 18:45 Mon-Fri"; "schedule: 18:50 Mon-Fri"
+IS-087	scripts/system_manager.py	L966-973	"VISIBILITY ONLY (never a violation, never a SOFT_KILL)"
+IS-088	scripts/system_manager.py	L809-818	"daily copy-audit summary"; "it does NOT trip the"
+IS-089	ops/control_tower/reporter.py	L7-7	"PULL REPORT (HTML + CSV -> report_<date>.*): full picture; never pushed."
+IS-090	scripts/check_vm_state.py	L1-6	"read-only diagnostics only"; "the `--reset` flag was REMOVED"
+IS-091	scripts/reconstruct_excursions.py	L347-350, L431-431	"Single-instance file lock"; "Report only; write nothing (no candles, no excursions, no audit row)."

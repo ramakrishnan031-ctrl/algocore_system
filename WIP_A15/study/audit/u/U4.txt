@@ -20,7 +20,7 @@ owner: A15
 xref: A14 TE-10, A03 U-15.
 @@MATCH CC-30 | The sample: up to five different symbols from the day's trades, drawn at random; none gives code 3 | IS-039 | GDI L84-96, L264-272 | as described. The symbols drawn stand in the report. Trades with another end state than CLOSED are left out (A07 SL-12) | A07 SL-12
 @@MATCH CC-31 | The two sides and the comparison by minute, 0.05 % for prices and 5 % for the volume | IS-039 | GDI L99-111, L150-172, L180-231 | the texts of the time have the same form on both sides. A minute that only the system has is counted and is no difference; the fetch job stores minutes from 09:00 and the check asks from 09:15. INTERPRETATION: both sides come from the same service of the broker, so the check can find lost or changed rows, not a wrong price of the source | A05-17 to A05-19, A05 DC-03
-@@MATCH CC-32 | A difference gives a report, a Telegram WARNING and code 2; an error gives code 1 | IS-039 | GDI L318-345, L369-371 | as described. The report has no reader among the programs, and a failed message leaves a line that is not printed | A14 NC-02
-@@MATCH CC-33 | A holiday is skipped at the timer's entry, not in a run by hand | IS-042 | GDI L374-389 | as described | -
+@@MATCH CC-32 | A difference gives a report, a Telegram WARNING and code 2; an error gives code 1 | IS-039 | GDI L241-254, L318-345, L369-371 | as described. The report has no reader among the programs, and a failed message leaves a line that is not printed | A14 NC-02
+@@MATCH CC-33 | A holiday is skipped at the timer's entry, not in a run by hand | IS-042 | GDI L71-81, L374-389 | as described | -
 @@INH A03 U-15 | confirmed; its effect on the result is CC-01 | GDI L114-131
 @@INH A16 JR-05 | confirmed for this program: SUCCESS follows every run without an error, also a dry run | GDI L363-369

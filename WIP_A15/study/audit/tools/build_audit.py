@@ -49,7 +49,7 @@ def res(r):
     x=rec[r]
     if x['k']=='UNKNOWN': return 'UNKNOWN / NOT ESTABLISHED'
     s='ISSUE'
-    if KD[r]=='given': s+='; KNOWN DEFECT (provisional)'
+    if KD[r]=='given': s+='; KNOWN DEFECT (provisional)'+(', memory value only' if r=='MD-01' else '')
     if KD[r]=='contested': s+='; KNOWN DEFECT contested'
     return s+''.join(', '+f for f in x['fl'])
 def tab(h,rows):
@@ -69,7 +69,7 @@ def rng(ids,w=2):
             o.append(f(a[i]) if j==i else f(a[i])+', '+f(a[j]) if j==i+1 else f(a[i])+' to '+f(a[j])); i=j+1
     return ', '.join(o)
 G={}
-G['N_GIVEN']=str(sum(v=='given' for v in KD.values())); G['GIVEN']=lst([r for r in IS if KD[r]=='given'])
+G['N_GIVEN']=str(sum(v=='given' for v in KD.values())); G['GIVEN']=lst([r+(' for the memory value only' if r=='MD-01' else '') for r in IS if KD[r]=='given'])
 G['N_CONT']=str(sum(v=='contested' for v in KD.values())); G['CONT']=lst([r for r in IS if KD[r]=='contested'])
 FILES={1:(1,472),2:(2,810),3:(2,394),4:(1,393),5:(4,1195),6:(2,571),7:(1,538),8:(1,1355),9:(14,1335),10:(0,0)}
 import subprocess

@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A15 AUDIT. Checked by Claude against its sources with a script and by reading; ChatGPT's review is recorded in the Topic Completion Register, entry A15.
 **Date:** 2026-12-27
-**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: row IS-092 added. Revision 2, 27-Dec-2026: row IS-093 added.
+**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: row IS-092 added. Revision 2, 27-Dec-2026: row IS-093 added. Revision 3, 27-Dec-2026: a quotation added to row IS-057.
 **Purpose and scope:** The texts of the legacy system that say what the audited part of A15 was meant to do (D-77, A1 and A2), with the records of the AUDIT that use them. Sources about set-aside files are not listed.
 **Source:** trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, files and commit messages up to that commit, read as text only. The excluded files (D-07) were not opened.
 **Related documents:** `A15_AUDIT_2026-12-27.md`; the A15 STUDY and its evidence, above all FI, section 7 (pointers to intent); Documents 04 (section 5), 06 (section 4.2) and 08 (section 6).
@@ -10,7 +10,7 @@
 ## 1. How to read the table
 
 - Every row is HISTORICAL: it says what was wanted or claimed at its time. It proves neither the behaviour of the code nor a run on the machine, and it does not govern the new system.
-- Words in quotation marks are the source's own. A script compared all 177 quotations with the named lines at the baseline or with the named commit message; none differs. The script joins lines and leaves out line breaks and comment signs.
+- Words in quotation marks are the source's own. A script compared all 178 quotations with the named lines at the baseline or with the named commit message; none differs. The script joins lines and leaves out line breaks and comment signs.
 - "whole" means a commit message without line numbers. Code comments and docstrings are sources of intent only; what the code does stands in the AUDIT.
 - Where two rows differ, the AUDIT takes no side (AUDIT, section 17.3).
 
@@ -73,7 +73,7 @@
 | IS-053 | `scripts/healthcheck_server.py` | L143-147, L192-206 | "None means "; "margin_used / TOTAL capital, not margin_used / cash_floor" | HP-32 |
 | IS-055 | `docs/expected_alarms.md` | L189-203 | "has **no external detector at all**"; "unwatched every trading day" | HP-01 |
 | IS-056 | `scripts/monitoring_canary.py` | L139-152, L198-206 | "can never read green"; "NRestarts jumped by >= min_delta at a rate above max_restarts_per_hour" | HP-36 |
-| IS-057 | `scripts/capture_metrics_baseline.py` | L1-30 | "Capture system health metrics every 5 minutes during market hours."; "exceeds 80% of historical max (drift detection)" | MD-01, MD-02, MD-03, MD-04, MD-30 |
+| IS-057 | `scripts/capture_metrics_baseline.py` | L1-30 | "Capture system health metrics every 5 minutes during market hours."; "Stores CPU, memory, DB size, log size, threads, disk usage in"; "exceeds 80% of historical max (drift detection)" | MD-01, MD-02, MD-03, MD-04, MD-30 |
 | IS-058 | commit message `65ef57d` | whole | "5-min health snapshots (CPU, mem, DB, logs, threads, disk)"; "Drift detection triggers Telegram if any metric >80% historical max" | MD-01, MD-02, MD-30 |
 | IS-059 | `core/analytics_schema.sql` | L1-24 | "Thousands of rows/day." | MD-03 |
 | IS-060 | commit message `1e74bf6` | whole | "disk alerting is owned by disk_monitor.py" | MD-31 |
@@ -94,7 +94,7 @@
 | IS-075 | `config/system_config.yaml` | L267-284 | "max_open_positions is the PORTFOLIO-wide cap"; "own caps, NOT copies of the global ones" | SM-02 |
 | IS-076 | `scripts/system_manager.py` | L1072-1073, L1123-1138, L1225-1228 | "MONITORING ONLY: this never sets"; "This check NEVER sets soft_kill_reason"; "The full list always survives in" | SM-06, SM-32, SM-34, SM-38 |
 | IS-077 | `docs/SYSTEM_MAP.md` | L1179-1222 | "MISSING (after cutoff)"; "(suppress from the health score + the push)"; "≤50 HEALTHY, ≤150 WARNING, ≤300 ATTENTION"; "run is SILENT"; "or a NEW/reopened HIGH" | TW-02, TW-03, TW-04, TW-05, TW-06, TW-10, TW-30, TW-34, TW-35, TW-38 |
-| IS-078 | commit message `274d4a1` | whole | "tolerates ABSENT"; "NA = not-yet-due, never a finding"; "0 rows"; "(critical job HIGH / else MEDIUM)" | TW-01, TW-03, TW-31, TW-35, TW-36 |
+| IS-078 | commit message `274d4a1` | whole | "tolerates ABSENT"; "NA = not-yet-due, never a finding"; "0 rows"; "(critical job HIGH / else MEDIUM)" | TW-01, TW-03, TW-08, TW-31, TW-35, TW-36 |
 | IS-079 | commit message `3413f27` | whole | "(a check that errored cannot falsely resolve its"; "a RESOLVED finding seen again -> back to OPEN" | TW-01, TW-04, TW-32, TW-38 |
 | IS-080 | `ops/control_tower/runner.py` | L95-100, L120 | "are LEGITIMATELY absent"; "never crash silently" | TW-03, TW-07, TW-10, TW-30, TW-37 |
 | IS-081 | `docs/audit/alert_stream_fixes_26jul2026.md` | L178-191 | "is dropped silently on delivery failure"; "sentinels at 17:05 on consecutive days" | TW-05, TW-10, XU-10 |

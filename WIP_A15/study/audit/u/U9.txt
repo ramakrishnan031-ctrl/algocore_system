@@ -63,7 +63,7 @@ area: the score and the band (TWH, TWR).
 cat: weakness (labels)
 intent: "≤50 HEALTHY, ≤150 WARNING, ≤300 ATTENTION" with 100 for CRITICAL and 50 for HIGH (IS-077). HISTORICAL.
 path: TWH L9-19; TWR L40-59.
-actual: FACT: one HIGH finding alone gives "OVERALL STATUS: HEALTHY", one CRITICAL finding alone "WARNING"; the band CRITICAL needs more than three CRITICAL findings. The level with which the message is handed over is right: WARNING for a HIGH finding, CRITICAL for a CRITICAL one. The first line is part of the text and names a milder state.
+actual: FACT: one HIGH finding alone gives "OVERALL STATUS: HEALTHY", one CRITICAL finding alone "WARNING"; the band CRITICAL needs more than 300 points, for example four CRITICAL findings, or three and one other open finding. The level with which the message is handed over is right: WARNING for a HIGH finding, CRITICAL for a CRITICAL one. The first line is part of the text and names a milder state.
 evid: CT-S004, CT-S048.
 result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, the code is as the documents want it.
 impact: the reader who stops at the first line takes a serious finding for none.
@@ -82,6 +82,18 @@ impact: one day without a check. The FAILED heartbeat remains, and the officer r
 owner: A15
 xref: A03 G-20 (the same pattern in the clean-up).
 rama: not needed
+@@ISSUE TW-08 | latent | A job that is still at work when the tower looks is listed as missed, and the candle check has only five minutes
+area: the tower's look at the jobs (TWA), the declared times (REG).
+cat: logic and calculation; consistency across components
+intent: a job without a sign is a finding, "(critical job HIGH / else MEDIUM)" (IS-078); the registry is to say "which jobs should have emitted a heartbeat by now" (`core/cron_registry.py` L8). HISTORICAL.
+path: TWA L103-137; `core/cron_registry.py` L290-309; REG L424-438, L669-682; GDI L352-368.
+actual: FACT: a job is expected from its due minute on, without a margin; the stages of the day have one of 15 minutes (TWF L19). The candle check is due at 17:00, asks the broker for up to five symbols, then calls the AI (set aside, D-77) and records its heartbeat only at the end; it leaves no end mark that the tower reads. The tower runs at 17:05. UNKNOWN: how long the candle check takes. When it is still at work at 17:05, the tower stores "missed" (MEDIUM), the state of the jobs as "warn" and 20 points in the score. No message goes out. The run of the next trading day closes the finding, unless the check is late again.
+evid: own reading; CT-S017.
+result: ISSUE, latent. FACT; UNKNOWN. KNOWN DEFECT considered: (a) fails, no step distinguishes a job at work from a job that did not run.
+impact: a false "missed" on the page and in the stored state of the day.
+owner: A15 (the tower); A16 (the declared times)
+xref: TW-31, XU-31; A16 CW-16 (the readers' different rules, kept).
+rama: not needed
 @@UNKNOWN TW-10 | Whether the tower ran on the days of 2026, what it found and whether a person used its pages and acknowledgements
 area: the Control Tower; runtime evidence.
 intent: a run on each trading day (IS-077, IS-080).
@@ -91,7 +103,7 @@ evid: CT-U001. Missing: the tables, the pages, the log of the job.
 owner: A15
 xref: A03 R-16.
 @@MATCH TW-30 | Sizes first, then checks, life of the findings, score, status, page and message; own job left out; heartbeat at the end, FAILED and code 1 after an error | IS-077, IS-080 | TWN L47-133; TWA L108-113, L298-319; TWZ L58-126; TWD L22-24, L116-146; TWH L22-41; TWT L19-51 | as described; the drift check of 18:00 only prints, the officer reports at 18:50 | A16 CW-10
-@@MATCH TW-31 | Jobs due until now without heartbeat or end mark: HIGH when critical, else MEDIUM; FAILED: HIGH | IS-078 | TWA L94-137 | as described; at 17:05 the evening jobs are not due yet | A16 CW-16
+@@MATCH TW-31 | Jobs due until now without heartbeat or end mark: HIGH when critical, else MEDIUM; FAILED: HIGH | IS-078 | TWA L94-137 | as described; at 17:05 the evening jobs are not due yet; for a job still at work see TW-08 | A16 CW-16
 @@MATCH TW-32 | A finding not seen again is closed only when its check ran; seen again after closing it is open again | IS-079, IS-083 | TWD L27-58, L74-94; TWA L202-230 | as described | A03 H-39
 @@MATCH TW-33 | One table of severities; the status of a source follows the severity | IS-084 | TWV L11-59 | as described | -
 @@MATCH TW-34 | CRITICAL is sent on every run unless acknowledged, HIGH when new or open again, the rest never | IS-077, IS-085 | TWR L21-57 | as described | A14 SV-31

@@ -81,3 +81,8 @@ NEXT: ChatGPT's two verdicts on Revision 1; card to Rama only after PASS.
 14:00 IST 27-Dec-2026: ChatGPT's review of Revision 1: NOT PASS (only MD-01's reasons, IS-092). Revision 2 built: MD-01 split into three script values and
 four others, IS-093 new, KNOWN DEFECT (provisional) again 4. Package a15/audit/chatgpt_package_rev2, exact diff 986f5c42, tree aebc8cef.
 NEXT: ChatGPT's two verdicts on Revision 2; card to Rama only after PASS.
+14:19 IST 27-Dec-2026: ChatGPT's two reviews of Revision 2 (14:08): NOT PASS (MD-01 per value; scope points that quote the FIRST draft of D-77, 10:46 IST; effort
+disclosure). Revision 3 built: MD-01 label for the memory value only; TW-08 new (latent), TW-06 sentence corrected, after a re-read at xhigh of what had run at
+high effort (session record: xhigh 12:39 to 13:06 IST, then high). ISSUE 35, UNKNOWN 7, MATCH 69 = 111; latent 11, minor 10; KD (provisional) 4. Scope NOT widened
+(D6 stands). Package a15/audit/chatgpt_package_rev3, exact diff 84233840, tree 24967ea1. ChatGPT's Sources: Decision Register _AT_3bacf1e replaces _AT_5b4adb0.
+NEXT: ChatGPT's two verdicts on Revision 3; card to Rama only after PASS.

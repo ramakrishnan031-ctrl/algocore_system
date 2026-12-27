@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A15 AUDIT. Made by scripts from the lists of the A15 STUDY and the records of the AUDIT, and checked by Claude; ChatGPT's review is recorded in the Topic Completion Register, entry A15.
 **Date:** 2026-12-27
-**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: section 5 added (the breakdown of the count in LG-01 by file).
+**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: section 5 added (the breakdown of the count in LG-01 by file). Revision 3, 27-Dec-2026: TW-08 named in one row (PI-2 2.2, 238).
 **Purpose and scope:** The ledger that D-77 (A3) asks for: every file of A15, the parts of the two files that are not examined, and every point, UNKNOWN / NOT ESTABLISHED item and earlier item, with its treatment in the AUDIT and, where it is set aside in whole or in part, the ground.
 **Source:** The file list of the baseline trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`; the A15 STUDY and its thirteen evidence files at `17654586`; the Decision Register, D-76 and D-77.
 **Related documents:** `A15_AUDIT_2026-12-27.md`; `A15_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md` (FI) and the three files on inherited items (PI) of the STUDY.
@@ -616,7 +616,7 @@ RP-P008 is about readers that still expect the retired report. The dashboard's p
 | PI-2 2.2, 235 | A14 NC-33 | examined | 2 | – | EV-36 |
 | PI-2 2.2, 236 | A14 TE-30 | examined | 1 | – | – |
 | PI-2 2.2, 237 | A16 CW-13 | set aside | – | D1 | – |
-| PI-2 2.2, 238 | A16 CW-16 | in part, new look | 9 | D1 | section 12.3, TW-31, SM-05 |
+| PI-2 2.2, 238 | A16 CW-16 | in part, new look | 9 | D1 | section 12.3, TW-08, TW-31, SM-05 |
 | PI-2 2.2, 239 | A16 CW-20 | set aside | – | D1 | – |
 | PI-2 2.2, 240 | A16 SD-02 | in part | 9 | D1 | – |
 | PI-2 2.2, 241 | A16 SD-09 | examined | 8 | – | – |

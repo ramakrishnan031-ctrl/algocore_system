@@ -105,7 +105,7 @@ test_g2b2_screens.py|older pages|DP-S133
 test_global_table_rule.py|one rule for fixed table heads|DP-S133
 test_b1_typography_floor.py|smallest letter size|DP-S133
 test_s1011_chart_labels.py|labels of the curves of screens 10 and 11|DP-S133
-test_b3_b4_spec_decisions.py|two open questions of the page plan|DP-S134
+test_b3_b4_spec_decisions.py|two points of the page plan: one confirmed (B4), one blocked (B3)|DP-S134
 test_closure_screens04_08.py|closing checks of screens 04 to 08|DP-S134
 test_screen02_dashboard.py|screen 02|DP-S135
 test_screen03_strategies.py|screen 03|DP-S136
@@ -148,7 +148,7 @@ a.raw(f"| **49 files** | **{tot:,}** | **{tt:,}** | | |")
 a.h("### 3.1 The behaviour that the tests ask for")
 N("DP-S132", "Intent, frame and safety: a write to the database must fail; the dashboard's environment holds no broker package; no page loads anything from outside; a caller without a login is refused except at the named addresses. Adequacy is not assessed (D-07).")
 N("DP-S133", "Intent, shared pieces: the state of a stage follows its count; a hard stop wins over everything; an older page may gain fields but lose none; one rule for table heads (Rama, 02-Sep-2026).")
-N("DP-S134", "OPEN QUESTION, recorded in `test_b3_b4_spec_decisions.py` L1 and `test_closure_screens04_08.py` L314: the \"RR Damage %\" of screen 07 is blocked, because the name in the page plan fits one stored value (`rr_damage_pct`) and the calculation another (`rr_degradation_pct`); it waits for Rama's ruling and a join of data.")
+N("DP-S134", "OPEN QUESTION, recorded in `test_b3_b4_spec_decisions.py` L33-60 and `test_closure_screens04_08.py` L314: the \"RR Damage %\" of screen 07 is blocked, because the name in the page plan fits one stored value (`rr_damage_pct`) and the calculation another (`rr_degradation_pct`); it waits for Rama's ruling and a join of data.")
 N("DP-S135", "Intent, screen 02: recent events come from the trading events, not from `system_events` (HISTORICAL: on 18-Aug-2026 that table held four kinds of events only); a burst of signals may not fill the panel; the time of a service is its own change of state, never the clock of the page; unknown stays unavailable; a zero is neutral.")
 N("DP-S136", "Intent, screen 03: 16 strategies in 12 families; a download exists although the shared button is off; the remaining capital per row uses the shared intraday amount and cannot be added over the rows (named there as known, L521-545); a share that is not set is never shown as zero.")
 N("DP-S137", "Intent, screens 04 to 06: \"Total Orders\" = filled orders (ruling of 12-Aug-2026); without a price source, price, unrealised result and current R must read unavailable, never zero; the second stop and target column is the order that stands at the broker, because the filled price is empty on every order (HISTORICAL claim); positions without a price are counted, not hidden; the dialog for closing cannot act; login, logout and one address for controls are the only ones that receive something.")

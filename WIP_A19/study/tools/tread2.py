@@ -32,7 +32,7 @@ def walk(body,ind):
         elif isinstance(b,ast.With): h='with '+', '.join(ast.unparse(i) for i in b.items)
         else: h='try'
         em(b.lineno,ind,re.sub(r'\s+',' ',h)+':'); walk(b.body,ind+1)
-        for x in getattr(b,'handlers',[]): em(x.lineno,ind,'except '+(ast.unparse(x.type) if x.type else '')+':'); walk(x.body,ind+1)
+        for x in getattr(b,'handlers',[]): em(x.lineno,ind,'except '+(ast.unparse(x.type) if x.type else '')+(' as '+x.name if x.name else '')+':'); walk(x.body,ind+1)
         if getattr(b,'orelse',[]): em(b.orelse[0].lineno,ind,'else:'); walk(b.orelse,ind+1)
         if getattr(b,'finalbody',[]): em(b.finalbody[0].lineno,ind,'finally:'); walk(b.finalbody,ind+1)
 for f in args:

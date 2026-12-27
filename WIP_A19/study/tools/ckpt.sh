@@ -1,4 +1,5 @@
 #!/bin/bash
+export PYTHONDONTWRITEBYTECODE=1
 # ckpt.sh "message": scan the A19 drafts, notes and tools, commit and push them to wip/a19-topic (never merged; D-17), copy to the project folder.
 set -e
 R=/home/user/a19; W=$R/WIP_A19; P=/mnt/project-files/a19/study

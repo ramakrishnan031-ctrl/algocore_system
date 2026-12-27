@@ -27,7 +27,7 @@ All lines are at `970aabf3`. The snapshot holds no log, database, evidence file,
 
 ### 1.4 Method
 
-The seven steps of Document 08, section 6, inside the method of D-76, in the ten units of D-77 (A4), units 1 to 9 in order and unit 10 last. For each unit: the sources of the intent first; then every function, input, output and failure path against them; then the earlier records on the subject, searched before a finding was opened; then one record for each checked item with the fields of Document 04, section 5.4. Legacy texts that report a figure or an event of the machine are used as HISTORICAL only. Claude worked alone (D-77, D5) and saved each unit to the temporary branch `wip/a15-topic`, which is never merged (D-17).
+The seven steps of Document 08, section 6, inside the method of D-76, in the ten units of D-77 (A4), units 1 to 9 in order and unit 10 last. For each unit: the sources of the intent first; then every function, input, output and failure path against them; then the earlier records on the subject, searched before a finding was opened; then one record for each checked item with the fields of Document 04, section 5.4. Legacy texts that report a figure or an event of the machine are used as HISTORICAL only. Claude worked alone, without helpers (D-76, D4), and saved each unit to the temporary branch `wip/a15-topic`, which is never merged (D-17).
 
 ### 1.5 Results, labels and the KNOWN DEFECT rule
 
@@ -58,7 +58,7 @@ The 25 Python files examined hold @@N_FUNC@@ functions. A script compared each o
 
 @@T_COVER@@
 
-Section 3 of the coverage ledger says for each point and each UNKNOWN item where it is answered or why it is set aside; section 4 does the same for each of the 437 earlier items. Points that led to a check and to no ISSUE: @@NOISSUE@@.
+Section 3 of the coverage ledger says for each point and each UNKNOWN item where it is answered or why it is set aside; section 4 does the same for each of the 437 earlier items; the 286 include three that were looked at and have no side in A15's programs. Points that led to a check and to no ISSUE: @@NOISSUE@@.
 
 ### 2.3 Kinds of issues looked for (Document 04, section 5.3)
 

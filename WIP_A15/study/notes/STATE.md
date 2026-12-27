@@ -71,3 +71,7 @@ Gaps reported: 17.1 does not name CL-U011 and SP-U003; "This agrees with CT-S013
 - AUDIT, 27-Dec 13:15 IST: units 9 and 10 written (TW-01 to TW-38; XU-10, XU-30, XU-31); all 52 inherited rows marked A are answered (tools/inhcheck.py);
   quotes 165, 0 bad. No new finding for unit 10: that nobody notices when the probe or the disk monitor itself stops is A16 JR-11, JR-12.
   NEXT: tools/build_audit.py assembles AUDIT, intent sources and coverage ledger into audit/out/; then own check; then the package.
+13:27 IST 27-Dec-2026: AUDIT finished and packaged for ChatGPT's step-7 review: audit/out (three files), package in the project folder
+a15/audit/chatgpt_package (request, AUDIT, intent sources, ledger, exact diff eabbc34d from 3bacf1eb, tree 4bbd79a4; TCR 188th). Tools:
+audit/pkg_tools and /home/user/a15/auditpkg (build_audit_package.sh, make_request.py, commit_and_push_audit.sh, post_push_verify_audit.sh, vars.sh).
+NEXT: ChatGPT's two verdicts; card to Rama only after PASS; commit; post-push report; PUSH VERIFIED; combined issue sheet (KD-1, IC-01 to IC-06).

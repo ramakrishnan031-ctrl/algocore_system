@@ -1,0 +1,256 @@
+files 448, lines 145134, python 409
+group 1: files 5, lines 1137, files with tests 0, test functions 0, literal cases 0, with an uncounted parameter list 0
+group 2: files 4, lines 1194, files with tests 0, test functions 0, literal cases 0, with an uncounted parameter list 0
+group 3: files 33, lines 6810, files with tests 3, test functions 24, literal cases 27, with an uncounted parameter list 0
+group 4: files 31, lines 1666, files with tests 0, test functions 0, literal cases 0, with an uncounted parameter list 0
+group 5: files 15, lines 6163, files with tests 14, test functions 103, literal cases 105, with an uncounted parameter list 0
+group 6: files 354, lines 127909, files with tests 354, test functions 5752, literal cases 6007, with an uncounted parameter list 29
+group 7: files 1, lines 238, files with tests 1, test functions 17, literal cases 17, with an uncounted parameter list 0
+group 8: files 5, lines 17, files with tests 0, test functions 0, literal cases 0, with an uncounted parameter list 0
+test functions in files that pytest collects by name: 5896
+tests without a check in their own body: 114; of these with a check in a helper of the same file: 39
+
+## duplicates
+
+## not_collected
+tests/crash_test/test_fund_manager_edges.py: [103, 'test_double_release: defined inside a function']
+
+## name_problems
+
+## module_marks
+tests/unit/test_fix065_market_hours_guard.py: pytest.mark.skipif(_BASH is None, reason='no bash on PATH; the deploy guard is a bash script')
+
+## autouse
+tests/conftest.py: _block_real_data_store
+tests/conftest.py: _block_outbound_network
+tests/conftest.py: _block_real_artifact_dirs
+tests/conftest.py: _isolate_real_sentinels
+tests/unit/test_effect_telemetry.py: _clean_state
+tests/unit/test_instance_lock.py: _isolate_lock_file
+tests/unit/test_main.py: _restore_main_log
+tests/unit/test_main.py: _neutralize_effect_telemetry
+tests/unit/test_time_authority.py: _reset_time_authority
+
+## marks
+tests/unit/test_config_snapshotter.py:164 test_real_load_all_snapshots_one_row ('skipif', "pytest.mark.skipif(not _CONFIG_DIR.is_dir(), reason='repo config/ dir not present')")
+tests/unit/test_zerodha_login.py:163 test_save_token_file_is_owner_only ('skipif', "pytest.mark.skipif(sys.platform.startswith('win'), reason='C-4: POSIX permission bits are not enforced on Windows')")
+tests/unit/test_zerodha_login.py:199 test_save_token_tightens_preexisting_world_readable_file ('skipif', "pytest.mark.skipif(sys.platform.startswith('win'), reason='C-4: POSIX permission bits are not enforced on Windows')")
+
+## skip calls
+tests/crash_test/test_ct_harness_safety.py:122 pytest.skip('no live DB on this host')
+tests/crash_test/test_ct_harness_safety.py:142 pytest.skip('no live DB on this host')
+tests/crash_test/test_ct_harness_safety.py:239 pytest.skip('no live DB on this host')
+tests/crash_test/test_ct_harness_safety.py:127 pytest.skip('symlink creation not permitted on this host (needs privilege on Windows)')
+tests/crash_test/test_ct_harness_safety.py:149 pytest.skip('hardlink creation not supported on this host/filesystem')
+tests/unit/test_backup_retention.py:128 pytest.skip('symlinks not permitted in this environment')
+tests/unit/test_gui_secret_key.py:65 pytest.skip('Windows does not honour POSIX file modes; the VM is Linux')
+tests/unit/test_output_retention.py:182 pytest.skip('symlinks not permitted in this environment')
+
+## async
+
+## empty
+
+## constant or tuple asserts
+tests/unit/test_config_loader.py:648 test_missing_file_context_has_filename {'assert': 3, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_config_loader.py:666 test_config_missing_error_is_trading_system_error {'assert': 1, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_config_loader.py:771 test_config_schema_error_context_has_filename {'assert': 4, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_config_loader.py:792 test_config_schema_error_is_trading_system_error {'assert': 1, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_config_loader.py:1008 test_shadow_tracker_max_innings_out_of_range {'assert': 1, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_entry_gate.py:174 test_constructor_invalid_poll_interval {'assert': 2, 'constant_assert': 2, 'assert_False': 2}
+tests/unit/test_entry_gate.py:266 test_add_duplicate_raises {'assert': 2, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_events.py:161 test_dispatch_error_carries_context {'assert': 4, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_logger.py:219 test_debug_file_is_plain_text_not_json {'assert': 2, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_order_monitor.py:1311 test_fix052_non_terminal_transition_still_raises {'assert': 1, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_order_monitor.py:1560 test_fix158_different_invalid_still_raises {'assert': 1, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_order_placer.py:4609 TestFix07216388MarginRetry.test_fix072_16388_twice_marks_rejected {'assert': 5, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_order_placer.py:4644 TestFix07216388MarginRetry.test_fix072_other_rejection_no_retry {'assert': 3, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_phase18_batch1.py:22 test_fix083_bash_timeout_documentation {'assert': 1, 'constant_assert': 1, 'assert_True': 1}
+tests/unit/test_rate_limiter.py:375 test_fix060_shutdown_event_aborts_acquire {'assert': 3, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_rate_limiter.py:410 test_fix060_acquire_aborted_error_has_correct_context {'assert': 4, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_zerodha_adapter.py:2067 test_fix072_paper_mode_raises_error {'assert': 2, 'constant_assert': 1, 'assert_False': 1}
+tests/unit/test_zerodha_adapter.py:2079 test_fix072_broker_api_failure_propagates {'assert': 1, 'constant_assert': 1, 'assert_False': 1}
+
+## no check at all (own body and helpers of the same file)
+tests/core/test_config_validator.py:119 TestValidateAll.test_validate_all_passes_when_all_accessed
+tests/core/test_config_validator.py:141 TestValidateAll.test_validate_all_non_strict_warns_only
+tests/core/test_config_validator.py:159 TestValidateAll.test_validate_all_idempotent
+tests/core/test_config_validator.py:168 TestValidateAll.test_validate_all_disabled_is_noop
+tests/unit/test_alert_watcher.py:223 TestRunLoop.test_write_heartbeat_none_is_noop
+tests/unit/test_alert_watcher.py:226 TestRunLoop.test_write_heartbeat_unwritable_is_non_fatal
+tests/unit/test_clock_skew_probe.py:260 test_probe_config_validation_interval_must_be_positive
+tests/unit/test_cron_alerts.py:59 TestAlertPolicy.test_unconfigured_or_disabled_no_crash
+tests/unit/test_delivery_config_independence.py:408 test_t5_valid_variants_are_not_rejected
+tests/unit/test_eod_squareoff.py:885 test_restart_with_failed_log_row_logs_warning
+tests/unit/test_events.py:181 test_publish_with_no_subscribers_is_noop
+tests/unit/test_events.py:332 test_subscribe_accepts_valid_event_subclass
+tests/unit/test_events.py:451 test_async_dispatch_exception_does_not_raise_to_publisher
+tests/unit/test_evidence_contract.py:335 test_a_broken_critical_sink_still_does_not_raise
+tests/unit/test_evidence_contract.py:347 test_recorder_off_is_byte_identical
+tests/unit/test_fix128_circuit_breaker.py:349 TestForceCloseCircuitBreaker.test_force_close_no_callback_no_error
+tests/unit/test_fix129_order_state_validation.py:120 TestReconciliationStatusColumn.test_update_missing_order_id_is_noop
+tests/unit/test_fix130_eod_pre_alert.py:96 TestEodPreAlert.test_no_alert_when_notifier_is_none
+tests/unit/test_fix134_instrument_validation.py:121 TestRefreshAlert.test_no_notifier_no_crash
+tests/unit/test_fix134_instrument_validation.py:124 TestRefreshAlert.test_notifier_failure_silenced
+tests/unit/test_fix135_shadow_engine.py:198 TestTickSimulation.test_disabled_ignores_ticks
+tests/unit/test_fix180.py:180 TestKillSwitchExitAlertDedup.test_no_notifier_is_noop
+tests/unit/test_fund_manager.py:426 test_release_used_rejects_invalid_direction
+tests/unit/test_h7_strategy_cap_toctou.py:194 test_under_cap_allows
+tests/unit/test_h7_strategy_cap_toctou.py:226 test_other_strategy_not_counted
+tests/unit/test_instance_lock.py:313 TestAcquireInstanceLock.test_release_silent_when_no_lock
+tests/unit/test_instance_lock.py:316 TestAcquireInstanceLock.test_release_is_idempotent
+tests/unit/test_interactive_startup.py:217 test_confirm_paper_y_proceeds
+tests/unit/test_interactive_startup.py:223 test_confirm_live_y_proceeds
+tests/unit/test_invariant.py:64 test_valid_balances_no_pnl
+tests/unit/test_invariant.py:76 test_valid_balances_with_realized_loss
+tests/unit/test_invariant.py:89 test_valid_balances_realized_profit_ignored
+tests/unit/test_invariant.py:106 test_valid_zero_balances
+tests/unit/test_invariant.py:122 test_off_by_paise_passes
+tests/unit/test_invariant.py:217 test_negative_realized_pnl_allowed
+tests/unit/test_invariant.py:259 test_custom_tolerance_passes
+tests/unit/test_invariant.py:272 test_custom_tolerance_raises
+tests/unit/test_invariant.py:518 test_inv7_sub_paise_drift_does_not_raise
+tests/unit/test_invariant.py:539 test_inv7_half_paise_drift_passes
+tests/unit/test_invariant.py:583 test_inv7_negative_guard_ignores_sub_paise_negative
+tests/unit/test_invariant.py:634 test_fix005_minus_0_009_passes_with_tolerance_0_01
+tests/unit/test_main.py:459 TestHelpers.test_send_holiday_notification_missing_env_does_not_raise
+tests/unit/test_main.py:506 TestHelpers.test_alert_invalid_strategy_configs_failsafe_both_channels_raise
+tests/unit/test_main.py:602 TestCallbacks.test_log_kill_switch_event_no_exception
+tests/unit/test_mc8_async_hardkill.py:485 test_d4_shutdown_without_a_kill_switch_still_works
+tests/unit/test_migrations.py:377 test_signals_status_accepts_real_values
+tests/unit/test_ms3_step_timeout_bounds_caller.py:167 TestStepTimeoutBoundsTheCaller.test_shutdown_after_a_rotation_is_clean_and_idempotent
+tests/unit/test_ni4_delivery_count_caps_required.py:92 test_no_silent_3_or_5_anywhere_in_the_config_path
+tests/unit/test_no_real_data_store_from_tests.py:60 test_tmp_path_still_works
+tests/unit/test_no_real_data_store_from_tests.py:66 test_in_memory_still_works
+tests/unit/test_one_trade_per_symbol_direction.py:84 test_off_is_a_true_no_op_and_never_even_reads_the_store
+tests/unit/test_order_monitor.py:272 test_untrack_unknown_is_noop
+tests/unit/test_paper_gtt_triggers.py:162 test_live_mode_is_untouched
+tests/unit/test_phase17_batch3.py:15 test_fix079_hollow_tick_discarded
+tests/unit/test_phase17_batch3.py:103 test_fix082_reset_pnl_defensive_guard
+tests/unit/test_phase4_trade_type_gate.py:104 test_signal_processor_trade_type_mismatch_gets_distinct_label
+tests/unit/test_rate_limiter.py:401 test_fix060_shutdown_event_none_uses_normal_sleep
+tests/unit/test_shadow_tracker.py:885 test_eod_disabled_no_op
+tests/unit/test_shadow_tracker.py:1079 test_on_tick_unknown_token_no_crash
+tests/unit/test_shadow_tracker.py:1092 test_on_tick_no_cache_no_crash
+tests/unit/test_slice2_strategy_control.py:324 TestGate.test_disabled_strategy_rejected_at_process_one
+tests/unit/test_slice2_strategy_control.py:333 TestGate.test_master_intraday_blocks_delivery_at_process_one
+tests/unit/test_slice2_strategy_control.py:358 TestGate.test_continue_from_gate_rejects_disabled
+tests/unit/test_slice2_strategy_control.py:405 TestGate.test_parity_gate_identical_paper_and_live
+tests/unit/test_slippage_recorder.py:265 test_recorder_never_raises_on_store_failure
+tests/unit/test_sr_detector_observer.py:125 test_observe_never_raises_even_if_store_write_fails
+tests/unit/test_sr_detector_observer.py:208 test_seam_noop_when_detector_none
+tests/unit/test_strategies.py:246 test_validate_strategy_invalid_file_raises_config_schema_error
+tests/unit/test_strategies.py:258 test_validate_strategy_missing_file_raises_config_schema_error
+tests/unit/test_strategies.py:283 test_load_all_strategies_corrupt_file_raises_error
+tests/unit/test_strategies.py:345 test_get_strategy_missing_name_raises_config_missing_error
+tests/unit/test_strategies.py:371 test_scan_webhook_map_missing_strategy_raises_error
+tests/unit/test_strategies.py:518 test_loader_empty_dir_raises_error
+tests/unit/test_v3_chain.py:263 TestObserve.test_observe_never_raises_on_full_queue
+tests/unit/test_webhook_receiver.py:1478 test_fix011_update_heartbeat_unknown_symbol_noop
+
+## same body in more than one test (4+ lines)
+tests/unit/test_fix134_ws_reconnect.py:34 TestReconnectHardening.test_noreconnect_triggers_soft_kill == tests/unit/test_fix134_ws_reconnect.py:150 TestReconnectHardening.test_fix189_noreconnect_no_market_windows_failsafe_escalates
+tests/unit/test_healthcheck_server.py:113 TestHealthTgtRetry.test_no_provider_omits_check == tests/unit/test_healthcheck_server.py:240 TestHealthDaemonLiveness.test_no_provider_backward_compatible
+tests/unit/test_quality_scorer.py:179 test_all_steps_missing_score_zero_low_not_passed == tests/unit/test_quality_scorer.py:316 test_fix042_all_steps_missing_returns_zero
+tests/unit/test_v3_watchlist_capture.py:39 test_level_is_max_high_of_20_before_breakout == tests/unit/test_v3_watchlist_capture.py:46 test_level_ignores_breakout_day_and_later
+
+## same file name in more than one folder
+
+## A18 files named
+tests/unit/test_eod_lifecycle_pipeline_aware.py: ['allocation/portfolio_allocator.py'] tests=23
+tests/unit/test_evidence_contract.py: ['allocation/models.py'] tests=84
+tests/unit/test_forward_shadow.py: ['v3_chain/forward_shadow.py'] tests=5
+tests/unit/test_forward_shadow_empty_day.py: ['scripts/forward_shadow_record.py'] tests=4
+tests/unit/test_market_regime.py: ['regime/__init__.py', 'regime/models.py', 'regime/runner.py'] tests=13
+tests/unit/test_n907_forward_shadow_encoding.py: ['scripts/forward_shadow_record.py', 'scripts/forward_shadow_record.py'] tests=8
+tests/unit/test_portfolio_allocator.py: ['allocation/__init__.py', 'allocation/models.py', 'allocation/ranker.py'] tests=19
+tests/unit/test_v3_chain.py: ['v3_chain/models.py', 'v3_chain/runner.py', 'v3_chain/score.py', 'v3_chain/truncate.py'] tests=20
+tests/unit/test_v3_hardgate_parity.py: ['scripts/v3_hardgate_parity_recompute.py'] tests=8
+tests/unit/test_v3_pb01_e2e.py: ['v3_chain/pb01_entry.py', 'v3_chain/pb01_runner.py', 'v3_chain/watchlist_capture.py'] tests=1
+tests/unit/test_v3_pb01_entry.py: ['v3_chain/pb01_entry.py'] tests=9
+tests/unit/test_v3_pb01_gates_score.py: ['v3_chain/score.py'] tests=18
+tests/unit/test_v3_pb01_runner.py: ['v3_chain/pb01_entry.py', 'v3_chain/pb01_runner.py'] tests=5
+tests/unit/test_v3_watchlist_capture.py: ['v3_chain/watchlist_capture.py'] tests=9
+
+## D-77 files named
+tests/integration/test_full_signal_flow.py: ['reports/daily_report.py'] tests=7
+tests/unit/test_agy_runner.py: ['scripts/agy_runner.py'] tests=17
+tests/unit/test_control_tower_phase1d.py: ['reports/daily_report.py'] tests=8
+tests/unit/test_cron_officer.py: ['reports/daily_report.py'] tests=16
+tests/unit/test_daily_report.py: ['reports/daily_report.py'] tests=66
+tests/unit/test_daily_trade_review.py: ['reports/daily_trade_review.py', 'reports/daily_trade_review.py'] tests=53
+tests/unit/test_e1_report_config_dir.py: ['reports/daily_report.py'] tests=5
+tests/unit/test_fix133_trade_journal.py: ['scripts/trade_journal.py'] tests=5
+tests/unit/test_fix136_batch9.py: ['reports/daily_report.py'] tests=39
+tests/unit/test_fix137_batch10.py: ['reports/daily_report.py', 'scripts/generate_screened_stocks_csv.py'] tests=12
+tests/unit/test_fix142_final_cleanup.py: ['scripts/gemini_log_review.py'] tests=21
+tests/unit/test_gemini_log_review_hardening.py: ['scripts/gemini_log_review.py'] tests=6
+tests/unit/test_gemini_premarket_brief.py: ['scripts/gemini_premarket_brief.py'] tests=25
+tests/unit/test_gemini_trade_coach.py: ['scripts/gemini_trade_coach.py'] tests=18
+tests/unit/test_gemini_weekly_patterns.py: ['reports/weekly_patterns/patterns_2026-06-03.md', 'scripts/gemini_weekly_patterns.py'] tests=17
+tests/unit/test_generate_screened_csv_readonly.py: ['scripts/generate_screened_stocks_csv.py'] tests=3
+tests/unit/test_gui_secret_key.py: ['ops_dashboard/backend/app.py'] tests=6
+tests/unit/test_integration_screened_csv_15jul.py: ['scripts/generate_screened_stocks_csv.py'] tests=1
+tests/unit/test_reconciler_co_refusal.py: ['reports/daily_trade_review.py'] tests=12
+tests/unit/test_reconciler_product_filter.py: ['reports/daily_trade_review.py'] tests=13
+tests/unit/test_signal_status_classification.py: ['reports/daily_trade_review.py', 'reports/signal_status.py'] tests=17
+
+## python files that name no production file
+run_tests.py tests=0
+scripts/test_webhook.py tests=0
+tests/crash_test/__init__.py tests=0
+tests/crash_test/ct143_afternoon_inject.py tests=0
+tests/crash_test/test_ct_guard_invariant.py tests=5
+tests/integration/__init__.py tests=0
+tests/unit/test_fix128_daily_loss_sequence.py tests=8
+tests/unit/test_load_test_signals.py tests=20
+tests/unit/test_real_artifact_dir_guard.py tests=11
+
+## production Python files named by no test file of A19 (imports, patches, named paths)
+allocation/window_buffer.py
+broker/__init__.py
+data/__init__.py
+ops/__init__.py
+ops/control_tower/__init__.py
+ops/control_tower/cli.py
+ops/control_tower/status.py
+orders/__init__.py
+regime/engine.py
+reports/__init__.py
+reports/style_constants.py
+screening/__init__.py
+scripts/__init__.py
+scripts/approve_ssh_keys.py
+scripts/backup_restore_drill.py
+scripts/cron_watchdog.py
+scripts/disk_monitor.py
+scripts/find_symbol_aliases.py
+scripts/gemini_watchman.py
+scripts/preflight/__init__.py
+scripts/request_copy.py
+scripts/sr_corp_action_spotcheck.py
+scripts/v3_shadow_soak_report.py
+signals/__init__.py
+sr_detector/detector.py
+strategies/__init__.py
+utils/__init__.py
+v3_chain/__init__.py
+production Python files compared: 232; object patches checked: 226; dotted imports and patches checked: see modules
+
+## uses (groups 3, 5, 6, 7): total / files
+except_pass: 18 / 6
+fake_classes: 194 / 95
+mock_objects: 1454 / 113
+mock_with_spec: 155 / 17
+mp_other: 20 / 7
+mp_setattr: 249 / 54
+patch: 528 / 55
+read_text: 181 / 74
+reads_clock: 411 / 117
+real_store: 446 / 127
+simplenamespace: 244 / 64
+skip_call: 8 / 4
+sleep: 111 / 36
+source_text: 67 / 34
+sqlite_connect: 36 / 17
+subprocess: 37 / 21
+threads: 48 / 32

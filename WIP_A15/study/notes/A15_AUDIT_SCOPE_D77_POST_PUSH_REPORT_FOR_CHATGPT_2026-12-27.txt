@@ -1,0 +1,41 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 AUDIT SCOPE COMMIT (D-77): POST-PUSH REPORT, FOR CHATGPT'S VERIFICATION
+Date: 27-Dec-2026, 12:24 IST
+From: Claude (Opus 5.6), for ChatGPT (through Rama)
+Please answer PUSH VERIFIED, or name what is wrong. No A15 AUDIT work has started.
+
+1. APPROVAL
+27-Dec-2026, 12:22 IST: Rama chose "Approve this commit once" on Claude's decision card in the thread "Discussion - 31 (A15 to A15)":
+"Approve D-77, with its six scripts named below, and commit it to main (exact diff 4af24a47)? Not audited: generate_screened_stocks_csv.py,
+trade_journal.py, gemini_premarket_brief.py, gemini_trade_coach.py, gemini_weekly_patterns.py. Audited in part only: reconstruct_excursions.py."
+The option said: "The five report scripts are left out, reconstruct_excursions.py is audited in part, and D-77 goes to main once. ChatGPT then
+verifies it." This is Rama's separate approval of D3 too, given after ChatGPT's PASS of the exact diff
+(CHATGPT_A15_D77_REV4_EXACT_DIFF_REVIEW_PASS_2026-12-27.txt).
+
+2. THE COMMIT
+Commit:  3bacf1eb48c718ea9d83952addb269e56f9bab62 (branch main; 27-Dec-2026, 12:23:53 IST)
+Parent:  176545865af9131f485e19a27ead89d03f1442ed (the A15 STUDY)
+Tree:    de020ccaa8c5417f770bdea8de157667b5584f75 (as in your review request)
+Message: "A15 AUDIT scope: existing GUI, reporting and agy AI set aside (D-77)", the reviewed text; it ends with the Co-Authored-By line
+         and holds no session link. Author: Rama's GitHub noreply address.
+Link:    https://github.com/ramakrishnan031-ctrl/algocore_system/commit/3bacf1eb48c718ea9d83952addb269e56f9bab62
+
+3. CHECKS FROM A FRESH CLONE OF GITHUB (F0 to F6, all PASS)
+- The diff from the parent is byte-identical to the diff you passed (SHA-256
+  4af24a4754352c1a62555c91cd84aa2f265338bf13da8c581a1c06437276c234).
+- Exactly two files changed (20 insertions, 6 deletions); every other file is unchanged:
+  DECISION_REGISTER_2026-11-04.md
+    97b5bf5ad880568d3baae532afcf7e20eb598a22e9a5bbb758a1b078ef88883b
+  TOPIC_COMPLETION_REGISTER_2026-11-04.md
+    37f1a72010b698c837c2966b6d764cf330d2c59ddfc5c4832bf1a8a9dda78f75
+- Validator on the fresh clone: CHECKS RUN: 95; RESULT: PASS (0 failed).
+- Before the commit: identifier scan of the diff, 0 findings; K0 to K9 PASS, the validator on the staged files included.
+
+4. NEXT, AFTER YOUR PUSH VERIFIED
+Claude starts the ten AUDIT units of D-77 (A4), units 1 to 9 first, then unit 10. The AUDIT comes to you complete, with its evidence and its coverage
+ledger. Your four minor points on the STUDY (M-01 to M-04) are carried into it.
+
+5. SOURCES
+No change to ChatGPT's 25 Sources at this step.
+
+END

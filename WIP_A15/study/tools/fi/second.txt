@@ -6,7 +6,7 @@ DST | all
 WMU | all
 DTR | all
 SST | all
-DRP | 4-24, 120-210, 337-404, 411-666, 700-735, 1421-1492, 1545-1600, 1660-1690, 1822-1930
+DRP | 4-24, 49, 53, 83, 120-210, 337-404, 411-666, 673-792, 799-1046, 1053-1226, 1233-1370, 1377-1492, 1499-1769, 1822-1930
 AGY | all
 WMN | all
 GLR | all
@@ -42,9 +42,9 @@ VOP | 1-71, 77-145
 VCA | 100-327
 VTL | 160-230, 290-292, 358-388, 411, 414, 417-420, 553-602, 659-664, 666-719
 VSL | 14-17, 46-59, 70-106, 205-232, 322-324, 329, 345-347, 356-357, 366-370, 403, 435-438, 443-463, 529-535, 594-610
-VAU | 24-27, 69-94, 97-108, 270-290, 374, 436-463, 479-500, 510, 559, 603, 606-619
+VAU | 24-27, 69-94, 97-108, 270-290, 314-320, 374, 390, 436-463, 479-500, 510, 559, 603, 606-619
 VCV | 1-53, 56-62, 100-147, 357-361, 496-510, 640-700, 712-718, 747, 758, 804-805, 825-832
-VSH | 32-44, 69-71, 90-92, 115-117, 333-361, 368-445, 451-627, 630-653, 682-693, 696-713, 818-873, 912, 989-1006, 1032-1124
+VSH | 32-44, 69-71, 90-92, 115-117, 333-361, 368-445, 451-627, 630-653, 682-693, 696-713, 723-729, 818-873, 912, 989-1006, 1032-1124
 GTC | all
 GDI | all
 CVS | all
@@ -67,10 +67,10 @@ ACA | 14-16
 ADB | 20-53
 APL | 14-16
 ARC | 25-65, 68-93, 108-171, 174-302, 305-321, 324-341
-AST | 21-23, 28-33, 38-57
+AST | 6, 21-23, 28-33, 38-57
 ASY | 28-52, 55-67, 70, 72-99, 104-122, 127-141
-ATR | 32-85, 90-102, 105-136, 141-169, 174-181, 203-220, 223-238, 263-264, 276-302, 320, 332-368, 378, 381-393, 473-474, 480-542, 579-613
-CRON | 33-34, 96-97
+ATR | 32-85, 90-102, 105-136, 141-169, 174-181, 203-220, 223-238, 263-264, 276-302, 320, 332-368, 378, 381-393, 473-474, 480-542, 571, 579-613
+CRON | 15-16, 24-25, 27-28, 30-31, 33-34, 36-40, 48-49, 69-70, 75-76, 81-85, 93-94, 96-97, 106, 111-112, 114-115, 117-118, 123-124, 129-130, 132-133, 135-136, 138-139, 144-145, 147-148
 VSB | 17-62
 VFR | 5
 VAP | 177-187, 243-271, 274-288, 291-304, 500-599, 605-640
@@ -78,4 +78,46 @@ VSC | 38-50, 53-108
 VEA | 27, 99-100, 172-192, 352-361, 591-636, 732, 775-784
 VSA | 134-150, 153-173, 468-482, 493-497
 VHO | 22-33, 97-102, 141-147, 150-155, 214-227, 261-265, 296-298, 576-597, 600-611
-VSN | 122-123, 125-128, 130-149, 270-272, 301-303, 345-362, 482-495, 550-552, 562-574
+VSN | 122-123, 125-128, 130-149, 171, 270-272, 301-303, 345-362, 482-495, 550-552, 562-574
+ops_dashboard/frontend/templates/positions.html | 378-379, 547-549, 596-608, 688-698, 727-731, 765-768, 849, 861-868
+ops_dashboard/frontend/templates/trade_explorer.html | 48-53, 422-440, 447-448, 637-638, 672-679
+ops_dashboard/frontend/templates/services.html | 182, 297-311, 316-337, 481, 627, 639-655, 676-677
+ops_dashboard/tests/test_screen12_system_health.py | 312-320
+ops_dashboard/frontend/templates/components.html | 166-168
+ops_dashboard/docs/G5_REDESIGN_PHASE_B.md | 373
+ops_dashboard/frontend/templates/controls.html | 11, 38-44, 100-103, 125, 141, 197-200, 247, 265, 452, 459, 577-598, 611-622
+ops_dashboard/tests/test_capacity.py | 51-53, 56, 120
+ops_dashboard/docs/G2a_capacity_inventory.md | 278
+ops_dashboard/frontend/templates/base.html | 45, 149
+ops_dashboard/frontend/templates/execution.html | 57, 462, 537-541, 608, 632-633
+ops_dashboard/frontend/templates/slippage.html | 453, 533
+ops_dashboard/frontend/templates/holdings.html | 15-20, 470-476, 481-483, 515, 616-618, 655-672, 734-739
+ops_dashboard/frontend/templates/scanner_attribution.html | 11-25, 437-440, 478
+ops_dashboard/frontend/templates/strategy_health.html | 332-365, 480
+ops_dashboard/frontend/templates/strategy_ranking.html | 306
+ops_dashboard/frontend/templates/capital_risk.html | 212, 242, 354, 541-543, 565, 595-597, 702-712, 734-745, 809-813, 901-903, 924-937
+ops_dashboard/frontend/templates/audit.html | 117, 237-245, 424, 469-501, 507-517
+ops_dashboard/frontend/templates/trade_logs.html | 579-586, 588-592, 663-665
+ops_dashboard/frontend/templates/logs.html | 556-559, 563-567, 609-616, 669-672
+ops_dashboard/frontend/templates/pnl_analytics.html | 376, 527-529
+ops_dashboard/frontend/templates/dashboard.html | 78, 103-105, 211-228, 231-233, 323, 363-378
+ops_dashboard/frontend/templates/capacity.html | 22
+ops_dashboard/frontend/templates/strategies.html | 8-9, 44-53, 116-123, 138-143, 260-265, 271-275, 308, 319-326, 330-335, 338-344, 354-356, 476, 546
+ops_dashboard/frontend/templates/signals.html | 50-56, 123, 198-201, 269, 289-293, 353-355, 401-416, 492, 545-548
+ops_dashboard/frontend/templates/orders.html | 286-287, 399, 401-409, 436, 438, 490-493, 561-577, 614-617
+ops_dashboard/frontend/templates/live_activity.html | 41, 299-301, 450-452, 486-501, 645-654, 813-819, 831-837
+ops_dashboard/frontend/templates/config.html | 61-64, 290-292, 505
+ops_dashboard/frontend/templates/reports.html | 19
+ops_dashboard/frontend/templates/risk.html | 42-47
+ops_dashboard/frontend/templates/pnl.html | 31, 47-48
+ops_dashboard/docs/redesign/01_login_asset_spec.md | 36-42
+ops_dashboard/docs/redesign/01_login_gap.md | 8-18
+ops_dashboard/docs/redesign/04_signals_asset_spec.md | 33-68
+ops_dashboard/tests/test_g5a_components.py | 1
+ops_dashboard/tests/test_b3_b4_spec_decisions.py | 33-60
+ops_dashboard/tests/test_closure_screens04_08.py | 314
+ops_dashboard/tests/test_screen21_scanner_attribution.py | 281
+ops_dashboard/frontend/templates/login.html | 120
+ops_dashboard/tests/test_isolation.py | 80
+REG | 183-197, 212-229, 292-305, 320-358, 374-388, 424-452, 485-498, 516-589, 603-617, 641-698, 713-740
+MAIN | 1661, 2178, 2260, 3002, 3131, 3257-3279, 3297, 3622, 3927-3944, 4066-4071, 4074-4082

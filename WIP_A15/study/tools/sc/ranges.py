@@ -3,6 +3,7 @@ import sys,re,subprocess
 sys.path.insert(0,"/home/user/a15/study/tools/fi")
 import cites15 as c
 out=subprocess.run([sys.executable,"-B","/home/user/a15/study/tools/sc/chk.py",*sys.argv[1:],"-a"],capture_output=True,text=True).stdout
+A15=set(x.strip() for x in open("/home/user/a15/study/tools/a15_paths_from_index.txt"))
 P="/home/user/a15/study/tools/fi/second.txt"
 got={}; prev=None; gap=False
 for l in out.split("\n"):
@@ -10,7 +11,10 @@ for l in out.split("\n"):
     m=re.match(r"   (\S+?):(\d+)  ?",l) or re.match(r"   (\S+?):(\d+)$",l)
     if not m: prev=None; gap=False; continue
     k,n=m.group(1),int(m.group(2))
-    if k not in c.SH: prev=None; continue
+    if k not in c.SH:
+        q=c.full(k)
+        if q.startswith(("NOT","AMB")) or q not in A15: prev=None; continue
+        k=q
     s=got.setdefault(k,set())
     if gap and prev and prev[0]==k and n>prev[1]: s.update(range(prev[1],n))
     elif prev and prev[0]==k and 0<n-prev[1]<=2: s.update(range(prev[1],n))

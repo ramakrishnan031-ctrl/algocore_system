@@ -5,10 +5,10 @@ intent: best and worst price "during trade" for each closed trade (IS-064); the 
 path: RXC L160-162, L314-327; `scripts/fetch_daily_candles.py` L114-127; `core/state_store.py` L2132-2146.
 actual: FACT: only the day of the entry and the day of the exit are looked at. The job of 15:40 fetches a share only on a day with a processed signal for it. INTERPRETATION: so for a position held for days there are as a rule no candles of the days between; the store then works with the first and the last day, the row is written, the trade counts as WRITTEN and the run as OK.
 evid: SP-S162, SP-S204.
-result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION; HISTORICAL. (a) the step that ensures the candles exists; (b) it never looks at another day; (c) delivery trades are declared; (d) every source found speaks of the whole trade.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION; HISTORICAL. (a) the step that ensures the candles exists; (b) a day in between that has no candles is never looked at; (c) delivery trades are declared; (d) every source found speaks of the whole trade.
 impact: the stored best and worst price of delivery trades can be wrong without a sign, and they are meant for judging exits and targets. Whether such a trade was stored: UNKNOWN.
 owner: A15 (the run); A11 (the meaning and use of the values)
-xref: A05 DC (the scope of the daily job).
+xref: A05 DC-02 (the daily candle job, kept).
 rama: not needed
 @@ISSUE XR-02 | latent | One stored candle makes a day complete, and a gap in the candles is called a trade shorter than a minute
 area: the classes of the excursion run and its record.

@@ -20,7 +20,7 @@ evid: SP-S133.
 result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, the text itself sets the line at 80 %.
 impact: a daily warning without a message teaches the reader to pass it over. The list of expected alarms does not name it. Whether it came each day is UNKNOWN.
 owner: A15
-xref: A14 (the message itself).
+xref: MD-31.
 rama: not needed
 @@ISSUE MD-03 | minor | The stored size of the database leaves out the second database
 area: `db_size_mb` (CMB).
@@ -29,10 +29,10 @@ intent: "DB size" of the system (IS-057); since 14-Jun-2026 candles and metrics 
 path: CMB L84-92, L137.
 actual: FACT: only the trading database and its write-ahead file are measured. The candles, the table that grows fastest by its own comment, are not in the number.
 evid: SP-S131.
-result: ISSUE, minor. FACT.
+result: ISSUE, minor. FACT. KNOWN DEFECT considered: (a) fails, no step for the second database.
 impact: the growth of the larger data is not in the metrics; the disk monitor still sees the whole disk.
 owner: A15
-xref: A03 hand-over to A15 (AUDIT L3519); TW (the tower's two sizes).
+xref: A03 hand-over to A15 (AUDIT L3519); TW-35.
 rama: not needed
 @@ISSUE MD-04 | minor | A day without a usable value is stored as 0, and a day without any sample ends as a success
 area: the daily summary (CMB).
@@ -41,7 +41,7 @@ intent: daily figures of the metrics (IS-057).
 path: CMB L190-206, L228-247, L318-330.
 actual: FACT: values below 0 are dropped; when none is left, mean, highest and 95 % value are stored as 0. Without a sample no row is written, the run ends with 0 and a heartbeat SUCCESS; only a log line that is not printed says so.
 evid: SP-S132, CL-S094.
-result: ISSUE, minor. FACT.
+result: ISSUE, minor. FACT. KNOWN DEFECT considered: (d) fails, no source says what such a day should store.
 impact: 0 % load reads like a measured value; five-minute samples that failed for a whole day are not reported by their summary.
 owner: A15
 xref: A17 DD-02 (-1 stored as if measured); A16 JR-05, JR-12.
@@ -49,9 +49,9 @@ rama: not needed
 @@MATCH MD-30 | A sample every five minutes with a time stamp of India, and one summary row for each day | IS-057, IS-058 | CMB L131-170, L226-250; REG L320-334, L603-617 | as described; the declared time of the summary is 16:16, the docstring names 16:00 | A03 Y-25, A16 SD-13
 @@MATCH MD-31 | The share of the disk comes from the standard library, and its drift test stays switched off because the disk monitor owns that alarm | IS-060 | CMB L120-128, L281-288 | as described | -
 @@MATCH MD-32 | A holiday is skipped under the name of the job that ran; a run by hand is not skipped | IS-061 | CMB L336-355 | as described; real runs write a third name (A16 JR-12) | A16 JR-12
-@@MATCH MD-33 | The disk monitor warns from 75 % and is critical from 86 %, each hour, and cleans only when critical | IS-062 | DSM L32-34, L63-101, L203-208 | as described; the alert is repeated each hour, and its figure is the one before the cleaning | -
-@@MATCH MD-34 | The cleaning takes no database and no file of the last two days | IS-062 | DSM L104-135 | as described; the oldest tenth goes each hour as long as the disk stays critical, whatever fills it | A03 G-53, G-20
-@@INH A03 G-20 | confirmed: a file that vanishes ends the run without its alert, and no name of a removed file is kept | DSM L141-152, L190-201
+@@MATCH MD-33 | The disk monitor warns from 75 % and is critical from 86 %, each hour, and cleans only when critical | IS-062 | DSK L32-34, L63-101, L203-208 | as described; the alert is repeated each hour, and its figure is the one before the cleaning | -
+@@MATCH MD-34 | The cleaning takes no database and no file of the last two days | IS-062 | DSK L104-135 | as described; the oldest tenth goes each hour as long as the disk stays critical, whatever fills it | A03 G-53, G-20
+@@INH A03 G-20 | confirmed: a file that vanishes ends the run without its alert, and no name of a removed file is kept | DSK L141-152, L190-201
 @@INH A03 D-07 | confirmed: the sample writes into both databases every five minutes of the trading day | CMB L153-168, L326
 @@INH A03 D-09 | confirmed: with `--db` the heartbeat still goes to the usual database | CMB L60, L326
 @@INH A03 Y-08 | confirmed: the lowest value is worked out and not stored | CMB L203, L228-247

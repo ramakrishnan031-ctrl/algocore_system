@@ -11,9 +11,11 @@ owner: A15; A05 (candles)
 xref: A03 U-15 (the missing table, kept); A16 JR-05 (SUCCESS without a result); A05-54.
 rama: not needed
 @@UNKNOWN CC-10 | Whether the check ever compared a candle, and what it reported
-question: SP-U001, for this program only.
-found: no report of it is in the snapshot. A text of 15-Jun-2026 asks for a look at the live database for the table and names no result (IS-041).
-missing: the reports of `reports/integrity/`, the machine's database.
+area: the candle check (GDI); runtime evidence.
+intent: a daily comparison (IS-039).
+path: GDI L262-345.
+actual: UNKNOWN / NOT ESTABLISHED: no report of it is in the snapshot. A text of 15-Jun-2026 asks for a look at the live database for the table and names no result (IS-041).
+evid: SP-U001 (its part on this program), SP-S072. Missing: the reports of `reports/integrity/`, the machine's database.
 owner: A15
 xref: A14 TE-10, A03 U-15.
 @@MATCH CC-30 | The sample: up to five different symbols from the day's trades, drawn at random; none gives code 3 | IS-039 | GDI L84-96, L264-272 | as described. The symbols drawn stand in the report. Trades with another end state than CLOSED are left out (A07 SL-12) | A07 SL-12

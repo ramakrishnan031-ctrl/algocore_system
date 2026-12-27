@@ -24,7 +24,7 @@ xref: A09 RE-02 and A09-Q-07 (open for Rama, unchanged); A03 P-14.
 rama: not needed; A09-Q-07 stays open.
 @@ISSUE SM-03 | - | An evening report with warnings goes out as "System Manager EOD — clean", and three of its warnings concern files that nothing declared is sure to make
 area: check 3 and the title of the message (SYM).
-cat: text against code; weakness (warnings that lose their meaning)
+cat: intended against actual; weakness (warnings that lose their meaning)
 intent: "0 = clean; 2 = warnings only" (IS-068); the level is chosen by the content (IS-072). HISTORICAL. A note of 01-Aug-2026 calls the test for the two watchman files "A CHECK FOR AN ARTIFACT NOBODY PRODUCES" (IS-071).
 path: SYM L404-413, L1286-1292, L1337-1349.
 actual: FACT: the title is "clean" and the level INFO whenever there is no violation. So a failed job, a missing copy of the database, alerts that nobody has fetched, or a check that broke off itself, all arrive as "clean". FACT: the workbook of the retired report is still expected (A16 SD-12). The other two files are written by the watchman only, and whether it worked on any day is UNKNOWN (SP-U003); the note records them as missing on three days.
@@ -36,22 +36,22 @@ xref: A16 SD-12 (the retired report, kept); CC-01 (the same pattern in the candl
 rama: not needed
 @@ISSUE SM-04 | latent | The report says "SOFT_KILL triggered for tomorrow" before anything is set, and says it too when nothing is set
 area: the closing lines of the report (SYM).
-cat: text against code; failure handling
+cat: intended against actual; failure handling
 intent: the kill is left out with `--dry-run` or `--no-soft-kill` (IS-068). HISTORICAL.
 path: SYM L899-903, L950-964, L1326-1348.
 actual: FACT: the text is built and saved first. With one of the two flags, or when setting the kill fails, the sentence stays; a failure gives one log line and a heartbeat without the words "soft_kill". The run ends with the same code.
 evid: SP-S184.
-result: ISSUE, latent. FACT.
+result: ISSUE, latent. FACT. KNOWN DEFECT considered: (a) fails, the text has no step for a kill that is not set.
 impact: small beside A13 BK-03, by which the kill never lasts to the next day's trading anyway.
 owner: A15
 xref: A13 BK-03 (the kill is cleared by the next start; the sentence on `resume.sh` contradicts check 8; kept).
 rama: not needed
-@@ISSUE SM-05 | - | Several lines of the evening report say "in order" when the thing to be tested is missing
+@@ISSUE SM-05 | - | Several lines of the evening report stay green when their input is missing, or when what was found is not good
 area: checks 1, 2, 4, 6, 7 and 8 (SYM).
 cat: failure handling; weakness (missing evidence)
 intent: "deep cross-checks across the whole trading system" (IS-068); a missing report is a warning (IS-070). HISTORICAL. No source says what a missing input should give.
 path: SYM L195-211, L264-286, L313-315, L425-434, L472-478, L590-601, L648-654, L681-691.
-actual: FACT: (1) no heartbeat at all gives a green "0 jobs ran, 0 failed"; (2) a missing or unreadable system log gives a green "HARD_KILL: 0 today"; (3) an opening capital of 0 makes the tests of loss and of size green; (4) crashes found are printed but never lead to a warning; (5) on a day without a closed trade, partial fills and orders left over are not looked at; (6) a fall to nothing, for example no signals after a day with many, has no mark; (7) a trade in the state UNKNOWN_IN_FLIGHT, or one still OPEN from an intraday strategy, is not among the stuck trades, and the line says "DB clean".
+actual: FACT: (1) no heartbeat at all gives a green "0 jobs ran, 0 failed"; (2) a missing or unreadable system log gives a green "HARD_KILL: 0 today", unless a hard kill is still stored (that the file is missing is a warning of check 3); (3) when neither the ledger nor the account file gives a capital, the tests of loss and of size are green; (4) crashes found are printed but never lead to a warning; (5) on a day without a closed trade, partial fills and orders left over are not looked at; (6) a fall to nothing, for example no signals after a day with many, has no mark; (7) a trade in the state UNKNOWN_IN_FLIGHT, or one still OPEN from an intraday strategy, is not among the stuck trades, and the line says "DB clean".
 evid: SP-S171 to SP-S175, SP-S178.
 result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, no source states the outcome.
 impact: the evening on which the system did not work at all can look like a quiet day. The officer's report five minutes later names missing jobs.
@@ -60,12 +60,12 @@ xref: CC-01; A16 CW-16; A12 EJ-14 (states not looked at by the 15:55 check).
 rama: not needed
 @@ISSUE SM-06 | latent minor | "See the saved report for the full list" points to a list that is not there
 area: check 12, more than ten unknown Python files (SYM).
-cat: text against code
+cat: intended against actual
 intent: "The full list always survives in" the saved report and the e-mail (IS-076).
 path: SYM L1218-1237, L938-944.
 actual: FACT: the saved file and the e-mail hold the same text as the message: ten names, and the first five lines of the changes.
 evid: SP-S181.
-result: ISSUE, latent minor. FACT.
+result: ISSUE, latent, minor. FACT. KNOWN DEFECT considered: (a) fails, no step writes the full list.
 impact: the operator has to list the files by hand.
 owner: A15
 xref: A17 DH-03 (kept)

@@ -3,7 +3,7 @@ area: the stage check and the status of the day (TWA, TWF, TWT).
 cat: failure handling; flow and state
 intent: a check "that errored must not falsely resolve its category's findings" (IS-083, IS-079); a source without data is "unavailable" (IS-078). HISTORICAL.
 path: TWA L219-224, L249, L267-273; TWT L10-16; TWF L82-117; TWD L61-71.
-actual: FACT: the six stages are read in one call. An error in any of them, for example no table `candles` (A03 Y-03), gives an ERROR line and an empty list. The rows of the day are deleted, and the roll-up of an empty list is OK. That OK goes into `control_tower_status` and into the line "freshness" of the page. No finding, no message; heartbeat SUCCESS.
+actual: FACT: the six stages are read in one call. An error in any of them, for example no table `candles` (A03 Y-03), gives an ERROR line and an empty list. The rows of the day are deleted, and the roll-up of an empty list is OK. That OK goes into `control_tower_status` and into the line "freshness" of the page. No new finding, no message; heartbeat SUCCESS.
 evid: CT-S020, CT-S049, CT-S050.
 result: ISSUE; KNOWN DEFECT (provisional). FACT; HISTORICAL. (a) the guard around the check and the roll-up; (b) an empty list always gives OK; (c) the guard names the case, and A03 Y-03 shows a way to it; (d) every source found keeps a failed check apart from a clean one.
 impact: on the day on which candles or the store are damaged, the page says that all stages are fresh.
@@ -24,7 +24,7 @@ xref: A03 E-50 (MATCH for the reader, kept); A02 V-07, V-41.
 rama: not needed
 @@ISSUE TW-03 | - | A trading day without a signal, an order or a fill gives HIGH findings and a message, while a single one in the morning makes the stage OK for the whole day
 area: the stages signals, orders and executions (TWF).
-cat: logic; weakness (false alarm and missing evidence)
+cat: logic and calculation; weakness (false alarm and missing evidence)
 intent: "MISSING (after cutoff)" for every stage (IS-077, IS-078); on a holiday the stages are "LEGITIMATELY absent" and must not give false findings (IS-080). HISTORICAL.
 path: TWF L54-80, L87-105; TWR L25-37.
 actual: FACT: the only test is whether one row of today exists. INTERPRETATION: a day on which no signal passes the filters, or the kill switch stops entries, is a normal day, and gives "orders missing" and "executions missing" as HIGH, sent again after each day with orders. FACT: signals that stop at 09:20 leave the stage OK.
@@ -41,7 +41,7 @@ intent: `ack` is to "suppress from the health score + the push", HIGH is sent on
 path: TWK L30, L34, L55-56; TWA L77, L85-86, L182; TWD L27-58; TWR L25-37.
 actual: FACT: used disk in per cent, growth in MB, minutes of age and the count of security findings stand in the reason. A disk between 85 and 95 % therefore is a new HIGH finding on almost every day, sent and counted again although acknowledged. The old row is closed, the first time starts again.
 evid: CT-S011, CT-S022, CT-S028.
-result: ISSUE. FACT. KNOWN DEFECT considered: (d) contested, the same sources make the reason part of the identity.
+result: ISSUE. FACT. KNOWN DEFECT contested: (a), (b) and (c) hold; (d) holds if the promise that `ack` suppresses the message counts, and fails if the identity counts, which the same sources build with the reason.
 impact: repeated messages, a history that cannot say since when a condition lasts.
 owner: A15
 xref: A03 H-39 (MATCH for the table; the changing texts were left to A15).
@@ -65,7 +65,7 @@ intent: "≤50 HEALTHY, ≤150 WARNING, ≤300 ATTENTION" with 100 for CRITICAL 
 path: TWH L9-19; TWR L40-48.
 actual: FACT: one HIGH finding alone gives "OVERALL STATUS: HEALTHY", one CRITICAL finding alone "WARNING"; the band CRITICAL needs more than three CRITICAL findings.
 evid: CT-S004, CT-S048.
-result: ISSUE, minor. FACT. The code is as the documents want it.
+result: ISSUE, minor. FACT. KNOWN DEFECT considered: (d) fails, the code is as the documents want it.
 impact: the reader who stops at the first line takes a serious finding for none.
 owner: A15
 xref: -
@@ -77,17 +77,19 @@ intent: each check stands alone (IS-083); the runner never crashes silently (IS-
 path: TWN L58-70, L111-133; TWZ L38-55; TWR L61-85; TWA L279-288.
 actual: FACT: neither step has a guard, and the size of a file is read after the file was listed. In the first case the day has no findings and no status, in the second everything is stored and sent, but the job counts as FAILED with code 1.
 evid: CT-S015, CT-S034, CT-S044.
-result: ISSUE, latent. FACT; INTERPRETATION.
+result: ISSUE, latent. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) fails, neither step has a guard.
 impact: one day without a check. The FAILED heartbeat remains, and the officer reports it at 18:50.
 owner: A15
 xref: A03 G-20 (the same pattern in the clean-up).
 rama: not needed
 @@UNKNOWN TW-10 | Whether the tower ran on the days of 2026, what it found and whether a person used its pages and acknowledgements
-question: what the tower did in production.
-found: no row of its tables, no page and no log is in the snapshot. HISTORICAL: legacy notes speak of three open findings on 30-Jun-2026 (IS-082) and of six CRITICAL messages at 17:05 on consecutive days in July (IS-081).
-missing: the tables, the pages, the log of the job.
+area: the Control Tower; runtime evidence.
+intent: a run on each trading day (IS-077, IS-080).
+path: TWN L83-137; TWC L39-60.
+actual: UNKNOWN / NOT ESTABLISHED: no row of its tables, no page and no log is in the snapshot. HISTORICAL: legacy notes speak of three open findings on 30-Jun-2026 (IS-082) and of six CRITICAL messages at 17:05 on consecutive days in July (IS-081).
+evid: CT-U001. Missing: the tables, the pages, the log of the job.
 owner: A15
-xref: CT-U001; A03 R-16.
+xref: A03 R-16.
 @@MATCH TW-30 | Sizes first, then checks, life of the findings, score, status, page and message; own job left out; heartbeat at the end, FAILED and code 1 after an error | IS-077, IS-080 | TWN L47-133; TWA L108-113 | as described; the drift check of 18:00 only prints, the officer reports at 18:50 | A16 CW-10
 @@MATCH TW-31 | Jobs due until now without heartbeat or end mark: HIGH when critical, else MEDIUM; FAILED: HIGH | IS-078 | TWA L103-137 | as described; at 17:05 the evening jobs are not due yet | A16 CW-16
 @@MATCH TW-32 | A finding not seen again is closed only when its check ran; seen again after closing it is open again | IS-079, IS-083 | TWD L27-58, L81-94; TWA L202-230 | as described | A03 H-39

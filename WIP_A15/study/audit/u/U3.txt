@@ -1,6 +1,6 @@
 @@ISSUE TL-01 | - | Three parts built by MAIN after the list was frozen are not in it and do not report themselves, among them the daily square-off of the intraday positions
 area: the list of expected parts, the check at the start and the count at the end of the day (ETL).
-cat: consistency across components; missing or incomplete handling
+cat: consistency across components; weakness (missing evidence)
 intent: "a new manager ctor in main.py REQUIRES a registry entry in the SAME diff", with a call that reports it (IS-032, IS-034). HISTORICAL.
 path: `main.py` L3259 (EvidenceRecorder, 10-Sep-2026), L3343 (MisSquareoffNotifier, 28-Aug-2026), L3359 (MisAutoSquareoff, 28-Aug-2026); `config/expected_managers.yaml` (whole); ETL L166-182, L289-291.
 actual: FACT: compared by a read-only script, MAIN's constructors against the 70 entries: these three have no entry and no counter. ETL knows only what reports itself, so neither the check at the start nor the count mentions them, and the result can read "MISMATCH: NONE". Two older parts (SlippageEngine, SlippageRecorder) are missing too; for CandleStore the contract gives a reason.
@@ -23,11 +23,13 @@ owner: A15 (the file); A18 (the records)
 xref: -
 rama: not needed
 @@UNKNOWN TL-10 | On which days a count was written, what it said, and whether a person read it
-question: CL-U011, with CL-P007.
-found: HISTORICAL: on 05-Aug-2026 the program stayed up because a delivery position was held, and at 17:49 there was no count; after a stop by hand at 22:46 it was written: 70 entries, 55 lines, no contradiction (IS-037). 55 is what the code gives for that list without a contradiction (52 lines of parts and 3 others). The operator's card of that day has a person read it with a search command. Since 25-Aug-2026 a delivery position no longer keeps the program up (`main.py` L1230-1262). No text about another day; no program reads the lines, and the file that holds them is removed after seven days (LG-38).
-missing: the system log files of the trading days.
+area: the count at the end of the day (ETL); runtime evidence.
+intent: a count for each day with an orderly end (IS-032, IS-033).
+path: ETL L219-310; `main.py` L1658-1675.
+actual: UNKNOWN / NOT ESTABLISHED. HISTORICAL: on 05-Aug-2026 the program stayed up because a delivery position was held, and at 17:49 there was no count; after a stop by hand at 22:46 it was written: 70 entries, 55 lines, no contradiction (IS-037). 55 is what the code gives for that list without a contradiction (52 lines of parts and 3 others). The operator's card of that day has a person read it with a search command. Since 25-Aug-2026 a delivery position no longer keeps the program up (`main.py` L1230-1262). No text about another day; no program reads the lines, and the file that holds them is removed after seven days (LG-38).
+evid: CL-U011, CL-S045. Missing: the system log files of the trading days.
 owner: A15
-xref: A08 XW-02 (that count is no proof that the retest parts were not built).
+xref: CL-P007; A08 XW-02 (that count is no proof that the retest parts were not built).
 @@MATCH TL-30 | Counting: one number for each part, one step, no lock, no input or output | IS-032, IS-033 | ETL L75-120 | as decided; 43 names report themselves, equal to the 43 entries with a counter. That a parallel step can be lost stays with A07 HG-14, RP-07 | A07 HG-14, RP-07
 @@MATCH TL-31 | What "acted" means at each of the 43 places | IS-033, IS-035 | the calls in 29 files | each place was compared with its line in the contract: it stands at the effect or, where the contract says so, at the sending. Exceptions are recorded: the blocked symbols that could not be saved (A03 E-09) and sizes that end at zero (A09, PS records) | A03 E-09
 @@MATCH TL-32 | The check at the end of the start: missing, should be absent, unknown; paper stops, live reports CRITICAL and goes on | IS-032 | ETL L152-216; `main.py` L4217-4246 | as described for a contradiction. A list that is missing or cannot be read ends the live start (A02 F-04); see the inherited items | A02 F-04, A01 (start)

@@ -93,3 +93,4 @@ exact diff f3c6d680 from 02b0d615, tree b96ad4f0, TCR 189th, 3 files. Also corre
 then commit_all_audit.sh (make_report_audit.py must first be adapted: 3 files, new title, no MINOR section). Then the combined issue sheet.
 15:07 IST 27-Dec-2026: Revision 4 COMMITTED AND PUSHED: 54021b64af62a7a592d2553f4eed2e2bf6c24f16 = main (TCR 189th), K and F all PASS; report in a15/audit/commit_rev4/. Waiting for PUSH VERIFIED;
 the combined issue sheet (step 8) is drafted meanwhile, sent to ChatGPT only after PUSH VERIFIED. Work folder /home/user/a15/study/sheet.
+15:10 IST 27-Dec-2026: combined issue sheet drafted (study/sheet: findings.txt, build_sheet.py, check_sheet.py, make_req.py; ChatGPT texts go into chatgpt.json with keys G1..G7, R-1, head) and sent for review with the request; copy a15/issue_sheet/review_v1/.

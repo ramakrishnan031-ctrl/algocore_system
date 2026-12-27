@@ -1,0 +1,31 @@
+A01-17|As C33: the daily report and the dashboard read the row; the trade review takes mode and trade type from trades and orders|DB-S039, DB-S139, RP-S054
+A01-21|`setup_logging` is called at MAIN L2178, before the lock of the single instance|CL-S009
+A03-08|(c): no declared job removes pages or rows of the tower|CT-S041, CL-S083
+A03-10|Five programs of A15 write the heartbeat of a run on another database into the usual one; four hand the given path on|SP-S197, SP-S134
+A03-11|Opened for writing by all A15 programs that read the trading database, except the list of screened symbols and the dashboard; the tower calls itself read-only and writes its own tables; the reports go through the store|SP-S194, SP-S121, CT-S035, RP-S079
+A03-12|Both flags exist and write|SP-S121
+A03-17|H-06: only VERIFIED is a good word for the older list of the dashboard; H-10: the tower's own words differ from the comments|DB-S225, CT-S040
+A03-19|The journal removes the rows of the date and writes them anew; a later run that finds none leaves the old rows|SP-S151
+A03-20|The page shows the newest run of a symbol, whatever its date|DB-S204, DB-S206
+A03-22|The tower asks for a row of today with the word COMPLETE|CT-S025
+A03-40|PENDING stands as CRITICAL in the older list|DB-S225
+A03-41|The four queries stand at the baseline, their errors are caught, and the values are always empty; (a) journal, (b) newest filled order, (c) morning brief, (d) comparison of candles. The A03 IDs are kept; no second finding is made|SP-S154, DB-S219, SP-S055, SP-S072
+A03-42|As A03-19; removal and new rows are the job's own steps|SP-S151
+A03-48|(a): without a set-up of the logger an INFO line of a script goes nowhere|CL-S009, CL-S094, CL-S080
+A03-51|The logs are in no copy; the evidence files are copied each day to the same disk|CL-S082, CL-S083
+A04-01|`/health` gives `expires_at` out and does not test it (HCS L44)|SP-S091
+A04-28|Two scripts of A15 ask the broker beside the trading program: the comparison of candles and the excursions|SP-S070, SP-S163
+A04-35|The daily report takes the rates from the settings or its own list when no cost is stored; no text of A15 names a contract note|RP-S006, RP-S078
+A05-11|The list has the feed as a part that should rest, so the count reports it as a contradiction as soon as one subscription was made|CL-S043
+A05-15|`/health` always reports the feed as in order|SP-S090
+A05-17|Report and comparison take the candle by the text of its minute; neither says whether the minute is the start or the end|RP-S074, SP-S073
+A05-18|As A05-17|RP-S074, SP-S073
+A05-19|As A05-17; a stamp with seconds inside the minute has the same first characters for the report, and another text for the comparison|RP-S074, SP-S073
+A05-50|A heartbeat SUCCESS counts as done for the tower, whatever its message says|CT-S046, CT-S017
+A05-51|As A05-50; the excursions job looks for the end mark of the candle job only|CT-S046, SP-S164
+A05-53|The tower takes the newest date in `candles` and the time of the end mark, the excursions job the end mark|CT-S025, SP-S164
+A05-54|The comparison of candles asks a table that no program makes; the excursions job takes the broker's own list|SP-S072, SP-S163
+A05-55|The list of parts has no entry for the engine, so check and count say nothing about it|CL-S042, CL-S043
+A06-04|The trade review compares sums of both tables for the day, not single signals|RP-S057
+A07-30|The pages use the two names as the quotation says|DB-S074, DP-S120
+A08-03|Check and count know only the parts that report themselves|CL-S041, CL-S042, CL-S043

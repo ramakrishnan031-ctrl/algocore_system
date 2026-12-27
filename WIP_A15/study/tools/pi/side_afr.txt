@@ -1,0 +1,9 @@
+A04|AU-04|C|`/health` gives `expires_at` out and does not test it (HCS L44)|SP-S091
+A08|VO-07|C|The trade review marks such a row "DETECT", otherwise "BACKFILL" (DTR L466-467)|RP-S053
+A08|VO-12|C|The review looks only whether `actual_result` is filled, not at its value (DTR L467)|RP-S053
+A08|VO-16|C|The review is the one reader of the JSON columns|RP-S053
+A17|UN-03|C|The evening check compares the script with the deployed commit|SP-S181
+A17|SE-04|C|The evening check compares every file that git tracks with the deployed commit|SP-S181
+A17|SE-11|C|Two readers of A15: the tower takes the status file, the evening check the settings file|CT-S016, CT-S045, SP-S180
+A17|DD-03|C|The dashboard has a list of its own with fixed versions|DB-S002
+A14|WT-01|C|The canary signs in with the same settings each day and names a failure in its report|SP-S111

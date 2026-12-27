@@ -1,0 +1,30 @@
+A02|K-28|The capacity page shows this switch, "off" when the key is missing|DB-S176
+A03|H-12|Named for the tower's file that makes one further index of its own at each run (TWD L16-24)|–
+A03|Q-22|The header of the daily statistics names a program that does not exist|CL-S051
+A03|Q-26|Runtime only; a screen of the dashboard is named as one reader|DB-S106
+A03|Y-06|The excursion run stores candles in the same text form as the daily script|SP-S163
+A03|E-14|The logger's folder is `logs` below the working folder of the program|CL-S002
+A03|G-12|The retired daily report reads the CSV file when the database has no candles|RP-S003
+A03|G-17|The dashboard reads the table that no program writes|DB-S155
+A04|CL-13|One of the script clients is A15's excursion run|SP-S163
+A04|TT-06|The rule for a logger without a set-up, which many scripts of A15 meet too|CL-S094, SP-S019
+A05|CM-01|The daily statistics use three functions of that module|CL-S050
+A06|WA-04|The logger writes what it is given and shortens or masks nothing|CL-S002, CL-S007
+A07|HG-17|Only a comment of the counters is named|CL-S041
+A09|PS-01|The same comment: one step on a number in memory|CL-S041
+A11|SB-16|Named for the logger's own text that it sends no alert|CL-S001, CL-S002
+A11|XF-32|As SB-16|CL-S001, CL-S002
+A11|GT-20|The older address for delivery positions hands the flag on; no page asks for it|DB-S125
+A11|SH-02|Readers of the innings: the retired daily report and two readers of the dashboard|DB-S056, DB-S067
+A11|SH-05|The same reader of the retired report|RP-S001
+A12|EQ-23|Any stored kill silences the liveness check|SP-S101
+A12|EQ-25|Named for the logger, which has files and the standard output only|CL-S002
+A12|AR-21|As EQ-25|CL-S002
+A12|EJ-08|Named for a corrected text of the evening script about the kill switch|SP-S179
+A16|JR-06|Three of the four jobs with a state of their result are A15's: the canary, the list of screened symbols, the trade review|SP-S113, SP-S144, RP-S078
+A16|JR-14|One of the examples is A15's list of screened symbols|SP-S142, SP-S144
+A14|SV-02|The log review sends its warning with a word that the notifier knows as an alias|SP-S044
+A14|SV-03|Two of its programs without a severity in the alert file are A15's|SP-S104, SP-S164
+A14|DV-04|The liveness check writes no alert file when Telegram took the message|SP-S104
+A14|NC-04|The system logs show the stored action as it stands|DB-S147
+A14|JN-01|The journal job is one of the ten that use the job alert (SP, table of section 1)|SP-S153

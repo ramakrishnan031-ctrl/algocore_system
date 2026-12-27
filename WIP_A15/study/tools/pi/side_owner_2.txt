@@ -1,0 +1,75 @@
+A04|CL-12|R|Two of these clients are A15's: `gemini_data_integrity_check.py` and `reconstruct_excursions.py`; each takes the session token and the API key in its own way (type and place only)|SP-S070, SP-S163
+A04|CL-28|R|Re-read: the dashboard's list of packages and its code name no broker library|DB-S001, DB-S002
+A04|AU-33|R|Re-read: the answer says whether a token exists, whether it is valid and when it ends|SP-S091
+A04|OA-26|C|The logger writes what it is given; entry and exit lines are the caller's|CL-S002, CL-S008
+A04|RD-15|C|As OA-26|CL-S002, CL-S008
+A04|RL-05|C|`reconstruct_excursions.py` asks the broker on a way of its own, not through this closure|SP-S163
+A04|RL-06|R|Both A15 clients use no request limiter (text search)|SP-S070, SP-S163
+A04|MO-34|R|Re-read: the monitor is one of the three threads that `/health` reports|SP-S090
+A04|MO-41|R|The counters have one reader, the count at an orderly end of the program, and it writes log lines only|CL-S041, CL-S043, CL-S045
+A04|CG-10|R|Displays in A15: the settings page (which calls the values enforced), the older slippage address and the settings sheet of the trade review|DP-S080, DB-S114, RP-S060
+A04|CG-13|A|Re-read; the program is the retired daily report, which only a person can start|RP-S001, RP-S006
+A05|LF-05|A|Re-read: `/health` reports the feed always as in order and adds whether it is connected|SP-S090
+A05|LF-16|R|The capacity page shows the key `max_reconnect_attempts` as the cap in use (VCA L294-295)|DB-S176
+A05|LF-17|R|The count reports such a call as "expected dormant but acted" in the log at an orderly end; it stops nothing and sends nothing|CL-S043, CL-S045
+A05|LF-18|C|ETL uses name, state, mode and reason of an entry, not its line references|CL-S042, CL-S043
+A05|CA-04|R|The trade review finds the entry candle by symbol and by the characters for hour and minute|RP-S074
+A05|CA-07|R|No program of A15 would report this thread: `/health` names three others, the tower looks at stored candles only|SP-S090, CT-S025
+A05|CA-08|C|An ERROR line reaches the readers of the log, a DEBUG line only the debug file|SP-S014, CL-S002
+A05|CA-09|C|As LF-17: the count only reports|CL-S042, CL-S043
+A05|CA-14|C|As LF-18|CL-S042, CL-S043
+A05|CM-04|R|Re-read: DST fixes 14 days for ATR and RSI and 20 days for the volume|CL-S050
+A05|CM-22|C|DST has one production caller, a recorder of A18|CL-S051
+A05|IN-11|C|As LF-18|CL-S042, CL-S043
+A05|DC-02|A|Readers in A15: the tower counts any heartbeat of today as seen and asks for one candle of today; the excursion run looks only for the end mark|CT-S017, CT-S025, CT-S046, SP-S164
+A05|DC-03|R|Trade review, excursion run and data check compare these digits as text, all in the same stored form|RP-S074, SP-S073
+A05|DC-05|C|The tower's test (one candle of today) is met by such a row as well|CT-S025
+A05|DC-06|R|Re-read for the retired report; the trade review has no such substitute|RP-S003, RP-S070
+A05|DC-07|R|Only the retired report reads the file; the trade review uses the table|RP-S003, RP-S070
+A05|FB-03|R|The tower counts this heartbeat as seen; no program of A15 reads a functional state for this job|CT-S046
+A05|FB-04|R|The cause is the library's rule for a logger without a handler|CL-S094
+A05|XC-03|R|Ways in A15: the excursion run asks the broker for the list of instruments (RXC L294); the data check asks a table that does not exist|SP-S072, SP-S163
+A05|XC-05|R|In A15 the tower takes any candle of today together with the job's end mark; excursion run and data check read by symbol and time|CT-S025, SP-S073, SP-S162
+A05|XC-06|C|The list of parts marks two of the three (breach monitor, breakeven manager) as expected absent; the shadow engine has no entry in it, so check and count say nothing about it|CL-S042, CL-S043
+A06|WI-17|R|The dashboard treats scanner and strategy as one name (a statement of Rama of 14-Aug-2026 quoted there); only screen 21 is a screen per scanner|DB-S130, DP-S055, DP-S062
+A06|WI-18|A|Sheet Signals of the trade review and the pipeline page set the sums of the audit rows beside the stored rows|RP-S057, DP-S013, DB-S040
+A06|WA-10|R|The older signal list hands `expires_at` to the signals page (DBR L826; `signals.html` L441); no report reads it|RP-S020, DB-S051
+A06|WD-12|R|A15 can show such refusals only from the audit rows: refused calls on the capacity page, drop rate in the trade review|DB-S057, RP-S064
+A06|WD-13|A|Re-read: the answer of port 8080 has no field for the queue, so the row reads UNAVAILABLE and "trader down" also when the program answers; `/metrics` keeps 0|DB-S228, SP-S091, SP-S196
+A06|WD-15|R|The tower would see only that the row is missing, not why|CT-S017
+A06|EV-07|R|SST and both reports know the word TRADED; `/metrics` counts it, so its figure stays 0|RP-S020, SP-S196
+A06|EV-09|A|Re-read: one line for each capture, written and forced to disk under one lock in the thread of the signal|CL-S026
+A06|ET-04|R|The trade review takes the stage from words inside the status; `/metrics` passes on the program's own counters|RP-S057, SP-S092, DP-S144
+A06|ET-14|C|`/metrics` shows the counters of the running process only|SP-S092
+A06|CK-06|R|Re-read: the dashboard passes the addresses on unchanged and offers them as links|DB-S024, DP-S062
+A06|XA-01|A|Readers in A15 group the words by two sets of rules: SST for the reports, DBR for the dashboard|RP-S021, RP-S058, DB-S038, DB-S051
+A06|XA-05|C|Whether A15's pages and reports were used on those days is UNKNOWN|RP-U002, DB-U001
+A06|XA-06|R|Reports choose signals by `DATE()` of the time of receipt; the dashboard counts them by the time of receipt as well|RP-S086, RP-S057, DB-S040
+A07|SL-12|A|Four programs of A15 count CLOSED only (journal, morning note, trade coach, health service); trade review, excursion run, evening check and dashboard count both|SP-S052, SP-S061, SP-S092, SP-S151, SP-S161, DB-S038
+A07|SL-15|R|The cause is the library's rule for a logger without a handler|CL-S094
+A07|SL-35|R|The dashboard counts ten named states as refused by risk and three as refused by capital; for SST every word that begins with REJECTED is one class|DB-S038, RP-S021
+A07|SL-39|R|The control page offers such a switch and sends it to an address that nothing serves|DB-S109, DP-S081
+A07|SL-42|R|Re-read: the retired report shows the group in its last two columns and hands over its settings folder (DRP L1511-1519)|RP-S001, RP-S010
+A07|SL-45|R|Readers in A15: the evening check asks for columns that exist, the morning note for three that do not|SP-S055, SP-S176
+A07|SR-03|R|SST sorts by the beginning of the word and joins all scores to one family|RP-S021, RP-S057
+A07|SR-06|C|A signal left in PROCESSING is counted by the dashboard as accepted|DB-S051
+A07|SR-17|C|Whether the trade review ran on those days is UNKNOWN|RP-U002
+A07|SR-25|R|SST knows the words, not the way that led to them|RP-S021
+A07|SR-28|R|The dashboard shows the highest stored threshold of the signal, the retired report the stored one, otherwise the strategy's|DB-S074, DP-S120, RP-S005
+A07|SR-30|R|Readers choose differently: trade review and dashboard the highest score, the journal the last row read|RP-S053, DB-S074, SP-S152
+A07|SX-02|R|Re-read: DST takes the mean volume of 20 days from daily candles; no screening program reads it|CL-S050, CL-S051
+A07|SX-11|C|The dashboard shows the times of the steps from the stored text of the newest pass|DB-S072, DB-S192
+A07|SX-13|C|No program of A15 reads `rejected_at` (text search)|–
+A07|QS-01|C|The counters reach log lines only|CL-S043, CL-S045
+A07|QS-04|C|The trade review shows the highest stored score as it is|RP-S053
+A07|QS-10|R|ETL uses name, state, mode and reason of an entry, not its line references|CL-S042, CL-S043
+A07|QS-19|R|Re-read: a count is an addition in memory; no file and no database|CL-S041
+A07|HG-01|C|No file of A15 calls this function (text search)|–
+A07|HG-14|A|Re-read: the counter adds to its number without a lock (ETL L84-92)|CL-S041
+A07|EG-12|R|Re-read: the line of the count gives what was added, nothing about paths that do not add|CL-S041, CL-S043
+A07|EG-27|A|States that begin with `GATE_` are "other" for the reports, accepted for the counts of the dashboard and a rejection in its trade logs|RP-S021, DB-S051, DB-S169
+A07|RP-01|R|As SR-30: several rows for one signal are met by each reader in its own way|RP-S053, SP-S152
+A07|RP-03|R|The dashboard shows the times of the newest pass only|DB-S072
+A07|RP-07|A|As HG-14|CL-S041
+A07|RP-10|R|SST counts PASSED as qualified|RP-S020
+A07|XS-24|R|Re-read; no declared job runs the tests of the dashboard|DP-S127, DP-S145

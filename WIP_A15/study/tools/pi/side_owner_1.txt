@@ -1,0 +1,97 @@
+A01|C10a|R|Re-read: the names of the four log files take the India date once, when the logger is set up; a program that runs past midnight goes on in the files of the day before|CL-S002, CL-S004
+A01|C11|A|Own copies in A15: the dashboard's market clock (no holidays), the watchman's window, the deadlines of the tower, the thirteen parts of the day in the report; the health service takes "today" from the machine's clock|DB-S016, DB-S136, DB-S138, SP-S012, SP-S093, CT-S024, RP-S061
+A01|C14|A|The logger's listener is a daemon thread that only `shutdown_logging` stops; no program calls it, so a failed start does not empty its queue either|CL-S009, CL-S092, CL-S093
+A01|C15|R|Two of these steps are A15's: the health service (MAIN L4074-4082, outside a `try`) and the check of the composition (L4232-4246), which ends a paper start with an error and lets a live start go on|SP-S090, SP-S188, CL-S042, CL-S044
+A01|C25|R|Re-read: `/health` shows the retries and three threads that MAIN hands over; the live feed is always reported as alive|SP-S090, SP-S091
+A01|W-13|A|Re-read: the line `healthcheck_server.started` is written directly after the thread was started; nothing tests whether the port was opened. The pre-flight of 09:14 reads the address|SP-S188, SP-S094
+A01|C33|R|The retired daily report reads mode and account from the row (DRP L136-138), the dashboard the whole row, with the mode in its header bar; the trade review takes neither from it, but from trades and orders (RP, table 2.9)|DB-S039, DB-S139, RP-S054
+A01|C34|A|Re-read: `shutdown_logging` exists and has no caller; whether lines were lost at an end is UNKNOWN|CL-S009, CL-S092, CL-S093, CL-U001
+A01|B-33|R|The daily report and the tower ask this guard, so a missing holiday file makes the day a trading day for them; the dashboard knows no holidays|RP-S077, CT-S033, CT-S039, DB-S138
+A01|M-19|R|One of the thirteen is A15's: `EffectCompositionError` (ETL L71), raised only for a paper start|CL-S042
+A01|M-20|C|A15's programs define and raise none of the types named here|CL-S008
+A01|M-21|R|Re-read: `log_exception` (LOG L316-338) is A15's only reader of an error's severity; it sets the level of the log line|CL-S008
+A01|M-29|R|Copies in A15: DBR L2319 (MIS, BO, CO), DTR L472 and L835, VEA L405|DB-S055, DB-S079
+A01|M-37|R|Consumers in A15: the arm of the evidence records (`UNKNOWN` makes every record FAILED) and the label in the tower's title|CL-S023, CT-S029
+A01|M-39|R|The dashboard chooses the row of the account list by a rule of its own (session, primary, enabled, first); `system_manager.py` uses the validated loader|DB-S027, SP-S171
+A01|IS-9.14|R|No program of the snapshot answers a control request; the dashboard's control screen asks another address (port 8600) that nothing serves either|DP-S081, DB-S018, DB-S019, DB-S109
+A02|V-05|R|In the tower every BLOCK of the checker becomes a CRITICAL finding and every WARN a HIGH one, whatever its group|CT-S003, CT-S018
+A02|V-07|R|Re-read: TWA L161 calls the checker without a list of known symbols|CT-S052, CT-S018
+A02|V-11|R|Report and dashboard take the newest stored copy; the dashboard compares copies, so a change that was taken back on the same day stays shown as made|RP-S053, RP-S060, DB-S050, DB-S152
+A02|V-41|R|Re-read: the tower loads the settings, then the strategies (a failure leaves the dependent checks out without a trace), then runs the checker|CT-S018
+A02|V-54|R|The loader's error text goes into the tower's finding, its page and its message|CT-S018, CT-S029, CT-S030
+A02|T-15|A|Three readers in A15 read the strategy files without the schema and with defaults of their own: daily report, `system_manager.py`, dashboard|RP-S005, SP-S176, DB-S023
+A02|T-20|R|The report uses 60 when the file cannot be read; the dashboard has two ways to a pass score, one of them the block `v3_chain`|RP-S003, DB-S025, DB-S145, DB-S190
+A02|F-04|R|Re-read: ETL reads this list relative to the current folder and names parts that are missing, unwanted or unknown to it|CL-S042
+A02|F-07|R|`system_manager.py` reads the file through A17's program; not assessed (D-07)|SP-S180
+A02|F-11|R|ETL L63 and the arm of the evidence records use their default paths whatever `--config` says|CL-S023, CL-S042
+A02|F-34|R|Readers in A15: the header of the dashboard and `system_manager.py` (the paper capital)|DB-S027, SP-S171
+A02|F-40|R|Re-read: the copied times equal the settings at the snapshot; the local settings file is excluded from the repository and was not looked for|DB-S005, DB-S013, DB-S014, DB-S015, DB-S016, DB-S017
+A02|K-02|A|Literals in A15: dashboard clock, deadlines of the tower, window of the watchman, window of the liveness check, parts of the day in the report|DB-S016, DB-S138, CT-S024, SP-S012, SP-S101, RP-S061
+A02|K-04|R|The report compares the symbol as it is written with the raw list of the file (DRP L149, L481, L695-709), without the receiver's case rule and aliases|RP-S003
+A02|K-05|A|The dashboard reads the switches from the stored copy; screen 17 calls delivery on without a look at `delivery_enabled`; delivery rows are marked "INERT" (capacity) or "NEW" (risk page)|DB-S229, DB-S176, DP-S015
+A02|K-08|R|Of the four keys the dashboard shows the extra margin for stop orders as a value in use (VCV L804-805, ARC L268)|DB-S226, DB-S188
+A02|K-09|R|The settings page and the capacity page say that the multipliers are applied at sizing (VCV L825-832, VCA L270-275)|DB-S226
+A02|K-17|A|Re-read: VOP L53 and VCO L293 read a key that no settings file holds; the page shows a dash|DB-S141, DP-S085
+A02|K-19|R|The canary signs in with the watcher's block (`alerts.smtp`), not with that of the fallback|SP-S111
+A02|K-20|A|In A15: SYM L483 and GLR L275 look into `data_store` by its literal name, SYM L1340 writes to the configured folder, the dashboard looks into its own data folder; the canary and the liveness check read the setting|SP-S175, DB-S033
+A02|K-27|A|Re-read: the control page takes "Minimum Eligible Score" from `v3_chain`, whose thresholds do not gate|DB-S145
+A02|K-33|R|Re-read: the retired daily report falls back to built-in cost rates without a word|RP-S003, RP-S006
+A02|K-72|R|Re-read: VCA L255-259 shows the breaker as off when the key is missing|DB-S176
+A03|D-05|R|Five programs of A15 open the store, seven more open the database for writing in other ways; the texts of `check_vm_state.py` and of the tower's runner speak of reading only|SP-S194, SP-S120, SP-S121, CT-S035
+A03|D-06|R|Re-read: the dashboard builds the address text without coding special characters|DB-S227
+A03|D-08|R|`capture_metrics_baseline.py` and all jobs of A15 with a heartbeat use the helper that opens the store|SP-S134, CT-S039
+A03|D-13|R|Re-read: `daily_report.py` never closes its store (DRP L1893-1930); it is retired and can only be started by hand|RP-S001, RP-S002
+A03|H-06|R|Re-read: in the older audit list of the dashboard PENDING is shown as CRITICAL|DB-S225
+A03|H-11|R|Readers in A15 that meet the mixed forms: "Signals (last 10 min)", the filters with `DATE(...)`, the age function of the dashboard|SP-S123, SP-S195, RP-S086, DB-S046, DB-S136
+A03|H-14|A|Readers in A15: alert list, banners, live events and activity panels of the dashboard; most of their texts say that there were no alerts|DB-S066, DB-S160, DB-S202, DP-S016, DP-S019, DP-S065, DP-S071, DP-S073, DP-S078
+A03|H-15|A|Readers in A15: trading readiness, automatic repairs and system health of the dashboard|DB-S061, DB-S062, DB-S155, DB-S156
+A03|H-17|A|A15 writes `trade_journal` (no production reader) and the five tables of the tower; only `control_tower_findings` is read outside `ops/`|SP-S153, CT-S042
+A03|H-39|A|Re-read: the identity is never empty, but several reasons carry a live figure, so the same condition gets a new identity whenever its figure changes|CT-S009, CT-S011, CT-S012, CT-S022
+A03|N-16|C|The tower's code reads and writes the present columns only; what an old database held stays UNKNOWN|CT-S009
+A03|N-36|R|Re-read: the dashboard shows the number of the schema and changes nothing|DB-S062, DB-S104
+A03|P-01|R|The tower counts the day end as done only for a row of today with the word COMPLETE; without one it reports the stage after its deadline|CT-S024, CT-S025, CT-S038
+A03|Q-01|R|Readers in A15: header bar and session block of the dashboard and the first sheet of the retired report, which shows the row of now for any date|DB-S039, DB-S139, RP-S004
+A03|Q-03|A|The dashboard knows event names that no program writes, RECOVERY and KILL_SWITCH among them, and builds panels on them|DB-S160, DB-S202
+A03|Q-14|R|Users in A15: both reports through the store's helpers, six scripts and the capital answer of the dashboard with queries of their own|RP-S086, SP-S195, DB-S046, CL-S096
+A03|Q-19|R|Users in A15: both reports, `system_manager.py` and the dashboard take the first INIT row of the day as opening capital|RP-S067, RP-S071, SP-S171, DB-S045
+A03|Q-40|R|Re-read: both reports use these helpers, the retired one and the daily trade review|RP-S086, RP-S003
+A03|R-04|A|Readers in A15: trade and order screens of the dashboard and the columns "Filled SL" and "Filled TGT" of the trade review|DB-S128, DP-S043
+A03|R-08|C|A15 only reads the status: SST sorts it, the dashboard counts it as accepted while it waits|RP-S020, DB-S051
+A03|R-10|R|Re-read: one row, written at the end, with OK or OK_WITH_FINDINGS|CT-S021, CT-S040
+A03|U-02|R|Re-read: the printed number also counts orders that are not changed|SP-S121
+A03|U-03|R|Re-read: the figure counts the signals since the start of the day, not of ten minutes|SP-S123
+A03|U-05|R|Groups in A15: `check_vm_state.py`, DBR L20-57 and the lists of the reports|SP-S121, DB-S038
+A03|U-11|R|Re-read: removal and new writing in single steps, only when the day has closed trades|SP-S151
+A03|U-12|A|Re-read: the share of the best price is never filled, and the unit test does not name the table|SP-S154, SP-S155
+A03|U-13|A|Re-read: the field stays empty on every call, and a test accepts the empty answer|DB-S219, DB-S220
+A03|U-14|A|Re-read: the list of strategies in the morning note is always empty|SP-S055
+A03|U-15|A|Re-read: every symbol gets the state NO_INSTRUMENT_TOKEN, so no comparison with the broker takes place|SP-S072
+A03|U-26|R|Re-read; `screened_stocks` takes the machine's date in the same way|SP-S093, SP-S142, SP-S152
+A03|Y-03|R|Users of this opening in A15: the tower, `capture_metrics_baseline.py`, `gemini_trade_coach.py`, `gemini_data_integrity_check.py`, `liveness_probe.py`|SP-S194
+A03|Y-04|R|A15 reads the schema of the main database only; its own jobs share the dependency through the store|DB-S062, SP-S182
+A03|Y-07|R|As Q-14; the samples of the metrics are declared from 09:00 on, so their day filter is not touched|DB-S046, SP-S195, CL-S096, SP-S130
+A03|Y-12|R|Re-read: two separate keys, no test that they belong together|DB-S227, DB-S013
+A03|Y-29|R|Re-read: reading only, short connections, a missing analytics database is passed over|DB-S037, DB-S104, DB-S227
+A03|Y-40|R|`capture_metrics_baseline.py` and four more programs of A15 open the databases in the same way|SP-S194, SP-S130
+A03|E-07|R|In A15 these are written in place under the final name: the review workbook, the tower's page and list, `screened_stocks`, the day's text of `system_manager.py`|RP-S076, CT-S030, SP-S142, SP-S183, DB-S012
+A03|E-10|R|Re-read: the finding names another folder than the one that is measured|CT-S014
+A03|E-15|R|Re-read; the local file was not looked for|DB-S005, DB-S013
+A03|E-16|C|No evidence file is in the snapshot; the question stays UNKNOWN on A15's side as well|CL-U010
+A03|E-35|R|Re-read; a second run of the day overwrites page and list|CT-S030
+A03|E-39|R|Re-read: only files directly in the log folder, the tail of a file, at most 2,000 lines|DB-S033, DB-S034
+A03|E-48|A|Re-read: of an end mark only the time of the file is read; a heartbeat SKIPPED or PARTIAL counts as seen too|CT-S017, CT-S046
+A03|E-50|A|Re-read; a missing field `clean` counts as clean, and a time that cannot be read gives no finding about age|CT-S016, CT-S045
+A03|G-10|A|Re-read: the incident is stored before the alarm is sent; without Telegram two alert files stand for one incident|SP-S103, SP-S104, SP-S192
+A03|G-15|R|Re-read|SP-S183, SP-S191
+A03|G-20|A|Re-read; the names of removed files go to log lines that no handler takes|SP-S002, SP-S003, SP-S005, SP-S006, SP-S190
+A03|G-21|R|Readers in A15 with this fallback: `gemini_watchman.py` and `gemini_log_review.py`; the dashboard asks for exact names|SP-S013, CL-S011, DB-S035
+A03|G-25|A|Programs of A15 without a set-up of the log: among them `disk_monitor.py`, the watchman, the evening review and the liveness check|CL-S009, CL-S094, SP-S005, SP-S019, SP-S048, SP-S104
+A03|G-26|R|Re-read|SP-S189, SP-S164
+A03|G-59|R|Re-read; the heartbeat is written too|SP-S193, SP-S164
+A03|J-06|R|The cause lies in the use of `get_logger` without a set-up, as for A15's own scripts|CL-S094
+A03|J-22|R|`system_manager.py` tests the copy of the main database only|SP-S174
+A03|J-24|R|Re-read: this job is the only program that names the two kinds of evidence file|CL-S031, CL-S082
+A03|J-28|C|A15's writer makes the folder with its first record, so a missing folder means that no record was written|CL-S031
+A03|J-45|R|No job copies the log files; they are only removed|CL-S080, CL-S081, CL-S082, CL-S083
+A03|Z-02|R|As J-06: no set-up of the log, so INFO lines go nowhere|CL-S009, CL-S094
+A03|Z-26|R|A15 reads all six tables; the periods that the dashboard names agree with this list|CL-S080, DB-S171

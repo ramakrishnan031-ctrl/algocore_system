@@ -1,0 +1,114 @@
+A01|B-26|C|`setup_logging` is A15's; its one caller stands before the lock|CL-S009
+A01|W-18|C|The check of the composition (`core/effect_telemetry.py`) runs at the end of this phase|CL-S042, CL-S044
+A01|S-30|R|Re-read: one recorder, made at the start; a failure gives an ERROR line and a CRITICAL message, and the trading goes on without evidence|CL-S029
+A01|W-20|R|Re-read: a record goes into the queue without waiting; when the queue is full, it is dropped and the error handling of the library reports it|CL-S003, CL-S091
+A02|L-32|R|Re-read: the canary signs in at the mail server with the settings of this section and sends nothing|SP-S111
+A02|V-10|A|Re-read: the settings sheet of the trade review leaves the part "strategy" as pending; screen 18 shows no strategy settings from the copy|RP-S060, DB-S190
+A02|V-12|R|The readers show the stored copy as it stands; A15 has no masking rule of its own for it|DB-S188, RP-S060
+A02|T-44|R|Re-read: the dashboard reads `display_name`, not `description` (config_reader L69)|DB-S023
+A02|F-45|R|A15's side is names and places only (D-07)|DB-S010, DB-S017, SP-S070
+A02|K-01|R|Re-read: the settings screen shows the values of the block as they stand in the stored copy, with nothing that says that they govern nothing|DB-S188
+A02|K-15|R|Re-read: eleven scripts of A15 and the tower make their sender with `from_env`|CT-S032, SP-S003
+A02|K-32|R|Re-read: two programs of A15 make a broker client of their own, with the library's own times (GDI L152; RXC L291)|SP-S070, SP-S163
+A02|K-34|R|Re-read: the settings screen shows the file through the stored copy; screen 10 does not use it|DB-S188, DB-S196
+A02|K-36|C|The dashboard holds a copy of the market hours by value|DB-S016
+A02|K-39|C|The retired daily report reads the key from the file, not through the loader|RP-S003
+A02|K-54|A|Re-read: the dashboard looks for the message switch under a name that the settings do not have; the canary reads the mail settings|DB-S141, SP-S111
+A02|K-69|R|Re-read: screen 10 makes five price groups of its own from the price of the system, and says so in its answer|DB-S196, DP-S066
+A02|K-78|R|Re-read: the dashboard shows the rates as they stand in the file|DB-S028
+A03|D-07|A|Re-read: one of the many writers is A15's sample of measurements, every five minutes, into both databases|SP-S130, SP-S194
+A03|D-09|A|Re-read: five programs of A15 write the heartbeat of a run on another database into the usual one; the others hand the given path on or have no such option|SP-S197, SP-S134
+A03|D-25|R|Re-read: the list of screened symbols is the one script of A15 that opens the database for reading only|SP-S194, SP-S141
+A03|D-26|R|Re-read, as recorded|DB-S037, DB-S227
+A03|D-30|R|Re-read, as recorded|SP-S120
+A03|H-10|A|Re-read: six comments of the tables of the tower differ from what the tower writes|CT-S040
+A03|H-13|A|Re-read: the dashboard takes the newest run and shows its date, whatever its age|DB-S204, DB-S206
+A03|H-41|A|Re-read; the rows of a date stay when a later run finds no closed trade|SP-S151
+A03|H-42|R|Re-read: one record for each real run; a run in which the classes do not add up writes an alert file|SP-S164
+A03|Q-31|R|Re-read, as recorded|SP-S162
+A03|Q-41|R|Re-read: both reports ask the store for these rows; the opening balance of the trade review comes from a query of its own, ordered by the time only (DTR L2169-2170)|RP-S067, RP-S086
+A03|R-11|R|Re-read: the daily report and the dashboard show the mode that stands in the row|RP-S004, DB-S039
+A03|R-26|R|Re-read, as recorded|CT-S021, SP-S194
+A03|R-27|C|The index is made at every run before the test whether the run may write|CT-S009
+A03|R-28|R|Re-read: all rows of a run in one commit; the message and the page follow after it|CT-S021
+A03|R-29|R|Re-read, as recorded|CT-S009, CT-S012
+A03|R-30|R|Re-read: the last run of a day overwrites the status row|CT-S005
+A03|R-31|R|Re-read, as recorded|CT-S017, CT-S025
+A03|U-01|A|Re-read, as recorded|SP-S121
+A03|U-17|A|Re-read for A15's programs: dry runs that leave a heartbeat, a report or an alert file|SP-S054, SP-S191, SP-S193
+A03|U-18|A|As U-17|SP-S054, SP-S191
+A03|U-29|R|Re-read, as recorded|DB-S037
+A03|U-30|R|Re-read, as recorded; the size, the answer time and the schema number are read for the health page|DB-S062
+A03|U-33|R|Re-read, as recorded|SP-S141, SP-S194
+A03|U-37|R|Re-read, as recorded|RP-S078
+A03|U-39|R|Re-read, as recorded|SP-S091, SP-S194
+A03|U-40|R|Re-read, as recorded|SP-S100
+A03|U-41|A|Re-read; the start of the trading program clears the soft kill of the evening before|SP-S183, SP-S184
+A03|U-42|R|Re-read, as recorded|SP-S162, SP-S164
+A03|U-56|R|Re-read, as recorded|SP-S120, SP-S122
+A03|U-57|R|Re-read; the window of ten minutes compares two forms of a time|SP-S122, SP-S123
+A03|U-58|R|Re-read, as recorded|SP-S050, SP-S070, SP-S120
+A03|Y-08|A|Re-read: the lowest value is worked out and not stored|SP-S132
+A03|Y-25|R|Re-read, as recorded|SP-S131, SP-S132
+A03|Y-27|R|Re-read for the readers of A15|SP-S132, SP-S195
+A03|Y-37|R|Re-read: the newest date in `candles`, with the time of the end mark|CT-S024, CT-S025
+A03|E-05|A|Re-read: the logger has no rotation and removes nothing; three declared jobs remove its files at different ages|CL-S004, CL-S080, CL-S081
+A03|E-09|A|Re-read: the count takes the number that the part gives; it does not test it|CL-S041, CL-S043
+A03|E-12|C|The pages of the tower are left out of the cleaning on purpose; no text gives a time for them|CT-S041, CL-S083
+A03|E-17|R|Re-read, as recorded|CL-S002
+A03|E-18|R|Re-read, as recorded|CL-S002, CL-S004
+A03|E-19|R|Re-read, as recorded|CL-S002
+A03|E-20|R|Re-read, as recorded|CL-S003, CL-S091
+A03|E-21|R|Re-read, as recorded (names of settings only)|CL-S003
+A03|E-22|R|Re-read; a script without a set-up leaves no INFO line|CL-S009, CL-S094
+A03|E-28|R|Re-read, as recorded|CL-S023, CL-S025, CL-S082
+A03|E-29|R|Re-read, as recorded|CL-S026, CL-S027
+A03|E-36|A|Re-read: the tower reads the time of the end mark, not the code that stands in it|CT-S046
+A03|E-38|R|Names and places only (D-07)|DB-S006
+A03|E-40|R|Re-read, as recorded|DB-S013
+A03|E-46|C|Re-read; the report is retired|RP-S003, RP-S001
+A03|G-19|C|Types only, not followed further (D-07)|CL-S023, SP-S175
+A03|G-23|A|Re-read: `/health`, the list of screened symbols and the journal take the date of the machine's own clock|SP-S093, SP-S142, SP-S152
+A03|G-37|R|Re-read, as recorded|SP-S183
+A03|G-51|R|Re-read: the state is written before the alarm goes out|SP-S103
+A03|G-52|R|Re-read, as recorded|SP-S013
+A03|G-53|R|Re-read, as recorded|SP-S002
+A04|CL-16|C|As A02 K-01: the settings screen shows the block|DB-S188
+A04|AU-01|R|Re-read: `/health` catches every error of the two helpers and answers with "not in order"|SP-S091
+A04|AU-05|R|Re-read: two of the eight scripts are A15's|SP-S070, SP-S163
+A04|CG-14|C|The daily report takes the same rates for its own calculation; no text of A15 names a contract note|RP-S006
+A05|CA-06|R|The count sees the feed only through its number of subscriptions; no program of A15 watches the ticks|CL-S043, SP-S090
+A05|CM-11|C|A15's module of daily values has one production caller, in A18|CL-S051
+A05|XC-09|C|No sign of a run is in the snapshot|CL-U001
+A05|XC-12|R|Re-read: the tower reads heartbeats, end marks and the newest candle date|CT-S017, CT-S025
+A06|WI-19|R|As A07 SR-08: ETL does not read the line numbers|CL-S042
+A06|WI-25|R|The dashboard sends its controls to an address of its own, which no program of the snapshot serves|DB-S109, DP-S081
+A06|WD-22|R|Re-read, as recorded: the number of the receiver comes from the rows of the day|CL-S043, CL-S044
+A06|EV-23|R|Re-read for the recorder: a capture raises no error|CL-S020, CL-S027
+A06|XA-04|R|Re-read: the trade review compares sums of both tables for the day, not single signals|RP-S057
+A06|XA-07|R|Re-read: `/metrics` hands on the counter that the processor gives|SP-S092
+A07|SR-08|R|Re-read: ETL does not read the line numbers|CL-S042
+A07|SR-14|C|The recorder writes in the thread of the signal; the one figure in its text was measured on another computer|CL-S026
+A07|SR-27|R|Re-read: the trade review takes the highest score of a signal and the reasons of its steps|RP-S053, RP-S057
+A07|SR-34|R|Re-read, as recorded|CL-S030, CL-S022
+A07|SR-35|R|Re-read, as recorded|CL-S050, CL-S051
+A07|SX-01|C|A15's module works out two values of this kind for A18's records only|CL-S050, CL-S051
+A07|EG-16|R|As SR-08|CL-S042
+A07|RP-04|C|As SR-14|CL-S026
+A07|XS-05|R|The client of row 30 stands ready; nothing answers it|DP-S081
+A08|VO-31|C|A15's own groups of trade states: one in the dashboard, one in the script for a person|DB-S038, SP-S121
+A08|VO-34|R|The trade review reads the table as recorded (VO-10)|RP-S053
+A08|XW-16|C|The check knows only the parts that report themselves|CL-S041, CL-S042
+A09|RE-01|C|As A07 SR-08 for the entry of the engine|CL-S042
+A09|FL-12|A|Re-read: the clean-up of waiting trades changes the rows only|SP-S121
+A09|GA-07|A|Re-read: the morning brief asks for three columns that the table does not have; the evening script asks for existing ones|SP-S055, SP-S176
+A10|AE-14|R|Re-read: the tower calls the checker without a list of known symbols (as A02 V-07)|CT-S018, CT-S052
+A10|AS-30|R|Re-read: reports and dashboard join signal and trade by this column|RP-S053, DB-S055
+A11|SH-39|R|As A02 K-69|DB-S196, DP-S066
+A14|DV-32|A|Re-read: the watchman reads the line like any other line with such a word and can send an alert about it|SP-S014, SP-S017
+A16|SD-42|R|Re-read, as recorded; the evening script still looks for the workbook|RP-S001, SP-S174
+A16|JR-37|R|Re-read, as recorded|SP-S100, SP-S130, SP-S134
+A16|JR-40|R|Re-read, as recorded|SP-S164
+A17|SE-36|C|The evening check reads the same settings file through A17's program; not assessed (D-07)|SP-S180
+A20|CH-38|R|Re-read: the answer is 503 as soon as one part is not in order|SP-S091, SP-S094
+A20|CH-46|R|Re-read: one file for each start day, also on a day without trading when the program is started|CL-S002, CL-S011

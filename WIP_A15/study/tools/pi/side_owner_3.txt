@@ -1,0 +1,97 @@
+A08|CZ-13|C|No A15 program reads the stored evidence of the zones (`confluence_evidence`); the trade review shows the nearest zones only|RP-S053
+A08|CZ-22|C|Re-read: the trade review prints band, confidence and time frames of a stored zone (DTR L237-249), all keys that A08 writes|RP-S053
+A08|FC-16|C|The reasons in the list of parts are text for a reader; the check and the count compare name and state|CL-S042, CL-S043
+A08|VO-01|C|Re-read: the queue of the logger is one for the whole program, so the lines of the observer pass through it like all others|CL-S002
+A08|VO-10|A|Re-read: the trade review takes the first row of a signal by the text of `created_at` (DTR L391-394) and does not look at the version of the detector|RP-S053
+A08|VO-14|R|Re-read: the trade review prints the stored distance with a per cent sign (DTR L247-249); it neither tests its sign nor says from where it is measured|RP-S053
+A08|VO-29|R|Re-read: one of the counters whose number the end of the day writes into the log|CL-S041, CL-S043
+A08|RT-08|R|Re-read: "other" for the reports, accepted for the counts of the dashboard|RP-S021, DB-S051
+A08|RT-14|R|As RT-08; in the trade logs of the dashboard a refused retest gives no rejection either|RP-S021, DB-S051, DB-S169
+A08|RT-15|R|The trade review sorts these rows by the text of the time; the dashboard reads a time without a zone as India time and does not read this table|RP-S053, DB-S136
+A08|SC-21|C|Re-read: a part without a counter is marked as built once, whatever the number of its objects|CL-S041, CL-S042
+A08|XW-02|A|Re-read: check and count know only the parts that report themselves|CL-S041, CL-S042, CL-S043
+A08|XW-04|C|Re-read: the dashboard's table from logger name to service holds `sr_detector` and `screening`, no name of the other A08 parts (VSL L76-95); which values were in force is UNKNOWN|DB-S162, DB-U001
+A08|XW-22|C|Re-read: one reader of A08's table in A15 (the trade review); the fingerprint of the evidence records covers `sr_detector`|RP-S053, CL-S024
+A09|PD-15|R|SST and the dashboard count the doubled word as rejected, by its beginning; a dashboard document names the single form (`docs/G2b1_strategy_attribution.md` L29)|RP-S021, DB-S051, DB-S038
+A09|PS-02|R|Re-read: when a part that should rest has acted, the line prints the first part of the list's reason (ETL L279-284), not its text on the meaning|CL-S043
+A09|PS-06|C|The dashboard prints the stored word as "Sizing Constraint" and "Binding Constraint" (DBR L3078; VTL L213, L705); the evidence record keeps the whole split of the size and has no reader|CL-S022, CL-S031
+A09|PS-13|C|The line numbers in the list of parts are text; ETL does not read them|CL-S042
+A09|PS-15|C|As A07 HG-14: the counters add without a lock; no count of any day is in the snapshot|CL-S041, CL-S045
+A09|PS-27|R|Re-read: added fields of a log line are printed in the JSON line; the counter works like all others|CL-S005, CL-S041
+A09|RE-07|C|The capacity page shows a figure of its own for the worst sector, from the open positions (VCA L228-235)|DB-S176, CL-S042
+A09|RE-16|A|Re-read: the capacity page turns to a warning from 80 % and to "BREACH" at the full count; it sends nothing, and no sheet of the reports has a row for a limit reached|DB-S176, DB-S177
+A09|RE-21|A|Re-read: today's closes in the engine, the last 200 closes of any date on the page|DB-S216
+A09|RE-22|A|Re-read: the net sum of the day in the engine, the losing closes alone on the page|DB-S215
+A09|RE-31|A|Re-read: the trade review marks every state that holds the word DUPLICATE; SST leaves the batch rule's word out on purpose; the dashboard counts it as refused for risk|RP-S022, DB-S038, DB-S051
+A09|FL-02|R|Re-read: the dashboard's text speaks of a release at the acceptance of the stop order (DBR L501-504), and two pages describe the extra margin as in use|DB-S047, DB-S226
+A09|LR-09|R|Re-read: both reports and the dashboard take the day's first INIT row as the opening; the dashboard's present total is the newest INIT or SYNC row, and the peak in the trade review the highest balance of the day|RP-S067, RP-S073, DB-S045, DB-S046, SP-S171
+A09|LR-38|R|Re-read: the words "fixed width" stand at DBR L355-356; the row is chosen by the text of the time|DB-S045
+A09|GA-01|R|No report and no page shows a pause itself; the refused signals carry a state of their own, counted as refused for risk (dashboard) and as stopped at the capital check (trade review, DTR L741-744)|DB-S038, RP-S057, DP-S111
+A09|GA-05|R|Re-read: two texts of the dashboard describe the multipliers by performance as applied to the size of a trade|DB-S226
+A09|GA-11|R|Re-read: the capacity page shows the four values of the stored copy; without the key `enabled` it would show the breaker as off (VCA L255-259)|DB-S176
+A09|GA-15|C|Re-read: MAIN L855 marks the part as built; the entry is of the kind that gets no line in the count|CL-S041, CL-S043
+A10|AS-01|R|Re-read: the dashboard reads `order_protocol` from the strategy files (DCR L79); only an address that no page asks for gives it out (`/api/config`), so no page shows it|DB-S023, DB-S118
+A10|AS-06|R|Re-read: the stored order type stands on the orders page (`orders.html` L305) and in two sheets (DRP L1106-1114; DTR L2439), so "LIMIT" also for a market entry; the prices of screen 05 come from the trade row|DB-S078
+A10|AS-11|C|The list of screened symbols takes its names from the tables `trades` and `signals` (SCV L124-148), not from the title of an alert; the words "ORDER PLACED" stand in its docstrings only (L9, L183). The A10 hand-off row (AUDIT L1443) calls the title parsed|SP-S141, SP-S142
+A10|AL-07|R|Re-read: slippage, results and the trade review use the fill of the trade row; by a comment no order row holds a fill price (DBR L2466-2470; HISTORICAL)|DB-S090, DB-S128, RP-S072
+A10|AL-08|C|A fill of 0.0 counts as missing in the sheets of both reports, so the planned price stands there (DRP L347, L915; DTR L2443, L2584, L2715)|RP-S006, RP-S072
+A10|AL-20|C|Re-read: "TGT (System)" is the stored first target, beside the target order at the broker (DBR L2463-2464; ATR L316, L558)|DB-S126
+A12|AR-05|R|Re-read: the trade review puts the rows of `reconciliation_log` before the trade's own reason, so such a close reads "closed by the reconciliation"|RP-S052
+A12|AR-50|R|Four places of the dashboard print the flag as it is stored: the older list (DBR L1404-1409), system logs (VSL L218-228), audit (VAU L286), trade logs (VTL L598); so these actions read as successful|DB-S064, DB-S077, DB-S147, DB-S162
+A12|AM-13|R|Re-read: MAIN gives the server the liveness of three threads, and the MIS scheduler is none of them|SP-S090
+A13|KE-17|R|The evening script counts the kills of the day from lines of the log, because, by its comment, no table holds them; the dashboard has the present row only|SP-S171, DB-S092, RP-S004
+A13|KE-48|R|Re-read: `/health` and the dashboard read the row at each question, not the memory of the program|SP-S091, DB-S039, DP-S111
+A13|BK-03|A|Re-read: the soft kill is gone at the next start, and check 8 of the same report says so for an earlier kill|SP-S184, SP-S179, SP-S183
+A13|BK-04|A|Re-read: the control screen passes five actions, two of them for halting, to an address that nothing in the snapshot answers|DB-S109, DP-S081
+A13|BK-07|R|Re-read: the evening script calls a hard kill of the day a violation, so its message is CRITICAL; the watchman and the log review only see the line|SP-S177, SP-S183, SP-S014, SP-S041
+A13|RV-10|A|Re-read: any stored kill silences the probe, whatever its date or cause|SP-S101
+A13|RV-11|A|Re-read: an unreadable row is "not ok" for `/health`, INACTIVE for `/metrics` (HCS L150, L229-234), UNKNOWN for the morning brief (GPB L133-134) and the probe, which then alarms; a missing row is INACTIVE for all of them|SP-S091, SP-S092, SP-S101, DB-S039
+A13|RV-15|A|Re-read: the retired daily report counts the event types that hold the word KILL|RP-S004, SP-S171, DB-S160
+A14|OW-01|R|Re-read: the alert of the evidence recorder is sent in the thread that handles the signal|CL-S026, CL-S027, CL-S028
+A14|DV-02|A|Re-read: canary and probe take the word of the notifier; an answer "success" leaves no alert file of their own|SP-S104, SP-S112
+A14|DV-07|R|Re-read: the JSON line prints every added field, the plain line none, and a program without a set-up prints the bare message|CL-S005, CL-S007, CL-S094
+A14|NC-02|R|Ten of the 23 places stand in A15's files: EVC, GLR (two), RXC, CMB, GDI, GPB, GTC, WMN, GWP|CL-S028, SP-S017
+A14|NC-03|R|Re-read: the recorder counts the failure of the day before it calls the alert; the liveness probe has the same order (A03 G-10)|CL-S027, SP-S103
+A14|WT-03|R|Re-read: the canary counts files that still wait and the mark of a troubled watcher, not the files set aside; the evening script looks in another folder|SP-S111, SP-S175
+A14|WT-08|A|Re-read: the canary knows the state `auto-restart` and a rise of the restart count (CAN L198-218); `failed` is not looked at|SP-S111
+A14|TE-02|R|Two of the ten users are A15's: DRP L1918 (retired) and ETL L212 (the check of the composition)|RP-S002, CL-S042
+A14|TE-03|R|Re-read: the canary signs in at the mail server and asks the Telegram service about the bot, once a day|SP-S111, SP-S115
+A14|TE-05|A|Re-read: both readers take every line in which one of the three words stands, whatever its level|SP-S013, SP-S014, SP-S017, SP-S041, SP-S042
+A14|TE-06|R|Re-read: the sheet on Telegram is made from the trades; no sheet counts messages or limits|RP-S075, RP-S009
+A14|TE-10|C|What the programs of A15 sent is UNKNOWN: no message, alert file or log of theirs is in the snapshot|SP-U001
+A14|SV-38|R|Re-read; as DV-02 for the switch|SP-S112
+A14|NC-33|R|Re-read: all four parts are given (EVC L353-360)|CL-S028, CL-S029
+A14|TE-30|R|Re-read: the targets of the logger are four files and the standard output; none of them sends|CL-S002, CL-S003
+A16|CW-13|R|The dashboard asks the service manager for the timer of the watchdog, one of its six units; it does not show how a run ended|DB-S015, DB-S153
+A16|CW-16|A|Re-read, the three in A15: the tower, the evening script (any FAILED row of the day, SYM L424-434) and the job list of the dashboard|CT-S017, CT-S046, DB-S111, SP-S175
+A16|CW-20|R|The dashboard has no table of what "will trade"; three of its services judge delivery by the switches of the stored copy, without `delivery_enabled`, and screen 17 names its source|DB-S229
+A16|SD-02|R|Copies in A15: the deadlines of the tower, the text of the holdings page on 15:45, the window of the liveness probe|CT-S024, CT-S038, DB-S204, SP-S101
+A16|SD-09|R|Re-read: the evening script always sends a message of its own, whatever the flag says; the watchers of A15 use the flag in one place, the tower's finding for a missing job|SP-S183, CT-S017
+A16|SD-12|A|Re-read: the retired workbook is still among the six expected files|SP-S174, RP-S084
+A16|SD-13|R|The texts in A15's files: GLR 16:35, CMB 16:00, SYM "after" a report of 18:30, the header of DRP 16:05, comments on the tower's runs|SP-S040, SP-S130, SP-S170, RP-S001, CT-S040
+A16|JR-01|R|Re-read: the evening script has no test for a holiday|SP-S183
+A16|JR-03|R|Re-read: two of the five are A15's, the canary and the evening script; both load all settings before their work. The trade review and the tower go on by the weekday rule|SP-S183, RP-S077, CT-S039
+A16|JR-05|A|Re-read: four of the six model programs write SUCCESS for a fixed text as well; the evening script gives its result as an exit code|SP-S054, SP-S063, SP-S075, SP-S084, SP-S183
+A16|JR-08|A|Re-read: the log review leaves no heartbeat after a clean day, the trade review none without a database|SP-S045, RP-S078
+A16|JR-09|R|Re-read: SUCCESS with the state SKIPPED (trade review), SKIPPED (tower), nothing (probe)|RP-S078, CT-S033, SP-S101, SP-S104
+A16|JR-11|R|Re-read: the probe ends with 0 in every case and writes no heartbeat|SP-S104
+A16|JR-12|R|Re-read: `capture_metrics_baseline` and `control_tower_size_logger`; the second only when the size step is started alone|SP-S134, CT-S015
+A16|JR-13|R|Re-read: the evening script warns when the day's copy of the main database is missing, small or old (SYM L413); no A15 program looks for the copy of the analytics database|SP-S174
+A16|JR-15|R|Re-read: the lock trusts the process number; the end is 0 without a heartbeat|SP-S189, SP-S164
+A16|JR-18|A|Re-read: the five tests run twice, and the second look is stored|SP-S113
+A17|UN-02|C|The unit of the watchman names the environment file in the same way|CL-S070
+A17|UN-04|C|Re-read: the dashboard's unit is to be installed by hand, by its own text; for the watchman's unit no file says how|DB-S003, CL-S071
+A17|UN-06|A|Re-read: the logger does not rotate or remove; how long a file lives is decided by files and jobs of other topics|CL-S004, CL-S080, CL-S081
+A17|UN-07|R|Re-read: the server listens on the machine's own address unless told otherwise, and MAIN tells it nothing|SP-S090, SP-S094
+A17|UN-08|C|Re-read: every changed file that git tracks is a violation for check 12, and a violation makes the report CRITICAL|SP-S181, SP-S183
+A17|DH-03|C|Re-read: check 12 compares folder and commit once a day, in the evening|SP-S181
+A17|DH-10|C|As DH-03: an edited file stands in the report as a violation|SP-S181
+A17|SE-01|C|Check 9 of the evening script reads the rules through the watcher's own functions; not assessed (D-07)|SP-S180
+A17|SE-05|A|Re-read: the tower takes the word `clean` from the last status file; a missing word counts as clean|CT-S016, CT-S045, CT-S051
+A17|DD-02|R|Re-read: without the package the metrics script stores -1|SP-S131
+A17|DD-09|R|Re-read: `pytest` stands in the dashboard's list with a fixed version|DB-S002
+A20|LG-01|R|Re-read: the plain line has no added field, and without a set-up only the bare message of a WARNING goes out|CL-S007, CL-S094
+A20|CH-06|A|Re-read: `/metrics` answers 200 in every case, with the start values where a question failed; three values are 0 always|SP-S092, SP-S196
+A20|CH-07|R|The dashboard lists the watchman among its six units; the pre-flight does not ask for it|CL-S071, DB-S015
+A20|CH-08|C|`/health` holds the age of the program in seconds, not the day of its start|SP-S091, DB-S020
+A20|LG-31|R|Re-read: the dashboard reads the three tables, not the result file|DB-S061, DB-S155

@@ -1,0 +1,14 @@
+A11|FP-10|R|Re-read: the capacity page shows `smart_tgt.enabled` from the stored copy, with "off" when the key is missing (VCA L127, L303-308)|DB-S176
+A11|RQ-21|R|Re-read: the trade review calls such a close a square-off at the end of the day, because it reads the stored reason|RP-S052
+A11|RQ-26|R|Re-read: screens 06 and 07 show the price of the newest exit order as the target at the broker, so the value before the snap|DB-S085
+A11|RQ-36|R|Re-read: the state of the retries is one part of `/health`; when it is not in order, the whole answer is "degraded"|SP-S090, SP-S091
+A11|SB-03|C|The list of parts is text; the count prints a part of the kind "expected absent" as never built|CL-S043
+A11|SB-04|C|As SB-03|CL-S043
+A11|XF-02|A|Re-read: as A08 XW-02, for a part of A11|CL-S041, CL-S042, CL-S043
+A11|GT-07|R|Re-read: a stored 0 in `exits_verified` gives a remark and marks the row of the trade review (DTR L489-490, L550); a missing value gives neither|RP-S052, RP-S053
+A11|SH-54|R|Re-read: readers in A15 are the trade review, three screens and, for the latest time, the control tower; none hands a value back to the trading program|RP-S062, RP-S074, DB-S070, DB-S090, DB-S196, CT-S025
+A11|SH-25|R|No A15 program reads `market_execution_context` (text search)|–
+A11|SH-28|C|The retired daily report reads the innings of the day through the store (DRP L127); the dashboard asks the table itself (DBR L956, L1541)|DB-S056, DB-S067
+A11|SH-12|R|The line numbers and the key name in the list of parts are text; ETL reads neither|CL-S042
+A11|SH-24|A|Re-read: the orders page joins orders and execution rows by two different numbers; the slippage reader joins by the trade|DP-S039, DB-S080, DB-S090
+A11|LC-08|R|Re-read: watchman and log review read the file of the system log from outside; no program of A15 turns a CRITICAL line as such into a message|SP-S013, SP-S014, SP-S017, SP-S041

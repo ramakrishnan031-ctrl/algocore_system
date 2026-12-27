@@ -1,0 +1,12 @@
+A15 AUDIT Revision 4: TW-08 without the excluded AI call
+
+A15 (reports, logs, monitoring and evidence): TW-08 no longer uses the place of
+the AI call that D-77 (D6, A2) sets aside; the coverage ledger names the right
+lines of that excluded part and no longer says that the function making the call
+was read. No finding, class or total changes.
+Topic Completion Register, hundred-and-eighty-ninth version: the A15 Status and
+AUDIT fields brought up to date; A15 stays IN PROGRESS, the combined issue sheet
+next. Rama's approval of this commit after ChatGPT's review of the exact diff.
+No other file changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

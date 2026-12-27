@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A15 AUDIT. Made by scripts from the lists of the A15 STUDY and the records of the AUDIT, and checked by Claude; ChatGPT's review is recorded in the Topic Completion Register, entry A15.
 **Date:** 2026-12-27
-**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: section 5 added (the breakdown of the count in LG-01 by file). Revision 3, 27-Dec-2026: TW-08 named in one row (PI-2 2.2, 238).
+**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: section 5 added (the breakdown of the count in LG-01 by file). Revision 3, 27-Dec-2026: TW-08 named in one row (PI-2 2.2, 238). Revision 4, 27-Dec-2026: the sentence under the table of section 2.1 on the functions outside the records corrected (`_call_gemini_cli` is not examined); in section 2.2 the wrong lines L302-305 for the use of the AI's answer replaced by L317-319 and L328.
 **Purpose and scope:** The ledger that D-77 (A3) asks for: every file of A15, the parts of the two files that are not examined, and every point, UNKNOWN / NOT ESTABLISHED item and earlier item, with its treatment in the AUDIT and, where it is set aside in whole or in part, the ground.
 **Source:** The file list of the baseline trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`; the A15 STUDY and its thirteen evidence files at `17654586`; the Decision Register, D-76 and D-77.
 **Related documents:** `A15_AUDIT_2026-12-27.md`; `A15_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md` (FI) and the three files on inherited items (PI) of the STUDY.
@@ -59,13 +59,13 @@
 | 27 | `ops/control_tower/size_logger.py` | 130 | in full | 9 (AUDIT, section 12) | 5 | 5 |
 | 28 | `ops/control_tower/status.py` | 51 | in full | 9 (AUDIT, section 12) | 2 | 2 |
 
-Not in a record: `_call_gemini_cli` of the candle check (set aside, section 2.2); `reset_for_tests` of `core/effect_telemetry.py` (used by tests only); `_avg`, `_check`, `_wr` and `_rl_count` of `scripts/system_manager.py`, small helpers inside checks that are in a record. All were read.
+Not in a record: `_call_gemini_cli` of the candle check (set aside, section 2.2); `reset_for_tests` of `core/effect_telemetry.py` (used by tests only); `_avg`, `_check`, `_wr` and `_rl_count` of `scripts/system_manager.py`, small helpers inside checks that are in a record. The other five were read; `_call_gemini_cli` is not examined, and no record rests on it.
 
 ### 2.2 Parts of the two files that are not examined
 
 | File | Part | Ground |
 |---|---|---|
-| `scripts/gemini_data_integrity_check.py` | the text of the instruction (L57-70), the call of the AI (L234-238), the use of its answer (L302-305) and the answer's place in the report file | D6, A2 |
+| `scripts/gemini_data_integrity_check.py` | the text of the instruction (L57-70), the call of the AI (L234-238, L317), the use of its answer (L318-319) and the answer's place in the report file (L328) | D6, A2 |
 | `scripts/reconstruct_excursions.py` | the logic of the choice of trades (L240-254) and of the candles (L94-135) beyond the question whether the data handed over are complete and traceable; the calculation and meaning of the best and worst price, which stay with A11 | D3, A2 |
 
 ### 2.3 Set aside: the existing reports (10 files, 5,438 lines; D2)

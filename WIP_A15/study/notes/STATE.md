@@ -88,3 +88,6 @@ high effort (session record: xhigh 12:39 to 13:06 IST, then high). ISSUE 35, UNK
 NEXT: ChatGPT's two verdicts on Revision 3; card to Rama only after PASS.
 14:40 IST 27-Dec-2026: Revision 3 PASS, both verdicts (14:34). Commit card posted; after approval: write APPROVAL.txt, run tools/commit_all_audit.sh in auditpkg.
 14:37 IST 27-Dec-2026: Rama approved (14:35). A15 AUDIT COMMITTED: 02b0d6153f5461e5f18f6bd0d31f90f709307ee9 (14:36:20 IST), K0-K9 and F0-F6 PASS. Report a15/audit/commit/. WAITING: ChatGPT's PUSH VERIFIED; THEN the combined issue sheet (ask accept/reject of the 4 provisional labels, TW-04's readings, apart from treatment; IC-01 to IC-06).
+14:55 IST 27-Dec-2026: ChatGPT PUSH VERIFIED 02b0d615 (14:49), with one point: TW-08 used the place of the excluded AI call. Revision 4 built in /home/user/a15/fixpkg (tools copy: audit/pkg_tools_rev4),
+exact diff f3c6d680 from 02b0d615, tree b96ad4f0, TCR 189th, 3 files. Also corrected: ledger 2.2 (L302-305 -> L317-319, L328) and "All were read". Waiting for ChatGPT's review, then Rama's card,
+then commit_all_audit.sh (make_report_audit.py must first be adapted: 3 files, new title, no MINOR section). Then the combined issue sheet.

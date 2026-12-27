@@ -83,3 +83,4 @@ IS-082	docs/audit/daily_report_redesign_phase0_data_audit_30jun2026.md	L152	"(3 
 IS-083	ops/control_tower/aggregator.py	L202-204	"must not falsely resolve its category"
 IS-084	ops/control_tower/severity.py	L1-7, L36-46	"THE single reviewable place"; "panel status follows SEVERITY, never mere existence"
 IS-085	ops/control_tower/reporter.py	L3-6	"Nothing qualifies -> NO push (clean days are silent;"
+IS-086	config/cron_registry.yaml	L365-438, L603-730	"schedule: 17:05 Mon-Fri"; "schedule: 18:45 Mon-Fri"; "schedule: 18:50 Mon-Fri"

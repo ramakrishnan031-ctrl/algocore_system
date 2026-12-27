@@ -68,3 +68,6 @@ Gaps reported: 17.1 does not name CL-U011 and SP-U003; "This agrees with CT-S013
   in markup @@ISSUE / @@UNKNOWN / @@MATCH / @@INH). IDs: LG U1, EV U2, TL U3, CC U4, HP U5, MD U6, XR U7, SM U8, TW U9, XU U10.
 - Units 1 to 4 drafted. NEXT: unit 5 (health endpoint and probes), then 6 to 9, then 10, then consolidation.
 - 27-Dec-2026, AUDIT: units 5 to 8 drafted in audit/u (HP, MD, XR, SM); IS rows up to IS-076; quotes 142, bad 0. Next: unit 9, Control Tower (ops/, 14 files), then unit 10.
+- AUDIT, 27-Dec 13:15 IST: units 9 and 10 written (TW-01 to TW-38; XU-10, XU-30, XU-31); all 52 inherited rows marked A are answered (tools/inhcheck.py);
+  quotes 165, 0 bad. No new finding for unit 10: that nobody notices when the probe or the disk monitor itself stops is A16 JR-11, JR-12.
+  NEXT: tools/build_audit.py assembles AUDIT, intent sources and coverage ledger into audit/out/; then own check; then the package.

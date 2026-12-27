@@ -32,3 +32,25 @@ CT-P013	U9	INH A03 H-10, R-10
 CT-P014*	U9	examined, no finding: different times and purposes, no source wants one rule; the dashboard part set aside
 CT-P015	U9	TW-02; A02 V-07, V-41
 CT-U001	U9	TW-10
+CL-P002	U1	LG-10; INH A01 C14, C34
+CL-P003	U1	LG-36, LG-10
+CL-P004	U1	INH A03 G-25
+CL-P009	U1	LG-38; INH A17 UN-06, A03 E-05
+CL-U001	U1	LG-10
+CL-P005	U2	EV-03, EV-10, EV-30; INH A06 EV-09
+CL-P006	U2	EV-01, EV-34
+FI-P001*	U2	the contract: the program's own text and the commit messages are the source (IS-018 to IS-030); the 22 screens set aside
+CL-U010	U2	EV-10
+CL-P007	U3	TL-10, TL-33
+CL-P008	U3	TL-02
+CL-U011	U3	TL-10
+SP-P004	U4	CC-01; the runner's part set aside
+SP-P019	U10	no record of its own: CC-01, HP-01, HP-05, MD-04, XR-01, XR-02, SM-03, SM-05, TW-01, TW-02 (section 14)
+SP-P016*	U10	INH A03 G-15, G-59, U-17, U-18, D-09
+SP-P018*	U10	INH A03 D-05, D-07, Y-07; PI-P004
+PI-P001*	U10	the inherited items, section 13
+PI-P002*	U10	done before each record; the earlier record stands in each one
+PI-P005*	U10	no presentation question is left in the audited files
+PI-P006*	U10	the UNKNOWN items stay UNKNOWN
+SP-U002*	U10	XU-10
+FI-U001*	U10	XU-10

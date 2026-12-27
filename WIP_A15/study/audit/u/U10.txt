@@ -1,0 +1,12 @@
+@@UNKNOWN XU-10 | Whether the declared jobs of the audited programs ran, with which result, and whether a person saw what they gave out
+question: what the machine did.
+found: only declarations. HISTORICAL: legacy notes speak of runs, heartbeats and messages on single days of June to August 2026 (IS-071, IS-081, IS-082).
+missing: end marks, heartbeats, logs, reports and messages of the machine; none is in the snapshot.
+owner: A15
+xref: SP-U002, FI-U001; EV-10, TL-10, CC-10, HP-10, TW-10.
+@@MATCH XU-30 | The names under which the audited programs report a run are the names of the registry | IS-086 | TWN L42; SYM L1344; CAN, GDI, RXC, CMB; REG | equal for tower, evening check, canary, candle check and excursion run; the metrics write a third name (A16 JR-12), and the probe and the disk monitor leave none | A16 JR-11, JR-12
+@@MATCH XU-31 | The evening order: excursions 15:50, candle check 17:00, tower 17:05, drift check 18:00, evening check 18:45, officer 18:50 | IS-086 | REG | each reader starts after what it reads; the officer reports a missing or failed run of the ones before it | A16 SD-13, SD-45
+@@INH A03 D-05, D-07, D-25 | confirmed for the audited readers | the tower, the metrics and the evening check open the database for writing; two of them do write into it
+@@INH A03 D-09 | confirmed | MD part: a run of the metrics on a copy still reports to the usual database
+@@INH A03 Y-07 | confirmed for the health service | SQLite takes the date of a time with a zone in world time; at the hours of trading the day is the same
+@@INH A03 G-15, G-59, U-17, U-18 | confirmed, kept | dry runs of the evening check, the excursion run, the metrics and the candle check leave a heartbeat or a file

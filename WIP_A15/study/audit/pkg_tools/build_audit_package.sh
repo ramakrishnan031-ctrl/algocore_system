@@ -5,7 +5,7 @@ W=/home/user/a15; RD=$W/study/audit/out; C=$W/auditpkg; OUT=$C/package; S=$C/scr
 BASE=3bacf1eb48c718ea9d83952addb269e56f9bab62
 R=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
 T=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A15_REPORTS_LOGS_MONITORING_AND_EVIDENCE
-D=$OUT/A15_AUDIT_COMMIT_EXACT_DIFF_REV1_FROM_3bacf1eb_2026-12-27.txt
+D=$OUT/A15_AUDIT_COMMIT_EXACT_DIFF_REV2_FROM_3bacf1eb_2026-12-27.txt
 AU="$T/A15_AUDIT_2026-12-27.md $T/evidence/A15_AUDIT_INTENT_SOURCES_2026-12-27.md $T/evidence/A15_AUDIT_COVERAGE_LEDGER_2026-12-27.md"
 rm -rf $S $OUT $H; mkdir -p $OUT/built $H/{commit_time,post}; git clone -q /home/user/algocore_system $S; cd $S; git checkout -q $BASE
 python3 -I -B $C/tools/edit.py $R/TOPIC_COMPLETION_REGISTER_2026-11-04.md $C/tools/edits_tcr.py

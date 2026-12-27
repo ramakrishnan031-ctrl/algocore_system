@@ -4,7 +4,7 @@ C='/home/user/a15/auditpkg/'; P=C+'package/'; B=P+'built/'; hm=sys.argv[1]
 v=dict(l.strip().split('=',1) for l in open(C+'vars.sh'))
 h=lambda p: hashlib.sha256(open(p,'rb').read()).hexdigest(); R=lambda p: open(p,encoding='utf-8').read()
 E=[('A15_AUDIT_2026-12-27.md','the AUDIT'),('A15_AUDIT_INTENT_SOURCES_2026-12-27.md','the sources of the intent'),('A15_AUDIT_COVERAGE_LEDGER_2026-12-27.md','the coverage ledger of D-77, A3')]
-DF='A15_AUDIT_COMMIT_EXACT_DIFF_REV1_FROM_3bacf1eb_2026-12-27.txt'; assert h(P+DF)==v['DSHA']
+DF='A15_AUDIT_COMMIT_EXACT_DIFF_REV2_FROM_3bacf1eb_2026-12-27.txt'; assert h(P+DF)==v['DSHA']
 d=R(P+DF); rows=[]
 for n,(f,s) in enumerate(E,2):
     t=R(B+f); assert ''.join('+'+l+'\n' for l in t.rstrip('\n').split('\n')) in d,f
@@ -17,11 +17,11 @@ rh=X[4][1][len(X[4][0])-1:].strip(); assert rh.startswith('Hundred-and-eighty-ei
 first=d.index('diff --git a/doc/02_'); msg=R(C+'tools/MESSAGE.txt').rstrip()
 k=R(C+'K_rehearsal.txt'); assert '95 checks, PASS (0 failed)' in k and k.rstrip().endswith('RESULT: PASS') and R(C+'F_rehearsal.txt').rstrip().endswith('RESULT: PASS')
 t=f"""TRADING_SYSTEM-v2_redesign (algocore_system)
-A15 AUDIT, REVISION 1: COMPLETE AUDIT PACKAGE FOR CHATGPT'S STEP-7 REVIEW, WITH THE NEW EXACT DIFF
+A15 AUDIT, REVISION 2: COMPLETE AUDIT PACKAGE FOR CHATGPT'S STEP-7 REVIEW, WITH THE NEW EXACT DIFF
 Date: 27-Dec-2026, {hm} IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama. Decision: Rama.
 Topic: A15, Reports, logs, monitoring and evidence. main is at 3bacf1eb (D-77, PUSH VERIFIED by you on 27-Dec-2026).
-Basis: D-76, D-77 and your review of 27-Dec-2026 (NOT PASS; REQUIRED-01, REQUIRED-02, MINOR-01 to MINOR-03 and your remarks on MD-01 and SM-05).
-The files of the first submission are replaced; please do not use them any more.
+Basis: D-76, D-77 and your review of Revision 1 of 27-Dec-2026 (NOT PASS; one required correction, MD-01).
+The files of the two earlier submissions are replaced; please do not use them any more.
 
 1. WHAT IS ASKED: TWO SEPARATE VERDICTS, IN ONE REPLY
 Verdict 1: the complete AUDIT with its two evidence files (files 2 to 4). PASS or NOT PASS, each point marked REQUIRED or MINOR.
@@ -36,27 +36,26 @@ Short way in: file 2, sections 2 (coverage), 14 (what belongs together), 17 (for
 File 5 needs no second reading of files 2 to 4: it holds them word for word as added lines (checked by program) from character {first:,} on. Before
 that stands the register change; section 7 gives it in full.
 
-3. YOUR POINTS, ONE BY ONE
-Each point was checked against the old code first. All are accepted; none is disputed.
-- REQUIRED-01 (MD-04): no longer minor. The code confirms it: without a sample the summary returns without a row, and the heartbeat SUCCESS is written.
-- REQUIRED-02 (TW-06): no longer minor. The record now also says that the level handed over with the message is right (WARNING for HIGH, CRITICAL for
-  CRITICAL); the first line of its text names a milder state.
-- MD-01 (your section B, point 1): the sources were searched again. None names the process to be measured; one more was found, "VM health snapshots"
-  (IS-092). So condition (d) is not established and the KNOWN DEFECT label is withdrawn. The finding stays an ISSUE: the script's own numbers are
-  neither the health of the machine nor that of the trading program. The provisional labels are therefore three, not four.
-- SM-05 (B, point 6): code lines and evidence are now given for each of the nine cases, (1) to (9). None is dropped.
-- MINOR-01 (LG-01): the complete breakdown by file (27 files, 473 = 266 + 207) is in the coverage ledger, new section 5; the record points to it.
-- MINOR-02: section 2.1 now says 27 Python files, two of them package files without a function, the other 25 with the 228 functions.
-- MINOR-03 (HP-02): the title names the pre-flight at 09:14 and the second request after a restart before 09:20.
-- Counts: minor 12 to 10, KNOWN DEFECT (provisional) 4 to 3; ISSUE 34, UNKNOWN 7, MATCH 69, latent 10 and contested 1 are unchanged. The other ten minor
-  findings were held against the same definition and stay. Section 1.5, 18, 19.1, 20 and the register text follow. Nothing else changed in the results.
+3. YOUR POINT ON MD-01 (REQUIRED-01)
+You were right: Revision 1 named IS-092 and left it out of the reasons. MD-01 is reasoned anew:
+(1) Title and description. The title now says "Three of the seven sampled metrics (memory, threads and open files) describe the measuring script
+    itself, neither the machine nor the trading program". The record keeps the other four apart: processor load (whole machine), disk share (file
+    system), sizes of the database and of the logs (files).
+(2) Contradiction. The memory, threads and open files of a script that lives for about a second say nothing about the health of the machine. Without the
+    package psutil the memory and the open files are -1 and the threads are still the script's own. So the purpose of IS-092 is missed either way.
+(3) The four conditions. A new search found one more source, IS-093 (docs/audit/audit_05jul2026.md, L269): the table "cannot answer 'is the process
+    leaking memory'". So one source names the machine and one, by interpretation, the trading program. The three values fail both. (a), (b), (c) and
+    (d) hold, and the provisional KNOWN DEFECT label is given again, for these three values only. Which of the two subjects was meant is not decided.
+    The comment of 29-Jun-2026 puts the repair off and does not call the values right. The tests ask only for a number.
+(4) Dependent places. KNOWN DEFECT (provisional) 3 to 4: sections 1.5, 14, 18, 19.1, 20 and the register text. Sources 91 to 92 rows.
+Nothing else changed: no other record, and no change in the coverage ledger. ISSUE 34, UNKNOWN 7, MATCH 69, minor 10, latent 10, contested 1.
 
 4. RESULT
 - Examined: 26 files in full (6,132 lines) and two in part (931 lines), in the ten units of D-77 (A4). Set aside and not examined: 202 files
   (75,804 lines); none of them was run or changed. Word searches over the whole text of the old system (for example for the readers of a page or
   the callers of a function) also passed over them; the AUDIT cites no line of them and names them only as declared makers or readers.
 - 110 records and rows: ISSUE 34 (10 minor, 10 latent), UNKNOWN / NOT ESTABLISHED 7, MATCH 69.
-- KNOWN DEFECT (provisional) given 3: XR-01 (days in the middle of a held
+- KNOWN DEFECT (provisional) given 4: MD-01 (three metrics measure the measuring script), XR-01 (days in the middle of a held
   trade are never fetched, and the result counts as complete), SM-01 (the evening check never sees the result of a position held overnight), TW-01
   (the tower shows the day's stages as OK when their check fails). Contested 1: TW-04 (both readings in section 17.2).
 - Carried from the STUDY: 47 of 144 points examined (15 in part), 97 set aside; 8 of 13 UNKNOWN items (4 in part), 5 set aside; 286 of 437 earlier
@@ -66,9 +65,9 @@ Each point was checked against the old code first. All are accepted; none is dis
 - No treatment and no design is proposed.
 
 5. DISCLOSURES
-- No independent helper checked this AUDIT (D-76, D4). Claude checked it alone in three passes; section 20.1 says what they changed. Revision 1
-  changed two words "minor" and one label (section 3). A check by the writer finds fewer errors than one by a second reader.
-- By program: 175 quotations against their lines, no difference; 363 line ranges and all cited record and statement IDs exist; the totals agree with
+- No independent helper checked this AUDIT (D-76, D4). Claude checked it alone in three passes; section 20.1 says what they changed. Your
+  reviews changed two words "minor" and the reasons of MD-01. A check by the writer finds fewer errors than one by a second reader.
+- By program: 177 quotations against their lines, no difference; 363 line ranges and all cited record and statement IDs exist; the totals agree with
   the records; 222 of the 228 functions stand inside the lines of a record, and the other six are named (section 2.1). Identifier scan of files 2 to
   5: 0 findings. Validator on the tree of the proposed commit: 95 checks, PASS (0 failed). The commit was rehearsed on a throwaway local copy: K0 to
   K9 and F0 to F6 PASS. The legacy clone and main are unchanged.
@@ -109,4 +108,4 @@ END
 """
 t=t.replace('which you review before he gets it','which you review before Rama gets it')
 bad=[l for l in t.split('\n') if len(l)>155]; print('long lines',len(bad),bad[:3]); print(len(t),'characters')
-open(P+'A15_AUDIT_REV1_REVIEW_REQUEST_FOR_CHATGPT_2026-12-27.txt','w',encoding='utf-8').write(t)
+open(P+'A15_AUDIT_REV2_REVIEW_REQUEST_FOR_CHATGPT_2026-12-27.txt','w',encoding='utf-8').write(t)

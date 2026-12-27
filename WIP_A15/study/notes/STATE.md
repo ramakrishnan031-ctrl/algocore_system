@@ -78,3 +78,6 @@ NEXT: ChatGPT's two verdicts; card to Rama only after PASS; commit; post-push re
 13:45 IST 27-Dec-2026: ChatGPT's step-7 review of the AUDIT: NOT PASS (MD-04 and TW-06 not minor; minor points). Revision 1 built: minor 10, KNOWN DEFECT
 (provisional) 3 (MD-01 lost the label), ledger section 5 new, IS-092 new. Package a15/audit/chatgpt_package_rev1, exact diff 4bd4a6b8, tree d0b7a566.
 NEXT: ChatGPT's two verdicts on Revision 1; card to Rama only after PASS.
+14:00 IST 27-Dec-2026: ChatGPT's review of Revision 1: NOT PASS (only MD-01's reasons, IS-092). Revision 2 built: MD-01 split into three script values and
+four others, IS-093 new, KNOWN DEFECT (provisional) again 4. Package a15/audit/chatgpt_package_rev2, exact diff 986f5c42, tree aebc8cef.
+NEXT: ChatGPT's two verdicts on Revision 2; card to Rama only after PASS.

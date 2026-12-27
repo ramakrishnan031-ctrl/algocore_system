@@ -1,0 +1,62 @@
+@@ISSUE LG-01 | - | 207 of the 473 log lines of the trading program that name a trade, a signal or an order do not reach the trades file, because they carry the identifier only in their text or under another name
+area: the trades file of LOG and the callers of the trading program.
+cat: intended against actual; consistency across components
+intent: every line about a trade carries its identifiers (IS-008, IS-009); the trades file takes the records that carry one of the three names and is meant for programs (IS-001, IS-003); the callers prefer the wrapper that binds them (IS-002). HISTORICAL.
+path: LOG L246-253 (the filter looks for `signal_id`, `trade_id` or `order_id` as added fields), L290-313 (`bind_trade`); the callers.
+actual: FACT, counted with Python's syntax reader over the files of the trading program (without tests, scripts, tower, reports and dashboard): 473 log calls name a trade, signal or order; 266 carry one of the three fields, 207 (44 %) do not. All calls of this kind stand outside the trades file in `capital/kill_switch.py` (20), `signals/signal_processor.py` (23), `orders/smart_tgt_manager.py` (16), `screening/secondary_screener.py` (14) and `screening/entry_gate.py` (9); in `orders/eod_squareoff.py` it is 24 of 25 and in `broker/order_monitor.py` 39 of 40, there because the field is called `internal_order_id` or `broker_order_id`. 39 of the 207 are CRITICAL. `orders/order_placer.py` (106 of 112) and `orders/order_reconciler.py` (94 of 109), which bind the identifiers, fill the file. The lines are not lost: from INFO up they stand in the system file.
+evid: CL-S002, CL-S005, CL-S008; the count of this AUDIT (`trades_ids`, section 2.6).
+result: ISSUE. FACT. The filter itself does what L3 says (LG-30). KNOWN DEFECT not considered: LOG has no mechanism for a line without the field.
+impact: whoever follows a trade in the trades file does not see its square-off at the end of the day, its forced exit, its missed fills or why its signal was refused. No order or state changes.
+owner: A15 (the file and its rule); the callers' topics A06, A07, A09 to A13 (their lines)
+xref: A04 OA-26 and RD-15 (entry and exit lines of the adapter); A14 TE-01 (the same rule for alerts).
+rama: not needed
+@@ISSUE LG-02 | minor | The debug file does not print added fields, and at 12 debug lines the values stand only there, so they are written nowhere
+area: the debug file.
+cat: consistency across components
+intent: the debug file is the one a person reads during an incident (IS-001); added fields belong to the JSON lines (IS-007). That a value may be lost is said nowhere. HISTORICAL.
+path: LOG L79, L222-233 (plain form), L240-243 (the system file begins at INFO); the 12 calls: `broker/order_monitor.py` L329, L1090, L1239, L1253, L1289, L1313; `broker/zerodha_adapter.py` L1455, L2511; `capital/fund_manager.py` L707, L714; `orders/order_placer.py` L4060; `orders/order_protocol_limit.py` L264.
+actual: FACT: the only file that takes a DEBUG record without one of the three identifiers is the debug file, and its form is time, level, name and message. The message of these 12 calls is a bare name such as `adapter.snap_to_tick`; the price before and after the rounding, the order, the states and the error text are in added fields. So the line says that something happened and not what.
+evid: CL-S002, CL-S007.
+result: ISSUE, minor. FACT. KNOWN DEFECT considered: (d) fails, no source promises added fields in the debug file.
+impact: minor: diagnosis only.
+owner: A15 (the form); A04, A09, A10 (the calls)
+xref: A14 DV-07 and A20 LG-01 (bare words where a program has no log set-up).
+rama: not needed
+@@ISSUE LG-03 | latent, minor | The encoder that is never to lose a line fails for an array with more than one number, which it names, and for a key that is not a plain value
+area: the JSON lines.
+cat: failure handling
+intent: "never drop a log record" (IS-011, IS-017); arrays are named as supported (IS-012). HISTORICAL.
+path: LOG L159-168, L219; `Lib/logging/__init__.py` L1154-1168 (CPython 3.12.3).
+actual: FACT: the test for a single number (`hasattr(obj, 'item')`) stands before the test for an array, and an array has that function too. INTERPRETATION from the library's published text (numpy 1.26.4, `item`: "the method only works for arrays with one element"): for a longer array the call raises an error, so the branch for arrays is never reached with one. A dictionary key such as a date or a pair of values raises an error too, because the JSON writer asks the encoder for values only. The error handling of the logging library then prints a trace, and the record is missing in the JSON files; the debug file still has its message. A decimal that is not a number is turned into a bare `NaN`, which strict readers refuse. No program of the baseline imports a number library, and none of the added fields found holds such a key.
+evid: CL-S006, CL-S092, CL-S095; the search of this AUDIT.
+result: ISSUE, latent, minor. FACT; INTERPRETATION. KNOWN DEFECT considered: (a), (b) and (d) hold; (c) fails, no such value arises at the baseline.
+impact: none shown.
+owner: A15
+xref: A03 E-03 (an alert's context that JSON cannot hold).
+rama: not needed
+@@UNKNOWN LG-10 | - | Whether log records were lost at the end of the program or by a full queue
+area: runtime evidence.
+cat: not applicable (runtime evidence)
+intent: the queue is emptied at the end (IS-015); a full queue drops records on purpose (IS-016).
+path: LOG L431-445, L461-472; no caller of `shutdown_logging`.
+actual: UNKNOWN / NOT ESTABLISHED. The snapshot holds no log file. The missing call itself is A01 C34 and stays counted there; A01 C14 has it for a failed start.
+evid: CL-U001, CL-S009, CL-S012, CL-S091 to CL-S093.
+result: UNKNOWN / NOT ESTABLISHED.
+impact: not established.
+owner: A15; A01 (the end of the program)
+xref: A01 C14, A01 C34, A03 E-20.
+rama: not needed; no recollection is asked for
+@@MATCH LG-30 | The four files, what each takes, their form, the copy on the standard output | IS-001, IS-003, IS-004 | LOG L240-259, L399-421 | as decided; one record can stand in several files. The start and stop lines of the service manager's journal are A17's | A03 E-17
+@@MATCH LG-31 | One file for each day, appended, date from the India clock, no rotation in the program | IS-005 | LOG L386-397 | the date is taken once, at the start; a run past midnight goes on in the first day's file, which the end of the service window normally prevents | A03 E-18, A01 C10a, A20 CH-46
+@@MATCH LG-32 | A logger by name without outputs; the wrapper; no double outputs after a second set-up; the folder is made | IS-002, IS-005, IS-007 | LOG L266-313, L369-385, L447-458 | as decided; the four files of an earlier set-up are not closed, which only a test meets | A03 E-19
+@@MATCH LG-33 | The level of an error line follows the error's severity | IS-006 | LOG L72-77, L316-338 | the four words used in the project's 29 declarations of a severity and their readers agree; none of the 60 context names used at the baseline is a name that the logging library reserves, which would lose the line | A01 M-21
+@@MATCH LG-34 | Order and content of the JSON line | IS-007 | LOG L186-219 | as decided; no caller hands over an added field with the name of one of the four fixed ones | A09 PS-27
+@@MATCH LG-35 | Values that are not a number, dates, decimals, errors and unknown objects in added fields | IS-011, IS-017 | LOG L127-172 | become plain values or a neutral word; the line is kept. The exceptions are LG-03 | -
+@@MATCH LG-36 | Files are written by a thread of their own, so that a full disk does not stop trading | IS-014, IS-016 | LOG L423-445 | the caller never waits; a full queue drops the record, as the commit says. The queue holds the caller's own objects, so a list changed after the call would be written in its later state; in the 24 calls looked at that hand over a list, a mapping or an object, no later change was seen | A03 E-20, A01 W-20
+@@MATCH LG-37 | The HTTP libraries are held at INFO | IS-013 | LOG L98-104, L341-351, L456 | five names, set at each set-up | A03 E-21
+@@MATCH LG-38 | LOG removes nothing; how long a file lives is decided elsewhere | IS-005 | LOG (whole) | later texts keep the newest seven files of each kind instead of 30 days; the rules and their conflict stay with A03 E-45, A03 E-05, A03 E-06 and A17 UN-06 | A03 E-45
+@@INH A01 C14 | confirmed | LG-10; no program calls the function that empties the queue
+@@INH A01 C34 | confirmed | LG-10
+@@INH A03 G-25 | confirmed for the logger's side; the programs are named in the units 5 and 6 | LOG L369-385
+@@INH A17 UN-06 | confirmed: LOG neither rotates nor removes | LG-38
+@@INH A03 E-05 | confirmed: LOG uses no rotating handler | LG-31, LG-38

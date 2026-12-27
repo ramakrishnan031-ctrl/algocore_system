@@ -62,3 +62,8 @@ Gaps reported: 17.1 does not name CL-U011 and SP-U003; "This agrees with CT-S013
 11:57 IST 27-Dec-2026: Rama's card answer (11:54 IST): 'The AI runner, watchman and log review' = D-77 D6. REV3 built and sent: diff 6ce80c21 (tree 90ed9cd0), base 17654586; 26 full/6,132, 2 part/931 (RXC, GDI), 202 out/75,804. WAITING: ChatGPT's verdict; then Rama's card naming the five scripts and reconstruct_excursions.py (D3) with the commit.
 12:14 IST 27-Dec-2026: REV3 NOT PASS (one point: A2 'programs of D6'). REV4 built: diff 4af24a47 (tree de020cca), base 17654586; only that sentence and 'two reviews'->'three reviews' changed. WAITING: ChatGPT's verdict; then Rama's card naming the five scripts and reconstruct_excursions.py (D3) with the commit.
 12:25 IST 27-Dec-2026: REV4 PASS (ChatGPT, 12:22). Rama's card 12:22 IST: approved, D3 included (five scripts + reconstruct_excursions.py in part). D-77 COMMITTED: 3bacf1eb48c718ea9d83952addb269e56f9bab62 (12:23:53 IST), K0-K9 and F0-F6 PASS. WAITING: ChatGPT's PUSH VERIFIED. THEN: effort xhigh, AUDIT unit 1 (redo the matrix lists for 26/2/202 first).
+
+## 27-Dec-2026 AUDIT (M3), started 12:40 IST after PUSH VERIFIED of D-77 (3bacf1eb)
+- Folder study/audit: m2.py (rows by unit), rec.py (records of closed topics), is.tsv (intent sources, checked by tools/ischeck.py), u/Un.txt (records
+  in markup @@ISSUE / @@UNKNOWN / @@MATCH / @@INH). IDs: LG U1, EV U2, TL U3, CC U4, HP U5, MD U6, XR U7, SM U8, TW U9, XU U10.
+- Units 1 to 4 drafted. NEXT: unit 5 (health endpoint and probes), then 6 to 9, then 10, then consolidation.

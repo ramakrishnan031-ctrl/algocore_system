@@ -1,0 +1,24 @@
+@@ISSUE CC-01 | - | The check says CLEAN when it compared nothing
+area: the candle check (GDI), its own comparison.
+cat: intended against actual; failure handling; flow and state
+intent: compare a sample of traded symbols with the broker's candles; code 0 means CLEAN, 1 an error, 2 a difference, 3 no traded symbol (IS-039). HISTORICAL. The tests expect code 0 when the broker's data cannot be read and when the instrument number is missing (IS-040).
+path: GDI L274-308, L318-345.
+actual: FACT: a symbol without a candle in the system, without an instrument number, or without an answer of the broker gets a state of its own and is passed over; only a finished comparison can set the mark of a difference. The head of the report then reads `Status: CLEAN`, the code is 0, no alert goes out and the heartbeat says SUCCESS. Only the raw data at the end of the report show the state. With the committed schema this happens every day (A03 U-15). FACT: a single missing minute counts as a difference, but a day without any candle does not.
+evid: SP-S072 to SP-S075.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) to (c) hold; (d) fails, the program's own tests accept code 0 for two of the three cases.
+impact: the only declared check of the candles against the broker gives a clean result without having looked. No trading decision reads it.
+owner: A15; A05 (candles)
+xref: A03 U-15 (the missing table, kept); A16 JR-05 (SUCCESS without a result); A05-54.
+rama: not needed
+@@UNKNOWN CC-10 | Whether the check ever compared a candle, and what it reported
+question: SP-U001, for this program only.
+found: no report of it is in the snapshot. A text of 15-Jun-2026 asks for a look at the live database for the table and names no result (IS-041).
+missing: the reports of `reports/integrity/`, the machine's database.
+owner: A15
+xref: A14 TE-10, A03 U-15.
+@@MATCH CC-30 | The sample: up to five different symbols from the day's trades, drawn at random; none gives code 3 | IS-039 | GDI L84-96, L264-272 | as described. The symbols drawn stand in the report. Trades with another end state than CLOSED are left out (A07 SL-12) | A07 SL-12
+@@MATCH CC-31 | The two sides and the comparison by minute, 0.05 % for prices and 5 % for the volume | IS-039 | GDI L99-111, L150-172, L180-231 | the texts of the time have the same form on both sides. A minute that only the system has is counted and is no difference; the fetch job stores minutes from 09:00 and the check asks from 09:15. INTERPRETATION: both sides come from the same service of the broker, so the check can find lost or changed rows, not a wrong price of the source | A05-17 to A05-19, A05 DC-03
+@@MATCH CC-32 | A difference gives a report, a Telegram WARNING and code 2; an error gives code 1 | IS-039 | GDI L318-345, L369-371 | as described. The report has no reader among the programs, and a failed message leaves a line that is not printed | A14 NC-02
+@@MATCH CC-33 | A holiday is skipped at the timer's entry, not in a run by hand | IS-042 | GDI L374-389 | as described | -
+@@INH A03 U-15 | confirmed; its effect on the result is CC-01 | GDI L114-131
+@@INH A16 JR-05 | confirmed for this program: SUCCESS follows every run without an error, also a dry run | GDI L363-369

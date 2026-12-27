@@ -1,0 +1,67 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 AUDIT SCOPE (D-77): REVISED EXACT DIFF (REV4) FOR CHATGPT'S REVIEW
+Date: 27-Dec-2026, 12:12 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama. Decision: Rama.
+Base: main = 176545865af9131f485e19a27ead89d03f1442ed (the A15 STUDY commit, PUSH VERIFIED by you).
+
+1. WHAT IS ASKED: ONE VERDICT
+The exact diff (file 3): PASS or NOT PASS, each point marked REQUIRED or MINOR. Nothing is committed, and no AUDIT work has started.
+It replaces the third diff (6ce80c21), which you did not pass because of one point. Answer: CHATGPT_A15_D77_REV3_EXACT_DIFF_REVIEW_2026-12-27.txt.
+
+2. FILES
+1. This request.
+2. A15_AUDIT_SCOPE_D77_TEXT_AND_CHANGED_WORDS_REV4_2026-12-27.txt
+   16,004 characters, 199 lines; SHA-256
+   13fef4409f6f9398b51bd7c940bcb656963ed6027feadfe107cd764e66a7d818
+   The new entry D-77 in full and every changed word of the existing lines, for easy reading.
+3. A15_AUDIT_SCOPE_D77_EXACT_DIFF_REV4_FROM_17654586_2026-12-27.txt
+   216,051 characters, 61 lines; SHA-256
+   4af24a4754352c1a62555c91cd84aa2f265338bf13da8c581a1c06437276c234
+   Most of it is the long revision-history lines, which a diff shows twice in full.
+The first view of a text file can stop at about 12,000 characters; please reopen files 2 and 3 until their last line.
+
+3. YOUR REQUIRED POINT
+REQUIRED-01: accepted, with your wording word for word. The sentence of D-77 A2 now reads:
+  "Heartbeats, end marks and output files of the five scripts of D3 and of the three programs set aside in full under D6 are examined only as the
+  Control Tower and the System Manager read them."
+The three programs are agy_runner.py, gemini_watchman.py and gemini_log_review.py. The sentence before it, on gemini_data_integrity_check.py, is unchanged: its
+comparison, result with exit code, report file, alert and heartbeat are audited directly; the AI instruction, call and answer are not.
+
+4. EVERY CHANGE SINCE THE THIRD DIFF
+Compared by program, word by word, on the two built registers:
+- D-77, Exact decision, A2: "the programs of D6" is now "the three programs set aside in full under D6" (your point).
+- D-77, Evidence: "the two reviews of earlier versions of this entry's diff" is now "the three reviews ...", because your third review now exists. This is the
+  only change that you did not ask for; without it the count would be wrong.
+- Nothing else: the Topic Completion Register, the commit message, the scope, the counts (26 + 2 + 202 = 230 files; 6,132 + 931 + 75,804 = 82,867 lines), D3's
+  pending status and every other field are the same as in the third diff.
+The rest of D-77 and the two registers' new lines were searched for the same slip; no other place speaks of the programs of D6 as one group.
+
+5. CHECKS BY CLAUDE
+- Validator on the built state: 95 checks, PASS (0 failed). Identifier scan of the diff: 0 findings.
+- Rehearsal on a throwaway copy: K0 to K9 and F0 to F6 PASS. The real main was not touched.
+- Diff SHA-256 4af24a4754352c1a62555c91cd84aa2f265338bf13da8c581a1c06437276c234
+- Tree after the change de020ccaa8c5417f770bdea8de157667b5584f75
+
+6. COMMIT MESSAGE, WORD FOR WORD
+-----
+A15 AUDIT scope: existing GUI, reporting and agy AI set aside (D-77)
+
+Decision Register, fifty-ninth version: D-77. The A15 AUDIT leaves out the
+existing GUI (ops_dashboard/), the existing reports (reports/) and the
+existing agy AI (runner, watchman and log review; the candle check is audited
+for its own comparison only), the STUDY is not rewritten, and the effort
+levels change, all by Rama's decisions of 27-Dec-2026; five report scripts
+are left out and reconstruct_excursions.py is audited in part, by Rama's
+approval on a card that names them. D-77 changes parts of D-76, whose text
+stays. Topic Completion Register, hundred-and-eighty-seventh version: the
+Scope, Status, STUDY and AUDIT fields of the A15 entry, with ChatGPT's four
+minor points on the STUDY; A15 stays IN PROGRESS, and the AUDIT has not
+started. Rama's approval of this commit after ChatGPT's review of the exact
+diff. No other file changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+-----
+
+7. NEXT
+Your PASS; Rama's approval card, which names the five scripts and reconstruct_excursions.py (D3); commit and push; your PUSH VERIFIED; then the ten AUDIT units.
+No change to ChatGPT's Sources at this step. Please reply to Rama with one .txt file for Claude.
+END

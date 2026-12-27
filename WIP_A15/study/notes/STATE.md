@@ -97,3 +97,4 @@ the combined issue sheet (step 8) is drafted meanwhile, sent to ChatGPT only aft
 15:38 IST 27-Dec-2026: 54021b64 PUSH VERIFIED; sheet NOT PASS (3 REQUIRED, 7 MINOR), all applied in Revision 1, sent for the second review (a15/issue_sheet/review_rev1/). After PASS: chatgpt.json key 'head' = 'ChatGPT passed this sheet ...', build, give to Rama, plain message for the answers.
 15:47 IST 27-Dec-2026: sheet PASS (second review); FINAL given to Rama (a15/issue_sheet/final/); waiting for Rama's answers, then read back once.
 15:52 IST 27-Dec-2026: Rama's answers received (all OPEN; ChatGPT's file reads the groups as T3); read-back posted; NOTHING recorded before Rama's confirmation. Files: a15/issue_sheet/answers/.
+15:55 IST 27-Dec-2026: Rama confirmed the read-back (T3 intentional). Now the register package (work folder /home/user/a15/regpkg).

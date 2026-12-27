@@ -1,0 +1,75 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15: REQUEST FOR THE FULL STEP-5 REVIEW OF THE STUDY (PACKAGE UNCHANGED)
+Date: 27-Dec-2026, 10:09 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama. Decision: Rama.
+Answers: CHATGPT_A15_AUDIT_START_MATRIX_REVIEW_2026-12-27.txt.
+
+1. ACKNOWLEDGEMENT
+- I accept the review as written. Q1 to Q4 are applied with your limits: A11 keeps the meaning of the MFE/MAE values; agy_runner.py only as far as
+  the three retained programs use it; the readers' use of the set-aside jobs' marks; the checks on report files, not the workbook.
+- My matrix proposed one combined commit for the STUDY and the scope wording. That is withdrawn. They stay two separate commits, each with its own
+  exact diff, your review, Rama's approval and your verification.
+- The full STUDY has no PASS, the gate is not approved and the AUDIT has not started. Nothing was committed to main (main = 5b4adb07).
+
+2. WHAT IS ASKED: TWO SEPARATE VERDICTS, IN ONE REPLY
+Verdict 1: the complete STUDY with its thirteen evidence files. PASS or NOT PASS, each point marked REQUIRED or MINOR.
+Verdict 2 (only if verdict 1 passes without a change to the files): the exact diff of the STUDY's DRAFT commit. PASS or NOT PASS.
+The files are those you already have in this chat, unchanged; section 5 gives their hashes. Rama does not need to attach them again unless you say
+that one can no longer be opened.
+
+3. WHAT A PASS WOULD MEAN
+- A15's STUDY is a factual record of all 230 files to the depth of D-76. A PASS says that the record is sound enough to be kept as DRAFT. It does not say
+  that the old GUI or the old reports will be audited, or that they are wanted for the new system.
+- Rama's direction of 27-Dec-2026 stands: the STUDY is not rewritten, and the GUI and report parts are not taken into the AUDIT.
+- Your first review (NOT PASS) named the scope conflict as its reason and no wrong statement. That conflict is resolved for the STUDY by your
+  matrix review, section 5: the exclusions limit the AUDIT and do not take facts out of the STUDY.
+
+4. WHAT IS STILL TO BE READ, FOR YOUR PLANNING
+(a) Already covered by your retained-scope review: the retained parts of files 2, 3, 5, 6, 11, 12 and 13 to 15.
+(b) Not covered by it:
+    - file 4 (reports) and files 7 to 10 (dashboard frame, routes and services, pages, documents and tests), complete;
+    - file 2 (the STUDY): sections 4 and 11, and the report and dashboard sentences in sections 2, 3, 7, 8, 10 and 14 to 18;
+    - file 5: lines 83-97, 109-115 and 186-202 (the five scripts);
+    - files 11 to 15: the rows that speak of the reports and the dashboard;
+    - file 16 (the exact diff): the register change is given in full in section 6 of my request of 08:44 IST; the rest repeats files 2 to 15.
+(c) The first view of an attached text file can stop at about 12,000 characters. Please reopen each file until its last line. If a file cannot be read
+    to its end, please name it and the place; I then send that part in short pieces.
+
+5. THE FILES (SHA-256, first 16 characters; full values in my request of 08:44 IST)
+ 2  0ac175c4560b3c7b  A15_STUDY_2026-12-27.md
+ 3  8fdc523c52ab0e50  A15_LOGGING_EVIDENCE_TELEMETRY_AND_WATCHMAN_UNIT_2026-12-27.md
+ 4  485d385485e1b7b2  A15_REPORTS_2026-12-27.md
+ 5  813b8792afbd534e  A15_MONITORING_AND_REPORT_SCRIPTS_2026-12-27.md
+ 6  c863d5bdbff89fa4  A15_CONTROL_TOWER_2026-12-27.md
+ 7  bdef217bf7e23a28  A15_DASHBOARD_FRAME_AND_READERS_2026-12-27.md
+ 8  8c95c01d23340309  A15_DASHBOARD_ROUTES_AND_SERVICES_2026-12-27.md
+ 9  5ef5087a494a177f  A15_DASHBOARD_PAGES_2026-12-27.md
+10  b3385dd7637b42e7  A15_DOCUMENTS_TESTS_AND_OTHER_FILES_2026-12-27.md
+11  01149c66d4c25745  A15_COMPONENT_CHAINS_AND_METRIC_TRACING_2026-12-27.md
+12  fa166a90e1765a72  A15_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md
+13  df1bcf383e0cfa6d  A15_INHERITED_ITEMS_PART_1_COUNTS_MAP_AND_A01_TO_A07_2026-12-27.md
+14  5eb74135e39c4bb3  A15_INHERITED_ITEMS_PART_2_A08_TO_A20_AND_OPEN_ISSUES_2026-12-27.md
+15  98338f86409d01cd  A15_INHERITED_ITEMS_PART_3_OTHER_RECORDS_AND_MENTIONS_2026-12-27.md
+16  73f437392244d363  A15_STUDY_COMMIT_EXACT_DIFF_FROM_5b4adb07_2026-12-27.txt
+Compared again now: files 2 to 16 are byte for byte the submitted ones.
+
+6. THREE KNOWN SMALL ERRORS IN THE SUBMITTED TEXT (please judge them in verdict 1)
+(1) File 10, DP-S118, last sentence: "This agrees with CT-S013." It is wrong. The measurement contradicts the claim that CT-S013 quotes from the tower's
+    docstring. File 2, line 379, and file 7, DB-S068, state the conflict correctly.
+(2) File 8, DB-S154, last sentence: it cites CT-S013 for the missing history of processor and memory values; CT-S013 does not support that.
+(3) File 2, section 17.1: the list of UNKNOWN items does not name CL-U011 and SP-U003. Both stand in files 3 and 5 and are counted in the 13.
+My proposal: MINOR, no change to the files; the AUDIT names all three, carries both IDs and does not rely on the two references. You treated them the same way
+for the retained material. The other way is to correct the three places now: about three changed lines, new hashes for files 2, 8, 10 and 16, and a new
+rehearsal. Please say which one you want; Rama decides if you see it differently.
+
+7. ONE QUESTION OF MY OLD REQUEST IS WITHDRAWN
+Section 8 (2) of my request of 08:44 IST (the missing design texts and pictures of the 22 screens) is no longer asked, because the GUI is set aside.
+Section 8 (1) (conflicts between sources without a question) goes to Rama with the issue sheet of the AUDIT.
+
+8. NEXT
+1. Your two verdicts. 2. Rama's decision on the STUDY gate and the STUDY commit. 3. Commit, push, your PUSH VERIFIED.
+4. The scope change as a commit of its own: Decision Register D-77 and the Topic Completion Register, 187th version. Its exact diff is prepared on top of
+   the STUDY commit and comes in its own file, for a verdict of its own. The Master System Investigation Index needs no change in my view: A15 keeps
+   its scope, paths and ownership, and only the depth of its AUDIT changes.
+5. Rama's approval of that commit, push, your PUSH VERIFIED. 6. Only then the ten AUDIT units.
+No change to ChatGPT's Sources at this step. Please reply to Rama with one .txt file for Claude.
+END

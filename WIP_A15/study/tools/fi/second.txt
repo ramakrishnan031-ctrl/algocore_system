@@ -7,20 +7,20 @@ WMU | all
 DTR | all
 SST | all
 DRP | 4-24, 120-210, 337-404, 411-666, 700-735, 1421-1492, 1545-1600, 1660-1690, 1822-1930
-AGY |
-WMN | 244-252, 262-360
-GLR | 262-296
-GPB | 122-140
-GWP | 94-118, 148-160
-HCS | 28-326
-LVP | 134-157, 195-312
-CAN | 75-354
-CMB | 257-312
-DSK | 113-172
-TRJ | 146-180
-RXC | 336-516
-SCV | 1-20, 176-190
-SYM | 92-182, 232-297, 380-440, 693-746, 905-945, 985-1015, 1112-1252, 1300-1351
+AGY | all
+WMN | all
+GLR | all
+GPB | all
+GWP | all
+HCS | all
+LVP | all
+CAN | all
+CMB | all
+DSK | all
+TRJ | all
+RXC | all
+SCV | all
+SYM | all
 OPS | all
 TWI | all
 TWN | all

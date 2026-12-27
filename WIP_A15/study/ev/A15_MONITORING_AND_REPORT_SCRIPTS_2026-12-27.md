@@ -256,18 +256,20 @@
 - SP-P001 POINT: the watchman: its start before the window (SP-S020), lines before the start and the last ten minutes that no review sees (SP-S013, SP-S047), the last group without an alert test (SP-S023), the calls after a stop (SP-S018), the phrase that silences an alert (SP-S017); with A14 TE-05.
 - SP-P002 POINT: answers thrown away because of a number or phrase in them (SP-S034), a missing tool that ends the calling program (SP-S032), unused functions and a rule that never applies (SP-S031, SP-S035).
 - SP-P003 POINT: inputs that are always empty with the committed schema or programs: SP-S055 (A03 U-14), SP-S072 (A03 U-15), SP-S154 (A03 U-12), SP-S082; and the test that never applies (SP-S083).
-- SP-P004 POINT: a check that says CLEAN without having compared anything (SP-S072).
+- SP-P004 POINT: a check that says CLEAN without having compared anything (SP-S072, SP-S201).
 - SP-P005 POINT: heartbeats that do not tell a real result from a fixed text (SP-S054, SP-S063, SP-S075, SP-S084), and a missing one after a clean day (SP-S045).
 - SP-P006 POINT: the health answers: "today" by the machine's clock (SP-S093), a feed that is always reported as in order (SP-S090), 0 for a value that cannot be read (SP-S092).
-- SP-P007 POINT: what the probes do not see: SP-S102, SP-S105, SP-S115; the alarm that is marked as given before it is sent (SP-S103); the self-test that runs twice and counts its own error as in order (SP-S111, SP-S113).
+- SP-P007 POINT: what the probes do not see: SP-S102, SP-S105, SP-S115, SP-S202; the alarm that is marked as given before it is sent (SP-S103); the self-test that runs twice and counts its own error as in order (SP-S111, SP-S113).
 - SP-P008 POINT: metrics that do not describe the trading program and a drift alarm on a growing database (SP-S131, SP-S133), the heartbeat under a name that REG does not know (SP-S134).
 - SP-P009 POINT: removals without a trace (SP-S005, SP-S006), and three jobs with three rules on one folder (CL-S081).
-- SP-P010 POINT: a tool called read-only that writes (SP-S121), and a count of ten minutes that counts the day (SP-S123).
+- SP-P010 POINT: a tool called read-only that writes (SP-S121), a count of ten minutes that counts the day (SP-S123), and two counts of one thing in the same tool (SP-S203).
 - SP-P011 POINT: CLOSED without CLOSED_MANUAL in TRJ, GPB, GTC and HCS, against DTR, RXC and SYM (SP-S052, SP-S061, SP-S092, SP-S151); a break-even as a loss (SP-S052).
-- SP-P012 POINT: the soft kill that is cleared before it can act, the contradiction inside the report, the title "clean" with warnings, the warning for a retired file, the order against the Cron Officer (SP-S170, SP-S174, SP-S183 to SP-S185).
+- SP-P012 POINT: the soft kill that is cleared before it can act, the contradiction inside the report, the title "clean" with warnings, the sentence about the soft kill that is written before it is set, the warning for a retired file, the order against the Cron Officer (SP-S170, SP-S174, SP-S183 to SP-S185).
 - SP-P013 POINT: outputs that nobody reads (SP-S145, SP-S153) and heads that promise a retention that no job carries out (SP-S016, SP-S043; CL, section 7).
 - SP-P014 POINT: three values of `/metrics` that stay at 0 (SP-S196), next to the 0 for a value that cannot be read (SP-S092); the pre-flight reads them (SP-S094; A20 CH-06).
 - SP-P015 POINT: the start of the health server is logged as done without a test (SP-S188; A01 W-13).
 - SP-P016 POINT: dry runs that leave a heartbeat, a report or an alert file (SP-S054, SP-S191, SP-S193; A03 G-15, G-59, U-17), and heartbeats of a run on another database in the usual one (SP-S197; A03 D-09).
 - SP-P017 POINT: one incident with two alert files (SP-S192; A03 G-10); a lock that trusts a process number (SP-S189; A03 G-26, A16 JR-15); a file size read outside the guard (SP-S190; A03 G-20).
 - SP-P018 POINT: readers that open the trading database for writing (SP-S194; A03 D-05, Y-03), and the choice of a day by SQLite's date of a time with a zone (SP-S195; A03 Y-07).
+- SP-P019 POINT: green, clean or in order beside an input that is missing or cannot be read (SP-S092, SP-S171, SP-S172, SP-S175, SP-S181, SP-S200, SP-S201, SP-S202).
+- SP-P020 POINT: excursions: what a run record says and does not say about the trades it could not work out, and whether the candles were complete (SP-S161, SP-S204).

@@ -1,8 +1,8 @@
 # A15 — AUDIT evidence: the sources of the intent
 
-**Status:** DRAFT — evidence for the A15 AUDIT. Checked by Claude against its sources with a script and by reading; ChatGPT's review is recorded in the Topic Completion Register, entry A15.
+**Status:** APPROVED — evidence for the A15 AUDIT, approved by Rama on 2026-12-27 with the A15 topic package (Decision Register, D-78). Checked by Claude against its sources with a script and by reading; passed, with the AUDIT, by ChatGPT's step-7 reviews (27-Dec-2026).
 **Date:** 2026-12-27
-**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: row IS-092 added. Revision 2, 27-Dec-2026: row IS-093 added. Revision 3, 27-Dec-2026: a quotation added to row IS-057.
+**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: row IS-092 added. Revision 2, 27-Dec-2026: row IS-093 added. Revision 3, 27-Dec-2026: a quotation added to row IS-057. Approved by Rama on 2026-12-27 with the A15 topic package (Decision Register, D-78): status marked APPROVED; content unchanged.
 **Purpose and scope:** The texts of the legacy system that say what the audited part of A15 was meant to do (D-77, A1 and A2), with the records of the AUDIT that use them. Sources about set-aside files are not listed.
 **Source:** trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, files and commit messages up to that commit, read as text only. The excluded files (D-07) were not opened.
 **Related documents:** `A15_AUDIT_2026-12-27.md`; the A15 STUDY and its evidence, above all FI, section 7 (pointers to intent); Documents 04 (section 5), 06 (section 4.2) and 08 (section 6).

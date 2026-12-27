@@ -2,7 +2,7 @@
 
 **Status:** APPROVED — Pre-Phase Deliverable 4, content proposed by ChatGPT (Decision Register, D-13 and D-16) and kept by Claude; approved by Rama on 2026-11-04 at the Pre-Phase → Phase 1 gate (D-27). A change to its topics, order or scope needs Rama's approval (Document 05, section 11.1).
 **Date:** 2026-11-04
-**Revision history:** First version, 2026-11-04: compiled by Claude from ChatGPT's index proposal of 04-Nov-2026 and from ChatGPT's reviews of Pre-Phase checkpoint 5 (topic A20; the owners of three `core/` files; the rule for the legacy project's own documents; a complete script crosswalk) and of Claude's `scripts/` function map (the owner of every script, with seven placements settled), and with ChatGPT's corrections from its review of the draft index (file ownership inside another topic's folder; `deploy/token_watcher.sh`; the seven package `__init__.py` files; the prerequisites of A20 and A19; index rule 9). Those proposals and reviews are not kept as files (D-17). Updated, 2026-11-04: rule 9, the prerequisites of A20 and section 6, items 1 and 2, record Rama's decisions on the topic sequence, OI-04 and OI-07 (Decision Register, D-23 to D-25). Approved, 2026-11-04: by Rama, with the other Pre-Phase deliverables, at the Pre-Phase → Phase 1 gate (Decision Register, D-27); status line only. Updated, 2026-12-23: the study order changed by Rama (Decision Register, D-67): A14 and A15 are deferred to after A18; section 2, the Order lines of A14 and A15 and the prerequisites of A20; no topic, scope, path or ownership changed. Updated, 2026-12-24: the order of the last four topics changed by Rama to A14, A15, A18, A19 (Decision Register, D-74), which replaces only that part of the order of D-67; section 2 and the Order lines of A14, A15 and A18; no topic, scope, path, coverage, prerequisite or ownership changed.
+**Revision history:** First version, 2026-11-04: compiled by Claude from ChatGPT's index proposal of 04-Nov-2026 and from ChatGPT's reviews of Pre-Phase checkpoint 5 (topic A20; the owners of three `core/` files; the rule for the legacy project's own documents; a complete script crosswalk) and of Claude's `scripts/` function map (the owner of every script, with seven placements settled), and with ChatGPT's corrections from its review of the draft index (file ownership inside another topic's folder; `deploy/token_watcher.sh`; the seven package `__init__.py` files; the prerequisites of A20 and A19; index rule 9). Those proposals and reviews are not kept as files (D-17). Updated, 2026-11-04: rule 9, the prerequisites of A20 and section 6, items 1 and 2, record Rama's decisions on the topic sequence, OI-04 and OI-07 (Decision Register, D-23 to D-25). Approved, 2026-11-04: by Rama, with the other Pre-Phase deliverables, at the Pre-Phase → Phase 1 gate (Decision Register, D-27); status line only. Updated, 2026-12-23: the study order changed by Rama (Decision Register, D-67): A14 and A15 are deferred to after A18; section 2, the Order lines of A14 and A15 and the prerequisites of A20; no topic, scope, path or ownership changed. Updated, 2026-12-24: the order of the last four topics changed by Rama to A14, A15, A18, A19 (Decision Register, D-74), which replaces only that part of the order of D-67; section 2 and the Order lines of A14, A15 and A18; no topic, scope, path, coverage, prerequisite or ownership changed. Updated, 2026-12-27: A18 skipped by Rama, not studied and not audited (Decision Register, D-79); section 2, entry A18, the prerequisites of A19, section 4 and items 5, 6 and 9 of section 5; no path or ownership changed, and no other topic's scope.
 **Purpose and scope:** The list of Phase 1 topics (Document 02, section 2). For each topic: its scope, the components and paths it covers, the coverage items of Document 08, section 3 that it serves, its study prerequisites and its order (Document 10, section 1; D-16). The paths are candidate ownership boundaries. This index is not authority to begin Phase 1, and no topic starts before the Pre-Phase → Phase 1 gate is passed.
 **Basis and labels:** Study baseline: trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21). Governing methodology: Document 08, Revision 5. ChatGPT proposes the content, Claude keeps the file, and Rama approves the index at the gate (Document 05, section 11.1). Labels follow Document 04, section 6.
 **Evidence:** Source Inventory, SRC-10 (the legacy repository at the baseline). The file names, module docstrings, `config/cron_registry.yaml`, the units in `deploy/systemd/` and the imports in `main.py`, read at the baseline for Claude's path check and `scripts/` function map of 04-Nov-2026 (handoffs, not kept; D-17). No module implementation was read, and nothing was run.
@@ -44,8 +44,8 @@
 | P7, after A17 | A20 Pre-flight orchestration and readiness checks | 3, 20 | A01 to A13, A16 and A17 (provisional) |
 | P8, after A20 | A14 Alerts and notifications | 14 | A01; A03 for persisted alert state |
 | P8, after A14 | A15 Reports, logs, monitoring and evidence | 15 | A03, A14 |
-| P8, after A15 | A18 V3, shadow and allocation extensions | 5, 6, 9 | A05, A07 to A09 |
-| P9 | A19 Testing, test infrastructure and validation | 19 | A01 to A18, and A20 |
+| None: SKIPPED BY RAMA (D-79) | A18 V3, shadow and allocation extensions | 5, 6, 9 (not examined) | Not applicable |
+| P9, after A15 | A19 Testing, test infrastructure and validation | 19 | A01 to A17, and A20 |
 | Across | S1 to S5, synthesis deliverables (section 4) | 2, 21 to 24 | Built across the topic sequence |
 
 ## 3. Topics
@@ -214,7 +214,8 @@
 
 ### A18 — V3, shadow and allocation extensions
 
-- **Order:** P8, after A15 and before A19 (before A14 from D-67 until D-74).
+- **Status:** SKIPPED BY RAMA on 2026-12-27 (Decision Register, D-79): not opened, not studied, not audited and not closed. The lines below stay as the record of the approved scope and of the owner of these paths.
+- **Order:** none since D-79 (P8, after A15 and before A19, until then; before A14 from D-67 until D-74).
 - **Scope:** Live integration, activation controls, dependencies and data and state handoffs for regime detection, the V3 decision chain, the S&R shadow and the portfolio allocation extensions.
 - **Paths:** `regime/`; `v3_chain/`; `allocation/`; the relevant configuration switches; the integration points in `signals/`, `screening/`, `capital/` and `main.py` (the owners of those integration call sites remain A01, A06, A07 and A09); `scripts/`: 3 files (Appendix A).
 - **Coverage:** 5, 6 and 9, where applicable.
@@ -227,7 +228,7 @@
 - **Scope:** the test inventory, fixtures, test configuration, the test runner, validation tooling, and the relationship between test coverage and production behaviour.
 - **Paths:** `tests/`; `run_tests.py`; `requirements-dev.txt` (the dependency declaration is A17's); `scripts/`: 4 files (Appendix A).
 - **Coverage:** 19.
-- **Prerequisites:** A01 to A18, and A20.
+- **Prerequisites:** A01 to A17, and A20 (A18 is skipped, D-79, and is not a completed prerequisite).
 - **Boundary:** test presence or a test result does not prove production runtime behaviour. Tests are evidence of the tested claim only, at the stated commit and conditions. A11 may cite the CNC GTT behaviour under test in `scripts/t2_cnc_gtt_realtest.py`.
 
 ## 4. Synthesis deliverables (not module topics)
@@ -237,6 +238,7 @@
 - **S3 — Known issues and historical findings (item 22).** Maintain a consolidated, evidence-backed view during the topic work, using the topic findings and HISTORICAL sources (rule 11). Do not treat the legacy documents or the five testing-derived technical records as production facts.
 - **S4 — Legacy lessons and V2 inputs (item 23).** Prepare only at the end of Phase 1, after all topic findings and Rama's issue treatments are reconciled. This is input to Phase 2, not a V2 design.
 - **S5 — Master manual index (item 24).** Maintain the index of completed topic documents throughout Phase 1; finalise it when the topic collection is complete.
+- **A18 in S1 to S5 (D-79).** A18 is skipped: S1 lists its files as skipped, S2 marks its steps as not examined, S3 and S4 use the closed topics' records only, and S5 lists no A18 document.
 
 ## 5. Document 08 coverage crosswalk
 
@@ -246,11 +248,11 @@
 | 2 | Repository and complete file map | S1 |
 | 3 | Startup, runtime and scheduler | A01, A16, A20 |
 | 4 | Market data and data sources | A05 |
-| 5 | Signals and strategies | A06, A07, A18 |
-| 6 | Filtering and trade decision | A07, A18 |
+| 5 | Signals and strategies | A06, A07, A18 (skipped, D-79) |
+| 6 | Filtering and trade decision | A07, A18 (skipped, D-79) |
 | 7 | Technical analysis and S&R | A08 |
 | 8 | Entry price and R:R | A09 |
-| 9 | Risk and capital allocation | A09, A18 |
+| 9 | Risk and capital allocation | A09, A18 (skipped, D-79) |
 | 10 | Order processing | A04, A10 |
 | 11 | Order and position management | A11 |
 | 12 | Exits and square-off | A11, A12 |

@@ -1,0 +1,62 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 AUDIT SCOPE (D-77): EXACT DIFF FOR CHATGPT'S REVIEW
+Date: 27-Dec-2026, 10:46 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama. Decision: Rama.
+Base: main = 176545865af9131f485e19a27ead89d03f1442ed (the A15 STUDY commit, PUSH VERIFIED by you).
+
+1. WHAT IS ASKED: ONE VERDICT
+The exact diff (file 3): PASS or NOT PASS, each point marked REQUIRED or MINOR. Nothing is committed, and no AUDIT work has started.
+
+2. FILES
+1. This request.
+2. A15_AUDIT_SCOPE_D77_TEXT_AND_CHANGED_WORDS_2026-12-27.txt
+   12,278 characters, 175 lines; SHA-256
+   71e58cecde22d48bc6df2c139aa93f878df5bbbc9eb03b3e9251b13885f34bc9
+   The new entry D-77 in full and every changed word of the existing lines, for easy reading.
+3. A15_AUDIT_SCOPE_D77_EXACT_DIFF_FROM_17654586_2026-12-27.txt
+   212,383 characters, 61 lines; SHA-256
+   3054e78497ecd0791c6225fbda688ba757f8a4ad4289d8a7e68d9854169d1db5
+   Most of it is the long revision-history lines, which a diff shows twice in full.
+The first view of a text file can stop at about 12,000 characters; please reopen files 2 and 3 until their last line.
+
+3. WHAT CHANGES (2 FILES, BOTH REGISTERS)
+- Decision Register, 59th version: D-77. The GUI (D1), the reports and five report scripts (D2) are left out of the AUDIT; the STUDY is not rewritten (D3);
+  effort xhigh for auditing the code and high for the rest (D4). A1 to A4: what is examined, your limits on Q1 to Q4, what "set aside" means, and what
+  is replaced in D-76. The text of D-76 itself is not touched.
+- Topic Completion Register, 187th version, A15 entry only: Scope, Status, STUDY (your minor points M-01 to M-04, with their corrections) and AUDIT.
+- Not changed: the Master System Investigation Index (the diff confirms it), the STUDY and its evidence, the other two registers, every other topic.
+- Counts, compared with the baseline's files: 183 files / 67,996 lines (ops_dashboard/), 10 / 5,438 (reports/) and 5 / 1,362 (scripts) = 198 / 74,796 set
+  aside; 31 / 7,533 in full and 1 / 538 in part; total 230 / 82,867.
+
+4. TWO POINTS TO LOOK AT
+(1) Rama's own messages name the GUI and the reports, not the five scripts and the partial audit of the excursion job. Your recommendation is not his decision. D-77
+    therefore says that his approval of this commit, on a card that names them, is what approves that part. If he says no, the diff is rebuilt and comes
+    back to you.
+(2) D-76 planned the AUDIT in six parts. Three of them fall away or shrink, so D-77 names the ten units of the coverage matrix as the way of working.
+
+5. CHECKS BY CLAUDE
+- Validator on the built state: 95 checks, PASS (0 failed). Identifier scan of the diff: 0 findings.
+- Rehearsal on a throwaway copy: K0 to K9 and F0 to F6 PASS. The real main was not touched.
+- Diff SHA-256 3054e78497ecd0791c6225fbda688ba757f8a4ad4289d8a7e68d9854169d1db5
+- Tree after the change 19b7f6e334c6bc2ea28703607db392b23cc7868a
+
+6. COMMIT MESSAGE, WORD FOR WORD
+-----
+A15 AUDIT scope: the existing GUI and reporting set aside (D-77)
+
+Decision Register, fifty-ninth version: D-77, Rama's decisions that the A15
+AUDIT leaves out the existing GUI (ops_dashboard/), the existing reports
+(reports/) and five report scripts, that the A15 STUDY is not rewritten, and
+the effort levels of the A15 work. It changes parts of D-76, whose text
+stays. Topic Completion Register, hundred-and-eighty-seventh version: the
+Scope, Status, STUDY and AUDIT fields of the A15 entry, with ChatGPT's four
+minor points on the STUDY; A15 stays IN PROGRESS, and the AUDIT has not
+started. Rama's approval of this commit after ChatGPT's
+review of the exact diff. No other file changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+-----
+
+7. NEXT
+Your PASS; Rama's approval card, which names the five scripts and the excursion job; commit and push; your PUSH VERIFIED; then the ten AUDIT units.
+No change to ChatGPT's Sources at this step. Please reply to Rama with one .txt file for Claude.
+END

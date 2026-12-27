@@ -94,3 +94,4 @@ then commit_all_audit.sh (make_report_audit.py must first be adapted: 3 files, n
 15:07 IST 27-Dec-2026: Revision 4 COMMITTED AND PUSHED: 54021b64af62a7a592d2553f4eed2e2bf6c24f16 = main (TCR 189th), K and F all PASS; report in a15/audit/commit_rev4/. Waiting for PUSH VERIFIED;
 the combined issue sheet (step 8) is drafted meanwhile, sent to ChatGPT only after PUSH VERIFIED. Work folder /home/user/a15/study/sheet.
 15:10 IST 27-Dec-2026: combined issue sheet drafted (study/sheet: findings.txt, build_sheet.py, check_sheet.py, make_req.py; ChatGPT texts go into chatgpt.json with keys G1..G7, R-1, head) and sent for review with the request; copy a15/issue_sheet/review_v1/.
+15:38 IST 27-Dec-2026: 54021b64 PUSH VERIFIED; sheet NOT PASS (3 REQUIRED, 7 MINOR), all applied in Revision 1, sent for the second review (a15/issue_sheet/review_rev1/). After PASS: chatgpt.json key 'head' = 'ChatGPT passed this sheet ...', build, give to Rama, plain message for the answers.

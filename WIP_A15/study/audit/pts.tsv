@@ -1,0 +1,17 @@
+# point	unit	answered in
+SP-P003*	U4	CC-30 to CC-33 (SP-S072 only)
+SP-P005*	U4	CC-01, CC-33, INH A16 JR-05
+SP-P013*	U4	CC-32
+SP-U001*	U4	CC-10
+SP-P006	U5	INH A01 C11, A03 G-23, A05 LF-05; HP-32
+SP-P007	U5	HP-01, HP-02, HP-03; INH A03 G-10, A14 WT-08, A16 JR-18; HP-36
+SP-P010	U5	INH A03 U-01; A03 U-03; HP-06
+SP-P011*	U5	HP-04, INH A07 SL-12
+SP-P014	U5	HP-04, INH A06 WD-13, A20 CH-06
+SP-P015	U5	INH A01 W-13
+SP-P017	U5	INH A03 G-10; the lock: U7; the file size: INH A03 G-20 (U6)
+SP-U003	U5	HP-10
+SP-P008	U6	MD-01, MD-02, MD-32
+SP-P009	U6	INH A03 G-20; MD-33, MD-34; the three rules: U1
+PI-P004	U6	A03 Y-07: KNOWN DEFECT not given: (c) fails, the samples are declared for market hours and no source names one before 05:30
+DB-P018*	U6	MD-01, MD-04 (the metrics; the page is set aside)

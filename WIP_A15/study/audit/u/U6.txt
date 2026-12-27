@@ -1,0 +1,57 @@
+@@ISSUE MD-01 | - | The metrics give the memory, the threads and the open files of the measuring script itself, not of the trading program
+area: the five-minute sample (CMB).
+cat: intended against actual; logic and calculation
+intent: "Capture system health metrics", "5-min health snapshots (CPU, mem, DB, logs, threads, disk)" (IS-057, IS-058). HISTORICAL.
+path: CMB L75-81, L102-117, L131-168.
+actual: FACT: the three functions ask for the process with their own number, a script that lives for about a second. Without the package `psutil` memory and files are stored as -1 and the threads are counted in the script itself (A17 DD-02). A comment of 29-Jun-2026 says that the package was missing on the machine since the start. No value describes the trading program.
+evid: SP-S131.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; HISTORICAL. (a) the functions exist for it; (b) they never look at another process; (c) every sample is the case; (d) no source found wants the script's own numbers, the comment calls them an open ticket.
+impact: a memory leak, a growing number of threads or of open files in the trading program is never seen.
+owner: A15; A17 (the package list)
+xref: A17 DD-02; A03 hand-over to A15 (AUDIT L3519).
+rama: not needed
+@@ISSUE MD-02 | - | The drift alarm warns about the size of the database on almost every day and about nothing else
+area: the daily summary (CMB).
+cat: logic and calculation; weakness (an alarm that does not separate)
+intent: a Telegram alert "if any metric exceeds 80% of historical max (drift detection)" (IS-057, IS-058). HISTORICAL.
+path: CMB L257-295.
+actual: FACT: today's highest value is compared with 80 % of the highest value of all earlier days. INTERPRETATION: a database that grows, stays the same or shrinks by less than a fifth is above that line every day, so the warning comes each evening. FACT: the other three tests give nothing: the disk's is switched off in the code on purpose, load and memory stay at 0 without `psutil`.
+evid: SP-S133.
+result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, the text itself sets the line at 80 %.
+impact: a daily warning without a message teaches the reader to pass it over. The list of expected alarms does not name it. Whether it came each day is UNKNOWN.
+owner: A15
+xref: A14 (the message itself).
+rama: not needed
+@@ISSUE MD-03 | minor | The stored size of the database leaves out the second database
+area: `db_size_mb` (CMB).
+cat: consistency across components
+intent: "DB size" of the system (IS-057); since 14-Jun-2026 candles and metrics have a database of their own (IS-059).
+path: CMB L84-92, L137.
+actual: FACT: only the trading database and its write-ahead file are measured. The candles, the table that grows fastest by its own comment, are not in the number.
+evid: SP-S131.
+result: ISSUE, minor. FACT.
+impact: the growth of the larger data is not in the metrics; the disk monitor still sees the whole disk.
+owner: A15
+xref: A03 hand-over to A15 (AUDIT L3519); TW (the tower's two sizes).
+rama: not needed
+@@ISSUE MD-04 | minor | A day without a usable value is stored as 0, and a day without any sample ends as a success
+area: the daily summary (CMB).
+cat: failure handling
+intent: daily figures of the metrics (IS-057).
+path: CMB L190-206, L228-247, L318-330.
+actual: FACT: values below 0 are dropped; when none is left, mean, highest and 95 % value are stored as 0. Without a sample no row is written, the run ends with 0 and a heartbeat SUCCESS; only a log line that is not printed says so.
+evid: SP-S132, CL-S094.
+result: ISSUE, minor. FACT.
+impact: 0 % load reads like a measured value; five-minute samples that failed for a whole day are not reported by their summary.
+owner: A15
+xref: A17 DD-02 (-1 stored as if measured); A16 JR-05, JR-12.
+rama: not needed
+@@MATCH MD-30 | A sample every five minutes with a time stamp of India, and one summary row for each day | IS-057, IS-058 | CMB L131-170, L226-250; REG L320-334, L603-617 | as described; the declared time of the summary is 16:16, the docstring names 16:00 | A03 Y-25, A16 SD-13
+@@MATCH MD-31 | The share of the disk comes from the standard library, and its drift test stays switched off because the disk monitor owns that alarm | IS-060 | CMB L120-128, L281-288 | as described | -
+@@MATCH MD-32 | A holiday is skipped under the name of the job that ran; a run by hand is not skipped | IS-061 | CMB L336-355 | as described; real runs write a third name (A16 JR-12) | A16 JR-12
+@@MATCH MD-33 | The disk monitor warns from 75 % and is critical from 86 %, each hour, and cleans only when critical | IS-062 | DSM L32-34, L63-101, L203-208 | as described; the alert is repeated each hour, and its figure is the one before the cleaning | -
+@@MATCH MD-34 | The cleaning takes no database and no file of the last two days | IS-062 | DSM L104-135 | as described; the oldest tenth goes each hour as long as the disk stays critical, whatever fills it | A03 G-53, G-20
+@@INH A03 G-20 | confirmed: a file that vanishes ends the run without its alert, and no name of a removed file is kept | DSM L141-152, L190-201
+@@INH A03 D-07 | confirmed: the sample writes into both databases every five minutes of the trading day | CMB L153-168, L326
+@@INH A03 D-09 | confirmed: with `--db` the heartbeat still goes to the usual database | CMB L60, L326
+@@INH A03 Y-08 | confirmed: the lowest value is worked out and not stored | CMB L203, L228-247

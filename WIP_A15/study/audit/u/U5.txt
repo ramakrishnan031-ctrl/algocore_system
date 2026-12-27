@@ -1,0 +1,102 @@
+@@ISSUE HP-01 | - | The liveness probe takes a program that hangs, and mostly also a restart loop, for a living service
+area: the liveness probe (LVP); the trading service's unit and the token watcher at the interface.
+cat: intended against actual; failure handling; weakness
+intent: an alarm when the trading service is "UNEXPECTEDLY DOWN"; an outage gives one alarm, never one every five minutes (IS-043, IS-044). The audit text of August 2026 counts a crash as "alerted on hammer" and says that a hanging program has no detector from outside (IS-045, IS-055). HISTORICAL.
+path: LVP L182-190, L210-216, L228-243; `deploy/systemd/trading-system.service` L6, L33-35; `deploy/token_watcher.sh` L139-141, L172-184.
+actual: FACT: every five minutes the probe asks the service manager once for the state; "active" ends the look. It does not ask for the number of restarts and does not read `/health`. FACT: after a crash (codes 1, 2) the unit starts the program again after 10 seconds, without a limit in the file (A01 C4). INTERPRETATION (service manager): with this unit type the state is "active" from the start of the process on, so in a loop the look finds "active" as long as the program is starting; when it falls into the pause, the stop time is a new one after each crash, so each such look gives a new alarm. FACT: the token watcher takes "activating" for running and clears its marks, so its message on repeated crashes needs a state that the loop does not reach. The canary counts the restarts of the alert watcher only.
+evid: SP-S101, SP-S103, SP-S105, SP-S111.
+result: ISSUE. FACT; INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (a) fails, no step for a loop or a hang was written.
+impact: the program can be without effect for a whole trading day while the probe says ALIVE. A loop at 09:14 is met by the pre-flight, which asks `/health` once. HISTORICAL: a loop of more than 240 restarts on 18-Jun-2026, for a code that no longer restarts.
+owner: A15; A17 (the unit), A04 (the watcher)
+xref: A01 C4, A01 C25; A13 RV-10 (silent after a stored kill, kept).
+rama: not needed
+@@ISSUE HP-02 | - | The health page turns bad when a core thread dies, but after 09:14 no program asks it
+area: `/health` (HCS) and its readers.
+cat: intended against actual; weakness (an answer without a reader)
+intent: a dead order monitor, reconciler or end-of-day thread is to turn the page to 503 "instead of ceasing ... unnoticed" (IS-047, IS-048); three thread texts name "external uptime monitors" as the reader (IS-049). HISTORICAL.
+path: HCS L99-130, L301; MAIN L4056-4082; `scripts/preflight/checks/engine.py` L47-60; REG (no other job asks the page).
+actual: FACT: the page does turn to 503. FACT: the only program that asks it by itself is the pre-flight at 09:14 (once more after a restart before 09:20). The probe, the canary, the tower and the system manager do not ask it. FACT: the commit that added the threads also closed the page to the outside (IS-048), so the outside reader that the texts name cannot reach it (A17 UN-07).
+evid: SP-S091, SP-S094, SP-S105.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (b) fails, the page itself works; the reader is missing.
+impact: a thread that dies during trading (exits, reconciliation, square-off) stands on a page that nobody opens. The order monitor's own stop is also shown by the kill switch.
+owner: A15; A01 (the threads on the page)
+xref: A01 C25 (threads that are not on the page, kept); A17 UN-07; A12 AM-13.
+rama: not needed
+@@ISSUE HP-03 | - | From 16:00 to 17:35 nobody watches the trading service, although the note asked for the longer watch after the first week
+area: the time window of LVP and of its job.
+cat: intended against actual; time and calendar
+intent: when the longer service day stays "beyond the first week", the watch "MUST be extended"; until then a person looks at about 17:10 (IS-046). HISTORICAL.
+path: LVP L85-109; REG L335-358; `config/system_config.yaml` L112 (17:35).
+actual: FACT: the longer day began on 25-Jul-2026 and is still set at the baseline of September 2026; the job ends at 15:55 and the probe's window at 16:00. The code says itself that the rest is "genuinely UNWATCHED".
+evid: SP-S102.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT: not considered (a known gap, written down).
+impact: if the program dies after the last look, the evening work inside it (watchlist capture, reconciliation) is missing without a word. Whether the look at 17:10 was made is UNKNOWN.
+owner: A15; A16 (the job's times)
+xref: A16 (the times that programs copy from the registry).
+rama: not needed
+@@ISSUE HP-04 | minor | The figures of the health service follow different groups of trade states
+area: `/health`, `/metrics`, `/metrics/prometheus`.
+cat: consistency across components; text against code
+intent: `trades_today` is the "CLOSED+OPEN trade count" (IS-047).
+path: HCS L80-83, L157-162, L178-190, L207-213, L277-287.
+actual: FACT: `trades_today` counts every trade created today, also cancelled, failed and rejected ones. `open_positions` leaves out EXITING, the margin beside it counts EXITING. `daily_pnl` leaves out CLOSED_MANUAL (A07 SL-12).
+evid: SP-S092, SP-S093, SP-S196.
+result: ISSUE, minor. FACT.
+impact: display only; the pre-flight prints one of the figures and decides nothing by it.
+owner: A15
+xref: A07 SL-12; A06 EV-07, WD-13 (three values that stay 0, kept).
+rama: not needed
+@@ISSUE HP-05 | latent minor | The alarm says that no kill is stored also when the kill switch could not be read
+area: the text of the liveness alarm.
+cat: failure handling; text against code
+intent: an unreadable kill switch must not silence the alarm (IS-043).
+path: LVP L155-157, L186, L247-266.
+actual: FACT: it does not silence it, but the message then still says "No operator kill marker is set, so this was NOT a planned pause".
+evid: SP-S104.
+result: ISSUE, latent, minor. FACT.
+impact: a wrong hint to the person who looks for the cause.
+owner: A15
+xref: A13 RV-11.
+rama: not needed
+@@ISSUE HP-06 | minor | The tool's "Total open" can never say more than 15
+area: `check_vm_state.py --positions`.
+cat: logic and calculation; text against code
+intent: the line "Total open".
+path: CVS L111-124.
+actual: FACT: the question takes at most 15 rows, and the total is the number of rows shown. As closed by hand, failed and rejected trades count as open here (A03 U-05), 15 is reached soon.
+evid: SP-S203.
+result: ISSUE, minor. FACT.
+impact: a person who asks for the open positions gets a wrong number; `--health` beside it counts all rows.
+owner: A15
+xref: A03 U-05 (the group of states, kept).
+rama: not needed
+@@UNKNOWN HP-10 | Whether a monitor outside the machine ever asked the health page
+question: SP-U003 (its part on the watchman is set aside, D-77).
+found: a guide for such a monitor; texts of July 2026 write of it as in use (A17 UN-07). Since 08-Jul-2026 the page answers on the machine itself only.
+missing: the account of the outside service; the machine's logs.
+owner: A15
+xref: A17 UN-07.
+@@MATCH HP-30 | `/health` tests the database, the token, the kill switch, the target retries and three core threads; all good gives 200, otherwise 503 | IS-047, IS-052 | HCS L69-130; MAIN L4060-4082 | as described; the feed is shown and does not count, by a comment on purpose (A05 LF-05) | A20 CH-38
+@@MATCH HP-31 | The answers hold no account name and no raw error text; the page listens on the machine itself | IS-048 | HCS L30-62, L85-88, L301 | as described | A17 UN-07
+@@MATCH HP-32 | The share of capital in use comes from the trades and the day's opening capital, and says why when it is not known | IS-053 | HCS L192-227 | as described. The other figures of the page still show 0 or INACTIVE when they cannot be read | A20 CH-06, A13 RV-11
+@@MATCH HP-33 | The probe is silent on a holiday, outside its hours, while the unit is active and for an incident already told; an unreadable calendar, kill switch or service manager does not silence it | IS-043, IS-044 | LVP L117-190, L218-244 | as described | A03 U-40
+@@MATCH HP-34 | The probe does not load the trading program | IS-043 | LVP L23-30, L69-78 | as described; it loads the logger, the canary's helpers and the account list | -
+@@MATCH HP-35 | The canary tests five ways each day, is quiet when all are good and otherwise sends a warning, or an alert file when Telegram fails | IS-050, IS-051 | CAN L259-325 | as described. A good result says that two services accept a sign-in, not that a message reaches a person (A14 TE-03) | A14 SV-38
+@@MATCH HP-36 | The canary's test of the restarts: the state `auto-restart`, or three restarts more at over six an hour; the limits can be set | IS-056 | CAN L198-254, L268-272 | as described; an error of the test itself counts as good, on purpose. What it does not see: A14 WT-08 | A14 WT-08, A16 JR-18
+@@MATCH HP-37 | The flag that reset the kill switch is refused before the database is opened | A03 U-56 | CVS L27-41 | as described | A03 U-56
+@@INH A01 C11 | confirmed: "today" of the health service is the date of the machine's clock | HCS L79, L136, L267
+@@INH A01 W-13 | confirmed: the line "started" is written without a test of the port | HCS L315-326
+@@INH A02 K-54 | confirmed: the canary signs in with the watcher's mail settings | CAN L264
+@@INH A03 U-01 | confirmed: two flags of a tool called read-only write into the database | CVS L127-173
+@@INH A03 G-10 | confirmed: the incident is stored before the alarm goes out, and a failed Telegram leaves two alert files | LVP L242-243, L276-286
+@@INH A03 G-23 | confirmed for the health service (as A01 C11) | HCS L79
+@@INH A05 LF-05 | confirmed: the feed is always reported as good, with its connection beside it | MAIN L4070
+@@INH A06 WD-13 | confirmed: the queue's two values stay 0 | HCS L153-154
+@@INH A07 SL-12 | confirmed for the day's result in `/metrics` | HCS L186, L280
+@@INH A09 FL-12 | confirmed: the clean-up changes rows only, the reservation stays | CVS L127-144
+@@INH A13 RV-10 | confirmed: every stored kill silences the probe, whoever set it | LVP L149, L186
+@@INH A13 RV-11 | confirmed: unreadable is "not good" for `/health`, INACTIVE for `/metrics`, UNKNOWN for the probe | HCS L61-62, L150; LVP L157
+@@INH A14 DV-02 | confirmed for the canary and the probe | CAN L297-300; LVP L276-280
+@@INH A14 WT-08 | confirmed: a watcher that is stopped or failed counts as stable, and stays unseen until 21 files wait | CAN L113-122, L207-218
+@@INH A16 JR-18 | confirmed: the tests run twice, the second result is stored | CAN L319, L340
+@@INH A20 CH-06 | confirmed: `/metrics` answers 200 with start values after a failed question; `/metrics/prometheus` does the same without a log line and has no reader | HCS L244-245, L270-289

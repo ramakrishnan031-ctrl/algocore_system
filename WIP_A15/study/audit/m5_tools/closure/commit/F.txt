@@ -1,0 +1,17 @@
+F0 PASS: fresh clone of origin made in a new temporary folder (branch main)
+F1 PASS: HEAD = origin/main = 21c873eb258520a97f994cb8a957e4da6831018e; tree 399bffced1f8aff6fae6271faaf6d516d760ec90; parent c3feb88754c4906f2d2af755baed9cc238058b64
+   21c873eb 2026-12-27 17:12:03 +0530 A15 closure register update; approval commit c3feb887 verified
+   c3feb887 2026-12-27 16:50:25 +0530 A15 topic package approved by Rama (D-78)
+   f01d603e 2026-12-27 16:09:48 +0530 A15: issue discussion (step 8) recorded, all OPEN; A15-01 to A15-13
+   F2 numstat: 4	4	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+F2 PASS: git diff c3feb88754c4906f2d2af755baed9cc238058b64 HEAD: sha256 b812ff055dbf17d6, byte-identical to the reviewed diff
+   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  23eb9930a48edd403052774c90903e45e59d60f8152a738148b686f20781fde5  352 lines  = built file
+   F3 unchanged register: AUDIT_FINDINGS_REGISTER_2026-11-06.md  2cf335ae69ee59707e04e85f7f0d913934118a0c1e93c8fd343e1e680679fa1d
+   F3 unchanged register: DECISION_REGISTER_2026-11-04.md  24ae650a77767b1c4d9caae05107096e5eee1e6e2377b89911b5ac838acc4e4d
+   F3 unchanged register: OPEN_ISSUES_REGISTER_2026-11-05.md  7164b5dc07838d88b0ba40e0fa070a25c6ce37bb5139d8e37ae8c22e05cb54f0
+   F3 unchanged register: SOURCE_INVENTORY_2026-11-04.md  9f76c4d6dfd29210068731098b1d9450d6035c2648a203333d846278d8568e8f
+F3 PASS: exactly the 1 files changed, each equal to its built file; every other file unchanged
+F4 PASS: raw message = message file; ends with the Co-Authored-By line; no session link; author and committer identity = base commit's; signature header present: new 1, base 1
+F5 PASS: validator on the fresh clone: exit 0, 95 checks, PASS (0 failed); identical to the commit-time output except the repository path
+F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = 21c873eb, clean
+RESULT: PASS

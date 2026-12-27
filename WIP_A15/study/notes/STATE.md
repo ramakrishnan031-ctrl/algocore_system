@@ -99,3 +99,5 @@ the combined issue sheet (step 8) is drafted meanwhile, sent to ChatGPT only aft
 15:52 IST 27-Dec-2026: Rama's answers received (all OPEN; ChatGPT's file reads the groups as T3); read-back posted; NOTHING recorded before Rama's confirmation. Files: a15/issue_sheet/answers/.
 15:55 IST 27-Dec-2026: Rama confirmed the read-back (T3 intentional). Now the register package (work folder /home/user/a15/regpkg).
 16:01 IST 27-Dec-2026: register package built (exact diff 280dd13e, tree e217ba29), sent for ChatGPT's review: /mnt/project-files/a15/registers/review_v1. Next: ChatGPT PASS -> approval card -> commit.
+16:09 IST: ChatGPT PASS of 280dd13e (no points). Approval card shown.
+16:10 IST: registers committed after Rama's card: f01d603e4cd774c61085c956132c12b2139bb3ed = main. Post-push report given to Rama. Next: PUSH VERIFIED, then M5 (RECONCILED TOPIC RECORD).

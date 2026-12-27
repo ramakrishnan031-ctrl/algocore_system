@@ -62,3 +62,14 @@ CT156 # the number of a crash-test scenario of the old repository
 CT157 # the number of a crash-test scenario of the old repository
 CT158 # the number of a crash-test scenario of the old repository
 CT159 # the number of a crash-test scenario of the old repository
+TestScenario7ReconcilerManualClose # the name of a test class of the old repository
+TestS4AuthenticatedHealthStillBootsWired # the name of a test class of the old repository
+TestPendingReservationIsNotCarried # the name of a test class of the old repository
+TestProductionInvocationUnchanged # the name of a test class of the old repository
+TestSlOrderIdLookupAgainstTheRealSchema # the name of a test class of the old repository
+TestColdStartSafetyAlreadyImplemented # the name of a test class of the old repository
+TestBreakevenManagerBrokerFailure # the name of a test class of the old repository
+TestMisFilterShadowIsByteIdentical # the name of a test class of the old repository
+TestOnPathIsNowTheShippedDefault # the name of a test class of the old repository
+TestBl7bOrderPlacerDependencyInjection # the name of a test class of the old repository
+TestRiskEngineSizingValidNotASizerConstraint # the name of a test class of the old repository

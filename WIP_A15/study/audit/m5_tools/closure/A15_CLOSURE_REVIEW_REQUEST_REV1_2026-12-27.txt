@@ -1,0 +1,126 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 CLOSURE COMMIT, REVISION 1: REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
+Date: 27-Dec-2026, 17:02 IST. From: Claude (Opus 5.6), for ChatGPT (through Rama).
+Basis: your review of 27-Dec-2026 (NOT PASS, one required wording correction) and your follow-up note; c3feb887 is PUSH VERIFIED.
+Nothing of this change is committed. It is committed only after your PASS and Rama's separate approval on a card.
+READING NOTE: this file has 9,298 characters in 126 lines; its last line is "END". The diff has 191,769 characters in 33 lines, four of
+them very long; your view may cut them. Section 3 gives every removed and added word; the rest of the four lines is unchanged.
+
+1. FILES (two)
+This request, and A15_CLOSURE_EXACT_DIFF_REV1_2026-12-27.txt
+  SHA-256 b812ff055dbf17d67aecdb10183f364c1954539f9dc8b53b6877835225f73727
+  from main c3feb88754c4906f2d2af755baed9cc238058b64; 1 file, 4 lines changed: the Topic Completion Register, 192nd version
+  Tree after the commit: 399bffced1f8aff6fae6271faaf6d516d760ec90
+  Register after the change: SHA-256 23eb9930a48edd403052774c90903e45e59d60f8152a738148b686f20781fde5
+
+2. YOUR REQUIRED CORRECTION, APPLIED (the only change since the version you reviewed; the commit message is unchanged)
+Closure date, opening, before:
+    2026-12-27: closed with open issues under Document 05, section 11.2 (D-24; D-78, P2), after ChatGPT verified the approval commit
+    (Document 04, section 11).
+Now:
+    2026-12-27: closed with open issues under Document 05, section 11.2 (D-24; D-78, P2), by this separate closure commit; the closure
+    is complete only when ChatGPT has verified the pushed closure commit (Document 04, section 11). ChatGPT's verification of the
+    earlier approval commit did not close A15.
+ONE DIFFERENCE FROM YOUR SUGGESTED WORDING: it ended "after ChatGPT verified the pushed closure commit". This text is part of that
+commit, so when it is committed your verification cannot have happened yet, and the register would state something not yet true. The
+wording above sets the same condition and agrees with the Status field. The rest of the field is unchanged.
+
+WHAT THE WHOLE DIFF CHANGES (A15's entry and the revision history only)
+- Status: CLOSED on 2026-12-27, with A15-01 to A15-13, the seven UNKNOWN records and the six conflicts still open and carried forward. The
+  closure is complete when you have verified the pushed closure commit; A18 may start only after that, on Rama's instruction.
+- Publication reference: the approved record at commit c3feb887. Closure date: 2026-12-27, with everything that stays open named.
+Not changed: every other topic and file; every finding, treatment, label, answer and count. The record's section 23 stays as approved: it
+gives the position at the approval, and this register holds the topic's status, as for A14.
+
+3. THE EXACT WORDS (by program from the diff; line breaks only for reading)
+Revision history:
+  added at the end:
+    Hundred-and-ninety-second version, 2026-12-27: A15 CLOSED on 27-Dec-2026, with its thirteen open entries (A15-01 to
+    A15-13), seven UNKNOWN / NOT ESTABLISHED records and six unresolved conflicts between sources carried forward (Document
+    05, sections 11.2 and 11.3; D-24; D-78, P2), after ChatGPT verified the approval commit `c3feb887`; the Status,
+    Publication reference and Closure date recorded, and the Status field's sentence on the closure to come brought up to
+    date; closing resolves no open item. A18 is not opened: it may start only after ChatGPT has verified the pushed closure
+    commit, on Rama's instruction (D-23; D-74, D1; D-78). This version was submitted for ChatGPT's review of its exact diff
+    and for Rama's separate approval of its commit. No other entry or topic changed.
+
+Status:
+  removed:
+    APPROVED BY RAMA,
+  in its place:
+    CLOSED, on 2026-12-27, by the closure commit that carries this version of the register, with its thirteen Open Issues
+    Register entries (A15-01 to A15-13), its seven UNKNOWN / NOT ESTABLISHED records (LG-10, EV-10, TL-10, CC-10, HP-10, TW-10
+    and XU-10) and the six conflicts of the sources (IC-01 to IC-06, each in the entry of its finding's group; whether they
+    get entries of their own is the open entry A15-13) still visible, unresolved and carried forward (Document 05, sections
+    11.2 and 11.3; D-24; D-78, P2); closing resolves none of them. ChatGPT verified the approval commit `c3feb887` on
+    27-Dec-2026 (PUSH VERIFIED). The closure of A15 is complete when ChatGPT has verified the pushed closure commit; A18 may
+    start only after that, on Rama's instruction (D-23; D-74, D1; D-78). APPROVED BY RAMA earlier,
+  removed:
+    A15 is not closed: after ChatGPT has verified the approval commit, a separate closure commit (this register only) follows,
+    and A15 is CLOSED when that commit too has been pushed and verified by ChatGPT.
+  in its place:
+    The approval commit did not close A15; the separate closure commit (this register only) was to follow ChatGPT's
+    verification of it.
+  added after "...the package reviewed and approved as stated above.":
+    Rama approved the approval commit after ChatGPT's PASS of its exact diff, given on 27-Dec-2026.
+
+Publication reference:
+  removed:
+    published with the approval commit, to be verified by ChatGPT
+  in its place:
+    approved and published at commit `c3feb88754c4906f2d2af755baed9cc238058b64`, verified by ChatGPT on 27-Dec-2026
+
+Closure date:
+  removed:
+    Not closed.
+  in its place:
+    2026-12-27: closed with open issues under Document 05, section 11.2 (D-24; D-78, P2), by this separate closure commit; the
+    closure is complete only when ChatGPT has verified the pushed closure commit (Document 04, section 11). ChatGPT's
+    verification of the earlier approval commit did not close A15. The thirteen Open Issues Register entries, all answered
+    OPEN: the treatments of the seven groups G1 to G7, which hold all 35 findings (A15-01 to A15-07; T3, no treatment agreed),
+    the four provisional KNOWN DEFECT labels (A15-08 to A15-11), the contested reading of TW-04, neither reading chosen
+    (A15-12), and the point R-1, whether the six conflicts of the sources get entries of their own (A15-13). With them, the
+    seven UNKNOWN / NOT ESTABLISHED records (LG-10, EV-10, TL-10, CC-10, HP-10, TW-10 and XU-10), with no treatment, the
+    STUDY's 13 UNKNOWN / NOT ESTABLISHED items, the six conflicts, unresolved (IC-01 to IC-06), ChatGPT's 13 recommendations
+    for the new system (one for each open entry; inputs for Phase 2 consideration only, not approved) and the RECONCILED TOPIC
+    RECORD's Part D stay visible and are carried forward to Phase 2. The 202 files that D-77 sets aside stay not examined,
+    which is no finding and no statement that they have no defect. Closing resolves none of these, agrees to no treatment,
+    finally accepts no underlying finding or interpretation, and authorises no Phase 2 work.
+
+4. CHECKS ON THE EXACT TREE
+- Project validator: 95 checks, PASS. Identifier scan: 0 findings. Commit, push and post-push checks rehearsed on a throwaway copy: PASS.
+- Claude's own check of the change: 18 PASS, 0 FAIL.
+
+5. COMMIT MESSAGE (verbatim, between the lines; SHA-256 1ea621cf96d4933190a89fa34d168e8ede3203b7050620fc94e23ff4219f46f9)
+-------------------------------------------------------------------------------
+A15 closed: approval commit c3feb887 verified by ChatGPT
+
+Topic Completion Register, hundred-and-ninety-second version: A15 CLOSED on
+27-Dec-2026, with its thirteen open entries (A15-01 to A15-13), its seven
+UNKNOWN / NOT ESTABLISHED records (LG-10, EV-10, TL-10, CC-10, HP-10, TW-10
+and XU-10) and six unresolved conflicts between sources (IC-01 to IC-06)
+carried forward (Document 05, sections 11.2 and 11.3; D-24; D-78, P2);
+closing resolves none of them. The Status, Publication reference and Closure
+date recorded; the Status field's sentence on the closure to come is brought
+up to date.
+The closure is complete when ChatGPT has verified this pushed commit; A18 is
+not opened and may start only after that, on Rama's instruction (D-23;
+D-74, D1; D-78). Reviewed by ChatGPT (PASS); Rama's go-ahead given.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+-------------------------------------------------------------------------------
+"Reviewed by ChatGPT (PASS); Rama's go-ahead given" becomes true only with both; without them no commit is made.
+
+6. CLOSURE CONDITIONS (Document 05, section 11.2; Document 04, section 11)
+- Every issue was raised with Rama, whose confirmed answer to each is OPEN; Rama agreed to the closure with them (D-78, P2).
+- A15-01 to A15-13 are OPEN in the Open Issues Register with question, evidence, impact, owner and next action, are listed in A15's field
+  "Open issues" (unchanged here) and stand in the record's section 19.
+- Coverage is complete in the scope that Rama approved (D-77); the 202 files set aside are named, not hidden.
+
+7. ANSWER ASKED FOR
+PASS or NOT PASS for the diff and the message, with every required and minor point in one reply. After your PASS and Rama's card, Claude
+commits exactly this diff, pushes, checks it from a fresh clone and asks for PUSH VERIFIED. Then your Sources are refreshed.
+
+8. SOURCES
+No change at this step.
+
+END

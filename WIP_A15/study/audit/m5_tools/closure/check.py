@@ -33,7 +33,7 @@ ck("Status keeps the account of the approval and the history word for word", old
    old[ch[1]][old[ch[1]].index("UNDER REVIEW before"):-2] in st)
 ck("Publication reference: everything before the changed words is unchanged", pub.startswith(old[ch[2]].split("published with the approval commit")[0]))
 ck("nothing out of date: no 'not closed', no 'to be verified'", not any(re.search("not closed|to be verified", x, re.I) for x in (ent, st, pub, clo)))
-ck("the pushed closure commit is not called verified; A18 waits for it and for Rama's instruction, in Status, version entry and message", all("A18" in x and "Rama's instruction" in x and re.search("(when|after) ChatGPT has verified (the|this) pushed", x) for x in (ent, st, msg.replace("\n", " "))))
+ck("the pushed closure commit is not called verified; A18 waits for it and for Rama's instruction, in Status, version entry and message; the first also in Closure date", "complete only when ChatGPT has verified the pushed closure commit" in clo and all("A18" in x and "Rama's instruction" in x and re.search("(when|after) ChatGPT has verified (the|this) pushed", x) for x in (ent, st, msg.replace("\n", " "))))
 ck("closing resolves nothing; no treatment agreed; D-77 limit stated", all("resolves" in x for x in (ent, st, clo, msg)) and "agrees to no treatment" in clo and "D-77" in clo)
 ck("message: lines up to 78 characters, Co-Authored-By last, no session link", max(map(len, msg.split("\n"))) <= 78 and msg.rstrip().split("\n")[-1].startswith("Co-Authored-By: Claude Opus 5.6") and "session" not in msg)
 ck("no template residue of A14", not re.search(r"A14|D-75|DV-10|3b49c3f4", ent + pub + clo + msg + st.split("APPROVED BY RAMA")[0]))

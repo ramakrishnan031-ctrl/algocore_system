@@ -12,7 +12,7 @@ PASS numbers in the record or the register: 13 UNKNOWN items of the STUDY, 202 f
 PASS Status keeps the account of the approval and the history word for word 
 PASS Publication reference: everything before the changed words is unchanged 
 PASS nothing out of date: no 'not closed', no 'to be verified' 
-PASS the pushed closure commit is not called verified; A18 waits for it and for Rama's instruction, in Status, version entry and message 
+PASS the pushed closure commit is not called verified; A18 waits for it and for Rama's instruction, in Status, version entry and message; the first also in Closure date 
 PASS closing resolves nothing; no treatment agreed; D-77 limit stated 
 PASS message: lines up to 78 characters, Co-Authored-By last, no session link 
 PASS no template residue of A14 

@@ -26,8 +26,9 @@ sub(s, "A15 is not closed: after ChatGPT has verified the approval commit, a sep
 sub(s, "and the package reviewed and approved as stated above. |", f"and the package reviewed and approved as stated above. Rama approved the approval commit after "
  f"ChatGPT's PASS of its exact diff, given on {DAY}. |")
 sub(row("Publication reference"), "published with the approval commit, to be verified by ChatGPT (", f"approved and published at commit `{FULL}`, verified by ChatGPT on {DAY} (")
-sub(row("Closure date"), "| Closure date | Not closed. |", f"| Closure date | {ISO}: closed with open issues under Document 05, section 11.2 (D-24; D-78, P2), after ChatGPT "
- "verified the approval commit (Document 04, section 11). The thirteen Open Issues Register entries, all answered OPEN: the treatments of the seven groups G1 to G7, which "
+sub(row("Closure date"), "| Closure date | Not closed. |", f"| Closure date | {ISO}: closed with open issues under Document 05, section 11.2 (D-24; D-78, P2), by this separate "
+ "closure commit; the closure is complete only when ChatGPT has verified the pushed closure commit (Document 04, section 11). ChatGPT's verification of the earlier approval "
+ "commit did not close A15. The thirteen Open Issues Register entries, all answered OPEN: the treatments of the seven groups G1 to G7, which "
  "hold all 35 findings (A15-01 to A15-07; T3, no treatment agreed), the four provisional KNOWN DEFECT labels (A15-08 to A15-11), the contested reading of TW-04, neither "
  "reading chosen (A15-12), and the point R-1, whether the six conflicts of the sources get entries of their own (A15-13). With them, the seven UNKNOWN / NOT ESTABLISHED "
  f"records ({U}), with no treatment, the STUDY's 13 UNKNOWN / NOT ESTABLISHED items, the six conflicts, unresolved (IC-01 to IC-06), ChatGPT's 13 recommendations for the "

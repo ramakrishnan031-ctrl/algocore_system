@@ -8,7 +8,7 @@
 
 ### 18.2 Sources of intent
 
-- The table FI-S042 lists the legacy texts by subject. To them come `docs/report_data_contract.md` (the reports), `docs/closure_source_contract.md` (the cause of a closure), the rulings of Rama quoted in the page texts and ledgers (DP-P001), the tests of the dashboard (DP-S132 to S145) and the messages of the 246 commits that touch A15 (FI-S044).
+- The table FI-S042 lists the legacy texts by subject, among them the reports' own contract (`docs/report_data_contract.md`) and the one for the cause of a closure (`docs/closure_source_contract.md`). To them come the rulings of Rama quoted in the page texts and ledgers (DP-P001), the tests of the dashboard (DP-S132 to S145) and the messages of the 246 commits that touch A15 (FI-S044).
 
 ### 18.3 Evidence files
 

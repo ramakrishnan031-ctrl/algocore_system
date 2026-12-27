@@ -45,3 +45,6 @@ the coverage ledger (FI, tools/fi; 230 files, 82,867 lines, equal to the index's
 ask Rama in the package whether those files still exist on the PC. Next: one evidence file with the component chains (question 27) and the metric tracing (question 10);
 then the STUDY section by section (root/A15_STUDY_2026-12-27.md); then the self-check: every statement against its cited lines (also the parts of the PI files not yet read in built form:
 part 1 rows 25-172, part 2 tables 2.2 and 2.3, part 3 sections 5 to 9); update tools/fi/second.txt with what is read again.
+08:44 IST 27-Dec-2026 (pypi.org Date header 03:13 GMT): STUDY complete (root/, 668 lines, 18 sections, 13 evidence files in ev/). Compared sentence by sentence with the statements it names.
+Checks: IDs 1,009; tables 77; quotes looked at; validator 95 PASS; scan 0; rehearsal K0-K9, F0-F6 PASS. Package in /mnt/project-files/a15/study/chatgpt_package (request, 14 files, exact diff 73f43739, own-check
+changes); tools in a15/study/pkg_tools; work folder /home/user/a15/pkg. NEXT: ChatGPT's two verdicts; Rama's card only after PASS; commit with tools/commit_all_study.sh (approval file); post-push report; PUSH VERIFIED; then the AUDIT.

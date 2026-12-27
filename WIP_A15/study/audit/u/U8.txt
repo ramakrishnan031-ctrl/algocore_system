@@ -29,7 +29,7 @@ intent: "0 = clean; 2 = warnings only" (IS-068); the level is chosen by the cont
 path: SYM L404-413, L1286-1292, L1337-1349.
 actual: FACT: the title is "clean" and the level INFO whenever there is no violation. So a failed job, a missing copy of the database, alerts that nobody has fetched, or a check that broke off itself, all arrive as "clean". FACT: the workbook of the retired report is still expected (A16 SD-12). The other two files are written by the watchman only, and whether it worked on any day is UNKNOWN (SP-U003); the note records them as missing on three days.
 evid: SP-S174, SP-S183, SP-S185.
-result: ISSUE. FACT; UNKNOWN; HISTORICAL. KNOWN DEFECT considered: (d) fails, the test of the program expects INFO and "clean" for a day without a violation.
+result: ISSUE. FACT; UNKNOWN; HISTORICAL. KNOWN DEFECT considered: (d) fails, a test pins the rule that only a violation raises the level (IS-072).
 impact: with a warning every evening, the operator has no sign in the title for the evening on which a real one is added.
 owner: A15
 xref: A16 SD-12 (the retired report, kept); CC-01 (the same pattern in the candle check).

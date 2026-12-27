@@ -26,7 +26,7 @@ rama: not needed
 area: the count at the end of the day (ETL); runtime evidence.
 intent: a count for each day with an orderly end (IS-032, IS-033).
 path: ETL L219-310; `main.py` L1658-1675.
-actual: UNKNOWN / NOT ESTABLISHED. HISTORICAL: on 05-Aug-2026 the program stayed up because a delivery position was held, and at 17:49 there was no count; after a stop by hand at 22:46 it was written: 70 entries, 55 lines, no contradiction (IS-037). 55 is what the code gives for that list without a contradiction (52 lines of parts and 3 others). The operator's card of that day has a person read it with a search command. Since 25-Aug-2026 a delivery position no longer keeps the program up (`main.py` L1230-1262). No text about another day; no program reads the lines, and the file that holds them is removed after seven days (LG-38).
+actual: UNKNOWN / NOT ESTABLISHED. HISTORICAL: on 05-Aug-2026 the program stayed up because a delivery position was held, and at 17:49 there was no count (IS-038); after a stop by hand at 22:46 it was written: 70 entries, 55 lines, no contradiction (IS-037). 55 is what the code gives for that list without a contradiction (52 lines of parts and 3 others). The operator's card of that day has a person read it with a search command. Since 25-Aug-2026 a delivery position no longer keeps the program up (`main.py` L1230-1262). No text about another day; no program reads the lines, and the file that holds them is removed later (LG-38).
 evid: CL-U011, CL-S045. Missing: the system log files of the trading days.
 owner: A15
 xref: CL-P007; A08 XW-02 (that count is no proof that the retest parts were not built).

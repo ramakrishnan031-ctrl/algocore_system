@@ -15,7 +15,7 @@ area: `/health` (HCS) and its readers.
 cat: intended against actual; weakness (an answer without a reader)
 intent: a dead order monitor, reconciler or end-of-day thread is to turn the page to 503 "instead of ceasing ... unnoticed" (IS-047, IS-048); three thread texts name "external uptime monitors" as the reader (IS-049). HISTORICAL.
 path: HCS L99-130, L301; MAIN L4056-4082; `scripts/preflight/checks/engine.py` L47-60; REG (no other job asks the page).
-actual: FACT: the page does turn to 503. FACT: the only program that asks it by itself is the pre-flight at 09:14 (once more after a restart before 09:20). The probe, the canary, the tower and the system manager do not ask it. FACT: the commit that added the threads also closed the page to the outside (IS-048), so the outside reader that the texts name cannot reach it (A17 UN-07).
+actual: FACT: the page does turn to 503. FACT: the only program that asks it by itself is the pre-flight at 09:14 (once more after a restart before 09:20). The probe, the canary, the tower and the evening check do not ask it. FACT: the commit that added the threads also closed the page to the outside (IS-048), so the outside reader that the texts name cannot reach it (A17 UN-07).
 evid: SP-S091, SP-S094, SP-S105.
 result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (b) fails, the page itself works; the reader is missing.
 impact: a thread that dies during trading (exits, reconciliation, square-off) stands on a page that nobody opens. The order monitor's own stop is also shown by the kill switch.

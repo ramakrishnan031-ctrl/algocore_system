@@ -1,56 +1,56 @@
 # point	unit	answered in
-SP-P003*	U4	CC-30 to CC-33 (SP-S072 only)
-SP-P005*	U4	CC-01, CC-33, INH A16 JR-05
+SP-P003*	U4	CC-01; A03 U-15 (section 7.3)
+SP-P005*	U4	CC-01, CC-33; A16 JR-05 (section 7.3)
 SP-P013*	U4	CC-32
 SP-U001*	U4	CC-10
-SP-P006	U5	INH A01 C11, A03 G-23, A05 LF-05; HP-32
-SP-P007	U5	HP-01, HP-02, HP-03; INH A03 G-10, A14 WT-08, A16 JR-18; HP-36
-SP-P010	U5	INH A03 U-01; A03 U-03; HP-06
-SP-P011*	U5	HP-04, INH A07 SL-12
-SP-P014	U5	HP-04, INH A06 WD-13, A20 CH-06
-SP-P015	U5	INH A01 W-13
-SP-P017	U5	INH A03 G-10; the lock: U7; the file size: INH A03 G-20 (U6)
-SP-U003	U5	HP-10
+SP-P006	U5	HP-32; A01 C11, A03 G-23, A05 LF-05 (section 8.3)
+SP-P007	U5	HP-01, HP-02, HP-03, HP-36; A03 G-10, A14 WT-08, A16 JR-18 (section 8.3)
+SP-P010	U5	HP-06, HP-38 (A03 U-03); A03 U-01 (section 8.3)
+SP-P011*	U5	HP-04; A07 SL-12 (section 8.3)
+SP-P014	U5	HP-04; A06 WD-13, A20 CH-06 (section 8.3)
+SP-P015	U5	A01 W-13 (section 8.3)
+SP-P017	U5	A03 G-10 (section 8.3); the lock: XR-36; the file size: A03 G-20 (section 9.3)
+SP-U003*	U5	HP-10
 SP-P008	U6	MD-01, MD-02, MD-32
-SP-P009	U6	INH A03 G-20; MD-33, MD-34; the three rules: U1
+SP-P009	U6	MD-33, MD-34; A03 G-20 (section 9.3); the three rules on one folder: LG-38
 PI-P004	U6	A03 Y-07: KNOWN DEFECT not given: (c) fails, the samples are declared for market hours and no source names one before 05:30
-DB-P018*	U6	MD-01, MD-04 (the metrics; the page is set aside)
+DB-P018*	U6	MD-01, MD-04
 SP-P020*	U7	XR-01, XR-02, XR-31, XR-34
-SP-P012*	U8	SM-03, SM-04, A13 BK-03, A16 SD-12, A16 SD-13 (the order against the officer)
+SP-P012	U8	SM-03, SM-04; A13 BK-03, A16 SD-12 (section 11.3); the order against the officer: XU-31
 CT-P002	U9	TW-01, TW-02
 CT-P003	U9	TW-06
 CT-P004	U9	TW-04
 CT-P005	U9	examined, no finding: at the baseline no finding changes its severity under the same text
-CT-P006	U9	INH A03 E-48, A16 CW-16
+CT-P006	U9	A03 E-48, A16 CW-16 (section 12.3)
 CT-P007	U9	TW-03
 CT-P008	U9	TW-02
 CT-P009	U9	TW-36
-CT-P010	U9	INH A03 E-10
+CT-P010	U9	A03 E-10 (section 12.3)
 CT-P011	U9	TW-07
-CT-P012	U9	INH A03 H-17, E-12
-CT-P013	U9	INH A03 H-10, R-10
-CT-P014*	U9	examined, no finding: different times and purposes, no source wants one rule; the dashboard part set aside
+CT-P012	U9	TW-39; A03 H-17, E-12 (section 12.3)
+CT-P013	U9	A03 H-10, R-10 (section 12.3)
+CT-P014*	U9	examined, no finding: different times and purposes, no source wants one rule
 CT-P015	U9	TW-02; A02 V-07, V-41
 CT-U001	U9	TW-10
-CL-P002	U1	LG-10; INH A01 C14, C34
+CL-P002	U1	LG-10; A01 C14, C34 (section 4.3)
 CL-P003	U1	LG-36, LG-10
-CL-P004	U1	INH A03 G-25
-CL-P009	U1	LG-38; INH A17 UN-06, A03 E-05
+CL-P004	U1	A03 G-25 (section 4.3)
+CL-P009	U1	LG-38; A17 UN-06, A03 E-05 (section 4.3)
 CL-U001	U1	LG-10
-CL-P005	U2	EV-03, EV-10, EV-30; INH A06 EV-09
+CL-P005	U2	EV-03, EV-10, EV-30; A06 EV-09 (section 5.3)
 CL-P006	U2	EV-01, EV-34
-FI-P001*	U2	the contract: the program's own text and the commit messages are the source (IS-018 to IS-030); the 22 screens set aside
+FI-P001*	U2	the contract: the program's own text and the commit messages are the source (IS-018 to IS-030)
 CL-U010	U2	EV-10
 CL-P007	U3	TL-10, TL-33
 CL-P008	U3	TL-02
 CL-U011	U3	TL-10
-SP-P004	U4	CC-01; the runner's part set aside
-SP-P019	U10	no record of its own: CC-01, HP-01, HP-05, MD-04, XR-01, XR-02, SM-03, SM-05, TW-01, TW-02 (section 14)
-SP-P016*	U10	INH A03 G-15, G-59, U-17, U-18, D-09
-SP-P018*	U10	INH A03 D-05, D-07, Y-07; PI-P004
-PI-P001*	U10	the inherited items, section 13
-PI-P002*	U10	done before each record; the earlier record stands in each one
+SP-P004	U4	CC-01
+SP-P019*	U10	no record of its own: CC-01, HP-01, HP-05, MD-04, XR-01, XR-02, SM-03, SM-05, TW-01, TW-02 (section 14)
+SP-P016*	U10	XR-37; A03 G-15, G-59, U-17, U-18, D-09 (section 13.3)
+SP-P018*	U10	A03 D-05, D-07, Y-07 (section 13.3); PI-P004
+PI-P001*	U10	the tables "Earlier records looked at again" of all units
+PI-P002*	U10	done before each record was opened; the cross-references name what was found
 PI-P005*	U10	no presentation question is left in the audited files
-PI-P006*	U10	the UNKNOWN items stay UNKNOWN
+PI-P006*	U10	they stay UNKNOWN in their own records; nothing in the examined files settles one
 SP-U002*	U10	XU-10
 FI-U001*	U10	XU-10

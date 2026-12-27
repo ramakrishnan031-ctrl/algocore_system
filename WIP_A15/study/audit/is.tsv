@@ -69,7 +69,7 @@ IS-068	scripts/system_manager.py	L1-31	"performs deep cross-checks across the wh
 IS-069	scripts/system_manager.py	L224-227, L255-256	"thresholds the same way the"; "Realized = net_pnl of trades closed today."
 IS-070	MSG:8d37f4f	-	"(>2x deviation flags)"; "missing = warning"
 IS-071	docs/MASTER_PENDING_01-Aug-2026.md	L202	"A CHECK FOR AN ARTIFACT NOBODY PRODUCES"
-IS-072	tests/unit/test_scheduled_report_severity.py	L69-102	"def test_clean_eod_declares_info_and_emails_as_info"; "def test_the_severity_is_chosen_by_content_not_by_schedule"
+IS-072	tests/unit/test_scheduled_report_severity.py	L69-102	"def test_clean_eod_declares_info_and_emails_as_info"; "def test_the_severity_is_chosen_by_content_not_by_schedule"; the rule itself: "if (violations or reasons)"
 IS-073	docs/expected_alarms.md	L36-60	"The discriminator is the DATE, not the reason."
 IS-074	MSG:1621d6c	-	"EOD email always"
 IS-075	config/system_config.yaml	L267-284	"max_open_positions is the PORTFOLIO-wide cap"; "own caps, NOT copies of the global ones"

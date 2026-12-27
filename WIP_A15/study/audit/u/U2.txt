@@ -22,15 +22,15 @@ impact: minor: the evidence shows fewer ends than the database. The database row
 owner: A15 (contract); A06, A08 (places)
 xref: A08 RT-05 (the duplicate test itself).
 rama: not needed
-@@ISSUE EV-03 | latent, minor | The count of failures "of the day" lives in memory, so after a restart on the same day it starts again
+@@ISSUE EV-03 | latent | The count of failures "of the day" lives in memory, so after a restart on the same day it starts again
 area: the failure ledger of EVC.
 cat: failure handling (restart)
 intent: one alert for the first failure of the day, the rest counted (IS-025); each figure derivable from the ledger (IS-027). HISTORICAL.
 path: EVC L376-402, L638-639, L684-698.
 actual: FACT: a new process begins at zero. The next failure is again the "first of the day": the CRITICAL message goes out again, and the ledger lines carry `first_of_day` true and `total_today` 1 a second time. The number of lines stays right. One more figure is counted double: a FAILED record that then cannot be written gives two failures and two lines (L582-590 with L505-508).
 evid: CL-S027, CL-S032.
-result: ISSUE, latent, minor. FACT. KNOWN DEFECT considered: (a) fails, the code has no step for a restart.
-impact: minor: one more message on a day with a restart and a failure, which errs on the safe side.
+result: ISSUE, latent. FACT. KNOWN DEFECT considered: (a) fails, the code has no step for a restart.
+impact: one more message on a day with a restart and a failure, which errs on the safe side.
 owner: A15
 xref: A14 NC-03 (the mark is set before the message is sent).
 rama: not needed
@@ -43,7 +43,7 @@ evid: CL-U010, CL-S031. Missing: the machine's folder, and any deployment after 
 owner: A15; A17 (deployment)
 xref: CL-P005; A03 E-16 (kept); A09 PS-06.
 @@MATCH EV-30 | The recorder cannot change a decision or stop the start of the program | IS-018 | EVC L488-508, L602-668; `signal_processor.py` L582-612; `secondary_screener.py` L676-692; `main.py` L3257-3279 | every step stands inside a guard, also the collecting of the values. Its cost in the signal's thread is written down as open (IS-026) and stays with A06 EV-09 | A01 S-30, A06 EV-23, A06 EV-09
-@@MATCH EV-31 | Identity and state of a record: required, optional and not applicable fields for each place; a placeholder is not an identity; FAILED records are written | IS-019, IS-020, IS-022, IS-028 | EVC L86-226, L462-464, L512-590 | as described. A skip for lack of a price has an empty set of market values, and this counts as given: such a record reads COMPLETE, which the authors' test expects | A07 SR-34
+@@MATCH EV-31 | Identity and state of a record: required, optional and not applicable fields for each place; a placeholder is not an identity; FAILED records are written | IS-019 to IS-022, IS-028 | EVC L60-226, L462-464, L512-590 | as described. A skip for lack of a price has an empty set of market values, and this counts as given: such a record reads COMPLETE, which the authors' test expects | A07 SR-34
 @@MATCH EV-32 | The three places of capture: each acceptance before the order is sent, each refusal, each screening verdict | IS-029 | `signal_processor.py` L443-455, L1202-1211, L1427-1445, L1663-1672, L1716-1729, L2241-2252, L2319-2328, L2543-2553, L2599-2607; `secondary_screener.py` L650-674 | ten calls; the screening record is written also when the database refuses the row. The exceptions are EV-02 | A07 SR-34
 @@MATCH EV-33 | The fingerprint is made of the files' bytes, once at the start; a failure gives a FAILED record; no git name | IS-019, IS-023 | EVC L251-295, L471-484 | as described | -
 @@MATCH EV-34 | The list of the covered files is kept in MAN, and a test compares it | IS-028 | MAN (110 lines); the test of the contract | compared again: 110 names, equal to the covered files at the baseline. No program reads it; that is as meant. The file size named in EVC (2.85 MB) was that of its own day | -

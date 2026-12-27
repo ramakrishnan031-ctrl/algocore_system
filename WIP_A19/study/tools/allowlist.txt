@@ -1,3 +1,7 @@
 noreply@anthropic.com # the Co-Authored-By address that every commit message of the project carries; not a person identifier
 0.0.0.0 # the any-address of a local socket, in the masking tool and in tests/conftest.py; no machine's address
 ISO8601 # the name of a date format, in the masking tool
+TestBl12OrderStatusEventPipeline # the name of a test class of the old repository, not a token
+TestBl7cOrderPlacerTrackingWiring # the name of a test class of the old repository, not a token
+TestFix016Fix017OrderStatusChanged # the name of a test class of the old repository, not a token
+TestSingleInstanceAcrossProcesses # the name of a test class of the old repository, not a token

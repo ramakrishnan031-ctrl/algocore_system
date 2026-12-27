@@ -1,6 +1,6 @@
 # N4 area 3: capital, sizing and risk limits (13 files, 164 selected tests; read in full with helpers)
 ## Findings
-F|A09 PD-06|NO|test_price_math.py:148-238; test_nocil_clamp_fix.py:85-284|All bands tested are wide (lowest ratio 101/70 and 130/99); no narrow band, no unsnapped price without a clamp, no half-tick move and no polarity check without band data.
+F|A09 PD-06|NO|test_price_math.py:148-287; test_nocil_clamp_fix.py:85-284|All bands tested are wide (the narrowest is 440 to 503, about 14 %); no narrow band, no unsnapped price without a clamp, no half-tick move and no polarity check without band data.
 F|A09 PD-11|PINS|test_fix067_ms1_fresh_anchor.py:244|That a pullback strategy never asks for the live price is asserted as right. The re-anchor tests use one price far from any band; no circuit check on the fresh price is asked.
 F|A09 PD-14|NO|none in this area|No NaN or infinite input in any read test of the area.
 F|A09 RE-02|NO|test_phase3_delivery_caps_conditional_capital.py:136-217 (177, 203)|Each test raises the other book's caps to 100, so intraday and delivery entries never meet at one cap. L177 asserts the intraday branch does not look at the delivery cap.

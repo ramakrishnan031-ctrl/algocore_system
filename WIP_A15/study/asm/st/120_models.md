@@ -10,7 +10,7 @@
 | Log review `scripts/gemini_log_review.py` | 16:20 Mon-Fri | warnings and errors of the day, the watchman's notes | a review | INFO; WARN when no model answers |
 | Morning brief `scripts/gemini_premarket_brief.py` | 08:55 Mon-Fri | yesterday's review, open trades, kill switch, yesterday's trades | a brief | INFO |
 | Trade coach `scripts/gemini_trade_coach.py` | 16:40 Mon-Fri | closed trades, rejected signals, day's ranges | a coach's text | INFO |
-| Check of the candles `scripts/gemini_data_integrity.py` | 17:00 Mon-Fri | the program's own comparison with the broker's candles | a report | WARNING on a difference |
+| Check of the candles `scripts/gemini_data_integrity_check.py` | 17:00 Mon-Fri | the program's own comparison with the broker's candles | a report | WARNING on a difference |
 | Weekly review `scripts/gemini_weekly_patterns.py` | Sunday 18:00 | the beginnings of the daily notes and reviews | a review | INFO |
 
 - FACT: all six start the same command-line tool through `scripts/agy_runner.py`, which tries a fixed list of models one after the other (SP-S030, SP-S031, SP-S033). The tool gets the whole environment of the calling program and runs without its permission questions (SP-S033; stated as a fact of the program only, D-07).

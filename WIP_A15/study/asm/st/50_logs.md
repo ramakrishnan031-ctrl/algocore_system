@@ -8,9 +8,9 @@
 | File in `logs/` | Form | What it takes | Who opens it (text search) |
 |---|---|---|---|
 | `system_<date>.log` | JSON lines | INFO and above from every logger | watchman, log review, System Manager, dashboard, pre-flight |
-| `trades_<date>.log` | JSON lines | every record that carries a signal, trade or order number | dashboard |
-| `reconciler_<date>.log` | JSON lines | the loggers of the reconciler and the order monitor | the dashboard's log page |
-| `debug_<date>.log` | plain text | everything from DEBUG up | the dashboard's log page |
+| `trades_<date>.log` | JSON lines | every record that carries a signal, trade or order number | dashboard (screen 15) |
+| `reconciler_<date>.log` | JSON lines | the loggers of the reconciler and the order monitor | dashboard (screen 15) |
+| `debug_<date>.log` | plain text | everything from DEBUG up | no page; the dashboard's address `/api/logs`, which no page asks for, can open any file of the folder |
 
 - FACT, the way of a record: a queue in memory for 10,000 records and one listener thread stand before the four files. WARNING and above also go to the standard output at once (CL-S003). A JSON line holds the India time, level, logger, message, the identifiers when the caller gives them, and every other field; a plain line holds no identifier (CL-S005, CL-S007). An encoder turns values that JSON does not know into text, so that a strange value does not cost the line (CL-S006).
 - FACT: the file has no size limit, no rotation and no deletion of its own. The date in the name is the date of the start (CL-S004).

@@ -1,6 +1,6 @@
 ### 4.3 The list of screened symbols, the trade journal, best and worst prices
 
-- FACT, `scripts/screened_csv.py` (16:01): one CSV file with a column of traded symbols and a column of symbols that were not traded, with the stored reason. A symbol can stand in both; a signal whose placing failed stands in neither (SP-S140, SP-S141).
+- FACT, `scripts/generate_screened_stocks_csv.py` (16:01): one CSV file with a column of traded symbols and a column of symbols that were not traded, with the stored reason. A symbol can stand in both; a signal whose placing failed stands in neither (SP-S140, SP-S141).
 - FACT, when its input fails: a missing database or a failed query leaves a file with the head line only and the code 1. A day without any symbol gives one line of empty cells, which the program's own test counts as a data row (SP-S142, SP-S143).
 - FACT, `scripts/trade_journal.py` (16:10): one row for each trade with the status CLOSED; trades closed by hand (CLOSED_MANUAL) are left out. Missing values are stored like measured ones: score 0, prices 0, slippage "LOW". The share of the best price is never filled, because the query names a column that the table does not have and the error is swallowed (SP-S151, SP-S152, SP-S154).
 - INTERPRETATION: a second run that finds no trade leaves the old rows, and an error in the middle leaves a part of the day (SP-S151).

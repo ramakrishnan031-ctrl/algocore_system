@@ -39,3 +39,9 @@ evidence, its script was deleted, and it was replaced by tools/sqlnames.py, whic
 03:50 IST 27-Dec-2026 (pypi.org Date header 22:17:54 GMT): eight evidence files written from the notes (builders in asm/, files in ev/): logging and evidence (CL), reports (RP),
 scripts (SP), Control Tower (CT), dashboard frame and readers (DB), dashboard routes and services (DB), dashboard pages (DP), documents, tests and other files (DP).
 tools/idcheck.py: 780 IDs, none defined twice, none named without a definition. Next: PI (inherited items and handoffs), FI (inventory and coverage ledger), the STUDY.
+08:00 IST 27-Dec-2026 (pypi.org Date header 02:30:52 GMT): evidence files done and saved: the eight of the reading parts; three of the inherited-items ledger (PI, tools/pi);
+the coverage ledger (FI, tools/fi; 230 files, 82,867 lines, equal to the index's path rule and D-76 D3). NEW FACT for the AUDIT: the design texts and pictures of the 22 screens
+(gui/NN. Name.txt/.png) and docs/decisions/CONTROL_PLANE_DESIGN_17-Aug-2026.md are named as authority and are in neither the snapshot nor its history (FI-S040, S041):
+ask Rama in the package whether those files still exist on the PC. Next: one evidence file with the component chains (question 27) and the metric tracing (question 10);
+then the STUDY section by section (root/A15_STUDY_2026-12-27.md); then the self-check: every statement against its cited lines (also the parts of the PI files not yet read in built form:
+part 1 rows 25-172, part 2 tables 2.2 and 2.3, part 3 sections 5 to 9); update tools/fi/second.txt with what is read again.

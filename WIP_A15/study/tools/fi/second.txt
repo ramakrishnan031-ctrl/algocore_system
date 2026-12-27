@@ -1,6 +1,6 @@
 # SHORT or path | ranges read a second time and compared with the evidence text | (all = whole file)
-LOG | 233-262, 354-472
-EVC | 1-26, 60-300, 380-700
+LOG | 9-30, 69-104, 120-338, 341-472
+EVC | 1-360, 380-700
 ETL | all
 DST | all
 WMU | all

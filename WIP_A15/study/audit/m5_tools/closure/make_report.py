@@ -25,7 +25,7 @@ Please answer PUSH VERIFIED, or name what is wrong.
 Commit:  {new} (branch main; {D:%d-%b-%Y, %H:%M:%S} IST)
 Parent:  {v['BASE']}
 Tree:    {v['TREE']} (as in your review request)
-Message: "A15 closed: approval commit c3feb887 verified by ChatGPT", word for word the message you reviewed. SHA-256
+Message: "A15 closure register update; approval commit c3feb887 verified", word for word the message you reviewed. SHA-256
          {msg}.
          It ends with the Co-Authored-By line and holds no session link. Author: Rama's GitHub noreply address.
 Link:    https://github.com/ramakrishnan031-ctrl/algocore_system/commit/{new}

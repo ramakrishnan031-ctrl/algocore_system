@@ -1,6 +1,6 @@
 """request.py HH:MM "<chatgpt verification text>" : the review request for the closure diff."""
 import sys, re, subprocess, hashlib, difflib, textwrap
-t, ver = sys.argv[1:3]; v = dict(l.strip().split("=") for l in open("vars.sh")); D = "A15_CLOSURE_EXACT_DIFF_REV1_2026-12-27.txt"
+t, ver = sys.argv[1:3]; v = dict(l.strip().split("=") for l in open("vars.sh")); D = "A15_CLOSURE_EXACT_DIFF_REV2_2026-12-27.txt"
 raw = open(D, encoding="utf-8").read(); L = raw.split("\n"); m = [l for l in L if l.startswith("-") and not l.startswith("---")]; p = [l for l in L if l.startswith("+") and not l.startswith("+++")]
 assert len(m) == len(p) == 4
 at = [int(x) for x in re.findall(r"^@@ -(\d+)", raw, re.M)]; names = ["Revision history", "Status", "Publication reference", "Closure date"]
@@ -27,7 +27,7 @@ msg = open("MESSAGE.txt", encoding="utf-8").read(); chk = open("check.txt").read
 assert "RESULT: PASS (0 failed)" in open("validator.txt").read() and "FINDINGS 0" in open("scan.txt").read() and open("rehearsal.txt").read().count("RESULT: PASS") == 2
 reg = hashlib.sha256(open("built/TOPIC_COMPLETION_REGISTER_2026-11-04.md", "rb").read()).hexdigest(); assert hashlib.sha256(open(D, "rb").read()).hexdigest() == v["DSHA"]
 s = f"""TRADING_SYSTEM-v2_redesign (algocore_system)
-A15 CLOSURE COMMIT, REVISION 1: REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
+A15 CLOSURE COMMIT, REVISION 2: REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
 Date: 27-Dec-2026, {t} IST. From: Claude (Opus 5.6), for ChatGPT (through Rama).
 Basis: {ver}
 Nothing of this change is committed. It is committed only after your PASS and Rama's separate approval on a card.
@@ -41,17 +41,13 @@ This request, and {D}
   Tree after the commit: {v['TREE']}
   Register after the change: SHA-256 {reg}
 
-2. YOUR REQUIRED CORRECTION, APPLIED (the only change since the version you reviewed; the commit message is unchanged)
-Closure date, opening, before:
-    2026-12-27: closed with open issues under Document 05, section 11.2 (D-24; D-78, P2), after ChatGPT verified the approval commit
-    (Document 04, section 11).
-Now:
-    2026-12-27: closed with open issues under Document 05, section 11.2 (D-24; D-78, P2), by this separate closure commit; the closure
-    is complete only when ChatGPT has verified the pushed closure commit (Document 04, section 11). ChatGPT's verification of the
-    earlier approval commit did not close A15.
-ONE DIFFERENCE FROM YOUR SUGGESTED WORDING: it ended "after ChatGPT verified the pushed closure commit". This text is part of that
-commit, so when it is committed your verification cannot have happened yet, and the register would state something not yet true. The
-wording above sets the same condition and agrees with the Status field. The rest of the field is unchanged.
+2. YOUR REQUIRED CORRECTION, APPLIED (the only change since REV1)
+Commit-message subject, before:  A15 closed: approval commit c3feb887 verified by ChatGPT
+Now, in your words:              {msg.split(chr(10))[0]}
+- Message SHA-256: {hashlib.sha256(msg.encode()).hexdigest()} (REV1: 1ea621cf...).
+- Confirmed by program: every other line of the message is unchanged, and no register content changed.
+- The exact diff is therefore byte-identical to REV1 and keeps its SHA-256, {v['DSHA'][:8]}...: a commit message is not part of
+  the diff. The file is attached again under the REV2 name only.
 
 WHAT THE WHOLE DIFF CHANGES (A15's entry and the revision history only)
 - Status: CLOSED on 2026-12-27, with A15-01 to A15-13, the seven UNKNOWN records and the six conflicts still open and carried forward. The
@@ -89,4 +85,4 @@ No change at this step.
 END
 """
 s = s.replace("@N@", str(s.count("\n"))); q = next(z for k in range(len(s) - 9, len(s) + 9) for z in [s.replace("@C@", f"{k:,}")] if len(z) == k)
-open("A15_CLOSURE_REVIEW_REQUEST_REV1_2026-12-27.txt", "w", encoding="utf-8").write(q); print(len(q), max(map(len, q.split("\n"))))
+open("A15_CLOSURE_REVIEW_REQUEST_REV2_2026-12-27.txt", "w", encoding="utf-8").write(q); print(len(q), max(map(len, q.split("\n"))))

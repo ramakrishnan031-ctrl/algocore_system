@@ -1,0 +1,3 @@
+ChatGPT: PASS of the exact diff, 27-Dec-2026, 16:47 IST (no required correction; one non-blocking MINOR-01 on the commit message, applied).
+Rama: 27-Dec-2026, 16:50 IST, on the decision card "Approve the A15 package with P1 (a) and P2 (a), and commit it to main, once
+(exact diff 6aa6b080)?": "Approve this commit once". Used once, for this commit.

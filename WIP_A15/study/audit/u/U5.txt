@@ -39,7 +39,7 @@ area: `/health`, `/metrics`, `/metrics/prometheus`.
 cat: consistency across components; text against code
 intent: `trades_today` is the "CLOSED+OPEN trade count" (IS-047).
 path: HCS L80-83, L157-162, L178-190, L207-213, L277-287.
-actual: FACT: `trades_today` counts every trade created today, also cancelled, failed and rejected ones. `open_positions` leaves out EXITING, the margin beside it counts EXITING. `daily_pnl` leaves out CLOSED_MANUAL (A07 SL-12).
+actual: FACT: `trades_today` counts every trade created today, also cancelled, failed and rejected ones. `open_positions` leaves out EXITING, the margin beside it counts EXITING. `daily_pnl` leaves out CLOSED_MANUAL (A07 SL-12), and trades opened on an earlier day and closed today, because it asks for the day of the opening (as SM-01).
 evid: SP-S092, SP-S093, SP-S196.
 result: ISSUE, minor. FACT.
 impact: display only; the pre-flight prints one of the figures and decides nothing by it.

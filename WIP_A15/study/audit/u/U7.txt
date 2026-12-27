@@ -1,0 +1,30 @@
+@@ISSUE XR-01 | - | For a trade held over three or more trading days the days in between are neither fetched nor missed, and the result is stored as complete
+area: the choice of the candles in the excursion run (RXC); the store's calculation is A11's and A03's.
+cat: intended against actual; flow and state; failure handling
+intent: best and worst price "during trade" for each closed trade (IS-064); the candles of the trade are fetched when they are missing (IS-063). HISTORICAL. Delivery trades are switched on and "HAS traded" (IS-067).
+path: RXC L160-162, L314-327; `scripts/fetch_daily_candles.py` L114-127; `core/state_store.py` L2132-2146.
+actual: FACT: only the day of the entry and the day of the exit are looked at. The job of 15:40 fetches a share only on a day with a processed signal for it. INTERPRETATION: so for a position held for days there are as a rule no candles of the days between; the store then works with the first and the last day, the row is written, the trade counts as WRITTEN and the run as OK.
+evid: SP-S162, SP-S204.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION; HISTORICAL. (a) the step that ensures the candles exists; (b) it never looks at another day; (c) delivery trades are declared; (d) every source found speaks of the whole trade.
+impact: the stored best and worst price of delivery trades can be wrong without a sign, and they are meant for judging exits and targets. Whether such a trade was stored: UNKNOWN.
+owner: A15 (the run); A11 (the meaning and use of the values)
+xref: A05 DC (the scope of the daily job).
+rama: not needed
+@@ISSUE XR-02 | latent | One stored candle makes a day complete, and a gap in the candles is called a trade shorter than a minute
+area: the classes of the excursion run and its record.
+cat: failure handling; weakness (missing evidence)
+intent: missing candles are "ALARMING + retryable"; the permanent class is for a trade shorter than the one-minute candles (IS-063).
+path: RXC L104-107, L187-192, L201-205, L483-495.
+actual: FACT: a day with any candle counts as present and is not fetched again. When the hours of the trade are missing in such a day, the trade gets the class "sub-minute window", which is permanent and gives no alert up to five trades a day; the length of the trade is not tested. When a part is missing, the value comes from the rest. FACT: neither the run record nor the row of the trade says from how many candles or from which run the value comes.
+evid: SP-S162, SP-S164, SP-S204.
+result: ISSUE, latent. FACT. KNOWN DEFECT considered: (d) fails, the schema's comment describes the class as a window without candles, not as a short trade (IS-064).
+impact: a failed input can look like a property of the trade; nobody tries again.
+owner: A15
+xref: A05 XC-05 (three writers of the candles, no source column).
+rama: not needed
+@@MATCH XR-30 | Each trade ends in one of four classes, their sum must give the trades examined, and otherwise the run fails | IS-063, IS-065 | RXC L208-237, L473-478 | as described | A03 H-42
+@@MATCH XR-31 | One record for each real run with counts, status and the first five failures | IS-063, IS-064 | RXC L257-269, L483-495 | as described; a run that breaks off leaves an alert file and a heartbeat FAILED, but no record | A03 U-42
+@@MATCH XR-32 | A failure, a broken sum or more than five short trades writes an alert file; the code is 1 for FAILED only | IS-063, IS-066 | RXC L386-409, L515-517 | as described; the text calls the way "email + Telegram", the file leads to an e-mail only (A14 NC-32) | A14 NC-32
+@@MATCH XR-33 | The broker is asked only in a real run and only when a day has no candle; any failure there switches the fetching off, and the trades concerned become FAILED | IS-063 | RXC L276-327, L465-467 | as described; the record gives one reason for no rows, failed fetch and missing token | -
+@@MATCH XR-34 | The daily run takes the trades by the day of their exit | IS-066 | RXC L240-254 | as described; a closed trade without a time of exit appears only in the run over all trades, and a failed trade is not tried again by any declared job | A16 JR-10
+@@MATCH XR-35 | A missing end mark of the candle job is noted and never blocks | A16 JR-40 | RXC L330-345 | as described | A16 JR-40

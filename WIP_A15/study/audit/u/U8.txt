@@ -1,0 +1,88 @@
+@@ISSUE SM-01 | - | The evening check takes a trade only by the day it was opened, so a position held overnight never has its result in any evening report, and its loss does not count against the day's limit
+area: checks 1, 2, 5 and 7 of the evening script (SYM).
+cat: intended against actual; flow and state; consistency across components
+intent: "Realized = net_pnl of trades closed today"; the limits recomputed "the same way the runtime does" (IS-069). HISTORICAL. Delivery trades are switched on and "HAS traded" (IS-067).
+path: SYM L171-192, L257-270, L306-315, L524-528, L630-634; `core/state_store.py` L2647-2680; `capital/fund_manager.py` L1345-1348.
+actual: FACT: all these questions ask for `created_at` = the day and, for results, for the status CLOSED or CLOSED_MANUAL. On its first day the position is open and has no result; on the day of its close its `created_at` is an earlier day. FACT: the running program adds up the ledger rows of the day of the close. FACT: the peak number of positions leaves out those held from earlier days too. Only a run by hand for the day of the opening would show the result.
+evid: SP-S172, SP-S173.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; HISTORICAL. (a) the sum of the day's result; (b) `created_at` never changes; (c) delivery trades are declared live; (d) every source found speaks of the trades closed today or of the way of the running program.
+impact: the second look at the daily loss limit, the P&L line, the hit rates and the comparison with yesterday are wrong on every day on which such a position closes. The running program's own limit is not touched.
+owner: A15
+xref: HP-04 (the health service asks in the same way); A09 LR-22 (the capital used, kept); A12 EJ-14 (the 15:55 check asks for the day of creation too).
+rama: not needed
+@@ISSUE SM-02 | - | The evening check knows one cap for all trades; the running program has separate caps for delivery trades, so the check can report a violation that was allowed and miss one that was not
+area: check 1 (SYM), the number of positions and of trades.
+cat: intended against actual (sources that differ); consistency across components
+intent: a soft kill only on "a config violation (position/trade/loss cap exceeded)" (IS-068). Two sources on the caps: "the PORTFOLIO-wide cap" against "the delivery book's own caps, NOT copies of the global ones" (IS-075). HISTORICAL.
+path: SYM L141-146, L231-253; `config/system_config.yaml` L267-284; `capital/risk_engine.py` L540-575, L640-660.
+actual: FACT: the engine lets 5 to 8 positions and 10 to 15 entries a day pass, by order of arrival (A09 RE-02). The evening check calls the 6th position and the 11th trade a violation, sends a CRITICAL message and asks for a soft kill. FACT: the caps for delivery, 3 positions and 5 trades, are read by no evening check. FACT: a trade whose entry is still waiting for its fill (PENDING_FILL) is counted by the engine, not here, although the comment says that the list mirrors the store's (A03 P-14).
+evid: SP-S172.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, one source wants one cap for the portfolio.
+impact: a false alarm of the highest level, or a broken delivery cap without a word.
+owner: A15 (the check); A09 (the rule of the caps)
+xref: A09 RE-02 and A09-Q-07 (open for Rama, unchanged); A03 P-14.
+rama: not needed; A09-Q-07 stays open.
+@@ISSUE SM-03 | - | An evening report with warnings goes out as "System Manager EOD — clean", and three of its warnings concern files that nothing declared is sure to make
+area: check 3 and the title of the message (SYM).
+cat: text against code; weakness (warnings that lose their meaning)
+intent: "0 = clean; 2 = warnings only" (IS-068); the level is chosen by the content (IS-072). HISTORICAL. A note of 01-Aug-2026 calls the test for the two watchman files "A CHECK FOR AN ARTIFACT NOBODY PRODUCES" (IS-071).
+path: SYM L404-413, L1286-1292, L1337-1349.
+actual: FACT: the title is "clean" and the level INFO whenever there is no violation. So a failed job, a missing copy of the database, alerts that nobody has fetched, or a check that broke off itself, all arrive as "clean". FACT: the workbook of the retired report is still expected (A16 SD-12). The other two files are written by the watchman only, and whether it worked on any day is UNKNOWN (SP-U003); the note records them as missing on three days.
+evid: SP-S174, SP-S183, SP-S185.
+result: ISSUE. FACT; UNKNOWN; HISTORICAL. KNOWN DEFECT considered: (d) fails, the test of the program expects INFO and "clean" for a day without a violation.
+impact: with a warning every evening, the operator has no sign in the title for the evening on which a real one is added.
+owner: A15
+xref: A16 SD-12 (the retired report, kept); CC-01 (the same pattern in the candle check).
+rama: not needed
+@@ISSUE SM-04 | latent | The report says "SOFT_KILL triggered for tomorrow" before anything is set, and says it too when nothing is set
+area: the closing lines of the report (SYM).
+cat: text against code; failure handling
+intent: the kill is left out with `--dry-run` or `--no-soft-kill` (IS-068). HISTORICAL.
+path: SYM L899-903, L950-964, L1326-1348.
+actual: FACT: the text is built and saved first. With one of the two flags, or when setting the kill fails, the sentence stays; a failure gives one log line and a heartbeat without the words "soft_kill". The run ends with the same code.
+evid: SP-S184.
+result: ISSUE, latent. FACT.
+impact: small beside A13 BK-03, by which the kill never lasts to the next day's trading anyway.
+owner: A15
+xref: A13 BK-03 (the kill is cleared by the next start; the sentence on `resume.sh` contradicts check 8; kept).
+rama: not needed
+@@ISSUE SM-05 | - | Several lines of the evening report say "in order" when the thing to be tested is missing
+area: checks 1, 2, 4, 6, 7 and 8 (SYM).
+cat: failure handling; weakness (missing evidence)
+intent: "deep cross-checks across the whole trading system" (IS-068); a missing report is a warning (IS-070). HISTORICAL. No source says what a missing input should give.
+path: SYM L195-211, L264-286, L313-315, L425-434, L472-478, L590-601, L648-654, L681-691.
+actual: FACT: (1) no heartbeat at all gives a green "0 jobs ran, 0 failed"; (2) a missing or unreadable system log gives a green "HARD_KILL: 0 today"; (3) an opening capital of 0 makes the tests of loss and of size green; (4) crashes found are printed but never lead to a warning; (5) on a day without a closed trade, partial fills and orders left over are not looked at; (6) a fall to nothing, for example no signals after a day with many, has no mark; (7) a trade in the state UNKNOWN_IN_FLIGHT, or one still OPEN from an intraday strategy, is not among the stuck trades, and the line says "DB clean".
+evid: SP-S171 to SP-S175, SP-S178.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, no source states the outcome.
+impact: the evening on which the system did not work at all can look like a quiet day. The officer's report five minutes later names missing jobs.
+owner: A15
+xref: CC-01; A16 CW-16; A12 EJ-14 (states not looked at by the 15:55 check).
+rama: not needed
+@@ISSUE SM-06 | latent minor | "See the saved report for the full list" points to a list that is not there
+area: check 12, more than ten unknown Python files (SYM).
+cat: text against code
+intent: "The full list always survives in" the saved report and the e-mail (IS-076).
+path: SYM L1218-1237, L938-944.
+actual: FACT: the saved file and the e-mail hold the same text as the message: ten names, and the first five lines of the changes.
+evid: SP-S181.
+result: ISSUE, latent minor. FACT.
+impact: the operator has to list the files by hand.
+owner: A15
+xref: A17 DH-03 (kept)
+rama: not needed
+@@MATCH SM-30 | Twelve checks, each by itself; one that breaks off gives a warning and the rest go on | IS-068 | SYM L1259-1292 | as described; the docstring still names nine and the live test mode | -
+@@MATCH SM-31 | Violation: CRITICAL, code 3, heartbeat PARTIAL. Otherwise INFO, code 2 or 0, SUCCESS. An e-mail goes out every evening, one only | IS-068, IS-072, IS-074 | SYM L910-935, L1337-1349 | as described | A03 G-37, A16 JR-05
+@@MATCH SM-32 | A soft kill is asked for only by a broken cap, a damaged database or a hard kill of the day; security and deployment findings never ask for one | IS-068, IS-076 | SYM L234-283, L443, L596-599, L1072, L1135 | as described | A03 U-41, A13 BK-03
+@@MATCH SM-33 | A stored kill is judged by its date; an unreadable or later date gives a warning | IS-073 | SYM L693-744 | as described; the text takes the start of the next day for granted | A13 BK-03
+@@MATCH SM-34 | The comparison of the deployed files with the commit works on a copy of git's index and changes nothing | IS-076 | SYM L1123-1133, L1171-1253 | as described | A17 DH-03, DH-10, UN-08
+@@MATCH SM-35 | A run that cannot start (no database, settings refused) ends with 1 without message or heartbeat; the officer, five minutes later, reports the job as missed | IS-068 | SYM L1311-1322; REG L699-726, L766 | as described | A16 JR-03, JR-08
+@@MATCH SM-36 | The day is compared with the trading day before; more than twice the value gets a mark | IS-070 | SYM L111-130, L627-655 | as described for a rise; for a fall see SM-05 | -
+@@INH A02 T-15 | mixed; re-read | the evening check reads name and `enabled` of the strategies without the schema, for a list of lines only (SYM L502-519); the other two readers are set aside
+@@INH A02 K-20 | confirmed; latent | the waiting alerts are looked for in `data_store` by name, the script's own alert file goes to the folder of the settings (SYM L482, L1340); the two are the same at the committed value
+@@INH A13 BK-03 | confirmed, kept | SM-04 adds the case in which nothing is set
+@@INH A13 RV-15 | mixed; the evening check answers its part | it counts raised kills of both kinds from the log (SYM L592-619); with no log it counts none (SM-05)
+@@INH A16 SD-12 | confirmed, kept | SM-03
+@@INH A03 U-17, U-18, G-15 | confirmed, kept | a dry run saves the report of the day and writes the heartbeat (SYM L1330, L1343-1348)
+@@INH A03 U-41 | confirmed (MATCH), kept | SM-32
+@@INH A09 GA-07 | the evening check asks for columns that exist | SYM L564-572; the morning brief is set aside
+@@INH A03 P-14 | answered | SM-02

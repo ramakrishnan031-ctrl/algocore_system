@@ -67,3 +67,4 @@ Gaps reported: 17.1 does not name CL-U011 and SP-U003; "This agrees with CT-S013
 - Folder study/audit: m2.py (rows by unit), rec.py (records of closed topics), is.tsv (intent sources, checked by tools/ischeck.py), u/Un.txt (records
   in markup @@ISSUE / @@UNKNOWN / @@MATCH / @@INH). IDs: LG U1, EV U2, TL U3, CC U4, HP U5, MD U6, XR U7, SM U8, TW U9, XU U10.
 - Units 1 to 4 drafted. NEXT: unit 5 (health endpoint and probes), then 6 to 9, then 10, then consolidation.
+- 27-Dec-2026, AUDIT: units 5 to 8 drafted in audit/u (HP, MD, XR, SM); IS rows up to IS-076; quotes 142, bad 0. Next: unit 9, Control Tower (ops/, 14 files), then unit 10.

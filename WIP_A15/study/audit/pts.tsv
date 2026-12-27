@@ -15,3 +15,5 @@ SP-P008	U6	MD-01, MD-02, MD-32
 SP-P009	U6	INH A03 G-20; MD-33, MD-34; the three rules: U1
 PI-P004	U6	A03 Y-07: KNOWN DEFECT not given: (c) fails, the samples are declared for market hours and no source names one before 05:30
 DB-P018*	U6	MD-01, MD-04 (the metrics; the page is set aside)
+SP-P020*	U7	XR-01, XR-02, XR-31, XR-34
+SP-P012*	U8	SM-03, SM-04, A13 BK-03, A16 SD-12, A16 SD-13 (the order against the officer)

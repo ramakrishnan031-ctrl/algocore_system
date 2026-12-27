@@ -50,7 +50,7 @@
 ### 3.1 readers/config_reader.py (DCR)
 
 - DB-S022 FACT, the settings that pages show (L28-53): the stored settings copy of the day from `config_snapshots`; without a usable copy the file `config/system_config.yaml`, marked "yaml_fallback"; without both "unavailable". For which day's copy is taken see DB-S050.
-- DB-S023 FACT, strategies (L56-89): name, label, switch, direction, intent, order protocol, number of positions, entry times and target ratio are read from `config/strategies/*.yaml`, with defaults written here (switch on, 2 positions, no default for the ratio). POINT: compare these defaults with the ones of the engine's loader.
+- DB-S023 FACT, strategies (L56-89): name, label, switch, direction, intent, order protocol, number of positions, entry times and target ratio are read from `config/strategies/*.yaml`, with defaults written here (switch on, 2 positions, no default for the ratio). POINT: compare these defaults with the ones of the engine's loader. A strategy file that cannot be read is left out without a word (L64-65).
 - DB-S024 FACT, scanners (L92-115, L245-287): `config/scan_webhook_map.yaml` gives each scanner's strategy and the web address of its screen, which is passed on unchanged.
 - DB-S025 FACT, the pass score (L118-147): `min_pass_score` of `config/scoring_weights.yaml`, else the same name in the system settings, else nothing. The system settings are asked for with an empty date, which always gives the newest copy (DB-S050).
 - DB-S026 FACT, jobs (L150-177): switch, monitored, schedule, end mark and critical of each job from `config/cron_registry.yaml`. Used by one address only, which no page asks for (DB-S221).
@@ -114,7 +114,7 @@
 - DB-S075 FACT: the docstring of DCR still calls the configured pass score the "System Score" (L118-147), against this naming.
 - DB-S076 FACT, the cards of screen 04 (L2180-2220): counted over all stored signals of the date, not over the 500 rows of the list, with created, filled, stop, target and closed trades of these signals.
 - DB-S078 FACT, screen 05 (L2304-2382): one row per entry order of the date, at most 500, with the system's prices; order value = planned entry price × ordered quantity; result Rejected, Cancelled, Expired, Partial Fill or Filled. HISTORICAL (comment, 12-Aug-2026): the order price was empty on all entry rows.
-- DB-S079 FACT: (a) screen 05 calls MIS, CO and BO intraday and every other product delivery, while the signal list knows an "unknown" (DB-S055); (b) the cards of screen 05 are counted from the list of at most 500 rows (L2385-2423), unlike those of screen 04; (c) "Total Orders" counts only filled orders, by a rule of Rama of 12-Aug-2026 (L2396-2402), while the percentages use all orders.
+- DB-S079 FACT: (a) screen 05 calls MIS, CO and BO intraday and every other product delivery (an empty one stays empty), while the signal list knows an "unknown" (DB-S055); (b) the cards of screen 05 are counted from the list of at most 500 rows (L2385-2423), unlike those of screen 04; (c) "Total Orders" counts only filled orders, by a rule of Rama of 12-Aug-2026 (L2396-2402), while the percentages use all orders.
 - DB-S080 FACT (L2426-2551): the execution details of an order are looked up in `order_execution_log` by the order's identifier (effect: DP-S039). Screen 06 shows the state of a trade in words of its own: PARTIAL = "Partial Exit", the exit reasons EOD, TIMEOUT and CIRCUIT_BREAKER = "Expired".
 - DB-S081 UNKNOWN / NOT ESTABLISHED: whether PARTIAL means a part-filled entry or a part-closed position. `core/schema.sql` L152 lists the state without a meaning; the dashboard calls it "Partial Exit". Compare A11's records.
 
@@ -128,7 +128,8 @@
 - DB-S085 FACT (L2647-2726): stop and target standing at the broker = trigger price and price of the newest exit orders that were not replaced; best and worst move of a trade from `trade_excursions`; the open set holds the open trades of all dates.
 - DB-S086 FACT, cards of screen 06 (L2729-2858): open, long and short over the open set; capital in use over positions with a price, the others counted; realised result = net results with an exit today, without a test of the state; available = opening capital less capital in use.
 - DB-S087 INTERPRETATION: (a) this is a third basis of the realised result of today; (b) "available" has two meanings, opening capital less margin (DB-S045) and less the full value of the positions (DB-S086); (c) exposure takes the stored position value first, which the capital figure refuses (comment L2738-2740).
-- DB-S103 FACT (L4157-4205): the holdings screen reads all open trades of all dates with their entry order, at most 500; the settings page reads the newest 40 settings copies.
+- DB-S230 FACT, screen 06 and trades that never became a position: the reader takes every trade of the date without a test of its state (L2597-2600), and the function that names the state knows neither FAILED nor REJECTED nor CANCELLED (L2487-2509); without one of the known exit reasons such a trade gets the word "Closed". INTERPRETATION: a failed, rejected or cancelled trade of the day stands on screen 06 as "Closed" and in the count of that word (L2834-2837). The function of screen 07 has words of its own for them and gives the reason that they must not be folded into "Closed"; its comment says that screen 06 never shows these states (L2915-2926). No test of screen 06 uses such a trade (text search).
+- DB-S103 FACT (L4157-4205): the holdings screen reads all open trades of all dates with their entry order, at most 500; the settings page reads the newest 40 settings copies. Screens 06 and 07 also read the stored source of a closure and the way of the exit (`closure_source`, `exit_mechanism`; L2591, L3091) and show them in the details and in the download of screen 07 as they stand (`positions.html` L378-379, `trade_explorer.html` L447-448, L637-638, `api/trading.py` L571).
 
 ### 4.7 Ranges, trade explorer, slippage and execution
 
@@ -140,7 +141,7 @@
 - DB-S088 FACT, screen 07 (L2861-3180): trades of a range dated by entry or creation, at most 2,000; return = net ÷ margin; R = net ÷ risk amount; "SL/TGT (Filled)" = exit price only when that reason closed the trade; planned ratio as stored; charges stored, else gross less net when a result exists.
 - DB-S089 FACT: the comment at the limit says that the other range readers use the same limit (L2895-2897); the reader it names has none any more (DB-S073).
 - DB-S090 FACT, slippage of an entry (L3002-3172): positive = worse than planned; from the execution log by the trade's identifier, else calculated and marked "derived".
-- DB-S091 FACT (L3184-3289): cards and summary of screen 07 from the same rows: result counts, win rate over decided trades, average return and R with their number of rows, profit factor empty without a loss.
+- DB-S091 FACT (L3184-3289): cards and summary of screen 07 from the same rows: result counts, win rate over decided trades, average return and R with their number of rows, profit factor empty without a loss. A PARTIAL trade is a result of its own ("Partial Exit") and is not in the number of open trades (L3211).
 
 ### 4.8 Records of the system
 
@@ -157,7 +158,7 @@
 - DB-S067 FACT (L1516-1567): figures per direction over the trades closed today, the newest 200 closed trades with their best and worst moves, innings totals over all dates; the newest 30 settings copies.
 - DB-S068 FACT (L1570-1625): processor, memory and disk history from the metrics table, newest 60 points; the docstring says that processor and memory are the placeholder −1.0 and only the disk value is real. `ops/control_tower/size_logger.py` says that the disk value is the broken one (CT-S013). UNKNOWN / NOT ESTABLISHED which was right at run time; a dated measurement supports this docstring (DP-S118).
 - DB-S069 FACT (L1628-1737): the day's closed trades (at most 200), stop and target hits, exposure by direction, profit factor, slippage by hour.
-- DB-S092 FACT, screen 13 (L3292-3426): seven readers for a range, each with a limit (2,000 rows; settings copies 200, oldest first, plus the one before the range); an absent table gives an empty list. The kill switch is one present row, "NOT a history".
+- DB-S092 FACT, screen 13 (L3292-3426): seven readers for a range, each with a limit (2,000 rows; settings copies 200, oldest first, plus the one before the range); an absent table gives an empty list. The kill switch is one present row, "NOT a history". INTERPRETATION: when a range holds more copies than the limit, the newest ones are left out first.
 - DB-S093 FACT (L3429-3466): number, oldest and newest time of six tables for the retention panel. It says what the tables hold; no rule of removal is applied or shown.
 - DB-S094 FACT: the rule "keep strategy, remove scanner", called project-wide in L3300-3302, is kept by the readers of screens 13 and 14; other readers still select the scanner (L817-868, L2229-2264, L3820-3824).
 - DB-S095 FACT, screen 14 (L3469-3500): a row is taken when any of its times lies in the window; the service then sorts the events by their own times; at most 8,000 rows per table.
@@ -198,4 +199,5 @@
 | DB-P017 | Comments that no longer hold: limit of the explorer, name of the score, missing file names, stated limit of the live list. | DB-S042, DB-S075, DB-S089, DB-S094, DB-S098, DB-S214 |
 | DB-P018 | Two programs contradict each other about which value of the metrics table is broken. | DB-S068, CT-S013 |
 | DB-P051 | A day-end check that still waits (PENDING) is shown as CRITICAL. | DB-S225 |
+| DB-P053 | Screen 06 names failed, rejected and cancelled trades "Closed", screen 07 does not. | DB-S230 |
 | DB-P052 | The address text of the databases: no coding of special characters, no test that the analytics file belongs to the main one, a silent failure to add it. | DB-S227 |

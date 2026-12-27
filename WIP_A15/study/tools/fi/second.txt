@@ -35,11 +35,7 @@ TWH | all
 TWT | all
 TWM | all
 TWC | all
-DAP | 266-312
 DCC | all
-DMC | all
-DCR | 52-92, 286-312
-DBR | 18-58, 350-360, 655-684, 962-979, 1024-1037
 AAN | 150-226
 VCO | 215-300
 VOP | 1-71
@@ -52,3 +48,11 @@ VSH | 500-560
 GTC | all
 GDI | all
 CVS | all
+DAP | all
+DAU | all
+DGC | all
+DMC | all
+DCR | all
+DHR | all
+DLR | all
+DBR | all

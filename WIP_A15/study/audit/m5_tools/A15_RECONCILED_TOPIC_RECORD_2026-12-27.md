@@ -72,7 +72,7 @@ Sections 4.1 to 4.9 cover the examined files, section 4.10 the set-aside ones. E
 
 - FACT: `core/evidence_contract.py`, one day older than the baseline, writes one JSON line for each signal decision: accepted, refused or screened. It only observes and cannot stop a signal or the start (CL-S020, CL-S021, CL-S027; EV-30, EV-32). [refined: two kinds of ended signals get no record of their end: a duplicate at the parked retest, switched off at the baseline, and an unexpected error before the order is sent; EV-02]
 - FACT: a record is COMPLETE, PARTIAL or FAILED and carries the hashes of the settings files and one hash over 110 program files (CL-S022, CL-S024, CL-S060; EV-31, EV-33, EV-34). [refined: the hash leaves out the live feed, which can change what happens to a signal; EV-01]
-- FACT: each line is forced to disk in the thread that handles the signal; failures are counted for the day, written to a second file and reported by one CRITICAL message (CL-S025 to CL-S028; EV-36). [refined: the count lives in memory and begins again after a restart; EV-03]
+- FACT: each line is forced to disk in the thread that handles the signal; failures are counted for the day, written to a second file and reported by one CRITICAL message (CL-S025 to CL-S028; EV-36). The count lives in memory and begins again after a restart (EV-03).
 - FACT: a job of A03 is declared to copy the files; nothing deletes them and no program reads the rows (CL-S031, CL-S082; EV-35).
 
 ### 4.3 Counts of acts and daily values (STUDY 6.2, 6.3; AUDIT 6)
@@ -152,13 +152,12 @@ The STUDY's files are unchanged. AUDIT 15 found no other statement of the STUDY 
 | 7 | 5.1 | the cases in which the encoder fails | LG-03 | 4.1 |
 | 8 | 6.1 | decisions without a record of their end | EV-02 | 4.2 |
 | 9 | 6.1 | one of the folders that the hash leaves out holds the live feed, which can change what happens to a signal | EV-01 | 4.2 |
-| 10 | 6.1 | the count of failures begins again after a restart | EV-03 | 4.2 |
-| 11 | 6.2 | three parts missing in the list and in the count | TL-01 | 4.3 |
-| 12 | 13.3 | when the health page is asked during a day | HP-02 | 4.5 |
-| 13 | 13.1 | restart loops, which the probe mostly takes for "active" | HP-01 | 4.5 |
-| 14 | 13.1 | separate caps for delivery trades | SM-02 | 4.8 |
-| 15 | 10.1 | three more green lines without good input | SM-05 (4), (7), (9) | 4.8 |
-| 16 | 9.1 | the missing margin for a job at work | TW-08 | 4.9 |
+| 10 | 6.2 | three parts missing in the list and in the count | TL-01 | 4.3 |
+| 11 | 13.3 | when the health page is asked during a day | HP-02 | 4.5 |
+| 12 | 13.1 | restart loops, which the probe mostly takes for "active" | HP-01 | 4.5 |
+| 13 | 13.1 | separate caps for delivery trades | SM-02 | 4.8 |
+| 14 | 10.2 | three more green lines without good input | SM-05 (4), (7), (9) | 4.8 |
+| 15 | 9.1 | the missing margin for a job at work | TW-08 | 4.9 |
 
 ## 7. The existing technical records (Document 08, section 9)
 
@@ -514,7 +513,7 @@ The seven records of section 12 and the five STUDY items on set-aside files (sec
 
 ### 22.1 Points put to Rama with the package
 
-- **P1. The 16 corrections and additions to the STUDY (section 6).** *Options:* (a) the STUDY stays as committed, this record applies them and governs where the two differ, as Rama decided for A12 to A14, A16, A17 and A20; (b) also issue a revised STUDY, which needs another review and changes no finding. *Claude's suggestion:* (a). *Rama's decision:* OPEN FOR RAMA.
+- **P1. The 15 corrections and additions to the STUDY (section 6).** *Options:* (a) the STUDY stays as committed, this record applies them and governs where the two differ, as Rama decided for A12 to A14, A16, A17 and A20; (b) also issue a revised STUDY, which needs another review and changes no finding. *Claude's suggestion:* (a). *Rama's decision:* OPEN FOR RAMA.
 - **P2. Closing A15 with everything open.** *Evidence:* the 13 entries A15-01 to A15-13 (all 35 treatments, four labels, one reading, R-1), seven UNKNOWN records, six unresolved conflicts, and 202 files that were not audited (D-77). Document 05, section 11.2 allows this when its four conditions hold (section 23.2). *Options:* (a) A15 closes with these items open and visible; (b) A15 stays open until some are settled, which contradicts the answer that they are decided in Phase 2. *Claude's suggestion:* (a). *Rama's decision:* OPEN FOR RAMA.
 
 ### 22.2 Other points

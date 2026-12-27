@@ -1,0 +1,86 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15, STEP 11: TOPIC PACKAGE - REQUEST FOR CHATGPT'S REVIEW (STEP 12)
+Date: 27-Dec-2026, 16:21 IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
+Basis: Document 04, section 4, steps 9 to 13; Document 05, section 11.2; Document 07, section 5; Document 08, section 9; D-76 (M5); D-77.
+The new record is NOT committed. main stands at f01d603e4cd774c61085c956132c12b2139bb3ed, the register commit whose PUSH VERIFIED is asked
+for with its own report. If you find anything wrong with that push, please say so first; this package then waits.
+
+1. FILES OF THE PACKAGE (SHA-256)
+1. A15_RECONCILED_TOPIC_RECORD_2026-12-27.md   NEW, DRAFT, ATTACHED
+   e0254939c24e1ec4ac0f4944e6a31e25dda374aaed3eecf661cd87b5e5636cc9
+   74,375 characters, 582 lines; last line begins: "| algocore_system, branch `main` | `f01d603e4cd774c61085c956"
+   Your first view of a long text file can stop at about 12,000 characters. Please read to the last line.
+Files 2 to 18 are UNCHANGED and not attached again: they are byte-identical to main (folder
+doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A15_REPORTS_LOGS_MONITORING_AND_EVIDENCE/), and you passed them with
+the STUDY (17654586) and the AUDIT (54021b64). If you cannot open one of them, name it and Rama gets it as a file.
+2. A15_STUDY_2026-12-27.md
+   0ac175c4560b3c7b624e67f22d0bbe44b0db6a5fad337dffdad340e6c98673e1  (76,894 characters, 668 lines)
+3. A15_AUDIT_2026-12-27.md
+   9dbfea821746d352a982835f2641c37325b72ae8b24dc3fe99735b829de4a5c7  (132,025 characters, 1,173 lines)
+4. evidence/A15_AUDIT_COVERAGE_LEDGER_2026-12-27.md
+   f057e2de181ddda43c24e2abef022969472565a9bc86203781f8ccf1d7baa8b7  (51,694 characters, 853 lines)
+5. evidence/A15_AUDIT_INTENT_SOURCES_2026-12-27.md
+   d1153895179f33ceb0f1ff4742c8a427d5bb2ec4394a48964c42c3fa8668a928  (17,540 characters, 119 lines)
+6. evidence/A15_COMPONENT_CHAINS_AND_METRIC_TRACING_2026-12-27.md
+   01149c66d4c257458a9c533b447e268c577749b5ea3a32a980854308c59b5273  (52,183 characters, 204 lines)
+7. evidence/A15_CONTROL_TOWER_2026-12-27.md
+   c863d5bdbff89fa4a6702a5e835ff55b8a1df6e74665f2b32b306d79c47c6299  (24,966 characters, 121 lines)
+8. evidence/A15_DASHBOARD_FRAME_AND_READERS_2026-12-27.md
+   bdef217bf7e23a288fc40c9d4b28ed440f581f9f71bc33f7a014b8f37661ee50  (34,734 characters, 203 lines)
+9. evidence/A15_DASHBOARD_PAGES_2026-12-27.md
+   5ef5087a494a177fa36ef4e50a74342a67b64cc205f37ad00fa5daad137b7255  (42,107 characters, 251 lines)
+10. evidence/A15_DASHBOARD_ROUTES_AND_SERVICES_2026-12-27.md
+   8c95c01d23340309f5ca8b57186cb3721129b5fbfc53c3d61d39e73c530b720c  (64,407 characters, 339 lines)
+11. evidence/A15_DOCUMENTS_TESTS_AND_OTHER_FILES_2026-12-27.md
+   b3385dd7637b42e7e1042d07fc89e0f2362d2e09f036b140c02769d7690a70e3  (26,439 characters, 184 lines)
+12. evidence/A15_INHERITED_ITEMS_PART_1_COUNTS_MAP_AND_A01_TO_A07_2026-12-27.md
+   df1bcf383e0cfa6de72a2dcbb8edafb304ee5414388917294a392d848d62976c  (63,333 characters, 248 lines)
+13. evidence/A15_INHERITED_ITEMS_PART_2_A08_TO_A20_AND_OPEN_ISSUES_2026-12-27.md
+   5eb74135e39c4bb3b4ef32e5e4c32ac107808ffbb334a76e2b0802bf123fc162  (49,362 characters, 171 lines)
+14. evidence/A15_INHERITED_ITEMS_PART_3_OTHER_RECORDS_AND_MENTIONS_2026-12-27.md
+   98338f86409d01cddecfb12aa52fb81430adbd0e7fed225da6892395aaa7bfcd  (60,395 characters, 337 lines)
+15. evidence/A15_LOGGING_EVIDENCE_TELEMETRY_AND_WATCHMAN_UNIT_2026-12-27.md
+   8fdc523c52ab0e504c190ae36fb0ac1f71ae18de4a0e7b630a2faaf871f9d29f  (28,810 characters, 127 lines)
+16. evidence/A15_MONITORING_AND_REPORT_SCRIPTS_2026-12-27.md
+   813b8792afbd534e6786093515f4658c390361df127b62db70dcd8deadcaf635  (51,970 characters, 275 lines)
+17. evidence/A15_REPORTS_2026-12-27.md
+   485d385485e1b7b2daf7c519815ae60048d72f93920ee05c0aa89d3969c60092  (32,725 characters, 152 lines)
+18. evidence/A15_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md
+   fa166a90e1765a72b5f68077c4752770263d2f67f927aa4e3e9a038317b7b8a1  (67,623 characters, 502 lines)
+
+2. WHAT IS NEW: THE RECONCILED TOPIC RECORD (24 sections, A14's layout, shorter)
+- Part A (3 to 8) study findings; Part B (9 to 15) audit conclusions; Part C (16 to 18) Rama's decisions; Part D (19 to 24) open items.
+- No finding is added, and no result, label, count, owner, treatment or status changes: 35 ISSUE, 7 UNKNOWN, 69 MATCH; four labels
+  provisional (MD-01 memory value only, XR-01, SM-01, TW-01), TW-04 contested; T3 for G1 to G7, all OPEN; A15-01 to A15-13 OPEN.
+- The limit of D-77 stands at the top and in section 2: 28 files audited, 202 set aside; not examined is no finding and no statement
+  of "no defect". Section 4.10 gives study facts of the set-aside parts only.
+- Your recommendations stand word for word in sections 18 and 19, marked as inputs for Phase 2 consideration only, NOT APPROVED.
+- NEW WORK, please look at it closely:
+  (a) section 6: 15 corrections and additions to the STUDY. Rows 1 to 4 are M-01 to M-04 of the AUDIT; rows 5 to 15 are facts that the
+      AUDIT's records add. None is a new finding.
+  (b) section 7: the check of the five existing technical records (Document 08, section 9), 11 rows, limited to the 28 examined files.
+      The rows rest on AUDIT records or STUDY statements, the first on a text search of today. Those records stay unchanged.
+
+3. CHECKS DONE BY CLAUDE
+- Step 9 (record, section 9.3): 12 kinds of checks by program on the files committed at f01d603e, all agree; six deliberate errors were
+  each detected.
+- The record: tables made by program from the committed files; every cited ID exists; quotations of section 7 stand at the named lines;
+  section references exist; no identifier found by the scan. Validator with the record in place, in a separate copy: 95 checks, PASS.
+- NOT done: no helper checked the record (D-76, D4). Your review is its independent review.
+
+4. TWO POINTS FOR RAMA (record, section 22.1): please advise. None is decided.
+P1. The 15 corrections and additions: (a) the STUDY stays as committed and the record governs; (b) also a revised STUDY. Claude suggests
+    (a), as in A12 to A14, A16, A17 and A20.
+P2. Closing A15 with A15-01 to A15-13, seven UNKNOWN records and six conflicts open: (a) close with them open and visible; (b) keep A15
+    open. Claude suggests (a), because Rama decides them in Phase 2.
+
+5. WHAT FOLLOWS A PASS
+Rama's approval of the package with P1 and P2; then the approval commit (files marked APPROVED, D-78) as an exact diff for your review;
+then the closure commit; then the Sources refresh. A15 is not closed before that, and no Phase 2 work is authorised.
+
+6. ANSWER ASKED FOR
+- PASS or NOT PASS for the package, with a line for the record and one for the 17 unchanged files.
+- Every REQUIRED and MINOR point in one list, each with section and exact text.
+- Your advice on P1 and P2, and a short plain-English result for Rama.
+No change to ChatGPT's Sources.
+END

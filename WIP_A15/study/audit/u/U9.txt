@@ -58,14 +58,14 @@ impact: a missed critical job, a failed excursion run or a disk above 85 % stays
 owner: A15 (what is handed over); A14 (the level)
 xref: A14 SV-31; A17 SE-05 (the same order in the security monitor).
 rama: not needed
-@@ISSUE TW-06 | minor | The first line of the message is milder than the findings below it
+@@ISSUE TW-06 | - | The first line of the message is milder than the findings below it
 area: the score and the band (TWH, TWR).
 cat: weakness (labels)
 intent: "≤50 HEALTHY, ≤150 WARNING, ≤300 ATTENTION" with 100 for CRITICAL and 50 for HIGH (IS-077). HISTORICAL.
-path: TWH L9-19; TWR L40-48.
-actual: FACT: one HIGH finding alone gives "OVERALL STATUS: HEALTHY", one CRITICAL finding alone "WARNING"; the band CRITICAL needs more than three CRITICAL findings.
+path: TWH L9-19; TWR L40-59.
+actual: FACT: one HIGH finding alone gives "OVERALL STATUS: HEALTHY", one CRITICAL finding alone "WARNING"; the band CRITICAL needs more than three CRITICAL findings. The level with which the message is handed over is right: WARNING for a HIGH finding, CRITICAL for a CRITICAL one. The first line is part of the text and names a milder state.
 evid: CT-S004, CT-S048.
-result: ISSUE, minor. FACT. KNOWN DEFECT considered: (d) fails, the code is as the documents want it.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, the code is as the documents want it.
 impact: the reader who stops at the first line takes a serious finding for none.
 owner: A15
 xref: -

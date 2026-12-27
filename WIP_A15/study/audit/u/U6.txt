@@ -1,11 +1,11 @@
 @@ISSUE MD-01 | - | The metrics give the memory, the threads and the open files of the measuring script itself, not of the trading program
 area: the five-minute sample (CMB).
 cat: intended against actual; logic and calculation
-intent: "Capture system health metrics", "5-min health snapshots (CPU, mem, DB, logs, threads, disk)" (IS-057, IS-058). HISTORICAL.
+intent: "Capture system health metrics", "5-min health snapshots (CPU, mem, DB, logs, threads, disk)" (IS-057, IS-058); "VM health snapshots" (IS-092). No source found says which process is to be measured. HISTORICAL.
 path: CMB L75-81, L102-117, L131-168.
 actual: FACT: the three functions ask for the process with their own number, a script that lives for about a second. Without the package `psutil` memory and files are stored as -1 and the threads are counted in the script itself (A17 DD-02). A comment of 29-Jun-2026 says that the package was missing on the machine since the start. No value describes the trading program.
 evid: SP-S131.
-result: ISSUE; KNOWN DEFECT (provisional). FACT; HISTORICAL. (a) the functions exist for it; (b) they never look at another process; (c) every sample is the case; (d) no source found wants the script's own numbers, the comment calls them an open ticket.
+result: ISSUE. FACT; HISTORICAL. The script's own numbers are neither the health of the machine nor that of the trading program, so they miss the intent on every reading. KNOWN DEFECT considered: (d) is not established, because no source names the trading program or another process as the one to measure, and the comment of 29-Jun-2026 leaves these values to a separate ticket.
 impact: a memory leak, a growing number of threads or of open files in the trading program is never seen.
 owner: A15; A17 (the package list)
 xref: A17 DD-02; A03 hand-over to A15 (AUDIT L3519).
@@ -34,15 +34,15 @@ impact: the growth of the larger data is not in the metrics; the disk monitor st
 owner: A15
 xref: A03 hand-over to A15 (AUDIT L3519); TW-35.
 rama: not needed
-@@ISSUE MD-04 | minor | A day without a usable value is stored as 0, and a day without any sample ends as a success
+@@ISSUE MD-04 | - | A day without a usable value is stored as 0, and a day without any sample ends as a success
 area: the daily summary (CMB).
 cat: failure handling
 intent: daily figures of the metrics (IS-057).
 path: CMB L190-206, L228-247, L318-330.
 actual: FACT: values below 0 are dropped; when none is left, mean, highest and 95 % value are stored as 0. Without a sample no row is written, the run ends with 0 and a heartbeat SUCCESS; only a log line that is not printed says so.
 evid: SP-S132, CL-S094.
-result: ISSUE, minor. FACT. KNOWN DEFECT considered: (d) fails, no source says what such a day should store.
-impact: 0 % load reads like a measured value; five-minute samples that failed for a whole day are not reported by their summary.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, no source says what such a day should store.
+impact: the stored heartbeat says SUCCESS for a day without a daily row, and 0 % load reads like a measured value; five-minute samples that failed for a whole day are not reported by their summary.
 owner: A15
 xref: A17 DD-02 (-1 stored as if measured); A16 JR-05, JR-12.
 rama: not needed

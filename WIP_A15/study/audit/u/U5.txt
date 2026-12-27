@@ -10,7 +10,7 @@ impact: the program can be without effect for a whole trading day while the prob
 owner: A15; A17 (the unit), A04 (the watcher)
 xref: A01 C4, A01 C25; A13 RV-10 (silent after a stored kill, kept).
 rama: not needed
-@@ISSUE HP-02 | - | The health page turns bad when a core thread dies, but after 09:14 no program asks it
+@@ISSUE HP-02 | - | The health page turns bad when a core thread dies, but after the pre-flight (09:14, and once more after a restart before 09:20) no program asks it
 area: `/health` (HCS) and its readers.
 cat: intended against actual; weakness (an answer without a reader)
 intent: a dead order monitor, reconciler or end-of-day thread is to turn the page to 503 "instead of ceasing ... unnoticed" (IS-047, IS-048); three thread texts name "external uptime monitors" as the reader (IS-049). HISTORICAL.

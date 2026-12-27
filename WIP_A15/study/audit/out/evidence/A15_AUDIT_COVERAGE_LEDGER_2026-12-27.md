@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A15 AUDIT. Made by scripts from the lists of the A15 STUDY and the records of the AUDIT, and checked by Claude; ChatGPT's review is recorded in the Topic Completion Register, entry A15.
 **Date:** 2026-12-27
-**Revision history:** First version, 27-Dec-2026, written with the AUDIT.
+**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: section 5 added (the breakdown of the count in LG-01 by file).
 **Purpose and scope:** The ledger that D-77 (A3) asks for: every file of A15, the parts of the two files that are not examined, and every point, UNKNOWN / NOT ESTABLISHED item and earlier item, with its treatment in the AUDIT and, where it is set aside in whole or in part, the ground.
 **Source:** The file list of the baseline trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`; the A15 STUDY and its thirteen evidence files at `17654586`; the Decision Register, D-76 and D-77.
 **Related documents:** `A15_AUDIT_2026-12-27.md`; `A15_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md` (FI) and the three files on inherited items (PI) of the STUDY.
@@ -816,3 +816,38 @@ RP-P008 is about readers that still expect the retired report. The dashboard's p
 | PI-3 5.1 | A17 SE-11 | examined | 9 | – | – |
 | PI-3 5.1 | A17 DD-03 | set aside | – | D1 | – |
 | PI-3 5.1 | A14 WT-01 | examined | 5 | – | – |
+
+## 5. Breakdown of the count in LG-01 by file
+
+Log calls of the trading program that carry one of the three fields `signal_id`, `trade_id` or `order_id`, or name a trade, a signal or an order without them (AUDIT, section 2.4 and LG-01; counted over the text with Python's syntax reader, nothing was run). Files without such a call are left out.
+
+| File | Log calls | With one of the three fields | Without |
+|---|---|---|---|
+| `broker/order_monitor.py` | 40 | 1 | 39 |
+| `orders/eod_squareoff.py` | 25 | 1 | 24 |
+| `signals/signal_processor.py` | 23 | 0 | 23 |
+| `capital/kill_switch.py` | 20 | 0 | 20 |
+| `orders/smart_tgt_manager.py` | 16 | 0 | 16 |
+| `orders/order_reconciler.py` | 109 | 94 | 15 |
+| `screening/secondary_screener.py` | 14 | 0 | 14 |
+| `broker/zerodha_adapter.py` | 10 | 0 | 10 |
+| `orders/shadow_tracker.py` | 9 | 0 | 9 |
+| `screening/entry_gate.py` | 9 | 0 | 9 |
+| `main.py` | 7 | 0 | 7 |
+| `orders/order_placer.py` | 112 | 106 | 6 |
+| `orders/mis_autosquareoff.py` | 3 | 0 | 3 |
+| `orders/sl_breach_monitor.py` | 3 | 0 | 3 |
+| `orders/structure_exit_manager.py` | 13 | 10 | 3 |
+| `signals/webhook_receiver.py` | 2 | 0 | 2 |
+| `allocation/portfolio_allocator.py` | 1 | 0 | 1 |
+| `capital/risk_engine.py` | 1 | 0 | 1 |
+| `orders/cnc_gtt_monitor.py` | 5 | 4 | 1 |
+| `orders/order_manager.py` | 7 | 6 | 1 |
+| `capital/fund_manager.py` | 5 | 5 | 0 |
+| `orders/breakeven_manager.py` | 10 | 10 | 0 |
+| `orders/cnc_gtt.py` | 2 | 2 | 0 |
+| `orders/full_entry_engine.py` | 3 | 3 | 0 |
+| `orders/order_protocol_co.py` | 5 | 5 | 0 |
+| `orders/order_protocol_limit.py` | 14 | 14 | 0 |
+| `orders/tgt_retry_manager.py` | 5 | 5 | 0 |
+| **Total (27 files)** | **473** | **266** | **207** |

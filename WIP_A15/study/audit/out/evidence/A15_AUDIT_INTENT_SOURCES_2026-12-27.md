@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A15 AUDIT. Checked by Claude against its sources with a script and by reading; ChatGPT's review is recorded in the Topic Completion Register, entry A15.
 **Date:** 2026-12-27
-**Revision history:** First version, 27-Dec-2026, written with the AUDIT.
+**Revision history:** First version, 27-Dec-2026, written with the AUDIT. Revision 1, 27-Dec-2026, after ChatGPT's review: row IS-092 added.
 **Purpose and scope:** The texts of the legacy system that say what the audited part of A15 was meant to do (D-77, A1 and A2), with the records of the AUDIT that use them. Sources about set-aside files are not listed.
 **Source:** trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, files and commit messages up to that commit, read as text only. The excluded files (D-07) were not opened.
 **Related documents:** `A15_AUDIT_2026-12-27.md`; the A15 STUDY and its evidence, above all FI, section 7 (pointers to intent); Documents 04 (section 5), 06 (section 4.2) and 08 (section 6).
@@ -10,11 +10,11 @@
 ## 1. How to read the table
 
 - Every row is HISTORICAL: it says what was wanted or claimed at its time. It proves neither the behaviour of the code nor a run on the machine, and it does not govern the new system.
-- Words in quotation marks are the source's own. A script compared all 174 quotations with the named lines at the baseline or with the named commit message; none differs. The script joins lines and leaves out line breaks and comment signs.
+- Words in quotation marks are the source's own. A script compared all 175 quotations with the named lines at the baseline or with the named commit message; none differs. The script joins lines and leaves out line breaks and comment signs.
 - "whole" means a commit message without line numbers. Code comments and docstrings are sources of intent only; what the code does stands in the AUDIT.
 - Where two rows differ, the AUDIT takes no side (AUDIT, section 17.3).
 
-## 2. The sources (90 rows)
+## 2. The sources (91 rows)
 
 | ID | Source | Lines | What it says (quoted words are the source's own) | Used in |
 |---|---|---|---|---|
@@ -108,6 +108,7 @@
 | IS-089 | `ops/control_tower/reporter.py` | L7-7 | "PULL REPORT (HTML + CSV -> report_<date>.*): full picture; never pushed." | TW-39 |
 | IS-090 | `scripts/check_vm_state.py` | L1-6 | "read-only diagnostics only"; "the `--reset` flag was REMOVED" | HP-38 |
 | IS-091 | `scripts/reconstruct_excursions.py` | L347-350, L431-431 | "Single-instance file lock"; "Report only; write nothing (no candles, no excursions, no audit row)." | XR-36, XR-37 |
+| IS-092 | `docs/GEMINI.md` | L242-242 | "VM health snapshots" | MD-01 |
 
 ## 3. What was looked for and not found
 

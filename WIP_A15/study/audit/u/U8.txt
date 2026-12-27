@@ -50,9 +50,9 @@ rama: not needed
 area: checks 1, 2, 4, 6 to 9 and 12 (SYM).
 cat: failure handling; weakness (missing evidence)
 intent: "deep cross-checks across the whole trading system" (IS-068); a missing report is a warning (IS-070). HISTORICAL. No source says what a missing input should give.
-path: SYM L149-168, L195-211, L264-286, L313-315, L425-434, L472-478, L590-601, L648-654, L681-691, L756-778, L1206-1219.
+path: (1) SYM L425-434; (2) SYM L195-211, L590-601; (3) SYM L149-168, L264-286; (4) SYM L472-478; (5) SYM L313-315; (6) SYM L648-654; (7) SYM L681-691; (8) SYM L1206-1219; (9) SYM L756-778.
 actual: FACT: (1) no heartbeat at all gives a green "0 jobs ran, 0 failed"; (2) a missing or unreadable system log gives a green "HARD_KILL: 0 today", unless a hard kill is still stored (that the file is missing is a warning of check 3); (3) when neither the ledger nor the account file gives a capital, the tests of loss and of size are green; (4) crashes found are printed but never lead to a warning; (5) on a day without a closed trade, partial fills and orders left over are not looked at; (6) a fall to nothing, for example no signals after a day with many, has no mark; (7) a trade in the state UNKNOWN_IN_FLIGHT, or one still OPEN from an intraday strategy, is not among the stuck trades, and the line says "DB clean"; (8) when git cannot list the unknown files, the line says "no untracked .py"; (9) when the log of check 9 cannot be read, the line says that there were no such events.
-evid: SP-S171 to SP-S175, SP-S178, SP-S181; own reading for (9).
+evid: (1) SP-S175; (2) SP-S171; (3) SP-S171, SP-S172; (5) SP-S173; (6) SP-S178; (8) SP-S181; own reading for (4), (7) and (9).
 result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, no source states the outcome.
 impact: the evening on which the system did not work at all can look like a quiet day. The officer's report five minutes later names missing jobs.
 owner: A15

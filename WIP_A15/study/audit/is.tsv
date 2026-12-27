@@ -89,3 +89,4 @@ IS-088	scripts/system_manager.py	L809-818	"daily copy-audit summary"; "it does N
 IS-089	ops/control_tower/reporter.py	L7-7	"PULL REPORT (HTML + CSV -> report_<date>.*): full picture; never pushed."
 IS-090	scripts/check_vm_state.py	L1-6	"read-only diagnostics only"; "the `--reset` flag was REMOVED"
 IS-091	scripts/reconstruct_excursions.py	L347-350, L431-431	"Single-instance file lock"; "Report only; write nothing (no candles, no excursions, no audit row)."
+IS-092	docs/GEMINI.md	L242-242	"VM health snapshots"

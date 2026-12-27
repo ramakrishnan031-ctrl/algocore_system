@@ -75,3 +75,6 @@ Gaps reported: 17.1 does not name CL-U011 and SP-U003; "This agrees with CT-S013
 a15/audit/chatgpt_package (request, AUDIT, intent sources, ledger, exact diff eabbc34d from 3bacf1eb, tree 4bbd79a4; TCR 188th). Tools:
 audit/pkg_tools and /home/user/a15/auditpkg (build_audit_package.sh, make_request.py, commit_and_push_audit.sh, post_push_verify_audit.sh, vars.sh).
 NEXT: ChatGPT's two verdicts; card to Rama only after PASS; commit; post-push report; PUSH VERIFIED; combined issue sheet (KD-1, IC-01 to IC-06).
+13:45 IST 27-Dec-2026: ChatGPT's step-7 review of the AUDIT: NOT PASS (MD-04 and TW-06 not minor; minor points). Revision 1 built: minor 10, KNOWN DEFECT
+(provisional) 3 (MD-01 lost the label), ledger section 5 new, IS-092 new. Package a15/audit/chatgpt_package_rev1, exact diff 4bd4a6b8, tree d0b7a566.
+NEXT: ChatGPT's two verdicts on Revision 1; card to Rama only after PASS.

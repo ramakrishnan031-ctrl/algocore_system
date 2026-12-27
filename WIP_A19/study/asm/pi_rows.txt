@@ -63,7 +63,7 @@ A08 FC-03|An entry that is too old counts as a miss; that it stays in memory is 
 A08 FC-04|Ages of 1,600 and 1,000 seconds are tried; repeated misses are not.|the same, 51-57
 A08 FC-05|No test compares the age of the candles with the age of the entry.|the same
 A08 FC-06|In TF-104. In the fetch test a failed or empty interval is left out and the rest accepted.|the same, 98, 107; `test_sr_detector_fetch.py` 101-125
-A08 FC-07|In TF-105: the test hands over the ready prior-day level.|`test_sr_detector_units.py` 111
+A08 FC-07|In TF-105: one test hands over the ready prior-day level; another runs the function on three days in a row, where place in the list and date agree. A list without yesterday's candle is not tried.|`test_sr_detector_units.py` 111; `test_sr_anchors.py` 111-123
 A08 FC-14|As CZ-05: rows are passed on in the order given; no order is asserted.|`test_sr_detector_fetch.py` 14-24
 A08 VO-02|The observer's tests were looked at by name only; none speaks of the time of the evidence (inferred from the names).|`test_sr_detector_observer.py` 88-235 (names)
 A08 VO-04|Names speak of a full queue and of errors that do not reach the caller, none of a record of the gap (inferred from the names).|the same

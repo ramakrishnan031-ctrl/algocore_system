@@ -7,7 +7,7 @@ sel={}
 for p in glob.glob('notes/N4_area*'):
     for l in open(p):
         if l.startswith('T|'): _,f,n,_=l.split('|',3); sel[f]=sel.get(f,0)+int(re.match(r'\d+',n).group())
-PL="test_fix135_auto_token test_phase18_batch1 test_entry_throttle test_preflight_scanner test_quality_scorer test_sr_detector_fetch test_s1_market_day_guard test_sr_level_export test_sr_anchors test_position_sizer test_alert_direction_eod_29jun test_ni18_constraint_reports_multiplier test_mc6_zero_multiplier_skip test_fix133_dynamic_sizing test_fix134_strategy_metrics test_sr_detector_backfill test_cost_calculator".split()
+PL="test_closure_source_contract test_phase17_batch2 test_cron_registry test_fix135_fno_ban test_fix181 test_phase19_batch3 test_strategy_registry_officer test_fix135_auto_token test_phase18_batch1 test_entry_throttle test_preflight_scanner test_quality_scorer test_sr_detector_fetch test_s1_market_day_guard test_sr_level_export test_sr_anchors test_position_sizer test_alert_direction_eod_29jun test_ni18_constraint_reports_multiplier test_mc6_zero_multiplier_skip test_fix133_dynamic_sizing test_fix134_strategy_metrics test_sr_detector_backfill test_cost_calculator".split()
 names={r['path'].split('/')[-1][:-3] for r in INV if r['path'].endswith('.py')}
 assert set(PL)<=names, set(PL)-names
 def nochk(t): return not sum(t['checks'].values()) and not sum(t['helper_checks'].values())

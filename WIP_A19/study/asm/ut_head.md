@@ -17,7 +17,7 @@ All unit tests are in `tests/unit/`. A number after a file name is the line in i
 
 | Code | Meaning | Findings |
 |---|---|---|
-| P | A read test asserts the reported behaviour as right. It passes because of the behaviour and would fail if the behaviour were changed. | @@W_P@@ |
+| P | A read test asserts the reported behaviour, or a named part of it, as right. It passes because of the behaviour and would fail if that were changed. | @@W_P@@ |
 | B | The tests run the part, but the case of the finding is not built. | @@W_B@@ |
 | S | A stand-in or a ready-made value stands where the fault lies, so the test cannot meet it. | @@W_S@@ |
 | W | The test calls the part itself; that the real program does not call it, or calls it differently, is not seen. | @@W_W@@ |
@@ -25,11 +25,13 @@ All unit tests are in `tests/unit/`. A number after a file name is the line in i
 | N | No read test reaches the place. | @@W_N@@ |
 | | **All** | **@@ALL@@** |
 
+- UT-S005: code P is given only where a change of the reported behaviour itself would make the test fail. Where a test asserts a neighbouring case as right and a repair could leave it green (A12 AR-28, AR-11, AM-15; A13 KE-09; A06 WD-04, WD-07; A01 C9), the finding has code B and the row says what is asserted.
+
 ## 2. Results
 
 - UT-S010 INTERPRETATION: none of the @@ALL@@ findings would have made one of the read tests fail. For @@NOTP@@ the tests pass beside the behaviour; for @@W_P@@ a test asserts it as right. This holds for the @@KD@@ KNOWN DEFECT findings compared (@@KDN@@ and @@KDP@@) and for the @@IS@@ ISSUE findings (@@ISN@@ and @@ISP@@).
 - UT-S011 INTERPRETATION: this is not a statement that the suite finds nothing. The findings are those that were still in the code at the baseline; a fault that a test had shown before would normally have been repaired and is not among them. The comparison therefore says where the tests were blind, not how many faults they stopped.
-- UT-S012 FACT: the clearest cases in which a stand-in differs from the real part in the very point of the finding: the row of the square-off tests carries three fields that the real query does not return (A12 AM-06; `test_mis_squareoff_restore_and_settle.py` 54); the holiday list is given as text, the real one holds date objects (A01 C10g; `test_startup_checks.py` 896); the zone monitor gets a clock without time zone, the real one has it (A08 RT-01; `test_sr_v2_monitor.py` 17); a short position is given with a positive quantity (A12 EQ-09; `test_eod_squareoff.py` 1994); the stand-in money object always reports no live reservation (A09 RE-03).
+- UT-S012 FACT: the clearest cases in which a stand-in differs from the real part in the very point of the finding: the row of the square-off tests carries three fields that the real query does not return (A12 AM-06; `test_mis_squareoff_restore_and_settle.py` 54); the holiday list is given as text, the real one holds date objects (A01 C10g; `test_startup_checks.py` 896); the zone monitor gets a clock without time zone, the real one has it (A08 RT-01; `test_sr_v2_monitor.py` 17); a short position is given with a positive quantity (A12 EQ-09; `test_eod_squareoff.py` 1313); the stand-in money object always reports no live reservation (A09 RE-03).
 - UT-S013 FACT: tests that check little or nothing in spite of their names, among the tests read:
   - no check at all: `test_eod_squareoff.py` 885; a check that can never fail beside another one: `test_fix130_strategy_governor.py` 124 (`or True`), `test_fix134_liquidity_check.py` 244 (looks at a function that the code does not call); a check that cannot fail for the reason in the test's name: `test_eod_squareoff.py` 230 (the list of orders is empty);
   - the code named is not called: `test_risk_engine.py` 496, `test_interactive_startup.py` 257, `test_eod_squareoff.py` 907;

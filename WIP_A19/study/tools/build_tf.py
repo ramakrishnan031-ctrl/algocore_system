@@ -6,9 +6,9 @@ sys.path.insert(0, 'tools')
 from afr import rows
 NAMES = ["Order placement and order states","Reconciliation and broker state","Capital, sizing and risk limits","Protection and exits","Kill switch, circuit breakers and recovery","End of day and square-off","Broker adapter and login","Startup, restart and market time","Signal intake","Strategy screening and hard gate","Database and migrations","The tests that keep a test run away from the network and from real data"]
 WHY = {
-'S': "A03 R-04;A04 MO-03;A10 AE-16;A12 AR-44;A09 RE-03;A11 RQ-13;A13 KE-16;A03 P-01;A12 AM-06;A14 DV-01;A12 EQ-09;A01 C10g;A06 PQ-07;A08 FC-07;A08 RT-01;A07 RP-09",
+'S': "A03 R-04;A04 MO-03;A10 AE-16;A12 AR-44;A09 RE-03;A11 RQ-13;A13 KE-16;A03 P-01;A12 AM-06;A14 DV-01;A12 EQ-09;A01 C10g;A06 PQ-07;A08 FC-07;A08 RT-01;A07 RP-09;A12 EQ-13",
 'W': "A13 KE-04;A01 C1;A01 C2;A01 C3;A12 AR-23;A02 T-02;A07 EG-01;A02 K-29;A03 J-06;A03 Z-02",
-'A': "A10 AS-08;A12 AR-16;A11 RQ-26;A11 XF-22;A12 EQ-28;A12 AM-05;A04 OA-08;A01 C17;A01 C18;A03 U-07;A03 R-07",
+'A': "A10 AS-08;A12 AR-16;A11 RQ-26;A11 XF-22;A12 EQ-28;A12 AM-05;A04 OA-08;A01 C17;A01 C18;A03 U-07;A03 R-07;A11 XF-30",
 'N': "A09 FL-01;A11 FP-36;A11 RQ-20;A13 KE-08;A12 EQ-21;A14 NC-01;A06 WI-03;A03 J-12;A03 Q-08;A03 R-05",
 }
 WHY = {f: k for k, v in WHY.items() for f in v.split(';')}

@@ -33,8 +33,8 @@
 
 @@READ@@
 
-- FI-S020: "full" = the whole file; "n of m" = that many test functions with their helpers; "places" = single places read for an inherited item (`A19_INHERITED_ITEMS_2026-12-27.md`), added after the manifest for that reason; "listed" = by program only.
-- FI-S021: nothing said about read tests holds for the listed ones. In five files read in part single places were read besides, for an inherited item: `test_startup_checks.py`, `test_eod_squareoff.py`, `test_migrations.py`, `test_signal_processor.py`, `test_order_placer.py`.
+- FI-S020: "full" = the whole file; "n of m" = that many test functions with their helpers; "places" = single places read for an inherited item (`A19_INHERITED_ITEMS_2026-12-27.md`), or for the tests that were known to fail (RN-S009), added after the manifest for these reasons; "listed" = by program only.
+- FI-S021: nothing said about read tests holds for the listed ones. In six files read in part single places were read besides, for the same reasons: `test_main.py`, `test_startup_checks.py`, `test_eod_squareoff.py`, `test_migrations.py`, `test_signal_processor.py`, `test_order_placer.py`.
 - FI-S022: `test_fix133_trade_journal.py` and `test_gemini_premarket_brief.py` count as listed; they had been read by mistake (UT-S020).
 
 ## 4. The ledger

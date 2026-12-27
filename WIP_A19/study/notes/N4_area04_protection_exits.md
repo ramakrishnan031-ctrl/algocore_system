@@ -9,7 +9,7 @@ F|A11 FP-36|NO|none in this area|No read test fires a kill from the commit and t
 F|A11 RQ-13|NO|test_h3_exit_retry_guard.py:141-183; test_tgt_retry.py:411|The kill check is tested in the retry manager only; the exit retry stand-in has no kill switch at all.
 F|A11 RQ-16|PINS|test_fix190_exit_safety.py:62|The sum of several rows of one symbol is asserted as the right net quantity; the stand-in rows carry no product.
 F|A11 RQ-20|NO|none|No test of the read areas asks for a market protection value on the emergency exit's fallback.
-F|A11 XF-30|PINS|test_h2_exiting_close_release.py:152|A fill for a closed trade is asserted to return with no release and no event; that its quantity and price are recorded nowhere is not asked. An EOD leg in flight is not tested.
+F|A11 XF-30|NO|test_h2_exiting_close_release.py:152|A fill for a closed trade is asserted to return with no release and no event; that its quantity and price are recorded nowhere is not asked. An EOD leg in flight is not tested.
 ## Files
 T|test_tgt_retry.py|16|real store, placer, protocol and retry manager; fake adapter|Would catch a lost flag, a retry on a closed trade or without a stop, a repeated crash alert. L424 patches the market hours function, so its real arguments are not checked there (the crash of 2026-06 that L564 names was that very call).
 T|test_h3_exit_retry_guard.py|4|real method and store on a stand-in object; placement spied|

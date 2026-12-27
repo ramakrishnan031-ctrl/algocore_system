@@ -48,13 +48,13 @@
 | 3 Crash-test tools | 33 | 0 | 0 | 0 |
 | 4 Crash-test scenarios | 31 | 0 | 0 | 0 |
 | 5 Integration tests | 15 | 0 | 0 | 0 |
-| 6 Unit tests | 65 | 30 | 17 | 242 |
+| 6 Unit tests | 65 | 30 | 24 | 235 |
 | 7 `tests/core/` | 0 | 0 | 0 | 1 |
 | 8 Data files | 5 | 0 | 0 | 0 |
-| **All** | 158 | 30 | 17 | 243 |
+| **All** | 158 | 30 | 24 | 236 |
 
-- FI-S020: "full" = the whole file; "n of m" = that many test functions with their helpers; "places" = single places read for an inherited item (`A19_INHERITED_ITEMS_2026-12-27.md`), added after the manifest for that reason; "listed" = by program only.
-- FI-S021: nothing said about read tests holds for the listed ones. In five files read in part single places were read besides, for an inherited item: `test_startup_checks.py`, `test_eod_squareoff.py`, `test_migrations.py`, `test_signal_processor.py`, `test_order_placer.py`.
+- FI-S020: "full" = the whole file; "n of m" = that many test functions with their helpers; "places" = single places read for an inherited item (`A19_INHERITED_ITEMS_2026-12-27.md`), or for the tests that were known to fail (RN-S009), added after the manifest for these reasons; "listed" = by program only.
+- FI-S021: nothing said about read tests holds for the listed ones. In six files read in part single places were read besides, for the same reasons: `test_main.py`, `test_startup_checks.py`, `test_eod_squareoff.py`, `test_migrations.py`, `test_signal_processor.py`, `test_order_placer.py`.
 - FI-S022: `test_fix133_trade_journal.py` and `test_gemini_premarket_brief.py` count as listed; they had been read by mistake (UT-S020).
 
 ## 4. The ledger
@@ -215,7 +215,7 @@ Folder: `tests/unit/`
 | `test_clear_kill_switch.py` | 68 | 6 | 6 | 0 | listed |
 | `test_clock_skew_probe.py` | 310 | 11 | 11 | 1 | listed |
 | `test_closure_classifier.py` | 192 | 18 | 19 | 0 | listed |
-| `test_closure_source_contract.py` | 173 | 12 | 12+ | 0 | listed |
+| `test_closure_source_contract.py` | 173 | 12 | 12+ | 0 | places |
 | `test_cnc_gtt_adoption_fix183.py` | 290 | 12 | 12 | 0 | full |
 | `test_cnc_gtt_monitor.py` | 305 | 13 | 13 | 0 | full |
 | `test_cnc_gtt_slice25_p1.py` | 207 | 9 | 9 | 0 | listed |
@@ -238,7 +238,7 @@ Folder: `tests/unit/`
 | `test_cron_officer_preflight_banner.py` | 71 | 8 | 8 | 0 | listed |
 | `test_cron_officer_revision.py` | 347 | 25 | 25 | 0 | listed |
 | `test_cron_officer_security.py` | 35 | 3 | 3 | 0 | listed |
-| `test_cron_registry.py` | 298 | 25 | 25 | 0 | listed |
+| `test_cron_registry.py` | 298 | 25 | 25 | 0 | places |
 | `test_daily_report.py` | 1650 | 66 | 66 | 0 | listed |
 | `test_daily_stats.py` | 62 | 5 | 5 | 0 | listed |
 | `test_daily_symbol_stats.py` | 63 | 4 | 4 | 0 | listed |
@@ -321,7 +321,7 @@ Folder: `tests/unit/`
 | `test_fix134_ws_reconnect.py` | 156 | 14 | 14 | 0 | listed |
 | `test_fix135_auto_token.py` | 277 | 20 | 20 | 0 | places |
 | `test_fix135_eod_cleanup.py` | 346 | 14 | 14 | 0 | full |
-| `test_fix135_fno_ban.py` | 394 | 32 | 32 | 0 | listed |
+| `test_fix135_fno_ban.py` | 394 | 32 | 32 | 0 | places |
 | `test_fix135_shadow_engine.py` | 279 | 17 | 17 | 1 | listed |
 | `test_fix135_strategy_config_validation.py` | 82 | 6 | 6 | 0 | full |
 | `test_fix135_strategy_position_cap.py` | 150 | 11 | 11 | 0 | listed |
@@ -333,7 +333,7 @@ Folder: `tests/unit/`
 | `test_fix148_broker_gaps.py` | 771 | 18 | 18 | 0 | listed |
 | `test_fix164_market_open_margin_sync.py` | 285 | 8 | 8 | 0 | listed |
 | `test_fix180.py` | 209 | 17 | 17 | 1 | listed |
-| `test_fix181.py` | 593 | 44 | 44 | 0 | listed |
+| `test_fix181.py` | 593 | 44 | 44 | 0 | places |
 | `test_fix190_exit_safety.py` | 157 | 10 | 10 | 0 | full |
 | `test_fix1_carried_position_rehydrate.py` | 530 | 10 | 14 | 0 | full |
 | `test_forward_shadow.py` | 80 | 5 | 5 | 0 | listed |
@@ -431,13 +431,13 @@ Folder: `tests/unit/`
 | `test_paper_gtt_triggers.py` | 222 | 17 | 17 | 1 | listed |
 | `test_paper_product_fidelity.py` | 311 | 9 | 11 | 0 | listed |
 | `test_pb01_registration.py` | 100 | 6 | 6 | 0 | listed |
-| `test_phase17_batch2.py` | 80 | 2 | 2 | 0 | listed |
+| `test_phase17_batch2.py` | 80 | 2 | 2 | 0 | places |
 | `test_phase17_batch3.py` | 125 | 4 | 4 | 2 | listed |
 | `test_phase18_batch1.py` | 237 | 13 | 13 | 0 | places |
 | `test_phase18_batch2.py` | 380 | 9 | 9 | 0 | listed |
 | `test_phase19_batch1.py` | 223 | 6 | 6 | 0 | listed |
 | `test_phase19_batch2.py` | 201 | 5 | 5 | 0 | listed |
-| `test_phase19_batch3.py` | 247 | 7 | 7 | 0 | listed |
+| `test_phase19_batch3.py` | 247 | 7 | 7 | 0 | places |
 | `test_phase21_batch1.py` | 155 | 3 | 3 | 0 | listed |
 | `test_phase3_delivery_caps_conditional_capital.py` | 241 | 11 | 17 | 0 | full |
 | `test_phase4_trade_type_gate.py` | 145 | 9 | 9 | 1 | listed |
@@ -510,7 +510,7 @@ Folder: `tests/unit/`
 | `test_step_executor.py` | 647 | 51 | 51 | 0 | 12 of 51 |
 | `test_strategies.py` | 685 | 37 | 37 | 6 | 14 of 37 |
 | `test_strategy_direction_routing.py` | 35 | 3 | 3 | 0 | listed |
-| `test_strategy_registry_officer.py` | 137 | 12 | 12 | 0 | listed |
+| `test_strategy_registry_officer.py` | 137 | 12 | 12 | 0 | places |
 | `test_structure_exit_manager.py` | 565 | 23 | 23 | 0 | listed |
 | `test_system_manager.py` | 364 | 22 | 22 | 0 | listed |
 | `test_system_manager_deployed_tree.py` | 161 | 11 | 11 | 0 | listed |

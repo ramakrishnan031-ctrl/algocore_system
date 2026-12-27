@@ -3,7 +3,7 @@
 F|A02 T-01|NO|test_strategies.py:246, 258, 283, 518, 613|Unknown field, missing file and wrong syntax are tested; a file that cannot be read or is not valid UTF-8 is not.
 F|A07 SX-10|NO|test_step_executor.py:414, 375|Both sides 0 and both keys missing are tested (0.5); one empty side sent as 0.0 and a crossed quote, the reported cases, are not.
 F|A08 FC-06|NO|test_sr_v2_zone_cache.py:98, 107|The fake fetcher answers all intervals or none; a partial answer and an empty zone set are not tested.
-F|A08 FC-07|NO|test_sr_detector_units.py:111|The prior-day level is handed to the scoring by the test; the function that picks the day is not called.
+F|A08 FC-07|NO|test_sr_detector_units.py:111|The prior-day level is handed to the scoring by the test; the function that picks the day is not called. In `test_sr_anchors.py` 111 (a place read later) it runs on three days in a row, where place in the list and date agree.
 F|A08 RT-01|NO|test_sr_v2_monitor.py:17, 89-90|The test gives the monitor a clock without time zone. Production gives it the clock with time zone, for which the subtraction fails; the stand-in clock hides the defect.
 F|A02 T-02|NO|test_strategies.py:357, 371|The cross-check itself is tested by passing the map path; that no start-up call passes it is not seen.
 F|A07 EG-01|NO|test_entry_gate.py:254-1149|Every test calls `add()` itself; that no production code calls it is not seen.

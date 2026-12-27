@@ -3,7 +3,7 @@
 F|A01 C1|NO|test_interactive_startup.py:163-317|Only the small helper functions are called; no test in the suite starts `main` with `--interactive` (name search of tests/).
 F|A01 C2|NO|test_main.py:671; test_account_registry.py:68-110|Exit 3 is tested with a stand-in check result; a bad live token file and a bad accounts file are not run through `main`.
 F|A01 C3|NO|test_fix062_token_invalidation.py:88, 142; test_h11_invalidate_token_path.py:113|L88 builds the critical-failure callback itself and hands it the order monitor's own text; in the wired code the monitor is given another callback (hard kill), so that text never reaches this one (A01 AUDIT, C3). The other tests set the flag by hand. The wiring is not tested.
-F|A01 C9|PINS|test_startup_checks.py:1310|A missing cache object is asserted to mean "check skipped, no blocking"; an unreadable instruments file is not run through `main`.
+F|A01 C9|NO|test_startup_checks.py:1310|A missing cache object is asserted to mean "check skipped, no blocking"; an unreadable instruments file is not run through `main`.
 F|A01 C10g|NO|test_startup_checks.py:896, 908|The holiday list is given as texts; the real list holds date objects, for which the comparison fails. The stand-in hides the defect.
 F|A01 M-33|NO|test_account_registry.py:60-110, 326|Missing column, empty cell and wrong values are tested; a short row is not.
 F|A01 S-11|NO|test_startup_checks.py:480-517, 1078; test_main.py:695; test_fix131_config_drift.py:47-98|Detection and the alert of a completed start are tested; a start that fails or a dry run after the change is not.

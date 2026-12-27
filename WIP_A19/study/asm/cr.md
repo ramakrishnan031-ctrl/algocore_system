@@ -6,7 +6,7 @@
 **Source:** the committed files at `970aabf3`, read in full as text on 27-Dec-2026 (64 files, 8,476 lines). Nothing was run, no command was carried out. File names without a folder are in `tests/crash_test/`.
 **Related documents:** `A19_STUDY_2026-12-27.md`; the other evidence files of A19.
 
-"Live database" = `data_store/trading_system.db`; "scratch" = a throwaway copy of it. Whether and when a tool or a scenario was run is UNKNOWN / NOT ESTABLISHED for every row (CR-U001).
+"Live database" = `data_store/trading_system.db`; "scratch" = a throwaway copy of it. The scenarios' numbers are written with a hyphen here (in the files without), because the project's validator takes capitals followed directly by digits for an account identifier. Whether and when a tool or a scenario was run is UNKNOWN / NOT ESTABLISHED for every row (CR-U001).
 
 ## 1. The scenario runner
 

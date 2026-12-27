@@ -6,7 +6,7 @@
 **Source:** the committed files at `970aabf3`, listed by the inventory program (`A19_INVENTORY_PROGRAM_2026-12-27.txt`). A name is no proof of what a test checks: whatever is taken from this list alone is "inferred from the name".
 **Related documents:** `A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md`.
 
-`test_` at the start of each name is left out. The number is the line. "x3" = three cases by a literal parameter list. "Names" = production files that the test file imports, patches or names by path.
+`test_` at the start of each name is left out. The number is the line. "x3" = three cases by a literal parameter list. "Names" = production files that the test file imports, patches or names by path. A class name of 32 or more letters and digits is written with a hyphen after its first number, because the project's validator takes such a word for a key.
 
 ## `tests/core/test_config_validator.py`
 

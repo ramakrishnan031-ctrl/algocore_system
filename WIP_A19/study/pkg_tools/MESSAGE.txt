@@ -1,0 +1,11 @@
+A19 STUDY committed as DRAFT with its eight evidence files
+
+A19 (testing, test infrastructure and validation): the STUDY and its eight
+evidence files, in the new topic folder, compared with their sources by
+Claude itself in a separate pass; no independent helper checked them (D-80,
+D4). Topic Completion Register, hundred-and-ninety-fifth version: the A19
+entry brought up to date; A19 stays IN PROGRESS, the AUDIT stage next. Rama's
+approval of this commit after ChatGPT's review of the complete package and of
+the exact diff. No other file changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

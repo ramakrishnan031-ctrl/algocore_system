@@ -262,7 +262,7 @@ def analyse(f, src):
     for n in ast.walk(t):
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_") and isinstance(par.get(n), (ast.FunctionDef, ast.AsyncFunctionDef)): notcollected.append([n.lineno, f"{n.name}: defined inside a function"])
     r["collectable_name"] = collectable; r["tests"] = tests; r["duplicates"] = dup; r["not_collected"] = notcollected
-    ks = collections.Counter(); 
+    ks = collections.Counter();
     for x in tests: ks.update(x["checks"])
     r["checks"] = dict(ks)
     C = collections.Counter(); ex = collections.defaultdict(list)
@@ -311,13 +311,13 @@ for g in range(1, 9):
     G = [r for r in INV if r["group"] == g]; TT = [t for r in G for t in r["tests"]]
     w(f"group {g}: files {len(G)}, lines {sum(r['lines'] for r in G)}, files with tests {sum(bool(r['tests']) for r in G)}, test functions {len(TT)}, literal cases {sum(t['cases'] for t in TT)}, with an uncounted parameter list {sum(t['cases_unknown'] for t in TT)}")
 w(f"test functions in files that pytest collects by name: {len(coll)}")
-def nochk(t): return not t["checks"] 
+def nochk(t): return not t["checks"]
 w("tests without a check in their own body: " + str(sum(nochk(t) for r, t in coll)) + "; of these with a check in a helper of the same file: " + str(sum(nochk(t) and bool(sum(t['helper_checks'].values())) for r, t in coll)))
 for key in ("duplicates", "not_collected", "name_problems", "module_marks", "autouse"):
     w(f"\n## {key}")
     for r in INV:
         for x in r.get(key, []): w(f"{r['path']}: {x}")
-w("\n## marks"); 
+w("\n## marks");
 for r, t in T:
     for m in t["marks"]: w(f"{r['path']}:{t['line']} {t['name']} {m}")
 w("\n## skip calls")

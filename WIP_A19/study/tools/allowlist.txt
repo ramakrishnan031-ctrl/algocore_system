@@ -73,3 +73,4 @@ TestMisFilterShadowIsByteIdentical # the name of a test class of the old reposit
 TestOnPathIsNowTheShippedDefault # the name of a test class of the old repository
 TestBl7bOrderPlacerDependencyInjection # the name of a test class of the old repository
 TestRiskEngineSizingValidNotASizerConstraint # the name of a test class of the old repository
+AuthenticatedHealthStillBootsWired # the name of a test class of the old repository (part after the hyphen)

@@ -2,6 +2,7 @@
 """mread.py FILE [START [END]]: print a legacy file from the plain copy with line numbers, masking values that could identify
 a person, a destination or a secret (D-07): e-mail addresses, IPv4 addresses other than 127.x.x.x and 0.0.0.0, home-folder user
 names, Telegram-style chat ids, bot tokens, long digit runs (9+), and long secret-like strings (32+ characters of hex or base64).
+Names of test functions (test_ and lower-case words) and crash-test scenario ids (CTnnn) are not masked.
 Reads text only; nothing is imported or run."""
 import re, sys
 P = '/home/user/a19plain/'
@@ -15,9 +16,9 @@ R = [
     (re.compile(r'/Users/[A-Za-z0-9._-]+'), '/Users/[USER]'),
     (re.compile(r'-100\d{6,}'), '[CHAT-ID]'),
     (re.compile(r'(?<![\w.])\d{9,}(?![\w.])'), '[DIGITS]'),
-    (re.compile(r'\b(?!(?:SHA(?:224|256|384|512)|ISO8601|RFC\d+|AES(?:128|192|256))\b)[A-Z]{2,4}\d{3,6}\b'), '[ACCOUNT-ID?]'),
+    (re.compile(r'\b(?!(?:SHA(?:224|256|384|512)|ISO8601|RFC\d+|AES(?:128|192|256)|CT\d{3})\b)[A-Z]{2,4}\d{3,6}\b'), '[ACCOUNT-ID?]'),
     (re.compile(r'\b[A-Fa-f0-9]{32,}\b'), '[HEX32+]'),
-    (re.compile(r'\b[A-Za-z0-9+_-]{40,}={0,2}'), '[LONG-STRING]'),
+    (re.compile(r'\b(?!_?test_[a-z][a-z0-9_]*\b)[A-Za-z0-9+_-]{40,}={0,2}'), '[LONG-STRING]'),
 ]
 def mask(s):
     for rx, rep in R:

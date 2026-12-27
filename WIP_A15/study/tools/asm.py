@@ -2,7 +2,7 @@
 parse(notes file) -> list of ("H", text) and ("S", id, text); a statement is one bullet "- XX-Snnn ..." with its wrapped lines joined.
 build(...) applies the edits (each old text must stand exactly once in its statement), drops, replaces and inserts statements, and writes the file."""
 import re, sys
-IDP = re.compile(r"^- ((?:CL|RP|SP|CT|DB|DP|FI|PI)-[SUPQ]\d{2,3})\b[:,]? ?")
+IDP = re.compile(r"^- ((?:CL|RP|SP|CT|DB|DP|FI|PI|CH)-[SUPQ]\d{2,3})\b[:,]? ?")
 def parse(path):
     out = []; cur = None
     for l in open(path, encoding="utf-8").read().split("\n"):

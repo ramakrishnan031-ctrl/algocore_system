@@ -117,6 +117,7 @@ Every page with the frame also asks for `/api/dashboard` (DP-S003) and holds the
 
 ### 4.5 positions.html, trade_explorer.html, holdings.html (screens 06, 07, 22)
 
+- DP-S152 FACT: screens 06 and 07 give the names "Highest Profit %" and "Highest Drawdown %" to the best and the worst price move of one trade (`mfe_pct`, `mae_pct` of `trade_excursions`; `positions.html` L435, L501; `trade_explorer.html` L526, L607; DBR L2687-2705), while on screen 09 a drawdown is a fall of the running result (DB-S185).
 - DP-S044 FACT, screen 06: six counters, filters, a table of 20 columns with pairs system / filled / broker, four panels, details, and a dialog for closing a position. Live price, current value, unrealised result and current R are shown as unavailable, with the reason.
 - DP-S045 FACT: the dialog only estimates a result from a typed price; its button is closed ("No broker order path exists in this dashboard", L596-608). The comment "its only POST route is /login" (L547-549) is out of date: the control address and the logout are POST as well.
 - DP-S046 FACT: the filters work in the browser only (L861-868); the counters, the capital and the split long / short come from the server for the whole day or for all open positions. No text says that a filter leaves them unchanged. The counter "Open Positions" says "Live · all dates", while the table holds trades of the chosen date only (DBR L2578-2604). INTERPRETATION: a delivery position opened earlier is counted and has no row; and a failed or refused trade of the date has a row with the word "Closed" (DB-S230).
@@ -247,3 +248,4 @@ Every page with the frame also asks for `/api/dashboard` (DP-S003) and holds the
 | DP-P020 | Parts that nothing uses: a script library, two script parts, ten shared building parts; a page that asks one address twice | DP-S005, S007, S008, S011, S075 |
 | DP-P021 | The report list is reachable only by typing its address | DP-S018 |
 | DP-P022 | Texts of the pages that no longer describe the program | DP-S045, S054, S063 |
+| DP-P031 | One word for two figures: drawdown of a trade and of a result | DP-S152; DB-S185 |

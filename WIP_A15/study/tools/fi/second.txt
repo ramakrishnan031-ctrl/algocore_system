@@ -1,0 +1,50 @@
+# SHORT or path | ranges read a second time and compared with the evidence text | (all = whole file)
+LOG | 233-262, 354-472
+EVC | 1-26, 60-300, 380-700
+ETL | all
+DST | all
+WMU | all
+DTR | 190-262, 380-562, 1000-1101, 2005-2230, 2407-2482
+DRP | 700-716
+AGY |
+WMN | 244-252, 262-360
+GLR | 262-296
+GPB | 122-140
+GWP | 94-118, 148-160
+HCS | 28-326
+LVP | 134-157, 195-312
+CAN | 75-354
+CMB | 257-312
+DSK | 113-172
+TRJ | 146-180
+RXC | 336-516
+SCV | 1-20, 176-190
+SYM | 92-182, 232-297, 380-440, 693-746, 905-945, 985-1015, 1112-1252, 1300-1351
+OPS | all
+TWI | all
+TWN | all
+TWA | all
+TWF | all
+TWR | all
+TWD | all
+TWZ | all
+TWK | all
+TWV | all
+TWH | all
+TWT | all
+TWM | all
+TWC | all
+DAP | 266-312
+DCC | all
+DMC | all
+DCR | 52-92, 286-312
+DBR | 18-58, 350-360, 655-684, 962-979, 1024-1037
+AAN | 150-226
+VCO | 215-300
+VOP | 1-71
+VCA | 124-310
+VTL | 160-230, 580-602, 672-719
+VSL | 70-106, 205-232
+VAU | 270-290
+VCV | 1-24, 100-145, 640-700
+VSH | 500-560

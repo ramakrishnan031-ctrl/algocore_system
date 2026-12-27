@@ -134,7 +134,7 @@ No side is chosen.
 | IC-03 | every stage without a row after its time is MISSING (IS-077, IS-078), against stages that can be "LEGITIMATELY absent" (IS-080, said for days without trading only) | TW-03 |
 | IC-04 | "external uptime monitors" read the health page (IS-047, IS-049), against a page that answers on the machine itself only (IS-048) | HP-02, HP-10 |
 | IC-05 | code 0 means CLEAN (IS-039), against tests that want 0 when nothing could be compared (IS-040) | CC-01 |
-| IC-06 | a day without a violation is "clean" (IS-072), against the note that a warning of every evening has no producer (IS-071) | SM-03 |
+| IC-06 | code 0 is "clean" and code 2 "warnings only" (IS-068), against the rule that only a violation raises the level, so that a report with warnings goes out as INFO like a clean one (IS-072) | SM-03 |
 
 The conflict about how long log files live stays with A03 E-45.
 

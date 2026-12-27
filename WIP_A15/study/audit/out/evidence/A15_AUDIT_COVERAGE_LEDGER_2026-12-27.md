@@ -622,7 +622,7 @@ RP-P008 is about readers that still expect the retired report. The dashboard's p
 | PI-2 2.2, 241 | A16 SD-09 | examined | 8 | – | – |
 | PI-2 2.2, 242 | A16 SD-12 | in part, new look | 8 | D2 | section 11.3, SM-03 |
 | PI-2 2.2, 243 | A16 SD-13 | in part | 6 | D2, D6 | MD-30, XU-31 |
-| PI-2 2.2, 244 | A16 JR-01 | examined | 8 | – | – |
+| PI-2 2.2, 244 | A16 JR-01 | examined | 8 | – | SM-31 |
 | PI-2 2.2, 245 | A16 JR-03 | in part | 8 | D2 | SM-35 |
 | PI-2 2.2, 246 | A16 JR-05 | in part, new look | 4 | D3 | section 7.3, CC-01, MD-04, SM-31 |
 | PI-2 2.2, 247 | A16 JR-08 | set aside | – | D2, D6 | – |

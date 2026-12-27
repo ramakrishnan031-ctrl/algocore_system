@@ -71,7 +71,7 @@ owner: A15
 xref: A17 DH-03 (kept)
 rama: not needed
 @@MATCH SM-30 | Twelve checks, each by itself; one that breaks off gives a warning and the rest go on | IS-068 | SYM L69-94, L1259-1292 | as described; the docstring still names nine and the live test mode | -
-@@MATCH SM-31 | Violation: CRITICAL, code 3, heartbeat PARTIAL. Otherwise INFO, code 2 or 0, SUCCESS. An e-mail goes out every evening, one only | IS-068, IS-072, IS-074 | SYM L910-935, L1337-1349 | as described | A03 G-37, A16 JR-05
+@@MATCH SM-31 | Violation: CRITICAL, code 3, heartbeat PARTIAL. Otherwise INFO, code 2 or 0, SUCCESS. An e-mail goes out every evening, one only | IS-068, IS-072, IS-074 | SYM L910-935, L1337-1349 | as described; on a holiday that falls on a weekday too, because the program has no test for one (A16 JR-01, kept) | A03 G-37, A16 JR-01, A16 JR-05
 @@MATCH SM-32 | A soft kill is asked for only by a broken cap, a damaged database or a hard kill of the day; security and deployment findings never ask for one | IS-068, IS-076 | SYM L234-283, L443, L596-599, L1072, L1135 | as described | A03 U-41, A13 BK-03
 @@MATCH SM-33 | A stored kill is judged by its date; an unreadable or later date gives a warning | IS-073 | SYM L693-744 | as described; the text takes the start of the next day for granted | A13 BK-03
 @@MATCH SM-34 | The comparison of the deployed files with the commit works on a copy of git's index and changes nothing | IS-076 | SYM L1123-1253 | as described | A17 DH-03, DH-10, UN-08

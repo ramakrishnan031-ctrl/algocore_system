@@ -149,7 +149,7 @@ G['T_OWN']=tab(['Topic','Subject','Records'],[[a,name.get(a,'?'),', '.join(ow[a]
 G['T_AFR']=tab(['Finding ID','Component','Title','Result','Category','Owner','Decision of Rama'],[['A15 '+r,UN[rec[r]['u']-1][2],rec[r]['title'],res(r),rec[r]['f']['cat'],rec[r]['f']['owner'],'open' if rec[r]['k']=='ISSUE' else 'not needed'] for r in order])
 def cnt(n,f): return sum(1 for r in IS if (rec[r]['u']==n or n==0) and f(r))
 G['T_TOTALS']=tab(['Unit','ISSUE','of these KNOWN DEFECT (provisional)','contested','minor','latent','UNKNOWN','MATCH'],[[(UN[n-1][1] if n else '**Total**'),cnt(n,lambda r:1),cnt(n,lambda r:KD[r]=='given'),cnt(n,lambda r:KD[r]=='contested'),cnt(n,lambda r:any('minor' in x for x in rec[r]['fl'])),cnt(n,lambda r:any('latent' in x for x in rec[r]['fl'])),sum(1 for r in UK if rec[r]['u']==n or n==0),sum(1 for m in mat.values() if m['u']==n or n==0)] for n in list(range(1,11))+[0]])
-G['CHECK']=rd('tpl/check.md').strip()
+G['CHECK']=re.sub(r'@@([A-Z_]+)@@',lambda m:G[m.group(1)],rd('tpl/check.md').strip())
 t=rd('tpl/audit.md')
 t=re.sub(r'@@([A-Z_]+)@@',lambda m:G[m.group(1)],t); assert '@@' not in t
 os.makedirs('out/evidence',exist_ok=True); open('out/A15_AUDIT_2026-12-27.md','w',encoding='utf-8').write(t.rstrip()+'\n')

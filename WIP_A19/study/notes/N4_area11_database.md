@@ -1,4 +1,4 @@
-# N4 area 11: database and migrations (9 files, 99 selected tests; read in full with helpers)
+# N4 area 11: database and migrations (9 files, 99 selected tests, 2 added; read in full with helpers)
 ## Findings
 F|A03 J-06|NO|test_backup_retention.py:31-245|The functions are called directly and the report is taken as a returned text (L177); the script's `main` and its log are not run.
 F|A03 J-12|NO|none read|The drill script is not called by a read test; by name search only test_cron_registry.py (not selected) contains its name.
@@ -11,7 +11,7 @@ F|A03 Z-02|NO|test_db_retention.py:67-155|The tests hand the function their own 
 F|A03 Q-08|NO|none read|No read test of this area looks at the flag; by name search five files name it (three of them read in area 4, no clearing asserted).
 F|A03 R-02|NO|test_terminal_state_write_guard.py:221-311|Writes from a finished state are refused, and the allowed changes are asserted; a wrong change between two unfinished states is not tested.
 F|A03 R-05|NO|none read|No read test makes the database fail after a broker action at the end of the day (see area 6).
-F|A03 R-07|NO|none read|No read test makes the failed mark fail or changes the state in between (see area 2).
+F|A03 R-07|NO|test_order_reconciler.py:1069, 1100 (both added after the manifest: no selected test reaches the reconciler's check 6)|The orphan entry is asserted to be reported as UNRECOVERABLE; the FAILED mark on the trade row and the release of the money are not asserted, and the mark always succeeds.
 F|A03 Z-01|PINS|test_db_retention.py:93|The deletion of a money ledger row older than 365 days is asserted as right.
 ## Files
 T|test_migrations.py|5|real store and migration code on a synthetic version 24 database|Would catch lost rows, a missing check and a half-done migration. Only two tables are compared between fresh and migrated.

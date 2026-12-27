@@ -1,4 +1,4 @@
-# N4 area 3: capital, sizing and risk limits (12 files, 154 selected tests; read in full with helpers)
+# N4 area 3: capital, sizing and risk limits (13 files, 164 selected tests; read in full with helpers)
 ## Findings
 F|A09 PD-06|NO|test_price_math.py:148-238; test_nocil_clamp_fix.py:85-284|All bands tested are wide (lowest ratio 101/70 and 130/99); no narrow band, no unsnapped price without a clamp, no half-tick move and no polarity check without band data.
 F|A09 PD-11|PINS|test_fix067_ms1_fresh_anchor.py:244|That a pullback strategy never asks for the live price is asserted as right. The re-anchor tests use one price far from any band; no circuit check on the fresh price is asked.

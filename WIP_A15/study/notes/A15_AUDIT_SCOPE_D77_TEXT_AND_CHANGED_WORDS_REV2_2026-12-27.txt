@@ -1,0 +1,190 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 AUDIT SCOPE (D-77): THE NEW TEXT AND EVERY CHANGED WORD, FOR EASY READING
+Date: 27-Dec-2026, 11:34 IST. From: Claude. For: ChatGPT and Rama. Made by program from the exact diff, which is the text that counts.
+
+PART 1. DECISION REGISTER, NEW ENTRY
+
+## D-77 — The A15 AUDIT leaves out the existing GUI and the existing reporting
+
+DECISION ID
+  D-77
+
+DATE
+  2026-12-27
+
+SUBJECT
+  The scope of the A15 AUDIT, reduced by the existing dashboard and the existing reports, and the effort levels of the A15 work; a change to parts of
+  D-76
+
+EXACT DECISION
+  (D1) The existing GUI is not audited: the whole of `ops_dashboard/` (183 files, 67,996 lines), its backend, pages, script and style files,
+  documents, tests and unit file included.
+  (D2) The existing reports are not audited: the whole of `reports/` (10 files, 5,438 lines), the daily Excel workbook generator included.
+  (D3) Five scripts that only make lists, journals or summaries for reading are not audited: `scripts/generate_screened_stocks_csv.py`,
+  `scripts/trade_journal.py`, `scripts/gemini_premarket_brief.py`, `scripts/gemini_trade_coach.py` and `scripts/gemini_weekly_patterns.py` (1,362
+  lines). Two scripts are audited in part only, within the limits of A2: `scripts/reconstruct_excursions.py` (538 lines) and `scripts/agy_runner.py`
+  (245 lines).
+  (D4) The A15 STUDY is not rewritten: the STUDY and its thirteen evidence files stay the factual record of all 230 files, as D-76 required, and no
+  statement of it is removed because of this decision.
+  (D5) Claude works at xhigh effort while it audits the legacy code and at high effort for all other work, the writing of the AUDIT, packages and
+  corrections included, on Opus 5.6, alone and without helpers.
+  Application, with no change of ownership:
+  (A1) What the A15 AUDIT examines: 30 files in full (7,288 lines): `core/logger.py`, `core/evidence_contract.py`, `core/effect_telemetry.py`,
+  `core/daily_stats.py`, `core/evidence_artefact_manifest.txt`, `deploy/systemd/trading-watchman.service`, the 14 files of `ops/` (the Control Tower)
+  and ten files of `scripts/` (`capture_metrics_baseline.py`, `check_vm_state.py`, `disk_monitor.py`, `gemini_data_integrity_check.py`,
+  `gemini_log_review.py`, `gemini_watchman.py`, `healthcheck_server.py`, `liveness_probe.py`, `monitoring_canary.py` and `system_manager.py`); and two
+  files in part (783 lines), `scripts/reconstruct_excursions.py` and `scripts/agy_runner.py`. The other 198 files (74,796 lines) are set aside. Every
+  function, input, output and failure path of what is examined is audited as Document 04, section 5 requires, not only the points that the STUDY
+  lists.
+  (A2) Boundaries. `scripts/reconstruct_excursions.py`: its run record, result classes, alert file, heartbeat, lock, dry run and the failure handling
+  of its broker access are audited; the choice of trades and the candles are examined, without auditing their own logic, only as far as needed to
+  establish whether the data handed to `trade_excursions` is complete and traceable and whether the run record shows a missing or failed input; the
+  calculation and meaning of the MFE/MAE values stay with A11 and are not assessed. Heartbeats and end marks of the five scripts of D3 are examined
+  only as the Control Tower and the System Manager read them. `scripts/agy_runner.py`: audited except its three functions that only set-aside scripts
+  call, `run_trade_coach` (lines 195 to 198), `run_weekly_patterns` (213 to 216) and `run_premarket_brief` (225 to 239), 23 lines, which are set
+  aside; the common code, the entry functions of the watchman, the log review and the candle check, and the three functions that no program of the
+  baseline calls are audited. A check by the Control Tower or the System Manager on a report file is audited as a check; the workbook is not. The
+  Control Tower's and the System Manager's own status and diagnostic outputs are outputs of the monitoring and are audited. The dashboard is named
+  only as a declared reader of a record; a record is not called unread because its only declared reader is set aside.
+  (A3) "Set aside" means not examined in the A15 AUDIT. It is no finding, no MATCH and no statement that no defect exists, and it closes, deletes,
+  transfers or changes nothing: every inherited item of D-76 (A2) and every Open Issues Register entry keeps its ID, owner, classification, status and
+  treatment in its own record. The AUDIT's coverage ledger lists every file, the parts of the two files of D3 that are not examined, and every point,
+  UNKNOWN / NOT ESTABLISHED item and inherited item that is set aside, in whole or in part, with this decision as the reason, and the RECONCILED TOPIC
+  RECORD repeats this limit.
+  (A4) Of D-76 this entry replaces only the following: for the AUDIT, what D-76's D2 (parts 2, 5 and 6, and the set-aside files of part 3), D-76's D3
+  and D-76's A1 say about the files and parts of files that are set aside here; and, for all A15 work from its date, the effort levels of D-76's D4.
+  The six-part method of D-76 (D2) stays, and the STUDY's method is not touched. Inside it the AUDIT is worked in ten units, which are a breakdown of
+  the work and no separate topics, documents or approvals. Part 1: units 1 (log files and their retention), 2 (evidence contract and its frozen list)
+  and 3 (effect telemetry and daily statistics). Part 3: units 4 (watchman, log review, candle check and their common runner), 5 (health endpoint and
+  probes), 6 (metrics and disk), 7 (excursion run) and 8 (System Manager); the watchman's unit file, which D-76 lists in part 1, is worked with the
+  watchman in unit 4. Part 4: unit 9 (Control Tower). Parts 2, 5 and 6 have no audit work; the coverage ledger lists their files as set aside. Each
+  unit is saved to the temporary branch as it is finished, and a part is finished when all its units are. Unit 10 (the questions across the units) is
+  worked last, when the parts are consolidated into one AUDIT with its evidence. Everything else in D-76 stays in force: the sequence M1 to M5 and its
+  gates, the boundaries with the other topics, the safety limits of A3 and Claude's own separate check before each submission. A set-aside file is
+  audited later only if Rama decides so.
+
+RATIONALE
+  Rama prefers to have the GUI completely redesigned and to get reports from the new GUI, so an audit of the old GUI and the old reports would not
+  serve the new system. This is Rama's stated reason and an input for Phase 2; it is no design decision. ChatGPT recommended to treat the five scripts
+  of D3 in the same way, because they too only produce text for reading, and to limit the audit of the two scripts that D3 audits in part. Document
+  04, section 5.2 lets the audit cover the entire system, so an exclusion needs Rama's explicit approval (Document 05, section 5) and has to stay
+  visible. Its cost is stated here: defects in the set-aside programs, for example in how they calculate a figure, are not looked for, and what the
+  STUDY records about them is not examined further.
+
+EVIDENCE
+  ChatGPT's files for Claude of 27-Dec-2026 (the STUDY review that asks for a scope decision, the instruction on the retained scope, the review of the
+  retained STUDY material, the review of the audit-start coverage matrix, the review of the complete STUDY and the first review of this entry's diff)
+  and Claude's navigation note and coverage matrix of the same day (none kept in the repository, D-17); the A15 STUDY of 27-Dec-2026 with its coverage
+  ledger (`17654586`); D-07, D-17, D-61, D-74 and D-76; the file list of the baseline `970aabf3`.
+
+RAMA APPROVAL
+  D1, D2 and D4: Rama's message in the ChatGPT chat of 27-Dec-2026 (09:24 IST), sent with the STUDY package: "Completely ignore existing 'gui' (study
+  and audit things), why? I prefer to completely redesign entire 'gui', so studying and auditing existing 'gui' is completely useless" and "Secondly
+  same as don't study and audit 'existing reporting' (ie, I guess currently there is an automated excel (.xlsx) generator is there, But I prefer in
+  future system the reports should be getting it from 'new gui' window"; and his answers there the same morning, "Why need to make revised study
+  again? From the existing study you ignore the mentioned things if any exists then consider rest of the things only" and "may be while making audit
+  you can change the scope, but not now". D3 (the five scripts and the two partial audits), which those messages do not name: Rama's separate approval
+  on a decision card that names the five scripts and the two scripts audited in part, given with the approval of the commit of this entry after
+  ChatGPT's PASS; without that approval the entry is not committed. D5: Rama's messages in the Claude chat of 27-Dec-2026, "Continue with Opus 5.6
+  high (for everything) hereafter" (08:15 IST) and "For auditing the legacy codes, use Opus 5.6 xhigh (only for auditing code, not for reports
+  preparation and other secondary things)" (09:53 IST).
+
+AFFECTED DOCUMENTS
+  The Topic Completion Register (entry A15); the A15 AUDIT and RECONCILED TOPIC RECORD (when written). The Master System Investigation Index is not
+  changed: A15 keeps its approved scope, paths and ownership, and only the coverage of its AUDIT changes. The text of D-76 is not changed and is read
+  with this entry. The A15 STUDY, its evidence files, the Open Issues Register, the Audit Findings Register and the records of the other topics are
+  not changed.
+
+STATUS
+  D1, D2, D4 and D5: APPROVED by Rama's messages named above. D3, with the limits that A1, A2 and A4 draw from it: proposed, and decided only by
+  Rama's separate approval on the decision card named above; it is APPROVED from that approval on and not before. A1 to A4 apply D1 to D5 and decide
+  nothing else. This entry was submitted for ChatGPT's review of its exact diff and for Rama's separate approval of its commit; the commit is
+  conditional on both, so the entry reaches the main branch only if Rama has approved D3.
+
+PART 2. CHANGED WORDS IN LINES THAT ALREADY EXIST
+
+Decision Register, line 5 (revision history)
+  after "...recorded with the A15 opening commit."
+    REMOVED: (nothing)
+    ADDED: Fifty-ninth version, 2026-12-27: decision D-77 (the A15 AUDIT leaves out the existing GUI and the existing reporting, and the effort levels
+    of the A15 work; a change to parts of D-76, whose text stays): D1, D2, D4 and D5 by Rama's messages of 27-Dec-2026, D3 subject to Rama's separate
+    approval, on which the commit of this version is conditional.
+
+Topic Completion Register, line 5 (revision history)
+  after "...No other entry or topic changed."
+    REMOVED: (nothing)
+    ADDED: Hundred-and-eighty-seventh version, 2026-12-27: the scope of A15's AUDIT reduced under D-77 (the existing GUI and the existing reports set
+    aside by Rama's decision; five report scripts set aside and two scripts audited in part, subject to Rama's separate approval, on which the commit
+    of this version is conditional); ChatGPT's four minor points on the STUDY recorded; the A15 Scope, Status, STUDY and AUDIT fields brought up to
+    date; A15 stays IN PROGRESS, and the AUDIT has not started. This version was submitted for ChatGPT's review of its exact diff and for Rama's
+    approval of its commit. No other entry or topic changed.
+
+Topic Completion Register, line 337 (Scope)
+  after "...230 files at the baseline, read"
+    REMOVED: (nothing)
+    ADDED: for the STUDY
+  after "...to the depth of D-76 (D3)."
+    REMOVED: (nothing)
+    ADDED: The AUDIT covers 30 of them in full and two in part (`scripts/reconstruct_excursions.py` and `scripts/agy_runner.py`); the other 198 are
+    set aside and not audited: the existing GUI (`ops_dashboard/`) and the existing reports (`reports/`) by Rama's decision (D-77, D1 and D2), and
+    five report scripts under D-77, D3. D3, the two partial audits included, is subject to Rama's separate approval, on which the commit of this
+    version is conditional.
+
+Topic Completion Register, line 339 (Status)
+  after "...04, section 4, step 5) and"
+    REMOVED: is
+    ADDED: was
+  after "...5) and is committed as DRAFT"
+    REMOVED: only
+    ADDED: on 2026-12-27 (`17654586`),
+  after "...is committed as DRAFT only after"
+    REMOVED: that
+    ADDED: ChatGPT's
+  after "...as DRAFT only after that review"
+    REMOVED: has
+    ADDED: of the same day had
+  after "...only after that review has passed"
+    REMOVED: it
+    ADDED: it, with four minor points,
+  after "...review has passed it and Rama"
+    REMOVED: has
+    ADDED: had
+  after "...it and Rama has approved the"
+    REMOVED: commit; the
+    ADDED: commit. The
+  after "...the AUDIT stage (step 6) is"
+    REMOVED: next,
+    ADDED: next: read-only work on the baseline
+  after "...(step 6) is next, by Claude"
+    REMOVED: alone
+    ADDED: alone,
+  after "...next, by Claude alone in the"
+    REMOVED: (nothing)
+    ADDED: scope and at the effort of D-77, under the
+  after "...by Claude alone in the same"
+    REMOVED: way
+    ADDED: safety limits
+  after "...alone in the same way (D-76,"
+    REMOVED: D4).
+    ADDED: A3); it starts only after ChatGPT has verified the commit of this version.
+  after "...This version of the entry was"
+    REMOVED: submitted, with the STUDY,
+    ADDED: submitted
+  after "...and for Rama's approval of its"
+    REMOVED: (nothing)
+    ADDED: commit, which follows ChatGPT's verification of the STUDY's
+
+Topic Completion Register, line 340 (STUDY)
+  after "...no new question about a finding."
+    REMOVED: (nothing)
+    ADDED: ChatGPT's review of 27-Dec-2026 (step 5) passed it with four minor points; the files stay as they are, and the AUDIT and the RECONCILED
+    TOPIC RECORD carry the corrections: the reference to CT-S013 in DP-S118 and in DB-S154 is not relied on; section 17.1 also has to name CL-U011 and
+    SP-U003; and the group of files that are listed only, in the table of section 3, has 35 files and 6,836 lines.
+
+Topic Completion Register, line 341 (AUDIT)
+  after "...AUDIT | Not started (step 6)."
+    REMOVED: (nothing)
+    ADDED: Its scope is that of D-77. It is worked in ten units inside the parts of D-76 (D-77, A4). Its coverage ledger will list every file, part of
+    a file, point, UNKNOWN / NOT ESTABLISHED item and inherited item that is set aside, in whole or in part.
+
+END

@@ -91,3 +91,5 @@ NEXT: ChatGPT's two verdicts on Revision 3; card to Rama only after PASS.
 14:55 IST 27-Dec-2026: ChatGPT PUSH VERIFIED 02b0d615 (14:49), with one point: TW-08 used the place of the excluded AI call. Revision 4 built in /home/user/a15/fixpkg (tools copy: audit/pkg_tools_rev4),
 exact diff f3c6d680 from 02b0d615, tree b96ad4f0, TCR 189th, 3 files. Also corrected: ledger 2.2 (L302-305 -> L317-319, L328) and "All were read". Waiting for ChatGPT's review, then Rama's card,
 then commit_all_audit.sh (make_report_audit.py must first be adapted: 3 files, new title, no MINOR section). Then the combined issue sheet.
+15:07 IST 27-Dec-2026: Revision 4 COMMITTED AND PUSHED: 54021b64af62a7a592d2553f4eed2e2bf6c24f16 = main (TCR 189th), K and F all PASS; report in a15/audit/commit_rev4/. Waiting for PUSH VERIFIED;
+the combined issue sheet (step 8) is drafted meanwhile, sent to ChatGPT only after PUSH VERIFIED. Work folder /home/user/a15/study/sheet.

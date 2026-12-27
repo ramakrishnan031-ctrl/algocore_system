@@ -90,14 +90,14 @@ Sections 4.1 to 4.9 cover the examined files, section 4.10 the set-aside ones. E
 
 ### 4.5 The health page and the probes (STUDY 13; AUDIT 8)
 
-- FACT: the health page runs inside the trading program and answers on the machine itself only. `/health` tests the database, the token, the kill switch, the target retries and three core threads and gives 200 or 503; `/metrics` always gives 200, also when values cannot be read (SP-S090 to SP-S092; HP-30 to HP-32). [refined: after the pre-flight at 09:14, and once more after a restart before 09:20, no other examined program asks the page; HP-02]
+- FACT: the health page runs inside the trading program and answers on the machine itself only. `/health` tests the database, the token, the kill switch, the target retries and three core threads and gives 200 or 503; `/metrics` always gives 200, also when values cannot be read (SP-S090 to SP-S092; HP-30 to HP-32). [refined: the only program that asks the page by itself is the pre-flight at 09:14, once more after a restart before 09:20; HP-02]
 - FACT: every five minutes the liveness probe asks the service manager whether the trading unit is active. "Active" says that the main process exists, not that it works (SP-S100 to SP-S105; HP-33, HP-34). [refined: a program that hangs, and mostly also a loop of restarts, counts as alive; HP-01] The probe's window ends at 16:00, the service day at 17:35 (SP-S102; HP-03).
-- FACT: at 08:20 the canary tests five ways of the alerting and is quiet when all are good. A good result says that two services accept a sign-in, not that a message arrives (SP-S110, SP-S111; HP-35, HP-36; A14 TE-03, A14 WT-08).
+- FACT: at 08:20 the canary tests five ways of the alerting and is quiet when all are good. A good result says that the mail server accepts a sign-in and that Telegram answers, not that a message arrives (SP-S110, SP-S111; HP-35, HP-36; A14 TE-03, A14 WT-08).
 - FACT: `scripts/check_vm_state.py` is a tool for a person. It is called read-only, but two of its flags change trades and orders (SP-S120, SP-S121; A03 U-01).
 
 ### 4.6 Metrics and disk (STUDY 8, 13; AUDIT 9)
 
-- FACT: every five minutes seven values are stored, and once a day a summary (SP-S130 to SP-S132; MD-30). [refined: processor load, disk share and the two sizes describe the machine or files; memory, threads and open files describe the measuring script itself; MD-01] The stored database size leaves out the second database (MD-03).
+- FACT: every five minutes seven values are stored, and once a day a summary (SP-S130 to SP-S132; MD-30). Processor load, disk share and the two sizes describe the machine or its files; memory, threads and open files describe the measuring script itself (MD-01). The stored database size leaves out the second database (MD-03).
 - FACT: a day without a usable value is stored as 0 (SP-S132; MD-04). INTERPRETATION: the drift alarm compares with 80 % of the highest earlier value, so a growing database gives a warning almost every day (SP-S133; MD-02).
 - FACT: the disk monitor warns from 75 % and is critical from 86 %; then it removes the oldest tenth of the files in two folders that are older than two days, no database file. The only trace is the number in its message (SP-S001 to SP-S006; MD-33, MD-34).
 
@@ -152,15 +152,14 @@ The STUDY's files are unchanged. AUDIT 15 found no other statement of the STUDY 
 | 6 | 5.1 | 12 debug calls whose values are written nowhere | LG-02 | 4.1 |
 | 7 | 5.1 | the cases in which the encoder fails | LG-03 | 4.1 |
 | 8 | 6.1 | decisions without a record of their end | EV-02 | 4.2 |
-| 9 | 6.1 | the live feed among the folders that the hash leaves out | EV-01 | 4.2 |
+| 9 | 6.1 | one of the folders that the hash leaves out holds the live feed, which can change what happens to a signal | EV-01 | 4.2 |
 | 10 | 6.1 | the count of failures begins again after a restart | EV-03 | 4.2 |
 | 11 | 6.2 | three parts missing in the list and in the count | TL-01 | 4.3 |
 | 12 | 13.3 | when the health page is asked during a day | HP-02 | 4.5 |
 | 13 | 13.1 | restart loops, which the probe mostly takes for "active" | HP-01 | 4.5 |
-| 14 | 13.1 | which metrics describe what | MD-01 | 4.6 |
-| 15 | 13.1 | separate caps for delivery trades | SM-02 | 4.8 |
-| 16 | 10.1 | three more green lines without good input | SM-05 (4), (7), (9) | 4.8 |
-| 17 | 9.1 | the missing margin for a job at work | TW-08 | 4.9 |
+| 14 | 13.1 | separate caps for delivery trades | SM-02 | 4.8 |
+| 15 | 10.1 | three more green lines without good input | SM-05 (4), (7), (9) | 4.8 |
+| 16 | 9.1 | the missing margin for a job at work | TW-08 | 4.9 |
 
 ## 7. The existing technical records (Document 08, section 9)
 
@@ -170,12 +169,12 @@ The five existing legacy technical records (`00_EXISTING_LEGACY_TECHNICAL_RECORD
 
 | Record and line | What it says | What the baseline shows | Evidence |
 |---|---|---|---|
-| 02 L415 (`core.logger`) | "every module calls get_logger(__name__)" | wrong: outside the tests and the dashboard 37 program files make a logger with the library's own call, 31 of them only so, among them the three programs of the tower that log | text search of 27-Dec-2026 |
+| 02 L415 (`core.logger`) | "every module calls get_logger(__name__)" | wrong: outside the tests, the dashboard and the module itself 37 program files make a logger with the library's own call, 31 of them only so, among them the three programs of the tower that log | text search of 27-Dec-2026 |
 | 02 L420 (`SafeJSONEncoder`) | an "encoder that never raises" | wrong for an array with more than one number and for a key that is not a plain value | LG-03 |
 | 02 L316; 01 L141 (effect telemetry) | it proves that each unit of the list was built and acted; "a composition-root census of which side-effecting units exist"; imported "by nine managers" | incomplete: three parts that MAIN builds are in neither the list nor the count. Wrong number: 29 program files besides MAIN use it (02 L318 itself lists 33 importers, tests included) | TL-01, TL-31 |
 | 02 L352 (`core.evidence_contract`) | a record "for every signal decision" | incomplete: two kinds of ended signals leave none | EV-02 |
 | 02 L284 (`core.daily_stats`) | used by the A18 recorder "and sr_shadow.pipeline" | wrong for the baseline: it holds no `sr_shadow`; the recorder is the only production caller | CL-S051 |
-| 02 L2809 (`capture_metrics_baseline`) | it samples "host/process health" and compares with the historical maximum "for drift alerting" | incomplete: memory, threads and open files are those of the measuring script; the database size leaves out the second database; only that size can set off the drift alarm on the baseline's own terms | MD-01, MD-02, MD-03 |
+| 02 L2809 (`capture_metrics_baseline`) | it samples "host/process health" and compares with the historical maximum "for drift alerting" | incomplete: memory, threads and open files are those of the measuring script; the database size leaves out the second database; of the four drift tests the disk's is switched off, and those for load and memory give nothing without the library that the package list does not name | MD-01, MD-02, MD-03 |
 | 02 L{L_GDI} (`gemini_data_integrity_check`) | exit code "0 CLEAN" | incomplete: code 0 and CLEAN also when nothing was compared, which the committed schema always gives | CC-01; SP-S072 |
 | 02 L{L_RXC} (`reconstruct_excursions`) | missing candles are fetched "when needed", and a vanished trade makes the run fail | incomplete: only the days of the entry and the exit are looked at, and one candle is enough for a day | XR-01, XR-02 |
 | 02 L2352 (`control_tower.health`) | an accepted known issue "cannot pin the score" | incomplete: when the figure in its text changes, the finding is new, open and counted again | TW-04 |
@@ -210,7 +209,7 @@ Counted again by program for this record; equal to AUDIT 19.1.
 
 {T_TOT}
 
-The five KNOWN DEFECT cases are among the 35 ISSUE records; a record can be minor and latent at once.
+The four provisional KNOWN DEFECTs and the contested one are among the 35 ISSUE records; a record can be minor and latent at once.
 
 ### 9.3 Step 9: the reconciliation checks
 
@@ -346,7 +345,7 @@ The seven records of section 12 and the five STUDY items on set-aside files (sec
 
 ### 22.1 Points put to Rama with the package
 
-- **P1. The 17 corrections and additions to the STUDY (section 6).** *Options:* (a) the STUDY stays as committed, this record applies them and governs where the two differ, as Rama decided for A12 to A14, A16, A17 and A20; (b) also issue a revised STUDY, which needs another review and changes no finding. *Claude's suggestion:* (a). *Rama's decision:* OPEN FOR RAMA.
+- **P1. The 16 corrections and additions to the STUDY (section 6).** *Options:* (a) the STUDY stays as committed, this record applies them and governs where the two differ, as Rama decided for A12 to A14, A16, A17 and A20; (b) also issue a revised STUDY, which needs another review and changes no finding. *Claude's suggestion:* (a). *Rama's decision:* OPEN FOR RAMA.
 - **P2. Closing A15 with everything open.** *Evidence:* the 13 entries A15-01 to A15-13 (all 35 treatments, four labels, one reading, R-1), seven UNKNOWN records, six unresolved conflicts, and 202 files that were not audited (D-77). Document 05, section 11.2 allows this when its four conditions hold (section 23.2). *Options:* (a) A15 closes with these items open and visible; (b) A15 stays open until some are settled, which contradicts the answer that they are decided in Phase 2. *Claude's suggestion:* (a). *Rama's decision:* OPEN FOR RAMA.
 
 ### 22.2 Other points
@@ -376,7 +375,7 @@ A15 is not closed. After Rama's approval of the package, the approval commit is 
 
 | Condition | Position |
 |---|---|
-| Every issue was raised and discussed with Rama, who explicitly agreed that each unresolved one stays open | A15-01 to A15-13: answered OPEN one by one on 27-Dec-2026, read-back confirmed. The closure as a whole: point P2, OPEN FOR RAMA |
+| Every issue was raised and discussed with Rama, who explicitly agreed that each unresolved one stays open | A15-01 to A15-13: Rama's answer of 27-Dec-2026 is OPEN for every one of them, listed point by point in the read-back that Rama confirmed. The closure as a whole: point P2, OPEN FOR RAMA |
 | Each is OPEN in the Open Issues Register with question, impact, evidence, owner and next action, and is shown in this record | met: section 19. The six conflicts stand in the entries of their findings; whether they get their own is itself the open entry A15-13 |
 | The Topic Completion Register lists them | met at `f01d603e` |
 | Evidence and required coverage are otherwise complete, and no material gap is bypassed | for ChatGPT's review. Claude's assessment: met for the scope of D-77; the set-aside files are an exclusion that Rama approved, not a hidden gap; what is missing is evidence from the machine, which the baseline does not hold |

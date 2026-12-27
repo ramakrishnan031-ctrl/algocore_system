@@ -1,0 +1,15 @@
+A15: issue discussion (step 8) recorded, all OPEN; A15-01 to A15-13
+
+Audit Findings Register, ninety-first version: new A15 section with the 35
+ISSUE findings and the 7 UNKNOWN / NOT ESTABLISHED items of the A15 AUDIT
+(54021b64). Rama's answers of 27-Dec-2026: T3 for all seven groups, so the
+treatment of all 35 findings stays OPEN, to be decided in Phase 2. Open Issues
+Register, hundredth version: A15-01 to A15-13, the seven group treatments, the
+four provisional KNOWN DEFECT labels, the contested reading of TW-04 and the
+point R-1, all left OPEN by Rama. ChatGPT's recommendations are recorded as
+inputs for Phase 2 consideration only, not approved. Topic Completion
+Register, hundred-and-ninetieth version: the A15 entry brought up to date for
+step 8; A15 stays IN PROGRESS. No AUDIT result, label or count and no earlier
+topic's entry changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

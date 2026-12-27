@@ -1,0 +1,95 @@
+@G1 | Checks that say "in order" without having looked | 7
+CC-01 | The check of the candles takes up to five shares that were traded on the day and compares the stored candles with the broker's. A share is passed over when the system has no candle for it, when its number at the broker is missing, or when the broker does not answer. When every share is passed over, the report still says CLEAN. A single missing minute counts as a difference; a whole missing day does not.
+ > The only declared check of the candles against the broker can give a clean result without having compared anything. With the committed database plan that is so every day. No trading decision reads it.
+ IC-05 | what the result CLEAN means: that the candles were compared and agree, or also that nothing could be compared (two tests of the old project want this).
+MD-04 | When a day has samples but no usable value, the daily figures are stored as 0. When it has no samples at all, no daily row is written and the job still reports SUCCESS.
+ > A load of 0 % looks like a measured value, and a day without any measurement looks like a good run.
+XR-02 | The excursion run (best and worst price of each closed trade) takes a day as complete as soon as one candle of that day is stored. When the minutes of the trade itself are missing, the trade gets the class "shorter than a minute", although its length is not tested. The class is final: nobody tries again.
+ > Missing candles can look like a property of the trade. When only a part is missing, the value comes from the rest, and nothing says so.
+SM-05 | Nine lines of the evening report stay green when their input is missing or when what was found is not good. Examples: no job reported at all gives "0 jobs ran, 0 failed"; a missing system log gives "HARD_KILL: 0 today"; without a known capital the tests of loss and of size are green; crashes that were found never lead to a warning.
+ > An evening on which the system did not work at all can look like a quiet day. The cron officer's report five minutes later names missing jobs.
+TW-01 | The control tower looks at six stages of the day (for example signals, orders and fills). When this look itself breaks off with an error, the list of the stages is empty, and an empty list counts as OK. The page then shows the stages as fresh.
+ > On the day on which the candles or the database are damaged, the page says that all is well, and no message goes out.
+TW-02 | When another check of the control tower fails, or gets nothing it can use, there is no finding. When every check fails and nothing is open from before, the run ends as OK and HEALTHY. Only a line in the job's log and a smaller count of checks show it, and nothing compares that count.
+ > Silence can mean "nothing found" or "nothing checked", and you cannot tell which.
+TW-07 | The control tower measures the size of folders before and after its checks. When a file disappears just then, the run ends with an error: before any check, or after all of them with the result FAILED although everything was stored and sent.
+ > One day without a check, or a good run that counts as failed. The FAILED report remains, and the cron officer names it at 18:50.
+@@C A result should have three values: good, bad and "could not look". "Could not look" should be shown and should never count as good. A check should say how much it has looked at, for example "5 of 5 shares compared".
+
+@G2 | Trades that are held over days, and groups of trades that are counted in different ways | 4
+XR-01 | For a trade that is held over three or more trading days, the excursion run looks only at the day of the entry and the day of the exit. It does not fetch the days in between, and it does not notice that they are missing. The best and worst price is stored as complete.
+ > The stored best and worst price of delivery trades can be wrong without a sign, and these values are meant for judging exits and targets. Whether such a trade was ever stored is UNKNOWN.
+SM-01 | The evening check picks the trades of a day by the day on which they were opened. A position that is held overnight has no result yet on its first day, and on the day of its close it belongs to an earlier day. So its result is in no evening report, and its loss is missing when the evening check works out the day's loss limit a second time.
+ > The evening result, the hit rates, the comparison with yesterday and the second look at the loss limit are wrong on every day on which such a position closes. The loss limit of the running program itself does count this loss; it is not part of this finding.
+SM-02 | The running program has caps of its own for delivery trades, beside the caps for the others. The evening check knows one cap for all. It calls the 6th position and the 11th trade a violation, although the program lets up to 8 positions and 15 entries a day pass, by the order in which they come. It never looks at the caps for delivery trades (3 positions, 5 trades).
+ > A CRITICAL message and a request for a soft kill for something that was allowed, or a broken delivery cap without a word.
+ IC-01 | the cap of positions: one cap over the whole portfolio, or caps for the delivery trades that are their own. The rule itself is the open question A09-Q-07 and is not asked again.
+HP-04 | The figures of the health page count different groups of trades. The number of trades of the day also counts cancelled, failed and rejected ones. The number of open positions leaves out those that are just closing, and the margin beside it counts them. The day's result leaves out trades closed by hand and those opened on an earlier day.
+ > The figures on one page do not fit together. They are for display only; no decision is taken by them.
+@@C One definition for each figure (open, closed today, result of the day, caps in use), used by the trading program, the checks and the screens alike. The result of a trade belongs to the day on which it is closed. For a trade over several days the whole time of the trade should be covered on its trading days, and a missing part should be named and shown in the result.
+
+@G3 | Who watches the trading program | 4
+HP-01 | The liveness probe asks the service manager every five minutes whether the trading program is "active". A program that hangs is active too. A program that crashes and is started again every 10 seconds is found active most of the time. The probe asks neither for the number of restarts nor for the health page.
+ > The program can be without effect for a whole trading day while the probe says ALIVE.
+HP-02 | The health page turns bad when a core thread of the trading program dies (exits, reconciliation, square-off). By itself only the pre-flight asks this page: at 09:14, and once more after a restart before 09:20. The texts name a monitor outside the machine as the reader, but the page was closed to the outside.
+ > A thread that dies during trading stands on a page that nobody opens. For the order monitor the kill switch shows it too.
+ IC-04 | who reads the health page: a monitor outside the machine, or nobody outside, because the page answers on the machine only.
+HP-03 | Since 25-Jul-2026 the trading program works until 17:35. The last look of the liveness probe is at 15:55. A note of the old project asked for a longer watch when the longer day lasts beyond the first week; the watch was not made longer.
+ > When the program dies after that look, its evening work (the capture of the watchlist, the reconciliation) is missing without a word.
+TL-01 | A list names the parts of the trading program that have to report that they acted. Three parts that were added later are not on it, among them the daily square-off of the intraday positions. The count at the end of the day can still say that nothing is missing.
+ > A day on which the square-off of 15:07 and 15:10 never acted would not show in this count. Its alerts and log lines are other traces (topics A12 and A14).
+@@C A watch that is independent of the trading program should notice when work stops, when the program hangs or keeps restarting, and when an important part fails, for the whole time in which there is work to do. It should be possible to show that every part is watched, new ones too.
+
+@G4 | Alarms that come too often, or only once | 6
+MD-02 | A daily alarm compares the size of the database with 80 % of its highest value so far. A database that grows, stays the same or shrinks a little is above that line every day. Of the other three tests of the same alarm, the one of the disk is switched off in the code, and those of load and memory give nothing without a package that, by a comment of the old project, was missing on the machine.
+ > A warning each evening that says nothing, and that teaches the reader to pass over warnings. Whether it came each day is UNKNOWN.
+TW-03 | The control tower asks for each stage of the day only whether one row of today exists. A trading day on which no signal passes the filters gives "orders missing" and "executions missing" as serious findings (HIGH) and a message. One signal at 09:20 makes the stage good for the whole day.
+ > An alarm on a quiet day, and none when the signals stop in the morning.
+ IC-03 | a stage without a row: always missing after its time, or rightly empty on some days (the old text says this for days without trading only).
+TW-04 | The control tower knows a finding by its type, its name and its text. When the text holds a figure that changes (used disk in per cent, minutes of age), the finding of the next day is a new one. The message is sent again, although a person has acknowledged the finding, and the first date starts again.
+ > Repeated messages about something that you have already acknowledged, and no record since when it lasts. The two sources that differ (IC-02) are the two readings of KD-1.
+TW-05 | A serious finding (HIGH) is stored as known before its message is sent. The message goes out as a WARNING, for which there is no second way by e-mail, and nobody looks at whether it was sent. The next day the finding is no longer new.
+ > When this one message fails, a missed critical job or a disk above 85 % stands on the page only and is never sent.
+TW-08 | The control tower expects the report of a job from the minute on in which the job is due, without a margin. The check of the candles is due at 17:00 and reports only at its end; the tower looks at 17:05. When a job is still at work then, it is listed as missed.
+ > A false "missed" on the page and in the stored state of the day; no message goes out. How long the check of the candles takes is UNKNOWN.
+EV-03 | The count of failures of the evidence records "of the day" is kept in the memory of the program. After a restart on the same day it starts again from zero.
+ > The next failure counts as the first of the day again, and its CRITICAL message goes out a second time. This errs on the safe side.
+@@C The state of a condition and a person's acknowledgement are two things. A condition may end by itself when its cause is gone; its history and the acknowledgement stay on record. An acknowledgement should stop the routine repetition, not a message that it has become worse. "Sent" should be recorded only after the sending succeeded, and a new try should not make a double. A quiet market day is no fault; missing input is. How long a job may take before it counts as missed is for Phase 2, from its declared time and its expected length.
+
+@G5 | Titles and texts that say something else than what is so | 5
+SM-03 | The evening report has the title "clean" whenever no limit was broken, also when it holds warnings, for example a failed job or a missing copy of the database. Three of its warnings are about files that nothing declared is sure to make, so they can come every evening.
+ > The title does not tell you on which evening a real warning was added.
+ IC-06 | a report with warnings: a result of its own ("warnings only"), or sent out like a clean one, because only a violation raises the level.
+SM-04 | The report says "SOFT_KILL triggered for tomorrow" before anything is set. The sentence also stays when the kill is left out by a flag, or when setting it fails.
+ > The report can name a brake that is not set. By an earlier record (A13 BK-03) this kill never lasts to the next trading day anyway.
+SM-06 | The message shows ten file names and says "See the saved report for the full list". The saved report and the e-mail hold the same ten names.
+ > You have to list the files by hand.
+TW-06 | The first line of the control tower's message gives a state that is reckoned from points. One serious finding (HIGH) alone gives "OVERALL STATUS: HEALTHY"; one critical finding alone gives "WARNING".
+ > Who stops reading at the first line takes a serious finding for none.
+HP-05 | When the liveness probe cannot read the kill switch, it still sends its alarm, as it should. But the text says that no kill is set, "so this was NOT a planned pause", although it does not know.
+ > A wrong hint to the person who looks for the cause.
+@@C The first line of a message should name the worst thing in it. A text should say only what the program has done or knows; what it does not know, it should call unknown.
+
+@G6 | Figures that do not measure what their name says | 4
+MD-01 | Three of the seven values that are sampled every five minutes (memory, threads and open files) are those of the small measuring script itself, not those of the machine or of the trading program. Without a certain package, memory and open files are stored as -1; a comment of the old project says that the package was missing on the machine.
+ > A memory leak, or a growing number of threads or open files, can never be seen in these figures.
+MD-03 | The stored size of the database covers the trading database only. The second database, which holds the candles and the metrics, is left out.
+ > The growth of the larger data is not in the figures. The check of the whole disk still sees it.
+HP-06 | A tool for looking up the state takes at most 15 rows of open trades and gives the number of the rows shown as "Total open".
+ > Who asks for the number of open positions can get a wrong one. Another option of the same tool counts all.
+TL-02 | A small program for daily values says that it leaves out a candle without a date; in fact it keeps it, and would even use it as the last one. Its header names a user that does not exist.
+ > None today: the candles always have a date. The values go only into the records of topic A18.
+@@C Each figure should say what it measures, of which program or machine, in which unit, from which source and at what time. A value that could not be measured should be stored as missing, with the reason where it is known, and never look like a real 0. A total should count everything, not only the rows shown.
+
+@G7 | Log files and evidence records with gaps | 5
+LG-01 | A separate log file is meant to hold every line about a trade. It takes a line only when the number of the trade, the signal or the order is given in a certain field. Of the 473 log lines of the trading program that name one of them, 207 give it only in the text or under another name, 39 critical ones among them. They are in the system log, but not in the trades file.
+ > Who follows a trade in the trades file does not see its square-off, its forced exit, its missed fills or why its signal was refused.
+LG-02 | The debug file does not print added values. At 12 places the line is a bare name, and the prices, the order or the error stand only in the added values. So they are written nowhere.
+ > The line says that something happened, and not what.
+LG-03 | The part that writes the log lines as data promises never to lose one. It fails for a list of numbers of a special kind, which it names itself, and for some unusual names of values.
+ > None shown: no program of the old system hands over such a value.
+EV-01 | Each evidence record carries a fingerprint of the program code, so that later you know which code decided. Four folders are left out, because nothing in them "can change a signal's outcome". But the live price feed in one of them can set the soft kill, and then every later signal is refused.
+ > Two records with the same fingerprint need not come from the same code. No decision reads it.
+EV-02 | Two kinds of ended signals leave no evidence of their end: a duplicate at the waiting place of the retest (this waiting is switched off), and a signal that fails by an unexpected error before it is sent.
+ > The evidence shows fewer ends than the database. The row in the database and an error line remain.
+@@C Every record about a trade should carry its numbers in fixed fields, checked when the line is written, so that one trade can be followed from the signal to its close. Each signal should have one lasting recorded end that a repetition does not double, and its later way should stay traceable. The fingerprint should cover all code and settings that affect a decision, within the scope agreed in Phase 2.

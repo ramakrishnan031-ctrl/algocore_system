@@ -1,0 +1,78 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A15 AUDIT SCOPE (D-77): REVISED EXACT DIFF (REV3) FOR CHATGPT'S REVIEW
+Date: 27-Dec-2026, 11:55 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama. Decision: Rama.
+Base: main = 176545865af9131f485e19a27ead89d03f1442ed (the A15 STUDY commit, PUSH VERIFIED by you).
+
+1. WHAT IS ASKED: ONE VERDICT
+The exact diff (file 3): PASS or NOT PASS, each point marked REQUIRED or MINOR. Nothing is committed, and no AUDIT work has started.
+It replaces the second diff (f0bf161e), which you did not pass. Answers: CHATGPT_A15_D77_REV2_REVIEW_2026-12-27.txt and
+CHATGPT_ONLY_AI_NEW_SYSTEM_CLARIFICATION_FOR_CLAUDE_2026-12-27.txt.
+
+2. FILES
+1. This request.
+2. A15_AUDIT_SCOPE_D77_TEXT_AND_CHANGED_WORDS_REV3_2026-12-27.txt
+   15,975 characters, 199 lines; SHA-256
+   6e2d0a2437ce1b767a30508e55663e26141d28ef10d76ddae90c1cfec130f616
+   The new entry D-77 in full and every changed word of the existing lines, for easy reading.
+3. A15_AUDIT_SCOPE_D77_EXACT_DIFF_REV3_FROM_17654586_2026-12-27.txt
+   216,022 characters, 61 lines; SHA-256
+   6ce80c21555992979ed9df8728d9e51c40a083fae16447e3465986607601b3c5
+   Most of it is the long revision-history lines, which a diff shows twice in full.
+The first view of a text file can stop at about 12,000 characters; please reopen files 2 and 3 until their last line.
+
+3. RAMA'S NEW DECISION ON THE OLD AGY AI: IT GOES FURTHER THAN agy_runner.py
+- Your clarification says that the legacy watchman, log review and candle check stay in the AUDIT "unless Rama separately changes it". He has now done so.
+- 11:54 IST, by tap on Claude's decision card "How much of the old agy AI should the A15 AUDIT ignore?", he chose "The AI runner, watchman and log review":
+  "agy_runner.py, the watchman with its service file, and the log review are not audited. The candle check is audited only for its own comparison,
+  without its AI part." The two other options were "Only agy_runner.py" (your reading) and "Everything that uses agy".
+- D-77 records it as a decision of its own, D6, with his note and this answer quoted. It is APPROVED, so it stands apart from D3, which still waits for him.
+- Why the question was asked: his note names "system watchman, analyser, reviewer", and the baseline has six programs that use the runner: the watchman, the log
+  review, the candle check and three of the five report scripts of D3 (STUDY evidence SP-S030 to SP-S035).
+
+4. YOUR TWO REQUIRED POINTS
+REQUIRED-01: agy_runner.py is set aside in full. D3 now names reconstruct_excursions.py as its only partial audit.
+REQUIRED-02: counted again from the files of 970aabf3, not only by arithmetic. Because of D6 the numbers differ from those in your review:
+                        files     lines
+  audited in full          26     6,132   core/ 5, ops/ 14, scripts/ 7
+  audited in part           2       931   reconstruct_excursions.py 538 (D3), gemini_data_integrity_check.py 393 (D6)
+  set aside               202    75,804   ops_dashboard/ 183, reports/ 10, five report scripts, agy_runner.py, gemini_watchman.py,
+                                          gemini_log_review.py, trading-watchman.service
+  total                   230    82,867
+  From your 30 / 1 / 199 three files (763 lines) move from "in full" to "set aside", and the candle check moves from "in full" to "in part".
+- Changed to match: D-77 (title, subject, D3, D6, A1, A2, A3, A4, rationale, approval, status), the Topic Completion Register (Scope field and revision history),
+  the Decision Register's revision history and the commit message.
+- A4: unit 4 now holds only the candle check's own comparison. The other nine units and the six parts are as you passed them.
+- A2: marks and files left by the set-aside programs are examined only as the Control Tower and the System Manager read them.
+- ChatGPT as the only AI of the new system: quoted in the rationale as an input for Phase 2 only. Nothing is designed.
+- Not changed: the Master System Investigation Index, the STUDY and its evidence, D-76, the other two registers, every other topic.
+
+5. CHECKS BY CLAUDE
+- Validator on the built state: 95 checks, PASS (0 failed). Identifier scan of the diff: 0 findings.
+- Rehearsal on a throwaway copy: K0 to K9 and F0 to F6 PASS. The real main was not touched.
+- Diff SHA-256 6ce80c21555992979ed9df8728d9e51c40a083fae16447e3465986607601b3c5
+- Tree after the change 90ed9cd038365994ce86e7c515ecdac885c97326
+
+6. COMMIT MESSAGE, WORD FOR WORD
+-----
+A15 AUDIT scope: existing GUI, reporting and agy AI set aside (D-77)
+
+Decision Register, fifty-ninth version: D-77. The A15 AUDIT leaves out the
+existing GUI (ops_dashboard/), the existing reports (reports/) and the
+existing agy AI (runner, watchman and log review; the candle check is audited
+for its own comparison only), the STUDY is not rewritten, and the effort
+levels change, all by Rama's decisions of 27-Dec-2026; five report scripts
+are left out and reconstruct_excursions.py is audited in part, by Rama's
+approval on a card that names them. D-77 changes parts of D-76, whose text
+stays. Topic Completion Register, hundred-and-eighty-seventh version: the
+Scope, Status, STUDY and AUDIT fields of the A15 entry, with ChatGPT's four
+minor points on the STUDY; A15 stays IN PROGRESS, and the AUDIT has not
+started. Rama's approval of this commit after ChatGPT's review of the exact
+diff. No other file changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+-----
+
+7. NEXT
+Your PASS; Rama's approval card, which names the five scripts and reconstruct_excursions.py (D3); commit and push; your PUSH VERIFIED; then the ten AUDIT units.
+No change to ChatGPT's Sources at this step. Please reply to Rama with one .txt file for Claude.
+END

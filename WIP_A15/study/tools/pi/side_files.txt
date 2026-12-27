@@ -1,5 +1,5 @@
 A02|K-28|The capacity page shows this switch, "off" when the key is missing|DB-S176
-A03|H-12|Named for the tower's file that makes one further index of its own at each run (TWD L16-24)|–
+A03|H-12|Named for the tower's index, which the schema declares too (A03 R-27)|CT-S021
 A03|Q-22|The header of the daily statistics names a program that does not exist|CL-S051
 A03|Q-26|Runtime only; a screen of the dashboard is named as one reader|DB-S106
 A03|Y-06|The excursion run stores candles in the same text form as the daily script|SP-S163

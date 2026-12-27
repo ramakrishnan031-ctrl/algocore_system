@@ -19,7 +19,7 @@ The conventions of part 1, section 0, apply; the numbering runs on.
 
 ### 5.1 The @@CR@@ rows that name A15 and stand in no other group
 
-The first seven name A15 as a reader of the record or of its subject, the last two as the topic of a neighbouring mechanism.
+Each names A15 as a reader of the record or as a neighbouring check, not as its owner or as the receiver of a handoff.
 
 | Item | Recorded finding (shortened) | Owner | Classification; status | Source | A15's side at the baseline | Statements | D |
 |---|---|---|---|---|---|---|---|

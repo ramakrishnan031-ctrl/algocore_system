@@ -29,7 +29,7 @@ A03|Q-31|R|Re-read, as recorded|SP-S162
 A03|Q-41|R|Re-read: both reports ask the store for these rows; the opening balance of the trade review comes from a query of its own, ordered by the time only (DTR L2169-2170)|RP-S067, RP-S086
 A03|R-11|R|Re-read: the daily report and the dashboard show the mode that stands in the row|RP-S004, DB-S039
 A03|R-26|R|Re-read, as recorded|CT-S021, SP-S194
-A03|R-27|C|The index is made at every run before the test whether the run may write|CT-S009
+A03|R-27|C|Re-read: the index is asked for at every run, before the test whether the run may write|CT-S021
 A03|R-28|R|Re-read: all rows of a run in one commit; the message and the page follow after it|CT-S021
 A03|R-29|R|Re-read, as recorded|CT-S009, CT-S012
 A03|R-30|R|Re-read: the last run of a day overwrites the status row|CT-S005
@@ -95,7 +95,7 @@ A07|SR-35|R|Re-read, as recorded|CL-S050, CL-S051
 A07|SX-01|C|A15's module works out two values of this kind for A18's records only|CL-S050, CL-S051
 A07|EG-16|R|As SR-08|CL-S042
 A07|RP-04|C|As SR-14|CL-S026
-A07|XS-05|R|The client of row 30 stands ready; nothing answers it|DP-S081
+A07|XS-05|R|One of the parts named there is the dashboard's control client: it stands ready, and nothing answers it|DP-S081
 A08|VO-31|C|A15's own groups of trade states: one in the dashboard, one in the script for a person|DB-S038, SP-S121
 A08|VO-34|R|The trade review reads the table as recorded (VO-10)|RP-S053
 A08|XW-16|C|The check knows only the parts that report themselves|CL-S041, CL-S042

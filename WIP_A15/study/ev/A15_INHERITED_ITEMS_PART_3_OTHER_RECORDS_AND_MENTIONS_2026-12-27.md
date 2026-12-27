@@ -44,7 +44,7 @@ The conventions of part 1, section 0, apply; the numbering runs on.
 | 29 | A03 Q-41 | Ledger rows for a date | A15, A03 | MATCH; no register row | AUDIT L2268 | Re-read: both reports ask the store for these rows; the opening balance of the trade review comes from a query of its own, ordered by the time only (DTR L2169-2170) | RP-S067, RP-S086 | R |
 | 30 | A03 R-11 | On the interactive route the first session write stores the mode and broker chosen before the operator's mode … | A01, A03, A15 | ISSUE; AGREED (TG5) | AFR L471 | Re-read: the daily report and the dashboard show the mode that stands in the row | RP-S004, DB-S039 | R |
 | 31 | A03 R-26 | Control Tower connection | A15, A03 | MATCH; no register row | AUDIT L2632 | Re-read, as recorded | CT-S021, SP-S194 | R |
-| 32 | A03 R-27 | Control Tower index DDL | A15, A03 | MATCH; no register row | AUDIT L2633 | The index is made at every run before the test whether the run may write | CT-S009 | C |
+| 32 | A03 R-27 | Control Tower index DDL | A15, A03 | MATCH; no register row | AUDIT L2633 | Re-read: the index is asked for at every run, before the test whether the run may write | CT-S021 | C |
 | 33 | A03 R-28 | Aggregator write phase | A15 | MATCH; no register row | AUDIT L2634 | Re-read: all rows of a run in one commit; the message and the page follow after it | CT-S021 | R |
 | 34 | A03 R-29 | Findings DAO | A15 | MATCH; no register row | AUDIT L2635 | Re-read, as recorded | CT-S009, CT-S012 | R |
 | 35 | A03 R-30 | Trends, status and freshness rows | A15 | MATCH; no register row | AUDIT L2636 | Re-read: the last run of a day overwrites the status row | CT-S005 | R |
@@ -110,7 +110,7 @@ The conventions of part 1, section 0, apply; the numbering runs on.
 | 95 | A07 SX-01 | Four step inputs are always `None` on the live route: steps 1 and 3 always score 0.0 and steps 4 and 6 always … | A07, A05, A03, A15 | ISSUE; AGREED (batch 3) | AFR L1351 | A15's module works out two values of this kind for A18's records only | CL-S050, CL-S051 | C |
 | 96 | A07 EG-16 | Documentation points: the integrator EG14 names, EG2's two release reasons, EG7's step numbers, EG8's … | A07, A02, A15 | ISSUE (minor); AGREED (batch 5) | AFR L1417 | As SR-08 | CL-S042 | R |
 | 97 | A07 RP-04 | the order in which concurrent approved signals reach A06's entry throttle depends on A07's screening duration … | A06, A07, A09, A04, A03, A15 | UNKNOWN / NOT ESTABLISHED; no treatment | AFR L1423 | As SR-14 | CL-S026 | C |
-| 98 | A07 XS-05 | The unused, unreachable, partially wired, test-only and planned components across A07 (Q25): presence and code … | A07, A06, A03, A05, A15, A19, A18 | UNKNOWN / NOT ESTABLISHED, with FACT parts; no treatment | AFR L1436 | The client of row 30 stands ready; nothing answers it | DP-S081 | R |
+| 98 | A07 XS-05 | The unused, unreachable, partially wired, test-only and planned components across A07 (Q25): presence and code … | A07, A06, A03, A05, A15, A19, A18 | UNKNOWN / NOT ESTABLISHED, with FACT parts; no treatment | AFR L1436 | One of the parts named there is the dashboard's control client: it stands ready, and nothing answers it | DP-S081 | R |
 | 99 | A08 VO-31 | The terminal set and the outcome writes (A03 U-05's and U-59's A08 side) | A08, A03, A12, A15, A20 | MATCH; no register row | AUDIT L2002 | A15's own groups of trade states: one in the dashboard, one in the script for a person | DB-S038, SP-S121 | C |
 | 100 | A08 VO-34 | The table's readers: the prune (A03 U-10's A08 side), no A07 reader (A07 XS-12), and what the rows hold for the … | A08, A07, A12, A15, A03 | MATCH; no register row | AUDIT L2005 | The trade review reads the table as recorded (VO-10) | RP-S053 | R |
 | 101 | A08 XW-16 | A01 C37's remaining A08 side: the V1 block's failure route, and the V2 infrastructure block's fetcher … | A08, A01, A15 | MATCH; no register row | AUDIT L3276 | The check knows only the parts that report themselves | CL-S041, CL-S042 | C |
@@ -132,7 +132,7 @@ The conventions of part 1, section 0, apply; the numbering runs on.
 
 ### 5.1 The 9 rows that name A15 and stand in no other group
 
-The first seven name A15 as a reader of the record or of its subject, the last two as the topic of a neighbouring mechanism.
+Each names A15 as a reader of the record or as a neighbouring check, not as its owner or as the receiver of a handoff.
 
 | Item | Recorded finding (shortened) | Owner | Classification; status | Source | A15's side at the baseline | Statements | D |
 |---|---|---|---|---|---|---|---|
@@ -153,7 +153,7 @@ The first seven name A15 as a reader of the record or of its subject, the last t
 | Item | Recorded finding (shortened) | Classification; status | Source | Why the row names a file of A15, and A15's side | Statements |
 |---|---|---|---|---|---|
 | A02 K-28 | `smart_tgt.enabled`: the required master switch reaches no acting consumer | ISSUE; AGREED (T5 G1) | AFR L324 | The capacity page shows this switch, "off" when the key is missing | DB-S176 |
-| A03 H-12 | Redundant indexes | ISSUE; AGREED (TG4) | AFR L394 | Named for the tower's file that makes one further index of its own at each run (TWD L16-24) | – |
+| A03 H-12 | Redundant indexes | ISSUE; AGREED (TG4) | AFR L394 | Named for the tower's index, which the schema declares too (A03 R-27) | CT-S021 |
 | A03 Q-22 | Eight methods without a non-test caller, two of them with docstrings that describe a wiring that does not exist | ISSUE; AGREED (TG7) | AFR L456 | The header of the daily statistics names a program that does not exist | CL-S051 |
 | A03 Q-26 | runtime behaviour of the range | UNKNOWN / NOT ESTABLISHED; no treatment | AFR L460 | Runtime only; a screen of the dashboard is named as one reader | DB-S106 |
 | A03 Y-06 | `candles.ts` is written in different text forms under a text UNIQUE key | ISSUE; AGREED (TG6) | AFR L507 | The excursion run stores candles in the same text form as the daily script | SP-S163 |

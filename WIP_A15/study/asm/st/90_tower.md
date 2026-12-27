@@ -11,7 +11,7 @@
 | Settings | the settings files, loaded and checked in the run | BLOCK, WARN of the settings checker (A02) | ok, warn, critical |
 | Excursions | the newest run record, whatever its date | FAILED | ok, failed, not_run |
 | Candles, excursions, day end | rows of today | 15:40, 15:50, 16:00, each plus 15 minutes | OK, OVERDUE, MISSING |
-| Signals, orders, executions | rows of today | none before 15:30 | OK, MISSING |
+| Signals, orders, executions | rows of today | 15:30; before it nothing is judged | OK, MISSING |
 | Disk, copies, logs | the file system | 85 % and 95 %; growth 500 MB and 300 MB | findings |
 | Score and band | the open findings | weights 100, 50, 20, 5, 1; limits 50, 150, 300 | HEALTHY, WARNING, ATTENTION, CRITICAL |
 

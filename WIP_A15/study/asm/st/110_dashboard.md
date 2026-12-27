@@ -51,7 +51,7 @@
 |---|---|---|
 | view | all pages, for a logged-in person | DP file, section 1 |
 | ask for | a date, a period, filters, a detail; some controls have no effect | DP-S028, S033, S035, S042, S091 |
-| export | 16 addresses make a workbook, on 14 screens; one more sends a stored report while a switch is on (off in the settings). Three screens have a closed button without an address, screen 05 a button to an address that does not exist | DB-S108, S116, S221; DP-S038 |
+| export | 16 addresses make a workbook, one for each of 16 screens; one more sends a stored report while a switch is on (off in the settings). Three screens have a closed button without an address, screen 05 a button to an address that does not exist | DB-S108, S116, S221; DP-S038 |
 | trigger | five control actions on screen 17: pause entries, resume entries, stop trading, switch a strategy, change limits. No program of the snapshot receives them, and without an answer the page says that nothing was applied | DB-S109; DP-S081 |
 | close a position, "Sync Now" | buttons that are closed; the first only estimates a result | DP-S045, S048 |
 | acknowledge | nothing; findings of the tower are acknowledged by its command line only | CT-S008; DB-S063 |

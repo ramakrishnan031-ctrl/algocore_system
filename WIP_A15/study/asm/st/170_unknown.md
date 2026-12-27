@@ -14,7 +14,7 @@
 
 - The legacy texts say that all 22 screens were approved on pictures made on a local computer and that none was verified on the running system; the last line about it, of 02-Sep-2026, says that the new start of the dashboard's service is still owed (DP-S086, DP-S099).
 - Measurements of July and August 2026 on the machine stand in comments, tests and documents; they are quoted as such and never used as proof (for example DP-S118, DP-S055, DB-S128).
-- 23 documents and dated reports of A15 and eight texts outside it were read for this purpose (FI file, sections 3.1, 3.2 and FI-S013).
+- 23 documents and dated reports of A15 and nine texts outside it were read for this purpose (FI file, sections 3.1, 3.2 and FI-S013).
 
 ### 17.3 Sources of intent that are missing
 

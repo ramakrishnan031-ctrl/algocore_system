@@ -1,0 +1,44 @@
+# area | point | ids
+Reports | the verdict and the "100%" beside a broker check that never takes place; checks of the database against itself; a warning that stands in every report | RP-P001
+Reports | two bases and two calculations under one word: capital, win rate, "reached storage" | RP-P002, RP-P012
+Reports | substitutes that look like measured values, and words that no writer uses | RP-P003, RP-P013
+Reports | a list of sent alerts without an alert record | RP-P004
+Reports | the parts of the day, the word "Signals", the minimum score shown for every strategy | RP-P005, RP-P009
+Reports | more than one list of the states of a signal | RP-P006
+Reports | no heartbeat without a database; no test of the age of the inputs | RP-P007
+Reports | data called missing that the baseline stores; readers that still expect the retired report | RP-P008, RP-P011
+Reports | the account identifier in the workbooks (name and place only, D-07) | RP-P010
+Journal, list, excursions | CLOSED with or without CLOSED_MANUAL; a break-even as a loss | SP-P011
+Journal, list, excursions | outputs that nobody reads; promised removals that no job carries out | SP-P013
+Journal, list, excursions | what the run record of the excursions says about trades and candles that were missing | SP-P020
+Logs | records lost at the end of the program or at a full queue; scripts without a set-up | CL-P002 to CL-P004
+Logs | how long logs stay, against the texts | CL-P009
+Evidence, telemetry | the contract without a reader, its cost, its double count; the hash that leaves folders out; the list that nothing reads | CL-P005, CL-P006
+Evidence, telemetry | counts that no program reads; a head that names a missing file | CL-P007, CL-P008
+Model programs | the watchman: start, lines never seen, last group, the phrase that silences an alert | SP-P001
+Model programs | answers thrown away; inputs that are always empty; CLEAN without a comparison; heartbeats that do not tell a result from a fixed text | SP-P002 to SP-P005
+Probes, health, disk | the answers of the health endpoint and its start | SP-P006, SP-P014, SP-P015
+Probes, health, disk | what the probes do not see; an alarm marked as given before it is sent; one incident with two files; the lock | SP-P007, SP-P017
+Probes, health, disk | metrics that describe the wrong thing; a heartbeat under an unknown name; removals without a trace; a tool called read-only that writes | SP-P008 to SP-P010
+Probes, health, disk | dry runs that leave traces; readers that open the database for writing; the date of a time with a zone | SP-P016, SP-P018
+Probes, health, disk | green or clean beside an input that is missing | SP-P019
+System Manager | the soft kill that cannot act, "clean" with warnings, the order of its steps | SP-P012
+Control Tower | OK and HEALTHY after failed checks; the bands | CT-P002, CT-P003
+Control Tower | findings with a live figure; acknowledged findings whose severity rises | CT-P004, CT-P005
+Control Tower | exit codes that are not read; normal days with HIGH findings; the age of its sources | CT-P006 to CT-P009
+Control Tower | the finding about the logs, the size step, tables without a reader, comments, disk rules, the settings check | CT-P010 to CT-P015
+Dashboard, readers | questions that name the wrong column, copied settings, "trader alive", the last copy | DB-P003 to DB-P006
+Dashboard, readers | log lines cut at 2,000; days chosen in two ways; counts and joins; bases of the result | DB-P007 to DB-P013
+Dashboard, readers | an old settings copy as today's; two lists of severities; the stages; comments; two contradicting programs | DB-P014 to DB-P018
+Dashboard, services | exports and addresses; the control screen; keys that do not exist; tables without a writer | DB-P019 to DB-P028
+Dashboard, services | trade logs, pipeline, holidays, entry window, capital, periods, drawdown, settings screen | DB-P029 to DB-P036
+Dashboard, services | execution, slippage, live activity, holdings, health of strategies, limits against the engine's own rule | DB-P037 to DB-P044
+Dashboard, services | downloads, outdated texts, settings copies, the delivery switch, unused settings, the queue row, day-end checks, the address of the database, "Closed" | DB-P045 to DB-P053
+Dashboard, pages | sources of intent to read first; old values after a failed refresh; fixed "connected"; cut lists; dates from universal time | DP-P001 to DP-P005
+Dashboard, pages | "none today" from empty sources; silent strategies; controls without effect; legends; orders; refresh; screen 06 | DP-P006 to DP-P012
+Dashboard, pages | holdings; "TODAY" for any period; capital; settings; controls page; audit page | DP-P013 to DP-P019
+Dashboard, pages | unused parts, the hidden report list, outdated texts, "drawdown" | DP-P020 to DP-P022, DP-P031
+Dashboard, documents and tests | rulings against the snapshot, outdated limits, stored state against memory, thresholds, a report without an analysis, invented test tables, an OPEN QUESTION, the trial on live days | DP-P023 to DP-P030
+Whole topic | inherited items: search the closed records first, name the item, count no mechanism twice | PI-P001, PI-P002, PI-P005
+Whole topic | the dashboard's side of the delivery switches; the metrics before 05:30; UNKNOWN items stay UNKNOWN | PI-P003, PI-P004, PI-P006
+Whole topic | which source of intent is used where the design texts are missing | FI-P001

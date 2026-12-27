@@ -11,15 +11,15 @@
 | cause of a closure | A10, A12 | dashboard shows it; the trade review works out a kind of its own | the review does not read the stored cause (RP-S052, RP-S087; DB-S103) |
 | heartbeats and end marks | the jobs, by A16's helper | tower, System Manager, dashboard | three sets of rules: the tower takes any trace of the day except FAILED as seen; the System Manager looks for FAILED only; the dashboard calls a missing one PENDING (CT-S017, CT-S046; SP-S175; DB-S111) |
 | order numbers | A10 (broker's number), A11 (internal number) | orders page | the page joins the two by different numbers and finds nothing (DP-S039) |
-| severity | the severity of the project's error classes, the five words of the tower, other words in A14, the security monitor (A17) and the settings checker (A02) | tower, dashboard | the tower translates; the dashboard knows six other words, so HIGH, MEDIUM and LOW stay without a colour (CT-S003, DB-S065, DB-S158) |
-| time | mostly India time with `+05:30`; some without a zone | all | filters with SQLite's `DATE()` take the UTC date, others the stored text; four programs take the machine's own date (CL-S096, SP-S195, RP-S086, DB-S046, SP-S093, SP-S142, SP-S152) |
+| severity | the tower with five words; the security monitor (A17) and the settings checker (A02) with words of their own | tower, dashboard | the tower translates; the dashboard knows six other words, so HIGH, MEDIUM and LOW stay without a colour (CT-S003, DB-S065, DB-S158) |
+| time | mostly India time with `+05:30`; some without a zone | all | filters with SQLite's `DATE()` take the UTC date, others the stored text; three programs take the machine's own date (CL-S096, SP-S195, RP-S086, DB-S046; SP-S093, SP-S142, SP-S152) |
 | score and threshold | A07 | reports, journal, dashboard | with several rows for one signal the review and the dashboard take the highest, the journal the last one read (RP-S053, SP-S152, DB-S074) |
 
 ### 7.2 Records that are missing, doubled, misleading, cut or unread (question 8)
 
 This is a list of what the text shows, not of findings; the AUDIT decides what each point means.
 
-- **Dropped:** log records at a full queue or a failed write (CL-S012); INFO lines of scripts without a set-up of the log (CL-S094); evidence records of the class FAILED are written, a failed write leaves a line in a second file (CL-S027).
+- **Dropped:** log records at a full queue or a failed write (CL-S012); INFO lines of scripts without a set-up of the log (CL-S094); an evidence record whose writing fails; it leaves a line in a second file (CL-S027).
 - **Doubled:** a failed evidence write can be counted twice (CL-S032); a trade with two entry orders can stand twice on some screens (DB-S084); two alert files for one incident of the liveness probe (SP-S192).
 - **Overwritten:** every file of a day has a fixed name, so a second run replaces the workbook, the list, the tower's page and the System Manager's report (RP-S076, SP-S142, CT-S030, SP-S183).
 - **Cut without a sign:** the first or last 500 lines for the model programs (SP-S016, SP-S042); 2,000 lines of a log file on screen 15 (DB-S036, DP-S094); lists of 400, 500 or 2,000 rows on several screens (DB-S201, DP-S096).

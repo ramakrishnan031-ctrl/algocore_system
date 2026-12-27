@@ -108,7 +108,7 @@ add(parts2,"3.3","Tests (names below `ops_dashboard/tests/`)",lambda p:INFO[p]["
 add(parts2,"3.4","Listed only (full paths)",lambda p:True,short,"")
 assert len(used)==230 and no[0]==230
 # files of other topics
-OWN={"main.py":"A01","core/time_authority.py":"A01","core/market_windows.py":"A01","core/events.py":"A01","core/account_registry.py":"A01","core/config_loader.py":"A02","core/config_snapshotter.py":"A02","core/state_store.py":"A03","core/schema.sql":"A03","core/analytics_schema.sql":"A03","core/db_connect.py":"A03","config/cron_registry.yaml":"A16","deploy/cron/trading-system.cron":"A16","utils/cron_heartbeat.py":"A16","capital/kill_switch.py":"A13","orders/order_placer.py":"A10","orders/order_manager.py":"A10","orders/slippage_recorder.py":"A11","orders/eod_squareoff.py":"A12","orders/order_reconciler.py":"A12","run_tests.py":"A19"}
+OWN={"main.py":"A01","core/time_authority.py":"A01","core/market_windows.py":"A01","core/events.py":"A01","core/account_registry.py":"A01","core/config_loader.py":"A02","core/config_snapshotter.py":"A02","core/state_store.py":"A03","core/schema.sql":"A03","core/analytics_schema.sql":"A03","core/db_connect.py":"A03","config/cron_registry.yaml":"A16","deploy/cron/trading-system.cron":"A16","utils/cron_heartbeat.py":"A16","capital/kill_switch.py":"A13","orders/order_placer.py":"A10","orders/order_manager.py":"A10","orders/slippage_recorder.py":"A11","orders/eod_squareoff.py":"A12","orders/order_reconciler.py":"A12","run_tests.py":"A19","orders/cnc_gtt_monitor.py":"A11","orders/sl_breach_monitor.py":"A11"}
 def owner(p):
     if p in OWN: return OWN[p]
     for pre,o in (("config/","A02"),("alerts/","A14"),("broker/","A04"),("capital/","A09"),("signals/","A06"),("screening/","A07"),("tests/","A19")):
@@ -137,6 +137,8 @@ WHY={
 "main.py":"sets up the log, starts the health address, connects the recorder",
 "orders/eod_squareoff.py":"word of an event; how a failed close is found",
 "orders/order_manager.py":"writes the times and columns that pages read",
+"orders/cnc_gtt_monitor.py":"the one word that an exit by a broker trigger (GTT) leaves",
+"orders/sl_breach_monitor.py":"the word for the cause of a closure that it stores",
 "orders/order_placer.py":"the order path's own test of the spread, compared with a page",
 "orders/order_reconciler.py":"makes a logger with a name that LOG routes",
 "orders/slippage_recorder.py":"the one writer of the execution table",
@@ -144,6 +146,7 @@ WHY={
 "screening/entry_gate.py":"what the waiting states of a signal mean",
 "screening/secondary_screener.py":"hands decisions to the evidence recorder",
 "scripts/db_retention.py":"how long rows are kept",
+"scripts/eod_broker_reconcile.py":"writes two comparisons with the broker that the trade review calls missing",
 "scripts/fetch_daily_candles.py":"the form in which candle times are stored",
 "scripts/forward_shadow_record.py":"the only user of the daily statistics",
 "scripts/output_retention.py":"removes log files and outputs",
@@ -198,26 +201,30 @@ for p in sorted(got):
     io.append(f"| `{p}`{' ('+k+')' if k else ''} | {open(R+p,encoding='utf-8').read().count(chr(10)):,} | `{TREE[p][1][:8]}` | {owner(p)} | {join(got[p])} | {WHY[p]} | {wh} |")
 assert set(WHY)==set(got),(set(WHY)-set(got),set(got)-set(WHY))
 # second reading
-sr=["| File | Lines read again |","|---|---|"]; full_=[]; a2=t2=0
+sr=["| File | Lines read again |","|---|---|"]; full_=[]; tw=collections.Counter(); oth=[]
 for l in open(W+"tools/fi/second.txt"):
     if l.startswith("#") or "|" not in l: continue
     k,rg=[x.strip() for x in l.split("|",1)]
-    p=c.SH.get(k,k); nl=INFO[p]["lines"]
+    p=c.SH.get(k,k)
     if not rg: continue
-    if rg=="all": full_.append((k,nl)); a2+=nl; continue
-    rr=[tuple(int(x) for x in (r.split("-") if "-" in r else (r,r))) for r in rg.split(",")]
+    if p not in INFO: oth.append(p); continue          # files of other topics: their lines stand in section 4
+    nl=INFO[p]["lines"]; ct=INFO[p]["cat"]
+    if rg=="all": full_.append((k,nl)); tw[ct]+=nl; continue
+    rr=[tuple(int(x) for x in (r.split("-") if "-" in r else (r,r))) for r in rg.replace(" ","").split(",")]
     for a,b in rr: assert 1<=a<=b<=nl,(k,a,b,nl)
-    q=sum(b-a+1 for a,b in rr); a2+=q
-    sr.append(f"| {k} (`{os.path.basename(p)}`, {nl:,} lines) | {', '.join(f'L{a}-{b}' for a,b in rr)} |")
+    seen=set(); [seen.update(range(a,b+1)) for a,b in rr]; tw[ct]+=len(seen)
+    nm=f"{k} (`{os.path.basename(p)}`" if k!=p else f"`{p[len('ops_dashboard/'):]}`"
+    sr.append(f"| {nm}{', ' if k!=p else ' ('}{nl:,} lines) | {', '.join(f'L{a}' if a==b else f'L{a}-{b}' for a,b in rr)} |")
 sr.insert(2,f"| whole files | {', '.join(k for k,_ in full_)} |")
-second="\n".join(sr)+f"\n\nTogether {a2:,} of the {LN['FULL READ']:,} lines of the first category were read twice."
+a2=tw["FULL READ"]; a3=tw["PAGE/FUNCTIONAL READ"]; a4=sum(tw.values())-a2-a3
+second="\n".join(sr)+f"\n\nTogether {a2:,} of the {LN['FULL READ']:,} lines of the first category and {a3:,} of the {LN['PAGE/FUNCTIONAL READ']:,} lines of the pages were read twice; of documents and tests {a4:,} lines. Of the files of other topics (section 4), the schedule, the job registry and MAIN were read again at the cited places."
 # intent
 D="docs/audit/"
 INT=[
 ("Whole system, several subjects",["docs/SYSTEM_MAP.md","PATHS.md",D+"audit_05jul2026.md",D+"full_system_audit_04july2026.md",D+"audit_b_phase9_ops_phase10_security_16jul2026.md",D+"integrity_audit_2026.md","docs/MASTER_PENDING_01-Aug-2026.md","docs/crash_test_info_04jun2026.md","docs/chatgpt_project_clarification.md","UNPUSHED_LEDGER.md"]),
 ("Log files",["docs/locked_decisions.yaml","docs/v2_design_spec.md",D+"batch2_done_17jul2026.md","docs/symbol_logging_audit_2026-05-09.md","docs/architectural_audit_2026-06-01.md"]),
 ("Effect telemetry",[D+"effect_verification_contract_01aug2026.md",D+"effect_telemetry_phaseB_build_01aug2026.md","config/expected_managers.yaml",D+"flip_push_plan_04aug2026.md"]),
-("Reports, journal, lists, best and worst prices",["docs/report_data_contract.md","docs/web_claude/01_module_instructions/module_35_36_preflight_dailyreview.txt","docs/web_claude/01_module_instructions/module_40_daily_review_full_spec.txt","docs/web_claude/01_module_instructions/modules_38_39_40_final.txt",D+"daily_report_redesign_phase0_data_audit_30jun2026.md",D+"daily_report_classification_fix_18jul2026.md",D+"daily_report_ledger_order_25jul2026.md",D+"trade_review_txt_retirement_STOP_25jul2026.md",D+"silent_failure_gaps_2026-07-25.md",D+"batch3_done_17jul2026.md","docs/screened_stocks_csv_workflow.md",D+"mae_mfe_structure_13jul2026.md",D+"true_mfe_13jul2026.md","docs/slippage_intelligence.md","docs/phase_c_cutover_runbook.md"]),
+("Reports, journal, lists, best and worst prices",["docs/report_data_contract.md","docs/closure_source_contract.md","docs/web_claude/01_module_instructions/module_35_36_preflight_dailyreview.txt","docs/web_claude/01_module_instructions/module_40_daily_review_full_spec.txt","docs/web_claude/01_module_instructions/modules_38_39_40_final.txt",D+"daily_report_redesign_phase0_data_audit_30jun2026.md",D+"daily_report_classification_fix_18jul2026.md",D+"daily_report_ledger_order_25jul2026.md",D+"trade_review_txt_retirement_STOP_25jul2026.md",D+"silent_failure_gaps_2026-07-25.md",D+"batch3_done_17jul2026.md","docs/screened_stocks_csv_workflow.md",D+"mae_mfe_structure_13jul2026.md",D+"true_mfe_13jul2026.md","docs/slippage_intelligence.md","docs/phase_c_cutover_runbook.md"]),
 ("Control Tower",[D+"mk3_fk_enforcement_25jul2026.md",D+"alert_stream_fixes_26jul2026.md",D+"day_reconstruction_15jul2026.md"]),
 ("Dashboard",["docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md",D+"q9_gui_state_report_14jul2026.md",D+"opening_capital_double_count_25jul2026.md",D+"capital_snapshot_redirect_25jul2026.md",D+"capital_snapshot_verify_2026-07-25.md",D+"fixture_blindness_investigation_17jul2026.md",D+"approval_final_19aug/INDEX.md",D+"GUI_CLOSURE_PACK_19-Aug-2026.md",D+"GUI_CLOSURE_DECISION_MATRIX_19-Aug-2026.md",D+"GUI_FINAL_CLOSURE_19-Aug-2026.md",D+"GUI_LAYOUT_ASSURANCE_REVIEW_19-Aug-2026.md",D+"VISUAL_APPROVAL_LEDGER_19-Aug-2026.md"]),
 ("Programs that use a language model",["GEMINI.md",D+"gemini_watchman_alerts_21jul2026.md",D+"queue_items_decidable_25jul2026.md",D+"backup_retention_and_telegram_delivery_22jul2026.md",D+"eod_email_findings_06aug2026.md","docs/06_deployment_guide.md","docs/first_day_live_runbook.md"]),

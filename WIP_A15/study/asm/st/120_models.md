@@ -14,7 +14,7 @@
 | Weekly review `scripts/gemini_weekly_patterns.py` | Sunday 18:00 | the beginnings of the daily notes and reviews | a review | INFO |
 
 - FACT: all six start the same command-line tool through `scripts/agy_runner.py`, which tries a fixed list of models one after the other (SP-S030, SP-S031, SP-S033). The tool gets the whole environment of the calling program and runs without its permission questions (SP-S033; stated as a fact of the program only, D-07).
-- FACT, what leaves the machine: unchanged log lines (watchman, log review), the whole flow trace of the day (watchman), figures of trades (brief, coach) (SP-S015, SP-S016, SP-S048, SP-S052, SP-S061).
+- FACT, what is handed to the model tool: unchanged log lines (watchman, log review), the whole flow trace of the day (watchman), figures of trades (brief, coach) (SP-S015, SP-S016, SP-S048, SP-S052, SP-S061).
 
 ### 12.2 The watchman
 

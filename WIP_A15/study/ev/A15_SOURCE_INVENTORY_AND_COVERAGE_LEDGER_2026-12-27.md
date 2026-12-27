@@ -59,7 +59,7 @@
 | No. | File | Short name | Lines | Bytes | Defs | Last change | Blob | Category | What it is | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 12 | `agy_runner.py` | AGY | 245 | 7,854 | 13 + 0 | 11-Jun-2026 `f0181311` | `db5673ae` | FULL READ | common call of the model's command-line tool | SP 2.1 |
-| 13 | `capture_metrics_baseline.py` | CMB | 359 | 12,277 | 15 + 0 | 17-Jul-2026 `09ea7254` | `e926cc4a` | FULL READ | stores counters of the program and of the machine | SP 4.1 |
+| 13 | `capture_metrics_baseline.py` | CMB | 359 | 12,277 | 15 + 0 | 17-Jul-2026 `09ea7254` | `e926cc4a` | FULL READ | stores figures of the machine and of its own process | SP 4.1 |
 | 14 | `check_vm_state.py` | CVS | 202 | 8,276 | 0 + 0 | 03-Aug-2026 `38f8ab9c` | `b9f362ae` | FULL READ | state check by hand | SP 3.4 |
 | 15 | `disk_monitor.py` | DSK | 212 | 6,418 | 5 + 0 | 10-Jun-2026 `72b4ab01` | `054168b0` | FULL READ | measures the disk, warns, removes old logs | SP 4.2 |
 | 16 | `gemini_data_integrity_check.py` | GDI | 393 | 13,008 | 11 + 0 | 09-Sep-2026 `b6df768c` | `c3954120` | FULL READ | compares stored candles with the broker's | SP 2.6 |
@@ -70,7 +70,7 @@
 | 21 | `gemini_weekly_patterns.py` | GWP | 209 | 6,246 | 8 + 0 | 11-Jun-2026 `f0181311` | `8f1f5b03` | FULL READ | weekly review file | SP 2.7 |
 | 22 | `generate_screened_stocks_csv.py` | SCV | 357 | 13,497 | 7 + 0 | 15-Jul-2026 `795a417e` | `3e6b5896` | FULL READ | list of the symbols screened today | SP 5.1 |
 | 23 | `healthcheck_server.py` | HCS | 326 | 14,364 | 8 + 0 | 25-Jul-2026 `a70793be` | `c094b5eb` | FULL READ | health address inside the trading program | SP 3.1 |
-| 24 | `liveness_probe.py` | LVP | 313 | 15,115 | 8 + 0 | 09-Sep-2026 `28469888` | `35be05bf` | FULL READ | asks from outside whether the program answers | SP 3.2 |
+| 24 | `liveness_probe.py` | LVP | 313 | 15,115 | 8 + 0 | 09-Sep-2026 `28469888` | `35be05bf` | FULL READ | asks the service manager whether the trading unit is active | SP 3.2 |
 | 25 | `monitoring_canary.py` | CAN | 354 | 17,226 | 15 + 0 | 09-Sep-2026 `28469888` | `b2c1c768` | FULL READ | daily self-test of the ways of an alert | SP 3.3 |
 | 26 | `reconstruct_excursions.py` | RXC | 538 | 24,912 | 16 + 0 | 09-Sep-2026 `b6df768c` | `056a1577` | FULL READ | best and worst price during a trade | SP 5.3 |
 | 27 | `system_manager.py` | SYM | 1,355 | 65,628 | 43 + 1 | 09-Sep-2026 `b6df768c` | `04e776e6` | FULL READ | cross-check of the whole day at 18:45 | SP 6 |
@@ -245,7 +245,7 @@
 | 149 | `test_api_contract.py` | Python | 169 | 7,620 | 17-Jul-2026 `f10b2f1e` | `347e90bb` | TEST-INTENT READ | addresses and their fields; refusal without a login; 14 tests | DP-S132 |
 | 150 | `test_auth.py` | Python | 155 | 6,836 | 17-Jul-2026 `c8d3621a` | `8a7f18ff` | TEST-INTENT READ | login (names and places only); 11 tests | DP-S132 |
 | 151 | `test_b1_typography_floor.py` | Python | 171 | 8,395 | 19-Aug-2026 `aaf083d3` | `831970b5` | TEST-INTENT READ | smallest letter size; 6 tests | DP-S133 |
-| 152 | `test_b3_b4_spec_decisions.py` | Python | 175 | 9,648 | 19-Aug-2026 `d42e535b` | `256b25dc` | TEST-INTENT READ | two open questions of the page plan; 8 tests | DP-S134 |
+| 152 | `test_b3_b4_spec_decisions.py` | Python | 175 | 9,648 | 19-Aug-2026 `d42e535b` | `256b25dc` | TEST-INTENT READ | two points of the page plan: one confirmed (B4), one blocked (B3); 8 tests | DP-S134 |
 | 153 | `test_capacity.py` | Python | 128 | 5,162 | 25-Jul-2026 `a70793be` | `b4d96f47` | TEST-INTENT READ | limits; 14 tests | DP-S133 |
 | 154 | `test_closure_screens04_08.py` | Python | 346 | 19,587 | 19-Aug-2026 `aaf083d3` | `3e490680` | TEST-INTENT READ | closing checks of screens 04 to 08; 22 tests | DP-S134 |
 | 155 | `test_db_reader.py` | Python | 132 | 6,224 | 25-Jul-2026 `a70793be` | `3e645f08` | TEST-INTENT READ | reader of the database; 13 tests | DP-S133 |
@@ -332,7 +332,7 @@
 
 ## 4. Files of other topics: the fragments read and why
 
-- FI-S010 FACT: the table lists the 41 program, settings, schedule and database files of other topics that the CL, RP, SP, CT, DB and DP files cite by line. No file changes its owner. "Lines cited" joins ranges with at most seven lines between them. Owners are those of the index and its Appendix A.
+- FI-S010 FACT: the table lists the 44 program, settings, schedule and database files of other topics that the CL, RP, SP, CT, DB and DP files cite by line. No file changes its owner. "Lines cited" joins ranges with at most seven lines between them. Owners are those of the index and its Appendix A.
 
 | File | Lines | Blob | Owner | Lines cited | Why it matters for A15 | Where |
 |---|---|---|---|---|---|---|
@@ -343,27 +343,30 @@
 | `capital/kill_switch.py` | 2,151 | `3eb2ece0` | A13 | L315-328, L470 | clears an old stop at the start; word of an event | SP 6; DB2 5.2 |
 | `capital/position_sizer.py` | 822 | `f92eace8` | A09 | L374-384 | the engine's own limit, compared with the pages | DB2 7.2 |
 | `capital/risk_engine.py` | 839 | `27af699b` | A09 | L327-336, L345-350, L545-618, L652-682, L692-722 | the engine's own limits, compared with the pages | DB2 7.2, 9 |
-| `config/cron_registry.yaml` (REG) | 767 | `42ff6381` | A16 | L183-197, L212-229, L292-305, L320-358, L374-388, L424-438, L516-589, L603-617, L641-698, L713-740 | declared jobs and their marks (critical, monitored) | RP 1, 2.1; SP 2.3, 2.4, 2.5, 2.6, 2.7, 3.2, 3.3, 4.1, 4.2, 5.1, 5.2, 5.3, 6; CT 2 |
+| `config/cron_registry.yaml` (REG) | 767 | `42ff6381` | A16 | L183-197, L212-229, L292-305, L320-358, L374-388, L424-452, L485-498, L516-589, L603-617, L641-698, L713-740 | declared jobs and their marks (critical, monitored) | RP 1, 2.1, 2.4; SP 2.3, 2.4, 2.5, 2.6, 2.7, 3.2, 3.3, 4.1, 4.2, 5.1, 5.2, 5.3, 6; CT 2 |
 | `config/scoring_weights.yaml` | 44 | `e9d6ede4` | A02 | L22, L39 | the least score; the mode of the V3 gate | CL 2; DB2 4 |
-| `config/system_config.yaml` | 753 | `bf742ae5` | A02 | L28, L47-49, L142-155, L386-387, L573-574, L608-609, L648-700 | settings that pages and services show | DB1 1.1; DB2 2.3, 4; DP1 6.4 |
+| `config/system_config.yaml` | 753 | `bf742ae5` | A02 | L28, L47-49, L142-155, L386-387, L477-479, L573-574, L608-609, L648-700 | settings that pages and services show | RP 2.4; DB1 1.1; DB2 2.3, 4; DP1 6.4 |
 | `core/account_registry.py` | 360 | `d2bdc836` | A01 | L277-318 | the account label in the evidence records | CL 2 |
 | `core/config_loader.py` | 2,516 | `8635bca7` | A02 | L2420-2450 | what a stored copy of the settings holds | DB2 7.2 |
 | `core/config_snapshotter.py` | 217 | `3bb8ce1d` | A02 | L115-133, L189-200 | when a copy of the settings is stored, and its hash | DB2 5.1, 7.2 |
 | `core/events.py` | 365 | `6511bc40` | A01 | L94 | the number in the fill event | DP1 4.4 |
 | `core/market_windows.py` | 333 | `25625e8c` | A01 | L263-266 | the watchman's window | SP 2.2 |
-| `core/schema.sql` | 1,654 | `b46d7489` | A03 | L148-152, L315-368, L518-531, L824-836, L933-943, L1071, L1377-1471, L1610 | tables, columns and state words that A15's programs read or write | SP 2.4, 5.2; CT 3, 5, 6; DB1 4.5, 4.8; DB2 7.3; DP1 4.4, 8; DP2 3 |
-| `core/state_store.py` | 3,355 | `11866117` | A03 | L639-656, L734-756, L879-893, L972-998, L1165, L1338, L1397, L2588-2680, L2748-2790, L3194-3215 | the store's own queries, compared with those of A15 | RP 2.1, 2.4; SP 6; CT 3.1; DB1 4.2, 4.4; DB2 9 |
-| `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L15-49, L69-97, L111-148 | the declared times of the jobs; what removes files | CL 2, 7; RP 1, 2.1; SP 2.3, 2.4, 2.5, 2.6, 2.7, 4.1, 4.2, 5.1, 5.2, 5.3, 6; CT 2, 3.1; DB2 2.3, 2.6 |
-| `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L1661, L2178, L2260, L3002, L3131, L3257-3279, L3297, L3622, L4066-4082 | sets up the log, starts the health address, connects the recorder | CL 1, 2, 3; SP 1, 3.1, 6 |
+| `core/schema.sql` | 1,654 | `b46d7489` | A03 | L148-161, L241-250, L315-368, L518-531, L571, L824-836, L933-943, L1071, L1377-1471, L1610 | tables, columns and state words that A15's programs read or write | RP 2.2; SP 2.4, 3.2, 3.4, 5.2; CT 3, 5, 6; DB1 4.5, 4.8; DB2 7.3; DP1 4.4, 8; DP2 3 |
+| `core/state_store.py` | 3,355 | `11866117` | A03 | L549-562, L639-656, L734-756, L879-893, L972-998, L1165, L1338, L1397, L1772-1792, L1815, L2132-2144, L2423, L2588-2680, L2748-2790, L3194-3215 | the store's own queries, compared with those of A15 | RP 2.1, 2.2, 2.4, 2.7; SP 5.2, 5.3, 6; CT 3.1; DB1 4.2, 4.4; DB2 9 |
+| `deploy/cron/trading-system.cron` (CRON) | 151 | `f8399b40` | A16 | L15-49, L69-97, L106-148 | the declared times of the jobs; what removes files | CL 2, 7; RP 1, 2.1, 2.4; SP 2.3, 2.4, 2.5, 2.6, 2.7, 4.1, 4.2, 5.1, 5.2, 5.3, 6; CT 2, 3.1; DB2 2.3, 2.6 |
+| `main.py` (MAIN) | 4,293 | `445fb0d8` | A01 | L1661, L2178, L2260, L3002, L3131, L3257-3279, L3297, L3622, L3927-3944, L4066-4082 | sets up the log, starts the health address, connects the recorder | CL 1, 2, 3; SP 1, 2.6, 3.1, 6 |
+| `orders/cnc_gtt_monitor.py` | 753 | `b08eaaae` | A11 | L506-528 | the one word that an exit by a broker trigger (GTT) leaves | RP 2.2 |
 | `orders/eod_squareoff.py` | 1,887 | `54f6cd62` | A12 | L894-898, L1848 | word of an event; how a failed close is found | DB2 5.2, 7.3 |
-| `orders/order_manager.py` | 769 | `978d2135` | A10 | L454-502, L726-755 | writes the times and columns that pages read | DB2 2.5, 7.3 |
+| `orders/order_manager.py` | 769 | `978d2135` | A10 | L95-97, L454-502, L617-658, L726-755 | writes the times and columns that pages read | RP 2.2, 2.7; DB2 2.5, 7.3 |
 | `orders/order_placer.py` | 4,706 | `e3a60290` | A10 | L325-361, L387-389 | the order path's own test of the spread, compared with a page | DB2 7.4; DP1 6.4 |
 | `orders/order_reconciler.py` | 4,621 | `beef3e15` | A12 | L277 | makes a logger with a name that LOG routes | CL 1 |
+| `orders/sl_breach_monitor.py` | 295 | `01c29e77` | A11 | L261 | the word for the cause of a closure that it stores | RP 2.7 |
 | `orders/slippage_recorder.py` | 299 | `19d1b6c2` | A11 | L119-149 | the one writer of the execution table | DB2 7.3; DP1 4.4 |
 | `run_tests.py` | 21 | `93fb0bc8` | A19 | L18 | which tests the declared run takes | DP2 3 |
 | `screening/entry_gate.py` | 537 | `46b17317` | A07 | L295-312, L501-506 | what the waiting states of a signal mean | DB2 5.4 |
 | `screening/secondary_screener.py` | 705 | `b6f8ff72` | A07 | L650, L676-692 | hands decisions to the evidence recorder | CL 2 |
 | `scripts/db_retention.py` | 230 | `3de2dded` | A03 | L59-69 | how long rows are kept | DB2 5.4 |
+| `scripts/eod_broker_reconcile.py` | 478 | `266cac23` | A12 | L288-312 | writes two comparisons with the broker that the trade review calls missing | RP 2.4 |
 | `scripts/fetch_daily_candles.py` | 346 | `4a149615` | A05 | L193, L313 | the form in which candle times are stored | SP 2.6 |
 | `scripts/forward_shadow_record.py` | 306 | `6c57c0e1` | A18 | L132, L213 | the only user of the daily statistics | CL 4 |
 | `scripts/output_retention.py` | 315 | `e11baf33` | A03 | L10-18, L56-65, L108-110 | removes log files and outputs | CL 7; RP 4 |
@@ -374,52 +377,97 @@
 | `scripts/preflight/checks/signals.py` | 89 | `1a0d5d57` | A20 | L45-82 | reads the counters of the health address | SP 3.1 |
 | `scripts/preflight/orchestrator.py` | 241 | `55b937f8` | A20 | L211-231 | writes a marker file and a report | DB2 5.2 |
 | `scripts/reconcile_positions.py` | 454 | `a790550c` | A12 | L158, L244-298 | the one writer of the table behind screen 22 | DB2 8.2 |
-| `signals/signal_processor.py` | 2,703 | `7fab0a02` | A06 | L443, L582-612, L683-738, L1202, L1427, L1586, L1663, L1716, L2241, L2319, L2543, L2599 | hands decisions to the evidence recorder; its counters | CL 2; SP 3.1 |
+| `signals/signal_processor.py` | 2,703 | `7fab0a02` | A06 | L443, L582-612, L683-738, L1202, L1238, L1427, L1586, L1663, L1683, L1716, L2241, L2319, L2345, L2543, L2599 | hands decisions to the evidence recorder; its counters | CL 2; SP 3.1, 5.1 |
 | `signals/webhook_receiver.py` | 1,207 | `0f15a0ab` | A06 | L364, L387-406, L677, L959 | addresses that answer to the dashboard; form of a stored time | SP 3.4; DB2 6; DP1 6.5 |
 | `utils/cron_heartbeat.py` | 209 | `f6819c0d` | A16 | L56-95, L176-209 | writes the heartbeat of a job | CT 3 |
 
 - FI-S011 FACT: many statements rest on a text search over the whole baseline (who calls, writes or reads something). Files that such a search only named are not listed here. The inherited-items ledger (PI) quotes earlier approved records; the lines it names are lines of those records.
-- FI-S013 FACT: eight legacy texts that are not files of A15 are cited by line as HISTORICAL: `PATHS.md` (L14); `UNPUSHED_LEDGER.md` (L502-3489, L1580-1586, L1587-1591, L1592-1596, L2909-2929, L3087-3099, L3354-3560, L3451); `docs/SYSTEM_MAP.md` (L316, L338); `docs/audit/VISUAL_APPROVAL_LEDGER_19-Aug-2026.md` (L510-518, L520-524); `docs/audit/audit_05jul2026.md` (L169, L235, L265, L310); `docs/audit/sweep_done_17jul2026.md` (L244); `docs/audit/telegram_token_shadow_investigation_03jul2026.md` (L18); `docs/locked_decisions.yaml` (L801-803).
+- FI-S013 FACT: nine legacy texts that are not files of A15 are cited by line as HISTORICAL: `PATHS.md` (L14); `UNPUSHED_LEDGER.md` (L502-3489, L1580-1586, L1587-1591, L1592-1596, L2909-2929, L3087-3099, L3354-3560, L3451); `docs/SYSTEM_MAP.md` (L316, L338); `docs/audit/VISUAL_APPROVAL_LEDGER_19-Aug-2026.md` (L510-518, L520-524); `docs/audit/audit_05jul2026.md` (L169, L235, L265, L310); `docs/audit/sweep_done_17jul2026.md` (L244); `docs/audit/telegram_token_shadow_investigation_03jul2026.md` (L18); `docs/locked_decisions.yaml` (L801-803); `docs/report_data_contract.md` (L166-170, L184-185, L385-390).
 - FI-S012 FACT: things that A15's programs write or read when they are run, none of which is in the repository: the two databases, the log files, the evidence files, the workbooks, the journals and lists of the day, the notes of the watchman and the reviews of the model, the reports of the System Manager, the marks of the disk monitor and of the canary, and the dashboard's own local settings file.
 
 ## 5. What was read a second time
 
-- FI-S020 FACT: Claude worked alone (D-76, D4). After the evidence files were written, parts of the programs were read again and compared with the text. The table names the lines. What it does not name was read in full once, and its statements were checked by script only (line numbers exist, quoted words stand at the named place, table and column names exist in the schema).
+- FI-S020 FACT: Claude worked alone (D-76, D4). After the eight evidence files of the reading parts were written, every statement in them was compared with the lines that it cites, and whole programs or longer parts were read again. The table names those longer parts. What it does not name was read in full once, and only the cited lines a second time. Statements that rest on a search or a count over many files were not counted again.
 
 | File | Lines read again |
 |---|---|
-| whole files | ETL, DST, WMU, OPS, TWI, TWN, TWA, TWF, TWR, TWD, TWZ, TWK, TWV, TWH, TWT, TWM, TWC, DCC, DMC |
-| LOG (`logger.py`, 472 lines) | L233-262, L354-472 |
-| EVC (`evidence_contract.py`, 700 lines) | L1-26, L60-300, L380-700 |
-| DTR (`daily_trade_review.py`, 2,924 lines) | L190-262, L380-562, L1000-1101, L2005-2230, L2407-2482 |
-| DRP (`daily_report.py`, 1,946 lines) | L700-716 |
-| WMN (`gemini_watchman.py`, 388 lines) | L244-252, L262-360 |
-| GLR (`gemini_log_review.py`, 341 lines) | L262-296 |
-| GPB (`gemini_premarket_brief.py`, 309 lines) | L122-140 |
-| GWP (`gemini_weekly_patterns.py`, 209 lines) | L94-118, L148-160 |
-| HCS (`healthcheck_server.py`, 326 lines) | L28-326 |
-| LVP (`liveness_probe.py`, 313 lines) | L134-157, L195-312 |
-| CAN (`monitoring_canary.py`, 354 lines) | L75-354 |
-| CMB (`capture_metrics_baseline.py`, 359 lines) | L257-312 |
-| DSK (`disk_monitor.py`, 212 lines) | L113-172 |
-| TRJ (`trade_journal.py`, 180 lines) | L146-180 |
-| RXC (`reconstruct_excursions.py`, 538 lines) | L336-516 |
-| SCV (`generate_screened_stocks_csv.py`, 357 lines) | L1-20, L176-190 |
-| SYM (`system_manager.py`, 1,355 lines) | L92-182, L232-297, L380-440, L693-746, L905-945, L985-1015, L1112-1252, L1300-1351 |
-| DAP (`app.py`, 332 lines) | L266-312 |
-| DCR (`config_reader.py`, 336 lines) | L52-92, L286-312 |
-| DBR (`db_reader.py`, 4,205 lines) | L18-58, L350-360, L655-684, L962-979, L1024-1037 |
-| AAN (`analytics.py`, 240 lines) | L150-226 |
-| VCO (`controls.py`, 403 lines) | L215-300 |
-| VOP (`operations.py`, 145 lines) | L1-71 |
-| VCA (`capacity.py`, 327 lines) | L124-310 |
-| VTL (`trade_logs.py`, 792 lines) | L160-230, L580-602, L672-719 |
-| VSL (`system_logs.py`, 632 lines) | L70-106, L205-232 |
-| VAU (`audit.py`, 732 lines) | L270-290 |
-| VCV (`config_view.py`, 973 lines) | L1-24, L100-145, L640-700 |
-| VSH (`system_health.py`, 1,124 lines) | L500-560 |
+| whole files | ETL, DST, WMU, DTR, SST, AGY, WMN, GLR, GPB, GWP, HCS, LVP, CAN, CMB, DSK, TRJ, RXC, SCV, SYM, OPS, TWI, TWN, TWA, TWF, TWR, TWD, TWZ, TWK, TWV, TWH, TWT, TWM, TWC, DCC, GTC, GDI, CVS, DAP, DAU, DGC, DMC, DCR, DHR, DLR, DBR |
+| LOG (`logger.py`, 472 lines) | L9-30, L69-104, L120-338, L341-472 |
+| EVC (`evidence_contract.py`, 700 lines) | L1-360, L380-700 |
+| DRP (`daily_report.py`, 1,946 lines) | L4-24, L49, L53, L83, L120-210, L337-404, L411-666, L673-792, L799-1046, L1053-1226, L1233-1370, L1377-1492, L1499-1769, L1822-1930 |
+| AAN (`analytics.py`, 240 lines) | L5-7, L31-100, L103-127, L130-240 |
+| VCO (`controls.py`, 403 lines) | L56-338 |
+| VOP (`operations.py`, 145 lines) | L1-71, L77-145 |
+| VCA (`capacity.py`, 327 lines) | L100-327 |
+| VTL (`trade_logs.py`, 792 lines) | L160-230, L290-292, L358-388, L411, L414, L417-420, L553-602, L659-664, L666-719 |
+| VSL (`system_logs.py`, 632 lines) | L14-17, L46-59, L70-106, L205-232, L322-324, L329, L345-347, L356-357, L366-370, L403, L435-438, L443-463, L529-535, L594-610 |
+| VAU (`audit.py`, 732 lines) | L24-27, L69-94, L97-108, L270-290, L314-320, L374, L390, L436-463, L479-500, L510, L559, L603, L606-619 |
+| VCV (`config_view.py`, 973 lines) | L1-53, L56-62, L100-147, L357-361, L496-510, L640-700, L712-718, L747, L758, L804-805, L825-832 |
+| VSH (`system_health.py`, 1,124 lines) | L32-44, L69-71, L90-92, L115-117, L333-361, L368-445, L451-627, L630-653, L682-693, L696-713, L723-729, L818-873, L912, L989-1006, L1032-1124 |
+| VHE (`strategy_health.py`, 610 lines) | L118-215, L340-362, L481-482, L529-531, L535-574 |
+| VPS (`pipeline_state.py`, 154 lines) | L11-16, L60-154 |
+| VST (`strategy_tower.py`, 482 lines) | L40-300 |
+| VSR (`strategy_ranking.py`, 435 lines) | L60-240, L346-357 |
+| AOP (`operations.py`, 136 lines) | L4, L23-25, L28-87, L92-108, L113-125, L130-136 |
+| VLA (`live_activity.py`, 1,228 lines) | L186, L233, L236, L250-256, L313-346, L521-525, L547, L571, L599-627, L653-664, L1053-1056, L1145, L1151-1159, L1180-1183 |
+| AA2 (`analytics2.py`, 690 lines) | L44-64, L68, L71-77, L80-85, L88-93, L96-101, L104-114, L117-124, L129-148, L177-183, L188-203, L234-240, L245-260, L282-285, L290-302, L324-328, L333-345, L350-360, L381-387, L392-405, L410-420, L443-447, L452-465, L470-479, L498-504, L509-519, L541-547, L552-563, L586-591, L596-606, L628-634, L639-651, L671-676, L681-690 |
+| ACA (`capacity.py`, 16 lines) | L14-16 |
+| ADB (`dashboard.py`, 53 lines) | L20-53 |
+| APL (`pipeline.py`, 16 lines) | L14-16 |
+| ARC (`risk_capital.py`, 341 lines) | L25-65, L68-93, L108-171, L174-302, L305-321, L324-341 |
+| AST (`strategies.py`, 57 lines) | L6, L21-23, L28-33, L38-57 |
+| ASY (`system.py`, 141 lines) | L28-52, L55-67, L70, L72-99, L104-122, L127-141 |
+| ATR (`trading.py`, 613 lines) | L32-85, L90-102, L105-136, L141-169, L174-181, L203-220, L223-238, L263-264, L276-302, L320, L332-368, L378, L381-393, L473-474, L480-542, L571, L579-613 |
+| VSB (`summary_bar.py`, 62 lines) | L17-62 |
+| VFR (`freshness.py`, 187 lines) | L5 |
+| VAP (`analytics_period.py`, 665 lines) | L177-187, L243-271, L274-288, L291-304, L500-599, L605-640 |
+| VSC (`strategy_score.py`, 108 lines) | L38-50, L53-108 |
+| VEA (`execution_analytics.py`, 929 lines) | L27, L99-100, L172-192, L352-361, L591-636, L732, L775-784 |
+| VSA (`slippage_analytics.py`, 638 lines) | L134-150, L153-173, L468-482, L493-497 |
+| VHO (`holdings.py`, 770 lines) | L22-33, L97-102, L141-147, L150-155, L214-227, L261-265, L296-298, L576-597, L600-611 |
+| VSN (`scanner_attribution.py`, 748 lines) | L122-123, L125-128, L130-149, L171, L270-272, L301-303, L345-362, L482-495, L550-552, L562-574 |
+| `frontend/templates/positions.html` (1,011 lines) | L378-379, L547-549, L596-608, L688-698, L727-731, L765-768, L849, L861-868 |
+| `frontend/templates/trade_explorer.html` (1,146 lines) | L48-53, L422-440, L447-448, L637-638, L672-679 |
+| `frontend/templates/services.html` (796 lines) | L182, L297-311, L316-337, L481, L627, L639-655, L676-677 |
+| `tests/test_screen12_system_health.py` (1,151 lines) | L312-320 |
+| `frontend/templates/components.html` (223 lines) | L166-168 |
+| `docs/G5_REDESIGN_PHASE_B.md` (447 lines) | L373 |
+| `frontend/templates/controls.html` (676 lines) | L11, L38-44, L100-103, L125, L141, L197-200, L247, L265, L452, L459, L577-598, L611-622 |
+| `tests/test_capacity.py` (128 lines) | L51-53, L56, L120 |
+| `docs/G2a_capacity_inventory.md` (295 lines) | L278 |
+| `frontend/templates/base.html` (235 lines) | L45, L149 |
+| `frontend/templates/execution.html` (903 lines) | L57, L462, L537-541, L608, L632-633 |
+| `frontend/templates/slippage.html` (729 lines) | L453, L533 |
+| `frontend/templates/holdings.html` (829 lines) | L15-20, L470-476, L481-483, L515, L616-618, L655-672, L734-739 |
+| `frontend/templates/scanner_attribution.html` (814 lines) | L11-25, L437-440, L478 |
+| `frontend/templates/strategy_health.html` (780 lines) | L332-365, L480 |
+| `frontend/templates/strategy_ranking.html` (522 lines) | L306 |
+| `frontend/templates/capital_risk.html` (1,004 lines) | L212, L242, L354, L541-543, L565, L595-597, L702-712, L734-745, L809-813, L901-903, L924-937 |
+| `frontend/templates/audit.html` (771 lines) | L117, L237-245, L424, L469-501, L507-517 |
+| `frontend/templates/trade_logs.html` (839 lines) | L579-586, L588-592, L663-665 |
+| `frontend/templates/logs.html` (773 lines) | L556-559, L563-567, L609-616, L669-672 |
+| `frontend/templates/pnl_analytics.html` (765 lines) | L376, L527-529 |
+| `frontend/templates/dashboard.html` (427 lines) | L78, L103-105, L211-228, L231-233, L323, L363-378 |
+| `frontend/templates/capacity.html` (72 lines) | L22 |
+| `frontend/templates/strategies.html` (580 lines) | L8-9, L44-53, L116-123, L138-143, L260-265, L271-275, L308, L319-326, L330-335, L338-344, L354-356, L476, L546 |
+| `frontend/templates/signals.html` (616 lines) | L50-56, L123, L198-201, L269, L289-293, L353-355, L401-416, L492, L545-548 |
+| `frontend/templates/orders.html` (650 lines) | L286-287, L399, L401-409, L436, L438, L490-493, L561-577, L614-617 |
+| `frontend/templates/live_activity.html` (898 lines) | L41, L299-301, L450-452, L486-501, L645-654, L813-819, L831-837 |
+| `frontend/templates/config.html` (678 lines) | L61-64, L290-292, L505 |
+| `frontend/templates/reports.html` (35 lines) | L19 |
+| `frontend/templates/risk.html` (51 lines) | L42-47 |
+| `frontend/templates/pnl.html` (102 lines) | L31, L47-48 |
+| `docs/redesign/01_login_asset_spec.md` (169 lines) | L36-42 |
+| `docs/redesign/01_login_gap.md` (85 lines) | L8-18 |
+| `docs/redesign/04_signals_asset_spec.md` (170 lines) | L33-68 |
+| `tests/test_g5a_components.py` (144 lines) | L1 |
+| `tests/test_b3_b4_spec_decisions.py` (175 lines) | L33-60 |
+| `tests/test_closure_screens04_08.py` (346 lines) | L314 |
+| `tests/test_screen21_scanner_attribution.py` (1,133 lines) | L281 |
+| `frontend/templates/login.html` (145 lines) | L120 |
+| `tests/test_isolation.py` (103 lines) | L80 |
 
-Together 6,244 of the 35,295 lines of the first category were read twice.
+Together 24,889 of the 35,295 lines of the first category and 721 of the 17,487 lines of the pages were read twice; of documents and tests 102 lines. Of the files of other topics (section 4), the schedule, the job registry and MAIN were read again at the cited places.
 
 ## 6. Not opened
 
@@ -439,7 +487,7 @@ Together 6,244 of the 35,295 lines of the first category were read twice.
 | Whole system, several subjects | `docs/SYSTEM_MAP.md` (2,065); `PATHS.md` (655); `docs/audit/audit_05jul2026.md` (820); `docs/audit/full_system_audit_04july2026.md` (274); `docs/audit/audit_b_phase9_ops_phase10_security_16jul2026.md` (364); `docs/audit/integrity_audit_2026.md` (4,593); `docs/MASTER_PENDING_01-Aug-2026.md` (2,476); `docs/crash_test_info_04jun2026.md` (1,005); `docs/chatgpt_project_clarification.md` (549); `UNPUSHED_LEDGER.md` (3,590) |
 | Log files | `docs/locked_decisions.yaml` (3,074); `docs/v2_design_spec.md` (909); `docs/audit/batch2_done_17jul2026.md` (308); `docs/symbol_logging_audit_2026-05-09.md` (315); `docs/architectural_audit_2026-06-01.md` (489) |
 | Effect telemetry | `docs/audit/effect_verification_contract_01aug2026.md` (323); `docs/audit/effect_telemetry_phaseB_build_01aug2026.md` (166); `config/expected_managers.yaml` (386); `docs/audit/flip_push_plan_04aug2026.md` (296) |
-| Reports, journal, lists, best and worst prices | `docs/report_data_contract.md` (438); `docs/web_claude/01_module_instructions/module_35_36_preflight_dailyreview.txt` (264); `docs/web_claude/01_module_instructions/module_40_daily_review_full_spec.txt` (264); `docs/web_claude/01_module_instructions/modules_38_39_40_final.txt` (531); `docs/audit/daily_report_redesign_phase0_data_audit_30jun2026.md` (239); `docs/audit/daily_report_classification_fix_18jul2026.md` (338); `docs/audit/daily_report_ledger_order_25jul2026.md` (97); `docs/audit/trade_review_txt_retirement_STOP_25jul2026.md` (87); `docs/audit/silent_failure_gaps_2026-07-25.md` (221); `docs/audit/batch3_done_17jul2026.md` (328); `docs/screened_stocks_csv_workflow.md` (144); `docs/audit/mae_mfe_structure_13jul2026.md` (60); `docs/audit/true_mfe_13jul2026.md` (85); `docs/slippage_intelligence.md` (79); `docs/phase_c_cutover_runbook.md` (144) |
+| Reports, journal, lists, best and worst prices | `docs/report_data_contract.md` (438); `docs/closure_source_contract.md` (123); `docs/web_claude/01_module_instructions/module_35_36_preflight_dailyreview.txt` (264); `docs/web_claude/01_module_instructions/module_40_daily_review_full_spec.txt` (264); `docs/web_claude/01_module_instructions/modules_38_39_40_final.txt` (531); `docs/audit/daily_report_redesign_phase0_data_audit_30jun2026.md` (239); `docs/audit/daily_report_classification_fix_18jul2026.md` (338); `docs/audit/daily_report_ledger_order_25jul2026.md` (97); `docs/audit/trade_review_txt_retirement_STOP_25jul2026.md` (87); `docs/audit/silent_failure_gaps_2026-07-25.md` (221); `docs/audit/batch3_done_17jul2026.md` (328); `docs/screened_stocks_csv_workflow.md` (144); `docs/audit/mae_mfe_structure_13jul2026.md` (60); `docs/audit/true_mfe_13jul2026.md` (85); `docs/slippage_intelligence.md` (79); `docs/phase_c_cutover_runbook.md` (144) |
 | Control Tower | `docs/audit/mk3_fk_enforcement_25jul2026.md` (270); `docs/audit/alert_stream_fixes_26jul2026.md` (427); `docs/audit/day_reconstruction_15jul2026.md` (157) |
 | Dashboard | `docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md` (271); `docs/audit/q9_gui_state_report_14jul2026.md` (91); `docs/audit/opening_capital_double_count_25jul2026.md` (159); `docs/audit/capital_snapshot_redirect_25jul2026.md` (138); `docs/audit/capital_snapshot_verify_2026-07-25.md` (158); `docs/audit/fixture_blindness_investigation_17jul2026.md` (322); `docs/audit/approval_final_19aug/INDEX.md` (123); `docs/audit/GUI_CLOSURE_PACK_19-Aug-2026.md` (228); `docs/audit/GUI_CLOSURE_DECISION_MATRIX_19-Aug-2026.md` (75); `docs/audit/GUI_FINAL_CLOSURE_19-Aug-2026.md` (395); `docs/audit/GUI_LAYOUT_ASSURANCE_REVIEW_19-Aug-2026.md` (111); `docs/audit/VISUAL_APPROVAL_LEDGER_19-Aug-2026.md` (897) |
 | Programs that use a language model | `GEMINI.md` (320); `docs/audit/gemini_watchman_alerts_21jul2026.md` (103); `docs/audit/queue_items_decidable_25jul2026.md` (130); `docs/audit/backup_retention_and_telegram_delivery_22jul2026.md` (94); `docs/audit/eod_email_findings_06aug2026.md` (184); `docs/06_deployment_guide.md` (244); `docs/first_day_live_runbook.md` (153) |
@@ -448,3 +496,7 @@ Together 6,244 of the 35,295 lines of the first category were read twice.
 
 - FI-S043 FACT: no document of the baseline outside A15's own files describes the forward evidence contract (word search: `evidence_contract`, "forward evidence", "evidence epoch"); `config/cron_registry.yaml` L68 names the copy of its files, and MAN L49 its path. Its intent stands in the program's own text (EVC L1-45) and in commit messages.
 - FI-S044 FACT, commit messages: 246 commits of the history touch files of A15, the last one on 11-Sep-2026. Their messages are a further source of intent and were not evaluated in the STUDY.
+
+## 8. Point for the AUDIT
+
+- FI-P001 POINT: the authority for the 22 screens and for the control actions is missing from the snapshot (FI-S040, FI-S041), and no document describes the evidence contract from outside (FI-S043): decide with Rama which source of intent the AUDIT uses for these parts.

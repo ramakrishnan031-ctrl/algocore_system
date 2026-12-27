@@ -6,7 +6,7 @@
 - FACT: the same name often stands for more than one calculation. The net result of a day is counted on three bases, the slippage limit by three rules, the use of the disk by five (section 8).
 - FACT: several places read a table, a field or a file that no tracked program fills: alerts sent, pre-flight runs and repairs, the length of the queue, the state TRADED (DB-S155, DB-S160, DB-S228; SP-S196). Some of these places then print "none today" or 0 (section 10).
 - INTERPRETATION: a green sign can stand beside a check that did not run: in the Control Tower, in the check of the candles, in the evening script, in `/metrics` and on several pages (section 10.2).
-- FACT, by the program text: a log record can be lost without a trace when the queue is full or a write fails, and nothing empties the queue at the end of the program (section 5.2).
+- INTERPRETATION from the rules of the logging library: a record is not written when the queue is full or a write fails; a text on the error output is the only trace. FACT: no program calls the function that empties the queue at the end (section 5.2).
 - FACT: the forward evidence contract, one day older than the baseline, records each signal decision with the hash of the program and of the settings. No program reads these records yet (section 6.1).
 - FACT: the programs with a language model store its answers and send them to a person. Only the watchman's alert depends on the words of an answer, and no answer changes a trade, a setting or a state (section 12).
 - UNKNOWN / NOT ESTABLISHED: which of these programs ran, what they showed or sent, whether the dashboard was served in the state of the snapshot, and whether anybody read any of it (section 17).

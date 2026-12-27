@@ -9,6 +9,7 @@ FACT: the CH file, section 7, follows 33 metrics and statistics from the source 
 | machine, disk, sizes, units, heartbeats | the machine, the folders, the jobs | every 5 minutes to daily (declared), page requests | three tables, state files | screens 02, 12, 15, `/vm`; the tower's page; alerts | CH-S106 to S112 |
 | Control Tower | seven checks | 17:05 (declared) | five tables, a page | Telegram, the page; findings on screens 12 and 13 | CH-S113 to S115 |
 | results, risk, quality of trading | trades, orders, signals, ledger | page requests; 16:07 (declared) | the workbook only | review, screens 02 to 11 and 18 to 22 | CH-S116 to S130 |
+| statistics of a symbol | daily candles | when a job of A18 runs | with that job | nowhere in A15 | CH-S131 |
 | candles, day's checks | broker's candles, twelve checks | 17:00, 18:45 (declared) | report files | Telegram, files | CH-S132, S133 |
 
 ### 8.1 One name, several calculations

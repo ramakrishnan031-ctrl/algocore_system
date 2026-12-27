@@ -117,5 +117,5 @@
 | CT-P011 | The size step is not guarded and can stop the whole run; an error while the page is written makes a complete run FAILED. | CT-S034, CT-S044 |
 | CT-P012 | Tables `control_tower_status`, `_runs`, `_trends`, `_freshness` and the pages have no reader and no removal. | CT-S041, CT-S042 |
 | CT-P013 | Comments of the schema and of the docstrings differ from what is written. | CT-S001, CT-S035, CT-S040 |
-| CT-P014 | Four different disk rules in A15's programs. | CT-S007 |
+| CT-P014 | Five programs of A15 judge the same disk by rules of their own (with DB-S032). | CT-S007 |
 | CT-P015 | The settings checker runs without the list of known symbols, and the strategy checks disappear without a trace when a strategy file cannot be loaded (A02 V-07, V-41). | CT-S018, CT-S052 |

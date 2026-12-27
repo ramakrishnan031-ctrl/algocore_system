@@ -48,7 +48,7 @@
 
 ## 5. What was read a second time
 
-- FI-S020 FACT: Claude worked alone (D-76, D4). After the evidence files were written, parts of the programs were read again and compared with the text. The table names the lines. What it does not name was read in full once, and its statements were checked by script only (line numbers exist, quoted words stand at the named place, table and column names exist in the schema).
+- FI-S020 FACT: Claude worked alone (D-76, D4). After the eight evidence files of the reading parts were written, every statement in them was compared with the lines that it cites, and whole programs or longer parts were read again. The table names those longer parts. What it does not name was read in full once, and only the cited lines a second time. Statements that rest on a search or a count over many files were not counted again.
 
 @@SECOND@@
 
@@ -71,3 +71,7 @@
 
 - FI-S043 FACT: no document of the baseline outside A15's own files describes the forward evidence contract (word search: `evidence_contract`, "forward evidence", "evidence epoch"); `config/cron_registry.yaml` L68 names the copy of its files, and MAN L49 its path. Its intent stands in the program's own text (EVC L1-45) and in commit messages.
 - FI-S044 FACT, commit messages: @@NC15@@ commits of the history touch files of A15, the last one on 11-Sep-2026. Their messages are a further source of intent and were not evaluated in the STUDY.
+
+## 8. Point for the AUDIT
+
+- FI-P001 POINT: the authority for the 22 screens and for the control actions is missing from the snapshot (FI-S040, FI-S041), and no document describes the evidence contract from outside (FI-S043): decide with Rama which source of intent the AUDIT uses for these parts.

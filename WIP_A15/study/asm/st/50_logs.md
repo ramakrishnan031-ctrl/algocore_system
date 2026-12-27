@@ -23,7 +23,7 @@
 
 ### 5.3 How long the files stay
 
-- FACT: `core/logger.py` removes nothing. Four declarations of other topics and one job of A15 act on the folder: a job of A16 (30 days), a job of A03 (the newest seven dates of each family), the machine's log rotation (A17, if installed) and the disk monitor (from 86 % disk use, files older than two days) (CL-S080).
+- FACT: `core/logger.py` removes nothing. Three declarations of other topics and one job of A15 act on the folder: a job of A16 (30 days), a job of A03 (the newest seven dates of each family), the machine's log rotation (A17, if installed) and the disk monitor (from 86 % disk use, files older than two days) (CL-S080).
 - INTERPRETATION: with the job of A03 running each day, the four files exist for the last seven dates on which they were written, not for the 30 days that several texts name (CL-S081).
 
 ## 6. Evidence contract, effect telemetry, daily statistics (group B, question 6; group C)

@@ -15,6 +15,6 @@ FACT: 230 files, 82,867 lines, 4,641,381 bytes; 133 of them are Python files wit
 | `ops_dashboard/docs/`, `deployment/INSTALL.md`, `assets/README.md` | 19 | 2,803 | intent and history | DP2 file, section 1 |
 | style sheet, two libraries, two pictures, `.gitignore`, folder markers | 34 | 6,835 | listed only | DP2 file, section 4 |
 
-- FACT, ownership: no file changes its owner. 41 files of other topics were read in part, each for a named reason (FI-S010). The tests of the dashboard stay with A19 as tests.
+- FACT, ownership: no file changes its owner. 44 files of other topics were read in part, each for a named reason (FI-S010). The tests of the dashboard stay with A19 as tests.
 - FACT, category of reading: 89 files in full, 34 pages for what they show and do, 23 texts as history and intent, 49 tests for their intent, 35 listed only (FI file, section 1, with the limits of each).
 - FACT: the repository holds no log, database, workbook, evidence record, model answer or service journal of the old system (FI-S032).

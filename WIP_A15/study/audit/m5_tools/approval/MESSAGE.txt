@@ -5,7 +5,8 @@ ChatGPT's review of the package (PASS, no correction asked for).
 
 The A15 RECONCILED TOPIC RECORD added as the topic's authoritative document,
 marked APPROVED; the STUDY, the AUDIT and the fifteen evidence files marked
-APPROVED, their content unchanged.
+APPROVED; their substantive content unchanged (only status and
+revision-history lines updated).
 Decision Register, sixtieth version: D-78, the approval, with Rama's
 decisions on the record's section 22.1: P1 (a), the STUDY's content stays as
 committed and the record applies the 15 corrections and additions; P2 (a),

@@ -17,3 +17,18 @@ PI-P004	U6	A03 Y-07: KNOWN DEFECT not given: (c) fails, the samples are declared
 DB-P018*	U6	MD-01, MD-04 (the metrics; the page is set aside)
 SP-P020*	U7	XR-01, XR-02, XR-31, XR-34
 SP-P012*	U8	SM-03, SM-04, A13 BK-03, A16 SD-12, A16 SD-13 (the order against the officer)
+CT-P002	U9	TW-01, TW-02
+CT-P003	U9	TW-06
+CT-P004	U9	TW-04
+CT-P005	U9	examined, no finding: at the baseline no finding changes its severity under the same text
+CT-P006	U9	INH A03 E-48, A16 CW-16
+CT-P007	U9	TW-03
+CT-P008	U9	TW-02
+CT-P009	U9	TW-36
+CT-P010	U9	INH A03 E-10
+CT-P011	U9	TW-07
+CT-P012	U9	INH A03 H-17, E-12
+CT-P013	U9	INH A03 H-10, R-10
+CT-P014*	U9	examined, no finding: different times and purposes, no source wants one rule; the dashboard part set aside
+CT-P015	U9	TW-02; A02 V-07, V-41
+CT-U001	U9	TW-10

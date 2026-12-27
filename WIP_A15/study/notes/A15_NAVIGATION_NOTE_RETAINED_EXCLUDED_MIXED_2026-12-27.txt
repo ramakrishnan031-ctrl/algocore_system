@@ -1,0 +1,137 @@
+A15 STUDY - NAVIGATION NOTE: RETAINED, EXCLUDED AND MIXED MATERIAL
+Date: 27-Dec-2026, 09:42 IST. From: Claude. For: ChatGPT, through Rama.
+Answers: CLAUDE_A15_RETAINED_SCOPE_NEXT_STEP_2026-12-27.txt, sections 3 and 7.
+A reading aid only: no new STUDY and no scope amendment.
+
+0. CONFIRMATIONS
+- The STUDY, its 13 evidence files and the exact diff (sha256 73f43739...) stay unchanged. Please use the 17 files you have.
+- No AUDIT, scope amendment, approval card, or commit or push to main has started. main is still 5b4adb07.
+- Your first file of today asked for a scope proposal; your second file replaces that. I followed the second.
+- L = line of the submitted file. STUDY = A15_STUDY_2026-12-27.md. File letters (CL, RP, SP ...) as in STUDY L654-668.
+- "Set aside" means: not reviewed now and not audited. No inherited item loses its owner, ID, status or treatment.
+
+Numbers (230 files, 82,867 lines):
+  retained:  37 files,  9,433 lines (core and watchman unit 6, scripts 17, ops/ 14)
+  set aside: 193 files, 73,434 lines (reports/ 10, ops_dashboard/ 183)
+  points for the AUDIT, 144: 38 retained, 12 mixed, 94 set aside
+  UNKNOWN items, 13: 7 retained, 1 mixed, 5 set aside
+
+A. RETAINED
+
+A1. STUDY sections
+  5    L200-225  log files (only the dashboard as a reader, L208-211, is set aside)
+  6    L227-246  evidence contract, effect telemetry, daily statistics
+  9    L324-353  Control Tower (L352 names the dashboard as a reader)
+  12   L466-497  model programs and watchman
+  13   L499-528  probes, disk, health endpoint (L527 names the dashboard as a reader)
+  4.3  L174-182  list, journal, best and worst prices: see the boundary question in C1
+
+A2. Evidence files
+  CL (LOGGING ... WATCHMAN_UNIT): all. Logs L19-40, contract L42-59, telemetry L61-69, daily statistics L71-74, frozen list L76-79, watchman unit L81-85, retention L87-102, tool rules L104-116, points L118-127.
+     Set aside only the consumer or workbook words in L38, L94 and L100.
+  SP (MONITORING_AND_REPORT_SCRIPTS): all. Overview L16-41, model programs L43-120, health L124-133, liveness L135-143, canary L145-153, state check L155-161, metrics L165-171, disk L173-182, day-end records L184-213, System Manager L215-247, unknown L249-252, points L254-275.
+     Set aside only the parts on reports or dashboard in L38, L113, L131, L189, L236 and L266.
+  CT (CONTROL_TOWER): all, L10-121 (reader list in L98; "Five programs" in L120 becomes four, as L65 says).
+  CH: L16-23, L32-50, L52-63, L156-179, L197, L200-202.
+  FI: L36-45, L57-77, L79-96.
+
+A3. Points and UNKNOWN items
+  Points: CL-P002 to P009; SP-P001, P002, P004 to P010, P013 to P017, P019, P020; CT-P002 to P013, P015; PI-P004.
+  UNKNOWN: CL-U001, CL-U010, CL-U011, SP-U001, SP-U002, SP-U003, CT-U001.
+
+A4. Handoffs that touch retained parts (STUDY L557-568; PI part 1, L43-69)
+  A01 log set-up, health server; A02 checker, expected parts; A03 retention, tables; A04/A05 token and feed in /health, candles; A06/A07 calls of the evidence recorder; A11 excursions; A13 kill row, soft kill; A14 alert record (TE-05), senders; A16 times, heartbeats; A17 watchman unit; A18 daily statistics; A20 readers of /health and /metrics.
+
+A5. Retained conclusions to treat with care, because part of their support is GUI or report material
+  - STUDY L275 and L533 ("never read", "with nobody"): the text search behind them included the dashboard and the reports.
+  - STUDY L98, L319 and CT-P014: "five" programs judge the disk; without the dashboard they are four (CT-S007).
+  - System Manager check 3 (SP-S174; RP-S084, RP file L26): the check is retained, the missing workbook is not studied.
+  - Canary (SP-S111): one of its tests asks whether the dashboard's unit is active. The test is retained, the dashboard is not judged.
+  - Metrics table: see gap G2 in part D.
+
+B. SET ASIDE
+
+B1. GUI/dashboard only
+  STUDY: 11 (L398-464); L303, L315, L316, L318, L367, L368, L377, L390, L392, L394, L395, L581, L587, L593, L630-641.
+  Evidence: DASHBOARD_FRAME_AND_READERS, DASHBOARD_ROUTES_AND_SERVICES, DASHBOARD_PAGES: whole files, except L159 and L200 of the first (gap G2).
+  DP2 (DOCUMENTS_TESTS_AND_OTHER_FILES): all except L59, L68, L74-85 (see C and D). CH: L65-148. FI: L98-202, L206-228, L239-331.
+  (L303 and FI L331 also hold report parts. In L303 the figures of /metrics and the System Manager stay.)
+B2. Report generation only
+  STUDY: 4.2 (L148-172); L133, L134, L188, L312, L361, L376, L396, L602-610.
+  Evidence: RP (A15_REPORTS): all but L26 (System Manager check). CH: L25-30. FI: L47-55, L230-237.
+B3. Points: RP-P001 to P013; DB-P003 to P053 without P018; DP-P001 to P031 without P027; PI-P003.
+    UNKNOWN: RP-U001, RP-U002, DB-U001, DP-U001, DP-U002.
+
+B4. MIXED STUDY SECTIONS (keep / disregard)
+  1    L14-91    keep the method and limits / L44 on trade review and screens, L61, L73-76
+  2    L93-104   keep L101-103 and the script and tower parts of L95, L96, L98-100, L104 / L97 except its last sentence
+  3    L106-125  keep L112, L115, L116 / L113, L114, L117-121
+  4.1  L129-146  keep L135-142 / L133, L134, L143
+  4.4  L184-198  keep L189-196 / L188
+  7.1  L250-263  keep L255 and the script, tower and health parts of L254, L257, L259, L261-263 / L256, L258, L260
+  7.2  L265-276  keep / what rests on RP, DB or DP statements in L270-274 (workbook, screens)
+  7.3  L278-291  keep / the workbook in L282; L290
+  8    L293-322  keep L299-302, L304, L305, L322 / L303 (as in B1)
+  8.1  L307-322  keep the System Manager in L311 and L314, the journal in L317, four programs in L319 / the rest
+  10.1 L357-368  keep L362-366 / L361, L367, L368
+  10.2 L370-379  keep L372-375 and the tower in L378 and L379 / L376, L377
+  10.3 L381-396  keep L385-387, L389, L391, the tower in L388, /health in L393 / the other rows
+  14   L530-534  keep CH-S001 to S006, S011 to S037 / S007 to S010, S038 to S098, the last sentence of L534
+  15   L536-551  keep / the dashboard's side of the delivery switches in L549; the dashboard's place among the three in L550
+  16   L553-571  keep / report and dashboard words in the last column; the dashboard tests in L571
+  17   L573-594  keep L577, L578, L580, L583, L594 and the script and tower part of L579 / L581, L582, L587, L593
+  18   L596-668  keep L611-629, L642, L644 for the evidence contract / L602-610, L630-641
+  1.8  L56-87    questions: retained 5 to 9, 11, 18 to 24; set aside 2, 14 to 17; mixed 1, 3, 4, 10, 12, 13, 25 to 28
+
+B5. MIXED EVIDENCE
+  CH L185, L188, L193, L195: only the System Manager, /metrics and the journal stay; L198: only the journal; L204: (a) stays.
+  FI: L16-32 totals; L333-386 rows whose last column names CL, SP or CT; L388-470 second reading; L472-500 not opened, sources of intent.
+  Points: SP-P003, SP-P011, SP-P012, SP-P018, CT-P014, DB-P018, DP-P027, FI-P001, PI-P001, PI-P002, PI-P005, PI-P006. UNKNOWN: FI-U001.
+
+B6. INHERITED ITEMS (PI files; numbers of the column "#")
+  Set aside = A15's side is dashboard or report only.
+  Part 1, 2.1 (172): retained 88; no A15 file involved 2: 159, 164
+    set aside 59: 7, 13, 16, 19, 23, 28, 30-34, 37-39, 41, 43, 44, 46, 47, 51, 53, 54, 57-59, 66, 73, 74, 78, 81, 99, 107, 108, 110, 113, 124, 125, 131-134, 141-144, 147-149, 151-155, 158, 161, 167, 169, 171, 172
+    mixed 23: 2, 9, 15, 22, 27, 29, 36, 45, 55, 56, 63, 71, 72, 76, 87, 97, 122, 135, 137, 139, 145, 156, 168
+  Part 2, 2.2 (97): retained 47
+    set aside 31: 173, 174, 177, 178, 180-182, 185, 187, 194-198, 200-203, 205, 206, 208-212, 217, 232, 237, 239, 264, 269
+    mixed 19: 186, 189, 193, 199, 214, 215, 220, 221, 229, 238, 240, 242, 243, 245, 247, 248, 255, 267, 268
+  Part 2, 2.3 (14): retained 6; no A15 file involved 1: 10
+    set aside 6: 1-3, 8, 11, 13
+    mixed 1: 9
+  Part 3, 4 (114): retained 82
+    set aside 28: 6-8, 10, 13-15, 17, 18, 22, 25, 29, 30, 40, 41, 43, 67-69, 76, 79, 85, 88, 92, 98, 100, 106, 107
+    mixed 4: 9, 16, 99, 109
+  Part 2, 3 (31 Open Issues): set aside A01-17, A03-20, A03-40, A04-35, A06-04, A07-30; mixed A03-11, A03-17, A03-41, A05-17, A05-18, A05-19; retained the other 19.
+  Part 3, 5.1 (9): set aside A08 VO-07, VO-12, VO-16, A17 DD-03; retained the other 5.
+  Of the 79 rows marked for the AUDIT (D = A), 21 are set aside and 12 are mixed.
+
+C. OVERLAPS AND DEPENDENCIES
+
+C1. Report-like files that are NOT the user-facing report generator
+  Retained: the tower's page (.html, .csv; CT-S030), the System Manager's text (SP-S183), the watchman's notes and flow trace (SP file L54-68), the log review (SP-S043), the check of the candles (SP file L99-107).
+  BOUNDARY QUESTION for ChatGPT and Rama: six programs in scripts/ write day-end records or texts for a person: the list of screened symbols (SP L186-193), the trade journal (L195-202), best and worst prices (L204-213), the morning brief (L83-90), the trade coach (L92-97), the weekly review (L109-115).
+  I count them as RETAINED: none belongs to reports/ or makes a workbook, and your first file limits the exclusion to reports/. Nothing is lost if you or Rama set some aside; please say which.
+  Four dated texts lie in reports/ but were not made by the Excel generator (DP2 L74-85): three HISTORICAL texts of a failure exercise in June 2026, and one output of the weekly review (DP-S125, which supports SP-S084). The files are counted as set aside; DP-S123 to S125 may be used as HISTORICAL support.
+
+C2. Producers that stay although their old consumer is set aside
+  - log files: screens 14 and 15 (DB-S034 to S036)       - tower findings: screens 12, 13 (CT-S042)
+  - metrics tables: screen 12, /vm (CH-S106)             - /health: header bar, screen 12 (SP-S094)
+  - excursions: trade review, screens 06, 07 (CH-S128)   - heartbeats, end marks: job list (CT-S017)
+  - the trade review's own heartbeat: only its reading by the tower and the System Manager stays
+
+C3. HISTORICAL support for retained statements that stands in a set-aside file: DP-S112 (watchman's early exit, DP2 L59), DP-S118 (metrics, DP2 L68).
+C4. Nothing here is a requirement for V2.
+
+D. GAPS IN THE RETAINED MATERIAL THAT I ASK YOU TO EXAMINE
+  G1. STUDY 17.1 (L575-583) does not name two retained UNKNOWN items: CL-U011 (was a telemetry count ever written; CL L69) and SP-U003 (did an outside health monitor exist, who started the watchman; SP L252). Both stand in the evidence, and L583 covers them only in general words. Possible narrow fix: name both IDs in 17.1.
+  G2. Metrics table: the tower's docstring calls the disk value broken (CT-S013, CT L61); the metrics script's comment says load, memory and files stayed at -1 (SP-S131, SP L168). A dated measurement supports the second (DP-S118). STUDY L379 is right, but the closing words of DP-S118, "This agrees with CT-S013", are my mistake: it contradicts the claim quoted there. DB-S154 (routes file L184) cites CT-S013 for the same wrong reason. Both stand in set-aside files. What the table held stays UNKNOWN.
+  G3. No text outside the program describes the evidence contract (STUDY L594, FI-S043), so the AUDIT has only the program's own words, commit messages and the decision texts named in CL-P005.
+  G4. If the dashboard is ignored as a reader, trades_<date>.log, reconciler_<date>.log and the tower's findings table have no other reader in the snapshot outside their own program (STUDY L209, L210; CT-S042). They must not be called "unread": the dashboard is their declared reader.
+  G5. No second person checked anything (STUDY 1.5). I read all 17 scripts, all 14 tower files, the telemetry, the daily statistics and the unit file twice. Read once in full, with only cited lines read again: 63 lines of core/logger.py, 19 lines of core/evidence_contract.py (FI L388-470). The frozen list is not named in that second-reading table.
+  I change nothing now. Please say whether G1 and the two wording errors in G2 are needed before the gate or can be noted for the AUDIT.
+
+E. LATER, NOT NOW
+  Any amendment of D-76, the index or the register for the AUDIT comes to you and Rama as an exact proposal first.
+
+END OF NOTE

@@ -48,3 +48,6 @@ part 1 rows 25-172, part 2 tables 2.2 and 2.3, part 3 sections 5 to 9); update t
 08:44 IST 27-Dec-2026 (pypi.org Date header 03:13 GMT): STUDY complete (root/, 668 lines, 18 sections, 13 evidence files in ev/). Compared sentence by sentence with the statements it names.
 Checks: IDs 1,009; tables 77; quotes looked at; validator 95 PASS; scan 0; rehearsal K0-K9, F0-F6 PASS. Package in /mnt/project-files/a15/study/chatgpt_package (request, 14 files, exact diff 73f43739, own-check
 changes); tools in a15/study/pkg_tools; work folder /home/user/a15/pkg. NEXT: ChatGPT's two verdicts; Rama's card only after PASS; commit with tools/commit_all_study.sh (approval file); post-push report; PUSH VERIFIED; then the AUDIT.
+09:42 IST 27-Dec-2026 (pypi.org Date header): Rama's new direction (ChatGPT files in a15/study/chatgpt/): the STUDY stays unchanged; GUI (ops_dashboard/) and the report generator (reports/) are set aside for ChatGPT's
+review and for the AUDIT; no scope amendment now (only a proposal when the AUDIT is prepared). Navigation note written: notes/A15_NAVIGATION_NOTE_RETAINED_EXCLUDED_MIXED_2026-12-27.txt (tools in a15/study/nav).
+Gaps reported: 17.1 does not name CL-U011 and SP-U003; "This agrees with CT-S013" in DP-S118 (and the pointer in DB-S154) is wrong. Boundary question: SCV, TRJ, RXC, GPB, GTC, GWP kept as retained.

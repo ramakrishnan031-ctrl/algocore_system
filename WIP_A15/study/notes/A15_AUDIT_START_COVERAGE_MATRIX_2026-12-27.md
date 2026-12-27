@@ -66,7 +66,7 @@ L = line of the submitted file; file letters as in STUDY L654-668. `*` = mixed: 
 - Files: `reconstruct_excursions.py` (538). STUDY: 4.3, 4.4. Evidence: SP L204-213; CH L49, L197.
 - Points: SP-P020*. UNKNOWN: -.
 - Rows to examine (0): -. Other rows: 8.
-- Intent: `docs/audit/silent_failure_gaps_2026-07-25.md`; A11 record for the handoff.
+- Intent: `docs/SYSTEM_MAP.md`, `PATHS.md`; A11 record for the handoff.
 
 **Unit 8. System Manager**
 - Files: `system_manager.py` (1,355). STUDY: 10.1, 10.2, 13.2. Evidence: SP L215-247; CH L50.

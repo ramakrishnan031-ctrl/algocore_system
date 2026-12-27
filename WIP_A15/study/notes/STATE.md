@@ -86,3 +86,4 @@ disclosure). Revision 3 built: MD-01 label for the memory value only; TW-08 new 
 high effort (session record: xhigh 12:39 to 13:06 IST, then high). ISSUE 35, UNKNOWN 7, MATCH 69 = 111; latent 11, minor 10; KD (provisional) 4. Scope NOT widened
 (D6 stands). Package a15/audit/chatgpt_package_rev3, exact diff 84233840, tree 24967ea1. ChatGPT's Sources: Decision Register _AT_3bacf1e replaces _AT_5b4adb0.
 NEXT: ChatGPT's two verdicts on Revision 3; card to Rama only after PASS.
+14:40 IST 27-Dec-2026: Revision 3 PASS, both verdicts (14:34). Commit card posted; after approval: write APPROVAL.txt, run tools/commit_all_audit.sh in auditpkg.

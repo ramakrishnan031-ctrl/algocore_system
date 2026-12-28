@@ -54,3 +54,9 @@
 - FI-S015: a fourth pair with equal body besides docstring: test_one_trade_per_symbol_direction.py 172 and 218.
 - FI-S017 confirmed (7 files, 13 names). FI-S010 confirmed.
 - no coverage config; pytest-cov only pinned.
+# Sample of the comparison and of the failing tests (audit)
+- 18 P rows all re-read at the test lines: 15 strict; TF-035 (text of the alert, not the pause), TF-055 (a tuple of trade states; a repair that also cancels entry orders can leave it green), TF-048 (rows without product; a repair by product may leave it green) do not surely meet the rule of UT-S005 => note, count "18" -> 15 sure, 3 not sure.
+- UT-S012: 4 of 5 stand-ins re-read OK (mis 53-60 vs core/state_store.py L1739-1745 no transaction_type/order_type/variety; startup 896; sr_v2 17; eod 1313).
+- N/W rows: name search over all readable tests: top_up_reservation 0; --interactive 0; needs_review clearing 0; backup_restore_drill only registry. TF-097: unread test_e4_event_loop_safety.py 319, 339 do stop the receiver (503 after stop, order in _shutdown), nothing on flush/close/in-flight: answer N stays, wording "only the processor's stop" holds for read tests only.
+- nine failing tests: all nine re-read; mechanism confirmed for 7 (closure 152 vs backfill L92; fix181 458 split(':')[1] on "GICRE" -> IndexError caught L2319 -> MARKET, test wants LIMIT L482; main 807-813 vs main.py L219-232; main 1060/1088/1116 vs signal_processor L770-773; phase17_batch2 45 int(Mock) L243). RN-S009 + 2 (3 with live DB) of ct_harness = at least 9 bound to fail.
+- T2 unit tests (238 + 196 lines): no test lets positions() raise or a buy stay open: the promise "no failure path" is tested for the refused sell and the failed GTT only. Replay: 5 tests, none on min_score. Load test: 20 tests, none sends.

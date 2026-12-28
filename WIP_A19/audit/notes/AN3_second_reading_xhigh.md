@@ -3,7 +3,7 @@ Method: masked reading, static; nothing run. Every code place named by a finding
 ## Analysis done after the change to high at 11:18 IST (answer to R2, from AN2 "Added while writing" and the commit times)
 RU-30/M-01, EE-05 (closing times), XT-09 (log names), XT-16 (no capital row), XS-04 (start limit), XS-07 (CT-135), UN-02 counts (nine copied rounding tests),
 XS-01 count (11 scenarios), XS-09 (limits out of force), XT-05 to XT-08, parts of XT-10 and XT-11, PI sample 007 016 029 040 041 054 055 057 061 062 069.
-## Results, crash-test tools (first part, 13:38 to 13:42 IST)
+## Results, crash-test tools (first part, saved 13:4x IST)
 CORRECT:
 1. XT-12: "also none" wrong: reporter main() L211-215 returns when there is no result, before report and tracker. From one result on. NEW: invariant result "ERROR" (unreadable) is not "FAIL" (L104-105): not listed as violation, "All clear" can follow.
 2. XT-13: without psutil only cpu, disk, swap, sockets stay -1; on Linux memory from /proc/meminfo (L103-112), threads and open files from /proc/<pid> (L122-134).
@@ -22,7 +22,7 @@ ADD:
 - XT-07: bare REJECTED (signal_processor L435-437) also missing in the list.
 - XT-17 ks edges: none of the five compares a state (only prints), DB state after clean-up printed only. fm edges: a failed reservation inside the double release raises AssertionError, which counts as PASS too.
 SAME: XT-02, XT-03, XT-04 (runner side), XT-06, XT-09, XT-14, XT-15, XT-30, XT-33, XS-01 (7 clean-up entries, four with --force), ct_utils L80-81, 93-145, 176-209.
-## Results, second part (13:42 to 13:55 IST): checker, exactly-once, scenarios, day-6 report, replay, real-order script
+## Results, second part (saved with the next checkpoint): checker, exactly-once, scenarios, day-6 report, replay, real-order script
 CORRECT:
 7. XT-06 alerts: "(c) fails, empty by design" wrong: schema.sql L862-865 wants every attempt in the table (A03 H-14), so all four hold => KD (provisional) for the window AND the alerts.
 8. XT-05 stuck signals: framework names them; G asks for IN_PROCESS, never written (eod_cleanup.py L110-112 says so) => all four hold => KD for A and for the look for stuck signals in G (B's list has the same gap: PROCESSING missing).
@@ -37,9 +37,24 @@ ADD:
 - XT-11: soft mode deletes only ACCEPTED and IN_PROCESS signals (L80-85), not PROCESSING.
 - XS-09: the report calls 14 reported double orders a false alarm (L54). HISTORICAL.
 SAME: XS-02, XS-03 (four files), XS-04 (runner adds "|| true" L77-78; the shell still kills itself), XS-05 (no time limit in _run_shell L79), XS-06 (columns exist L1019-1026), XS-08, XS-09 (steps, limits L90-100, L45-60, L122-125), XT-31..35, TS-04, GU-34, GU-35, EE side of conftest.
-## Results, third part (13:55 to 14:00 IST): scripts, runner, guards, failing tests
+## Results, third part (saved with the next checkpoint): scripts, runner, guards, failing tests
 SAME: TS-05 (200 signals are fewer than 240 in any case), TS-06, TS-30 to TS-34, RU-01, RU-02 (wording: "no source found asks that a program enforce it"), RU-03 (seven unit tests, two in the crash folder), RU-30 to RU-34, GU-01 (16 tests counted again), GU-02, GU-30 to GU-35, XT-31.
-## Results, fourth part (14:00 to 14:05 IST): integration tests
+## Results, fourth part (saved with the next checkpoint): integration tests
 CORRECT: 13. EE-01 wording: these ways appear only through stand-ins that single tests make for themselves (test_full_signal_flow, test_hard_kill_flatten_chain with a partial fill).
 14. EE-04: the reason "(d) fails, a comment accepts it" holds for the report only; for the refused order (b) fails, the status is asked whenever a trade row was written.
 SAME: EE-02 (no code), EE-03, EE-05 (shared set-up L340-345: four modules), EE-06, EE-30 to EE-33, EE-35.
+## Results, fifth part (13:48 IST to the time of this checkpoint): unit tests UN-01 to UN-08, the 18 P rows, the 11 inherited items, the seven counting files
+CORRECT:
+15. UN-01: test_instrument_cache_integration L141 accepts either result (else branch checks the reason), it is not silent. test_fix134_ws_reconnect L111: two checks always run, only the one on the severity is conditional. test_eod_squareoff L885 and L907 build the object only: the check they name was moved to post_wire_init (repair H-7) and they do not call it (_make_eod L55-101; eod_squareoff L174-189); the case after 15:30 has a second test (L1130-1186), the warning (L1766-1774) has none found. FIX-082 is a postponed change, not a repair: the two repairs whose only named test checks nothing are FIX-079 and FIX-083. test_fix130_strategy_governor L124 `... or True` beside a real check (L123).
+16. UN-02: all four texts say that a copy is run; reason (a) for all: no step compares the copy with the program. "one copy is of a rule that production no longer has" (nine tests).
+17. UN-03: SEVEN tests in six files, not six tests. Four set the mode as a label on the object (they would notice a later branch on that label, not a difference of the paper and live parts); one has an unused loop variable; one makes the same call twice; the last counts two calls together.
+18. UN-04: the row of the square-off test holds FIVE fields that the query does not return (trade_id, transaction_type, order_type, product, variety); the restore reads four of them (L995, L1037-1044).
+19. UN-05: too strong. For 7 of the 18 a repair of the code must make the test fail (TF-022, 037 part (2), 038, 039 timing part, 093, 100, 121). For 11 it depends on the way of the repair (TF-008, 009, 035, 040, 048, 054, 055, 059, 066, 072, 077). Note M-02 changes.
+    TF-008: a log line added leaves both tests green. 009: a repair in the placer leaves the monitor test green. 040: a mark on the row leaves 0.0. 054: read_kill_state is replaced by a plain text without the originator. 059: following the order to its fill can leave EXITING and "succeeded" as they are. 066: a new read of the position after the cancel leaves COMPLETE as it is (the code did this for PASS_2, L664-667). 072: an upper limit at market close leaves 15:11 and 15:13 as they are. 077: callers that send a band leave the default as it is.
+    TF-093: "shown as PASS" is asserted; a repair as in group F (a line that says "not run", verdict PASS, L599-616) would also leave it green => depends too: 6 and 12.
+20. UN-06: not only tests that read the text: 17 test files run single functions of main.py (shutdown order, callbacks, start capital, threads) with parts handed over by the test (test_e4_event_loop_safety L339-372; test_kill_alerts_delivery_carveout L93-101; test_mc8_async_hardkill L573-602; own count by program: 18 files beside test_main.py import main, one of them only to compare a constant). They do not show what main() hands over.
+21. UN-07: SEVEN tests, not four: also test_fix128_circuit_breaker L312-328, L330-347 (00:01, fail in the first minute) and test_fix128_token_monitor L181-188 (limit 23:59 against `<=`, market_windows L263-266: fails after 23:59:00). Not minor (R1).
+SAME: UN-08 (four pairs, seven files with 13 names, counted again), UN-30 to UN-34, RU-20, CV-01, CV-30, GU-36, GU-37, EE-34, EE-35; inherited items 007, 016, 029, 040, 054, 055, 057, 061, 062, 069. Item 041: only the second of the two tests checks that it is no error step (small point for the notes on the STUDY).
+SEVEN COUNTING FILES (M1): the STUDY counted 72 tests without a check (FI-S013), this AUDIT 41: a contradiction between two counts (point A19-P007, note M-04). Seventeen of the 72 stand in six of the seven files (test_invariant 12; clock_skew_probe L260; delivery_config_independence L408; ni4 L92; paper_gtt_triggers L162; phase4_trade_type_gate L104). They had to be looked at to say which count is right. test_instrument_cache L360-383: not in the 72; the own program marked checks inside a `try` that catches everything (the pattern of EE-04); the errors are collected and checked after, so no finding. Ground: material risk only; weakest of the seven; to be flagged for Rama.
+FURTHER PLACE read in this second reading: test_kill_alerts_delivery_carveout L45-140 (UN-06, contradiction with the own first text).
+Leak of main._log between tests: found and closed by the old project (test_main L54-79, L1276-1293). No finding.

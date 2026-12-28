@@ -105,7 +105,7 @@ pi=open(S+'evidence/A19_INHERITED_ITEMS_2026-12-27.md',encoding='utf-8').read();
 again={f'PI-{i:03d}' for i in [7,16,28,29,71,40,41,54,55,57,61,62,69,1,2,3,4,5,8,9,11,12,13,14,18,20,23,25,92,93]}
 nq=sum(len(re.findall(r'"[^"]+"',x[3])) for x in IS)
 V=dict(l.rstrip('\n').split(' = ',1) for l in open(A+'asm/vars.txt',encoding='utf-8') if ' = ' in l)
-kw=dict(**V,NKD=len(kd),LKD=', '.join(r['id'] for r in kd),T21=T21,T23=T23,T14=T14,T16=T16,T17=T17,PIN=len(again),NIS=len(IS),NQ=nq,CHECK=open(A+'asm/check.txt',encoding='utf-8').read().strip() if os.path.exists(A+'asm/check.txt') else '- (to be written)')
+kw=dict(NKD=len(kd),LKD=', '.join(r['id'] for r in kd),T21=T21,T23=T23,T14=T14,T16=T16,T17=T17,PIN=len(again),NIS=len(IS),NQ=nq,CHECK=open(A+'asm/check.txt',encoding='utf-8').read().strip() if os.path.exists(A+'asm/check.txt') else '- (to be written)',**V)
 doc=H+'\n'+'\n'.join(B)+TA
 doc=re.sub(r'(?<!\n)\n## ',r'\n\n## ',doc)
 for k,v in kw.items(): doc=doc.replace(f'@@{k}@@',str(v))
@@ -191,6 +191,8 @@ F2=f"""# A19 — AUDIT evidence: coverage ledger
 D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
 
 """+tb(['File','Read for the STUDY','Reason and record'],PL)+"""
+
+For UN-06 a program listed the lines in which 18 test files use `main.py`; these files were not read, but for the places named in the records and above.
 
 In files that the STUDY had read in part or by places, further single tests were read for UN-01 to UN-07: `test_position_sizer.py`, `test_step_executor.py`, `test_strategies.py`, `test_secondary_screener.py`, `test_mis_autosquareoff.py`, `test_fund_manager.py`, `test_closure_source_contract.py`, `test_fix181.py`, `test_phase17_batch2.py`, `test_instance_lock.py`, `test_main.py` and `test_migrations.py`.
 

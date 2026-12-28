@@ -1,6 +1,16 @@
+**First version (11:18 to 11:47 IST):**
+
 - **Pass 1, the quotations, by a script.** All 248 quotations of the intent-sources file and all quotations inside the records were compared with the baseline and the commit messages. In the intent file none was missing. Seven phrases in RU-03, GU-01, UN-01, UN-06, XT-15 and TS-01 stood in quotation marks and were not the source's exact words; the marks were taken away or the words corrected.
 - **Pass 2, the lines, by a script and by eye.** Each of the 292 line references in the records was opened: the file exists, the lines exist, and the first and the last line were looked at beside the record. The findings and statements of closed topics and of the STUDY that are named here were searched for in the committed files; all exist.
 - **Pass 3, the counts.** The restoring steps (29, 7 and 22, in 11 scenarios), the assertions (82), the 16 strategy limits and the 16 tests of the guard were counted a second time with a new script, with the same result.
 - **Pass 4, the whole text read once beside the STUDY.** Changed by it: the impact of XS-07 (from "26 of the 31 results say nothing" to 22, and four more that show the receiver still answering, as CR-S032 has it); the title of XT-05 (check A does fail when the capital table is empty, so it "cannot find a fault"); two inherited items, PI-028 and PI-071, had been read again and were not marked; one subject name was missing in section 14; and a sentence of section 12 had said that no closed topic had used a passing test as evidence, which nobody had checked.
 - **Corrected while the records were written,** when their lines were read again: the number of scenarios behind XS-01 (11, not 12), the number of copied rounding tests in UN-02 (nine, not seven), and one wrong file name in UN-06.
-- Not checked again: the counts of section 2.4 that are not named in pass 3, which were made once by a script, and the rows of the STUDY that section 17.2 names.
+
+**Revision 1:**
+
+- **The code behind the findings, at xhigh:** read again in full (13:38 to 13:53 IST); what this changed stands in section 1.4.
+- **The changed sentences, at xhigh:** each was compared with the code again (13:58 to 14:00 IST). This corrected statements of the new text before it was sent, in XT-05, XT-11, XT-12, XT-17, XS-02, XS-07, UN-01, UN-06 and TS-03.
+- **The counts:** the 5,295 tests, the 41 without a check, the four doubled pairs and the 13 absent names were counted again with the same result; the files that use `main.py` were counted for the first time and sorted by hand.
+- **Quotations and lines, by the scripts of passes 1 and 2:** @@NQ2@@ quotations of the intent-sources file, none missing; @@NC@@ line references, all exist.
+- **The STUDY's statements beside the corrected records:** two notes are wider (M-07, M-09) and two are new (M-13, M-14).
+- Not checked again: the counts of section 2.4 that are named neither in pass 3 nor above, and the rows of the STUDY that section 17.2 names.

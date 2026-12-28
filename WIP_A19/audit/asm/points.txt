@@ -7,7 +7,7 @@ A19-P006 | EE-03, EE-04, EE-31 to EE-33 | Confirmed for scenarios 2, 4, 6 and 7 
 A19-P007 | UN-01, UN-03 | Confirmed, with more places; the count is corrected (note M-04).
 A19-P008 | UN-04 | Confirmed for the four cases read again.
 A19-P009 | UN-05 | 15 assert the reported behaviour or a part of it, three do not (note M-02).
-A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`, and 17 files run single functions of it.
+A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`, and 15 files besides `test_main.py` run single functions of it.
 A19-P011 | UN-07, EE-05 | Confirmed, with three more tests; the case in the integration tests is a KNOWN DEFECT (provisional).
 A19-P012 | XT-01, XT-02 | Confirmed.
 A19-P013 | XS-01, XS-02 | Confirmed; CT-117 added; one residue in a commit message (HISTORICAL).

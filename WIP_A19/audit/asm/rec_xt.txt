@@ -63,7 +63,7 @@ actual: FACT, one letter for each check, so that each can be treated by itself:
 - **The switch `--quick`** runs A, C and D only, the three that cannot find a fault. It is the runner's check before a scenario (XS-02).
 evid: CR-T03, CR-S015; own reading of the written states (second reading, section 1.4).
 result: ISSUE; KNOWN DEFECT (provisional), for check A and for the look for stuck signals in check G only. FACT. For A: (a) the comparison exists; (b) it can never find a difference; (c) a difference in capital is what it is for; (d) IS-052 wants the comparison with the rebuilt value. For the stuck signals in G: (a) the query exists; (b) it asks for a state that no row ever has; (c) a stuck symbol is a case that the framework names; (d) the framework wants it reported. The label stands for no other check: for C and D (a) fails, no step compares with the broker, and the answer states this limit; for B, E, F, H, the threads in G and the switch (a) fails, no step looks at what is missing.
-impact: "Capital balanced" says nothing about the money. Three of eight checks give the same answer whatever happened, but for a missing capital row. A signal that hangs in the processor is reported by no check.
+impact: "Capital balanced" says nothing about the money. Three of eight checks give the same answer whatever happened, but for a missing capital row. A signal that hangs in the processor is reported by no check, unless it still holds a reservation of money.
 owner: A19; A09 (capital), A03 (tables)
 xref: XT-02, XT-16; A03 H-23.
 
@@ -132,10 +132,10 @@ flow: `cleanup.py`.
 cat: failure handling; consistency across components
 intent: refuse the live system "LOUDLY" (IS-075), and in the head of the file: "a cleanup that reports success while the live system is untouched is worse than one that stops" (L13-17); restart in the mode `--nuclear`, invariant A after each clean-up (IS-058); refuse when the system is active, or ask for `--force` (IS-068). HISTORICAL.
 path: `cleanup.py` L13-17, L65-76, L80-85, L127-135, L203-244, L259-287.
-actual: FACT: `main()` returns 2 after a refusal, but the file calls it without handing the value to the system, so the exit code is 0; "BLOCKED" ends with 0 too. The look for open positions reads the scratch file, not the live system, yet `--nuclear` then restarts the real service without a question about real positions. The check after the clean-up reads the live database, which the clean-up did not touch. The mode `--soft` deletes signals in the states ACCEPTED and IN_PROCESS, not those in PROCESSING, the state that is really written (XT-05, G).
+actual: FACT: `main()` returns 2 after a refusal, but the file calls it without handing the value to the system, so the exit code is 0; "BLOCKED" ends with 0 too. The look for open positions reads the scratch file, not the live system, yet `--nuclear` with `--force` then restarts the real service without a question about real positions. The check after the clean-up reads the live database, which the clean-up did not touch. The mode `--soft` deletes signals in the states ACCEPTED and IN_PROCESS, not those in PROCESSING, the state that is really written (XT-05, G).
 evid: CR-T09, CR-S014.
 result: ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal only. FACT. For it: (a) the program sets the code 2 for a refusal; (b) the last line of the file drops it every time; (c) refusing the live system is the case it was made for; (d) the head and IS-075 want a loud stop, and no source wants success. For the word "BLOCKED", the live positions, the check afterwards and the state (a) fails, no step handles them.
-impact: a program that calls the tool cannot tell a refusal from a success. A restart with open positions is possible with one switch.
+impact: a program that calls the tool cannot tell a refusal from a success. A restart with open positions is possible with `--nuclear --force`, and nothing asks for them.
 owner: A19; A17 (service)
 xref: XS-02, XS-07 (CT-135).
 
@@ -143,8 +143,8 @@ xref: XS-02, XS-07 (CT-135).
 flow: `crash_test_reporter.py`.
 cat: weakness (missing evidence); failure handling
 intent: the report states violations and known limits (IS-057). HISTORICAL.
-path: `crash_test_reporter.py` L43-61, L104-105, L162-167, L173-192, L211-215.
-actual: FACT: "All clear — proceed to next day" follows when no result says FAIL and none holds a failed invariant; the planned scenarios without a result are not named. A result file that cannot be read is passed over. From one result on the day is stored as completed; without any result the program ends before the report. An invariant that could not be read has the word ERROR, which is not FAIL, so it is not listed and "All clear" can follow.
+path: `crash_test_reporter.py` L43-61, L104-105, L162-167, L173-192, L211-215; `scenario_runner.py` L291-294.
+actual: FACT: "All clear — proceed to next day" follows when no result says FAIL and none holds a failed invariant; the planned scenarios without a result are not named. A result file that cannot be read is passed over. From one result on the day is stored as completed; without any result the program ends before the report. When the runner could not read the answer of the checker, the result holds the word ERROR, which is not FAIL; it is not listed, and "All clear" can follow.
 evid: CR-T12, CR-S031.
 result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step compares the plan with the results.
 impact: a day of which half was not run looks like a finished day.
@@ -210,7 +210,7 @@ actual: FACT, one letter for each file, so that each can be treated by itself:
 - **c. `ct_day3_isolated_batch2.py`.** For the clock the stand-in is told to raise the error that is then found; for the capital rule the test calls the hard kill itself. Two more checks are constants of the same kind.
 - **d. `test_fund_manager_edges.py`.** Gives PASS for every result but an unexpected error, an accepted reservation of a negative quantity included. Its double release returns a fixed False, and a failed reservation before it counts as PASS too.
 - **e. `test_kill_switch_edges.py`.** None of the five cases compares a state; they print it. It would give PASS for the text "BUG: no error on resume when INACTIVE".
-- **f. `test_position_sizer_edges.py`.** Gives PASS for every error but a division by zero.
+- **f. `test_position_sizer_edges.py`.** Gives PASS for every error but a division by zero, and for every quantity that is not negative.
 - **g. `ct145_rapid_crash.py`.** The test of three crashes in a row gives no verdict. Its look for doubled signals counts the key of the table, which is never doubled, and its count of the starts of the last ten minutes takes all starts of the day, because the two times are written in different forms.
 - **h. `ct156_158_forensics.sh`.** Sends each check to `tail`, which hides its exit code although the script is set to stop on errors. The part named "Report integrity cross-check" runs two other checkers and looks at no report.
 evid: CR-T17 to CR-T21, CR-T26 to CR-T28; own reading (second reading, section 1.4).

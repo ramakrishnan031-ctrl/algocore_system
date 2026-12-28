@@ -59,3 +59,17 @@ SEVEN COUNTING FILES (M1): the STUDY counted 72 tests without a check (FI-S013),
 FURTHER PLACE read in this second reading: test_kill_alerts_delivery_carveout L45-140 (UN-06, contradiction with the own first text).
 Leak of main._log between tests: found and closed by the old project (test_main L54-79, L1276-1293). No finding.
 End of the second reading at xhigh: 13:53:09 IST, 28-Dec-2026. After this only writing; if code must be analysed again, xhigh is set first and the time is written here.
+
+## Check of every changed sentence against the code, at xhigh (13:58:42 to 14:00:39 IST, 28-Dec-2026)
+Rama's direction on the deviation: "Read again at xhigh" (decision card, 13:59 IST).
+CORRECTED by this check (own text of Revision 1, never sent):
+- XT-05 impact: a signal that hangs is reported if it holds a reservation (check G, orphan reservation).
+- XS-02: the quick check can report a missing capital row or a database that cannot be read, nothing else.
+- XT-12: a check that raises an error counts as FAIL (checker L376-377); ERROR stands only when the runner cannot read the whole answer (runner L291-294).
+- XT-11: a restart needs --nuclear and --force.
+- XT-17 f: the sizer's tool fails also on a negative quantity.
+- XS-07: only CT-126 and CT-127 search a log file; CT-118 and CT-135 do not (error of the first text of Revision 1). CT-005: division by zero or negative quantity.
+- UN-01: FIX-079 and FIX-082 stand in the two tests with a printed line, FIX-083 in the one with assert True.
+- UN-06: 18 files beside test_main.py use main.py: 15 run single functions, test_interactive_startup runs the first steps of main(), test_alert_delivery_phase1 reads the text (L142, L154, L164), test_liveness_probe compares constants. (The second reading had said 17 and 1.) One of the 15 is an integration test.
+- TS-03: without a stored result the replay goes on to the sizing with tier MEDIUM.
+All other changed sentences: confirmed.

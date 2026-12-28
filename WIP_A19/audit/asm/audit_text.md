@@ -39,7 +39,7 @@ The seven steps of Document 08, section 6, in eight units. For each unit: the so
 | 11:18 to 11:47 | writing and checking of the first version | high |
 | 13:38 to 13:53 | second reading of the code | xhigh |
 | 13:53 to @@W1@@ | writing of Revision 1 | high |
-| @@W1@@ to @@W2@@ | each changed sentence compared with the code once more | xhigh |
+| @@W1@@ to @@W2@@ | each changed sentence compared with the code again | xhigh |
 | from @@W2@@ | last corrections, evidence files and package | high |
 
 Two kinds of work stood in the second row, and only the first of them belonged there:
@@ -107,7 +107,7 @@ All were made over the text, with Python's own syntax reader, with a YAML reader
 |---|---|---|
 | Test functions without the 34 set-aside files | 5,295: 5,151 unit, 103 integration, 17 core, 24 crash-test | UN-34 |
 | Tests with no check of any kind, also not in a helper, an alias or a function of the program that checks | 41 (the STUDY had 72) | UN-01 |
-| Unit test files besides `test_main.py` that import `main.py` | 18; 17 run single functions of it, one compares a constant | UN-06 |
+| Test files besides `test_main.py` that import `main.py` | 18: 15 run single functions of it, one runs its first steps, one reads its text, one compares constants | UN-06 |
 | Tests with the same body but for the text at their head | 4 pairs (the STUDY had 3) | UN-08 |
 | Scenarios, steps, assertions, restoring steps | 31, 140, 82, 29 (22 passed over, 7 carried out) | XT-01, XS-01 |
 | Numbers that the catalogue (159) and the detailed scenarios (119) share, by title | 119 shared, all with another scenario | XS-08 |
@@ -198,7 +198,7 @@ No side is chosen.
 
 ### 15.5 One file read on a weak reason: OPEN FOR RAMA
 
-In `test_instrument_cache.py` one test (L360-383) was read although no point of the STUDY and no contradiction led there. Claude's own program had marked it for the pattern of EE-04 (a check inside a `try` that catches every error). The errors turned out to be collected and checked afterwards, so nothing was found, and no record, count or label rests on it. The reason is a possible material risk, the weakest of the three that D-80 (D2) allows. Whether that is enough is for Rama; the question goes to him with the issue sheet. The other six files of this kind have a documented contradiction as their reason (coverage ledger, section 2.2).
+In `test_instrument_cache.py` one test (L360-383) was read although no point of the STUDY and no contradiction led there. Claude's own program had marked it for the pattern of EE-04 (a check inside a `try` that catches every error). The errors turned out to be collected and checked afterwards, so nothing was found, and no record, count or label rests on it. The reason is a possible material risk, the weakest of the three that D-80 (D2) allows. Whether that is enough is for Rama; the question goes to Rama with the issue sheet. The other six files of this kind have a documented contradiction as their reason (coverage ledger, section 2.2).
 
 ## 16. Proposal for the Audit Findings Register
 

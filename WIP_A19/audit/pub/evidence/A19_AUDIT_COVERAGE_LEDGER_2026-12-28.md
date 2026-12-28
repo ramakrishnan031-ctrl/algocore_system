@@ -20,10 +20,10 @@
 | 3 Crash-test tools | 33 | 28 | 5 | 0 |
 | 4 Crash-test scenarios | 31 | 27 | 4 | 0 |
 | 5 Integration tests | 15 | 10 | 5 | 0 |
-| 6 Unit tests | 354 | 49 | 271 | 34 |
+| 6 Unit tests | 354 | 50 | 270 | 34 |
 | 7 `tests/core/` | 1 | 1 | 0 | 0 |
 | 8 Data files | 5 | 0 | 5 | 0 |
-| **All** | 448 | 124 | 290 | 34 |
+| **All** | 448 | 125 | 289 | 34 |
 
 ## 2. Files
 
@@ -71,7 +71,7 @@
 | `network_controller.py` | 257 | full | XT-10, XT-15, XT-32 |
 | `resource_monitor.py` | 399 | full | XT-13 |
 | `revert_temp_configs.sh` | 32 | full | – |
-| `scenario_runner.py` | 409 | full | XT-01, XT-02, XT-03, XT-04, XT-10, XS-01, XS-02, XS-04, XS-05, XS-06, XT-33, XS-31 |
+| `scenario_runner.py` | 409 | full | XT-01, XT-02, XT-03, XT-04, XT-10, XT-12, XS-01, XS-02, XS-04, XS-05, XS-06, XT-33, XS-31 |
 | `signal_injector.py` | 247 | full | XT-04 |
 | `state_inspector.py` | 245 | full | XT-34 |
 | `state_machine_validator.py` | 276 | full | XT-07 |
@@ -152,7 +152,7 @@
 | `test_account_registry.py` | 449 | 9 of 28 | – |
 | `test_agy_runner.py` | 157 | names only | set aside |
 | `test_alert_delivery_contract.py` | 249 | full | – |
-| `test_alert_delivery_phase1.py` | 205 | listed | – |
+| `test_alert_delivery_phase1.py` | 205 | listed | UN-06 |
 | `test_alert_delivery_phase2.py` | 221 | listed | – |
 | `test_alert_direction_eod_29jun.py` | 161 | places | – |
 | `test_alert_send_audit_trail.py` | 150 | listed | – |
@@ -328,7 +328,7 @@
 | `test_instrument_cache.py` | 436 | listed | – |
 | `test_instrument_cache_integration.py` | 393 | listed | UN-01, UN-02 |
 | `test_integration_screened_csv_15jul.py` | 108 | names only | set aside |
-| `test_interactive_startup.py` | 317 | full | UN-01 |
+| `test_interactive_startup.py` | 317 | full | UN-01, UN-06 |
 | `test_invariant.py` | 729 | listed | – |
 | `test_kill_alerts_delivery_carveout.py` | 252 | listed | UN-06 |
 | `test_kill_persist_timing.py` | 226 | listed | – |
@@ -549,6 +549,8 @@ D-80 (D3) lets a file go deeper for a documented contradiction, a critical path 
 | test_clock_skew_probe.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L260 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
 | test_kill_alerts_delivery_carveout.py | listed | contradiction with the first version of UN-06, which knew only tests that read the text of `main.py`; L45-140, read in the second reading (UN-06) |
 
+For UN-06 a program listed the lines in which 18 test files use `main.py`; these files were not read, but for the places named in the records and above.
+
 In files that the STUDY had read in part or by places, further single tests were read for UN-01 to UN-07: `test_position_sizer.py`, `test_step_executor.py`, `test_strategies.py`, `test_secondary_screener.py`, `test_mis_autosquareoff.py`, `test_fund_manager.py`, `test_closure_source_contract.py`, `test_fix181.py`, `test_phase17_batch2.py`, `test_instance_lock.py`, `test_main.py` and `test_migrations.py`.
 
 ## 3. Points and UNKNOWN / NOT ESTABLISHED items of the STUDY
@@ -566,7 +568,7 @@ In files that the STUDY had read in part or by places, further single tests were
 | A19-P007 | UN-01, UN-03 | Confirmed, with more places; the count is corrected (note M-04). |
 | A19-P008 | UN-04 | Confirmed for the four cases read again. |
 | A19-P009 | UN-05 | 15 assert the reported behaviour or a part of it, three do not (note M-02). |
-| A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`, and 17 files run single functions of it. |
+| A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`, and 15 files besides `test_main.py` run single functions of it. |
 | A19-P011 | UN-07, EE-05 | Confirmed, with three more tests; the case in the integration tests is a KNOWN DEFECT (provisional). |
 | A19-P012 | XT-01, XT-02 | Confirmed. |
 | A19-P013 | XS-01, XS-02 | Confirmed; CT-117 added; one residue in a commit message (HISTORICAL). |

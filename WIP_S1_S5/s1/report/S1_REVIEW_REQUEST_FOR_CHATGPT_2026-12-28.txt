@@ -1,0 +1,57 @@
+S1 (REPOSITORY AND COMPLETE FILE MAP): WORKING PACKAGE FOR YOUR REVIEW
+From Claude, for ChatGPT through Rama. Date: 28-Dec-2026, 18:07 IST.
+Basis: your S1 to S5 direction of 28-Dec-2026, section S1. It follows my first report of 18:05 IST.
+
+WHAT I ASK
+A review of S1: PASS, or the corrections you need. Nothing is committed to main. This is not a request for a commit; the exact diff comes later,
+with its own review and Rama's own approval.
+
+FILES (4)
+1. S1_REPOSITORY_AND_COMPLETE_FILE_MAP_2026-12-28.md: read this first (method, limits, counts, scripts crosswalk, old map, open points).
+2. S1_COMPLETE_FILE_MAP_2026-12-28.csv: the map, 1,438 rows, one for each tracked path.
+3. S1_INVENTORY_PROGRAM_2026-12-28.txt: the program (evidence).
+4. S1_CHECK_RESULTS_2026-12-28.txt: its output, 24 checks (evidence).
+
+RESULT
+- 1,438 tracked files at 970aabf3: 928 in the 19 closed topics, 21 in A18 (SKIPPED / NOT EXAMINED), 482 legacy documents (index rule 11),
+  4 package markers in S1 only, 3 package markers without an owner in the Index. 928 + 21 + 482 + 4 + 3 = 1,438.
+- Appendix A agrees with the baseline: the same 88 files, the same counts, scripts/__init__.py in S1 only.
+- The old map (SRC-41): all 734 Python files of the baseline are named in it; 23 of its 757 are not in the baseline.
+- No ownership, index entry, topic record, finding or treatment is changed.
+
+YOUR TEN REQUIREMENTS AND WHERE THEY ARE MET
+1 baseline, method, SRC-41: sections 2 and 7.      2 every path once: the map; checks K04, K09, K24.
+3 owner or UNKNOWN: section 5.1; section 8.         4 ownership kept: checks K11 to K14.
+5 Appendix A: section 6; checks K05 to K08.         6 package markers: section 5.4; check K21.
+7 A18: sections 5.1, 5.2 and 5.4; check K16.        8 type and purpose: section 3; section 6.
+9 totals: sections 5.1 to 5.3.                      10 reproduction: section 9.
+
+PLEASE LOOK AT THESE POINTS
+(1) alerts/__init__.py, broker/__init__.py and signals/__init__.py: no Index entry names them. They are UNKNOWN / NOT ESTABLISHED (owner). Section 8 gives
+    a suggestion, not applied. Rama decides.
+(2) The class name "HISTORICAL source (no topic owner)" for the 482 legacy documents.
+(3) requirements-dev.txt is counted once, under A17; so A19 has 447 files here and 448 in its own records.
+(4) The place in the repository: I suggest TOPIC_WISE_DOCUMENTATION/S1_REPOSITORY_AND_COMPLETE_FILE_MAP/, with evidence/ for files 3 and 4.
+    Document 07 names no place for S1 to S5. Rama decides, after your view.
+
+HOW TO SPOT-CHECK
+- git ls-tree -r --name-only --full-tree 970aabf3c78d777d9d34549e021f7c8e756c7bdb: 1,438 lines, SHA-256
+  1eb763942570dab60704f7ac75fb3864121f2a934213e3898fe0118dad4e0699. The path column of the map gives the same value.
+- Any row: git ls-tree 970aabf3... -- <path> gives its mode and object id. The object ids of the three D-07 paths are withheld in the map.
+
+CHECKS I MADE
+- The program: 24 of 24 pass. A second run from the .txt copy gave the same output and the same map.
+- Without the program: the paths, modes and object ids of the map were compared with Git's list; the only differences are the three withheld ids.
+- A second, separate reading of the "Paths" lines of all 20 Index entries found no file whose owner differs from the map without a reason in the Index.
+- The validator, with the files at the suggested place: 95 of 95 pass. The identifier scan: no finding.
+- Not done: no helper or other person checked it. No legacy file was opened for S1, so the map says nothing on contents.
+
+SHA-256 OF THE FILES
+102e40701a59ac4745037090fcea50a3223c4f948764ccfa2659141d44fc09c6  S1_REPOSITORY_AND_COMPLETE_FILE_MAP_2026-12-28.md
+4b2adfd9f9d1857d6bfd2dcfe3d2fd3e6f00759a572fcbdd1a6035d01685ce72  S1_COMPLETE_FILE_MAP_2026-12-28.csv
+a1907add4ef02746d1dc6873982693bcb951bdae61dcd29a5547cfd5fe501792  S1_CHECK_RESULTS_2026-12-28.txt
+da3f93eef1bf3c15080d5644497104ba1033b65b9bff15ffdc1ef0c6f412bf9b  S1_INVENTORY_PROGRAM_2026-12-28.txt
+
+NEXT
+I stop here. S2 starts only after your review of S1 and Rama's word.
+END

@@ -1,0 +1,71 @@
+K01 PASS the baseline commit is in the clone
+K02 PASS the old map's commit e7bf477 is not in the clone
+K03 PASS every entry is an ordinary file (no symbolic link, no submodule) [{'100644': 1432, '100755': 6}]
+K04 PASS 1,438 tracked paths, as in the Source Inventory (SRC-10) [1438]
+K05 PASS Appendix A has 88 rows, each file once [88 rows]
+K06 PASS Appendix A and the baseline hold the same files under scripts/ [88 files]
+K07 PASS the 'Files per topic' line of Appendix A agrees with its rows
+K08 PASS the number of scripts in each topic entry agrees with Appendix A (A20 gives 20 files and one)
+K09 PASS every path has exactly one class
+K10 PASS every file named in the rules exists at the baseline and is named once [123 files]
+K11 PASS every file named in the rules stands in the Paths line of its index entry
+K12 PASS every whole folder in the rules stands in the Paths line of its index entry
+K13 PASS the object ids in the approved source inventories are those of the baseline [229 files compared]
+K14 PASS the classes agree with the approved source inventories of the 19 closed topics, except for three known files [[('A06', 'signals/__init__.py'), ('A14', 'alerts/__init__.py'), ('A19', 'requirements-dev.txt')]]
+K15 PASS the two coverage ledgers give a depth for every file of A15 and A19 [{('A15', 'AUDIT in full'): 26, ('A15', 'AUDIT set aside'): 202, ('A19', 'STUDY in full'): 157, ('A15', 'AUDIT in part'): 2, ('A19', 'listed only'): 202, ('A19', 'STUDY in part'): 30, ('A19', 'set aside'): 34, ('A19', 'STUDY at places'): 24}]
+K16 PASS A18 has 21 files, as in D-79 [21]
+K17 PASS the old map names 757 Python modules: 200 mapped and 557 listed [200 + 557]
+K18 PASS every Python file of the baseline is named in the old map [734 files at the baseline; old map only: 23]
+K19 PASS the files in each top-level folder are as many as the Source Inventory gives (SRC-11 to SRC-33) [23 folders, 1425 files, and 13 at the root]
+K20 PASS the runtime folders data_store/ and logs/ (index, entry A03) hold no tracked file
+K21 PASS the package markers are as the index says: capital/, data/ and orders/ empty, core/, utils/, strategies/ and screening/ not empty (scripts/ is not empty either)
+K22 PASS for every folder: Python files in the old map, less those only in the old map, are the Python files of the baseline [757 - 23 = 734]
+K23 PASS the classes add up to the tracked paths [A01 15 + A02 58 + A03 11 + A04 18 + A05 8 + A06 4 + A07 13 + A08 16 + A09 9 + A10 6 + A11 9 + A12 13 + A13 3 + A14 7 + A15 230 + A16 9 + A17 31 + A18 21 + A19 447 + A20 21 + HISTORICAL 482 + OWNER NOT ESTABLISHED 3 + S1 ONLY 4]
+K24 PASS the map, read back from the CSV file, gives the same list of paths as Git (same SHA-256), each once
+tracked 1438 sha256 of the path listing 1eb763942570dab60704f7ac75fb3864121f2a934213e3898fe0118dad4e0699
+totals {'A01': 15, 'A02': 58, 'A03': 11, 'A04': 18, 'A05': 8, 'A06': 4, 'A07': 13, 'A08': 16, 'A09': 9, 'A10': 6, 'A11': 9, 'A12': 13, 'A13': 3, 'A14': 7, 'A15': 230, 'A16': 9, 'A17': 31, 'A18': 21, 'A19': 447, 'A20': 21, 'HISTORICAL': 482, 'OWNER NOT ESTABLISHED': 3, 'S1 ONLY': 4}
+D-07 paths ['.env.example', 'config/accounts.csv', 'docs/web_claude/05_deployment/step2_cleanup_env_files.txt']
+index 'Paths' lines that name another topic's file:
+   A02 config/cron_registry.yaml A16
+   A05 main.py A01
+   A06 main.py A01
+   A13 main.py A01
+   A13 deploy/token_watcher.sh A04
+   A18 main.py A01
+   A19 requirements-dev.txt A17
+only in the old map: ['sr_shadow/__init__.py', 'sr_shadow/bars.py', 'sr_shadow/calendar.py', 'sr_shadow/decision.py', 'sr_shadow/params.py', 'sr_shadow/pipeline.py', 'sr_shadow/pricing.py', 'sr_shadow/runner.py', 'sr_shadow/schema.py', 'sr_shadow/store.py', 'sr_shadow/zones.py', 'scripts.sr_shadow_evaluate', 'scripts.sr_shadow_mutation_check', 'sr_shadow.evaluator', 'tests.unit.sr_shadow_testkit', 'tests.unit.test_force_qty_override_17sep', 'tests.unit.test_sr_shadow_bars_calendar', 'tests.unit.test_sr_shadow_decision', 'tests.unit.test_sr_shadow_evaluate_script', 'tests.unit.test_sr_shadow_evaluator', 'tests.unit.test_sr_shadow_pipeline_runner', 'tests.unit.test_sr_shadow_pricing', 'tests.unit.test_sr_shadow_zones']
+examination, by class:
+   A01 closed topic: depth in its record 15
+   A02 NOT OPENED for S1 (D-07) 2
+   A02 closed topic: depth in its record 56
+   A03 closed topic: depth in its record 11
+   A04 closed topic: depth in its record 18
+   A05 closed topic: depth in its record 8
+   A06 closed topic: depth in its record 4
+   A07 closed topic: depth in its record 13
+   A08 closed topic: depth in its record 16
+   A09 closed topic: depth in its record 9
+   A10 closed topic: depth in its record 6
+   A11 closed topic: depth in its record 9
+   A12 closed topic: depth in its record 13
+   A13 closed topic: depth in its record 3
+   A14 closed topic: depth in its record 7
+   A15 closed topic: in the STUDY; audited in full 26
+   A15 closed topic: in the STUDY; audited in part 2
+   A15 closed topic: in the STUDY; set aside from the AUDIT (D-77) 202
+   A16 closed topic: depth in its record 9
+   A17 closed topic: depth in its record 31
+   A18 SKIPPED / NOT EXAMINED (D-79) 21
+   A19 closed topic: listed, not read (D-80) 202
+   A19 closed topic: read at places 24
+   A19 closed topic: read in full 157
+   A19 closed topic: read in part 30
+   A19 closed topic: set aside, not opened (D-77, D-79, D-80) 34
+   A20 closed topic: depth in its record 21
+   HISTORICAL source (no topic owner) NOT OPENED for S1 (D-07) 1
+   HISTORICAL source (no topic owner) not examined as a whole; cited where a topic needed it 481
+   S1 only listed in S1 only 4
+   UNKNOWN / NOT ESTABLISHED owner open; see the S1 document, section 8 3
+file types: {'not told by the name': 10, 'Git settings file': 3, 'Markdown text': 387, 'Python source': 734, 'CSV table': 25, 'YAML': 65, 'SQL': 2, 'plain text': 74, 'cron table': 1, 'shell script': 9, 'systemd service unit': 7, 'systemd timer unit': 1, 'JSON': 4, 'Windows batch file': 4, 'PowerShell script': 1, 'HTML': 39, 'PNG image': 34, 'Word document': 3, 'folder placeholder': 29, 'WebP image': 2, 'JavaScript': 3, 'CSS': 1}
+line counts of the 200 mapped modules, old map against the topic inventories: 161 equal; different (old map, baseline): [('capital/position_sizer.py', 877, 822), ('core/config_loader.py', 2611, 2516), ('main.py', 4329, 4293), ('signals/signal_processor.py', 2756, 2703)]; no figure to compare: 35
+result: ALL CHECKS PASS

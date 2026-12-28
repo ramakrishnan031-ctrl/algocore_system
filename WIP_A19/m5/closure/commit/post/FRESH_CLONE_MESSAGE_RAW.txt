@@ -1,0 +1,15 @@
+A19 closure register update; approval commit f4fe966e verified
+
+Topic Completion Register, hundred-and-ninety-ninth version: A19 CLOSED on
+28-Dec-2026, with its thirty open entries (A19-01 to A19-30), its five
+UNKNOWN / NOT ESTABLISHED records (RU-20, UN-20, XS-20, TS-20 and CV-20) and
+six unresolved conflicts between sources (IC-01 to IC-06) carried forward
+(Document 05, sections 11.2 and 11.3; D-24; D-81, P2); closing resolves none
+of them. The Status, Publication reference and Closure date recorded; the
+Status field's sentence on the closure to come is brought up to date.
+The closure is complete when ChatGPT has verified this pushed commit; the
+synthesis items S1 to S5 are not started and may start only after that, on
+Rama's instruction (D-23; D-81). Reviewed by ChatGPT (PASS); Rama's go-ahead
+given.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

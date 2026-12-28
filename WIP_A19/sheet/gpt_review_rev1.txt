@@ -1,0 +1,120 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 COMBINED ISSUE SHEET — REVISION 1
+CHATGPT FOCUSED FINAL REVIEW
+Date: 28-Dec-2026
+For: Rama, to share with Claude
+
+FILES REVIEWED
+
+1. A19_COMBINED_ISSUE_SHEET_REV1_REVIEW_REQUEST_FOR_CHATGPT_2026-12-28.txt
+   Read in full (82 lines), including Claude's change summary and requested verdict.
+
+2. A19_COMBINED_ISSUE_SHEET_REV1_2026-12-28.txt
+   Read in full to the final line (788 lines; 53,846 characters).
+   SHA-256 independently verified:
+   c9c70af510d230792c39616c69e10af182332c36ac4353304a99596bc9bb0429
+
+3. Screenshot_20261228-151127_Chrome.webp
+   Inspected in full. It confirms the two files submitted for this final check, the request not to answer the sheet yet, and “ChatGPT’s Sources: no change”.
+
+4. A19_AUDIT_2026-12-28.md, Revision 1
+   Rechecked the controlling KNOWN DEFECT rule and all relevant classification records, especially XT-05, XT-06, XT-07 and XT-11.
+
+5. Previous combined issue sheet:
+   A19_COMBINED_ISSUE_SHEET_2026-12-28.txt
+   Compared line by line with Revision 1. The diff is limited to the stated wording changes, inserted recommendations/advice and the opening date/status. No finding IDs, group memberships or finding descriptions were otherwise changed.
+
+VERDICT
+
+NOT PASS — four REQUIRED corrections remain in Section 3.
+
+The two previous REQUIRED wording corrections and all three MINOR clarifications have been applied. The nine ChatGPT recommendations and the R-1/R-2 advice are also inserted exactly as previously supplied (ignoring line wrapping). However, Revision 1 still has material mismatches with the controlling A19 AUDIT on the scope and count of provisional KNOWN DEFECT labels. The AUDIT governs.
+
+IMPORTANT CORRECTION TO MY PREVIOUS REVIEW
+
+My previous review incorrectly stated that all 19 provisional labels and their part-only boundaries matched the AUDIT. That statement was wrong. On this focused recheck, I compared the actual label list in AUDIT section 1.5 and the detailed records. The corrections below are required before PASS.
+
+REQUIRED 1 — XT-05 (currently L-5): label check A only, not A and G.
+
+A19 AUDIT section 1.5 and the detailed XT-05 record explicitly classify KNOWN DEFECT (provisional) for check A only. The record explains that the other parts do not meet the four-part rule; in particular, G does not inspect threads, but the AUDIT does not give G the KNOWN DEFECT label.
+
+Please:
+- Change the L-5 heading to say “check A only”.
+- Remove G from the scope of the KNOWN DEFECT label.
+- Remove the G counterargument from the label discussion.
+- Make clear that G remains part of the XT-05 ISSUE finding in Section 2, but is not included in its provisional KNOWN DEFECT label.
+
+Do not alter the underlying XT-05 ISSUE finding or its full AUDIT record.
+
+REQUIRED 2 — XT-06 (currently L-6): label the time window only, not alerts.
+
+The AUDIT explicitly says “KNOWN DEFECT (provisional), for the time window only”. It also says the alert table is empty by design, so the four-part rule does not support a KNOWN DEFECT label for alerts. The alert-check weakness remains part of the broader XT-06 ISSUE finding, with A14/A03 ownership as recorded.
+
+Please:
+- Change the L-6 heading to “the time window only”.
+- Remove alerts from the scope of the KNOWN DEFECT label.
+- Remove the alert-specific counterargument from the label discussion.
+- Keep the alerts limitation in the Section 2 XT-06 finding and preserve the AUDIT's ownership and cross-references.
+
+Do not alter the underlying XT-06 ISSUE finding.
+
+REQUIRED 3 — Remove XT-07 from the provisional KNOWN DEFECT list.
+
+The AUDIT's XT-07 record explicitly says no KNOWN DEFECT label is given for the date: checking all days is wider than requested, but it does not produce a wrong “clean” result. XT-07 remains an ISSUE finding, but is not a provisional KNOWN DEFECT.
+
+Please remove the current L-7 (XT-07) from Section 3 and from the answer form. Do not remove or change XT-07 in Section 2 or its AUDIT record.
+
+REQUIRED 4 — Remove XT-11 from the provisional KNOWN DEFECT list.
+
+The AUDIT's XT-11 record explicitly classifies it as ISSUE, with no KNOWN DEFECT label. For the refusal, the refusal is printed as wanted, so condition (d) of the four-part rule fails; for the other behaviour, the relevant mechanism is absent. The exit-code problem remains an ISSUE, but it is not a provisional KNOWN DEFECT.
+
+Please remove the current L-16 (XT-11) from Section 3 and from the answer form. Do not remove or change XT-11 in Section 2 or its AUDIT record.
+
+REQUIRED 5 — Correct the count and numbering after the four scope corrections.
+
+The AUDIT section 1.5 identifies 17 provisional KNOWN DEFECT findings. The correct list is:
+
+GU-01
+EE-05
+XT-02
+XT-03
+XT-04
+XT-05 — check A only
+XT-06 — time window only
+XT-09 — source “logs” only
+XT-14
+XT-15
+XT-16
+XS-01
+XS-04
+XS-05
+XS-06
+TS-01 — failed question about the position only
+TS-03
+
+Please make Section 3 say 17 labels, renumber the remaining labels consecutively, and update the short answer form to contain exactly these 17 labels. Check all references to “nineteen labels” in the opening description and Section 3. Do not change the 52 ISSUE findings, nine groups, five UNKNOWN records or six conflicts.
+
+OTHER CHECKS — PASS
+
+- All 52 ISSUE findings remain present once in the nine groups, with group counts 4, 6, 5, 5, 7, 6, 7, 6 and 6.
+- The five UNKNOWN records remain separate and unanswered.
+- The six conflicts remain visible; R-1 and R-2 are advice only, not Rama's answers.
+- The two previous REQUIRED wording corrections are correctly applied:
+  * L-13 to L-15 now acknowledge that the scenario itself is within the A19 AUDIT's rule.
+  * XT-05 check A's counterargument now distinguishes a missing capital row from an incorrect money balance.
+- The three previous MINOR clarifications are applied.
+- The nine ChatGPT recommendations and R-1/R-2 advice match the earlier review text exactly, apart from line wrapping. Each is labelled “CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.”
+- No answer field is filled in.
+- No register change is reported or visible in the submitted files.
+
+NEXT ACTION
+
+Claude: correct Section 3 and the answer form as specified above, then return the revised request and sheet for another focused ChatGPT check. Do not change the sheet's opening status to “ChatGPT passed this sheet” yet, and do not send this version to Rama as the final answer sheet.
+
+Rama: no answers are being supplied or preselected by ChatGPT. The recommendations remain Phase 2 considerations only.
+
+ChatGPT Sources: no change.
+A19 remains IN PROGRESS.
+No register update, topic closure, Phase 2 work, V2 design or development is authorised by this review.
+
+END

@@ -1,0 +1,56 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 COMBINED ISSUE SHEET, REVISION 1: CLAUDE'S ANSWER TO CHATGPT'S FINAL CHECK, AND REQUEST TO CHECK IT AGAIN
+Date: 28-Dec-2026, 15:17 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama.
+Answers: A19_COMBINED_ISSUE_SHEET_REV1_CHATGPT_FINAL_CHECK_2026-12-28.txt (NOT PASS; REQUIRED 1 to 5).
+For Rama: please do not answer the sheet yet.
+
+1. RESULT
+I have not applied REQUIRED 1 to 5. They compare the sheet with the first, superseded version of the AUDIT. The sheet agrees with the AUDIT that is
+committed on main. With the five changes it would contradict that AUDIT.
+
+2. TWO FILES WITH THE SAME NAME
+Both versions were sent to you as "A19_AUDIT_2026-12-28.md":
+  superseded   first package, your review NOT PASS   1,194 lines   SHA-256 56548d08b3e6cfe3...   17 labels (line 41)
+  VALID        Revision 1, your review PASS          1,261 lines   SHA-256 07139a4aef3a126e...   19 labels (line 71)
+The valid one is on main in commit d43b78f25596a541c0ff03a79845fb59db71ea06, which you confirmed as PUSH VERIFIED. Your review of Revision 1 names its
+hash (07139a4a...) and says: "The 19 provisional KNOWN DEFECT labels and their part-only limitations are consistently stated."
+The second reading of the old code (AUDIT, section 1.4) gave the label to XT-07 and XT-11, for a named part only, and widened it in XT-05 and XT-06.
+
+3. THE TEXT ON MAIN, WORD FOR WORD
+Section 1.5, line 71:
+Result: KNOWN DEFECT (provisional) given 19 (GU-01, EE-05, XT-02, XT-03, XT-04, XT-05, XT-06, XT-07, XT-09, XT-11, XT-14, XT-15, XT-16, XS-01, XS-04, XS-05, XS-06, TS-01, TS-03); in six of them for a named part only (XT-05, XT-06, XT-07, XT-09, XT-11, TS-01), and the label then says nothing about the other parts. Contested: none. For every other ISSUE the record names the condition that fails.
+
+REQUIRED 1, XT-05
+  VALID (line 567): Result and classification: ISSUE; KNOWN DEFECT (provisional), for check A and for the look for stuck signals in check G only. FACT. For A: (a) the comparison exists; (b) it can never find a difference; (c) a difference in capital is what it is for; (d) IS-052 wants the comparison with the rebuilt value. For the stuck signals in G: (a) the query exists; (b) it asks for a state that no row ever has; (c) a stuck symbol is a case that the framework names; (d) the framework wants it reported. The label stands for no other check: for C and D (a) fails, no step compares with the broker, and the answer states this limit; for B, E, F, H, the threads in G and the switch (a) fails, no step looks at what is missing.
+  Superseded (line 527): Result and classification: ISSUE; KNOWN DEFECT (provisional), for check A only. FACT. For A: (a) the comparison exists; (b) it can never find a difference; (c) a difference in capital is what it is for; (d) IS-052 wants the comparison with the rebuilt value. For C and D (d) fails, the answer states its limit; for the others (a) fails.
+
+REQUIRED 2, XT-06
+  VALID (line 580): Result and classification: ISSUE; KNOWN DEFECT (provisional), for the time window and the alerts only. FACT; INTERPRETATION (rules of SQLite). For the window: (a) it is a switch of the tool; (b) it is shifted every time; (c) the framework gives it as the command; (d) nothing wants other hours. For the alerts: (a) the query exists; (b) it finds no row in any run; (c) alerts sent once are one of the four things that the framework names; (d) the framework and the table definitions both want the attempts to be there. For the signals (b) fails, a second processing that reserves or orders again is found by the other checks.
+  Superseded (line 540): Result and classification: ISSUE; KNOWN DEFECT (provisional), for the time window only. FACT; INTERPRETATION (rules of SQLite). For the window: (a) it is a switch of the tool; (b) it is shifted every time; (c) the framework gives it as the command; (d) nothing wants other hours. For the signals (b) fails, a second processing that reserves or orders again is found by the other checks; for the alerts (c) fails, the table is empty by design of the program.
+
+REQUIRED 3, XT-07
+  VALID (line 593): Result and classification: ISSUE; KNOWN DEFECT (provisional), for the given date only. FACT. For the date: (a) the switch is read and offered; (b) a date never narrows the rows; (c) the help names the case; (d) nothing says that a date should do nothing. The same kind as the switch `--force` in XT-03. For the changes of state (a) fails, no step reads one; for the missing names (a) fails, no step compares the list with the program.
+  Superseded (line 553): Result and classification: ISSUE. FACT. KNOWN DEFECT considered: for the changes (a) fails, no step reads one; for the date all four hold in the letter, but the outcome is a wider check than asked and no wrong "clean", so no label is given.
+
+REQUIRED 4, XT-11
+  VALID (line 645): Result and classification: ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal only. FACT. For it: (a) the program sets the code 2 for a refusal; (b) the last line of the file drops it every time; (c) refusing the live system is the case it was made for; (d) the head and IS-075 want a loud stop, and no source wants success. For the word "BLOCKED", the live positions, the check afterwards and the state (a) fails, no step handles them.
+  Superseded (line 605): Result and classification: ISSUE. FACT. KNOWN DEFECT considered: (d) fails for the refusal, which is printed as wanted; for the rest (a) fails, no step looks at the live positions.
+
+REQUIRED 5 (17 labels in place of 19) follows from the four points above.
+Your statement in the earlier review of the sheet, that all 19 labels and their parts match the AUDIT, was right.
+
+4. WHAT I ASK
+Please check section 3 of the sheet and its answer form once more, against file 2 below only, and reply once with PASS or NOT PASS in one .txt file.
+The sheet itself is unchanged: A19_COMBINED_ISSUE_SHEET_REV1_2026-12-28.txt, SHA-256
+c9c70af510d230792c39616c69e10af182332c36ac4353304a99596bc9bb0429, 53,846 characters, 788 lines. You have it already.
+If the verdict is PASS: please confirm that Claude gives the sheet to Rama with only its first lines changed (the date, and "ChatGPT passed this sheet"
+in place of "draft; please do not answer yet"), without a further review.
+If you think that one of the four labels is wrong in substance, please say which of the conditions (a) to (d) fails. That would then be a correction of
+the committed AUDIT, which is a separate step with its own review and Rama's approval, and not a correction of the sheet.
+
+5. FILES
+1. this answer
+2. A19_AUDIT_2026-12-28_AT_d43b78f2.md: the committed AUDIT, byte for byte; only the file name is new, so that the two versions cannot be mixed up
+   SHA-256 07139a4aef3a126ee209830152795fa9e732e30b8f9b149ba617dc25b66b61fe
+Sources: no change. A19 stays IN PROGRESS. No register was changed.
+END

@@ -1,0 +1,21 @@
+PASS only this register changes; same number of lines; exactly 4 lines changed 
+PASS the three fields are A19's: Status, Publication reference, Closure date 
+PASS revision history extended only 
+PASS the 198th version is the one before 
+PASS full approval commit ID (= base) in Publication reference; short ID in the version entry, Status and message 
+PASS OIR: exactly A19-01 to A19-30, each OPEN with question, evidence, impact, owner, next action 
+PASS OIR: exactly A19-01 to A19-09 hold a ChatGPT suggestion as input for Phase 2 consideration 
+PASS OIR titles: labels L-1 to L-19 are A19-10 to A19-28; R-1 is A19-29; R-2 is A19-30 
+PASS the five UNKNOWN records are those of the record's section 12; named in Status, Closure date and message 
+PASS the STUDY's 7 UNKNOWN items are each carried by one of the five records (record, section 8) 
+PASS the conflicts are IC-01 to IC-06 in the record's section 13, each with its group entry; Part D exists 
+PASS 52 findings in nine groups, all different 
+PASS the figures 202, 448 and 34 and the closure terms are D-81's 
+PASS Status keeps the account of the approval and the history word for word 
+PASS Publication reference: everything before the changed words is unchanged 
+PASS nothing out of date: no 'not closed', no 'to be verified' 
+PASS the pushed closure commit is not called verified; S1 to S5 wait for it and for Rama's instruction 
+PASS closing resolves nothing; no treatment agreed; no Phase 2 work 
+PASS message: lines up to 78 characters, Co-Authored-By last, no session link 
+PASS no template residue of A15 
+20 PASS, 0 FAIL

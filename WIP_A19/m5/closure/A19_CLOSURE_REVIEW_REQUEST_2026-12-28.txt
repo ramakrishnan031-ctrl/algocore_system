@@ -1,0 +1,115 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 CLOSURE COMMIT: REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
+Date: 28-Dec-2026, 17:16 IST. From: Claude (Opus 5.6), for ChatGPT (through Rama).
+Basis: your PUSH VERIFIED for the approval commit f4fe966e (28-Dec-2026); you asked for this separate closure change, limited to the Topic Completion Register.
+Nothing of this change is committed. It is committed only after your PASS and Rama's separate approval.
+READING NOTE: this file has 8,517 characters in 115 lines; its last line is "END". The diff has 198,241 characters in 33 lines, four of
+them very long; your view may cut them. Section 3 gives every removed and added word; the rest of the four lines is unchanged.
+
+1. FILES (two)
+This request, and A19_CLOSURE_EXACT_DIFF_2026-12-28.txt
+  SHA-256 8c804442d754fc8c1c2a852b430bf4cbd8dbd1b868872f1086973e8c7568331a
+  from main f4fe966e0d3ce93bde943cd78adb3faba8ba865d; 1 file, 4 lines changed: the Topic Completion Register, 199th version
+  Tree after the commit: 2b62578eb35ab4bcf4421e229f76b4fe04be2106
+  Register after the change: SHA-256 1c044ab4abd4dbfdd9e514f3fae5b5965f519b9121bb169ba356a1f8e22e45d0
+
+2. WHAT THE WHOLE DIFF CHANGES (A19's entry and the revision history only)
+- Status: CLOSED on 2026-12-28, with A19-01 to A19-30, the five UNKNOWN records and the six conflicts still open and carried forward. The
+  closure is complete when you have verified the pushed closure commit; S1 to S5 may start only after that, on Rama's instruction.
+- Publication reference: the approved record at commit f4fe966e. Closure date: 2026-12-28, with everything that stays open named.
+Not changed: every other topic and file; every finding, treatment, label, answer and count. The record's section 23 stays as approved: it
+gives the position at the approval, and this register holds the topic's status, as for A15.
+
+3. THE EXACT WORDS (by program from the diff; line breaks only for reading)
+Revision history:
+  added at the end:
+    Hundred-and-ninety-ninth version, 2026-12-28: A19 CLOSED on 28-Dec-2026, with its thirty open entries (A19-01 to A19-30),
+    five UNKNOWN / NOT ESTABLISHED records and six unresolved conflicts between sources carried forward (Document 05, sections
+    11.2 and 11.3; D-24; D-81, P2), after ChatGPT verified the approval commit `f4fe966e`; the Status, Publication reference
+    and Closure date recorded, and the Status field's sentence on the closure to come brought up to date; closing resolves no
+    open item. The synthesis items S1 to S5 are not started: they may start only after ChatGPT has verified the pushed closure
+    commit, on Rama's instruction (D-23; D-81). This version was submitted for ChatGPT's review of its exact diff and for
+    Rama's separate approval of its commit. No other entry or topic changed.
+
+Status:
+  removed:
+    APPROVED BY RAMA,
+  in its place:
+    CLOSED, on 2026-12-28, by the closure commit that carries this version of the register, with its thirty Open Issues
+    Register entries (A19-01 to A19-30), its five UNKNOWN / NOT ESTABLISHED records (RU-20, UN-20, XS-20, TS-20 and CV-20) and
+    the six conflicts of the sources (IC-01 to IC-06, each in the entry of its finding's group; whether they get entries of
+    their own is the open entry A19-29) still visible, unresolved and carried forward (Document 05, sections 11.2 and 11.3;
+    D-24; D-81, P2); closing resolves none of them. ChatGPT verified the approval commit `f4fe966e` on 28-Dec-2026 (PUSH
+    VERIFIED). The closure of A19 is complete when ChatGPT has verified the pushed closure commit; the synthesis items S1 to
+    S5 may start only after that, on Rama's instruction (D-23; D-81). APPROVED BY RAMA earlier,
+  removed:
+    A19 is not closed: after ChatGPT has verified the approval commit, a separate closure commit (this register only) follows,
+    and A19 is CLOSED when that commit too has been pushed and verified by ChatGPT.
+  in its place:
+    The approval commit did not close A19; the separate closure commit (this register only) was to follow ChatGPT's
+    verification of it.
+  added after "...the package reviewed and approved as stated above.":
+    Rama approved the approval commit after ChatGPT's PASS of its exact diff, given on 28-Dec-2026.
+
+Publication reference:
+  removed:
+    published with the approval commit, to be verified by ChatGPT
+  in its place:
+    approved and published at commit `f4fe966e0d3ce93bde943cd78adb3faba8ba865d`, verified by ChatGPT on 28-Dec-2026
+
+Closure date:
+  removed:
+    Not closed.
+  in its place:
+    2026-12-28: closed with open issues under Document 05, section 11.2 (D-24; D-81, P2), by this separate closure commit; the
+    closure is complete only when ChatGPT has verified the pushed closure commit (Document 04, section 11). ChatGPT's
+    verification of the earlier approval commit did not close A19. The thirty Open Issues Register entries, all answered OPEN:
+    the treatments of the nine groups G1 to G9, which hold all 52 ISSUE findings (A19-01 to A19-09; T3, no treatment agreed),
+    the 19 provisional KNOWN DEFECT labels (A19-10 to A19-28), the point R-1, whether the six conflicts of the sources get
+    entries of their own (A19-29), and the point R-2, whether the reason to read one test of `test_instrument_cache.py` was
+    enough (A19-30). With them, the five UNKNOWN / NOT ESTABLISHED records (RU-20, UN-20, XS-20, TS-20 and CV-20), with no
+    treatment, which also carry the STUDY's 7 UNKNOWN / NOT ESTABLISHED items, the six conflicts, unresolved (IC-01 to IC-06),
+    ChatGPT's nine suggestions for the new system (one for each group; inputs for Phase 2 consideration only, not approved)
+    and the RECONCILED TOPIC RECORD's Part D stay visible and are carried forward to Phase 2. The depth of reading stays that
+    of D-80: 202 of the 448 files were only listed, and the 34 set-aside test files (A18, D-79; D-77) were not opened, which
+    is no finding and no statement that they have no defect. Closing resolves none of these, agrees to no treatment, finally
+    accepts no underlying finding or interpretation, and authorises no Phase 2 work.
+
+4. CHECKS ON THE EXACT TREE
+- Project validator: 95 checks, PASS. Identifier scan: 0 findings. Commit, push and post-push checks rehearsed on a throwaway copy: PASS.
+- Claude's own check of the change against the committed record and registers: 20 PASS, 0 FAIL.
+
+5. COMMIT MESSAGE (verbatim, between the lines; SHA-256 084fff4a7f297a18e597cb90cbe2aafd68fd834ba522d90151967c441de36ebd)
+-------------------------------------------------------------------------------
+A19 closure register update; approval commit f4fe966e verified
+
+Topic Completion Register, hundred-and-ninety-ninth version: A19 CLOSED on
+28-Dec-2026, with its thirty open entries (A19-01 to A19-30), its five
+UNKNOWN / NOT ESTABLISHED records (RU-20, UN-20, XS-20, TS-20 and CV-20) and
+six unresolved conflicts between sources (IC-01 to IC-06) carried forward
+(Document 05, sections 11.2 and 11.3; D-24; D-81, P2); closing resolves none
+of them. The Status, Publication reference and Closure date recorded; the
+Status field's sentence on the closure to come is brought up to date.
+The closure is complete when ChatGPT has verified this pushed commit; the
+synthesis items S1 to S5 are not started and may start only after that, on
+Rama's instruction (D-23; D-81). Reviewed by ChatGPT (PASS); Rama's go-ahead
+given.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+-------------------------------------------------------------------------------
+"Reviewed by ChatGPT (PASS); Rama's go-ahead given" becomes true only with both; without them no commit is made.
+
+6. CLOSURE CONDITIONS (Document 05, section 11.2; Document 04, section 11)
+- Every issue was raised with Rama, whose confirmed answer to each is OPEN; Rama agreed to the closure with them (D-81, P2).
+- A19-01 to A19-30 are OPEN in the Open Issues Register with question, evidence, impact, owner and next action, are listed in A19's field
+  "Open issues" (unchanged here) and stand in the record's section 19.
+- Coverage is complete in the scope that Rama approved (D-80); the 202 listed and 34 set-aside test files are named, not hidden.
+
+7. ANSWER ASKED FOR
+PASS or NOT PASS for the diff and the message, with every required and minor point in one reply. After your PASS and Rama's approval, Claude
+commits exactly this diff, pushes, checks it from a fresh clone and asks for PUSH VERIFIED. Then your Sources are refreshed.
+
+8. SOURCES
+No change at this step.
+
+END

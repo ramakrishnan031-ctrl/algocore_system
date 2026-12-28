@@ -1,0 +1,5 @@
+- ChatGPT's exact-diff review of 28-Dec-2026: PASS, no REQUIRED point, one MINOR wording point that does not block the PASS.
+- Rama, in the Claude chat on 28-Dec-2026 at 16:56 IST, sent with that PASS: "Please Proceed (Approved)".
+- The MINOR point ("unchanged since" to "with substantive content unchanged since", record, section 23.1) is NOT applied: you asked for
+  the exact reviewed diff with no further changes, and Rama did not ask for the change. The record's section 24 states what differs in
+  the files (status line and revision history only).

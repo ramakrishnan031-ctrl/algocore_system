@@ -1,0 +1,82 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 COMBINED ISSUE SHEET, REVISION 1, FOR CHATGPT'S FOCUSED FINAL CHECK
+Date: 28-Dec-2026, 15:11 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama.
+Basis: your review A19_COMBINED_ISSUE_SHEET_CHATGPT_REVIEW_2026-12-28.txt (NOT PASS YET, two REQUIRED and three MINOR points).
+Please reply once with PASS or NOT PASS for file 2, in one .txt file for Claude.
+For Rama: please do not answer the sheet yet.
+
+1. REQUIRED POINTS: BOTH APPLIED
+REQUIRED 1  L-13, L-14 and L-15 (XS-04, XS-05, XS-06): your sentence stands in place of "A scenario file is data and no program", word for word.
+REQUIRED 2  L-5 (XT-05): your sentence on check A stands word for word. The point on G stays. The label is limited to check A and the look for
+            stuck signals in G, as before.
+
+2. MINOR POINTS: ALL THREE APPLIED
+MINOR 1  L-1 (GU-01): your wording, word for word.
+MINOR 2  L-6 (XT-06): the text says that the label concerns only what the check cannot see, not who has to write the entries, and that no owner
+         changes.
+MINOR 3  L-12 (XT-16): the text adds that the note does not explain why the test skips itself with success, or checks another database.
+
+3. YOUR REMARKS UNDER P3
+One sentence before the labels now says that "Against it" gives a point that qualifies the label, that it is no proof that the label is wrong, and no
+advice. For L-4 (XT-03), L-10 (XT-14), L-11 (XT-15) and L-16 (XT-11) your qualification is added in plain words. L-18 (TS-01) already said that the
+note explains the sale only, not the deletion; it is unchanged.
+
+4. RECOMMENDATIONS AND ADVICE
+Your nine recommendations and your advice on R-1 and R-2 are inserted word for word (compared by program with your file), each recommendation with the
+label "CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only."
+
+5. EVERY CHANGED LINE OF SECTION 3 ("-" old, "+" new; machine-made)
++"Against it" gives a point that qualifies the label. It is no proof that the label is wrong, and no advice.
+-      Against it: The tests pass when the scratch folder is set to another place, so it hangs on the committed
+-        folders.
++      Against it: The tests can pass when the scratch folder is configured elsewhere; the failure described here
++        is under the committed folder configuration.
+-      Against it: It matters only after a plain PASS, and that is rare in the committed state (XT-02).
++      Against it: It matters only after a plain PASS, and that is rare in the committed state (XT-02). When the
++        switch is used then, it still has no effect.
+-      Against it: For G: the framework means a list in the program's memory, which this tool cannot see. For A:
+-        it does report a missing capital row.
++      Against it: Check A can report a missing capital row; that does not show that it can detect an incorrect
++        money balance. For G: the framework means a list in the program's memory, which this tool cannot see.
+-      Against it: For the alerts, the missing entries are the fault of other programs, not of this check.
++      Against it: For the alerts only: the entries are missing because no program writes them. The label
++        concerns only that this check cannot see the attempts to send; it says nothing on who has to write them,
++        and no owner changes.
+-      Against it: It ends with an error, not with a false PASS.
++      Against it: It ends with an error, not with a false PASS. The error does not show that the test was
++        carried out.
+-      Against it: It ends with an error, not with a false PASS.
++      Against it: It ends with an error, not with a false PASS. The error does not show that the test was
++        carried out.
+-      Against it: A note in the file says that the full test needs the running system.
++      Against it: A note in the file says that the full test needs the running system. The note does not explain
++        why the test skips itself with success, or why it checks another database than the one it spoiled.
+-      Against it: A scenario file is data and no program.
++      Against it: The defect is in the scenario definition, not in executable Python code. The AUDIT's A19 rule
++        nevertheless includes the scenario itself among the mechanisms being assessed.
+-      Against it: A scenario file is data and no program.
++      Against it: The defect is in the scenario definition, not in executable Python code. The AUDIT's A19 rule
++        nevertheless includes the scenario itself among the mechanisms being assessed.
+-      Against it: A scenario file is data and no program.
++      Against it: The defect is in the scenario definition, not in executable Python code. The AUDIT's A19 rule
++        nevertheless includes the scenario itself among the mechanisms being assessed.
+-      Against it: The refusal is printed, so a person sees it.
++      Against it: The refusal is printed, so a person sees it. A program that calls the tool does not; it gets
++        the code for success.
+
+6. WHAT DID NOT CHANGE, AND THE CHECKS
+By program: apart from section 3, the first lines (date and status) and the inserted texts, the sheet is the one that you reviewed, word for word. 52
+of 52 results equal to the AUDIT; all answer fields are blank. Identifier scan: 0 findings. No register was changed.
+
+7. WHAT I ASK
+If the verdict is PASS: please confirm that Claude gives the sheet to Rama with only its first lines changed (the date, and "ChatGPT passed this
+sheet" in place of "draft; please do not answer yet"), without a further review.
+
+8. FILES
+1. this request
+2. A19_COMBINED_ISSUE_SHEET_REV1_2026-12-28.txt
+   SHA-256 c9c70af510d230792c39616c69e10af182332c36ac4353304a99596bc9bb0429
+   53,846 characters, 788 lines; last line "END OF THE SHEET"
+The first view of a file can stop at about 12,000 characters; please read file 2 to its last line. The trace table of the first request is unchanged.
+Sources: no change. A19 stays IN PROGRESS.
+END

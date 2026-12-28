@@ -1,0 +1,788 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 (TESTING, TEST INFRASTRUCTURE AND VALIDATION): THE COMBINED ISSUE SHEET, FOR RAMA
+Date: 28-Dec-2026, 15:11 IST
+Prepared by: Claude (D-80; Document 04, step 8). REVISION 1, DRAFT FOR CHATGPT'S FOCUSED FINAL CHECK.
+Rama: please do not answer yet; you get the final sheet after that check.
+Source: A19_AUDIT_2026-12-28.md, Revision 1, as committed in algocore_system main d43b78f2 (SHA-256 07139a4a...). It
+describes the old system at 970aabf3. Working material, not committed (D-17).
+
+What the sheet holds: 52 findings in 9 groups, 19 labels to accept or reject, 2 points about our own records, and
+5 items that cannot be established. It is complete; nothing follows later.
+
+================================================================================================================
+1. HOW TO ANSWER (this is all you need to do)
+================================================================================================================
+
+A. Section 2: nine groups of findings. For each group give one treatment:
+     T1 - Agree to carry the finding forward as an input for Phase 2 examination and resolution.
+     T2 - Agree, but do not carry them forward.
+     T3 - Leave the treatment OPEN.
+   T1 is agreement to the treatment only. It does not finally accept the underlying finding or its interpretation,
+   approve the recommendation, or make it a requirement. Any carried-forward item remains subject to Phase 2
+   investigation and the normal design and approval gates.
+   One answer for all is fine ("the same for all groups"). To treat one finding differently, write its ID and
+   the treatment you want for it. XT-05 and XT-17 have lettered parts, and you can treat each part by itself.
+B. Section 3: nineteen labels. For each say ACCEPT, REJECT or OPEN. One answer for all is fine here too.
+C. Section 4: two points about our own records. Pick a choice, or say OPEN.
+D. Section 5: nothing to answer.
+Use the short form in section 7. Nothing is preselected, and OPEN is always a full answer.
+
+Nothing here repairs the old system, and nothing becomes a requirement of the new one by your answers. A treatment
+changes no AUDIT result, owner or count, and no earlier topic's record.
+
+What A19 is about: the tests of the old system, the crash-test tools and four test scripts. A finding here says that a
+test, a tool or a script does not do or show what it should. It does not by itself say that the trading program is
+wrong.
+
+Not in this sheet: the 34 test files of the parts that you set aside (D-77 and A18, D-79) and the tests of the old GUI
+were not examined. By D-80 most unit test files were only listed and not read. That is no statement that they are free
+of defects.
+
+The nine groups
+  G1  Which tests must run, and who reads the result: 4 findings
+  G2  Tests that stay green without having shown anything: 6 findings
+  G3  The way through the whole program is not tested: 5 findings
+  G4  Tests that depend on the day or the set-up, and their upkeep: 5 findings
+  G5  Crash tests: PASS does not mean that the wanted behaviour was seen: 7 findings
+  G6  Crash tests: checkers that cannot see the fault they look for: 6 findings
+  G7  Crash tests that do not do what they are named for: 7 findings
+  G8  Safeguards around the tests, and cleaning up after them: 6 findings
+  G9  Scripts that can touch real money or the live system: 6 findings
+
+Words used
+  - unit test: a small program that tries one part. Integration test: it tries several parts together.
+  - test run: all tests started together. Green: passed. Red: failed.
+  - stand-in: a dummy that takes the place of a real part, for example of the broker.
+  - guard: a rule in the test set-up that stops a test from touching live data or the network.
+  - crash test: a planned failure on a machine (a killed program, a full disk, no network), written as a scenario.
+  - runner: the program that carries out the scenarios. Checker: a program that looks at the database afterwards.
+  - invariant: a rule that must always hold, for example that the money adds up.
+  - scratch file: a copy that a test may damage. Residue: something that a test leaves behind.
+  - framework, catalogue: the old plans of the crash tests.
+  - replay: old signals are worked through again, on paper, to see what today's settings would do.
+  - kill, kill switch: the brake that stops new entries. Hard kill: it also closes the positions.
+  - minor: the case changes no result that a person would act on. Latent: it needs an input, a setting or an event
+    that no source shows. The AUDIT's section 1.5 has the exact rule.
+
+Each finding is a short text in plain words, then its effect, then its result as the AUDIT records it. The full
+record with code lines and sources is in the AUDIT under the same ID; where the two differ, the AUDIT counts.
+Whether any test was run, and with what result, is UNKNOWN / NOT ESTABLISHED: no result file is in the project.
+
+================================================================================================================
+2. THE 52 FINDINGS IN NINE GROUPS
+================================================================================================================
+
+----------------------------------------------------------------------------------------------------------------
+G1 - Which tests must run, and who reads the result
+      4 findings
+----------------------------------------------------------------------------------------------------------------
+  RU-01  The README says that all tests in the folder "tests/" are to be run before a change goes live. A later
+         working rule names two of its four folders only and forbids the program that runs all. So 41 tests
+         stand outside the run that was in use, among them those that prove that the crash tools stay away from
+         the live database.
+         Effect: A fault that only one of these 41 tests can show is not seen before a change goes live.
+         Left open (IC-01): the full run is the whole folder, or two of its folders.
+         AUDIT result: ISSUE.
+
+  RU-02  The working rules call the test run the gate for every change. No committed program runs the tests, and
+         none stops a change when they fail. By an old note, a run with nine failures was once reported as
+         passed, because the wrong exit code was read.
+         Effect: Whether a change was tested rested on a person, and on how that person read the result.
+         AUDIT result: ISSUE.
+
+  RU-03  At least nine tests fail every time they are reached. In seven the reason was found by reading: for
+         example, in one the program breaks its own rule, and one still asks for a paper-mode exception that has
+         ended. Two more are blocked by a guard (GU-01). Beside these nine, two tests of the lock against a
+         second start fail on some machines only, and nobody found out why.
+         Effect: The end of a run is always "failed", so a new failure shows only when somebody compares the
+         names. Three of the nine are the tests for the way from the entry check to the order.
+         Left open (IC-02): every test must pass, or named failures are carried along and compared.
+         AUDIT result: ISSUE.
+
+  CV-01  A tool that measures how much of the program the tests run was on the list of packages, but nothing
+         uses it. Of 197 program files looked at, 24 are named in no test file (the tests that were set aside
+         are not counted).
+         Effect: The number of tests stood for their quality. Which parts no test runs was not known.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    One rule should say which tests are the gate, and a change should not be able to go live without a full,
+    passed run of them. A known failure should be repaired or removed with a reason and a date, not carried
+    along. How much of the program the tests reach should be measured and shown.
+  ChatGPT's recommendation (for the new system only)
+    For the new system, define one authoritative set of checks that must pass before a change can be released.
+    The release decision should be tied to the exact version checked, and a missing, incomplete or failed result
+    must not be represented as a successful check. Any exception should be explicit, recorded and separately
+    approved. Report what the tests cover and what they do not cover; do not use test count as a substitute for
+    evidence.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G1 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G2 - Tests that stay green without having shown anything
+      6 findings
+----------------------------------------------------------------------------------------------------------------
+  UN-01  41 tests hold no check of any kind. Others check only when a condition happens to hold, and say nothing
+         when it does not. Two tests of the daily square-off never call the step that they are named for.
+         Effect: More tests pass than behaviours are shown. Two repairs (FIX-079, FIX-083) have only a named
+         test that checks nothing.
+         AUDIT result: ISSUE.
+
+  UN-02  At least 20 tests do not run the program but a copy of its code that stands in the test. Nine of them
+         copy a function that the program no longer has.
+         Effect: When the program changes, these tests stay green. The real reaction to the daily loss (alert,
+         kill, square-off) has no test that runs it.
+         AUDIT result: ISSUE.
+
+  UN-03  Seven tests are named as a comparison of paper and live trading. They run the same code twice, or
+         accept the result of one mode alone.
+         Effect: A difference between paper and live would not show here. The new system has no paper mode, so
+         this matters only for what the old tests prove.
+         AUDIT result: ISSUE.
+
+  EE-03  Four of the seven planned end-to-end scenarios accept more results than the plan, or leave out its
+         checks. The one for the square-off runs with no open position and asks only that nothing failed.
+         Effect: A square-off that sends no order would pass this test. The unit tests of the square-off look
+         closer.
+         Left open (IC-04): a signal that comes twice: always DUPLICATE, or also "in process".
+         AUDIT result: ISSUE.
+
+  EE-04  The test that the daily report is made passes over every error, a failed check included. The test of a
+         refused order looks at the status only when a trade row was written.
+         Effect: A daily report that is no longer made shows in no integration test.
+         AUDIT result: ISSUE.
+
+  XT-17  In eight files of the crash tests many checks are the word True, are made true by the test itself, or
+         accept every result. Each file is a part of its own:
+           a  Day 2, isolated tests: four checks are the word True.
+           b  Day 3, isolated tests: for two loss limits the test itself works out the breach, sets the kill and
+              then asks whether it is set. Five more checks repeat what the test has set up.
+           c  Day 3, second set: the test itself causes the clock error, and itself calls the hard kill for the
+              capital rule. Two more checks are of the same kind.
+           d  Money manager: every result counts as PASS but an unexpected error, also an accepted reservation
+              of a negative quantity.
+           e  Kill switch: the five cases print the state and compare nothing.
+           f  Quantity: every quantity that is not negative counts as PASS, and every error but a division by
+              zero.
+           g  Three crashes in a row: the test gives no verdict, and its look for doubled signals counts a
+              number that can never be double.
+           h  Final cross-check script: it hides the exit codes of its checks, and the part named "Report
+              integrity cross-check" looks at no report.
+         Effect: For the loss limits, the clock and the capital rule these files show that the kill can be set,
+         not that the program sets it.
+         AUDIT result: ISSUE.
+         If you want some parts treated differently (letter and treatment): ____________________
+
+  Claude's recommendation (for the new system only)
+    Each test should be shown once to fail when the behaviour is broken, before it counts. A test should run the
+    real code and compare a result with a wanted value. A test that could not check should say "not checked",
+    never "passed".
+  ChatGPT's recommendation (for the new system only)
+    A test should count as passed only when it executes the behaviour it claims to test and compares the result
+    with an expected outcome. A skipped condition, empty assertion, copied implementation or test-created
+    success must not count as proof. Tests should demonstrate that they can detect a deliberately introduced
+    failure. The legacy paper/live comparison finding is historical; the new system is Live-only, so no paper
+    mode is implied.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G2 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G3 - The way through the whole program is not tested
+      5 findings
+----------------------------------------------------------------------------------------------------------------
+  EE-01  The plan asked for a stand-in broker that answers orders, positions and margins from a script. The one
+         that was built gives prices only. The orders of the integration tests go to the paper mode, which fills
+         every order in full.
+         Effect: The way that real orders took (sending, asking for the state, a part filled, a refusal) is what
+         the end-to-end tests do not show. Unit tests cover pieces of it.
+         AUDIT result: ISSUE.
+
+  EE-02  Ten tests of failures (chaos tests) were planned, and by the old texts they had to be green before real
+         money. They were never built. Later tests cover single cases under other names.
+         Effect: Real trading began without this condition being shown as met in the snapshot. Whether it was
+         met in another way is UNKNOWN.
+         Left open (IC-03): failure tests before real money, or a start of real trading for which no such result
+         was found.
+         AUDIT result: ISSUE.
+
+  UN-04  In the clearest cases the stand-in in the test differs from the real part in the very point that
+         decides. For example, the stand-in row of a square-off test has five fields that the real query does
+         not return.
+         Effect: These tests pass beside faults that closed topics have found, and could not show them.
+         AUDIT result: ISSUE.
+
+  UN-05  For at least 15 findings of closed topics a test asserts the behaviour that was found, or a part of it,
+         as right.
+         Effect: Who takes these tests as the wanted behaviour copies the fault. The findings themselves do not
+         change.
+         AUDIT result: ISSUE.
+
+  UN-06  How the parts are connected in the main program has almost no test. The test of the start replaces
+         nearly all parts, and the integration tests build the parts themselves. The old project had named this
+         as the reason why thousands of passing tests proved little.
+         Effect: A part that is built and never called, or called without one of its inputs, passes the whole
+         run. Ten findings of closed topics are of this kind.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    Some tests should start the program as it is really started and follow a signal to the closed trade, with a
+    stand-in broker that can also refuse, answer late, fill a part or fall silent. A stand-in should be compared
+    with real answers. Failure tests that are a condition for real money should be listed and shown as passed
+    before it.
+  ChatGPT's recommendation (for the new system only)
+    Phase 2 should examine how to obtain credible evidence across the complete critical workflow, not just
+    isolated functions. Test substitutes should represent the relevant behaviour of the real boundary, including
+    refusal, delay, partial completion and failure where applicable. Tests should exercise the actual assembled
+    application path. Existing-topic findings remain owned by their original topics; A19 records only what the
+    tests do or fail to demonstrate.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G3 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G4 - Tests that depend on the day or the set-up, and their upkeep
+      5 findings
+----------------------------------------------------------------------------------------------------------------
+  GU-01  A guard keeps the tests away from the folder with the live data. The scratch file of the crash tools
+         lies in the same folder, so the guard blocks it too. Two of the 16 tests that prove the crash tools
+         safe fail every time, and a third where a live database exists.
+         Effect: The proof that the destructive tools stay on the scratch file was missing after 27-Jul-2026.
+         That the live path itself is refused is still tested.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-1].
+
+  EE-05  The test that yesterday's losses do not count today makes "yesterday" from the real date. On the first
+         day of a month it gets the same day.
+         Effect: One wrong failure a month. The behaviour it tests is sound on every other day.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-2].
+
+  EE-06  Two test files describe at their top a behaviour that the tests themselves no longer expect.
+         Effect: A reader of the top takes an old rule for the present one.
+         AUDIT result: ISSUE, minor.
+
+  UN-07  Seven tests depend on the real time of day. Six give another result, or check nothing, around midnight.
+         The seventh, on a signal that is sent twice, accepts either result in about a third of the runs.
+         Effect: New names can stand beside the accepted failures, and a repeated signal that is let through
+         could pass. Both can change what the person who decides on a change reads.
+         AUDIT result: ISSUE.
+
+  UN-08  Four pairs of tests do the same. Seven files end with a list for a run by hand that names 13 tests
+         which are not there.
+         Effect: A higher count of tests, no wrong result.
+         AUDIT result: ISSUE, minor.
+
+  Claude's recommendation (for the new system only)
+    A test should set its own date and time, and its own folder that no guard has to forbid. The same program
+    should give the same result on every day and at every hour. Doubled tests and outdated texts should be
+    removed when the rule changes.
+  ChatGPT's recommendation (for the new system only)
+    Tests should be repeatable regardless of calendar date, time of day or unrelated machine state. Their clock
+    and working data should be controlled and isolated. Test descriptions and run instructions should agree with
+    the behaviour actually checked. A guard must protect the live data without preventing legitimate isolated
+    test work.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G4 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G5 - Crash tests: PASS does not mean that the wanted behaviour was seen
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  XT-01  The program that runs the scenarios prints the wanted results of a scenario but never compares them.
+         PASS means that the commands ran.
+         Effect: A report that says PASS does not show that the wanted behaviour was seen.
+         AUDIT result: ISSUE.
+
+  XT-02  The old rule says that a broken invariant (a rule that must always hold, for example on money) is
+         always a serious failure. The program gives it the class PASS_WITH_RISK, and the day report counts this
+         as passed.
+         Effect: A broken invariant did not stop the way to the next day.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-3].
+
+  XT-03  The switch "--force" is to run a scenario again that has already passed. It is read and never used. The
+         test of repeated runs relies on it, so it can compare a state with itself.
+         Effect: A test repeated after a repair does not run, and "IDEMPOTENT" can mean "ran once".
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-4].
+
+  XT-12  The day report says "All clear" when no result says FAIL. It does not name the planned scenarios
+         without a result, and it passes over a result file that it cannot read. From one result on, the day
+         counts as completed.
+         Effect: A day of which half was not run looks like a finished day.
+         AUDIT result: ISSUE.
+
+  XS-07  Most of the 31 scenarios show at most that commands ran. In some the output tells the truth and the
+         verdict does not look at it; in others not even the output can show it.
+         Effect: 22 of the 31 results say nothing about the behaviour named in their title, and four more only
+         that the receiver still answered.
+         AUDIT result: ISSUE.
+
+  XS-08  Two lists of scenarios give the same number to different scenarios, for all 119 numbers that both hold.
+         Of 182 planned numbers 31 have a scenario file, and some more stand in single programs.
+         Effect: A result quoted by its number alone can be read as another scenario.
+         Left open (IC-05): which of the two lists gives a number its meaning.
+         AUDIT result: ISSUE.
+
+  XS-09  The final report of June 2026 authorises paper trading and says PASS, while two invariants stand in it
+         as FAIL, each with a reason. Planned steps are missing, and the limits on loss and trades were out of
+         force during the test. By the plan's own rule this was not a pass. These are the words of the report,
+         not evidence of the run.
+         Effect: The last proof before the paper trial is weaker than its words.
+         Left open (IC-06): "ANYTHING ELSE = fix and re-run before paper", or a PASS with two failed invariants
+         that the report explains.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    PASS should be given only when the wanted behaviour was compared and seen. A broken basic rule should always
+    be a failure. A report should name what was planned and not run. Each scenario should have one number and
+    one list. Who releases the next stage should see the open failures first.
+  ChatGPT's recommendation (for the new system only)
+    A crash or failure scenario should be reported as passed only when its intended condition and resulting
+    behaviour have both been verified. Missing, unreadable or unrun scenarios must remain visible as not run or
+    not verified, never silently become “All clear”. Scenario identity and the catalogue used to interpret it
+    should be unambiguous. Historical paper-trading evidence is not a reason to introduce paper mode into the
+    new Live-only system.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G5 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G6 - Crash tests: checkers that cannot see the fault they look for
+      6 findings
+----------------------------------------------------------------------------------------------------------------
+  XT-05  One program checks eight invariants. Three of its checks cannot find a fault, and five look at a part
+         only. Each check is a part of its own:
+           A  Money: the free money is worked out from the other figures, and then all are added up again. That
+              is right for any numbers. The money by the ledger is printed and not compared. Without a capital
+              row A always fails.
+           B  Every signal accounted for: an unknown state counts as accounted for.
+           C  Orders against the broker: always PASS; the answer says that the running system would be needed.
+           D  Positions against the broker: always PASS, with the same words.
+           E  Allowed states: looks for two patterns; the result of a third query is not used.
+           F  Full chain of a trade: does not ask for the target order, nor for the release of the money.
+           G  Nothing left over: looks for a state that the program never stores, so a stuck signal is never
+              found. Dead threads are not looked at.
+           H  Recovery after a crash: passes also when there is no start at all.
+           --quick  The quick check before a scenario runs A, C and D only, the three that cannot find a fault.
+         Effect: "Capital balanced" says nothing about the money. A signal that hangs is reported by no check,
+         unless it still holds a reservation of money.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional), for check A and for the look for stuck signals in
+         check G only [L-5].
+         If you want some parts treated differently (letter and treatment): ____________________
+
+  XT-06  The "exactly once" check is given a time window, for example 09:30 to 10:00. The stored times are read
+         in another time zone, so it looks at 15:00 to 15:30, and at all days. It looks for doubled alerts in a
+         table that no program fills, and calls a failed query clean. A signal that is processed twice shows
+         only in its orders and money.
+         Effect: It can say CLEAN beside a double order inside the window. A doubled alert is never found.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional), for the time window and the alerts only [L-6].
+
+  XT-07  The checker of states knows which changes of state are allowed, but looks only at the present state. A
+         date that you give it has no effect. Some states that the program writes are missing in its list.
+         Effect: "CLEAN" says that the present states are known names, not that no wrong change happened. False
+         alarms are possible.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional), for the given date only [L-7].
+
+  XT-08  The checker of repeated runs collects the number of signals and never compares it. It compares no money
+         when the capital table is empty. A run that failed does not change its answer.
+         Effect: A second trade or a doubled signal shows only as far as open trades, orders or reservations
+         grow.
+         AUDIT result: ISSUE.
+
+  XT-09  A tool is to rebuild a trade from the database, the logs and the broker. For the logs it looks for file
+         names that the program never writes. For the broker it prints one line. The rebuild from the database
+         does check the links of a trade. The comparison looks only at whether each side is complete, never at
+         quantity, price or result.
+         Effect: A second, independent way to rebuild a trade did not exist.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional), for the source `logs` only [L-8].
+
+  XT-13  The monitor of memory and threads measures the whole machine, calls every further thread a leak, and
+         needs a package that no list names.
+         Effect: False alarms in a file. No verdict uses them.
+         AUDIT result: ISSUE, minor.
+
+  Claude's recommendation (for the new system only)
+    A checker should compare two independent sources, for example the money by the ledger and the money in the
+    capital table. It should be tried first on data with a known fault, and find it. What it did not look at
+    should stand in its answer. Times should always carry their time zone.
+  ChatGPT's recommendation (for the new system only)
+    Independent checkers should compare meaningful values and state across reliable sources, rather than repeat
+    the same calculation or accept a query failure as clean. They should state the exact scope checked and what
+    they could not inspect. Time values should be interpreted consistently with their time zone. A checker
+    should be tested against known-good and deliberately faulty cases before its result is relied upon.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G6 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G7 - Crash tests that do not do what they are named for
+      7 findings
+----------------------------------------------------------------------------------------------------------------
+  XT-04  The scenarios name different kinds of a damaged message. The runner drops the kind, so every time the
+         same message without fields was sent.
+         Effect: These scenarios did not show how the receiver takes most damaged messages. Unit tests cover
+         some kinds.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-9].
+
+  XT-14  The check of the afternoon test asks for a table that does not exist. The program stops there, before
+         its own verdict.
+         Effect: This test cannot give its verdict.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-10].
+
+  XT-15  The test of the square-off without the broker stops itself after ten seconds. By its plan the broker
+         would also be back at 15:16, a minute before the square-off at 15:17.
+         Effect: How the square-off behaves without the broker is not shown by this test.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-11].
+
+  XT-16  The test of a spoiled capital record skips itself and counts as passed. With a record it would spoil
+         one database and check another.
+         Effect: That a spoiled capital record stops trading was never shown by this scenario. Unit tests cover
+         the rule in memory.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-12].
+
+  XS-04  The test of six crashes in a row ends its own command in the first round. One crash can count as
+         passed.
+         Effect: It was not shown that the service does not start again without end after repeated crashes.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-13].
+
+  XS-05  The test of a locked database holds the lock for 35 seconds and waits until it has ended. Only then
+         does it send its signal, to a free database.
+         Effect: How the program behaves under a long lock was not shown by this scenario.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-14].
+
+  XS-06  The test of a silent job fails by an error in its own query as soon as a job has ever been recorded. No
+         step makes a job silent.
+         Effect: A FAIL here says nothing about the watch over the jobs, and that watch is not tried.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-15].
+
+  Claude's recommendation (for the new system only)
+    Before a failure test counts, it should prove that the failure was really there at the right moment: the
+    lock was held, the broker was cut off, the message was damaged. A test that skips itself or stops early
+    should count as "not run".
+  ChatGPT's recommendation (for the new system only)
+    A failure scenario should prove that its preconditions were established, the intended failure actually
+    occurred, and the system response was observed. A scenario that skips, times out too early, uses the wrong
+    database or never creates the intended condition must be reported as not run or not demonstrated, not
+    passed.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G7 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G8 - Safeguards around the tests, and cleaning up after them
+      6 findings
+----------------------------------------------------------------------------------------------------------------
+  GU-02  The guards against touching live data, the network and the logs work inside the test's own process
+         only. A program that a test starts by itself, or a file that is renamed or deleted, is not stopped.
+         Effect: No harm of this kind was found in the tests. For these ways the safety rests on the tests' own
+         care.
+         AUDIT result: ISSUE, latent.
+
+  XT-10  The tool that cuts off the network was to end by itself after 300 seconds at the latest. With one
+         switch it has no limit, and a delay has none either. Any second call of the tool lifts the block of the
+         first.
+         Effect: A machine could stay cut off or slowed for as long as nobody notices. No scenario uses the tool
+         through the runner.
+         AUDIT result: ISSUE.
+
+  XT-11  When the clean-up tool refuses, it still reports success to the program that called it. Its strongest
+         mode restarts the real service while it cleans the scratch file only.
+         Effect: A caller cannot tell a refusal from a success. With "--nuclear --force" a restart with open
+         positions is possible, and nothing asks for them.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal only [L-16].
+
+  XS-01  The runner carries out only 7 of the 29 steps that are to restore the machine after a scenario. The
+         other 22 are passed over without a word.
+         Effect: A service can stay stopped, a configuration file renamed, a clock changed or a test row in the
+         live database, until a person notices. An old commit names such a residue.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-17].
+
+  XS-02  Nothing stops a destructive scenario on the live machine, in market hours or with open positions. The
+         conditions stand in the scenario files, and no program reads them.
+         Effect: A killed program, a changed clock or a full disk could meet real positions. Whether it ever did
+         is UNKNOWN.
+         AUDIT result: ISSUE.
+
+  XS-03  The rule says that destructive tests must be unable to write to the live database. Four scenarios write
+         to it by a command line, past the guard.
+         Effect: The rule holds for the tools and not for the scenarios. One of the four does nothing, because
+         its table no longer exists.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    A destructive test should not be able to reach the live machine at all; a warning text is not enough. Each
+    one should end by itself, restore everything and show that it did; if it cannot, a person should be told. A
+    refusal should never look like a success.
+  ChatGPT's recommendation (for the new system only)
+    Test and diagnostic tools should be isolated from live services, live data and live trading activity by
+    enforceable controls, not warnings or operator care alone. Any permitted action should have bounded duration
+    and scope. Cleanup should verify restoration, and an incomplete restoration or refused operation must be
+    reported as a failure or unresolved state, never success. Phase 2 must decide the actual safeguards; this is
+    not a design prescription.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G8 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+----------------------------------------------------------------------------------------------------------------
+G9 - Scripts that can touch real money or the live system
+      6 findings
+----------------------------------------------------------------------------------------------------------------
+  TS-01  A script tests a protective order with a real share. When the question for the position fails, it takes
+         the answer as "no position" and deletes the protection. A buy or a sale that has not ended is not
+         cancelled either.
+         Effect: Real money: a held share can stand without protection, without a critical line in the log, or
+         can be sold twice. All this needs a failed or late answer of the broker.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional), for the failed question about the position [L-18].
+
+  TS-02  The same script says "passed" although its own list asks for more: in one mode it does not matter
+         whether the buy was filled, and the trigger prices are only printed (a comment says that this is on
+         purpose). Another mode sells without asking whether the share is still held.
+         Effect: "Passed" does not cover the whole list. A second sale is possible.
+         AUDIT result: ISSUE.
+
+  TS-03  The replay shows which old signals would trade under today's limits. It compares the score only with
+         the limit of the strategy, which is 0 in all 16 strategies. The global limit of 60 is not read.
+         Effect: Before a limit is changed, the list shows no effect of the limit.
+         AUDIT result: ISSUE; KNOWN DEFECT (provisional) [L-19].
+
+  TS-04  The replay promises to be read-only, but opens the live database in its writing form; the script itself
+         sends no write. It works out the quantity with fixed figures and not as the program does.
+         Effect: "Would trade" does not say what the program would have done. A run beside the trading program
+         takes part in the locks of the live database.
+         AUDIT result: ISSUE.
+
+  TS-05  The load test promises a stand-in server and has none. By default it sends to the port of the real
+         receiver, with real share names, without asking. One of its three checks cannot be met.
+         Effect: In market hours with trading on, it would send up to 250 signals that the program treats as
+         real.
+         AUDIT result: ISSUE.
+
+  TS-06  A small stand-in answers "ok" on the port of the real receiver, on all addresses of the machine. It has
+         no end of its own.
+         Effect: A watcher that asks this port would see a healthy system that is not there, and the real
+         receiver cannot take the port meanwhile.
+         AUDIT result: ISSUE.
+
+  Claude's recommendation (for the new system only)
+    No test script should be able to send an order or a signal to the live system without a separate, explicit
+    release. "I could not ask" should never be treated as "nothing there", and protection should be removed only
+    after the broker has confirmed that nothing is held. A replay should use the program's own rules.
+  ChatGPT's recommendation (for the new system only)
+    Any script that could affect live trading, broker orders, positions or production services should be
+    examined under strict authorization and safety controls. An uncertain broker response must not be treated as
+    confirmation that no position exists. Read-only work should be demonstrably read-only, and test traffic must
+    not reach the live receiver accidentally. These are safety principles for Phase 2 examination, not approval
+    to reuse or repair the legacy scripts.
+    CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.
+  Your treatment for G9 (T1 / T2 / T3): ______    Treated differently (ID and treatment): ____________
+
+================================================================================================================
+3. NINETEEN LABELS "KNOWN DEFECT": ACCEPT OR REJECT
+================================================================================================================
+
+A finding gets this label when four things hold together: the test or tool has a step for the matter; the step fails
+every time the case occurs; the case can arise under the documented set-up; and every old text that was found wants
+something else. The AUDIT gave it provisionally to nineteen findings, to six of them for a named part only. Your answer
+decides the label only. The finding stays an ISSUE in any case, and its treatment is your answer in section 2.
+  ACCEPT: the label is final.   REJECT: the label is removed.   OPEN: the label stays provisional.
+"Against it" gives a point that qualifies the label. It is no proof that the label is wrong, and no advice.
+One answer for all nineteen is fine. L-5 and L-6 name two parts each; you may answer each part by itself.
+
+L-1   GU-01 (G4)
+      The guard blocks the scratch file of the crash tools, so two of their safety tests fail every time.
+      For the label: Every old text wants the work on the scratch file to pass.
+      Against it: The tests can pass when the scratch folder is configured elsewhere; the failure described here
+        is under the committed folder configuration.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-2   EE-05 (G4)
+      The test about yesterday's losses fails on the first day of every month.
+      For the label: The old rules want the same result on every day.
+      Against it: It is one day a month, and the behaviour itself is sound.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-3   XT-02 (G5)
+      A broken invariant gets the class PASS_WITH_RISK and counts as passed.
+      For the label: Framework and catalogue want FAIL.
+      Against it: The class can have been a choice of the tool's author. No source for such a choice was found.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-4   XT-03 (G5)
+      The switch "--force" is read and never used.
+      For the label: The help text and another tool rely on it.
+      Against it: It matters only after a plain PASS, and that is rare in the committed state (XT-02). When the
+        switch is used then, it still has no effect.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-5   XT-05 (G6): parts A and G only (G: the look for stuck signals)
+      A cannot find a wrong amount of money. G looks for a state that is never stored.
+      For the label: The framework wants both faults found.
+      Against it: Check A can report a missing capital row; that does not show that it can detect an incorrect
+        money balance. For G: the framework means a list in the program's memory, which this tool cannot see.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-6   XT-06 (G6): the time window and the alerts only
+      The window looks at other hours than the ones given. The table of the alerts is never filled.
+      For the label: The framework gives the window as the command, and alerts sent once are one of its four
+        aims.
+      Against it: For the alerts only: the entries are missing because no program writes them. The label
+        concerns only that this check cannot see the attempts to send; it says nothing on who has to write them,
+        and no owner changes.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-7   XT-07 (G6): the given date only
+      A date that is given does not narrow the rows.
+      For the label: The help offers a date.
+      Against it: A check over all days is wider, and not wrong.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-8   XT-09 (G6): the source "logs" only
+      The tool looks for log files that the program never writes.
+      For the label: The framework names the logs as a source.
+      Against it: The file name of another time can have been meant.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-9   XT-04 (G7)
+      The kind of a damaged message is lost, so the same one is sent each time.
+      For the label: Six scenarios give a kind, and the sending tool knows it.
+      Against it: Unit tests cover some kinds, so the gap lies in the scenarios.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-10  XT-14 (G7)
+      The check asks for a table that does not exist and stops there.
+      For the label: Every scenario was to give a verdict.
+      Against it: It ends with an error, not with a false PASS. The error does not show that the test was
+        carried out.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-11  XT-15 (G7)
+      The test of the square-off without the broker stops itself after ten seconds.
+      For the label: The catalogue wants the block to last over the square-off.
+      Against it: It ends with an error, not with a false PASS. The error does not show that the test was
+        carried out.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-12  XT-16 (G7)
+      The test of a spoiled capital record can never see the fault.
+      For the label: The catalogue wants the hard kill for this case.
+      Against it: A note in the file says that the full test needs the running system. The note does not explain
+        why the test skips itself with success, or why it checks another database than the one it spoiled.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-13  XS-04 (G7)
+      The six crashes in a row end in the first round.
+      For the label: The catalogue wants six crashes.
+      Against it: The defect is in the scenario definition, not in executable Python code. The AUDIT's A19 rule
+        nevertheless includes the scenario itself among the mechanisms being assessed.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-14  XS-05 (G7)
+      The signal is sent after the lock has ended.
+      For the label: The catalogue wants it during the lock.
+      Against it: The defect is in the scenario definition, not in executable Python code. The AUDIT's A19 rule
+        nevertheless includes the scenario itself among the mechanisms being assessed.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-15  XS-06 (G7)
+      The test of a silent job fails by its own query.
+      For the label: Its own aim is a table with entries, and with entries it fails.
+      Against it: The defect is in the scenario definition, not in executable Python code. The AUDIT's A19 rule
+        nevertheless includes the scenario itself among the mechanisms being assessed.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-16  XT-11 (G8): the exit code of a refusal only
+      A refusal reports success to the program that called it.
+      For the label: The old texts want a loud stop.
+      Against it: The refusal is printed, so a person sees it. A program that calls the tool does not; it gets
+        the code for success.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-17  XS-01 (G8)
+      22 of 29 restoring steps are passed over.
+      For the label: Framework and scenarios want the restoring.
+      Against it: The seven steps that name the clean-up tool are carried out.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-18  TS-01 (G9): the failed question for the position only
+      A failed question counts as "no position", and the protection is deleted.
+      For the label: Every old text wants the protection kept until the position is confirmed as closed.
+      Against it: A note in the script says "0 on error". It explains the sale only, not the deletion.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+L-19  TS-03 (G9)
+      The global limit of the score is not read.
+      For the label: The settings say that 0 means the global limit, and the script promises the live rules.
+      Against it: A signal that the screener had refused on its day is still refused.
+      Your answer (ACCEPT / REJECT / OPEN): ______
+
+================================================================================================================
+4. TWO POINTS ABOUT OUR OWN RECORDS
+================================================================================================================
+
+R-1   In six places the old texts contradict each other, and the AUDIT takes no side:
+        IC-01 at RU-01; IC-02 at RU-03; IC-03 at EE-02; IC-04 at EE-03; IC-05 at XS-08;
+        IC-06 at XS-09.
+      Each stands under its finding in section 2. For A14 and A20 you decided that such conflicts get no entries of
+      their own in the Open Issues Register; for A15 you left the same question OPEN. What shall hold for A19?
+      Your choice: no entries of their own  /  one entry for each  /  OPEN
+      OPEN means no decision is made now about separate register entries. All six conflicts remain visible in the
+      AUDIT under their linked findings; no conflict is treated as resolved.
+      Answer: ______________________________________________
+      ChatGPT's advice:
+        Recommendation: OPEN. The six conflicts should remain visible under their linked findings in the AUDIT,
+        with no side chosen. Rama's earlier decisions for A14 (D-75) and A20 (D-73) were expressly
+        topic-specific; A15-13 remains OPEN. Do not generalise either earlier decision to A19. No separate Open
+        Issues Register entries should be created unless Rama decides that question.
+
+R-2   By D-80 a unit test that was not selected is only listed; it is read only for a documented contradiction, a
+      critical path or a material risk. In the file test_instrument_cache.py Claude read one test, because Claude's own
+      program had marked it as a test that might swallow its errors. That is a possible material risk, and the weakest
+      of the three reasons. Nothing was found, and no finding, count or label rests on it.
+      Was this reason enough?
+      Your choice: enough  /  not enough  /  OPEN
+      "Not enough" means that the RECONCILED TOPIC RECORD names the reading as a departure from D-80; nothing else
+      changes. OPEN means that it stays marked as OPEN FOR RAMA.
+      Answer: ______________________________________________
+      ChatGPT's advice:
+        Recommendation: “Enough”, narrowly. D-80 allows a limited read for a material risk. A possible test that
+        swallows errors is a plausible material-risk signal, even though this was the weakest permitted reason
+        and the selected test yielded no finding. The AUDIT states that no finding, count or label depends on
+        this extra read. This recommendation does not approve broader discretionary reading of unselected tests;
+        the D-80 limits remain in force. Rama makes the final decision.
+
+================================================================================================================
+5. NOTHING TO ANSWER HERE
+================================================================================================================
+
+Five items cannot be established and stay UNKNOWN / NOT ESTABLISHED. No recollection is asked for.
+  RU-20  when and with what result the tests were run, and why the two tests of the lock against a second start
+         failed.
+  UN-20  what the unit tests that were not read would show.
+  XS-20  which crash-test scenarios were run, with what result, and whether something was left unrestored on the
+         machine.
+  TS-20  whether the four scripts were run, and what they showed.
+  CV-20  how much of the program the tests run.
+
+Four entries of the Open Issues Register from earlier topics name A19 as an owner. They keep their status and
+are not asked again: A03-11 (programs that call themselves read-only), A03-46 (how long certain data files are
+kept), A04-06 (the proof with real money) and A04-28 (one request limit for all programs).
+That the crash-test tools can no longer clean the live system was marked for your decision in July 2026. No
+answer was found. It concerns only the old system, so nothing is asked.
+All findings of the closed topics keep their records, owners and statuses. No question about the old intent is
+needed for A19.
+
+================================================================================================================
+6. WHAT HAPPENS WITH YOUR ANSWERS
+================================================================================================================
+
+  - Claude reads them back to you once, exactly as given. Nothing is recorded before you confirm.
+  - Then Claude prepares the register change: one line for each of the 57 records in the Audit Findings Register, and
+    entries in the Open Issues Register for each label, finding or group that you leave open, and for R-1 and R-2 if
+    you leave them open. The six conflicts get entries only if you choose so in R-1. ChatGPT reviews the exact diff,
+    and you approve the commit separately.
+
+================================================================================================================
+7. SHORT ANSWER FORM (copy, fill in, send)
+================================================================================================================
+
+Treatments: T1 / T2 / T3 for all 9 groups: ____     Different for: ________________________________
+Labels: ACCEPT / REJECT / OPEN for all 19: ______     or one by one:
+  L-1 (GU-01) ____     L-2 (EE-05) ____     L-3 (XT-02) ____     L-4 (XT-03) ____     L-5 (XT-05) ____
+  L-6 (XT-06) ____     L-7 (XT-07) ____     L-8 (XT-09) ____     L-9 (XT-04) ____     L-10 (XT-14) ____
+  L-11 (XT-15) ____    L-12 (XT-16) ____    L-13 (XS-04) ____    L-14 (XS-05) ____    L-15 (XS-06) ____
+  L-16 (XT-11) ____    L-17 (XS-01) ____    L-18 (TS-01) ____    L-19 (TS-03) ____
+R-1 (conflicts) __________     R-2 (one file read) __________
+
+END OF THE SHEET

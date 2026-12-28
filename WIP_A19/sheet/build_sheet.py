@@ -131,6 +131,7 @@ every time the case occurs; the case can arise under the documented set-up; and 
 something else. The AUDIT gave it provisionally to nineteen findings, to six of them for a named part only. Your answer
 decides the label only. The finding stays an ISSUE in any case, and its treatment is your answer in section 2.
   ACCEPT: the label is final.   REJECT: the label is removed.   OPEN: the label stays provisional.
+"Against it" gives a point that qualifies the label. It is no proof that the label is wrong, and no advice.
 One answer for all nineteen is fine. L-5 and L-6 name two parts each; you may answer each part by itself.
 
 """+'\n'.join(ls)+f"""

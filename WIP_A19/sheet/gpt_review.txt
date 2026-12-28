@@ -1,0 +1,164 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 STEP 8 — CHATGPT REVIEW OF THE COMBINED ISSUE SHEET
+Date: 28-Dec-2026
+For: Rama, to share with Claude
+
+REVIEWED FILES
+
+1. A19_COMBINED_ISSUE_SHEET_REVIEW_REQUEST_FOR_CHATGPT_2026-12-28.txt
+   Reviewed in full, including the annex trace table (447 lines).
+
+2. A19_COMBINED_ISSUE_SHEET_2026-12-28.txt
+   Reviewed in full (737 lines). SHA-256 verified:
+   47886d1ce9e37915ebf29c245c3ac55b6eed02fab225589c425a6fe3c97ef6bd
+
+3. Screenshot_20261228-144944_Chrome.webp
+   Inspected in full. It confirms Claude's request, the two attached text files, the instruction not to answer the sheet yet, and that ChatGPT's Sources are unchanged.
+
+4. Governing A19 AUDIT Revision 1
+   Checked against the committed A19_AUDIT_2026-12-28.md at commit d43b78f25596a541c0ff03a79845fb59db71ea06 on algocore_system main.
+
+VERDICT
+
+NOT PASS YET — two REQUIRED corrections below. The 52 findings, nine group memberships, 19 provisional labels, five UNKNOWN records and six conflicts are substantially complete and traceable. After the REQUIRED corrections, send the revised sheet back for a focused final check. Do not yet change the opening lines to “ChatGPT passed this sheet” or send it to Rama as final.
+
+REVIEW POINTS
+
+REQUIRED 1 — L-13, L-14 and L-15: correct the “Against it” argument.
+
+The counterargument “A scenario file is data and no program” is not a fair substantive reason against the KNOWN DEFECT label as the AUDIT itself defines the relevant mechanism. A19 AUDIT section 1.5 expressly says that, for A19, the relevant “code” includes the test, tool, scenario or script itself. The YAML scenario is the specification consumed by the runner; its declarative form does not exempt it from the four-part rule.
+
+Please replace the three counterarguments with a fair, limited qualification, for example:
+
+“Against it: the defect is in the scenario definition, not in executable Python code. The AUDIT's A19 rule nevertheless includes the scenario itself among the mechanisms being assessed.”
+
+Do not imply that this argument defeats the label. Rama still decides ACCEPT / REJECT / OPEN.
+
+REQUIRED 2 — L-5 (XT-05, check A): make the counterargument precise.
+
+The current text says: “For A: it does report a missing capital row.” That is a true but incomplete point and risks making the two sides appear to address the same thing. The alleged defect is that check A cannot detect an incorrect money balance; detecting a missing capital row is a narrower, different case.
+
+Please revise to:
+
+“Against it: check A can report a missing capital row; that does not show that it can detect an incorrect money balance.”
+
+Keep the label limited to check A and the stuck-signal check in G only, exactly as the AUDIT records. Do not extend it to C, D, or the other parts.
+
+MINOR 1 — L-1 (GU-01).
+
+The alternative scratch-folder point is fair as a possible qualification, but please make clear that it does not alter the committed-folder finding. Suggested wording:
+
+“Against it: the tests can pass when the scratch folder is configured elsewhere; the failure described here is under the committed folder configuration.”
+
+MINOR 2 — L-6 (XT-06, alerts).
+
+The counterargument that the missing entries may be caused by other programs is relevant to ownership. Keep it, but make clear that the label concerns only the check's inability to detect the missing alert attempts, not a conclusion that A19 owns the upstream alert-writing behaviour. The AUDIT owner and cross-topic ownership remain unchanged.
+
+MINOR 3 — L-12 (XT-16).
+
+The note that the full test needs a running system is relevant context, but it does not itself explain why the scenario skips with success or checks a different database. Consider adding that distinction so Rama can evaluate the narrow label without treating the note as a complete defence.
+
+P1 — 52 TEXTS AND NINE GROUPS
+
+Checked the sheet against the AUDIT and its trace table. The 52 ISSUE IDs are each present once and grouped consistently with the AUDIT:
+
+G1: RU-01, RU-02, RU-03, CV-01 (4)
+G2: UN-01, UN-02, UN-03, EE-03, EE-04, XT-17 (6)
+G3: EE-01, EE-02, UN-04, UN-05, UN-06 (5)
+G4: GU-01, EE-05, EE-06, UN-07, UN-08 (5)
+G5: XT-01, XT-02, XT-03, XT-12, XS-07, XS-08, XS-09 (7)
+G6: XT-05, XT-06, XT-07, XT-08, XT-09, XT-13 (6)
+G7: XT-04, XT-14, XT-15, XT-16, XS-04, XS-05, XS-06 (7)
+G8: GU-02, XT-10, XT-11, XS-01, XS-02, XS-03 (6)
+G9: TS-01, TS-02, TS-03, TS-04, TS-05, TS-06 (6)
+
+The 5 UNKNOWN records are correctly kept out of the treatment groups. XT-05 and XT-17 are shown part by part. The 19 provisional labels and their stated part-only limits match the AUDIT's section 1.5. The six IC conflicts are all present. The sheet does not turn the provisional labels into final classifications or treatments.
+
+The sheet's short descriptions and effects are materially consistent with the AUDIT. The AUDIT remains the controlling detailed record for code lines, evidence, owner and classification. No finding, owner, count or status should be changed in the issue sheet.
+
+P2 — CHATGPT RECOMMENDATIONS FOR THE NEW SYSTEM ONLY
+
+These are high-level Phase 2 considerations, not a V2 design, requirements, approved treatments or instructions to build. Each group can carry the label:
+“CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only.”
+
+G1 - IDs: RU-01, RU-02, RU-03, CV-01
+
+For the new system, define one authoritative set of checks that must pass before a change can be released. The release decision should be tied to the exact version checked, and a missing, incomplete or failed result must not be represented as a successful check. Any exception should be explicit, recorded and separately approved. Report what the tests cover and what they do not cover; do not use test count as a substitute for evidence.
+
+G2 - IDs: UN-01, UN-02, UN-03, EE-03, EE-04, XT-17
+
+A test should count as passed only when it executes the behaviour it claims to test and compares the result with an expected outcome. A skipped condition, empty assertion, copied implementation or test-created success must not count as proof. Tests should demonstrate that they can detect a deliberately introduced failure. The legacy paper/live comparison finding is historical; the new system is Live-only, so no paper mode is implied.
+
+G3 - IDs: EE-01, EE-02, UN-04, UN-05, UN-06
+
+Phase 2 should examine how to obtain credible evidence across the complete critical workflow, not just isolated functions. Test substitutes should represent the relevant behaviour of the real boundary, including refusal, delay, partial completion and failure where applicable. Tests should exercise the actual assembled application path. Existing-topic findings remain owned by their original topics; A19 records only what the tests do or fail to demonstrate.
+
+G4 - IDs: GU-01, EE-05, EE-06, UN-07, UN-08
+
+Tests should be repeatable regardless of calendar date, time of day or unrelated machine state. Their clock and working data should be controlled and isolated. Test descriptions and run instructions should agree with the behaviour actually checked. A guard must protect the live data without preventing legitimate isolated test work.
+
+G5 - IDs: XT-01, XT-02, XT-03, XT-12, XS-07, XS-08, XS-09
+
+A crash or failure scenario should be reported as passed only when its intended condition and resulting behaviour have both been verified. Missing, unreadable or unrun scenarios must remain visible as not run or not verified, never silently become “All clear”. Scenario identity and the catalogue used to interpret it should be unambiguous. Historical paper-trading evidence is not a reason to introduce paper mode into the new Live-only system.
+
+G6 - IDs: XT-05, XT-06, XT-07, XT-08, XT-09, XT-13
+
+Independent checkers should compare meaningful values and state across reliable sources, rather than repeat the same calculation or accept a query failure as clean. They should state the exact scope checked and what they could not inspect. Time values should be interpreted consistently with their time zone. A checker should be tested against known-good and deliberately faulty cases before its result is relied upon.
+
+G7 - IDs: XT-04, XT-14, XT-15, XT-16, XS-04, XS-05, XS-06
+
+A failure scenario should prove that its preconditions were established, the intended failure actually occurred, and the system response was observed. A scenario that skips, times out too early, uses the wrong database or never creates the intended condition must be reported as not run or not demonstrated, not passed.
+
+G8 - IDs: GU-02, XT-10, XT-11, XS-01, XS-02, XS-03
+
+Test and diagnostic tools should be isolated from live services, live data and live trading activity by enforceable controls, not warnings or operator care alone. Any permitted action should have bounded duration and scope. Cleanup should verify restoration, and an incomplete restoration or refused operation must be reported as a failure or unresolved state, never success. Phase 2 must decide the actual safeguards; this is not a design prescription.
+
+G9 - IDs: TS-01, TS-02, TS-03, TS-04, TS-05, TS-06
+
+Any script that could affect live trading, broker orders, positions or production services should be examined under strict authorization and safety controls. An uncertain broker response must not be treated as confirmation that no position exists. Read-only work should be demonstrably read-only, and test traffic must not reach the live receiver accidentally. These are safety principles for Phase 2 examination, not approval to reuse or repair the legacy scripts.
+
+P3 — THE 19 PROVISIONAL KNOWN-DEFECT LABELS
+
+The labels remain provisional until Rama answers. The ISSUE classification remains unchanged regardless of the label decision.
+
+The part-only boundaries in the sheet match the AUDIT:
+- XT-05: check A and the stuck-signal check in G only.
+- XT-06: time window and alerts only.
+- XT-07: supplied date only.
+- XT-09: source “logs” only.
+- XT-11: exit code of refusal only.
+- TS-01: failed question about the position only.
+
+XT-05 and XT-06 counterarguments should remain explicitly limited to the relevant sub-part. Apply REQUIRED 1 and 2 above before the sheet is final. The other “Against it” points are generally recognisable as qualifications, but they must not be presented as facts that negate the label. In particular:
+- XT-03: rarity of a plain PASS does not remove the defect when the switch is used.
+- XT-14 and XT-15: an error rather than a false PASS does not establish that the required test was successfully performed.
+- XT-16: a note that a running system is needed does not explain away a successful skip or a check against a different database.
+- XT-11: printing a refusal does not make a success exit code safe for a calling program.
+- TS-01: the note “0 on error” may explain the sale path, but not the separate deletion of protection.
+
+Do not convert any of these recommendations into ACCEPT, REJECT or OPEN answers on Rama's behalf.
+
+P4 — ADVICE ON THE TWO RECORD QUESTIONS
+
+R-1 (conflicts)
+
+Recommendation: OPEN.
+
+The six conflicts should remain visible under their linked findings in the AUDIT, with no side chosen. Rama's earlier decisions for A14 (D-75) and A20 (D-73) were expressly topic-specific; A15-13 remains OPEN. Do not generalise either earlier decision to A19. No separate Open Issues Register entries should be created unless Rama decides that question.
+
+R-2 (one file read)
+
+Recommendation: “Enough”, narrowly.
+
+D-80 allows a limited read for a material risk. A possible test that swallows errors is a plausible material-risk signal, even though this was the weakest permitted reason and the selected test yielded no finding. The AUDIT states that no finding, count or label depends on this extra read. This recommendation does not approve broader discretionary reading of unselected tests; the D-80 limits remain in force. Rama makes the final decision.
+
+P5 — REVIEW STATUS AND NEXT ACTION
+
+Because REQUIRED corrections remain, Claude must revise the sheet and return the revised request/sheet pair for ChatGPT's focused review. Do not yet change the first lines to “ChatGPT passed this sheet”, and do not send this draft to Rama as the final answer sheet.
+
+After the corrections pass, the sheet may be sent to Rama without a further substantive review only if no new changes have been made beyond the reviewed corrections and inserted recommendations. Any other change to wording, IDs, groups, labels, scope, counts or records requires a fresh review.
+
+ChatGPT's Sources: no change.
+A19 remains IN PROGRESS. No register change, topic closure, Phase 2 work, V2 design or development is authorised by this review.
+
+END

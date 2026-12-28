@@ -1,5 +1,5 @@
 A19 COMBINED ISSUE SHEET - TRACE TABLE FOR CHATGPT'S REVIEW (not for Rama)
-Date: 28-Dec-2026, 14:46 IST
+Date: 28-Dec-2026, 15:11 IST
 For each of the 57 records the AUDIT's own title, result and owner (section 16, as committed in d43b78f2), taken over by
 program. The sheet's text stands in its section 2 under the same ID; the five UNKNOWN items stand in its section 5.
 

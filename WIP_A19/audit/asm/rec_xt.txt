@@ -167,7 +167,7 @@ impact: this test cannot give its verdict.
 owner: A19; A03 (schema)
 xref: XT-06 (day by UTC).
 
-@@ XT-15 | ISSUE; KNOWN DEFECT (provisional) | The test "broker unreachable during the square-off" stops itself after ten seconds, and by plan its block would end a minute before the square-off
+@@ XT-15 | ISSUE; KNOWN DEFECT (provisional) | The test of the square-off without the broker stops itself after ten seconds, and by plan its block would end a minute before the square-off
 flow: `ct140_eod_failure.py`.
 cat: intended against actual; logic and calculation (time)
 intent: "3 positions → block REST at 15:16 → EOD fires → unblock." (IS-069). HISTORICAL.

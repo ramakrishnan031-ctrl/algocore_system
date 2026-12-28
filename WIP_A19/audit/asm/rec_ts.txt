@@ -6,7 +6,7 @@ intent: "no failure path leaves a naked or unprotected CNC position."; "the GTT 
 path: `t2_cnc_gtt_realtest.py` L284-297, L300-310, L313-329, L359-368, L422-436.
 actual: FACT: the function that asks the broker for the quantity returns 0 after any error; 0 counts as "already flat"; the way out then deletes the protective order and says so as an information line. So when the sale did not complete and the next question fails, a held share is left without protection. A second gap: a buy that has not ended after its looks is treated as held, and nothing cancels it; when the answer at that moment is 0, the protection is deleted, and the buy can still fill later. INTERPRETATION: both need a failed or late answer of the broker, the very cases the script says it covers.
 evid: SC-S008; the unit tests of the script (`test_t2_ensure_flat.py`) hold no case with a failing question about positions or a buy that stays open.
-result: ISSUE; KNOWN DEFECT (provisional), for the failed question about the position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The function's note "0 on error … never shorts" explains the sale, not the deletion. For the open buy (a) fails, no step cancels it.
+result: ISSUE; KNOWN DEFECT (provisional), for the failed question about the position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The function's note "0 on error / not found" explains the sale, not the deletion. For the open buy (a) fails, no step cancels it.
 impact: real money: one share or the quantity given, unprotected and without a critical line in the log.
 owner: A19 (the script); A11 (protection), A04 (broker answers)
 xref: A04-06 and A04 CL-10 (the script's open item stays OPEN); A11 GT-27, GT-28 (unchanged).
@@ -96,7 +96,7 @@ flow: the test run as a whole.
 cat: weakness (missing evidence)
 intent: "the regression gate's own coverage has never been measured." (IS-018). HISTORICAL.
 path: `requirements-dev.txt` L7-27; the list of all paths of the baseline.
-actual: FACT: `pytest-cov` is in the list with an exact version; no setting, command, report or limit uses it. Of 197 production files looked at, 24 are named by no test file, among them the runner of the Control Tower, the evidence contract and the restore drill of the backups. That a file is named says nothing about how much of it runs.
+actual: FACT: `pytest-cov` is in the list with an exact version; no setting, command, report or limit uses it. Of 197 production files looked at, 24 are named by no test file (the set-aside test files not counted), among them the runner of the Control Tower, the evidence contract and the restore drill of the backups. That a file is named says nothing about how much of it runs.
 evid: RN-S003, RN-S004, FI-S018.
 result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails, no step measures.
 impact: the number of tests stood for the quality of the check; which paths of the program no test runs was not known.

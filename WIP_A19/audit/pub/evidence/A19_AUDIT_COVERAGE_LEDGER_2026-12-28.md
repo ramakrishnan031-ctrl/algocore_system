@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A19 AUDIT. Made by scripts from the ledger of the A19 STUDY and the records of the AUDIT, and checked by Claude; no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
 **Date:** 2026-12-28
-**Revision history:** First version, 28-Dec-2026, written with the AUDIT.
+**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: section 2.2 gives for seven files the reason for which they were read, marks one of them for Rama and names one more file; the lists of records follow Revision 1.
 **Purpose and scope:** What became of every file, point, UNKNOWN / NOT ESTABLISHED item and inherited item of the STUDY in the AUDIT.
 **Source:** The file list of the baseline trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`; the A19 STUDY and its evidence files at `f472021b`; the Decision Register, D-77, D-79 and D-80.
 **Related documents:** `A19_AUDIT_2026-12-28.md`; `A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md` (FI) and `A19_INHERITED_ITEMS_2026-12-27.md` (PI) of the STUDY.
@@ -18,12 +18,12 @@
 | 1 Runner, requirements, shared set-up | 5 | 5 | 0 | 0 |
 | 2 The four scripts | 4 | 4 | 0 | 0 |
 | 3 Crash-test tools | 33 | 28 | 5 | 0 |
-| 4 Crash-test scenarios | 31 | 26 | 5 | 0 |
+| 4 Crash-test scenarios | 31 | 27 | 4 | 0 |
 | 5 Integration tests | 15 | 10 | 5 | 0 |
-| 6 Unit tests | 354 | 45 | 275 | 34 |
+| 6 Unit tests | 354 | 49 | 271 | 34 |
 | 7 `tests/core/` | 1 | 1 | 0 | 0 |
 | 8 Data files | 5 | 0 | 5 | 0 |
-| **All** | 448 | 119 | 295 | 34 |
+| **All** | 448 | 124 | 290 | 34 |
 
 ## 2. Files
 
@@ -71,7 +71,7 @@
 | `network_controller.py` | 257 | full | XT-10, XT-15, XT-32 |
 | `resource_monitor.py` | 399 | full | XT-13 |
 | `revert_temp_configs.sh` | 32 | full | – |
-| `scenario_runner.py` | 409 | full | XT-01, XT-02, XT-03, XT-04, XS-01, XS-02, XS-04, XS-05, XS-06, XT-33, XS-31 |
+| `scenario_runner.py` | 409 | full | XT-01, XT-02, XT-03, XT-04, XT-10, XS-01, XS-02, XS-04, XS-05, XS-06, XT-33, XS-31 |
 | `signal_injector.py` | 247 | full | XT-04 |
 | `state_inspector.py` | 245 | full | XT-34 |
 | `state_machine_validator.py` | 276 | full | XT-07 |
@@ -94,13 +94,13 @@
 | `ct002.yaml` | 76 | full | – |
 | `ct003.yaml` | 46 | full | XS-07 |
 | `ct004.yaml` | 48 | full | – |
-| `ct005.yaml` | 44 | full | – |
+| `ct005.yaml` | 44 | full | XS-07 |
 | `ct006.yaml` | 72 | full | XS-31, XT-04 |
 | `ct007.yaml` | 50 | full | – |
 | `ct019.yaml` | 57 | full | XT-04 |
-| `ct020.yaml` | 48 | full | XT-04 |
-| `ct021.yaml` | 53 | full | XS-31, XT-04 |
-| `ct022.yaml` | 48 | full | XT-04 |
+| `ct020.yaml` | 48 | full | XT-04, XS-07 |
+| `ct021.yaml` | 53 | full | XS-31, XT-04, XS-07 |
+| `ct022.yaml` | 48 | full | XT-04, XS-07 |
 | `ct035.yaml` | 65 | full | XS-31, XT-04 |
 | `ct036.yaml` | 53 | full | XS-31 |
 | `ct047.yaml` | 52 | full | XS-07 |
@@ -131,8 +131,8 @@
 | `test_emergency_exit_chain.py` | 224 | full | – |
 | `test_end_to_end_smoke.py` | 799 | full | EE-03, EE-30, EE-31, EE-32, EE-33 |
 | `test_fix190_incident_replay.py` | 104 | full | – |
-| `test_full_signal_flow.py` | 633 | full | EE-04 |
-| `test_hard_kill_flatten_chain.py` | 166 | full | EE-06, EE-34 |
+| `test_full_signal_flow.py` | 633 | full | EE-01, EE-04 |
+| `test_hard_kill_flatten_chain.py` | 166 | full | EE-01, EE-06, EE-34 |
 | `test_hardening_scenarios.py` | 328 | full | – |
 | `test_q9_capital_invariant_wired.py` | 419 | full | EE-06 |
 | `test_q9_consecutive_losses_wired.py` | 411 | full | EE-05 |
@@ -213,7 +213,7 @@
 | `test_e2_breakeven_sl_column.py` | 119 | listed | – |
 | `test_e2_capital_tightening.py` | 434 | listed | – |
 | `test_e3_hygiene.py` | 801 | listed | – |
-| `test_e4_event_loop_safety.py` | 736 | listed | – |
+| `test_e4_event_loop_safety.py` | 736 | listed | UN-06 |
 | `test_e4_w10_pnl_contract.py` | 598 | 10 of 20 | UN-03 |
 | `test_e5_cleanup.py` | 253 | listed | – |
 | `test_effect_telemetry.py` | 224 | listed | – |
@@ -257,7 +257,7 @@
 | `test_fix130_latency_tracking.py` | 222 | listed | UN-01 |
 | `test_fix130_partial_fill.py` | 196 | full | – |
 | `test_fix130_sl_gap_buffer.py` | 194 | listed | – |
-| `test_fix130_strategy_governor.py` | 274 | full | – |
+| `test_fix130_strategy_governor.py` | 274 | full | UN-01 |
 | `test_fix131_broker_costs.py` | 155 | listed | – |
 | `test_fix131_config_drift.py` | 129 | full | – |
 | `test_fix131_telegram_rate_limit.py` | 215 | listed | – |
@@ -330,7 +330,7 @@
 | `test_integration_screened_csv_15jul.py` | 108 | names only | set aside |
 | `test_interactive_startup.py` | 317 | full | UN-01 |
 | `test_invariant.py` | 729 | listed | – |
-| `test_kill_alerts_delivery_carveout.py` | 252 | listed | – |
+| `test_kill_alerts_delivery_carveout.py` | 252 | listed | UN-06 |
 | `test_kill_persist_timing.py` | 226 | listed | – |
 | `test_kill_switch.py` | 1,311 | 35 of 48 | UN-30 |
 | `test_kill_switch_product_filter.py` | 209 | full | – |
@@ -348,7 +348,7 @@
 | `test_mc5_commit_adopted_cas.py` | 261 | listed | – |
 | `test_mc6_zero_multiplier_skip.py` | 152 | places | – |
 | `test_mc7_release_committed_margin.py` | 266 | listed | – |
-| `test_mc8_async_hardkill.py` | 801 | 15 of 27 | – |
+| `test_mc8_async_hardkill.py` | 801 | 15 of 27 | UN-06 |
 | `test_migration_guard.py` | 115 | full | UN-30 |
 | `test_migrations.py` | 534 | 5 of 15 | – |
 | `test_mis_autosquareoff.py` | 849 | 23 of 48 | – |
@@ -519,7 +519,7 @@
 
 ### 2.2 Unit test files in which the AUDIT read single places beyond the STUDY
 
-D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named kind of place was read, not the file.
+D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
 
 | File | Read for the STUDY | Reason and record |
 |---|---|---|
@@ -540,13 +540,14 @@ D-80 (D3) lets a file go deeper for a documented contradiction, a critical path 
 | test_t2_limit_paths.py | listed | critical path: the real-order script; names of the tests only (TS-01) |
 | test_fix133_replay_signals.py | listed | the replay (TS-03) |
 | test_load_test_signals.py | listed | the load test (TS-05) |
-| test_phase4_trade_type_gate.py | listed | counting: does the test check (UN-01); no record names it |
-| test_instrument_cache.py | listed | counting: does the test check (UN-01); no record names it |
-| test_invariant.py | listed | counting: does the test check (UN-01); no record names it |
-| test_paper_gtt_triggers.py | listed | counting: does the test check (UN-01); no record names it |
-| test_ni4_delivery_count_caps_required.py | listed | counting: does the test check (UN-01); no record names it |
-| test_delivery_config_independence.py | listed | counting: does the test check (UN-01); no record names it |
-| test_clock_skew_probe.py | listed | counting: does the test check (UN-01); no record names it |
+| test_phase4_trade_type_gate.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L104 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
+| test_instrument_cache.py | listed | possible material risk only: Claude's own program marked the test at L360-383 for a check that swallows its error (the pattern of EE-04); nothing found. No contradiction and no point of the STUDY led here: **OPEN FOR RAMA** (AUDIT, section 15.5) |
+| test_invariant.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); 12 of the 72 stand here and had to be read to say which count is right: 11 do check, one does not (L634, one of the 41 of UN-01) |
+| test_paper_gtt_triggers.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L162 is one of the 72 and had to be read to say which count is right: it holds no check and stays among the 41 of UN-01 |
+| test_ni4_delivery_count_caps_required.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L92 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
+| test_delivery_config_independence.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L408 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
+| test_clock_skew_probe.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L260 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
+| test_kill_alerts_delivery_carveout.py | listed | contradiction with the first version of UN-06, which knew only tests that read the text of `main.py`; L45-140, read in the second reading (UN-06) |
 
 In files that the STUDY had read in part or by places, further single tests were read for UN-01 to UN-07: `test_position_sizer.py`, `test_step_executor.py`, `test_strategies.py`, `test_secondary_screener.py`, `test_mis_autosquareoff.py`, `test_fund_manager.py`, `test_closure_source_contract.py`, `test_fix181.py`, `test_phase17_batch2.py`, `test_instance_lock.py`, `test_main.py` and `test_migrations.py`.
 
@@ -564,9 +565,9 @@ In files that the STUDY had read in part or by places, further single tests were
 | A19-P006 | EE-03, EE-04, EE-31 to EE-33 | Confirmed for scenarios 2, 4, 6 and 7 and for two tests of the full flow; scenarios 1, 3 and 5 are exact. |
 | A19-P007 | UN-01, UN-03 | Confirmed, with more places; the count is corrected (note M-04). |
 | A19-P008 | UN-04 | Confirmed for the four cases read again. |
-| A19-P009 | UN-05 | 15 sure, three not sure (note M-02). |
-| A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`. |
-| A19-P011 | UN-07, EE-05 | Confirmed; the case in the integration tests is a KNOWN DEFECT (provisional). |
+| A19-P009 | UN-05 | 15 assert the reported behaviour or a part of it, three do not (note M-02). |
+| A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`, and 17 files run single functions of it. |
+| A19-P011 | UN-07, EE-05 | Confirmed, with three more tests; the case in the integration tests is a KNOWN DEFECT (provisional). |
 | A19-P012 | XT-01, XT-02 | Confirmed. |
 | A19-P013 | XS-01, XS-02 | Confirmed; CT-117 added; one residue in a commit message (HISTORICAL). |
 | A19-P014 | XS-03, GU-34, GU-35 | Confirmed for four scenarios. |

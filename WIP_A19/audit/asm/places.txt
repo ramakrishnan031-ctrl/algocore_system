@@ -15,10 +15,11 @@ test_t2_ensure_flat.py | critical path: the real-order script (TS-01)
 test_t2_limit_paths.py | critical path: the real-order script; names of the tests only (TS-01)
 test_fix133_replay_signals.py | the replay (TS-03)
 test_load_test_signals.py | the load test (TS-05)
-test_phase4_trade_type_gate.py | counting: does the test check (UN-01); no record names it
-test_instrument_cache.py | counting: does the test check (UN-01); no record names it
-test_invariant.py | counting: does the test check (UN-01); no record names it
-test_paper_gtt_triggers.py | counting: does the test check (UN-01); no record names it
-test_ni4_delivery_count_caps_required.py | counting: does the test check (UN-01); no record names it
-test_delivery_config_independence.py | counting: does the test check (UN-01); no record names it
-test_clock_skew_probe.py | counting: does the test check (UN-01); no record names it
+test_phase4_trade_type_gate.py | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L104 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check
+test_instrument_cache.py | possible material risk only: Claude's own program marked the test at L360-383 for a check that swallows its error (the pattern of EE-04); nothing found. No contradiction and no point of the STUDY led here: **OPEN FOR RAMA** (AUDIT, section 15.5)
+test_invariant.py | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); 12 of the 72 stand here and had to be read to say which count is right: 11 do check, one does not (L634, one of the 41 of UN-01)
+test_paper_gtt_triggers.py | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L162 is one of the 72 and had to be read to say which count is right: it holds no check and stays among the 41 of UN-01
+test_ni4_delivery_count_caps_required.py | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L92 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check
+test_delivery_config_independence.py | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L408 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check
+test_clock_skew_probe.py | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L260 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check
+test_kill_alerts_delivery_carveout.py | contradiction with the first version of UN-06, which knew only tests that read the text of `main.py`; L45-140, read in the second reading (UN-06)

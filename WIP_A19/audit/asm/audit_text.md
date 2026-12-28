@@ -1,9 +1,9 @@
 @@HEAD
 # A19 — AUDIT: Testing, test infrastructure and validation
 
-**Status:** DRAFT — the AUDIT of topic A19 (Document 04, section 4, step 6; D-80). Checked by Claude in separate passes; no independent helper checked it (D-80, D4; section 18.1). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+**Status:** DRAFT — the AUDIT of topic A19 (Document 04, section 4, step 6; D-80). Revision 1. Checked by Claude in separate passes; no independent helper checked it (D-80, D4; section 18.1). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
 **Date:** 2026-12-28
-**Revision history:** First version, 28-Dec-2026: written by Claude alone after ChatGPT's PUSH VERIFIED of the A19 STUDY (28-Dec-2026, 11:04 IST) and checked by Claude in separate passes (section 18.1).
+**Revision history:** First version, 28-Dec-2026: written by Claude alone after ChatGPT's PUSH VERIFIED of the A19 STUDY (28-Dec-2026, 11:04 IST) and checked by Claude in separate passes (section 18.1). Revision 1, 28-Dec-2026, after ChatGPT's review of the first version (NOT PASS; two required and two minor points): UN-07 is no longer minor; section 1.4 states openly which analysis ran at the wrong effort, and what a second reading at the right effort changed; the reasons for seven files stand in the coverage ledger; XT-05 and XT-17 show their parts by letters. The first version was never committed.
 **Purpose and scope:** The comparison of the legacy system's tests, test tools and four scripts with what they were intended to do: the runner and its set-up, the guards, the integration tests, the unit tests that D-80 has read, the crash-test tools and scenarios, the scripts, and the question of coverage. It checks the claims of the STUDY independently and answers its 22 points. This AUDIT classifies; it proposes no treatment and no design.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; written `970aabf3`), read on 28-Dec-2026 as text only, from the local read-only clone, from a plain copy of it without the excluded files, and from the commit messages up to the baseline. No test, runner, script or tool of the legacy system was run, imported, installed or changed, and no broker, machine, database service, network, mail, messaging, model or other service was contacted. `config/accounts.csv`, `.env*`, `*.local.yaml`, `*token*.json` and `docs/web_claude/05_deployment/step2_cleanup_env_files.txt` were left out of every search and not opened (D-07).
 **Related documents:** Documents 04 (sections 4 to 6), 05, 06 (section 4.2), 07 and 08 (section 6); the Master System Investigation Index, entry A19; the Decision Register, D-07, D-12, D-17, D-21, D-77, D-79 and D-80; the A19 STUDY (`A19_STUDY_2026-12-27.md`) and its eight evidence files; `evidence/A19_AUDIT_INTENT_SOURCES_2026-12-28.md` and `evidence/A19_AUDIT_COVERAGE_LEDGER_2026-12-28.md`; the A01 AUDIT, section 1.6 (the KNOWN DEFECT rule), and the A15 AUDIT, section 1.5 (the labels).
@@ -15,7 +15,7 @@ Record IDs: RU (unit 1, runner and failing tests), GU (unit 2, guards), EE (unit
 ### 1.1 What is examined and what is not
 
 - Examined, as D-80 (D2, D3, A1, A2) sets the depth: the runner, the requirements, the shared set-ups and guards, `sim_kite.py`, the four scripts, the 14 integration files, the 33 files of crash-test tools with all their checking logic, the 31 scenarios, and the unit tests that the STUDY read by its choice.
-- Deeper than the STUDY at single places: where a point of the STUDY, a count or a doubt led to a unit test file that the STUDY had only listed, the test in question was read, and no more of the file. D-80 allows this for a contradiction, a critical path or a material risk. Section 2.2 of the coverage ledger names each file with its reason.
+- Deeper than the STUDY at single places: where a point of the STUDY, a count or a doubt led to a unit test file that the STUDY had only listed, the test in question was read, and no more of the file. D-80 allows this for a contradiction, a critical path or a material risk. Section 2.2 of the coverage ledger names each file with its reason. For one of them the reason is weak; it is marked OPEN FOR RAMA there and in section 15.5.
 - Not opened and not searched: the 34 unit test files of the parts that Rama set aside (A18 by D-79; the parts of D-77). `ops_dashboard/tests/` is outside A19. Nothing is said about them.
 - The unit tests that stay unread are "listed" only: nothing is concluded about them (UN-20).
 
@@ -31,15 +31,43 @@ All lines are at `970aabf3`. The snapshot holds no result of a test run, no resu
 
 The seven steps of Document 08, section 6, in eight units. For each unit: the sources of the intent first, found by searches through documents, instructions, commit messages and heads of files; then the code beside them; then the STUDY's statement beside both; then the records. Legacy texts that report a run or a figure are used as HISTORICAL only. The answers to the STUDY's own claims stand in the records, in section 13 (notes on the STUDY) and in the coverage ledger. Claude worked alone, without helpers (D-80, D4), on Opus 5.6.
 
-Effort (Rama's rule: xhigh for auditing old code, high for everything else): xhigh was requested at the start of the AUDIT (28-Dec-2026, 11:04 IST) and high at 11:18 IST, when the reading of the code was finished and the writing began. While the records were written, the lines they name were read once more, and single new facts came from that reading (the counts in UN-02, the reports in XS-09, parts of XT-05 to XT-08); this ran after the request for high. The level that a program applies is not something Claude can prove.
+**Effort: the first version did not keep to the rule.** Rama's rule, recorded in D-80 (D4), asks for xhigh effort while the old code is audited and for high effort for everything else. What was requested on 28-Dec-2026:
+
+| Time (IST) | Work | Effort requested |
+|---|---|---|
+| 11:04 to 11:18 | reading of the code, units 1 to 8 | xhigh |
+| 11:18 to 11:47 | writing and checking of the first version | high |
+| 13:38 to 13:53 | second reading of the code | xhigh |
+| 13:53 to @@W1@@ | writing of Revision 1 | high |
+| @@W1@@ to @@W2@@ | each changed sentence compared with the code once more | xhigh |
+| from @@W2@@ | last corrections, evidence files and package | high |
+
+Two kinds of work stood in the second row, and only the first of them belonged there:
+
+- **Checking a citation:** a line was opened to compare it with a sentence that was already written. This gave no new fact.
+- **Further analysis of the code:** lines were read that gave a new fact, a new count or a new reading. This belonged at xhigh and ran after the request for high. Affected were EE-05 (the closing times), UN-02 (the number of copied rounding tests), XT-05 to XT-09, parts of XT-10 and XT-11, XT-16, XS-01 (the number of scenarios), XS-04, XS-07 (CT-135), XS-09, RU-30 with note M-01, and eleven inherited items (PI-007, PI-016, PI-029, PI-040, PI-041, PI-054, PI-055, PI-057, PI-061, PI-062, PI-069). The first version spoke of "single new facts" and named a part of these only; that was incomplete.
+
+**The second reading.** At xhigh, every place in the code that a finding names was read again, not only the affected ones; so were the eleven items, the 18 rows with code P, and the two counts of tests. It added no record and dropped none. It changed these:
+
+| Kind of change | Records |
+|---|---|
+| Label KNOWN DEFECT (provisional) given, for a named part only | XT-07 (the given date), XT-11 (the exit code of the refusal) |
+| Label widened to a second part | XT-05 (stuck signals in check G), XT-06 (alerts) |
+| A statement was wrong or too strong and is corrected | XT-12, XT-13, XS-01 (CT-105, CT-114), UN-01, UN-03 (seven tests, not six), UN-04, UN-05 (the sentence on a repair), UN-06, UN-07 (seven tests, not four), EE-01 |
+| The reason why the label is not given is corrected | XT-05 (C, D), XT-10, TS-02, EE-04, UN-02 |
+| Facts added | XT-01, XT-08, XT-09, XT-10, XT-16, XT-17, XS-07, XS-09, TS-01, TS-03, TS-05 |
+
+All other records were found as written, but for small changes of wording (RU-02, TS-04, XS-02).
+
+**Rama's direction on this deviation:** @@DIR@@ The level that a program applies is not something Claude can prove; the table states what was requested.
 
 ### 1.5 Results, labels and the KNOWN DEFECT rule
 
 - **MATCH:** the test, tool or script does what the sources intend. **ISSUE:** a difference from the intent; sources that differ, of which the code follows one; or, without a stated intent, a weakness of a kind of Document 04, section 5.3, that the text itself shows. **UNKNOWN / NOT ESTABLISHED:** only evidence of a run could answer.
 - Every legacy source of an intent is HISTORICAL. Where sources differ, no side is chosen (section 15.3).
-- **Minor:** the case changes no result that a person would act on, and the test or tool still does what it is there for. **Latent:** the case needs an input, a setting or an event that no source shows.
+- **Minor:** the case changes no result that a person would act on, and the test or tool still does what it is there for. It is given three times (EE-06, UN-08, XT-13). **Latent:** the case needs an input, a setting or an event that no source shows.
 - **KNOWN DEFECT** (rule of the A01 AUDIT, section 1.6, unchanged) needs all four: (a) the code has a mechanism for the case; (b) by the language's rules it fails for certain whenever the case occurs; (c) the case is one that the code or a source says it handles, and it can arise under the documented set-up; (d) the outcome contradicts every source found. **Provisional:** the label stands for ChatGPT's review and Rama's decision and says nothing about whether the case ever occurred. For A19 the "code" is the test, the tool, the scenario or the script itself, not the trading program: a label here says that a check does not check, not that the program is wrong.
-- **Result: KNOWN DEFECT (provisional) given @@NKD@@** (@@LKD@@); in four of them for a named part only (XT-05, XT-06, XT-09, TS-01). Contested: none. For every other ISSUE the record names the condition that fails.
+- **Result: KNOWN DEFECT (provisional) given @@NKD@@** (@@LKD@@); in six of them for a named part only (XT-05, XT-06, XT-07, XT-09, XT-11, TS-01), and the label then says nothing about the other parts. Contested: none. For every other ISSUE the record names the condition that fails.
 - The record fields are those of Document 04, section 5.4, with the issue category (5.3), the impact, the owner and the cross-references. No record needs an answer of Rama to be classified.
 
 ### 1.6 Names of files and scenarios
@@ -79,11 +107,12 @@ All were made over the text, with Python's own syntax reader, with a YAML reader
 |---|---|---|
 | Test functions without the 34 set-aside files | 5,295: 5,151 unit, 103 integration, 17 core, 24 crash-test | UN-34 |
 | Tests with no check of any kind, also not in a helper, an alias or a function of the program that checks | 41 (the STUDY had 72) | UN-01 |
+| Unit test files besides `test_main.py` that import `main.py` | 18; 17 run single functions of it, one compares a constant | UN-06 |
 | Tests with the same body but for the text at their head | 4 pairs (the STUDY had 3) | UN-08 |
 | Scenarios, steps, assertions, restoring steps | 31, 140, 82, 29 (22 passed over, 7 carried out) | XT-01, XS-01 |
 | Numbers that the catalogue (159) and the detailed scenarios (119) share, by title | 119 shared, all with another scenario | XS-08 |
 | Tables named in the crash-test folder against `core/schema.sql` | one unknown: `events` | XT-14 |
-| Names of log files looked for, against the names that the logger writes | none in common | XT-09 |
+| Names of log files looked for, against the names that the logger writes | none in common | XT-09, XS-07 |
 | `min_score` in the 16 committed strategies | 0 in all | TS-03 |
 
 ## 3. Sources of the intent (summary)
@@ -101,7 +130,7 @@ The intent-sources file holds @@NIS@@ rows with file, lines and quoted words; a 
 
 INTERPRETATION. This section adds no finding and no count.
 
-1. **A check that cannot fail, or passes without having looked:** UN-01, UN-02, UN-03, EE-03, EE-04, XT-01, XT-05, XT-06, XT-14 (its health line), XT-17, XS-07. The old project had the rule against it in words (IS-011).
+1. **A check that cannot fail, or passes without having looked:** UN-01, UN-02, UN-03, EE-03, EE-04, XT-01, XT-05, XT-06, XT-14 (its health line), XT-17, XS-07, and the test of the repeated signal in UN-07. The old project had the rule against it in words (IS-011).
 2. **PASS stands for something else than "the wanted behaviour was seen":** XT-01, XT-02, XT-12, XS-07, XS-09, TS-02.
 3. **A test that does not do what it is named for, because its own steps are wrong:** EE-05, XT-04, XT-15, XT-16, XS-04, XS-05, XS-06, GU-01. In all of these the program under test is not reached.
 4. **A part that works by itself and is not shown to be connected:** UN-06, UN-02 (daily loss), EE-01, CV-01.
@@ -120,12 +149,14 @@ The STUDY is not changed. For the RECONCILED TOPIC RECORD:
 - **M-04.** FI-S013: of the 72 tests "with none at all", 31 do check, by an error raised when nothing is raised, by a helper from another file, by a shortened name of pytest, or by a function of the program that checks. Without any check are 41 (UN-01).
 - **M-05.** FI-S015: there is a fourth pair, `test_one_trade_per_symbol_direction.py` L172 and L218 (UN-08).
 - **M-06.** CR-C22 (CT-116) says that "the lock command runs in the background". In the shell it does; the runner waits for it all the same (XS-05). CR-C20 (CT-105) speaks of six kills; the loop ends in the first round (XS-04). CR-C31 (CT-135): with the empty scratch file the clean-up is always carried out and never blocked (XS-07).
-- **M-07.** CR-C28 (CT-130) says that the queries ran; the second fails as soon as the table has a row (XS-06). CR-C03 (CT-003) left open whether the first command can fail; it cannot (XS-07).
+- **M-07.** CR-C28 (CT-130) says that the queries ran; the second fails as soon as the table has a row (XS-06). CR-C03 (CT-003) left open whether the first command can fail; it cannot, and two paths of its list do not exist at the baseline (XS-07).
 - **M-08.** CR-T11 is incomplete: "one log line" is said for the source `logs` only; the rebuild from the database checks the links one by one; and the log files it looks for do not exist (XT-09). CR-T16 does not say that the program stops at a missing table (XT-14).
-- **M-09.** CR-S006 leaves out CT-117, whose marker row stays in the live database (XS-01).
+- **M-09.** CR-S006 leaves out CT-117, whose marker row stays in the live database. It says that after CT-105 the service stays stopped; after the one kill that happens the service manager starts it again (XS-01).
 - **M-10.** SC-U001 and CR-U001: legacy texts say more than the STUDY had found (IS-077, IS-087, IS-088). They stay UNKNOWN (TS-20, XS-20).
 - **M-11.** The README was not used in the STUDY; it is the main source for the scope of a full run (IS-001, RU-01). Section 15.2 of the STUDY is answered (section 3).
 - **M-12.** TF-097 says that the tests ask only for the processor's stop. That holds for the read tests; the listed file `test_e4_event_loop_safety.py` also stops the receiver (L319, L339). The answer of the comparison (no test would have failed) stays.
+- **M-13.** Three statements on the unit tests are incomplete. UT-S012: the row of the square-off test carries five fields that the query does not return, not three (UN-04). UT-S014: in four of the tests the mode is a label on an object, so they do not run exactly the same with it if the program ever asks for the label (UN-03). UT-S015 names four tests that depend on the time of day; there are at least seven (UN-07).
+- **M-14.** PI-041: of the two tests named, only the second checks that a step which ran out of time is no error step. The item itself is unchanged.
 
 Facts that the STUDY does not state and that this AUDIT adds are marked in their records as an own count, an own reading or an own model. No other statement of the STUDY that was compared was found to be wrong; what was compared stands in the coverage ledger.
 
@@ -137,7 +168,7 @@ A19 owns or shares every record. This table names the other topics that a record
 
 ## 15. For the discussion with Rama
 
-Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of this AUDIT (Document 04, section 5.5). Nothing is preselected.
+Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of this AUDIT (Document 04, section 5.5). Nothing is preselected. A record with lettered parts is listed there part by part, so that Rama can choose a different treatment for each: XT-05 (A to H and the switch `--quick`) and XT-17 (a to h). Where a label stands for a named part only, the sheet says so at that part.
 
 ### 15.1 Questions about the intent
 
@@ -164,6 +195,10 @@ No side is chosen.
 
 - The four entries of the Open Issues Register that name A19 stay OPEN: A03-11 (programs that call themselves read-only; TS-04 confirms the case of the replay), A03-46 (how long files in `data_store/` are kept), A04-06 (the proof with real money; TS-20) and A04-28 (one request limit for all programs). Nothing is answered or closed here.
 - That the crash-test tools can no longer clean the live system was marked in July 2026 for Rama's decision (IS-075); no answer was found (XT-35). It concerns only the old system.
+
+### 15.5 One file read on a weak reason: OPEN FOR RAMA
+
+In `test_instrument_cache.py` one test (L360-383) was read although no point of the STUDY and no contradiction led there. Claude's own program had marked it for the pattern of EE-04 (a check inside a `try` that catches every error). The errors turned out to be collected and checked afterwards, so nothing was found, and no record, count or label rests on it. The reason is a possible material risk, the weakest of the three that D-80 (D2) allows. Whether that is enough is for Rama; the question goes to him with the issue sheet. The other six files of this kind have a documented contradiction as their reason (coverage ledger, section 2.2).
 
 ## 16. Proposal for the Audit Findings Register
 
@@ -196,16 +231,17 @@ This is no independent review: the writer checked the writer's own work. ChatGPT
 
 ### 18.2 Points for ChatGPT's review
 
-1. Are the @@NKD@@ provisional labels right? Readings that were weighed: at XT-02, that the class PASS_WITH_RISK was a choice of the tool's author, for which no source was found; at XT-09, that a file name of another time was meant; at XT-16, that the note in the file states the limit; at TS-01, that the function's note "0 on error" states the behaviour, though for the sale only; at XS-04 to XS-06, that a scenario file is data and not code.
-2. The rule for "KNOWN DEFECT" was made for the trading program. Is its use for tests and tools, as section 1.5 puts it, right, or should a check that does not check be an ISSUE without the label?
+1. Are the @@NKD@@ provisional labels right? Readings that were weighed: at XT-02, that the class PASS_WITH_RISK was a choice of the tool's author, for which no source was found; at XT-09, that a file name of another time was meant; at XT-16, that the note in the file states the limit; at TS-01, that the function's note "0 on error" states the behaviour, though for the sale only; at XS-04 to XS-06, that a scenario file is data and not code; at XT-05 (G), that the framework means a list in the program's memory; at XT-07, that a check over all days is wider and not wrong; at XT-11, that the refusal is printed.
+2. The strict test of the four conditions: two labels are new and two are widened by the second reading (section 1.4). Does each part named meet all four?
 3. RU-01 and RU-03: the sources differ. Is ISSUE right, rather than a conflict that only section 15.3 names?
 4. UN-05 and UN-06 speak of findings that other topics own. Do they stay inside A19?
 5. XS-09 judges a report and a decision by people. Is it a finding, or an INTERPRETATION that belongs in the RECONCILED TOPIC RECORD only?
 6. Single places in unit test files that the STUDY had only listed were read (section 1.1). Is that inside D-80 (D2, D3, A2)?
-7. XT-05 and XT-17 join several checks and files in one finding. Is that the right form for the discussion with Rama?
+7. XT-05 and XT-17 now show their parts by letters, and section 15 says that the issue sheet lists them part by part. Is that enough?
 8. TS-02: the sentence on the live system's emergency exit is given as HISTORICAL and left with the exits. Is that enough?
-9. Is the word "minor" right at EE-06, UN-07, UN-08 and XT-13?
-10. Notes M-01 to M-12: should the STUDY be corrected by a revision, or do the notes and the RECONCILED TOPIC RECORD suffice, as with A15?
+9. UN-07 is no longer minor. Is its impact now stated rightly?
+10. Notes M-13 and M-14 are new. Do they, like M-01 to M-12, go to the RECONCILED TOPIC RECORD without a revision of the STUDY?
+11. Section 1.4 states the deviation in the effort, the affected records and the second reading. Does it answer the required point?
 
 ## 19. Evidence index
 

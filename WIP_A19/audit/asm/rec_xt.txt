@@ -214,7 +214,7 @@ actual: FACT, one letter for each file, so that each can be treated by itself:
 - **g. `ct145_rapid_crash.py`.** The test of three crashes in a row gives no verdict. Its look for doubled signals counts the key of the table, which is never doubled, and its count of the starts of the last ten minutes takes all starts of the day, because the two times are written in different forms.
 - **h. `ct156_158_forensics.sh`.** Sends each check to `tail`, which hides its exit code although the script is set to stop on errors. The part named "Report integrity cross-check" runs two other checkers and looks at no report.
 evid: CR-T17 to CR-T21, CR-T26 to CR-T28; own reading (second reading, section 1.4).
-result: ISSUE. FACT. KNOWN DEFECT considered, for each letter: (a) fails, these checks have no step that could find the wrong case.
+result: ISSUE. FACT. KNOWN DEFECT considered: for every letter (a) fails, these checks have no step that could find the wrong case.
 impact: for the loss limits, the clock and the capital rule these files show that the kill switch can be set, not that the program sets it.
 owner: A19; A09, A13, A01 (the behaviours)
 xref: UN-01; XT-16.

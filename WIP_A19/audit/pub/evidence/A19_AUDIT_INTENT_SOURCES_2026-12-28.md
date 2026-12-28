@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A19 AUDIT. Checked by Claude against its sources with a script and by reading; no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
 **Date:** 2026-12-28
-**Revision history:** First version, 28-Dec-2026, written with the AUDIT.
+**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: one quotation added to IS-053; the column "Used in" follows the records of Revision 1.
 **Purpose and scope:** The texts of the legacy system that say what its tests, test tools and the four scripts of A19 were meant to do, with the records of the AUDIT that use them.
 **Source:** trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, files and commit messages up to that commit, read as text only. The excluded files (D-07) and the set-aside test files (D-80, D3) were not opened.
 **Related documents:** `A19_AUDIT_2026-12-28.md`; the A19 STUDY, section 15.1 (sources of intent), and its evidence files; Documents 04 (section 5), 06 (section 4.2) and 08 (section 6).
@@ -10,7 +10,7 @@
 ## 1. How to read the table
 
 - Every row is HISTORICAL: it says what was wanted or claimed at its time. It proves neither the behaviour of the code nor a run, and it does not govern the new system.
-- Words in quotation marks are the source's own. A script compared all 248 quotations with the named lines at the baseline or with the named commit message; none is missing. The script joins lines and leaves out line breaks, comment signs, marks of emphasis and special signs. A scenario number stands here with a hyphen (CT-159); the source writes it without.
+- Words in quotation marks are the source's own. A script compared all 249 quotations with the named lines at the baseline or with the named commit message; none is missing. The script joins lines and leaves out line breaks, comment signs, marks of emphasis and special signs. A scenario number stands here with a hyphen (CT-159); the source writes it without.
 - "whole" means a commit message without line numbers. Heads of files and comments are sources of intent only; what the code does stands in the AUDIT.
 - Where two rows differ, the AUDIT takes no side (AUDIT, section 15.3). IS-049 is not used.
 - Test reports among the sources (IS-079, IS-080, IS-087) are statements about runs, never evidence of them.
@@ -33,7 +33,7 @@
 | IS-012 | `docs/campaign_practices.md` | L1446-1451 | AR2, accepted: "pre-existing shared-state flake"; "the q9-streak member oscillated red→red→green across three runs of the same tree" | RU-03, EE-05 |
 | IS-013 | `docs/campaign_practices.md` | L1461-1464 | AR3, accepted: "carried and named in every gate, not fixed."; "it cannot mask a delta" | RU-03 |
 | IS-014 | `docs/campaign_practices.md` | L1592-1598 | D5: "It proves NO NEW behavioural failures — not that the suite is green."; "compare SETS in BOTH directions." | RU-01, RU-03 |
-| IS-015 | `docs/campaign_practices.md` | L1612-1627 | D5.1: "NEVER READ `$?` AFTER A PIPE ON A GATE."; "NINE TESTS HAD FAILED."; "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" | RU-02 |
+| IS-015 | `docs/campaign_practices.md` | L1612-1627 | D5.1: "NEVER READ `$?` AFTER A PIPE ON A GATE."; "NINE TESTS HAD FAILED."; "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" | RU-02, UN-07 |
 | IS-016 | `docs/decisions/ACTIONS_not_decisions.md` | L157-182 | the sweep of the 13 failing tests (28-Jul-2026): "NOT ONE of the 13 is a genuine environment limitation."; for three tests the path left uncovered is "entry gate → order placement (money path)"; two tests "UNKNOWN and owed a root-cause" | RU-03 |
 | IS-017 | `docs/decisions/ACTIONS_not_decisions.md` | L184-191 | A3: "test files never run in the regression gate at all."; "Widening the gate is its own item" | RU-01 |
 | IS-018 | `docs/decisions/ACTIONS_not_decisions.md` | L193-204 | T2: "the regression gate's own coverage has never been measured."; "DO NOT fix it by adding the directories tonight."; "Gate: after Tue 4-Aug" | RU-01, CV-01, CV-20 |
@@ -70,7 +70,7 @@
 | IS-050 | `docs/web_claude/07_crash_test/00_index_and_addendum.md` | L364-383 | "Every PASS must have evidence (snapshot diff, log excerpt, or assertion output)."; "If a tool or script fails: fix it before continuing."; "Never force a PASS." | XT-01, XT-17, XS-20 |
 | IS-051 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L22-24, L249-261 | "ANY invariant violation = CRITICAL finding regardless of what the scenario was testing."; PASS: "System behaved exactly as designed. All invariants hold."; FAIL: "System violated an invariant, crashed unexpectedly, lost data, or produced incorrect state." | XT-02 |
 | IS-052 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L26-46 | invariants A to D: "Both in-memory AND reconstructed from DB must match"; "Count match AND order_id match"; "Symbol + qty + direction match" | XT-05 |
-| IS-053 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L48-76 | invariants E to H: "verify state sequence is legal"; the chain of F with "order(TGT)" and "fm_ledger(RELEASE_USED)"; "No zombie threads (all named threads alive and responsive)"; "Verify reconcile_once() runs on restart, logs clear" | XT-05 |
+| IS-053 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L48-76 | invariants E to H: "verify state sequence is legal"; the chain of F with "order(TGT)" and "fm_ledger(RELEASE_USED)"; "No stuck IN_PROCESS symbols (in_flight dict entries older than 60s)"; "No zombie threads (all named threads alive and responsive)"; "Verify reconcile_once() runs on restart, logs clear" | XT-05 |
 | IS-054 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L99-111 | the signal injector: "--mode malformed --type missing_fields\|wrong_types\|oversized\|extra_fields" | XT-04 |
 | IS-055 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L130-145 | the network controller: "Max duration: 300s (hard cap, auto-unblock)"; "Never blocks SSH (port 22 always exempt)" | XT-10, XT-32 |
 | IS-056 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L147-169 | the runner: "Run precondition checks"; "Run assertions (compare before/after + specific checks)"; "Classify result (7-tier)"; "Run cleanup if specified" | XT-01, XS-01, XS-02, XT-33, XS-32 |

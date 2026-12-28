@@ -104,7 +104,8 @@ for u in U:
 pi=open(S+'evidence/A19_INHERITED_ITEMS_2026-12-27.md',encoding='utf-8').read(); PI=[[y.strip() for y in l.strip().strip('|').split('|')] for l in pi.split('\n') if re.match(r'\| PI-\d{3} ',l)]; assert len(PI)==98
 again={f'PI-{i:03d}' for i in [7,16,28,29,71,40,41,54,55,57,61,62,69,1,2,3,4,5,8,9,11,12,13,14,18,20,23,25,92,93]}
 nq=sum(len(re.findall(r'"[^"]+"',x[3])) for x in IS)
-kw=dict(NKD=len(kd),LKD=', '.join(r['id'] for r in kd),T21=T21,T23=T23,T14=T14,T16=T16,T17=T17,PIN=len(again),NIS=len(IS),NQ=nq,CHECK=open(A+'asm/check.txt',encoding='utf-8').read().strip() if os.path.exists(A+'asm/check.txt') else '- (to be written)')
+V=dict(l.rstrip('\n').split(' = ',1) for l in open(A+'asm/vars.txt',encoding='utf-8') if ' = ' in l)
+kw=dict(**V,NKD=len(kd),LKD=', '.join(r['id'] for r in kd),T21=T21,T23=T23,T14=T14,T16=T16,T17=T17,PIN=len(again),NIS=len(IS),NQ=nq,CHECK=open(A+'asm/check.txt',encoding='utf-8').read().strip() if os.path.exists(A+'asm/check.txt') else '- (to be written)')
 doc=H+'\n'+'\n'.join(B)+TA
 doc=re.sub(r'(?<!\n)\n## ',r'\n\n## ',doc)
 for k,v in kw.items(): doc=doc.replace(f'@@{k}@@',str(v))
@@ -114,7 +115,7 @@ F1=f"""# A19 — AUDIT evidence: the sources of the intent
 
 **Status:** DRAFT — evidence for the A19 AUDIT. Checked by Claude against its sources with a script and by reading; no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
 **Date:** {D}
-**Revision history:** First version, 28-Dec-2026, written with the AUDIT.
+**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: one quotation added to IS-053; the column "Used in" follows the records of Revision 1.
 **Purpose and scope:** The texts of the legacy system that say what its tests, test tools and the four scripts of A19 were meant to do, with the records of the AUDIT that use them.
 **Source:** trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, files and commit messages up to that commit, read as text only. The excluded files (D-07) and the set-aside test files (D-80, D3) were not opened.
 **Related documents:** `A19_AUDIT_2026-12-28.md`; the A19 STUDY, section 15.1 (sources of intent), and its evidence files; Documents 04 (section 5), 06 (section 4.2) and 08 (section 6).
@@ -167,7 +168,7 @@ F2=f"""# A19 — AUDIT evidence: coverage ledger
 
 **Status:** DRAFT — evidence for the A19 AUDIT. Made by scripts from the ledger of the A19 STUDY and the records of the AUDIT, and checked by Claude; no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
 **Date:** {D}
-**Revision history:** First version, 28-Dec-2026, written with the AUDIT.
+**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: section 2.2 gives for seven files the reason for which they were read, marks one of them for Rama and names one more file; the lists of records follow Revision 1.
 **Purpose and scope:** What became of every file, point, UNKNOWN / NOT ESTABLISHED item and inherited item of the STUDY in the AUDIT.
 **Source:** The file list of the baseline trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`; the A19 STUDY and its evidence files at `f472021b`; the Decision Register, D-77, D-79 and D-80.
 **Related documents:** `A19_AUDIT_2026-12-28.md`; `A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md` (FI) and `A19_INHERITED_ITEMS_2026-12-27.md` (PI) of the STUDY.
@@ -187,7 +188,7 @@ F2=f"""# A19 — AUDIT evidence: coverage ledger
 """+'\n'.join(FT)+"""
 ### 2.2 Unit test files in which the AUDIT read single places beyond the STUDY
 
-D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named kind of place was read, not the file.
+D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
 
 """+tb(['File','Read for the STUDY','Reason and record'],PL)+"""
 

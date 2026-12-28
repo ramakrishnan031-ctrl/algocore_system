@@ -37,6 +37,12 @@ before every submission to ChatGPT.
    (written by Claude at the end of A14, 26-Dec-2026): files that ChatGPT can read to the end, counting inherited items,
    a change in a closed topic's record, one approval for each commit, and the scripts to reuse. Order now: A15, A18, A19 (D-74).
 
+9. `A15_LESSONS_FOR_A18_AND_LATER_2026-12-27.md`
+   (written by Claude at the end of A15, 27-Dec-2026): parts that Rama sets aside, and how they are named.
+10. `A19_LESSONS_FOR_S1_TO_S5_2026-12-28.md`
+   (written by Claude at the end of A19, 28-Dec-2026): effort before reading, new names for revised files, exclusions beside the
+   counts, and the scripts to reuse. A18 is skipped (D-79); what remains is S1 to S5 and the Phase 1 gate.
+
 ## ChatGPT's practical tips (word for word)
 
 ```

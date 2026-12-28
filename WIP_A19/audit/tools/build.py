@@ -14,6 +14,7 @@ for f in ['rec_ru_gu','rec_ee','rec_un','rec_xt','rec_xs','rec_ts']:
         if l.startswith('@@ '): i,c,t=l[3:].split(' | ',2); r=dict(id=i,cls=c,t=t); U[-1]['R'].append(r); m=False; continue
         if l=='## MATCH': m=True; continue
         if m: c=l.split(' | '); assert len(c)==6,(f,n,len(c)); U[-1]['M'].append(c); continue
+        if l.startswith('- ') and r and not m: r[k]+='\n  '+l; continue   # a lettered part of the field before it
         k,_,v=l.partition(': '); assert k in FL and k not in r,(f,n,l[:60]); r[k]=v
 R=[r for u in U for r in u['R']]; M=[m for u in U for m in u['M']]
 for r in R:

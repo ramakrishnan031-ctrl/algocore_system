@@ -1,0 +1,91 @@
+%% RU | 1 | The runner, the set-up and the failing tests | `run_tests.py`, `requirements-dev.txt`, the hooks in `deploy/hooks/`, and the nine tests known to fail | which tests a full run holds, what stops a push, which tests must fail, what makes two runs comparable
+@@ RU-01 | ISSUE | The sources name two different runs as the check before a change goes live, and 41 test functions stand outside the run that was in use
+flow: the test run before a push or a deploy.
+cat: intended against actual (sources that differ); weakness (tests outside the run)
+intent: the whole folder `tests/`: IS-001, IS-003 to IS-006. The folders `tests/unit` and `tests/integration` only, and not the runner: IS-007, IS-014. The widening is written down as work still owed: IS-017, IS-018. HISTORICAL.
+path: `run_tests.py` L16-21; `README.md` L79-88; `docs/campaign_practices.md` L1129-1132; the 24 test functions in `tests/crash_test/` and the 17 in `tests/core/`.
+actual: FACT: the runner does what the README and its own commit ask for: it hands pytest the folder `tests/`. The later working rule forbids this runner and names two of the four folders. So the run by the rule leaves out 41 test functions (44 cases by the census of IS-027, HISTORICAL): the tests of the guard that keeps the crash tools away from the live database, the replay of the oversold share, and the checks of the configuration in `tests/core/`. The two notes that ask for a wider run set a date after 04-Aug-2026 (IS-018); at the baseline neither the rule nor the runner has changed.
+evid: RN-S001, RN-S002, RN-S007, CR-S020; FI-S010.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (d) fails, the runner follows one group of sources.
+impact: a fault that only one of the 41 tests can show is not seen before a push. No order, exit or stored value changes by itself.
+owner: A19
+xref: A02 F-16 (a configuration test outside the run); RU-03, GU-01 (tests that nobody met because of this).
+
+@@ RU-02 | ISSUE | No committed program runs the tests or makes a push depend on them, although the working rules call the run the gate that authorises pushes
+flow: from a finished change to the machine.
+cat: weakness (a gate by hand); failure handling
+intent: "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" (IS-015); run the full suite before any deploy (IS-001). That a program should enforce it is asked for nowhere. HISTORICAL.
+path: `deploy/hooks/pre-commit` L15-29; `deploy/hooks/pre-receive` L25-60; `deploy/hooks/post-receive` L28-40; `run_tests.py` L17-21.
+actual: FACT: the hook before a commit looks for secrets and renews the job list; the hook that receives a push checks the time of day and the job list; the hook after it puts the files on the machine and installs the job list. None runs a test or asks for a result, and no scheduled job or build service does (RN-S003, RN-S006). HISTORICAL: on 07-Aug-2026 a run with nine failures was reported as passed, because the exit code of the last command of a pipe was read instead of pytest's (IS-015).
+evid: RN-S003, RN-S006, RN-S007.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails, no program has a step for a failing test.
+impact: whether a change was tested before it reached the machine rested on a person and on how the result was read.
+owner: A19; A17 (hooks and deployment)
+xref: RU-01; A17 owns the way of a push.
+
+@@ RU-03 | ISSUE | At least nine tests fail at the baseline whenever they are reached, and two of the reasons were never found
+flow: the result of a run.
+cat: intended against actual (sources that differ); weakness (standing failures)
+intent: a run is to pass: IS-005, IS-020, IS-023; "NOT ONE of the 13 is a genuine environment limitation" and two causes "owed a root-cause" (IS-016). Standing failures are accepted and compared by name: IS-002, IS-012 to IS-014. HISTORICAL.
+path: `test_closure_source_contract.py` L152 with `scripts/backfill_closure_source_w8.py` L92; `test_fix181.py` L458, L466-482 with `orders/order_reconciler.py` L2315-2319; `test_main.py` L807-813 with `main.py` L219-232; `test_main.py` L1060, L1088, L1116 with `signals/signal_processor.py` L744-776; `test_phase17_batch2.py` L45 with `signals/webhook_receiver.py` L243; `test_ct_harness_safety.py` L199-233, L258-273 (GU-01).
+actual: INTERPRETATION, each test read beside the code it meets: seven unit tests fail for certain. In one of them the test is right and the code breaks its rule (the closing sources written in a second file). One stand-in cuts a prefix that the code no longer sends, so the old question whether the test is stale or the kill path differs (IS-019) is answered by reading: the test is stale. One asks for a paper-mode exception that ended on 02-Jul-2026. Four use bare stand-ins that raise a type error before the behaviour is reached; three of these are named for the way from the entry gate to the order. Two more, in the crash-test folder, fail by the guard (GU-01), three where a live database exists. Two tests of the instance lock fail on some machines only; their cause stays open (RU-20).
+evid: RN-S005, RN-S008, RN-S009; the nine tests read again for this AUDIT.
+result: ISSUE. INTERPRETATION; HISTORICAL. KNOWN DEFECT considered: (d) fails, IS-012 to IS-014 accept named failures.
+impact: a run that ends with failures every time cannot be read by its end alone; a new failure is seen only when the names are compared. The path from the entry gate to placing had no passing unit test of these three.
+owner: A19; A06 (webhook setting, processor limit), A11, A12 (closing sources), A01 (secret at the start)
+xref: RU-02; GU-01; A13 (the exit order behind `test_fix181.py`).
+
+@@ RU-20 | UNKNOWN / NOT ESTABLISHED | When, where and with what result the tests were run, and why the two tests of the instance lock failed
+flow: runtime evidence.
+cat: not applicable (runtime evidence)
+intent: a result is stated with its environment (IS-008).
+path: `run_tests.py`; `test_instance_lock.py` L139, L150.
+actual: UNKNOWN / NOT ESTABLISHED. The snapshot holds no result file. Legacy texts name results up to 10-Aug-2026 (RN-S008) and two possible causes for the lock tests; they are statements, not evidence.
+evid: RN-U001, UT-U002, RN-S009.
+result: UNKNOWN / NOT ESTABLISHED.
+impact: not established.
+owner: A19
+xref: A01 (instance lock).
+
+## MATCH
+RU-30 | The runner's scope and exit code | IS-001, IS-003, IS-004 | `run_tests.py` L8-21 | the project folder is put on the path, all of `tests/` is handed to pytest, and pytest's own code is returned, so a failing run ends with a failure code | RN-S001; the STUDY's sentence on `--tb=no` is wrong (note M-01)
+RU-31 | Test programs are kept out of the production list | IS-021, IS-022 | `requirements-dev.txt` L1-13; `requirements.txt` | pytest stands in the second list only | RN-S004
+RU-32 | The test programs are fixed to exact versions | IS-008, IS-021 | `requirements-dev.txt` L7-27 | pytest 9.0.3 and pytest-cov 7.1.0, with the reason | RN-S004
+RU-33 | Repair of the weekend fault in the tests of the square-off | IS-023 | `test_eod_squareoff.py` L38, L45-48 | the helper builds its times from Monday, 20-Apr-2026, as the instruction asked. Other tests of the file still use the clock for a date that both sides share (L889, L959, L1058) | -
+RU-34 | Why some tests fail on the author's machine only | IS-002, IS-008 | `test_main.py`; `.gitignore` L39 | the list of instruments is not committed, as the rule says; without a copy 26 tests of `test_main.py` cannot pass | RN-S015
+
+%% GU | 2 | The guards around a test run | `tests/conftest.py` and the guard in `tests/crash_test/ct_utils.py` | that no test reaches the live database, the network, the real logs and reports or the real alert files
+@@ GU-01 | ISSUE; KNOWN DEFECT (provisional) | The guard of the live data folder also blocks the scratch database of the crash tools, so two of the 16 tests that prove the crash tools safe fail every time, and a third where a live database exists
+flow: the tests of the crash tools' own guard.
+cat: intended against actual; consistency across components
+intent: destructive work on the scratch file must stay possible and be proved (IS-074, IS-076); the guard was to need no exception in existing tests (IS-031). The failure was measured on 30-Jul-2026, with two repairs named (IS-029). HISTORICAL.
+path: `tests/conftest.py` L58-109; `ct_utils.py` L80-81; `test_ct_harness_safety.py` L199-233, L236-246, L258-273.
+actual: FACT: the guard refuses every open of a database inside `data_store`, in every test under `tests/`. The scratch file of the crash tools lies in `data_store/ct_scratch`. The two tests that build and spoil a scratch database do not ask for the exception, so the open is refused and they fail; the test that reads the live database fails too where that file exists and is skipped elsewhere. So the statement that the tests touched no live database (L258-273) is never proved. They pass only when `CT_SCRATCH_DIR` points elsewhere. The repair of 30-Jul-2026 is not in the baseline.
+evid: CR-S010, CR-T30, RN-S010; IS-029.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION (rules of pytest). (a) the tests build the scratch file by the tool's own function; (b) with the committed folders the open is refused in every run; (c) the README's full run contains them; (d) every source wants the scratch work to pass.
+impact: the proof that the destructive tools stay on the scratch file was missing after 27-Jul-2026; the refusal of the live path itself is still tested (GU-34).
+owner: A19
+xref: RU-01, RU-03; A03 (the live data folder).
+
+@@ GU-02 | ISSUE, latent | The guards work inside the test's own process and at one named function only
+flow: every test under `tests/`.
+cat: weakness (limits of a guard)
+intent: no test may reach the live database, the network, the logs or the reports (IS-030 to IS-033), "AT THE DOOR". HISTORICAL. No source asks for a guard of `config/`.
+path: `tests/conftest.py` L87-109, L149-209, L257-338, L359-403.
+actual: FACT: each guard replaces a function in the running process for the length of one test. INTERPRETATION: a program that a test starts as a separate process (36 calls in 20 files), code that runs while the tests are collected, a module that has already bound the function under its own name, a file that is renamed or deleted instead of opened, and a data packet sent without a connection are not stopped. No test of the baseline was found that does harm in this way.
+evid: RN-S010 to RN-S013; FI-S014.
+result: ISSUE, latent. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) fails, the guards have no step for these ways.
+impact: none shown; the safety of a run on the machine rests on the tests' own care for these ways.
+owner: A19
+xref: GU-01; A14 (alerts sent by test runs, HISTORICAL).
+
+## MATCH
+GU-30 | No database in the real data folder | IS-030, IS-031 | `tests/conftest.py` L58-109 | writing and reading are refused, also by relative path and by address form; a test opts out by naming a fixture (L112). The side effect is GU-01 | RN-S010
+GU-31 | No network but the own machine | IS-032 | `tests/conftest.py` L149-209 | refused at the connection, not at the sender; the own machine stays open | RN-S010, RN-S011
+GU-32 | No writing into the real logs and reports | IS-033 | `tests/conftest.py` L257-338 | writing only is refused, as decided | RN-S010
+GU-33 | Critical alert files of a test go to a temporary folder | IS-034 | `tests/conftest.py` L359-403 | the default folder is redirected; an explicit folder passes unchanged | RN-S010
+GU-34 | The crash tools can hold no writable handle on the live database | IS-074 to IS-076 | `ct_utils.py` L93-145, L176-209; `test_ct_harness_safety.py` L40-182 | name, full path, links and side files are checked, and there is no switch. It covers the database and the Python tools only (XS-03) | CR-S010, CR-S013
+GU-35 | A second guard watches that no tool goes round the first | IS-076 | `test_ct_guard_invariant.py` L97-197 | three rules, each shown able to fail by a planted example. It sees the form `sqlite3.connect` in Python files of this one folder only | CR-T29
+GU-36 | A set-up with a web secret, as production has it | IS-035, IS-036 | `tests/integration/conftest.py` L399-414 | present, and used by the test of the health check at the start | IT-S016, IT-S030
+GU-37 | The two smaller repairs of the same investigation | IS-036 | `test_fix134_backpressure.py` L170-175, L225-315 | the tests of the health page behind a secret were added, and the comment stands | -
+GU-38 | A real table definition for unit tests | - | `tests/conftest.py` L425-487 | the store in memory is built from `core/schema.sql`, so a wrong column name shows; keys between tables are checked only where a test asks for it | RN-S014

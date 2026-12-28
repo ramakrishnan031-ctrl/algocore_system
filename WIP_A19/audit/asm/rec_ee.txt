@@ -4,7 +4,7 @@ flow: the wired system of the integration tests.
 cat: intended against actual; weakness (a path outside the tests)
 intent: a stand-in "that returns scripted responses for place_order, get_positions, get_quote, get_margins", each with a script that a test fills (IS-038); a completed order seen by the next poll (IS-039); a check for threads left over, a marker for integration tests, and a print of the store and the logs after a failure (IS-042). HISTORICAL.
 path: `sim_kite.py` L59-188; `tests/integration/conftest.py` L197-213, L298, L340-347.
-actual: FACT: `sim_kite.py` sets and gives prices and nothing else. The orders go to the real adapter in its paper mode, which reports a full fill of its own, and the order monitor is a stand-in. So sending an order to the broker, polling its state, a partial fill, a refusal by the broker's answer and the broker's margins are in no integration test but by a stand-in made in one test. The check for threads, the marker and the print after a failure do not exist.
+actual: FACT: `sim_kite.py` sets and gives prices and nothing else. The orders go to the real adapter in its paper mode, which reports a full fill of its own, and the order monitor is a stand-in. So sending an order to the broker, polling its state, a partial fill, a refusal by the broker's answer and the broker's margins are in the integration tests only through stand-ins that single tests make for themselves (`test_full_signal_flow.py`, and `test_hard_kill_flatten_chain.py` with a partial fill). The check for threads, the marker and the print after a failure do not exist.
 evid: IT-S002, IT-S004, IT-S006, IT-S007.
 result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, the missing parts have no code.
 impact: the way that real orders took is the part that the end-to-end tests do not show; unit tests cover pieces of it with stand-ins (UN-04).
@@ -42,7 +42,7 @@ intent: a check is evidence only if it could have been red (IS-011). HISTORICAL.
 path: `test_full_signal_flow.py` L322-339, L485-506.
 actual: FACT: the test that the daily report is made keeps the call and both checks inside a `try` that passes over every exception, a failed check included; once the trade is closed it cannot fail. The test of a refused order passes over any exception of the placer, not only the refusal, and looks at the status only `if trades`, so it says nothing when no trade row was written; the check that the money is free again stands outside and holds.
 evid: IT-S015.
-result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, a comment in the test accepts it ("Report generation may fail in test env").
+result: ISSUE. FACT. KNOWN DEFECT considered: for the report (d) fails, a comment in the test accepts it ("Report generation may fail in test env"); for the refused order (b) fails, the status is compared whenever a trade row was written.
 impact: a daily report that is no longer made shows in no integration test.
 owner: A19; A15 (the report)
 xref: EE-03; UN-01.

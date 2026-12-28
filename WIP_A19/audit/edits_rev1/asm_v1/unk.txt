@@ -1,0 +1,7 @@
+RN-U001 | RU-20 | stays UNKNOWN
+SC-U001 | TS-20 | stays UNKNOWN; three legacy texts added (HISTORICAL)
+CR-U001 | XS-20 | stays UNKNOWN; one legacy text added (HISTORICAL)
+UT-U001 | UN-20 | stays UNKNOWN
+UT-U002 | RU-20 | stays UNKNOWN
+FI-U001 | CV-20, RU-20 | stays UNKNOWN
+PI-U001 | UN-20 | stays UNKNOWN

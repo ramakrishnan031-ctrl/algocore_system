@@ -1,0 +1,80 @@
+%% EE | 3 | The integration tests | the 14 files in `tests/integration/`, `sim_kite.py` and the shared set-up included | the plan of the end-to-end test against what was built; what each scenario accepts
+@@ EE-01 | ISSUE | The planned broker with scripted answers for orders, positions and margins was not built: the stand-in only gives prices, and the live way of an order is in no integration test
+flow: the wired system of the integration tests.
+cat: intended against actual; weakness (a path outside the tests)
+intent: a stand-in "that returns scripted responses for place_order, get_positions, get_quote, get_margins", each with a script that a test fills (IS-038); a completed order seen by the next poll (IS-039); a check for threads left over, a marker for integration tests, and a print of the store and the logs after a failure (IS-042). HISTORICAL.
+path: `sim_kite.py` L59-188; `tests/integration/conftest.py` L197-213, L298, L340-347.
+actual: FACT: `sim_kite.py` sets and gives prices and nothing else. The orders go to the real adapter in its paper mode, which reports a full fill of its own, and the order monitor is a stand-in. So sending an order to the broker, polling its state, a partial fill, a refusal by the broker's answer and the broker's margins are in no integration test but by a stand-in made in one test. The check for threads, the marker and the print after a failure do not exist.
+evid: IT-S002, IT-S004, IT-S006, IT-S007.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, the missing parts have no code.
+impact: the way that real orders took is the part that the end-to-end tests do not show; unit tests cover pieces of it with stand-ins (UN-04).
+owner: A19; A04 (adapter, order monitor)
+xref: EE-02; A04 owns the live branch of the adapter.
+
+@@ EE-02 | ISSUE | The planned tests of failures (chaos tests) were never built, although they were a condition for real money
+flow: failures of the broker, the network and the machine.
+cat: intended against actual; weakness (a known gap)
+intent: ten unhappy paths in `tests/integration/test_chaos.py` with injected failures (IS-043, IS-044); put off until after the paper trial by Rama's decision, and then a condition for going live: "Chaos tests run and green" (IS-045, IS-046); "Run ALL chaos scenarios in controlled environment before first real rupee" (IS-047); four further planned files (IS-048). HISTORICAL.
+path: the folder `tests/` at the baseline (list of all paths); `sim_kite.py`.
+actual: FACT: no file `test_chaos.py` and none of the planned files `test_recovery_scenarios.py`, `test_api_failure.py`, `test_websocket_drop.py`, `test_kill_mid_position.py` or `test_paper_live_parity.py` is in the baseline, and the stand-in broker has no means to inject a failure. Later tests cover single cases under other names (a restart on the same store, a kill during placing, a lost answer), and the crash tools were to cover others (units 5 and 6). No text was found that lifts the condition.
+evid: IT-S007, IT-S020, IT-S022, UT-S017; the list of the 1,438 paths.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails, nothing was built.
+impact: real trading began without this condition being shown as met in the snapshot; whether it was met in another way is UNKNOWN / NOT ESTABLISHED.
+owner: A19; A13 (failure and recovery)
+xref: XS-09 (the same condition in the crash-test plan).
+
+@@ EE-03 | ISSUE | Four of the seven planned scenarios accept more results than the plan, or leave out its checks
+flow: `test_end_to_end_smoke.py`.
+cat: intended against actual; weakness (missing evidence)
+intent: scenario 2 ends with `REJECTED_vwap_position`, scenario 4 with DUPLICATE (IS-040); scenario 6 has two open positions, an opposite market order for each, a log row, and the kill switch set and taken back; scenario 7 calls the release of the used money (IS-041). A check is worth something only if it could have failed (IS-011). HISTORICAL.
+path: `test_end_to_end_smoke.py` L192-217, L326-349, L382-418, L489-522; `broker/zerodha_adapter.py` L1229-1257.
+actual: FACT: scenario 2 accepts a step error, a signal that is too old, a missing price or any score from 0 to 59, and its own text says that the comparison fails with an error, not that the rule refuses. Scenario 4 accepts DUPLICATE or "in process", which its text explains by two rules. Scenario 6 runs the square-off with no position and asks only that nothing failed; none of the four results of the plan is looked at, and its reason ("get_positions() always returns []") no longer holds, because the paper adapter gives its book of positions. Scenario 7 checks the status and the log row, not the money.
+evid: IT-S014.
+result: ISSUE. FACT. KNOWN DEFECT considered: (b) fails, the tests can still fail on an error; (d) fails for scenario 4, whose two answers have a source in the code.
+impact: a square-off at the end of the day that sends no order would pass this test. The unit tests of the square-off look closer (A12's files).
+owner: A19; A12 (the square-off), A09 (the release)
+xref: EE-04; the same kind was repaired in scenario 3 on 18-Jul-2026 (EE-31).
+
+@@ EE-04 | ISSUE | Two of the tests from order to close swallow the error they are there to show
+flow: `test_full_signal_flow.py`.
+cat: failure handling; weakness (missing evidence)
+intent: a check is evidence only if it could have been red (IS-011). HISTORICAL.
+path: `test_full_signal_flow.py` L322-339, L485-506.
+actual: FACT: the test that the daily report is made keeps the call and both checks inside a `try` that passes over every exception, a failed check included; once the trade is closed it cannot fail. The test of a refused order passes over any exception of the placer, not only the refusal, and looks at the status only `if trades`, so it says nothing when no trade row was written; the check that the money is free again stands outside and holds.
+evid: IT-S015.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, a comment in the test accepts it ("Report generation may fail in test env").
+impact: a daily report that is no longer made shows in no integration test.
+owner: A19; A15 (the report)
+xref: EE-03; UN-01.
+
+@@ EE-05 | ISSUE; KNOWN DEFECT (provisional) | The test that yesterday's losses do not count today fails on the first day of every month
+flow: `test_q9_consecutive_losses_wired.py`.
+cat: logic and calculation; flow and state (time)
+intent: "Tests should be deterministic regardless of real-world date." (IS-023); "Control the input; do not disable the check." (IS-024). HISTORICAL.
+path: `test_q9_consecutive_losses_wired.py` L217-238; `core/state_store.py` L972-1009; `tests/integration/conftest.py` L337-347.
+actual: FACT: "yesterday" is made with `day=max(1, day - 1)` from the real clock; the closing times of the test come from the real clock too, because the shared set-up fixes the time in four modules only. INTERPRETATION: on the 1st the calculated day is the same day, nothing is moved, the streak stays and L232 fails. HISTORICAL: records of 01-Aug-2026, a first of the month, name a test of this group as one that changes between failing and passing (IS-012). Which test is meant is not established, and a change within one evening is not explained by this.
+evid: IT-S018; IS-012.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) `max(1, …)` is the step for the first of a month; (b) it changes nothing on that day; (c) twelve days a year have it; (d) both rules on time contradict it.
+impact: one wrong failure a month in the run before a push; the behaviour it tests (FIX-183) is sound on every other day.
+owner: A19
+xref: UN-07; A09 (streak of losses).
+
+@@ EE-06 | ISSUE, minor | Two test files describe in their heads a behaviour that the tests themselves no longer expect
+flow: the heads of `test_q9_capital_invariant_wired.py` and `test_hard_kill_flatten_chain.py`.
+cat: consistency across components (text against code)
+intent: none found for the heads; the later comments in the same files are the newer rule (30-Jul-2026 and 20-Jul-2026). HISTORICAL.
+path: `test_q9_capital_invariant_wired.py` L12-18, L346; `test_hard_kill_flatten_chain.py` L13-17, L151-166.
+actual: FACT: the first head says that costs are taken off twice and that the repair is not in; the class text says it came in on 20-Jul-2026. The second head says that a delivery share is swept and refused; the test asserts that nothing is placed for it, by the rule of 30-Jul-2026.
+evid: IT-S012, IT-S017.
+result: ISSUE, minor. FACT. KNOWN DEFECT considered: (a) fails, a head is no mechanism.
+impact: a reader of the head takes an old rule for the present one.
+owner: A19; A13, A09 (the rules)
+xref: -
+
+## MATCH
+EE-30 | One file that runs the real parts together, at a fixed time | IS-037 | `tests/integration/conftest.py` L158-396; `test_end_to_end_smoke.py` | real store, processor, screener, sizer, risk check, money and kill switch; the time is fixed in four modules (the exception is EE-05). `main.py` itself is not run (UN-06) | IT-S001 to IT-S004
+EE-31 | Scenario 1 (accepted, traded) and scenario 3 (too many positions) | IS-039, IS-040 | `test_end_to_end_smoke.py` L126-180, L266-308 | the end status is asked for exactly; scenario 3 since 18-Jul-2026 | IT-S014
+EE-32 | Scenario 5: signal while the kill switch is on | IS-040 | `test_end_to_end_smoke.py` L363-372 | 403 | IT-S014
+EE-33 | Scenario 7: position missing at the broker | IS-041 | `test_end_to_end_smoke.py` L489-522 | `CLOSED_MANUAL` and the log row are checked; the money is not (EE-03) | IT-S014
+EE-34 | Kill during placing, restart on the same store, flatten with a partial fill | IS-009 | `test_q9_killswitch_lastmile_wired.py`; `test_q9_post_restart_capital_wired.py`; `test_hard_kill_flatten_chain.py` L138-166 | real parts together; the results that matter are asked for exactly | IT-S012, IT-S020, IT-S022
+EE-35 | Alert file, watcher and delivery | - | `test_alerts_pipeline.py` L74-173 | the file is kept after a failed message and marked once; the mail function is replaced and not asked | IT-S010

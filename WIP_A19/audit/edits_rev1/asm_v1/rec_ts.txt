@@ -1,0 +1,119 @@
+%% TS | 7 | The four scripts | `t2_cnc_gtt_realtest.py`, `replay_signals.py`, `load_test_signals.py` and `test_webhook.py` in `scripts/` | the promises in their heads against the code; what they can do to real money or to the live system
+@@ TS-01 | ISSUE; KNOWN DEFECT (provisional), for the failed question about the position | The real-order script takes a failed answer about the position for "no position" and then deletes the protection of shares that are still held
+flow: `t2_cnc_gtt_realtest.py`, every way out after a buy.
+cat: failure handling; intended against actual
+intent: "no failure path leaves a naked or unprotected CNC position."; "the GTT is deleted ONLY when the position is confirmed FLAT" (IS-082); "the position is never momentarily unprotected." (IS-084). HISTORICAL.
+path: `t2_cnc_gtt_realtest.py` L284-297, L300-310, L313-329, L359-368, L422-436.
+actual: FACT: the function that asks the broker for the quantity returns 0 after any error; 0 counts as "already flat"; the way out then deletes the protective order and says so as an information line. So when the sale did not complete and the next question fails, a held share is left without protection. A second gap: a buy that has not ended after its looks is treated as held, and nothing cancels it; when the answer at that moment is 0, the protection is deleted, and the buy can still fill later. INTERPRETATION: both need a failed or late answer of the broker, the very cases the script says it covers.
+evid: SC-S008; the unit tests of the script (`test_t2_ensure_flat.py`) hold no case with a failing question about positions or a buy that stays open.
+result: ISSUE; KNOWN DEFECT (provisional), for the failed question about the position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The function's note "0 on error / not found" explains the sale, not the deletion. For the open buy (a) fails, no step cancels it.
+impact: real money: one share or the quantity given, unprotected and without a critical line in the log.
+owner: A19 (the script); A11 (protection), A04 (broker answers)
+xref: A04-06 and A04 CL-10 (the script's open item stays OPEN); A11 GT-27, GT-28 (unchanged).
+
+@@ TS-02 | ISSUE | The verdict of the real-order script leaves out things its own list names, and one mode sells without looking whether the share is still there
+flow: `t2_cnc_gtt_realtest.py`, the checks and the second day.
+cat: intended against actual; weakness (missing evidence)
+intent: "PASS CRITERIA: real CNC buy filled", triggers "[SL,TGT] ascending", "BUY 1 CNC (confirm fill)", "sell the held 1 share (CNC), poll COMPLETE," (IS-083); "sells the actual broker net qty, so it can never accidentally go short" (IS-082). HISTORICAL.
+path: `t2_cnc_gtt_realtest.py` L300-310, L364-370, L384-405, L407-420, L439-460.
+actual: FACT: with `--arm-overnight` the end is 0 (passed) when the protective order is in place, whether or not the buy was seen as filled. The check of that order compares type, product, side and quantity, not the trigger prices, which are only printed. The question about the position takes the first row with the symbol and does not look at the product. With `--close-overnight` the given quantity is sold without a question whether it is still held; when the protective order had fired in the night, this would be a second sale; what the broker does with it is not established. HISTORICAL: the sentence that the script mirrors the emergency exit of the live system was measured as false (IS-086); that finding belongs to the exits, not to this script.
+evid: SC-S009; own reading; IS-086.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails for the buy, the triggers and the holding, none has a step.
+impact: "passed" does not cover the whole list of criteria; a second sale is possible.
+owner: A19; A11, A12 (emergency exit)
+xref: TS-01; A04 (the client of this script).
+
+@@ TS-03 | ISSUE; KNOWN DEFECT (provisional) | The replay never applies the global score limit, so it can say "would trade" for a signal that today's limit refuses
+flow: `replay_signals.py`, the decision for one signal.
+cat: intended against actual; logic and calculation
+intent: "Uses same screener/sizer logic as live (parity)." (IS-089); a strategy limit of 0 means "0 = use global from scoring_weights.yaml" (IS-091). HISTORICAL.
+path: `replay_signals.py` L105-131; `strategies/schema.py` L116; the 16 files in `config/strategies/`; `config/scoring_weights.yaml` (`min_pass_score`).
+actual: FACT: the stored score is compared with the limit of the strategy only. All 16 committed strategies have 0 there (own count), so the comparison can never refuse; the global limit, 60 at the baseline, is not read. What remains is whether the old screener had passed the signal on its day.
+evid: SC-S006; own reading and count (section 2.4).
+result: ISSUE; KNOWN DEFECT (provisional). FACT. (a) the comparison exists; (b) with 0 it refuses nothing; (c) to try the present limits on old signals is the script's purpose; (d) schema and head want the global limit.
+impact: a list that a person reads before changing a limit shows no effect of the limit.
+owner: A19; A07 (score)
+xref: TS-04.
+
+@@ TS-04 | ISSUE | The replay opens the live database for writing although it promises none, and works out the quantity with fixed figures instead of the program's sizer
+flow: `replay_signals.py`.
+cat: intended against actual; consistency across components
+intent: "Read-only: NO database writes, NO broker calls."; "Uses same screener/sizer logic as live (parity)." (IS-089, IS-090). HISTORICAL.
+path: `replay_signals.py` L133-168, L182-192, L227.
+actual: FACT: the store is opened in its writing form, by default on the live database, and such an opening applies the table definitions again; the script itself sends no write. The quantity comes from a capital of 100,000, a risk of 1 % and a fifth of the value as margin; the sizer, the caps, the risk check and the kill switch are not used, and the steps of the screener are not run again.
+evid: SC-S005, SC-S006; A03 D-05.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails in part, a comment in the code states the fixed figures; for the writing form (b) fails, an opening on tables that are up to date changes no data.
+impact: "would trade" does not say what the program would have done. A run beside the trading program takes part in the locks of the live database.
+owner: A19; A09 (sizer), A03 (store)
+xref: A03 D-05, A03 R-12 (the day by UTC); A02 K-07.
+
+@@ TS-05 | ISSUE | The load test has no stand-in server of its own, does not ask before it sends to a real receiver, and one of its three checks cannot be met
+flow: `load_test_signals.py`.
+cat: intended against actual; weakness (safety, missing evidence)
+intent: "Starts a mock webhook server internally (or targets a running instance)"; "200 signals in 5 seconds (force 503)"; "WARNING: Do NOT run against production VM during market hours." (IS-092); overflow behaviour (IS-093). HISTORICAL.
+path: `load_test_signals.py` L4-28, L52-66, L184, L235-256.
+actual: FACT: no server is in the file; the default address is the port of the real receiver on the own machine, the scanner names and shares are real, the time is the present, and nothing marks the message as a test. The warning is a sentence only. INTERPRETATION: the overflow check wants one answer 503, which the receiver gives at 240 waiting signals; the 200 signals hold at most 60 different pairs of scanner and share, and repeated ones are not queued, so from an empty queue it cannot be met. The other two checks look at the code and the speed; a refused signal has the same code as an accepted one.
+evid: SC-S002 to SC-S004.
+result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: for the overflow (b) holds only from an empty queue and with the committed limits; for the server (a) fails.
+impact: run in market hours with trading on, it would send up to 250 signals that the program treats as real; what follows is the program's own checks.
+owner: A19; A06 (receiver)
+xref: the A06 AUDIT had recorded the missing server and the overflow (its section 18.1); A06 WD-10 (the threshold).
+
+@@ TS-06 | ISSUE | The stand-in of the receiver answers "ok" on the real port, so a check of the port finds a healthy system that is not there
+flow: `test_webhook.py` in `scripts/`.
+cat: weakness (safety)
+intent: "Standalone webhook test - bypasses holiday guard for connectivity testing." (IS-094). HISTORICAL.
+path: `scripts/test_webhook.py` L1-13.
+actual: FACT: a small web server on port 5000 of all addresses answers the health question with "ok" and does nothing else. It checks nothing itself and has no end of its own. While it runs, the real receiver cannot take the port.
+evid: SC-S001; A06 WI-08.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, it does what its line says.
+impact: a watcher that asks this port would see a living system (A15's probes ask it).
+owner: A19; A06 (port), A15 (probes)
+xref: A06 WI-08 (unchanged; it had left the script to A19).
+
+@@ TS-20 | UNKNOWN / NOT ESTABLISHED | Whether the four scripts were run, and what they showed
+flow: runtime evidence.
+cat: not applicable (runtime evidence)
+intent: -
+path: the four scripts.
+actual: UNKNOWN / NOT ESTABLISHED. For the real-order script legacy texts say more than its own head ("NOT recorded here", IS-081): five protective orders accepted on 29-Jul-2026 and orphan orders found later (IS-087), and a card of 05-Aug-2026 that forbids running it (IS-088). They do not say that this script placed the orders. No output of any of the four is in the snapshot.
+evid: SC-U001.
+result: UNKNOWN / NOT ESTABLISHED.
+impact: not established.
+owner: A19; A04 (A04-06 stays OPEN)
+xref: A04-06.
+
+## MATCH
+TS-30 | The real-order script uses a store of its own | IS-082 | `t2_cnc_gtt_realtest.py` L182-204 | a throwaway file; a path in the live folder is refused | SC-S010; A03 Y-36
+TS-31 | It starts only with the confirmation switch and in market hours | IS-081 | `t2_cnc_gtt_realtest.py` L122-125, L557-566 | as said; a trading day is not asked for | SC-S007
+TS-32 | The four real orders are LIMIT orders that can trade at once | IS-085 | `t2_cnc_gtt_realtest.py` L320-322, L360-362, L408-410, L445-447 | as said; without a price the order is not placed | -
+TS-33 | A refused sale keeps the protection | IS-082 | `t2_cnc_gtt_realtest.py` L413-420, L429-436, L453-460 | as said, with a critical line; the exception is TS-01 | SC-S008
+TS-34 | The replay calls no broker | IS-089 | `replay_signals.py` (whole) | no broker part is imported or called | SC-S005
+
+%% CV | 8 | Coverage of the code by the tests | the settings of the test run and the names used in the tests | whether anybody could know how much of the program the tests run
+@@ CV-01 | ISSUE | How much of the program the tests run was never measured, although the tool for it was fixed in the list
+flow: the test run as a whole.
+cat: weakness (missing evidence)
+intent: "the regression gate's own coverage has never been measured." (IS-018). HISTORICAL.
+path: `requirements-dev.txt` L7-27; the list of all paths of the baseline.
+actual: FACT: `pytest-cov` is in the list with an exact version; no setting, command, report or limit uses it. Of 197 production files looked at, 24 are named by no test file (the set-aside test files not counted), among them the runner of the Control Tower, the evidence contract and the restore drill of the backups. That a file is named says nothing about how much of it runs.
+evid: RN-S003, RN-S004, FI-S018.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails, no step measures.
+impact: the number of tests stood for the quality of the check; which paths of the program no test runs was not known.
+owner: A19
+xref: UN-06; A15 (evidence contract, Control Tower), A03 (restore drill).
+
+@@ CV-20 | UNKNOWN / NOT ESTABLISHED | How much of the production code the tests run
+flow: the test run as a whole.
+cat: not applicable (runtime evidence)
+intent: IS-018.
+path: -
+actual: UNKNOWN / NOT ESTABLISHED: only a run with a measurement could say it, and nothing is run.
+evid: FI-U001.
+result: UNKNOWN / NOT ESTABLISHED.
+impact: not established.
+owner: A19
+xref: CV-01.
+
+## MATCH
+CV-30 | The coverage tool is not on the production list | IS-021, IS-022 | `requirements.txt`; `requirements-dev.txt` | as decided | RN-S004

@@ -14,7 +14,7 @@ xref: A02 F-16 (a configuration test outside the run); RU-03, GU-01 (tests that 
 @@ RU-02 | ISSUE | No committed program runs the tests or makes a push depend on them, although the working rules call the run the gate that authorises pushes
 flow: from a finished change to the machine.
 cat: weakness (a gate by hand); failure handling
-intent: "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" (IS-015); run the full suite before any deploy (IS-001). That a program should enforce it is asked for nowhere. HISTORICAL.
+intent: "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" (IS-015); run the full suite before any deploy (IS-001). No source was found that asks for a program to enforce it. HISTORICAL.
 path: `deploy/hooks/pre-commit` L15-29; `deploy/hooks/pre-receive` L25-60; `deploy/hooks/post-receive` L28-40; `run_tests.py` L17-21.
 actual: FACT: the hook before a commit looks for secrets and renews the job list; the hook that receives a push checks the time of day and the job list; the hook after it puts the files on the machine and installs the job list. None runs a test or asks for a result, and no scheduled job or build service does (RN-S003, RN-S006). HISTORICAL: on 07-Aug-2026 a run with nine failures was reported as passed, because the exit code of the last command of a pipe was read instead of pytest's (IS-015).
 evid: RN-S003, RN-S006, RN-S007.

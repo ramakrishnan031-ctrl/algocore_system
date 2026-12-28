@@ -3,11 +3,11 @@
 flow: `t2_cnc_gtt_realtest.py`, every way out after a buy.
 cat: failure handling; intended against actual
 intent: "no failure path leaves a naked or unprotected CNC position."; "the GTT is deleted ONLY when the position is confirmed FLAT" (IS-082); "the position is never momentarily unprotected." (IS-084). HISTORICAL.
-path: `t2_cnc_gtt_realtest.py` L284-297, L300-310, L313-329, L359-368, L422-436.
-actual: FACT: the function that asks the broker for the quantity returns 0 after any error; 0 counts as "already flat"; the way out then deletes the protective order and says so as an information line. So when the sale did not complete and the next question fails, a held share is left without protection. A second gap: a buy that has not ended after its looks is treated as held, and nothing cancels it; when the answer at that moment is 0, the protection is deleted, and the buy can still fill later. INTERPRETATION: both need a failed or late answer of the broker, the very cases the script says it covers.
+path: `t2_cnc_gtt_realtest.py` L284-297, L300-310, L313-329, L359-368, L411-436.
+actual: FACT: the function that asks the broker for the quantity returns 0 after any error; 0 counts as "already flat"; the way out then deletes the protective order and says so as an information line. So when the sale did not complete and the next question fails, a held share is left without protection. A second gap: a buy that has not ended after its looks is treated as held, and nothing cancels it; when the answer at that moment is 0, the protection is deleted, and the buy can still fill later. A third: a sale that has not ended after its looks is not cancelled either; the way out asks for the quantity and sells again, so two sales can stand at the same time. INTERPRETATION: all three need a failed or late answer of the broker, the very cases the script says it covers.
 evid: SC-S008; the unit tests of the script (`test_t2_ensure_flat.py`) hold no case with a failing question about positions or a buy that stays open.
-result: ISSUE; KNOWN DEFECT (provisional), for the failed question about the position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The function's note "0 on error / not found" explains the sale, not the deletion. For the open buy (a) fails, no step cancels it.
-impact: real money: one share or the quantity given, unprotected and without a critical line in the log.
+result: ISSUE; KNOWN DEFECT (provisional), for the failed question about the position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The function's note "0 on error / not found" explains the sale, not the deletion. For the open buy and the open sale (a) fails, no step cancels them.
+impact: real money: one share or the quantity given, unprotected and without a critical line in the log, or sold twice.
 owner: A19 (the script); A11 (protection), A04 (broker answers)
 xref: A04-06 and A04 CL-10 (the script's open item stays OPEN); A11 GT-27, GT-28 (unchanged).
 
@@ -15,10 +15,10 @@ xref: A04-06 and A04 CL-10 (the script's open item stays OPEN); A11 GT-27, GT-28
 flow: `t2_cnc_gtt_realtest.py`, the checks and the second day.
 cat: intended against actual; weakness (missing evidence)
 intent: "PASS CRITERIA: real CNC buy filled", triggers "[SL,TGT] ascending", "BUY 1 CNC (confirm fill)", "sell the held 1 share (CNC), poll COMPLETE," (IS-083); "sells the actual broker net qty, so it can never accidentally go short" (IS-082). HISTORICAL.
-path: `t2_cnc_gtt_realtest.py` L300-310, L364-370, L384-405, L407-420, L439-460.
-actual: FACT: with `--arm-overnight` the end is 0 (passed) when the protective order is in place, whether or not the buy was seen as filled. The check of that order compares type, product, side and quantity, not the trigger prices, which are only printed. The question about the position takes the first row with the symbol and does not look at the product. With `--close-overnight` the given quantity is sold without a question whether it is still held; when the protective order had fired in the night, this would be a second sale; what the broker does with it is not established. HISTORICAL: the sentence that the script mirrors the emergency exit of the live system was measured as false (IS-086); that finding belongs to the exits, not to this script.
+path: `t2_cnc_gtt_realtest.py` L65-66, L101-104, L300-310, L364-370, L384-405, L407-420, L439-460.
+actual: FACT: with `--arm-overnight` the end is 0 (passed) when the protective order is in place, whether or not the buy was seen as filled. The check of that order compares type, product, side and quantity, not the trigger prices, which are only printed; a comment in the script says that this is on purpose (L101-104), while its list of criteria names them (L65-66), so here two texts of the same file differ. The question about the position takes the first row with the symbol and does not look at the product. With `--close-overnight` the given quantity is sold without a question whether it is still held; when the protective order had fired in the night, this would be a second sale; what the broker does with it is not established. HISTORICAL: the sentence that the script mirrors the emergency exit of the live system was measured as false (IS-086); that finding belongs to the exits, not to this script.
 evid: SC-S009; own reading; IS-086.
-result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails for the buy, the triggers and the holding, none has a step.
+result: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails for the buy and the holding, none has a step; for the triggers (d) fails, a comment accepts it.
 impact: "passed" does not cover the whole list of criteria; a second sale is possible.
 owner: A19; A11, A12 (emergency exit)
 xref: TS-01; A04 (the client of this script).
@@ -28,7 +28,7 @@ flow: `replay_signals.py`, the decision for one signal.
 cat: intended against actual; logic and calculation
 intent: "Uses same screener/sizer logic as live (parity)." (IS-089); a strategy limit of 0 means "0 = use global from scoring_weights.yaml" (IS-091). HISTORICAL.
 path: `replay_signals.py` L105-131; `strategies/schema.py` L116; the 16 files in `config/strategies/`; `config/scoring_weights.yaml` (`min_pass_score`).
-actual: FACT: the stored score is compared with the limit of the strategy only. All 16 committed strategies have 0 there (own count), so the comparison can never refuse; the global limit, 60 at the baseline, is not read. What remains is whether the old screener had passed the signal on its day.
+actual: FACT: the stored score is compared with the limit of the strategy only. All 16 committed strategies have 0 there (own count), so the comparison can never refuse; the global limit, 60 at the baseline, is not read. What remains is whether the old screener had passed the signal on its day; a signal without a stored result of the screener goes on to "would trade".
 evid: SC-S006; own reading and count (section 2.4).
 result: ISSUE; KNOWN DEFECT (provisional). FACT. (a) the comparison exists; (b) with 0 it refuses nothing; (c) to try the present limits on old signals is the script's purpose; (d) schema and head want the global limit.
 impact: a list that a person reads before changing a limit shows no effect of the limit.
@@ -42,7 +42,7 @@ intent: "Read-only: NO database writes, NO broker calls."; "Uses same screener/s
 path: `replay_signals.py` L133-168, L182-192, L227.
 actual: FACT: the store is opened in its writing form, by default on the live database, and such an opening applies the table definitions again; the script itself sends no write. The quantity comes from a capital of 100,000, a risk of 1 % and a fifth of the value as margin; the sizer, the caps, the risk check and the kill switch are not used, and the steps of the screener are not run again.
 evid: SC-S005, SC-S006; A03 D-05.
-result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails in part, a comment in the code states the fixed figures; for the writing form (b) fails, an opening on tables that are up to date changes no data.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails in part, comments in the code call the quantity "basic" and the margin "approx"; for the writing form (b) fails, an opening on tables that are up to date changes no data.
 impact: "would trade" does not say what the program would have done. A run beside the trading program takes part in the locks of the live database.
 owner: A19; A09 (sizer), A03 (store)
 xref: A03 D-05, A03 R-12 (the day by UTC); A02 K-07.
@@ -52,7 +52,7 @@ flow: `load_test_signals.py`.
 cat: intended against actual; weakness (safety, missing evidence)
 intent: "Starts a mock webhook server internally (or targets a running instance)"; "200 signals in 5 seconds (force 503)"; "WARNING: Do NOT run against production VM during market hours." (IS-092); overflow behaviour (IS-093). HISTORICAL.
 path: `load_test_signals.py` L4-28, L52-66, L184, L235-256.
-actual: FACT: no server is in the file; the default address is the port of the real receiver on the own machine, the scanner names and shares are real, the time is the present, and nothing marks the message as a test. The warning is a sentence only. INTERPRETATION: the overflow check wants one answer 503, which the receiver gives at 240 waiting signals; the 200 signals hold at most 60 different pairs of scanner and share, and repeated ones are not queued, so from an empty queue it cannot be met. The other two checks look at the code and the speed; a refused signal has the same code as an accepted one.
+actual: FACT: no server is in the file; the default address is the port of the real receiver on the own machine, the scanner names and shares are real, the time is the present, and nothing marks the message as a test. The warning is a sentence only. INTERPRETATION: the overflow check wants one answer 503, which the receiver gives at 240 waiting signals; the 200 signals are fewer than that in any case, and they hold at most 60 different pairs of scanner and share, of which repeated ones are not queued; so from an empty queue it cannot be met. The other two checks look at the code and the speed; a refused signal has the same code as an accepted one.
 evid: SC-S002 to SC-S004.
 result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: for the overflow (b) holds only from an empty queue and with the committed limits; for the server (a) fails.
 impact: run in market hours with trading on, it would send up to 250 signals that the program treats as real; what follows is the program's own checks.

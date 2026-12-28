@@ -1,0 +1,212 @@
+%% XT | 5 | The crash-test tools | the 33 tool files in `tests/crash_test/` | what each tool compares, what its PASS means, whether its switches work, whether it can do harm
+@@ XT-01 | ISSUE | The runner never evaluates the assertions of a scenario: PASS means that the commands ran
+flow: `scenario_runner.py`, from a scenario to its verdict.
+cat: intended against actual; weakness (missing evidence)
+intent: "Run assertions (compare before/after + specific checks)" (IS-056); "Every scenario must have a test script + pass/fail assertion." (IS-064); "Every PASS must have evidence (snapshot diff, log excerpt, or assertion output)." (IS-050). HISTORICAL.
+path: `scenario_runner.py` L163-170, L193-207, L247-250, L276-306.
+actual: FACT: the list `assertions` (82 lines in the 31 scenarios) is printed in a dry run and never read in a real one. The two snapshots are made and not compared. The verdict uses the state of the steps and the check of the invariants. The step for a web check does not compare the returned code with the expected one; a manual step without a terminal counts as done; an unknown action is no failure. Of the seven classes of the framework the runner can give three.
+evid: CR-S002 to CR-S004, CR-S032.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step evaluates an assertion in a real run.
+impact: a report that says PASS does not show that the wanted behaviour was seen.
+owner: A19
+xref: XS-07 (what single scenarios show).
+
+@@ XT-02 | ISSUE; KNOWN DEFECT (provisional) | A failed invariant is classed as PASS_WITH_RISK, and the day report counts it as passed
+flow: the verdict of the runner and the report.
+cat: intended against actual; logic and calculation
+intent: "ANY invariant violation = CRITICAL finding regardless of what the scenario was testing."; FAIL is a system that "violated an invariant" (IS-051); "No capital invariant violations (zero tolerance)" (IS-071). HISTORICAL.
+path: `scenario_runner.py` L289-306; `crash_test_reporter.py` L236-241.
+actual: FACT: when the full check of the invariants does not end with PASS and no step failed, the class is PASS_WITH_RISK; the short message of the day adds this class to the passed ones. An unreadable answer of the checker is treated in the same way. INTERPRETATION: with an empty capital table, which the baseline leads to, the check A always fails, so PASS_WITH_RISK is the usual result and no longer says anything (CR-S015).
+evid: CR-S003, CR-S015.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the branch for a failed invariant exists; (b) it gives the same class every time; (c) it is what the check is for; (d) the framework and the catalogue want FAIL and the class it gives is defined for something else.
+impact: a violated invariant did not stop the way to the next day.
+owner: A19
+xref: XS-09; A03 H-23 (nothing writes the capital table).
+
+@@ XT-03 | ISSUE; KNOWN DEFECT (provisional) | The switch `--force` of the runner has no effect, so a scenario that passed once is never run again, and the test of repeated runs compares runs that did not happen
+flow: a repeated run.
+cat: intended against actual; flow and state
+intent: "Runs any scenario N times (1, 2, 10, 100)" (IS-059); the runner's own advice "use --force to re-run" (L261). HISTORICAL.
+path: `scenario_runner.py` L257-263, L361, L365, L384, L402; `idempotency_tester.py` L128, L139-155.
+actual: FACT: the switch is read from the command line and given to none of the three calls; after a plain PASS the scenario is skipped. The idempotency tester relies on it: after a first plain PASS every further run does nothing, and the comparison of a state with itself ends as IDEMPOTENT.
+evid: CR-S007, CR-T07.
+result: ISSUE; KNOWN DEFECT (provisional). FACT. (a) the switch exists; (b) it is never used; (c) the help text and the other tool ask for it; (d) nothing says that it should do nothing.
+impact: a repeated test after a repair does not run, and "IDEMPOTENT" can mean "ran once". As XT-02 shows, a plain PASS is rare at the baseline, so the case is rarer than it looks.
+owner: A19
+xref: XT-08.
+
+@@ XT-04 | ISSUE; KNOWN DEFECT (provisional) | The runner drops the kind of a malformed message, so eight planned kinds were sent as one and the same
+flow: the step `inject_signal`.
+cat: intended against actual; flow and state
+intent: an injector with the kinds of a malformed message (IS-054). HISTORICAL.
+path: `scenario_runner.py` L112-128; `signal_injector.py` L227-230; the scenarios CT-006, CT-019, CT-020, CT-021, CT-022, CT-035.
+actual: FACT: the runner hands over the mode, the share, the scanner, the price, the number and the pause, but not the kind; the injector then takes its default, a message without fields. Wrong types, unknown fields, an oversized message, no body and a wrong content type are never sent by a scenario. The answer of the receiver is not looked at either.
+evid: CR-S008, CR-T05.
+result: ISSUE; KNOWN DEFECT (provisional). FACT. (a) the scenarios give the kind and the injector knows it; (b) it is lost every time; (c) six scenarios need it; (d) the framework lists the kinds.
+impact: the resistance of the receiver to most malformed messages was not shown by these scenarios. Unit tests of the receiver cover some kinds (A06's files).
+owner: A19; A06 (receiver)
+xref: XS-07.
+
+@@ XT-05 | ISSUE; KNOWN DEFECT (provisional), for check A only | The checker of the eight invariants cannot find a fault for A, C and D, and looks at a part only of B, E, F, G and H
+flow: `invariant_checker.py`.
+cat: intended against actual; logic and calculation; weakness (missing evidence)
+intent: the eight invariants: capital rebuilt from the database must agree, orders and positions must agree with the broker (IS-052); legal states, a full chain with target order and release, no dead threads, recovery on every start (IS-053). HISTORICAL.
+path: `invariant_checker.py` L21-89 (A), L92-134 (B), L137-165 (C, D), L168-198 (E), L201-263 (F), L266-308 (G), L311-340 (H).
+actual: FACT: (A) the available money is calculated as total less used less reserved, and then the four are asked to add up; that holds for any numbers. What the ledger gives is printed beside it and not compared. Without a row in the capital table A always fails. (B) a list of end states stands in the code and is not used, so an unknown state counts as accounted for. (C, D) always PASS; the text of the answer says that the comparison "requires running system". (E) looks for two patterns; the result of a third query is not used. (F) does not ask for the target order nor for the release after a close. (G) does not look at threads. (H) asks for a recovery event only after a start that is marked as a crash, and passes when there is no start at all.
+evid: CR-T03, CR-S015.
+result: ISSUE; KNOWN DEFECT (provisional), for check A only. FACT. For A: (a) the comparison exists; (b) it can never find a difference; (c) a difference in capital is what it is for; (d) IS-052 wants the comparison with the rebuilt value. For C and D (d) fails, the answer states its limit; for the others (a) fails.
+impact: "Capital balanced" says nothing about the money. Three of eight checks give the same answer whatever happened.
+owner: A19; A09 (capital), A03 (tables)
+xref: XT-02, XT-16; A03 H-23.
+
+@@ XT-06 | ISSUE; KNOWN DEFECT (provisional), for the time window only | The "exactly once" check looks at other hours than the ones it is given, cannot find a signal processed twice, and calls a failed query clean
+flow: `exactly_once_verifier.py`.
+cat: intended against actual; logic and calculation; failure handling
+intent: "For a given time window, verifies:" signals, money, orders and alerts, with the example "09:30-10:00" (IS-060). HISTORICAL.
+path: `exactly_once_verifier.py` L16-30, L33-43, L130-144.
+actual: FACT: (a) the window is compared with `time(…)` of the stored time. The stored times carry the Indian offset, and SQLite turns such a time into UTC, so the window 09:30 to 10:00 finds what happened from 15:00 to 15:30. The day is worked out and not used, so all days are taken. (b) Signals are counted by their number, which is the key of the table and so can stand once only. (c) The query for alerts reads a table that no program fills, and every error of it counts as clean. The checks for reservation, commit, release and order do compare.
+evid: CR-T06; A03 H-14.
+result: ISSUE; KNOWN DEFECT (provisional), for the time window only. FACT; INTERPRETATION (rules of SQLite). For the window: (a) it is a switch of the tool; (b) it is shifted every time; (c) the framework gives it as the command; (d) nothing wants other hours. For the signals (b) fails, a second processing that reserves or orders again is found by the other checks; for the alerts (c) fails, the table is empty by design of the program.
+impact: a check with a window can end CLEAN beside a double order inside the window.
+owner: A19; A03 (stored times, empty table), A14 (alerts)
+xref: A03 R-12 (the same mistake with the day elsewhere).
+
+@@ XT-07 | ISSUE | The validator of states looks at no change of state, ignores a given date and lacks states that the program writes
+flow: `state_machine_validator.py`.
+cat: intended against actual; consistency across components
+intent: "Validates every state transition is legal" (IS-061); "Zero illegal transitions in entire DB" (IS-069). HISTORICAL.
+path: `state_machine_validator.py` L15-113, L116-160, L244.
+actual: FACT: full tables of legal changes stand in the file, but the check asks only whether the present state is one of the names; no stored history of a row is read. It adds a few combinations that must not stand together. The help offers "'today' or YYYY-MM-DD"; a date has no effect and all rows are taken, which is wider, not narrower. Names that the program writes and the list lacks (for example QUEUE_FULL, PLACEMENT_FAILED) are reported as violations.
+evid: CR-T10; IS-061.
+result: ISSUE. FACT. KNOWN DEFECT considered: for the changes (a) fails, no step reads one; for the date all four hold in the letter, but the outcome is a wider check than asked and no wrong "clean", so no label is given.
+impact: "CLEAN" says that the present states are known names, not that no illegal change happened. False alarms are possible with newer states.
+owner: A19; A06, A10, A11 (the states)
+xref: XT-05 (check E); A03 (state changes are guarded by triggers there).
+
+@@ XT-08 | ISSUE | The idempotency tester leaves out what it has collected on signals, and compares no money when the capital table is empty
+flow: `idempotency_tester.py`.
+cat: weakness (missing evidence); intended against actual
+intent: "Compares state after each run — must be identical" (IS-059). HISTORICAL.
+path: `idempotency_tester.py` L35-50, L81-113, L150-153.
+actual: FACT: the numbers of signals by state are stored and never compared. The capital is compared only when the table has its row; without it two empty values are equal. The clean-up between two runs works on the scratch file, while the state is read from the live database, so the second run does not start from the state of the first.
+evid: CR-T07, CR-S014.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step compares the signals; the clean-up on scratch is wanted (IS-075).
+impact: a second trade row or a doubled signal by a repeated run shows only as far as open trades, orders or reservations grow.
+owner: A19
+xref: XT-03, XT-11.
+
+@@ XT-09 | ISSUE; KNOWN DEFECT (provisional), for the source `logs` only | The rebuild of a trade from the logs looks for files that the logger never writes, and the comparison of both rebuilds compares two yes-or-no values
+flow: `forensic_reconstructor.py`.
+cat: intended against actual; consistency across components
+intent: rebuild a trade from the database, from the logs and from the broker, compare it with the recorded state and flag gaps (IS-062); "Every trade fully reconstructable" (IS-069). HISTORICAL.
+path: `forensic_reconstructor.py` L143-181, L184-208, L228-231, L233-262; `core/logger.py` L386-415.
+actual: FACT: the tool looks for `trading_system*.log*`; the logger writes files that begin with `system_`, `trades_`, `reconciler_` and `debug_`, and no other committed program writes the name looked for. So the source `logs` always answers "no_log_files". With `--compare` every complete trade is then reported as having gaps in the logs. The comparison looks only at whether each side is complete, never at quantity, price or result. The source `broker` prints a line and ends with success. The run over all trades of a day has no comparison at all. The rebuild from the database does check the links one by one.
+evid: CR-T11; own reading of the logger; note M-08.
+result: ISSUE; KNOWN DEFECT (provisional), for the source `logs` only. FACT. For it: (a) the search exists; (b) it finds nothing at the baseline; (c) the framework names this source; (d) nothing accepts it. For the comparison and the broker (a) fails.
+impact: a second, independent way to rebuild a trade did not exist. The statement "0 DB/log discrepancies" of the last report cannot come from the committed tool's run over all trades (XS-09).
+owner: A19; A15 (log files)
+xref: XS-09; A15 LG-01 (what the trades file lacks).
+
+@@ XT-10 | ISSUE | The network tool can leave a block or a delay without a time limit, and any further call of it lifts every block
+flow: `network_controller.py`.
+cat: intended against actual; failure handling
+intent: "Max duration: 300s (hard cap, auto-unblock)" (IS-055). HISTORICAL.
+path: `network_controller.py` L106-125, L208-209, L229-230, L243-251.
+actual: FACT: with `--manual` a block has no time limit and ends when a person stops the program; `--latency` adds a delay that ends only by a further command. The clean-up at the end of the program is registered for every call, `--status` included, so a second call lifts the blocks of the first. When a rule cannot be deleted, the loop that deletes them does not end. INTERPRETATION: a process that is killed leaves its block in force.
+evid: CR-T08; CR-S022.
+result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, the two options are meant as they are by the tool's own help.
+impact: a live machine could stay cut off from the broker or slowed for as long as nobody notices. No scenario of the baseline uses the tool through the runner.
+owner: A19; A13 (loss of the network)
+xref: XT-15.
+
+@@ XT-11 | ISSUE | The clean-up tool reports success to its caller when it refuses or is blocked, and its strongest mode restarts the real service while it cleans the scratch file
+flow: `cleanup.py`.
+cat: failure handling; consistency across components
+intent: refuse the live system "LOUDLY" (IS-075); restart in the mode `--nuclear`, invariant A after each clean-up (IS-058); refuse when the system is active, or ask for `--force` (IS-068). HISTORICAL.
+path: `cleanup.py` L65-76, L127-135, L203-244, L259-287.
+actual: FACT: `main()` returns 2 after a refusal, but the file calls it without handing the value to the system, so the exit code is 0; "BLOCKED" ends with 0 too. The look for open positions reads the scratch file, not the live system, yet `--nuclear` then restarts the real service without a question about real positions. The check after the clean-up reads the live database, which the clean-up did not touch.
+evid: CR-T09, CR-S014.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails for the refusal, which is printed as wanted; for the rest (a) fails, no step looks at the live positions.
+impact: a program that calls the tool cannot tell a refusal from a success. A restart with open positions is possible with one switch.
+owner: A19; A17 (service)
+xref: XS-02, XS-07 (CT-135).
+
+@@ XT-12 | ISSUE | The day report says "All clear" and marks the day as completed whatever was not run or could not be read
+flow: `crash_test_reporter.py`.
+cat: weakness (missing evidence); failure handling
+intent: the report states violations and known limits (IS-057). HISTORICAL.
+path: `crash_test_reporter.py` L43-61, L162-167, L173-192.
+actual: FACT: "All clear — proceed to next day" follows when no result says FAIL and none holds a failed invariant; the planned scenarios without a result are not named. A result file that cannot be read is passed over. The day is stored as completed with any number of results, also none.
+evid: CR-T12, CR-S031.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step compares the plan with the results.
+impact: a day of which half was not run looks like a finished day.
+owner: A19
+xref: XS-08.
+
+@@ XT-13 | ISSUE, minor | The resource monitor measures the whole machine, calls every further thread a leak and needs a package that no list names
+flow: `resource_monitor.py`.
+cat: logic and calculation; weakness (labels)
+intent: alerts "if memory growth > 10% over baseline, thread count increases, FD leak" (IS-063). HISTORICAL.
+path: `resource_monitor.py` L91-105, L167-190.
+actual: FACT: the memory is that of the machine and not of the trading program, so any other program can raise the alarm. A single thread more than in the first sample gives THREAD_LEAK every second. Without the package `psutil`, which no requirements file names, the values stay at -1 and the run goes on.
+evid: CR-T13.
+result: ISSUE, minor. FACT. KNOWN DEFECT considered: (d) fails, the source itself asks for an alert when the thread count increases and names the machine's memory.
+impact: minor: false alarms in a file; no verdict uses them.
+owner: A19; A17 (package list)
+xref: A15 MD-01 (the same package).
+
+@@ XT-14 | ISSUE; KNOWN DEFECT (provisional) | The check of the afternoon test asks a table that does not exist and ends before its own assertions
+flow: `ct143_verify.py`.
+cat: intended against actual; failure handling
+intent: a pass or fail statement for every scenario (IS-064). HISTORICAL.
+path: `ct143_verify.py` L59-66, L102-127; `core/schema.sql` L441-467.
+actual: FACT: step 4 reads the table `events`; the table is called `system_events` and its time field `timestamp`. INTERPRETATION: the query raises an error that nothing catches, so the program stops there and the five assertions at the end are never reached. If they were, "System healthy" is the constant True, also after a failed request, and the overall line can say PASS or PASS_WITH_RISK, never FAIL.
+evid: CR-T16; own comparison of the table names used in the folder with the schema: this is the only unknown one.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the program has the check; (b) it stops there in every run on the baseline's schema; (c) it is the way of the program; (d) nothing wants it.
+impact: this test cannot give its verdict.
+owner: A19; A03 (schema)
+xref: XT-06 (day by UTC).
+
+@@ XT-15 | ISSUE; KNOWN DEFECT (provisional) | The test of the square-off without the broker stops itself after ten seconds, and by plan its block would end a minute before the square-off
+flow: `ct140_eod_failure.py`.
+cat: intended against actual; logic and calculation (time)
+intent: "3 positions → block REST at 15:16 → EOD fires → unblock." (IS-069). HISTORICAL.
+path: `ct140_eod_failure.py` L60-79, L113-120; `network_controller.py` L232-242.
+actual: FACT: the program starts the block for 120 seconds and gives the started program ten seconds to end; that program stays in the foreground for the whole 120. INTERPRETATION: a time-out error ends the test at about 15:14:10. The block was to last from 15:14 to 15:16, and the square-off is at 15:17. The statement "positions preserved" would also hold when no square-off was tried.
+evid: CR-S021, CR-S022, CR-T14.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the program has the step; (b) the time-out always comes first; (c) it is the test's own purpose; (d) the catalogue wants the block at 15:16 and the square-off inside it.
+impact: how the square-off behaves without the broker is not shown by this test. HISTORICAL: the last report gives a "retest" PASS under this number for another subject, the clean-up of stale orders (IS-079).
+owner: A19; A12 (the square-off without the broker)
+xref: XT-10; A12's findings on this case are unchanged.
+
+@@ XT-16 | ISSUE; KNOWN DEFECT (provisional) | The test of a violated capital rule can never see the violation: it skips itself with success, or it looks at another database than the one it spoiled
+flow: `test_capital_invariant_violation.py` (scenario CT-047).
+cat: intended against actual; consistency across components
+intent: "Corrupt DB (UPDATE capital_snapshot). Inject signal."; "HARD_KILL fires. Telegram alert. No order placed." (IS-065). HISTORICAL.
+path: `test_capital_invariant_violation.py` L20-28, L41-59, L83-94; `invariant_checker.py` L23-28, L65; `ct_utils.py` L176-209.
+actual: FACT: the scratch database is made from the table definitions and holds no capital row, so the test prints SKIP and ends with success, which the runner takes for a passed step. With a row, it would spoil the scratch file and then ask the checker, which reads the live database; and check A cannot find a wrong amount anyway (XT-05). No signal is sent and no kill is looked at; a note in the file says that the full test needs the running system.
+evid: CR-T24, CR-C14.
+result: ISSUE; KNOWN DEFECT (provisional). FACT. (a) the test and its scenario exist; (b) on both ways the violation is not found; (c) it is the scenario's purpose; (d) the catalogue wants the hard kill.
+impact: that a spoiled capital record stops trading was never shown by this scenario. Unit tests of the money manager cover the rule in memory (A09's files).
+owner: A19; A09, A13 (the reaction)
+xref: XT-05; XT-17 (CT-075).
+
+@@ XT-17 | ISSUE | In the isolated tests and the edge-case tools many checks are fixed to True, are made true by the test itself, or accept every outcome
+flow: `ct_day2_isolated.py`, `ct_day3_isolated.py`, `ct_day3_isolated_batch2.py`, `test_fund_manager_edges.py`, `test_kill_switch_edges.py`, `test_position_sizer_edges.py`, `ct145_rapid_crash.py`, `ct156_158_forensics.sh`.
+cat: weakness (missing evidence); intended against actual
+intent: "Simulate losses totaling Rs 10,001 via multiple SL hits." then "SOFT_KILL fires."; "SOFT_KILL or startup failure."; "Corrupt capital state in DB. Trigger mutation." (IS-066); "Never force a PASS." (IS-050); three checks after five days (IS-069). HISTORICAL.
+path: `ct_day2_isolated.py` L114, L146, L184-185; `ct_day3_isolated.py` L108-118, L138-145; `ct_day3_isolated_batch2.py` L109-128, L156-168; `test_fund_manager_edges.py` L24-47, L103-110; `test_kill_switch_edges.py` L66-73; `test_position_sizer_edges.py` L26-42, L100-109; `ct145_rapid_crash.py` L92-110; `ct156_158_forensics.sh` L18-31.
+actual: FACT: four checks are the word True. For two loss limits the test works out the breach and sets the kill switch itself, then asks whether it is set. For the clock the stand-in is told to raise the error that is then found; for the capital rule the test calls the hard kill itself. The tool for the money manager gives PASS for every result but an unexpected error, an accepted reservation of a negative quantity included, and its double release returns a fixed False. The tool for the kill switch would give PASS for the text "BUG: no error on resume when INACTIVE". The sizer's tool gives PASS for every error but a division by zero. The test of three crashes in a row gives no verdict. The script with the three last checks sends each to `tail`, which hides its exit code although the script is set to stop on errors.
+evid: CR-T17 to CR-T21, CR-T26 to CR-T28.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, these checks have no step that could find the wrong case.
+impact: for the loss limits, the clock and the capital rule these files show that the kill switch can be set, not that the program sets it.
+owner: A19; A09, A13, A01 (the behaviours)
+xref: UN-01; XT-16.
+
+## MATCH
+XT-30 | Double release of a reservation | IS-066 | `test_double_release.py` L51-96 | the second release is compared with the balance before it, and the exit code is 1 on a difference: a real check | CR-T25
+XT-31 | Replay of the oversold share | IS-011 | `test_ramcoind_oversell_prevented.py` | the real reconciler and store with a simulated broker; exact quantities. The word "mode" is a label only, as in UN-03 | CR-T31
+XT-32 | The remote access is never blocked, and a timed block ends after at most 300 seconds | IS-055 | `network_controller.py` L45-53, L232-242 | as wanted for the option with a duration | CR-T08
+XT-33 | A dry run changes nothing | IS-056 | `scenario_runner.py` L90-94, L242-255 | only prints | CR-S002
+XT-34 | The snapshot of the state | IS-058 | `state_inspector.py` L21-195 | reads only and gives no verdict; open trades are counted by the state OPEN alone | CR-T04
+XT-35 | The clean-up no longer touches the live database | IS-074 to IS-076 | `cleanup.py` L263-274 | refused in words, as decided; taking the ability away was marked for Rama's decision (IS-075), and no answer was found | CR-T09

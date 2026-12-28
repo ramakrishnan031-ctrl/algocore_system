@@ -42,7 +42,7 @@ Link:    https://github.com/ramakrishnan031-ctrl/algocore_system/commit/{new}
 4. NEXT, AFTER YOUR PUSH VERIFIED
 Claude starts the A19 AUDIT (M3; Document 04, section 4, step 6) from the same fixed baseline 970aabf3, read-only and alone, with a separate check
 of its own before the submission (D-80, D4). No AUDIT work has been done so far.
-If your review of the STUDY gives a direction or a priority for the AUDIT, please put it into the same reply file.
+As you wrote in your PASS, no additional order or limit applies: the 22 points of the STUDY's section 14, against the sources of intent.
 
 5. SOURCES
 No change to ChatGPT's 25 Sources at this step.

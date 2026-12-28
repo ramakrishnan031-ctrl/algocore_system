@@ -1,0 +1,115 @@
+%% UN | 4 | The unit tests | the 94 files read for the STUDY, and single places in further files, where a point of the STUDY or a count led there | tests that check little, copies instead of the program, stand-ins, recorded faults asserted as right, parts that the program does not call, the clock
+@@ UN-01 | ISSUE | Some tests cannot fail for what their name says: they hold no check, or check only when a condition happens to hold
+flow: single unit tests.
+cat: weakness (missing evidence); intended against actual
+intent: "A green check is evidence ONLY if it could have been red." (IS-011). HISTORICAL.
+path: no check: `test_phase18_batch1.py` L22 (only `assert True`); `test_phase17_batch3.py` L15, L103 (only a printed line; the second is a postponed repair); `test_eod_squareoff.py` L885; `tests/core/test_config_validator.py` L141; `test_rate_limiter.py` L401; `test_fix135_shadow_engine.py` L198. Check only under a condition: `test_instrument_cache_integration.py` L141, L162, L201; `test_fix134_ws_reconnect.py` L111; `test_fix130_latency_tracking.py` L147; `test_position_sizer.py` L737; `test_step_executor.py` L552; `test_fix129_rejection_handling.py` L233, L274. The named code is not called: `test_risk_engine.py` L496; `test_interactive_startup.py` L257; `test_eod_squareoff.py` L907.
+actual: FACT, counted with Python's syntax reader without the set-aside files: 41 tests hold no check of any kind, neither in themselves nor in a helper. Most say in their name that something does not raise an error, which running them does show. At least six promise a result ("logs warning", "warns only", "uses normal sleep", "ignores ticks", and the two printed lines). The conditional ones pass in silence when their condition is not met; `test_step_executor.py` L552 is named for "none when all pass" and accepts any text when a step refuses.
+evid: UT-S013, FI-S013; own count of this AUDIT (section 2.4); note M-04.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, a missing check is no mechanism that fails.
+impact: the number of passing tests is higher than the number of behaviours shown; two repairs (FIX-079, FIX-082) count as tested and are not.
+owner: A19; A05 (feed), A06, A07, A09, A10, A12 (the behaviours)
+xref: EE-03, EE-04.
+
+@@ UN-02 | ISSUE | At least 20 tests run a copy of the production code that stands in the test, one of them a copy of a rule that production no longer has
+flow: single unit tests.
+cat: weakness (missing evidence); consistency across components
+intent: assert "that production feeds the thing, not merely that the thing works when fed" (in the sense of IS-009); the test should run the program (IS-010). HISTORICAL.
+path: `test_webhook_receiver.py` L914, L1338, L1373 beside `signals/webhook_receiver.py` L1193-1198; `test_instrument_cache_integration.py` L219-354 beside `orders/order_placer.py` L928-930; `test_fix128_daily_loss_sequence.py` L28-73 beside `main.py` L756-817; `test_paper_product_fidelity.py` L156-166.
+actual: FACT: (a) three tests of the receiver's clean-up run a loop written in the test; the first puts a plain number where the real loop reads a field of a record, so the real loop would raise an error on the test's own data. (b) Nine tests round a price with a class whose text says "Copied verbatim from orders/order_placer.py"; that function was removed from there and the rounding is done in the adapter. (c) Eight tests of the reaction to the daily loss run a copy of the function in `main.py`; the copy has today's order of steps. (d) One file filters positions with a copy and says so; the real filter is tested elsewhere.
+evid: UT-S013; own reading of this AUDIT for (b), (c) and (d).
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails for (c) and (d), whose texts state the copy; (a) fails for the others.
+impact: a change of the real function leaves these tests green. For the daily loss the real function in `main.py` (alert, kill, square-off) has no test that runs it.
+owner: A19; A06 (receiver), A10 and A04 (rounding), A09 and A13 (daily loss)
+xref: UN-06.
+
+@@ UN-03 | ISSUE | Six tests that are named as a comparison of paper and live run the same code twice, or accept a result from one mode alone
+flow: single unit tests.
+cat: weakness (missing evidence); intended against actual
+intent: "A green check is evidence ONLY if it could have been red." (IS-011); a test of paper and live was planned (IS-048). HISTORICAL. The new system has no paper mode (project rule), so this matters only for what the old tests prove.
+path: `test_ramcoind_dup_exit_fix.py` L200, L339; `test_b1_reconciler_mtm.py` L136; `test_e4_w10_pnl_contract.py` L539; `test_signal_processor.py` L2369; `test_slice2_strategy_control.py` L405; `test_tick_failsafe_snap.py` L127.
+actual: FACT: the mode is only a label on an object, a loop variable that is not used, or the same call made twice. The last one asks for at least two calls and would accept both from one mode.
+evid: UT-S014; own reading for the sixth file, `test_slice2_strategy_control.py`.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step compares two modes.
+impact: a difference between paper and live would not show here.
+owner: A19; A04, A06, A10, A12 (the parts)
+xref: EE-02.
+
+@@ UN-04 | ISSUE | In the clearest cases the stand-in differs from the real part in the very point that decides
+flow: unit tests beside the closed topics' findings.
+cat: weakness (missing evidence); consistency across components
+intent: "a mock whose return value you order cannot test the thing you ordered." (IS-010); eight passing tests were "structurally blind to how many shares are sold." (IS-095). HISTORICAL.
+path: `test_mis_squareoff_restore_and_settle.py` L53-60 with `core/state_store.py` L1739-1745; `test_startup_checks.py` L896; `test_sr_v2_monitor.py` L17; `test_eod_squareoff.py` L1313; the rows with code S in the comparison of the STUDY.
+actual: FACT, four of the STUDY's five cases read again here: the row of the square-off test carries three fields (side, order type, variety) that the real query does not return; the holiday list holds text where the program holds dates; the clock of the zone monitor has no time zone; a short position is given with a positive quantity. In each case the test passes beside a finding of a closed topic. Only 153 of 1,409 mock objects accept real names only.
+evid: UT-S012, UT-S019, FI-S014.
+result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) fails, the difference is in the test's data, no mechanism of the test is meant to catch it.
+impact: the tests could not show A12 AM-06, A01 C10g, A08 RT-01 and A12 EQ-09.
+owner: A19; the topics of the findings keep them
+xref: A12 AM-06, A12 EQ-09, A01 C10g, A08 RT-01 (their classifications are unchanged).
+
+@@ UN-05 | ISSUE | At least 15 findings of the closed topics are asserted as right by a test, so a repair would first make a test fail
+flow: unit tests beside the closed topics' findings.
+cat: consistency across components; intended against actual
+intent: the intents that the owning topics found (their AUDITs). A test that fixes a behaviour is itself a source of intent only as far as its text says so.
+path: the 18 rows with code P in the comparison of the STUDY: TF-008, TF-009, TF-022, TF-035, TF-037 to TF-040, TF-048, TF-054, TF-055, TF-059, TF-066, TF-072, TF-077, TF-093, TF-100, TF-121.
+actual: INTERPRETATION, all 18 read again at the test: for 15 a change of the reported behaviour itself makes the test fail. For three this is not sure: TF-035 (the test fixes the text of the alert, not the pause), TF-048 (rows without a product, so a repair that looks at the product may leave it green) and TF-055 (a list of trade states, which a repair may leave as it is).
+evid: UT-S005, UT-S010; note M-02.
+result: ISSUE. INTERPRETATION. KNOWN DEFECT considered: (d) fails, each test is itself a source for the behaviour.
+impact: whoever takes these tests as the wanted behaviour copies the fault. It does not change the classification of any finding.
+owner: A19; the topics of the 18 findings
+xref: the 18 findings, unchanged.
+
+@@ UN-06 | ISSUE | The connection of the parts in `main.py` has almost no test, although the old project had named this as the reason why thousands of passing tests proved little
+flow: from the start of the program to its parts.
+cat: weakness (missing evidence); intended against actual
+intent: "COMPOSITION-TRUTH, not unit-construct"; tests "pass the args production forgot" (IS-009); the only shapes that would see it are "composition-root assertions" and the counts of acts, "neither exists" (IS-028). HISTORICAL.
+path: `test_main.py` (whole); the rows with code W in the comparison (TF-052, TF-082 to TF-084, TF-094, TF-107, TF-108, TF-110, TF-112, TF-116); the tests that read the text of `main.py`: `test_s4_webhook_degrade.py` L37, L108; `test_zerodha_adapter.py` L844, L2121; `test_config_auditor.py` L225; `test_q9_post_restart_capital_wired.py` L667, L690; `test_mc1_live_seed_rehydrate.py` L431; `test_q9_live_seed_mc1_wired.py` L395; `test_q9_sizing_floors_caps_wired.py` L908.
+actual: FACT: `test_main.py` runs the start with nearly all classes replaced, so it sees the order of steps and the exit codes, not what is handed over. The integration tests build the parts themselves. What exists of the wanted kind is a small group of tests that look for words in the text of `main.py`. They fail when a line is removed and do not run it. Ten findings of the closed topics are of the kind "the part works by itself and the program does not call it or feed it".
+evid: UT-S016, UT-S018, IT-S004; RN-S016.
+result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) fails, the test that is missing has no code.
+impact: a part that is built and never called, or called without one of its inputs, passes the whole run.
+owner: A19; A01 (`main.py`)
+xref: A15 TL-01 (parts that do not report themselves); UN-02 (daily loss).
+
+@@ UN-07 | ISSUE, minor | Four tests depend on the time of day at which they run
+flow: single unit tests.
+cat: flow and state (time)
+intent: "Control the input; do not disable the check." (IS-024); a clock-dependent test "corrupts the only regression instrument the project has." (IS-025); deterministic tests (IS-023). A changing count is also accepted (IS-002). HISTORICAL.
+path: `test_fix128_circuit_breaker.py` L277-292, L294-310; `test_fix128_token_monitor.py` L190-199; `test_webhook_receiver.py` L755-800.
+actual: FACT: the first two use the limits 23:59 and 00:01 against the real clock, so they fail in the last and in the first minute of a day; the third checks nothing after 23:58; the fourth uses two real times 90 seconds apart and accepts either result when they fall into two slots of five minutes, which by calculation happens in 30 % of the runs.
+evid: UT-S015; own reading.
+result: ISSUE, minor. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, comments in the tests and IS-002 accept the dependence.
+impact: minor: two minutes a day, and one test that is silent in about a third of the runs.
+owner: A19; A06, A10
+xref: EE-05; A06 (the slots of five minutes).
+
+@@ UN-08 | ISSUE, minor | Doubled tests and lists for a run by hand that name tests which do not exist
+flow: single unit tests.
+cat: weakness (upkeep)
+intent: none found.
+path: `test_fix134_ws_reconnect.py` L34, L150; `test_healthcheck_server.py` L113, L240; `test_quality_scorer.py` L179, L316; `test_one_trade_per_symbol_direction.py` L172, L218; the seven files of FI-S017.
+actual: FACT: four pairs of tests do the same; the fourth pair differs in the class around it only. Seven files end with a list for a run by hand that names 13 tests which are not there; such a run would stop with an error. pytest uses none of these lists.
+evid: FI-S015, FI-S017; note M-05.
+result: ISSUE, minor. FACT. KNOWN DEFECT considered: (c) fails, no source uses the lists.
+impact: minor: a higher count, no wrong result.
+owner: A19
+xref: -
+
+@@ UN-20 | UNKNOWN / NOT ESTABLISHED | What the unread unit tests would show
+flow: the unit tests that the depth of D-80 leaves unread.
+cat: not applicable (not examined)
+intent: -
+path: the files with "listed", "n of m" or "names only" in the ledger of the STUDY.
+actual: UNKNOWN / NOT ESTABLISHED: whether one of them would show a finding of the closed topics, or holds more cases like UN-01 to UN-05. The numbers in this unit are therefore lower limits, but for the 41 tests of UN-01 and the pairs of UN-08, which a program counted over all files but the set-aside ones. For the items of other topics marked "names only" nothing is said beyond the names.
+evid: UT-U001, PI-U001; UT-S002.
+result: UNKNOWN / NOT ESTABLISHED.
+impact: not established.
+owner: A19
+xref: -
+
+## MATCH
+UN-30 | Tests that would show the fault they are written for | IS-011 | `test_terminal_state_write_guard.py`; `test_a1e1_recovery_matrix.py`; `test_kill_switch.py`; `test_migration_guard.py` | a real store and several real parts; the first removes the protection and shows that the test then fails | UT-S017
+UN-31 | No doubled name, no empty test, none marked as expected to fail | - | all test files but the set-aside ones | FACT by a program: no test hides another by its name, and no failure is declared away | FI-S011
+UN-32 | Skipped tests say why | - | the places of FI-S012 | each has a reason of its own: no `bash`, Windows, no folder `config/`, no live database | FI-S012
+UN-33 | Names of parts and members used in the tests exist | - | all test files but the set-aside ones | FACT by a program, as far as names stand in the text | FI-S011
+UN-34 | The number of tests | IS-027 | the folder `tests/` | the own count of this AUDIT gives 5,295 without the 34 set-aside files and agrees with the STUDY (5,896 less 601); the census of 01-Aug-2026 counts cases, not functions, so the two do not contradict each other | FI-S010

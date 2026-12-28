@@ -1,0 +1,125 @@
+%% XS | 6 | The scenarios and the reports on them | the 31 files in `tests/crash_test/scenarios/`, the plan of the crash tests, and the last report as HISTORICAL | what a scenario really does, what it leaves behind, how it meets the catalogue, what followed from it
+@@ XS-01 | ISSUE; KNOWN DEFECT (provisional) | The runner carries out only 7 of the 29 restoring steps; a service stays stopped, a configuration file renamed or a test row in the live database
+flow: the end of a scenario.
+cat: intended against actual; failure handling
+intent: "Run cleanup if specified" (IS-056). HISTORICAL.
+path: `scenario_runner.py` L333-340; the lists `post_cleanup` of 31 scenarios, for example `ct093.yaml` L53-54, `ct103.yaml` L50-52, `ct117.yaml` L55-56, `ct118.yaml` L53-57.
+actual: FACT, counted by a program: of the 29 entries 7 name the clean-up tool and are carried out, without the switch `--force` that some of them give; 22 begin with `run_command:` and are passed over without a word. INTERPRETATION, by reading: after CT-093 and CT-105 the service is not started again (after CT-105 also when the crash loop works as planned); after CT-103 the main configuration stays under another name and the service cannot start; after CT-114 the disk stays full; after CT-117 the marker row stays in the live database; after CT-120, CT-126, CT-127, CT-132 and CT-133 the folder rights, the clock or a strategy file stay changed. HISTORICAL: a commit of 08-Jun-2026 repairs a strategy file with the words "CT-133 residue" (IS-077), which fits this.
+evid: CR-S006; own count (section 2.4).
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the runner has the step; (b) it passes over every entry of this form; (c) 11 of the 31 scenarios use it; (d) framework and scenarios want the restoring.
+impact: a scenario leaves the machine unable to trade, or trading with a changed clock or without a strategy, until a person notices.
+owner: A19; A17 (service), A02 (configuration)
+xref: XS-02.
+
+@@ XS-02 | ISSUE | Nothing stops a destructive scenario on the live machine or with open positions
+flow: the start of a scenario.
+cat: intended against actual; failure handling
+intent: "Run precondition checks" (IS-056); six scenarios "off-hours sandbox-VM drills, never the live box." (IS-073); "Use sandbox / staging before production." (IS-026). HISTORICAL.
+path: `scenario_runner.py` L265-269, L276-282, L354-402; the fields `environment` and `preconditions` of the scenarios.
+actual: FACT: the only check before a run is the quick look at the invariants; when it fails, a warning is printed and the run goes on. The fields that state paper mode, no positions, market hours and "System running" are read by no program. No scenario is refused by place, by time or by positions; `--day` runs all of a day one after another, also after a failure of the highest priority when no person sits at the terminal.
+evid: CR-S005, CR-S033.
+result: ISSUE. FACT. KNOWN DEFECT considered: (d) fails, the warning says "may be expected"; the preconditions have no step.
+impact: `kill -9`, a changed clock or a full disk could meet real positions. Whether it ever did is UNKNOWN / NOT ESTABLISHED (XS-20).
+owner: A19; A17 (machines)
+xref: XT-11, XS-03.
+
+@@ XS-03 | ISSUE | Four scenarios write into the live database by a command line, past the guard that was to make this impossible
+flow: CT-100, CT-116, CT-117, CT-118.
+cat: intended against actual; consistency across components
+intent: "a destructive harness must never hold a writable live handle; all writable access through ONE fail-closed guard" (IS-074); "had to become impossible, not merely discouraged." (IS-075, IS-076). HISTORICAL.
+path: `ct100.yaml` L27; `ct116.yaml` L23; `ct117.yaml` L21; `ct118.yaml` L27; `test_ct_guard_invariant.py` L97-160.
+actual: FACT: each of the four starts Python with `sqlite3.connect` on the live file: one deletes the row of the session, one holds the write lock, one adds a marker row, one drops a table. The guard is a function of the Python tools, and the test that watches over it reads the `*.py` files of this one folder only.
+evid: CR-S012, CR-S013.
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, the guard has no step for command lines.
+impact: the rule of 18-Jul-2026 holds for the tools and not for the scenarios. The dropped table has not existed since table version 28, so that one does nothing (XS-07).
+owner: A19; A03 (the live database)
+xref: GU-34, GU-35.
+
+@@ XS-04 | ISSUE; KNOWN DEFECT (provisional) | The test of the restart limit kills its own command after the first round, so the limit is never tried
+flow: CT-105.
+cat: intended against actual; logic and calculation
+intent: "Crash 6 times in 10s (exceed StartLimitBurst default=5)."; "Systemd refuses restart after 5th." (IS-067). HISTORICAL.
+path: `ct105.yaml` L21, L26-30; `scenario_runner.py` L76-80, L139-147; `deploy/systemd/trading-system.service` (restart settings).
+actual: FACT: the loop kills every process whose command line contains `main.py`. INTERPRETATION: the shell that runs the loop has these words in its own command line, so it is among them and ends in the first round; a harmless model of this AUDIT printed one round only. The error is allowed, because the command contains "kill -". The last step looks for "start limit" or "failed", and one killed service already gives the second word. So the scenario can count as passed with one crash. With the committed pause of ten seconds between two starts, five starts in ten seconds cannot happen anyway.
+evid: CR-C20; own model; A01 C4 (the missing limit).
+result: ISSUE; KNOWN DEFECT (provisional). INTERPRETATION. (a) the loop exists; (b) it ends itself in the first round; (c) it is the scenario's purpose; (d) six crashes are wanted.
+impact: that the service does not start without end after repeated crashes was not shown.
+owner: A19; A01, A17 (the restart settings)
+xref: A01 C4.
+
+@@ XS-05 | ISSUE; KNOWN DEFECT (provisional) | The test of a locked database sends its signal after the lock has ended
+flow: CT-116.
+cat: intended against actual; flow and state
+intent: "External script holds BEGIN IMMEDIATE 35s → inject signal."; "Signal FAILED. No crash." (IS-067). HISTORICAL.
+path: `ct116.yaml` L23-32; `scenario_runner.py` L79.
+actual: FACT: the lock command is put in the background with `&`, and its output is not turned away; the runner waits for the output of the command. INTERPRETATION: the background program keeps that output open, so the runner waits until it ends, 35 seconds later; a model of this AUDIT with a program of four seconds waited 4.0 seconds. Then come three seconds of pause and the signal, to a free database.
+evid: CR-C22; own model; note M-06.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the scenario has the step; (b) the order is wrong every time; (c) it is the purpose; (d) the catalogue wants the signal during the lock.
+impact: the behaviour of the receiver and the processor under a long lock was not shown by this scenario.
+owner: A19; A03, A06
+xref: XS-03.
+
+@@ XS-06 | ISSUE; KNOWN DEFECT (provisional) | The test of a silent job fails by its own query as soon as a job has ever been recorded, and lacks the step that would make a job silent
+flow: CT-130.
+cat: intended against actual; failure handling
+intent: "Wait for scheduled time. Wait for check_cron_drift."; "Missing heartbeat detected. Telegram alert." (IS-068). HISTORICAL.
+path: `ct130.yaml` L22, L25, L28; `scenario_runner.py` L139-147.
+actual: FACT: the query prints `dict(r)` for each row; without a row type set on the connection a row is a plain group of three texts. INTERPRETATION: Python cannot make a dictionary of it and raises an error, so the step is an error and the scenario a FAIL; it passes only when the table is empty. No step renames or stops a job; the last is a text for a person and counts as done without a terminal.
+evid: CR-C28; own check of the language rule; note M-07.
+result: ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the scenario has the query; (b) it fails with the first recorded row; (c) a machine with jobs has rows; (d) its own criterion is "Heartbeat table populated".
+impact: a FAIL here says nothing about the watch over the jobs, and that watch is not tried.
+owner: A19; A16 (heartbeats)
+xref: A16 (the drift check).
+
+@@ XS-07 | ISSUE | Most of the 31 scenarios show at most that commands ran; five more cannot show their purpose at all
+flow: the scenarios beside the catalogue.
+cat: intended against actual; weakness (missing evidence)
+intent: the wanted results of the catalogue, for example IS-065, IS-068; "Every scenario must have a test script + pass/fail assertion." (IS-064). HISTORICAL.
+path: `ct003.yaml` L22, L26; `ct093.yaml` L30-32; `ct100.yaml` L21-33; `ct103.yaml` L28-30; `ct117.yaml` L36; `ct118.yaml` L27; `ct126.yaml`; `ct127.yaml`; `ct132.yaml`; `ct133.yaml`; `ct135.yaml` L21; `core/schema.sql` L804-807.
+actual: FACT: two scenarios rest on a program that compares a result (XS-30); three can fail on an unexpected error; in four the receiver answers afterwards. The five: CT-003 prints missing files or bare handlers and ends with success in both cases; CT-117 prints FOUND or MISSING and ends with success in both; CT-118 drops a table that no longer exists, so nothing is missing; CT-135 cleans the scratch file, which has no open position, so the refusal can never be seen; CT-047 is XT-16. In CT-103, CT-118 and CT-133 the word DEAD, the wanted result, is printed and not compared.
+evid: CR-S032, CR-C02 to CR-C31; notes M-06, M-07.
+result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) fails, the wanted results have no step that looks for them.
+impact: 26 of the 31 results say nothing about the behaviour named in their title.
+owner: A19; the topics of the behaviours
+xref: XT-01, XT-04, XS-04 to XS-06.
+
+@@ XS-08 | ISSUE | The two lists of scenarios give the same number to different scenarios, and most planned numbers have no scenario file
+flow: the plan of the crash tests.
+cat: consistency across components (sources that differ); weakness (missing evidence)
+intent: the catalogue with 159 numbers and the file of detailed scenarios with 119, each with "a test script" (IS-064); the plan of the reporter. HISTORICAL.
+path: `docs/web_claude/07_crash_test/02_scenario_catalog.md`; `docs/web_claude/07_crash_test/03_detailed_scenarios.md`; `crash_test_reporter.py` (the plan by days); the folder of the scenarios.
+actual: FACT, counted by a program: the 119 numbers that both lists hold name different scenarios in every case. The reporter plans 182 numbers. 31 have a scenario file, which follow the catalogue, and the isolated programs hold some more.
+evid: CR-S031; own count (section 2.4).
+result: ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no program compares the lists.
+impact: a result quoted by its number alone can be read as another scenario.
+owner: A19
+xref: XT-12.
+
+@@ XS-09 | ISSUE | Paper trading was authorised on a final test that broke its own rules, by the report's own words
+flow: the way from the crash tests to paper trading, and on to real money.
+cat: intended against actual; weakness (missing evidence)
+intent: "PASS = system certified for paper trading ANYTHING ELSE = fix and re-run before paper" (IS-070); "PROCEED TO PAPER TRADING ONLY IF:" no violated capital rule and no gap in the audit trail (IS-071); the temporary settings taken back before the first day (IS-078); before real money a second final test, "ALL 8 invariants must PASS." (IS-072). HISTORICAL.
+path: `reports/crash_test/day6_ct159_final.md` L10-26, L45-60, L88-100, L104-125; commit `9083db7`; `docs/web_claude/07_crash_test/02_scenario_catalog.md` L971-1012, L1070-1104, L1146-1160.
+actual: HISTORICAL, the words of the report, not evidence of the run: PASS and "System authorized for paper trading" stand beside invariant A FAIL and invariant F FAIL, each with a reason (IS-079, IS-080). Planned steps that the timeline does not show: the loss of the whole network, two stops within five seconds, a target reached, the load on the memory; the forced difference in capital was replaced by one that arose by itself. The limits on loss and trades were out of force during the test (daily loss 9,999,999; 9,999 trades), and the report takes them back afterwards. Three lines rest on checks that cannot fail or do not exist in the committed tools: signals once, alerts once (XT-06), "0 DB/log discrepancies" over 218 trades (XT-09). "159+ scenarios" stands beside other reports that put scenarios off. No text or result of the second final test before real money was found. INTERPRETATION: by the plan's own rule this was not a pass.
+evid: CR-S034, CR-S035; own reading of the plan.
+result: ISSUE. HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) and (b) fail, this is a decision by people and no program.
+impact: the last proof before the paper trial is weaker than its words; what it would have shown is not known.
+owner: A19; A09 (limits), A13
+xref: EE-02; XT-02, XT-05. The STUDY's question 15.2 (which tests must pass before real money) is answered by IS-045, IS-047, IS-071 and IS-072.
+
+@@ XS-20 | UNKNOWN / NOT ESTABLISHED | Which scenarios were run, with what result, and whether an unrestored state remained on the machine
+flow: runtime evidence.
+cat: not applicable (runtime evidence)
+intent: "Every PASS must have evidence" (IS-050).
+path: the folder `reports/crash_test/` (reports only).
+actual: UNKNOWN / NOT ESTABLISHED. The result files of the runner are not in the snapshot. HISTORICAL texts tell of runs in June 2026 before the guard of 18-Jul-2026, and one commit names a residue of CT-133 (IS-077).
+evid: CR-U001, CR-S011, CR-S034, CR-S035.
+result: UNKNOWN / NOT ESTABLISHED.
+impact: not established.
+owner: A19
+xref: XS-01.
+
+## MATCH
+XS-30 | CT-001 (states) and CT-048 (double release) | IS-064 | `ct001.yaml`; `ct048.yaml` | rest on programs that compare and end with an error code; for CT-001 the limits of XT-07 hold | CR-C01, CR-C15
+XS-31 | The receiver still answers after abuse | IS-064 | `ct006.yaml`; `ct021.yaml`; `ct035.yaml`; `ct036.yaml` | the web check fails when no answer comes (`scenario_runner.py` L163-170); which code came is not compared (XT-01), and what was sent is XT-04 | CR-C06, CR-C10, CR-C12, CR-C13
+XS-32 | The scenarios are complete in form | IS-056 | the 31 files | each has steps, wanted results, assertions, criteria and restoring steps where needed; the programs do not use them (XT-01, XS-01) | CR-S030

@@ -1,0 +1,89 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19, STEP 11: TOPIC PACKAGE, REVISION 1 - REQUEST FOR CHATGPT'S FOCUSED RE-REVIEW (STEP 12)
+Date: 28-Dec-2026, 16:41 IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
+Basis: Document 04, section 4, steps 9 to 13; Document 05, section 11.2; Document 07, section 5; Document 08, section 9; D-80 (M5); your
+PUSH VERIFIED of the step-8 registers. main stands at df1141315fcbb0733521be1c37a3f0d110cbb632. The new record is NOT committed.
+
+0. WHAT CHANGED AFTER YOUR NOT PASS OF 28-Dec-2026 (one REQUIRED point, no MINOR point)
+Checked first: your figures are right (STUDY, section 1.2; FI-S010; D-80, D3). Your correction is applied word for word. Exactly two
+lines of the record differ from the version you reviewed (67919cd4...):
+(1) Section 2, the bullet, now reads:
+    "`ops_dashboard/tests/` (49 files, 20,153 lines) is excluded from A19 under D-80 (D3). It is not included in the 448 files, 145,134
+    lines or any count in this record."
+(2) The line "Revision history" at the top has one more sentence: "Revision 1, 2026-12-28: after ChatGPT's package review, the bullet on
+    `ops_dashboard/tests/` in section 2; nothing else."
+The totals of 448 files and 145,134 lines are unchanged. All checks of section 3 below were made again on the corrected record.
+
+1. FILES OF THE PACKAGE (SHA-256)
+1. A19_RECONCILED_TOPIC_RECORD_2026-12-28.md   NEW, DRAFT, Revision 1
+   ATTACHED under the name A19_RECONCILED_TOPIC_RECORD_2026-12-28_REV1.md, so that it is not taken for the first version;
+   in the repository it will have the name without _REV1.
+   5b2a2f7fbf55e3c4945110ea8e44cfb6aa8ac2f3e19a9b9c20a3b92b3b246681
+   88,921 characters, 631 lines; last line begins: "| algocore_system, branch `main` | `df1141315fcbb0733521be1c"
+   Your first view of a long text file can stop at about 12,000 characters. Please read to the last line.
+Files 2 to 13 are UNCHANGED and not attached again: they are byte-identical to main (folder doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/
+TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/), and you passed them with the STUDY (f472021b) and the
+AUDIT, Revision 1 (d43b78f2). If you cannot open one of them, name it and Rama gets it as a file.
+2. A19_STUDY_2026-12-27.md
+   8ddd44ca7c23fcd7cb8bb61e9fadd4d14a908e2de84120c69c3754fbd65e554e  (42,023 characters, 373 lines)
+3. A19_AUDIT_2026-12-28.md
+   07139a4aef3a126ee209830152795fa9e732e30b8f9b149ba617dc25b66b61fe  (159,780 characters, 1,261 lines)
+4. evidence/A19_AUDIT_COVERAGE_LEDGER_2026-12-28.md
+   35deaa40021f33c0c6070da1ca9bf2a5199984502c0e1648ac7842487e6fa9bb  (42,196 characters, 702 lines)
+5. evidence/A19_AUDIT_INTENT_SOURCES_2026-12-28.md
+   22805a45c8ccd7298ea131b170aea275dc70ce858cc97cbcdb56d262d29b7cc1  (24,120 characters, 115 lines)
+6. evidence/A19_CRASH_TEST_TOOLS_AND_SCENARIOS_2026-12-27.md
+   2c83d352e0de3d3030f8a516891a4eb0f1b7aa2134cbc865ac63bca6bcea240d  (20,492 characters, 122 lines)
+7. evidence/A19_INHERITED_ITEMS_2026-12-27.md
+   7cf4cdd3e7a5c3b59798945498cc0efaa4e5790ab77d368031a16b304bb08a2b  (39,510 characters, 195 lines)
+8. evidence/A19_INVENTORY_PROGRAM_2026-12-27.txt
+   b737a1ef39c43075b5636174625aaba967ea5a21e316d8350ef2c837a8fd8041  (28,982 characters, 395 lines)
+9. evidence/A19_MANIFEST_TWELVE_AREAS_2026-12-27.md
+   b371ea2e6983cee7a41c6c5cf78ff83bdb42b710022e156309c24f9a3402b55c  (71,621 characters, 424 lines)
+10. evidence/A19_RUNNER_SETUP_SCRIPTS_AND_INTEGRATION_TESTS_2026-12-27.md
+   d13849ad4c2f198c76741402232a8d17a550ad259cdccacce4630c42cd5c0406  (22,432 characters, 91 lines)
+11. evidence/A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md
+   b83bbca495b118735b42fb63f3416f704c0fdb0d7ea0e1e337e11ca4063c761e  (41,841 characters, 610 lines)
+12. evidence/A19_TEST_FUNCTIONS_BY_FILE_2026-12-27.md
+   fe16deb2aaacee73a482dec53863c8d42d9f98eb7533e10aae82f168e2538d6f  (304,610 characters, 2,242 lines)
+13. evidence/A19_UNIT_TESTS_READ_AND_COMPARISON_WITH_FINDINGS_2026-12-27.md
+   85d9b12b41945792422c7cb4f056c94d4efde97f2e9b3c80b4d356d6415a3c0c  (77,131 characters, 391 lines)
+
+2. WHAT IS NEW: THE RECONCILED TOPIC RECORD (24 sections, A15's layout)
+- Part A (3 to 8) study findings; Part B (9 to 15) audit conclusions; Part C (16 to 18) Rama's decisions; Part D (19 to 24) open items.
+- No finding is added, and no result, label, count, owner, treatment or status changes: 52 ISSUE, 5 UNKNOWN, 40 MATCH; 19 provisional
+  labels, all OPEN; T3 for G1 to G9, all OPEN; R-1 and R-2 OPEN; A19-01 to A19-30 OPEN.
+- The depth of D-80 stands at the top and in section 2: 158 files read in full, 30 in part, 24 at single places, 202 only listed, 34 set
+  aside and not opened. The two deviations of the STUDY and the effort deviation of the AUDIT are named there.
+- Your suggestions stand word for word in sections 18 and 19, marked as inputs for Phase 2 consideration only, NOT APPROVED.
+- NEW WORK, please look at it closely:
+  (a) section 6: 26 corrections and additions to the STUDY. Rows 1 to 14 are M-01 to M-14 of the AUDIT; rows 15 to 26 are facts that the
+      AUDIT's records add. None is a new finding.
+  (b) section 7: the check of the five existing technical records (Document 08, section 9) for A19's files, six rows. It rests on a
+      comparison with the baseline made today. Those records stay unchanged.
+
+3. CHECKS DONE BY CLAUDE
+- Step 9 (record, section 9.3): 14 kinds of checks by program on the files committed at df114131, all agree; eleven deliberate errors
+  were each detected.
+- The record: tables made by program from the committed files; every cited ID exists; the quotations of section 7 stand at the named
+  lines; section references exist; sections 3 to 6 read again beside the STUDY and the AUDIT; no identifier found by the scan.
+  Validator with the record in place, in a separate copy: 95 checks, PASS.
+- NOT done: no helper checked the record (D-80, D4). Your review is its independent review. No legacy code was run.
+
+4. TWO POINTS FOR RAMA (record, section 22.1): please advise. None is decided.
+P1. The 26 corrections and additions: (a) the STUDY stays as committed and the record governs; (b) also a revised STUDY. Claude suggests
+    (a), as in A12 to A17 and A20.
+P2. Closing A19 with A19-01 to A19-30, five UNKNOWN records and six conflicts open, and with the 202 listed and 34 set-aside files as
+    named limits: (a) close with them open and visible; (b) keep A19 open. Claude suggests (a), because Rama left all of them OPEN and
+    nothing more can be established in Phase 1 without a run or a wider reading.
+
+5. WHAT FOLLOWS A PASS
+Rama's approval of the package with P1 and P2; then the approval commit (files marked APPROVED, D-81) as an exact diff for your review;
+then the separate closure commit; then the Sources refresh. A19 is not closed before that, and no Phase 2 work is authorised.
+
+6. ANSWER ASKED FOR
+- PASS or NOT PASS for the package, with a line for the record and one for the 12 unchanged files.
+- Every REQUIRED and MINOR point in one list, each with section and exact text.
+- Your advice on P1 and P2 is received, (a) for both; please say if it changes. A short plain-English result for Rama.
+No change to ChatGPT's Sources.
+END

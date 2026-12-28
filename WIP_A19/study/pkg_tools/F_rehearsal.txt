@@ -1,9 +1,9 @@
 F0 PASS: fresh clone of origin made in a new temporary folder (branch main)
-F1 PASS: HEAD = origin/main = f4955ec9eb69eb46c468f41e89bf2da3a4dbc19d; tree a8ebcd7aea252e1679f30ffc841f74d0aff7baf8; parent 55ceb355571d9b3d40ceae3d9f228ae2e90c1375
-   f4955ec 2026-12-28 10:27:17 +0530 A19 STUDY committed as DRAFT with its eight evidence files
+F1 PASS: HEAD = origin/main = 2b77d1bdccb3b3abf35af7822714845c4ed341e8; tree 371e2eb6da302a9b13c0da742d40f0f5fbd88c50; parent 55ceb355571d9b3d40ceae3d9f228ae2e90c1375
+   2b77d1b 2026-12-28 10:36:33 +0530 A19 STUDY committed as DRAFT with its eight evidence files
    55ceb35 2026-12-27 18:32:19 +0530 A19 opened: Topic Completion Register and D-80
    F2 numstat: 4	4	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
-   F2 numstat: 371	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/A19_STUDY_2026-12-27.md
+   F2 numstat: 373	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/A19_STUDY_2026-12-27.md
    F2 numstat: 122	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_CRASH_TEST_TOOLS_AND_SCENARIOS_2026-12-27.md
    F2 numstat: 195	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_INHERITED_ITEMS_2026-12-27.md
    F2 numstat: 395	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_INVENTORY_PROGRAM_2026-12-27.txt
@@ -12,11 +12,11 @@ F1 PASS: HEAD = origin/main = f4955ec9eb69eb46c468f41e89bf2da3a4dbc19d; tree a8e
    F2 numstat: 610	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md
    F2 numstat: 2242	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_TEST_FUNCTIONS_BY_FILE_2026-12-27.md
    F2 numstat: 391	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_UNIT_TESTS_READ_AND_COMPARISON_WITH_FINDINGS_2026-12-27.md
-F2 PASS: git diff 55ceb355571d9b3d40ceae3d9f228ae2e90c1375 HEAD: sha256 bcc639d78af69d90, byte-identical to the reviewed diff
-   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  fc7e34c8661cca88b7d66c2cc8503fefcdaa0a17a52afec3bdb5c954f6875fa4  390 lines  = built file
-   F3 file: A19_STUDY_2026-12-27.md  7a41583bb306f1d92f911c358fae4a136fe0ffe027028f001674f01d7e0966db  371 lines  = built file
+F2 PASS: git diff 55ceb355571d9b3d40ceae3d9f228ae2e90c1375 HEAD: sha256 719e4282d7d24bb1, byte-identical to the reviewed diff
+   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  a8f17296bb695ff36971137a06865effae60dc4e98f2049c5ee03498ba463ead  390 lines  = built file
+   F3 file: A19_STUDY_2026-12-27.md  8ddd44ca7c23fcd7cb8bb61e9fadd4d14a908e2de84120c69c3754fbd65e554e  373 lines  = built file
    F3 file: A19_CRASH_TEST_TOOLS_AND_SCENARIOS_2026-12-27.md  2c83d352e0de3d3030f8a516891a4eb0f1b7aa2134cbc865ac63bca6bcea240d  122 lines  = built file
-   F3 file: A19_INHERITED_ITEMS_2026-12-27.md  786a7358bb71b4de78c71cf55bf5ae73d9ac460ccd171c4af93f3f95461dfe2d  195 lines  = built file
+   F3 file: A19_INHERITED_ITEMS_2026-12-27.md  7cf4cdd3e7a5c3b59798945498cc0efaa4e5790ab77d368031a16b304bb08a2b  195 lines  = built file
    F3 file: A19_INVENTORY_PROGRAM_2026-12-27.txt  b737a1ef39c43075b5636174625aaba967ea5a21e316d8350ef2c837a8fd8041  395 lines  = built file
    F3 file: A19_MANIFEST_TWELVE_AREAS_2026-12-27.md  b371ea2e6983cee7a41c6c5cf78ff83bdb42b710022e156309c24f9a3402b55c  424 lines  = built file
    F3 file: A19_RUNNER_SETUP_SCRIPTS_AND_INTEGRATION_TESTS_2026-12-27.md  d13849ad4c2f198c76741402232a8d17a550ad259cdccacce4630c42cd5c0406  91 lines  = built file
@@ -30,5 +30,5 @@ F2 PASS: git diff 55ceb355571d9b3d40ceae3d9f228ae2e90c1375 HEAD: sha256 bcc639d7
 F3 PASS: exactly the 10 files changed, each equal to its built file; every other file unchanged
 F4 PASS: raw message = message file; ends with the Co-Authored-By line; no session link; author and committer identity = base commit's; signature header present: new 1, base 1
 F5 PASS: validator on the fresh clone: exit 0, 95 checks, PASS (0 failed); identical to the commit-time output except the repository path
-F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = f4955ec9, clean
+F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = 2b77d1bd, clean
 RESULT: PASS

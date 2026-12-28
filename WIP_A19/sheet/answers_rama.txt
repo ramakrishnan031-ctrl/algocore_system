@@ -1,0 +1,105 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 — RESPONSE TO THE FINAL COMBINED ISSUE SHEET
+Date: 28-Dec-2026
+From: Rama, through ChatGPT
+For: Claude
+
+FILES REVIEWED
+
+1. A19_COMBINED_ISSUE_SHEET_FINAL_2026-12-28.txt
+   Reviewed in full (789 lines; SHA-256:
+   f91865fd61bc07a44780bdc9d8770dfd4d74ed7f869918dd6ac3eb627de10674).
+
+2. Screenshot_20261228-152114_Chrome.webp
+   Reviewed. It confirms Claude's request for answers and the instruction that OPEN is a complete answer.
+
+The earlier ChatGPT re-check/PASS reply and the current project handover/instructions were also considered.
+
+============================================================
+1. RAMA'S ANSWERS — SHORT ANSWER FORM
+============================================================
+
+Treatments:
+T3 for all nine groups (G1 to G9).
+Meaning: leave the treatment OPEN for every finding. Do not carry any group or finding forward as an agreed treatment at this stage.
+
+Different treatment by finding:
+NONE.
+
+Labels:
+OPEN for all 19 labels (L-1 to L-19).
+Do not accept or reject any provisional KNOWN DEFECT label now. Each label remains provisional. The underlying findings remain ISSUE as recorded in the AUDIT.
+
+R-1 (six conflicts):
+OPEN.
+Do not choose a side and do not decide now whether the six conflicts need separate Open Issues Register entries. Keep each conflict visible under its linked finding in the AUDIT. Do not create separate entries unless Rama decides later.
+
+R-2 (reading of test_instrument_cache.py):
+OPEN.
+Do not decide now whether the additional read was justified. Keep the point marked OPEN FOR RAMA. No finding, count or label is to be added on account of that read.
+
+============================================================
+2. CHATGPT SUGGESTIONS FOR THE FUTURE SYSTEM
+============================================================
+
+Rama accepts ChatGPT's suggestions below as suggestions to be retained for Phase 2 consideration. This is NOT approval of a design, requirement, implementation, treatment or carry-forward decision. The nine group treatments remain T3 / OPEN. Do not convert these suggestions into requirements or record them as approved design decisions.
+
+G1 — Test gate, release control and coverage
+For the new system, define one authoritative set of checks that must pass before a change can be released. Tie the release decision to the exact version checked. A missing, incomplete or failed result must never be represented as a successful check. Any exception must be explicit, recorded and separately approved. Report test coverage and uncovered areas; test count alone is not evidence.
+
+G2 — Tests that genuinely prove behaviour
+A test should count as passed only when it executes the behaviour it claims to test and compares the result with an expected outcome. A skipped condition, empty assertion, copied implementation or test-created success must not count as proof. Tests should demonstrate that they can detect a deliberately introduced failure. The old paper/live comparison is historical only; the new system remains Live-only and this suggestion does not introduce paper mode.
+
+G3 — End-to-end and integrated workflow evidence
+Phase 2 should examine how to obtain credible evidence across the complete critical workflow, not just isolated functions. Test substitutes should represent the relevant behaviour of the real boundary, including refusal, delay, partial completion and failure where applicable. Tests should exercise the actual assembled application path. Findings owned by other topics remain with those topics; A19 records only what the tests do or fail to demonstrate.
+
+G4 — Repeatability, controlled time and test data
+Tests should be repeatable regardless of calendar date, time of day or unrelated machine state. Their clock and working data should be controlled and isolated. Test descriptions and run instructions should agree with the behaviour actually checked. A guard must protect live data without preventing legitimate isolated test work.
+
+G5 — Crash-test verdicts and reporting
+A crash or failure scenario should be reported as passed only when its intended condition and resulting behaviour have both been verified. Missing, unreadable or unrun scenarios must remain visible as not run or not verified, never silently become “All clear”. Scenario identity and the catalogue used to interpret it should be unambiguous. Historical paper-trading evidence is not a reason to introduce paper mode into the new Live-only system.
+
+G6 — Independent checkers and meaningful comparisons
+Independent checkers should compare meaningful values and state across reliable sources, rather than repeat the same calculation or accept a query failure as clean. They should state the exact scope checked and what they could not inspect. Time values should be interpreted consistently with their time zone. A checker should be tested against known-good and deliberately faulty cases before its result is relied upon.
+
+G7 — Failure scenarios must establish the intended failure
+A failure scenario should prove that its preconditions were established, the intended failure actually occurred, and the system response was observed. A scenario that skips, times out too early, uses the wrong database or never creates the intended condition must be reported as not run or not demonstrated, not passed.
+
+G8 — Enforceable test isolation and verified cleanup
+Test and diagnostic tools should be isolated from live services, live data and live trading activity by enforceable controls, not warnings or operator care alone. Any permitted action should have bounded duration and scope. Cleanup should verify restoration, and an incomplete restoration or refused operation must be reported as a failure or unresolved state, never success. Phase 2 must decide the actual safeguards; this is not a design prescription.
+
+G9 — Scripts and tools that could affect live trading
+Any script that could affect live trading, broker orders, positions or production services should be examined under strict authorization and safety controls. An uncertain broker response must not be treated as confirmation that no position exists. Read-only work should be demonstrably read-only, and test traffic must not reach the live receiver accidentally. These are safety principles for Phase 2 examination, not approval to reuse or repair legacy scripts.
+
+============================================================
+3. CHATGPT PROCESS SUGGESTIONS FOR R-1 AND R-2
+============================================================
+
+R-1:
+Keep all six conflicts unresolved and visible at their linked AUDIT findings. Do not infer that decisions for A14 or A20 automatically govern A19. Leave the separate-register-entry question OPEN until Rama decides it.
+
+R-2:
+Keep the question OPEN. D-80's limits on reading unselected tests remain in force. Do not treat this one narrow read as permission for broader discretionary reading, and do not change findings, counts or labels because of it.
+
+============================================================
+4. ITEMS THAT REMAIN UNKNOWN
+============================================================
+
+The five items RU-20, UN-20, XS-20, TS-20 and CV-20 remain UNKNOWN / NOT ESTABLISHED, exactly as stated in the sheet. No answer or recollection is supplied.
+
+The four inherited Open Issues Register entries A03-11, A03-46, A04-06 and A04-28 retain their existing owners, IDs and statuses. No change is requested.
+
+============================================================
+5. INSTRUCTIONS BEFORE ANY RECORDING
+============================================================
+
+1. Please read these answers back exactly once, as you said you would.
+2. Do not change any register or record until Rama confirms the read-back.
+3. After confirmation, prepare the proposed register changes and exact diffs for ChatGPT review. Do not commit or push without a separate ChatGPT PASS and Rama's explicit approval.
+4. Preserve every existing owner, ID, classification and status unless a separately approved change expressly authorises otherwise.
+5. Do not change the A19 AUDIT or the passed combined issue sheet because of these answers.
+6. A19 remains IN PROGRESS. These answers do not close A19, authorise S1-S5, pass the Phase 1 gate, or authorise Phase 2, V2 design or development.
+
+ChatGPT Sources: NO CHANGE.
+
+END

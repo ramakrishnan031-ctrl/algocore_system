@@ -1,0 +1,392 @@
+A19 COMBINED ISSUE SHEET - TRACE TABLE FOR CHATGPT'S REVIEW (not for Rama)
+Date: 28-Dec-2026, 14:46 IST
+For each of the 57 records the AUDIT's own title, result and owner (section 16, as committed in d43b78f2), taken over by
+program. The sheet's text stands in its section 2 under the same ID; the five UNKNOWN items stand in its section 5.
+
+RU-01 | G1 | ISSUE
+  AUDIT: The sources name two different runs as the check before a change goes live, and 41 test functions stand
+    outside the run that was in use
+  OWNER: A19
+
+RU-02 | G1 | ISSUE
+  AUDIT: No committed program runs the tests or makes a push depend on them, although the working rules call the
+    run the gate that authorises pushes
+  OWNER: A19; A17 (hooks and deployment)
+
+RU-03 | G1 | ISSUE
+  AUDIT: At least nine tests fail at the baseline whenever they are reached, and two of the reasons were never
+    found
+  OWNER: A19; A06 (webhook setting, processor limit), A11, A12 (closing sources), A01 (secret at the start)
+
+RU-20 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: When, where and with what result the tests were run, and why the two tests of the instance lock failed
+  OWNER: A19
+
+GU-01 | G4 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The guard of the live data folder also blocks the scratch database of the crash tools, so two of the 16
+    tests that prove the crash tools safe fail every time, and a third where a live database exists
+  OWNER: A19
+
+GU-02 | G8 | ISSUE, latent
+  AUDIT: The guards work inside the test's own process and at one named function only
+  OWNER: A19
+
+EE-01 | G3 | ISSUE
+  AUDIT: The planned broker with scripted answers for orders, positions and margins was not built: the stand-in
+    only gives prices, and the live way of an order is in no integration test
+  OWNER: A19; A04 (adapter, order monitor)
+
+EE-02 | G3 | ISSUE
+  AUDIT: The planned tests of failures (chaos tests) were never built, although they were a condition for real
+    money
+  OWNER: A19; A13 (failure and recovery)
+
+EE-03 | G2 | ISSUE
+  AUDIT: Four of the seven planned scenarios accept more results than the plan, or leave out its checks
+  OWNER: A19; A12 (the square-off), A09 (the release)
+
+EE-04 | G2 | ISSUE
+  AUDIT: Two of the tests from order to close swallow the error they are there to show
+  OWNER: A19; A15 (the report)
+
+EE-05 | G4 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The test that yesterday's losses do not count today fails on the first day of every month
+  OWNER: A19
+
+EE-06 | G4 | ISSUE, minor
+  AUDIT: Two test files describe in their heads a behaviour that the tests themselves no longer expect
+  OWNER: A19; A13, A09 (the rules)
+
+UN-01 | G2 | ISSUE
+  AUDIT: Some tests cannot fail for what their name says: they hold no check, or check only when a condition
+    happens to hold
+  OWNER: A19; A05 (feed), A06, A07, A09, A10, A12 (the behaviours)
+
+UN-02 | G2 | ISSUE
+  AUDIT: At least 20 tests run a copy of the production code that stands in the test, nine of them a copy of a
+    function that production no longer has
+  OWNER: A19; A06 (receiver), A10 and A04 (rounding), A09 and A13 (daily loss)
+
+UN-03 | G2 | ISSUE
+  AUDIT: Seven tests in six files that are named as a comparison of paper and live run the same code twice, or
+    accept a result from one mode alone
+  OWNER: A19; A04, A06, A10, A12 (the parts)
+
+UN-04 | G3 | ISSUE
+  AUDIT: In the clearest cases the stand-in differs from the real part in the very point that decides
+  OWNER: A19; the topics of the findings keep them
+
+UN-05 | G3 | ISSUE
+  AUDIT: At least 15 findings of the closed topics have a test that asserts the reported behaviour, or a part of
+    it, as right
+  OWNER: A19; the topics of the 18 findings
+
+UN-06 | G3 | ISSUE
+  AUDIT: The connection of the parts in `main.py` has almost no test, although the old project had named this as
+    the reason why thousands of passing tests proved little
+  OWNER: A19; A01 (`main.py`)
+
+UN-07 | G4 | ISSUE
+  AUDIT: Seven tests depend on the time of day at which they run
+  OWNER: A19; A06, A10
+
+UN-08 | G4 | ISSUE, minor
+  AUDIT: Doubled tests and lists for a run by hand that name tests which do not exist
+  OWNER: A19
+
+UN-20 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: What the unread unit tests would show
+  OWNER: A19
+
+XT-01 | G5 | ISSUE
+  AUDIT: The runner never evaluates the assertions of a scenario: PASS means that the commands ran
+  OWNER: A19
+
+XT-02 | G5 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: A failed invariant is classed as PASS_WITH_RISK, and the day report counts it as passed
+  OWNER: A19
+
+XT-03 | G5 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The switch `--force` of the runner has no effect, so a scenario that passed once is never run again,
+    and the test of repeated runs compares runs that did not happen
+  OWNER: A19
+
+XT-04 | G7 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The runner drops the kind of a malformed message, so eight planned kinds were sent as one and the same
+  OWNER: A19; A06 (receiver)
+
+XT-05 | G6 | ISSUE; KNOWN DEFECT (provisional), for check A and for the look for stuck signals in check G only
+  AUDIT: The checker of the eight invariants cannot find a fault for A, C and D, and looks at a part only of B,
+    E, F, G and H
+  OWNER: A19; A09 (capital), A03 (tables)
+
+XT-06 | G6 | ISSUE; KNOWN DEFECT (provisional), for the time window and the alerts only
+  AUDIT: The "exactly once" check looks at other hours than the ones it is given, cannot find a signal processed
+    twice, and calls a failed query clean
+  OWNER: A19; A03 (stored times, empty table), A14 (alerts)
+
+XT-07 | G6 | ISSUE; KNOWN DEFECT (provisional), for the given date only
+  AUDIT: The validator of states looks at no change of state, ignores a given date and lacks states that the
+    program writes
+  OWNER: A19; A06, A10, A11 (the states)
+
+XT-08 | G6 | ISSUE
+  AUDIT: The idempotency tester leaves out what it has collected on signals, and compares no money when the
+    capital table is empty
+  OWNER: A19
+
+XT-09 | G6 | ISSUE; KNOWN DEFECT (provisional), for the source `logs` only
+  AUDIT: The rebuild of a trade from the logs looks for files that the logger never writes, and the comparison
+    of both rebuilds compares two yes-or-no values
+  OWNER: A19; A15 (log files)
+
+XT-10 | G8 | ISSUE
+  AUDIT: The network tool can leave a block or a delay without a time limit, and any further call of it lifts
+    every block
+  OWNER: A19; A13 (loss of the network)
+
+XT-11 | G8 | ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal only
+  AUDIT: The clean-up tool reports success to its caller when it refuses or is blocked, and its strongest mode
+    restarts the real service while it cleans the scratch file
+  OWNER: A19; A17 (service)
+
+XT-12 | G5 | ISSUE
+  AUDIT: The day report says "All clear" and marks the day as completed whatever was not run or could not be
+    read
+  OWNER: A19
+
+XT-13 | G6 | ISSUE, minor
+  AUDIT: The resource monitor measures the whole machine, calls every further thread a leak and needs a package
+    that no list names
+  OWNER: A19; A17 (package list)
+
+XT-14 | G7 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The check of the afternoon test asks a table that does not exist and ends before its own assertions
+  OWNER: A19; A03 (schema)
+
+XT-15 | G7 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The test of the square-off without the broker stops itself after ten seconds, and by plan its block
+    would end a minute before the square-off
+  OWNER: A19; A12 (the square-off without the broker)
+
+XT-16 | G7 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The test of a violated capital rule can never see the violation: it skips itself with success, or it
+    looks at another database than the one it spoiled
+  OWNER: A19; A09, A13 (the reaction)
+
+XT-17 | G2 | ISSUE
+  AUDIT: In the isolated tests and the edge-case tools many checks are fixed to True, are made true by the test
+    itself, or accept every outcome
+  OWNER: A19; A09, A13, A01 (the behaviours)
+
+XS-01 | G8 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The runner carries out only 7 of the 29 restoring steps; a service stays stopped, a configuration file
+    renamed or a test row in the live database
+  OWNER: A19; A17 (service), A02 (configuration)
+
+XS-02 | G8 | ISSUE
+  AUDIT: Nothing stops a destructive scenario on the live machine or with open positions
+  OWNER: A19; A17 (machines)
+
+XS-03 | G8 | ISSUE
+  AUDIT: Four scenarios write into the live database by a command line, past the guard that was to make this
+    impossible
+  OWNER: A19; A03 (the live database)
+
+XS-04 | G7 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The test of the restart limit kills its own command after the first round, so the limit is never tried
+  OWNER: A19; A01, A17 (the restart settings)
+
+XS-05 | G7 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The test of a locked database sends its signal after the lock has ended
+  OWNER: A19; A03, A06
+
+XS-06 | G7 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The test of a silent job fails by its own query as soon as a job has ever been recorded, and lacks the
+    step that would make a job silent
+  OWNER: A19; A16 (heartbeats)
+
+XS-07 | G5 | ISSUE
+  AUDIT: Most of the 31 scenarios show at most that commands ran, and for several of them the verdict cannot
+    depend on what they are for
+  OWNER: A19; the topics of the behaviours
+
+XS-08 | G5 | ISSUE
+  AUDIT: The two lists of scenarios give the same number to different scenarios, and most planned numbers have
+    no scenario file
+  OWNER: A19
+
+XS-09 | G5 | ISSUE
+  AUDIT: Paper trading was authorised on a final test that broke its own rules, by the report's own words
+  OWNER: A19; A09 (limits), A13
+
+XS-20 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Which scenarios were run, with what result, and whether an unrestored state remained on the machine
+  OWNER: A19
+
+TS-01 | G9 | ISSUE; KNOWN DEFECT (provisional), for the failed question about the position
+  AUDIT: The real-order script takes a failed answer about the position for "no position" and then deletes the
+    protection of shares that are still held
+  OWNER: A19 (the script); A11 (protection), A04 (broker answers)
+
+TS-02 | G9 | ISSUE
+  AUDIT: The verdict of the real-order script leaves out things its own list names, and one mode sells without
+    looking whether the share is still there
+  OWNER: A19; A11, A12 (emergency exit)
+
+TS-03 | G9 | ISSUE; KNOWN DEFECT (provisional)
+  AUDIT: The replay never applies the global score limit, so it can say "would trade" for a signal that today's
+    limit refuses
+  OWNER: A19; A07 (score)
+
+TS-04 | G9 | ISSUE
+  AUDIT: The replay opens the live database for writing although it promises none, and works out the quantity
+    with fixed figures instead of the program's sizer
+  OWNER: A19; A09 (sizer), A03 (store)
+
+TS-05 | G9 | ISSUE
+  AUDIT: The load test has no stand-in server of its own, does not ask before it sends to a real receiver, and
+    one of its three checks cannot be met
+  OWNER: A19; A06 (receiver)
+
+TS-06 | G9 | ISSUE
+  AUDIT: The stand-in of the receiver answers "ok" on the real port, so a check of the port finds a healthy
+    system that is not there
+  OWNER: A19; A06 (port), A15 (probes)
+
+TS-20 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: Whether the four scripts were run, and what they showed
+  OWNER: A19; A04 (A04-06 stays OPEN)
+
+CV-01 | G1 | ISSUE
+  AUDIT: How much of the program the tests run was never measured, although the tool for it was fixed in the
+    list
+  OWNER: A19
+
+CV-20 | section 5 | UNKNOWN / NOT ESTABLISHED
+  AUDIT: How much of the production code the tests run
+  OWNER: A19
+
+THE AUDIT'S TEXT ON THE LABELS, THE CONFLICTS AND THE ONE FILE, word for word
+
+L-1 GU-01, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION (rules of
+pytest). (a) the tests build the scratch file by the tool's own function; (b) with the committed folders the
+open is refused in every run; (c) the README's full run contains them; (d) every source wants the scratch work
+to pass.
+
+L-2 EE-05, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) `max(1,
+…)` is the step for the first of a month; (b) it changes nothing on that day; (c) twelve days a year have it;
+(d) both rules on time contradict it.
+
+L-3 XT-02, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the
+branch for a failed invariant exists; (b) it gives the same class every time; (c) it is what the check is for;
+(d) the framework and the catalogue want FAIL and the class it gives is defined for something else.
+
+L-4 XT-03, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT. (a) the switch exists; (b) it
+is never used; (c) the help text and the other tool ask for it; (d) nothing says that it should do nothing.
+
+L-5 XT-05, **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for check A and for the look for
+stuck signals in check G only. FACT. For A: (a) the comparison exists; (b) it can never find a difference; (c) a
+difference in capital is what it is for; (d) IS-052 wants the comparison with the rebuilt value. For the stuck
+signals in G: (a) the query exists; (b) it asks for a state that no row ever has; (c) a stuck symbol is a case
+that the framework names; (d) the framework wants it reported. The label stands for no other check: for C and D
+(a) fails, no step compares with the broker, and the answer states this limit; for B, E, F, H, the threads in G
+and the switch (a) fails, no step looks at what is missing.
+
+L-6 XT-06, **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the time window and the alerts
+only. FACT; INTERPRETATION (rules of SQLite). For the window: (a) it is a switch of the tool; (b) it is shifted
+every time; (c) the framework gives it as the command; (d) nothing wants other hours. For the alerts: (a) the
+query exists; (b) it finds no row in any run; (c) alerts sent once are one of the four things that the framework
+names; (d) the framework and the table definitions both want the attempts to be there. For the signals (b)
+fails, a second processing that reserves or orders again is found by the other checks.
+
+L-7 XT-07, **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the given date only. FACT. For
+the date: (a) the switch is read and offered; (b) a date never narrows the rows; (c) the help names the case;
+(d) nothing says that a date should do nothing. The same kind as the switch `--force` in XT-03. For the changes
+of state (a) fails, no step reads one; for the missing names (a) fails, no step compares the list with the
+program.
+
+L-8 XT-09, **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the source `logs` only. FACT.
+For it: (a) the search exists; (b) it finds nothing at the baseline; (c) the framework names this source; (d)
+nothing accepts it. For the comparison (a) fails, no step compares a value; for the broker (a) fails, no step
+rebuilds from it, and the tool says so itself.
+
+L-9 XT-04, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT. (a) the scenarios give the
+kind and the injector knows it; (b) it is lost every time; (c) six scenarios need it; (d) the framework lists
+the kinds.
+
+L-10 XT-14, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the
+program has the check; (b) it stops there in every run on the baseline's schema; (c) it is the way of the
+program; (d) nothing wants it.
+
+L-11 XT-15, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the
+program has the step; (b) the time-out always comes first; (c) it is the test's own purpose; (d) the catalogue
+wants the block at 15:16 and the square-off inside it.
+
+L-12 XT-16, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT. (a) the test and its
+scenario exist; (b) on both ways the violation is not found; (c) it is the scenario's purpose; (d) the catalogue
+wants the hard kill.
+
+L-13 XS-04, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). INTERPRETATION. (a) the loop
+exists; (b) it ends itself in the first round; (c) it is the scenario's purpose; (d) six crashes are wanted.
+
+L-14 XS-05, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the
+scenario has the step; (b) the order is wrong every time; (c) it is the purpose; (d) the catalogue wants the
+signal during the lock.
+
+L-15 XS-06, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the
+scenario has the query; (b) it fails with the first recorded row; (c) a machine with jobs has rows; (d) its own
+criterion is "Heartbeat table populated".
+
+L-16 XT-11, **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal
+only. FACT. For it: (a) the program sets the code 2 for a refusal; (b) the last line of the file drops it every
+time; (c) refusing the live system is the case it was made for; (d) the head and IS-075 want a loud stop, and no
+source wants success. For the word "BLOCKED", the live positions, the check afterwards and the state (a) fails,
+no step handles them.
+
+L-17 XS-01, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT; INTERPRETATION. (a) the
+runner has the step; (b) it passes over every entry of this form; (c) 11 of the 31 scenarios use it; (d)
+framework and scenarios want the restoring.
+
+L-18 TS-01, **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the failed question about the
+position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and
+every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The
+function's note "0 on error / not found" explains the sale, not the deletion. For the open buy and the open sale
+(a) fails, no step cancels them.
+
+L-19 TS-03, **Result and classification:** ISSUE; KNOWN DEFECT (provisional). FACT. (a) the comparison exists;
+(b) with 0 it refuses nothing; (c) to try the present limits on old signals is the script's purpose; (d) schema
+and head want the global limit.
+
+Section 18.2, point 1: Are the 19 provisional labels right? Readings that were weighed: at XT-02, that the class
+PASS_WITH_RISK was a choice of the tool's author, for which no source was found; at XT-09, that a file name of
+another time was meant; at XT-16, that the note in the file states the limit; at TS-01, that the function's note
+"0 on error" states the behaviour, though for the sale only; at XS-04 to XS-06, that a scenario file is data and
+not code; at XT-05 (G), that the framework means a list in the program's memory; at XT-07, that a check over all
+days is wider and not wrong; at XT-11, that the refusal is printed.
+
+### 15.3 Sources that differ
+No side is chosen.
+| No. | The two sides | Record |
+| IC-01 | the full run is the whole folder `tests/` (IS-001, IS-003 to IS-006), against two of its folders and
+"NOT `run_tests.py`" (IS-007) | RU-01 |
+| IC-02 | every test must pass (IS-005, IS-020, IS-023), against named failures that are carried and compared
+(IS-002, IS-012 to IS-014) | RU-03 |
+| IC-03 | failure tests before real money (IS-044, IS-045, IS-047), against a start of real trading for which no
+such result was found (HISTORICAL) | EE-02 |
+| IC-04 | scenario 4 answers DUPLICATE (IS-040), against two answers by two rules of the receiver (the test's
+own text) | EE-03 |
+| IC-05 | the catalogue's scenario for a number, against the detailed scenario with the same number (IS-064) |
+XS-08 |
+| IC-06 | "ANYTHING ELSE = fix and re-run before paper" (IS-070, IS-071), against a PASS with two failed
+invariants that the report explains (IS-079, IS-080) | XS-09 |
+
+### 15.5 One file read on a weak reason: OPEN FOR RAMA
+In `test_instrument_cache.py` one test (L360-383) was read although no point of the STUDY and no contradiction
+led there. Claude's own program had marked it for the pattern of EE-04 (a check inside a `try` that catches
+every error). The errors turned out to be collected and checked afterwards, so nothing was found, and no record,
+count or label rests on it. The reason is a possible material risk, the weakest of the three that D-80 (D2)
+allows. Whether that is enough is for Rama; the question goes to Rama with the issue sheet. The other six files
+of this kind have a documented contradiction as their reason (coverage ledger, section 2.2).
+
+END

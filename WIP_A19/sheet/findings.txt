@@ -1,0 +1,153 @@
+@G1 | Which tests must run, and who reads the result | 4
+RU-01 | The README says that all tests in the folder "tests/" are to be run before a change goes live. A later working rule names two of its four folders only and forbids the program that runs all. So 41 tests stand outside the run that was in use, among them those that prove that the crash tools stay away from the live database.
+ > A fault that only one of these 41 tests can show is not seen before a change goes live.
+ IC-01 | the full run is the whole folder, or two of its folders.
+RU-02 | The working rules call the test run the gate for every change. No committed program runs the tests, and none stops a change when they fail. By an old note, a run with nine failures was once reported as passed, because the wrong exit code was read.
+ > Whether a change was tested rested on a person, and on how that person read the result.
+RU-03 | At least nine tests fail every time they are reached. In seven the reason was found by reading: for example, in one the program breaks its own rule, and one still asks for a paper-mode exception that has ended. Two more are blocked by a guard (GU-01). Beside these nine, two tests of the lock against a second start fail on some machines only, and nobody found out why.
+ > The end of a run is always "failed", so a new failure shows only when somebody compares the names. Three of the nine are the tests for the way from the entry check to the order.
+ IC-02 | every test must pass, or named failures are carried along and compared.
+CV-01 | A tool that measures how much of the program the tests run was on the list of packages, but nothing uses it. Of 197 program files looked at, 24 are named in no test file (the tests that were set aside are not counted).
+ > The number of tests stood for their quality. Which parts no test runs was not known.
+@@C One rule should say which tests are the gate, and a change should not be able to go live without a full, passed run of them. A known failure should be repaired or removed with a reason and a date, not carried along. How much of the program the tests reach should be measured and shown.
+
+@G2 | Tests that stay green without having shown anything | 6
+UN-01 | 41 tests hold no check of any kind. Others check only when a condition happens to hold, and say nothing when it does not. Two tests of the daily square-off never call the step that they are named for.
+ > More tests pass than behaviours are shown. Two repairs (FIX-079, FIX-083) have only a named test that checks nothing.
+UN-02 | At least 20 tests do not run the program but a copy of its code that stands in the test. Nine of them copy a function that the program no longer has.
+ > When the program changes, these tests stay green. The real reaction to the daily loss (alert, kill, square-off) has no test that runs it.
+UN-03 | Seven tests are named as a comparison of paper and live trading. They run the same code twice, or accept the result of one mode alone.
+ > A difference between paper and live would not show here. The new system has no paper mode, so this matters only for what the old tests prove.
+EE-03 | Four of the seven planned end-to-end scenarios accept more results than the plan, or leave out its checks. The one for the square-off runs with no open position and asks only that nothing failed.
+ > A square-off that sends no order would pass this test. The unit tests of the square-off look closer.
+ IC-04 | a signal that comes twice: always DUPLICATE, or also "in process".
+EE-04 | The test that the daily report is made passes over every error, a failed check included. The test of a refused order looks at the status only when a trade row was written.
+ > A daily report that is no longer made shows in no integration test.
+XT-17 | In eight files of the crash tests many checks are the word True, are made true by the test itself, or accept every result. Each file is a part of its own:
+ = a | Day 2, isolated tests: four checks are the word True.
+ = b | Day 3, isolated tests: for two loss limits the test itself works out the breach, sets the kill and then asks whether it is set. Five more checks repeat what the test has set up.
+ = c | Day 3, second set: the test itself causes the clock error, and itself calls the hard kill for the capital rule. Two more checks are of the same kind.
+ = d | Money manager: every result counts as PASS but an unexpected error, also an accepted reservation of a negative quantity.
+ = e | Kill switch: the five cases print the state and compare nothing.
+ = f | Quantity: every quantity that is not negative counts as PASS, and every error but a division by zero.
+ = g | Three crashes in a row: the test gives no verdict, and its look for doubled signals counts a number that can never be double.
+ = h | Final cross-check script: it hides the exit codes of its checks, and the part named "Report integrity cross-check" looks at no report.
+ > For the loss limits, the clock and the capital rule these files show that the kill can be set, not that the program sets it.
+@@C Each test should be shown once to fail when the behaviour is broken, before it counts. A test should run the real code and compare a result with a wanted value. A test that could not check should say "not checked", never "passed".
+
+@G3 | The way through the whole program is not tested | 5
+EE-01 | The plan asked for a stand-in broker that answers orders, positions and margins from a script. The one that was built gives prices only. The orders of the integration tests go to the paper mode, which fills every order in full.
+ > The way that real orders took (sending, asking for the state, a part filled, a refusal) is what the end-to-end tests do not show. Unit tests cover pieces of it.
+EE-02 | Ten tests of failures (chaos tests) were planned, and by the old texts they had to be green before real money. They were never built. Later tests cover single cases under other names.
+ > Real trading began without this condition being shown as met in the snapshot. Whether it was met in another way is UNKNOWN.
+ IC-03 | failure tests before real money, or a start of real trading for which no such result was found.
+UN-04 | In the clearest cases the stand-in in the test differs from the real part in the very point that decides. For example, the stand-in row of a square-off test has five fields that the real query does not return.
+ > These tests pass beside faults that closed topics have found, and could not show them.
+UN-05 | For at least 15 findings of closed topics a test asserts the behaviour that was found, or a part of it, as right.
+ > Who takes these tests as the wanted behaviour copies the fault. The findings themselves do not change.
+UN-06 | How the parts are connected in the main program has almost no test. The test of the start replaces nearly all parts, and the integration tests build the parts themselves. The old project had named this as the reason why thousands of passing tests proved little.
+ > A part that is built and never called, or called without one of its inputs, passes the whole run. Ten findings of closed topics are of this kind.
+@@C Some tests should start the program as it is really started and follow a signal to the closed trade, with a stand-in broker that can also refuse, answer late, fill a part or fall silent. A stand-in should be compared with real answers. Failure tests that are a condition for real money should be listed and shown as passed before it.
+
+@G4 | Tests that depend on the day or the set-up, and their upkeep | 5
+GU-01 | A guard keeps the tests away from the folder with the live data. The scratch file of the crash tools lies in the same folder, so the guard blocks it too. Two of the 16 tests that prove the crash tools safe fail every time, and a third where a live database exists.
+ > The proof that the destructive tools stay on the scratch file was missing after 27-Jul-2026. That the live path itself is refused is still tested.
+EE-05 | The test that yesterday's losses do not count today makes "yesterday" from the real date. On the first day of a month it gets the same day.
+ > One wrong failure a month. The behaviour it tests is sound on every other day.
+EE-06 | Two test files describe at their top a behaviour that the tests themselves no longer expect.
+ > A reader of the top takes an old rule for the present one.
+UN-07 | Seven tests depend on the real time of day. Six give another result, or check nothing, around midnight. The seventh, on a signal that is sent twice, accepts either result in about a third of the runs.
+ > New names can stand beside the accepted failures, and a repeated signal that is let through could pass. Both can change what the person who decides on a change reads.
+UN-08 | Four pairs of tests do the same. Seven files end with a list for a run by hand that names 13 tests which are not there.
+ > A higher count of tests, no wrong result.
+@@C A test should set its own date and time, and its own folder that no guard has to forbid. The same program should give the same result on every day and at every hour. Doubled tests and outdated texts should be removed when the rule changes.
+
+@G5 | Crash tests: PASS does not mean that the wanted behaviour was seen | 7
+XT-01 | The program that runs the scenarios prints the wanted results of a scenario but never compares them. PASS means that the commands ran.
+ > A report that says PASS does not show that the wanted behaviour was seen.
+XT-02 | The old rule says that a broken invariant (a rule that must always hold, for example on money) is always a serious failure. The program gives it the class PASS_WITH_RISK, and the day report counts this as passed.
+ > A broken invariant did not stop the way to the next day.
+XT-03 | The switch "--force" is to run a scenario again that has already passed. It is read and never used. The test of repeated runs relies on it, so it can compare a state with itself.
+ > A test repeated after a repair does not run, and "IDEMPOTENT" can mean "ran once".
+XT-12 | The day report says "All clear" when no result says FAIL. It does not name the planned scenarios without a result, and it passes over a result file that it cannot read. From one result on, the day counts as completed.
+ > A day of which half was not run looks like a finished day.
+XS-07 | Most of the 31 scenarios show at most that commands ran. In some the output tells the truth and the verdict does not look at it; in others not even the output can show it.
+ > 22 of the 31 results say nothing about the behaviour named in their title, and four more only that the receiver still answered.
+XS-08 | Two lists of scenarios give the same number to different scenarios, for all 119 numbers that both hold. Of 182 planned numbers 31 have a scenario file, and some more stand in single programs.
+ > A result quoted by its number alone can be read as another scenario.
+ IC-05 | which of the two lists gives a number its meaning.
+XS-09 | The final report of June 2026 authorises paper trading and says PASS, while two invariants stand in it as FAIL, each with a reason. Planned steps are missing, and the limits on loss and trades were out of force during the test. By the plan's own rule this was not a pass. These are the words of the report, not evidence of the run.
+ > The last proof before the paper trial is weaker than its words.
+ IC-06 | "ANYTHING ELSE = fix and re-run before paper", or a PASS with two failed invariants that the report explains.
+@@C PASS should be given only when the wanted behaviour was compared and seen. A broken basic rule should always be a failure. A report should name what was planned and not run. Each scenario should have one number and one list. Who releases the next stage should see the open failures first.
+
+@G6 | Crash tests: checkers that cannot see the fault they look for | 6
+XT-05 | One program checks eight invariants. Three of its checks cannot find a fault, and five look at a part only. Each check is a part of its own:
+ = A | Money: the free money is worked out from the other figures, and then all are added up again. That is right for any numbers. The money by the ledger is printed and not compared. Without a capital row A always fails.
+ = B | Every signal accounted for: an unknown state counts as accounted for.
+ = C | Orders against the broker: always PASS; the answer says that the running system would be needed.
+ = D | Positions against the broker: always PASS, with the same words.
+ = E | Allowed states: looks for two patterns; the result of a third query is not used.
+ = F | Full chain of a trade: does not ask for the target order, nor for the release of the money.
+ = G | Nothing left over: looks for a state that the program never stores, so a stuck signal is never found. Dead threads are not looked at.
+ = H | Recovery after a crash: passes also when there is no start at all.
+ = --quick | The quick check before a scenario runs A, C and D only, the three that cannot find a fault.
+ > "Capital balanced" says nothing about the money. A signal that hangs is reported by no check, unless it still holds a reservation of money.
+XT-06 | The "exactly once" check is given a time window, for example 09:30 to 10:00. The stored times are read in another time zone, so it looks at 15:00 to 15:30, and at all days. It looks for doubled alerts in a table that no program fills, and calls a failed query clean. A signal that is processed twice shows only in its orders and money.
+ > It can say CLEAN beside a double order inside the window. A doubled alert is never found.
+XT-07 | The checker of states knows which changes of state are allowed, but looks only at the present state. A date that you give it has no effect. Some states that the program writes are missing in its list.
+ > "CLEAN" says that the present states are known names, not that no wrong change happened. False alarms are possible.
+XT-08 | The checker of repeated runs collects the number of signals and never compares it. It compares no money when the capital table is empty. A run that failed does not change its answer.
+ > A second trade or a doubled signal shows only as far as open trades, orders or reservations grow.
+XT-09 | A tool is to rebuild a trade from the database, the logs and the broker. For the logs it looks for file names that the program never writes. For the broker it prints one line. The rebuild from the database does check the links of a trade. The comparison looks only at whether each side is complete, never at quantity, price or result.
+ > A second, independent way to rebuild a trade did not exist.
+XT-13 | The monitor of memory and threads measures the whole machine, calls every further thread a leak, and needs a package that no list names.
+ > False alarms in a file. No verdict uses them.
+@@C A checker should compare two independent sources, for example the money by the ledger and the money in the capital table. It should be tried first on data with a known fault, and find it. What it did not look at should stand in its answer. Times should always carry their time zone.
+
+@G7 | Crash tests that do not do what they are named for | 7
+XT-04 | The scenarios name different kinds of a damaged message. The runner drops the kind, so every time the same message without fields was sent.
+ > These scenarios did not show how the receiver takes most damaged messages. Unit tests cover some kinds.
+XT-14 | The check of the afternoon test asks for a table that does not exist. The program stops there, before its own verdict.
+ > This test cannot give its verdict.
+XT-15 | The test of the square-off without the broker stops itself after ten seconds. By its plan the broker would also be back at 15:16, a minute before the square-off at 15:17.
+ > How the square-off behaves without the broker is not shown by this test.
+XT-16 | The test of a spoiled capital record skips itself and counts as passed. With a record it would spoil one database and check another.
+ > That a spoiled capital record stops trading was never shown by this scenario. Unit tests cover the rule in memory.
+XS-04 | The test of six crashes in a row ends its own command in the first round. One crash can count as passed.
+ > It was not shown that the service does not start again without end after repeated crashes.
+XS-05 | The test of a locked database holds the lock for 35 seconds and waits until it has ended. Only then does it send its signal, to a free database.
+ > How the program behaves under a long lock was not shown by this scenario.
+XS-06 | The test of a silent job fails by an error in its own query as soon as a job has ever been recorded. No step makes a job silent.
+ > A FAIL here says nothing about the watch over the jobs, and that watch is not tried.
+@@C Before a failure test counts, it should prove that the failure was really there at the right moment: the lock was held, the broker was cut off, the message was damaged. A test that skips itself or stops early should count as "not run".
+
+@G8 | Safeguards around the tests, and cleaning up after them | 6
+GU-02 | The guards against touching live data, the network and the logs work inside the test's own process only. A program that a test starts by itself, or a file that is renamed or deleted, is not stopped.
+ > No harm of this kind was found in the tests. For these ways the safety rests on the tests' own care.
+XT-10 | The tool that cuts off the network was to end by itself after 300 seconds at the latest. With one switch it has no limit, and a delay has none either. Any second call of the tool lifts the block of the first.
+ > A machine could stay cut off or slowed for as long as nobody notices. No scenario uses the tool through the runner.
+XT-11 | When the clean-up tool refuses, it still reports success to the program that called it. Its strongest mode restarts the real service while it cleans the scratch file only.
+ > A caller cannot tell a refusal from a success. With "--nuclear --force" a restart with open positions is possible, and nothing asks for them.
+XS-01 | The runner carries out only 7 of the 29 steps that are to restore the machine after a scenario. The other 22 are passed over without a word.
+ > A service can stay stopped, a configuration file renamed, a clock changed or a test row in the live database, until a person notices. An old commit names such a residue.
+XS-02 | Nothing stops a destructive scenario on the live machine, in market hours or with open positions. The conditions stand in the scenario files, and no program reads them.
+ > A killed program, a changed clock or a full disk could meet real positions. Whether it ever did is UNKNOWN.
+XS-03 | The rule says that destructive tests must be unable to write to the live database. Four scenarios write to it by a command line, past the guard.
+ > The rule holds for the tools and not for the scenarios. One of the four does nothing, because its table no longer exists.
+@@C A destructive test should not be able to reach the live machine at all; a warning text is not enough. Each one should end by itself, restore everything and show that it did; if it cannot, a person should be told. A refusal should never look like a success.
+
+@G9 | Scripts that can touch real money or the live system | 6
+TS-01 | A script tests a protective order with a real share. When the question for the position fails, it takes the answer as "no position" and deletes the protection. A buy or a sale that has not ended is not cancelled either.
+ > Real money: a held share can stand without protection, without a critical line in the log, or can be sold twice. All this needs a failed or late answer of the broker.
+TS-02 | The same script says "passed" although its own list asks for more: in one mode it does not matter whether the buy was filled, and the trigger prices are only printed (a comment says that this is on purpose). Another mode sells without asking whether the share is still held.
+ > "Passed" does not cover the whole list. A second sale is possible.
+TS-03 | The replay shows which old signals would trade under today's limits. It compares the score only with the limit of the strategy, which is 0 in all 16 strategies. The global limit of 60 is not read.
+ > Before a limit is changed, the list shows no effect of the limit.
+TS-04 | The replay promises to be read-only, but opens the live database in its writing form; the script itself sends no write. It works out the quantity with fixed figures and not as the program does.
+ > "Would trade" does not say what the program would have done. A run beside the trading program takes part in the locks of the live database.
+TS-05 | The load test promises a stand-in server and has none. By default it sends to the port of the real receiver, with real share names, without asking. One of its three checks cannot be met.
+ > In market hours with trading on, it would send up to 250 signals that the program treats as real.
+TS-06 | A small stand-in answers "ok" on the port of the real receiver, on all addresses of the machine. It has no end of its own.
+ > A watcher that asks this port would see a healthy system that is not there, and the real receiver cannot take the port meanwhile.
+@@C No test script should be able to send an order or a signal to the live system without a separate, explicit release. "I could not ask" should never be treated as "nothing there", and protection should be removed only after the broker has confirmed that nothing is held. A replay should use the program's own rules.

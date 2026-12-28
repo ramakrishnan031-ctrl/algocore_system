@@ -1,8 +1,8 @@
 #!/bin/bash
 # commit_and_push_registers.sh REPO REVIEWED_DIFF EXPECTED_DIFF_SHA256 EXPECTED_BASE EXPECTED_TREE MESSAGE_FILE OUTDIR
-# (the A14 register commit's script with the labels changed)
-# Commits the reviewed exact diff of the A15 step-8 register commit (Audit Findings Register 91st, Open Issues Register
-# 100th and Topic Completion Register 190th version) unchanged and pushes it to main, on Rama's approval on a decision card
+# (the A15 register commit's script with the labels changed)
+# Commits the reviewed exact diff of the A19 step-8 register commit (Audit Findings Register 93rd, Open Issues Register
+# 102nd and Topic Completion Register 197th version) unchanged and pushes it to main, on Rama's approval on a decision card
 # and ChatGPT's PASS of the exact diff. Same procedure: fetch; apply --check; apply;
 # git add of exactly the three files; staged diff byte-identical to the reviewed diff; write-tree = the reviewed tree;
 # validator on the staged state; commit with TZ=Asia/Kolkata, author and committer identity read from the base commit,
@@ -24,7 +24,7 @@ REPO=$(realpath "$1") && DIFF=$(realpath "$2") && MSG=$(realpath "$6") && OUT=$(
 DSHA=$3; BASE=$4; TREE=$5
 G="git -C $REPO"
 REG=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
-TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A15_REPORTS_LOGS_MONITORING_AND_EVIDENCE
+TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION
 NEWFILES=""
 FILES="$REG/AUDIT_FINDINGS_REGISTER_2026-11-06.md $REG/OPEN_ISSUES_REGISTER_2026-11-05.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md"
 NF=3

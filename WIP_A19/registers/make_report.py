@@ -1,4 +1,4 @@
-"""make_report_audit.py OUTDIR APPROVAL_FILE REPORT : post-push report of the A15 step-8 register commit, from the K and F logs (fails if a check is missing)."""
+"""make_report_audit.py OUTDIR APPROVAL_FILE REPORT : post-push report of the A19 step-8 register commit, from the K and F logs (fails if a check is missing)."""
 import re, sys, datetime
 out, appr, rep = sys.argv[1:4]
 v = dict(l.strip().split("=", 1) for l in open("vars.sh") if "=" in l)
@@ -15,7 +15,7 @@ D = datetime.datetime.strptime(when, "%Y-%m-%d %H:%M:%S")
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
 files = "\n".join(f"  {n}\n    {h}" for n, h in fl)
 t = f"""TRADING_SYSTEM-v2_redesign (algocore_system)
-A15 REGISTERS (STEP 8): POST-PUSH REPORT, FOR CHATGPT'S VERIFICATION
+A19 REGISTERS (STEP 8): POST-PUSH REPORT, FOR CHATGPT'S VERIFICATION
 Date: {now:%d-%b-%Y, %H:%M} IST
 From: Claude (Opus 5.6), for ChatGPT (through Rama)
 Please answer PUSH VERIFIED, or name what is wrong.
@@ -25,9 +25,9 @@ Please answer PUSH VERIFIED, or name what is wrong.
 
 2. THE COMMIT
 Commit:  {new} (branch main; {D:%d-%b-%Y, %H:%M:%S} IST)
-Parent:  {v['BASE']} (Revision 4 of the AUDIT)
+Parent:  {v['BASE']} (Revision 1 of the AUDIT)
 Tree:    {v['TREE']} (as in your review request)
-Message: "A15: issue discussion (step 8) recorded, all OPEN; A15-01 to A15-13", the reviewed text; it ends with the
+Message: "A19: issue discussion (step 8) recorded, all OPEN; A19-01 to A19-30", the reviewed text; it ends with the
          Co-Authored-By line and holds no session link. Author: Rama's GitHub noreply address.
 Link:    https://github.com/ramakrishnan031-ctrl/algocore_system/commit/{new}
 
@@ -38,7 +38,7 @@ Link:    https://github.com/ramakrishnan031-ctrl/algocore_system/commit/{new}
 {files}
 - Validator on the fresh clone: CHECKS RUN: 95; RESULT: PASS (0 failed).
 - Before the commit: K0 to K9 PASS, the validator on the staged files included.
-State: all 35 findings OPEN (T3); L-1 to L-4, KD-1 and R-1 OPEN; no recommendation approved. A15 stays IN PROGRESS.
+State: all 52 findings OPEN (T3); L-1 to L-19, R-1 and R-2 OPEN; no suggestion approved. A19 stays IN PROGRESS.
 
 4. NEXT, AFTER YOUR PUSH VERIFIED
 M5: the RECONCILED TOPIC RECORD and the topic package, for your review of every file.

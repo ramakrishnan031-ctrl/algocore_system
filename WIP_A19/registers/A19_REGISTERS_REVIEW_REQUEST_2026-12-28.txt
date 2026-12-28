@@ -1,0 +1,109 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19, STEP 8: THE REGISTER CHANGE WITH RAMA'S CONFIRMED ANSWERS - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
+Date: 28-Dec-2026, 15:52 IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
+Basis: Rama's answers file of today, your correction on R-1, Rama's "Confirmed" (15:44 IST) on the corrected read-back, D-80 (M4).
+Nothing is committed or pushed; main stands at d43b78f25596a541c0ff03a79845fb59db71ea06.
+
+1. FILES (three with this one; SHA-256; reading note)
+4c4853df4847b10ce1b122650a37fff9404d544c4083635ae19959aeb834ab0d  A19_REGISTERS_EXACT_DIFF_FROM_d43b78f2_2026-12-28.txt
+    the complete exact diff, 3 files modified (627,800 characters; 655 lines; last line:  | Publication reference | Topic folder: `doc/02_P...)
+86d5a354d13956e24911865eace2f3cc801fbc976fdfbf0dbcc3d80273a3b798  A19_REGISTERS_NEW_TEXT_READING_COPY_2026-12-28.md
+    the new text of all three registers, easier to read than the diff
+    (198,258 characters; 636 lines; last line: END OF THE READING COPY)
+Your first view of a long text file can stop at about 12,000 characters. Please read both to the last line given above; if a
+file cannot be read to its end, say so and Claude splits it.
+The three registers, before (main d43b78f2) and after:
+2cf335ae69ee59707e04e85f7f0d913934118a0c1e93c8fd343e1e680679fa1d  AUDIT_FINDINGS_REGISTER_2026-11-06.md
+2055e4f1a6952cfdf74e03216eaa62da0cb2f02ea4311ad67aaa57c954794cbc  after
+7164b5dc07838d88b0ba40e0fa070a25c6ce37bb5139d8e37ae8c22e05cb54f0  OPEN_ISSUES_REGISTER_2026-11-05.md
+cd0cf3d646dad55c979926e3a277b312354dd62b7ae9e7584697c31d1e520468  after
+3a32879df427142ace280d3c5e8978c76d0b1a50a3bc1972f2585ad8f9d4230c  TOPIC_COMPLETION_REGISTER_2026-11-04.md
+eddf45c777255746b69fa4166bd7767cc650675894a58d382bee18ee4929b8d8  after
+Git tree after the commit: cb5c8e9ebd2b05760ac3474a3a5012c32d3ecd43
+
+2. WHAT THE CHANGE RECORDS
+- G1 to G9: T3, no exception. All 52 findings have the status "OPEN QUESTION (T3: treatment OPEN)". No treatment is called
+  agreed or carried forward anywhere in the new text.
+- L-1 to L-19: OPEN, the labels stay provisional. Where a label stands for a named part only, the entry says so.
+- R-1: OPEN. The entry uses your corrected wording: no decision is made now about separate entries, neither for nor against.
+- R-2: OPEN, and it stays marked OPEN FOR RAMA.
+- Your nine suggestions stand word for word, in the wording of the answers file and not of the issue sheet, marked as accepted
+  for Phase 2 consideration only, NOT APPROVED. They stand only in the Open Issues Register, at the end of A19-01 to A19-09.
+- The five UNKNOWN / NOT ESTABLISHED items have no treatment. A03-11, A03-46, A04-06 and A04-28 are not changed.
+
+3. THE THREE REGISTERS
+- Audit Findings Register, 93rd version: one sentence in the revision history and the new section A19 with 57 rows (52 ISSUE, 5
+  UNKNOWN). The AUDIT's words stand in full, each cell with its AUDIT line, as in the A15 section.
+- Open Issues Register, 102nd version: one sentence in the revision history and the new section A19 with 30 entries:
+  A19-01 to A19-09 the treatments of G1 to G9; A19-10 to A19-28 the labels L-1 to L-19; A19-29 R-1; A19-30 R-2.
+- Topic Completion Register, 197th version: the revision history and four fields of A19 (Status, AUDIT, Issues raised with
+  Rama, Open issues). It also records your PUSH VERIFIED of d43b78f2. A19 stays IN PROGRESS; M5 is not started.
+- No Decision Register entry: nothing is closed and no rule is made. Rama's later decisions go there (D-13).
+
+4. POINTS FOR YOUR VIEW
+P-1. A19-29 is the entry for the question R-1 itself, as A15-13 is for A15. It makes no entry for a conflict and rules none out.
+P-2. The two sides of each conflict stand in the entry of its finding's group (for example IC-01 in A19-01), so they are visible
+     in the register without a decision on R-1.
+P-3. XT-05, XT-17 and XS-07 list parts below the field "Actual behaviour" in the AUDIT. In the register cell these parts follow
+     one another, word for word, with the range of AUDIT lines.
+P-4. Compare the labels with the AUDIT that is committed at d43b78f2 (19 labels); you have it as
+     A19_AUDIT_2026-12-28_AT_d43b78f2.md. The older file A19_AUDIT_2026-12-28.md with 17 labels is superseded.
+
+5. COMMIT MESSAGE (verbatim, between the lines; SHA-256 6c0898fa4d090bfd21f1867ff2c513ad2395154727f56cb8b7442eb2d1e1713c)
+----------------------------------------------------------------------
+A19: issue discussion (step 8) recorded, all OPEN; A19-01 to A19-30
+
+Audit Findings Register, ninety-third version: new A19 section with the 52
+ISSUE findings and the 5 UNKNOWN / NOT ESTABLISHED items of the A19 AUDIT
+(d43b78f2). Rama's answers of 28-Dec-2026: T3 for all nine groups, so the
+treatment of all 52 findings stays OPEN. Open Issues Register,
+hundred-and-second version: A19-01 to A19-30, the nine group treatments, the
+19 provisional KNOWN DEFECT labels and the points R-1 and R-2, all left OPEN
+by Rama. ChatGPT's suggestions are recorded for Phase 2 consideration only,
+not approved. Topic Completion Register, hundred-and-ninety-seventh version:
+the A19 entry brought up to date for step 8; A19 stays IN PROGRESS. No AUDIT
+result, label or count and no earlier topic's entry changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+----------------------------------------------------------------------
+
+6. CHECKS ON THE EXACT TREE cb5c8e9e
+- Project validator: 95 checks, PASS (0 failed). Identifier scan of the five registers: 0 findings.
+- Claude's own check, which reads the AUDIT, the sheet and the answers itself and does not use the builder's code: 25 of 25 PASS.
+  Deliberate errors put into five copies were each found by it. No helper was used.
+- The commit and the post-push checks were rehearsed on a throwaway local copy: all steps PASS. The real repository was not touched.
+The list of Claude's own check:
+  PASS 1 AUDIT_FINDINGS_REGISTER_2026-11-06.md: of the old lines only the revision history changed, by an addition at its end; the new section stands at the end 
+  PASS 1 OPEN_ISSUES_REGISTER_2026-11-05.md: of the old lines only the revision history changed, by an addition at its end; the new section stands at the end 
+  PASS 2 57 rows of 15 cells, in the order of the AUDIT's records and of its section 16 
+  PASS 2 AUDIT text word for word at the AUDIT line given (342 of 342 cells); titles, units, categories and sections as in the AUDIT 
+  PASS 3 the sheet's nine groups hold the 52 findings, each once 
+  PASS 3 all 52 findings OPEN (T3) with their group and register entry; the 5 UNKNOWN items without treatment 
+  PASS 3 the answers: T3 for all nine groups, none different, all 19 labels, R-1 and R-2 OPEN; confirmed 
+  PASS 4 the 19 labels and the six conflicts stand in exactly their rows 
+  PASS 5 30 entries A19-01 to A19-30 with the ten fields in order, every line of two cells; 30 lines in the list above them 
+  PASS 5 each group entry ends with ChatGPT's suggestion for it, word for word, marked NOT APPROVED and for consideration only 
+  PASS 5 R-1 and R-2 end with ChatGPT's process suggestion, word for word, marked as no answer of Rama; the label entries hold no suggestion 
+  PASS 5 no recommendation stands in the Audit Findings Register section 
+  PASS 5 the nine group entries: every finding with its title and result, the conflicts of the group, status OPEN (T3) 
+  PASS 5 the 19 labels: the AUDIT's classification and both sides of the sheet word for word, status OPEN 
+  PASS 5 R-1: the six conflicts with their findings, no decision either way, no entry for a conflict 
+  PASS 5 R-2: the AUDIT's section 15.5 word for word, OPEN FOR RAMA 
+  PASS 5 all 30 entries: Status OPEN QUESTION, answered on 28-Dec-2026, not a design decision 
+  PASS 5 the list and the headings name the right group, label and record in all 30 lines 
+  PASS 6 no treatment is called AGREED or CARRIED FORWARD in the new text 
+  PASS 7 Topic Completion Register: only the revision history and four fields of A19 changed 
+  PASS 7 A19 stays IN PROGRESS; the 4 inherited entries stand unchanged; no stale sentence 
+  PASS 7 the four entries exist in the Open Issues Register and are unchanged 
+  PASS 8 the quotations of the answers are word for word in Rama's note, the answers file or the correction 
+  PASS 8 no gendered pronoun, link, path, address or unexpanded code in the new text 
+  PASS 8 counts: 52 + 5 = 57 in the entries line, the table and the three histories 
+  25 PASS, 0 FAIL
+
+7. ANSWER ASKED FOR
+PASS or NOT PASS for this exact diff and commit message, with every REQUIRED and MINOR point in one reply.
+After PASS and Rama's separate approval Claude commits exactly this diff, checks the push from a fresh clone and reports. Then M5:
+the RECONCILED TOPIC RECORD, which shows every point above as OPEN.
+No change to ChatGPT's Sources at this step.
+
+END

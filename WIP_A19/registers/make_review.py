@@ -1,11 +1,11 @@
 """make_review.py HH:MM : the three files for ChatGPT's exact-diff review."""
 import sys, hashlib, re
-C = "/home/user/a15/regpkg/"; P = C + "package/"; O = C + "review/"; HM = sys.argv[1]
+C = "/home/user/a19reg/"; P = C + "package/"; O = C + "review/"; HM = sys.argv[1]
 import os; os.makedirs(O, exist_ok=True)
 rd = lambda p: open(p, encoding="utf-8").read(); sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 V = dict(l.split("=") for l in rd(C + "vars.sh").split())
 FS = ("AUDIT_FINDINGS_REGISTER_2026-11-06.md", "OPEN_ISSUES_REGISTER_2026-11-05.md", "TOPIC_COMPLETION_REGISTER_2026-11-04.md")
-D, N, Q = "A15_REGISTERS_EXACT_DIFF_FROM_54021b64_2026-12-27.txt", "A15_REGISTERS_NEW_TEXT_READING_COPY_2026-12-27.md", "A15_REGISTERS_REVIEW_REQUEST_2026-12-27.txt"
+D, N, Q = "A19_REGISTERS_EXACT_DIFF_FROM_d43b78f2_2026-12-28.txt", "A19_REGISTERS_NEW_TEXT_READING_COPY_2026-12-28.md", "A19_REGISTERS_REVIEW_REQUEST_2026-12-28.txt"
 d = rd(P + D); open(O + D, "w", encoding="utf-8").write(d); assert sha(O + D) == V["DSHA"]
 def span(x, y):
     i = 0
@@ -19,8 +19,8 @@ def span(x, y):
 out = ["# READING COPY OF THE NEW TEXT (not a repository file)", "", "The same new text as in the exact diff, without the long unchanged parts of old lines. The exact diff governs. Order: Topic Completion Register, Open Issues Register, Audit Findings Register.", ""]
 def two(f):
     return rd(P + "base/" + f).split("\n"), rd(P + "built/" + f).split("\n")
-b, n = two(FS[2]); ch = [k for k in range(len(b)) if b[k] != n[k]]; assert len(b) == len(n) and len(ch) == 6
-out += [f"## FILE 1: {FS[2]}", "", "Six lines change: the revision history and five fields of the A15 entry.", ""]
+b, n = two(FS[2]); ch = [k for k in range(len(b)) if b[k] != n[k]]; assert len(b) == len(n) and len(ch) == 5
+out += [f"## FILE 1: {FS[2]}", "", "Five lines change: the revision history and four fields of the A19 entry.", ""]
 for k in ch:
     r, w = span(b[k], n[k]); assert "-" + b[k] in d and "+" + n[k] in d
     out += [f"**Line {k+1}, {'Revision history' if k == 4 else b[k].split(' | ')[0].strip('| ')}.** Removed: " + (f"\"{r}\"" if r else "nothing") + ".", "", f"{'In its place' if r else 'Added'}: \"{w}\"", ""]
@@ -35,9 +35,9 @@ def dim(f):
     t = rd(O + f); L = t.rstrip("\n").split("\n"); return f"{len(t):,} characters; {len(L):,} lines; last line: {L[-1][:50]}{'...' if len(L[-1]) > 50 else ''}"
 msg = rd(P + "MESSAGE.txt")
 req = f"""TRADING_SYSTEM-v2_redesign (algocore_system)
-A15, STEP 8: THE REGISTER CHANGE WITH RAMA'S CONFIRMED ANSWERS - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
-Date: 27-Dec-2026, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
-Basis: your confirmation file of today ("prepare the exact proposed register diff for ChatGPT's review") and D-76 (M4).
+A19, STEP 8: THE REGISTER CHANGE WITH RAMA'S CONFIRMED ANSWERS - REQUEST FOR CHATGPT'S EXACT-DIFF REVIEW
+Date: 28-Dec-2026, {HM} IST. From: Claude (Opus 5.6). For: ChatGPT (through Rama).
+Basis: Rama's answers file of today, your correction on R-1, Rama's "Confirmed" (15:44 IST) on the corrected read-back, D-80 (M4).
 Nothing is committed or pushed; main stands at {V['BASE']}.
 
 1. FILES (three with this one; SHA-256; reading note)
@@ -48,34 +48,36 @@ Nothing is committed or pushed; main stands at {V['BASE']}.
     ({dim(N)})
 Your first view of a long text file can stop at about 12,000 characters. Please read both to the last line given above; if a
 file cannot be read to its end, say so and Claude splits it.
-The three registers, before (main 54021b64) and after:
+The three registers, before (main d43b78f2) and after:
 """ + "".join(f"{sha(P + 'base/' + f)}  {f}\n{sha(P + 'built/' + f)}  after\n" for f in FS) + f"""Git tree after the commit: {V['TREE']}
 
 2. WHAT THE CHANGE RECORDS
-- G1 to G7: T3, no exception. All 35 findings have the status "OPEN QUESTION (T3: treatment OPEN, to be decided in Phase 2)".
-  No treatment is called agreed or carried forward anywhere in the new text.
-- L-1 to L-4: OPEN, the labels stay provisional. KD-1: OPEN, neither reading chosen. R-1: OPEN, no decision on separate entries.
-- Your recommendations stand word for word, in the wording of your answers file, marked as inputs for Phase 2 consideration
-  only, NOT APPROVED. They stand only in the Open Issues Register, at the end of each entry, apart from the findings.
-- The seven UNKNOWN / NOT ESTABLISHED items have no treatment. The 31 inherited entries and A09-Q-07 are not changed.
+- G1 to G9: T3, no exception. All 52 findings have the status "OPEN QUESTION (T3: treatment OPEN)". No treatment is called
+  agreed or carried forward anywhere in the new text.
+- L-1 to L-19: OPEN, the labels stay provisional. Where a label stands for a named part only, the entry says so.
+- R-1: OPEN. The entry uses your corrected wording: no decision is made now about separate entries, neither for nor against.
+- R-2: OPEN, and it stays marked OPEN FOR RAMA.
+- Your nine suggestions stand word for word, in the wording of the answers file and not of the issue sheet, marked as accepted
+  for Phase 2 consideration only, NOT APPROVED. They stand only in the Open Issues Register, at the end of A19-01 to A19-09.
+- The five UNKNOWN / NOT ESTABLISHED items have no treatment. A03-11, A03-46, A04-06 and A04-28 are not changed.
 
 3. THE THREE REGISTERS
-- Audit Findings Register, 91st version: one sentence in the revision history and the new section A15 with 42 rows (35 ISSUE, 7
-  UNKNOWN). The AUDIT's words stand in full, each cell with its AUDIT line, as in the A14 section.
-- Open Issues Register, 100th version: one sentence in the revision history and the new section A15 with 13 entries:
-  A15-01 to A15-07 the treatments of G1 to G7; A15-08 to A15-11 the labels L-1 to L-4; A15-12 KD-1; A15-13 R-1.
-- Topic Completion Register, 190th version: the revision history and five fields of A15 (Status, STUDY, AUDIT, Issues raised with
-  Rama, Open issues). It also records your PUSH VERIFIED of 54021b64. A15 stays IN PROGRESS; M5 is not started.
+- Audit Findings Register, 93rd version: one sentence in the revision history and the new section A19 with 57 rows (52 ISSUE, 5
+  UNKNOWN). The AUDIT's words stand in full, each cell with its AUDIT line, as in the A15 section.
+- Open Issues Register, 102nd version: one sentence in the revision history and the new section A19 with 30 entries:
+  A19-01 to A19-09 the treatments of G1 to G9; A19-10 to A19-28 the labels L-1 to L-19; A19-29 R-1; A19-30 R-2.
+- Topic Completion Register, 197th version: the revision history and four fields of A19 (Status, AUDIT, Issues raised with
+  Rama, Open issues). It also records your PUSH VERIFIED of d43b78f2. A19 stays IN PROGRESS; M5 is not started.
 - No Decision Register entry: nothing is closed and no rule is made. Rama's later decisions go there (D-13).
 
 4. POINTS FOR YOUR VIEW
-P-1. R-1 has an entry of its own, A15-13. For A14 it had none, because Rama decided it before the topic closed. For A15 it waits
-     for Phase 2, so it has to stay visible after closure (Document 05, sections 11.2 and 11.3). The entry is for the question
-     only: it makes no entry for a conflict and rules none out. If you prefer A14's way, Claude takes it out.
-P-2. The two sides of each conflict stand in the entry of its finding's group (for example IC-01 in A15-02), so they are visible in
-     the register without a decision on R-1.
-P-3. In the Audit Findings Register the cell "Component" gives the examined unit, as in the AUDIT's section 18 that you
-     reviewed; the files stand in the cell "Code path".
+P-1. A19-29 is the entry for the question R-1 itself, as A15-13 is for A15. It makes no entry for a conflict and rules none out.
+P-2. The two sides of each conflict stand in the entry of its finding's group (for example IC-01 in A19-01), so they are visible
+     in the register without a decision on R-1.
+P-3. XT-05, XT-17 and XS-07 list parts below the field "Actual behaviour" in the AUDIT. In the register cell these parts follow
+     one another, word for word, with the range of AUDIT lines.
+P-4. Compare the labels with the AUDIT that is committed at d43b78f2 (19 labels); you have it as
+     A19_AUDIT_2026-12-28_AT_d43b78f2.md. The older file A19_AUDIT_2026-12-28.md with 17 labels is superseded.
 
 5. COMMIT MESSAGE (verbatim, between the lines; SHA-256 {sha(P + 'MESSAGE.txt')})
 ----------------------------------------------------------------------
@@ -84,7 +86,7 @@ P-3. In the Audit Findings Register the cell "Component" gives the examined unit
 6. CHECKS ON THE EXACT TREE {V['TREE'][:8]}
 - Project validator: 95 checks, PASS (0 failed). Identifier scan of the five registers: 0 findings.
 - Claude's own check, which reads the AUDIT, the sheet and the answers itself and does not use the builder's code: {np} of {np} PASS.
-  Four deliberate errors put into copies were each found by it. No helper was used.
+  Deliberate errors put into five copies were each found by it. No helper was used.
 - The commit and the post-push checks were rehearsed on a throwaway local copy: all steps PASS. The real repository was not touched.
 The list of Claude's own check:
 """ + "".join("  " + l + "\n" for l in chk.strip().split("\n")) + """

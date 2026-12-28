@@ -1,7 +1,7 @@
 #!/bin/bash
 # post_push_verify_registers.sh REPO NEW_COMMIT BASE TREE REVIEWED_DIFF MESSAGE_FILE BUILT_DIR OUTDIR
-# (the A14 register commit's script with the labels changed)
-# Post-push verification of the A15 step-8 register commit from a FRESH clone of origin (checks F0-F6): F1 HEAD, tree, parent;
+# (the A15 register commit's script with the labels changed)
+# Post-push verification of the A19 step-8 register commit from a FRESH clone of origin (checks F0-F6): F1 HEAD, tree, parent;
 # F2 diff against the base = the reviewed diff; F3 exactly the three files changed, each equal to its built file, every
 # other file of the tree unchanged; F4 raw message and identity; F5 validator on the fresh clone; F6 fresh clone clean,
 # working clone at the new commit and clean. Copies the four registers out of the fresh clone as *_AT_<short>.md.
@@ -18,13 +18,13 @@ NEW=$2; BASE=$3; TREE=$4
 SHORT=${NEW:0:8}
 G="git -C $REPO --no-optional-locks"
 REG=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
-TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A15_REPORTS_LOGS_MONITORING_AND_EVIDENCE
+TOP=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION
 FILES="$REG/AUDIT_FINDINGS_REGISTER_2026-11-06.md $REG/OPEN_ISSUES_REGISTER_2026-11-05.md $REG/TOPIC_COMPLETION_REGISTER_2026-11-04.md"
 NF=3
 SORTED=$(echo $FILES | tr ' ' '\n' | LC_ALL=C sort)
 COPYOUT="AUDIT_FINDINGS_REGISTER_2026-11-06.md DECISION_REGISTER_2026-11-04.md OPEN_ISSUES_REGISTER_2026-11-05.md
 TOPIC_COMPLETION_REGISTER_2026-11-04.md"
-TMPD=$(mktemp -d /tmp/a15regfresh.XXXXXX) || { echo "SETUP FAIL: mktemp"; exit 2; }
+TMPD=$(mktemp -d /tmp/a19regfresh.XXXXXX) || { echo "SETUP FAIL: mktemp"; exit 2; }
 FC="$TMPD/algocore_system"
 F="git -C $FC --no-optional-locks"
 FINISHED=0

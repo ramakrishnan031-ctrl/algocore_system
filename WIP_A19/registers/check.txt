@@ -1,0 +1,26 @@
+PASS 1 AUDIT_FINDINGS_REGISTER_2026-11-06.md: of the old lines only the revision history changed, by an addition at its end; the new section stands at the end 
+PASS 1 OPEN_ISSUES_REGISTER_2026-11-05.md: of the old lines only the revision history changed, by an addition at its end; the new section stands at the end 
+PASS 2 57 rows of 15 cells, in the order of the AUDIT's records and of its section 16 
+PASS 2 AUDIT text word for word at the AUDIT line given (342 of 342 cells); titles, units, categories and sections as in the AUDIT 
+PASS 3 the sheet's nine groups hold the 52 findings, each once 
+PASS 3 all 52 findings OPEN (T3) with their group and register entry; the 5 UNKNOWN items without treatment 
+PASS 3 the answers: T3 for all nine groups, none different, all 19 labels, R-1 and R-2 OPEN; confirmed 
+PASS 4 the 19 labels and the six conflicts stand in exactly their rows 
+PASS 5 30 entries A19-01 to A19-30 with the ten fields in order, every line of two cells; 30 lines in the list above them 
+PASS 5 each group entry ends with ChatGPT's suggestion for it, word for word, marked NOT APPROVED and for consideration only 
+PASS 5 R-1 and R-2 end with ChatGPT's process suggestion, word for word, marked as no answer of Rama; the label entries hold no suggestion 
+PASS 5 no recommendation stands in the Audit Findings Register section 
+PASS 5 the nine group entries: every finding with its title and result, the conflicts of the group, status OPEN (T3) 
+PASS 5 the 19 labels: the AUDIT's classification and both sides of the sheet word for word, status OPEN 
+PASS 5 R-1: the six conflicts with their findings, no decision either way, no entry for a conflict 
+PASS 5 R-2: the AUDIT's section 15.5 word for word, OPEN FOR RAMA 
+PASS 5 all 30 entries: Status OPEN QUESTION, answered on 28-Dec-2026, not a design decision 
+PASS 5 the list and the headings name the right group, label and record in all 30 lines 
+PASS 6 no treatment is called AGREED or CARRIED FORWARD in the new text 
+PASS 7 Topic Completion Register: only the revision history and four fields of A19 changed 
+PASS 7 A19 stays IN PROGRESS; the 4 inherited entries stand unchanged; no stale sentence 
+PASS 7 the four entries exist in the Open Issues Register and are unchanged 
+PASS 8 the quotations of the answers are word for word in Rama's note, the answers file or the correction 
+PASS 8 no gendered pronoun, link, path, address or unexpanded code in the new text 
+PASS 8 counts: 52 + 5 = 57 in the entries line, the table and the three histories 
+25 PASS, 0 FAIL

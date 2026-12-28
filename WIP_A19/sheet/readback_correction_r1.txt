@@ -1,0 +1,26 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 — READ-BACK CORRECTION
+Date: 28-Dec-2026
+For: Claude
+
+The read-back is NOT YET CONFIRMED. One material point must be corrected before confirmation.
+
+R-1 (six conflicts):
+The answer is OPEN. This means no decision is made now about whether the six conflicts should have separate Open Issues Register entries.
+
+Please do NOT read this back as “they get no entries of their own”. That would turn OPEN into a decision against separate entries, which is not what Rama answered.
+
+Correct wording:
+“R-1 (six conflicts): OPEN. The six conflicts remain visible under their linked findings in the AUDIT. No decision is made now about whether they receive separate Open Issues Register entries. Do not create or omit separate entries on the basis of an assumed decision; leave this question open for Rama.”
+
+The other read-back points are consistent with the answer file:
+- G1–G9: T3 for all.
+- L-1–L-19: OPEN for all; provisional labels remain provisional and findings remain ISSUE.
+- R-2: OPEN; retain OPEN FOR RAMA.
+- ChatGPT’s nine suggestions: retain for Phase 2 consideration only, not as requirements, design decisions or approvals.
+
+Please also preserve the nine suggestions' wording from the answer file. The answer file is the source of Rama's accepted suggestions; do not silently substitute a paraphrase.
+
+After correcting R-1, read back the corrected answers once. No register changes or recording before Rama's confirmation.
+
+END

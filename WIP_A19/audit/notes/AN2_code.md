@@ -42,3 +42,15 @@
 - CT-133/118: service state after.
 - NEW sources differ: CB2 (159 numbers) and CB3 (119): all 119 common numbers name a different scenario (own count). CB3 L14 "Every scenario must have a test script + pass/fail". 31 files; reporter DAY_MAP 182.
 - P017: CB2 L971-1012 CT159 asserts incl. invariant A, F; "ANYTHING ELSE = fix and re-run before paper"; L1146-1160 "PROCEED ONLY IF" 2 no capital invariant violations, 6 no audit trail gaps. day6 L58-59 A FAIL, F FAIL, L54 14 violations; L122-125 PASS, authorized. Steps of CB2 not in day6 timeline: Internet drop 30 s, 2 SL hits in 5 s, TGT hit, RAM stress, drift forced (+100) [day6: "natural" drift]. L60 "0 DB/log discrepancies": the tool compares two completeness flags only. L50/56 signal and telegram CLEAN rest on checks that cannot fail. L125 "159+ scenarios" vs day5 L21,31,42,57 deferred.
+# Scripts (P018-P021)
+- replay_signals NEW KNOWN DEFECT cand: L123-129 compares the stored score with strategy.min_score; schema.py L116 "0 = use global from scoring_weights.yaml"; all 16 committed strategies have min_score 0 (own count) => global min_pass_score (60) never used: the score check of the "current" screener can reject nothing. Head L5 "through current strategy + screener", RP2 L17. Steps are never replayed: stored PASSED/not (L118).
+- replay RP1 "NO database writes": StateStore writable L185. sizing L151-163 confirmed.
+- load_test: no mock server confirmed; capacity 300 (system_config L125), 503 at 240 per A06 WD-10; overflow 200 signals (60 pairs) confirmed; burst passes with 50 of 100.
+- test_webhook.py confirmed L4-13.
+- T2: _net_qty 0 on error L300-310; ensure_flat L316-318 "already flat"; delete L425-433; buy UNKNOWN L368; no cancel_order in file; NEW: arm-overnight returns 0 (PASS) from GTT checks alone, buy status not part (L399-405) vs L51 "confirm fill", L65 "real CNC buy filled"; NEW: --close-overnight sells qty without looking whether the share is still held (L439-448): GTT may have fired (CNC sell without holding is refused by the broker: not established). SC-U001: IA L1287-1300 says 5/5 accepted 29-Jul and 5 orphan GTT at 31-Jul (HISTORICAL) => STUDY gap; script head L7 "NOT recorded here".
+- ANANTRAJ L115-120: parity claim of script L38-41 "mirroring the live system's emergency exits" measured false (HISTORICAL)
+# Counts
+- FI-S013: 72 "none at all, so they fail only on an error": 31 of them do check (raise AssertionError when nothing is raised, _pytest alias, helper imported, assert_* production function): own count recount2.py = 41 with no check of any kind. FI-S013 needs a note. Names that promise a result among the 41: eod 885 "logs warning", config_validator 141 "warns only", rate_limiter 401 "uses normal sleep", shadow_engine 198 "ignores ticks", phase17 15, 103.
+- FI-S015: a fourth pair with equal body besides docstring: test_one_trade_per_symbol_direction.py 172 and 218.
+- FI-S017 confirmed (7 files, 13 names). FI-S010 confirmed.
+- no coverage config; pytest-cov only pinned.

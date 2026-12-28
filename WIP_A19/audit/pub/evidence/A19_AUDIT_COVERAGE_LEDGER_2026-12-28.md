@@ -519,7 +519,7 @@
 
 ### 2.2 Unit test files in which the AUDIT read single places beyond the STUDY
 
-D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
+D-80 (D2) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
 
 | File | Read for the STUDY | Reason and record |
 |---|---|---|
@@ -596,7 +596,7 @@ In files that the STUDY had read in part or by places, further single tests were
 
 ## 4. The 98 items of other topics
 
-Every item keeps its ID, owner, classification and status in its own record; nothing is raised again. "Looked at again": the place in the test or script was read again for this AUDIT, and the STUDY's statement is right. "As in the STUDY": not read again.
+Every item keeps its ID, owner, classification and status in its own record; nothing is raised again. "Looked at again": the place in the test or script was read again for this AUDIT, and the STUDY's statement is right where nothing else is said. "As in the STUDY": not read again.
 
 | Ref | Item | Owner's class; status | In this AUDIT |
 |---|---|---|---|
@@ -640,7 +640,7 @@ Every item keeps its ID, owner, classification and status in its own record; not
 | PI-038 | A07 SR-17 | UNKNOWN; no treatment | as in the STUDY |
 | PI-039 | A07 SR-30 | MATCH; no register row | as in the STUDY |
 | PI-040 | A07 SX-04 | ISSUE; AGREED | looked at again: right |
-| PI-041 | A07 SX-11 | ISSUE; AGREED | looked at again: right |
+| PI-041 | A07 SX-11 | ISSUE; AGREED | looked at again: right, but for one detail (AUDIT, note M-14) |
 | PI-042 | A07 SX-29 | MATCH; no register row | as in the STUDY |
 | PI-043 | A07 QS-02 | ISSUE; AGREED | as in the STUDY |
 | PI-044 | A07 QS-06 | ISSUE; AGREED | as in the STUDY |

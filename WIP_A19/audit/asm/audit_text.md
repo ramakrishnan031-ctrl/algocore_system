@@ -15,7 +15,7 @@ Record IDs: RU (unit 1, runner and failing tests), GU (unit 2, guards), EE (unit
 ### 1.1 What is examined and what is not
 
 - Examined, as D-80 (D2, D3, A1, A2) sets the depth: the runner, the requirements, the shared set-ups and guards, `sim_kite.py`, the four scripts, the 14 integration files, the 33 files of crash-test tools with all their checking logic, the 31 scenarios, and the unit tests that the STUDY read by its choice.
-- Deeper than the STUDY at single places: where a point of the STUDY, a count or a doubt led to a unit test file that the STUDY had only listed, the test in question was read, and no more of the file. D-80 allows this for a contradiction, a critical path or a material risk. Section 2.2 of the coverage ledger names each file with its reason. For one of them the reason is weak; it is marked OPEN FOR RAMA there and in section 15.5.
+- Deeper than the STUDY at single places: where a point of the STUDY, a count or a doubt led to a unit test file that the STUDY had only listed, the test in question was read, and no more of the file. D-80 (D2) allows this for a documented contradiction, a critical path or a material risk. It asks for the reason in the STUDY; because these places were read for the AUDIT, section 2.2 of the coverage ledger names each file with its reason. For one of them the reason is weak; it is marked OPEN FOR RAMA there and in section 15.5.
 - Not opened and not searched: the 34 unit test files of the parts that Rama set aside (A18 by D-79; the parts of D-77). `ops_dashboard/tests/` is outside A19. Nothing is said about them.
 - The unit tests that stay unread are "listed" only: nothing is concluded about them (UN-20).
 
@@ -92,7 +92,7 @@ The numbers of files count each of the 448 files in one unit; the 34 set-aside f
 |---|---|---|---|
 | Points A19-P001 to A19-P022 | 22 | 22 | coverage ledger, section 3.1 |
 | UNKNOWN / NOT ESTABLISHED items | 7 | none can be closed; each is carried on in one of 5 UNKNOWN records, two with more HISTORICAL text | coverage ledger, section 3.2 |
-| Items of other topics (PI) | 98 | @@PIN@@ looked at again, all found right as the STUDY has them; the others taken as the STUDY left them | coverage ledger, section 4 |
+| Items of other topics (PI) | 98 | @@PIN@@ looked at again, all found right as the STUDY has them, but for one detail of PI-041 (note M-14); the others taken as the STUDY left them | coverage ledger, section 4 |
 | Findings compared with tests (TF) | 121 | the 18 rows with code P read again; the other rows not read again | UN-05; note M-02 |
 
 ### 2.3 Kinds of issues looked for (Document 04, section 5.3)
@@ -155,7 +155,7 @@ The STUDY is not changed. For the RECONCILED TOPIC RECORD:
 - **M-10.** SC-U001 and CR-U001: legacy texts say more than the STUDY had found (IS-077, IS-087, IS-088). They stay UNKNOWN (TS-20, XS-20).
 - **M-11.** The README was not used in the STUDY; it is the main source for the scope of a full run (IS-001, RU-01). Section 15.2 of the STUDY is answered (section 3).
 - **M-12.** TF-097 says that the tests ask only for the processor's stop. That holds for the read tests; the listed file `test_e4_event_loop_safety.py` also stops the receiver (L319, L339). The answer of the comparison (no test would have failed) stays.
-- **M-13.** Three statements on the unit tests are incomplete. UT-S012: the row of the square-off test carries five fields that the query does not return, not three (UN-04). UT-S014: in four of the tests the mode is a label on an object, so they do not run exactly the same with it if the program ever asks for the label (UN-03). UT-S015 names four tests that depend on the time of day; there are at least seven (UN-07).
+- **M-13.** Three statements on the unit tests are incomplete. UT-S012: the row of the square-off test carries five fields that the query does not return, not three (UN-04). UT-S014: in four of the tests the mode is a label on an object, so they would notice it if the program ever asked for the label (UN-03). UT-S015 names four tests that depend on the time of day; there are at least seven (UN-07).
 - **M-14.** PI-041: of the two tests named, only the second checks that a step which ran out of time is no error step. The item itself is unchanged.
 
 Facts that the STUDY does not state and that this AUDIT adds are marked in their records as an own count, an own reading or an own model. No other statement of the STUDY that was compared was found to be wrong; what was compared stands in the coverage ledger.

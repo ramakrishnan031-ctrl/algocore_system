@@ -1,9 +1,10 @@
 A19 AUDIT committed as DRAFT with its two evidence files
 
 A19 (testing, test infrastructure and validation): the AUDIT at the depth of
-D-80, its intent-sources file and its coverage ledger, checked against the old
-code and the sources by Claude itself in separate passes; no independent helper
-checked them (D-80, D4). Topic Completion Register, hundred-and-ninety-sixth
+D-80 (Revision 1, after ChatGPT's review of its first version), its
+intent-sources file and its coverage ledger, checked against the old code and
+the sources by Claude itself in separate passes; no independent helper checked
+them (D-80, D4). Topic Completion Register, hundred-and-ninety-sixth
 version: the A19 entry brought up to date; A19 stays IN PROGRESS, the combined
 issue sheet next. Rama's approval of this commit after ChatGPT's review of the
 complete AUDIT package and of the exact diff. No other file changed.

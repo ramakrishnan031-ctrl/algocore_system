@@ -55,7 +55,8 @@ path: `invariant_checker.py` L21-89 (A), L92-134 (B), L137-165 (C, D), L168-198 
 actual: FACT, one letter for each check, so that each can be treated by itself:
 - **A (capital).** The available money is calculated as total less used less reserved, and then the four are asked to add up; that holds for any numbers. What the ledger gives is printed beside it and not compared. Without a row in the capital table A always fails.
 - **B (every signal accounted for).** A list of end states stands in the code and is not used, so an unknown state counts as accounted for. The list of open states holds IN_PROCESS and not PROCESSING.
-- **C (orders against the broker) and D (positions against the broker).** Always PASS; the text of the answer says that the comparison "requires running system".
+- **C (orders against the broker).** Always PASS; the text of the answer says that the comparison "requires running system".
+- **D (positions against the broker).** Always PASS, with the same words.
 - **E (legal states).** Looks for two patterns; the result of a third query is not used.
 - **F (full chain).** Does not ask for the target order nor for the release after a close.
 - **G (nothing left over).** Asks for signals that stand in IN_PROCESS in the table. The program never writes this state there: the receiver only answers with it, the processor writes PROCESSING, and a comment in the clean-up program calls it a status that the pipeline never stores. The framework means a list in the program's memory, which this tool cannot see. So a stuck signal is never found. Threads are not looked at.

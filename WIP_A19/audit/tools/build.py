@@ -188,7 +188,7 @@ F2=f"""# A19 — AUDIT evidence: coverage ledger
 """+'\n'.join(FT)+"""
 ### 2.2 Unit test files in which the AUDIT read single places beyond the STUDY
 
-D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
+D-80 (D2) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
 
 """+tb(['File','Read for the STUDY','Reason and record'],PL)+"""
 
@@ -208,9 +208,9 @@ In files that the STUDY had read in part or by places, further single tests were
 
 ## 4. The 98 items of other topics
 
-Every item keeps its ID, owner, classification and status in its own record; nothing is raised again. "Looked at again": the place in the test or script was read again for this AUDIT, and the STUDY's statement is right. "As in the STUDY": not read again.
+Every item keeps its ID, owner, classification and status in its own record; nothing is raised again. "Looked at again": the place in the test or script was read again for this AUDIT, and the STUDY's statement is right where nothing else is said. "As in the STUDY": not read again.
 
-"""+tb(['Ref','Item','Owner\'s class; status','In this AUDIT'],[(x[0],x[1],x[3],'looked at again: right' if x[0] in again else 'as in the STUDY') for x in PI])+"""
+"""+tb(['Ref','Item','Owner\'s class; status','In this AUDIT'],[(x[0],x[1],x[3],('looked at again: right, but for one detail (AUDIT, note M-14)' if x[0]=='PI-041' else 'looked at again: right') if x[0] in again else 'as in the STUDY') for x in PI])+"""
 
 The four entries of the Open Issues Register that name A19 (A03-11, A03-46, A04-06, A04-28) stay OPEN (AUDIT, section 15.4).
 """

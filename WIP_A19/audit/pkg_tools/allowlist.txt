@@ -1,0 +1,76 @@
+noreply@anthropic.com # the Co-Authored-By address that every commit message of the project carries; not a person identifier
+0.0.0.0 # the any-address of a local socket, in the masking tool and in tests/conftest.py; no machine's address
+ISO8601 # the name of a date format, in the masking tool
+TestBl12OrderStatusEventPipeline # the name of a test class of the old repository, not a token
+TestBl7cOrderPlacerTrackingWiring # the name of a test class of the old repository, not a token
+TestFix016Fix017OrderStatusChanged # the name of a test class of the old repository, not a token
+TestSingleInstanceAcrossProcesses # the name of a test class of the old repository, not a token
+CT001 # the number of a crash-test scenario of the old repository
+CT002 # the number of a crash-test scenario of the old repository
+CT003 # the number of a crash-test scenario of the old repository
+CT004 # the number of a crash-test scenario of the old repository
+CT005 # the number of a crash-test scenario of the old repository
+CT006 # the number of a crash-test scenario of the old repository
+CT007 # the number of a crash-test scenario of the old repository
+CT019 # the number of a crash-test scenario of the old repository
+CT020 # the number of a crash-test scenario of the old repository
+CT021 # the number of a crash-test scenario of the old repository
+CT022 # the number of a crash-test scenario of the old repository
+CT035 # the number of a crash-test scenario of the old repository
+CT036 # the number of a crash-test scenario of the old repository
+CT038 # the number of a crash-test scenario of the old repository
+CT040 # the number of a crash-test scenario of the old repository
+CT042 # the number of a crash-test scenario of the old repository
+CT043 # the number of a crash-test scenario of the old repository
+CT047 # the number of a crash-test scenario of the old repository
+CT048 # the number of a crash-test scenario of the old repository
+CT051 # the number of a crash-test scenario of the old repository
+CT067 # the number of a crash-test scenario of the old repository
+CT068 # the number of a crash-test scenario of the old repository
+CT070 # the number of a crash-test scenario of the old repository
+CT075 # the number of a crash-test scenario of the old repository
+CT077 # the number of a crash-test scenario of the old repository
+CT078 # the number of a crash-test scenario of the old repository
+CT079 # the number of a crash-test scenario of the old repository
+CT080 # the number of a crash-test scenario of the old repository
+CT082 # the number of a crash-test scenario of the old repository
+CT083 # the number of a crash-test scenario of the old repository
+CT084 # the number of a crash-test scenario of the old repository
+CT085 # the number of a crash-test scenario of the old repository
+CT086 # the number of a crash-test scenario of the old repository
+CT087 # the number of a crash-test scenario of the old repository
+CT093 # the number of a crash-test scenario of the old repository
+CT096 # the number of a crash-test scenario of the old repository
+CT100 # the number of a crash-test scenario of the old repository
+CT103 # the number of a crash-test scenario of the old repository
+CT105 # the number of a crash-test scenario of the old repository
+CT114 # the number of a crash-test scenario of the old repository
+CT116 # the number of a crash-test scenario of the old repository
+CT117 # the number of a crash-test scenario of the old repository
+CT118 # the number of a crash-test scenario of the old repository
+CT120 # the number of a crash-test scenario of the old repository
+CT126 # the number of a crash-test scenario of the old repository
+CT127 # the number of a crash-test scenario of the old repository
+CT130 # the number of a crash-test scenario of the old repository
+CT132 # the number of a crash-test scenario of the old repository
+CT133 # the number of a crash-test scenario of the old repository
+CT135 # the number of a crash-test scenario of the old repository
+CT140 # the number of a crash-test scenario of the old repository
+CT143 # the number of a crash-test scenario of the old repository
+CT145 # the number of a crash-test scenario of the old repository
+CT156 # the number of a crash-test scenario of the old repository
+CT157 # the number of a crash-test scenario of the old repository
+CT158 # the number of a crash-test scenario of the old repository
+CT159 # the number of a crash-test scenario of the old repository
+TestScenario7ReconcilerManualClose # the name of a test class of the old repository
+TestS4AuthenticatedHealthStillBootsWired # the name of a test class of the old repository
+TestPendingReservationIsNotCarried # the name of a test class of the old repository
+TestProductionInvocationUnchanged # the name of a test class of the old repository
+TestSlOrderIdLookupAgainstTheRealSchema # the name of a test class of the old repository
+TestColdStartSafetyAlreadyImplemented # the name of a test class of the old repository
+TestBreakevenManagerBrokerFailure # the name of a test class of the old repository
+TestMisFilterShadowIsByteIdentical # the name of a test class of the old repository
+TestOnPathIsNowTheShippedDefault # the name of a test class of the old repository
+TestBl7bOrderPlacerDependencyInjection # the name of a test class of the old repository
+TestRiskEngineSizingValidNotASizerConstraint # the name of a test class of the old repository
+AuthenticatedHealthStillBootsWired # the name of a test class of the old repository (part after the hyphen)

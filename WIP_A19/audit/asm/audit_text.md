@@ -108,7 +108,7 @@ INTERPRETATION. This section adds no finding and no count.
 5. **A safeguard with a way round it:** GU-02, XS-01, XS-02, XS-03, XT-10, XT-11, TS-01, TS-05, TS-06.
 6. **Two texts with two rules:** RU-01, RU-03, XS-08, XS-09, EE-02.
 
-What this means for the closed topics: a passing test, a PASS of a scenario or the final report of June 2026 is not evidence against any of their findings, and none of them had used it so.
+What this means for the closed topics: a passing test, a PASS of a scenario or the final report of June 2026 is not evidence against any of their findings. Whether one of their records had used it so was not searched for.
 
 ## 13. Notes on the STUDY
 

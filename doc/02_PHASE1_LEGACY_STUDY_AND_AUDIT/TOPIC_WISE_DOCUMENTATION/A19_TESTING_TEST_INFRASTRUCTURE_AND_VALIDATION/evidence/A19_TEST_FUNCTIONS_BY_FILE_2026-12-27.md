@@ -1,8 +1,8 @@
 # A19 STUDY evidence: the test functions by file
 
-**Status:** DRAFT — evidence for the A19 STUDY. Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+**Status:** APPROVED — evidence for the A19 STUDY, approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81). Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4); passed, with the STUDY, by ChatGPT's step-5 review (28-Dec-2026).
 **Date:** 2026-12-27
-**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: made again after ChatGPT's review: set-aside tests by name only.
+**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: made again after ChatGPT's review: set-aside tests by name only. Approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81): status marked APPROVED; content unchanged.
 **Purpose:** Every test function that pytest finds by name in the files of A19, with its line, and the production files that the test file names. Of the 34 set-aside files (A18, D-77) the names of the tests only.
 **Source:** the committed files at `970aabf3`, listed by the inventory program (`A19_INVENTORY_PROGRAM_2026-12-27.txt`). A name is no proof of what a test checks: whatever is taken from this list alone is "inferred from the name".
 **Related documents:** `A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md`.

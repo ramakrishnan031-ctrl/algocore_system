@@ -1,8 +1,8 @@
 # A19 — AUDIT evidence: coverage ledger
 
-**Status:** DRAFT — evidence for the A19 AUDIT. Made by scripts from the ledger of the A19 STUDY and the records of the AUDIT, and checked by Claude; no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+**Status:** APPROVED — evidence for the A19 AUDIT, approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81). Made by scripts from the ledger of the A19 STUDY and the records of the AUDIT, and checked by Claude; no independent helper checked it (D-80, D4); passed, with the AUDIT, by ChatGPT's step-7 review (28-Dec-2026).
 **Date:** 2026-12-28
-**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: section 2.2 gives for seven files the reason for which they were read, marks one of them for Rama and names one more file; the lists of records follow Revision 1.
+**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: section 2.2 gives for seven files the reason for which they were read, marks one of them for Rama and names one more file; the lists of records follow Revision 1. Approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81): status marked APPROVED; content unchanged.
 **Purpose and scope:** What became of every file, point, UNKNOWN / NOT ESTABLISHED item and inherited item of the STUDY in the AUDIT.
 **Source:** The file list of the baseline trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`; the A19 STUDY and its evidence files at `f472021b`; the Decision Register, D-77, D-79 and D-80.
 **Related documents:** `A19_AUDIT_2026-12-28.md`; `A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md` (FI) and `A19_INHERITED_ITEMS_2026-12-27.md` (PI) of the STUDY.

@@ -1,8 +1,8 @@
 # A19 STUDY evidence: the unit tests read, and the comparison with the inherited findings
 
-**Status:** DRAFT — evidence for the A19 STUDY. Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+**Status:** APPROVED — evidence for the A19 STUDY, approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81). Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4); passed, with the STUDY, by ChatGPT's step-5 review (28-Dec-2026).
 **Date:** 2026-12-27
-**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: after ChatGPT's review, UT-S002, S016 and S020 brought into line with the new inventory; the comparison unchanged.
+**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: after ChatGPT's review, UT-S002, S016 and S020 brought into line with the new inventory; the comparison unchanged. Approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81): status marked APPROVED; content unchanged.
 **Purpose:** What the selected unit test files really exercise, and whether the tests that were read would have shown the findings of the approved records chosen for the twelve areas: 94 files, 1,162 test functions, 121 findings. IDs: UT-S statements, UT-U UNKNOWN, UT-F files, TF findings.
 **Source:** the test files at `970aabf3`, read as text on 27-Dec-2026; the approved AUDIT records and the Audit Findings Register at `55ceb355`. Nothing was run. The choice of findings and tests was fixed before the reading: `A19_MANIFEST_TWELVE_AREAS_2026-12-27.md`; what changed afterwards stands in section 4.
 **Related documents:** `A19_STUDY_2026-12-27.md`; the other evidence files of A19.

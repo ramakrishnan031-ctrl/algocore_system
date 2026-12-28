@@ -1,8 +1,8 @@
 # A19 — AUDIT evidence: the sources of the intent
 
-**Status:** DRAFT — evidence for the A19 AUDIT. Checked by Claude against its sources with a script and by reading; no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+**Status:** APPROVED — evidence for the A19 AUDIT, approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81). Checked by Claude against its sources with a script and by reading; no independent helper checked it (D-80, D4); passed, with the AUDIT, by ChatGPT's step-7 review (28-Dec-2026).
 **Date:** 2026-12-28
-**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: one quotation added to IS-053; the column "Used in" follows the records of Revision 1.
+**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: one quotation added to IS-053; the column "Used in" follows the records of Revision 1. Approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81): status marked APPROVED; content unchanged.
 **Purpose and scope:** The texts of the legacy system that say what its tests, test tools and the four scripts of A19 were meant to do, with the records of the AUDIT that use them.
 **Source:** trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, files and commit messages up to that commit, read as text only. The excluded files (D-07) and the set-aside test files (D-80, D3) were not opened.
 **Related documents:** `A19_AUDIT_2026-12-28.md`; the A19 STUDY, section 15.1 (sources of intent), and its evidence files; Documents 04 (section 5), 06 (section 4.2) and 08 (section 6).

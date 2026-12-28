@@ -1,8 +1,8 @@
 # A19 STUDY evidence: the inventory of the 448 files and the coverage ledger
 
-**Status:** DRAFT — evidence for the A19 STUDY. Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+**Status:** APPROVED — evidence for the A19 STUDY, approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81). Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4); passed, with the STUDY, by ChatGPT's step-5 review (28-Dec-2026).
 **Date:** 2026-12-27
-**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: corrected after ChatGPT's review: set-aside tests by name only, the filter of D-07 first, the figures made again (FI-S005 to S007).
+**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: corrected after ChatGPT's review: set-aside tests by name only, the filter of D-07 first, the figures made again (FI-S005 to S007). Approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81): status marked APPROVED; content unchanged.
 **Purpose:** What the 448 files of A19 are, what a program can say about them without running them, and which of them were read. IDs: FI; S a statement, U an UNKNOWN.
 **Source:** the committed files at `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, read as text through `git show`. The program is kept beside this file: `A19_INVENTORY_PROGRAM_2026-12-27.txt`. All counts are Claude's own results; nobody has reproduced them.
 **Related documents:** `A19_STUDY_2026-12-27.md`; `A19_TEST_FUNCTIONS_BY_FILE_2026-12-27.md` (all test names); the other evidence files of A19.

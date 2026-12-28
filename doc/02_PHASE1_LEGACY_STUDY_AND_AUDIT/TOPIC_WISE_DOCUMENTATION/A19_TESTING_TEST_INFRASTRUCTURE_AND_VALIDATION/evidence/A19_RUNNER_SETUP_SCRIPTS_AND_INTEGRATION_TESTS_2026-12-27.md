@@ -1,8 +1,8 @@
 # A19 STUDY evidence: the runner, the set-up, four scripts and the integration tests
 
-**Status:** DRAFT — evidence for the A19 STUDY. Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+**Status:** APPROVED — evidence for the A19 STUDY, approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81). Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4); passed, with the STUDY, by ChatGPT's step-5 review (28-Dec-2026).
 **Date:** 2026-12-27
-**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: after ChatGPT's review, one figure in RN-S012; nothing else.
+**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: after ChatGPT's review, one figure in RN-S012; nothing else. Approved by Rama on 2026-12-28 with the A19 topic package (Decision Register, D-81): status marked APPROVED; content unchanged.
 **Purpose:** What the programs around the tests do, and what the 14 integration test files build and check. IDs: RN (runner and set-up), SC (scripts), IT (integration tests); S a statement, U an UNKNOWN.
 **Source:** the committed files at `970aabf3`, read in full as text on 27-Dec-2026 (24 files, 8,494 lines); for RN-S007 to S009, S015 and S016 single places in six legacy texts and in five unit test files with the code they meet. Nothing was run, imported or installed. Line numbers are those of the named file.
 **Related documents:** `A19_STUDY_2026-12-27.md`; the other evidence files of A19.

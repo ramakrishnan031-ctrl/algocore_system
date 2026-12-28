@@ -17,3 +17,27 @@ D37 = module_37_integration_smoke.txt; DH = phase_h_chaos_tests.txt; DW = v2_fou
 - PIS = pending_items_snapshot.txt L126-144; M41 = consolidated_module_41 L14-16 Rama decided to run chaos tests AFTER paper trial
 - DS = v2_design_spec.md L275-290 tests tree: test_recovery_scenarios, test_paper_live_parity, chaos/ test_api_failure, test_websocket_drop, test_kill_mid_position: none exist
 => answers STUDY 15.2
+- CP = campaign_practices.md: V1 L1125 paper cannot validate product semantics; V2 L1130 invocation; V3 L1157; V4 L1165-1198 composition-truth "Assert that production feeds the thing"; "a mock whose return value you order cannot test the thing you ordered" L1193; V5 L1202-1250 "A CHECK WITH NO FAILING INPUT IS AN IDENTITY" ; L1144 
+  D5 L1592-1610 regression gate = behavioural equivalence, compare SETS both directions; D5.1 L1612-1655 exit code; AR2 L1446 q9 oscillator accepted; AR3 L1461 test_fix181 accepted
+- AC = ACTIONS_not_decisions.md L157-182 13-failure sweep; L184-191; T2 L193-204 9 test files never collected; "Gate: after Tue 4-Aug" => widening owed; T3 L206; T4 L215-235
+- DCT = DESIGN_ct_harness_safety.md L25-40, L69-87 (six destructive CTs only on sandbox VM, never live box), L93-101 engineering rule "all writable access through ONE fail-closed guard"; 
+- CTS = ct_harness_safety_18jul2026.md L3-5 "a writable live handle had to become impossible"; L118-122 cleanup --live refuses; L200-205 follow-ups; Q1..; "tests they serve are destructive by design"
+- FB = fixture_blindness L254-269 false confidence; L243-248, P1-P4 L296-301 (check at baseline: P1 done? P2 wired_system_authenticated? P4 comments?)
+- CD = clock_dependency_class L22-36 (why clock dependent tests matter), L95, L128-146 2027 holiday pin; L209 never run suites in parallel
+- IL = instance_lock_flake L14-22, L53-84 port 59996, test_fix081 no cleanup, unlink breaks invariant; L123-141 proposed fix; L143 must not weaken
+- HISTORY: /home/user/a19hist.git (bare, blob:none; 1,537 commits to the baseline) for commit messages only.
+- C8b97887 14-May: run_tests.py "Changed from tests/unit, integration, core to just tests/ to capture all test files" (so the runner's intent = everything)
+- C37e6698 03-Jun load test: "Measures throughput, p50/p95/p99 latency, queue overflow behavior"
+- C38fa4e9 31-May replay: "read-only signal replay with CSV output"
+- Cf009cc7 30-Jun T2: ENSURE-FLAT, CONFIRM-BEFORE-DELETE, "the position is never momentarily unprotected", "sells the ACTUAL broker net qty (never accidentally shorts)"; Cef442ab; C8773053; Ce6ec75b
+- C9083db7 11-Jun CT-159 "All zero-tolerance assertions passed"; "Paper trading authorized from 2026-06-12"
+- C0523b5e 11-Jun validator list extended when it found unknown statuses
+- C6b7a74f, Cae70567 (invariant A-C; "a destructive or crash-test harness must never hold a writable handle on a live database"); C7e101aa wired_system_authenticated (P2 done)
+- C4bb32a1, C1542c6e, Cd9f2584, C72cdfd5 guards; "AT THE DOOR"; "The suite HAS run on the VM before"
+- C1e41f99 08-Jun "Fix gap_fade_short invalid YAML (CT-133 residue)" => EVIDENCE that an unrestored state occurred (HISTORICAL): answers part of CR-U001
+- FE = foundation_engineering_rules.md: L92 recovery path must be regression-tested; L259 "No Direct Production Testing: Use sandbox / staging before production"; L297 "A green check is evidence ONLY if it could have been red."; L306-310 control the input
+- CB3 = 03_detailed_scenarios.md L14 "Every scenario must have a test script + pass/fail assertion."; L25-46, L94-96 runner flow; L123-125 backup; L1057-..; L1646
+- MP30 = MASTER_PENDING_30-Jul-2026.md L167-179 F2: 3 test failures in tests/crash_test/test_ct_harness_safety.py because SCRATCH_DIR inside data_store is blocked by the guard of 1542c6e => CHECK AT BASELINE; L321 T2 wording
+- IA = integrity_audit_2026.md XT L4076-4110 (structural blindness, 5,510 vs 5,466, 44 tests)
+- T2 records: T2_RUNBOOK_29-JUL; t2_multi_stock_blockers_28jul2026; integrity_audit L1287-1296 "accepted 5/5 on 29-Jul" (HISTORICAL) => SC-U001 partly answered; ANANTRAJ incident L115-120 parity claim of the T2 script MEASURED FALSE
+- EVENING_OPERATOR_CARD_05-Aug-2026.md L384 "DO NOT RUN scripts/t2..."

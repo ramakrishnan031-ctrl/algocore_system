@@ -71,15 +71,15 @@ impact: a FAIL here says nothing about the watch over the jobs, and that watch i
 owner: A19; A16 (heartbeats)
 xref: A16 (the drift check).
 
-@@ XS-07 | ISSUE | Most of the 31 scenarios show at most that commands ran; five more cannot show their purpose at all
+@@ XS-07 | ISSUE | Most of the 31 scenarios show at most that commands ran, and five of them cannot show their purpose at all
 flow: the scenarios beside the catalogue.
 cat: intended against actual; weakness (missing evidence)
 intent: the wanted results of the catalogue, for example IS-065, IS-068; "Every scenario must have a test script + pass/fail assertion." (IS-064). HISTORICAL.
 path: `ct003.yaml` L22, L26; `ct093.yaml` L30-32; `ct100.yaml` L21-33; `ct103.yaml` L28-30; `ct117.yaml` L36; `ct118.yaml` L27; `ct126.yaml`; `ct127.yaml`; `ct132.yaml`; `ct133.yaml`; `ct135.yaml` L21; `core/schema.sql` L804-807.
-actual: FACT: two scenarios rest on a program that compares a result (XS-30); three can fail on an unexpected error; in four the receiver answers afterwards. The five: CT-003 prints missing files or bare handlers and ends with success in both cases; CT-117 prints FOUND or MISSING and ends with success in both; CT-118 drops a table that no longer exists, so nothing is missing; CT-135 cleans the scratch file, which has no open position, so the refusal can never be seen; CT-047 is XT-16. In CT-103, CT-118 and CT-133 the word DEAD, the wanted result, is printed and not compared.
+actual: FACT: two scenarios rest on a program that compares a result (XS-30); three can fail on an unexpected error; in four the receiver answers afterwards. The five, beside CT-105, CT-116 and CT-130 (XS-04 to XS-06): CT-003 prints missing files or bare handlers and ends with success in both cases; CT-117 prints FOUND or MISSING and ends with success in both; CT-118 drops a table that no longer exists, so nothing is missing; CT-135 cleans the scratch file, which has no open position, so the refusal can never be seen; CT-047 is XT-16. In CT-103, CT-118 and CT-133 the word DEAD, the wanted result, is printed and not compared.
 evid: CR-S032, CR-C02 to CR-C31; notes M-06, M-07.
 result: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) fails, the wanted results have no step that looks for them.
-impact: 26 of the 31 results say nothing about the behaviour named in their title.
+impact: 22 of the 31 results say nothing about the behaviour named in their title, and four more only that the receiver still answered.
 owner: A19; the topics of the behaviours
 xref: XT-01, XT-04, XS-04 to XS-06.
 

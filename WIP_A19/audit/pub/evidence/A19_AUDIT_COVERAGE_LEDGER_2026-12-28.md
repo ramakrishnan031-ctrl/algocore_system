@@ -109,15 +109,15 @@
 | `ct096.yaml` | 60 | full | – |
 | `ct100.yaml` | 56 | full | XS-03, XS-07 |
 | `ct103.yaml` | 54 | full | XS-01, XS-07 |
-| `ct105.yaml` | 53 | full | XS-04, XS-01 |
+| `ct105.yaml` | 53 | full | XS-04, XS-01, XS-07 |
 | `ct114.yaml` | 58 | full | XS-01 |
-| `ct116.yaml` | 57 | full | XS-03, XS-05 |
+| `ct116.yaml` | 57 | full | XS-03, XS-05, XS-07 |
 | `ct117.yaml` | 58 | full | XS-01, XS-03, XS-07 |
 | `ct118.yaml` | 59 | full | XS-01, XS-03, XS-07 |
 | `ct120.yaml` | 50 | full | XS-01 |
 | `ct126.yaml` | 51 | full | XS-07, XS-01 |
 | `ct127.yaml` | 49 | full | XS-07, XS-01 |
-| `ct130.yaml` | 48 | full | XS-06 |
+| `ct130.yaml` | 48 | full | XS-06, XS-07 |
 | `ct132.yaml` | 53 | full | XS-07, XS-01 |
 | `ct133.yaml` | 58 | full | XS-07, XS-01, XS-20 |
 | `ct135.yaml` | 40 | full | XS-07 |
@@ -624,7 +624,7 @@ Every item keeps its ID, owner, classification and status in its own record; not
 | PI-025 | A04 CG-21 | MATCH; no register row | looked at again: right |
 | PI-026 | A05 XC-04 | ISSUE; AGREED | as in the STUDY |
 | PI-027 | A05 XC-06 | ISSUE; AGREED | as in the STUDY |
-| PI-028 | A06 WI-08 | ISSUE; AGREED | as in the STUDY |
+| PI-028 | A06 WI-08 | ISSUE; AGREED | looked at again: right |
 | PI-029 | A06 ET-08 | ISSUE; AGREED | looked at again: right |
 | PI-030 | A06 CK-07 | ISSUE; AGREED | as in the STUDY |
 | PI-031 | A06 CK-08 | ISSUE; AGREED | as in the STUDY |
@@ -667,7 +667,7 @@ Every item keeps its ID, owner, classification and status in its own record; not
 | PI-068 | A08 VO-04 | ISSUE; AGREED | as in the STUDY |
 | PI-069 | A08 VO-07 | ISSUE; AGREED | looked at again: right |
 | PI-070 | A08 VO-08 | ISSUE; AGREED | as in the STUDY |
-| PI-071 | A08 RT-01 | ISSUE; AGREED | as in the STUDY |
+| PI-071 | A08 RT-01 | ISSUE; AGREED | looked at again: right |
 | PI-072 | A08 RT-03 | ISSUE; AGREED | as in the STUDY |
 | PI-073 | A08 RT-05 | ISSUE; AGREED | as in the STUDY |
 | PI-074 | A08 SC-01 | ISSUE, KNOWN DEFECT (provisional); AGREED | as in the STUDY |

@@ -47,7 +47,7 @@ impact: the resistance of the receiver to most malformed messages was not shown 
 owner: A19; A06 (receiver)
 xref: XS-07.
 
-@@ XT-05 | ISSUE; KNOWN DEFECT (provisional), for check A only | The checker of the eight invariants cannot fail for A, C and D, and looks at a part only of B, E, F, G and H
+@@ XT-05 | ISSUE; KNOWN DEFECT (provisional), for check A only | The checker of the eight invariants cannot find a fault for A, C and D, and looks at a part only of B, E, F, G and H
 flow: `invariant_checker.py`.
 cat: intended against actual; logic and calculation; weakness (missing evidence)
 intent: the eight invariants: capital rebuilt from the database must agree, orders and positions must agree with the broker (IS-052); legal states, a full chain with target order and release, no dead threads, recovery on every start (IS-053). HISTORICAL.

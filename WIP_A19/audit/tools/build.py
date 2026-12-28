@@ -77,6 +77,9 @@ sub={}
 for l in open('/home/user/algocore_system/doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A15_REPORTS_LOGS_MONITORING_AND_EVIDENCE/A15_AUDIT_2026-12-27.md',encoding='utf-8'):
     x=re.match(r'\| (A\d\d) \| ([^|]+) \| ',l)
     if x: sub.setdefault(x[1],x[2].strip())
+for l in open('/home/user/algocore_system/doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md',encoding='utf-8'):
+    x=re.match(r'\| P\d \| (A\d\d) ([^|]+) \| ',l)
+    if x: sub[x[1]]=x[2].strip()
 sub.setdefault('A15','Reports, logs, monitoring and evidence')
 def topics(t):
     o=set()
@@ -98,10 +101,11 @@ for u in U:
         B+=[f"#### {r['id']} — {r['t']} ({r['cls']})",'']+[f"- **{NM[k]}:** {r[k]}" for k in FL]+['']
     B+=[f'### {n}.2 MATCH','']+(['Every row is FACT at the baseline where nothing else is said, and has A19 as its owner.',''] if u['no']==1 else [])+[tb(['ID','Checked item','Intent','Code path','Actual behaviour','Earlier record'],u['M']),'']
 pi=open(S+'evidence/A19_INHERITED_ITEMS_2026-12-27.md',encoding='utf-8').read(); PI=[[y.strip() for y in l.strip().strip('|').split('|')] for l in pi.split('\n') if re.match(r'\| PI-\d{3} ',l)]; assert len(PI)==98
-again={f'PI-{i:03d}' for i in [7,16,29,40,41,54,55,57,61,62,69,1,2,3,4,5,8,9,11,12,13,14,18,20,23,25,92,93]}
+again={f'PI-{i:03d}' for i in [7,16,28,29,71,40,41,54,55,57,61,62,69,1,2,3,4,5,8,9,11,12,13,14,18,20,23,25,92,93]}
 nq=sum(len(re.findall(r'"[^"]+"',x[3])) for x in IS)
 kw=dict(NKD=len(kd),LKD=', '.join(r['id'] for r in kd),T21=T21,T23=T23,T14=T14,T16=T16,T17=T17,PIN=len(again),NIS=len(IS),NQ=nq,CHECK=open(A+'asm/check.txt',encoding='utf-8').read().strip() if os.path.exists(A+'asm/check.txt') else '- (to be written)')
 doc=H+'\n'+'\n'.join(B)+TA
+doc=re.sub(r'(?<!\n)\n## ',r'\n\n## ',doc)
 for k,v in kw.items(): doc=doc.replace(f'@@{k}@@',str(v))
 assert '@@' not in doc,re.findall('@@.{0,20}',doc)
 # evidence 1

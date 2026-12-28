@@ -73,3 +73,12 @@ CORRECTED by this check (own text of Revision 1, never sent):
 - UN-06: 18 files beside test_main.py use main.py: 15 run single functions, test_interactive_startup runs the first steps of main(), test_alert_delivery_phase1 reads the text (L142, L154, L164), test_liveness_probe compares constants. (The second reading had said 17 and 1.) One of the 15 is an integration test.
 - TS-03: without a stored result the replay goes on to the sizing with tier MEDIUM.
 All other changed sentences: confirmed.
+
+## Second part of the check of the changed sentences, at xhigh (14:03:20 to 14:04:56 IST, 28-Dec-2026)
+The first part (13:58 to 14:00) had left out these changed places; now read beside the code:
+- UN-01: test_eod_squareoff L885, L907, L1126-1186; eod_squareoff L1766-1774. Confirmed.
+- UN-02: test_webhook_receiver L914-937, L1338-1445; webhook_receiver L1189-1198; test_instrument_cache_integration L219-353 (nine tests); order_placer L928-931; test_fix128_daily_loss_sequence (eight tests) beside main.py L756-817. Confirmed. CORRECTED (d): the copied filter of test_paper_product_fidelity is no longer word for word that of the program: eod_squareoff L1086 reads EMERGENCY_FLATTEN_PRODUCTS (core/constants.py L42, the same two products); the real one runs in the test at L229 of the same file.
+- UN-05: tests of TF-008, TF-009, TF-066, TF-077. Confirmed.
+- UN-06: test_e4_event_loop_safety L339-372; test_kill_alerts_delivery_carveout L93-101; test_mc8_async_hardkill L573-602. Confirmed.
+- TS-05: load_test_signals L52-66, L184, L235-256. Confirmed.
+Effort set back to high after this.

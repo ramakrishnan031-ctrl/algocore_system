@@ -39,8 +39,10 @@ The seven steps of Document 08, section 6, in eight units. For each unit: the so
 | 11:18 to 11:47 | writing and checking of the first version | high |
 | 13:38 to 13:53 | second reading of the code | xhigh |
 | 13:53 to @@W1@@ | writing of Revision 1 | high |
-| @@W1@@ to @@W2@@ | each changed sentence compared with the code again | xhigh |
-| from @@W2@@ | last corrections, evidence files and package | high |
+| @@W1@@ to @@W2@@ | the changed sentences compared with the code again | xhigh |
+| @@W2@@ to @@W3@@ | corrections, evidence files | high |
+| @@W3@@ to @@W4@@ | the places that the check from @@W1@@ had left out (UN-01, UN-02, UN-05, UN-06, TS-05), compared with the code | xhigh |
+| from @@W4@@ | last corrections and package | high |
 
 Two kinds of work stood in the second row, and only the first of them belonged there:
 

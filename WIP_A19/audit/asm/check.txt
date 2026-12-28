@@ -9,7 +9,7 @@
 **Revision 1:**
 
 - **The code behind the findings, at xhigh:** read again in full (13:38 to 13:53 IST); what this changed stands in section 1.4.
-- **The changed sentences, at xhigh:** each was compared with the code again (13:58 to 14:00 IST). This corrected statements of the new text before it was sent, in XT-05, XT-11, XT-12, XT-17, XS-02, XS-07, UN-01, UN-06 and TS-03.
+- **The changed sentences, at xhigh:** they were compared with the code again (13:58 to 14:00 IST; the places left out then, 14:03 to 14:05 IST). This corrected statements of the new text before it was sent, in XT-05, XT-11, XT-12, XT-17, XS-02, XS-07, UN-01, UN-02 (d), UN-06 and TS-03.
 - **The counts:** the 5,295 tests, the 41 without a check, the four doubled pairs and the 13 absent names were counted again with the same result; the files that use `main.py` were counted for the first time and sorted by hand.
 - **Quotations and lines, by the scripts of passes 1 and 2:** @@NQ2@@ quotations of the intent-sources file, none missing; @@NC@@ line references, all exist.
 - **The STUDY's statements beside the corrected records:** two notes are wider (M-07, M-09) and two are new (M-13, M-14).

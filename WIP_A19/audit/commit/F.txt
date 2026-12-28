@@ -1,0 +1,23 @@
+F0 PASS: fresh clone of origin made in a new temporary folder (branch main)
+F1 PASS: HEAD = origin/main = d43b78f25596a541c0ff03a79845fb59db71ea06; tree e7a516d622e25f98e37b53129927fdc704b7c000; parent f472021b254e1d941c4a20a68494c3e22c691988
+   d43b78f2 2026-12-28 14:34:45 +0530 A19 AUDIT committed as DRAFT with its two evidence files
+   f472021b 2026-12-28 10:44:13 +0530 A19 STUDY committed as DRAFT with its eight evidence files
+   55ceb355 2026-12-27 18:32:19 +0530 A19 opened: Topic Completion Register and D-80
+   F2 numstat: 5	5	doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+   F2 numstat: 1261	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/A19_AUDIT_2026-12-28.md
+   F2 numstat: 702	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_AUDIT_COVERAGE_LEDGER_2026-12-28.md
+   F2 numstat: 115	0	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION/evidence/A19_AUDIT_INTENT_SOURCES_2026-12-28.md
+F2 PASS: git diff f472021b254e1d941c4a20a68494c3e22c691988 HEAD: sha256 1d4faf55f97fa4de, byte-identical to the reviewed diff
+   F3 file: TOPIC_COMPLETION_REGISTER_2026-11-04.md  3a32879df427142ace280d3c5e8978c76d0b1a50a3bc1972f2585ad8f9d4230c  390 lines  = built file
+   F3 file: A19_AUDIT_2026-12-28.md  07139a4aef3a126ee209830152795fa9e732e30b8f9b149ba617dc25b66b61fe  1261 lines  = built file
+   F3 file: A19_AUDIT_COVERAGE_LEDGER_2026-12-28.md  35deaa40021f33c0c6070da1ca9bf2a5199984502c0e1648ac7842487e6fa9bb  702 lines  = built file
+   F3 file: A19_AUDIT_INTENT_SOURCES_2026-12-28.md  22805a45c8ccd7298ea131b170aea275dc70ce858cc97cbcdb56d262d29b7cc1  115 lines  = built file
+   F3 unchanged register: AUDIT_FINDINGS_REGISTER_2026-11-06.md  2cf335ae69ee59707e04e85f7f0d913934118a0c1e93c8fd343e1e680679fa1d
+   F3 unchanged register: DECISION_REGISTER_2026-11-04.md  807e04469b25d56ff4bd131c5776dc8be62e90cd1930b315e1f5caef845ea27b
+   F3 unchanged register: OPEN_ISSUES_REGISTER_2026-11-05.md  7164b5dc07838d88b0ba40e0fa070a25c6ce37bb5139d8e37ae8c22e05cb54f0
+   F3 unchanged register: SOURCE_INVENTORY_2026-11-04.md  9f76c4d6dfd29210068731098b1d9450d6035c2648a203333d846278d8568e8f
+F3 PASS: exactly the 4 files changed, each equal to its built file; every other file unchanged
+F4 PASS: raw message = message file; ends with the Co-Authored-By line; no session link; author and committer identity = base commit's; signature header present: new 1, base 1
+F5 PASS: validator on the fresh clone: exit 0, 95 checks, PASS (0 failed); identical to the commit-time output except the repository path
+F6 PASS: fresh clone clean (no untracked or ignored files after the validator run); working clone HEAD = origin/main = d43b78f2, clean
+RESULT: PASS

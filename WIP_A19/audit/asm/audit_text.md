@@ -57,7 +57,7 @@ Two kinds of work stood in the second row, and only the first of them belonged t
 | Label widened to a second part | XT-05 (stuck signals in check G), XT-06 (alerts) |
 | A statement was wrong or too strong and is corrected | XT-12, XT-13, XS-01 (CT-105, CT-114), UN-01, UN-03 (seven tests, not six), UN-04, UN-05 (the sentence on a repair), UN-06, UN-07 (seven tests, not four), EE-01 |
 | The reason why the label is not given is corrected | XT-05 (C, D), XT-10, TS-02, EE-04, UN-02 |
-| Facts added | XT-01, XT-08, XT-09, XT-10, XT-16, XT-17, XS-07, XS-09, TS-01, TS-03, TS-05 |
+| Facts added | UN-02 (d), XT-01, XT-08, XT-09, XT-10, XT-16, XT-17, XS-07, XS-09, TS-01, TS-03, TS-05 |
 
 All other records were found as written, but for small changes of wording (RU-02, TS-04, XS-02).
 

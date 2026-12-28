@@ -1,0 +1,488 @@
+A19 AUDIT, REVISION 1: EVERY CHANGED LINE AGAINST THE FIRST VERSION (machine-made; '-' the old line, '+' the new line, '@@' the place)
+
+====================================================================================================
+A19_AUDIT_2026-12-28.md
+
+@@ -3 +3 @@
+-**Status:** DRAFT — the AUDIT of topic A19 (Document 04, section 4, step 6; D-80). Checked by Claude in separate passes; no independent helper checked it (D-80, D4; section 18.1). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
++**Status:** DRAFT — the AUDIT of topic A19 (Document 04, section 4, step 6; D-80). Revision 1. Checked by Claude in separate passes; no independent helper checked it (D-80, D4; section 18.1). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
+@@ -5 +5 @@
+-**Revision history:** First version, 28-Dec-2026: written by Claude alone after ChatGPT's PUSH VERIFIED of the A19 STUDY (28-Dec-2026, 11:04 IST) and checked by Claude in separate passes (section 18.1).
++**Revision history:** First version, 28-Dec-2026: written by Claude alone after ChatGPT's PUSH VERIFIED of the A19 STUDY (28-Dec-2026, 11:04 IST) and checked by Claude in separate passes (section 18.1). Revision 1, 28-Dec-2026, after ChatGPT's review of the first version (NOT PASS; two required and two minor points): UN-07 is no longer minor; section 1.4 states openly which analysis ran at the wrong effort, and what a second reading at the right effort changed; the reasons for seven files stand in the coverage ledger; XT-05 and XT-17 show their parts by letters. The first version was never committed.
+@@ -17 +17 @@
+-- Deeper than the STUDY at single places: where a point of the STUDY, a count or a doubt led to a unit test file that the STUDY had only listed, the test in question was read, and no more of the file. D-80 allows this for a contradiction, a critical path or a material risk. Section 2.2 of the coverage ledger names each file with its reason.
++- Deeper than the STUDY at single places: where a point of the STUDY, a count or a doubt led to a unit test file that the STUDY had only listed, the test in question was read, and no more of the file. D-80 (D2) allows this for a documented contradiction, a critical path or a material risk. It asks for the reason in the STUDY; because these places were read for the AUDIT, section 2.2 of the coverage ledger names each file with its reason. For one of them the reason is weak; it is marked OPEN FOR RAMA there and in section 15.5.
+@@ -33 +33,31 @@
+-Effort (Rama's rule: xhigh for auditing old code, high for everything else): xhigh was requested at the start of the AUDIT (28-Dec-2026, 11:04 IST) and high at 11:18 IST, when the reading of the code was finished and the writing began. While the records were written, the lines they name were read once more, and single new facts came from that reading (the counts in UN-02, the reports in XS-09, parts of XT-05 to XT-08); this ran after the request for high. The level that a program applies is not something Claude can prove.
++**Effort: the first version did not keep to the rule.** Rama's rule, recorded in D-80 (D4), asks for xhigh effort while the old code is audited and for high effort for everything else. What was requested on 28-Dec-2026:
++
++| Time (IST) | Work | Effort requested |
++|---|---|---|
++| 11:04 to 11:18 | reading of the code, units 1 to 8 | xhigh |
++| 11:18 to 11:47 | writing and checking of the first version | high |
++| 13:38 to 13:53 | second reading of the code | xhigh |
++| 13:53 to 13:58 | writing of Revision 1 | high |
++| 13:58 to 14:00 | the changed sentences compared with the code again | xhigh |
++| 14:00 to 14:03 | corrections, evidence files | high |
++| 14:03 to 14:05 | the places that the check from 13:58 had left out (UN-01, UN-02, UN-05, UN-06, TS-05), compared with the code | xhigh |
++| from 14:05 | last corrections and package | high |
++
++Two kinds of work stood in the second row, and only the first of them belonged there:
++
++- **Checking a citation:** a line was opened to compare it with a sentence that was already written. This gave no new fact.
++- **Further analysis of the code:** lines were read that gave a new fact, a new count or a new reading. This belonged at xhigh and ran after the request for high. Affected were EE-05 (the closing times), UN-02 (the number of copied rounding tests), XT-05 to XT-09, parts of XT-10 and XT-11, XT-16, XS-01 (the number of scenarios), XS-04, XS-07 (CT-135), XS-09, RU-30 with note M-01, and eleven inherited items (PI-007, PI-016, PI-029, PI-040, PI-041, PI-054, PI-055, PI-057, PI-061, PI-062, PI-069). The first version spoke of "single new facts" and named a part of these only; that was incomplete.
++
++**The second reading.** At xhigh, every place in the code that a finding names was read again, not only the affected ones; so were the eleven items, the 18 rows with code P, and the two counts of tests. It added no record and dropped none. It changed these:
++
++| Kind of change | Records |
++|---|---|
++| Label KNOWN DEFECT (provisional) given, for a named part only | XT-07 (the given date), XT-11 (the exit code of the refusal) |
++| Label widened to a second part | XT-05 (stuck signals in check G), XT-06 (alerts) |
++| A statement was wrong or too strong and is corrected | XT-12, XT-13, XS-01 (CT-105, CT-114), UN-01, UN-03 (seven tests, not six), UN-04, UN-05 (the sentence on a repair), UN-06, UN-07 (seven tests, not four), EE-01 |
++| The reason why the label is not given is corrected | XT-05 (C, D), XT-10, TS-02, EE-04, UN-02 |
++| Facts added | UN-02 (d), XT-01, XT-08, XT-09, XT-10, XT-16, XT-17, XS-07, XS-09, TS-01, TS-03, TS-05 |
++
++All other records were found as written, but for small changes of wording (RU-02, TS-04, XS-02).
++
++**Rama's direction on this deviation:** asked on a decision card on 28-Dec-2026, 13:38 IST, Rama chose "Read again at xhigh" (13:59 IST) and not one of the two other choices, to accept the work as it was or to repeat the whole reading. Claude had recommended this choice and had done the reading in the meantime. The level that a program applies is not something Claude can prove; the table states what was requested.
+@@ -39 +69 @@
+-- **Minor:** the case changes no result that a person would act on, and the test or tool still does what it is there for. **Latent:** the case needs an input, a setting or an event that no source shows.
++- **Minor:** the case changes no result that a person would act on, and the test or tool still does what it is there for. It is given three times (EE-06, UN-08, XT-13). **Latent:** the case needs an input, a setting or an event that no source shows.
+@@ -41 +71 @@
+-- **Result: KNOWN DEFECT (provisional) given 17** (GU-01, EE-05, XT-02, XT-03, XT-04, XT-05, XT-06, XT-09, XT-14, XT-15, XT-16, XS-01, XS-04, XS-05, XS-06, TS-01, TS-03); in four of them for a named part only (XT-05, XT-06, XT-09, TS-01). Contested: none. For every other ISSUE the record names the condition that fails.
++- **Result: KNOWN DEFECT (provisional) given 19** (GU-01, EE-05, XT-02, XT-03, XT-04, XT-05, XT-06, XT-07, XT-09, XT-11, XT-14, XT-15, XT-16, XS-01, XS-04, XS-05, XS-06, TS-01, TS-03); in six of them for a named part only (XT-05, XT-06, XT-07, XT-09, XT-11, TS-01), and the label then says nothing about the other parts. Contested: none. For every other ISSUE the record names the condition that fails.
+@@ -77 +107 @@
+-| Items of other topics (PI) | 98 | 30 looked at again, all found right as the STUDY has them; the others taken as the STUDY left them | coverage ledger, section 4 |
++| Items of other topics (PI) | 98 | 30 looked at again, all found right as the STUDY has them, but for one detail of PI-041 (note M-14); the others taken as the STUDY left them | coverage ledger, section 4 |
+@@ -98,0 +129 @@
++| Test files besides `test_main.py` that import `main.py` | 18: 15 run single functions of it, one runs its first steps, one reads its text, one compares constants | UN-06 |
+@@ -103 +134 @@
+-| Names of log files looked for, against the names that the logger writes | none in common | XT-09 |
++| Names of log files looked for, against the names that the logger writes | none in common | XT-09, XS-07 |
+@@ -108 +139 @@
+-The intent-sources file holds 94 rows with file, lines and quoted words; a script compared every quotation with the baseline (248 quotations, none missing).
++The intent-sources file holds 94 rows with file, lines and quoted words; a script compared every quotation with the baseline (249 quotations, none missing).
+@@ -140 +171 @@
+-- **Intended behaviour and source:** "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" (IS-015); run the full suite before any deploy (IS-001). That a program should enforce it is asked for nowhere. HISTORICAL.
++- **Intended behaviour and source:** "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" (IS-015); run the full suite before any deploy (IS-001). No source was found that asks for a program to enforce it. HISTORICAL.
+@@ -245 +276 @@
+-- **Actual behaviour:** FACT: `sim_kite.py` sets and gives prices and nothing else. The orders go to the real adapter in its paper mode, which reports a full fill of its own, and the order monitor is a stand-in. So sending an order to the broker, polling its state, a partial fill, a refusal by the broker's answer and the broker's margins are in no integration test but by a stand-in made in one test. The check for threads, the marker and the print after a failure do not exist.
++- **Actual behaviour:** FACT: `sim_kite.py` sets and gives prices and nothing else. The orders go to the real adapter in its paper mode, which reports a full fill of its own, and the order monitor is a stand-in. So sending an order to the broker, polling its state, a partial fill, a refusal by the broker's answer and the broker's margins are in the integration tests only through stand-ins that single tests make for themselves (`test_full_signal_flow.py`, and `test_hard_kill_flatten_chain.py` with a partial fill). The check for threads, the marker and the print after a failure do not exist.
+@@ -286 +317 @@
+-- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (d) fails, a comment in the test accepts it ("Report generation may fail in test env").
++- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: for the report (d) fails, a comment in the test accepts it ("Report generation may fail in test env"); for the refused order (b) fails, the status is compared whenever a trade row was written.
+@@ -339,3 +370,3 @@
+-- **Actual code path:** no check: `test_phase18_batch1.py` L22 (only `assert True`); `test_phase17_batch3.py` L15, L103 (only a printed line; the second is a postponed repair); `test_eod_squareoff.py` L885; `tests/core/test_config_validator.py` L141; `test_rate_limiter.py` L401; `test_fix135_shadow_engine.py` L198. Check only under a condition: `test_instrument_cache_integration.py` L141, L162, L201; `test_fix134_ws_reconnect.py` L111; `test_fix130_latency_tracking.py` L147; `test_position_sizer.py` L737; `test_step_executor.py` L552; `test_fix129_rejection_handling.py` L233, L274. The named code is not called: `test_risk_engine.py` L496; `test_interactive_startup.py` L257; `test_eod_squareoff.py` L907.
+-- **Actual behaviour:** FACT, counted with Python's syntax reader without the set-aside files: 41 tests hold no check of any kind, neither in themselves nor in a helper. Most say in their name that something does not raise an error, which running them does show. At least six promise a result (`…_logs_warning`, `…_warns_only`, `…_uses_normal_sleep`, `…_ignores_ticks`, and the two with a printed line). The conditional ones pass in silence when their condition is not met; `test_step_executor.py` L552 is named for a run in which all steps pass and accepts any text when a step refuses.
+-- **Evidence:** UT-S013, FI-S013; own count of this AUDIT (section 2.4); note M-04.
++- **Actual code path:** no check: `test_phase18_batch1.py` L22 (only `assert True`); `test_phase17_batch3.py` L15, L103 (only a printed line; the second is a postponed repair); `tests/core/test_config_validator.py` L141; `test_rate_limiter.py` L401; `test_fix135_shadow_engine.py` L198. Check only under a condition: `test_instrument_cache_integration.py` L162, L201; `test_fix134_ws_reconnect.py` L111 (one of its three checks); `test_fix130_latency_tracking.py` L147; `test_position_sizer.py` L737; `test_step_executor.py` L552; `test_fix129_rejection_handling.py` L233, L274. Accepts either result: `test_instrument_cache_integration.py` L141; `test_fix130_strategy_governor.py` L124 (`or True`, beside a real check). The named code is not called: `test_risk_engine.py` L496; `test_interactive_startup.py` L257; `test_eod_squareoff.py` L885, L907 beside `orders/eod_squareoff.py` L174-189.
++- **Actual behaviour:** FACT, counted with Python's syntax reader without the set-aside files: 41 tests hold no check of any kind, neither in themselves nor in a helper. Most say in their name that something does not raise an error, which running them does show. At least six promise a result (`…_logs_warning`, `…_warns_only`, `…_uses_normal_sleep`, `…_ignores_ticks`, and the two with a printed line). The conditional ones pass in silence when their condition is not met; `test_step_executor.py` L552 is named for a run in which all steps pass and accepts any text when a step refuses. The two tests of the square-off build the object only; the check that they name was moved by the repair H-7 into a later step, which they do not call. The case after 15:30 has a second test (L1130-1186); for the warning none was found.
++- **Evidence:** UT-S013, FI-S013; own count of this AUDIT (section 2.4) and own reading (second reading, section 1.4); note M-04.
+@@ -343 +374 @@
+-- **Severity or impact:** the number of passing tests is higher than the number of behaviours shown; two repairs (FIX-079, FIX-082) count as tested and are not.
++- **Severity or impact:** the number of passing tests is higher than the number of behaviours shown; two repairs (FIX-079, FIX-083) have only a named test that checks nothing. A third such test stands for a repair that was postponed (FIX-082).
+@@ -347 +378 @@
+-#### UN-02 — At least 20 tests run a copy of the production code that stands in the test, one of them a copy of a rule that production no longer has (ISSUE)
++#### UN-02 — At least 20 tests run a copy of the production code that stands in the test, nine of them a copy of a function that production no longer has (ISSUE)
+@@ -352,2 +383,2 @@
+-- **Actual code path:** `test_webhook_receiver.py` L914, L1338, L1373 beside `signals/webhook_receiver.py` L1193-1198; `test_instrument_cache_integration.py` L219-354 beside `orders/order_placer.py` L928-930; `test_fix128_daily_loss_sequence.py` L28-73 beside `main.py` L756-817; `test_paper_product_fidelity.py` L156-166.
+-- **Actual behaviour:** FACT: (a) three tests of the receiver's clean-up run a loop written in the test; the first puts a plain number where the real loop reads a field of a record, so the real loop would raise an error on the test's own data. (b) Nine tests round a price with a class whose text says "Copied verbatim from orders/order_placer.py"; that function was removed from there and the rounding is done in the adapter. (c) Eight tests of the reaction to the daily loss run a copy of the function in `main.py`; the copy has today's order of steps. (d) One file filters positions with a copy and says so; the real filter is tested elsewhere.
++- **Actual code path:** `test_webhook_receiver.py` L914, L1338, L1373 beside `signals/webhook_receiver.py` L1193-1198; `test_instrument_cache_integration.py` L219-354 beside `orders/order_placer.py` L928-930; `test_fix128_daily_loss_sequence.py` L28-73 beside `main.py` L756-817; `test_paper_product_fidelity.py` L156-166, L229 beside `orders/eod_squareoff.py` L1078-1086.
++- **Actual behaviour:** FACT: (a) three tests of the receiver's clean-up run a loop written in the test; the first puts a plain number where the real loop reads a field of a record, so the real loop would raise an error on the test's own data. (b) Nine tests round a price with a class whose text says "Copied verbatim from orders/order_placer.py"; that function was removed from there and the rounding is done in the adapter. (c) Eight tests of the reaction to the daily loss run a copy of the function in `main.py`; the copy has today's order of steps. (d) One file filters positions with a copy and says so ("verbatim"); the copy names the two products itself, while the program now takes them from a shared constant with the same two. The real filter runs in another test of the same file (L229).
+@@ -355 +386 @@
+-- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (d) fails for (c) and (d), whose texts state the copy; (a) fails for the others.
++- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step compares the copy with the program. All four texts say that a copy is run.
+@@ -360 +391 @@
+-#### UN-03 — Six tests that are named as a comparison of paper and live run the same code twice, or accept a result from one mode alone (ISSUE)
++#### UN-03 — Seven tests in six files that are named as a comparison of paper and live run the same code twice, or accept a result from one mode alone (ISSUE)
+@@ -366 +397 @@
+-- **Actual behaviour:** FACT: the mode is only a label on an object, a loop variable that is not used, or the same call made twice. The last one asks for at least two calls and would accept both from one mode.
++- **Actual behaviour:** FACT: in four of the seven the mode is a label on the object; they would notice a later branch on this label, not a difference of the parts that paper and live use. In one it is a loop variable that is not used, and one makes the same call twice. The last asks for at least two calls and would accept both from one mode.
+@@ -368 +399 @@
+-- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step compares two modes.
++- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (a) fails, no step compares the parts of the two modes.
+@@ -378,2 +409,2 @@
+-- **Actual code path:** `test_mis_squareoff_restore_and_settle.py` L53-60 with `core/state_store.py` L1739-1745; `test_startup_checks.py` L896; `test_sr_v2_monitor.py` L17; `test_eod_squareoff.py` L1313; the rows with code S in the comparison of the STUDY.
+-- **Actual behaviour:** FACT, four of the STUDY's five cases read again here: the row of the square-off test carries three fields (side, order type, variety) that the real query does not return; the holiday list holds text where the program holds dates; the clock of the zone monitor has no time zone; a short position is given with a positive quantity. In each case the test passes beside a finding of a closed topic. Only 153 of 1,409 mock objects accept real names only.
++- **Actual code path:** `test_mis_squareoff_restore_and_settle.py` L53-60 with `core/state_store.py` L1739-1745 and `orders/mis_autosquareoff.py` L995, L1037-1044; `test_startup_checks.py` L896; `test_sr_v2_monitor.py` L17; `test_eod_squareoff.py` L1313; the rows with code S in the comparison of the STUDY.
++- **Actual behaviour:** FACT, four of the STUDY's five cases read again here: the row of the square-off test carries five fields (trade number, side, order type, product, variety) that the real query does not return, and the restoring step reads four of them; the holiday list holds text where the program holds dates; the clock of the zone monitor has no time zone; a short position is given with a positive quantity. In each case the test passes beside a finding of a closed topic. Only 153 of 1,409 mock objects accept real names only.
+@@ -386 +417 @@
+-#### UN-05 — At least 15 findings of the closed topics are asserted as right by a test, so a repair would first make a test fail (ISSUE)
++#### UN-05 — At least 15 findings of the closed topics have a test that asserts the reported behaviour, or a part of it, as right (ISSUE)
+@@ -392 +423 @@
+-- **Actual behaviour:** INTERPRETATION, all 18 read again at the test: for 15 a change of the reported behaviour itself makes the test fail. For three this is not sure: TF-035 (the test fixes the text of the alert, not the pause), TF-048 (rows without a product, so a repair that looks at the product may leave it green) and TF-055 (a list of trade states, which a repair may leave as it is).
++- **Actual behaviour:** INTERPRETATION, all 18 read again at the test: in 15 the test asserts the reported behaviour, or a part of it, as right. Three stand only beside it: TF-035 (the test fixes the text of the alert, not the pause), TF-048 (rows without a product) and TF-055 (a list of trade states). Whether a repair would make one of the 15 fail depends on the place of the repair. It does when the asserted value itself changes; a repair at another place would leave the test green in several rows, for example a new log line (TF-008), a repair in the placer (TF-009), a new read of the position after the cancel (TF-066) or callers that hand over a band of prices (TF-077).
+@@ -395 +426 @@
+-- **Severity or impact:** whoever takes these tests as the wanted behaviour copies the fault. It does not change the classification of any finding.
++- **Severity or impact:** whoever takes these tests as the wanted behaviour copies the fault; and a green run after a repair does not show that the repair is seen by a test. It does not change the classification of any finding.
+@@ -404,3 +435,3 @@
+-- **Actual code path:** `test_main.py` (whole); the rows with code W in the comparison (TF-052, TF-082 to TF-084, TF-094, TF-107, TF-108, TF-110, TF-112, TF-116); the tests that read the text of `main.py`: `test_s4_webhook_degrade.py` L37, L108; `test_zerodha_adapter.py` L844, L2121; `test_config_auditor.py` L225; `test_q9_post_restart_capital_wired.py` L667, L690; `test_mc1_live_seed_rehydrate.py` L431; `test_q9_live_seed_mc1_wired.py` L395; `test_q9_sizing_floors_caps_wired.py` L908.
+-- **Actual behaviour:** FACT: `test_main.py` runs the start with nearly all classes replaced, so it sees the order of steps and the exit codes, not what is handed over. The integration tests build the parts themselves. What exists of the wanted kind is a small group of tests that look for words in the text of `main.py`. They fail when a line is removed and do not run it. Ten findings of the closed topics are of this kind: the part works by itself, and the program does not call it or feed it.
+-- **Evidence:** UT-S016, UT-S018, IT-S004; RN-S016.
++- **Actual code path:** `test_main.py` (whole); the rows with code W in the comparison (TF-052, TF-082 to TF-084, TF-094, TF-107, TF-108, TF-110, TF-112, TF-116); the tests that read the text of `main.py`: `test_s4_webhook_degrade.py` L37, L108; `test_zerodha_adapter.py` L844, L2121; `test_config_auditor.py` L225; `test_q9_post_restart_capital_wired.py` L667, L690; `test_mc1_live_seed_rehydrate.py` L431; `test_q9_live_seed_mc1_wired.py` L395; `test_q9_sizing_floors_caps_wired.py` L908; `test_alert_delivery_phase1.py` L142, L154, L164; tests that run single functions of `main.py`, for example `test_e4_event_loop_safety.py` L339-372, `test_kill_alerts_delivery_carveout.py` L93-101, `test_mc8_async_hardkill.py` L573-602.
++- **Actual behaviour:** FACT: `test_main.py` runs the start with nearly all classes replaced, so it sees the order of steps and the exit codes, not what is handed over. The integration tests build the parts themselves. What exists of the wanted kind is a small group of tests that look for words in the text of `main.py`; they fail when a line is removed and do not run it. Besides `test_main.py`, 15 test files run single functions of `main.py` (the order of the stop, callbacks, the starting capital, threads) with parts that the test hands over, so they do not show what `main()` itself hands over; one more (`test_interactive_startup.py`) runs the first steps of the start, with the questions to the person. For the reaction to the daily loss no test runs the real function. Ten findings of the closed topics are of this kind: the part works by itself, and the program does not call it or feed it.
++- **Evidence:** UT-S016, UT-S018, IT-S004; RN-S016; own count (section 2.4).
+@@ -412 +443 @@
+-#### UN-07 — Four tests depend on the time of day at which they run (ISSUE, minor)
++#### UN-07 — Seven tests depend on the time of day at which they run (ISSUE)
+@@ -417,2 +448,2 @@
+-- **Actual code path:** `test_fix128_circuit_breaker.py` L277-292, L294-310; `test_fix128_token_monitor.py` L190-199; `test_webhook_receiver.py` L755-800.
+-- **Actual behaviour:** FACT: the first two use the limits 23:59 and 00:01 against the real clock, so they fail in the last and in the first minute of a day; the third checks nothing after 23:58; the fourth uses two real times 90 seconds apart and accepts either result when they fall into two slots of five minutes, which by calculation happens in 30 % of the runs.
++- **Actual code path:** `test_fix128_circuit_breaker.py` L277-292, L294-310, L312-328, L330-347; `test_fix128_token_monitor.py` L181-188, L190-199; `core/market_windows.py` L263-266; `test_webhook_receiver.py` L755-800.
++- **Actual behaviour:** FACT: the four tests of the first file use the limits 23:59 or 00:01 against the real clock, so one fails in the last minute of a day and three in the first. Of the two tests of the token monitor one fails after 23:59:00, and the other checks nothing from 23:58 on. The seventh, on a signal that is sent twice, uses two real times 90 seconds apart and accepts either result when they fall into two slots of five minutes, which by calculation happens in 30 % of the runs.
+@@ -420,2 +451,2 @@
+-- **Result and classification:** ISSUE, minor. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, comments in the tests and IS-002 accept the dependence.
+-- **Severity or impact:** minor: two minutes a day, and one test that is silent in about a third of the runs.
++- **Result and classification:** ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, comments in the tests and IS-002 accept the dependence.
++- **Severity or impact:** the result of the run is read by the person who decides on a deploy (IS-002, IS-015). In two minutes of a day new names stand beside the list of accepted failures. In about a third of the runs the test of the repeated signal is green and has shown nothing about it, so a repeated signal that is let through could pass. Not minor: both can change what that person decides.
+@@ -472,2 +503,2 @@
+-- **Actual code path:** `scenario_runner.py` L163-170, L193-207, L247-250, L276-306.
+-- **Actual behaviour:** FACT: the list `assertions` (82 lines in the 31 scenarios) is printed in a dry run and never read in a real one. The two snapshots are made and not compared. The verdict uses the state of the steps and the check of the invariants. The step for a web check does not compare the returned code with the expected one; a manual step without a terminal counts as done; an unknown action is no failure. Of the seven classes of the framework the runner can give three.
++- **Actual code path:** `scenario_runner.py` L102-110, L163-170, L172-181, L193-207, L226-228, L247-250, L276-306.
++- **Actual behaviour:** FACT: the list `assertions` (82 lines in the 31 scenarios) is printed in a dry run and never read in a real one. The two snapshots are made and not compared. The verdict uses the state of the steps and the check of the invariants. The step for a web check does not compare the returned code with the expected one; a manual step without a terminal counts as done; an unknown action is no failure. The exit codes of the snapshot, network and clean-up programs that the runner calls are not looked at. Of the seven classes of the framework the runner can give three after a run, and a fourth, CANNOT_TEST, when the scenario file is missing; that one is not saved as a result.
+@@ -519 +550 @@
+-#### XT-05 — The checker of the eight invariants cannot find a fault for A, C and D, and looks at a part only of B, E, F, G and H (ISSUE; KNOWN DEFECT (provisional), for check A only)
++#### XT-05 — The checker of the eight invariants cannot find a fault for A, C and D, and looks at a part only of B, E, F, G and H (ISSUE; KNOWN DEFECT (provisional), for check A and for the look for stuck signals in check G only)
+@@ -523,6 +554,15 @@
+-- **Intended behaviour and source:** the eight invariants: capital rebuilt from the database must agree, orders and positions must agree with the broker (IS-052); legal states, a full chain with target order and release, no dead threads, recovery on every start (IS-053). HISTORICAL.
+-- **Actual code path:** `invariant_checker.py` L21-89 (A), L92-134 (B), L137-165 (C, D), L168-198 (E), L201-263 (F), L266-308 (G), L311-340 (H).
+-- **Actual behaviour:** FACT: (A) the available money is calculated as total less used less reserved, and then the four are asked to add up; that holds for any numbers. What the ledger gives is printed beside it and not compared. Without a row in the capital table A always fails. (B) a list of end states stands in the code and is not used, so an unknown state counts as accounted for. (C, D) always PASS; the text of the answer says that the comparison "requires running system". (E) looks for two patterns; the result of a third query is not used. (F) does not ask for the target order nor for the release after a close. (G) does not look at threads. (H) asks for a recovery event only after a start that is marked as a crash, and passes when there is no start at all.
+-- **Evidence:** CR-T03, CR-S015.
+-- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for check A only. FACT. For A: (a) the comparison exists; (b) it can never find a difference; (c) a difference in capital is what it is for; (d) IS-052 wants the comparison with the rebuilt value. For C and D (d) fails, the answer states its limit; for the others (a) fails.
+-- **Severity or impact:** "Capital balanced" says nothing about the money. Three of eight checks give the same answer whatever happened.
++- **Intended behaviour and source:** the eight invariants: capital rebuilt from the database must agree, orders and positions must agree with the broker (IS-052); legal states, a full chain with target order and release, no symbol stuck in IN_PROCESS, no dead threads, recovery on every start (IS-053). HISTORICAL.
++- **Actual code path:** `invariant_checker.py` L21-89 (A), L92-134 (B), L137-165 (C, D), L168-198 (E), L201-263 (F), L266-308 (G), L311-340 (H), L410-411 (`--quick`); `signals/webhook_receiver.py` L935; `signals/signal_processor.py` L897, L2034, L2393; `scripts/eod_cleanup.py` L110-112.
++- **Actual behaviour:** FACT, one letter for each check, so that each can be treated by itself:
++  - **A (capital).** The available money is calculated as total less used less reserved, and then the four are asked to add up; that holds for any numbers. What the ledger gives is printed beside it and not compared. Without a row in the capital table A always fails.
++  - **B (every signal accounted for).** A list of end states stands in the code and is not used, so an unknown state counts as accounted for. The list of open states holds IN_PROCESS and not PROCESSING.
++  - **C (orders against the broker).** Always PASS; the text of the answer says that the comparison "requires running system".
++  - **D (positions against the broker).** Always PASS, with the same words.
++  - **E (legal states).** Looks for two patterns; the result of a third query is not used.
++  - **F (full chain).** Does not ask for the target order nor for the release after a close.
++  - **G (nothing left over).** Asks for signals that stand in IN_PROCESS in the table. The program never writes this state there: the receiver only answers with it, the processor writes PROCESSING, and a comment in the clean-up program calls it a status that the pipeline never stores. The framework means a list in the program's memory, which this tool cannot see. So a stuck signal is never found. Threads are not looked at.
++  - **H (recovery).** Asks for a recovery event only after a start that is marked as a crash, and passes when there is no start at all.
++  - **The switch `--quick`** runs A, C and D only, the three that cannot find a fault. It is the runner's check before a scenario (XS-02).
++- **Evidence:** CR-T03, CR-S015; own reading of the written states (second reading, section 1.4).
++- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for check A and for the look for stuck signals in check G only. FACT. For A: (a) the comparison exists; (b) it can never find a difference; (c) a difference in capital is what it is for; (d) IS-052 wants the comparison with the rebuilt value. For the stuck signals in G: (a) the query exists; (b) it asks for a state that no row ever has; (c) a stuck symbol is a case that the framework names; (d) the framework wants it reported. The label stands for no other check: for C and D (a) fails, no step compares with the broker, and the answer states this limit; for B, E, F, H, the threads in G and the switch (a) fails, no step looks at what is missing.
++- **Severity or impact:** "Capital balanced" says nothing about the money. Three of eight checks give the same answer whatever happened, but for a missing capital row. A signal that hangs in the processor is reported by no check, unless it still holds a reservation of money.
+@@ -532 +572 @@
+-#### XT-06 — The "exactly once" check looks at other hours than the ones it is given, cannot find a signal processed twice, and calls a failed query clean (ISSUE; KNOWN DEFECT (provisional), for the time window only)
++#### XT-06 — The "exactly once" check looks at other hours than the ones it is given, cannot find a signal processed twice, and calls a failed query clean (ISSUE; KNOWN DEFECT (provisional), for the time window and the alerts only)
+@@ -537,2 +577,2 @@
+-- **Actual code path:** `exactly_once_verifier.py` L16-30, L33-43, L130-144.
+-- **Actual behaviour:** FACT: (a) the window is compared with `time(…)` of the stored time. The stored times carry the Indian offset, and SQLite turns such a time into UTC, so the window 09:30 to 10:00 finds what happened from 15:00 to 15:30. The day is worked out and not used, so all days are taken. (b) Signals are counted by their number, which is the key of the table and so can stand once only. (c) The query for alerts reads a table that no program fills, and every error of it counts as clean. The checks for reservation, commit, release and order do compare.
++- **Actual code path:** `exactly_once_verifier.py` L16-30, L33-43, L130-144; `core/schema.sql` L862-865.
++- **Actual behaviour:** FACT: (a) the window is compared with `time(…)` of the stored time. The stored times carry the Indian offset, and SQLite turns such a time into UTC, so the window 09:30 to 10:00 finds what happened from 15:00 to 15:30. The day is worked out and not used, so all days are taken. (b) Signals are counted by their number, which is the key of the table and so can stand once only. (c) The query for alerts reads the table `telegram_alerts`, in which the table definitions want a row for every attempt to send; no program writes one (A03 H-14), so the answer is always clean, and every error of the query counts as clean too. The checks for reservation, commit, release and order do compare.
+@@ -540,2 +580,2 @@
+-- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the time window only. FACT; INTERPRETATION (rules of SQLite). For the window: (a) it is a switch of the tool; (b) it is shifted every time; (c) the framework gives it as the command; (d) nothing wants other hours. For the signals (b) fails, a second processing that reserves or orders again is found by the other checks; for the alerts (c) fails, the table is empty by design of the program.
+-- **Severity or impact:** a check with a window can end CLEAN beside a double order inside the window.
++- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the time window and the alerts only. FACT; INTERPRETATION (rules of SQLite). For the window: (a) it is a switch of the tool; (b) it is shifted every time; (c) the framework gives it as the command; (d) nothing wants other hours. For the alerts: (a) the query exists; (b) it finds no row in any run; (c) alerts sent once are one of the four things that the framework names; (d) the framework and the table definitions both want the attempts to be there. For the signals (b) fails, a second processing that reserves or orders again is found by the other checks.
++- **Severity or impact:** a check with a window can end CLEAN beside a double order inside the window; a doubled alert is never found.
+@@ -545 +585 @@
+-#### XT-07 — The validator of states looks at no change of state, ignores a given date and lacks states that the program writes (ISSUE)
++#### XT-07 — The validator of states looks at no change of state, ignores a given date and lacks states that the program writes (ISSUE; KNOWN DEFECT (provisional), for the given date only)
+@@ -550,2 +590,2 @@
+-- **Actual code path:** `state_machine_validator.py` L15-113, L116-160, L244.
+-- **Actual behaviour:** FACT: full tables of legal changes stand in the file, but the check asks only whether the present state is one of the names; no stored history of a row is read. It adds a few combinations that must not stand together. The help offers "'today' or YYYY-MM-DD"; a date has no effect and all rows are taken, which is wider, not narrower. Names that the program writes and the list lacks (for example QUEUE_FULL, PLACEMENT_FAILED) are reported as violations.
++- **Actual code path:** `state_machine_validator.py` L15-113, L116-160, L244; `signals/signal_processor.py` L435-437.
++- **Actual behaviour:** FACT: full tables of legal changes stand in the file, but the check asks only whether the present state is one of the names; no stored history of a row is read. It adds a few combinations that must not stand together. The help offers "'today' or YYYY-MM-DD"; only the word "today" has an effect, and with a date all rows of all days are taken. Names that the program writes and the list lacks (for example QUEUE_FULL, PLACEMENT_FAILED and the bare REJECTED) are reported as violations.
+@@ -553,2 +593,2 @@
+-- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: for the changes (a) fails, no step reads one; for the date all four hold in the letter, but the outcome is a wider check than asked and no wrong "clean", so no label is given.
+-- **Severity or impact:** "CLEAN" says that the present states are known names, not that no illegal change happened. False alarms are possible with newer states.
++- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the given date only. FACT. For the date: (a) the switch is read and offered; (b) a date never narrows the rows; (c) the help names the case; (d) nothing says that a date should do nothing. The same kind as the switch `--force` in XT-03. For the changes of state (a) fails, no step reads one; for the missing names (a) fails, no step compares the list with the program.
++- **Severity or impact:** "CLEAN" says that the present states are known names, not that no illegal change happened. False alarms are possible with newer states, and with a date also from other days.
+@@ -563,2 +603,2 @@
+-- **Actual code path:** `idempotency_tester.py` L35-50, L81-113, L150-153.
+-- **Actual behaviour:** FACT: the numbers of signals by state are stored and never compared. The capital is compared only when the table has its row; without it two empty values are equal. The clean-up between two runs works on the scratch file, while the state is read from the live database, so the second run does not start from the state of the first.
++- **Actual code path:** `idempotency_tester.py` L35-50, L81-113, L129-130, L150-153.
++- **Actual behaviour:** FACT: the numbers of signals by state are stored and never compared. The capital is compared only when the table has its row; without it two empty values are equal. The clean-up between two runs works on the scratch file, while the state is read from the live database, so the second run does not start from the state of the first. A run that failed is only printed and does not change the answer IDEMPOTENT; with one run nothing is compared.
+@@ -579 +619 @@
+-- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the source `logs` only. FACT. For it: (a) the search exists; (b) it finds nothing at the baseline; (c) the framework names this source; (d) nothing accepts it. For the comparison and the broker (a) fails.
++- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the source `logs` only. FACT. For it: (a) the search exists; (b) it finds nothing at the baseline; (c) the framework names this source; (d) nothing accepts it. For the comparison (a) fails, no step compares a value; for the broker (a) fails, no step rebuilds from it, and the tool says so itself.
+@@ -589,2 +629,2 @@
+-- **Actual code path:** `network_controller.py` L106-125, L208-209, L229-230, L243-251.
+-- **Actual behaviour:** FACT: with `--manual` a block has no time limit and ends when a person stops the program; `--latency` adds a delay that ends only by a further command. The clean-up at the end of the program is registered for every call, `--status` included, so a second call lifts the blocks of the first. When a rule cannot be deleted, the loop that deletes them does not end. INTERPRETATION: a process that is killed leaves its block in force.
++- **Actual code path:** `network_controller.py` L106-125, L208-209, L229-230, L243-251; `scenario_runner.py` L172-181.
++- **Actual behaviour:** FACT: with `--manual` a block has no time limit and ends when a person stops the program; `--latency` adds a delay that ends only by a further command. The clean-up at the end of the program is registered for every call, `--status` included, so a second call lifts the blocks of the first. When a rule cannot be deleted, the loop that deletes them does not end. The runner has a step `network_block`; it waits until the block has ended, so nothing could be tried during it, and no scenario uses it. INTERPRETATION: a process that is killed leaves its block in force.
+@@ -592 +632 @@
+-- **Result and classification:** ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (d) fails, the two options are meant as they are by the tool's own help.
++- **Result and classification:** ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: for `--manual` and `--latency` (d) fails, the two options are meant as they are by the tool's own help; for the second call and `--status` (a) fails, no step asks whose block it lifts.
+@@ -597 +637 @@
+-#### XT-11 — The clean-up tool reports success to its caller when it refuses or is blocked, and its strongest mode restarts the real service while it cleans the scratch file (ISSUE)
++#### XT-11 — The clean-up tool reports success to its caller when it refuses or is blocked, and its strongest mode restarts the real service while it cleans the scratch file (ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal only)
+@@ -601,3 +641,3 @@
+-- **Intended behaviour and source:** refuse the live system "LOUDLY" (IS-075); restart in the mode `--nuclear`, invariant A after each clean-up (IS-058); refuse when the system is active, or ask for `--force` (IS-068). HISTORICAL.
+-- **Actual code path:** `cleanup.py` L65-76, L127-135, L203-244, L259-287.
+-- **Actual behaviour:** FACT: `main()` returns 2 after a refusal, but the file calls it without handing the value to the system, so the exit code is 0; "BLOCKED" ends with 0 too. The look for open positions reads the scratch file, not the live system, yet `--nuclear` then restarts the real service without a question about real positions. The check after the clean-up reads the live database, which the clean-up did not touch.
++- **Intended behaviour and source:** refuse the live system "LOUDLY" (IS-075), and in the head of the file: "a cleanup that reports success while the live system is untouched is worse than one that stops" (L13-17); restart in the mode `--nuclear`, invariant A after each clean-up (IS-058); refuse when the system is active, or ask for `--force` (IS-068). HISTORICAL.
++- **Actual code path:** `cleanup.py` L13-17, L65-76, L80-85, L127-135, L203-244, L259-287.
++- **Actual behaviour:** FACT: `main()` returns 2 after a refusal, but the file calls it without handing the value to the system, so the exit code is 0; "BLOCKED" ends with 0 too. The look for open positions reads the scratch file, not the live system, yet `--nuclear` with `--force` then restarts the real service without a question about real positions. The check after the clean-up reads the live database, which the clean-up did not touch. The mode `--soft` deletes signals in the states ACCEPTED and IN_PROCESS, not those in PROCESSING, the state that is really written (XT-05, G).
+@@ -605,2 +645,2 @@
+-- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (d) fails for the refusal, which is printed as wanted; for the rest (a) fails, no step looks at the live positions.
+-- **Severity or impact:** a program that calls the tool cannot tell a refusal from a success. A restart with open positions is possible with one switch.
++- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal only. FACT. For it: (a) the program sets the code 2 for a refusal; (b) the last line of the file drops it every time; (c) refusing the live system is the case it was made for; (d) the head and IS-075 want a loud stop, and no source wants success. For the word "BLOCKED", the live positions, the check afterwards and the state (a) fails, no step handles them.
++- **Severity or impact:** a program that calls the tool cannot tell a refusal from a success. A restart with open positions is possible with `--nuclear --force`, and nothing asks for them.
+@@ -615,2 +655,2 @@
+-- **Actual code path:** `crash_test_reporter.py` L43-61, L162-167, L173-192.
+-- **Actual behaviour:** FACT: "All clear — proceed to next day" follows when no result says FAIL and none holds a failed invariant; the planned scenarios without a result are not named. A result file that cannot be read is passed over. The day is stored as completed with any number of results, also none.
++- **Actual code path:** `crash_test_reporter.py` L43-61, L104-105, L162-167, L173-192, L211-215; `scenario_runner.py` L291-294.
++- **Actual behaviour:** FACT: "All clear — proceed to next day" follows when no result says FAIL and none holds a failed invariant; the planned scenarios without a result are not named. A result file that cannot be read is passed over. From one result on the day is stored as completed; without any result the program ends before the report. When the runner could not read the answer of the checker, the result holds the word ERROR, which is not FAIL; it is not listed, and "All clear" can follow.
+@@ -628,2 +668,2 @@
+-- **Actual code path:** `resource_monitor.py` L91-105, L167-190.
+-- **Actual behaviour:** FACT: the memory is that of the machine and not of the trading program, so any other program can raise the alarm. A single thread more than in the first sample gives THREAD_LEAK every second. Without the package `psutil`, which no requirements file names, the values stay at -1 and the run goes on.
++- **Actual code path:** `resource_monitor.py` L91-134, L167-190.
++- **Actual behaviour:** FACT: the memory is that of the machine and not of the trading program, so any other program can raise the alarm. A single thread more than in the first sample gives THREAD_LEAK every second. Without the package `psutil`, which no requirements file names, the values for processor load, disk, swap and connections stay at -1 and the run goes on; on Linux memory, threads and open files are then read from the system's own files.
+@@ -668 +708 @@
+-- **Actual behaviour:** FACT: the scratch database is made from the table definitions and holds no capital row, so the test prints SKIP and ends with success, which the runner takes for a passed step. With a row, it would spoil the scratch file and then ask the checker, which reads the live database; and check A cannot find a wrong amount anyway (XT-05). No signal is sent and no kill is looked at; a note in the file says that the full test needs the running system.
++- **Actual behaviour:** FACT: the scratch database is made from the table definitions and holds no capital row, so the test prints SKIP and ends with success, which the runner takes for a passed step. With a row, it would spoil the scratch file and then ask the checker, which reads the live database; and check A cannot find a wrong amount anyway (XT-05). When the live capital table is empty, check A fails for the missing row, and the test then prints that the spoiled record was detected: a pass for a wrong reason. No signal is sent and no kill is looked at; a note in the file says that the full test needs the running system.
+@@ -680,4 +720,12 @@
+-- **Actual code path:** `ct_day2_isolated.py` L114, L146, L184-185; `ct_day3_isolated.py` L108-118, L138-145; `ct_day3_isolated_batch2.py` L109-128, L156-168; `test_fund_manager_edges.py` L24-47, L103-110; `test_kill_switch_edges.py` L66-73; `test_position_sizer_edges.py` L26-42, L100-109; `ct145_rapid_crash.py` L92-110; `ct156_158_forensics.sh` L18-31.
+-- **Actual behaviour:** FACT: four checks are the word True. For two loss limits the test works out the breach and sets the kill switch itself, then asks whether it is set. For the clock the stand-in is told to raise the error that is then found; for the capital rule the test calls the hard kill itself. The tool for the money manager gives PASS for every result but an unexpected error, an accepted reservation of a negative quantity included, and its double release returns a fixed False. The tool for the kill switch would give PASS for the text "BUG: no error on resume when INACTIVE". The sizer's tool gives PASS for every error but a division by zero. The test of three crashes in a row gives no verdict. The script with the three last checks sends each to `tail`, which hides its exit code although the script is set to stop on errors.
+-- **Evidence:** CR-T17 to CR-T21, CR-T26 to CR-T28.
+-- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (a) fails, these checks have no step that could find the wrong case.
++- **Actual code path:** `ct_day2_isolated.py` L114, L146, L184-185; `ct_day3_isolated.py` L108-118, L138-145, L169-170, L202, L323, L380; `ct_day3_isolated_batch2.py` L109-128, L156-168, L216, L261; `test_fund_manager_edges.py` L24-47, L103-110; `test_kill_switch_edges.py` L66-73; `test_position_sizer_edges.py` L26-42, L100-109; `ct145_rapid_crash.py` L92-110; `ct156_158_forensics.sh` L18-31.
++- **Actual behaviour:** FACT, one letter for each file, so that each can be treated by itself:
++  - **a. `ct_day2_isolated.py`.** Four checks are the word True.
++  - **b. `ct_day3_isolated.py`.** For two loss limits the test works out the breach and sets the kill switch itself, then asks whether it is set. Five more checks are constants that repeat what the test has set up.
++  - **c. `ct_day3_isolated_batch2.py`.** For the clock the stand-in is told to raise the error that is then found; for the capital rule the test calls the hard kill itself. Two more checks are constants of the same kind.
++  - **d. `test_fund_manager_edges.py`.** Gives PASS for every result but an unexpected error, an accepted reservation of a negative quantity included. Its double release returns a fixed False, and a failed reservation before it counts as PASS too.
++  - **e. `test_kill_switch_edges.py`.** None of the five cases compares a state; they print it. It would give PASS for the text "BUG: no error on resume when INACTIVE".
++  - **f. `test_position_sizer_edges.py`.** Gives PASS for every error but a division by zero, and for every quantity that is not negative.
++  - **g. `ct145_rapid_crash.py`.** The test of three crashes in a row gives no verdict. Its look for doubled signals counts the key of the table, which is never doubled, and its count of the starts of the last ten minutes takes all starts of the day, because the two times are written in different forms.
++  - **h. `ct156_158_forensics.sh`.** Sends each check to `tail`, which hides its exit code although the script is set to stop on errors. The part named "Report integrity cross-check" runs two other checkers and looks at no report.
++- **Evidence:** CR-T17 to CR-T21, CR-T26 to CR-T28; own reading (second reading, section 1.4).
++- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: for every letter (a) fails, these checks have no step that could find the wrong case.
+@@ -710,3 +758,3 @@
+-- **Actual code path:** `scenario_runner.py` L333-340; the lists `post_cleanup` of 31 scenarios, for example `ct093.yaml` L53-54, `ct103.yaml` L50-52, `ct117.yaml` L55-56, `ct118.yaml` L53-57.
+-- **Actual behaviour:** FACT, counted by a program: of the 29 entries 7 name the clean-up tool and are carried out, without the switch `--force` that some of them give; 22 begin with `run_command:` and are passed over without a word. INTERPRETATION, by reading: after CT-093 and CT-105 the service is not started again (after CT-105 also when the crash loop works as planned); after CT-103 the main configuration stays under another name and the service cannot start; after CT-114 the disk stays full; after CT-117 the marker row stays in the live database; after CT-120, CT-126, CT-127, CT-132 and CT-133 the folder rights, the clock or a strategy file stay changed. HISTORICAL: a commit of 08-Jun-2026 repairs a strategy file with the words "CT-133 residue" (IS-077), which fits this.
+-- **Evidence:** CR-S006; own count (section 2.4).
++- **Actual code path:** `scenario_runner.py` L333-340; the lists `post_cleanup` of 31 scenarios, for example `ct093.yaml` L53-54, `ct103.yaml` L50-52, `ct117.yaml` L55-56, `ct118.yaml` L53-57; `deploy/systemd/trading-system.service` L33-35.
++- **Actual behaviour:** FACT, counted by a program: of the 29 entries 7 name the clean-up tool and are carried out, without the switch `--force` that some of them give; 22 begin with `run_command:` and are passed over without a word. INTERPRETATION, by reading: after CT-093 the service is not started again (after CT-105 the service manager starts it again by itself, `Restart=on-failure` with ten seconds, because only one kill happens, XS-04); after CT-103 the main configuration stays under another name and the service cannot start; after CT-114 the disk stays nearly full, with about 2 GB left; after CT-117 the marker row stays in the live database; after CT-118 a full copy of the database file stays beside it; after CT-120, CT-126, CT-127, CT-132 and CT-133 the folder rights, the clock or a strategy file stay changed. HISTORICAL: a commit of 08-Jun-2026 repairs a strategy file with the words "CT-133 residue" (IS-077), which fits this.
++- **Evidence:** CR-S006; own count (section 2.4); note M-09.
+@@ -724 +772 @@
+-- **Actual behaviour:** FACT: the only check before a run is the quick look at the invariants; when it fails, a warning is printed and the run goes on. The fields that state paper mode, no positions, market hours and "System running" are read by no program. No scenario is refused by place, by time or by positions; `--day` runs all of a day one after another, also after a failure of the highest priority when no person sits at the terminal.
++- **Actual behaviour:** FACT: the only check before a run is the quick look at the invariants, which can report nothing but a missing capital row or a database that cannot be read (XT-05); when it fails, a warning is printed and the run goes on. The fields that state paper mode, no positions, market hours and "System running" are read by no program. No scenario is refused by place, by time or by positions; `--day` runs all of a day one after another, also after a failure of the highest priority when no person sits at the terminal.
+@@ -783 +831 @@
+-#### XS-07 — Most of the 31 scenarios show at most that commands ran, and five of them cannot show their purpose at all (ISSUE)
++#### XS-07 — Most of the 31 scenarios show at most that commands ran, and for several of them the verdict cannot depend on what they are for (ISSUE)
+@@ -789,2 +837,4 @@
+-- **Actual behaviour:** FACT: two scenarios rest on a program that compares a result (XS-30); three can fail on an unexpected error; in four the receiver answers afterwards. The five, beside CT-105, CT-116 and CT-130 (XS-04 to XS-06): CT-003 prints missing files or bare handlers and ends with success in both cases; CT-117 prints FOUND or MISSING and ends with success in both; CT-118 drops a table that no longer exists, so nothing is missing; CT-135 cleans the scratch file, which has no open position, so the refusal can never be seen; CT-047 is XT-16. In CT-103, CT-118 and CT-133 the word DEAD, the wanted result, is printed and not compared.
+-- **Evidence:** CR-S032, CR-C02 to CR-C31; notes M-06, M-07.
++- **Actual behaviour:** FACT: two scenarios rest on a program that compares a result (XS-30); three can fail on an unexpected error (CT-005 on a division by zero or a negative quantity only); in four the receiver answers afterwards. Beside CT-105, CT-116 and CT-130 (XS-04 to XS-06) and CT-047 (XT-16), these cannot show their purpose by their verdict:
++  - **The output tells it, the verdict does not:** CT-003 prints missing files or bare handlers and ends with success in both cases; two of the paths in its list do not exist at the baseline, so it always prints a missing file. CT-117 prints FOUND or MISSING and ends with success in both. In CT-103, CT-118 and CT-133 the word DEAD, the wanted result, is printed and not compared.
++  - **Not even the output can tell it:** CT-118 drops a table that no longer exists, so nothing is missing. CT-126 and CT-127 search a log file by a name that the logger never writes (XT-09). CT-135 cleans the scratch file, which has no open position, so the refusal can never be seen. CT-020, CT-021 and CT-022 send another kind of message than they are named for (XT-04).
++- **Evidence:** CR-S032, CR-C02 to CR-C31; own reading (second reading, section 1.4); notes M-06, M-07.
+@@ -815 +865 @@
+-- **Actual behaviour:** HISTORICAL, the words of the report, not evidence of the run: PASS and "System authorized for paper trading" stand beside invariant A FAIL and invariant F FAIL, each with a reason (IS-079, IS-080). Planned steps that the timeline does not show: the loss of the whole network, two stops within five seconds, a target reached, the load on the memory; the forced difference in capital was replaced by one that arose by itself. The limits on loss and trades were out of force during the test (daily loss 9,999,999; 9,999 trades), and the report takes them back afterwards. Three lines rest on checks that cannot fail or do not exist in the committed tools: signals once, alerts once (XT-06), "0 DB/log discrepancies" over 218 trades (XT-09). "159+ scenarios" stands beside other reports that put scenarios off. No text or result of the second final test before real money was found. INTERPRETATION: by the plan's own rule this was not a pass.
++- **Actual behaviour:** HISTORICAL, the words of the report, not evidence of the run: PASS and "System authorized for paper trading" stand beside invariant A FAIL and invariant F FAIL, each with a reason (IS-079, IS-080). Planned steps that the timeline does not show: the loss of the whole network, two stops within five seconds, a target reached, the load on the memory; the forced difference in capital was replaced by one that arose by itself. The limits on loss and trades were out of force during the test (daily loss 9,999,999; 9,999 trades), and the report takes them back afterwards. Three lines rest on checks that cannot fail or do not exist in the committed tools: signals once, alerts once (XT-06), "0 DB/log discrepancies" over 218 trades (XT-09). The report calls 14 double orders, which its own tool had found, a false alarm by replaced orders at the end of the day (L54). "159+ scenarios" stands beside other reports that put scenarios off. No text or result of the second final test before real money was found. INTERPRETATION: by the plan's own rule this was not a pass.
+@@ -854,2 +904,2 @@
+-- **Actual code path:** `t2_cnc_gtt_realtest.py` L284-297, L300-310, L313-329, L359-368, L422-436.
+-- **Actual behaviour:** FACT: the function that asks the broker for the quantity returns 0 after any error; 0 counts as "already flat"; the way out then deletes the protective order and says so as an information line. So when the sale did not complete and the next question fails, a held share is left without protection. A second gap: a buy that has not ended after its looks is treated as held, and nothing cancels it; when the answer at that moment is 0, the protection is deleted, and the buy can still fill later. INTERPRETATION: both need a failed or late answer of the broker, the very cases the script says it covers.
++- **Actual code path:** `t2_cnc_gtt_realtest.py` L284-297, L300-310, L313-329, L359-368, L411-436.
++- **Actual behaviour:** FACT: the function that asks the broker for the quantity returns 0 after any error; 0 counts as "already flat"; the way out then deletes the protective order and says so as an information line. So when the sale did not complete and the next question fails, a held share is left without protection. A second gap: a buy that has not ended after its looks is treated as held, and nothing cancels it; when the answer at that moment is 0, the protection is deleted, and the buy can still fill later. A third: a sale that has not ended after its looks is not cancelled either; the way out asks for the quantity and sells again, so two sales can stand at the same time. INTERPRETATION: all three need a failed or late answer of the broker, the very cases the script says it covers.
+@@ -857,2 +907,2 @@
+-- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the failed question about the position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The function's note "0 on error / not found" explains the sale, not the deletion. For the open buy (a) fails, no step cancels it.
+-- **Severity or impact:** real money: one share or the quantity given, unprotected and without a critical line in the log.
++- **Result and classification:** ISSUE; KNOWN DEFECT (provisional), for the failed question about the position. FACT; INTERPRETATION. For it: (a) the error is caught by the function; (b) every error becomes 0 and every 0 deletes; (c) the script covers "every exit path"; (d) all sources want the protection kept. The function's note "0 on error / not found" explains the sale, not the deletion. For the open buy and the open sale (a) fails, no step cancels them.
++- **Severity or impact:** real money: one share or the quantity given, unprotected and without a critical line in the log, or sold twice.
+@@ -867,2 +917,2 @@
+-- **Actual code path:** `t2_cnc_gtt_realtest.py` L300-310, L364-370, L384-405, L407-420, L439-460.
+-- **Actual behaviour:** FACT: with `--arm-overnight` the end is 0 (passed) when the protective order is in place, whether or not the buy was seen as filled. The check of that order compares type, product, side and quantity, not the trigger prices, which are only printed. The question about the position takes the first row with the symbol and does not look at the product. With `--close-overnight` the given quantity is sold without a question whether it is still held; when the protective order had fired in the night, this would be a second sale; what the broker does with it is not established. HISTORICAL: the sentence that the script mirrors the emergency exit of the live system was measured as false (IS-086); that finding belongs to the exits, not to this script.
++- **Actual code path:** `t2_cnc_gtt_realtest.py` L65-66, L101-104, L300-310, L364-370, L384-405, L407-420, L439-460.
++- **Actual behaviour:** FACT: with `--arm-overnight` the end is 0 (passed) when the protective order is in place, whether or not the buy was seen as filled. The check of that order compares type, product, side and quantity, not the trigger prices, which are only printed; a comment in the script says that this is on purpose (L101-104), while its list of criteria names them (L65-66), so here two texts of the same file differ. The question about the position takes the first row with the symbol and does not look at the product. With `--close-overnight` the given quantity is sold without a question whether it is still held; when the protective order had fired in the night, this would be a second sale; what the broker does with it is not established. HISTORICAL: the sentence that the script mirrors the emergency exit of the live system was measured as false (IS-086); that finding belongs to the exits, not to this script.
+@@ -870 +920 @@
+-- **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails for the buy, the triggers and the holding, none has a step.
++- **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) fails for the buy and the holding, none has a step; for the triggers (d) fails, a comment accepts it.
+@@ -881 +931 @@
+-- **Actual behaviour:** FACT: the stored score is compared with the limit of the strategy only. All 16 committed strategies have 0 there (own count), so the comparison can never refuse; the global limit, 60 at the baseline, is not read. What remains is whether the old screener had passed the signal on its day.
++- **Actual behaviour:** FACT: the stored score is compared with the limit of the strategy only. All 16 committed strategies have 0 there (own count), so the comparison can never refuse; the global limit, 60 at the baseline, is not read. What remains is whether the old screener had passed the signal on its day; a signal without a stored result of the screener goes on to the quantity as if it had passed.
+@@ -896 +946 @@
+-- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (d) fails in part, a comment in the code states the fixed figures; for the writing form (b) fails, an opening on tables that are up to date changes no data.
++- **Result and classification:** ISSUE. FACT. KNOWN DEFECT considered: (d) fails in part, comments in the code call the quantity "basic" and the margin "approx"; for the writing form (b) fails, an opening on tables that are up to date changes no data.
+@@ -907 +957 @@
+-- **Actual behaviour:** FACT: no server is in the file; the default address is the port of the real receiver on the own machine, the scanner names and shares are real, the time is the present, and nothing marks the message as a test. The warning is a sentence only. INTERPRETATION: the overflow check wants one answer 503, which the receiver gives at 240 waiting signals; the 200 signals hold at most 60 different pairs of scanner and share, and repeated ones are not queued, so from an empty queue it cannot be met. The other two checks look at the code and the speed; a refused signal has the same code as an accepted one.
++- **Actual behaviour:** FACT: no server is in the file; the default address is the port of the real receiver on the own machine, the scanner names and shares are real, the time is the present, and nothing marks the message as a test. The warning is a sentence only. INTERPRETATION: the overflow check wants one answer 503, which the receiver gives at 240 waiting signals; the 200 signals are fewer than that in any case, and they hold at most 60 different pairs of scanner and share, of which repeated ones are not queued; so from an empty queue it cannot be met. The other two checks look at the code and the speed; a refused signal has the same code as an accepted one.
+@@ -992 +1042 @@
+-1. **A check that cannot fail, or passes without having looked:** UN-01, UN-02, UN-03, EE-03, EE-04, XT-01, XT-05, XT-06, XT-14 (its health line), XT-17, XS-07. The old project had the rule against it in words (IS-011).
++1. **A check that cannot fail, or passes without having looked:** UN-01, UN-02, UN-03, EE-03, EE-04, XT-01, XT-05, XT-06, XT-14 (its health line), XT-17, XS-07, and the test of the repeated signal in UN-07. The old project had the rule against it in words (IS-011).
+@@ -1011 +1061 @@
+-- **M-07.** CR-C28 (CT-130) says that the queries ran; the second fails as soon as the table has a row (XS-06). CR-C03 (CT-003) left open whether the first command can fail; it cannot (XS-07).
++- **M-07.** CR-C28 (CT-130) says that the queries ran; the second fails as soon as the table has a row (XS-06). CR-C03 (CT-003) left open whether the first command can fail; it cannot, and two paths of its list do not exist at the baseline (XS-07).
+@@ -1013 +1063 @@
+-- **M-09.** CR-S006 leaves out CT-117, whose marker row stays in the live database (XS-01).
++- **M-09.** CR-S006 leaves out CT-117, whose marker row stays in the live database. It says that after CT-105 the service stays stopped; after the one kill that happens the service manager starts it again (XS-01).
+@@ -1016,0 +1067,2 @@
++- **M-13.** Three statements on the unit tests are incomplete. UT-S012: the row of the square-off test carries five fields that the query does not return, not three (UN-04). UT-S014: in four of the tests the mode is a label on an object, so they would notice it if the program ever asked for the label (UN-03). UT-S015 names four tests that depend on the time of day; there are at least seven (UN-07).
++- **M-14.** PI-041: of the two tests named, only the second checks that a step which ran out of time is no error step. The item itself is unchanged.
+@@ -1045 +1097 @@
+-Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of this AUDIT (Document 04, section 5.5). Nothing is preselected.
++Every ISSUE goes to Rama in one combined issue sheet after ChatGPT's review of this AUDIT (Document 04, section 5.5). Nothing is preselected. A record with lettered parts is listed there part by part, so that Rama can choose a different treatment for each: XT-05 (A to H and the switch `--quick`) and XT-17 (a to h). Where a label stands for a named part only, the sheet says so at that part.
+@@ -1071,0 +1124,4 @@
++
++### 15.5 One file read on a weak reason: OPEN FOR RAMA
++
++In `test_instrument_cache.py` one test (L360-383) was read although no point of the STUDY and no contradiction led there. Claude's own program had marked it for the pattern of EE-04 (a check inside a `try` that catches every error). The errors turned out to be collected and checked afterwards, so nothing was found, and no record, count or label rests on it. The reason is a possible material risk, the weakest of the three that D-80 (D2) allows. Whether that is enough is for Rama; the question goes to Rama with the issue sheet. The other six files of this kind have a documented contradiction as their reason (coverage ledger, section 2.2).
+@@ -1092,2 +1148,2 @@
+-| A19 UN-02 | The unit tests | At least 20 tests run a copy of the production code that stands in the test, one of them a copy of a rule that production no longer has | ISSUE | weakness (missing evidence); consistency across components | A19; A06 (receiver), A10 and A04 (rounding), A09 and A13 (daily loss) | open |
+-| A19 UN-03 | The unit tests | Six tests that are named as a comparison of paper and live run the same code twice, or accept a result from one mode alone | ISSUE | weakness (missing evidence); intended against actual | A19; A04, A06, A10, A12 (the parts) | open |
++| A19 UN-02 | The unit tests | At least 20 tests run a copy of the production code that stands in the test, nine of them a copy of a function that production no longer has | ISSUE | weakness (missing evidence); consistency across components | A19; A06 (receiver), A10 and A04 (rounding), A09 and A13 (daily loss) | open |
++| A19 UN-03 | The unit tests | Seven tests in six files that are named as a comparison of paper and live run the same code twice, or accept a result from one mode alone | ISSUE | weakness (missing evidence); intended against actual | A19; A04, A06, A10, A12 (the parts) | open |
+@@ -1095 +1151 @@
+-| A19 UN-05 | The unit tests | At least 15 findings of the closed topics are asserted as right by a test, so a repair would first make a test fail | ISSUE | consistency across components; intended against actual | A19; the topics of the 18 findings | open |
++| A19 UN-05 | The unit tests | At least 15 findings of the closed topics have a test that asserts the reported behaviour, or a part of it, as right | ISSUE | consistency across components; intended against actual | A19; the topics of the 18 findings | open |
+@@ -1097 +1153 @@
+-| A19 UN-07 | The unit tests | Four tests depend on the time of day at which they run | ISSUE, minor | flow and state (time) | A19; A06, A10 | open |
++| A19 UN-07 | The unit tests | Seven tests depend on the time of day at which they run | ISSUE | flow and state (time) | A19; A06, A10 | open |
+@@ -1104,3 +1160,3 @@
+-| A19 XT-05 | The crash-test tools | The checker of the eight invariants cannot find a fault for A, C and D, and looks at a part only of B, E, F, G and H | ISSUE; KNOWN DEFECT (provisional), for check A only | intended against actual; logic and calculation; weakness (missing evidence) | A19; A09 (capital), A03 (tables) | open |
+-| A19 XT-06 | The crash-test tools | The "exactly once" check looks at other hours than the ones it is given, cannot find a signal processed twice, and calls a failed query clean | ISSUE; KNOWN DEFECT (provisional), for the time window only | intended against actual; logic and calculation; failure handling | A19; A03 (stored times, empty table), A14 (alerts) | open |
+-| A19 XT-07 | The crash-test tools | The validator of states looks at no change of state, ignores a given date and lacks states that the program writes | ISSUE | intended against actual; consistency across components | A19; A06, A10, A11 (the states) | open |
++| A19 XT-05 | The crash-test tools | The checker of the eight invariants cannot find a fault for A, C and D, and looks at a part only of B, E, F, G and H | ISSUE; KNOWN DEFECT (provisional), for check A and for the look for stuck signals in check G only | intended against actual; logic and calculation; weakness (missing evidence) | A19; A09 (capital), A03 (tables) | open |
++| A19 XT-06 | The crash-test tools | The "exactly once" check looks at other hours than the ones it is given, cannot find a signal processed twice, and calls a failed query clean | ISSUE; KNOWN DEFECT (provisional), for the time window and the alerts only | intended against actual; logic and calculation; failure handling | A19; A03 (stored times, empty table), A14 (alerts) | open |
++| A19 XT-07 | The crash-test tools | The validator of states looks at no change of state, ignores a given date and lacks states that the program writes | ISSUE; KNOWN DEFECT (provisional), for the given date only | intended against actual; consistency across components | A19; A06, A10, A11 (the states) | open |
+@@ -1110 +1166 @@
+-| A19 XT-11 | The crash-test tools | The clean-up tool reports success to its caller when it refuses or is blocked, and its strongest mode restarts the real service while it cleans the scratch file | ISSUE | failure handling; consistency across components | A19; A17 (service) | open |
++| A19 XT-11 | The crash-test tools | The clean-up tool reports success to its caller when it refuses or is blocked, and its strongest mode restarts the real service while it cleans the scratch file | ISSUE; KNOWN DEFECT (provisional), for the exit code of the refusal only | failure handling; consistency across components | A19; A17 (service) | open |
+@@ -1123 +1179 @@
+-| A19 XS-07 | The scenarios and the reports on them | Most of the 31 scenarios show at most that commands ran, and five of them cannot show their purpose at all | ISSUE | intended against actual; weakness (missing evidence) | A19; the topics of the behaviours | open |
++| A19 XS-07 | The scenarios and the reports on them | Most of the 31 scenarios show at most that commands ran, and for several of them the verdict cannot depend on what they are for | ISSUE | intended against actual; weakness (missing evidence) | A19; the topics of the behaviours | open |
+@@ -1146,2 +1202,2 @@
+-| UN | 8 | 0 | 0 | 2 | 0 | 1 | 5 |
+-| XT | 17 | 9 | 0 | 1 | 0 | 0 | 6 |
++| UN | 8 | 0 | 0 | 1 | 0 | 1 | 5 |
++| XT | 17 | 11 | 0 | 1 | 0 | 0 | 6 |
+@@ -1151 +1207 @@
+-| **Total** | 52 | 17 | 0 | 4 | 1 | 5 | 40 |
++| **Total** | 52 | 19 | 0 | 3 | 1 | 5 | 40 |
+@@ -1167,0 +1224,2 @@
++**First version (11:18 to 11:47 IST):**
++
+@@ -1173 +1231,9 @@
+-- Not checked again: the counts of section 2.4 that are not named in pass 3, which were made once by a script, and the rows of the STUDY that section 17.2 names.
++
++**Revision 1:**
++
++- **The code behind the findings, at xhigh:** read again in full (13:38 to 13:53 IST); what this changed stands in section 1.4.
++- **The changed sentences, at xhigh:** they were compared with the code again (13:58 to 14:00 IST; the places left out then, 14:03 to 14:05 IST). This corrected statements of the new text before it was sent, in XT-05, XT-11, XT-12, XT-17, XS-02, XS-07, UN-01, UN-02 (d), UN-06 and TS-03.
++- **The counts:** the 5,295 tests, the 41 without a check, the four doubled pairs and the 13 absent names were counted again with the same result; the files that use `main.py` were counted for the first time and sorted by hand.
++- **Quotations and lines, by the scripts of passes 1 and 2:** 249 quotations of the intent-sources file, none missing; 335 line references, all exist.
++- **The STUDY's statements beside the corrected records:** two notes are wider (M-07, M-09) and two are new (M-13, M-14).
++- Not checked again: the counts of section 2.4 that are named neither in pass 3 nor above, and the rows of the STUDY that section 17.2 names.
+@@ -1177,2 +1243,2 @@
+-1. Are the 17 provisional labels right? Readings that were weighed: at XT-02, that the class PASS_WITH_RISK was a choice of the tool's author, for which no source was found; at XT-09, that a file name of another time was meant; at XT-16, that the note in the file states the limit; at TS-01, that the function's note "0 on error" states the behaviour, though for the sale only; at XS-04 to XS-06, that a scenario file is data and not code.
+-2. The rule for "KNOWN DEFECT" was made for the trading program. Is its use for tests and tools, as section 1.5 puts it, right, or should a check that does not check be an ISSUE without the label?
++1. Are the 19 provisional labels right? Readings that were weighed: at XT-02, that the class PASS_WITH_RISK was a choice of the tool's author, for which no source was found; at XT-09, that a file name of another time was meant; at XT-16, that the note in the file states the limit; at TS-01, that the function's note "0 on error" states the behaviour, though for the sale only; at XS-04 to XS-06, that a scenario file is data and not code; at XT-05 (G), that the framework means a list in the program's memory; at XT-07, that a check over all days is wider and not wrong; at XT-11, that the refusal is printed.
++2. The strict test of the four conditions: two labels are new and two are widened by the second reading (section 1.4). Does each part named meet all four?
+@@ -1183 +1249 @@
+-7. XT-05 and XT-17 join several checks and files in one finding. Is that the right form for the discussion with Rama?
++7. XT-05 and XT-17 now show their parts by letters, and section 15 says that the issue sheet lists them part by part. Is that enough?
+@@ -1185,2 +1251,3 @@
+-9. Is the word "minor" right at EE-06, UN-07, UN-08 and XT-13?
+-10. Notes M-01 to M-12: should the STUDY be corrected by a revision, or do the notes and the RECONCILED TOPIC RECORD suffice, as with A15?
++9. UN-07 is no longer minor. Is its impact now stated rightly?
++10. Notes M-13 and M-14 are new. Do they, like M-01 to M-12, go to the RECONCILED TOPIC RECORD without a revision of the STUDY?
++11. Section 1.4 states the deviation in the effort, the affected records and the second reading. Does it answer the required point?
+
+====================================================================================================
+A19_AUDIT_INTENT_SOURCES_2026-12-28.md
+
+@@ -5 +5 @@
+-**Revision history:** First version, 28-Dec-2026, written with the AUDIT.
++**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: one quotation added to IS-053; the column "Used in" follows the records of Revision 1.
+@@ -13 +13 @@
+-- Words in quotation marks are the source's own. A script compared all 248 quotations with the named lines at the baseline or with the named commit message; none is missing. The script joins lines and leaves out line breaks, comment signs, marks of emphasis and special signs. A scenario number stands here with a hyphen (CT-159); the source writes it without.
++- Words in quotation marks are the source's own. A script compared all 249 quotations with the named lines at the baseline or with the named commit message; none is missing. The script joins lines and leaves out line breaks, comment signs, marks of emphasis and special signs. A scenario number stands here with a hyphen (CT-159); the source writes it without.
+@@ -36 +36 @@
+-| IS-015 | `docs/campaign_practices.md` | L1612-1627 | D5.1: "NEVER READ `$?` AFTER A PIPE ON A GATE."; "NINE TESTS HAD FAILED."; "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" | RU-02 |
++| IS-015 | `docs/campaign_practices.md` | L1612-1627 | D5.1: "NEVER READ `$?` AFTER A PIPE ON A GATE."; "NINE TESTS HAD FAILED."; "A FALSE GREEN ON THE GATE THAT AUTHORISES PUSHES" | RU-02, UN-07 |
+@@ -73 +73 @@
+-| IS-053 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L48-76 | invariants E to H: "verify state sequence is legal"; the chain of F with "order(TGT)" and "fm_ledger(RELEASE_USED)"; "No zombie threads (all named threads alive and responsive)"; "Verify reconcile_once() runs on restart, logs clear" | XT-05 |
++| IS-053 | `docs/web_claude/07_crash_test/01_framework_bible.md` | L48-76 | invariants E to H: "verify state sequence is legal"; the chain of F with "order(TGT)" and "fm_ledger(RELEASE_USED)"; "No stuck IN_PROCESS symbols (in_flight dict entries older than 60s)"; "No zombie threads (all named threads alive and responsive)"; "Verify reconcile_once() runs on restart, logs clear" | XT-05 |
+
+====================================================================================================
+A19_AUDIT_COVERAGE_LEDGER_2026-12-28.md
+
+@@ -5 +5 @@
+-**Revision history:** First version, 28-Dec-2026, written with the AUDIT.
++**Revision history:** First version, 28-Dec-2026, written with the AUDIT. Revision 1, 28-Dec-2026: section 2.2 gives for seven files the reason for which they were read, marks one of them for Rama and names one more file; the lists of records follow Revision 1.
+@@ -21 +21 @@
+-| 4 Crash-test scenarios | 31 | 26 | 5 | 0 |
++| 4 Crash-test scenarios | 31 | 27 | 4 | 0 |
+@@ -23 +23 @@
+-| 6 Unit tests | 354 | 45 | 275 | 34 |
++| 6 Unit tests | 354 | 50 | 270 | 34 |
+@@ -26 +26 @@
+-| **All** | 448 | 119 | 295 | 34 |
++| **All** | 448 | 125 | 289 | 34 |
+@@ -74 +74 @@
+-| `scenario_runner.py` | 409 | full | XT-01, XT-02, XT-03, XT-04, XS-01, XS-02, XS-04, XS-05, XS-06, XT-33, XS-31 |
++| `scenario_runner.py` | 409 | full | XT-01, XT-02, XT-03, XT-04, XT-10, XT-12, XS-01, XS-02, XS-04, XS-05, XS-06, XT-33, XS-31 |
+@@ -97 +97 @@
+-| `ct005.yaml` | 44 | full | – |
++| `ct005.yaml` | 44 | full | XS-07 |
+@@ -101,3 +101,3 @@
+-| `ct020.yaml` | 48 | full | XT-04 |
+-| `ct021.yaml` | 53 | full | XS-31, XT-04 |
+-| `ct022.yaml` | 48 | full | XT-04 |
++| `ct020.yaml` | 48 | full | XT-04, XS-07 |
++| `ct021.yaml` | 53 | full | XS-31, XT-04, XS-07 |
++| `ct022.yaml` | 48 | full | XT-04, XS-07 |
+@@ -134,2 +134,2 @@
+-| `test_full_signal_flow.py` | 633 | full | EE-04 |
+-| `test_hard_kill_flatten_chain.py` | 166 | full | EE-06, EE-34 |
++| `test_full_signal_flow.py` | 633 | full | EE-01, EE-04 |
++| `test_hard_kill_flatten_chain.py` | 166 | full | EE-01, EE-06, EE-34 |
+@@ -155 +155 @@
+-| `test_alert_delivery_phase1.py` | 205 | listed | – |
++| `test_alert_delivery_phase1.py` | 205 | listed | UN-06 |
+@@ -216 +216 @@
+-| `test_e4_event_loop_safety.py` | 736 | listed | – |
++| `test_e4_event_loop_safety.py` | 736 | listed | UN-06 |
+@@ -260 +260 @@
+-| `test_fix130_strategy_governor.py` | 274 | full | – |
++| `test_fix130_strategy_governor.py` | 274 | full | UN-01 |
+@@ -331 +331 @@
+-| `test_interactive_startup.py` | 317 | full | UN-01 |
++| `test_interactive_startup.py` | 317 | full | UN-01, UN-06 |
+@@ -333 +333 @@
+-| `test_kill_alerts_delivery_carveout.py` | 252 | listed | – |
++| `test_kill_alerts_delivery_carveout.py` | 252 | listed | UN-06 |
+@@ -351 +351 @@
+-| `test_mc8_async_hardkill.py` | 801 | 15 of 27 | – |
++| `test_mc8_async_hardkill.py` | 801 | 15 of 27 | UN-06 |
+@@ -522 +522 @@
+-D-80 (D3) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named kind of place was read, not the file.
++D-80 (D2) lets a file go deeper for a documented contradiction, a critical path or a material risk. In each of these only the named place was read, not the file.
+@@ -543,7 +543,10 @@
+-| test_phase4_trade_type_gate.py | listed | counting: does the test check (UN-01); no record names it |
+-| test_instrument_cache.py | listed | counting: does the test check (UN-01); no record names it |
+-| test_invariant.py | listed | counting: does the test check (UN-01); no record names it |
+-| test_paper_gtt_triggers.py | listed | counting: does the test check (UN-01); no record names it |
+-| test_ni4_delivery_count_caps_required.py | listed | counting: does the test check (UN-01); no record names it |
+-| test_delivery_config_independence.py | listed | counting: does the test check (UN-01); no record names it |
+-| test_clock_skew_probe.py | listed | counting: does the test check (UN-01); no record names it |
++| test_phase4_trade_type_gate.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L104 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
++| test_instrument_cache.py | listed | possible material risk only: Claude's own program marked the test at L360-383 for a check that swallows its error (the pattern of EE-04); nothing found. No contradiction and no point of the STUDY led here: **OPEN FOR RAMA** (AUDIT, section 15.5) |
++| test_invariant.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); 12 of the 72 stand here and had to be read to say which count is right: 11 do check, one does not (L634, one of the 41 of UN-01) |
++| test_paper_gtt_triggers.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L162 is one of the 72 and had to be read to say which count is right: it holds no check and stays among the 41 of UN-01 |
++| test_ni4_delivery_count_caps_required.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L92 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
++| test_delivery_config_independence.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L408 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
++| test_clock_skew_probe.py | listed | documented contradiction: the STUDY counted 72 tests without a check (FI-S013, point A19-P007), this AUDIT 41 (note M-04); the test at L260 is one of the 31 on which the two counts differ, and had to be read to say which count is right (UN-01): it does check |
++| test_kill_alerts_delivery_carveout.py | listed | contradiction with the first version of UN-06, which knew only tests that read the text of `main.py`; L45-140, read in the second reading (UN-06) |
++
++For UN-06 a program listed the lines in which 18 test files use `main.py`; these files were not read, but for the places named in the records and above.
+@@ -567,3 +570,3 @@
+-| A19-P009 | UN-05 | 15 sure, three not sure (note M-02). |
+-| A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`. |
+-| A19-P011 | UN-07, EE-05 | Confirmed; the case in the integration tests is a KNOWN DEFECT (provisional). |
++| A19-P009 | UN-05 | 15 assert the reported behaviour or a part of it, three do not (note M-02). |
++| A19-P010 | UN-06, UN-02 | Confirmed; a small group of tests reads the text of `main.py`, and 15 files besides `test_main.py` run single functions of it. |
++| A19-P011 | UN-07, EE-05 | Confirmed, with three more tests; the case in the integration tests is a KNOWN DEFECT (provisional). |
+@@ -596 +599 @@
+-Every item keeps its ID, owner, classification and status in its own record; nothing is raised again. "Looked at again": the place in the test or script was read again for this AUDIT, and the STUDY's statement is right. "As in the STUDY": not read again.
++Every item keeps its ID, owner, classification and status in its own record; nothing is raised again. "Looked at again": the place in the test or script was read again for this AUDIT, and the STUDY's statement is right where nothing else is said. "As in the STUDY": not read again.
+@@ -640 +643 @@
+-| PI-041 | A07 SX-11 | ISSUE; AGREED | looked at again: right |
++| PI-041 | A07 SX-11 | ISSUE; AGREED | looked at again: right, but for one detail (AUDIT, note M-14) |
+
+END

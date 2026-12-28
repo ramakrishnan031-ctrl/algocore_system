@@ -4,4 +4,4 @@ W3 = 14:03
 W4 = 14:05
 DIR = asked on a decision card on 28-Dec-2026, 13:38 IST, Rama chose "Read again at xhigh" (13:59 IST) and not one of the two other choices, to accept the work as it was or to repeat the whole reading. Claude had recommended this choice and had done the reading in the meantime.
 NQ2 = 249
-NC = 333
+NC = 335

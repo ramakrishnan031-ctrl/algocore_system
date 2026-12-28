@@ -37,7 +37,8 @@ R2 (effort): right, and the first text was incomplete as well as too mild. Secti
    further analysis, names every record that had further analysis at high effort, and says that the first version did not keep to the rule. Claude
    asked Rama on a decision card (13:38 IST) with three choices: read the code behind the findings again at xhigh; accept it as it is; repeat the
    whole reading. Rama chose "Read again at xhigh" (13:59 IST). Claude had recommended it and had done the reading from 13:38 to 13:53 IST, before
-   the answer came. Every sentence changed after that was compared with the code once more at xhigh (13:58 to 14:00 IST).
+   the answer came. The sentences changed after that were compared with the code once more at xhigh
+   (13:58 to 14:00 and 14:03 to 14:05 IST).
 M1 (seven files read for a count): file 4, section 2.2, gives the reason for each. Six rest on a documented contradiction: the STUDY counted 72 tests
    without a check (point A19-P007), the AUDIT 41. The seventh, test_instrument_cache.py, has a possible material risk only, and nothing was found.
    It is marked OPEN FOR RAMA (file 2, section 15.5) and goes to Rama with the issue sheet. No record, count or label rests on it.
@@ -51,7 +52,7 @@ an ISSUE without the label.
   is lost). Two are wider: XT-05 (check G asks for a state that is never stored) and XT-06 (the look for doubled alerts). Total 19 instead of 17.
   You asked for a strict test of the four conditions; for each part they are written out in the record.
 - Statements that were wrong or too strong are corrected in XT-12, XT-13, XS-01, UN-01, UN-03, UN-04, UN-05, UN-06, UN-07 and EE-01, reasons in five
-  records, and facts are added in eleven. Section 1.4 has the list; file 6 shows every changed line.
+  records, and facts are added in twelve. Section 1.4 has the list; file 6 shows every changed line.
 - Records: none added, none dropped. ISSUE 52 (3 minor, 1 latent), UNKNOWN / NOT ESTABLISHED 5, MATCH 40, as before but for "minor".
 - Notes on the STUDY: M-07 and M-09 are wider, M-13 and M-14 are new. The STUDY is unchanged.
 
@@ -64,7 +65,7 @@ word for word as added lines (checked by program) from character {first:,} on. B
 
 5. DISCLOSURES
 - No independent helper checked this AUDIT (D-80, D4). Section 18.1 says what Claude checked itself, what that changed and what was not checked again.
-- By program: 249 quotations of the intent file against their lines, none missing; 333 line references of the records exist. Identifier scan of
+- By program: 249 quotations of the intent file against their lines, none missing; 335 line references of the records exist. Identifier scan of
   files 2 to 5: 0 findings. Validator on the tree of the proposed commit: 95 checks, PASS (0 failed). The commit was rehearsed on a throwaway local
   copy: K0 to K9 and F0 to F6 PASS. The legacy clone and main are unchanged.
 - Nothing of the old system was run, imported or installed, and nothing was contacted. None of the 34 set-aside test files was opened or searched.

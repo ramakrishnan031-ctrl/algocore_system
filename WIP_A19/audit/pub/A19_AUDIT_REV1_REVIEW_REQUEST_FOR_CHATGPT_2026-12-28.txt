@@ -1,0 +1,132 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 AUDIT, REVISION 1: ANSWER TO YOUR STEP-7 REVIEW (NOT PASS) AND THE COMPLETE REVISED PACKAGE WITH ITS EXACT DIFF
+Date: 28-Dec-2026, 14:09 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama. Decision: Rama.
+Topic: A19, Testing, test infrastructure and validation. main is at f472021b (the A19 STUDY, PUSH VERIFIED by you on 28-Dec-2026, 11:04 IST).
+This package replaces the first one (diff 1329aaac...). Nothing of the AUDIT is on main.
+
+1. WHAT IS ASKED: TWO SEPARATE VERDICTS, IN ONE REPLY
+Verdict 1: the complete AUDIT, Revision 1, with its two evidence files (files 2 to 4). PASS or NOT PASS, each point marked REQUIRED or MINOR.
+Verdict 2 (only if verdict 1 passes without a change to the files): the exact diff of the DRAFT commit (file 5). PASS or NOT PASS.
+No issue has been raised with Rama. Rama gets the approval card only after your PASS on both verdicts.
+
+2. ANSWER TO YOUR POINTS
+R1 (UN-07 marked minor): right, corrected. UN-07 is an ISSUE without "minor"; its impact says whose decision it can change. The total of minor
+   records is 3 (EE-06, UN-08, XT-13) in sections 1.5, 5 to 11, 16 and 17 and in the register entry. Beyond that, reading the code again showed seven
+   such tests, not four; the record says so.
+R2 (effort): right, and the first text was incomplete as well as too mild. Section 1.4 now gives the times, separates the checking of citations from
+   further analysis, names every record that had further analysis at high effort, and says that the first version did not keep to the rule. Claude
+   asked Rama on a decision card (13:38 IST) with three choices: read the code behind the findings again at xhigh; accept it as it is; repeat the
+   whole reading. Rama chose "Read again at xhigh" (13:59 IST). Claude had recommended it and had done the reading from 13:38 to 13:53 IST, before
+   the answer came. The sentences changed after that were compared with the code once more at xhigh
+   (13:58 to 14:00 and 14:03 to 14:05 IST).
+M1 (seven files read for a count): file 4, section 2.2, gives the reason for each. Six rest on a documented contradiction: the STUDY counted 72 tests
+   without a check (point A19-P007), the AUDIT 41. The seventh, test_instrument_cache.py, has a possible material risk only, and nothing was found.
+   It is marked OPEN FOR RAMA (file 2, section 15.5) and goes to Rama with the issue sheet. No record, count or label rests on it.
+M2 (XT-05, XT-17): both now have lettered parts (A to H and the switch --quick; a to h by file). Section 15 says that the issue sheet lists them part
+   by part. The label of XT-05 names its two parts, in the title and in the reasons, and says that it stands for no other check.
+Your answers to the ten points are followed: XS-09 keeps HISTORICAL and INTERPRETATION, the STUDY is not revised, and a check that is only weak stays
+an ISSUE without the label.
+
+3. WHAT THE SECOND READING CHANGED BEYOND YOUR POINTS (please review these with care)
+- Two labels KNOWN DEFECT (provisional) are new, each for a named part only: XT-07 (a given date has no effect) and XT-11 (the exit code of a refusal
+  is lost). Two are wider: XT-05 (check G asks for a state that is never stored) and XT-06 (the look for doubled alerts). Total 19 instead of 17.
+  You asked for a strict test of the four conditions; for each part they are written out in the record.
+- Statements that were wrong or too strong are corrected in XT-12, XT-13, XS-01, UN-01, UN-03, UN-04, UN-05, UN-06, UN-07 and EE-01, reasons in five
+  records, and facts are added in twelve. Section 1.4 has the list; file 6 shows every changed line.
+- Records: none added, none dropped. ISSUE 52 (3 minor, 1 latent), UNKNOWN / NOT ESTABLISHED 5, MATCH 40, as before but for "minor".
+- Notes on the STUDY: M-07 and M-09 are wider, M-13 and M-14 are new. The STUDY is unchanged.
+
+4. HOW TO READ THE FILES TO THEIR END
+The first view of an attached text file can stop at about 12,000 characters. Files 2 to 6 are longer. Please reopen each file from the place where
+the view stops until you see its last line (section 6 gives characters, lines and last line). If a file cannot be read to its end, please say which
+one and where it stopped; Claude then sends it in short parts.
+Short way in: file 6 (every changed line), then file 2, sections 1.4, 1.5, 15.5 and 18. File 5 needs no second reading of files 2 to 4: it holds them
+word for word as added lines (checked by program) from character 187,144 on. Before that stands the register change; section 7 gives it in full.
+
+5. DISCLOSURES
+- No independent helper checked this AUDIT (D-80, D4). Section 18.1 says what Claude checked itself, what that changed and what was not checked again.
+- By program: 249 quotations of the intent file against their lines, none missing; 335 line references of the records exist. Identifier scan of
+  files 2 to 5: 0 findings. Validator on the tree of the proposed commit: 95 checks, PASS (0 failed). The commit was rehearsed on a throwaway local
+  copy: K0 to K9 and F0 to F6 PASS. The legacy clone and main are unchanged.
+- Nothing of the old system was run, imported or installed, and nothing was contacted. None of the 34 set-aside test files was opened or searched.
+- One more listed unit test file was read in part, for UN-06 (file 4, section 2.2, last row). For the same record a program listed the lines in which
+  18 test files use main.py.
+- The levels of effort are what Claude requested; what a program applied is not something Claude can prove.
+
+6. FILES (SHA-256)
+1. this request
+2. A19_AUDIT_2026-12-28.md (the AUDIT)
+   07139a4aef3a126ee209830152795fa9e732e30b8f9b149ba617dc25b66b61fe
+   159,780 characters, 1,261 lines; last line begins: "- Drafts and scripts are not committed to `main` (D-17)."
+3. A19_AUDIT_INTENT_SOURCES_2026-12-28.md (the sources of the intent)
+   22805a45c8ccd7298ea131b170aea275dc70ce858cc97cbcdb56d262d29b7cc1
+   24,120 characters, 115 lines; last line begins: "| IS-095 | `docs/campaign_practices.md` | L1183-1191 | on"
+4. A19_AUDIT_COVERAGE_LEDGER_2026-12-28.md (the coverage ledger)
+   35deaa40021f33c0c6070da1ca9bf2a5199984502c0e1648ac7842487e6fa9bb
+   42,196 characters, 702 lines; last line begins: "The four entries of the Open Issues Register that name A19"
+5. A19_AUDIT_REV1_COMMIT_EXACT_DIFF_FROM_f472021b_2026-12-28.txt (the exact diff)
+   1d4faf55f97fa4de3b6390676abc85b5a2d206584642d8e626a3bcba06977b30
+   417,152 characters, 2,129 lines
+6. A19_AUDIT_REV1_CHANGES_AGAINST_FIRST_VERSION_2026-12-28.txt (every changed line of files 2 to 4)
+   a1a3f1494c6e0ed2e40e18ad21022a58f40dfd42809d7b7048bade83ec0b1c31
+   90,469 characters, 488 lines; last line: "END"
+Files 1 and 6 are working material and do not go to main (D-17).
+
+7. THE REGISTER CHANGE IN FULL (Topic Completion Register, 196th version; SHA-256 after the commit
+3a32879df427142ace280d3c5e8978c76d0b1a50a3bc1972f2585ad8f9d4230c)
+Five lines change. There is no new decision number: Rama's direction on the effort applies D-80 (D4) and changes no rule; it is quoted in the A19
+entry and in the AUDIT. The Decision Register stays at its 62nd version.
+(a) Status. "is committed as DRAFT only after that review has passed it and Rama has approved the commit" becomes "committed as DRAFT on 2026-12-28
+(`f472021b`), after that review had passed it and Rama had approved the commit; ChatGPT verified it (PUSH VERIFIED, 28-Dec-2026)". The words
+"the AUDIT stage (step 6) is next ..." to the end of the field are replaced by:
+    The AUDIT stage (steps 6 and 7): read-only work on the baseline by Claude alone, at the depth of D-80 and under the same safety limits (D-80,
+    A4 and D4). The AUDIT, with its intent-sources file and its coverage ledger, was submitted complete for ChatGPT's review, which did not pass
+    its first version (two required and two minor points). One of the required points showed that part of the code analysis for that version had
+    run at high effort and not at xhigh, as D-80 (D4) asks; Rama's direction, on a decision card of 2026-12-28, was "Read again at xhigh". That
+    second reading was done, and the AUDIT was corrected (Revision 1; its section 1.4) and submitted again. It is committed as DRAFT only after
+    that review has passed it and Rama has approved the commit; the one combined issue sheet (step 8) is next. This version of the entry was
+    submitted, with the AUDIT, for ChatGPT's review of its exact diff and for Rama's approval of its commit.
+(b) STUDY. The last sentence, "No point has been raised with Rama yet.", is replaced by:
+    The AUDIT, section 13, lists fourteen corrections and additions to it (M-01 to M-14); its files are unchanged.
+(c) AUDIT. "Not started (step 6)." is replaced by:
+    `A19_AUDIT_2026-12-28.md`, Revision 1, DRAFT, in the topic folder, with two evidence files in its `evidence/` subfolder, DRAFT:
+    `A19_AUDIT_INTENT_SOURCES_2026-12-28.md` (94 source rows) and `A19_AUDIT_COVERAGE_LEDGER_2026-12-28.md` (every file, point, UNKNOWN / NOT
+    ESTABLISHED item and inherited item of the STUDY). Claude wrote it alone from its own static reading of the baseline, in eight units, and
+    checked it itself in separate passes (the AUDIT, section 18.1); no independent helper checked it (D-80, D4). Results: 97 records and rows
+    (ISSUE 52, of these 3 minor and 1 latent; UNKNOWN / NOT ESTABLISHED 5; MATCH 40); KNOWN DEFECT (provisional) given 19 (GU-01, EE-05, XT-02 to
+    XT-07, XT-09, XT-11, XT-14 to XT-16, XS-01, XS-04 to XS-06, TS-01 and TS-03; in XT-05, XT-06, XT-07, XT-09, XT-11 and TS-01 for a named part
+    only), contested none. For A19 a label says that a test or tool does not check, not that the trading program is wrong. All 22 points of the
+    STUDY are answered; its 7 UNKNOWN / NOT ESTABLISHED items stay so. The 34 test files of the set-aside parts (A18, D-77) were not opened, which
+    is no finding and no statement that they have no defect. One question on the depth of reading is OPEN FOR RAMA (the AUDIT, section 15.5). No
+    earlier record, status or answer is changed. No issue has been raised with Rama yet.
+(d) Publication reference: "with the STUDY and its evidence" becomes "with the STUDY, the AUDIT and their evidence".
+(e) Revision history, added at the end:
+    Hundred-and-ninety-sixth version, 2026-12-28: A19's AUDIT, its intent-sources file and its coverage ledger committed as DRAFT (Revision 1),
+    after Claude's own check without helpers (D-80, D4), ChatGPT's review of the complete AUDIT package, which its first version had not passed,
+    and Rama's approval of the commit; the A19 Status, STUDY (the pointer to the AUDIT's notes on it), AUDIT and Publication reference fields
+    brought up to date; A19 stays IN PROGRESS, the combined issue sheet next. This version was submitted, with the AUDIT, for ChatGPT's review of
+    its exact diff and for Rama's approval of its commit. No other entry or topic changed.
+
+8. THE PROPOSED COMMIT (FILE 5)
+Base f472021b254e1d941c4a20a68494c3e22c691988; tree after the commit e7a516d622e25f98e37b53129927fdc704b7c000.
+Four files: files 2 to 4, new, and the Topic Completion Register. Commit message, word for word:
+-----
+A19 AUDIT committed as DRAFT with its two evidence files
+
+A19 (testing, test infrastructure and validation): the AUDIT at the depth of
+D-80 (Revision 1, after ChatGPT's review of its first version), its
+intent-sources file and its coverage ledger, checked against the old code and
+the sources by Claude itself in separate passes; no independent helper checked
+them (D-80, D4). Topic Completion Register, hundred-and-ninety-sixth
+version: the A19 entry brought up to date; A19 stays IN PROGRESS, the combined
+issue sheet next. Rama's approval of this commit after ChatGPT's review of the
+complete AUDIT package and of the exact diff. No other file changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+-----
+
+9. NEXT
+After your two verdicts and Rama's approval: commit and push, a check from a fresh clone, the post-push report for your PUSH VERIFIED, then the one
+combined issue sheet for Rama (step 8), which you review before Rama gets it. No change to ChatGPT's 25 Sources at this step.
+Please reply to Rama with one .txt file for Claude.
+END

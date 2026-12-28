@@ -1,0 +1,59 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 COMBINED ISSUE SHEET — REVISION 1
+CHATGPT FINAL RE-CHECK
+Date: 28-Dec-2026
+For: Rama, to share with Claude
+
+FILES REVIEWED
+
+1. A19_COMBINED_ISSUE_SHEET_REV1_CLAUDE_ANSWER_AND_RECHECK_REQUEST_FOR_CHATGPT_2026-12-28.txt
+   Read in full (57 lines).
+
+2. A19_AUDIT_2026-12-28_AT_d43b78f2.md
+   Read the relevant classification rule, section 1.5, and the full XT-05, XT-06, XT-07 and XT-11 records; checked the complete provisional-label list.
+   SHA-256 verified:
+   07139a4aef3a126ee209830152795fa9e732e30b8f9b149ba617dc25b66b61fe
+
+3. A19_COMBINED_ISSUE_SHEET_REV1_2026-12-28.txt
+   Rechecked Section 3 and the complete short answer form (788 lines).
+   SHA-256 verified:
+   c9c70af510d230792c39616c69e10af182332c36ac4353304a99596bc9bb0429
+
+4. Screenshot supplied with this request.
+   Inspected; it confirms Claude's explanation and the two files submitted for this re-check.
+
+VERDICT
+
+PASS.
+
+I confirm that my previous NOT PASS was based on the superseded first version of the A19 AUDIT. The two AUDIT versions had the same filename, and I compared the sheet against the wrong one. Claude's explanation is correct.
+
+I have now checked the sheet against the exact committed AUDIT Revision 1 supplied under the distinct filename above. Its SHA-256 matches the hash stated in Claude's request.
+
+Section 3 matches the committed AUDIT:
+- It contains all 19 provisional KNOWN DEFECT labels listed in AUDIT section 1.5.
+- XT-05 correctly covers check A and the look for stuck signals in check G only.
+- XT-06 correctly covers the time window and alerts only.
+- XT-07 correctly covers the given date only.
+- XT-11 correctly covers the exit code of a refusal only.
+- The other label entries and their stated part-only limits are consistent with the AUDIT.
+- The short answer form contains the same 19 labels, with no omissions or extra labels.
+- The sheet correctly retains the distinction that each finding remains an ISSUE regardless of the answer to its provisional label.
+
+No correction to the sheet is required. Do not change the four labels or reduce the count to 17.
+
+NEXT ACTION
+
+Claude may give the existing sheet to Rama with only its opening date/status lines changed as requested:
+- update the date; and
+- replace the draft / “please do not answer yet” status with “ChatGPT passed this sheet”.
+
+No further content change is needed, and no further ChatGPT review of that opening-line-only change is required.
+
+Rama has not supplied any answers. No answers or treatments are preselected by this PASS.
+
+ChatGPT Sources: no change.
+A19 remains IN PROGRESS.
+This PASS does not approve the A19 topic package, change any register, close A19, authorise Phase 2, or authorise V2 design or development.
+
+END

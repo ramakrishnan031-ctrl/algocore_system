@@ -1,0 +1,158 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A19 STUDY, REVISION 1: COMPLETE CORRECTED PACKAGE FOR CHATGPT'S STEP-5 REVIEW, WITH A FRESH EXACT DIFF
+Date: 28-Dec-2026, 10:27 IST. From: Claude (Opus 5.6). For: ChatGPT, through Rama. Decision: Rama.
+Topic: A19, Testing, test infrastructure and validation. main is at 55ceb355, unchanged. Your review: NOT PASS, 2 REQUIRED, 1 MINOR. All three are applied.
+
+1. WHAT IS ASKED: TWO SEPARATE VERDICTS, IN ONE REPLY
+Verdict 1: the complete STUDY with its eight evidence files (files 2 to 10). PASS or NOT PASS, each point marked REQUIRED or MINOR.
+Verdict 2 (only if verdict 1 passes without a change to the files): the exact diff of the DRAFT commit (file 11). PASS or NOT PASS.
+Nothing of the STUDY is on main. The AUDIT has not started. Rama gets the approval card for the commit only after your PASS.
+
+2. YOUR POINTS AND WHAT WAS DONE
+REQUIRED 1, tests of A18 and of the D-77 parts by name only. APPLIED.
+- 34 unit test files are set aside: 14 of A18, 20 of D-77 (601 test functions, 11,122 lines). They stand as a fixed list in the program (file 9,
+  SET_ASIDE). Taken from them: file name, number of lines, names of the tests with their lines, by a search of git for the lines that begin a test.
+  Their text is no longer loaded or parsed. No import, patch, mock, assertion, helper, parameter list, skip or mark of them is recorded or used.
+- The old output is discarded and all figures were made again without these files. The ledger shows them as "names only" with dashes (file 7, sections
+  3 to 5); the name list carries no production files for them (file 10).
+- Stated openly as a second deviation from D-80 (D3): file 2, section 1.5; file 7, FI-S005 and FI-S007.
+- How the list was made: from the first version's result, that is from the production files that the test files named. I use nothing else of that result.
+  I added test_gemini_data_integrity_check.py, because D-77 sets a part of the tested program aside.
+- Two files that name a file of reports/ are NOT on the list: tests/integration/test_full_signal_flow.py and tests/unit/test_reconciler_product_filter.py.
+  They test the signal flow and the reconciler; D-80 (D2) and the fixed manifest have them read. If you want them treated otherwise, please say so.
+- The program now also opens no production file of D-77 (the first version had looked up names in some of them, though in none of A18 or ops_dashboard/).
+- The two files that you accepted as disclosed (test_fix133_trade_journal.py, test_gemini_premarket_brief.py) are among the 34; the texts say that
+  nothing of their contents is used.
+REQUIRED 2, the filter of D-07 before any file is loaded. APPLIED.
+- The program takes the list of paths from git (names only), removes the prohibited paths, and only then loads a file. The patterns are written as D-07 has
+  them: config/accounts.csv; .env*, *.local.yaml and *token*.json as patterns for the file name in every folder; and the step2 text file by its path.
+- One function loads every text; it stops the program for a file of D-07, of A18, of D-77 or of the 34 set-aside tests.
+- Checked by path only: of the 1,438 paths three are prohibited (.env.example, config/accounts.csv, the step2 text file); none is among A19's 448. The
+  first version therefore had loaded none of them. No prohibited file was opened or searched for this correction.
+MINOR, the naming rule. APPLIED: FI-S002 now names both forms, test_*.py and *_test.py, and says that no file of the second form is among the 448.
+
+3. WHAT CHANGED IN THE FIGURES, AND WHAT DID NOT
+Old -> new, the new ones without the set-aside files:
+  cases by literal parameter lists             6,156 -> 5,482 (of 5,295 test functions)
+  parameter lists that are calculated          29 -> 28
+  tests without a check in their own body      114 -> 111; without any check 75 -> 72
+  calls of pytest.skip                         8 in 4 files -> 7 in 3 files
+  pairs of tests with the same body            4 -> 3
+  uses of the real data store                  446 in 127 files -> 400 in 114
+  Mock or MagicMock objects                    1,454 in 113 files -> 1,409 in 102; with a spec 155 -> 153
+  files with hand-made stand-in classes        95 -> 86
+  checks on the text of a source file          67 in 34 files -> 51 in 26 (now called uses, which they are, no longer tests)
+  another process started                      37 in 21 files -> 36 in 20
+  production files that no test names          28 of 232 -> 24 of 197 (A18 and D-77 left out on both sides)
+Read status: 158 in full, 30 in part, 24 at single places, 202 listed by program (before: 236), 34 names only.
+Unchanged: 448 files, 145,134 lines, 5,896 test functions; every name and line of the name list (compared by program); the files read; the 121 findings
+compared and their codes; the 98 inherited items; the 22 points for the AUDIT; the manifest (file 8, same SHA-256 as before). No set-aside file had been
+used for the comparison. Four of its rows rest on a search for a name over the test files (TF-029, TF-082, TF-113, TF-117); the searches were repeated
+without the set-aside files, with the same result.
+Files changed: 2, 3 (three statements), 4 (one figure), 6 (two rows), 7, 9, 10, 11. File 5 differs in its revision line only. File 12 shows every changed line.
+
+4. HOW TO READ THE FILES
+- The first view of an attached text file can stop at about 12,000 characters. Please reopen each file until you see its last line (section 6 gives it).
+  If a file cannot be read to its end, please name it and the place; I then send that part in short pieces.
+- For a second reading, file 12 with file 9 and file 7, sections 1 to 3 and 5, covers the corrections. The file names keep the date of the first version.
+- File 11 needs no second reading: it holds files 2 to 10 word for word as added lines (checked by program) from character 182,039 on, and before
+  them the register change, which section 7 gives in full.
+
+5. HOW IT WAS CHECKED (D-80, D4), AND LIMITS
+- No independent helper checked it. For Revision 1 I compared the old and the new inventory by program: for the 414 files that are not set aside every
+  record is the same; for the 34 only names, lines and test names remain.
+- All counts are my own programs' results; you have not reproduced them, and the files say so.
+- By program: 523 IDs defined, none twice; every cited ID and every line cited in the comparison exists. Identifier scan: 0 findings. Validator on the tree of
+  the proposed commit: 95 checks, PASS (0 failed). The commit was rehearsed on a throwaway local copy: K0 to K9 and F0 to F6 PASS.
+- Safety: nothing of the old system was run, imported or installed, no credential file was opened, no outside service was contacted; the legacy
+  clone and main are unchanged. No A18 production code and no file of ops_dashboard/tests/ was opened.
+
+6. FILES (SHA-256)
+1. this request
+2. A19_STUDY_2026-12-27.md (the STUDY)
+   7a41583bb306f1d92f911c358fae4a136fe0ffe027028f001674f01d7e0966db
+   41,427 characters, 371 lines; last line begins: "| `A19_INVENTORY_PROGRAM_2026-12-27.txt` | the pro"
+3. A19_UNIT_TESTS_READ_AND_COMPARISON_WITH_FINDINGS_2026-12-27.md (UT, TF)
+   85d9b12b41945792422c7cb4f056c94d4efde97f2e9b3c80b4d356d6415a3c0c
+   77,131 characters, 391 lines; last line begins: "- UT-S022: also not compared: the 30 KNOWN DEFECT"
+4. A19_RUNNER_SETUP_SCRIPTS_AND_INTEGRATION_TESTS_2026-12-27.md (RN, SC, IT)
+   d13849ad4c2f198c76741402232a8d17a550ad259cdccacce4630c42cd5c0406
+   22,432 characters, 91 lines; last line begins: "- IT-S031 FACT: the 14 files hold 103 test functio"
+5. A19_CRASH_TEST_TOOLS_AND_SCENARIOS_2026-12-27.md (CR)
+   2c83d352e0de3d3030f8a516891a4eb0f1b7aa2134cbc865ac63bca6bcea240d
+   20,492 characters, 122 lines; last line begins: "- CR-U001 UNKNOWN / NOT ESTABLISHED: which of the"
+6. A19_INHERITED_ITEMS_2026-12-27.md (PI)
+   786a7358bb71b4de78c71cf55bf5ae73d9ac460ccd171c4af93f3f95461dfe2d
+   38,653 characters, 195 lines; last line begins: "- PI-U001 UNKNOWN / NOT ESTABLISHED: the items mar"
+7. A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md (FI)
+   b83bbca495b118735b42fb63f3416f704c0fdb0d7ea0e1e337e11ca4063c761e
+   41,841 characters, 610 lines; last line begins: "Two files of the list, `test_fix133_trade_journal."
+8. A19_MANIFEST_TWELVE_AREAS_2026-12-27.md (the choice fixed before the reading)
+   b371ea2e6983cee7a41c6c5cf78ff83bdb42b710022e156309c24f9a3402b55c
+   71,621 characters, 424 lines; last line begins: "- A20 TR-01 (contested): The result file holds no"
+9. A19_INVENTORY_PROGRAM_2026-12-27.txt (the program)
+   b737a1ef39c43075b5636174625aaba967ea5a21e316d8350ef2c837a8fd8041
+   28,982 characters, 395 lines; last line begins: "open(OUT + "/summary.txt", "w").write("\n".join(o)"
+10. A19_TEST_FUNCTIONS_BY_FILE_2026-12-27.md (names only, machine-made)
+   fe16deb2aaacee73a482dec53863c8d42d9f98eb7533e10aae82f168e2538d6f
+   304,610 characters, 2242 lines; last line begins: "is_token_valid_valid_token 59; is_token_valid_wron"
+11. A19_STUDY_COMMIT_EXACT_DIFF_REV1_FROM_55ceb355_2026-12-28.txt
+   bcc639d78af69d90f84fd6da53f37c85dfeada05f385e1b636776a2b91b2c378
+   839,907 characters, 4927 lines
+12. A19_STUDY_REV1_CHANGES_AGAINST_FIRST_VERSION_2026-12-28.txt (every changed line of files 2 to 10, old and new)
+   3004f70faa63116acb601de1e48d4e6ebc118fa80eb8ca1cd210799c6f0cfbf2
+   85,189 characters, 654 lines
+Files 1 and 12 are working material and do not go to main (D-17).
+
+7. THE REGISTER CHANGE IN FULL (Topic Completion Register, 195th version; SHA-256 after the commit
+fc7e34c8661cca88b7d66c2cc8503fefcdaa0a17a52afec3bdb5c954f6875fa4)
+Four lines change; nothing is removed except the sentences named here.
+(a) Status. The words "This entry was submitted ..." to "... (D-80, A4)." are replaced by:
+    Rama approved the opening commit `55ceb355` after ChatGPT's review of its exact diff, and ChatGPT verified it (PUSH VERIFIED, 27-Dec-2026).
+    The STUDY stage: read-only work on the baseline by Claude alone; nothing of the legacy system is run, and no outside service is contacted
+    (D-80, A4). The STUDY, with eight evidence files, was submitted complete for ChatGPT's review (Document 04, section 4, step 5), corrected
+    after it (Revision 1), submitted again and is committed as DRAFT only after that review has passed it and Rama has approved the commit; the
+    AUDIT stage (step 6) is next, by Claude alone (D-80, D4). This version of the entry was submitted, with the STUDY, for ChatGPT's review of its
+    exact diff and for Rama's approval of its commit.
+(b) STUDY. "Not committed yet. ..." is replaced by:
+    `A19_STUDY_2026-12-27.md`, DRAFT, in the topic folder `A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION` (D-28), with eight evidence files in
+    its `evidence/` subfolder (listed in the STUDY, section 15.3). Claude wrote them from its own static reading of the baseline and of the
+    approved records after the opening commit was verified. No independent helper checked them (D-80, D4); Claude compared them with their sources
+    itself, in a separate pass before the submission (the STUDY, section 1.5, with its limits). All 448 files are listed: 158 read in full, 30 in
+    part, 24 at single places, 202 listed by program only and the 34 test files of the set-aside parts (A18, D-77) by file and test name only. The
+    tests read are compared with 121 recorded findings; what the limit of five ISSUE findings an area leaves out is named by ID. Two deviations
+    from D-80 (D3) are recorded in the STUDY, section 1.5: two test files of parts that D-77 sets aside were read by mistake and taken out, and
+    the first version of the inventory program had parsed all set-aside test files; Revision 1 takes their names only and gives the figures
+    without them. No finding is classified in the STUDY; the inherited items keep their owner, class and status. No point has been raised with
+    Rama yet.
+(c) Publication reference: "(not yet created)" becomes "with the STUDY and its evidence".
+(d) Revision history, added at the end:
+    Hundred-and-ninety-fifth version, 2026-12-28: A19's STUDY and its eight evidence files committed as DRAFT, after Claude's own separate check
+    without helpers (D-80, D4), ChatGPT's review of the complete package, the corrections it required (Revision 1), its review of them and Rama's
+    approval of the commit; the A19 Status, STUDY and Publication reference fields brought up to date; A19 stays IN PROGRESS, the AUDIT stage
+    next. This version was submitted, with the STUDY, for ChatGPT's review of its exact diff and for Rama's approval of its commit. No other entry
+    or topic changed.
+
+8. THE PROPOSED COMMIT (FILE 11)
+Base 55ceb355571d9b3d40ceae3d9f228ae2e90c1375; tree after the commit a8ebcd7aea252e1679f30ffc841f74d0aff7baf8.
+Ten files: files 2 to 10, new, in the topic folder of D-28, and the Topic Completion Register. No new decision, so the Decision Register stays at its
+62nd version. Commit message, word for word:
+-----
+A19 STUDY committed as DRAFT with its eight evidence files
+
+A19 (testing, test infrastructure and validation): the STUDY and its eight
+evidence files, in the new topic folder, compared with their sources by
+Claude itself in a separate pass; no independent helper checked them (D-80,
+D4). Topic Completion Register, hundred-and-ninety-fifth version: the A19
+entry brought up to date; A19 stays IN PROGRESS, the AUDIT stage next. Rama's
+approval of this commit after ChatGPT's review of the complete package and of
+the exact diff. No other file changed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+-----
+
+9. NEXT
+1. Your two verdicts. 2. Rama's approval of the commit. 3. Commit, push, your PUSH VERIFIED. 4. Only then the AUDIT (step 6): the 22 points of file 2,
+section 14, against the sources of intent of section 15.1. If you want an order or a limit for the AUDIT, please put it into the same reply.
+No change to ChatGPT's Sources at this step. Please reply to Rama with one .txt file for Claude.
+END

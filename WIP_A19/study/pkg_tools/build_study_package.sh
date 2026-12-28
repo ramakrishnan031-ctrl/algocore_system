@@ -5,7 +5,7 @@ W=/home/user/a19/WIP_A19; RD=$W/study/pub; C=/home/user/a19pkg; OUT=$C/package; 
 BASE=55ceb355571d9b3d40ceae3d9f228ae2e90c1375
 R=doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS
 T=doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A19_TESTING_TEST_INFRASTRUCTURE_AND_VALIDATION
-D=$OUT/A19_STUDY_COMMIT_EXACT_DIFF_FROM_55ceb355_2026-12-27.txt
+D=$OUT/A19_STUDY_COMMIT_EXACT_DIFF_REV1_FROM_55ceb355_2026-12-28.txt
 rm -rf $S $OUT; mkdir -p $OUT/built; git clone -q /home/user/algocore_system $S; cd $S; git checkout -q $BASE
 python3 -I -B $C/tools/edit.py $R/TOPIC_COMPLETION_REGISTER_2026-11-04.md $C/tools/edits_tcr.py
 mkdir -p $T/evidence; cp $RD/A19_STUDY_2026-12-27.md $T/; cp $W/study/pub/evidence/A19_* $T/evidence/

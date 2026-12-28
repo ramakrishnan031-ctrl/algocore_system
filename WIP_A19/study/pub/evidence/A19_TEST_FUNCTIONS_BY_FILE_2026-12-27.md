@@ -2,12 +2,12 @@
 
 **Status:** DRAFT — evidence for the A19 STUDY. Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
 **Date:** 2026-12-27
-**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80).
-**Purpose:** Every test function that pytest finds by name in the files of A19, with its line, and the production files that the test file names.
+**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: made again after ChatGPT's review: set-aside tests by name only.
+**Purpose:** Every test function that pytest finds by name in the files of A19, with its line, and the production files that the test file names. Of the 34 set-aside files (A18, D-77) the names of the tests only.
 **Source:** the committed files at `970aabf3`, listed by the inventory program (`A19_INVENTORY_PROGRAM_2026-12-27.txt`). A name is no proof of what a test checks: whatever is taken from this list alone is "inferred from the name".
 **Related documents:** `A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER_2026-12-27.md`.
 
-`test_` at the start of each name is left out. The number is the line. "x3" = three cases by a literal parameter list. "Names" = production files that the test file imports, patches or names by path. A class name of 32 or more letters and digits is written with a hyphen after its first number, because the project's validator takes such a word for a key.
+`test_` at the start of each name is left out. The number is the line. "x3" = three cases by a literal parameter list. "Names" = production files that the test file imports, patches or names by path; "set aside" = nothing but the test names was taken (FI-S005). A class name of 32 or more letters and digits is written with a hyphen after its first number, because the project's validator takes such a word for a key.
 
 ## `tests/core/test_config_validator.py`
 
@@ -143,7 +143,7 @@ load_valid_csv 60; load_missing_file_raises 68; load_missing_column_raises 76; l
 
 ## `tests/unit/test_agy_runner.py`
 
-Names: scripts/agy_runner.py
+Set aside (D-77): test names only.
 
 TestGetAgyBin.from_env_var 24; fails_loudly_when_not_found 31; TestIsQuotaError.detects_each_pattern 41; normal_output_returns_false 44; empty_returns_false 47; none_returns_false 50; TestRunAgy.returns_none_on_quota_error 57; returns_output_on_success 68; passes_input_data_as_stdin 79; skip_permissions_flag_present_by_default 90; skip_permissions_flag_absent_when_disabled 101; TestRunWithCascade.cascade_falls_through_on_quota 112; cascade_returns_none_when_all_exhausted 119; forbidden_models_never_called 125; tier2_never_calls_claude 134; TestConvenienceFunctions.watchman_uses_tier2 144; trade_coach_uses_tier1 152.
 
@@ -365,7 +365,7 @@ health_bands 38; auto_resolve_with_guard 48; reoccurrence_reopens 68; ack_suppre
 
 ## `tests/unit/test_control_tower_phase1d.py`
 
-Names: config/cron_registry.yaml, core/cron_registry.py, core/db_connect.py, core/state_store.py, ops/control_tower/aggregator.py, ops/control_tower/db.py, ops/control_tower/runner.py, reports/daily_report.py, utils/holiday_guard.py
+Set aside (D-77): test names only.
 
 runner_run_writes_size_then_aggregation 45; read_cron_self_exclusion 74; runner_does_not_flag_itself 88; cron_registry_control_tower_runner_entry 101; runner_skips_non_trading_day 114; runner_force_bypasses_skip_and_heartbeats 131; daily_report_helper_records_heartbeat 151; daily_report_main_writes_heartbeat 162.
 
@@ -401,7 +401,7 @@ record_heartbeat_signature_is_locked 51; every_record_heartbeat_stub_is_signatur
 
 ## `tests/unit/test_cron_officer.py`
 
-Names: config/cron_registry.yaml, core/cron_registry.py, core/state_store.py, reports/daily_report.py, scripts/auto_refresh_token.py, scripts/cron_officer.py
+Set aside (D-77): test names only.
 
 TestBriefing.trading_day_lists_jobs 68; weekend_shows_no_market_jobs 76; TestEodSummary.counts_and_critical_miss 90; no_miss_no_critical_flag 111; TestMissGraceDebounce.just_due_no_heartbeat_within_grace_is_pending 138; just_due_without_grace_is_missed 144; genuine_miss_past_grace_still_missed 150; committed_heartbeat_is_completed_regardless_of_grace 156; within_grace_does_not_escalate_but_real_miss_does 162; registry_default_grace_is_two_minutes 169; TestParsing.cron_hhmm 178; job_token 184; parse_crontab 189; TestChangeReport.detects_added_missing 202; detects_time_change 214; no_diff 225.
 
@@ -437,7 +437,7 @@ eod_report_time_excludes_personal_tooling 29; TestRealRegistry.loads_and_validat
 
 ## `tests/unit/test_daily_report.py`
 
-Names: config/nse_holidays_2026.yaml, config/system_config.yaml, reports/daily_report.py
+Set aside (D-77): test names only.
 
 TestCriticalEventClassification.routine_auto_clear_is_not_critical 164; genuine_critical_and_kill_still_count 169; non_incident_events_ignored 176; TestFormatHelpers.fmt_time_valid_iso 184; fmt_time_empty 188; fmt_time_invalid 192; fmt_datetime_valid_iso 196; fmt_datetime_empty 200; calc_slip_pct_positive 204; calc_slip_pct_zero_base 208; TestOrderLookup.get_order_for_trade_leg_found 215; get_order_for_trade_leg_not_found 221; get_order_for_trade_leg_wrong_trade 226; TestHolidayCheck.weekend_saturday 239; weekend_sunday 243; weekday_no_holiday_file 247; weekday_with_holiday 251; weekday_with_holiday_dict_format 258; weekday_not_in_holiday_list 268; TestTuneSuggestions.tgt_hit_generates_positive_suggestion 283; sl_hit_adverse_move_suggests_widen 287; high_entry_slippage_generates_critical 320; general_summary_always_generated 354; TestSheetBuilders.build_sheet_0_dashboard_creates_sheet 366; dashboard_net_pnl_includes_closed_manual 374; build_sheet_0_includes_all_sections 396; build_sheet_1_signals_creates_sheet 410; build_sheet_1_signals_includes_recon_columns 418; build_sheet_2_orders_creates_sheet 427; build_sheet_3_capital_has_opening_row 434; build_sheet_3_capital_shows_honest_capital_summary 442; build_sheet_3_capital_strategy_fallback 465; build_sheet_2_orders_strategy_fallback_to_signal 519; build_sheet_4_candles_strategy_fallback_to_signal 571; build_sheet_4_candles_creates_sheet 623; build_sheet_4_candles_excludes_cancelled_trades 630; build_sheet_5_telegram_creates_sheet 683; build_sheet_6_strategy_has_two_tables 690; build_sheet_6_strategy_fallback_to_signal 705; build_sheet_4_candles_ohlc_populated_from_db 759; build_sheet_4_candles_ohlc_dash_without_candle_data 779; build_sheet_6_drawdown_pct_positive_trade 791; build_sheet_6_drawdown_pct_loss_trade 803; build_sheet_6_drawdown_pct_zero_capital_guard 836; TestGenerateReport.generate_daily_report_creates_file 895; generate_daily_report_has_all_sheets 914; TestEdgeCases.empty_data_generates_report 952; missing_optional_fields_handled 988; TestPerStrategyEligibleScore.sheet_1_signals_eligible_score_from_db 1074; sheet_2_orders_eligible_score_from_db 1084; sheet_1_signals_dash_when_no_eligible_score 1094; TestCostColumnsFromDB.build_sheet_2_orders_expense_cols_from_db 1111; build_sheet_2_orders_zero_when_charges_zero 1169; build_sheet_2_orders_dash_when_charges_null 1216; TestFix125EligibleScoreFallback.sheet_1_eligible_score_from_strategy_min_scores 1270; sheet_2_eligible_score_from_strategy_min_scores 1307; TestFix125CostFallback.cost_fallback_computation 1358; TestFix125TimeOfDayRejected.rejected_column_computed 1419; TestFix125NumericZeroFill.sheet_2_numeric_cols_zero_not_dash 1464; TestFix126DisplayRules.bug2_open_trade_cost_cols_show_dash 1558; bug3_open_trade_exit_price_dash 1568; bug4_open_trade_time_in_trade_dash 1577; bug6_sl_risk_tgt_profit_always_shown 1586; bug6_no_sl_shows_dash 1604; bug7_telegram_sent_at_uses_created_at_fallback 1622; bug8_processed_includes_traded_signals 1634.
 
@@ -455,9 +455,9 @@ upsert_and_read 22; miss_returns_none 37; upsert_is_idempotent_on_pk 45; nulls_a
 
 ## `tests/unit/test_daily_trade_review.py`
 
-Names: core/state_store.py, core/time_authority.py, reports/daily_trade_review.py, utils/cron_heartbeat.py
+Set aside (D-77): test names only.
 
-manual_close_alone_is_system_close_not_recon 37; daily_eod_signature_is_system_close 46; stuck_exiting_is_recon_close 55; orphan_recovery 62; positive_eod_marker_beats_manual_close_bookkeeping 68; recon_eod_close_only_when_both 75; closure_branches 97 x13; helpers 104; colspecs_are_well_formed_and_each_group_is_one_contiguous_run 116; build_and_render 188; signal_bucket 222; signal_stage 244 x10; latency_ms 248; signals_build_and_totals 282; trade_bucket 323; reconciliation_pass_then_fail_injection 345; mr3_capital_block_keys_trades_by_close_date_not_created 380; reconciliation_capital_pending_when_no_init 414; config_no_snapshot_renders_pending_w0 472; config_sections_and_spot_values 489; capital_block_wording_references_w10_not_pollution 515; strategy_t1_t2_t3_from_records 549; strategy_t4_rr_planned_vs_actual 580; strategy_t5_confidence_downweights_low_sample 611; strategy_helpers_pure 639; slippage_decomposition_sums_to_total 664; slippage_empty_is_graceful 688; dashboard_summary_agrees_with_detail 717; dashboard_max_concurrent_sweep 745; dashboard_highlights_high_slippage_and_skew 755; dashboard_prior_day_delta 780; win_loss_pct_helper_decided_denominator 804; fix1_win_pct_uses_decided_denominator_not_attempts 814; fix1_skew_skips_direction_with_no_decided_trade 836; fix2_coverage_webhook_drop_pct_is_per_date 859; fix3_filled_label_disambiguated_entered_vs_qty 880; main_defaults_date_to_today_and_records_heartbeat 919; main_on_a_weekend_skips_the_report_but_still_heartbeats 964; day_summary_win_pct_matches_the_per_strategy_denominator 1008; day_summary_win_pct_is_none_when_nothing_is_decided 1028; day_summary_win_pct_unaffected_when_there_are_no_breakevens 1035; weekends_are_non_trading_days 1046; a_listed_nse_holiday_is_a_non_trading_day 1055; a_normal_trading_day_is_not_blocked 1064; missing_holiday_file_does_not_fail_open_on_weekends 1070; capital_running_balance_walks_from_the_ledger_opening 1103; capital_carries_the_columns_daily_report_uniquely_had 1120; capital_survives_a_day_with_no_ledger_init 1137; candles_has_no_csv_fallback_and_renders_empty_levels 1155; candles_reports_our_levels_and_tune_hint 1172; telegram_states_on_the_sheet_that_it_is_not_a_delivery_log 1185; all_three_sheets_render_into_the_workbook 1206; module_reads_only_the_db 1224.
+manual_close_alone_is_system_close_not_recon 37; daily_eod_signature_is_system_close 46; stuck_exiting_is_recon_close 55; orphan_recovery 62; positive_eod_marker_beats_manual_close_bookkeeping 68; recon_eod_close_only_when_both 75; closure_branches 97; helpers 104; colspecs_are_well_formed_and_each_group_is_one_contiguous_run 116; build_and_render 188; signal_bucket 222; signal_stage 244; latency_ms 248; signals_build_and_totals 282; trade_bucket 323; reconciliation_pass_then_fail_injection 345; mr3_capital_block_keys_trades_by_close_date_not_created 380; reconciliation_capital_pending_when_no_init 414; config_no_snapshot_renders_pending_w0 472; config_sections_and_spot_values 489; capital_block_wording_references_w10_not_pollution 515; strategy_t1_t2_t3_from_records 549; strategy_t4_rr_planned_vs_actual 580; strategy_t5_confidence_downweights_low_sample 611; strategy_helpers_pure 639; slippage_decomposition_sums_to_total 664; slippage_empty_is_graceful 688; dashboard_summary_agrees_with_detail 717; dashboard_max_concurrent_sweep 745; dashboard_highlights_high_slippage_and_skew 755; dashboard_prior_day_delta 780; win_loss_pct_helper_decided_denominator 804; fix1_win_pct_uses_decided_denominator_not_attempts 814; fix1_skew_skips_direction_with_no_decided_trade 836; fix2_coverage_webhook_drop_pct_is_per_date 859; fix3_filled_label_disambiguated_entered_vs_qty 880; main_defaults_date_to_today_and_records_heartbeat 919; main_on_a_weekend_skips_the_report_but_still_heartbeats 964; day_summary_win_pct_matches_the_per_strategy_denominator 1008; day_summary_win_pct_is_none_when_nothing_is_decided 1028; day_summary_win_pct_unaffected_when_there_are_no_breakevens 1035; weekends_are_non_trading_days 1046; a_listed_nse_holiday_is_a_non_trading_day 1055; a_normal_trading_day_is_not_blocked 1064; missing_holiday_file_does_not_fail_open_on_weekends 1070; capital_running_balance_walks_from_the_ledger_opening 1103; capital_carries_the_columns_daily_report_uniquely_had 1120; capital_survives_a_day_with_no_ledger_init 1137; candles_has_no_csv_fallback_and_renders_empty_levels 1155; candles_reports_our_levels_and_tune_hint 1172; telegram_states_on_the_sheet_that_it_is_not_a_delivery_log 1185; all_three_sheets_render_into_the_workbook 1206; module_reads_only_the_db 1224.
 
 ## `tests/unit/test_db_retention.py`
 
@@ -497,7 +497,7 @@ noise_tier_no_log_no_kill 111; log_only_tier_critical_log_no_kill 126; soft_kill
 
 ## `tests/unit/test_e1_report_config_dir.py`
 
-Names: config/cron_registry.yaml, reports/daily_report.py, strategies/taxonomy.py
+Set aside (D-77): test names only.
 
 TestSheet6HonoursConfigDir.config_dir_is_passed_through_to_build_taxonomy_map 39; omitting_config_dir_keeps_the_historic_default 55; a_real_alternate_config_dir_changes_the_map 70; TestProductionInvocationUnchanged.cron_passes_no_config_dir_flag 84; argparse_default_matches_taxonomy_default 100.
 
@@ -569,9 +569,9 @@ clean_verified 31; orphan_at_broker_issues 37; missing_at_broker_issues 44; pnl_
 
 ## `tests/unit/test_eod_lifecycle_pipeline_aware.py`
 
-Names: allocation/portfolio_allocator.py, capital/risk_engine.py, core/state_store.py, main.py, strategies/loader.py
+Set aside (A18): test names only.
 
-t1_delivery_only_carry_lets_the_service_exit 91; t1b_the_product_blind_count_still_sees_those_same_two_positions 106; t2_intraday_survivor_keeps_the_service_up 115; t3_identity_conflict_stays_up_and_reports 124; t3b_unresolved_identity_also_stays_up_and_reports 148; t4_mixed_book_stays_up_and_counts_only_the_stuck_mis 163; t5_empty_book_exits_exactly_as_before 170; t5b_before_window_end_is_unchanged 174; t5c_flatten_gate_still_wins_and_is_checked_first 183; a_non_sequence_read_falls_back_instead_of_reading_as_flat 195; without_a_strategy_resolver_the_old_product_blind_path_is_used 215; resolver_truth_table 238 x9; only_cnc_is_treated_as_broker_protected 243; delivery_strategy_with_no_product_row_still_keeps_the_service_up 259; cnc_delivery_is_the_only_case_that_releases_the_service 267; t6_count_active_positions_is_still_product_blind 277; t6b_the_other_two_consumers_still_call_the_shared_count 294; t6c_the_new_read_is_consumed_only_by_the_eod_gate 313; p3a_production_passes_a_resolver_that_is_not_none 431; p3b_the_production_resolver_actually_resolves_every_shipped_strategy 451; p3c_the_thread_forwards_the_resolver_to_the_decision_function 493; p3d_a_missing_resolver_is_announced_and_names_the_consequence 545; p3e_a_wired_resolver_announces_nothing 564.
+t1_delivery_only_carry_lets_the_service_exit 91; t1b_the_product_blind_count_still_sees_those_same_two_positions 106; t2_intraday_survivor_keeps_the_service_up 115; t3_identity_conflict_stays_up_and_reports 124; t3b_unresolved_identity_also_stays_up_and_reports 148; t4_mixed_book_stays_up_and_counts_only_the_stuck_mis 163; t5_empty_book_exits_exactly_as_before 170; t5b_before_window_end_is_unchanged 174; t5c_flatten_gate_still_wins_and_is_checked_first 183; a_non_sequence_read_falls_back_instead_of_reading_as_flat 195; without_a_strategy_resolver_the_old_product_blind_path_is_used 215; resolver_truth_table 238; only_cnc_is_treated_as_broker_protected 243; delivery_strategy_with_no_product_row_still_keeps_the_service_up 259; cnc_delivery_is_the_only_case_that_releases_the_service 267; t6_count_active_positions_is_still_product_blind 277; t6b_the_other_two_consumers_still_call_the_shared_count 294; t6c_the_new_read_is_consumed_only_by_the_eod_gate 313; p3a_production_passes_a_resolver_that_is_not_none 431; p3b_the_production_resolver_actually_resolves_every_shipped_strategy 451; p3c_the_thread_forwards_the_resolver_to_the_decision_function 493; p3d_a_missing_resolver_is_announced_and_names_the_consequence 545; p3e_a_wired_resolver_announces_nothing 564.
 
 ## `tests/unit/test_eod_squareoff.py`
 
@@ -593,9 +593,9 @@ subscribe_publish_roundtrip 51; multiple_subscribers_all_invoked 69; envelope_ev
 
 ## `tests/unit/test_evidence_contract.py`
 
-Names: alerts/telegram_notifier.py, allocation/models.py, config/cron_registry.yaml, config/scoring_weights.yaml, config/system_config.yaml, core/evidence_contract.py, core/state_store.py, main.py, screening/entry_gate.py, screening/hard_gate.py, screening/retest_monitor.py, screening/secondary_screener.py, screening/step_executor.py, scripts/backup_evidence.py, scripts/backup_retention.py, scripts/output_retention.py, signals/signal_processor.py, tests/unit/test_fix067_ms1_fresh_anchor.py, tests/unit/test_secondary_screener.py, tests/unit/test_signal_processor.py
+Set aside (A18): test names only.
 
-each_capture_point_emits_a_record 84 x3; records_are_append_only 93; full_payload_is_COMPLETE 109; missing_optional_context_is_PARTIAL_not_FAILED 121; missing_identity_is_FAILED_and_never_hidden_behind_PARTIAL 133; unresolvable_arm_is_FAILED_and_no_default_is_invented 146; missing_config_hashes_is_FAILED 158; a_FAILED_record_is_still_written 166; contract_version_and_evidence_epoch_are_present 177; evidence_epoch_is_not_a_timestamp_alias 185; config_hashes_are_the_ones_supplied 196; fingerprint_is_computed_from_deployed_bytes_not_a_git_ref 207; fingerprint_changes_when_a_deployed_file_changes 215; fingerprint_is_stable_for_unchanged_bytes 224; fingerprint_ignores_pyc_and_non_python 230; fingerprint_distinguishes_a_rename_from_an_edit 241; absent_fingerprint_makes_the_record_FAILED 252; filename_carries_the_arm_and_the_date 266; two_arms_never_share_a_file 272; capture_failure_never_raises 297; first_failure_alerts_once_then_counted 304; failure_state_resets_at_the_day_boundary 320; a_broken_critical_sink_still_does_not_raise 335; recorder_off_is_byte_identical 347; missing_evidence_attribute_is_inert 360 x2; a_payload_that_raises_cannot_escape 373; capture_sites_pass_lazy_payloads 393; capture_failure_does_not_change_the_outcome 405; no_reject_path_bypasses_capture 428; all_four_terminal_pipeline_reject_handlers_are_covered 447; p1_and_p3_capture_sites_exist 462; step_statuses_is_captured_at_p3 471; evidence_is_excluded_from_output_retention 486; evidence_enters_the_backup_set 494; backup_never_deletes_or_truncates_the_source 512; only_what_the_caller_supplied_is_recorded 526; ts_defaults_to_capture_time_but_never_overwrites_the_decision_time 536; artefact_manifest_matches_the_enumeration 567; manifest_count_and_hash_are_pinned 591; manifest_itself_is_not_in_the_artefact_set 601; p3_identity_fields_are_required_not_optional 611; p3_missing_identity_is_FAILED_and_fires_the_sentinel 618 x2; p3_with_identity_present_is_not_FAILED 636; p3_call_sites_supply_identity_from_the_enclosing_scope 642; p2_identity_is_required_and_the_measurement_stays_written_down 660; the_critical_sink_writes_a_real_sentinel_through_the_real_notifier 674; main_builds_the_recorder_guarded_and_with_the_real_sink 705; a_payload_that_cannot_be_built_is_counted_alerted_and_leaves_a_hole 741 x2; the_failure_ledger_is_persisted_one_line_per_event 775; a_failure_ledger_that_cannot_be_written_still_does_not_raise 794; p3_is_captured_even_when_the_db_write_fails 811; reanchored_comes_from_the_reanchor_itself 880 x3; no_rejected_status_write_anywhere_bypasses_capture 948; every_allowed_bypass_is_still_dormant 969; queue_full_reject_is_captured 978; every_placement_dispatch_emits_p1 1013; the_gate_resume_emits_p1 1030; backup_extends_an_older_backup_when_the_source_has_grown 1071; backup_refuses_to_overwrite_when_the_source_is_not_an_extension 1085; the_failure_ledger_is_backed_up_too 1110; evidence_survives_output_retention_by_the_planner_itself 1127; evidence_backups_survive_backup_retention_by_the_planner_itself 1151; p2_unresolvable_identity_is_FAILED_and_fires_the_sentinel 1202 x2; a_placeholder_identity_is_not_an_identity 1221; p2_pre_lookup_reject_resolves_strategy_from_the_scanner 1231; p2_post_lookup_reject_carries_the_strategy_step2_bound 1245; p2_unmapped_scanner_is_FAILED_never_guessed 1257; evidence_strategy_mirrors_step2_extraction 1282 x5; step2_extraction_is_still_the_one_the_mirror_copies 1290; queue_full_capture_never_inherits_the_unknown_fallback 1299; reject_prepared_supplies_identity_from_the_candidate 1340; admit_prepared_reject_supplies_identity_from_the_candidate 1354; the_dormant_resumes_supply_p2_identity_and_are_honestly_PARTIAL 1367; every_context_field_has_exactly_one_class_everywhere 1403; p3_shape_is_read_from_the_verdicts_own_status 1430 x14; every_status_the_screener_can_emit_has_a_p3_shape 1434; the_p3_shape_table_assumes_the_hard_gate_is_not_enforcing 1469; an_absent_NA_field_is_COMPLETE_but_an_absent_OPTIONAL_one_is_PARTIAL 1491; a_placeholder_score_on_an_unscored_verdict_is_moved_aside_not_recorded 1505; an_unclassified_status_is_the_strictest_shape 1519; a_normal_p1_through_the_real_pipeline_reads_COMPLETE 1534 x3; a_normal_p3_through_the_real_screener_reads_COMPLETE 1570 x3; the_unscored_p3_shapes_read_COMPLETE_without_a_fake_score 1588 x3; the_backup_is_labelled_same_disk_everywhere_it_is_described 1620.
+each_capture_point_emits_a_record 84; records_are_append_only 93; full_payload_is_COMPLETE 109; missing_optional_context_is_PARTIAL_not_FAILED 121; missing_identity_is_FAILED_and_never_hidden_behind_PARTIAL 133; unresolvable_arm_is_FAILED_and_no_default_is_invented 146; missing_config_hashes_is_FAILED 158; a_FAILED_record_is_still_written 166; contract_version_and_evidence_epoch_are_present 177; evidence_epoch_is_not_a_timestamp_alias 185; config_hashes_are_the_ones_supplied 196; fingerprint_is_computed_from_deployed_bytes_not_a_git_ref 207; fingerprint_changes_when_a_deployed_file_changes 215; fingerprint_is_stable_for_unchanged_bytes 224; fingerprint_ignores_pyc_and_non_python 230; fingerprint_distinguishes_a_rename_from_an_edit 241; absent_fingerprint_makes_the_record_FAILED 252; filename_carries_the_arm_and_the_date 266; two_arms_never_share_a_file 272; capture_failure_never_raises 297; first_failure_alerts_once_then_counted 304; failure_state_resets_at_the_day_boundary 320; a_broken_critical_sink_still_does_not_raise 335; recorder_off_is_byte_identical 347; missing_evidence_attribute_is_inert 360; a_payload_that_raises_cannot_escape 373; capture_sites_pass_lazy_payloads 393; capture_failure_does_not_change_the_outcome 405; no_reject_path_bypasses_capture 428; all_four_terminal_pipeline_reject_handlers_are_covered 447; p1_and_p3_capture_sites_exist 462; step_statuses_is_captured_at_p3 471; evidence_is_excluded_from_output_retention 486; evidence_enters_the_backup_set 494; backup_never_deletes_or_truncates_the_source 512; only_what_the_caller_supplied_is_recorded 526; ts_defaults_to_capture_time_but_never_overwrites_the_decision_time 536; artefact_manifest_matches_the_enumeration 567; manifest_count_and_hash_are_pinned 591; manifest_itself_is_not_in_the_artefact_set 601; p3_identity_fields_are_required_not_optional 611; p3_missing_identity_is_FAILED_and_fires_the_sentinel 618; p3_with_identity_present_is_not_FAILED 636; p3_call_sites_supply_identity_from_the_enclosing_scope 642; p2_identity_is_required_and_the_measurement_stays_written_down 660; the_critical_sink_writes_a_real_sentinel_through_the_real_notifier 674; main_builds_the_recorder_guarded_and_with_the_real_sink 705; a_payload_that_cannot_be_built_is_counted_alerted_and_leaves_a_hole 741; the_failure_ledger_is_persisted_one_line_per_event 775; a_failure_ledger_that_cannot_be_written_still_does_not_raise 794; p3_is_captured_even_when_the_db_write_fails 811; reanchored_comes_from_the_reanchor_itself 880; no_rejected_status_write_anywhere_bypasses_capture 948; every_allowed_bypass_is_still_dormant 969; queue_full_reject_is_captured 978; every_placement_dispatch_emits_p1 1013; the_gate_resume_emits_p1 1030; backup_extends_an_older_backup_when_the_source_has_grown 1071; backup_refuses_to_overwrite_when_the_source_is_not_an_extension 1085; the_failure_ledger_is_backed_up_too 1110; evidence_survives_output_retention_by_the_planner_itself 1127; evidence_backups_survive_backup_retention_by_the_planner_itself 1151; p2_unresolvable_identity_is_FAILED_and_fires_the_sentinel 1202; a_placeholder_identity_is_not_an_identity 1221; p2_pre_lookup_reject_resolves_strategy_from_the_scanner 1231; p2_post_lookup_reject_carries_the_strategy_step2_bound 1245; p2_unmapped_scanner_is_FAILED_never_guessed 1257; evidence_strategy_mirrors_step2_extraction 1282; step2_extraction_is_still_the_one_the_mirror_copies 1290; queue_full_capture_never_inherits_the_unknown_fallback 1299; reject_prepared_supplies_identity_from_the_candidate 1340; admit_prepared_reject_supplies_identity_from_the_candidate 1354; the_dormant_resumes_supply_p2_identity_and_are_honestly_PARTIAL 1367; every_context_field_has_exactly_one_class_everywhere 1403; p3_shape_is_read_from_the_verdicts_own_status 1430; every_status_the_screener_can_emit_has_a_p3_shape 1434; the_p3_shape_table_assumes_the_hard_gate_is_not_enforcing 1469; an_absent_NA_field_is_COMPLETE_but_an_absent_OPTIONAL_one_is_PARTIAL 1491; a_placeholder_score_on_an_unscored_verdict_is_moved_aside_not_recorded 1505; an_unclassified_status_is_the_strictest_shape 1519; a_normal_p1_through_the_real_pipeline_reads_COMPLETE 1534; a_normal_p3_through_the_real_screener_reads_COMPLETE 1570; the_unscored_p3_shapes_read_COMPLETE_without_a_fake_score 1588; the_backup_is_labelled_same_disk_everywhere_it_is_described 1620.
 
 ## `tests/unit/test_exceptions.py`
 
@@ -869,7 +869,7 @@ TestFetchSignals.fetch_signals_in_date_range 85; TestReplayOneSignal.traded_sign
 
 ## `tests/unit/test_fix133_trade_journal.py`
 
-Names: core/state_store.py, scripts/trade_journal.py
+Set aside (D-77): test names only.
 
 TestTradeJournal.journal_entry_created 72; slippage_assessment 94; idempotent_rerun 105; no_trades_zero_entries 117; date_column_populated 124.
 
@@ -959,13 +959,13 @@ TestAccumulatorVolume.initial_volume 16; default_volume_zero 24; update_accumula
 
 ## `tests/unit/test_fix136_batch9.py`
 
-Names: config/nse_holidays_2026.yaml, core/config_loader.py, core/exceptions.py, core/state_store.py, core/time_authority.py, orders/order_placer.py, reports/daily_report.py, scripts/fetch_daily_candles.py, signals/signal_processor.py, utils/startup_checks.py
+Set aside (D-77): test names only.
 
 TestHolidayCalendarValidation.valid_calendar_passes 32; missing_file_warns 44; too_few_holidays_warns 50; wrong_year_warns 58; duplicate_dates_warn 69; invalid_date_format_warns 81; malformed_yaml_warns 93; parity_same_check_paper_and_live 100; TestSignalExpiry.expires_at_computation 120; signal_processor_rejects_expired 128; fresh_signal_not_expired 138; expired_alert_rate_limited 147; parity_same_expiry_paper_and_live 154; TestDashboardCompletion.dashboard_has_avg_rr 202; dashboard_has_drawdown 212; dashboard_has_kill_switch_count 221; dashboard_has_rejection_breakdown 231; dashboard_parity 240; TestScoreTransparency.signals_sheet_has_score_breakdown_header 258; score_breakdown_shows_step_scores 267; strategy_sheet_has_score_breakdown_section 287; parity_score_transparency 306; TestRRGate.rr_above_threshold_passes 334; rr_below_threshold_rejected 343; short_direction_rr_correct 354; rr_gate_disabled_when_zero 362; config_has_min_effective_rr 367; parity_same_gate_paper_and_live 372; TestCandleBackfill.trading_days_in_range 385; trading_days_excludes_weekends 393; single_day_range 398; parse_args_backfill 404; parse_args_single_date 411; parity_same_fetch_logic 417; TestSdkVersionPin.version_match_passes 429; version_mismatch_fails 438; missing_requirements_graceful 447; package_not_pinned_passes 453; parity 460.
 
 ## `tests/unit/test_fix137_batch10.py`
 
-Names: core/state_store.py, core/time_authority.py, reports/daily_report.py, scripts/eod_verify.py, scripts/generate_screened_stocks_csv.py
+Set aside (D-77): test names only.
 
 TestScreenedStocksCsv.csv_round_trip 23; csv_commas_in_rejection_reason 41; csv_empty_data 53; rejection_reason_expansion 63; parity 69; TestEodVerification.clean_day_verified 104; open_trades_flagged 114; pending_orders_flagged 122; verification_record_written 131; parity_paper_and_live 141; TestDailyReportEmptyGuard.empty_db_warning_in_dashboard 155; non_empty_db_no_warning 180.
 
@@ -977,7 +977,7 @@ disabled_when_min_rr_zero 94; skipped_for_non_entry_leg 102; skipped_when_tgt_mi
 
 ## `tests/unit/test_fix142_final_cleanup.py`
 
-Names: broker/order_monitor.py, capital/kill_switch.py, core/config_loader.py, data/candle_store.py, orders/shadow_tracker.py, orders/smart_tgt_manager.py, scripts/alert_watcher.py, scripts/gemini_log_review.py
+Set aside (D-77): test names only.
 
 TestSmartTgtMaxFailures.default_is_3 43; custom_value 47; floor_at_1 51; fires_critical_at_threshold 55; no_fire_below_threshold 62; config_field_exists 69; config_field_default 80; candle_store_docstring_mentions_order 94; check_hit_bid_ask_zero_uses_ltp 118; check_hit_short_bid_ask_zero_uses_ltp 127; exit_legs_exempt_from_fill_timeout 138; kill_switch_resume_requires_args 168; alert_watcher_config_error_path_exists 181; TestGeminiLogReview.extract_warning_plus 195; extract_empty_file 216; extract_missing_file 228; extract_max_lines 233; run_review_no_logs 247; run_review_dry_run 266; run_review_no_api_key 287; run_review_with_mock_gemini 309.
 
@@ -1019,13 +1019,13 @@ a_carried_delivery_with_swept_cash_does_not_kill_the_boot 195; b_carried_deliver
 
 ## `tests/unit/test_forward_shadow.py`
 
-Names: v3_chain/forward_shadow.py
+Set aside (A18): test names only.
 
 ms4_step_values_volume_surge 17; ms4_step_values_atr_and_rsi_and_sector 27; ms4_score_replaces_only_the_four_dead_steps 45; score_band 58; simulate_true_path 69.
 
 ## `tests/unit/test_forward_shadow_empty_day.py`
 
-Names: core/state_store.py, scripts/forward_shadow_record.py, utils/cron_heartbeat.py
+Set aside (A18): test names only.
 
 empty_day_records_a_heartbeat 91; execution_status_stays_success_not_skipped 108; a_heartbeat_failure_cannot_turn_a_clean_empty_day_into_a_failure 121; the_recorder_was_never_actually_run 131.
 
@@ -1043,31 +1043,31 @@ reserved_not_placed_folds_into_effective_via_real_reservation 85; full_approve_r
 
 ## `tests/unit/test_gemini_data_integrity_check.py`
 
-Names: core/db_connect.py, core/state_store.py, scripts/gemini_data_integrity_check.py
+Set aside (D-77): test names only.
 
 TestGetTradedSymbols.returns_symbols 140; returns_empty_no_trades 145; wrong_date_returns_empty 149; TestGetSystemCandles.returns_candles 160; returns_empty_no_data 170; TestGetInstrumentToken.found 180; not_found 184; table_missing_returns_none_and_warns 187; table_missing_no_log_does_not_raise 195; TestCompareCandles.clean_match 205; ohlc_mismatch 214; volume_mismatch 222; missing_in_system 229; missing_in_zerodha 235; within_threshold_no_mismatch 241; TestGeminiCLI.success 254; failure 260; TestRunCheck.no_traded_symbols_returns_3 271; dry_run 275; clean_check 288; divergence_returns_2 308; zerodha_fetch_failed 325; no_instrument_token 337; TestMain.success 355; error_returns_1 361; TestArgParsing.defaults 371; custom_date 377; custom_sample_size 381.
 
 ## `tests/unit/test_gemini_log_review_hardening.py`
 
-Names: alerts/critical.py, alerts/telegram_notifier.py, scripts/gemini_log_review.py, utils/cron_heartbeat.py
+Set aside (D-77): test names only.
 
 extract_skips_pre_restart_lines 24; extract_no_marker_reviews_whole_file 37; process_start_ts_latest_marker_wins 47; extract_includes_unparseable_ts_lines 56; full_failure_writes_sentinel_and_stub 77; degraded_but_completed_no_sentinel 94.
 
 ## `tests/unit/test_gemini_premarket_brief.py`
 
-Names: core/state_store.py, scripts/gemini_premarket_brief.py
+Set aside (D-77): test names only.
 
 TestYesterday.monday_returns_friday 70; tuesday_returns_monday 73; wednesday_returns_tuesday 76; thursday_returns_wednesday 79; friday_returns_thursday 82; TestLoadEodReview.file_exists 91; file_missing 101; file_truncated_at_3000 108; TestDBQueries.open_positions_found 165; open_positions_empty 171; yesterday_summary 175; yesterday_summary_no_trades 183; kill_switch_inactive 188; TestGeminiCLI.success 199; failure_returns_none 205; binary_not_found 211; timeout 216; TestRunBriefing.happy_path 231; fallback_when_gemini_unavailable 247; dry_run 258; TestMain.success 270; error_returns_1 276; TestArgParsing.default_args 286; custom_date 291; dry_run 295.
 
 ## `tests/unit/test_gemini_trade_coach.py`
 
-Names: core/state_store.py, scripts/gemini_trade_coach.py
+Set aside (D-77): test names only.
 
 TestGetClosedTrades.found 89; empty 96; TestGetRejectedSignals.found 102; empty 108; TestBuildData.with_trades 114; with_rejected 121; empty 128; TestExtractLessons.extracts_lessons 134; no_lessons_section 140; TestGeminiCLI.success 148; failure 158; TestRunCoaching.no_trades 164; dry_run 168; happy_path 175; gemini_unavailable 184; TestMain.success 196; error 202; TestArgParsing.defaults 208.
 
 ## `tests/unit/test_gemini_weekly_patterns.py`
 
-Names: reports/weekly_patterns/patterns_2026-06-03.md, scripts/gemini_weekly_patterns.py
+Set aside (D-77): test names only.
 
 TestTradingDays.5_trading_days 33; skips_weekends 39; single_day 44; TestLoadFile.existing_file 51; missing_file 56; truncation 59; TestGatherData.empty_dirs 68; with_watchman_data 75; TestGeminiCLI.success 89; failure 95; TestRunAnalysis.happy_path 103; no_data_still_produces_headers 116; dry_run 126; TestMain.success 141; error 147; TestArgParsing.defaults 153; custom 159.
 
@@ -1079,13 +1079,13 @@ round_trip_byte_exact 80; env_wrapper_classification 88; compose_deterministic 9
 
 ## `tests/unit/test_generate_screened_csv_readonly.py`
 
-Names: core/db_connect.py, core/state_store.py, scripts/generate_screened_stocks_csv.py
+Set aside (D-77): test names only.
 
 connect_readonly_rejects_writes 67; screened_reads_work_via_readonly 80; full_read_to_csv_is_populated 97.
 
 ## `tests/unit/test_gui_secret_key.py`
 
-Names: ops_dashboard/backend/app.py
+Set aside (D-77): test names only.
 
 configured_secret_key_wins 37; unconfigured_key_is_stable_across_restarts 45; persisted_key_is_owner_only 58; an_existing_key_file_is_reused_not_regenerated 69; an_empty_key_file_is_regenerated 77; unwritable_path_falls_back_to_ephemeral_and_does_not_raise 90.
 
@@ -1205,7 +1205,7 @@ ic7_equity_lot_size_resolved_from_cache 117; ic7_fno_lot_size_resolved_from_cach
 
 ## `tests/unit/test_integration_screened_csv_15jul.py`
 
-Names: core/db_connect.py, core/state_store.py, scripts/generate_screened_stocks_csv.py
+Set aside (D-77): test names only.
 
 merged_readonly_read_and_f2_functional_status_coexist 57.
 
@@ -1289,7 +1289,7 @@ TestParseArgs.defaults 384; mode_paper 393; mode_live 396; mode_invalid_raises_s
 
 ## `tests/unit/test_market_regime.py`
 
-Names: core/config_loader.py, regime/__init__.py, regime/models.py, regime/runner.py, sr_detector/models.py
+Set aside (A18): test names only.
 
 T1_bull_high_confidence 133; T2_choppy_sideways_low_multiplier 144; T3_early_session_daytype_undetermined 154; T4_confirmed_halt_sets_extreme 168; T5_missing_status_feed_no_extreme_but_critical 177; T6_missing_index_data_unknown_neutral 189; T7_determinism 200; T8_bull_and_high_vol_both_emitted 207; axis_error_degrades_to_neutral 217; compute_never_raises_on_garbage_fetcher 230; confidence_multiplier_mapping 244; runner_run_once_and_persist 250; runner_disabled_does_not_start 263.
 
@@ -1403,7 +1403,7 @@ TestStepTimeoutBoundsTheCaller.one_hung_step_does_not_time_out_every_other_step 
 
 ## `tests/unit/test_n907_forward_shadow_encoding.py`
 
-Names: config/scoring_weights.yaml, scripts/forward_shadow_record.py
+Set aside (A18): test names only.
 
 every_read_in_the_recorder_declares_an_encoding 47; the_two_specific_sites_are_fixed 63; read_bytes_is_left_alone 75; the_weights_read_WORKS_and_returns_the_real_weights 84; the_weights_file_really_does_contain_non_ascii 94; an_ascii_read_of_that_file_REALLY_DOES_raise__and_the_module_still_loads_it 102; the_output_path_and_method_version_are_untouched 118; the_recorder_is_never_invoked_by_this_suite 128.
 
@@ -1649,9 +1649,9 @@ cause_codes_per_layer 47; reason_strings_unchanged 60; scenario_intraday_force_f
 
 ## `tests/unit/test_portfolio_allocator.py`
 
-Names: allocation/__init__.py, allocation/models.py, allocation/ranker.py, core/config_loader.py, tests/unit/test_signal_processor.py
+Set aside (A18): test names only.
 
-ranker_score_then_tier_then_epoch_then_id 55; ranker_tiebreak_is_signal_id_deterministic 63; arrival_ordered_by_epoch_then_id 70; tier_rank_ordering 76; window_buffer_append_drain_resets 81; simulate_slot_and_capital_limited 100; simulate_concentration_cap_inert_by_default_then_binds 111; simulate_one_per_symbol 122; simulate_skew_inert_then_binds 130; regret_ranked_beats_fcfs_when_lowscore_arrives_first 143; regret_zero_when_capacity_ample 156; config_defaults_are_off_and_inert 165; config_rejects_bad_values 180 x7; off_allocator_none_admits_and_places 195; shadow_admits_identically_and_only_observes 204; shadow_observe_is_guarded_and_never_raises 222; shadow_window_computes_regret_without_reserve_or_place 235; enforce_in_scope_hands_off_and_admit_prepared_reuses_admit 261; enforce_out_of_scope_falls_through_to_fcfs 280.
+ranker_score_then_tier_then_epoch_then_id 55; ranker_tiebreak_is_signal_id_deterministic 63; arrival_ordered_by_epoch_then_id 70; tier_rank_ordering 76; window_buffer_append_drain_resets 81; simulate_slot_and_capital_limited 100; simulate_concentration_cap_inert_by_default_then_binds 111; simulate_one_per_symbol 122; simulate_skew_inert_then_binds 130; regret_ranked_beats_fcfs_when_lowscore_arrives_first 143; regret_zero_when_capacity_ample 156; config_defaults_are_off_and_inert 165; config_rejects_bad_values 180; off_allocator_none_admits_and_places 195; shadow_admits_identically_and_only_observes 204; shadow_observe_is_guarded_and_never_raises 222; shadow_window_computes_regret_without_reserve_or_place 235; enforce_in_scope_hands_off_and_admit_prepared_reuses_admit 261; enforce_out_of_scope_falls_through_to_fcfs 280.
 
 ## `tests/unit/test_position_sizer.py`
 
@@ -1775,9 +1775,9 @@ builtins_open_write_into_real_logs_is_blocked 31; the_exception_type_is_ours 37;
 
 ## `tests/unit/test_reconciler_co_refusal.py`
 
-Names: core/constants.py, orders/order_reconciler.py, reports/daily_trade_review.py, tests/unit/test_order_reconciler.py
+Set aside (D-77): test names only.
 
-co_position_is_refused_and_nothing_is_sold 67; co_refusal_escalates_with_a_critical_naming_the_reason 84; a_broken_notifier_does_not_break_the_refusal 104; short_co_row_is_refused_too 116; case_and_whitespace_variants_are_still_refused 129 x4; co_under_no_kill_makes_no_product_decision_at_all 141; mis_still_flattens_and_cnc_still_spares 153; a_co_refusal_on_one_symbol_does_not_silence_another 169; refused_co_stays_visible_to_the_next_cycle 180; a_refusal_is_not_an_orphan_recovery_for_the_closure_classifier 197; the_shared_flatten_vocabulary_was_not_narrowed 213; co_refusal_precedes_the_membership_test 223.
+co_position_is_refused_and_nothing_is_sold 67; co_refusal_escalates_with_a_critical_naming_the_reason 84; a_broken_notifier_does_not_break_the_refusal 104; short_co_row_is_refused_too 116; case_and_whitespace_variants_are_still_refused 129; co_under_no_kill_makes_no_product_decision_at_all 141; mis_still_flattens_and_cnc_still_spares 153; a_co_refusal_on_one_symbol_does_not_silence_another 169; refused_co_stays_visible_to_the_next_cycle 180; a_refusal_is_not_an_orphan_recovery_for_the_closure_classifier 197; the_shared_flatten_vocabulary_was_not_narrowed 213; co_refusal_precedes_the_membership_test 223.
 
 ## `tests/unit/test_reconciler_product_filter.py`
 
@@ -1919,9 +1919,9 @@ start_launches_dispatcher_and_workers 458; stop_drains_within_5s 469; is_running
 
 ## `tests/unit/test_signal_status_classification.py`
 
-Names: reports/daily_trade_review.py, reports/signal_status.py
+Set aside (D-77): test names only.
 
-TestTheOriginalDefect.the_real_concentration_reason_contains_the_word_that_caused_the_bug 39; a_concentration_rejection_is_not_counted_as_capital 47; a_genuine_capital_rejection_is_counted_as_capital 52; the_old_substring_logic_would_have_failed_this_test 57; TestRiskEngineSizingValidNotASizerConstraint.the_prefix_genuinely_collides 75; risk_engine_sizing_valid_is_not_a_sizer_rejection 83; real_sizer_rejections_are_still_classified 88; it_is_still_a_rejection_just_not_a_sizer_one 96; TestFamilyGrouping.per_score_statuses_collapse_to_one_family 107; unrelated_statuses_are_not_collapsed 111; grouping_the_real_reason_strings_fragments_but_status_does_not 117; TestSilentDeadAndDedup.terminal_non_rejected_statuses_are_not_silently_dead 140 x5; a_genuinely_unmapped_status_is_silent 147; dedup_duplicate_is_distinguished_from_duplicate_symbol_rejection 153; TestOneImplementation.daily_trade_review_delegates_to_the_shared_module 165; TestNoReintroduction.no_substring_classification_on_rejection_reason_in_reports 182; the_guard_would_catch_the_original_line 204.
+TestTheOriginalDefect.the_real_concentration_reason_contains_the_word_that_caused_the_bug 39; a_concentration_rejection_is_not_counted_as_capital 47; a_genuine_capital_rejection_is_counted_as_capital 52; the_old_substring_logic_would_have_failed_this_test 57; TestRiskEngineSizingValidNotASizerConstraint.the_prefix_genuinely_collides 75; risk_engine_sizing_valid_is_not_a_sizer_rejection 83; real_sizer_rejections_are_still_classified 88; it_is_still_a_rejection_just_not_a_sizer_one 96; TestFamilyGrouping.per_score_statuses_collapse_to_one_family 107; unrelated_statuses_are_not_collapsed 111; grouping_the_real_reason_strings_fragments_but_status_does_not 117; TestSilentDeadAndDedup.terminal_non_rejected_statuses_are_not_silently_dead 140; a_genuinely_unmapped_status_is_silent 147; dedup_duplicate_is_distinguished_from_duplicate_symbol_rejection 153; TestOneImplementation.daily_trade_review_delegates_to_the_shared_module 165; TestNoReintroduction.no_substring_classification_on_rejection_reason_in_reports 182; the_guard_would_catch_the_original_line 204.
 
 ## `tests/unit/test_slice1_rr_aftercheck.py`
 
@@ -2165,7 +2165,7 @@ Names: capital/fund_manager.py, core/config_loader.py
 
 ## `tests/unit/test_v3_chain.py`
 
-Names: core/candle_math.py, core/config_loader.py, screening/hard_gate.py, sr_detector/models.py, sr_detector/zone_builder.py, tests/unit/test_signal_processor.py, v3_chain/models.py, v3_chain/runner.py, v3_chain/score.py, v3_chain/truncate.py
+Set aside (A18): test names only.
 
 TestTruncate.intraday_drops_forming_bar 85; boundary_inclusive_at_exact_close 92; daily_keeps_prior_dates_only 98; close_ts_and_last_close 104; TestGates.rr_long_pass_and_fail 116; rr_short 124; rr_missing_zone_fails 129; rr_invalid_geometry_fails 134; htf_fail_open_on_missing 140; htf_only_strong_contradiction_fails 143; extreme_gate 148; TestScore.confluence_group_cannot_double_count 160; combine_mean_vs_max 170; execution_layer_sums_to_budget 175; playbook_is_null_not_renormalized 182; TestAntiLookahead.future_candle_does_not_alter_verdict 207; record_has_real_rr_from_zones 239; TestObserve.off_mode_is_noop 256; observe_never_raises_on_full_queue 263; TestNoInterference.shadow_chain_does_not_change_live_outcome 295.
 
@@ -2177,31 +2177,31 @@ eod_route_captures_and_bypasses_entry_window 59; intraday_scanner_still_entry_wi
 
 ## `tests/unit/test_v3_hardgate_parity.py`
 
-Names: scripts/v3_hardgate_parity_recompute.py
+Set aside (A18): test names only.
 
 unchanged_fresh_full_pass 41; flip_pass_explained_by_age_half 48; now_gated_at_circuit_explained 58; analyze_clean_corpus_parity_ok 66; analyze_detects_unexplained_flip 78; old_recomputed_at_current_config_not_stored_status 88; rounding_boundary_flip_fail_is_explained 98; data_fit_finds_zero_unexplained_thresholds 109.
 
 ## `tests/unit/test_v3_pb01_e2e.py`
 
-Names: core/config_loader.py, core/state_store.py, sr_detector/models.py, sr_detector/zone_builder.py, v3_chain/pb01_entry.py, v3_chain/pb01_runner.py, v3_chain/watchlist_capture.py
+Set aside (A18): test names only.
 
 full_pipeline_capture_to_would_be_record 75.
 
 ## `tests/unit/test_v3_pb01_entry.py`
 
-Names: core/config_loader.py, core/state_store.py, sr_detector/models.py, v3_chain/pb01_entry.py
+Set aside (A18): test names only.
 
 confirmation_consumes_and_hands_off 107; first_retest_only_no_second_fire 126; gap_guard_skips 139; invalidation_on_close_below_hold_floor 152; expiry_after_window_close 168; forming_candle_not_acted_on 178; before_window_noop 196; stale_row_never_fires 206; reevaluation_is_deterministic 221.
 
 ## `tests/unit/test_v3_pb01_gates_score.py`
 
-Names: core/config_loader.py, screening/hard_gate.py, v3_chain/score.py
+Set aside (A18): test names only.
 
 config_has_10b_seed_knobs 24; gconfirm_passes_strong_close_above_level 44; gconfirm_fails_close_not_above_level 50; gconfirm_fails_doji_body 56; gconfirm_fails_low_volume 63; gconfirm_fails_missing_data 69; gconfirm_fails_degenerate_candle 74; gpullback_passes_touched_and_held 90; gpullback_fails_no_touch 96; gpullback_fails_not_held 103; gpullback_fails_missing_atr 110; retest_quality_peaks_at_precise_retest 116; confirmation_measure_rewards_excess_over_gate 127; level_significance_caps 139; 10a_path_byte_identical_when_no_playbook 158; playbook_layer_present_and_total_is_full 166; confirmation_strength_is_confluence_not_double_count 180; confirmation_strength_absent_price_action_not_diluted 189.
 
 ## `tests/unit/test_v3_pb01_runner.py`
 
-Names: core/config_loader.py, sr_detector/models.py, sr_detector/zone_builder.py, v3_chain/pb01_entry.py, v3_chain/pb01_runner.py
+Set aside (A18): test names only.
 
 would_be_record_passes_and_scores 81; no_resistance_is_kalyan_reject_rr 102; future_bar_does_not_alter_verdict 116; g_no_order_structural 131; g_no_order_behavioural_only_a_record_is_written 143.
 
@@ -2213,7 +2213,7 @@ taxonomy_label 26; pipeline_horizon_required 44; invalid_enum_values_rejected 52
 
 ## `tests/unit/test_v3_watchlist_capture.py`
 
-Names: core/state_store.py, sr_detector/models.py, v3_chain/watchlist_capture.py
+Set aside (A18): test names only.
 
 level_is_max_high_of_20_before_breakout 39; level_ignores_breakout_day_and_later 46; level_none_when_insufficient_history 53; store_dedupe_unique_symbol_trading_date 72; g_no_rehydration_stale_date_not_loaded 81; store_update_status 91; capture_settled_eod_persists_row 124; capture_skips_forming_intraday_candle 135; capture_dedupes_repeat_firing 146.
 

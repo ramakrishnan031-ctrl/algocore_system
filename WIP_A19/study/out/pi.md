@@ -167,13 +167,13 @@ Words of the class column: "UNKNOWN" stands for UNKNOWN / NOT ESTABLISHED; "no r
 |---|---|---|---|---|---|
 | PI-094 | A16 JR-01 | Two jobs marked `market_day_only` have no holiday guard, and the test that is to prove "30/30" passes them because their files contain the searched word for another (…) | ISSUE; AGREED | Read again: the test searches the file for one of three words and passes over a missing file silently. | `test_s1_market_day_guard.py` 139-182 |
 | PI-095 | A16 SD-30 | the committed crontab against the registry | MATCH; no register row | The tests of the crontab file look at the shell line and at how the settings are loaded; none compares it with the registry in the files read. | `test_cron_registry.py` 107-165 |
-| PI-096 | A16 CW-13 | The watchdog's own failures raise nothing: without a database it ends with 1 and no alert, after a failed write it still prints "CRITICAL sentinel written", and no (…) | ISSUE; AGREED | No test runs or imports `scripts/cron_watchdog.py`; it stands only in a list of `tests/conftest.py` whose modules get another folder for alert files. | inventory (FI-S018); `tests/conftest.py` 25-29 |
+| PI-096 | A16 CW-13 | The watchdog's own failures raise nothing: without a database it ends with 1 and no alert, after a failed write it still prints "CRITICAL sentinel written", and no (…) | ISSUE; AGREED | No test runs or imports `scripts/cron_watchdog.py` (the set-aside tests not counted); it stands only in a list of `tests/conftest.py` whose modules get another folder for alert files. | inventory (FI-S018); `tests/conftest.py` 25-29 |
 
 ### A17 (2)
 
 | Ref | Item | What it is (owner's record) | Owner's class; status | What A19 can add from the tests and scripts | Place |
 |---|---|---|---|---|---|
-| PI-097 | A17 SG-P11 | no test for the security scripts | hand-off; no register row | By A17 no test covers these scripts. The inventory agrees for `approve_ssh_keys.py`; `request_copy.py` is named in the head of one test file, which does not import it. Shell files are not in the inventory's list. | inventory; `test_copy_gate.py` 1; A17 SG-S075 |
+| PI-097 | A17 SG-P11 | no test for the security scripts | hand-off; no register row | By A17 no test covers these scripts. The inventory (the set-aside tests not counted) agrees for `approve_ssh_keys.py`; `request_copy.py` is named in the head of one test file, which does not import it. Shell files are not in the inventory's list. | inventory; `test_copy_gate.py` 1; A17 SG-S075 |
 | PI-098 | A17 HD-P01 | the tests of the market-hours guard | pointer; no register row | The ten tests run the shipped guard as a shell file for times and days. That the hook calls it is seen only as a name in the hook's text; what the hook does when the guard is missing (the push passes, `pre-receive` 39-46) is not tested. | `test_fix065_market_hours_guard.py`, whole |
 
 ## 3. Open items of the Open Issues Register that name A19 as an owner

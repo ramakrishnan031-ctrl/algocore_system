@@ -2,9 +2,9 @@
 
 **Status:** @@STATUS@@
 **Date:** 2026-12-27
-**Revision history:** First version, 2026-12-27: written by Claude from its own static reading of the baseline and the eight evidence files (section 15.3), after the A19 opening commit was verified (D-80; section 1.4).
+**Revision history:** First version, 2026-12-27: written by Claude from its own static reading of the baseline and the eight evidence files (section 15.3), after the A19 opening commit was verified (D-80; section 1.4). Revision 1, 2026-12-28: corrected after ChatGPT's review of the first version (section 1.5).
 **Purpose and scope:** The factual study of how the legacy system was tested, at the fixed baseline: the runner and its set-up, four scripts, the integration tests, the crash-test tools and scenarios, and a chosen part of the unit tests. It holds the complete list of A19's files with what was read of each, the comparison of the chosen tests with 121 recorded findings, and A19's side of the items that other topics leave with it. It answers the six questions of the investigation direction (section 1.8). It classifies nothing as ISSUE, MATCH or KNOWN DEFECT: the comparison with intent is the AUDIT's (Document 04, step 6).
-**Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; written `970aabf3`), read on 27-Dec-2026 as text, from the local read-only clone and from a plain copy without the excluded files, with a reader that masks identifiers, text searches, counting programs and read-only `git` commands. Nothing in it was written, run, imported, tested or installed, and no broker, machine, network, messaging, mail, model or other service was contacted. `config/accounts.csv`, `.env*`, `*.local.yaml`, `*token*.json` and `docs/web_claude/05_deployment/step2_cleanup_env_files.txt` were not opened and not searched (D-07). Project records: algocore_system `main` at `55ceb355571d9b3d40ceae3d9f228ae2e90c1375`, read only.
+**Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; written `970aabf3`), read on 27-Dec-2026 as text (the inventory was made again on 28-Dec-2026), from the local read-only clone and from a plain copy without the excluded files, with a reader that masks identifiers, text searches, counting programs and read-only `git` commands. Nothing in it was written, run, imported, tested or installed, and no broker, machine, network, messaging, mail, model or other service was contacted. `config/accounts.csv`, `.env*`, `*.local.yaml`, `*token*.json` and `docs/web_claude/05_deployment/step2_cleanup_env_files.txt` were not opened and not searched (D-07). Project records: algocore_system `main` at `55ceb355571d9b3d40ceae3d9f228ae2e90c1375`, read only.
 **Related documents:** Documents 02, 04, 05, 06 (section 4.2), 07 and 08; the Master System Investigation Index, entry A19 and Appendix A; the Decision Register, D-07, D-12, D-13, D-17, D-21, D-25, D-28, D-61, D-76, D-77, D-79 and D-80; the RECONCILED TOPIC RECORDS and AUDITs of A01 to A17 and A20; the Open Issues Register; the Audit Findings Register; the eight evidence files of section 15.3.
 
 Statement IDs: the letters name the evidence file: RN, SC and IT (runner, scripts, integration tests), CR (crash tests), UT and TF (unit tests and the comparison), FI (inventory and ledger), PI (inherited items). The same IDs carry into the AUDIT and the RECONCILED TOPIC RECORD. IDs leave gaps. S marks a statement, U an UNKNOWN, P a point for the AUDIT. Line references stand in the evidence files.
@@ -20,7 +20,7 @@ The 448 files that the index gives to A19: 145,134 lines (section 3). D-80 sets 
 ### 1.2 Exclusions and boundaries
 
 - `ops_dashboard/tests/` (49 files, 20,153 lines) is excluded from A19 (D-80, D3). It is in no count of this STUDY.
-- A18 is skipped (D-79). Its tests, and the tests of the parts that D-77 sets aside, are listed by file and name and are not used (FI file, section 5). For one deviation see section 1.5.
+- A18 is skipped (D-79). Its tests, and the tests of the parts that D-77 sets aside, are listed by file and test name and are not used: 34 unit test files with 601 test functions (FI-S005; FI file, section 5). Nothing of their contents stands in a count or a statement of this STUDY. For two deviations see section 1.5.
 - The tested parts, their behaviour and the findings on them stay with their topics (section 12). A19 owns the tests, the tools and what they can and cannot show.
 - Synthesis items S1 to S5 and the design of the new system, its tests included, are not part of this STUDY.
 
@@ -30,19 +30,24 @@ trading-system-prod-snapshot at `970aabf3` (D-21), a commit of 11-Sep-2026. It h
 
 ### 1.4 Method
 
-1. Inventory: a program lists the 448 files and, for the Python files, reads their syntax tree without importing them (FI-S001 to S004). The program is kept as evidence.
+1. Inventory: a program lists the 448 files. It takes the files that D-07 prohibits out of the list before it loads anything (FI-S006); of the 34 set-aside files it takes file name, lines and test names only (FI-S005); of the other Python files it reads the syntax tree without importing them (FI-S001 to S004). The program is kept as evidence.
 2. Manifest: before the text of any selected unit test was read, twelve areas of critical paths were fixed with their findings and tests, on 27-Dec-2026 at 19:01 IST. For each area it takes every finding labelled KNOWN DEFECT, given or contested, and at most five of the most serious ISSUE findings. What the limit of five leaves out is listed there by ID. The text was fixed in the commit `4843813840f94fc58b18f43ec10909807eb1fb3b` of the working branch `wip/a19-topic`. The copy in `evidence/` differs from it by one hyphen in each of three class names (`TestBl12-OrderStatusEventPipeline`, `TestBl7c-OrderPlacerTrackingWiring`, `TestFix016-Fix017OrderStatusChanged`; eleven places), because the project's validator takes a word of 32 or more letters and digits for a key; without these hyphens its SHA-256 is that of the fixed text: `c15794f30ee259e11b475eede55753f8846b4074433dcea8063abcf565a57212`.
 3. Reading: groups 1 to 5 and 8 in full; of the unit tests, the files and functions of the manifest with their helpers.
 4. Comparison: for each finding, whether a read test would fail with the reported behaviour in the code, and if not, why (section 9).
-5. Inherited items: single places in 24 further test files, read for the items that name A19 and for the tests that were known to fail; the reason stands in the ledger.
+5. Inherited items: single places in 24 further test files, read for the items that name A19 and for the tests that were known to fail; the reason stands in the ledger. Searches for a name over the test files leave the set-aside files out.
 
-All counts are the output of Claude's own programs of 27-Dec-2026. Nobody has reproduced them.
+All counts are the output of Claude's own programs of 27 and 28-Dec-2026. Nobody has reproduced them.
 
-### 1.5 No independent helper checked this STUDY; one deviation
+### 1.5 No independent helper checked this STUDY; two deviations; Revision 1
 
 D-80 (D4) has Claude work alone. No independent helper has checked this STUDY or its evidence files. Claude's own separate pass: @@CHECK@@
 
-Deviation from D-80 (D3): two test files of parts set aside by D-77 (`test_fix133_trade_journal.py`, 5 tests; `test_gemini_premarket_brief.py`, 25 tests) had come into the manifest and were read. They were taken out before the evidence was finished: they count as listed, and nothing rests on them (UT-S020).
+Deviations from D-80 (D3), which allows names only for the tests of the set-aside parts:
+
+1. Two test files of parts set aside by D-77 (`test_fix133_trade_journal.py`, 5 tests; `test_gemini_premarket_brief.py`, 25 tests) had come into the manifest and were read. They were taken out before the evidence was finished: they count as names only, and nothing rests on them (UT-S020).
+2. The first version of the inventory program had parsed all set-aside test files like the others, and their figures stood in the totals. ChatGPT's review found this. Since Revision 1 only their file and test names are taken, the earlier output is discarded, and every figure that rests on the contents of test files was made again without them (FI-S005, S007).
+
+Revision 1 also puts the filter of D-07 before the loading of any file. No file of D-07 had been loaded: of the three such paths in the baseline none belongs to A19 (FI-S006, S007). What changed in this STUDY are figures of the whole suite in sections 3, 4, 7 and 10, and the words on the set-aside files. The comparison with the 121 findings, the files read and the points for the AUDIT are the same: no set-aside file had been used for them. Four statements that rest on a search for a name over the test files (TF-029, TF-082, TF-113, TF-117) were searched again without the set-aside files, with the same result.
 
 ### 1.6 Runtime evidence limit
 
@@ -85,36 +90,37 @@ D-07 is in force. No credential file was opened, no credential value was looked 
 
 FACT (FI-S001, FI file sections 2 to 4):
 
-| Group | Files | Lines | Test functions | Cases, where countable |
+| Group | Files | Lines | Test functions | Cases, where countable, without the set-aside files |
 |---|---|---|---|---|
 | 1 Runner, requirements, shared set-up | 5 | 1,137 | 0 | 0 |
 | 2 A19 scripts | 4 | 1,194 | 0 | 0 |
 | 3 Crash-test tools | 33 | 6,810 | 24 | 27 |
 | 4 Crash-test scenarios | 31 | 1,666 | 0 | 0 |
 | 5 Integration tests | 15 | 6,163 | 103 | 105 |
-| 6 Unit tests | 354 | 127,909 | 5,752 | 6,007 |
+| 6 Unit tests | 354 | 127,909 | 5,752 | 5,333 |
 | 7 `tests/core/` | 1 | 238 | 17 | 17 |
 | 8 Data files | 5 | 17 | 0 | 0 |
-| **All** | 448 | 145,134 | 5,896 | 6,156 |
+| **All** | 448 | 145,134 | 5,896 | 5,482 |
 
 What was read (FI-S020):
 
-| Group | Full | In part | Places | Listed |
-|---|---|---|---|---|
-| 1 Runner, requirements, shared set-up | 5 | 0 | 0 | 0 |
-| 2 A19 scripts | 4 | 0 | 0 | 0 |
-| 3 Crash-test tools | 33 | 0 | 0 | 0 |
-| 4 Crash-test scenarios | 31 | 0 | 0 | 0 |
-| 5 Integration tests | 15 | 0 | 0 | 0 |
-| 6 Unit tests | 65 | 30 | 24 | 235 |
-| 7 `tests/core/` | 0 | 0 | 0 | 1 |
-| 8 Data files | 5 | 0 | 0 | 0 |
-| **All** | 158 | 30 | 24 | 236 |
+| Group | Full | In part | Places | Listed | Names only |
+|---|---|---|---|---|---|
+| 1 Runner, requirements, shared set-up | 5 | 0 | 0 | 0 | 0 |
+| 2 A19 scripts | 4 | 0 | 0 | 0 | 0 |
+| 3 Crash-test tools | 33 | 0 | 0 | 0 | 0 |
+| 4 Crash-test scenarios | 31 | 0 | 0 | 0 | 0 |
+| 5 Integration tests | 15 | 0 | 0 | 0 | 0 |
+| 6 Unit tests | 65 | 30 | 24 | 201 | 34 |
+| 7 `tests/core/` | 0 | 0 | 0 | 1 | 0 |
+| 8 Data files | 5 | 0 | 0 | 0 | 0 |
+| **All** | 158 | 30 | 24 | 202 | 34 |
 
 - FACT: "In part" means the test functions named in the manifest with their helpers; "Places" means single places read for an inherited item or for a test known to fail. The ledger of the FI file has one line for every file.
 - FACT: of the unit tests, 94 files with 1,162 test functions carry the comparison of section 9; one more file was read in full for an inherited item (`test_fix065_market_hours_guard.py`).
 - INTERPRETATION: what is said of the read tests holds for them only. They are about a fifth of the unit test functions and were chosen for the critical paths, so they are no sample of the rest.
-- FACT: 28 of the 232 production Python files are named by no test file of A19 in an import, a patch or a path; 15 of them are more than package markers (FI-S018, with its limits).
+- FACT: of the 197 production Python files outside A18, D-77 and the old dashboard, 24 are named in an import, a patch or a path by no test file of A19, the set-aside files not counted; 13 of them are more than package markers (FI-S018, with its limits).
+- FACT: 34 unit test files are set aside; of them the names of the files and tests are listed and nothing else (FI-S005, S019). Figures on the contents of tests in this STUDY are figures of the other files.
 
 ## 4. How the tests are found, configured and run (question 1)
 
@@ -124,7 +130,7 @@ What was read (FI-S020):
 - FACT: no committed job, unit file or hook runs the tests; the committed pre-commit hook searches for secrets and renews the job list (RN-S003, S006).
 - HISTORICAL: the working rule was `pytest tests/unit tests/integration -q` by hand before a push, and a comparison of the names of the failing tests before and after a change (RN-S007, S008). INTERPRETATION: under this rule the 24 test functions in `tests/crash_test/` and the 17 in `tests/core/` were not part of the regular run.
 - HISTORICAL: the result also depended on files outside the repository: without the list of instruments 26 more tests failed (RN-S015).
-- FACT: the baseline holds 5,896 test functions, which make 6,156 cases where the parameter lists can be counted (FI-S010; 29 lists are calculated, FI-S003).
+- FACT: the baseline holds 5,896 test functions, 601 of them in the set-aside files. The other 5,295 make 5,482 cases where the parameter lists can be counted (FI-S010; 28 lists are calculated, FI-S003).
 
 ## 5. The guards around a test run (question 1)
 
@@ -158,12 +164,12 @@ FACT, from the files read; the remarks on what is not asked are the short form o
 
 ## 7. Real code and stand-ins (question 3)
 
-- FACT, whole suite, by program (FI-S014): the real data store is built 446 times in 127 files; `Mock` or `MagicMock` objects 1,454 times in 113 files, 155 of them limited to real names by a `spec`; hand-made stand-in classes in 95 files. These figures count uses, not tests.
+- FACT, whole suite without the set-aside files, by program (FI-S014): the real data store is built 400 times in 114 files; `Mock` or `MagicMock` objects 1,409 times in 102 files, 153 of them limited to real names by a `spec`; hand-made stand-in classes in 86 files. These figures count uses, not tests.
 - FACT, read tests: the "Real or replaced" column of the UT file says for each of the 94 files what is real. In most, the part under test is real and what lies around it is replaced.
 - FACT: the broker is a stand-in in every read test (UT-S019). The nearest to the real one is the real adapter with a stand-in client (`test_zerodha_adapter.py`) and the paper adapter of the integration tests (IT-S002, S006).
 - FACT: `main.py` is tested with nearly all classes replaced; sequence and exit codes are seen, not what it hands over (UT-S018).
 - FACT: stand-ins that differ from the real part in the very point of a finding: the stop row of the square-off, the holiday list, the clock without a time zone, the short position with a positive quantity, the money object that reports no reservation (UT-S012).
-- FACT: seven places check a copy of the code, a function that is not called, or a text instead of behaviour in spite of the test's name (UT-S013); in the whole suite 67 tests in 34 files check the text of a source file (UT-S016, FI-S014).
+- FACT: seven places check a copy of the code, a function that is not called, or a text instead of behaviour in spite of the test's name (UT-S013); in the suite without the set-aside files 51 checks in 26 files look at the text of a source file (UT-S016, FI-S014).
 - FACT: five tests named as a comparison of paper and live run the same code twice and cannot show a difference (UT-S014).
 - INTERPRETATION: the strongest sets join several real parts and look for wrong results (UT-S017): recovery after a lost answer, the guard on finished states, the replay of the money ledger, the kill switch in threads, the instance lock.
 
@@ -244,12 +250,12 @@ INTERPRETATION, the answers (UT-S001 to S003, S010):
 
 ## 10. Tests that are skipped, failing, stale, doubled or without a real check (question 5)
 
-- FACT, skipped: one file of ten tests without `bash`, three marked tests, and eight calls of `pytest.skip` in four files, for the operating system or a missing live database (FI-S012). None is marked as expected to fail (FI-S011).
+- FACT, skipped (here and below without the set-aside files): one file of ten tests without `bash`, three marked tests, and seven calls of `pytest.skip` in three files, for the operating system or a missing live database (FI-S012). None is marked as expected to fail (FI-S011).
 - INTERPRETATION, failing at the baseline by reading: seven tests in four files (RN-S009). HISTORICAL: two more in `test_instance_lock.py` failed in the recorded runs (RN-S008).
 - FACT, stale: among these seven, `test_fix181.py` 466 expects a name with an exchange prefix that the code no longer uses, and `test_main.py` 807 a rule withdrawn on 02-Jul-2026 (RN-S009). The head of `test_q9_capital_invariant_wired.py` describes a fault that its own class text calls repaired (IT-S017). Scenario CT118 drops a table that this database no longer has (CR-C24). Lists for a hand run in seven files name 13 tests that do not exist (FI-S017).
-- FACT, doubled: no name stands twice in a file (FI-S011); four pairs of tests have the same body (FI-S015).
+- FACT, doubled: no name stands twice in a file (FI-S011); three pairs of tests have the same body (FI-S015).
 - FACT, not reached by pytest: five files of the crash-test folder that are named like tests but hold only a `main()`, and one test function inside another function (CR-S020, FI-S016).
-- FACT, without a check: 75 tests have none of their own or of a helper in the same file; most are meant to fail on an error only. One holds nothing but `assert True` (FI-S013). Among the read tests, those that cannot fail for the reason in their name are listed in UT-S013; two integration tests cannot fail at their main point, or hardly: one accepts nearly any refusal (IT-S014, L192), one swallows every error (IT-S015, L322).
+- FACT, without a check: 72 tests have none of their own or of a helper in the same file; most are meant to fail on an error only. One holds nothing but `assert True` (FI-S013). Among the read tests, those that cannot fail for the reason in their name are listed in UT-S013; two integration tests cannot fail at their main point, or hardly: one accepts nearly any refusal (IT-S014, L192), one swallows every error (IT-S015, L322).
 - INTERPRETATION, depending on the day or hour: four unit test files and one integration test (UT-S015; IT-S018).
 - FACT, naming what is gone: no import and no patch names a production module or member that does not exist (FI-S011, with its limits).
 
@@ -284,7 +290,7 @@ FACT: the PI file holds 98 items, each with its owner, class and status as recor
 | A15 | logs and reports | the guard of their folders; the reader of the logs in the crash tools |
 | A16 | jobs and registry | the tests of the holiday guard and of the crontab's text |
 | A17 | hooks, units, security scripts | the tests of the market-hours guard; the missing tests of the security scripts |
-| A18 | everything about the V3 chain, the allocator and the regime | skipped (D-79); 14 unit test files name its code and are listed only |
+| A18 | everything about the V3 chain, the allocator and the regime | skipped (D-79); 14 unit test files are set aside for it and listed by name only |
 
 ## 13. What cannot be established, and what is HISTORICAL (question 6)
 

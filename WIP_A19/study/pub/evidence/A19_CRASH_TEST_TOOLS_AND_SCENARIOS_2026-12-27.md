@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A19 STUDY. Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4). ChatGPT's review is recorded in the Topic Completion Register, entry A19.
 **Date:** 2026-12-27
-**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80).
+**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80). Revision 1, 2026-12-28: no change of content.
 **Purpose:** What the 33 files of `tests/crash_test/` and the 31 scenario files really start, change and compare. IDs: CR; S a statement, U an UNKNOWN; T1 to T31 the tools, C1 to C31 the scenarios.
 **Source:** the committed files at `970aabf3`, read in full as text on 27-Dec-2026 (64 files, 8,476 lines). Nothing was run, no command was carried out. File names without a folder are in `tests/crash_test/`.
 **Related documents:** `A19_STUDY_2026-12-27.md`; the other evidence files of A19.

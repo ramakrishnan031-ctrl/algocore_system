@@ -4,13 +4,15 @@ D='2026-12-27'
 ST='DRAFT — the STUDY of topic A19 (Document 04, section 4, step 4). Checked by Claude against its sources in a separate pass, with the limits of section 1.5; no independent helper checked it (D-80, D4). ChatGPT\'s review is recorded in the Topic Completion Register, entry A19.'
 EV='DRAFT — evidence for the A19 STUDY. Checked by Claude against its sources in a separate pass (the STUDY, section 1.5, with its limits); no independent helper checked it (D-80, D4). ChatGPT\'s review is recorded in the Topic Completion Register, entry A19.'
 RH='**Revision history:** First version, 2026-12-27: written by Claude from static reading of the fixed baseline after the A19 opening commit was verified (D-80).'
+R1=' Revision 1, 2026-12-28: '
+RV={'fi':'corrected after ChatGPT\'s review: set-aside tests by name only, the filter of D-07 first, the figures made again (FI-S005 to S007).','names':'made again after ChatGPT\'s review: set-aside tests by name only.','ut':'after ChatGPT\'s review, UT-S002, S016 and S020 brought into line with the new inventory; the comparison unchanged.','rn':'after ChatGPT\'s review, one figure in RN-S012; nothing else.','cr':'no change of content.','pi':'after ChatGPT\'s review, in the rows of A16 CW-13 and A17 SG-P11 the words on the set-aside tests; nothing else.'}
 M={'out/study.md':'pub/A19_STUDY','asm/rn.md':'pub/evidence/A19_RUNNER_SETUP_SCRIPTS_AND_INTEGRATION_TESTS','asm/cr.md':'pub/evidence/A19_CRASH_TEST_TOOLS_AND_SCENARIOS','out/ut.md':'pub/evidence/A19_UNIT_TESTS_READ_AND_COMPARISON_WITH_FINDINGS','out/fi.md':'pub/evidence/A19_SOURCE_INVENTORY_AND_COVERAGE_LEDGER','out/names.md':'pub/evidence/A19_TEST_FUNCTIONS_BY_FILE','out/pi.md':'pub/evidence/A19_INHERITED_ITEMS'}
 os.makedirs('pub/evidence',exist_ok=True); T={}
 for a,b in M.items():
     t=open(a,encoding='utf-8').read(); s=a=='out/study.md'
     assert t.count('@@STATUS@@')==1,a
     t=t.replace('@@STATUS@@',ST if s else EV).replace('@@CHECK@@',open('asm/check.txt').read().strip())
-    if not s: t=t.replace('**Date:** '+D+'\n','**Date:** '+D+'\n'+RH+'\n',1)
+    if not s: t=t.replace('**Date:** '+D+'\n','**Date:** '+D+'\n'+RH+R1+RV[a.split('/')[1][:-3]]+'\n',1)
     assert '**Revision history:**' in t and '@@' not in t,(a,re.findall('@@.{0,20}',t))
     t='\n'.join(x.rstrip() for x in t.rstrip('\n').split('\n'))+'\n'
     p=f'{b}_{D}.md'; open(p,'w',encoding='utf-8',newline='\n').write(t); T[p]=t

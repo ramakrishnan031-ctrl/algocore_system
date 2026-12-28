@@ -1,23 +1,59 @@
 #!/usr/bin/env python3
 """inventory.py CLONE OUTDIR : the A19 program inventory at the baseline 970aabf3 (D-80, A1).
 
-Reads the committed files of A19 (448) as text through `git show` and parses the Python ones with Python's own syntax-tree module (ast).
-It imports, runs and installs nothing of the legacy system. To check whether a name that a test imports or patches still exists, it parses
-the named production file in the same way, except the files of A18 (D-79), ops_dashboard/ (D-77) and those of D-07, which it never opens.
-Output: inventory.json (one record per file and per test function) and summary.txt. See LIMITS at the end of summary.txt."""
-import ast, collections, json, re, subprocess, sys
+Revision 1 (28-Dec-2026). Order of work: (1) the list of all paths is taken from git, names only; (2) the paths that D-07 prohibits are taken
+out of that list, before the text of any file is loaded; (3) of the 34 set-aside test files (SET_ASIDE; A18, D-79; D-77) only the file name,
+the number of lines and the names of the tests with their lines are taken, with `git grep`; their text is never loaded or parsed, and nothing
+else is derived from them; (4) the other A19 files are read as text through `git show`, and the Python ones are parsed with Python's own
+syntax-tree module (ast). It imports, runs and installs nothing of the legacy system. To check whether a name that a test imports or patches
+still exists, it parses the named production file in the same way, but no file of A18, of D-77 or of D-07: `show` refuses them.
+The first version (27-Dec-2026) had parsed the 34 files too and had applied the D-07 rule later; its output is discarded. SET_ASIDE is a fixed
+list of file names: the files that, by the first version, name production files of A18 or D-77, and the test of the program that D-77 sets aside
+in part (gemini_data_integrity_check). Two files of that result are not in it, because they test other parts and D-80 has them read:
+tests/integration/test_full_signal_flow.py and tests/unit/test_reconciler_product_filter.py.
+Output: inventory.json (one record per file and per test function), by_production_file.json and summary.txt."""
+import ast, collections, fnmatch, json, re, subprocess, sys
 CLONE, OUT = sys.argv[1:3]
 B = "970aabf3c78d777d9d34549e021f7c8e756c7bdb"
 git = lambda *a: subprocess.run(["git", "-C", CLONE, *a], capture_output=True, check=True).stdout
-ALL = [p for p in git("ls-tree", "-r", "--name-only", B).decode().split("\n") if p]
+# ---------- D-07: the prohibited paths go out of the list before anything is loaded ----------
+D07_PATHS = ("config/accounts.csv", "docs/web_claude/05_deployment/step2_cleanup_env_files.txt")
+D07_NAMES = (".env*", "*.local.yaml", "*token*.json")       # glob patterns for the file name, in every folder, upper and lower case alike
+def d07(path):
+    p = path.lower()
+    return p in D07_PATHS or any(fnmatch.fnmatchcase(p.split("/")[-1], g) for g in D07_NAMES)
+LISTED = [p for p in git("ls-tree", "-r", "--name-only", B).decode().split("\n") if p]
+PROHIBITED = [p for p in LISTED if d07(p)]
+ALL = [p for p in LISTED if not d07(p)]
 ALLSET = set(ALL)
+# ---------- tests and code that Rama set aside ----------
+SET_ASIDE = {"tests/unit/test_%s.py" % n: d for d, names in {
+    "A18": """eod_lifecycle_pipeline_aware evidence_contract forward_shadow forward_shadow_empty_day market_regime n907_forward_shadow_encoding
+        portfolio_allocator v3_chain v3_hardgate_parity v3_pb01_e2e v3_pb01_entry v3_pb01_gates_score v3_pb01_runner v3_watchlist_capture""",
+    "D-77": """agy_runner control_tower_phase1d cron_officer daily_report daily_trade_review e1_report_config_dir fix133_trade_journal fix136_batch9
+        fix137_batch10 fix142_final_cleanup gemini_data_integrity_check gemini_log_review_hardening gemini_premarket_brief gemini_trade_coach gemini_weekly_patterns
+        generate_screened_csv_readonly gui_secret_key integration_screened_csv_15jul reconciler_co_refusal signal_status_classification"""}.items() for n in names.split()}
+assert len(SET_ASIDE) == 34 and set(SET_ASIDE) <= ALLSET
+A18 = re.compile(r"^(regime|v3_chain|allocation)/|^scripts/(forward_shadow_record|v3_hardgate_parity_recompute|v3_shadow_soak_report)\.py$")
+D77 = re.compile(r"^(ops_dashboard|reports)/|^scripts/(generate_screened_stocks_csv|trade_journal|gemini_premarket_brief|gemini_trade_coach|gemini_weekly_patterns|agy_runner|gemini_watchman|gemini_log_review|gemini_data_integrity_check)\.py$")
+def closed(path): return d07(path) or path in SET_ASIDE or bool(A18.search(path) or D77.search(path))
+def show(path):
+    """the only place where the text of a legacy file is loaded"""
+    if closed(path): raise SystemExit("not allowed: " + path)
+    return git("show", f"{B}:{path}").decode("utf-8")
+def grep(path, *a): return git("grep", *a, B, "--", path).decode("utf-8").splitlines()
+def names_only(path):
+    """a set-aside test file: number of lines, and name and line of each test; git searches, this program does not see the text"""
+    tests, cls = [], ""
+    for x in grep(path, "-h", "-n", "-o", "-E", r"^class Test[A-Za-z0-9_]*|^(async )?def test[A-Za-z0-9_]*|^    (async )?def test[A-Za-z0-9_]*"):
+        n, _, m = x.partition(":")
+        if m.startswith("class "): cls = m[6:]; continue
+        tests.append(dict(name=("" if m[0] != " " else cls + ".") + m.split("def ")[1], line=int(n)))
+    return dict(path=path, lines=int(grep(path, "-h", "-c", "")[0]), group=6, set_aside=SET_ASIDE[path], tests=tests)
 S4 = [f"scripts/{x}.py" for x in ("load_test_signals", "replay_signals", "t2_cnc_gtt_realtest", "test_webhook")]
 F = [f for f in ALL if f.startswith("tests/") or f in ("run_tests.py", "requirements-dev.txt") or f in S4]
-D07 = re.compile(r"(^|/)\.env[^/]*$|\.local\.yaml$|token[^/]*\.json$|^config/accounts\.csv$|step2_cleanup_env_files\.txt$")
-A18 = re.compile(r"^(regime|v3_chain|allocation)/|^scripts/(forward_shadow_record|v3_hardgate_parity_recompute|v3_shadow_soak_report)\.py$")
-D77 = re.compile(r"^(ops_dashboard|reports)/|^scripts/(generate_screened_stocks_csv|trade_journal|gemini_premarket_brief|gemini_trade_coach|gemini_weekly_patterns|agy_runner|gemini_watchman|gemini_log_review)\.py$")
 TOP = {p.split("/")[0] for p in ALL if p.endswith(".py") and "/" in p} | {"main", "run_tests"}
-TEXT = {f: git("show", f"{B}:{f}").decode("utf-8") for f in F}
+TEXT = {f: show(f) for f in F if f not in SET_ASIDE}
 
 def grp(f):
     if f in ("run_tests.py", "requirements-dev.txt", "tests/conftest.py", "tests/integration/conftest.py", "tests/integration/sim_kite.py"): return 1
@@ -38,12 +74,12 @@ def mod_path(m):
     return None
 _names = {}; _trees = {}
 def tree(path):
-    if path not in _trees: _trees[path] = ast.parse(git("show", f"{B}:{path}").decode("utf-8"))
+    if path not in _trees: _trees[path] = ast.parse(show(path))
     return _trees[path]
 def names_of(path):
-    """names bound at the top level of a production file; None = not opened (A18, GUI, D-07) or cannot be told (star import, __getattr__)"""
+    """names bound at the top level of a production file; None = not opened (A18, D-77, D-07) or cannot be told (star import, __getattr__)"""
     if path in _names: return _names[path]
-    if A18.search(path) or path.startswith("ops_dashboard/") or D07.search(path) or not path.endswith(".py"): _names[path] = None; return None
+    if closed(path) or not path.endswith(".py"): _names[path] = None; return None
     t = tree(path); s = {"__file__", "__name__", "__doc__", "__spec__", "__path__", "__all__"}; bad = False
     def walk(body):
         nonlocal bad
@@ -296,21 +332,25 @@ def analyse(f, src):
                 if dn(d).endswith("fixture"):
                     r["fixtures_defined"].append(n.name)
                     if isinstance(d, ast.Call) and any(k.arg == "autouse" and isinstance(k.value, ast.Constant) and k.value.value for k in d.keywords): r["autouse"].append(n.name)
-    r["a18_modules"] = [m for m in r["modules"] + r["named_files"] if A18.search(m)]; r["d77_modules"] = [m for m in r["modules"] + r["named_files"] if D77.search(m)]
     r["main_guard"] = bool(re.search(r"^if __name__ == ['\"]__main__['\"]", src, re.M))
     return r
 INV = []
 for f in F:
-    if f.endswith(".py"): INV.append(analyse(f, TEXT[f]))
+    if f in SET_ASIDE: INV.append(names_only(f))
+    elif f.endswith(".py"): INV.append(analyse(f, TEXT[f]))
     else: INV.append(dict(path=f, lines=TEXT[f].count("\n"), group=grp(f), tests=[], modules=[], other=True))
 json.dump(INV, open(OUT + "/inventory.json", "w"), indent=0, sort_keys=True)
-T = [(r, t) for r in INV for t in r["tests"]]; coll = [(r, t) for r, t in T if r.get("collectable_name")]
+SA = [r for r in INV if r.get("set_aside")]; REST = [r for r in INV if not r.get("set_aside")]
+T = [(r, t) for r in REST for t in r["tests"]]; coll = [(r, t) for r, t in T if r.get("collectable_name")]
 o = []; w = o.append
 w(f"files {len(INV)}, lines {sum(r['lines'] for r in INV)}, python {sum(r['path'].endswith('.py') for r in INV)}")
+w(f"paths in the list {len(LISTED)}; taken out by D-07 before any file was loaded: {PROHIBITED}; of these among the A19 files: {[p for p in PROHIBITED if p.startswith('tests/')]}")
+w(f"set aside, names only: {len(SA)} files, {sum(r['lines'] for r in SA)} lines, {sum(len(r['tests']) for r in SA)} test functions; parsed or read as text: {len(REST)} files")
 for g in range(1, 9):
     G = [r for r in INV if r["group"] == g]; TT = [t for r in G for t in r["tests"]]
-    w(f"group {g}: files {len(G)}, lines {sum(r['lines'] for r in G)}, files with tests {sum(bool(r['tests']) for r in G)}, test functions {len(TT)}, literal cases {sum(t['cases'] for t in TT)}, with an uncounted parameter list {sum(t['cases_unknown'] for t in TT)}")
-w(f"test functions in files that pytest collects by name: {len(coll)}")
+    w(f"group {g}: files {len(G)}, lines {sum(r['lines'] for r in G)}, files with tests {sum(bool(r['tests']) for r in G)}, test functions {len(TT)}, of these set aside {sum(len(r['tests']) for r in G if r.get('set_aside'))}, literal cases of the others {sum(t.get('cases', 0) for t in TT)}, with an uncounted parameter list {sum(t.get('cases_unknown', False) for t in TT)}")
+w("everything below is about the files that are not set aside")
+w(f"test functions in files that pytest collects by name: {len(coll)}; files with the ending _test.py: {sum(f.endswith('_test.py') for f in F)}")
 def nochk(t): return not t["checks"]
 w("tests without a check in their own body: " + str(sum(nochk(t) for r, t in coll)) + "; of these with a check in a helper of the same file: " + str(sum(nochk(t) and bool(sum(t['helper_checks'].values())) for r, t in coll)))
 for key in ("duplicates", "not_collected", "name_problems", "module_marks", "autouse"):
@@ -332,22 +372,21 @@ H = collections.defaultdict(list); [H[t["body_hash"]].append(f"{r['path']}:{t['l
 for h, v in H.items():
     if len(v) > 1: w(" == ".join(v))
 w("\n## same file name in more than one folder")
-N = collections.defaultdict(list); [N[p.split("/")[-1]].append(p) for p in ALL if p.endswith(".py") and re.match(r"(tests|ops_dashboard/tests)/", p) and p.split("/")[-1].startswith("test_")]
+N = collections.defaultdict(list); [N[p.split("/")[-1]].append(p) for p in F if p.split("/")[-1].startswith("test_")]
 for k, v in N.items():
     if len(v) > 1: w(f"{k}: {v}")
-w("\n## A18 files named"); [w(f"{r['path']}: {r['a18_modules']} tests={len(r['tests'])}") for r in INV if r.get("a18_modules")]
-w("\n## D-77 files named"); [w(f"{r['path']}: {r['d77_modules']} tests={len(r['tests'])}") for r in INV if r.get("d77_modules")]
-w("\n## python files that name no production file"); [w(f"{r['path']} tests={len(r['tests'])}") for r in INV if r["path"].endswith(".py") and not r["modules"] and not r["named_files"]]
+w("\n## set aside, names only"); [w(f"{r['path']}: {r['set_aside']}, lines {r['lines']}, tests {len(r['tests'])}") for r in SA]
+w("\n## python files that name no production file"); [w(f"{r['path']} tests={len(r['tests'])}") for r in REST if r["path"].endswith(".py") and not r["modules"] and not r["named_files"]]
 tot = collections.Counter(); fl = collections.Counter()
 for r in INV:
     if r["group"] in (3, 5, 6, 7):
         for k, v in r.get("uses", {}).items(): tot[k] += v; fl[k] += 1
-w("\n## production Python files named by no test file of A19 (imports, patches, named paths)")
+w("\n## production Python files outside A18 and D-77 named by no test file of A19 that is not set aside (imports, patches, named paths)")
 named = collections.defaultdict(set)
 for r in INV:
     if r["group"] in (3, 5, 6, 7):
         for m in r.get("modules", []) + r.get("named_files", []): named[m].add(r["path"])
-PROD = [p for p in ALL if p.endswith(".py") and not p.startswith(("tests/", "ops_dashboard/", "docs/")) and p not in F]
+PROD = [p for p in ALL if p.endswith(".py") and not p.startswith(("tests/", "ops_dashboard/", "docs/")) and p not in F and not closed(p)]
 for p in PROD:
     if p not in named: w(p)
 json.dump({p: sorted(named.get(p, [])) for p in PROD}, open(OUT + "/by_production_file.json", "w"), indent=0)

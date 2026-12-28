@@ -3,7 +3,7 @@ import re,collections
 s=open('asm/study.md').read(); fi=open('out/fi.md').read(); ut=open('out/ut.md').read(); man=open('ev/A19_MANIFEST_TWELVE_AREAS_2026-12-27.md').read()
 tab=lambda t,h:re.search(r'(\| '+h+r'.*?)\n\n',t,re.S).group(1)
 G=tab(fi,'Group \\| Files'); R=tab(fi,'Group \\| Full'); C=tab(ut,'Code \\| Meaning')
-pl=re.search(r'\*\*All\*\* \| \d+ \| \d+ \| (\d+) \| \d+ \|',R).group(1)
+pl=re.search(r'\*\*All\*\* \| \d+ \| \d+ \| (\d+) \| \d+ \| 34 \|',R).group(1)
 A=collections.OrderedDict(); a=None; P=[]; n=0
 for l in open('out/tf_table.md'):
     m=re.match(r'### Area (\d+)\. (.*)',l)
@@ -29,6 +29,6 @@ for ar,x in zip(re.findall(r'\n## Area (\d+)\. (.*)',man),re.findall(r'left out 
     k=sum(map(len,g.values())); cap.append((ar,g,k))
 assert sum(c[2] for c in cap)==CAPN if (CAPN:=sum(c[2] for c in cap)) else 1; print('cap',CAPN)
 CP='\n'.join('| %s %s | %s |'%(ar[0],ar[1],('; '.join(x+' '+', '.join(y) for x,y in g.items())+' (%d)'%k) if k else 'none') for ar,g,k in cap)
-un=re.search(r'FI-S018 FACT: (\d+) of',fi).group(1)
+un=re.search(r'FI-S018 FACT: .*?, (\d+) are named',fi).group(1)
 for k,v in dict(GROUPS=G,READ=R,CODES=C,AREAS=AR,PLACES=pl,PKD=', '.join('%s (%s)'%(x,y) for x,y,z in P),NKD={4:'four'}[len(P)],P=t['P'],B=t['B'],S=t['S'],W=t['W'],NOTP=121-t['P'],KDP=len(P),KDN=66-len(P),ISP=t['P']-len(P),ISN=55-t['P']+len(P),KDOUT=K,CAP=CP,UNN=un).items(): s=s.replace('@@%s@@'%k,str(v))
 open('out/study.md','w').write(s); print(len(s.split('\n')),set(re.findall('@@[A-Z]+@@',s)),pl,CAPN,P)

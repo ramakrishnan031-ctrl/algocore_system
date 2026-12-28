@@ -1,8 +1,8 @@
 # 10 — Master Project Index & Control Registers
 
-**Status:** APPROVED — Revision 6, approved by Rama on 2026-11-04 (Decision Register, D-26)
+**Status:** APPROVED — Revision 7, approved by Rama on 2026-12-28 (Decision Register, D-82)
 **Date:** 2026-11-03
-**Revision history:** Consolidated baseline draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 2, 2026-11-03: the audit rule widened to the entire system, every area and flow, not only configuration settings (Rama, 03-Nov-2026); changes are listed in the Revision 2 report. Revision 3, 2026-11-04: section 5 names the Decision Register's folder; section 8 states where the one authoritative Source Inventory is kept; section 11 adds a status column and closes OI-01 and OI-05 (Decision Register, D-01, D-03 and D-04). Revision 5, 2026-11-04: section 1 distinguishes the Master Project Index from the Master System Investigation Index and gives the index's minimum content (D-16); section 2 gives the folders and the Decision Register's file name; sections 3 and 4 add Rama's approval of each topic document (D-11); section 5 states how evidence that is not kept as a file is recorded (D-17); sections 6, 8 and 9 keep the Open Issues Register apart from the open items table, limit the Source Inventory to admitted sources and record register governance (D-12 and D-13); section 10 names both indexes; section 11 closes OI-02 and OI-03, and the new OI-08 to OI-10 (D-12, D-13, D-16 and D-17); changes are listed in the Revision 5 report. This document did not change in Revision 4. Carried forward (Document 05, section 10; Rama, 04-Nov-2026): the labels "Suggested fields:" in section 3 and "Proposed sequence:" in section 4 are corrected in the revision that settles OI-04 and OI-07, before Phase 1. Revision 6, 2026-11-04: sections 3 and 4 drop the labels "Suggested" and "Proposed" carried forward from Revision 5; section 3 names the topic document types (Decision Register, D-25); section 4 refers to the closure rule (D-24); section 11 closes OI-04 and OI-07 (D-24 and D-25); changes are listed in the Revision 6 report.
+**Revision history:** Consolidated baseline draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 2, 2026-11-03: the audit rule widened to the entire system, every area and flow, not only configuration settings (Rama, 03-Nov-2026); changes are listed in the Revision 2 report. Revision 3, 2026-11-04: section 5 names the Decision Register's folder; section 8 states where the one authoritative Source Inventory is kept; section 11 adds a status column and closes OI-01 and OI-05 (Decision Register, D-01, D-03 and D-04). Revision 5, 2026-11-04: section 1 distinguishes the Master Project Index from the Master System Investigation Index and gives the index's minimum content (D-16); section 2 gives the folders and the Decision Register's file name; sections 3 and 4 add Rama's approval of each topic document (D-11); section 5 states how evidence that is not kept as a file is recorded (D-17); sections 6, 8 and 9 keep the Open Issues Register apart from the open items table, limit the Source Inventory to admitted sources and record register governance (D-12 and D-13); section 10 names both indexes; section 11 closes OI-02 and OI-03, and the new OI-08 to OI-10 (D-12, D-13, D-16 and D-17); changes are listed in the Revision 5 report. This document did not change in Revision 4. Carried forward (Document 05, section 10; Rama, 04-Nov-2026): the labels "Suggested fields:" in section 3 and "Proposed sequence:" in section 4 are corrected in the revision that settles OI-04 and OI-07, before Phase 1. Revision 6, 2026-11-04: sections 3 and 4 drop the labels "Suggested" and "Proposed" carried forward from Revision 5; section 3 names the topic document types (Decision Register, D-25); section 4 refers to the closure rule (D-24); section 11 closes OI-04 and OI-07 (D-24 and D-25); changes are listed in the Revision 6 report. Revision 7, 2026-12-28: the new section 12 defines the Synthesis Completion Register for S1 to S5, apart from the Topic Completion Register (Decision Register, D-82); the heading of section 11 names the revision, and no open item changes; changes are listed in the Revision 7 report.
 
 ## 1. Purpose
 
@@ -140,7 +140,7 @@ Before opening any new topic, both ChatGPT and Claude must review Document 04, t
 
 This Master Project Index, the Master System Investigation Index and the approved project records are the authoritative source for project continuity—not conversational memory. Their current versions are those in algocore_system, branch main (Document 07, section 2).
 
-## 11. Open items at Revision 6
+## 11. Open items at Revision 7
 
 | Ref | Open item | Where | Decides | Status |
 |---|---|---|---|---|
@@ -154,5 +154,21 @@ This Master Project Index, the Master System Investigation Index and the approve
 | OI-08 | How Pre-Phase prepares the application of Document 08, which remains the governing Phase 1 methodology | 02 §2; 07 §3 | Rama | CLOSED, 2026-11-04 (Decision Register, D-16): Pre-Phase prepares the order, depth and deliverables for applying Document 08, and applies it to no individual module |
 | OI-09 | The minimum content of the Master System Investigation Index | 10 §1; 02 §2 | Rama | CLOSED, 2026-11-04 (Decision Register, D-16): scope, components and paths, Document 08 coverage items, dependencies and order of each topic |
 | OI-10 | Where the instructions, reviews and reports of Pre-Phase deliverables and Phase 1 topics are kept | 07 §2 and §3 | Rama | CLOSED, 2026-11-04 (Decision Register, D-17): they are not kept; the repository keeps project knowledge and evidence under the retention rule of Document 07, section 3 |
+
+## 12. Synthesis Completion Register
+
+This register tracks the synthesis deliverables S1 to S5 (Master System Investigation Index, section 4). It is separate from the Topic Completion Register of section 3, which holds topics only (Decision Register, D-82). It is kept with the other registers in `SYNTHESIS_COMPLETION_REGISTER_2026-12-28.md`.
+
+Record:
+- Deliverable ID.
+- Name.
+- Status.
+- Files.
+- Open points.
+- Approval, with its date and decision.
+- Commit.
+- Closure date.
+
+Statuses: NOT STARTED → IN PROGRESS → UNDER REVIEW → APPROVED BY RAMA → CLOSED. The steps are those of Document 04, section 14. These are not topic statuses (section 4) and not document statuses. No status is entered before its step has taken place. The closure date is the day on which ChatGPT verified the pushed commit; when it is entered is set in Document 05, section 11.1.
 
 **Related documents:** All project master documents, especially 02, 04, 05, 06, 07 and 08.

@@ -1,8 +1,8 @@
 # 04 — Topic Investigation Workflow & AI Continuity Protocol
 
-**Status:** APPROVED — Revision 6, mandatory procedure, approved by Rama on 2026-11-04 (Decision Register, D-26)
+**Status:** APPROVED — Revision 7, mandatory procedure, approved by Rama on 2026-12-28 (Decision Register, D-82)
 **Date:** 2026-11-03
-**Revision history:** Draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 2, 2026-11-03: the audit rule widened to the entire system, every area and flow, not only configuration settings (Rama, 03-Nov-2026); changes are listed in the Revision 2 report. Revision 5, 2026-11-04: sections 3 and 8 and the cross-reference line name the Master System Investigation Index and the Master Project Index (Document 10, section 1); sections 4 and 11 state the topic review and approval steps, in which ChatGPT reviews the topic package and reports to Rama, and Rama approves or rejects it (Decision Register, D-11); changes are listed in the Revision 5 report. This document did not change in Revisions 3 and 4. Revision 6, 2026-11-04: section 4 names the STUDY, the AUDIT and the RECONCILED TOPIC RECORD (Decision Register, D-25); section 11 states when a topic may close with unresolved issues (D-24); section 12 starts the next topic only after the previous topic package is reviewed by ChatGPT and approved by Rama, a rejected package being reworked, reviewed again and approved first (D-23); changes are listed in the Revision 6 report.
+**Revision history:** Draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 2, 2026-11-03: the audit rule widened to the entire system, every area and flow, not only configuration settings (Rama, 03-Nov-2026); changes are listed in the Revision 2 report. Revision 5, 2026-11-04: sections 3 and 8 and the cross-reference line name the Master System Investigation Index and the Master Project Index (Document 10, section 1); sections 4 and 11 state the topic review and approval steps, in which ChatGPT reviews the topic package and reports to Rama, and Rama approves or rejects it (Decision Register, D-11); changes are listed in the Revision 5 report. This document did not change in Revisions 3 and 4. Revision 6, 2026-11-04: section 4 names the STUDY, the AUDIT and the RECONCILED TOPIC RECORD (Decision Register, D-25); section 11 states when a topic may close with unresolved issues (D-24); section 12 starts the next topic only after the previous topic package is reviewed by ChatGPT and approved by Rama, a rejected package being reworked, reviewed again and approved first (D-23); changes are listed in the Revision 6 report. Revision 7, 2026-12-28: the new section 14 gives the procedure for the synthesis deliverables S1 to S5 (Decision Register, D-82); the procedure for topics is unchanged; changes are listed in the Revision 7 report.
 
 ## 1. Purpose
 
@@ -197,5 +197,23 @@ The next topic must start using this same protocol, and only after the previous 
 ## 13. Change control
 
 This is a controlled project procedure. Neither AI may silently amend it. Proposed amendments require review and approval under Project Governance (Document 05).
+
+## 14. Synthesis deliverables S1 to S5
+
+S1 to S5 are Phase 1 deliverables built across the topics. They are not module topics (Master System Investigation Index, rule 10 and section 4). For them this section takes the place of sections 3, 4, 11 and 12; the other sections apply as they stand. A synthesis deliverable has no STUDY, AUDIT or RECONCILED TOPIC RECORD, no topic ID and no entry in the Topic Completion Register (Decision Register, D-82).
+
+Order: S1, S2, S3, S5, S4, one at a time. S5 lists the topic documents and is kept up to date until it is finalised. S4 comes last: it is prepared only after all topic findings and Rama's issue treatments are reconciled.
+
+For each deliverable:
+
+1. ChatGPT prepares the direction; Rama authorises the start.
+2. Claude builds the deliverable from the approved topic records, the registers and, where needed, the legacy baseline, read-only, and keeps the evidence with it (Document 07, section 5).
+3. A synthesis deliverable changes no topic record, finding, classification, treatment or owner. Claude lists every conflict or gap that it finds; Rama decides on it. What is not established stays UNKNOWN / NOT ESTABLISHED. A skipped topic is shown as skipped and not examined.
+4. ChatGPT reviews every file of the package and reports the result to Rama; corrections are reviewed again.
+5. Rama approves or rejects the deliverable.
+6. Before the commit: Claude prepares the complete contents of the proposed commit, as an exact diff, and its message. ChatGPT reviews them; then Rama approves them. ChatGPT's review is not Rama's approval. Only then does Claude create the commit, push it and check it in a fresh clone.
+7. After the push: ChatGPT verifies the pushed commit and its contents. With that verification, and not before, the deliverable is CLOSED. The closure is recorded in the Synthesis Completion Register at the time that Document 05, section 11.1 sets. The next deliverable starts only after the verification, and only when Rama authorises it.
+
+S4 is an input to Phase 2. It is no design and authorises none. Phase 1 is complete only when S1 to S5 are closed; the gate to Phase 2 stays that of Document 02, section 6.
 
 **Mandatory cross-reference:** AI Roles (03), Project Governance (05), Technical Environment & Research Sources (06), Repository & Record Management (07), Legacy Study Methodology (08) and Master Project Index (10).

@@ -17,6 +17,9 @@ Change of 2026-11-04, Revision 6 (Decision Register, D-24 and D-25, which close 
 finds wording that shows OI-04 or OI-07 as open; self-tests T05, T10 and T14 find their targets without assuming
 that Document 10 is at Revision 5 or that OI-04 and OI-07 are open; new self-tests T52 and T53 test the two new
 V10b patterns. No other check changed.
+Change of 2026-12-28, Revision 7 (Decision Register, D-82): the approved folders gain SYNTHESIS_DOCUMENTATION/ with a
+fixed list, the five subfolders S1 to S5 and their evidence/ folders (checks M1 and M2b); check V29 also requires the
+row of the Synthesis Completion Register; new self-tests T54 to T57. No other check changed, and none is relaxed.
 
 Usage (Python 3, standard library only; <root> is the folder that contains doc/):
   python3 validate_algocore_workspace_2026-11-04.py <root>              a working tree: a local copy or a Git checkout
@@ -60,6 +63,7 @@ REG = "doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS"
 SRC = "doc/01_PRE_PHASE/01_SOURCE_INVENTORY"
 REC = "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS"
 TOPICS = "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION"
+SYNTH = "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/SYNTHESIS_DOCUMENTATION"
 DESIGN = "doc/03_PHASE2_NEW_SYSTEM_DESIGN/DESIGN_TOPIC_DOCUMENTATION"
 ARCHIVE = "doc/99_ARCHIVE"
 FOUNDATION = [
@@ -85,15 +89,20 @@ SETUP_RECORD = GIT + "/GITHUB_ALGOCORE_SYSTEM_SETUP_RECORD_2026-11-03.txt"
 ORIGINALS = [f"{REC}/{n}" for n in RECORDS]
 
 # Approved folders (Document 07, section 3). Below the three open folders, subfolders may be added: one per Phase 1
-# topic, one per design topic, and the archive's own structure. Folders without files may be absent.
+# topic, one per design topic, and the archive's own structure. Folders without files may be absent. The folder of the
+# synthesis deliverables is not open: it holds exactly the five subfolders of Document 07, section 5.
+SYNTH_DIRS = [f"{SYNTH}/{n}" for n in (
+    "S1_REPOSITORY_AND_COMPLETE_FILE_MAP", "S2_END_TO_END_SYSTEM_WALKTHROUGH",
+    "S3_KNOWN_ISSUES_AND_HISTORICAL_FINDINGS", "S4_LEGACY_LESSONS_AND_V2_INPUTS", "S5_MASTER_MANUAL_INDEX")]
 APPROVED_DIRS = sorted([
     "doc", "doc/00_PROJECT_CONTROL", FND, HIS, GIT, REG,
     "doc/01_PRE_PHASE", SRC, "doc/01_PRE_PHASE/02_WHOLE_SYSTEM_OVERVIEW", "doc/01_PRE_PHASE/03_OPERATIONAL_WORKFLOW",
     "doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX", "doc/01_PRE_PHASE/05_PHASE1_METHODOLOGY",
-    "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT", REC, TOPICS, "doc/03_PHASE2_NEW_SYSTEM_DESIGN", DESIGN, ARCHIVE])
+    "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT", REC, TOPICS, "doc/03_PHASE2_NEW_SYSTEM_DESIGN", DESIGN, ARCHIVE,
+    SYNTH] + SYNTH_DIRS + [d + "/evidence" for d in SYNTH_DIRS])
 OPEN_DIRS = [TOPICS, DESIGN, ARCHIVE]
 CONTAINERS = ["doc", "doc/00_PROJECT_CONTROL", "doc/01_PRE_PHASE", "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT",
-              "doc/03_PHASE2_NEW_SYSTEM_DESIGN"]  # these hold folders, and at most a README.md
+              "doc/03_PHASE2_NEW_SYSTEM_DESIGN", SYNTH]  # these hold folders, and at most a README.md
 TEXT_TYPES = ["md", "txt", "py", "csv", "json", "yaml", "yml"]
 DATED_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*_(\d{4}-\d{2}-\d{2})\.(?:" + "|".join(TEXT_TYPES) + r")$")
 
@@ -624,7 +633,8 @@ def check_revisions(r):
 # ------------------------------------------------------------------------------------------ Revision 5 decisions
 GATES = ["Foundation → Pre-Phase", "Pre-Phase → Phase 1", "Phase 1 → Phase 2", "Phase 2 → Phase 3",
          "Phase 3 → Live deployment"]
-REGISTER_ROWS = ["Master System Investigation Index", "Topic Completion Register", "Decision Register",
+REGISTER_ROWS = ["Master System Investigation Index", "Topic Completion Register",
+                 "Synthesis Completion Register", "Decision Register",
                  "Open Issues Register", "Audit Findings Register", "Source Inventory", "Open items table"]
 SUBSECTIONS = ["6.1", "6.2", "6.3", "6.4", "6.5"]
 
@@ -678,7 +688,7 @@ def check_rules(r):
         names = [x[0].split(" (")[0] for x in rows]
         heading = re.search(r"^### 11\.1 .*$", part, re.M)
         good = names == REGISTER_ROWS and heading is not None and "OPEN FOR RAMA" not in heading.group(0) and "D-13" in part
-        r.ok("V29", good, "V29 05 section 11.1 covers the six registers and the open items table, as Rama decided (D-13)"
+        r.ok("V29", good, "V29 05 section 11.1 covers the seven registers and the open items table, as Rama decided (D-13, D-82)"
              + ("" if names == REGISTER_ROWS else f"; rows {names}"))
 
     for cid, fn in (("V25", v25), ("V26", v26), ("V27", v27), ("V28", v28), ("V29", v29)):
@@ -1001,6 +1011,15 @@ TESTS = [
     ("T53", "rules", "open wording for the closed OI-07 fails", False,
      lambda d: edit(d, F["07"], "## 6. Commits, approval and validation", "ChatGPT proposes the names; if it does"
                     " not, Claude recommends them.\n\n## 6. Commits, approval and validation"), ["V10b"]),
+    ("T54", "files", "a dated file in a synthesis subfolder and one in its evidence folder pass", False,
+     lambda d: (write(d, f"{SYNTH_DIRS[1]}/S2_END_TO_END_SYSTEM_WALKTHROUGH_2026-12-28.md"),
+                write(d, f"{SYNTH_DIRS[1]}/evidence/S2_NOTES_2026-12-28.txt")), []),
+    ("T55", "files", "a file placed directly in the synthesis folder fails", False,
+     lambda d: write(d, f"{SYNTH}/S2_NOTES_2026-12-28.md"), ["M2b"]),
+    ("T56", "files", "a synthesis subfolder other than the five fails", False,
+     lambda d: write(d, f"{SYNTH}/S6_EXTRA/S6_EXTRA_2026-12-28.md"), ["M1", "M2b"]),
+    ("T57", "rules", "register governance without the Synthesis Completion Register fails", False,
+     lambda d: edit(d, F["05"], r"\| Synthesis Completion Register [^\n]*\n", "", regex=True), ["V29"]),
 ]
 
 

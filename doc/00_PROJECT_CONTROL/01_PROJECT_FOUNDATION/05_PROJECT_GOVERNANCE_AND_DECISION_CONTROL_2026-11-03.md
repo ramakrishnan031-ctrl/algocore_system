@@ -1,8 +1,8 @@
 # 05 — Project Governance & Decision Control
 
-**Status:** APPROVED — Revision 6, approved by Rama on 2026-11-04 (Decision Register, D-26)
+**Status:** APPROVED — Revision 7, approved by Rama on 2026-12-28 (Decision Register, D-82)
 **Date:** 2026-11-03
-**Revision history:** Consolidated baseline draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 3, 2026-11-04: section 4 uses the field names of the Decision Register (Document 10, section 5); its guidance is unchanged. This document did not change in Revision 2. Revision 5, 2026-11-04: section 3 allows a decision to be superseded or clarified in part; sections 5 and 6 refer to the commit and approval rule of Document 07, section 6 and to the gates of Document 02, section 6 (Decision Register, D-10); section 11.1 records Rama's decision on who maintains, reviews and decides the six registers and the open items table, and when each is updated, which closes OI-03 (D-13); changes are listed in the Revision 5 report. This document did not change in Revision 4. Revision 6, 2026-11-04: section 11.2 records Rama's decision on when a topic may close with unresolved issues, which closes OI-04 (Decision Register, D-24), and section 11.3 refers to it; changes are listed in the Revision 6 report.
+**Revision history:** Consolidated baseline draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 3, 2026-11-04: section 4 uses the field names of the Decision Register (Document 10, section 5); its guidance is unchanged. This document did not change in Revision 2. Revision 5, 2026-11-04: section 3 allows a decision to be superseded or clarified in part; sections 5 and 6 refer to the commit and approval rule of Document 07, section 6 and to the gates of Document 02, section 6 (Decision Register, D-10); section 11.1 records Rama's decision on who maintains, reviews and decides the six registers and the open items table, and when each is updated, which closes OI-03 (D-13); changes are listed in the Revision 5 report. This document did not change in Revision 4. Revision 6, 2026-11-04: section 11.2 records Rama's decision on when a topic may close with unresolved issues, which closes OI-04 (Decision Register, D-24), and section 11.3 refers to it; changes are listed in the Revision 6 report. Revision 7, 2026-12-28: section 11.1 adds the Synthesis Completion Register and its update timing (Decision Register, D-82); changes are listed in the Revision 7 report.
 
 ## 1. Authority
 
@@ -119,12 +119,13 @@ Points carried forward are noted in the document's revision history (Document 07
 
 ### 11.1 Register responsibilities and update timing
 
-Decided by Rama on 04-Nov-2026 (Decision Register, D-13, which closes OI-03). The registers are defined in Document 10; the roles follow Document 03.
+Decided by Rama on 04-Nov-2026 (Decision Register, D-13, which closes OI-03); the Synthesis Completion Register was added on 28-Dec-2026 (D-82). The registers are defined in Document 10; the roles follow Document 03.
 
 | Register | Maintains | Reviews | Decides |
 |-|-|-|-|
 | Master System Investigation Index (Document 02, section 2) | ChatGPT identifies the investigation areas and proposes the content and structure; Claude keeps the file in GitHub, with authorised content and changes only | ChatGPT, independently, challenging gaps | Rama, at the Pre-Phase → Phase 1 gate (Document 02, section 6) |
 | Topic Completion Register (Document 10, section 3) | Claude | ChatGPT | Rama: each topic document (Document 07, section 6) and the phase gates |
+| Synthesis Completion Register (Document 10, section 12) | Claude | ChatGPT | Rama: each synthesis deliverable (Document 04, section 14) |
 | Decision Register (Document 10, section 5) | Claude records each decision as Rama stated it | ChatGPT, against Rama's stated decision | Rama |
 | Open Issues Register (Document 10, section 6) | Claude | ChatGPT | Rama: treatment, or OPEN |
 | Audit Findings Register (Document 10, section 7) | Claude | ChatGPT | Rama: treatment, or OPEN |
@@ -148,6 +149,7 @@ Update timing:
 5. Audit Findings Register: with each relevant topic package, and whenever a finding is corrected, superseded or otherwise changes.
 6. Open Issues Register: with each topic package, and immediately after Rama decides an issue's treatment.
 7. Open items table: immediately after Rama decides an open item, together with its Decision Register entry.
+8. Synthesis Completion Register: whenever the status of a synthesis deliverable changes. A closure takes effect when ChatGPT has verified the pushed commit (Document 04, section 14). It is recorded afterwards, with the date of that verification: for S1, S2, S3 and S5, in the commit of the next deliverable; for S4, the last one, in the commit that records the decision on the Phase 1 → Phase 2 gate (Document 02, section 6).
 
 ### 11.2 Topic closure with unresolved issues
 

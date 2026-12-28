@@ -1,0 +1,35 @@
+BASE FILES - REVISION 7 REPORT (2026-12-28)
+The change report of the Revision 7 round (Document 07, section 3). Written by Claude on 28-Dec-2026.
+Status: APPROVED by Rama on 28-Dec-2026 (Decision Register, D-82), after ChatGPT's two reviews of the changed texts
+(Document 05, section 5; Document 07, sections 6.2 and 6.3). The round starts from commit 1f1a59c3.
+
+1. WHY
+The foundation gave no place, no file names and no procedure for the synthesis deliverables S1 to S5 of the Master
+System Investigation Index. Rama decided on 28-Dec-2026 that they are permanent Phase 1 records with a folder of their
+own, that they stay synthesis deliverables and not topics, and that S1 is committed and verified before S2 starts.
+
+2. DOCUMENTS CHANGED (each revision history names its sections)
+04 new section 14: the procedure, the order and the review and approval steps for S1 to S5.
+05 section 11.1: one register row and one update timing, for the Synthesis Completion Register.
+07 section 3: the folder and the retention rule; section 5: folder and file names; section 6.3: one sentence; section 8:
+   one list item.
+10 new section 12: the Synthesis Completion Register, its fields and statuses; heading of section 11: the revision.
+Not changed: 01, 02, 03, 06, 08 and 09. The new sections stand at the end of 04 and 10, so no section number changes.
+
+3. OTHER FILES
+Decision Register: D-82. Master System Investigation Index, section 4: place, output and dependencies of S1 to S5; their
+scope, rule 10 and the topics are unchanged. New: SYNTHESIS_COMPLETION_REGISTER_2026-12-28.md, and this report.
+Not changed: the Topic Completion Register, the Audit Findings Register, the Open Issues Register, the Source
+Inventory, every topic record and every earlier record.
+
+4. VALIDATOR
+validate_algocore_workspace_2026-11-04.py is changed in place, as its header records. M1 and M2b accept the synthesis
+folder with exactly five subfolders and their evidence/ folders; it is not an open folder. V29 also requires the row of the
+Synthesis Completion Register. New self-tests T54 to T57. No other check changed, and none is relaxed.
+  SHA-256 before: bf5de81df1729cbff03d62b0ac02853b8c103d29b6a20a4de31be91b1dcab7d4
+  SHA-256 after:  4faa1a4eedfe286e6bd49043a966b68f823f3c5884c3a347bc642e47388d9235
+
+5. VALIDATION
+Working copy with all the changes and this report: 95 of 95 checks pass; self-tests: 57 of 57 pass.
+With --baseline, the run is rejected on M6 only, as expected: that mode accepts exactly the 27 files of the Revision 5
+baseline. The same checks are run again on a fresh clone after the push.

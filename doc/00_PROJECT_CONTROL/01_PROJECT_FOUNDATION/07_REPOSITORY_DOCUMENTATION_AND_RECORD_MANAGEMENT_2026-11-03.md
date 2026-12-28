@@ -1,8 +1,8 @@
 # 07 — Repository, Documentation & Record Management
 
-**Status:** APPROVED — Revision 6, approved by Rama on 2026-11-04 (Decision Register, D-26)
+**Status:** APPROVED — Revision 7, approved by Rama on 2026-12-28 (Decision Register, D-82)
 **Date:** 2026-11-03
-**Revision history:** Consolidated baseline draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 3, 2026-11-04: section 2 records that Rama created algocore_system; section 3 replaces the proposed layout with the approved `doc/` layout and states where the registers and the one authoritative Source Inventory are kept; section 8 names the registers' folder (Decision Register, D-01 to D-03). This document did not change in Revision 2. Revision 4, 2026-11-04: section 2 records GitHub as the working repository until the new system design is reached, that nothing is kept private, and the security-issue reporting rule until Phase 1 is complete; section 3 records that the existing technical records are public in their original form and that the history folder holds the revision instructions, reviews and reports; section 4 states the revision and date convention; section 5 states the README exception and marks OI-07 as open for Rama (Decision Register, D-06 to D-09). Revision 5, 2026-11-04: section 2 records the first workspace push, ends GitHub's working period at the completion and freeze of the Phase 2 design (D-14), and makes public what the repository retains (D-17); section 3 names Pre-Phase in area 2 and the place of the preparation for applying Document 08 (D-16), states the retention rule: which records the repository keeps (D-17, which closes OI-10 and supersedes part of D-08), and records that the redacted copies of the existing technical records were removed as duplicates (D-18); section 5 states the file-name exceptions; section 6 becomes the one statement of working commits, foundation-controlled files, approval, validation and commit authorship (D-10, D-11 and D-15); section 7 refers to the retention rule; section 8 records register governance (D-13); changes are listed in the Revision 5 report. Carried forward (Document 05, section 10; Rama, 04-Nov-2026): the label "Proposed document statuses:" in section 4 is corrected in the revision that settles OI-04 and OI-07, before Phase 1. Revision 6, 2026-11-04: section 3 states what each Phase 1 topic folder holds; section 4 drops the label "Proposed" carried forward from Revision 5; section 5 records the names and file names of the topic document types, which closes OI-07 (Decision Register, D-25); changes are listed in the Revision 6 report.
+**Revision history:** Consolidated baseline draft, 2026-11-03. Revision 1, 2026-11-03: Rama's clarifications of 03-Nov-2026, ChatGPT's revision instruction of 03-Nov-2026 and Claude's review (Revision 1); changes are listed in the Revision 1 report. Revision 3, 2026-11-04: section 2 records that Rama created algocore_system; section 3 replaces the proposed layout with the approved `doc/` layout and states where the registers and the one authoritative Source Inventory are kept; section 8 names the registers' folder (Decision Register, D-01 to D-03). This document did not change in Revision 2. Revision 4, 2026-11-04: section 2 records GitHub as the working repository until the new system design is reached, that nothing is kept private, and the security-issue reporting rule until Phase 1 is complete; section 3 records that the existing technical records are public in their original form and that the history folder holds the revision instructions, reviews and reports; section 4 states the revision and date convention; section 5 states the README exception and marks OI-07 as open for Rama (Decision Register, D-06 to D-09). Revision 5, 2026-11-04: section 2 records the first workspace push, ends GitHub's working period at the completion and freeze of the Phase 2 design (D-14), and makes public what the repository retains (D-17); section 3 names Pre-Phase in area 2 and the place of the preparation for applying Document 08 (D-16), states the retention rule: which records the repository keeps (D-17, which closes OI-10 and supersedes part of D-08), and records that the redacted copies of the existing technical records were removed as duplicates (D-18); section 5 states the file-name exceptions; section 6 becomes the one statement of working commits, foundation-controlled files, approval, validation and commit authorship (D-10, D-11 and D-15); section 7 refers to the retention rule; section 8 records register governance (D-13); changes are listed in the Revision 5 report. Carried forward (Document 05, section 10; Rama, 04-Nov-2026): the label "Proposed document statuses:" in section 4 is corrected in the revision that settles OI-04 and OI-07, before Phase 1. Revision 6, 2026-11-04: section 3 states what each Phase 1 topic folder holds; section 4 drops the label "Proposed" carried forward from Revision 5; section 5 records the names and file names of the topic document types, which closes OI-07 (Decision Register, D-25); changes are listed in the Revision 6 report. Revision 7, 2026-12-28: section 3 adds the permanent folder of the synthesis deliverables S1 to S5 and names them in the retention rule; section 5 gives their folder and file names; section 6.3 names their approval steps; section 8 names their register (Decision Register, D-82); changes are listed in the Revision 7 report.
 
 ## 1. Purpose
 
@@ -36,7 +36,7 @@ Security-issue reporting until Phase 1 is complete (Rama, 04-Nov-2026; D-07): no
 
 Legacy documentation (area 2) and new-system design (area 3) are kept in separate areas and are never merged. A Phase 2 document may cite a Phase 1 document; it does not copy or amend it.
 
-Approved folder layout for algocore_system (APPROVED BY RAMA, 04-Nov-2026; Decision Register, D-01). All project documentation is kept under the single root `doc/`:
+Approved folder layout for algocore_system (APPROVED BY RAMA, 04-Nov-2026; Decision Register, D-01; the synthesis folder added by D-82, 28-Dec-2026). All project documentation is kept under the single root `doc/`:
 
 | Folder | Area | Contents |
 |---|---|---|
@@ -51,6 +51,7 @@ Approved folder layout for algocore_system (APPROVED BY RAMA, 04-Nov-2026; Decis
 | `doc/01_PRE_PHASE/05_PHASE1_METHODOLOGY/` | 2 | The Pre-Phase preparation for applying Document 08, which remains the governing methodology (D-16) |
 | `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/` | 2 | The existing technical records of Document 08, section 9 |
 | `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/` | 2 | One subfolder per Phase 1 topic, holding its STUDY, AUDIT and RECONCILED TOPIC RECORD and its `evidence/` subfolder (section 5) |
+| `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/SYNTHESIS_DOCUMENTATION/` | 2 | One subfolder per synthesis deliverable, S1 to S5, holding the deliverable and its `evidence/` subfolder (section 5) |
 | `doc/03_PHASE2_NEW_SYSTEM_DESIGN/DESIGN_TOPIC_DOCUMENTATION/` | 3 | One subfolder per design topic |
 | `doc/99_ARCHIVE/` | 5 | Superseded records |
 
@@ -65,6 +66,7 @@ Retention rule (Rama, 04-Nov-2026; Decision Register, D-17). The repository keep
 - The admitted source records, with their provenance.
 - The Pre-Phase deliverables.
 - The Phase 1 study, audit, reconciliation and final topic documents, with their evidence.
+- The Phase 1 synthesis deliverables S1 to S5, with their evidence. They are permanent records and stay available for Phase 2 and later development.
 - The consolidated findings and unresolved issues that affect the new-system proposal.
 - The approved Phase 2 design documents, and the later development, testing and acceptance records.
 - Only the final approval and revision records that have durable governance or audit value: the change report of each revision round, and the validation scripts.
@@ -121,6 +123,16 @@ The Phase 1 topic document types are named as follows (Rama, 04-Nov-2026; Decisi
 
 A topic's supporting evidence is kept in an `evidence/` subfolder of its topic folder, in files named under the convention above and referred to from its RECONCILED TOPIC RECORD; it is not a competing narrative report. The three documents and the evidence are all kept (section 3, retention rule). These names are used in the governing documents and the registers.
 
+The synthesis deliverables S1 to S5 are not topics (Document 04, section 14) and do not use the three names above. Each has one subfolder of `SYNTHESIS_DOCUMENTATION/` (Decision Register, D-82):
+
+- `S1_REPOSITORY_AND_COMPLETE_FILE_MAP/`
+- `S2_END_TO_END_SYSTEM_WALKTHROUGH/`
+- `S3_KNOWN_ISSUES_AND_HISTORICAL_FINDINGS/`
+- `S4_LEGACY_LESSONS_AND_V2_INPUTS/`
+- `S5_MASTER_MANUAL_INDEX/`
+
+The main document has the name of its folder and a date: `<FOLDER_NAME>_YYYY-MM-DD.md`. A further part of the deliverable, for example a table, stands beside it, and its name begins with the deliverable's ID. The evidence is kept in the `evidence/` subfolder. A folder is made when it has a file to hold.
+
 ## 6. Commits, approval and validation
 
 This section is the one statement of how files reach algocore_system and how a document or decision becomes approved (Decision Register, D-10 and D-11). The other documents refer to it and do not restate it. algocore_system is public, so a commit to it is publication.
@@ -150,6 +162,8 @@ For a Phase 1 topic (Decision Register, D-11):
 3. Rama approves or rejects the topic document and package. ChatGPT's review alone does not finalise a topic document.
 4. Claude marks the approved document APPROVED, commits it and updates the registers (Document 05, section 11.1); ChatGPT verifies the commit.
 
+A synthesis deliverable (S1 to S5) follows the review, approval and commit steps of Document 04, section 14.
+
 Each phase gate still needs the complete phase review and Rama's explicit approval (Document 02, section 6).
 
 ### 6.4 Commit messages and author
@@ -174,6 +188,7 @@ Maintain central records for:
 - Decisions.
 - Open issues.
 - Topic completion.
+- Synthesis completion (S1 to S5).
 - Audit findings.
 - Sources (the Source Inventory).
 - The Master System Investigation Index, kept in its Pre-Phase folder (section 3).

@@ -1,0 +1,106 @@
+S3 check results, 2026-12-29
+Program: evidence/S3_CHECK_PROGRAM_2026-12-29.py. Sources: algocore_system main at 9156b1af25b77a54623a2f73e29f511c77e04959.
+Read: the AFR, the OIR, the 19 RECONCILED TOPIC RECORDS and the 19 AUDITs. No legacy source, no network, nothing written.
+
+CHECKS
+ 1. PASS  every AFR row stands once in the crosswalk, and no other finding
+ 2. PASS  result, wording, evidence, severity, treatment, status and line of every finding equal the AFR
+ 3. PASS  every finding is named at the cited line of section 11 or 12 of its topic record
+ 4. PASS  every OIR entry stands once, with line, title, status and state, and is named at the cited record line
+ 5. PASS  MATCH totals, IDs not counted and historical rows equal the cited record lines
+ 6. PASS  KNOWN DEFECT positions: labels agree with the AFR; cited places exist and name the finding or the term
+ 7. PASS  only the 19 topics occur (no A18); the row numbers run without a gap
+ 8. PASS  the totals of the document follow from the crosswalk, and ISSUE, UNKNOWN and MATCH stand in section 9 of the record
+ 9. PASS  the finding lists of sections 5, 6.1 and 6.2 equal the crosswalk
+10. PASS  the result and owner wording of the topic record equals its cell, and is empty where there is none
+11. PASS  every further record place given lies in its section and names the finding or entry
+12. PASS  AUDIT record cells, related entries, related findings and references to other topics equal the source, both ways
+13. PASS  the KNOWN DEFECT wording is copied exactly from the place given, and that place belongs to the finding
+14. PASS  the AUDIT lines and sections that the copied AFR cells cite lie in the record of the finding (A09 lines read one higher, D-S3-07)
+15. PASS  the treatment group is the heading of the source, and the source names the finding under it
+16. PASS  kinds, forms, labels and fixed cells of the other rows; unused columns are empty
+17. PASS  the difference numbers stand on exactly the rows that meet their condition
+18. PASS  the 19 topic records and their AUDITs have the status APPROVED
+19. PASS  sections 11 and 12 of the records head no ID that is missing in the AFR
+20. PASS  every reference to a record of another topic in the AFR, the OIR and the records is found there
+21. PASS  the differences of section 9 that can be counted are found again (D-S3-01 to -11 and -15)
+22. PASS  the hashes of the manifest agree (sources and package; the results file is left out)
+23. PASS  no e-mail address, IP address or personal machine path in the document, crosswalk and manifest
+
+PLANTED ERRORS (made in memory only; each must be found)
+ 1. FOUND  a finding is missing
+ 2. FOUND  an ID is changed
+ 3. FOUND  an A18 finding is added
+ 4. FOUND  an owner is changed
+ 5. FOUND  a classification is changed
+ 6. FOUND  a result is changed
+ 7. FOUND  a T3 treatment is shown as agreed
+ 8. FOUND  a treatment code is changed
+ 9. FOUND  a severity is changed
+10. FOUND  a record line is wrong
+11. FOUND  an OPEN entry is shown as answered
+12. FOUND  a contested label is shown as considered
+13. FOUND  a label is given where none is
+14. FOUND  a historical line is changed
+15. FOUND  a total no longer follows
+16. FOUND  the result wording of a topic record is changed
+17. FOUND  the owner wording of a topic record is changed
+18. FOUND  a wording is given where the record has none
+19. FOUND  a further record place is off by one line
+20. FOUND  a further record place has the wrong section
+21. FOUND  a word of an AUDIT passage is changed
+22. FOUND  an AUDIT passage of another finding is given
+23. FOUND  a word of section 10 is changed
+24. FOUND  the AUDIT record cell of an entry is changed
+25. FOUND  the AUDIT record cell of a finding is changed
+26. FOUND  an AUDIT line number leads to another record
+27. FOUND  an AUDIT section number is wrong
+28. FOUND  a related entry is missing
+29. FOUND  a related finding is added
+30. FOUND  a reference to another topic is changed
+31. FOUND  a related finding of a historical line is missing
+32. FOUND  a treatment group is that of another finding
+33. FOUND  a difference number is missing
+34. FOUND  a historical line has the wrong kind
+
+COVERAGE OF THE 35 COLUMNS OF THE CROSSWALK (complete): column; what is checked, and what is not; check number
+- row, record_type, owner_topic, record_id: findings and entries: the same set as the register; numbering; topics; a historical name stands in its line. [1, 4, 5, 7, 16]
+- result: findings: against the AFR; MATCH; form of a historical line. NOT VERIFIED: kind of an OIR entry, reason of an ID not counted (Claude's short words). [2, 16]
+- register, register_line: exact line of the AFR row or OIR heading. [2, 4, 16]
+- rtr_section, rtr_line: the line lies in the section and names the finding, entry or ID, or equals the row. [3, 4, 5, 11]
+- rtr_other_lines: every place given lies in its section and names the finding or entry. NOT VERIFIED: that the list is complete (at most six places are given). [11]
+- statement, classification, evidence, severity_or_impact, treatment, status: exact text of the AFR cells, and each AUDIT line number in them leads to the record of the finding; entries: title and Status field; other rows: exact record line. NOT VERIFIED: legacy file and line references inside the evidence text (no legacy source is opened); the fixed status words of uncounted rows. [2, 4, 5, 14]
+- audit_record, raised_with_rama: exact text of the AFR cells or of the OIR summary cells; findings: the section numbers in the cell lead to the finding in the AUDIT. NOT VERIFIED: section numbers inside the summary cell of an entry. [2, 12, 14]
+- rtr_result_wording, rtr_owner_wording: exact cell of the topic record row; empty where the record has no such column. [10]
+- kd_position: label and contested against the AFR; named in section 10 where that is the source. NOT VERIFIED: the choice of the other position words, which is Claude's reading of the source. [6]
+- kd_position_source, kd_wording: the place exists and belongs to the finding; the words are copied exactly from it, white space apart. NOT VERIFIED: that no further passage exists. [6, 13]
+- label_fact to label_open_question: the word stands in the classification or line, or does not. [2, 16]
+- treatment_code, treatment_state: built again from the treatment and status cells; an entry's state from the word OPEN in its status. [2, 4]
+- treatment_group: the heading in the topic record or the entry title, which names the finding. [15]
+- related_register_entries, related_findings, cross_topic_references: built again from the source text of the row, equal both ways. [12]
+- difference_ref: built again from the condition of each difference (D-S3-01 to -04 and -07 to -09; the others belong to no single row). [17]
+
+TOTALS
+Crosswalk rows: 3426: FINDING 1867; OPEN ISSUES REGISTER ENTRY 589; MATCH TOTAL (count only) 19; ID NOT COUNTED 66; HISTORICAL 885
+Findings by result: ISSUE 1621; UNKNOWN / NOT ESTABLISHED 246
+Findings by treatment state: AGREED 1383; NO TREATMENT (UNKNOWN / NOT ESTABLISHED) 246; OPEN 208; AGREED IN PART, OPEN IN PART 19; COVERED BY AN EARLIER TOPIC'S TREATMENT 11
+Findings by treatment code: (none) 1024; T1 630; T3 207; T2 6
+Findings by KNOWN DEFECT position: NOT ITEMISED IN THE TOPIC RECORD (AUDIT WORDING GIVEN) 602; CONSIDERED, NOT GIVEN 423; NO KNOWN DEFECT WORDING IN TOPIC RECORD, ROW OR AUDIT RECORD 354; NOT CONSIDERED 153; CONSIDERED, NOT GIVEN (derived in the record: INTERPRETATION) 117; NOT CONSIDERED (derived in the record: INTERPRETATION) 85; CONTESTED, NOT GIVEN 53; GIVEN (provisional) 52; GIVEN 8; NOT CONSIDERED (CLASSIFIES NO MECHANISM) 8; CONSIDERED, NONE ON EITHER READING 5; NOT CLASSIFIED HERE, LEFT TO THE OWNER 2; NOT APPLICABLE 2; GIVEN (provisional) + CONSIDERED, NOT GIVEN (other parts) 2; NOT STATED IN THE RESULT FIELD 1
+OIR entries by state: OPEN 582; ANSWERED BY RAMA, TREATMENT AGREED 3; OPEN IN PART 3; ANSWERED 1
+Historical lines by kind: HISTORICAL: CONFLICT BETWEEN INTENT SOURCES 392; HISTORICAL: OTHER LABELLED PASSAGE 201; HISTORICAL: EXISTING TECHNICAL RECORDS CHECKED 183; HISTORICAL: RAMA'S STATEMENTS ON THE LEGACY SYSTEM 109
+References followed into the AUDITs (check 14): AUDIT line numbers 4345; AUDIT section numbers 1869
+Further record places followed (check 11): 4779
+
+WARNINGS: the 15 differences and observations of section 9 of the document. They are in the sources and are left as they are.
+
+LIMITATIONS
+- The checks compare IDs, places, cells and totals. They do not judge whether two different sentences mean the same.
+- Not independently verified, as the coverage list says: the kind of an OIR entry; the short reason of an ID not counted and the fixed status words of uncounted rows;
+  the choice of KNOWN DEFECT position words other than given and contested; section numbers inside the summary cell of an OIR entry; legacy file and line
+  references inside the copied evidence text; that the lists of further record places and of KNOWN DEFECT passages are complete.
+- treatment_state is a grouping made for S3, from the opening of the Status cell.
+- A05 states "not considered" once for all its other ISSUE findings (record L303), so 63 findings are not named there one by one.
+- D-S3-12, -13 and -14 of the document are not counted again here.
+- The hash of this results file stands in the manifest and is not tested by the program.
+
+RESULT: ALL CHECKS PASS

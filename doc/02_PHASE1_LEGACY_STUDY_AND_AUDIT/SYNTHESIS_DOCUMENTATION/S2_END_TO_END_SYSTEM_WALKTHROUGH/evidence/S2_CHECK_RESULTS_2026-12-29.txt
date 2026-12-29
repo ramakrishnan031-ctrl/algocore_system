@@ -1,0 +1,21 @@
+Result of S2_CHECK_PROGRAM_2026-12-29.txt, run on 29-Dec-2026 (IST) against algocore_system at ea6924f9 with the register changes of the commit that brings S2, and the walkthrough named below.
+Each line says what is tested. No check proves that a sentence says what the record says; that was compared by reading.
+
+K01 PASS the 19 closed topics have one record each  
+K02 PASS each record carries the status APPROVED at its head  
+K03 PASS every citation names a closed topic (never A18) [538 citations] 
+K04 PASS every cited section exists in the record  
+K05 PASS every cited ID stands in a cited section [722 IDs] 
+K06 PASS every table row has as many cells as its heading, no cell is empty, and every numbered step row has a citation (not tested: whether the content is complete) [137 steps] 
+K07 PASS in every table with a column 'Label' or 'How sure', each row holds at least one label of section 3 there, or the word 'conflict' (not tested: whether the label is right) [313 rows] 
+K08 PASS the steps of each workflow are numbered in order, without a gap  
+K09 PASS the notes RN, handoffs H and gaps G are numbered without a gap [31 RN, 24 H, 20 G] 
+K10 PASS every number written as 'G-nn' or after 'step' or 'steps', and every place 'WFn x.y' in the gap list, exists as a gap, a step or a section [16 step numbers, 43 places] 
+K11 PASS every number after the word 'section' or 'sections' exists as a section of this document, except where another document is named right before it [12 numbers checked, 9 mentions of other documents not checked] 
+K12 PASS every register ID exists in the Open Issues Register [24 IDs: A01-09, A01-20, A02-16, A03-51, A05-11, A06-25, A06-35, A10-17, A10-27, A10-32, A11-03, A11-56, A11-57, A11-64, A11-74, A12-01, A12-02, A12-03, A13-01, A13-02, A14-01, A16-05, A17-01, A20-01] 
+K13 PASS every decision number (D-nn) occurs in the Decision Register  
+K14 PASS every name in code marks that ends in .py, .sh, .yaml, .csv or .sql, and every folder name of one level, stands in S1's file map (instruments.csv apart: a job writes it) [82 names; not checked: .env, .flag, /health, /metrics, /tmp, /webhook/<scanner_name>, A01_RECONCILED_TOPIC_RECORD_<date>.md, AUDIT_FINDINGS_REGISTER_2026-11-06.md, OPEN_ISSUES_REGISTER_2026-11-05.md, OPERATIONAL_WORKFLOWS_2026-11-04.md, S1_REPOSITORY_AND_COMPLETE_FILE_MAP_2026-12-29.md, SYNTHESIS_COMPLETION_REGISTER_2026-12-28.md, TOPIC_WISE_DOCUMENTATION/, WHOLE_SYSTEM_OVERVIEW_2026-11-04.md, analytics.db, data_store/, data_store/backups/, data_store/session/, data_store/trading_system.db, logs/, trading_system.db] 
+K15 PASS every main record that the direction names for a workflow is cited in it at least once  
+K16 PASS every legacy line number (L and two to four digits) stands in a record that the same line of the document cites [67 line numbers] 
+K17 PASS every row of the crosswalk has a value in its label column [60 NARRATIVE — no separate row label, 40 RECONCILIATION NOTE — no separate row label] 
+17 of 17 checks pass

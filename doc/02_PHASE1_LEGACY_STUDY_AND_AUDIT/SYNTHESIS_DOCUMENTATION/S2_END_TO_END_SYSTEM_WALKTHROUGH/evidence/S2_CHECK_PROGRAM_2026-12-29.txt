@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""S2 check program (synthesis item S2 of the Master System Investigation Index).
+
+It reads the walkthrough, the 19 approved RECONCILED TOPIC RECORDS, the Open Issues Register and S1's file map, all in
+algocore_system. It opens no legacy file, and it changes nothing in the repository.
+It writes the source crosswalk (one row for each citation) and prints the use of the records and the checks.
+It proves that a cited place and ID exist. It does not prove that the sentence says what the record says: that was read.
+
+Usage: python3 -I s2_check.py <tree of algocore_system> <folder of the S2 document> <output folder>
+"""
+import csv, re, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ALG, S2, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+P1 = ALG / "doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT"
+REG = ALG / "doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS"
+TOPICS = ["A%02d" % i for i in range(1, 21) if i != 18]
+# the main records of each workflow, as ChatGPT's direction of 29-Dec-2026 lists them
+MAIN = {1: "01 02 03 04 13 16 17 20", 2: "01 02 03 04 05 12 13 14 15 16 17 20", 3: "02 03 04 05 08 15 16",
+        4: "02 04 06 07 08 09 10 13", 5: "03 04 09 10 11 12 14", 6: "03 04 13 14 15 16 17",
+        7: "03 04 10 11 12 13 14 15 16", 8: "01 02 03 04 12 13 16 17 20"}
+MAIN = {w: {"A" + x for x in v.split()} for w, v in MAIN.items()}
+LABELS = ("FACT", "INTERPRETATION", "HISTORICAL", "KNOWN DEFECT", "UNKNOWN / NOT ESTABLISHED", "OPEN QUESTION",
+          "OPEN FOR RAMA", "SKIPPED / NOT EXAMINED")
+CLAIM = ("What happens", "What it is written to do", "What it looks at", "What the committed code does", "What it holds", "What acts on it at the close",
+         "After a restart", "The approved records show", "What passes", "What is missing or in conflict")
+ID = r"[A-Z][A-Za-z0-9]*(?:-[A-Z]?\d+[a-z]?)?"
+CIT = re.compile(r"(A\d\d) (§[\d.]+(?:, §[\d.]+)*)(?:: (%s(?:, %s)*))?" % (ID, ID))
+HEAD = re.compile(r"(?m)^#{2,4} (\d+(?:\.\d+)*)\.? ")
+
+doc = next(S2.glob("S2_END_TO_END_SYSTEM_WALKTHROUGH_*.md"))
+lines = doc.read_text(encoding="utf-8").split("\n")
+results = []
+def check(name, bad, info=""):
+    results.append((name, not bad, info, bad))
+
+class Record:
+    def __init__(self, path):
+        self.path, self.text = path, path.read_text(encoding="utf-8")
+        h = [(m.start(), m.group(1)) for m in HEAD.finditer(self.text)] + [(len(self.text), "")]
+        self.parts = [(n, self.text[p:h[i + 1][0]]) for i, (p, n) in enumerate(h[:-1])]
+        self.sections = {n for n, _ in self.parts}
+    def section(self, s):
+        return "".join(t for n, t in self.parts if n == s or n.startswith(s + "."))
+def has(text, i):
+    return re.search(r"(?<![A-Za-z0-9-])" + re.escape(i) + r"(?![A-Za-z0-9])", text) is not None
+
+found = {t: sorted((P1 / "TOPIC_WISE_DOCUMENTATION").glob(t + "_*/" + t + "_RECONCILED_TOPIC_RECORD_*.md")) for t in TOPICS}
+check("K01 the 19 closed topics have one record each", [t for t in TOPICS if len(found[t]) != 1])
+rec = {t: Record(found[t][0]) for t in TOPICS}
+check("K02 each record carries the status APPROVED at its head", [t for t in TOPICS if "**Status:** APPROVED" not in rec[t].text[:3000]])
+
+# --- citations -------------------------------------------------------------------------------------------------
+rows, no_section, no_id, bad_topic = [], [], [], []
+sec = 0
+use = defaultdict(Counter)
+def label_column(h):
+    """the label column of a table: the last one, or the one before it in the gap list; None when the table has no such column"""
+    return next((i for i, x in enumerate(h) if x in ("Label", "How sure")), None)
+def cells(l):
+    return [c.strip() for c in l.strip().strip("|").split("|")]
+header = []
+for n, l in enumerate(lines, 1):
+    m = re.match(r"## (\d+)\. ", l)
+    if m: sec = int(m.group(1))
+    if l.startswith("|") and n > 1 and not lines[n - 2].startswith("|"): header = cells(l)
+    if sec < 4 or sec > 13: continue
+    wf = "WF%d" % (sec - 3) if sec <= 11 else {12: "handoffs", 13: "gaps"}[sec]
+    c = cells(l) if l.startswith("|") else None
+    place = c[0] if c else re.sub(r"[*-]", "", l).strip()[:40]
+    if not c: label = "NARRATIVE — no separate row label"
+    elif label_column(header) is not None: label = c[label_column(header)]
+    else: label = "RECONCILIATION NOTE — no separate row label" if place.startswith("RN-") else ""
+    for m in CIT.finditer(l):
+        t, ss, ids = m.group(1), [s.strip(" §.") for s in m.group(2).split(",")], [i for i in (m.group(3) or "").split(", ") if i]
+        if t not in rec: bad_topic.append((n, t)); continue
+        use[wf][t] += 1
+        no_section += [(n, t, s) for s in ss if s not in rec[t].sections]
+        body = "".join(rec[t].section(s) for s in ss)
+        no_id += [(n, t, i) for i in ids if not has(body, i)]
+        claim = c[next((header.index(x) for x in CLAIM if x in header), 1)] if c else CIT.sub("", l)
+        claim = re.sub(r"\s+", " ", re.sub(r"[*`]|\(\s*[;, ]*\)", "", claim)).strip(" -")
+        claim = re.sub(r" ([;,.])", r"\1", claim)
+        rows.append([wf, place, claim if len(claim) < 240 else claim[:237] + "...", t, " ".join("§" + s for s in ss), " ".join(ids), label])
+check("K03 every citation names a closed topic (never A18)", bad_topic, "%d citations" % len(rows))
+check("K04 every cited section exists in the record", no_section)
+check("K05 every cited ID stands in a cited section", no_id, "%d IDs" % sum(len(r[5].split()) for r in rows))
+
+# --- step rows ---------------------------------------------------------------------------------------------------
+steps, bad_row, bad_label, order, labelled = [], [], [], [], 0
+header = []
+for n, l in enumerate(lines, 1):
+    if not l.startswith("|"): continue
+    if not lines[n - 2].startswith("|"): header = cells(l); continue
+    c = cells(l)
+    if set(l) <= set("|-: "): continue
+    if len(c) != len(header): bad_row.append((n, "%d cells, %d headings" % (len(c), len(header))))
+    bad_row += [(n, "empty cell")] if any(not x for x in c) else []
+    k = label_column(header)
+    if k is not None:
+        labelled += 1
+        if not any(x in c[k] for x in LABELS + ("conflict",)): bad_label.append((n, c[k]))
+    if header[0] == "Step":
+        steps.append(c[0])
+        ev = c[header.index("Evidence")]
+        if not CIT.search(ev): bad_row.append((n, "step without a citation"))
+for w in range(1, 9):
+    if [s for s in steps if s.startswith("%d." % w)] != ["%d.%d" % (w, i + 1) for i in range(sum(s.startswith("%d." % w) for s in steps))]:
+        order.append(w)
+check("K06 every table row has as many cells as its heading, no cell is empty, and every numbered step row has a citation (not tested: whether the content is complete)",
+      bad_row, "%d steps" % len(steps))
+check("K07 in every table with a column 'Label' or 'How sure', each row holds at least one label of section 3 there, or the word 'conflict' (not tested: whether the label is right)",
+      bad_label, "%d rows" % labelled)
+check("K08 the steps of each workflow are numbered in order, without a gap", order)
+text = "\n".join(lines)
+rn = [int(x) for x in re.findall(r"(?m)^\| RN-(\d\d) ", text)]
+g = [int(x) for x in re.findall(r"(?m)^\| G-(\d\d) ", text)]
+h = [int(x) for x in re.findall(r"(?m)^\| H-(\d\d) ", text)]
+check("K09 the notes RN, handoffs H and gaps G are numbered without a gap",
+      [x for x in (rn, g, h) if x != list(range(1, len(x) + 1))], "%d RN, %d H, %d G" % (len(rn), len(h), len(g)))
+num = r"\d+\.\d+(?:(?:, | and | to )\d+\.\d+)*"
+named_steps = {x for m in re.findall(r"\bsteps? (%s)" % num, text) for x in re.findall(r"\d+\.\d+", m)}
+sections = {m.group(1) for m in re.finditer(r"(?m)^#{2,4} (\d+(?:\.\d+)*)\.? ", text)}
+places = [(m.group(1), x) for m in re.finditer(r"\bWF(\d) (%s)" % num, text) for x in re.findall(r"\d+\.\d+", m.group(2))]
+check("K10 every number written as 'G-nn' or after 'step' or 'steps', and every place 'WFn x.y' in the gap list, exists as a gap, a step or a section",
+      [x for x in set(re.findall(r"\bG-(\d\d)\b", text)) if int(x) not in g] + [x for x in named_steps if x not in steps] +
+      [x for x in places if x[1] not in steps and x[1] not in sections], "%d step numbers, %d places" % (len(named_steps), len(places)))
+own, foreign = [], 0
+for m in re.finditer(r"\bsections? (\d+(?:\.\d+)?(?:(?:, | and | to )\d+(?:\.\d+)?)*)", text):
+    before = text[max(0, m.start() - 40):m.start()]
+    if re.search(r"Documents? \d\d \($|Document \d\d, $|, \d\d \($|and \d\d \($|Index, $|TOPIC RECORD of A\d\d, $", before): foreign += 1; continue
+    own += re.findall(r"\d+(?:\.\d+)?", m.group(1))
+check("K11 every number after the word 'section' or 'sections' exists as a section of this document, except where another document is named right before it",
+      [x for x in own if x not in sections], "%d numbers checked, %d mentions of other documents not checked" % (len(own), foreign))
+
+# --- registers and paths -------------------------------------------------------------------------------------------
+oir = (REG / "OPEN_ISSUES_REGISTER_2026-11-05.md").read_text(encoding="utf-8")
+named = {x for x in re.findall(r"\bA\d\d-\d\d\b", text)}
+check("K12 every register ID exists in the Open Issues Register", [x for x in named if not re.search(r"(?m)^\| %s " % x, oir)],
+      "%d IDs: %s" % (len(named), ", ".join(sorted(named))))
+dec = (REG / "DECISION_REGISTER_2026-11-04.md").read_text(encoding="utf-8")
+check("K13 every decision number (D-nn) occurs in the Decision Register",
+      [x for x in set(re.findall(r"\bD-\d\d\b", text)) if not re.search(r"(?m)^#+ %s\b|^\| Decision ID \| %s " % (x, x), dec) and x + " " not in dec])
+paths = [r[1] for r in csv.reader(next((P1 / "SYNTHESIS_DOCUMENTATION").glob("S1_*/S1_COMPLETE_FILE_MAP_*.csv")).open(encoding="utf-8"))]
+base = {p.split("/")[-1] for p in paths}
+not_tracked = {"config/instruments.csv", "instruments.csv"}     # written by a job, named as untracked in step 3.1
+seen, miss, other = set(), [], set()
+for tok in re.findall(r"`([^`]+)`", text):
+    p = re.split(r"::| ", tok)[0]
+    if p.startswith("evidence/S2_") or p == "evidence/": continue       # this deliverable's own files
+    if re.search(r"\.(py|sh|yaml|csv|sql)$", p) and "<" not in p:
+        seen.add(p)
+        if p not in not_tracked and not (p in paths if "/" in p else p in base): miss.append(p)
+    elif re.fullmatch(r"[a-z_0-9]+/", p) and p not in ("logs/", "data_store/"):
+        seen.add(p)
+        if not any(x.startswith(p) for x in paths): miss.append(p)
+    elif "/" in p or re.search(r"\.[a-z]{1,5}$", p): other.add(p)
+check("K14 every name in code marks that ends in .py, .sh, .yaml, .csv or .sql, and every folder name of one level, stands in S1's file map (instruments.csv apart: a job writes it)",
+      miss, "%d names; not checked: %s" % (len(seen), ", ".join(sorted(other | {"logs/", "data_store/"}))))
+main_unused = [(w, t) for w in MAIN for t in sorted(MAIN[w]) if not use["WF%d" % w][t]]
+check("K15 every main record that the direction names for a workflow is cited in it at least once", main_unused)
+no_line = []
+for n, l in enumerate(lines, 1):
+    cited = {m.group(1) for m in CIT.finditer(l)} & set(rec)
+    no_line += [(n, x) for x in set(re.findall(r"(?<![\w-])L\d{2,4}(?!\d)", l)) if not any(re.search(r"(?<!\w)" + x + r"(?!\d)", rec[t].text) for t in cited)]
+check("K16 every legacy line number (L and two to four digits) stands in a record that the same line of the document cites", no_line,
+      "%d line numbers" % len(re.findall(r"(?<![\w-])L\d{2,4}(?!\d)", text)))
+check("K17 every row of the crosswalk has a value in its label column", [r[1] for r in rows if not r[6].strip()],
+      ", ".join("%d %s" % (v, k) for k, v in sorted(Counter(r[6] for r in rows if "no separate" in r[6]).items())))
+
+with (OUT / "crosswalk.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["no", "part", "step, row or first words", "claim (shortened)", "record", "sections", "statement and finding IDs", "label in S2"])
+    w.writerows([i] + r for i, r in enumerate(rows, 1))
+names = ["WF%d" % i for i in range(1, 9)]
+tab = ["| Record | " + " | ".join(str(i) for i in range(1, 9)) + " |", "|---|" + "---:|" * 8]
+for t in TOPICS:
+    if t == "A19": continue
+    tab.append("| %s | " % t + " | ".join(("**%d**" if t in MAIN[i] else "%d") % use["WF%d" % i][t] if use["WF%d" % i][t] else ("**0**" if t in MAIN[i] else "–")
+                                          for i in range(1, 9)) + " |")
+(OUT / "matrix.md").write_text("\n".join(tab) + "\n", encoding="utf-8")
+for name, ok, info, bad in results:
+    print(name.split(" ")[0], "PASS" if ok else "FAIL", name.split(" ", 1)[1], ("[%s]" % info) if info else "", "" if ok else bad)
+print("%d of %d checks pass" % (sum(r[1] for r in results), len(results)))

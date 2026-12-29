@@ -1,0 +1,539 @@
+no,part,"step, row or first words",claim (shortened),record,sections,statement and finding IDs,label in S2
+1,WF1,1.1,"The token file is deleted at 05:00 every day; at 08:15, Monday to Friday, the headless login fetches a new token",A04,§4.2 §4.3 §11,TT-27,FACT as declared
+2,WF1,1.1,"The token file is deleted at 05:00 every day; at 08:15, Monday to Friday, the headless login fetches a new token",A16,§4.2,DG-S051,FACT as declared
+3,WF1,1.2,The watcher polls the token file and starts the service when the unit is not running and the token is of today,A04,§4.3,,FACT as declared
+4,WF1,1.2,The watcher polls the token file and starts the service when the unit is not running and the token is of today,A17,§4.2,UL-S014,FACT as declared
+5,WF1,1.3,"main checks weekend and holiday by the host's local date, then the start window [08:00, 18:15) by IST; outside either it ends with 0",A01,§3 §4.6 §11,C10a,FACT
+6,WF1,1.4,Logging starts; the single-instance lock is taken: a file lock and a local port,A01,§3,B-28,FACT
+7,WF1,1.4,Logging starts; the single-instance lock is taken: a file lock and a local port,A03,§4.7,,FACT
+8,WF1,1.5,"Phase 0b: the eight registry files are read, validated and hashed; the configuration auditor's groups A, C and G run inside the load",A02,§3 §4.5,L-01,FACT
+9,WF1,1.5,"Phase 0b: the eight registry files are read, validated and hashed; the configuration auditor's groups A, C and G run inside the load",A01,§4.1,,FACT
+10,WF1,1.6,Phase 0c: the database is opened; a pending schema change runs only here and only while the market is closed,A03,§4.3 §11,N-13,FACT
+11,WF1,1.6,Phase 0c: the database is opened; a pending schema change runs only here and only while the market is closed,A01,§4.3,,FACT
+12,WF1,1.7,"Event bus, kill switch and time authority are built; a kill dated before today is cleared, and so is a scheduled kill of today when no trade is OPEN, PARTIAL or PENDING_FILL",A01,§4.4,,FACT
+13,WF1,1.7,"Event bus, kill switch and time authority are built; a kill dated before today is cleared, and so is a scheduled kill of today when no trade is OPEN, PARTIAL or PENDING_FILL",A13,§4.1,KW-S064 KW-S065,FACT
+14,WF1,1.7,"Event bus, kill switch and time authority are built; a kill dated before today is cleared, and so is a scheduled kill of today when no trade is OPEN, PARTIAL or PENDING_FILL",A12,§4.8,SN-S110,FACT
+15,WF1,1.8,"The start is classed COLD, WARM, CRASH or HALT; a HALT without --resume ends it with exit 4; then today's session row is written",A01,§3 §4.3,C6,FACT
+16,WF1,1.8,"The start is classed COLD, WARM, CRASH or HALT; a HALT without --resume ends it with exit 4; then today's session row is written",A03,§4.5 §11,Q-01,FACT
+17,WF1,1.8,"The start is classed COLD, WARM, CRASH or HALT; a HALT without --resume ends it with exit 4; then today's session row is written",A13,§4.4,RR-S010,FACT
+18,WF1,1.9,Phase 0d: market windows; one broker client from the stored token and the primary account row; account registry; instrument cache,A04,§3 §4.1 §4.2,CL-05 CL-09,FACT
+19,WF1,1.9,Phase 0d: market windows; one broker client from the stored token and the primary account row; account registry; instrument cache,A05,§3,IN-01 IN-05,FACT
+20,WF1,1.10,"The sixteen start checks run in order, all of them; the first broker call of the start is the clock check among them",A01,§3 §4.3,C8 C6,FACT
+21,WF1,1.11,"The instrument cache must be present (exit 2); the token gate looks at account, date and content (exit 6); the broker name must be supported (exit 9)",A01,§4.1 §4.3 §10,C9 C2 C8,FACT
+22,WF1,1.12,The validated configuration is stored once per IST date and hash; a registry file that changed since the last session gives a CONFIG_DIFF event and a warning,A02,§4.5 §11,V-11,FACT
+23,WF1,1.12,The validated configuration is stored once per IST date and hash; a registry file that changed since the last session gives a CONFIG_DIFF event and a warning,A03,§4.5,,FACT
+24,WF1,1.13,"Phase 0e: strategies are loaded, two auditor rules are run again (exit 3), capital is read from the broker and rebuilt from the ledger, and more than sixty objects are built and wired; the MIS square-off pollers and the webhook sweeper a...",A01,§3 §4.2,,FACT
+25,WF1,1.13,"Phase 0e: strategies are loaded, two auditor rules are run again (exit 3), capital is read from the broker and rebuilt from the ledger, and more than sixty objects are built and wired; the MIS square-off pollers and the webhook sweeper a...",A02,§4.4,,FACT
+26,WF1,1.13,"Phase 0e: strategies are loaded, two auditor rules are run again (exit 3), capital is read from the broker and rebuilt from the ledger, and more than sixty objects are built and wired; the MIS square-off pollers and the webhook sweeper a...",A09,§4.5,P05-S001,FACT
+27,WF1,1.14,"Two event subscriptions; then a first, synchronous reconciliation with the broker, after the end-of-day recovery check; an active kill afterwards ends the start with exit 1",A01,§3,,FACT
+28,WF1,1.14,"Two event subscriptions; then a first, synchronous reconciliation with the broker, after the end-of-day recovery check; an active kill afterwards ends the start with exit 1",A12,§4.1,EM-S064 RC-S003,FACT
+29,WF1,1.14,"Two event subscriptions; then a first, synchronous reconciliation with the broker, after the end-of-day recovery check; an active kill afterwards ends the start with exit 1",A13,§4.4 §4.5,RR-S019 RR-S032,FACT
+30,WF1,1.15,"Phase 0g: candle timer, live feed and other workers start; signal handlers are installed; starting the reconciler runs a second reconciliation, with no kill check after it",A01,§3 §4.4,C41,FACT
+31,WF1,1.15,"Phase 0g: candle timer, live feed and other workers start; signal handlers are installed; starting the reconciler runs a second reconciliation, with no kill check after it",A05,§4.1,LF-29,FACT
+32,WF1,1.16,"The webhook server and the health server start, with three helper threads (09:15 margin re-sync, 14:45 pre-alert, self-exit)",A01,§3,,FACT
+33,WF1,1.16,"The webhook server and the health server start, with three helper threads (09:15 margin re-sync, 14:45 pre-alert, self-exit)",A06,§4.9,,FACT
+34,WF1,1.17,"Phase 0h: the STARTUP event, the second write of the session row and the ""System Active"" message mark the end of the start; the main thread then waits",A01,§4.3 §4.4,,FACT
+35,WF1,1.18,"Phase A at 08:30: 52 checks of machine, services, database, broker, settings, stored state, security and folders; eleven of them may start a repair",A20,§3 §4.2 §4.4,PF-S007 PF-S016 PF-S040,FACT as declared
+36,WF1,1.19,Phase B at 09:14: nine checks of the trading service and of the answers of the running program,A20,§3 §4.2 §4.3,PF-S008 PF-S034 TR-01,FACT as declared
+37,WF1,1.20,"Phase C at 09:15: three checks of the receiver, the first signals and its queue, repeated for 285 seconds; it always sends a message",A20,§3 §4.1,PF-S009 PF-S040 NT-01,FACT as declared
+38,WF1,Holiday file of the year missing,"the calendar guard lets the start go on; the configuration load, which needs the same file, then ends it with exit 5. Another problem with that file ends the start in the guard, with exit 2, before logging. Only the file for 2026 exists ...",A01,§4.6,C10b C10c,FACT
+39,WF1,Holiday file of the year missing,"the calendar guard lets the start go on; the configuration load, which needs the same file, then ends it with exit 5. Another problem with that file ends the start in the guard, with exit 2, before logging. Only the file for 2026 exists ...",A02,§3 §11,L-01,FACT
+40,WF1,Token file missing or unreadable,"exit 2, not the documented 6",A01,§10,C2,KNOWN DEFECT
+41,WF1,Token refused by the broker,"the clock check reports it as clock_skew, exit 3",A01,§3,C8,FACT
+42,WF1,Instrument cache not loaded,exit 2 by an assertion,A01,§10,C9,KNOWN DEFECT
+43,WF1,`--interactive`,"always ends with exit 2 (NameError, L2534); account selection by questions cannot run",A01,§10,C1,KNOWN DEFECT
+44,WF1,"`--status`, `--dry-run`","end before trading, but write to the database on the way",A01,§4.1,C5,FACT
+45,WF1,Kill of the same day,"HALT, exit 4, before the broker is connected; the watcher leaves it alone that day",A13,§4.4 §4.5,RR-S010 RR-S061,FACT
+46,WF1,Retry inside the start,none: no check is tried again; recovery is a new process,A01,§4.3 §4.5,,FACT
+47,WF1,Retry outside,"the declared unit starts the process again 10 seconds after exit 1, 2, 6 or 9, without a limit in the file; not after 3, 4 or 5. The watcher starts it after other codes up to three times an hour",A01,§4.1,B-40,FACT as declared
+48,WF1,Retry outside,"the declared unit starts the process again 10 seconds after exit 1, 2, 6 or 9, without a limit in the file; not after 3, 4 or 5. The watcher starts it after other codes up to three times an hour",A17,§4.2,UL-S014,FACT as declared
+49,WF1,Retry outside,"the declared unit starts the process again 10 seconds after exit 1, 2, 6 or 9, without a limit in the file; not after 3, 4 or 5. The watcher starts it after other codes up to three times an hour",A13,§4.5,RR-S060,FACT as declared
+50,WF1,Missed pre-flight phase,"the start calls a hook that launches Phase A or B, without waiting, when the clock is between 08:30 (or 09:14) and before 09:20; never Phase C",A20,§4.1,PF-S048 PF-S049 PF-S050,FACT
+51,WF1,"An error in a check's second look after a repair, or while the check files load","the phase ends without report, result file or message",A20,§4.1,NT-02 PF-S018,FACT
+52,WF1,Restart. Every start repeats all steps; ,"Restart. Every start repeats all steps; there is no short path. A failed start writes no failure event and no SHUTDOWN event, so the next start of the same day is usually classed CRASH. Workflow 8 follows the cases.",A01,§4.3 §4.5,,NARRATIVE — no separate row label
+53,WF1,Next session. Each trading day is meant ,"Next session. Each trading day is meant to begin with a new process, because the process ends itself after the close (workflow 7) and because token, instrument cache and settings are read once per process.",A01,§4.4,,NARRATIVE — no separate row label
+54,WF1,Next session. Each trading day is meant ,"Next session. Each trading day is meant to begin with a new process, because the process ends itself after the close (workflow 7) and because token, instrument cache and settings are read once per process.",A02,§4.3,,NARRATIVE — no separate row label
+55,WF1,Next session. Each trading day is meant ,"Next session. Each trading day is meant to begin with a new process, because the process ends itself after the close (workflow 7) and because token, instrument cache and settings are read once per process.",A04,§4.2,,NARRATIVE — no separate row label
+56,WF1,Next session. Each trading day is meant ,"Next session. Each trading day is meant to begin with a new process, because the process ends itself after the close (workflow 7) and because token, instrument cache and settings are read once per process.",A05,§3,IN-05,NARRATIVE — no separate row label
+57,WF1,"No ready flag. No component reads an ""en","No ready flag. No component reads an ""engine is ready"" state; the STARTUP event, the session row and a log line show it.",A01,§4.3,,NARRATIVE — no separate row label
+58,WF1,RN-01,"by the declared times the engine starts right after the 08:15 token fetch, before Phase A at 08:30; pre-flight stops nothing, and its three phases have no common result (A20 §4.1, §11: LG-02, NT-01; the intended order is a conflict of th...",A20,§4.1 §11,LG-02 NT-01,RECONCILIATION NOTE — no separate row label
+59,WF1,RN-01,"by the declared times the engine starts right after the 08:15 token fetch, before Phase A at 08:30; pre-flight stops nothing, and its three phases have no common result (A20 §4.1, §11: LG-02, NT-01; the intended order is a conflict of th...",A20,§13,IC-07,RECONCILIATION NOTE — no separate row label
+60,WF1,RN-02,"the unit also excludes 5, and the watcher starts the service after any other code (A17 §4.2, §11: UL-S014, UN-09)",A17,§4.2 §11,UL-S014 UN-09,RECONCILIATION NOTE — no separate row label
+61,WF1,RN-03,"it belongs to the interactive start, which cannot run at the baseline; the live start takes the primary account row (A01 §10: C1; A04 §3, §4.1: CL-05)",A01,§10,C1,RECONCILIATION NOTE — no separate row label
+62,WF1,RN-03,"it belongs to the interactive start, which cannot run at the baseline; the live start takes the primary account row (A01 §10: C1; A04 §3, §4.1: CL-05)",A04,§3 §4.1,CL-05,RECONCILIATION NOTE — no separate row label
+63,WF1,RN-04,"it also opens the store, may migrate it and clears old kills (A01 §4.1: C5)",A01,§4.1,C5,RECONCILIATION NOTE — no separate row label
+64,WF1,RN-05,"it runs twice, and only the first run is followed by a kill check (A01 §4.4: C41)",A01,§4.4,C41,RECONCILIATION NOTE — no separate row label
+65,WF2,Trigger. The clock. In the process: IST ,Trigger. The clock. In the process: IST from a fixed +05:30 offset. In cron: the machine's local time; the crontab names no time zone.,A16,§4.3,HB-S039,NARRATIVE — no separate row label
+66,WF2,Preconditions. For the process timers: w,"Preconditions. For the process timers: workflow 1 has ended well. For the jobs: the crontab installed as committed, cron running, the project folder,.env and the project's Python present. Whether these held on the production machine is U...",A16,§8,DG-U01 HB-U01,NARRATIVE — no separate row label
+67,WF2,How a job line works. One registry decla,"How a job line works. One registry declares 47 jobs, 46 enabled; a generator makes the crontab from it; each line changes to the project folder, loads the environment file, runs one program, redirects its output and, for 22 lines, writes...",A16,§3 §4.1 §4.4,DG-S001 DG-S020 HB-S030 HB-S040,NARRATIVE — no separate row label
+68,WF2,"""Engine"" is a thread of the trading proc","""Engine"" is a thread of the trading process; ""cron"" is a line of the committed crontab. The times of cron lines are those of the job table in the A16 STUDY's evidence (DG-S050), to which refers. The input of each row is the time; what a ...",A16,§4.2,,NARRATIVE — no separate row label
+69,WF2,2.1,"nightly care: log deletion (00:00), database copies (01:00, 01:05), evidence copy (01:10), deletion of old copies (02:00), of delivered alert files (02:05) and of reports (02:10), old table rows (02:30; on Sunday with VACUUM), restore dr...",A03,§3 §4.8,J-11 Z-01,FACT as declared
+70,WF2,2.1,"nightly care: log deletion (00:00), database copies (01:00, 01:05), evidence copy (01:10), deletion of old copies (02:00), of delivered alert files (02:05) and of reports (02:10), old table rows (02:30; on Sunday with VACUUM), restore dr...",A16,§4.2,DG-S051,FACT as declared
+71,WF2,2.2,token file deleted; new token; start of the engine,A04,§4.3,,FACT as declared
+72,WF2,2.2,token file deleted; new token; start of the engine,A17,§4.2,UL-S014,FACT as declared
+73,WF2,2.3,canary: tests five ways of alerting; quiet when all are good,A15,§4.5,HP-35,FACT as declared
+74,WF2,2.3,canary: tests five ways of alerting; quiet when all are good,A16,§11,JR-18,FACT as declared
+75,WF2,2.4,pre-flight Phase A,A20,§3,,FACT as declared
+76,WF2,2.5,list of F&O-banned symbols read from the exchange archive,A05,§3,FB-03 FB-04,FACT as declared
+77,WF2,2.6,an AI-written morning text,A15,§4.10,,FACT as declared
+78,WF2,2.6,an AI-written morning text,A03,§10,U-14,FACT as declared
+79,WF2,2.7,the instrument file is written new; the running engine keeps the copy that it loaded at its start,A05,§3,IR-03 IN-05,FACT as declared
+80,WF2,2.8,seven metrics stored; liveness probe asks the service manager whether the trading unit is active,A15,§4.5 §4.6,HP-01 HP-03 MD-30,FACT as declared
+81,WF2,2.9,pre-flight Phases B and C,A20,§3,,FACT as declared
+82,WF2,2.10,"capital read again from the broker, once",A01,§4.4,,FACT
+83,WF2,2.10,"capital read again from the broker, once",A09,§4.5,,FACT
+84,WF2,2.11,"the officer's briefing: overnight jobs, pre-flight status, strategy table",A16,§4.5,OF-S014 OF-S026 CW-05,FACT as declared
+85,WF2,2.12,"entry window: signals can become trades (workflow 4); the reconciler's cycle every 15 s, order polling, price polling and other loops run beside it",A02,§4.4,,FACT
+86,WF2,2.12,"entry window: signals can become trades (workflow 4); the reconciler's cycle every 15 s, order polling, price polling and other loops run beside it",A12,§3,RC-S004,FACT
+87,WF2,2.12,"entry window: signals can become trades (workflow 4); the reconciler's cycle every 15 s, order polling, price polling and other loops run beside it",A01,§4.6,,FACT
+88,WF2,2.13,"end-of-day pre-alert, once",A01,§4.4,,FACT
+89,WF2,2.14,"MIS square-off, passes 1 and 2; force close; end-of-day square-off",A12,§3,EM-S014 SN-S080 EM-S038,FACT
+90,WF2,2.14,"MIS square-off, passes 1 and 2; force close; end-of-day square-off",A13,§4.3,TB-S030,FACT
+91,WF2,2.15,one-minute candles of indices and of the day's traded symbols,A05,§3,DC-01 DC-02,FACT as declared
+92,WF2,2.16,"position check, clean-up, local check, broker check (workflow 7); excursions (15:50); S&R backfill (15:58)",A12,§4.6,SN-S001,FACT as declared
+93,WF2,2.16,"position check, clean-up, local check, broker check (workflow 7); excursions (15:50); S&R backfill (15:58)",A15,§4.7,XR-30,FACT as declared
+94,WF2,2.16,"position check, clean-up, local check, broker check (workflow 7); excursions (15:50); S&R backfill (15:58)",A16,§4.3,HB-S034,FACT as declared
+95,WF2,2.17,database checkpoint; screened list; trade review; trade journal; strategy metrics; metrics summary; log review; strategy registry,A03,§4.8 §11,Z-17,FACT as declared
+96,WF2,2.17,database checkpoint; screened list; trade review; trade journal; strategy metrics; metrics summary; log review; strategy registry,A15,§4.6 §4.10,,FACT as declared
+97,WF2,2.17,database checkpoint; screened list; trade review; trade journal; strategy metrics; metrics summary; log review; strategy registry,A07,§4.10,,FACT as declared
+98,WF2,2.18,trade coach (set aside); candle check; Control Tower,A15,§4.4 §4.9,CC-01 TW-34,FACT as declared
+99,WF2,2.19,self-exit: polled every 60 s; the process ends when no active position needs the service,A01,§4.4 §4.5,,FACT
+100,WF2,2.19,self-exit: polled every 60 s; the process ends when no active position needs the service,A12,§4.8,SN-S113,FACT
+101,WF2,2.20,drift check: signs of the day's jobs; installed crontab against the registry,A16,§4.5 §11,OF-S030 OF-S031 CW-08,FACT as declared
+102,WF2,2.21,"forward shadow recorder: declared only; its program belongs to A18, which was SKIPPED / NOT EXAMINED (D-79)",A16,§4.2,DG-S051,UNKNOWN / NOT ESTABLISHED
+103,WF2,2.22,evening check of the system manager; the officer's evening report,A15,§4.8,SM-30 SM-04,FACT as declared
+104,WF2,2.22,evening check of the system manager; the officer's evening report,A16,§4.5,OF-S015,FACT as declared
+105,WF2,2.23,watchdog: asks whether the officer's evening run and the drift check left a row,A16,§4.5,OF-S040 OF-S044,FACT as declared
+106,WF2,2.24,disk monitor; weekly AI text (set aside),A15,§4.6,MD-33,FACT as declared
+107,WF2,"One declared job, `daily_report`, is dis","One declared job, daily_report, is disabled and has no line.",A16,§4.1 §11,DG-S015 SD-04,NARRATIVE — no separate row label
+108,WF2,Weekend,the engine ends with 0 at its calendar guard; lines with days 1-5 do not start; daily lines run,A01,§4.6,,FACT
+109,WF2,Weekend,the engine ends with 0 at its calendar guard; lines with days 1-5 do not start; daily lines run,A16,§4.3,HB-S002,FACT
+110,WF2,Holiday on a weekday,"cron starts the lines; of the 31 enabled market-day jobs, 24 use the common guard and five one of their own; the system manager's evening run and the officer's evening report have none",A16,§4.3 §11,HB-S005 JR-01,FACT
+111,WF2,No calendar file for the year,"the guards fall back to Monday to Friday; five jobs end before their work, because the configuration does not load. The engine start ends with exit 5",A16,§4.3,HB-S003 HB-S044,FACT
+112,WF2,No calendar file for the year,"the guards fall back to Monday to Friday; five jobs end before their work, because the configuration does not load. The engine start ends with exit 5",A02,§3 §11,L-01,FACT
+113,WF2,Special session,the engine's end-of-day time moves; the MIS times and the entry functions do not; the crontab does not change,A12,§4.1,EM-S011,FACT
+114,WF2,Special session,the engine's end-of-day time moves; the MIS times and the entry functions do not; the crontab does not change,A01,§4.6,,FACT
+115,WF2,Special session,the engine's end-of-day time moves; the MIS times and the entry functions do not; the crontab does not change,A16,§4.3,,FACT
+116,WF2,A job fails or is missed,"cron repeats and makes up nothing. Four jobs can be started by another program: token refresh, instrument refresh, pre-flight Phases A and B",A16,§4.3 §11,HB-S037 HB-S038 JR-10,FACT
+117,WF2,A job reports its own failure,ten jobs send an alert about their run; none comes this way for a job that never started or was killed,A14,§4.6,CM-S002 CM-S008,FACT
+118,WF2,Two jobs meet,"possible from 15:40 to 16:22, where jobs start zero to six minutes apart; one job has a lock of its own",A16,§4.3,HB-S034 HB-S031,INTERPRETATION
+119,WF2,A schema change waits,"the officer, the drift check and the watchdog all end with an error before they judge anything",A16,§4.5,OF-S052,FACT
+120,WF2,A schema change waits,"the officer, the drift check and the watchdog all end with an error before they judge anything",A17,§4.1,HD-S026,FACT
+121,WF2,The engine is still up at midnight,"the self-exit reads ""not due"" until the next day's window end",A01,§4.4,C24a,INTERPRETATION
+122,WF2,Restart in the session. The process time,"Restart in the session. The process timers depend on state in memory: the MIS flags and the force-close date are lost, the end-of-day log row stays. A process that starts at or after 09:15 does not read the capital again.",A12,§4.8,SN-S115,NARRATIVE — no separate row label
+123,WF2,Restart in the session. The process time,"Restart in the session. The process timers depend on state in memory: the MIS flags and the force-close date are lost, the end-of-day log row stays. A process that starts at or after 09:15 does not read the capital again.",A09,§4.5,P05-S020,NARRATIVE — no separate row label
+124,WF2,End of day. The engine's day ends with i,End of day. The engine's day ends with its self-exit; the scheduled day ends at 19:30 and goes on at midnight. Between 16:00 and 17:35 no scheduled probe watches the engine.,A15,§4.5,HP-03,NARRATIVE — no separate row label
+125,WF2,Next session. The nightly copies and del,Next session. The nightly copies and deletions work on files that no trading process should hold open; no code checks that the process has ended. The next day starts with step 2.2.,A01,§4.4,,NARRATIVE — no separate row label
+126,WF2,Next session. The nightly copies and del,Next session. The nightly copies and deletions work on files that no trading process should hold open; no code checks that the process has ended. The next day starts with step 2.2.,A16,§3,,NARRATIVE — no separate row label
+127,WF2,RN-06,the start stands between them: after 08:15 and before the jobs of 08:20 to 09:20 (A20 §11: LG-02; A04 §4.3),A20,§11,LG-02,RECONCILIATION NOTE — no separate row label
+128,WF2,RN-06,the start stands between them: after 08:15 and before the jobs of 08:20 to 09:20 (A20 §11: LG-02; A04 §4.3),A04,§4.3,,RECONCILIATION NOTE — no separate row label
+129,WF2,RN-07,the engine that started at about 08:15 keeps the older file until its next start (A05 §3: IN-05; the start time by the declared order only),A05,§3,IN-05,RECONCILIATION NOTE — no separate row label
+130,WF2,RN-08,it stays UNKNOWN / NOT ESTABLISHED; both are declared for 09:15 and no code connects them (A01 §4.4; A20 §4.1: PF-S009),A01,§4.4,,RECONCILIATION NOTE — no separate row label
+131,WF2,RN-08,it stays UNKNOWN / NOT ESTABLISHED; both are declared for 09:15 and no code connects them (A01 §4.4; A20 §4.1: PF-S009),A20,§4.1,PF-S009,RECONCILIATION NOTE — no separate row label
+132,WF2,RN-09,"the first MIS pass is written for 15:03, the second for 15:06 (A12 §3: EM-S014)",A12,§3,EM-S014,RECONCILIATION NOTE — no separate row label
+133,WF3,Preconditions. The instrument file is pr,"Preconditions. The instrument file is present and loads; a valid broker session; the data folder can be written; for historical candles, at least one of the features that use them is switched on; the switches are read once, at the start.",A02,§4.3,,NARRATIVE — no separate row label
+134,WF3,3.1,The instrument file is written new at 09:00 on weekdays: tracked reference files are joined with the exchange part of the broker's instrument dump,A05,§3 §11,IR-03 IR-07 IR-11,FACT as declared
+135,WF3,3.2,The engine loads that file once at its start into one instrument cache; nothing loads it again in the same process,A05,§3,IN-01 IN-05,FACT
+136,WF3,3.3,The list of F&O-banned symbols is fetched at 08:35,A05,§3,FB-03 FB-04,FACT as declared
+137,WF3,3.4,"The live feed is built and connected, in last-price mode; no instrument is subscribed at the start",A05,§4.1,LF-17 LF-21 LF-22,FACT
+138,WF3,3.5,"The only caller of subscribe outside the tests is the exit-retry path of the order placer, after a stop-loss placement that the broker refused for its price",A05,§4.1,LF-17,FACT
+139,WF3,3.6,"A tick, when one arrives, becomes a small record, waits in a queue of 10,000 and is handed by one consumer thread to the candle store, the shadow tracker and the exit retry",A05,§4.1,LF-12 LF-13 LF-15,FACT
+140,WF3,3.7,The candle store closes one-minute candles by the machine's clock and hands each to the target manager and to the writer; the structure-exit manager is a third receiver only when it is switched on (off as committed),A05,§4.3,CA-05 CA-08 CA-09 CA-20,FACT
+141,WF3,3.8,"A price for a decision is a broker quote, asked by request: by the screener, for the re-anchor of the entry, before the order, by exit managers and by the reconciler",A07,§4.2,,FACT
+142,WF3,3.8,"A price for a decision is a broker quote, asked by request: by the screener, for the re-anchor of the entry, before the order, by exit managers and by the reconciler",A09,§4.1,,FACT
+143,WF3,3.8,"A price for a decision is a broker quote, asked by request: by the screener, for the re-anchor of the entry, before the order, by exit managers and by the reconciler",A10,§4.1,P1-S067,FACT
+144,WF3,3.8,"A price for a decision is a broker quote, asked by request: by the screener, for the re-anchor of the entry, before the order, by exit managers and by the reconciler",A12,§3 §4.5,RC-S003,FACT
+145,WF3,3.9,"Historical candles are fetched on demand through one read-only function, at two requests a second; no answer means ""nothing"", with one warning",A05,§4.5,HA-01 HA-09 HA-12,FACT
+146,WF3,3.10,"At the committed values three features use them: the support-and-resistance observer (V1), which writes one row after a placement and takes no part in a decision, and two features of topic A18",A05,§4.5,HA-16,FACT for V1; UNKNOWN / NOT ESTABLISHED for A18
+147,WF3,3.10,"At the committed values three features use them: the support-and-resistance observer (V1), which writes one row after a placement and takes no part in a decision, and two features of topic A18",A08,§3 §4.3 §4.9,VO-01 VO-04,FACT for V1; UNKNOWN / NOT ESTABLISHED for A18
+148,WF3,3.11,Seven metrics are stored every five minutes from 09:00 to 15:55,A15,§4.6,MD-30,FACT as declared
+149,WF3,3.12,15:40: one-minute candles of ten indices and of the symbols of the day's PROCESSED signals are stored,A05,§3 §4.6 §4.8,DC-01 DC-05,FACT as declared
+150,WF3,3.13,15:50: the excursion run fetches the candles that it still misses; 15:58: the S&R backfill fills in outcomes for its own day,A15,§4.7,XR-30,FACT as declared
+151,WF3,3.13,15:50: the excursion run fetches the candles that it still misses; 15:58: the S&R backfill fills in outcomes for its own day,A08,§4.3,VO-07,FACT as declared
+152,WF3,`data_store/trading_system.db`,"45 tables: signals, trades, orders, ledger, session, kill state, checks, reports",A03,§3 §4.8,D-10,FACT
+153,WF3,"`analytics.db`, beside it","candles, system_metrics, system_metrics_daily",A03,§4.6 §4.8,,FACT
+154,WF3,old rows,"deleted at 02:30 by age: candles, metrics, webhook audit and screener results after 90 days, reconciliation log after 180, ledger after 365",A03,§3 §4.8,Z-01,FACT as declared
+155,WF3,`logs/`,"four log files a day, cron output, failed alerts",A03,§4.7,,FACT
+156,WF3,`logs/`,"four log files a day, cron output, failed alerts",A15,§4.1,,FACT
+157,WF3,`data_store/` files,"evidence records, alert files, token file, markers, state files, locks",A03,§4.7 §4.8,,FACT
+158,WF3,`config/instruments.csv`,instrument master,A05,§3,IN-01,FACT
+159,WF3,A symbol without a row in the broker's dump,"it is written with token 0, lot size 1 and tick size 0.05",A05,§3,IR-07,FACT
+160,WF3,The 09:00 refresh finds its result not valid,the failure alert has no sender wired; a check that fails after the rename leaves the new file in place; the pre-flight run can start the refresh again as a repair,A05,§3 §4.7,IR-03 IR-08 IR-11,FACT
+161,WF3,The 09:00 refresh finds its result not valid,the failure alert has no sender wired; a check that fails after the rename leaves the new file in place; the pre-flight run can start the refresh again as a repair,A20,§4.1,,FACT
+162,WF3,A data job fails or is missed,"cron does not repeat it; only the instrument refresh can be started again, by the pre-flight run",A16,§4.3,HB-S037 HB-S038,FACT
+163,WF3,The feed drops,"the library tries again, 10 attempts, at most 5 s apart; after that nothing connects it again",A05,§4.1,LF-05 LF-07,FACT; INTERPRETATION for the end
+164,WF3,The feed stays away,"three ways lead to a soft kill and an alert: a gap above 600 s at a new attempt, no attempts left in market hours, and no tick for 30 s inside the entry window, but the last only after a first tick",A05,§4.1,LF-02 LF-03,FACT
+165,WF3,The tick queue is full,"the new tick is dropped, not the oldest as the text says",A05,§4.1,LF-01,FACT
+166,WF3,A gap in the live candles,flat candles stand in for it; nothing is filled in later,A05,§4.3,CA-05 CA-11,FACT
+167,WF3,A historical request fails,no second try; the feature works without the data,A05,§4.5,HA-01,FACT
+168,WF3,Several threads ask the broker at once,all requests of the engine share one limiter: three quotes and two historical requests a second; a call that waits 30 s fails. The scripts do not share it,A04,§4.7,,FACT
+169,WF3,The 15:40 job gets no data,it reports SUCCESS even when every symbol failed,A05,§3,DC-02,FACT
+170,WF3,Two writers of one candle,"their time stamps have different forms and the table has no source column, so a minute can stand twice",A05,§3 §11,CA-04 DC-03,FACT
+171,WF3,A database is missing,an opener with write access creates an empty one,A03,§3 §4.9,D-03,FACT
+172,WF3,Restart. The instrument file is read aga,Restart. The instrument file is read again. The live candles start empty; stored rows are not read back. The feed starts again without subscriptions; the exit-retry list that could ask for one is lost.,A05,§4.3,CA-20,NARRATIVE — no separate row label
+173,WF3,Restart. The instrument file is read aga,Restart. The instrument file is read again. The live candles start empty; stored rows are not read back. The feed starts again without subscriptions; the exit-retry list that could ask for one is lost.,A11,§3,P2-S177,NARRATIVE — no separate row label
+174,WF3,"End of day, next session. Steps 3.11 to ","End of day, next session. Steps 3.11 to 3.13 are the day's stored data. The nightly copies land in the project's own folder; no code takes them to another machine.",A03,§3,,NARRATIVE — no separate row label
+175,WF3,Handoff. To workflow 4: the instrument c,"Handoff. To workflow 4: the instrument cache and quotes. To workflow 5: quotes, tick sizes, and candles for the target manager, which follows no new trade at the committed wiring. To workflow 6: candles, metrics and the tables that repor...",A11,§3,P3-S012,NARRATIVE — no separate row label
+176,WF3,RN-10,"the parts exist and are connected, but no instrument is subscribed at the start; one exit-retry path can ask for ticks (A05 §4.1: LF-17)",A05,§4.1,LF-17,RECONCILIATION NOTE — no separate row label
+177,WF3,RN-11,"the detector runs after the placement and gives no input to a decision at the committed values (A08 §3, §4.3, §4.9: VO-01)",A08,§3 §4.3 §4.9,VO-01,RECONCILIATION NOTE — no separate row label
+178,WF3,RN-12,they take broker quotes by request; no step of the screener receives candles (A07 §4.9: P09-S070; A09 §4.1),A07,§4.9,P09-S070,RECONCILIATION NOTE — no separate row label
+179,WF3,RN-12,they take broker quotes by request; no step of the screener receives candles (A07 §4.9: P09-S070; A09 §4.1),A09,§4.1,,RECONCILIATION NOTE — no separate row label
+180,WF3,RN-13,no program reads the table (A05 §3: FB-03; A07 §4.9: P09-S072),A05,§3,FB-03,RECONCILIATION NOTE — no separate row label
+181,WF3,RN-13,no program reads the table (A05 §3: FB-03; A07 §4.9: P09-S072),A07,§4.9,P09-S072,RECONCILIATION NOTE — no separate row label
+182,WF4,4.1,"A request reaches the web server (eight worker threads); its body is read, then the shutdown state and a limit for each sender's address are checked",A06,§4.1 §4.3,WI-05 WI-26 WD-09,FACT
+183,WF4,4.2,"Checks in fixed order, the first failure answers: secret (401), scanner name (404), end-of-day branch, kill switch (403), queue depth (503), entry window (403), body (400)",A06,§4.1,WI-26 WI-04,FACT
+184,WF4,4.3,"For each symbol: alias, excluded list, price, age, claim on the symbol, repeat within the window",A06,§4.1 §4.3,WI-31 WD-17,FACT
+185,WF4,4.4,"One signals row is stored with a fingerprint of scanner, symbol and five-minute slot; only then is the signal put on the queue",A06,§4.3 §4.6,EV-17 WD-20,FACT
+186,WF4,4.5,"One dispatcher takes each item at once and gives it to a pool of five workers, whose own waiting list has no limit",A06,§4.4,PQ-11 WD-10,FACT
+187,WF4,4.6,"The worker writes PROCESSING, then checks again: kill switch, entry window, age (600 s from the trigger time), shadow guard",A06,§4.4 §4.11,PQ-12 PQ-18 EV-19,FACT
+188,WF4,4.7,The scanner name gives the strategy; strategy control says whether it will trade; then the strategy's own entry window and the strategy governor. 15 of the 16 strategy files are enabled,A07,§3 §4.1,P02-S029,FACT
+189,WF4,4.7,The scanner name gives the strategy; strategy control says whether it will trade; then the strategy's own entry window and the strategy governor. 15 of the 16 strategy files are enabled,A09,§3,P06-S017,FACT
+190,WF4,4.7,The scanner name gives the strategy; strategy control says whether it will trade; then the strategy's own entry window and the strategy governor. 15 of the 16 strategy files are enabled,A02,§4.4,,FACT
+191,WF4,4.8,"Screening, starting at L998: a quote, a test of the distance to the circuit limits, ten scored steps, a minimum score of 60",A07,§3 §4.2,P03-S030 P03-S064 P03-S076,FACT
+192,WF4,4.9,"Entry, stop and target are derived: a limit price beside the trigger, a percentage stop, a target of 1.5 times the risk; for 10 of the 16 strategies the entry and stop are derived again from a live quote",A09,§3 §4.1,P01-S083 P01-S110,FACT; INTERPRETATION for the committed set
+193,WF4,4.10,"Size: the smallest of a risk, a capital and a concentration quantity, times a factor for the tier, rounded down to a lot",A09,§3 §4.2,P02-S048 P02-S136,FACT
+194,WF4,4.11,"Under one capital lock: positions of the strategy, one trade a day for a symbol and direction, ten risk checks, then the reservation",A09,§3 §4.3 §4.4,P03-S033 P03-S102 P04-S036,FACT
+195,WF4,4.12,"The target is derived and the message ""INTRADAY SIGNAL"" is sent, before the pacing check",A06,§4.7 §4.11,ET-03 EV-22,FACT
+196,WF4,4.13,"Last checks: kill switch and shutdown again; the entry throttle (20 s between any two entries, 300 s for a symbol)",A06,§4.7 §4.11,ET-09 ET-10,FACT
+197,WF4,4.14,The decision is handed to the order placer in the same thread,A06,§4.7,ET-12,FACT
+198,WF4,4.14,The decision is handed to the order placer in the same thread,A10,§4.1,P1-S005 P1-S007,FACT
+199,WF4,What does not take part at the committed,"What does not take part at the committed values: the support-and-resistance detector runs after step 4.14 and only records; the retest path is off; the V3 chain and the allocator are set to ""shadow"" and belong to A18, which was SKIPPED /...",A08,§4.3 §4.9,VO-01,NARRATIVE — no separate row label
+200,WF4,What does not take part at the committed,"What does not take part at the committed values: the support-and-resistance detector runs after step 4.14 and only records; the retest path is off; the V3 chain and the allocator are set to ""shadow"" and belong to A18, which was SKIPPED /...",A06,§4.7,ET-12,NARRATIVE — no separate row label
+201,WF4,What does not take part at the committed,"What does not take part at the committed values: the support-and-resistance detector runs after step 4.14 and only records; the retest path is off; the V3 chain and the allocator are set to ""shadow"" and belong to A18, which was SKIPPED /...",A06,§4.11,EV-14,NARRATIVE — no separate row label
+202,WF4,Refused at the door,an answer to the sender; no signals row for a refused symbol,A06,§4.1 §4.6,WI-02 EV-17,FACT
+203,WF4,Same symbol already in work,"refused as IN_PROCESS without a row, also for another scanner's signal",A06,§4.3,WD-07,FACT
+204,WF4,Queue full,"the row is marked QUEUE_FULL and the sender gets 503; it goes on only when the sender tries again, which its published pages do not describe",A06,§3 §4.3,WD-05 WA-09 WD-12,FACT
+205,WF4,Too old,"refused at the door without a row, or ended by the worker as REJECTED_EXPIRED; the worker's message calls a function that the notifier does not have, so none is sent",A06,§4.1 §4.4,WI-31 PQ-03,FACT
+206,WF4,Too old,"refused at the door without a row, or ended by the worker as REJECTED_EXPIRED; the worker's message calls a function that the notifier does not have, so none is sent",A14,§4.5,NC-01,FACT
+207,WF4,Strategy switched off,"REJECTED_STRATEGY_CONTROL or REJECTED_TRADE_TYPE, before any screening",A07,§4.1,P02-S033,FACT
+208,WF4,Screening ends the signal,nine fixed end statuses and REJECTED_SCORE_n; a missing quote ends as SKIPPED_QUOTE_UNAVAILABLE; none is tried again,A07,§4.2,P03-S038 P03-S070 P03-S101,FACT
+209,WF4,"Price, size or risk reject",REJECTED_ and the name of the check; an error in the sizer or the risk engine is written PLACEMENT_FAILED although no order was tried,A06,§4.6,EV-20,FACT
+210,WF4,"Price, size or risk reject",REJECTED_ and the name of the check; an error in the sizer or the risk engine is written PLACEMENT_FAILED although no order was tried,A09,§4.8,P02-S088 P03-S079,FACT
+211,WF4,Throttled,"the reservation is released and the signal ends REJECTED_ENTRY_THROTTLED, after its message was already sent",A06,§4.7,ET-01 ET-03,FACT
+212,WF4,Kill switch,"tested at five places: at the door, by the worker, as the first risk check, after the reservation, and by the placer",A06,§4.1 §4.4 §4.11,WI-26 PQ-18 EV-22,FACT
+213,WF4,Kill switch,"tested at five places: at the door, by the worker, as the first risk check, after the reservation, and by the placer",A09,§4.3,P03-S033,FACT
+214,WF4,Kill switch,"tested at five places: at the door, by the worker, as the first risk check, after the reservation, and by the placer",A10,§4.1,P1-S078,FACT
+215,WF4,Kill switch,"tested at five places: at the door, by the worker, as the first risk check, after the reservation, and by the placer",A13,§4.2,KW-S021,FACT
+216,WF4,End-of-day alert,goes to a watchlist worker of A18 and passes no kill switch and no entry window; 200 is answered whatever the worker does,A06,§4.1,WI-04 WI-16,FACT for the receiver
+217,WF4,Pullback wait,"six strategy files ask for it, but nothing feeds the gate: they enter directly, and without the new derivation from a live quote",A07,§4.6 §11,P06-S043 P06-S046 EG-01,FACT
+218,WF4,Pullback wait,"six strategy files ask for it, but nothing feeds the gate: they enter directly, and without the new derivation from a live quote",A09,§4.1,P01-S091,FACT
+219,WF4,Retry. Only one case is tried again: the,"Retry. Only one case is tried again: the engine's own rate limiter refuses the order. The signal goes back on the queue at once, up to three times, runs the whole chain again and keeps its first age; each run adds a screener_results row,...",A06,§4.4 §4.7,PQ-04 ET-02,NARRATIVE — no separate row label
+220,WF4,Retry. Only one case is tried again: the,"Retry. Only one case is tried again: the engine's own rate limiter refuses the order. The signal goes back on the queue at once, up to three times, runs the whole chain again and keeps its first age; each run adds a screener_results row,...",A07,§3,,NARRATIVE — no separate row label
+221,WF4,Retry. Only one case is tried again: the,"Retry. Only one case is tried again: the engine's own rate limiter refuses the order. The signal goes back on the queue at once, up to three times, runs the whole chain again and keeps its first age; each run adds a screener_results row,...",A10,§4.1,P1-S103,NARRATIVE — no separate row label
+222,WF4,Retry. Only one case is tried again: the,"Retry. Only one case is tried again: the engine's own rate limiter refuses the order. The signal goes back on the queue at once, up to three times, runs the whole chain again and keeps its first age; each run adds a screener_results row,...",A04,§4.7,,NARRATIVE — no separate row label
+223,WF4,"Restart. The queue, the claims, the repe","Restart. The queue, the claims, the repeat cache and the marks of the throttle are in memory only. A row left QUEUED, PROCESSING, PASSED or RESERVED is read by no start-up code and never becomes a trade; the clean-up job turns only PROCE...",A06,§3 §4.3 §4.6,WD-16 EV-08,NARRATIVE — no separate row label
+224,WF4,"Restart. The queue, the claims, the repe","Restart. The queue, the claims, the repeat cache and the marks of the throttle are in memory only. A row left QUEUED, PROCESSING, PASSED or RESERVED is read by no start-up code and never becomes a trade; the clean-up job turns only PROCE...",A09,§3 §4.5,P05-S034,NARRATIVE — no separate row label
+225,WF4,"Restart. The queue, the claims, the repe","Restart. The queue, the claims, the repeat cache and the marks of the throttle are in memory only. A row left QUEUED, PROCESSING, PASSED or RESERVED is read by no start-up code and never becomes a trade; the clean-up job turns only PROCE...",A07,§4.6,P06-S006,NARRATIVE — no separate row label
+226,WF4,End of day. Outside the entry window the,"End of day. Outside the entry window the door answers 403; a soft or hard kill does the same. At a stop the receiver is stopped first and the worker pool is waited for, without a limit.",A06,§4.1,,NARRATIVE — no separate row label
+227,WF4,End of day. Outside the entry window the,"End of day. Outside the entry window the door answers 403; a soft or hard kill does the same. At a stop the receiver is stopped first and the worker pool is waited for, without a limit.",A06,§4.9,WI-03 PQ-02,NARRATIVE — no separate row label
+228,WF4,Handoff. To workflow 5: the values of st,"Handoff. To workflow 5: the values of step 4.14 and one reservation. To workflow 6: signals, webhook_audit, screener_results, evidence records and the signal message. To workflow 8: a kill from the ledger's own checks.",A09,§3 §4.4,P04-S026,NARRATIVE — no separate row label
+229,WF4,RN-14,"the hard gate only logs at the committed ""shadow"" mode, and the entry gate receives no new signal (A07 §3; A07 §11: EG-01)",A07,§3,,RECONCILIATION NOTE — no separate row label
+230,WF4,RN-14,"the hard gate only logs at the committed ""shadow"" mode, and the entry gate receives no new signal (A07 §3; A07 §11: EG-01)",A07,§11,EG-01,RECONCILIATION NOTE — no separate row label
+231,WF4,RN-15,"it is tested at five places, the first at the door (A06 §4.1: WI-26; A10 §4.1: P1-S078)",A06,§4.1,WI-26,RECONCILIATION NOTE — no separate row label
+232,WF4,RN-15,"it is tested at five places, the first at the door (A06 §4.1: WI-26; A10 §4.1: P1-S078)",A10,§4.1,P1-S078,RECONCILIATION NOTE — no separate row label
+233,WF4,RN-16,"two notions of age stand side by side; the stored expires_at is not the one that the code applies (A06 §4.4, §11: WA-10)",A06,§4.4 §11,WA-10,RECONCILIATION NOTE — no separate row label
+234,WF4,RN-17,the retest path is off at the committed value; the V3 parts are A18's and were not examined (A06 §4.11: EV-14),A06,§4.11,EV-14,RECONCILIATION NOTE — no separate row label
+235,WF5,Trigger. The call from the signal proces,"Trigger. The call from the signal processor (step 4.14). Two more callers exist: the gate route, reachable only through stored gate rows, and the retest route, which is not built at the committed values.",A10,§4.1,P1-S016 P1-S021,NARRATIVE — no separate row label
+236,WF5,5.1,"The reward-to-risk ratio is tested, then the trade row is written and linked to the signal",A10,§4.1 §4.2,P1-S050 P2-S087,FACT
+237,WF5,5.2,"Checks in order: kill switch, 15:15 cut-off, slippage against the trigger, price drift (with a top-up of the reservation) and the kill switch again. The liquidity check is written but not switched on by the wiring",A10,§4.1,P1-S067 P1-S075 P1-S078 AE-12,FACT
+238,WF5,5.3,"One entry order is sent, always by the LIMIT_TRIPLE protocol; the strategies' own order_protocol entry is read by no placement code",A10,§3 §4.2 §11,P2-S037 P2-S110 AS-01,FACT
+239,WF5,5.3,"One entry order is sent, always by the LIMIT_TRIPLE protocol; the strategies' own order_protocol entry is read by no placement code",A04,§4.4,,FACT
+240,WF5,5.4,"After the broker's answer: the entry order row, the fill map and the watch list; the message ""ORDER PLACED"" goes out on acceptance, not on fill",A10,§4.2,P2-S058 P2-S086 AS-07 AS-11,FACT
+241,WF5,5.5,"The monitor asks the state of each watched order in every cycle, on one thread, and publishes changes",A04,§4.8,,FACT
+242,WF5,5.5,"The monitor asks the state of each watched order in every cycle, on one thread, and publishes changes",A10,§4.3,P3-S020,FACT
+243,WF5,5.6,"Full fill: the reservation becomes used capital, the fill is recorded, the trade is OPEN",A10,§4.3,P3-S043,FACT
+244,WF5,5.6,"Full fill: the reservation becomes used capital, the fill is recorded, the trade is OPEN",A09,§4.4,P04-S063,FACT
+245,WF5,5.7,"Intraday (MIS): the target is worked out again from the fill price, then a stop order and a target order are placed, on the monitor's thread",A11,§3 §4.1,P1-S031 P7-S078,FACT
+246,WF5,5.7,"Intraday (MIS): the target is worked out again from the fill price, then a stop order and a target order are placed, on the monitor's thread",A10,§4.3,P3A-S001,FACT
+247,WF5,5.8,Delivery (CNC): one OCO order with both legs is placed at the broker instead,A11,§4.5,P5-S016 P5-S032,FACT
+248,WF5,5.9,"The position waits. Three parts look after it: the target-retry thread (a missing target), the exit-retry list (exits refused for their price) and, for delivery, a monitor called in each reconciler cycle",A11,§3 §4.2 §4.5,P2-S006 P2-S076 P5-S043,FACT
+249,WF5,5.10,"An exit order fills: the trade is closed with its result and costs, the message is sent, the other order is cancelled, the used capital is released and the result is booked",A11,§3 §4.4,P4-S092 P4-S118 P7-S009,FACT
+250,WF5,5.10,"An exit order fills: the trade is closed with its result and costs, the message is sent, the other order is cancelled, the used capital is released and the result is booked",A09,§4.4,P04-S086,FACT
+251,WF5,5.11,"Delivery: the monitor sees that the OCO order has fired, closes the trade and releases the capital; the price is taken from the day's trades of the symbol",A11,§4.5,P5-S062,FACT
+252,WF5,5.12,For each fill a slippage record is written beside the order path,A11,§3 §4.6,P6-S013 P6-S015,FACT
+253,WF5,What exists in the code but follows no t,"What exists in the code but follows no trade at the committed wiring: the smart target (built, receives no new trade), breakeven and stop-breach monitors (never built), the structure exit (off), the shadow tracker (off) and the cover-ord...",A11,§3,P7-S004 P3-S007 P4-S009 P6-S004,NARRATIVE — no separate row label
+254,WF5,What exists in the code but follows no t,"What exists in the code but follows no trade at the committed wiring: the smart target (built, receives no new trade), breakeven and stop-breach monitors (never built), the structure exit (off), the shadow tracker (off) and the cover-ord...",A10,§4.2,P2-S025,NARRATIVE — no separate row label
+255,WF5,Declined before the broker,"the trade ends REJECTED or FAILED, the reservation is released, the signal ends PLACEMENT_FAILED; the caller cannot tell it from a broker failure",A10,§4.1 §11,P1-S079 P1-S080 AE-01,FACT
+256,WF5,Rejected by the broker,FAILED; one kind (code 16388) is tried once more after the margin is read again,A10,§4.2 §10,P2-S047 AS-03,FACT
+257,WF5,"Broker says ""too many requests""","up to three more tries at once, with the same tag",A10,§4.2,P2-S047,FACT
+258,WF5,No answer in time,"the trade is marked UNKNOWN_IN_FLIGHT, the reservation stays held, nothing is sent again; the list for its recovery is read by nothing, because the reconciler is built without the order placer",A10,§3 §4.2 §4.4 §11,P2-S053 P5-S014 AX-01,"FACT; INTERPRETATION for ""never read"""
+259,WF5,Another kind of error,leaves place with no clean-up,A10,§4.2 §11,P2-S054 AS-02,FACT
+260,WF5,The order row cannot be written,"the broker order is cancelled, the trade FAILED, hard kill",A10,§4.2,P2-S058 P2-S066,FACT
+261,WF5,Partial fill,"the first partial answer makes the monitor cancel the rest; what was filled is committed, opened and protected. The message about it is called without a required value and is not sent",A10,§4.3 §11,P3-S023 AL-04,FACT; INTERPRETATION for the message
+262,WF5,No fill in time,the monitor cancels; with success the reservation is released and the trade is FAILED,A10,§4.3,P3-S063,FACT
+263,WF5,That cancel fails,the trade is written FAILED although the order may still be live; for a partial fill nothing is written and the part stays unprotected,A10,§4.3 §11,AL-02 AL-03,FACT
+264,WF5,The target fails after the stop was accepted,"the trade goes on with the stop only and is marked for the target-retry thread, which also stands still under a soft kill",A11,§3 §4.1 §4.2,P1-S080 P1-S084 P2-S025,FACT
+265,WF5,The stop is refused for its price,"the exit waits in the retry list; only a tick starts the retry, and a rule of 180 s drops it, also only on a tick",A11,§3 §4.2,P2-S099 P2-S188,FACT
+266,WF5,Protection cannot be placed,"emergency exit by a limit order through the price, then a hard kill",A11,§4.2,P2-S119 P2-S134,FACT
+267,WF5,The emergency quantity,"is the symbol's net position over all products, not the trade's",A11,§3 §11,P2-S138 RQ-16,FACT
+268,WF5,"An exit order ends without a fill (cancelled, rejected)",the entry in the fill map is removed and a log line written; the reconciler is the next to notice,A11,§11,XF-19,FACT
+269,WF5,An exit fills for less than the trade,"the whole trade is closed, with one warning",A11,§11,XF-27,FACT; occurrence UNKNOWN / NOT ESTABLISHED
+270,WF5,Several exit paths at once,"no lock or mark is shared between them; the close and the release happen once, the broker orders can be sent twice",A11,§3 §11,P7-S029 P7-S040 LC-02,FACT; INTERPRETATION
+271,WF5,The process stops between two database writes,"each write is a transaction of its own, so a part of the change can be missing",A03,§4.4,,INTERPRETATION
+272,WF5,A message is slow,"it is sent in the thread that reports the event, with a limit of 8 s at the committed settings for the Telegram part; the thread that asks the broker for the state of all orders waits as well",A14,§4.4,NS-S024 NS-S028 OW-01,FACT
+273,WF5,Another workflow acts on the same trade,"the reconciler can close it, make it smaller or place a stop again, in its own thread (workflow 7)",A12,§4.5,RC-S011 RC-S038 RC-S052,FACT
+274,WF5,"Delivery: a part of the state does not match (quantity, missing OCO order)","the monitor's ladder: place again, or delete the order, mark the row for a person and alert; the mark has no code that clears it",A11,§4.5 §11,P5-S072 GT-20 GT-21,FACT
+275,WF5,Delivery: the position was closed by other means,"it is recorded as ""GTT_EXIT""",A11,§11,GT-13,"FACT; KNOWN DEFECT contested, none given"
+276,WF5,Loss limit reached by a close,"the daily-loss callback starts the end-of-day run (workflow 7, section 10.5)",A09,§3 §4.4,P04-S096,FACT
+277,WF5,"Restart. Stop, target and endofday order","Restart. Stop, target and end-of-day orders are taken up again from orders. An entry order that still works at the broker is watched by the monitor, but its fill reaches no handler: no commit, no protection, no log line. Trades PENDING_F...",A10,§4.6,P5-S049 AL-01,NARRATIVE — no separate row label
+278,WF5,"Restart. Stop, target and endofday order","Restart. Stop, target and end-of-day orders are taken up again from orders. An entry order that still works at the broker is watched by the monitor, but its fill reaches no handler: no commit, no protection, no log line. Trades PENDING_F...",A11,§11,LC-05,NARRATIVE — no separate row label
+279,WF5,"Restart. Stop, target and endofday order","Restart. Stop, target and end-of-day orders are taken up again from orders. An entry order that still works at the broker is watched by the monitor, but its fill reaches no handler: no commit, no protection, no log line. Trades PENDING_F...",A10,§4.6,P5-S050,NARRATIVE — no separate row label
+280,WF5,"Restart. Stop, target and endofday order","Restart. Stop, target and end-of-day orders are taken up again from orders. An entry order that still works at the broker is watched by the monitor, but its fill reaches no handler: no commit, no protection, no log line. Trades PENDING_F...",A11,§3 §4.2,P2-S177,NARRATIVE — no separate row label
+281,WF5,"Restart. Stop, target and endofday order","Restart. Stop, target and end-of-day orders are taken up again from orders. An entry order that still works at the broker is watched by the monitor, but its fill reaches no handler: no commit, no protection, no log line. Trades PENDING_F...",A11,§4.5,P5-S096,NARRATIVE — no separate row label
+282,WF5,RN-18,"every entry uses the limit protocol at the committed wiring; which protocol production used is UNKNOWN / NOT ESTABLISHED (A10 §3, §4.2: P2-S110, P2-S116)",A10,§3 §4.2,P2-S110 P2-S116,RECONCILIATION NOTE — no separate row label
+283,WF5,RN-19,"only the target-retry manager acts on new trades (A11 §3: P7-S004, P3-S012)",A11,§3,P7-S004 P3-S012,RECONCILIATION NOTE — no separate row label
+284,WF5,RN-20,"true for the described path; after a time-out it stays held, and after some failed cancels too (A10 §4.2, §4.3: P2-S053, P3-S063)",A10,§4.2 §4.3,P2-S053 P3-S063,RECONCILIATION NOTE — no separate row label
+285,WF6,Preconditions. Telegram and mail values ,"Preconditions. Telegram and mail values in the environment; the switch for alerts on; the alert watcher's unit installed and running, which is UNKNOWN / NOT ESTABLISHED; for the evening programs, a database that can be opened.",A14,§8,SW-U01,NARRATIVE — no separate row label
+286,WF6,6.1,"A part of the engine or a job hands over an alert; the records count 118 calls in 53 files. The call runs in the thread that reports the event, and that thread waits",A14,§3 §4.5,CS-S002 NS-S028,FACT
+287,WF6,6.2,"The severity word alone decides the way: CRITICAL gives an alert file and Telegram; ERROR gives Telegram and, when that fails, a line in the failed-alerts log; every other word gives Telegram only",A14,§4.1,NS-S010 NS-S011,FACT
+288,WF6,6.3,"The alert watcher looks once a minute for alert files: up to three go out as single e-mails, more as one digest",A14,§4.3,SW-S006 SW-S014 SW-S027,FACT as declared
+289,WF6,6.4,"Ten jobs send an alert about their own run: a failed job gives CRITICAL or ERROR, a critical job also reports success",A14,§4.6,CM-S002,FACT
+290,WF6,6.5,"The day's fixed messages of the engine: ""System Active"" at the start, orders and fills, the 14:45 pre-alert, an expired token, kills, the end-of-day summary",A01,§4.4,,FACT
+291,WF6,6.5,"The day's fixed messages of the engine: ""System Active"" at the start, orders and fills, the 14:45 pre-alert, an expired token, kills, the end-of-day summary",A10,§4.2,AS-11,FACT
+292,WF6,6.5,"The day's fixed messages of the engine: ""System Active"" at the start, orders and fills, the 14:45 pre-alert, an expired token, kills, the end-of-day summary",A12,§4.3,EM-S047,FACT
+293,WF6,6.5,"The day's fixed messages of the engine: ""System Active"" at the start, orders and fills, the 14:45 pre-alert, an expired token, kills, the end-of-day summary",A13,§4.3,KW-S031,FACT
+294,WF6,6.5,"The day's fixed messages of the engine: ""System Active"" at the start, orders and fills, the 14:45 pre-alert, an expired token, kills, the end-of-day summary",A04,§4.2,,FACT
+295,WF6,6.6,"Log lines go to files of the day; 207 of 473 calls that name a trade, a signal or an order do not reach the trades file",A15,§4.1,LG-01,FACT
+296,WF6,6.6,"Log lines go to files of the day; 207 of 473 calls that name a trade, a signal or an order do not reach the trades file",A03,§4.7,,FACT
+297,WF6,6.7,"One evidence line is written for each signal decision, in the thread that handles the signal; no program reads the rows",A15,§4.2,EV-30 EV-35,FACT
+298,WF6,6.8,"The health server answers on the machine itself only: /health with 200 or 503, /metrics always with 200",A15,§4.5,HP-30 HP-32,FACT
+299,WF6,6.9,"sessions, keys, a list of files, copies of data",A17,§4.5,SG-S027 SG-S031,FACT as declared
+300,WF6,6.10,five ways of alerting; quiet when all are good,A15,§4.5,HP-35,FACT as declared
+301,WF6,6.11,"readiness (workflow 1, steps 1.18 to 1.20)",A20,§3,,FACT as declared
+302,WF6,6.12,"whether the trading unit is ""active""; seven metrics",A15,§4.5 §4.6,HP-01 MD-30,FACT as declared
+303,WF6,6.13,"overnight jobs, pre-flight result, table of strategies",A16,§4.5,OF-S014 OF-S026,FACT as declared
+304,WF6,6.14,best and worst price of each closed trade,A15,§4.7,XR-30,FACT as declared
+305,WF6,6.15,"the day's trades, strategies and logs, in reports and AI-written texts; the candle check",A15,§4.4 §4.10,SP-S201,FACT as declared
+306,WF6,6.16,"sizes, disk, the security watcher's file, job signs, settings, excursions, six stages of the day",A15,§4.9,CT-S041 TW-34,FACT as declared
+307,WF6,6.17,a sign of each monitored job due by then; the installed crontab against the registry,A16,§4.5,OF-S030 OF-S031,FACT as declared
+308,WF6,6.18,twelve checks of the trading day,A15,§4.8,SM-30,FACT as declared
+309,WF6,6.19,"every job of the day, by its sign",A16,§4.5,OF-S018 OF-S026,FACT as declared
+310,WF6,6.20,whether steps 6.17 and 6.19 left a row,A16,§4.5,OF-S040,FACT as declared
+311,WF6,The dashboard is a separate web program ,"The dashboard is a separate web program that, by its own texts, only reads. It was set aside from the audit (D-77), so S2 follows no step through it.",A15,§4.10,,NARRATIVE — no separate row label
+312,WF6,Alerts switched off,"nothing is sent, no alert file is written, and the caller gets ""success""; files already waiting are renamed.delivered",A14,§4.1 §4.3,NS-S012 SW-S037,FACT
+313,WF6,Telegram fails,"CRITICAL still has its file, ERROR its log line; every other message is lost without its text",A14,§3 §4.1,NS-S010 NS-S036,FACT
+314,WF6,The mail server fails,"five passes, about four minutes, then.failed; Telegram is not tried on this way, and no program looks at such files",A14,§4.3,SW-S027 WT-03,FACT
+315,WF6,An uncaught error in the watcher,"the watcher ends, is started again after 10 seconds, at most five times in 300 seconds, and then stays down; one bad file is enough",A14,§4.3,SW-S040 WT-02,FACT
+316,WF6,Trading waits for a message,at 22 places a further step of trading stands behind a sending call,A14,§3 §4.4,OW-01,FACT
+317,WF6,Calls that cannot send,four calls do not fit the function that they name; two of these events leave no message: a partly filled order and a signal that was too old,A14,§4.5 §10,CS-S042 NC-01,FACT; KNOWN DEFECT (provisional) for the old signal
+318,WF6,Calls that cannot send,four calls do not fit the function that they name; two of these events leave no message: a partly filled order and a signal that was too old,A10,§11,AL-04,FACT; KNOWN DEFECT (provisional) for the old signal
+319,WF6,Notices of the square-off,written down as accepted even when nothing was sent,A14,§4.6 §10,CM-S032 DV-01,KNOWN DEFECT (provisional)
+320,WF6,Hard kill,only one of its six causes sends a message that names it,A13,§4.3 §11,TB-S070 BK-07,FACT
+321,WF6,"A stored kill, of any date","the liveness probe takes it as ""parked by operator"" and stays silent",A13,§4.6 §11,RR-S099 RV-10,FACT
+322,WF6,"A hanging process, or a loop of restarts",mostly counts as alive for the probe,A15,§4.5,HP-01,FACT
+323,WF6,A core thread dies after the morning,"the health page turns bad, but only the pre-flight asks it: at 09:14, and once more after a restart before 09:20",A15,§4.5 §11,HP-02,FACT
+324,WF6,Checks without input,"several checks report a good word when they could not look: the candle check, the excursion run, nine lines of the evening check, the Control Tower's stages",A15,§4.4 §4.7 §4.8 §4.9,CC-01 XR-01 SM-05 TW-01 TW-02,"FACT; INTERPRETATION in part, as each record says; XR-01 and TW-01 are KNOWN DEFECT (provisional)"
+325,WF6,One job is always reported missing,"evidence_backup is watched by a row that its program never writes, so every briefing and every evening report is CRITICAL",A16,§4.5 §11,OF-S015 JR-07 CW-02,INTERPRETATION
+326,WF6,The same job judged twice,"five readers use five sets of rules, so one job can be done for one and failed for another",A16,§4.5 §11,CW-16,FACT
+327,WF6,The officer's report cannot be delivered,"its run still counts as SUCCESS, and the watchdog asks only for the row",A16,§4.5 §11,OF-S027 CW-06 CW-12,FACT
+328,WF6,Retry,"no scheduled watcher runs a second time; a job that failed is reported and not repeated, except for the four of workflow 2, section 5.2",A16,§4.3,HB-S037 HB-S038,FACT
+329,WF6,"Restart. Alert files wait on disk, so th","Restart. Alert files wait on disk, so the alert watcher can go on after a restart. Counters of the evidence writer begin again, and counts of the effect telemetry are written at an orderly end only.",A15,§4.2,EV-03,NARRATIVE — no separate row label
+330,WF6,"Restart. Alert files wait on disk, so th","Restart. Alert files wait on disk, so the alert watcher can go on after a restart. Counters of the evidence writer begin again, and counts of the effect telemetry are written at an orderly end only.",A15,§4.3,TL-10,NARRATIVE — no separate row label
+331,WF6,End of day. The last scheduled look is a,"End of day. The last scheduled look is at 19:30. A run that ends after 18:50, and the runs of Saturday and Sunday, stand in no officer's report. From 16:00 to 17:35 no program watches the trading service.",A16,§4.5,OF-S018 OF-S019,NARRATIVE — no separate row label
+332,WF6,End of day. The last scheduled look is a,"End of day. The last scheduled look is at 19:30. A run that ends after 18:50, and the runs of Saturday and Sunday, stand in no officer's report. From 16:00 to 17:35 no program watches the trading service.",A15,§4.5,HP-03,NARRATIVE — no separate row label
+333,WF6,Next session. Delivered files are delete,Next session. Delivered files are deleted after seven days; the others stay without a limit. A soft kill from step 6.18 is cleared by the next start.,A14,§4.7,SR-S001,NARRATIVE — no separate row label
+334,WF6,Next session. Delivered files are delete,Next session. Delivered files are deleted after seven days; the others stay without a limit. A soft kill from step 6.18 is cleared by the next start.,A15,§4.8,SM-04,NARRATIVE — no separate row label
+335,WF6,Handoff. To the operator: every message ,"Handoff. To the operator: every message and report. Only two outputs go back into a workflow by code: the soft kill of step 6.18 (workflow 8), and the pre-flight's repairs (workflow 1). No code asks whether a person has seen an alert.",A14,§3,NS-S019,NARRATIVE — no separate row label
+336,WF6,RN-21,"it has an alert file beside Telegram; with the switch off it has neither, and a mail error ends in.failed without a reader (A14 §4.1, §4.3: NS-S012, WT-03)",A14,§4.1 §4.3,NS-S012 WT-03,RECONCILIATION NOTE — no separate row label
+337,WF6,RN-22,"the committed note asks for a page that the program offers on the machine itself only, so the described outside monitor cannot work (A17 §11: UN-07)",A17,§11,UN-07,RECONCILIATION NOTE — no separate row label
+338,WF6,RN-23,that table has no writer (A14 §4.7: SR-S010),A14,§4.7,SR-S010,RECONCILIATION NOTE — no separate row label
+339,WF7,7.1,"One cycle at the start, one when the thread starts, then every 15 s; a second call returns at once while one runs",A12,§3 §4.1 §4.5,RC-S003 RC-S004 RC-S006,FACT
+340,WF7,7.1,"One cycle at the start, one when the thread starts, then every 15 s; a second call returns at once while one runs",A01,§4.4,C41,FACT
+341,WF7,7.2,"A local trade without a broker position (CHECK1) is marked closed, its legs are cancelled, its result is booked and its capital released",A12,§4.5,RC-S011 RC-S020 AR-48,FACT
+342,WF7,7.3,A broker position without a local trade (CHECK2) is not adopted; an over-sell is covered once a day,A12,§4.5 §11,RC-S030 AR-28 AR-10,FACT
+343,WF7,7.4,"Different quantities (CHECK4, CHECK5): a smaller one reduces the trade and releases the slice; a larger one is logged and published",A12,§4.5,RC-S038 RC-S041 AR-12,FACT
+344,WF7,7.5,"A missing stop (CHECK9, G5b): an emergency market exit with a soft kill, or a stop placed again",A12,§4.5 §11,RC-S047 RC-S052 AR-15 AR-17,FACT
+345,WF7,7.6,"Capital: one check alerts on a difference, another feeds the kill ladder; market values are refreshed for the pre-trade loss gate",A12,§4.5,RC-S059 RC-S061,FACT
+346,WF7,7.6,"Capital: one check alerts on a difference, another feeds the kill ladder; market values are refreshed for the pre-trade loss gate",A13,§4.3,TB-S050,FACT
+347,WF7,7.7,"15:03 and 15:06, MIS passes: for each broker position with product MIS, whoever opened it, the local stop and target orders are cancelled, then a market order with a protection band (1.5 %, then 2.5 %) is sent; the positions are read onc...",A12,§3 §4.2 §11,EM-S018 EM-S027 EM-S029 AM-03 AM-05,FACT
+348,WF7,7.8,"15:15, force close: the order monitor cancels the entry orders that it tracks and calls a callback that stops new trades and alerts; it closes no position",A12,§4.7,SN-S080 SN-S082,FACT
+349,WF7,7.8,"15:15, force close: the order monitor cancels the entry orders that it tracks and calls a callback that stops new trades and alerts; it closes no position",A13,§4.3,TB-S030,FACT
+350,WF7,7.8,"15:15, force close: the order monitor cancels the entry orders that it tracks and calls a callback that stops new trades and alerts; it closes no position",A04,§11,MO-17,FACT
+351,WF7,7.9,"15:17, end-of-day square-off, first part: a log row is written first; a soft kill is set unless one is active; pass 1 is written to cancel entries that still wait, but finds none, because it looks for another status than the one that suc...",A12,§4.3,EM-S041 EM-S044 EQ-13,FACT; KNOWN DEFECT (provisional) for the entries
+352,WF7,7.10,"Second part, after 2 s: a limit order 1 % through the last price for each open intraday trade; what is not filled after 120 s becomes a market order without a protection band",A12,§4.3 §11,EM-S051 EM-S055 EM-S058 EQ-08,FACT
+353,WF7,7.11,"Third part: a last read of the positions; leftover MIS and CO positions of symbols traded that day are flattened, except those of the second part",A12,§4.3 §11,EM-S060 EQ-18,FACT
+354,WF7,7.12,"End of the run: completion row, database checkpoint, completion event, reset of the day's result, resume of its own kill (if it set one), daily summary",A12,§4.3 §4.7,EM-S046 EM-S047 SN-S083,FACT
+355,WF7,7.12,"End of the run: completion row, database checkpoint, completion event, reset of the day's result, resume of its own kill (if it set one), daily summary",A03,§11,D-14,FACT
+356,WF7,7.13,"The local trades close when the reconciler no longer sees the symbol (step 7.2), and are usually named as an external close when the exit wrote no order row",A12,§3 §4.4 §11,RC-S013 RC-S023 AR-07,INTERPRETATION
+357,WF7,7.14,"15:45: broker net positions against local open trades, by symbol",A12,§4.6 §11,SN-S010 EJ-02 EJ-03,FACT as declared
+358,WF7,7.15,15:50: old signals expire; earlier-day orders of finished trades are marked CANCELLED without a look at the broker; trailing state of trades that are not open is deleted,A12,§4.6 §11,SN-S020 EJ-04,FACT as declared
+359,WF7,7.16,"15:55: check of local tables only; it cannot reach VERIFIED on a scheduled run, because the row that it needs is written at 15:58",A12,§4.6 §11,SN-S030 SN-S035 EJ-05 EJ-15,FACT as declared
+360,WF7,7.17,"15:58: five comparisons with the broker, in shadow (nothing depends on the result)",A12,§4.6,SN-S050 EJ-06,FACT as declared
+361,WF7,7.18,"After 17:35 the engine ends itself; an intraday trade that is still open locally keeps it up, a delivery position and an EXITING trade do not",A01,§3 §4.5,C20,FACT
+362,WF7,7.18,"After 17:35 the engine ends itself; an intraday trade that is still open locally keeps it up, a delivery position and an EXITING trade do not",A12,§4.8,SN-S113,FACT
+363,WF7,The order of steps 7.14 to 7.17 rests on,The order of steps 7.14 to 7.17 rests on their times only; no job waits for the one before it.,A16,§4.3,DG-S057,NARRATIVE — no separate row label
+364,WF7,MIS (intraday),"the two MIS passes, the end-of-day run, the residual sweep, then the broker's own square-off, which the broker's page gives as 3:25 PM (read on 21-Dec-2026)",A12,§4.2 §4.3,EM-S005,FACT
+365,WF7,CNC (delivery),"none of them: a delivery position stays open under an OCO order at the broker, watched by a monitor of its own (workflow 5)",A12,§4.8,SN-S113,FACT
+366,WF7,CNC (delivery),"none of them: a delivery position stays open under an OCO order at the broker, watched by a monitor of its own (workflow 5)",A11,§4.5,,FACT
+367,WF7,CO (cover order),code exists in the end-of-day run; no CO trade is produced at the committed wiring,A12,§11,EQ-12,FACT
+368,WF7,A person's own position,the MIS passes include it; the reconciler and the residual sweep leave it alone,A12,§11,AM-03 AR-10,FACT; OPEN FOR RAMA in A12-01
+369,WF7,Daily loss limit reached,"the whole end-of-day run is started at once, on the thread that released the capital; the soft kill comes after it; a successful run switches 15:17 off for that day",A12,§4.1,EM-S039,FACT
+370,WF7,Daily loss limit reached,"the whole end-of-day run is started at once, on the thread that released the capital; the soft kill comes after it; a successful run switches 15:17 off for that day",A13,§4.3,TB-S033,FACT
+371,WF7,A cancel of a protective order fails,the MIS pass sends no exit for that symbol; the end-of-day run sends its exit all the same,A12,§4.2 §4.3,AM-15 EQ-27,FACT
+372,WF7,MIS pass 1 breaks off,tried up to three times; the second pass is tried again every five seconds without a limit,A14,§4.6,JN-06,FACT
+373,WF7,The kill-switch call or a first read fails in the end-of-day run,the row stays IN_PROGRESS and the whole run is repeated every 5 s while the error lasts,A12,§4.3 §11,EM-S077 EQ-04,FACT
+374,WF7,The positions answer has no usable list,"read as ""no positions"": exits can be dropped, and CHECK1 can close every open intraday trade in the records",A12,§4.2 §4.3 §4.5,AM-16 EQ-29 AR-09,FACT for the code; no case is established
+375,WF7,An error in one reconciler step,the cycle ends there; its log rows are not written; the next cycle begins in 15 s,A12,§4.5 §11,AR-02 AR-51,FACT
+376,WF7,An end-of-day exit becomes a market order,"it carries no protection band; by the broker's published rule, as the record gives it, such an order is rejected",A12,§4.3 §11,EQ-08,FACT for the order; OPEN FOR RAMA in the record
+377,WF7,A trade stuck in EXITING for 30 minutes,"closed when flat, set back to OPEN when still held",A12,§4.5,RC-S026,FACT
+378,WF7,An entry that timed out at the broker,"the reconciler has a step for it, which never runs, because it is built without the order placer",A10,§4.4,P5-S014,"FACT; INTERPRETATION for ""never"""
+379,WF7,An entry that timed out at the broker,"the reconciler has a step for it, which never runs, because it is built without the order placer",A12,§11,AR-23,"FACT; INTERPRETATION for ""never"""
+380,WF7,P&L reconciliation script,not scheduled; its kill is not wired,A12,§4.6 §11,SN-S040 EJ-01,FACT
+381,WF7,"Restart around the close. After 15:06, p","Restart around the close. After 15:06, pass 2 runs at the first poll. A row IN_PROGRESS repeats the whole end-of-day run before the first reconciliation. Without a row, a start between 15:17 and 15:30 runs late; after 15:30 the recovery ...",A12,§4.1,EM-S015 EM-S064 EQ-21,NARRATIVE — no separate row label
+382,WF7,"Restart around the close. After 15:06, p","Restart around the close. After 15:06, pass 2 runs at the first poll. A row IN_PROGRESS repeats the whole end-of-day run before the first reconciliation. Without a row, a start between 15:17 and 15:30 runs late; after 15:30 the recovery ...",A12,§11,EQ-23,NARRATIVE — no separate row label
+383,WF7,What passes to the next day. Delivery tr,"What passes to the next day. Delivery trades and their OCO orders; the kill row, cleared by date at the next start; the end-of-day row; the one-day MIS blocklist file. No A12 file states what must be ready for the next session.",A12,§4.8,SN-S110 EM-S069,NARRATIVE — no separate row label
+384,WF7,What passes to the next day. Delivery tr,"What passes to the next day. Delivery trades and their OCO orders; the kill row, cleared by date at the next start; the end-of-day row; the one-day MIS blocklist file. No A12 file states what must be ready for the next session.",A12,§4.8,,NARRATIVE — no separate row label
+385,WF7,"Handoff. To workflow 6: messages, rows a","Handoff. To workflow 6: messages, rows and exit codes, and the day's trades, which the evening check reads at 18:45. To workflow 8: kills, unfinished rows and unprotected positions. To the next day's workflow 1: the stored state.",A15,§4.8,SM-30,NARRATIVE — no separate row label
+386,WF7,RN-24,"first limit orders, then market orders for what is left after 120 s (A12 §4.3: EM-S051)",A12,§4.3,EM-S051,RECONCILIATION NOTE — no separate row label
+387,WF7,RN-25,"it is written to run before it, at 15:03 and 15:06, and shares no state with it (A12 §3, §4.9: EM-S066)",A12,§3 §4.9,EM-S066,RECONCILIATION NOTE — no separate row label
+388,WF7,RN-26,"it closes no local trade itself; the reconciler does (A12 §3, §11: RC-S071, EQ-17)",A12,§3 §11,RC-S071 EQ-17,RECONCILIATION NOTE — no separate row label
+389,WF7,RN-27,"the first reads local tables only and cannot reach VERIFIED when scheduled; the second runs in shadow (A12 §4.6, §11: EJ-05, EJ-06)",A12,§4.6 §11,EJ-05 EJ-06,RECONCILIATION NOTE — no separate row label
+390,WF8,Preconditions. For a kill: a database th,"Preconditions. For a kill: a database that can be written, since the state is stored first. For an automatic restart: the declared units installed and running, which is UNKNOWN / NOT ESTABLISHED.",A17,§8,UL-U01,NARRATIVE — no separate row label
+391,WF8,8.1,"A trigger is met: failed order polls or authentication errors, entry time-outs, clock, token, market data, daily loss, capital difference, unrecorded or unprotected entry, orphan order, missing stop",A13,§3 §4.3,TB-S001 TB-S022 TB-S053,FACT
+392,WF8,8.2,"The new state is written to the database first, then set in memory; when the write fails there is no kill and no flatten",A13,§3 §4.1 §11,KW-S010 KW-S011 KE-05,FACT
+393,WF8,8.3,"Entries are refused at the webhook (intraday scanners), in the processor, in the risk engine and in the order placer; exits go on, except the retry of missing targets",A13,§4.2,KW-S021 KW-S023,FACT
+394,WF8,8.4,"Under a HARD_KILL one worker flattens: it cancels resting stop and target orders, sends a limit order 1 % through the last price (or a market order), sweeps other broker positions, and retries failures for up to two hours; delivery posit...",A13,§4.2 §11,KW-S040 KW-S043 KW-S046 KW-S044 KE-10,FACT
+395,WF8,8.4,"Under a HARD_KILL one worker flattens: it cancels resting stop and target orders, sends a limit order 1 % through the last price (or a market order), sweeps other broker positions, and retries failures for up to two hours; delivery posit...",A01,§4.4,,FACT
+396,WF8,8.5,"A soft kill sends its own message; a hard kill has none of its own, and only one of its six causes sends one that names it",A13,§4.3,KW-S031 KW-S034 BK-07,FACT
+397,WF8,8.6,The process stays up; nothing restarts a dead worker; the health page shows three of them,A01,§3 §4.4,C25,FACT
+398,WF8,8.6,The process stays up; nothing restarts a dead worker; the health page shows three of them,A15,§4.5,HP-02,FACT
+399,WF8,8.7,"An orderly stop (signal or self-exit) runs 29 steps, with exit 0; a crash or a failed start runs none of them",A01,§4.5,C18 C20,FACT
+400,WF8,8.8,"The service manager starts the process again 10 seconds after exit 1, 2, 6 or 9, without a limit in the file",A01,§3 §4.1,,FACT as declared
+401,WF8,8.8,"The service manager starts the process again 10 seconds after exit 1, 2, 6 or 9, without a limit in the file",A13,§4.5,RR-S060,FACT as declared
+402,WF8,8.8,"The service manager starts the process again 10 seconds after exit 1, 2, 6 or 9, without a limit in the file",A17,§4.2,UL-S011,FACT as declared
+403,WF8,8.9,"The token watcher leaves exit 3 or 4 of the same day alone, starts once after one of an earlier day, and starts after other codes up to three times an hour, from 08:00 to 16:00 with a token of the day",A17,§4.2,UL-S014,FACT as declared
+404,WF8,8.9,"The token watcher leaves exit 3 or 4 of the same day alone, starts once after one of an earlier day, and starts after other codes up to three times an hour, from 08:00 to 16:00 with a token of the day",A13,§4.5,RR-S061,FACT as declared
+405,WF8,8.10,The new start passes the steps of workflow 1; the class CRASH is recorded when the last session has no orderly end,A01,§4.3 §4.5,,FACT
+406,WF8,8.11,"A kill of an earlier day is cleared; a scheduled soft kill of today is cleared when no trade is open; another kill of today gives HALT, exit 4",A01,§3 §4.4,,FACT
+407,WF8,8.11,"A kill of an earlier day is cleared; a scheduled soft kill of today is cleared when no trade is open; another kill of today gives HALT, exit 4",A13,§3 §4.4 §4.6,RR-S010 RR-S012 RV-01,FACT
+408,WF8,8.12,Capital is rebuilt from the ledger and checked; a contradiction raises a hard kill and ends the start with exit 3,A01,§4.3 §4.4,,FACT
+409,WF8,8.12,Capital is rebuilt from the ledger and checked; a contradiction raises a hard kill and ends the start with exit 3,A09,§4.5,,FACT
+410,WF8,8.12,Capital is rebuilt from the ledger and checked; a contradiction raises a hard kill and ends the start with exit 3,A13,§4.4,RR-S023,FACT
+411,WF8,8.13,Stored open orders and positions return to the watch lists; the first reconciliation follows; then the last kill question,A04,§4.8,MO-09,FACT
+412,WF8,8.13,Stored open orders and positions return to the watch lists; the first reconciliation follows; then the last kill question,A10,§4.6,,FACT
+413,WF8,8.13,Stored open orders and positions return to the watch lists; the first reconciliation follows; then the last kill question,A12,§4.8,EJ-11,FACT
+414,WF8,8.13,Stored open orders and positions return to the watch lists; the first reconciliation follows; then the last kill question,A13,§4.5,RR-S032,FACT
+415,WF8,8.14,The person learns of the HALT from the watcher (at most once a day) or from pre-flight at 09:14; the start itself sends no message,A13,§4.6,RR-S096,FACT as declared
+416,WF8,8.15,"deploy/resume.sh stops the service, runs scripts/clear_kill_switch.py (which asks for --force for a hard kill) and starts the service only if that script returned 0; main.py --resume clears either kind without a further word",A13,§4.4,RR-S050 RR-S052 RV-08,FACT
+417,WF8,8.15,"deploy/resume.sh stops the service, runs scripts/clear_kill_switch.py (which asks for --force for a hard kill) and starts the service only if that script returned 0; main.py --resume clears either kind without a further word",A01,§4.1,,FACT
+418,WF8,8.16,"No route asks whether the cause is gone, positions are open or a flatten is unfinished",A13,§4.4 §11,RR-S015 RV-03,FACT
+419,WF8,Kill row,stays; cleared by the rules of 8.11,A13,§4.5,RR-S030,FACT
+420,WF8,"Failure counts, strategy pause, 15:15 and token marks, list of the flatten",lost,A13,§4.5,RR-S031,FACT
+421,WF8,A flatten that was cut off,not taken up again,A13,§11,RV-06,FACT
+422,WF8,"Trades, orders, OCO state, trailing state, ledger, session row",stay in the database and have a reader at the start,A03,§4.4,,FACT
+423,WF8,"Order state machine, watch lists","rebuilt from open order rows, but only one step from PENDING: an order that the broker already shows as COMPLETE, CANCELLED or PARTIAL is refused in every cycle",A04,§4.8 §10,MO-09,KNOWN DEFECT (provisional)
+424,WF8,Entries that were in flight,resolved by no wired code,A13,§4.5,RR-S034,FACT
+425,WF8,Entries that were in flight,resolved by no wired code,A12,§11,AR-23,FACT
+426,WF8,Signals waiting in the receiver's queue,"lost from memory; the stored rows are not taken up (workflow 4, section 7.4)",A06,§4.4,,FACT
+427,WF8,One-minute live candles,lost; a new process never reads stored rows back,A05,§4.3,CA-20,FACT
+428,WF8,"MIS pass flags, force-close date, reconciler's counters",lost,A12,§4.8,SN-S115,FACT
+429,WF8,Broker session rejected in the day,soft kill by the token monitor at its next check; hard kill when the order monitor watches an order (three failures); soft kill by the reconciler after three cycles. A new token needs a new start,A04,§3 §4.2 §11,AU-11,FACT
+430,WF8,Broker session rejected in the day,soft kill by the token monitor at its next check; hard kill when the order monitor watches an order (three failures); soft kill by the reconciler after three cycles. A new token needs a new start,A13,§4.3 §11,BK-01,FACT
+431,WF8,Order monitor ends after its breaker,"no fill is recorded and protected, no entry is cancelled at its time-out, the 15:15 step does not run",A13,§4.3,TB-S025 BK-06,INTERPRETATION
+432,WF8,Database missing,"any opener with write access creates an empty one: no kill, no trades",A03,§3 §4.9,D-03,FACT
+433,WF8,Database missing,"any opener with write access creates an empty one: no kill, no trades",A13,§4.5,RR-S073,FACT
+434,WF8,Database locked or full,the write raises after 30 seconds; nothing is tried again,A03,§3 §4.9,D-10,FACT
+435,WF8,The kill row cannot be read at a start,"the start takes the state as ""no kill"" and goes on",A13,§4.1,KW-S014 KW-S015,FACT; INTERPRETATION for the trading that follows
+436,WF8,Failed schema change,"exit 2, and every new start repeats it",A03,§4.3 §11,N-13,FACT
+437,WF8,Settings file missing or broken,exit 5 before anything is compared or stored; each new start ends the same way until the file is corrected,A02,§4.5,,FACT
+438,WF8,A restart on the morning of a trading day,"before 09:20 the start launches a pre-flight Phase A or B that has no finished entry of today, and never Phase C",A20,§4.1,PF-S048 PF-S050,FACT
+439,WF8,Scheduled jobs missed in an outage,"nothing makes them up, except the token refresh, the instrument refresh and pre-flight Phases A and B, which another program can start",A16,§4.3,HB-S037 HB-S038,FACT
+440,WF8,HALT with open positions,"nothing of the trading process runs: positions depend on orders at the broker, the broker's own square-off and the person",A13,§4.4 §11,RR-S022 RV-07,INTERPRETATION
+441,WF8,Evening violation,"the system manager stores a soft kill ""for tomorrow"", which the next day's start clears",A13,§4.1 §4.3,TB-S063 BK-03,FACT
+442,WF8,Evening violation,"the system manager stores a soft kill ""for tomorrow"", which the next day's start clears",A15,§4.8,SM-04,FACT
+443,WF8,Restore from a backup,no program does it; four written procedures differ. The restored kill row is that of the copy,A03,§4.8 §11,J-19,FACT
+444,WF8,Restore from a backup,no program does it; four written procedures differ. The restored kill row is that of the copy,A13,§11,RV-12,FACT
+445,WF8,"Failed deployment, way back","a push that fails at the checkout still ends as ""Deployment complete.""; a revert is a new push; older code refuses a newer database",A17,§3 §4.1 §4.3 §11,DH-03 DH-09,FACT
+446,WF8,Service manager gives no `.env`,the unit fails before the program starts and is tried again every 10 seconds,A17,§4.2,UN-02,INTERPRETATION
+447,WF8,End of day. On an ordinary day the 15:15,"End of day. On an ordinary day the 15:15 kill is active until the process ends, and the next day's start clears it.",A12,§4.7,SN-S083,NARRATIVE — no separate row label
+448,WF8,End of day. On an ordinary day the 15:15,"End of day. On an ordinary day the 15:15 kill is active until the process ends, and the next day's start clears it.",A13,§3 §4.4,RR-S012,NARRATIVE — no separate row label
+449,WF8,RN-28,"it blocks new entries only, as SOFT_KILL does, and starts a flatten; working entry orders are not cancelled (A13 §11: KE-01, KE-07)",A13,§11,KE-01 KE-07,RECONCILIATION NOTE — no separate row label
+450,WF8,RN-29,"it is, but every kill of an earlier day ends at the next start without a person (A13 §11: RV-01)",A13,§11,RV-01,RECONCILIATION NOTE — no separate row label
+451,WF8,RN-30,"detection stops trading; no in-process recovery exists, and the token invalidation cannot be armed (A04 §4.2, §11, §12: AU-11, AU-12; A01 §10: C3)",A04,§4.2 §11 §12,AU-11 AU-12,RECONCILIATION NOTE — no separate row label
+452,WF8,RN-30,"detection stops trading; no in-process recovery exists, and the token invalidation cannot be armed (A04 §4.2, §11, §12: AU-11, AU-12; A01 §10: C3)",A01,§10,C3,RECONCILIATION NOTE — no separate row label
+453,WF8,RN-31,"copies stay in the project's own folder, and the drill reports SUCCESS whatever it finds (A03 §4.8, §11: J-01, J-11)",A03,§4.8 §11,J-01 J-11,RECONCILIATION NOTE — no separate row label
+454,handoffs,H-01,a running process with its timers,A01,§3 §4.4,,FACT
+455,handoffs,H-02,the instrument cache; a connected feed without a subscription,A05,§3,IN-01,FACT
+456,handoffs,H-02,the instrument cache; a connected feed without a subscription,A05,§4.1,LF-17,FACT
+457,handoffs,H-03,"an open webhook port, a running processor, the day's capital",A06,§4.9,,FACT
+458,handoffs,H-03,"an open webhook port, a running processor, the day's capital",A09,§4.5,P05-S001,FACT
+459,handoffs,H-04,open orders and positions of an earlier process,A04,§4.8,MO-09,FACT; not complete: see G-08 and G-09
+460,handoffs,H-04,open orders and positions of an earlier process,A10,§4.6,P5-S049,FACT; not complete: see G-08 and G-09
+461,handoffs,H-05,the start of the scheduled jobs,A16,§3 §4.2,DG-S051,FACT as declared
+462,handoffs,H-06,"the entry window, and capital read again at 09:15",A02,§4.4,,FACT
+463,handoffs,H-06,"the entry window, and capital read again at 09:15",A09,§4.5,P05-S020,FACT
+464,handoffs,H-07,the four closing times,A12,§3,EM-S014 EM-S038,FACT
+465,handoffs,H-08,instrument data and quotes,A07,§4.2,,FACT
+466,handoffs,H-08,instrument data and quotes,A09,§4.1,,FACT
+467,handoffs,H-08,instrument data and quotes,A10,§4.1,P1-S067,FACT
+468,handoffs,H-09,ticks for the exit retry,A05,§4.1,LF-17,FACT for the code; whether it ever ran: G-06
+469,handoffs,H-09,ticks for the exit retry,A11,§3 §4.2,P2-S099,FACT for the code; whether it ever ran: G-06
+470,handoffs,H-10,candles and metrics for the reports,A15,§4.6,MD-30,FACT as declared
+471,handoffs,H-10,candles and metrics for the reports,A15,§4.7,XR-30,FACT as declared
+472,handoffs,H-11,"symbol, side, quantity, three prices, intent and one reservation",A06,§4.7,ET-12,FACT
+473,handoffs,H-11,"symbol, side, quantity, three prices, intent and one reservation",A10,§4.1,P1-S005,FACT
+474,handoffs,H-12,a rejected signal,A06,§4.6,EV-17 EV-20,FACT
+475,handoffs,H-12,a rejected signal,A07,§4.2,P03-S038,FACT
+476,handoffs,H-13,"messages, rows, evidence lines",A06,§4.7,ET-03,FACT
+477,handoffs,H-13,"messages, rows, evidence lines",A10,§4.2,AS-11,FACT
+478,handoffs,H-13,"messages, rows, evidence lines",A15,§4.2,EV-30,FACT
+479,handoffs,H-14,"open trades, orders and delivery OCO state",A12,§4.5,RC-S011,FACT; timed-out entries do not pass: G-08
+480,handoffs,H-14,"open trades, orders and delivery OCO state",A11,§4.5,P5-S062,FACT; timed-out entries do not pass: G-08
+481,handoffs,H-15,a daily loss limit reached by a close,A09,§3 §4.4,P04-S096,FACT
+482,handoffs,H-15,a daily loss limit reached by a close,A13,§4.3,TB-S033,FACT
+483,handoffs,H-16,a failed protection or order row,A11,§4.2,P2-S119,FACT
+484,handoffs,H-16,a failed protection or order row,A10,§4.2,P2-S066,FACT
+485,handoffs,H-17,"end-of-day summary, rows and messages of the four checks",A12,§4.3,EM-S047,FACT; the checks as declared
+486,handoffs,H-17,"end-of-day summary, rows and messages of the four checks",A12,§4.6,SN-S030 SN-S050,FACT; the checks as declared
+487,handoffs,H-18,"the 15:15 kill, a missing stop, an unfinished end-of-day row",A12,§4.1,EM-S064,FACT
+488,handoffs,H-18,"the 15:15 kill, a missing stop, an unfinished end-of-day row",A12,§4.5,RC-S047,FACT
+489,handoffs,H-18,"the 15:15 kill, a missing stop, an unfinished end-of-day row",A12,§4.7,SN-S083,FACT
+490,handoffs,H-19,"delivery positions, kill row, ledger, end-of-day row",A12,§4.8,SN-S110 SN-S113,FACT; no text states what must be ready (A12 §4.8)
+491,handoffs,H-19,"delivery positions, kill row, ledger, end-of-day row",A12,§4.8,,FACT; no text states what must be ready (A12 §4.8)
+492,handoffs,H-20,"alerts, e-mails, reports",A14,§3,NS-S019,FACT for the sending code; arrival: G-14
+493,handoffs,H-20,"alerts, e-mails, reports",A14,§4.1,NS-S010,FACT for the sending code; arrival: G-14
+494,handoffs,H-21,repairs by the pre-flight run,A20,§4.4,PF-S016,FACT as declared
+495,handoffs,H-22,"a soft kill ""for tomorrow"" from the evening check",A15,§4.8,SM-04,FACT as declared
+496,handoffs,H-23,messages about kills and halts,A13,§4.3,KW-S031 BK-07,FACT; most hard kills send none that names them
+497,handoffs,H-24,a new process,A13,§4.5,RR-S060,FACT as declared
+498,handoffs,H-24,a new process,A17,§4.2,UL-S014,FACT as declared
+499,gaps,G-01,"what was installed on the machine, which jobs, units and phases ran, and which route started the process",A16,§12,SD-15 JR-17,UNKNOWN / NOT ESTABLISHED
+500,gaps,G-01,"what was installed on the machine, which jobs, units and phases ran, and which route started the process",A17,§12,UN-10,UNKNOWN / NOT ESTABLISHED
+501,gaps,G-01,"what was installed on the machine, which jobs, units and phases ran, and which route started the process",A20,§12,NT-03,UNKNOWN / NOT ESTABLISHED
+502,gaps,G-02,which commit and which settings were in force on a given day,A06,§12,WI-22 WI-24,UNKNOWN / NOT ESTABLISHED
+503,gaps,G-03,"whether the machine's clock was set to India time; the calendar guard, the holiday year and cron use the local time",A01,§4.6 §11,C10a,UNKNOWN / NOT ESTABLISHED
+504,gaps,G-03,"whether the machine's clock was set to India time; the calendar guard, the holiday year and cron use the local time",A02,§3,L-01,UNKNOWN / NOT ESTABLISHED
+505,gaps,G-03,"whether the machine's clock was set to India time; the calendar guard, the holiday year and cron use the local time",A16,§4.3,HB-S039,UNKNOWN / NOT ESTABLISHED
+506,gaps,G-04,"Phase A as the look before the program starts (texts of June 2026), or beside a running program (declared times; later texts)",A20,§13,IC-07,conflict between sources; OPEN QUESTION
+507,gaps,G-04,"Phase A as the look before the program starts (texts of June 2026), or beside a running program (declared times; later texts)",A20,§11,LG-02,conflict between sources; OPEN QUESTION
+508,gaps,G-05,which of the two 09:15 actions comes first: Phase C or the capital re-read,A20,§4.1,PF-S009,UNKNOWN / NOT ESTABLISHED
+509,gaps,G-05,which of the two 09:15 actions comes first: Phase C or the capital re-read,A01,§4.4,,UNKNOWN / NOT ESTABLISHED
+510,gaps,G-06,"whether any instrument was ever subscribed, so whether ticks and live candles ever flowed",A05,§4.1,LF-17,UNKNOWN / NOT ESTABLISHED
+511,gaps,G-06,"whether any instrument was ever subscribed, so whether ticks and live candles ever flowed",A05,§12,LF-20,UNKNOWN / NOT ESTABLISHED
+512,gaps,G-07,"which scanner alerts arrived, and whether the sender tries again after a 503",A06,§12,WA-09 WD-16,UNKNOWN / NOT ESTABLISHED
+513,gaps,G-08,"how an entry that timed out at the broker ends: the design texts give the reconciler this task, the committed wiring does not",A10,§11,AX-01,conflict between text and code; OPEN QUESTION
+514,gaps,G-08,"how an entry that timed out at the broker ends: the design texts give the reconciler this task, the committed wiring does not",A12,§11,AR-23,conflict between text and code; OPEN QUESTION
+515,gaps,G-09,what protects a position when an entry order fills after a restart,A10,§4.6,AL-01,UNKNOWN / NOT ESTABLISHED
+516,gaps,G-09,what protects a position when an entry order fills after a restart,A11,§11,LC-05,UNKNOWN / NOT ESTABLISHED
+517,gaps,G-09,what protects a position when an entry order fills after a restart,A11,§12,FP-16,UNKNOWN / NOT ESTABLISHED
+518,gaps,G-10,which entry protocol production used: the strategy files name another than the code takes,A10,§3 §4.2,P2-S116,UNKNOWN / NOT ESTABLISHED
+519,gaps,G-10,which entry protocol production used: the strategy files name another than the code takes,A10,§11,AS-01,UNKNOWN / NOT ESTABLISHED
+520,gaps,G-11,"which topic follows trades closed by an exit that another part placed (closure name, costs, release)",A11,§11,LC-11,OPEN QUESTION
+521,gaps,G-11,"which topic follows trades closed by an exit that another part placed (closure name, costs, release)",A11,§9.3,XF-48,OPEN QUESTION
+522,gaps,G-12,"the broker's own MIS square-off time: 15:10, 15:12 or 15:20 in the legacy texts, 3:25 PM on the broker's present pages",A12,§12,AM-10,UNKNOWN / NOT ESTABLISHED; conflict between sources
+523,gaps,G-13,"whether the passes were meant to close a person's own position, and whether the broker refused the market orders without a band; how often any closing case occurred",A12,§11,AM-03 EQ-08,OPEN QUESTION; UNKNOWN / NOT ESTABLISHED
+524,gaps,G-13,"whether the passes were meant to close a person's own position, and whether the broker refused the market orders without a band; how often any closing case occurred",A12,§12,AM-12 EQ-22 AR-24 EJ-13,OPEN QUESTION; UNKNOWN / NOT ESTABLISHED
+525,gaps,G-14,whether any alert reached a person; the legacy texts contradict each other,A14,§12,DV-10 WT-14,UNKNOWN / NOT ESTABLISHED; HISTORICAL conflict
+526,gaps,G-14,whether any alert reached a person; the legacy texts contradict each other,A14,§4.2,SR-S060 SR-S061,UNKNOWN / NOT ESTABLISHED; HISTORICAL conflict
+527,gaps,G-15,"the warning for a signal that was too old: A06's text says that it is sent, A14 shows that it cannot be",A06,§4.4,PQ-03,"conflict between records, clarified"
+528,gaps,G-15,"the warning for a signal that was too old: A06's text says that it is sent, A14 shows that it cannot be",A14,§4.5,NC-01,"conflict between records, clarified"
+529,gaps,G-16,"who could see the health page from outside: A01 speaks of ""an external monitor"", A15 and A17 show a page on the machine itself only",A01,§4.4,C25,conflict in wording between records; UNKNOWN / NOT ESTABLISHED
+530,gaps,G-16,"who could see the health page from outside: A01 speaks of ""an external monitor"", A15 and A17 show a page on the machine itself only",A15,§4.5,HP-30,conflict in wording between records; UNKNOWN / NOT ESTABLISHED
+531,gaps,G-16,"who could see the health page from outside: A01 speaks of ""an external monitor"", A15 and A17 show a page on the machine itself only",A17,§11,UN-07,conflict in wording between records; UNKNOWN / NOT ESTABLISHED
+532,gaps,G-16,"who could see the health page from outside: A01 speaks of ""an external monitor"", A15 and A17 show a page on the machine itself only",A15,§12,HP-10,conflict in wording between records; UNKNOWN / NOT ESTABLISHED
+533,gaps,G-17,"whether the system was meant to stay stopped with open positions after a kill, and whether a new day was meant to clear every kill",A13,§11,RV-07 RV-01,OPEN QUESTION
+534,gaps,G-18,"what was meant to happen without a calendar file: the guard goes on, the configuration load stops the start",A01,§4.6,C10c,OPEN QUESTION
+535,gaps,G-18,"what was meant to happen without a calendar file: the guard goes on, the configuration load stops the start",A02,§3 §11,L-01,OPEN QUESTION
+536,gaps,G-19,whether a copy of the databases outside the machine existed; old texts say both,A03,§11,J-01,conflict between sources; OPEN QUESTION
+537,gaps,G-20,"what the parts of A18 do, and what the set-aside programs do inside",A06,§4.11,EV-14,SKIPPED / NOT EXAMINED (A18); set aside
+538,gaps,G-20,"what the parts of A18 do, and what the set-aside programs do inside",A15,§4.10,,SKIPPED / NOT EXAMINED (A18); set aside

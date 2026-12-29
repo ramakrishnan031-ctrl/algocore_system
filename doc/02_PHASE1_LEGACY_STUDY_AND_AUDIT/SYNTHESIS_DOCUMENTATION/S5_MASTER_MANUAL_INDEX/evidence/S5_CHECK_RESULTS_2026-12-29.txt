@@ -1,0 +1,92 @@
+S5 check results, 2026-12-29
+Part A: the output of evidence/S5_CHECK_PROGRAM_2026-12-29.py. Parts B and C: written by Claude, not by the program.
+Program run on a full clone of algocore_system at b77d20ed50d1c7a1601e44596c61ca2ad8840467, with the S5 files kept outside the repository.
+
+PART A. AUTOMATED CHECKS
+Source commit read: b77d20ed50d1c7a1601e44596c61ca2ad8840467
+
+ 1. PASS  each of the 19 topic folders holds one STUDY, one AUDIT, one RECONCILED TOPIC RECORD and evidence files, and nothing else
+ 2. PASS  register and folders agree both ways: the three names; every file name in the register entry exists; the evidence count of the approval decision; every evidence file is named in its topic record
+ 3. PASS  the title is the same in the Master System Investigation Index, the register and the first line of all 57 documents (A11 record: same words, other form)
+ 4. PASS  every topic is CLOSED in the register, with the same closure date in both fields; its approval decision exists and is APPROVED; every file carries APPROVED with that decision, except the two A19 files of note N-4
+ 5. PASS  244 of the 245 files have the same Git blob ID as in the approval commit of their topic, no topic folder was changed later, and the one exception is the A06 record
+ 6. PASS  A06 record: before commit 2ca17e13 it equals the approved file; that commit changes this file only and adds words at the end of two lines; its result equals the current file; D-75 (R-2) decides the addition
+ 7. PASS  A18 is SKIPPED BY RAMA (D-79) in the register, without documents, and no A18 file exists in the repository
+ 8. PASS  the file list has 245 rows and holds exactly the files of the topic folders: none missing, none extra
+ 9. PASS  all 16 columns of every row of the file list equal the values read again from Git and the registers
+10. PASS  the index table has A01 to A20 once each; titles, status, dates, file names, link targets, evidence counts and decisions are right; AUTHORITATIVE stands on the RECONCILED TOPIC RECORD only; A18 has no document
+11. PASS  section 3 shows the full path of each document and evidence folder, with a link to it, and every evidence file; A18 has no link
+12. PASS  all 340 links lead to an existing file or folder at the source commit
+13. PASS  the older manual index, S1 to S4 and the registers are not listed as topic documents; the counts and the five notes are there
+14. PASS  no e-mail address, IP address or personal machine path in the index and the file list
+15. PASS  the repository is as before the run: same commit, no changed file
+
+Planted errors (made in memory only; each must be found)
+    FOUND   a file missing in the list
+    FOUND   a wrong blob ID in the list
+    FOUND   the A06 change hidden as IDENTICAL
+    FOUND   a topic row missing in the table
+    FOUND   a topic row twice
+    FOUND   A18 shown as CLOSED
+    FOUND   a wrong closure date
+    FOUND   a wrong approval decision
+    FOUND   a STUDY marked as AUTHORITATIVE
+    FOUND   a link to a file that does not exist
+    FOUND   a link to another topic
+    FOUND   an evidence file missing in section 3
+
+RESULT OF PART A: 15 of 15 checks PASS; 12 of 12 planted errors found
+
+PART B. COMPARISON BY READING (Claude, 29-Dec-2026; no program can settle meaning)
+Read for each of the 19 topics at the source commit: the register's fields Status, Approval, Publication reference and Closure date; the opening of the approval
+decision's "Exact decision" and its Status; the status lines of the RECONCILED TOPIC RECORD, the STUDY and the AUDIT. For A18: its register entry and D-79.
+
+B1. Authority. Every approval decision names the RECONCILED TOPIC RECORD, by its file name, as the topic's "authoritative topic document", "with the STUDY, the AUDIT and the ... evidence files".
+    Every record calls itself "the topic's authoritative document". Every STUDY, and every AUDIT except those of A01 and A02, says that the record governs where the two differ. The AUDITs of A01 and A02
+    have no such sentence; for them the authority follows from the decision (D-30, D-31), the record's own words and Document 07, section 5.
+B2. Status, topic by topic. "Agrees" means: the register says CLOSED, the decision approves the whole package, and the three documents say APPROVED with that decision.
+    Topic  Closed       Decision  Evidence files named in the decision  Result
+    A01    06-Nov-2026  D-30      eight     agrees
+    A02    09-Nov-2026  D-31      nine      agrees
+    A03    11-Nov-2026  D-32      sixteen   agrees
+    A04    14-Nov-2026  D-33      fourteen  agrees
+    A05    17-Nov-2026  D-35      fifteen   agrees
+    A06    20-Nov-2026  D-37      fourteen  agrees; the record carries the later note of D-75 (R-2), see B3
+    A07    25-Nov-2026  D-40      twelve    agrees
+    A08    30-Nov-2026  D-43      nine      agrees
+    A09    08-Dec-2026  D-47      ten       agrees
+    A10    11-Dec-2026  D-51      seven     agrees; approved on 10-Dec-2026, closed one day later
+    A11    21-Dec-2026  D-60      ten       agrees; the first line of the record has another form of the title (index, note N-3)
+    A12    22-Dec-2026  D-64      six       agrees
+    A13    23-Dec-2026  D-66      six       agrees
+    A14    26-Dec-2026  D-75      eight     agrees
+    A15    27-Dec-2026  D-78      fifteen   agrees; closure, see B4
+    A16    23-Dec-2026  D-69      six       agrees
+    A17    24-Dec-2026  D-71      seven     agrees
+    A18    none         D-79      none      SKIPPED BY RAMA: "Never opened; not studied, not audited, not completed and not closed". No approval exists
+    A19    28-Dec-2026  D-81      ten       agrees; two evidence files without a mark of their own (index, note N-4); closure, see B4
+    A20    24-Dec-2026  D-73      six       agrees
+B3. A06 and D-75. Read: the change of commit 2ca17e13. It adds one clarification in square brackets in section 4.4 and one passage in the revision history. D-75 (R-2) decides it: "no word of A06 is removed or
+    replaced, and no finding, count, classification, treatment or status of A06 changes". Approval D-37 stays the approval of the record.
+B4. A15 and A19. Their closure field says that the closure is complete only when ChatGPT has verified the pushed closure commit.
+    A15: met. D-79 (A5) calls A01 to A17 and A20 "all CLOSED", and the register's A19 entry says that A19 was opened "after A15 closed (21c873eb)".
+    A19: no register names this verification in words of its own. INTERPRETATION: it was met, because the register's latest version lets S1 to S5 start only after it, and S1 (D-83), S2 (D-84) and S3 (D-85)
+    have since been approved. ChatGPT's S5 direction of 29-Dec-2026 also counts A19 among the approved and completed topics. No change to the register is proposed.
+
+PART C. WHAT THE CHECKS SHOW, AND WHAT THEY DO NOT
+- Checks 1 and 8: the list is complete at the source commit. They say nothing about files added later.
+- Checks 2 to 4 and 7, with part B: names, titles, status, decisions and dates agree with the registers. They do not show that a register entry itself is right.
+- Checks 5 and 6: the listed files are, byte for byte (Git blob ID), the files of the approval commits; for A06, with the one authorised addition. They do not judge the content.
+- Checks 9 to 12: the index and the list show these facts, and the links lead to the intended places in the repository. How a web page or an editor displays a link was not tested.
+- Checks 13 to 15: the limits of S5 are kept, and the run changed nothing in the repository.
+- No check examines a finding, classification, treatment, owner or open question. S5 copies none of them.
+
+PART D. TWO NOTES ADDED WITH THE APPROVAL (29-Dec-2026)
+D1. Project validator. It is separate from the S5 check program; its results are no part of the 15 checks and 12 planted errors of part A.
+    Version: validate_algocore_workspace_2026-11-04.py of the source commit, SHA-256 4faa1a4eedfe286e6bd49043a966b68f823f3c5884c3a347bc642e47388d9235.
+    Basis: a copy of the source commit b77d20ed with the complete S5 commit applied, that is exactly its six files: the four S5 files in their final version (this file with part D included)
+    and the final versions of the Decision Register (with D-86) and the Synthesis Completion Register (S3 CLOSED, S5 APPROVED BY RAMA).
+    Command: python3 -B validate_algocore_workspace_2026-11-04.py <copy>. Result: 95 checks run, 95 PASS.
+    Self-tests of the validator on the same copy: its 57 tests, run in eight parts. Result: 57 of 57 passed.
+    They show that the files follow the project's rules for names, places, format and security patterns. They do not check the content of the index.
+D2. A19. Part B4 describes the source commit. Decision D-86 now records that ChatGPT verified the A19 closure commit 1f1a59c3 on 28-Dec-2026.
